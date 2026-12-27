@@ -13,6 +13,10 @@
 [resource]
 script = ExtResource("script")
 id = &"archer"
+elements = Array[StringName]([&"arcane"])
+combat_class = &"archer"
+combat_type = &"physical"
+tags = Array[StringName]([&"servant", &"magician"])
 weapon_class = &"sword"
 display_name = "Archer"
 description = "A swift swordsman: single-target strikes, a triple-cut heavy and a sword-rain ultimate."

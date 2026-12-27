@@ -14,6 +14,9 @@
 [resource]
 script = ExtResource("1")
 id = &"mora"
+elements = Array[StringName]([&"dark"])
+combat_class = &"avenger"
+combat_type = &"magical"
 weapon_class = &"catalyst"
 display_name = "Mora Thistle"
 description = "A leech fighter in dark green. Heals herself by fighting."

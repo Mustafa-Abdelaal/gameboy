@@ -12,6 +12,16 @@ extends Resource
 ## Set it back to false (or remove the line) when the run row and weapon are added.
 @export var pending_roster: bool = false
 
+@export_group("Attributes")
+## One or two of Attributes.ELEMENTS, the main one first. None = this hero cannot take toughness off.
+@export var elements: Array[StringName] = []
+## One of Attributes.CLASSES (empty = no class advantage either way).
+@export var combat_class: StringName
+## One of Attributes.COMBAT_TYPES (empty = none).
+@export var combat_type: StringName
+## Ids from BalanceConfig.tags. The battle never reads them.
+@export var tags: Array[StringName] = []
+
 @export_group("Stats")
 @export var max_hp: int = 0
 @export var attack: int = 0
@@ -36,6 +46,12 @@ extends Resource
 ## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
 ## character stands in the support zone. No support skill means it cannot stand there.
 @export var support_skill: MoveData
+## The changed state (a TransformEffect switches to it, for the rest of the battle). While a hero has one,
+## a slot above may be empty: it is locked until the change. An empty slot here keeps the one above.
+@export var changed_basic: MoveData
+@export var changed_light: MoveData
+@export var changed_heavy: MoveData
+@export var changed_ultimate: MoveData
 
 @export_group("Looks")
 @export var default_skin: SkinData
@@ -57,3 +73,14 @@ func all_moves() -> Array[MoveData]:
 		if m != null:
 			result.append(m)
 	return result
+
+
+## The moves after the change, in the order of all_moves().
+func changed_moves() -> Array[MoveData]:
+	var out: Array[MoveData] = []
+	for move: MoveData in [
+			changed_basic if changed_basic != null else basic, changed_light if changed_light != null else light,
+			changed_heavy if changed_heavy != null else heavy, changed_ultimate if changed_ultimate != null else ultimate, assist]:
+		if move != null:
+			out.append(move)
+	return out

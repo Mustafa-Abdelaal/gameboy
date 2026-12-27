@@ -180,6 +180,8 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
 		cues.setup(battle)
 		battle._cues = cues
 		var unit: Combatant = battle.sim.party[0]
+		if unit.is_locked(MoveData.Kind.ULTIMATE):  # a hero who gets it by changing
+			unit.transform()
 		unit.energy = unit.max_energy
 		var ult: MoveData = battle.sim.ultimate_of(unit)
 		assert_object(ult).override_failure_message("%s has no ultimate" % hero).is_not_null()
@@ -270,6 +272,8 @@ func test_giving_up_in_the_middle_clears_the_screen() -> void:
 				break
 		assert_bool(battle._choosing).is_true()
 		var unit: Combatant = battle.sim.party[0]
+		if unit.is_locked(MoveData.Kind.ULTIMATE):  # a hero who gets it by changing
+			unit.transform()
 		unit.energy = unit.max_energy
 		var ult: MoveData = battle.sim.ultimate_of(unit)
 		battle.sim.queue_ultimate(unit, battle._default_target(ult, battle.sim.valid_targets_for(unit, ult)) if ult.needs_target_choice() else null)

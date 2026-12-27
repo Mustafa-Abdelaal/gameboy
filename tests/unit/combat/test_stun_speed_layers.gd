@@ -101,11 +101,12 @@ func _layered_sim() -> BattleSim:
 	var balance := F.balance()
 	balance.layer_damage_multiplier = 0.5
 	balance.break_damage_multiplier = 2.0
-	balance.break_turns = 1
 	var hero := F.hero(&"h", 100000, 300, 50, 100)
 	hero.basic = F.damage_move(&"h_basic", MoveData.Kind.BASIC, 1, 20, 0, false, 1.0, 3)
 	var foe := F.enemy(&"e", 1000000, 1, 100, 150)
 	foe.shield_layers = 2
+	hero.elements = [&"fire"]
+	foe.weaknesses = [&"fire"]
 	return BattleSim.new([hero], [foe], balance, 1)
 
 
@@ -121,14 +122,13 @@ func test_each_hit_takes_one_layer_and_the_last_one_breaks() -> void:
 	assert_int(F.events_of(events, BattleEvent.Type.LAYERS_BROKEN).size()).is_equal(1)
 
 
-func test_a_broken_enemy_loses_its_turn_then_the_layers_refill() -> void:
+func test_a_broken_enemy_is_delayed_and_refills_when_its_turn_starts() -> void:
 	var sim := _layered_sim()
 	sim.run_enemy_turn()
-	sim.perform(sim.party[0].moves[0], sim.enemies[0])
-	assert_object(sim.current_actor()).is_same(sim.enemies[0])
-	var events := sim.run_enemy_turn()
-	assert_int(F.events_of(events, BattleEvent.Type.DAMAGE_DEALT).size()).is_equal(0)
-	assert_int(F.events_of(events, BattleEvent.Type.TURN_SKIPPED)[0].amount).is_equal(2)  # 2 = broken
+	var events := sim.perform(sim.party[0].moves[0], sim.enemies[0])
+	# The enemy (speed 150) would have been next; broken, it still comes before the hero but later.
 	assert_int(F.events_of(events, BattleEvent.Type.LAYERS_REFILLED).size()).is_equal(1)
+	assert_object(sim.current_actor()).is_same(sim.enemies[0])
 	assert_int(sim.enemies[0].layers).is_equal(2)
 	assert_bool(sim.enemies[0].is_broken()).is_false()
+	assert_int(F.events_of(sim.run_enemy_turn(), BattleEvent.Type.DAMAGE_DEALT).size()).is_equal(1)

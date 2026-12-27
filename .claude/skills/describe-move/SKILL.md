@@ -51,6 +51,8 @@ is longer, and you say so.
   the freezes make it uneven.
 - The number of hits also stands in `content/moves/<id>_light.tres` (`hits`). The multiplier is the total and stays. Tell the owner that
   each hit takes one shield layer.
+- **A flurry** (very fast punches, a stop, one big one) is for a heavy or ultimate, only when the owner or the original
+  wants it: add the head line `FLURRY: -48>-12` (first and last quick hit). Rules: form-lists, "Flurry".
 
 ## 2. Ask little
 

@@ -4,10 +4,16 @@ extends Resource
 ## the helper must know about the weapon and the arm: content/presentation/weapon_holds/<hero>.tres, named by the skin
 ## (SkinData.weapon_holds). A hero without such a file keeps the weapon as it hangs in the hand.
 
+enum Hand { RIGHT, LEFT }
+
 ## The hold that gives the weapon back to the hand: it hangs there as the clip has it.
 const FREE := &"free"
 
 @export var holds: Dictionary[StringName, WeaponHold]
+## The hand whose weapon is steered: RIGHT = the skin's weapon_scene, LEFT = its offhand_weapon_scene. A hold's place
+## stays in body terms (x to the right), so a left hand's holds are the mirror image: x, yaw and roll the other way.
+## "The left hand" below (WeaponHold.left_hand, palm) is then the right one.
+@export var hand: Hand = Hand.RIGHT
 @export_group("The weapon")
 ## Directions on the weapon scene: the way its face looks, and its long end.
 @export var face: Vector3
@@ -17,7 +23,7 @@ const FREE := &"free"
 @export var grip_along: Vector3
 @export_group("The arm")
 ## Where the elbow points when the right arm reaches straight at the enemy: x to the right, y up, z toward the enemy
-## (the left arm mirrors it). It turns along with the arm.
+## (the left arm mirrors it, whichever hand holds the weapon). It turns along with the arm.
 @export var elbow: Vector3
 ## The share of its full length an arm may be stretched to. A weapon asked for further away stays this near.
 @export_range(0.5, 1.0) var reach: float  # tune-ok

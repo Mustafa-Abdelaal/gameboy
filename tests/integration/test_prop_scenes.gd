@@ -14,7 +14,7 @@ var _views: Array[CombatantView] = []
 func before_test() -> void:
 	_views.clear()
 	for at: Vector3 in [Vector3.ZERO, Vector3(0, 0, 4)]:
-		var view: CombatantView = auto_free(CombatantView.new())
+		var view: CombatantView = auto_free(preload("res://game/battle/combatant_view.tscn").instantiate())
 		view.auto_tick = false
 		add_child(view)
 		view.home_position = at

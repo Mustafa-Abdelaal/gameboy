@@ -18,6 +18,9 @@
 [resource]
 script = ExtResource("3_o70on")
 id = &"liora"
+elements = Array[StringName]([&"water"])
+combat_class = &"caster"
+combat_type = &"magical"
 weapon_class = &"catalyst"
 display_name = "Liora Fen"
 description = "A marsh healer. Support: her skill heals one ally."

@@ -67,10 +67,11 @@ static func rehearse_arg(args: PackedStringArray) -> StringName:
 	return &""
 
 
-## What to print when `--rehearse=` names a hero the game does not have.
-static func unknown_hero_message(hero_id: StringName) -> String:
+## What to print when `--rehearse=` names a hero the game does not have. Takes the registry because
+## tools/check_run.gd loads this script before the Content autoload exists.
+static func unknown_hero_message(hero_id: StringName, registry: ContentRegistry) -> String:
 	var names := PackedStringArray()
-	for id in Content.registry.ids_of(&"CharacterData"):
+	for id in registry.ids_of(&"CharacterData"):
 		names.append(String(id))
 	names.sort()
 	return "rehearsal: there is no hero '%s'. Valid names: %s" % [hero_id, ", ".join(names)]

@@ -11,6 +11,10 @@
 [resource]
 script = ExtResource("script")
 id = &"gintoki"
+elements = Array[StringName]([&"wind"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"swordsman"])
 weapon_class = &"sword"
 display_name = "Gintoki"
 description = "A lazy samurai with a wooden sword and a sweet tooth, until he decides to be serious."

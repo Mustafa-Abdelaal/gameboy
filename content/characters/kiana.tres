@@ -14,6 +14,9 @@
 [resource]
 script = ExtResource("1")
 id = &"kiana"
+elements = Array[StringName]([&"ice"])
+combat_class = &"archer"
+combat_type = &"physical"
 weapon_class = &"gun"
 display_name = "Kiana"
 description = "Placeholder stats and moves: not designed yet."

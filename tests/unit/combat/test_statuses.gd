@@ -99,7 +99,7 @@ func test_shield_soaks_before_hp_keeps_larger_pool_and_breaks() -> void:
 	var sim := BattleSim.new([F.hero(&"h", 1000, 200, 50, 10)], [F.enemy(&"e", 1000000, 100, 100, 1000)], F.balance(), 1)
 	var hero := sim.party[0]
 	_cast(sim, hero, _shield(2.0))  # pool 400
-	_cast(sim, hero, _shield(1.0, &"small"))  # a smaller one does not add or replace
+	_cast(sim, hero, _shield(1.0))  # the same one again, smaller: does not add or replace
 	assert_int(hero.shield_pool()).is_equal(400)
 	var hit := sim.run_enemy_turn()  # enemy hit: 100 x (1 - 50/150) = 67
 	assert_int(F.events_of(hit, BattleEvent.Type.SHIELD_ABSORBED)[0].amount).is_equal(67)

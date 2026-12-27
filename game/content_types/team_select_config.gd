@@ -37,7 +37,20 @@ static var _cached: TeamSelectConfig
 @export var shake_distance: float = 0.0
 @export var shake_time: float = 0.0
 
+@export_group("Filter chips")
+@export var chip_size: Vector2
+@export var chip_gap: int = 0
+@export var chip_icon_side: float = 0.0
+
+@export_group("Looks panel")
+## How much the rest of the screen darkens while the looks panel is open (0 to 1).
+@export var look_dim: float = 0.0
+@export var look_portrait: float = 0.0
+## Top and bottom edge of the panel and model where the picker brings its own.
+@export var look_margin: float = 0.0
+
 @export_group("Hero view")
+@export var view_element_side: float = 0.0
 @export var view_size: Vector2
 ## Seconds the highlight must rest before the model is built.
 @export var model_rest_time: float = 0.0
@@ -49,6 +62,31 @@ static var _cached: TeamSelectConfig
 @export var drag_degrees_per_pixel: float = 0.0
 @export var stick_degrees_per_second: float = 0.0
 @export var stick_deadzone: float = 0.0
+
+@export_group("Squad places")
+@export var place_size: Vector2
+@export var small_place_side: float = 0.0
+@export var place_portrait: float = 0.0
+@export var small_place_portrait: float = 0.0
+## The number in an empty front place.
+@export var place_mark_font_size: int = 0
+## A hero arriving grows from this scale in this many seconds.
+@export var place_pop_scale: float = 0.0
+@export var place_pop_time: float = 0.0
+## One pulse of the gold edge of the place the next hero goes to, and how faint it gets.
+@export var target_pulse_time: float = 0.0
+@export var target_pulse_low: float = 0.0
+
+@export_group("Screen")
+## The tiles pop in one after another, this far apart, all started within `pop_total` seconds.
+@export var pop_stagger: float = 0.0
+@export var pop_total: float = 0.0
+## Start brightens once when the squad is full.
+@export var start_flash: float = 0.0
+@export var start_flash_time: float = 0.0
+## The battle line's subtitle over the model: its width and how far it sits above the view's bottom.
+@export var subtitle_width: float = 0.0
+@export var subtitle_bottom: float = 0.0
 
 @export_group("Hero info")
 @export var info_width: float = 0.0

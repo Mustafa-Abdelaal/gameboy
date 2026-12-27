@@ -93,8 +93,9 @@ func tile(id: StringName) -> Tile:
 ## Focuses a hero's tile (the first tile when `id` is not there). False when the grid is empty.
 func focus_hero(id: StringName = &"") -> bool:
 	var found: Tile = _tiles.get(id)
-	if found == null and not _order.is_empty():
-		found = _tiles[_order[0].id]
+	if found == null or not found.visible:
+		var shown := shown_heroes()
+		found = null if shown.is_empty() else _tiles[shown[0].id]
 	if found == null:
 		return false
 	found.grab_focus()
@@ -113,10 +114,16 @@ func set_blocked(id: StringName, reason: String) -> void:
 		(_tiles[id] as Tile).set_reason(reason)
 
 
-## Element pictures in the tile's top left corner; none takes no space.
-func set_elements(id: StringName, icons: Array[Texture2D]) -> void:
-	if _tiles.has(id):
-		(_tiles[id] as Tile).set_elements(icons)
+## Shows only the heroes with this element or class; &"" shows everyone.
+func set_filter(id: StringName) -> void:
+	for hero in _order:
+		(_tiles[hero.id] as Tile).visible = id == &"" or hero.elements.has(id) or hero.combat_class == id
+	scroll_vertical = 0
+
+
+## The heroes the filter lets through, in the order shown.
+func shown_heroes() -> Array[CharacterData]:
+	return _order.filter(func(h: CharacterData) -> bool: return (_tiles[h.id] as Tile).visible)
 
 
 ## What ui_accept or a click on this hero does.
@@ -137,8 +144,11 @@ func move_focus(side: Side, from: StringName) -> void:
 	var found: Tile = _tiles.get(from)
 	if found == null:
 		return
-	var at := _order.find(found.hero)
-	var count := _order.size()
+	var shown := shown_heroes()
+	var at := shown.find(found.hero)
+	if at < 0:
+		return
+	var count := shown.size()
 	var cols := _grid.columns
 	var row := at / cols
 	var col := at % cols
@@ -158,7 +168,7 @@ func move_focus(side: Side, from: StringName) -> void:
 	if to < 0:
 		edge_left.emit(side)
 	else:
-		focus_hero(_order[to].id)
+		focus_hero(shown[to].id)
 
 
 func _on_focused(hero: CharacterData) -> void:
@@ -178,7 +188,6 @@ class Tile extends Control:
 	var hero: CharacterData
 	var badge := ""
 	var reason := ""
-	var elements: Array[Texture2D] = []
 	var _config := TeamSelectConfig.get_config()
 	var _face := Control.new()  # everything visible, so it can grow and shake inside the grid's cell
 	var _icon: CharacterIcon
@@ -216,10 +225,6 @@ class Tile extends Control:
 		reason = text
 		tooltip_text = text
 		_icon.modulate.a = 1.0 if text.is_empty() else _config.blocked_opacity
-		_over.queue_redraw()
-
-	func set_elements(icons: Array[Texture2D]) -> void:
-		elements = icons
 		_over.queue_redraw()
 
 	func shake() -> void:
@@ -280,9 +285,10 @@ class Tile extends Control:
 			_over.draw_rect(band, _config.panel_color)
 			_over.draw_multiline_string(font, Vector2(0, band.position.y + font.get_ascent(size_px)), reason,
 					HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size_px, -1, style.text_main)
-		for i in elements.size():
-			var side := Vector2.ONE * _config.element_side
-			_over.draw_texture_rect(elements[i], Rect2(Vector2(i * side.x, 0), side), false)
+		var side := Vector2.ONE * _config.element_side
+		for i in hero.elements.size():
+			AttributeBadge.paint(_over, Rect2(Vector2(_config.panel_border_width + i * side.x, _config.panel_border_width), side),
+					hero.elements[i])
 		if not badge.is_empty():
 			var frame := _config.panel_box(style.accent, _config.picked_border_width)
 			frame.draw_center = false

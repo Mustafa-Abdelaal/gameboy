@@ -13,6 +13,7 @@ signal action_pressed(kind: MoveData.Kind)
 signal swap_pressed
 signal confirm_pressed
 signal card_pressed(unit: Combatant)
+signal locked_pressed  # a locked action button or a locked ultimate's card was clicked
 
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 
@@ -80,6 +81,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 		var button := ActionButton.new()
 		button.setup(hud, glyphs[i], MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize(), hud.action_hotkeys[i])
 		button.pressed.connect(action_pressed.emit.bind(ACTION_KINDS[i]))
+		button.locked_pressed.connect(locked_pressed.emit)
 		_action_row.add_child(button)
 		_action_buttons.append(button)
 	_swap_button = ActionButton.new()
@@ -162,7 +164,10 @@ func build_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
 	for unit in party + back_row:
 		var card := HeroCard.new()
 		card.setup(unit, _config, ult_hotkey(unit))
-		card.pressed.connect(card_pressed.emit.bind(unit))
+		card.pressed.connect(func() -> void:
+			if unit.is_locked(MoveData.Kind.ULTIMATE):
+				locked_pressed.emit()
+			card_pressed.emit(unit))
 		_cards[unit.key] = card
 	layout_cards(party, back_row)
 
@@ -211,6 +216,12 @@ func set_active_card(key: String) -> void:
 func shake_card(unit: Combatant, heavy: bool) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].shake(heavy)
+
+
+## The unit's moves changed: the card looks again at whether its ultimate is ready.
+func refresh_card(unit: Combatant) -> void:
+	if _cards.has(unit.key):
+		_cards[unit.key].refresh()
 
 
 func set_card_hp(unit: Combatant, hp: int) -> void:
@@ -285,9 +296,10 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 	for i in _action_buttons.size():
 		var button := _action_buttons[i]
 		var skill: MoveData = skills[i]
-		button.visible = skill != null or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
+		var locked: bool = actor != null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE and actor.is_locked(ACTION_KINDS[i])
+		button.visible = skill != null or locked or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
 		var kind_name: String = MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize()
-		button.show_move(skill, kind_name, skill != null and usable[i], skill != null and skill == selected and not swap_mode, points)
+		button.show_move(skill, kind_name, skill != null and usable[i], skill != null and skill == selected and not swap_mode, points, locked)
 	_swap_button.visible = back_row_exists
 	_swap_button.show_swap(actor != null and can_swap, swap_mode)
 	_confirm_button.disabled = actor == null

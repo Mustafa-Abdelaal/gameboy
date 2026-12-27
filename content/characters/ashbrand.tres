@@ -18,6 +18,9 @@
 [resource]
 script = ExtResource("3_jwuhk")
 id = &"ashbrand"
+elements = Array[StringName]([&"fire"])
+combat_class = &"saber"
+combat_type = &"physical"
 weapon_class = &"sword"
 display_name = "Kael Ashbrand"
 description = "A swordsman who fights with fire. Damage dealer: his skill hits every enemy."

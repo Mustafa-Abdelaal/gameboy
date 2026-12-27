@@ -35,6 +35,8 @@ const DELIVERY_NAMES: Array[StringName] = [&"melee", &"projectile", &"area", &"m
 ## Energy needed to use it, spent on use (for ultimates).
 @export var energy_cost: int = 0
 @export var pick: Pick = Pick.NONE
+## The elements this move's hits carry. Empty (the normal case) = the user's elements.
+@export var elements: Array[StringName] = []
 @export_group("Animation (visual only)")
 ## How hard each hit lands (spec 06); 10 is only the default, real values are in content/moves. The target's poise is taken off it to find the hit tier.
 @export var impact: int = 10  # tune-ok
