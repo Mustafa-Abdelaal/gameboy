@@ -150,3 +150,71 @@ func test_a_restart_in_the_middle_leaves_nobody_on_the_way(timeout := 600000) ->
 	await get_tree().process_frame
 	assert_object(_hero(battle).companion()._path).is_null()
 	assert_int(battle._pending_hits).is_equal(0)
+
+
+## The stand-in, but only there while a move uses it (CompanionLook.only_in_moves).
+func _only_in_moves(cues: Array[TimelineCue] = []) -> Node3D:
+	var look: CompanionLook = load(LOOK).duplicate()
+	look.only_in_moves = true
+	var skin: SkinData = Content.registry.character(HERO).default_skin
+	skin.companion = look
+	_undo.append(func() -> void: skin.companion = null)
+	return _battle("heavy", cues)
+
+
+func _is_gone(companion: CompanionView) -> bool:
+	return await _is(companion, CompanionView.State.AWAY) and not companion.body.visible
+
+
+## Fires the move and says whether the companion was to be seen in any frame of it.
+func _seen_in_move(battle: Node3D) -> bool:
+	var companion := _hero(battle).companion()
+	var seen := {"body": false}
+	var over := _fire(battle)
+	await _until(func() -> bool:
+		seen.body = seen.body or companion.body.visible
+		return not over.is_empty())
+	return seen.body
+
+
+func test_one_that_only_comes_in_moves_is_away_while_waiting_and_in_a_move_without_it(timeout := 600000) -> void:
+	var battle := _only_in_moves()
+	var companion := _hero(battle).companion()
+	for i in 30:
+		await get_tree().process_frame
+	assert_int(companion.state).is_equal(CompanionView.State.AWAY)
+	assert_bool(companion.body.visible).is_false()
+	assert_bool(await _seen_in_move(battle)).is_false()
+	_hero(battle).play_defeat()
+	_hero(battle).restore_body()
+	assert_bool(await _is_gone(companion)).is_true()
+
+
+func test_one_that_only_comes_in_moves_comes_for_the_move_and_leaves_after_it(timeout := 600000) -> void:
+	var battle := _only_in_moves([_lines(&"companion", STRIKES)])
+	var companion := _hero(battle).companion()
+	assert_bool(await _seen_in_move(battle)).is_true()
+	assert_bool(await _is_gone(companion)).is_true()
+	_check_settled(battle)
+
+
+func test_one_that_only_comes_in_moves_is_gone_after_a_broken_off_move(timeout := 600000) -> void:
+	var battle := _only_in_moves([_lines(&"companion", STRIKES)])
+	var companion := _hero(battle).companion()
+	_fire(battle)
+	assert_bool(await _until(func() -> bool: return companion.body.visible and companion._path != null)).is_true()
+	_hero(battle).relocate(_hero(battle).home_position, 1.0, 0.1)  # what a swap does
+	assert_object(companion._path).is_null()
+	assert_bool(await _is_gone(companion)).is_true()
+	battle.restart()
+	await get_tree().process_frame
+	assert_bool(await _is_gone(_hero(battle).companion())).is_true()
+
+
+func test_every_move_of_jotaro_brings_in_the_stand() -> void:
+	var skin: SkinData = Content.registry.character(&"jotaro").default_skin
+	assert_bool(skin.companion.only_in_moves).is_true()
+	for move: StringName in [&"jotaro_basic", &"jotaro_light", &"jotaro_heavy", &"jotaro_ultimate"]:
+		var cues: Array = skin.timelines[move].cues.filter(func(c: TimelineCue) -> bool: return c.kind == &"companion")
+		assert_int(cues.size()).is_equal(1)
+		assert_array(CompanionPath.parse(cues[0].path).problems).is_empty()

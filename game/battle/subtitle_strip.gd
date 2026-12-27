@@ -31,6 +31,7 @@ func setup(config: HudConfig, map: SubtitleMap, hud: Control, hub: AudioHub) -> 
 	_box.offset_right = config.subtitle_width / 2.0  # tune-ok
 	add_child(_box)
 	_speaker = _make_label(config.subtitle_speaker_font_size)
+	_speaker.add_to_group(CompactHud.HIDE_GROUP)
 	_line = _make_label(config.subtitle_font_size)
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_box.modulate.a = 0.0

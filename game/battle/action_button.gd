@@ -48,6 +48,7 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String, center: 
 	add_child(_name)
 	_detail = HudKit.label(hud, "", hud.action_small_font_size, hud.dim_text_color)
 	_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail.add_to_group(CompactHud.HIDE_GROUP)
 	add_child(_detail)
 	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.key_cap_text_color)
 	_badge.add_theme_constant_override("outline_size", 0)  # tune-ok
