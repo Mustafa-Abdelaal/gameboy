@@ -221,6 +221,8 @@ func _make_view(hero: OwnedHero, slot: int) -> CombatantView:
 	var view: CombatantView = VIEW_SCENE.instantiate()
 	_world.add_child(view)
 	view.setup(unit, _battle_cfg)
+	if view.companion() != null:
+		view.companion().stay_shown()
 	view.position = _tile_pos[slot]
 	view.rotation_degrees.y = _cfg.hero_yaw_degrees
 	view.scale = Vector3.ONE * _cfg.hero_scale
