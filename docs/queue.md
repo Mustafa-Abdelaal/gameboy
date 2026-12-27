@@ -42,7 +42,7 @@ they name starts again.
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
 | A8 Jotaro's basic | READY | any | Opus | L7 (stills) |
-| A9 Mash's basic, then light | READY, CHECK FIRST | any | Opus | M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
+| A9 Mash's basic, then light | READY, CHECK FIRST | any | Opus | M3 |
 | A10 Shirou's pipe and reinforced pipe basics | READY, CHECK FIRST | any | Opus | M4 |
 | Archer's and Welt's basic, light, heavy | You looked: better, not fluid enough | | | A11, A13 |
 | Madara's moves | You looked: stiff, light and heavy fall short | | | A12, A14, A15 |
@@ -54,8 +54,8 @@ they name starts again.
 |---|---|---|---|---|
 | M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
 | M2 Face check for the other heroes | FOR OWNER | joined | Sonnet | List: `docs/research/faces-2026-12-28.md`. Jotaro's and Gintoki's open mouths still look wrong |
-| M3 Mash: shield on the right arm, sword in its scabbard | RUNNING | helper-5 | Sonnet | |
-| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | |
+| M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
+| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Built, in its last tests |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
@@ -66,15 +66,15 @@ they name starts again.
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
-| L14 Menu polish: build the rest of the plan | RUNNING | helper-2 | Opus | Slice 2 (team select) joined. Slice 3 (pop-ups, options, pause) running; it first fixes the hidden faces in the hero tiles. Slices 4 to 7 wait, one helper each |
+| L14 Menu polish: build the rest of the plan | RUNNING | helper-1 | Opus | Slices 1 and 2 joined. Slice 3 (pop-ups, options, pause) built in helper-2, in its last tests. Slice 4 (characters page) running in helper-1. Slices 5 to 7 wait, one helper each |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
-| L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | |
-| L6 Kenshiro reference pictures and notes (no kit ideas) | READY | any | Sonnet | |
+| L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | Also: the game sometimes logs \"Can't play finished Tween\" (`_clock_tween` in `game/battle/combatant_view.gd`); harmless so far |
+| L6 Kenshiro reference pictures and notes (no kit ideas) | DONE | in `inbox/kenshiro/references/` | Sonnet | 18 sheets, 13 clips, 9 stills, 8 techniques, his lines with translation. Sound not checked |
 | L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | |
-| L8 Jotaro: the stand shows only during his moves | RUNNING | helper-1 | Sonnet | Built, in its last tests |
+| L8 Jotaro: the stand shows only during his moves | FOR OWNER | joined | Sonnet | Picture on the morning page |
 | L9 Jotaro: kit data | READY | any | Sonnet | |
 | L10 Mash: her sounds and camera play with no target | DONE | in main | Sonnet | Was already built on 26 December (`c170521a`); its test passed again on 28 December |
 | L11 Shirou: references | DONE | in main | Sonnet | Was already collected: every item of the plan's list is in `inbox/shirou/references/` |

@@ -78,6 +78,7 @@ func run(battle: Node) -> void:
 	_draw_schedules(battle.sim.party, chest)
 	_draw_traced(battle.sim.party, chest)
 	_draw_hero_scenes(battle.sim.party, chest)
+	var stands := _draw_companions(battle.views.values(), chest)
 
 	var hero := Node3D.new()
 	var boss := Node3D.new()
@@ -112,6 +113,8 @@ func run(battle: Node) -> void:
 		if i == frames / 2:  # the looks that replace others get their own frames  # tune-ok
 			player.boss_break(boss, KEY)
 			player.defeat(feet, chest, Color.WHITE)  # tune-ok
+			for body in stands:
+				body.set_gone(0.5)  # any share draws the dissolve  # tune-ok
 			for view: CombatantView in views:
 				Dissolve.new().begin(view.body_meshes(), config.dissolve_edge_color, config.dissolve_edge_width, config.dissolve_cell_size)
 		_keep(self)
@@ -153,6 +156,19 @@ func _draw_hero_scenes(party: Array[Combatant], at: Vector3) -> void:
 		made.set(&"warming", true)
 		add_child(made)
 		made.global_position = at
+
+
+## The companions that only come in moves: hidden at the start, so their looks would else be drawn first in the move.
+func _draw_companions(views: Array, at: Vector3) -> Array[CompanionBody]:
+	var out: Array[CompanionBody] = []
+	for view: CombatantView in views:
+		var companion := view.companion()
+		if companion != null and companion.look.only_in_moves:
+			var body := CompanionBody.create(companion.look)
+			add_child(body)
+			body.global_position = at
+			out.append(body)
+	return out
 
 
 ## The traced weapons of the party (the metal, its lines of light and its shards) and what a hero wears after it changed.

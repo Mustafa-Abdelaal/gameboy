@@ -17,6 +17,7 @@ idle_clip = &"Idle_FoldArms"
 hurt_clip = &"Hit"
 appear_seconds = 0.6
 leave_seconds = 0.8
+only_in_moves = true
 edge_color = Color(0.62, 0.35, 1, 1)
 edge_width = 0.12
 edge_cell = 0.07
