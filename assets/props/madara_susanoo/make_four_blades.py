@@ -13,7 +13,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 60
-START, END = -72, 144
+START, END = -72, 160
+# two camera cuts hide a jump of the pose: the first at CUT_X, the last (on Madara, the giant upright behind him) at CUT_END
+CUT_X, CUT_END = 40, 121
 # plan frame of a blow: how many frames everything stands still
 FREEZES = {0: 4, 32: 6, 84: 12}
 # where the enemy stands: straight ahead, this far from the giant's waist; the floor is LIFT below its zero
@@ -139,7 +141,7 @@ KEYS = {
         (20, "line", *lands(-0.25, -1.0, 6.6, (-0.10, -0.24, 0.96), (0.9, 0.3, 0.0))),
         (50, "slow", *AIMED_UP),
         (74, "slow", (0.88, 0.40, -0.10), 0.88, (0.62, 0.74, 0.10), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
-        (144, "slow", (0.88, 0.34, 0.04), 0.88, (0.66, 0.70, 0.22), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
+        (END, "slow", (0.88, 0.34, 0.04), 0.88, (0.66, 0.70, 0.22), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
     ],
     "BackR": [
         (-72, "line", *mirrored(AIMED_UP)),
@@ -147,10 +149,11 @@ KEYS = {
         # lifted out to his right, so that it comes down slanting
         (26, "slow", (-0.62, 0.72, -0.34), 0.92, (-0.55, 0.52, -0.66), (0.50, -0.70, -0.70), (-0.9, -0.2, -0.4)),
         (32, "fall", *lands(0.0, 0.0, 6.4, (0.02, -0.10, 0.98), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
-        (41, "stop", *lands(0.9, -0.95, 6.4, (0.16, -0.22, 0.95), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
-        (43, "line", *lands(0.9, -0.95, 6.4, (0.16, -0.22, 0.95), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
+        (CUT_X - 1, "stop", *lands(0.9, -0.95, 6.4, (0.16, -0.22, 0.95), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
+        # the next camera stands where the blade lies: it is already on its way up there
+        (CUT_X, "line", (-0.92, 0.16, 0.20), 0.88, (-0.80, 0.55, 0.20), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
         (62, "slow", (-0.88, 0.40, -0.10), 0.88, (-0.62, 0.74, 0.10), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
-        (144, "slow", (-0.88, 0.34, 0.04), 0.88, (-0.66, 0.70, 0.22), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
+        (END, "slow", (-0.88, 0.34, 0.04), 0.88, (-0.66, 0.70, 0.22), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
     ],
     "FrontL": [
         (-72, "line", *AIMED_LOW),
@@ -164,7 +167,10 @@ KEYS = {
         (78, "slow", (-0.08, 0.97, 0.20), 0.92, (-0.52, 0.70, -0.46), (0.25, -0.4, -0.8), (0.9, 0.0, 0.4)),
         (84, "fall", *lands(0.0, 0.1, 6.0, (0.20, -0.20, 0.96), (0.9, 0.3, 0.0))),
         (99, "stop", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
-        (144, "line", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
+        (CUT_END - 1, "line", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
+        # lowered and out to the sides while it burns away
+        (CUT_END, "line", (0.80, -0.42, 0.32), 0.90, (0.82, -0.28, 0.36), (-0.3, 0.8, 0.2), (0.7, -0.3, -0.6)),
+        (END, "slow", (0.80, -0.50, 0.26), 0.90, (0.80, -0.36, 0.30), (-0.3, 0.8, 0.2), (0.7, -0.3, -0.6)),
     ],
 }
 KEYS["FrontR"] = []
@@ -192,7 +198,9 @@ BODY = [
     (78, "slow", -9, 0, 0, 16, 0.4),
     (84, "fall", 36, 0, 0, 8, 2.0),
     (99, "stop", 40, 0, 0, 4, 2.2),
-    (144, "line", 39, 0, 0, 2, 2.2),
+    (CUT_END - 1, "line", 39, 0, 0, 2, 2.2),
+    (CUT_END, "line", 1, 0, 0, 12, -2.5),
+    (END, "slow", -3, 0, 0, 8, -2.5),
 ]
 BODY_SHARE = {"Hips": 0.15, "Spine": 0.40, "Chest": 0.45}
 BREATH = 0.9            # degrees the chest rises and falls while it only stands there
@@ -200,7 +208,7 @@ BREATH = 0.9            # degrees the chest rises and falls while it only stands
 # the sliders of susanoo_prop.gd: plan frame and value
 KNOBS = {
     "build": [(-72, 0.0), (-52, 0.84), (-36, 1.0), (END, 1.0)],
-    "dissolve": [(START, 0.0), (108, 0.0), (144, 1.0), (END, 1.0)],
+    "dissolve": [(START, 0.0), (CUT_END + 4, 0.0), (END - 4, 0.84), (END, 1.0)],
     "blades": [(START, 1.0), (END, 1.0)],
     "flames": [(START, 0.15), (END, 0.15)],
 }

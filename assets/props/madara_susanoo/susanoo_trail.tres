@@ -10,4 +10,5 @@ shader_parameter/body_color = null
 shader_parameter/old_color = null
 shader_parameter/life = null
 shader_parameter/bright = null
+shader_parameter/lens_free = null
 shader_parameter/strength = null

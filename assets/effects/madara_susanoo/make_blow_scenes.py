@@ -14,9 +14,9 @@ SCENES = {
     "blade_cut_2": ["cut", (14, 14), {"roll": 128, "reach": 5.2, "thick": 0.13, "glow_wide": 1.8}, 0.36, [((0, 1.3, 0), {})]],
     "blade_cut_3": ["cut", (18, 18), {"roll": 58, "reach": 7.0, "thick": 0.17, "glow_wide": 2.6, "line_life": 0.36}, 0.4, [((0, 1.2, 0), {})]],
     "blade_cut_4": ["cut", (18, 18), {"roll": 122, "reach": 7.0, "thick": 0.17, "glow_wide": 2.6, "line_life": 0.36}, 0.4, [((0, 1.2, 0), {})]],
-    "blade_pillars": ["pillar", (7, 16), {}, 0.88, [((-5.2, -0.1, 0.6), {"own": 1.3}), ((5.2, -0.1, 0.6), {"own": 4.7})]],
+    "blade_pillars": ["pillar", (12, 16), {}, 0.88, [((-5.2, -0.1, 0.6), {"own": 1.3, "bend": -1}), ((5.2, -0.1, 0.6), {"own": 4.7, "bend": 1})]],
     # walls to the left and the right, open in the middle: the giant and the enemy stay in the picture
-    "blade_dust": ["dust", (16, 13), {}, 1.12, [
+    "blade_dust": ["dust", (16, 13), {}, 1.5, [
         ((-15.5, -0.3, -4.5), {"own": 0.3, "late": 0.09, "heap": (6.0, 12.5)}),
         ((-9.4, -0.3, -2.6), {"own": 1.1, "late": 0.03, "heap": (4.8, 11.0)}),
         ((-7.6, -0.3, 0.2), {"own": 2.7, "late": 0.06, "heap": (3.4, 5.0)}),

@@ -24,11 +24,12 @@ uniform float sway = 0.15;
 // how much of its width the fire eats out of the back and out of the sharp edge
 uniform float back_torn = 0.12;
 uniform float edge_torn = 0.0;
-uniform vec3 heart_color = vec3(1.5, 3.4, 4.2);
+uniform vec3 heart_color = vec3(1.0, 3.1, 4.2);
+uniform vec3 burst_heart = vec3(0.32, 2.5, 4.0);
 uniform float glow_reach = 1.7;
-uniform float burst_size = 0.95;
+uniform float burst_size = 1.25;
 // how much further the fist's flame reaches along the blade than to the sides
-uniform float burst_long = 1.7;
+uniform float burst_long = 1.35;
 // the burst is drawn as if it were this much nearer, so it covers the fist
 uniform float burst_pull = 1.3;
 
@@ -96,7 +97,10 @@ void fragment() {
 		float lick = noise3(vec3(at.x * 1.7, at.y * 1.0 - TIME * 3.4, birth * 40.0)) * 0.65
 				+ noise3(vec3(at.x * 3.8, at.y * 2.0 - TIME * 5.2, 8.0)) * 0.35;
 		float flicker = 0.90 + 0.20 * noise3(vec3(TIME * 9.0, birth * 60.0, 2.0));
-		inside = burst_size * flicker * (0.66 + 1.1 * (lick - 0.5) * smoothstep(-0.4, 0.8, at.y)) - far;
+		// torn into uneven tongues on every side, never twice the same
+		vec2 way = at / max(length(at), 0.01);
+		float tongue = noise3(vec3(way * 1.5, TIME * 6.0 + birth * 40.0)) * 0.6 + noise3(vec3(way * 3.0 + 4.0, TIME * 8.0 + birth * 25.0)) * 0.4;
+		inside = burst_size * flicker * (0.42 + 0.85 * tongue + 1.3 * (lick - 0.5)) - far;
 	} else {
 		float torn = noise3(vec3(at.x * 2.4, at.y * 0.75 - TIME * 3.0, birth * 40.0)) * 0.6
 				+ noise3(vec3(at.x * 5.5, at.y * 1.7 - TIME * 4.5, 3.0)) * 0.4;
@@ -113,9 +117,9 @@ void fragment() {
 	float mottle = cloud(vec3(at.x * 1.6, at.y * 0.6 - TIME * 2.0, 1.0));
 	vec3 hot = mix(blade_color, pale_color, deep);
 	if (COLOR.b > 0.5) {  // no hard rim: it swells from blue to a pale heart
-		flame = smoothstep(0.0, 0.30, inside);
-		hot = mix(blade_color, pale_color, smoothstep(0.10, 0.40, inside));
-		hot = mix(hot, heart_color, smoothstep(0.26, 0.58, inside));
+		flame = smoothstep(0.0, 0.26, inside);
+		hot = mix(blade_color, pale_color, smoothstep(0.08, 0.42, inside));
+		hot = mix(hot, burst_heart, smoothstep(0.35, 0.90, inside));
 	} else {
 		hot = mix(hot, heart_color, smoothstep(0.08, 0.30, inside) * mix(0.72, 1.0, smoothstep(0.25, 0.55, mottle)));
 	}

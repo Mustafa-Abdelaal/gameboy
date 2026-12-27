@@ -9,9 +9,9 @@ instance uniform float own = 0.0;
 instance uniform float late = 0.0;  // seconds it starts after the first
 instance uniform vec2 heap = vec2(5.0, 5.0);  // half width, height, metres
 uniform vec2 size = vec2(16.0, 13.0);
-uniform float shoot = 9.0;
-uniform float torn_from = 0.70;
-uniform float torn_to = 1.08;
+uniform float shoot = 7.0;
+uniform float torn_from = 0.95;
+uniform float torn_to = 1.48;
 uniform float peaks = 0.42;  // points in a metre
 uniform float lump = 2.6;  // metres from one shadow to the next
 uniform vec3 light_color : source_color = vec3(0.90, 0.85, 0.68);
@@ -64,7 +64,7 @@ void fragment() {
 		discard;
 	}
 	vec2 p = vec2((UV.x - 0.5) * size.x, (1.0 - UV.y) * size.y);
-	float grown = (1.0 - exp(-t * shoot)) * (1.0 + 0.08 * t);
+	float grown = (1.0 - exp(-t * shoot)) * (1.0 + 0.14 * t);
 	float wide = heap.x * (0.7 + 0.3 * grown);
 	float tall = max(heap.y * grown, 0.01);
 	float over = crest(p, wide) - p.y / tall;

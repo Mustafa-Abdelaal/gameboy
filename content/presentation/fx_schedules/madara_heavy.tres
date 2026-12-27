@@ -117,7 +117,7 @@ weight = &"heavy"
 script = ExtResource("entry")
 preset = &"debris_rocks"
 palette = &"susanoo"
-size = &"M"
+size = &"S"
 direction = &"auto"
 at = "contact+84"
 weight = &"heavy"
@@ -185,7 +185,7 @@ upright = true
 script = ExtResource("entry")
 scene = ExtResource("s6")
 start = 3.03
-seconds = 1.08
+seconds = 1.48
 attach = 1
 upright = true
 
