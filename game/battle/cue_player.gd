@@ -646,7 +646,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			else:
 				_b._sfx(cue.name, cue.muffled)
 		&"flash":
-			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move), _b._flash_share(ev.target), _b._blow_dir(ev)).finished
+			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move),
+					_b._flash_share(ev.target) * (cue.amount if cue.amount > 0.0 else 1.0), _b._blow_dir(ev)).finished
 		&"number":
 			_b._show_damage(ev)
 		&"camera_shot":

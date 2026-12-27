@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/cut.tscn" id="cut"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/cross.tscn" id="cross"]
 
+[ext_resource type="Resource" path="res://content/presentation/backdrops/archer_light.tres" id="backdrop"]
+
 [sub_resource type="Resource" id="swords"]
 script = ExtResource("entry")
 scene = ExtResource("swords")
@@ -32,4 +34,4 @@ offset = Vector3(0, 1.15, 0)
 [resource]
 script = ExtResource("schedule")
 entries = Array[ExtResource("entry")]([SubResource("swords"), SubResource("cut"), SubResource("cross")])
-hide_arena = true
+backdrop = ExtResource("backdrop")

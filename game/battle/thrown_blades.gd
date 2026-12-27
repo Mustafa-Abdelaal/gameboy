@@ -11,7 +11,6 @@ var _actor: Node3D
 var _target: Node3D
 var _t := 0.0
 var _flying: Array[Dictionary] = []  # {words, body, weapon_at, look, fx}
-var _sky: MeshInstance3D
 var _from := Vector3.ZERO
 var _ahead := Vector3.FORWARD
 var _right := Vector3.RIGHT
@@ -37,14 +36,10 @@ func _ready() -> void:
 	_far = way.length()
 	_ahead = way.normalized()
 	_right = _ahead.cross(Vector3.UP)
-	if look.sky_shader != null and look.sky_seconds.y > look.sky_seconds.x:
-		_make_sky()
-	_show_sky()
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	_show_sky()
 	for words in look.blades:
 		if words.keys.size() < 2:  # tune-ok
 			continue
@@ -156,31 +151,3 @@ func _move(item: Dictionary) -> void:
 
 func _point(key: Vector4) -> Vector3:
 	return _from + _ahead * key.y * _far + _right * key.z + Vector3.UP * key.w
-
-
-func _make_sky() -> void:
-	var ball := SphereMesh.new()
-	ball.radius = look.sky_radius
-	ball.height = look.sky_radius * 2.0  # tune-ok
-	var paint := ShaderMaterial.new()
-	paint.shader = look.sky_shader
-	paint.render_priority = Material.RENDER_PRIORITY_MIN
-	paint.set_shader_parameter(&"top_color", look.sky_top)
-	paint.set_shader_parameter(&"low_color", look.sky_low)
-	paint.set_shader_parameter(&"floor_color", look.sky_floor)
-	paint.set_shader_parameter(&"stars", look.sky_stars)
-	_sky = MeshInstance3D.new()
-	_sky.mesh = ball
-	_sky.material_override = paint
-	_sky.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_sky.top_level = true
-	add_child(_sky)
-	_sky.global_position = _from
-
-
-func _show_sky() -> void:
-	if _sky == null:
-		return
-	_sky.visible = _t >= look.sky_seconds.x and _t < look.sky_seconds.y
-	var left := (look.sky_seconds.y - _t) / maxf(look.sky_fade, 0.001)  # tune-ok
-	(_sky.material_override as ShaderMaterial).set_shader_parameter(&"alpha", clampf(left, 0.0, 1.0))

@@ -109,6 +109,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"flash"
 scope = 1
+amount = 0.45
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
