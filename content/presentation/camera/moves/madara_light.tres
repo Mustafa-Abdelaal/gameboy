@@ -66,8 +66,9 @@ size_from = 1
 frame = 62
 back = -0.82
 height = 1.16
-look_height = 1.37
+look_height = 1.4
 fov = 32
+screen_place = Vector2(-0.22, 0)
 
 [sub_resource type="Resource" id="key_4"]
 script = ExtResource("2")
@@ -82,8 +83,9 @@ size_from = 1
 frame = 76
 back = -0.72
 height = 1.15
-look_height = 1.36
+look_height = 1.42
 fov = 32
+screen_place = Vector2(-0.2, 0)
 
 [sub_resource type="Resource" id="key_5"]
 script = ExtResource("2")
