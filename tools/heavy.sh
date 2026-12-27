@@ -39,8 +39,12 @@ case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *)
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
 [ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *test.sh*res://*|*validate_content.gd*) mb=1500 ;; esac
 # CAPTURE_GPU=1: Windows Godot films with the graphics card (tools/lib_capture.sh). It needs Windows memory, and the card's 6 GB take one film.
+# It is the normal way to film since 27 Dec 2026 for the project's own scripts (tools/...). CAPTURE_GPU=0 films on the processor.
+# Someone's own wrapper script is not switched by itself: it may start the software Godot directly.
 gpu=0
-if [ "${CAPTURE_GPU:-0}" = 1 ]; then
+if [ -z "${CAPTURE_GPU:-}" ]; then case "$1" in tools/*.sh|"$here"/tools/*.sh) CAPTURE_GPU=1 ;; *) CAPTURE_GPU=0 ;; esac; fi
+export CAPTURE_GPU
+if [ "$CAPTURE_GPU" = 1 ]; then
   case "$line" in *fx_bench.sh*) film=1; alone=0 ;; esac
   case "$line" in *" build "*|*import*|*blender*|*pipeline_probe*|*check_pose_cover*|*--windowed*) film=0 ;; esac
   # anything that is not such a film takes its usual route and is counted that way
