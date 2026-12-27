@@ -24,7 +24,7 @@ const PLANS := {
 }
 ## Seconds after the start at which a picture is taken, unless --at names them.
 const MOMENTS := {"breath": [0.08, 0.2, 0.34, 0.62, 0.95], "wall": [0.08, 0.2, 0.34, 0.6, 1.0], "move": [0.1, 0.62, 1.0, 1.15, 1.4, 1.9],
-		"tsunami": [0.14, 0.34, 1.1, 2.1, 2.7]}
+		"tsunami": [0.3, 0.5, 0.8, 1.3, 1.9, 2.4]}
 const SETTLE_SECONDS := 4.0
 
 var _args := {}
@@ -148,7 +148,7 @@ func _play(item: Array, actor: CombatantView, foes: Array[Node3D], camera: Camer
 		e.scene = load(item[1])
 		e.attach = FxScheduleEntry.Attach.MOUTH
 		e.face_enemies = true
-		e.seconds = 3.3
+		e.seconds = (load("res://content/presentation/madara_fire_tsunami.tres") as MadaraFireLook).total_seconds
 	else:
 		e.preset = item[1]
 	e.palette = &"fire"

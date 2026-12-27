@@ -133,4 +133,4 @@ func _assert_wears(battle: Node3D, skin_id: String, hero_id := &"mash") -> void:
 	assert_str(str(unit.skin.id)).is_equal(skin_id)
 	assert_object(battle.views[unit.key]._skin).is_same(unit.skin)
 	assert_object(unit.skin.portrait).is_not_null()
-	assert_object(battle.hud._cards[unit.key]._ring._texture).is_same(unit.skin.portrait)
+	assert_object(battle.hud._cards[unit.key]._art._texture).is_same(unit.skin.portrait)

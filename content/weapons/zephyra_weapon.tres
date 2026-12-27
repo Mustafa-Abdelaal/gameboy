@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"zephyra_weapon"
 display_name = "Quillstorm (placeholder)"
-description = "PLACEHOLDER weapon, the signature weapon of zephyra. Class: gun."
+description = "The signature weapon of Zephyra. Class: gun."
 weapon_class = &"gun"
 rarity = 2
 max_hp = 80

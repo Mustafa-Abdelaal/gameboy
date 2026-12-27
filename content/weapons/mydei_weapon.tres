@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"mydei_weapon"
 display_name = "Bloodied Gauntlets"
-description = "The signature weapon of Mydei. Class: sword. PLACEHOLDER numbers."
+description = "The signature weapon of Mydei. Class: sword."
 weapon_class = &"sword"
 rarity = 2
 max_hp = 40

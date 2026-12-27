@@ -2,6 +2,7 @@ extends SceneTree
 ## Renders a contact sheet of one clip of Kiana: N evenly spaced frames, one row per view.
 ## Needs a display. Use tools/anim_sheet.sh (it converts paths on WSL).
 ## Args after "--": --clip=custom/Kiana_Idle --out=<png> [--frames=8] [--views=front,side]
+## [--model=<res scene>] [--lib=<res AnimationLibrary>, added as "custom"]
 ## Views: front, side (camera on her right), sideL (her left), back, three (3/4 front-left).
 
 var zoom := 1.0
@@ -58,9 +59,13 @@ func _run() -> void:
 	fm.albedo_color = Color(0.28, 0.3, 0.34)
 	plane.material = fm
 	vp.add_child(floor_mesh)
-	var model: Node3D = load("res://assets/characters/kiana_model.tscn").instantiate()
+	var model: Node3D = load(String(args.get("model", "res://assets/characters/kiana_model.tscn"))).instantiate()
 	vp.add_child(model)
 	var ap: AnimationPlayer = model.find_child("AnimationPlayer", true, false)
+	if args.has("lib"):
+		if ap.has_animation_library(&"custom"):
+			ap.remove_animation_library(&"custom")
+		ap.add_animation_library(&"custom", load(String(args["lib"])))
 	if not ap.has_animation(clip):
 		printerr("no clip ", clip, " in ", ap.get_animation_list())
 		quit(1)

@@ -10,5 +10,7 @@ shader_parameter/full_height = null
 shader_parameter/ground_from = null
 shader_parameter/ground_to = null
 shader_parameter/line_color = null
+shader_parameter/inside_color = null
+shader_parameter/burn_color = null
 shader_parameter/pixels = null
 shader_parameter/most_metres = null

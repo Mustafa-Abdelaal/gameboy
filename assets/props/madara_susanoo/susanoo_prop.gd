@@ -1,5 +1,5 @@
 extends PropScene
-## The root of Madara's Susanoo (content/presentation/props/madara_susanoo.tscn). Four sliders for the whole giant,
+## The root of Madara's Susanoo (content/presentation/props/madara_susanoo.tscn). Sliders for the whole giant,
 ## so that a clip needs one track for each and not one per piece.
 
 ## 0 nothing, 1 all of it: ribs first, then the body and head, then the arms and blades.
@@ -23,9 +23,15 @@ extends PropScene
 		flames = value
 		_send(&"flames", value)
 
+## The second of the clip "four_blades" that shows: the light trails behind the blades read it.
+@export var moment := -10.0:
+	set(value):
+		moment = value
+		_send(&"moment", value)
+
 
 func _ready() -> void:
-	for knob: StringName in [&"build", &"dissolve", &"blades", &"flames"]:
+	for knob: StringName in [&"build", &"dissolve", &"blades", &"flames", &"moment"]:
 		_send(knob, get(knob))
 
 
