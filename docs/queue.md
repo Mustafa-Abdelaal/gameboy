@@ -55,7 +55,7 @@ they name starts again.
 | M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
 | M2 Face check for the other heroes | FOR OWNER | joined | Sonnet | List: `docs/research/faces-2026-12-28.md`. Jotaro's and Gintoki's open mouths still look wrong |
 | M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
-| M4 Shirou: pipe, glowing circuits, weapon swaps | FOR OWNER | joined | Opus | Picture on the morning page. Next is A10, his two pipe basics |
+| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Clash with the stand solved, last tests again |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
