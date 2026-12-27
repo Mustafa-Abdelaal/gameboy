@@ -10,11 +10,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/madara_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/madara_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/madara_ultimate_takeover.tres" id="ult_takeover"]
+[ext_resource type="Texture2D" path="res://assets/icons/madara.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"madara_default"
 display_name = "Madara (Default)"
+portrait = ExtResource("portrait_tex")
 model_scene = ExtResource("m")
 tint_model = false
 weapon_scene = ExtResource("w_weapon")

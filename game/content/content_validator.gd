@@ -993,6 +993,8 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 		problems.append("%s: crit_damage must be at least 1 (or negative to use the global one)" % _label(c))
 	if c.icon != null and (c.icon.resource_path.is_empty() or c.icon.get_width() != c.icon.get_height()):
 		problems.append("%s: icon must be a saved square picture (e.g. assets/icons/%s.png)" % [_label(c), c.id])
+	if c.default_skin != null and c.default_skin.worn().portrait == null and (c.icon != null or ResourceLoader.exists("res://assets/icons/%s.png" % c.id)):
+		problems.append("%s: has an icon but its default skin has no portrait, so the battle shows a letter" % _label(c))
 	if c.default_skin == null:
 		problems.append("%s: default_skin is empty" % _label(c))
 	elif not c.skins.has(c.default_skin):

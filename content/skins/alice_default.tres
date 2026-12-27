@@ -13,11 +13,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/alice_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy_repeat.tres" id="tl_heavy_repeat"]
+[ext_resource type="Texture2D" path="res://assets/icons/alice.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"alice_default"
 display_name = "Alice (Default)"
+portrait = ExtResource("portrait_tex")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/HSR_Idle_HandOnHip"
