@@ -27,7 +27,7 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 | A1 Archer's ultimate | READY | helper-3 | Opus | Merge main into the folder first |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | J2 joined |
 | A3 Welt's ultimate: what still differs | READY | any | Opus | |
-| A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Merge main into the folder first (far behind) |
+| A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
 | A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
