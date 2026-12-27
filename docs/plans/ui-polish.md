@@ -104,7 +104,8 @@ Each is one helper of at most 60 turns. Every slice also ends with: `test_screen
 
 **Slice 1: main menu and the shared pieces.** Files: the table above, `game/main/main_menu.*`, `content/ui/`.
 Done when: every key press moves the bar and makes a sound, the background and big word follow, the character fills
-the right half, and Battle, Characters and Options open through the wipe.
+the right half, and every screen reached from the menu opens through the wipe. Built with it: the question box
+(`game/ui/choice_box.gd`) opens as a band from the middle.
 
 **Slice 2: team select.** Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
 Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
@@ -112,15 +113,15 @@ put the hero's name behind the model as the big word, crop the model at the thig
 a small slide (Star Rail's time). Done when: `tests/integration/test_team_select*.gd` pass, and holding a
 direction key runs through the grid without the model making it stutter.
 
-**Slice 3: pop-ups, options and pause.** Files: `game/ui/choice_box.gd`, `game/main/options.*`,
-`game/main/pause_menu.*`. Pop-ups open as a band from the middle (about 0.2 s) with words after it; options rows use the travelling
+**Slice 3: pop-ups, options and pause.** Files: `game/main/options.*`,
+`game/main/pause_menu.*`, `game/ui/look_picker.gd`. They open the way the question box does since slice 1; options rows use the travelling
 highlight; a slider gives a tick for each step; pause slides in from the left over a darkened battle. Done when: opening and
 closing have their own sounds, answers still work in the first frame (`test_menu_controls.gd` checks this), and
 the tuning panel and battle display look unchanged.
 
-**Slice 4: characters page.** Files: `game/gallery/gallery.*`, `game/ui/look_picker.gd`,
+**Slice 4: characters page.** Files: `game/gallery/gallery.*`,
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
-the gallery tests pass and the page is recognisably the same game as team select.
+the menu tests pass and the page is recognisably the same game as team select.
 
 **Slice 5: into and out of a battle.** Files: `game/main/team_select.gd` (the start press), the result panel after a
 battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one
