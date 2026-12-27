@@ -63,10 +63,18 @@ His face bones came back with the original file. The faces are lists of small tu
 
 1. `python3 -I pipeline/kenshiro/convert_source_model.py <Kenshiro.dae> pipeline/kenshiro/source/kenshiro.glb` (only for a new source file)
 2. `tools/pipeline.sh character pipeline/kenshiro/source/kenshiro.glb --id kenshiro` (model, drawing style, borrowed moves)
-3. `tools/godot.sh headless --script res://tools/anim/relax_hands.gd -- --model=res://assets/characters/kenshiro/kenshiro_model.tscn --lib=res://assets/characters/kenshiro/kenshiro_imported.res --fist=basic,light,heavy,ultimate,idle,victory`
+3. `uv run --no-project --with numpy,pillow python -s pipeline/kenshiro/fix_lip_paint.py`, then import (step 2 paints a thick
+   black band over his upper lip; this turns it back into lips with a dark line between them)
+4. `tools/godot.sh headless --script res://tools/anim/relax_hands.gd -- --model=res://assets/characters/kenshiro/kenshiro_model.tscn --lib=res://assets/characters/kenshiro/kenshiro_imported.res --fist=basic,light,heavy,ultimate,idle,victory`
    (the borrowed moves have no finger movement; without this step his hands stay flat)
-4. `tools/anim/measure_soles.sh --skins=kenshiro_default --write=1` (puts his soles on the floor)
-5. `tools/godot.sh headless --script res://tools/anim/face_bones.gd -- --character=kenshiro` (the faces, `kenshiro_face.res`; steps 2 and 3 don't touch that file)
+5. `tools/anim/measure_soles.sh --skins=kenshiro_default --write=1` (puts his soles on the floor)
+6. `tools/godot.sh headless --script res://tools/anim/face_bones.gd -- --character=kenshiro` (the faces, `kenshiro_face.res`; steps 2 to 5 don't touch that file)
+
+What each face should look like, and which picture it was made from: `pipeline/kenshiro/face_table.md`. Look at them from the
+front, three-quarter and side with `pipeline/kenshiro/face_views.gd` (the run line is at its top).
+
+Godot multiplies saved bone positions by the skeleton's `motion_scale` (a size number Godot gives each skeleton, 1.15 for
+him). `face_bones.gd` divides by it. Without that, all face bones stand too far out and the mouth becomes a snout.
 
 ### Madara: shapes made by a script
 

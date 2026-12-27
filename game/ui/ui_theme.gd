@@ -10,15 +10,18 @@ extends RefCounted
 const THEME := preload("res://content/ui/ui_theme.tres")
 
 
-## Replaces the screen's flat "Background" ColorRect with the shared animated backdrop.
-static func swap_background(screen: Node) -> void:
+## Replaces the screen's flat "Background" ColorRect with the shared animated backdrop and lets the
+## direction keys make the small tick sound there. Returns the backdrop, or null without a "Background".
+static func swap_background(screen: Node) -> MenuBackdrop:
+	UiSounds.listen(screen)
 	var old := screen.get_node_or_null("Background")
 	if old == null:
-		return
+		return null
 	var backdrop := MenuBackdrop.new()
 	screen.add_child(backdrop)
 	screen.move_child(backdrop, old.get_index())
 	old.queue_free()
+	return backdrop
 
 
 static func apply(node: Node, fade := true) -> void:
@@ -50,9 +53,11 @@ static func _decorate(button: BaseButton) -> void:
 		return
 	button.set_meta("ui_fx", true)
 	var style := UiStyle.get_style()
-	var is_menu := button is Button and (button as Button).theme_type_variation == &"MenuEntry"
+	if button is Button and (button as Button).theme_type_variation == &"MenuEntry":
+		UiFx.focus_on_hover(button)  # UiHighlight draws the bar and follows the focus
+		return
 	var bar: ColorRect = null
-	if button.get_class() == "Button" and not is_menu:
+	if button.get_class() == "Button":
 		bar = ColorRect.new()
 		bar.color = style.accent
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,7 +76,7 @@ static func _decorate(button: BaseButton) -> void:
 			(state["tween"] as Tween).kill()
 		var t := button.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		state["tween"] = t
-		button.pivot_offset = Vector2(0.0, button.size.y / 2.0) if is_menu else button.size / 2.0
+		button.pivot_offset = button.size / 2.0
 		var s := style.hover_scale if on else 1.0
 		var b := style.hover_brightness if on else 1.0
 		t.tween_property(button, "scale", Vector2(s, s), style.hover_time)
@@ -80,10 +85,7 @@ static func _decorate(button: BaseButton) -> void:
 			t.tween_property(bar, "offset_right", 3.0 + (style.accent_bar_width if on else 0.0), style.hover_time)
 	var update := func() -> void:
 		go.call(button.is_hovered() or button.has_focus())
-	button.mouse_entered.connect(func() -> void:
-		if is_menu and not button.disabled:
-			button.grab_focus()
-		update.call())
+	button.mouse_entered.connect(update)
 	button.mouse_exited.connect(update)
 	button.focus_entered.connect(update)
 	button.focus_exited.connect(update)

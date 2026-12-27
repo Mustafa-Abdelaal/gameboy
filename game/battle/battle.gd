@@ -1731,6 +1731,7 @@ func _present(ev: BattleEvent) -> void:
 				_voices.offer(&"turn_start", ev.source)
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
 			hud.set_active_card(ev.source.key)
+			_show_threats(ev.source)
 			_stage_set_actor(ev.source)
 			_director.show_turn(ev.source, true)
 			_refresh_turn_strip()
@@ -2686,6 +2687,7 @@ func _build_hud() -> void:
 func _update_target_marks() -> void:
 	if hud == null or sim == null:
 		return
+	_update_matchups()
 	if not _choosing or _valid_now.is_empty():
 		hud.update_marks({})
 		hud.show_plate(null, Color.WHITE)  # tune-ok
@@ -2706,7 +2708,47 @@ func _update_target_marks() -> void:
 			points[unit.key] = feet.lerp(head, _hud.reticle_chest_height)
 	hud.update_marks(points)
 	var shown := hovered if hovered != null else (_swap_target if _swap_mode else _selected_target)
-	hud.show_plate(shown, config.party_hp_color if shown != null and shown.is_party() else config.enemy_hp_color)
+	var matchup := {}
+	if shown != null and not shown.is_party() and _picked_move() != null and _valid_now.has(shown):
+		matchup = sim.matchup(_picking_actor(), _picked_move(), shown)
+	hud.show_plate(shown, config.party_hp_color if shown != null and shown.is_party() else config.enemy_hp_color, _is_boss(shown), matchup)
+
+
+func _picking_actor() -> Combatant:
+	return _aiming if _aiming != null else sim.current_actor()
+
+
+## The move the player is aiming, else null.
+func _picked_move() -> MoveData:
+	return _selected_skill if _choosing and not _swap_mode else null
+
+
+## Every enemy the picked move can target shows whether it matches: weakness icons and the advantage arrow.
+func _update_matchups() -> void:
+	var move := _picked_move()
+	for unit in sim.enemies:
+		if not statuses.has(unit.key):
+			continue
+		var picking := move != null and _valid_now.has(unit)
+		var elements: Array[StringName] = []
+		var multiplier := 1.0
+		if picking:
+			var answer := sim.matchup(_picking_actor(), move, unit)
+			elements = EffectContext.elements_of(_picking_actor(), move)
+			multiplier = answer["class_multiplier"] * answer["type_multiplier"]
+		statuses[unit.key].set_match(picking, elements, multiplier)
+		if _is_boss(unit) and _boss_hud != null:
+			_boss_hud.set_match(picking, elements, multiplier)
+
+
+## On an enemy's turn, a red arrow on the card of each hero it has the advantage over.
+func _show_threats(actor: Combatant) -> void:
+	for unit in sim.party:
+		var multiplier := 1.0
+		if not actor.is_party():
+			var answer := sim.matchup(actor, null, unit)
+			multiplier = answer["class_multiplier"] * answer["type_multiplier"]
+		hud.set_card_threat(unit.key, multiplier)
 
 
 ## Where a unit's body is on screen: from its feet to its head, `width_share` of that height wide.

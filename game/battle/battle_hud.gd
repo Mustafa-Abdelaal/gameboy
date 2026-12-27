@@ -275,6 +275,12 @@ func set_active_card(key: String) -> void:
 		_cards[card_key].set_active(card_key == key)
 
 
+## The red "this enemy has the advantage over you" arrow on one hero's card (1 takes it off).
+func set_card_threat(key: String, multiplier: float) -> void:
+	if _cards.has(key):
+		_cards[key].set_threat(multiplier)
+
+
 func shake_card(unit: Combatant, heavy: bool) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].shake(heavy)
@@ -459,8 +465,8 @@ func blocked_rects() -> Array[Rect2]:
 
 
 ## The name plate of the aimed-at unit; null hides it.
-func show_plate(unit: Combatant, hp_color: Color) -> void:
+func show_plate(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) -> void:
 	if unit == null:
 		_plate.hide_plate()
 	else:
-		_plate.show_unit(unit, hp_color)
+		_plate.show_unit(unit, hp_color, no_hp, matchup)
