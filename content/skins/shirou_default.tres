@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://assets/characters/shirou/shirou_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/shirou_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/traced/shirou_twin_blades.tres" id="blades"]
+[ext_resource type="Resource" path="res://content/presentation/changed/shirou_trace.tres" id="changed"]
+[ext_resource type="PackedScene" path="res://assets/weapons/shirou_pipe/shirou_pipe.tscn" id="pipe"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_heavy.tres" id="tl_heavy"]
@@ -40,6 +42,10 @@ moments = {
 &"victory": &"imported/Shared_mydei_victory"
 }
 traced_pair = ExtResource("blades")
+weapon_scene = ExtResource("pipe")
+weapon_offset = Vector3(-0.0167, 0.0543, 0.0587)
+weapon_rotation_degrees = Vector3(-31.2, -8, -86)
+changed_look = ExtResource("changed")
 timelines = {
 &"shirou_basic": ExtResource("tl_basic"),
 &"shirou_reinforced_basic": ExtResource("tl_basic"),

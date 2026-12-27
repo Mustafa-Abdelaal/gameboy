@@ -230,6 +230,9 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: unknown thing to do with a blade '%s' (known: %s)" % [where, cue.name, ", ".join(TimelineCue.BLADE_VERBS)])
 				if cue.who != TimelineCue.Who.ACTOR:
 					out.append("%s: only the attacker makes and breaks its own blades (who = ACTOR)" % where)
+			&"circuits":
+				if cue.who != TimelineCue.Who.ACTOR or cue.amount <= 0.0 or cue.frames <= 0:
+					out.append("%s: the light under the attacker's own skin: who = ACTOR, 'amount' (1 = a full flare) and 'frames' above 0" % where)
 			&"steer":
 				for problem in SteerPath.parse(cue.path).problems:
 					out.append("%s: %s" % [where, problem])

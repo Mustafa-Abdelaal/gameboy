@@ -155,14 +155,14 @@ func _draw_hero_scenes(party: Array[Combatant], at: Vector3) -> void:
 		made.global_position = at
 
 
-## The traced weapons of the party: the metal, its lines of light and its shards.
+## The traced weapons of the party (the metal, its lines of light and its shards) and what a hero wears after it changed.
 func _draw_traced(party: Array[Combatant], at: Vector3) -> void:
 	for unit in party:
 		var pair: TracedPair = unit.skin.traced_pair if unit.skin != null else null
 		if pair != null:
-			var sample := TracedWeapons.sample(pair)
-			add_child(sample)
-			sample.global_position = at
+			_draw_sample(TracedWeapons.sample(pair), at)
+		if unit.skin != null and unit.skin.changed_look != null:
+			_draw_sample(ChangedBody.sample(unit.skin.changed_look), at)
 
 
 ## Every layered effect scene (GravityFx) that the party's effect schedules start, all layers at once.
