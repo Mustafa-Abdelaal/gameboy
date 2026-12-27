@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(0.85, 0.75, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.14, 1, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/falloff = 2.4
+shader_parameter/view_push = 0.3
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"glow"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 1.1
+size_start = 0.3
+size_end = 1.5
+grow_power = 2
+fade_in = 0.4
+fade_out = 0.25
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 0
+shader_parameter/radius_min = 0.7
+shader_parameter/radius_max = 1.7
+shader_parameter/end_radius = 0.05
+shader_parameter/height_min = -0.5
+shader_parameter/height_max = 0.8
+shader_parameter/turns = 0.6
+shader_parameter/stagger = 0.6
+shader_parameter/size_min = 0.015
+shader_parameter/size_max = 0.045
+shader_parameter/color_a = Color(0.85, 0.75, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.14, 1, 1)
+shader_parameter/intensity = 2.4
+shader_parameter/stretch = 1.2
+shader_parameter/max_length = 0.5
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"gather"
+material = SubResource("m1")
+shape = 5
+delay = 0
+life = 1.1
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0.15
+fade_out = 0.2
+count = 34
+seed_value = 4
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1")])

@@ -19,6 +19,7 @@ var _args := {}
 var _actor: CombatantView
 var _target: CombatantView
 var _camera: Camera3D
+var _started := false
 var _most := Vector3i.ZERO  # drawn layers, bits, lamps
 
 
@@ -89,7 +90,12 @@ func _run() -> void:
 	var count := int(_number("count", 12.0))
 	var contact := _number("contact", 60.0)
 	var before := minf(contact, maxf(run_in, run_in - first))
+	if _args.has("schedule"):
+		before = maxf(before, _number("schedule-lead", contact))
 	_start_clip(_actor, _args.get("move", ""), contact, before)
+	if _args.has("play"):
+		_actor._anim.play(_args["play"], 0.0)
+		_actor._anim.seek((contact - before) / 60.0, true)
 	_start_clip(_target, _args.get("target-clip", ""), _number("target-contact", 0.0), before)
 	var schedule := FxSchedule.new()
 	for words in (_args.get("fx", "") as String).split("|", false):
@@ -108,11 +114,18 @@ func _run() -> void:
 	player.repeatable = true
 	player.height_of = func(who: Node3D) -> float: return (who as CombatantView).number_anchor().y - who.global_position.y if _args.has("real-height") else 0.0
 	add_child(player)
-	player.play(schedule, _actor, _target, [_target] as Array[Node3D], _camera, [] as Array[Node], before / 60.0)
+	if _args.has("schedule"):
+		schedule = load(_args["schedule"])
+	else:
+		player.play(schedule, _actor, _target, [_target] as Array[Node3D], _camera, [] as Array[Node], before / 60.0)
+	var lead := _number("schedule-lead", contact)
 	var shots: Array[Image] = []
 	var now := -before
 	while shots.size() < count:
 		_script_bodies(now)
+		if _args.has("schedule") and not player.is_playing() and now >= -lead and not _started:
+			_started = true
+			player.play(schedule, _actor, _target, [_target] as Array[Node3D], _camera, [] as Array[Node], -now / 60.0)
 		await RenderingServer.frame_post_draw
 		_count(player)
 		if now >= first + shots.size() * step - 0.01:

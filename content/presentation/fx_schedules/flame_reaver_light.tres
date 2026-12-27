@@ -2,44 +2,53 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cast_sweep.tscn" id="fr_cast_sweep"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sigil_small.tscn" id="fr_sigil_small"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cast.tscn" id="fr_cast"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sweep_a.tscn" id="fr_sweep_a"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_hit.tscn" id="fr_hit"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sweep_b.tscn" id="fr_sweep_b"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_hit_dark.tscn" id="fr_hit_dark"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-scene = ExtResource("fr_cast_sweep")
-start = 0
-seconds = 1.2
+scene = ExtResource("fr_cast")
+start = 0.1
+seconds = 1.05
 attach = 4
-bone = &"UpperChest"
 upright = true
+bone = &"WeaponA_01_JNT"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-scene = ExtResource("fr_sigil_small")
-start = 0
-seconds = 1.3
+scene = ExtResource("fr_sweep_a")
+start = 1.1
+seconds = 0.75
 attach = 0
 upright = true
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-scene = ExtResource("fr_sweep_a")
-start = 1.12
-seconds = 0.75
+scene = ExtResource("fr_hit")
+start = 1.19
+seconds = 0.72
 attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
 scene = ExtResource("fr_sweep_b")
-start = 1.42
-seconds = 0.75
+start = 1.4
+seconds = 1.05
+attach = 0
+upright = true
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+scene = ExtResource("fr_hit_dark")
+start = 1.49
+seconds = 0.92
 attach = 1
 upright = true
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])

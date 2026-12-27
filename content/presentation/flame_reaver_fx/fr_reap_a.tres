@@ -2,152 +2,275 @@
 
 [ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_flame.gdshader" id="flame"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_slash.gdshader" id="slash"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/smoke_trail.png" id="t_smoke_trail"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/disc_open.obj" id="o_disc_open"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/streaks_fine.png" id="t_streaks_fine"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/rim_line.png" id="t_rim_line"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/smear.png" id="t_smear"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/flake.obj" id="o_flake"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/ink_trail.png" id="t_ink_trail"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
 render_priority = 0
-shader = ExtResource("slash")
-shader_parameter/kind = 0
-shader_parameter/color_a = Color(1, 0.95, 0.85, 1)
-shader_parameter/color_b = Color(1, 0.32, 0.22, 1)
-shader_parameter/color_c = Color(0.4, 0.06, 0.75, 1)
-shader_parameter/intensity = 3
-shader_parameter/depth = 0.22
-shader_parameter/detail = 30
-shader_parameter/speed = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_smoke_trail")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 4
+shader_parameter/main_st = Vector4(1, 0.92, 0, 0.06)
+shader_parameter/gain = 2.4
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.17, 0.05, 0.42, 1)
+shader_parameter/color_hot = Color(0.42, 0.14, 1, 1)
+shader_parameter/hot_at = 0.85
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/sweep_share = 0.2
+shader_parameter/tail_start = 0.45
+shader_parameter/dissolve_to = 0.95
+shader_parameter/dissolve_start = 0.35
+shader_parameter/noise_st = Vector4(3, 1, 0, 0)
+shader_parameter/noise_bite = 0.2
+shader_parameter/inner_fade = 0.2
+shader_parameter/sweep_back = false
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("layer")
-name = &"cut"
+name = &"body"
 material = SubResource("m0")
-shape = 0
-life = 0.3
-size_start = 2
-size_end = 2.7
-grow_power = 3
-offset = Vector3(0, 1.05, 0.25)
-rotation_degrees = Vector3(-62, 0, -40)
-turn_degrees = Vector3(0, 0, 90)
-fade_in = 0.04
-fade_out = 0.6
+shape = 10
+delay = 0
+life = 0.72
+size_start = 4.4159999999999995
+size_end = 5.152
+grow_power = 2
+fade_in = 0.05
+fade_out = 0.35
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+spin_degrees_per_second = 60
+mesh = ExtResource("o_disc_open")
 
 [sub_resource type="ShaderMaterial" id="m1"]
-render_priority = 0
-shader = ExtResource("slash")
-shader_parameter/kind = 0
-shader_parameter/color_a = Color(1, 0.95, 0.85, 1)
-shader_parameter/color_b = Color(1, 0.32, 0.22, 1)
-shader_parameter/color_c = Color(0.4, 0.06, 0.75, 1)
-shader_parameter/intensity = 3
-shader_parameter/depth = 0.1
-shader_parameter/detail = 30
-shader_parameter/speed = 3
+render_priority = 1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_streaks_fine")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 1
+shader_parameter/main_st = Vector4(1, 1, 0, 0)
+shader_parameter/color_dark = Color(0.17, 0.05, 0.42, 1)
+shader_parameter/color_mid = Color(0.42, 0.14, 1, 1)
+shader_parameter/color_hot = Color(0.85, 0.75, 1, 1)
+shader_parameter/hot_at = 0.8
+shader_parameter/intensity = 1.7
+shader_parameter/additive = 0.7
+shader_parameter/opacity = 0.8
+shader_parameter/sweep_share = 0.22
+shader_parameter/tail_start = 0.35
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.2
+shader_parameter/noise_st = Vector4(4, 1.5, 0, 0)
+shader_parameter/inner_fade = 0.15
+shader_parameter/sweep_back = false
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
-name = &"echo"
+name = &"streaks"
 material = SubResource("m1")
-shape = 0
-life = 0.36
-size_start = 1.6
-size_end = 3
-grow_power = 3
-offset = Vector3(0, 0.85, 0.25)
-rotation_degrees = Vector3(-70, 0, -52)
-turn_degrees = Vector3(0, 0, 54)
-fade_in = 0.04
-fade_out = 0.6
-delay = 0.05
+shape = 10
+delay = 0
+life = 0.612
+size_start = 4.462
+size_end = 5.152
+grow_power = 2
+fade_in = 0.05
+fade_out = 0.35
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+spin_degrees_per_second = 60
+mesh = ExtResource("o_disc_open")
 
 [sub_resource type="ShaderMaterial" id="m2"]
-render_priority = 0
-shader = ExtResource("streaks")
-shader_parameter/color_a = Color(1, 0.86, 0.55, 1)
-shader_parameter/color_b = Color(1, 0.32, 0.22, 1)
-shader_parameter/motion = 2
-shader_parameter/radius_min = 0.05
-shader_parameter/radius_max = 0.3
-shader_parameter/burst_speed = 5.5
-shader_parameter/burst_drag = 2.4
-shader_parameter/fall = 5
-shader_parameter/floor_y = -1
-shader_parameter/upward_bias = 0.6
-shader_parameter/stagger = 0.08
-shader_parameter/size_min = 0.03
-shader_parameter/size_max = 0.09
-shader_parameter/intensity = 2.6
-shader_parameter/stretch = 1.6
-shader_parameter/max_length = 0.7
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_rim_line")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 0
+shader_parameter/main_st = Vector4(1, 1, 0, 0)
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.42, 0.14, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/intensity = 1.2
+shader_parameter/sweep_share = 0.2
+shader_parameter/tail_start = 0.4
+shader_parameter/rim_width = 0.035
+shader_parameter/rim_at = 0.985
+shader_parameter/rim_intensity = 2.2
+shader_parameter/rim_color = Color(0.85, 0.75, 1, 1)
+shader_parameter/side_fade = 0.12
+shader_parameter/sweep_back = false
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("layer")
-name = &"sparks"
+name = &"edge"
 material = SubResource("m2")
-shape = 5
-life = 0.6
-count = 34
-seed_value = 7
-offset = Vector3(0, 1, 0)
-fade_in = 0
-fade_out = 0.4
-delay = 0.08
+shape = 10
+delay = 0
+life = 0.648
+size_start = 4.553999999999999
+size_end = 5.20352
+grow_power = 2
+fade_in = 0.05
+fade_out = 0.35
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+spin_degrees_per_second = 60
+mesh = ExtResource("o_disc_open")
 
 [sub_resource type="ShaderMaterial" id="m3"]
-render_priority = 0
-shader = ExtResource("sprite")
-shader_parameter/color_a = Color(1, 0.86, 0.55, 1)
-shader_parameter/color_b = Color(1, 0.32, 0.22, 1)
-shader_parameter/kind = 0
-shader_parameter/billboard = true
-shader_parameter/intensity = 1.5
-shader_parameter/falloff = 2
-shader_parameter/view_push = 0.6
+render_priority = 2
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_smear")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_st = Vector4(1, 1, 0, 0.05)
+shader_parameter/color_dark = Color(0.42, 0.14, 1, 1)
+shader_parameter/color_mid = Color(0.42, 0.14, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/hot_at = 0.75
+shader_parameter/additive = 1.0
+shader_parameter/intensity = 2.4
+shader_parameter/sweep_share = 0.35
+shader_parameter/tail_start = 0.4
+shader_parameter/inner_fade = 0.3
+shader_parameter/sweep_back = false
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("layer")
-name = &"pop"
+name = &"hot"
 material = SubResource("m3")
-shape = 0
-life = 0.22
-size_start = 0.6
-size_end = 2
+shape = 10
+delay = 0
+life = 0.324
+size_start = 4.462
+size_end = 5.152
 grow_power = 2
-delay = 0.08
 fade_in = 0.05
-fade_out = 0.8
-offset = Vector3(0, 1, 0.2)
-flash = true
+fade_out = 0.35
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+spin_degrees_per_second = 60
+mesh = ExtResource("o_disc_open")
 
 [sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 0
-shader = ExtResource("flame")
-shader_parameter/color_hot = Color(1, 0.86, 0.55, 1)
-shader_parameter/color_mid = Color(1, 0.32, 0.22, 1)
-shader_parameter/color_edge = Color(0.4, 0.06, 0.75, 1)
-shader_parameter/intensity = 2
-shader_parameter/detail = 3
-shader_parameter/speed = 3.2
-shader_parameter/ragged = 0.95
-shader_parameter/tall = 1.6
-shader_parameter/view_push = 0.35
+shader = ExtResource("chunks")
+shader_parameter/size_min = 0.08
+shader_parameter/size_max = 0.34
+shader_parameter/color_dark = Color(0.004, 0.002, 0.01, 1)
+shader_parameter/color_lit = Color(0.03, 0.02, 0.07, 1)
+shader_parameter/color_edge = Color(0.2, 0.1, 0.5, 1)
+shader_parameter/edge_intensity = 0.5
+shader_parameter/tumble = 5.0
+shader_parameter/motion = 3
+shader_parameter/radius_min = 3.84
+shader_parameter/radius_max = 5.568
+shader_parameter/height_min = -0.25
+shader_parameter/height_max = 0.35
+shader_parameter/turns = 0.22
+shader_parameter/stagger = 0.12
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("layer")
-name = &"lick"
+name = &"rim_flakes"
 material = SubResource("m4")
-shape = 0
-life = 0.6
-size_start = 0.9
-size_end = 1.4
-grow_power = 3
-offset = Vector3(0, 0, 0)
-fade_in = 0.08
-fade_out = 0.55
+shape = 4
 delay = 0.1
+life = 0.8
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0
+fade_out = 0.35
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+count = 46
+seed_value = 48
+mesh = ExtResource("o_flake")
+
+[sub_resource type="ShaderMaterial" id="m5"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.07
+shader_parameter/color_a = Color(0.85, 0.75, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.14, 1, 1)
+shader_parameter/intensity = 3.0
+shader_parameter/stretch = 1.4
+shader_parameter/max_length = 0.8
+shader_parameter/motion = 3
+shader_parameter/radius_min = 3.84
+shader_parameter/radius_max = 5.568
+shader_parameter/height_min = -0.25
+shader_parameter/height_max = 0.35
+shader_parameter/turns = 0.22
+shader_parameter/stagger = 0.12
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"rim_sparks"
+material = SubResource("m5")
+shape = 5
+delay = 0.1
+life = 0.6400000000000001
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0
+fade_out = 0.35
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+count = 46
+seed_value = 96
+
+[sub_resource type="ShaderMaterial" id="m6"]
+render_priority = -1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_ink_trail")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 3
+shader_parameter/main_st = Vector4(2, 1, 0, 0)
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_hot = Color(0.05, 0.035, 0.09, 1)
+shader_parameter/opacity = 0.5
+shader_parameter/additive = 0.0
+shader_parameter/dissolve_from = 0.35
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.1
+shader_parameter/noise_st = Vector4(3, 1.4, 0, 0)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"smoke"
+material = SubResource("m6")
+shape = 10
+delay = 0.35
+life = 0.8
+size_start = 4.2749999999999995
+size_end = 5.175
+grow_power = 2
+fade_in = 0.2
+fade_out = 0.4
+offset = Vector3(0, 1.1, 0)
+rotation_degrees = Vector3(4, 200, 3)
+travel = Vector3(0, 0.5, 0)
+spin_degrees_per_second = 14
+mesh = ExtResource("o_disc_open")
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6")])

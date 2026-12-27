@@ -4,6 +4,8 @@
 #
 # Usage: tools/fighter_fx_bench.sh <out.png> --move=<absolute .res> --contact=<clip frame of the hit> --fx=<words>[|<words>...]
 #   words      preset,size,at,direction,palette,weight[,bone]   e.g. slash_arc,M,contact,across_rl,steel,light
+#   --play=<clip name> --schedule=<res://...tres> --schedule-lead=<60ths before the hit>   a clip the skin has, and a whole effect
+#              schedule of a move (instead of --move and --fx), begun that long before the hit (default: --contact)
 #   --hero= --target=      skins (default gintoki, phainon); --target-clip= --target-contact= a clip for the target
 #   --from= --count= --step= --columns= --cell=520x430   which frames (0 = the hit) and how they are laid out
 #   --gap= --distance= --yaw= --share= --up=   metres between the two, the camera, and where it looks (0 attacker, 1 target)
@@ -11,7 +13,7 @@
 # FIGHTER_FX_FPS = pictures a second (default 60). New pictures or scripts must be imported first: tools/godot.sh import
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [[ $# -lt 2 || "$1" == -* ]]; then sed -n '2,14p' "${BASH_SOURCE[0]}" >&2; exit 2; fi
+if [[ $# -lt 2 || "$1" == -* ]]; then sed -n '2,16p' "${BASH_SOURCE[0]}" >&2; exit 2; fi
 OUT="$1"; shift
 LOG="${FX_BENCH_OUT:-$HOME/.cache/gameboy-fx-bench}/fighter.log"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$LOG")"
