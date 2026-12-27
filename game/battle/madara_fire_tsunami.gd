@@ -125,6 +125,7 @@ func _build() -> void:
 		_lights.append(light)
 
 
+## Fighters are found by a method, not by their class: tools load this script without the Content autoload.
 ## Who breathes (the fighter closest under the mouth) and how far ahead the others stand.
 func _find_fighters() -> void:
 	for node in get_tree().root.find_children("*", "Node", true, false):
@@ -132,11 +133,11 @@ func _find_fighters() -> void:
 			_lighting = node
 			break
 	var views := get_tree().root.find_children("*", "Node3D", true, false).filter(
-			func(n: Node) -> bool: return n is CombatantView and (n as Node3D).is_visible_in_tree())
-	var breather: CombatantView
+			func(n: Node) -> bool: return n.has_method(&"body_meshes") and (n as Node3D).is_visible_in_tree())
+	var breather: Node3D
 	var near := 2.0  # tune-ok
 	var ahead: Array[float] = []
-	for view: CombatantView in views:
+	for view: Node3D in views:
 		var at := _aim.to_local(view.global_position)
 		var flat := Vector2(at.x, at.z).length()
 		if flat < near:
@@ -154,7 +155,7 @@ func _find_fighters() -> void:
 
 
 ## Body and weapon only: on the flat shadow under the feet the rim light would paint an orange square.
-func _dress(view: CombatantView, dark: float) -> void:
+func _dress(view: Node3D, dark: float) -> void:
 	var shade: ShaderMaterial
 	for mesh: MeshInstance3D in view.body_meshes():
 		if shade == null or shade.next_pass != mesh.material_overlay:
