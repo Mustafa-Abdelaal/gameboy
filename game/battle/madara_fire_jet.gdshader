@@ -8,6 +8,10 @@ uniform float len = 1.0;
 uniform float root_radius = 0.05;
 uniform float end_radius = 0.5;
 uniform float erode = 0.0;
+// In the dark shot from above (1): how strongly its colours must be pushed, because the battle's look doesn't do it there,
+// and it burns deeper orange, so it stands out from the white-hot floor.
+uniform float dark_shot = 0.0;
+uniform float dark_colour = 1.5;
 
 varying vec3 outward;
 
@@ -27,7 +31,8 @@ void fragment() {
 	float detail = (large - 0.5) * 0.6 + (small - 0.5) * 0.4;
 	float middle = abs(dot(normalize(outward), VIEW));  // 0 at its outline, 1 down its middle
 	float ends = 1.6 * smoothstep(0.7, 1.0, UV.y + detail * 0.35);  // it frays into the floor
-	ALBEDO = heat_colour(0.12 + middle * 0.62 + detail * 0.65 - UV.y * 0.08, 0.0);
+	vec3 c = heat_colour(0.12 + middle * 0.62 + detail * 0.65 - UV.y * 0.08, dark_shot * 1.6);
+	ALBEDO = max(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, mix(1.0, dark_colour, dark_shot)), vec3(0.0));
 	ALPHA = clamp(0.5 + (middle + detail * 0.9 - 0.3 - erode * 1.3 - ends) * 1.5, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.3;
 	ALPHA_ANTIALIASING_EDGE = 0.2;

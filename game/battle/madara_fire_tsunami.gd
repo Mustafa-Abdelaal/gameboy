@@ -320,6 +320,8 @@ func _show_jet(_front_at: float, gone: float) -> void:
 	var m := _jet.material_override as ShaderMaterial
 	m.set_shader_parameter(&"len", maxf(global_position.distance_to(hit) * clampf((time - l.jet_start) / l.jet_seconds, 0.0, 1.0), 0.05))  # tune-ok
 	m.set_shader_parameter(&"erode", clampf((time - l.break_start + 0.3) / 0.3, 0.0, 1.0))  # tune-ok
+	m.set_shader_parameter(&"dark_shot", 1.0 if _toned == Tone.NIGHT else 0.0)
+	m.set_shader_parameter(&"dark_colour", l.tone_saturation)
 	_jet.visible = time >= l.jet_start and time < l.break_start and gone <= 0.0 and not _breath.visible
 
 
