@@ -30,13 +30,15 @@ void fragment() {
 	float large = texture(petals, vec2(polar.x / ROUND + 0.13, (run - polar.y) / ROUND)).r;
 	vec4 s = texture(petals, vec2(polar.x / ROUND_SMALL, (run * 1.3 - polar.y) / ROUND_SMALL));
 	float fine = fine_fire(polar, run * 1.7);
-	float detail = (large - 0.5) * 0.5 + (s.r - 0.5) * 0.32 + (fine - 0.5) * 0.18;
+	// Small, it is a few smooth licks that climb; only the burst is made of many small ones that fly outward.
+	float lick = texture(petals, vec2(m.x / (radius * 6.0) + 0.2, run * 0.9 - m.y / (radius * 7.0))).r;
+	float detail = mix(lick - 0.5, dot(vec3(large, s.r, fine) - 0.5, vec3(0.55, 0.3, 0.15)), burst);
 	float deep = 1.0 - r / radius;  // 1 at the mouth, 0 at the outline
-	float inside = deep + detail * 1.3;
+	float inside = deep + detail * mix(0.8, 1.2, burst);
 	float line = max(fwidth(inside), 0.001);
 	float flame = clamp(0.5 + inside / line, 0.0, 1.0);
-	float halo = exp(-pow(r / (radius * 2.0), 2.0)) * 0.7;
-	float heat = 0.44 + clamp(deep, -0.4, 1.0) * mix(0.45, 0.2, burst) + detail * 0.7 + (s.g - 0.5) * 0.25;
-	ALBEDO = mix(mix(colour_orange, colour_gold, 0.35), heat_colour(heat, 0.0), flame);
+	float halo = exp(-pow(r / (radius * 2.0), 2.0)) * mix(0.55, 1.0, burst);
+	float heat = mix(0.56, 0.45, burst) + clamp(deep, -0.2, 1.0) * mix(0.5, 0.2, burst) + detail * mix(0.35, 0.62, burst) + (s.g - 0.5) * 0.25 * burst;
+	ALBEDO = mix(mix(colour_orange, colour_core, 0.2), heat_colour(heat, 0.0), flame);
 	ALPHA = max(flame, halo);
 }

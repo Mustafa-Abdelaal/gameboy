@@ -70,6 +70,8 @@ vec4 fire(vec2 m, float depth, vec2 reach, float seed, float cool, float heart, 
 	float over = length(vec2(m.x, max(m.y, 0.0)) / max(reach, vec2(0.001))) - 1.0 - 0.34 * tongue * tongue;
 	float inside = 0.26 * s.r + detail * 0.22 - over;
 	inside = min(inside, s.r + detail * 0.7 - 0.5 * smoothstep(0.7, 0.95, dot(share, share)));
+	// No holes in the middle of the fire, least of all in the darker sheet at the back.
+	inside = max(inside, (0.1 + cool * 0.5) * (1.0 - smoothstep(0.45, 0.8, dot(share, share))));
 	if (gone > 0.0) {
 		inside = min(inside, (last - 0.1 * (1.0 - s.r)) * 1.5 + detail * 0.5 * min(gone * 4.0, 1.0));
 	}
@@ -77,7 +79,9 @@ vec4 fire(vec2 m, float depth, vec2 reach, float seed, float cool, float heart, 
 		inside = -1.0;
 	}
 	// Large petals with stains, on them the smaller ones, on those the finest: pale hearts and dark gaps at every size.
-	float heat = 0.16 + 0.4 * smoothstep(0.3, 0.75, s.r) + (s.g - 0.5) * 0.34 + detail * 0.62 + soft.x * 0.3;
+	float heat = 0.22 + 0.42 * smoothstep(0.2, 0.8, s.r) + (s.g - 0.5) * 0.3 + detail * 0.36 + soft.x * 0.5 + soft.y * 0.2;
+	// Between the petals the fire behind them shows, with licks of its own: no brown line round each petal, no flat colour.
+	heat = max(heat, 0.31 + detail * 0.42 + soft.y * 0.25);
 	heat += 0.6 * (1.0 - smoothstep(heart * 0.3, heart + 0.001, length(m))) * step(0.001, heart);
 	return vec4(heat_colour(heat, cool), clamp(0.5 + inside * 2.0, 0.0, 1.0));
 }

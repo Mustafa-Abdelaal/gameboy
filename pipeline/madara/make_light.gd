@@ -22,16 +22,16 @@ const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
 const HANDS := [
 	{"from": -130, "to": -120, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
 	{"from": -117, "to": -109, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
-	{"from": -107, "to": -97, "by": "mouth", "at": Vector3(0.09, -0.12, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
-	{"from": -79, "to": -62, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
-	{"from": -56, "to": -40, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
+	{"from": -107, "to": -97, "by": "mouth", "at": Vector3(0.09, -0.06, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
+	{"from": -82, "to": -69, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
+	{"from": -59, "to": -43, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
 	{"from": 56, "to": 70, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
 	{"from": 88, "to": 98, "free": true},
 ]
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
-const BACK := [[-130, 0], [-118, 3], [-98, 6], [-80, 8], [-62, -25], [-55, -28], [-46, 17], [-34, 27], [10, 24], [50, 18], [80, -3], [98, 0]]
-const HEAD := [[-130, 0], [-118, 5], [-100, 5], [-88, 11], [-80, 9], [-62, -38], [-55, -43], [-47, 8], [-40, -8], [-30, -17], [10, -15], [50, -10], [66, 3], [80, -5], [90, -4], [98, 0]]
+const BACK := [[-130, 0], [-118, 3], [-98, 6], [-82, 8], [-69, -25], [-58, -30], [-49, 17], [-34, 27], [10, 24], [50, 18], [80, -3], [98, 0]]
+const HEAD := [[-130, 0], [-118, 5], [-100, 5], [-90, 11], [-82, 9], [-69, -38], [-58, -45], [-50, 8], [-42, -8], [-30, -17], [10, -15], [50, -10], [66, 3], [80, -5], [90, -4], [98, 0]]
 ## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
 const LOOK := [[-130, 0], [-124, -9], [-114, 0], [56, 0], [66, -10], [78, 4], [98, 0]]
 ## How far the hips sink (metres) and how far they go back, while the feet stay: he braces himself behind the blow.

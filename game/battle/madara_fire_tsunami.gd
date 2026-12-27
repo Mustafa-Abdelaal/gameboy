@@ -213,7 +213,7 @@ func _show() -> void:
 	var width := l.wall_width * lerpf(0.06, 1.0, open)  # tune-ok
 	var height := l.wall_height * lerpf(0.1, 1.0, open)  # tune-ok
 	var there := time >= l.open_start and gone < 1.0
-	_tone(time > l.breath_seconds and gone < 0.4, -1.0)  # tune-ok
+	_tone(time > l.breath_seconds * 0.7 and gone < 0.4, -1.0)  # tune-ok
 	for i in _sheets.size():
 		var row: Array = SHEETS[i]
 		var sheet := _sheets[i]
@@ -235,13 +235,13 @@ func _show() -> void:
 	_show_patches()
 	var burning := 1.0 - clampf((time - l.burn_start - l.burn_seconds * 0.5) / (l.burn_seconds * 0.5), 0.0, 1.0)  # tune-ok
 	var hot := maxf(open, clampf((time - l.jet_start) / l.jet_seconds, 0.0, 1.0) * 0.9) * lerpf(1.0, 0.35, gone) * burning  # tune-ok
-	var lit := Vector2(maxf(width * 1.15, 3.2), front + 8.0)  # tune-ok
+	var lit := Vector2(maxf(width * 1.15, 10.0), front + 8.0)  # tune-ok
 	_floor.position = Vector3(0, _floor_y + 0.04, front * 0.55)  # tune-ok
 	_floor.scale = Vector3(lit.x, 1, lit.y)
 	var fm := _floor.material_override as ShaderMaterial
 	fm.set_shader_parameter(&"size", lit)
 	fm.set_shader_parameter(&"hit", Vector2(0, l.wall_start_ahead - _floor.position.z))
-	fm.set_shader_parameter(&"hit_metres", lerpf(1.3, 2.6, open))  # tune-ok
+	fm.set_shader_parameter(&"hit_metres", lerpf(4.2, 2.6, open))  # tune-ok
 	fm.set_shader_parameter(&"hit_strength", clampf((time - l.jet_start) / l.jet_seconds - 0.5, 0.0, 1.0) * (1.0 - gone))  # tune-ok
 	fm.set_shader_parameter(&"strength", 0.85 * maxf(open * burning, hot * 0.6))  # tune-ok
 	for i in _lights.size():
@@ -287,7 +287,7 @@ func _show_breath() -> void:
 	var small := clampf(time / l.breath_seconds, 0.0, 1.0)
 	var burst := clampf((time - l.breath_seconds) / l.burst_seconds, 0.0, 1.0)
 	var m := _breath.material_override as ShaderMaterial
-	m.set_shader_parameter(&"radius", l.breath_radius * lerpf(0.35, 1.0, small) * pow(l.burst_radius / l.breath_radius, burst))  # tune-ok
+	m.set_shader_parameter(&"radius", l.breath_radius * lerpf(0.25, 1.0, small) * pow(l.burst_radius / l.breath_radius, burst))  # tune-ok
 	m.set_shader_parameter(&"burst", smoothstep(0.0, 0.6, burst))  # tune-ok
 	m.set_shader_parameter(&"flow", time * l.breath_speed + burst * 0.8)  # tune-ok
 
