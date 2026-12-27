@@ -45,10 +45,10 @@ void fragment() {
 	float rim = pow(1.0 - abs(dot(normalize(NORMAL), VIEW)), 2.0);
 	steel += seam * (rim * 0.5 + blue_light * from_tip);
 	float over = from_tip - edge;
-	float glow = exp(-abs(over) / 0.035) * step(made, 0.99);
-	float mesh_lines = max(max(thin_line(at.y * 9.0, 0.02), thin_line(at.z * 14.0, 0.02)), thin_line(at.y * 9.0 + at.z * 14.0, 0.02));
-	vec3 wire = mix(wire_low, wire_high, smoothstep(0.0, 0.4, over)) * (0.75 + mesh_lines * 1.1);
+	float glow = exp(-abs(over) / 0.05) * step(made, 0.99);
+	float mesh_lines = max(thin_line(at.y * 9.0, 0.015), thin_line(at.z * 14.0, 0.015));
+	vec3 wire = mix(wire_low, wire_high, smoothstep(0.0, 0.4, over)) * (0.6 + mesh_lines * 0.5);
 	float solid = step(over, 0.0);
-	ALBEDO = mix(wire, steel, solid) + seam * glow * 1.8;
-	ALPHA = shown * mix(clamp(0.3 + mesh_lines * 0.55 + rim * 0.3 + glow, 0.0, 1.0), 1.0, solid);
+	ALBEDO = mix(wire, steel, solid) + seam * glow * 2.4;
+	ALPHA = shown * mix(clamp(0.68 + mesh_lines * 0.2 + rim * 0.3 + glow, 0.0, 1.0), 1.0, solid);
 }

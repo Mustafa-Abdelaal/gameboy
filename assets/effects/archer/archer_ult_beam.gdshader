@@ -6,7 +6,7 @@ render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, skip_
 uniform float t;
 uniform float fall_seconds = 0.07;
 uniform vec3 core : source_color = vec3(0.8, 0.98, 1.0);
-uniform vec3 sheath : source_color = vec3(0.02, 0.5, 1.0);
+uniform vec3 sheath : source_color = vec3(0.04, 0.66, 1.0);
 
 varying float age;
 varying float stay;
@@ -36,6 +36,6 @@ void fragment() {
 	float middle = (1.0 - smoothstep(0.1, 0.42, x));
 	float sides = (1.0 - smoothstep(0.2, 1.0, x)) * thread;
 	float share = reached * (0.35 + 0.65 * left) * (1.0 - smoothstep(0.75, 1.0, up) * 0.4);
-	ALBEDO = (sheath * sides * 0.9 + core * middle * 1.4) * share;
+	ALBEDO = (sheath * sides * 0.9 + core * middle * 1.9) * share;
 	ALPHA = clamp(sides * 0.55 + middle, 0.0, 1.0) * share * 0.85;
 }

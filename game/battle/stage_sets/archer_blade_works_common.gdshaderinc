@@ -79,12 +79,12 @@ vec3 storm_sky(vec3 way, float time) {
 	vec2 towards = p + normalize(vec2(-ceiling.x * 0.5, -ceiling.y * 0.5 - 1.0)) * vec2(0.035, 0.06);
 	float there = cloud_at(towards) * 0.62 + cloud_at(towards * 2.3 + vec2(0.31, 0.0)) * 0.16 + streak * 0.22;
 	float rim = smoothstep(-0.02, 0.22, body - there);
-	float glow = pow(near, 4.0);
+	float glow = pow(near, 6.0);
 	float thick = smoothstep(0.3, 0.75, body);
 	float gap = 1.0 - smoothstep(0.22, 0.58, body);
 	vec3 color = mix(cloud_cool, cloud_mid, smoothstep(0.0, 0.8, glow + 0.55 * (1.0 - thick)));
 	color = mix(color, cloud_dark, thick * (0.9 - glow * 0.5));
-	color = mix(color, cloud_lit, clamp(rim * (0.12 + glow * 0.9) + gap * glow * 0.9, 0.0, 1.0));
-	color = mix(color, cloud_hot, clamp(gap * pow(near, 10.0) * 1.1 + rim * pow(near, 14.0) * 0.7, 0.0, 1.0));
+	color = mix(color, cloud_lit, clamp(rim * (0.12 + glow * 0.9) + gap * glow * 0.5, 0.0, 1.0));
+	color = mix(color, cloud_hot, clamp(gap * pow(near, 14.0) * 0.9 + rim * pow(near, 14.0) * 0.7, 0.0, 1.0));
 	return mix(color, cloud_dark, smoothstep(0.4, 0.95, way.y) * 0.3);
 }

@@ -6,7 +6,7 @@ render_mode unshaded, cull_back, shadows_disabled, fog_disabled;
 
 uniform sampler2D face : source_color, filter_linear_mipmap, repeat_enable;  // the gear picture of the Star Rail ultimate
 uniform vec3 iron : source_color = vec3(0.14, 0.075, 0.06);
-uniform float least_lost = 0.42;
+uniform float least_lost = 0.6;
 
 varying vec3 at;
 varying vec2 on_gear;

@@ -5,7 +5,7 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabl
 
 uniform float t;
 uniform sampler2D clouds : filter_linear_mipmap;
-uniform float metres = 112.0;
+uniform float metres = 45.0;
 uniform vec3 shade : source_color = vec3(0.32, 0.17, 0.2);
 uniform vec3 middle : source_color = vec3(0.86, 0.4, 0.2);
 uniform vec3 lit : source_color = vec3(1.0, 0.86, 0.66);

@@ -15,6 +15,9 @@ render_priority = 3
 shader = ExtResource("e2")
 shader_parameter/puffs = ExtResource("e0")
 shader_parameter/noise = ExtResource("e1")
+shader_parameter/strength = 1.25
+shader_parameter/white_from = 0.85
+shader_parameter/cooling = 1.1
 
 [sub_resource type="MultiMesh" id="mm_Fire"]
 transform_format = 1

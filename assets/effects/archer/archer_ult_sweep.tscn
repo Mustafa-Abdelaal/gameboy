@@ -33,7 +33,7 @@ shader_parameter/blue_light = 0.5
 render_priority = 1
 shader = ExtResource("e4")
 shader_parameter/bolt_share = 0.0
-shader_parameter/halo = Color(0.12, 0.3, 1, 1)
+shader_parameter/halo = Color(0.05, 0.45, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="wipe"]
 render_priority = 100
@@ -304,11 +304,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
 [node name="Trail" type="MeshInstance3D" parent="A"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="B" type="MeshInstance3D" parent="."]
@@ -319,11 +319,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
 [node name="Trail" type="MeshInstance3D" parent="B"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="C" type="MeshInstance3D" parent="."]
@@ -334,11 +334,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
 [node name="Trail" type="MeshInstance3D" parent="C"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="D" type="MeshInstance3D" parent="."]
@@ -349,11 +349,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
 [node name="Trail" type="MeshInstance3D" parent="D"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="E" type="MeshInstance3D" parent="."]
@@ -364,11 +364,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
 [node name="Trail" type="MeshInstance3D" parent="E"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="F" type="MeshInstance3D" parent="."]
@@ -379,11 +379,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e10")
 
 [node name="Trail" type="MeshInstance3D" parent="F"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="G" type="MeshInstance3D" parent="."]
@@ -394,11 +394,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
 [node name="Trail" type="MeshInstance3D" parent="G"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="H" type="MeshInstance3D" parent="."]
@@ -409,11 +409,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
 [node name="Trail" type="MeshInstance3D" parent="H"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.75
+instance_shader_parameters/strength = 0.45
 mesh = SubResource("quad")
 
 [node name="Wipe" type="MeshInstance3D" parent="."]

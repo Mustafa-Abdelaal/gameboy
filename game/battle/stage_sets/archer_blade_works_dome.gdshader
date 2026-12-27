@@ -6,8 +6,8 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 
 uniform vec3 rim : source_color = vec3(0.1, 0.55, 1.0);
 uniform vec3 rim_hot : source_color = vec3(0.6, 0.95, 1.0);
-uniform vec3 veil : source_color = vec3(0.04, 0.2, 0.75);
-uniform float rim_strength = 1.8;
+uniform vec3 veil : source_color = vec3(0.12, 0.16, 0.72);
+uniform float rim_strength = 0.9;
 uniform float veil_strength = 1.3;
 uniform float behind_metres = 1.0;
 
@@ -32,10 +32,10 @@ void fragment() {
 	vec2 spoke = way / max(far, 0.001);
 	// Soft light on the rim, brightest in a few large tufts, and smoke that rises from him inside it.
 	float x = far / (radius * (0.94 + 0.12 * cloud_at(spoke * 0.5 + vec2(TIME * 0.05, 0.0))));
-	float tuft = cloud_at(spoke * 0.3 + vec2(TIME * 0.06, 0.45));
-	float edge = exp(-pow((x - 1.0) / 0.13, 2.0)) * (0.3 + 0.7 * smoothstep(0.25, 0.65, tuft));
-	float hot = exp(-pow((x - 0.99) / 0.055, 2.0)) * smoothstep(0.5, 0.75, tuft);
-	float curl = cloud_at(spoke * 0.32 + vec2(x * 0.1 - TIME * 0.06, x * 0.05));
+	float tuft = cloud_at(way / radius * 0.3 + vec2(TIME * 0.06, 0.45));
+	float edge = exp(-pow((x - 1.0) / 0.075, 2.0)) * (0.3 + 0.7 * smoothstep(0.25, 0.65, tuft));
+	float hot = exp(-pow((x - 0.99) / 0.035, 2.0)) * smoothstep(0.5, 0.75, tuft);
+	float curl = cloud_at(way / radius * 0.45 + vec2(0.2, TIME * 0.12));
 	float smoke = (1.0 - smoothstep(0.0, 0.1, abs(curl - 0.5))) * smoothstep(0.15, 0.4, x) * (1.0 - smoothstep(0.85, 1.0, x));
 	float inside = 1.0 - smoothstep(0.9, 1.05, x);
 	vec3 color = rim * edge * rim_strength + rim_hot * hot * rim_strength * 0.8

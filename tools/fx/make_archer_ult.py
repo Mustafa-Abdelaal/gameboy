@@ -167,7 +167,7 @@ def sky_swords():
             places.append(basis_text(*sword(t, h)))
         s.node(name, ["transform = " + places[0], "material_override = " + mat, "cast_shadow = 0", "extra_cull_margin = 50.0",
                       "visible = %s" % ("true" if times[0] <= 0 else "false"),
-                      "instance_shader_parameters/made = 0.3", "instance_shader_parameters/shown = 1.0", "mesh = " + field(s, kind)])
+                      "instance_shader_parameters/made = 0.5", "instance_shader_parameters/shown = 1.0", "mesh = " + field(s, kind)])
         if times[0] < 0:   # the shot is cut in after this key: start on the way to the next one
             times[0] = times[0]
             times = [t if t >= 0 else 0.0 for t in times]
@@ -176,7 +176,7 @@ def sky_swords():
         s.track(name + ":visible", [0.0, first, last], ["true" if first == 0 else "false", "true", "false"] if last < 2.6 else
                 ["true" if first == 0 else "false", "true", "true"], 1) if first > 0 else \
             s.track(name + ":visible", [0.0, last], ["true", "false" if last < 2.6 else "true"], 1)
-        s.track(name + ":instance_shader_parameters/made", [first, first + 0.35, first + 1.0, first + 1.5], ["0.3", "0.42", "0.72", "0.92"])
+        s.track(name + ":instance_shader_parameters/made", [first, first + 0.35, first + 1.0, first + 1.5], ["0.5", "0.62", "0.82", "0.95"])
         s.track(name + ":instance_shader_parameters/shown", [first, max(last - 0.15, first), last], ["1.0", "1.0", "1.0" if last > 2.6 else "0.0"])
     q = quad(s)
     blue = s.material("blue", "archer_ult_bolt.gdshader", 2, bolt_share="0.0")
@@ -233,7 +233,7 @@ def sweep():
     s.clock("Clouds")
     s.track("Clouds:visible", [0.0, 0.7], ["true", "false"], 1)
     mat = steel(s, False, blue_light="0.5")
-    trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", halo=col(0.12, 0.3, 1.0))
+    trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", halo=col(0.05, 0.45, 1.0))
     for name, (kind, deep, keys) in SWEEP.items():
         times, places = [], []
         for v in sorted(keys):
@@ -244,8 +244,8 @@ def sweep():
                       "mesh = " + field(s, kind)])
         s.track(name + ":transform", times, places)
         s.track(name + ":visible", [0.0, 0.7], ["true", "false"], 1)
-        s.node("Trail", ["transform = " + basis_text([0, 0, 0.75], [0, 3.6, 0], [-1, 0, 0], [0.05, -0.2, 0]), "material_override = " + trail,
-                         "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.75", "mesh = " + q], parent=name)
+        s.node("Trail", ["transform = " + basis_text([0, 0, 0.38], [0, 3.6, 0], [-1, 0, 0], [0.05, -0.2, 0]), "material_override = " + trail,
+                         "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.45", "mesh = " + q], parent=name)
     wipe = s.material("wipe", "archer_ult_wipe.gdshader", 100, share="0.0")
     s.node("Wipe", ["material_override = " + wipe, "cast_shadow = 0", "extra_cull_margin = 16384.0", "mesh = " + q, "visible = false"])
     s.track("Wipe:material_override:shader_parameter/share", [0.0, 0.62, 0.79], ["0.0", "0.0", "1.0"])
@@ -339,12 +339,12 @@ def rain():
     for v, foot, *_ in BEAMS:
         f, deep = on_floor(v, foot)
         for k in range(2):
-            size = deep * rnd.uniform(0.13, 0.24)
+            size = deep * rnd.uniform(0.09, 0.18)
             at = add(f, [rnd.uniform(-0.5, 0.5) * size, size * rnd.uniform(0.15, 0.4), rnd.uniform(-0.3, 0.3)])
             bursts.append(rows([size, 0, 0], [0, 1, 0], [0, 0, 1], at) + [rnd.random(), v - begin + 0.04, rnd.uniform(0.28, 0.5), rnd.uniform(0.55, 1.0)])
     s.many("Bursts", q, s.material("burst", "archer_ult_puff.gdshader", 2, puffs=tex(s, "Eff_Smoke_10"), noise=tex(s, "Eff_Noise_106"),
                                    starts_at="1.0", white_hot=col(0.75, 0.98, 1), hot=col(0.05, 0.75, 1), warm=col(0.02, 0.25, 0.95),
-                                   smoke=col(0.05, 0.08, 0.3)), bursts)
+                                   smoke=col(0.05, 0.08, 0.3), soft="0.45"), bursts)
     stones, sparks = [], []
     for v, foot, *_ in BEAMS:
         f, deep = on_floor(v, foot)
@@ -362,7 +362,7 @@ def rain():
     pool = s.material("pool", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.2, 0.75, 1.0), halo=col(0.03, 0.22, 1.0))
     s.node("Pool", ["transform = " + basis_text([34, 0, 0], [0, 0, -26], [0, 1, 0], [0, 0.03, 3]), "material_override = " + pool, "cast_shadow = 0",
                     "instance_shader_parameters/strength = 0.0", "mesh = " + q])
-    s.track("Pool:instance_shader_parameters/strength", [0.0, 0.15, 0.6, 1.1], ["0.0", "0.25", "0.7", "1.2"])
+    s.track("Pool:instance_shader_parameters/strength", [0.0, 0.15, 0.6, 1.1], ["0.0", "0.05", "0.13", "0.28"])
     s.write()
 
 
@@ -396,7 +396,7 @@ def blast():
              rnd.uniform(1.1, 1.6), rnd.uniform(0.75, 1.0))
     for k in range(7):    # its white heart
         puff(rnd.uniform(-2.5, 2.5), rnd.uniform(1.2, 4), 2.5, rnd.uniform(3.5, 5.5), 0.0, rnd.uniform(0.8, 1.2), 1.25)
-    s.many("Fire", q, s.material("fire", "archer_ult_puff.gdshader", 3, puffs=tex(s, "Eff_Smoke_10"), noise=tex(s, "Eff_Noise_106")), items)
+    s.many("Fire", q, s.material("fire", "archer_ult_puff.gdshader", 3, puffs=tex(s, "Eff_Smoke_10"), noise=tex(s, "Eff_Noise_106"), strength="1.25", white_from="0.85", cooling="1.1"), items)
     stones = []
     for k in range(110):
         a = rnd.random() * math.tau

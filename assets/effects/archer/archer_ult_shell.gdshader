@@ -11,5 +11,5 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = glass * (pow(1.0 - abs(dot(normalize(NORMAL), VIEW)), 2.5) * 0.9 + 0.05) * shown;
+	ALBEDO = glass * (pow(1.0 - abs(dot(normalize(NORMAL), VIEW)), 2.5) * 0.4 + 0.02) * shown;
 }

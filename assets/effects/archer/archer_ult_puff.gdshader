@@ -13,6 +13,9 @@ uniform vec3 hot : source_color = vec3(1.0, 0.66, 0.12);
 uniform vec3 warm : source_color = vec3(0.95, 0.22, 0.03);
 uniform vec3 smoke : source_color = vec3(0.13, 0.09, 0.09);
 uniform float strength = 1.6;
+uniform float soft = 0.16;       // how wide the edge fades
+uniform float white_from = 0.6;
+uniform float cooling = 0.75;
 
 varying float age;
 varying float seed;
@@ -41,11 +44,11 @@ void fragment() {
 	float round_edge = 1.0 - smoothstep(0.6, 1.0, length(UV * 2.0 - 1.0));
 	float body = puff * round_edge;
 	float eaten = smoothstep(0.35, 1.0, age) * 0.75;
-	float shape = smoothstep(eaten, eaten + 0.16, body * (0.6 + grain * 0.8));
-	float fire = heat * (1.0 - age * 0.75) + (body - 0.5) * 0.7 + (grain - 0.5) * 0.5;
+	float shape = smoothstep(eaten, eaten + soft, body * (0.6 + grain * 0.8));
+	float fire = heat * (1.0 - age * cooling) + (body - 0.5) * 0.7 + (grain - 0.5) * 0.5;
 	vec3 color = mix(smoke * (0.5 + body), warm, smoothstep(0.12, 0.32, fire));
 	color = mix(color, hot * strength, smoothstep(0.32, 0.55, fire));
-	color = mix(color, white_hot * strength * 1.25, smoothstep(0.6, 0.9, fire));
+	color = mix(color, white_hot * strength * 1.25, smoothstep(white_from, white_from + 0.3, fire));
 	ALBEDO = color;
 	ALPHA = shape * mix(0.75, 1.0, heat);
 }

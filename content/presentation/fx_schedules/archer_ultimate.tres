@@ -22,7 +22,7 @@ attach = 3
 script = ExtResource("entry")
 scene = ExtResource("flames_scene")
 start = 0.6
-seconds = 1.45
+seconds = 1.53
 attach = 0
 
 [sub_resource type="Resource" id="sky_swords"]
@@ -64,7 +64,7 @@ attach = 5
 script = ExtResource("entry")
 scene = ExtResource("blast_scene")
 start = 8.3
-seconds = 0.9
+seconds = 0.55
 attach = 6
 
 [resource]
