@@ -256,3 +256,34 @@ func test_the_highlight_leaves_the_grid_to_looks_places_and_the_switch() -> void
 	await get_tree().process_frame
 	assert_object(_focus()).is_same(_tile("mash"))
 	assert_array(_went).is_empty()
+
+
+func test_filter_chips_hide_tiles_but_never_empty_the_squad() -> void:
+	SaveStore.save_squad(PackedStringArray(["mash", "mydei", "welt"]))
+	_open()
+	var roster: RosterGrid = _screen._roster
+	var chips: FilterChips = _screen._chips
+	var everyone := roster.shown_heroes().size()
+	assert_bool(chips.visible).is_true()
+	_tile(_ids()[0]).grab_focus()
+	_key(KEY_W)  # up from the top row
+	assert_object(_focus()).is_same(chips.chip(&""))
+	_key(KEY_D)
+	var id: StringName = (_focus() as FilterChips.Chip).id
+	_pad(JOY_BUTTON_A)
+	assert_str(str(chips.active)).is_equal(str(id))
+	assert_int(roster.shown_heroes().size()).is_between(1, everyone - 1)
+	assert_bool(roster.shown_heroes().all(func(h: CharacterData) -> bool:
+		return h.elements.has(id) or h.combat_class == id)).is_true()
+	assert_array(_placed().slice(0, 4)).contains_exactly(["mash", "mydei", "welt", ""])
+	assert_array(Array(SaveStore.load_squad())).contains_exactly(["mash", "mydei", "welt"])
+	_key(KEY_S)  # back down to a tile that is still there
+	assert_bool(_focus() is RosterGrid.Tile and _focus().visible).is_true()
+	chips.chip(id).pressed.emit()  # the same chip again: everyone
+	assert_int(roster.shown_heroes().size()).is_equal(everyone)
+
+
+func test_class_and_type_are_written_in_the_info_panel() -> void:
+	_open()
+	_tile("mash").grab_focus()
+	assert_str((_screen._info as HeroInfo).class_line()).is_equal("Shielder · Physical")

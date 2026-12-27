@@ -12,6 +12,7 @@ var load_in_background := false
 
 var _config := TeamSelectConfig.get_config()
 var _hero: CharacterData
+var _skin: SkinData
 var _skin_id: StringName
 var _rest_left := 0.0
 var _pending := {}  # model path -> true, asked for and not collected yet
@@ -77,19 +78,29 @@ func stage() -> PreviewStage:
 	return _stage
 
 
-## Shows `who` (null clears). The same hero in another look is rebuilt at once.
-func show_hero(who: CharacterData) -> void:
-	var skin := HeroLooks.chosen(who) if who != null else null
+## The look being shown: the worn one, or the one show_hero was given.
+func shown_look() -> SkinData:
+	return _skin
+
+
+## Shows `who` (null clears) in the worn look, or in `look` to try one on without wearing it.
+## The same hero in another look is rebuilt at once.
+func show_hero(who: CharacterData, look: SkinData = null) -> void:
+	var skin := look
+	if skin == null and who != null:
+		skin = HeroLooks.chosen(who)
 	var skin_id: StringName = skin.id if skin != null else &""
 	if who == _hero and skin_id == _skin_id:
 		return
 	var same_hero := who == _hero
 	_hero = who
+	_skin = skin
 	_skin_id = skin_id
 	_wanted = ""  # whatever is still loading is stale now
 	_free_model()
 	_name.text = who.display_name if who != null else ""
 	_show_standin(who)
+	_show_elements(who)
 	_rest_left = 0.0
 	if who == null:
 		return
@@ -105,18 +116,17 @@ func set_note(text: String) -> void:
 	_note.visible = not text.is_empty()
 
 
-## Element pictures under the name; none takes no space.
-func set_elements(icons: Array[Texture2D]) -> void:
+## Element badges under the name; none takes no space.
+func _show_elements(who: CharacterData) -> void:
 	for child in _elements.get_children():
 		_elements.remove_child(child)
 		child.queue_free()
-	for icon in icons:
-		var picture := TextureRect.new()
-		picture.texture = icon
-		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		picture.custom_minimum_size = Vector2.ONE * _config.element_side
-		_elements.add_child(picture)
-	_elements.visible = not icons.is_empty()
+	var ids: Array[StringName] = []
+	if who != null:
+		ids = who.elements
+	for id in ids:
+		_elements.add_child(AttributeBadge.make(id, _config.view_element_side))
+	_elements.visible = not ids.is_empty()
 
 
 func _process(delta: float) -> void:
@@ -158,10 +168,9 @@ func _show_standin(who: CharacterData) -> void:
 
 ## The highlight has rested: get the model, in the background when it is not in memory.
 func _start_load() -> void:
-	var skin := HeroLooks.chosen(_hero)
-	if skin == null or skin.worn().model_scene == null:
+	if _skin == null or _skin.worn().model_scene == null:
 		return
-	var path := skin.worn().model_scene.resource_path
+	var path := _skin.worn().model_scene.resource_path
 	if path.is_empty() or (not load_in_background and ResourceLoader.has_cached(path)):
 		_build()
 		return
@@ -203,7 +212,7 @@ func _build() -> void:
 	_area.add_child(container)  # in the tree first: the stage measures the model
 	var stage_node := PreviewStage.new()
 	viewport.add_child(stage_node)
-	if not stage_node.setup(HeroLooks.chosen(_hero), false, false):
+	if not stage_node.setup(_skin, false, false):
 		_area.remove_child(container)
 		container.queue_free()
 		return

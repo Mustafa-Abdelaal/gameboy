@@ -114,6 +114,12 @@ func _draw() -> void:
 		draw_style_box(edge, rect)
 
 
+func _paint_elements(from: Vector2) -> void:
+	var side := Vector2.ONE * _config.element_side
+	for i in hero.elements.size():
+		AttributeBadge.paint(_over, Rect2(from + Vector2(i * side.x, 0), side), hero.elements[i])
+
+
 func _draw_front() -> void:
 	var style := UiStyle.get_style()
 	var font := _config.font
@@ -136,9 +142,11 @@ func _draw_front() -> void:
 				small_text, style.bg_top)
 		if wide:
 			var left := _icon.position.x * 2.0 + _icon.size.x  # tune-ok
-			var name_y := (size.y + font.get_ascent(_config.body_font_size)) / 2.0  # tune-ok
+			var name_y := size.y / 2.0  # tune-ok
 			_over.draw_string(font, Vector2(left, name_y), RosterGrid.short_name(hero), HORIZONTAL_ALIGNMENT_LEFT,
 					size.x - left - _icon.position.x, _config.body_font_size, style.text_main)
+		_paint_elements(Vector2(_icon.position.x * 2.0 + _icon.size.x, size.y / 2.0 + _config.row_gap) if wide  # tune-ok
+				else Vector2(0, size.y - _config.element_side))
 	if has_focus():
 		var out := rect.grow(_config.focus_gap)
 		var length := _config.focus_corner_length

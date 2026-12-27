@@ -39,6 +39,8 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 @onready var _looks: Button = %LooksButton
 @onready var _battle: Button = %BattleButton
 @onready var _hints: KeyHints = %KeyHints
+@onready var _chips: FilterChips = %FilterChips
+@onready var _chip_name: Label = %FilterName
 
 
 func _ready() -> void:
@@ -59,6 +61,9 @@ func _ready() -> void:
 	for res in registry.all_of(&"CharacterData"):
 		heroes.append(res as CharacterData)
 	_roster.set_heroes(heroes)
+	_chips.setup(heroes)
+	_chips.picked.connect(_on_filter)
+	_chips.named.connect(_on_chip_named)
 	_build_places()
 	_load_squad(registry)
 	_info.details_host = _view
@@ -78,6 +83,7 @@ func _ready() -> void:
 		button.focus_entered.connect(_hover_sound)
 	get_viewport().gui_focus_changed.connect(_keep_details_focus)
 	_link_focus()
+	_show_filter_name(_chips.active)
 	_refresh()
 	_focus_first()
 	for i in _roster.heroes().size():
@@ -292,12 +298,38 @@ func _on_highlighted(hero: CharacterData) -> void:
 		return
 	_show(hero)
 	_hover_sound()
+	_link_tile(hero)
+
+
+## Where "back to the grid" leads from the places, the side buttons and the chips.
+func _link_tile(hero: CharacterData) -> void:
 	var tile := _roster.tile(hero.id).get_path()
+	for chip in _chips.chips():
+		chip.focus_neighbor_bottom = tile
+	_back.focus_neighbor_bottom = tile
 	for place in _places:
 		place.focus_neighbor_top = tile
 	_looks.focus_neighbor_left = tile
 	_battle.focus_neighbor_bottom = tile
 	_info.details_button().focus_neighbor_left = _looks.get_path() if _looks.visible else tile
+
+
+func _on_filter(id: StringName) -> void:
+	_sfx(&"ui_click")
+	_roster.set_filter(id)
+	_show_filter_name(id)
+	var shown := _roster.shown_heroes()
+	_link_tile(_shown if shown.has(_shown) else shown[0])
+
+
+func _on_chip_named(id: StringName) -> void:
+	_show_filter_name(id)
+	_hover_sound()
+
+
+func _show_filter_name(id: StringName) -> void:
+	_chip_name.text = "All heroes" if id == &"" else AttributeIcons.get_icons().name_of(id)
+	_chip_name.visible = _chips.visible
 
 
 func _on_place_focused(at: int) -> void:
@@ -312,7 +344,7 @@ func _on_edge_left(side: Side) -> void:
 	elif side == SIDE_BOTTOM:
 		_places[maxi(_target(), 0)].grab_focus()
 	elif side == SIDE_TOP:
-		_battle.grab_focus()
+		(_chips.chip(_chips.active) if _chips.visible else _battle).grab_focus()
 
 
 func _link_focus() -> void:
@@ -322,8 +354,11 @@ func _link_focus() -> void:
 		place.focus_neighbor_right = _places[i + 1].get_path() if i + 1 < _places.size() else _start.get_path()
 		place.focus_neighbor_bottom = place.get_path()
 	var details := _info.details_button()
-	_neighbors(_back, _back, _battle, _back, _roster.tile(_roster.heroes()[0].id))
-	_neighbors(_battle, _back, _battle, _battle, _roster.tile(_roster.heroes()[0].id))
+	var first_chip: Control = _chips.chips()[0] if _chips.visible else _battle
+	var last_chip: Control = _chips.chips().back() if _chips.visible else _back
+	_chips.link(_back, _battle)
+	_neighbors(_back, _back, first_chip, _back, _roster.tile(_roster.heroes()[0].id))
+	_neighbors(_battle, last_chip, _battle, _battle, _roster.tile(_roster.heroes()[0].id))
 	_neighbors(_looks, _looks, details, _battle, _start)
 	_neighbors(details, _looks, details, _battle, _start)
 	_neighbors(_start, _places.back(), _start, details, _start)
@@ -397,7 +432,8 @@ func _open_looks() -> void:
 	if _picker != null or not HeroLooks.has_choice(hero):
 		return
 	var from := get_viewport().gui_get_focus_owner()
-	_picker = LookPicker.open(self, hero)
+	var dim: Array[Control] = [_roster, $Places, _start, _back, _battle, _chips, _chip_name, _hints, $Title]
+	_picker = LookPicker.open(self, hero, _view, _info, dim, [_looks])
 	_picker.closed.connect(func() -> void:
 		_picker = null
 		if from != null:

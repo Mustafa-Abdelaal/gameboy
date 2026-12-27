@@ -187,7 +187,18 @@ func _open_looks(hero: CharacterData) -> void:
 				icon.queue_redraw())
 
 
+## F or gamepad Y opens the looks of the hero shown, as on team select.
 func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	var pad := event as InputEventJoypadButton
+	var wants_looks := (key != null and key.pressed and not key.echo and key.physical_keycode == KEY_F) \
+			or (pad != null and pad.pressed and pad.button_index == JOY_BUTTON_Y)
+	var button := _preview_holder.find_child("LookButton", true, false) as Button
+	if wants_looks and button != null and button.is_visible_in_tree() \
+			and not get_children().any(func(c: Node) -> bool: return c is LookPicker):
+		get_viewport().set_input_as_handled()
+		button.pressed.emit()
+		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		UiNav.go(get_tree(), MENU_SCENE)

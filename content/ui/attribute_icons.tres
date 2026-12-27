@@ -1,0 +1,229 @@
+[gd_resource type="Resource" script_class="AttributeIcons" load_steps=57 format=3]
+
+[ext_resource type="Script" path="res://game/content_types/attribute_icons.gd" id="1_icons"]
+[ext_resource type="Script" path="res://game/content_types/attribute_icon.gd" id="2_icon"]
+[ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/fire.svg" id="t_fire"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/water.svg" id="t_water"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/earth.svg" id="t_earth"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/wind.svg" id="t_wind"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/lightning.svg" id="t_lightning"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/ice.svg" id="t_ice"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/light.svg" id="t_light"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/dark.svg" id="t_dark"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/cosmic.svg" id="t_cosmic"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/arcane.svg" id="t_arcane"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/saber.svg" id="t_saber"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/archer.svg" id="t_archer"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/lancer.svg" id="t_lancer"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/rider.svg" id="t_rider"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/caster.svg" id="t_caster"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/assassin.svg" id="t_assassin"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/berserker.svg" id="t_berserker"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/shielder.svg" id="t_shielder"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/ruler.svg" id="t_ruler"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/avenger.svg" id="t_avenger"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/alter_ego.svg" id="t_alter_ego"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/moon_cancer.svg" id="t_moon_cancer"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/foreigner.svg" id="t_foreigner"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/pretender.svg" id="t_pretender"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/beast.svg" id="t_beast"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/physical.svg" id="t_physical"]
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/magical.svg" id="t_magical"]
+
+[sub_resource type="Resource" id="fire"]
+script = ExtResource("2_icon")
+id = &"fire"
+display_name = "Fire"
+colour = Color(1.0, 0.45, 0.28, 1)
+icon = ExtResource("t_fire")
+
+[sub_resource type="Resource" id="water"]
+script = ExtResource("2_icon")
+id = &"water"
+display_name = "Water"
+colour = Color(0.35, 0.62, 1.0, 1)
+icon = ExtResource("t_water")
+
+[sub_resource type="Resource" id="earth"]
+script = ExtResource("2_icon")
+id = &"earth"
+display_name = "Earth"
+colour = Color(0.82, 0.63, 0.36, 1)
+icon = ExtResource("t_earth")
+
+[sub_resource type="Resource" id="wind"]
+script = ExtResource("2_icon")
+id = &"wind"
+display_name = "Wind"
+colour = Color(0.38, 0.86, 0.58, 1)
+icon = ExtResource("t_wind")
+
+[sub_resource type="Resource" id="lightning"]
+script = ExtResource("2_icon")
+id = &"lightning"
+display_name = "Lightning"
+colour = Color(0.77, 0.5, 1.0, 1)
+icon = ExtResource("t_lightning")
+
+[sub_resource type="Resource" id="ice"]
+script = ExtResource("2_icon")
+id = &"ice"
+display_name = "Ice"
+colour = Color(0.56, 0.87, 1.0, 1)
+icon = ExtResource("t_ice")
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("2_icon")
+id = &"light"
+display_name = "Light"
+colour = Color(1.0, 0.9, 0.5, 1)
+icon = ExtResource("t_light")
+
+[sub_resource type="Resource" id="dark"]
+script = ExtResource("2_icon")
+id = &"dark"
+display_name = "Dark"
+colour = Color(0.66, 0.53, 0.85, 1)
+icon = ExtResource("t_dark")
+
+[sub_resource type="Resource" id="cosmic"]
+script = ExtResource("2_icon")
+id = &"cosmic"
+display_name = "Cosmic"
+colour = Color(1.0, 0.5, 0.76, 1)
+icon = ExtResource("t_cosmic")
+
+[sub_resource type="Resource" id="arcane"]
+script = ExtResource("2_icon")
+id = &"arcane"
+display_name = "Arcane"
+colour = Color(0.35, 0.88, 0.86, 1)
+icon = ExtResource("t_arcane")
+
+[sub_resource type="Resource" id="saber"]
+script = ExtResource("2_icon")
+id = &"saber"
+display_name = "Saber"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_saber")
+
+[sub_resource type="Resource" id="archer"]
+script = ExtResource("2_icon")
+id = &"archer"
+display_name = "Archer"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_archer")
+
+[sub_resource type="Resource" id="lancer"]
+script = ExtResource("2_icon")
+id = &"lancer"
+display_name = "Lancer"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_lancer")
+
+[sub_resource type="Resource" id="rider"]
+script = ExtResource("2_icon")
+id = &"rider"
+display_name = "Rider"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_rider")
+
+[sub_resource type="Resource" id="caster"]
+script = ExtResource("2_icon")
+id = &"caster"
+display_name = "Caster"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_caster")
+
+[sub_resource type="Resource" id="assassin"]
+script = ExtResource("2_icon")
+id = &"assassin"
+display_name = "Assassin"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_assassin")
+
+[sub_resource type="Resource" id="berserker"]
+script = ExtResource("2_icon")
+id = &"berserker"
+display_name = "Berserker"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_berserker")
+
+[sub_resource type="Resource" id="shielder"]
+script = ExtResource("2_icon")
+id = &"shielder"
+display_name = "Shielder"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_shielder")
+
+[sub_resource type="Resource" id="ruler"]
+script = ExtResource("2_icon")
+id = &"ruler"
+display_name = "Ruler"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_ruler")
+
+[sub_resource type="Resource" id="avenger"]
+script = ExtResource("2_icon")
+id = &"avenger"
+display_name = "Avenger"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_avenger")
+
+[sub_resource type="Resource" id="alter_ego"]
+script = ExtResource("2_icon")
+id = &"alter_ego"
+display_name = "Alter Ego"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_alter_ego")
+
+[sub_resource type="Resource" id="moon_cancer"]
+script = ExtResource("2_icon")
+id = &"moon_cancer"
+display_name = "Moon Cancer"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_moon_cancer")
+
+[sub_resource type="Resource" id="foreigner"]
+script = ExtResource("2_icon")
+id = &"foreigner"
+display_name = "Foreigner"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_foreigner")
+
+[sub_resource type="Resource" id="pretender"]
+script = ExtResource("2_icon")
+id = &"pretender"
+display_name = "Pretender"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_pretender")
+
+[sub_resource type="Resource" id="beast"]
+script = ExtResource("2_icon")
+id = &"beast"
+display_name = "Beast"
+colour = Color(0.87, 0.89, 0.96, 1)
+icon = ExtResource("t_beast")
+
+[sub_resource type="Resource" id="physical"]
+script = ExtResource("2_icon")
+id = &"physical"
+display_name = "Physical"
+colour = Color(0.95, 0.82, 0.62, 1)
+icon = ExtResource("t_physical")
+
+[sub_resource type="Resource" id="magical"]
+script = ExtResource("2_icon")
+id = &"magical"
+display_name = "Magical"
+colour = Color(0.74, 0.69, 1.0, 1)
+icon = ExtResource("t_magical")
+
+[resource]
+script = ExtResource("1_icons")
+font = ExtResource("3_font")
+back_colour = Color(0.035, 0.045, 0.07, 0.9)
+picture_share = 0.78
+letter_share = 0.5
+entries = Array[ExtResource("2_icon")]([SubResource("fire"), SubResource("water"), SubResource("earth"), SubResource("wind"), SubResource("lightning"), SubResource("ice"), SubResource("light"), SubResource("dark"), SubResource("cosmic"), SubResource("arcane"), SubResource("saber"), SubResource("archer"), SubResource("lancer"), SubResource("rider"), SubResource("caster"), SubResource("assassin"), SubResource("berserker"), SubResource("shielder"), SubResource("ruler"), SubResource("avenger"), SubResource("alter_ego"), SubResource("moon_cancer"), SubResource("foreigner"), SubResource("pretender"), SubResource("beast"), SubResource("physical"), SubResource("magical")])
