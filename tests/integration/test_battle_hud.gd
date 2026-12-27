@@ -55,7 +55,7 @@ func test_battle_hide_hud_hides_the_rest_and_show_hud_restores_the_prior_state()
 	battle._support_column.visible = true
 	battle._support_buff_label.visible = false  # hidden on purpose (no support skills)
 	battle._move_total_label.visible = true
-	var elements: Array[CanvasItem] = [battle._wave_label, battle._support_column, battle._move_total_label,
+	var elements: Array[CanvasItem] = [battle._wave_label, battle._support_column,
 		battle._status_layer, tag, boss, battle._clock_label]
 	for e in elements:
 		assert_bool(e.is_visible_in_tree()).is_true()
@@ -64,6 +64,7 @@ func test_battle_hide_hud_hides_the_rest_and_show_hud_restores_the_prior_state()
 		assert_bool(e.is_visible_in_tree()).is_false()
 	assert_bool(battle._support_buff_label.is_visible_in_tree()).is_false()
 	assert_bool(battle.hud.is_visible_in_tree()).is_false()
+	assert_bool(battle._move_total_label.is_visible_in_tree()).is_true()  # the total stays up in ultimates
 	battle.show_hud()
 	for e in elements:
 		assert_bool(e.is_visible_in_tree()).is_true()

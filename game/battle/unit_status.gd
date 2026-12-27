@@ -69,7 +69,7 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	_max_hp = unit.max_hp
 	chips = StatusChips.new()
 	add_child(chips)
-	chips.setup(config, enemy, _hud.enemy_status_max if enemy else 0)
+	chips.setup(config, _hud.enemy_status_size, _hud.enemy_status_max)
 	set_layers(unit.layers, unit.layers_max)
 	_bare = unit.is_party() and not _hud.party_tags_visible
 	if _bare:

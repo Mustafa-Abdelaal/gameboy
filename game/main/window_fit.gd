@@ -7,20 +7,23 @@ extends RefCounted
 
 const MIN_WIDTH := 960  # UI limit, not gameplay: the smallest window every menu fits in (16:9, so 960x540)
 const FILL_REQUEST := 1920  # UI limit: ask for this wide, fit_size shrinks it to the biggest 16:9 that fits the screen
+const PICKED_KEY := "window_picked"
 
 
-## True only when the owner picked a window size in Options (saved as window_custom in save.cfg).
+## True only when the owner picked a window size in Options (saved as window_picked in save.cfg).
+## The older name, window_custom, is not read any more: it could hold 1280 x 720 without a real choice,
+## and that small window was the main reason the game looked coarse (docs/research/sharpness.md).
 static func is_custom() -> bool:
 	var cfg := ConfigFile.new()
 	if cfg.load(SaveStore._path()) != OK:
 		return false
-	return bool(cfg.get_value("settings", "window_custom", false))
+	return bool(cfg.get_value("settings", PICKED_KEY, false))
 
 
 static func set_custom(on: bool) -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SaveStore._path())  # a missing file just gives an empty config
-	cfg.set_value("settings", "window_custom", on)
+	cfg.set_value("settings", PICKED_KEY, on)
 	cfg.save(SaveStore._path())
 
 
