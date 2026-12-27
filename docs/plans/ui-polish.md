@@ -153,6 +153,16 @@ Shot table for slice 3 (Star Rail's times: dark in the first frame, band open in
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
 the menu tests pass and the page is recognisably the same game as team select.
 
+Shot table for slice 4 (written before building, 28 December):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Page opens | Parts slide in one after another over a coloured stage | Plain indigo page, rounded boxes, upright title | Team select's title, leaning buttons and entrance; stage in the hero's element colour with the faint big name |
+| Moving to another hero | Frame jumps at once, old hero stays until the new one stands there | Frame travels, small whole-body hero is replaced | Same frame, large hero from the knees up, old one slides out as the new one slides in |
+| Changing the look | A short flash of light, then the new outfit | The model is replaced | Both models flash white once while the new one slides in |
+| Reading the kit | Picture, name and cost on one line, the text under it | One run-on line per move, then its text | A row per move: picture, slot and name, cost at the right, text below; stats in leaning boxes |
+| Weapons tab | The same grid, the weapon's owner in view | Plain boxes with three lines, a portrait | Leaning weapon tiles with the same travelling frame, the owner large on the stage, the same kit rows |
+
 **Slice 5: into and out of a battle.** Files: `game/main/team_select.gd` (the start press), the result panel after a
 battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one
 reward line after another, skippable by any key. Done when: a player pressing Enter fast is in the fight no later than now.
