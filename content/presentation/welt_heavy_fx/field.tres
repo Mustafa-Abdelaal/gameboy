@@ -36,7 +36,7 @@ name = &"wide"
 material = SubResource("m0")
 shape = 1
 delay = 0
-life = 2.3
+life = 2.05
 size_start = 24.0
 size_end = 24.0
 offset = Vector3(0, 0.03, 0)
@@ -69,7 +69,7 @@ name = &"disc"
 material = SubResource("m1")
 shape = 1
 delay = 0.05
-life = 2.25
+life = 2.0
 size_start = 10.5
 size_end = 10.5
 offset = Vector3(0, 0.05, 0)
@@ -102,7 +102,7 @@ shape = 5
 count = 50
 seed_value = 4
 delay = 0.2
-life = 2.0
+life = 1.8
 fade_out = 0.2
 
 [resource]

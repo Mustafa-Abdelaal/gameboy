@@ -26,7 +26,7 @@ attach = 7
 script = ExtResource("entry")
 scene = ExtResource("field")
 start = 0.760
-seconds = 2.35
+seconds = 2.1
 attach = 6
 
 [sub_resource type="Resource" id="e3"]
