@@ -160,7 +160,7 @@ func _build_panel() -> void:
 	var room := MarginContainer.new()  # the highlighted row grows a little: it must not be cut off
 	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side: String in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
-		room.add_theme_constant_override(side, _config.row_gap)
+		room.add_theme_constant_override(side, _config.padding)
 	scroll.add_child(room)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
