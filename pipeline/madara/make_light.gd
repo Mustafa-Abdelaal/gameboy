@@ -25,7 +25,9 @@ const HANDS := [
 	{"from": -96, "to": -89, "by": "mouth", "at": Vector3(0.09, -0.12, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
 	{"from": -74, "to": -58, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
 	{"from": -47, "to": -37, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
-	{"from": 58, "to": 82, "free": true},
+	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
+	{"from": 56, "to": 70, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
+	{"from": 88, "to": 98, "free": true},
 ]
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
 const BACK := [[-130, 0], [-116, 2], [-92, 5], [-74, 5], [-54, -27], [-46, -28], [-38, 20], [-30, 14], [50, 15], [80, -3], [98, 0]]
