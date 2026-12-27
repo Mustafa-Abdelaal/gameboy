@@ -66,12 +66,12 @@ they name starts again.
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
-| L14 Menu polish: build the rest of the plan | RUNNING | helper-2 | Opus | Slice 2 (team select) joined. Slice 3 (pop-ups, options, pause) running; it first fixes the hidden faces in the hero tiles. Slices 4 to 7 wait, one helper each |
+| L14 Menu polish: build the rest of the plan | RUNNING | helper-1 | Opus | Slices 1 and 2 joined. Slice 3 (pop-ups, options, pause) built in helper-2, in its last tests. Slice 4 (characters page) running in helper-1. Slices 5 to 7 wait, one helper each |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
-| L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | |
+| L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | Also: the game sometimes logs \"Can't play finished Tween\" (`_clock_tween` in `game/battle/combatant_view.gd`); harmless so far |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | RUNNING | no folder needed | Sonnet | |
 | L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | |
 | L8 Jotaro: the stand shows only during his moves | FOR OWNER | joined | Sonnet | Picture on the morning page |
