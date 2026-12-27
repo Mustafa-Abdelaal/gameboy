@@ -27,6 +27,9 @@ const REACTIONS: Array[StringName] = [&"brace", &"light", &"heavy", &"launch", &
 ## A target of size_class huge is not tossed: its path keeps only this share of its height (0 = stays on the floor),
 ## it does not tumble, and a launch reaction plays as a heavy hit.
 @export var huge_lift_share: float
+## A path that lays the body flat on its back (BodyPath.lies_down) does not tip over a target that is this many metres
+## deeper in front than a human: a crawler or a toad would stand on its tail. It is treated like a huge one.
+@export var lies_down_front_extra: float
 @export_group("Speed")
 ## The slowest and the fastest world speed a speed cue may ask for (1 = normal), and its most frames.
 @export var speed_min: float
@@ -90,6 +93,8 @@ func validate() -> PackedStringArray:
 		out.append("body cues: speed_min must be above 0, speed_max not below it, speed_max_frames above 0")
 	if human_front_depth <= 0.0 or huge_lift_share < 0.0 or huge_lift_share > 1.0:
 		out.append("body cues: human_front_depth must be above 0, huge_lift_share between 0 and 1")
+	if lies_down_front_extra <= 0.0:
+		out.append("body cues: lies_down_front_extra must be above 0")
 	for reaction in REACTIONS:
 		if reaction_moments.get(reaction, PackedStringArray()).is_empty():
 			out.append("body cues: reaction_moments has nothing for '%s'" % reaction)
@@ -140,7 +145,7 @@ func cue_problems(cue: TimelineCue) -> PackedStringArray:
 			out.append("cue path at frame %d lasts %d frames, more than the %d allowed" % [cue.frame, path.last_frame(), path_max_frames])
 		for i in path.points.size():
 			var point := path.points[i]
-			if point.y < 0.0:
+			if point.y < -spin_height * (1.0 - cos(path.spins[i] * TAU)):
 				out.append("cue path at frame %d goes below the floor at its frame %d" % [cue.frame, path.frames[i]])
 			if point.y > path_max_height or Vector2(point.x, point.z).length() > path_max_sideways:
 				out.append("cue path at frame %d goes too far at its frame %d: at most %s m up and %s m sideways" % [cue.frame, path.frames[i], path_max_height, path_max_sideways])

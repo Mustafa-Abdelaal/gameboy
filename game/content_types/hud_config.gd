@@ -25,49 +25,56 @@ extends Resource
 
 @export_group("Turn rail")
 @export var rail_top: float
-@export var rail_icon_size: float
-@export var rail_current_size: float
+@export var rail_chip_size: Vector2
+@export var rail_current_size: Vector2
 @export var rail_gap: float
-@export var rail_name_width: float
-## Width of one turn-order chip (portrait, name, action value).
-@export var rail_chip_width: float
+@export var rail_face_pad: float
+## Width of the blue or red side strip on a chip's left edge.
+@export var rail_strip_width: float
 ## Heroes show their name and bars on their bottom card only; no floating tag over the 3D model.
 @export var party_tags_visible: bool
 ## Smallest font a long name may shrink to before it gets an ellipsis.
 @export var min_fit_font_size: int
 @export var rail_slide_time: float
 @export var rail_font_size: int
-@export var rail_name_font_size: int
-## The action value at the right end of a chip: its size and the room kept for it.
+@export var rail_letter_font_size: int
+## The action value at the right end of a chip.
 @export var rail_wait_font_size: int
-@export var rail_wait_width: float
-@export var rail_title_font_size: int
 @export var rail_party_color: Color
 @export var rail_enemy_color: Color
 @export var rail_back_alpha: float
-@export var rail_title: String
 
 @export_group("Party cards")
 @export var card_size: Vector2
 @export var card_gap: float
-@export var card_portrait_size: float
-@export var card_ring_width: float
-@export var card_name_font_size: int
 @export var card_hp_height: float
 @export var card_hp_font_size: int
 @export var card_active_color: Color
 @export var card_idle_border_color: Color
 @export var card_dead_alpha: float
 @export var ring_empty_color: Color
-@export var ult_pill_size: Vector2
-@export var ult_font_size: int
+## Where things sit inside a card (pixels from its top-left): the face, the ultimate orb, the HP bar (the
+## number goes right-aligned above it), the gold bar of the hero whose turn it is and the status chips.
+@export var card_face_rect: Rect2
+@export var card_orb_center: Vector2
+@export var card_orb_size: float
+@export var card_orb_rim: float
+## How solid the energy still filling the orb is (0 to 1); a ready orb is fully solid.
+@export var card_orb_fill_alpha: float
+## The orb's key badge: its offset from the orb's middle, its width and the key's font size.
+@export var card_badge_offset: Vector2
+@export var card_badge_size: float
+@export var card_badge_font_size: int
+@export var card_hp_rect: Rect2
+@export var card_hp_number_font_size: int
+@export var card_turn_bar: Rect2
+@export var card_chips_at: Vector2
+## How far (pixels) the card of the hero whose turn it is rises.
+@export var card_lift: float
 @export var ult_pulse_time: float
 @export var ult_glow_width: float
-## The portrait fills up with energy from the bottom: how dark the part still to fill is (0 to 1), and the
-## bright line on top of the full part (pixels).
-@export var ult_unfilled_dark: float
 @export var ult_fill_line_width: float
-## While the ultimate is ready a band of light crosses the portrait every ult_shine_every seconds, takes
+## While the ultimate is ready a band of light crosses the orb every ult_shine_every seconds, takes
 ## ult_shine_time to cross, is ult_shine_width of the portrait wide and leans by ult_shine_lean of it.
 @export var ult_shine_color: Color
 @export var ult_shine_every: float
@@ -108,16 +115,35 @@ extends Resource
 ## Seconds the lost part takes to shrink away, and the bar to fill up again after a break.
 @export var toughness_loss_time: float
 @export var toughness_refill_time: float
-## Energy is a ring cut into this many blocks, with this gap (degrees) between them.
-@export var energy_segments: int
-@export var energy_segment_gap_degrees: float
 
 @export_group("Action bar")
-@export var action_size: Vector2
 @export var action_gap: float
+## The round move buttons sit inside this box of the 1920x1080 design screen (anchored to the bottom right);
+## each button's middle is given on the same screen. In order: basic, light, heavy, signature.
+@export var action_area: Rect2
+@export var action_centers: PackedVector2Array
+@export var swap_center: Vector2
+## The one big button of an aimed ultimate, high enough that its cast key clears the key strip.
+@export var aim_center: Vector2
+## Button widths: plain and picked (bigger), the signature move's, Swap's, and the one aimed-ultimate button.
+@export var action_diameter: float
+@export var action_picked_diameter: float
+@export var signature_diameter: float
+@export var signature_picked_diameter: float
+@export var swap_diameter: float
+@export var aim_diameter: float
+@export var action_grow_time: float
+## Widest a move's name under its button may be before it shrinks.
+@export var action_name_width: float
+## The symbol's width as a share of the button's, how far below the middle the cost diamonds sit (share of the
+## radius), the glow round a picked button, and the heavy rim's notches.
+@export var action_icon_share: float
+@export var cost_height_share: float
+@export var action_glow_width: float
+@export var action_notches: int
+@export var action_notch_degrees: float
 @export var action_font_size: int
 @export var action_small_font_size: int
-@export var action_icon_size: float
 @export var action_normal_color: Color
 @export var action_hover_color: Color
 @export var action_selected_color: Color
@@ -142,13 +168,6 @@ extends Resource
 @export var cost_gain_color: Color
 @export var tooltip_width: float
 @export var tooltip_font_size: int
-## Each action has its own outline: basic a slab with two small cuts (panel_cut), light a leaning
-## parallelogram, heavy a deep-cut octagon, ultimate pointed sides with a double line, swap a plain box.
-@export var action_slant: float
-@export var action_heavy_cut: float
-@export var action_point: float
-## Gap between the outline and the button's contents, on top of the shape's own inset.
-@export var action_padding: float
 @export var action_line_width: float
 @export var action_heavy_line_width: float
 ## Gap between the ultimate's outer and inner line.
@@ -156,53 +175,64 @@ extends Resource
 
 @export_group("Skill points")
 @export var pip_size: float
+## The skill points' row: its right end measured from the screen's right edge, its middle from the bottom, and
+## the number in front of the diamonds. The line naming whose turn it is sits above it.
+@export var pip_row_right: float
+@export var pip_row_middle: float
+@export var pip_number_font_size: int
+## A spent diamond of the picked move blinks once in this many seconds; a move that cannot be paid shakes them.
+@export var pip_blink_time: float
+@export var pip_shake_time: float
+@export var pip_shake_pixels: float
+## The key strip's gap to the bottom of the screen.
+@export var strip_bottom: float
 @export var pip_gap: float
 @export var pip_filled_color: Color
 @export var pip_empty_color: Color
 @export var pip_flash_color: Color
 @export var pip_pulse_time: float
 @export var pip_pulse_scale: float
-@export var pip_caption: String
-@export var pip_caption_font_size: int
 
-@export_group("Hint line")
-@export var hint_width: float
+@export_group("Key strip")
 @export var hint_font_size: int
 @export var actor_font_size: int
-@export var confirm_font_size: int
-@export var choose_hint: String
+## The key strip: what the keys and the mouse are called there, the words beside them, and the spacing.
+## The number keys (ultimates) and the target keys come from the hotkey lists above.
+@export var cast_hotkey: String
+@export var back_hotkey: String
+@export var cast_mouse: String
+@export var back_mouse: String
+@export var strip_target: String
+@export var strip_cast: String
+@export var strip_release: String
+@export var strip_ultimate: String
+@export var strip_back: String
+@export var strip_cancel: String
+@export var strip_menu: String
+@export var strip_hero: String
+@export var strip_swap: String
+@export var strip_aiming_title: String
+@export var strip_swap_title: String
+@export var strip_gap: float
+@export var strip_item_gap: float
 
 @export_group("Target marks")
-@export var bracket_length: float
-@export var bracket_width: float
-## Stronger corners for the unit Enter will hit.
-@export var bracket_selected_width: float
-@export var bracket_selected_length: float
-@export var bracket_pad: float
-## The chosen enemy also gets a slowly turning ring of bracket_reticle_parts arcs on its body (radius as a share of
-## the mark's width, seconds per turn, line width, how much of the circle is drawn), and a bigger pointer above it.
-@export var bracket_reticle_radius: float
-@export var bracket_reticle_parts: int
-@export var bracket_reticle_drawn: float
-@export var bracket_reticle_width: float
-@export var bracket_reticle_turn_time: float
-@export var bracket_selected_sign_size: float
-## Dark edge around every mark (pixels on each side), so white marks can be read over a white floor.
-@export var bracket_edge_width: float
-@export var bracket_edge_color: Color
-@export var bracket_pulse_time: float
-@export var bracket_pulse_amount: float
-@export var bracket_valid_color: Color
-@export var bracket_picked_color: Color
-@export var bracket_hover_color: Color
-## Enemy marks are square corners with a down triangle on top; ally marks are two round side
-## arcs with a plus on top, in this colour while the ally is only selectable.
-@export var bracket_ally_color: Color
-## Size (pixels) of the triangle or plus above the mark, and its gap to the rectangle.
-@export var bracket_sign_size: float
-@export var bracket_sign_gap: float
-## Half the angle (degrees) each ally side arc covers.
-@export var bracket_arc_degrees: float
+## The reticle on the picked target: a ring reticle_size across with two arrows pointing in, snapping in from
+## reticle_snap_scale times that size over reticle_snap_time, with a dark edge so it reads on a bright floor.
+## reticle_chest_height is where it sits, from the feet (0) to the head (1).
+@export var reticle_size: float
+@export var reticle_width: float
+@export var reticle_arrow_size: float
+@export var reticle_snap_time: float
+@export var reticle_snap_scale: float
+@export var reticle_edge_width: float
+@export var reticle_edge_color: Color
+@export var reticle_enemy_color: Color
+@export var reticle_ally_color: Color
+@export var reticle_chest_height: float
+## The area of a body the mouse can hover: width as a share of its height, grown by pick_pad pixels.
+@export var pick_width_share: float
+@export var pick_pad: float
 @export var plate_width: float
 @export var plate_top: float
 @export var plate_name_font_size: int
@@ -221,6 +251,16 @@ extends Resource
 @export var tag_back_name_alpha: float
 ## Enemy tags: narrower than the base width, smaller name, and how far above the model's head (pixels) they float.
 @export var enemy_tag_width: float
+## The enemy plate: HP bar height, weakness icons (size, gap, most shown), class icon size, status icons (size,
+## most shown before "+N"), and how wide a hero in front is taken to be (share of its height on screen).
+@export var enemy_bar_height: float
+@export var weakness_icon_size: float
+@export var weakness_gap: float
+@export var weakness_max: int
+@export var class_icon_size: float
+@export var enemy_status_size: float
+@export var enemy_status_max: int
+@export var tag_hero_width_share: float
 @export var enemy_tag_name_font_size: int
 @export var enemy_tag_lift: float
 ## Font size of the "Unit: Move" banner (the wave banner keeps banner_font_size).

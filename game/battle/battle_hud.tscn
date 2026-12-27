@@ -31,7 +31,17 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ActionColumn" type="VBoxContainer" parent="."]
+[node name="ActionColumn" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ActorLabel" type="Label" parent="ActionColumn"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
@@ -41,43 +51,45 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
-mouse_filter = 2
-
-[node name="ActorLabel" type="Label" parent="ActionColumn"]
-unique_name_in_owner = true
-layout_mode = 2
 horizontal_alignment = 2
 mouse_filter = 2
-
-[node name="HintRow" type="HBoxContainer" parent="ActionColumn"]
-layout_mode = 2
-mouse_filter = 2
-alignment = 2
-
-[node name="HintLabel" type="Label" parent="ActionColumn/HintRow"]
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 2
-autowrap_mode = 3
-mouse_filter = 2
-
-[node name="ConfirmButton" type="Button" parent="ActionColumn/HintRow"]
-unique_name_in_owner = true
-layout_mode = 2
-focus_mode = 0
-text = "Confirm (Space)"
 
 [node name="PipRow" type="HBoxContainer" parent="ActionColumn"]
-layout_mode = 2
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
 mouse_filter = 2
 alignment = 2
 
-[node name="PipCaption" type="Label" parent="ActionColumn/PipRow"]
+[node name="PipNumber" type="Label" parent="ActionColumn/PipRow"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ActionRow" type="HBoxContainer" parent="ActionColumn"]
+[node name="ActionRow" type="Control" parent="ActionColumn"]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="KeyBox" type="VBoxContainer" parent="ActionColumn"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
 mouse_filter = 2
