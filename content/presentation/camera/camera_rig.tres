@@ -65,6 +65,10 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_slam_leap.tres" id="mash_slam_leap"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/shirou_ult.tres" id="shirou_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_basic.tres" id="archer_basic"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_light.tres" id="archer_light"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_light.tres" id="archer_light"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_light.tres" id="archer_light"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_light.tres" id="archer_light"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_heavy.tres" id="archer_heavy"]
 
 [resource]
@@ -134,6 +138,10 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"madara_ult": ExtResource("madara_ult"),
 &"shirou_ult": ExtResource("shirou_ult"),
 &"archer_basic": ExtResource("archer_basic"),
+&"archer_light": ExtResource("archer_light"),
+&"archer_light": ExtResource("archer_light"),
+&"archer_light": ExtResource("archer_light"),
+&"archer_light": ExtResource("archer_light"),
 &"archer_heavy": ExtResource("archer_heavy")
 })
 idle_shot = &"idle_shoulder_a"

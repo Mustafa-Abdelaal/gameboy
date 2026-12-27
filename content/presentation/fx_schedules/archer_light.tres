@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/swords.tscn" id="swords"]
+[ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/cut.tscn" id="cut"]
+[ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/cross.tscn" id="cross"]
+
+[sub_resource type="Resource" id="swords"]
+script = ExtResource("entry")
+scene = ExtResource("swords")
+start = 0.0
+seconds = 2.1
+attach = 0
+
+[sub_resource type="Resource" id="cut"]
+script = ExtResource("entry")
+scene = ExtResource("cut")
+start = 1.1
+seconds = 0.45
+attach = 1
+offset = Vector3(0, 1.15, 0)
+
+[sub_resource type="Resource" id="cross"]
+script = ExtResource("entry")
+scene = ExtResource("cross")
+start = 1.467
+seconds = 0.6
+attach = 1
+offset = Vector3(0, 1.15, 0)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("swords"), SubResource("cut"), SubResource("cross")])
+hide_arena = true

@@ -205,6 +205,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 		var shown: Node = e.scene.instantiate() if e.made.is_empty() else _effect(e.made)
 		if shown.has_method(&"set_fighter") and is_instance_valid(_actor):
 			shown.call(&"set_fighter", _actor)  # a scene that works on the attacker's own body (ArcherBowFx)
+		if shown.has_method(&"set_target") and is_instance_valid(_target):
+			shown.call(&"set_target", _target)  # a scene that goes from the attacker to the enemy (ThrownBlades)
 		holder.add_child(shown)
 		_live.append(item)
 
