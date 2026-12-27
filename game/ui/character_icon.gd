@@ -29,6 +29,12 @@ static func texture_for(hero: CharacterData) -> Texture2D:
 	return hero.default_skin.worn().portrait if hero.default_skin != null else null
 
 
+## Where the face is in that picture (see SkinData.portrait_face). Empty when nobody measured it.
+static func face_for(hero: CharacterData) -> Rect2:
+	var look := HeroLooks.chosen(hero) if hero != null else null
+	return look.worn().portrait_face if look != null else Rect2()
+
+
 ## Builds an icon of `side` pixels for `hero` (null hero gives a grey square).
 static func make(hero: CharacterData, side: float) -> CharacterIcon:
 	var icon := CharacterIcon.new()

@@ -997,6 +997,11 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 		problems.append("%s: icon must be a saved square picture (e.g. assets/icons/%s.png)" % [_label(c), c.id])
 	if c.default_skin != null and c.default_skin.worn().portrait == null and (c.icon != null or ResourceLoader.exists("res://assets/icons/%s.png" % c.id)):
 		problems.append("%s: has an icon but its default skin has no portrait, so the battle shows a letter" % _label(c))
+	for skin in [c.default_skin] + c.skins:
+		if skin != null and skin.worn().portrait != null and not Rect2(0, 0, 1, 1).encloses(skin.worn().portrait_face):
+			problems.append("%s: portrait_face of %s must lie inside the picture (shares from 0 to 1)" % [_label(c), skin.id])
+		elif skin != null and skin.portrait != null and not skin.portrait_face.has_area():
+			problems.append("%s: %s has a portrait but no portrait_face, so its face sits anywhere in the menus' tiles" % [_label(c), skin.id])
 	if c.default_skin == null:
 		problems.append("%s: default_skin is empty" % _label(c))
 	elif not c.skins.has(c.default_skin):
@@ -1269,7 +1274,8 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
 			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
 			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
-			"start_flash", "start_flash_time", "subtitle_width", "tile_name_height", "stage_closeness", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
+			"start_flash", "start_flash_time", "subtitle_width", "tile_name_height", "face_size", "face_middle",
+			"place_face_size", "place_face_middle", "stage_closeness", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
 		var value: Variant = p.get(field)
 		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
 		if smallest <= 0.0:

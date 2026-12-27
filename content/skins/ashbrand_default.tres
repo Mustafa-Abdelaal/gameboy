@@ -14,6 +14,7 @@ script = ExtResource("1_xvx31")
 id = &"ashbrand_default"
 display_name = "Ashbrand (Ember)"
 portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.35, 0.28, 0.3, 0.32)
 placeholder_color = Color(0.9, 0.35, 0.15, 1)
 model_scene = ExtResource("2_model")
 weapon_scene = ExtResource("w1")
