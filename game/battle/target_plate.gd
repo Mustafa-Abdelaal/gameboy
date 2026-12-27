@@ -26,6 +26,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	offset_left = -hud.screen_margin - hud.plate_width
 	offset_right = -hud.screen_margin
 	offset_top = hud.plate_top
+	custom_minimum_size.x = hud.plate_width  # keeps its width when the boss leaves the HP bar out
 	grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	add_theme_stylebox_override("panel", HudKit.panel_style(hud, hud.panel_color, hud.panel_border_color, 10))  # tune-ok
 	var box := VBoxContainer.new()
