@@ -89,6 +89,7 @@ frame = 0
 kind = &"hitstop"
 frames = 5
 scope = 1
+amount = 0.35
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
@@ -116,6 +117,86 @@ kind = &"fx_schedule"
 scope = 0
 name = &"archer_heavy"
 
+[sub_resource type="Resource" id="cue_wind_0"]
+script = ExtResource("3")
+frame = -80
+kind = &"gust"
+scope = 0
+name = &"up"
+amount = 0.3
+frames = 24
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_1"]
+script = ExtResource("3")
+frame = -65
+kind = &"gust"
+scope = 0
+name = &"up"
+amount = 0.3
+frames = 24
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_2"]
+script = ExtResource("3")
+frame = -50
+kind = &"gust"
+scope = 0
+name = &"up"
+amount = 0.6
+frames = 24
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_3"]
+script = ExtResource("3")
+frame = -36
+kind = &"gust"
+scope = 0
+name = &"up"
+amount = 0.8
+frames = 24
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_4"]
+script = ExtResource("3")
+frame = -22
+kind = &"gust"
+scope = 0
+name = &"up"
+amount = 0.9
+frames = 24
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_5"]
+script = ExtResource("3")
+frame = 0
+kind = &"gust"
+scope = 0
+name = &"away"
+amount = 1.0
+frames = 16
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_6"]
+script = ExtResource("3")
+frame = 10
+kind = &"gust"
+scope = 0
+name = &"away"
+amount = 0.8
+frames = 24
+who = 1
+
+[sub_resource type="Resource" id="cue_wind_7"]
+script = ExtResource("3")
+frame = 24
+kind = &"gust"
+scope = 0
+name = &"away"
+amount = 0.5
+frames = 24
+who = 1
+
 [resource]
 script = ExtResource("1")
 id = &"archer_heavy"
@@ -129,4 +210,4 @@ windup_rate = 0.49
 strike_max_rate = 1.0
 follow_through_frames = 8
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_travel"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_return")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_fx"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_10")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_fx"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_10"), SubResource("cue_wind_0"), SubResource("cue_wind_1"), SubResource("cue_wind_2"), SubResource("cue_wind_3"), SubResource("cue_wind_4"), SubResource("cue_wind_5"), SubResource("cue_wind_6"), SubResource("cue_wind_7")])
