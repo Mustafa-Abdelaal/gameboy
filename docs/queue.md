@@ -1,7 +1,11 @@
 # The queue
 
 The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 27 December, from the 27 December
-handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
+handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history. Updated that evening with your notes on Madara,
+Archer, Welt and the menus.
+
+**Your notes of 27 December come first.** In each lane, work from the top. These are fresh notes, so the two-run count of every move
+they name starts again.
 
 ## How to use it
 
@@ -24,9 +28,15 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| A1 Archer's ultimate | READY | helper-3 | Opus | Merge main into the folder first |
-| A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | J2 joined |
-| A3 Welt's ultimate: what still differs | READY | any | Opus | |
+| A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | READY | any | Opus | |
+| A12 Madara's light: the cinematic fire | READY | check | Opus | J2 joined |
+| A13 Archer's basic, light, heavy: as fluid as Star Rail | READY | any | Opus | A11 |
+| A14 Madara's heavy: Susanoo's look, and hits with weight | READY | check | Opus | J2 and A12 |
+| A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
+| A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
+| A1 Archer's ultimate, with the right swords | READY | helper-3 | Opus | A13. Merge main into the folder first |
+| A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
+| A3 Welt's ultimate: what still differs | READY | any | Opus | A11 |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
 | A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
@@ -34,10 +44,9 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 | A8 Jotaro's basic | READY | any | Opus | L7 (stills) |
 | A9 Mash's basic, then light | READY, CHECK FIRST | any | Opus | M3 |
 | A10 Shirou's pipe and reinforced pipe basics | READY, CHECK FIRST | any | Opus | M4 |
-| Archer's basic, light, heavy | FOR OWNER | | | Rebuilt and joined 27 December |
-| Welt's basic, light, heavy | FOR OWNER | | | Joined |
-| Madara's heavy and light | FOR OWNER | | | After J2 |
-| Alice (all moves) | DONE | | | You're happy with her |
+| Archer's and Welt's basic, light, heavy | You looked: better, not fluid enough | | | A11, A13 |
+| Madara's moves | You looked: stiff, light and heavy fall short | | | A12, A14, A15 |
+| Alice (all moves) | DONE | | | What happens in her moves stays. A16 only makes the movement smoother |
 
 ## Models and Blender lane (1 helper)
 
@@ -55,7 +64,10 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| L1 Battle display 7: elements and classes on screen | READY | any | Sonnet | J1 |
+| L12 Why does the game look low resolution? Find out and fix | READY | any | Opus | |
+| L13 Menu polish: study real games, plan it, build the first piece | READY | any | Opus | J1 |
+| L14 Menu polish: build the rest of the plan | READY | any | Opus | L13 |
+| L1 Battle display 7: elements and classes on screen | READY | any | Sonnet | J1. Follow L13's look once it exists |
 | L2 Battle display 8: motion and sounds | READY | any | Sonnet | L1 |
 | L3 Battle display 9: small windows | READY, CHECK FIRST | any | Sonnet | L1 |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
@@ -66,7 +78,7 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 | L9 Jotaro: kit data | READY | any | Sonnet | |
 | L10 Mash: her sounds and camera play with no target | READY, CHECK FIRST | any | Sonnet | |
 | L11 Shirou: references | READY, CHECK FIRST | any | Sonnet | |
-| Menus (all 9 parts of the menu plan) | FOR OWNER | | | Play through the menus |
+| Menus (all 9 parts of the menu plan) | You looked: good start, not polished enough | | | L13, L14 |
 | Kenshiro's kit and moves, Gintoki's kit | LOCKED | | | You write the kit (`pipeline/<hero>/briefs/`) |
 | Sonic, Kurama | LOCKED | | | You write their kits |
 | Element effects and team tag bonuses | LOCKED | | | You ask for it |
@@ -78,6 +90,61 @@ handoff (`docs/handoffs/2026-12-27-mega/START.md`) checked against git history.
 Each item: **spec**, **reference**, **files** (the main ones), **done when**. Every move is also done when a film at normal speed matches
 its reference.
 
+**A11 to A16: your notes of 27 December (they are the spec, together with the reference footage).**
+> "archer and welt are much better, they still low res and low fluid but they're much better than they were before"
+> "archer and welt both have HSR references and that game is fluid so change their animations to match HSR in terms of fluidity, then
+> break down what you did to make them seem fluid then apply it to both madara and alice!"
+> "madara [...] his animation are very stiff and not fluid IN THE SLIGHTEST". "his basic is the most decent since I expect nothing from
+> it".
+
+**A11.** Reference `inbox/welt/references/` (his basic and skill, Star Rail footage). Files Welt's clips, timelines, camera moves. First
+play ours and Star Rail's side by side at 60 pictures a second and list, moment by moment, why ours looks stiffer: poses per second,
+jumps between movements, holds, parts that stop all at once instead of one after another, cloth and hair, camera movement. Then fix.
+Write what worked into `docs/animation/fluidity.md`, as steps another helper can follow on a hero with no Star Rail footage. Done when
+the films match the reference for smoothness and that page exists.
+
+**A13.** As A11, for Archer (`inbox/archer/references/`). Follow `docs/animation/fluidity.md` and add to it. Done when his films match.
+
+**A15, A16.** Follow `docs/animation/fluidity.md`. A15: all of Madara's moves, idle, hit, defeat and victory. A16: all of Alice's moves.
+**Her moves keep what happens in them, their length and their cameras** (you're happy with those); only the movement gets smoother.
+Done when a before and after film of each move shows the difference, and both films are on the morning page.
+
+**A12 (Madara's light).** Your words:
+> "light needs to be a lot more cinematic !! like check the references you have ! how the camera pans to his face when doing the signs,
+> how he moves his head back, and how his breath starts as a small fire then explodes into a BIG FIRE filling the entire screen !!
+> the fire volume is good tbh and I like how it's filling the screen but it's really low res it's not that believable"
+
+Reference `inbox/madara/footage/b1_fire_signs_and_blow.jpg`, `b3_*`, `b4_*` and `NOTES.md` section b (camera order and timing are
+written there). Done when a film shows, in order: the camera moving to his face, the hand signs, the head pulling back, a small flame,
+then fire filling the screen; and the fire looks sharp up close. Keep how much of the screen it fills.
+
+**A14 (Madara's heavy).** Your words:
+> "his susanno form [...] lacks the texture that makes it pop in the anime or storm games, probably the color but idk you compare and
+> see, but his hits don't really have weight. they should feel heavy but they feel whatever"
+
+Reference `inbox/madara/footage/a1` to `a5` and `stills/`, plus Naruto Storm footage of the same form (find it online). It stays the
+first, half-body form. Put ours beside the reference first and list the differences in colour, see-through glow, the light lines on the
+body, the eyes and the ragged flame blades. For weight, start from `NOTES.md`: dust and rock after a swing last over a second, a still
+pose before the cut, camera shake, a short freeze on contact, a low deep sound. Keep the 1, 1, then 2 at once rhythm. Done when the
+comparison picture matches and the morning page has the film.
+
+**L12.** You said Archer, Welt and especially Madara's fire look low resolution. Find the cause before changing anything. To check:
+the game's window opens at 1280 x 720 (`project.godot`, `window_width_override`), the size of effect pictures when stretched over the
+screen, how character textures are imported, edge smoothing, and the size films are recorded at. Done when the morning page says the
+cause with before and after pictures at full screen. A change that costs a lot of speed goes to you as a question.
+
+**L13, L14 (menu polish).** Your words:
+> "ours is starting to look good but not good enough, check out any of the polished games like HSR, naruto storm, most polished
+> fighting game, I'm not saying copy their UI (although make the UI/UX good enough) but I want the feeling of browsing the menu of an
+> actual polished game not a student project, you feel me?"
+
+L13: watch **video** of menus being used (Star Rail, Naruto Storm 4, Guilty Gear Strive, others), since the feeling is in movement and
+sound. `inbox/ui_references/menus/` has only still pictures; add clips and their sources. Write `docs/plans/ui-polish.md`: what those
+menus do that ours don't (screen changes, highlight movement, sounds, moving backgrounds, big character models, lettering), then build
+slices. Pick one look and say which on the morning page. Build slice 1 on the screen you see most (main menu or team select). L14: the
+remaining slices, one helper each. Files `game/ui/`, `content/ui/`; no other helper works on menu files meanwhile. Short films are
+allowed for these items. Done when the layout test passes, a gamepad still works, and the morning page shows before and after films.
+
 **J1.** Spec `docs/plans/ui-battle-hud.md` (slices 5 and 6). Files `game/battle/` screen pieces, `content/ui/`. Done when its tests pass and
 stills show the boss bar, banner and icons with nothing cut off. No stills were checked here: CHECK FIRST.
 
@@ -87,6 +154,13 @@ his move timelines, the fire shader. Done when tests and the content check pass 
 **A1.** Spec: `~/gameboy-work/helper-3/docs/plans/archer-ultimate.md` (only in that folder until joined), `docs/plans/welt-archer-effects.md`.
 Reference `inbox/archer/references/archer_ultimate.mp4`, `archer_ultimate_activation.mp4`. Files: what the "Unfinished" commit `7c0132d6`
 touches. Done when the shot table's moments all match.
+**Swords (your note of 27 December):** "Archer still uses the damn weird swords in his ult/ubw which doesn't match any references which
+I've banned". Every sword in the ultimate (planted in the ground, flying, the huge ones, the ones around the frame) must be one of the
+models taken from Star Rail (`assets/weapons/archer_field_swords/`, spiral sword, twin blades) and match the footage. Remove the older
+ones: `sword_meshes` in `content/presentation/stage_sets/archer_unlimited_blade_works.tscn` and the gold swords (`archer_ult_volley`,
+`archer_ult_great`, `archer_ult_frame` in `content/presentation/fx_schedules/archer_ultimate.tres`). Shirou's sword field shares these
+files: check his swords against the Unlimited Blade Works anime too and swap any that don't match. Done when a still of each shot sits
+beside the reference with no made-up sword in it.
 
 **A2.** Spec `docs/plans/madara-moves.md` ("Ultimate: Tengai Shinsei"), `pipeline/madara/forms/Madara_Ultimate_TengaiShinsei.form.md`,
 `pipeline/madara/briefs/Madara_design.md` (yours; read only). Reference `inbox/madara/footage/` (`NOTES.md`). CHECK FIRST: the handoff says
