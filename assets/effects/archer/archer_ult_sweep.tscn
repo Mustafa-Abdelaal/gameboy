@@ -1,0 +1,430 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Aura_Cloud_004.png" id="e0"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_clouds.gdshader" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_color.png" id="e2"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_sword.gdshader" id="e3"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_bolt.gdshader" id="e4"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field1.res" id="e5"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field2.res" id="e6"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field3.res" id="e7"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field5.res" id="e8"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field6.res" id="e9"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field4.res" id="e10"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_wipe.gdshader" id="e11"]
+
+[sub_resource type="QuadMesh" id="quad"]
+
+
+[sub_resource type="ShaderMaterial" id="clouds"]
+render_priority = -1
+shader = ExtResource("e1")
+shader_parameter/clouds = ExtResource("e0")
+shader_parameter/places = PackedVector4Array(0.62, 0.22, 1.1, 0.75, 0, 0.3, 0.7, 0.8, 0.3, 0.38, 0.62, 1, 0.82, 0.62, 0.9, 0.6, 0.12, 0.92, 0.9, 0.7, 0.8, 1, 1, 0.6)
+shader_parameter/kinds = PackedVector3Array(1, 0.5, 0.85, 0, 0.85, 0.9, 1, 1.35, 1, 0, 0.8, 0.95, 0, 1.6, 1, 0, 0.9, 1)
+
+[sub_resource type="ShaderMaterial" id="steel"]
+render_priority = 0
+shader = ExtResource("e3")
+shader_parameter/paint = ExtResource("e2")
+shader_parameter/blue_light = 0.5
+
+[sub_resource type="ShaderMaterial" id="trail"]
+render_priority = 1
+shader = ExtResource("e4")
+shader_parameter/bolt_share = 0.0
+shader_parameter/halo = Color(0.12, 0.3, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="wipe"]
+render_priority = 100
+shader = ExtResource("e11")
+shader_parameter/share = 0.0
+
+[sub_resource type="Animation" id="play"]
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Clouds:material_override:shader_parameter/t")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Clouds:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("A:transform")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.11151, 1.525, 0.44279, 0.151, -0.43168, 1.5248, 1.5808, 0.14881, -0.11441, -0.53745, -0.23586, -5.2232), Transform3D(-0.12919, 1.7358, 0.33808, 0.1162, -0.32991, 1.7383, 1.7646, 0.14881, -0.089711, 0.61158, -0.38851, -5.2232), Transform3D(-0.13171, 1.8908, 0.3599, 0.10468, -0.35317, 1.8938, 1.9219, 0.14881, -0.078481, 2.007, -0.59787, -5.2232), Transform3D(-0.14662, 2.1864, 0.45662, 0.025855, -0.45591, 2.1913, 2.2334, 0.14881, 0.0046089, 5.308, -1.0951, -5.2232)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("A:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("B:transform")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.16311, 0.68418, 0.29375, 0.027084, -0.29507, 0.70228, 0.74408, 0.16071, 0.038829, -3.7075, 1.8627, -5.6411), Transform3D(-0.20421, 0.9746, 0.34724, -0.090357, -0.36939, 0.98362, 1.0307, 0.16071, 0.15503, -2.8245, 1.8862, -5.6411), Transform3D(-0.25165, 1.7229, 0.58963, -0.23086, -0.62062, 1.7149, 1.8063, 0.16071, 0.30132, -1.3975, 1.4717, -5.6411), Transform3D(-0.32438, 2.2252, 0.69382, -0.47412, -0.74885, 2.1801, 2.2822, 0.16071, 0.55153, 3.1236, 0.43302, -5.6411)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("B:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("C:transform")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.27696, 1.1029, 0.37321, -0.11488, -0.40763, 1.1194, 1.1586, 0.22321, 0.20019, -0.25019, 1.4847, -7.8348), Transform3D(-0.27965, 1.2809, 0.28528, -0.20825, -0.3313, 1.2834, 1.2957, 0.22321, 0.26786, 1.1921, 1.3702, -7.8348), Transform3D(-0.29429, 1.3754, 0.30081, -0.27004, -0.35675, 1.367, 1.3818, 0.22321, 0.33122, 3.0039, 1.2373, -7.8348), Transform3D(-0.31496, 1.5644, 0.31985, -0.37566, -0.38946, 1.5349, 1.5519, 0.22321, 0.43645, 6.6276, 0.84676, -7.8348)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("C:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("D:transform")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.32717, 1.2578, 0.21496, -0.39448, -0.31074, 1.2178, 1.2135, 0.2381, 0.45383, 2.346, 2.7002, -8.3571), Transform3D(-0.33216, 1.1144, 0.21636, -0.35883, -0.31695, 1.0816, 1.077, 0.2381, 0.42708, 4.6449, 2.3708, -8.3571), Transform3D(-0.34134, 1.2035, 0.23199, -0.40046, -0.33711, 1.1597, 1.1584, 0.2381, 0.46925, 6.9857, 1.9842, -8.3571), Transform3D(-0.35353, 1.219, 0.23209, -0.44354, -0.34951, 1.1602, 1.159, 0.2381, 0.5148, 11.911, 1.3254, -8.3571)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("D:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("E:transform")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.23985, 0.95812, 0.28694, -0.070694, -0.31057, 0.97796, 0.99767, 0.20833, 0.13828, 2.2664, 0.36897, -7.3125), Transform3D(-0.243, 1.0178, 0.24904, -0.10837, -0.27869, 1.0333, 1.0422, 0.20833, 0.1655, 4.0002, 0.20716, -7.3125), Transform3D(-0.2477, 1.0531, 0.2366, -0.13927, -0.2719, 1.0644, 1.0703, 0.20833, 0.19326, 6.1125, -0.03099, -7.3125), Transform3D(-0.25333, 1.0667, 0.21438, -0.1808, -0.25833, 1.0717, 1.0729, 0.20833, 0.23122, 10.423, -0.50728, -7.3125)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("E:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("F:transform")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.13838, 1.1904, 0.23462, 0.099938, -0.22416, 1.1963, 1.2092, 0.15476, -0.072019, -5.5189, 0.75538, -5.4321), Transform3D(-0.14661, 1.3063, 0.22859, 0.060535, -0.22315, 1.3141, 1.3248, 0.15476, -0.034748, -4.9647, 0.72, -5.4321), Transform3D(-0.14078, 1.3114, 0.23853, 0.092149, -0.2297, 1.3173, 1.3297, 0.15476, -0.066032, -4.7861, 0.59435, -5.4321), Transform3D(-0.14791, 1.5533, 0.41617, 0.045994, -0.41367, 1.5603, 1.6074, 0.15476, -0.0063517, -1.187, 0.29451, -5.4321)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("F:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("G:transform")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.19976, 1.2983, 0.26033, -0.1412, -0.28265, 1.3013, 1.3166, 0.16667, 0.17906, -7.2807, 2.2614, -5.85), Transform3D(-0.19285, 1.206, 0.26837, -0.095606, -0.28537, 1.2138, 1.2318, 0.16667, 0.13622, -5.9571, 1.9737, -5.85), Transform3D(-0.18684, 1.2495, 0.28959, -0.066204, -0.30165, 1.2588, 1.2809, 0.16667, 0.1073, -5.5664, 1.7793, -5.85), Transform3D(-0.21443, 1.4665, 0.33815, -0.17969, -0.36407, 1.465, 1.4942, 0.16667, 0.2247, -1.6984, 1.2893, -5.85)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("G:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("H:transform")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0, 0.17, 0.37, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.27814, 1.0263, 0.25629, -0.4353, -0.35256, 0.93949, 0.96415, 0.1369, 0.4981, -1.4272, 2.937, -4.8054), Transform3D(-0.25967, 1.0531, 0.21613, -0.45328, -0.30887, 0.96035, 0.97481, 0.1369, 0.50413, 0.77929, 2.3471, -4.8054), Transform3D(-0.26165, 1.1726, 0.25204, -0.4613, -0.33651, 1.0867, 1.1071, 0.1369, 0.51236, 2.2476, 1.7444, -4.8054), Transform3D(-0.35151, 1.2448, 0.34476, -0.59301, -0.47294, 1.103, 1.1474, 0.1369, 0.67563, 6.6325, 0.87046, -4.8054)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("H:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Wipe:material_override:shader_parameter/share")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0, 0.62, 0.79),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Wipe:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = false
+tracks/19/keys = {
+"times": PackedFloat32Array(0.0, 0.62, 0.79),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherUltSweep" type="Node3D"]
+
+[node name="Clouds" type="MeshInstance3D" parent="."]
+material_override = SubResource("clouds")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("quad")
+
+[node name="A" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.11151, 1.525, 0.44279, 0.151, -0.43168, 1.5248, 1.5808, 0.14881, -0.11441, -0.53745, -0.23586, -5.2232)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e5")
+
+[node name="Trail" type="MeshInstance3D" parent="A"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="B" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.16311, 0.68418, 0.29375, 0.027084, -0.29507, 0.70228, 0.74408, 0.16071, 0.038829, -3.7075, 1.8627, -5.6411)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e6")
+
+[node name="Trail" type="MeshInstance3D" parent="B"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="C" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.27696, 1.1029, 0.37321, -0.11488, -0.40763, 1.1194, 1.1586, 0.22321, 0.20019, -0.25019, 1.4847, -7.8348)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e7")
+
+[node name="Trail" type="MeshInstance3D" parent="C"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="D" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.32717, 1.2578, 0.21496, -0.39448, -0.31074, 1.2178, 1.2135, 0.2381, 0.45383, 2.346, 2.7002, -8.3571)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e8")
+
+[node name="Trail" type="MeshInstance3D" parent="D"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="E" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.23985, 0.95812, 0.28694, -0.070694, -0.31057, 0.97796, 0.99767, 0.20833, 0.13828, 2.2664, 0.36897, -7.3125)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e9")
+
+[node name="Trail" type="MeshInstance3D" parent="E"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="F" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.13838, 1.1904, 0.23462, 0.099938, -0.22416, 1.1963, 1.2092, 0.15476, -0.072019, -5.5189, 0.75538, -5.4321)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e10")
+
+[node name="Trail" type="MeshInstance3D" parent="F"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="G" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.19976, 1.2983, 0.26033, -0.1412, -0.28265, 1.3013, 1.3166, 0.16667, 0.17906, -7.2807, 2.2614, -5.85)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e5")
+
+[node name="Trail" type="MeshInstance3D" parent="G"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="H" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.27814, 1.0263, 0.25629, -0.4353, -0.35256, 0.93949, 0.96415, 0.1369, 0.4981, -1.4272, 2.937, -4.8054)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e7")
+
+[node name="Trail" type="MeshInstance3D" parent="H"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.75, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.75
+mesh = SubResource("quad")
+
+[node name="Wipe" type="MeshInstance3D" parent="."]
+material_override = SubResource("wipe")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("quad")
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("clips")
+}
+autoplay = "play"

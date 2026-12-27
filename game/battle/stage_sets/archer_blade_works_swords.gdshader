@@ -20,6 +20,7 @@ void fragment() {
 	}
 	float rim = pow(1.0 - abs(dot(NORMAL, VIEW)), 2.0);
 	float near = exp(-length(world.xz - burst_at.xz) / edge_metres);
+	float down = smoothstep(0.35, 0.85, normalize(CAMERA_POSITION_WORLD - world).y);  // seen from above they stay dark
 	vec3 color = iron + edge * rim * (0.2 + near * 1.4);
-	ALBEDO = mix(color, far_haze, smoothstep(22.0, 90.0, length(VERTEX)) * 0.8);
+	ALBEDO = mix(color, far_haze, smoothstep(22.0, 90.0, length(VERTEX)) * 0.8 * (1.0 - down * 0.75));
 }

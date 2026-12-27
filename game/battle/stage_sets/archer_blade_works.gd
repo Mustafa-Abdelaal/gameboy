@@ -19,6 +19,8 @@ extends StageSet
 		for part in get_children():
 			if part is GeometryInstance3D and not (part.name in STAYS_UP):
 				(part as GeometryInstance3D).position.y = -value
+			elif part.name == &"Gears":
+				(part as GeometryInstance3D).visible = value <= 0.0  # Star Rail's sky shot has no gears
 ## Where the dome bursts from: Archer, this far out on +Z and this high.
 @export var hero_metres: float
 @export var burst_height: float

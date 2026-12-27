@@ -1,6 +1,6 @@
 shader_type spatial;
-// The blue burst itself, drawn over the whole picture just behind Archer: a bright tufted rim on the edge of the dome and
-// a thin smoky veil streaked outwards inside it.
+// The blue burst itself, drawn over the whole picture just behind Archer: a soft rim with a few bright tufts on the edge of
+// the dome and thin smoke inside it.
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 #include "res://game/battle/stage_sets/archer_blade_works_common.gdshaderinc"
 
@@ -30,15 +30,16 @@ void fragment() {
 	float radius = dome_radius(opened);
 	float far = length(way);
 	vec2 spoke = way / max(far, 0.001);
-	float tuft = cloud_at(spoke * 0.9 + vec2(TIME * 0.11, -TIME * 0.07));
-	float rays = cloud_at(spoke * 1.7 + vec2(far / max(radius, 0.1) * 0.09 - TIME * 0.2, 0.3));
-	float x = far / (radius * (0.88 + tuft * 0.26));
-	// Torn into tufts, with a thin smoke between them.
-	float edge = exp(-pow((x - 1.0) / 0.13, 2.0)) * (0.2 + 0.8 * smoothstep(0.3, 0.65, tuft));
-	float hot = exp(-pow((x - 0.98) / 0.05, 2.0)) * smoothstep(0.52, 0.72, tuft);
-	float inside = smoothstep(0.25, 0.95, x) * (1.0 - smoothstep(0.98, 1.15, x)) * smoothstep(0.38, 0.7, rays);
-	vec3 color = rim * edge * (0.35 + smoothstep(0.35, 0.7, rays)) * rim_strength + rim_hot * hot * rim_strength
-			+ veil * inside * veil_strength + veil * (1.0 - smoothstep(0.0, 1.0, x)) * 0.25;
+	// Soft light on the rim, brightest in a few large tufts, and smoke that rises from him inside it.
+	float x = far / (radius * (0.94 + 0.12 * cloud_at(spoke * 0.5 + vec2(TIME * 0.05, 0.0))));
+	float tuft = cloud_at(spoke * 0.3 + vec2(TIME * 0.06, 0.45));
+	float edge = exp(-pow((x - 1.0) / 0.13, 2.0)) * (0.3 + 0.7 * smoothstep(0.25, 0.65, tuft));
+	float hot = exp(-pow((x - 0.99) / 0.055, 2.0)) * smoothstep(0.5, 0.75, tuft);
+	float curl = cloud_at(spoke * 0.32 + vec2(x * 0.1 - TIME * 0.06, x * 0.05));
+	float smoke = (1.0 - smoothstep(0.0, 0.1, abs(curl - 0.5))) * smoothstep(0.15, 0.4, x) * (1.0 - smoothstep(0.85, 1.0, x));
+	float inside = 1.0 - smoothstep(0.9, 1.05, x);
+	vec3 color = rim * edge * rim_strength + rim_hot * hot * rim_strength * 0.8
+			+ veil * (smoke * 0.45 + inside * 0.16) * veil_strength;
 	color *= 1.0 - smoothstep(0.1, 0.6, -way.y / max(radius, 0.1));  // it is a dome on the ground
-	ALBEDO = color * (1.0 - smoothstep(0.55, 1.0, share));
+	ALBEDO = color * (1.0 - smoothstep(0.6, 0.95, share));
 }
