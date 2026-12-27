@@ -12,7 +12,7 @@ uniform float tall = 13.0;  // metres it shoots up
 uniform float thick = 0.95;  // half of its width, metres
 uniform float shoot = 13.0;  // how fast it comes up
 uniform float bend_far = 3.2;  // metres its top bends over
-uniform float hold = 0.20;
+uniform float hold = 0.12;
 uniform float gone_at = 0.85;
 uniform float rush = 15.0;  // metres per second the flames run upward
 uniform vec3 heart_color = vec3(0.22, 2.3, 3.9);
@@ -49,8 +49,8 @@ void fragment() {
 	float side = 1.0 - abs(p.x + sway) / (wide * (0.10 + 2.0 * ragged));
 	float tip = (top - p.y + (small - 0.5) * 3.0) / 3.0;
 	// holes open from the top down while it still climbs
-	float torn = smoothstep(0.34, 0.62, noise3(q * vec3(1.5, 1.7, 1.0) + 11.0)) * clamp(ending * 1.9 + up * 0.55, 0.0, 1.0);
-	float field = min(side, tip) - torn * 0.9 - ending * 0.45;
+	float torn = smoothstep(0.36, 0.56, noise3(q * vec3(2.2, 1.9, 1.0) + 11.0)) * clamp(ending * 1.9 + up * 0.55, 0.0, 1.0);
+	float field = min(side, tip) - torn * 1.25 - ending * 0.45;
 	field *= smoothstep(0.5, 0.40, abs(UV.x - 0.5));
 	if (field <= 0.0) {
 		discard;

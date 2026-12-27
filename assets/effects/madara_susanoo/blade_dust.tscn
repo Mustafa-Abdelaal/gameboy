@@ -5,12 +5,12 @@
 [sub_resource type="ShaderMaterial" id="look"]
 render_priority = 1
 shader = ExtResource("shader")
-shader_parameter/size = Vector2(16, 13)
+shader_parameter/size = Vector2(16, 19)
 
 [sub_resource type="QuadMesh" id="sheet"]
 material = SubResource("look")
-size = Vector2(16, 13)
-center_offset = Vector3(0, 6.5, 0)
+size = Vector2(16, 19)
+center_offset = Vector3(0, 9.5, 0)
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
@@ -99,62 +99,62 @@ metadata/warm_up = true
 [node name="Sheet0" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, -0.3, -4.5)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-9.5, -9.5, -9.5, 19, 28.5, 19)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 0.3
 instance_shader_parameters/late = 0.09
-instance_shader_parameters/heap = Vector2(6, 12.5)
+instance_shader_parameters/heap = Vector2(6.6, 17.5)
 
 [node name="Sheet1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, -0.3, -2.6)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-9.5, -9.5, -9.5, 19, 28.5, 19)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 1.1
 instance_shader_parameters/late = 0.03
-instance_shader_parameters/heap = Vector2(4.8, 11)
+instance_shader_parameters/heap = Vector2(5.2, 14.5)
 
 [node name="Sheet2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, -0.3, 0.2)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-9.5, -9.5, -9.5, 19, 28.5, 19)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 2.7
 instance_shader_parameters/late = 0.06
-instance_shader_parameters/heap = Vector2(3.4, 5)
+instance_shader_parameters/heap = Vector2(3.4, 6)
 
 [node name="Sheet3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.3, -2.8)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-9.5, -9.5, -9.5, 19, 28.5, 19)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 5.2
 instance_shader_parameters/late = 0.03
-instance_shader_parameters/heap = Vector2(4.8, 11.5)
+instance_shader_parameters/heap = Vector2(5.2, 15)
 
 [node name="Sheet4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, -0.3, -4.3)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-9.5, -9.5, -9.5, 19, 28.5, 19)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 6.8
 instance_shader_parameters/late = 0.08
-instance_shader_parameters/heap = Vector2(6, 12.8)
+instance_shader_parameters/heap = Vector2(6.6, 17.8)
 
 [node name="Sheet5" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, -0.3, 0.1)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-9.5, -9.5, -9.5, 19, 28.5, 19)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 3.9
 instance_shader_parameters/late = 0.07
-instance_shader_parameters/heap = Vector2(3.2, 4.2)
+instance_shader_parameters/heap = Vector2(3.2, 5.4)
 
 [node name="Player" type="AnimationPlayer" parent="."]
 libraries = {
