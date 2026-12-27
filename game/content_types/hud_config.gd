@@ -79,10 +79,9 @@ extends Resource
 @export var ult_pulse_time: float
 @export var ult_glow_width: float
 @export var ult_fill_line_width: float
-## While the ultimate is ready a band of light crosses the orb every ult_shine_every seconds, takes
+## A band of light crosses the orb once when the ultimate becomes ready, takes
 ## ult_shine_time to cross, is ult_shine_width of the portrait wide and leans by ult_shine_lean of it.
 @export var ult_shine_color: Color
-@export var ult_shine_every: float
 @export var ult_shine_time: float
 @export var ult_shine_width: float
 @export var ult_shine_lean: float
@@ -120,6 +119,10 @@ extends Resource
 ## Seconds the lost part takes to shrink away, and the bar to fill up again after a break.
 @export var toughness_loss_time: float
 @export var toughness_refill_time: float
+## While a move is aimed, the blocks it would take fade out and back once in this many seconds (at least 1),
+## down to toughness_preview_dim of the empty colour.
+@export var toughness_preview_time: float
+@export_range(0.0, 1.0) var toughness_preview_dim: float
 
 @export_group("Action bar")
 @export var action_gap: float
@@ -191,6 +194,17 @@ extends Resource
 @export var pip_blink_time: float
 @export var pip_shake_time: float
 @export var pip_shake_pixels: float
+## Casting: the picked button shrinks to action_press_scale and back over action_press_time.
+@export var action_press_time: float
+@export var action_press_scale: float
+## Toughness breaks: its blocks fly toughness_break_spread pixels apart over toughness_break_time (ease is
+## Godot's ease() curve), and the plate shakes sideways toughness_shake_waves times.
+@export var toughness_break_time: float
+@export var toughness_break_spread: float
+@export var toughness_break_ease: float
+@export var toughness_shake_time: float
+@export var toughness_shake_pixels: float
+@export var toughness_shake_waves: float
 ## The key strip's gap to the bottom of the screen.
 @export var strip_bottom: float
 @export var pip_gap: float

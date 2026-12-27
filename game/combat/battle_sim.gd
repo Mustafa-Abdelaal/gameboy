@@ -320,12 +320,14 @@ func can_ultimate(unit: Combatant) -> bool:
 
 
 ## What `move` by `actor` would do to `target`, without changing anything (for the screen):
-## "weakness" (bool), "class_multiplier" and "type_multiplier" (float).
+## "weakness" (bool), "class_multiplier" and "type_multiplier" (float), "layers" (int: shield layers the
+## move would take, see EffectContext.layers_removed).
 func matchup(actor: Combatant, move: MoveData, target: Combatant) -> Dictionary:
 	return {
 		"weakness": EffectContext.hits_weakness(actor, move, target),
 		"class_multiplier": EffectContext.class_multiplier(actor, target, balance),
 		"type_multiplier": EffectContext.type_multiplier(actor, target, balance),
+		"layers": EffectContext.layers_removed(actor, move, target),
 	}
 
 

@@ -105,6 +105,27 @@ static func hits_weakness(attacker: Combatant, used: MoveData, target: Combatant
 	return Attributes.matches(elements_of(attacker, used), target.weaknesses)
 
 
+## The layers left after one hit that leaves the target standing: a weakness hit takes one.
+static func layers_after(layers: int, weak: bool) -> int:
+	return maxi(layers - 1, 0) if weak else layers
+
+
+## How many layers `used` would take from `target` (an opponent of `attacker`, as the picked one),
+## changing nothing. It assumes the target survives every hit: a hit that kills takes no layer, and
+## hits that move on to another enemy after that are not counted.
+static func layers_removed(attacker: Combatant, used: MoveData, target: Combatant) -> int:
+	if used == null or target.is_party() == attacker.is_party() or not target.is_alive():
+		return 0
+	var weak := hits_weakness(attacker, used, target)
+	var left := target.layers
+	for hit in used.hit_count():
+		for effect in used.effects:
+			if effect is DamageEffect and hit < effect.hit_count() \
+					and (effect.target == EffectData.Target.PICKED or effect.target == EffectData.Target.ALL_ENEMIES):
+				left = layers_after(left, weak)
+	return target.layers - left
+
+
 static func class_multiplier(attacker: Combatant, target: Combatant, balance_config: BalanceConfig) -> float:
 	if balance_config.class_table == null:
 		return 1.0
@@ -183,7 +204,7 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 func _lose_layer(target: Combatant) -> void:
 	if target.layers <= 0:
 		return
-	target.layers -= 1
+	target.layers = layers_after(target.layers, true)
 	var lost := BattleEvent.new(BattleEvent.Type.LAYER_LOST)
 	lost.source = caster
 	lost.target = target
