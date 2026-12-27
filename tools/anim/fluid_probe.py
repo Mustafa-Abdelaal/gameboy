@@ -107,7 +107,7 @@ def summary(data, lines):
     out = {"pictures": len(move)}
     for what in ("body", "weapon", "camera"):
         mine = [x for x in k if x[1] == what]
-        out[what + " jerks"] = "%d, worst %.3g" % (len(mine), max([x[2] for x in mine], default=0))
+        out[what + " jerks"] = "%d, worst %.4g" % (len(mine), max([x[2] for x in mine], default=0))
     for what in ("body", "weapon", "camera", "cloth"):
         s = stops(lines, what)
         out[what + " stands still"] = "%.2f s in %d stretches" % (sum(b - a for a, b in s), len(s))
@@ -132,7 +132,7 @@ def main():
     print("\n%-28s %-26s %s" % (data["hero"] + " " + data["move"], "now", "before" if old else ""))
     for key, value in now.items():
         print("%-28s %-26s %s" % (key, value, old.get(key, "")))
-    print("jerks at (seconds, part, size): " + ", ".join("%.2f %s %.3g" % x for x in k[:60]))
+    print("jerks at (seconds, part, size): " + ", ".join("%.2f %s %.4g" % x for x in k[:60]))
     for what in ("body", "weapon", "camera"):
         print(what + " still: " + ", ".join("%.2f-%.2f" % s for s in stops(lines, what)))
 

@@ -47,14 +47,14 @@ size_from = 1
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 45
+frame = 62
 anchor = 0
 look_at = 1
-back = 4.2
-side = 1.8
+back = 4.35
+side = 1.82
 height = 1.45
 look_height = 0.74
-look_share = 0.42
+look_share = 0.44
 fov = 24.0
 ease = 2
 size_from = 1
@@ -62,6 +62,7 @@ size_from = 1
 [resource]
 script = ExtResource("1")
 fps = 30
+flows = true
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3")])
 return_shot = &""
 heroes_only = true

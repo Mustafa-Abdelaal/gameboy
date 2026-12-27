@@ -105,6 +105,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Shake: multiplies the tier's strength (0 = 1). Speed: the world's speed (1 = normal, 0.2 = a fifth).
 ## Light: how strong (1 = StageCueConfig's own). Dim: the share of the arena's light it takes away. Gust: how strong (1 = StageCueConfig's own).
 ## Jolt: how hard the arena and the camera shake (1 = StageCueConfig's own).
+## Hitstop: the share of its own pace the attacker keeps while the target stands still (0 = it stands still too).
 @export var amount: float
 ## Vfx with a name: where the named effect plays. Light: where the light stands.
 @export var place: Place = Place.TARGET

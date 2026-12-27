@@ -7,7 +7,10 @@ extends RefCounted
 ## clock, so a freeze holds the weapon too. The weapon starts free; the last point must be free.
 
 ## linear: steady. in: starts slowly. out: ends slowly. in_out (when none is written): both. cut: at once on that frame.
-const EASES: Array[StringName] = [&"linear", &"in", &"out", &"in_out", &"cut"]
+## flow: neighbouring flow lines are one smooth curve (FlowCurve), so the weapon passes their holds without stopping; it
+## stands still only where such a row begins and ends. How to use it: docs/animation/fluidity.md.
+const FLOW := &"flow"
+const EASES: Array[StringName] = [&"linear", &"in", &"out", &"in_out", &"cut", FLOW]
 
 var frames := PackedInt32Array()
 var holds: Array[StringName] = []
@@ -41,6 +44,21 @@ func at(frame: float) -> Array:
 	return [before, before, 0.0]
 
 
+## On a flow line: the holds ahead of and behind the two of `at` and the frames of all four, [hold, hold, frame, frame,
+## frame, frame]. An empty hold name = the curve begins or ends there. Not on a flow line: an empty list.
+func flow_at(frame: float) -> Array:
+	for i in frames.size():
+		if frame < frames[i]:
+			if eases[i] != FLOW:
+				return []
+			var goes_on := i + 1 < frames.size() and eases[i + 1] == FLOW
+			var from := 0 if i == 0 else frames[i - 1]
+			var came := i > 0 and eases[i - 1] == FLOW and from > 0
+			var first := WeaponHolds.FREE if i < 2 else holds[i - 2]  # tune-ok
+			return [first if came else &"", holds[i + 1] if goes_on else &"", (0 if i < 2 else frames[i - 2]) if came else from, from, frames[i], frames[i + 1] if goes_on else frames[i]]  # tune-ok
+	return []
+
+
 static func _eased(k: float, ease_name: StringName) -> float:
 	match ease_name:
 		&"in":
@@ -49,7 +67,7 @@ static func _eased(k: float, ease_name: StringName) -> float:
 			return 1.0 - (1.0 - k) * (1.0 - k)
 		&"cut":
 			return 0.0
-		&"linear":
+		&"linear", FLOW:
 			return k
 	return smoothstep(0.0, 1.0, k)
 

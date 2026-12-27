@@ -89,6 +89,18 @@ func test_freeze_holds_clip_and_coat() -> void:
 	assert_float(view.clip_position(clip)).is_greater(pos_before)
 
 
+func test_a_freeze_can_let_the_body_go_on_slowly() -> void:
+	var view := _make_view()
+	var clip: StringName = await _start_attack(view)
+	await _frames(view, FRAMES_BEFORE_FREEZE)
+	var before := view.clip_position(clip)
+	view.freeze_body(FREEZE_FRAMES * STEP, 0.5)
+	assert_float(view.time_factor()).is_equal(0.5)
+	await _frames(view, FREEZE_FRAMES)
+	assert_float(view.time_factor()).is_equal(1.0)
+	assert_float(view.clip_position(clip) - before).is_equal_approx(FREEZE_FRAMES * STEP * 0.5, STEP)
+
+
 func test_coat_keeps_its_momentum_through_a_freeze() -> void:
 	var straight := _make_view()
 	await _start_attack(straight)

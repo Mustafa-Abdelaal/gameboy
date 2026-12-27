@@ -2,6 +2,87 @@
 
 How Welt's basic, light and heavy were brought closer to Honkai: Star Rail, and how to do the same to another hero.
 
+**In one sentence:** a move looks stiff when something in the picture stops and starts again, so find every stop with
+the probe, and replace it by one curve, or by a small slow movement.
+
+## Words used here
+
+- **Clip:** a recorded body movement that is played on the hero's skeleton.
+- **Hold:** a named position of the weapon (`content/presentation/weapon_holds/<hero>.tres`). A **steer path** is the
+  list of holds a move goes through, one line per hold: `"<frame> <hold> <how it gets there>"`.
+- **Camera key:** a named position of the camera at one frame. A **camera move** is a list of keys. A **cut** is two
+  keys on the same frame: the picture changes at once.
+- **Hit-stop:** a short freeze of both fighters at a hit. It gives the hit weight.
+- **Follow-through:** what goes on moving after the body has stopped: coat, scarf, hair, weapon.
+- **Frame:** 1/30 of a second in timelines and camera moves. (Effect lists that say `contact-N` count 60 a second.)
+- **Jerk:** the speed changes so much from one picture to the next that the eye sees a jolt.
+
+## What makes Star Rail look fluid
+
+Read from its films picture by picture (60 a second):
+
+1. **Something always moves.** When the body holds a pose, the coat, the weapon or the camera still drifts.
+2. **One action is one curve.** The weapon speeds up, passes through and slows down. It never pauses at the poses between.
+3. **The camera has one intention per shot:** creep in, swing wide, or ease back. It stops at the end, not on the way.
+4. **Fast moments are allowed to be very fast.** Fluid does not mean slow: the whip of Welt's arm takes 0.15 s. It is
+   smooth because what comes before and after fits to it.
+5. **After a hit the target stops and the attacker settles.** His coat and scarf swing on.
+
+## The steps
+
+1. **Measure before changing anything.**
+   `tools/heavy.sh tools/anim/fluid_probe.sh <hero> <basic|light|heavy> <before.json>`, then
+   `python3 tools/anim/fluid_probe.py <before.json>`. It plays the move without a window and prints, for the body, weapon,
+   camera and cloth: how often each jerks, how long each stands still, and at which second. It takes a minute, a film
+   takes much longer. Keep the before file. The limits it uses are at the top of the `.py` file.
+2. **Look at the reference at those seconds**, picture by picture, and write a shot table (as below) before building.
+   No footage of this hero? See "Heroes without Star Rail footage".
+3. **Check the clip first.** If the *body* jerks in the middle of the move, away from a camera cut or a hit, or stands still for
+   more than 0.2 s before the hit, the clip or its pace is at fault; fix that first (`docs/animation/move-brief.md`).
+   Welt's body was fine, so his clips were not touched.
+4. **Put the weapon on one curve.** In the steer path write `flow` instead of `linear` or `in_out`:
+   - neighbouring `flow` lines are one smooth curve through all their holds. It rests only where the row of `flow` lines
+     begins and ends, and where the weapon turns back. It never swings past a hold;
+   - keep the turn going one way. Two holds 180 degrees or more apart: add one between, or it takes the short way round;
+   - give holds that are one swing about even spacing; bunch them where it should be slow;
+   - never write the same hold twice to "wait". Make a second hold 5 to 15 degrees further (Welt: `raise_on`,
+     `aim_on`, `beside_on`) and flow to it. Below 10 degrees a second looks like standing still.
+5. **Put the camera on one curve.** Set `flows = true` in the camera move. The keys stay where they are, but the camera
+   passes them. Then:
+   - put the last key *after* the frame where the timeline hands over to the idle camera, so it is still drifting then;
+   - spread a big change of place over at least 10 frames with a key in the middle of the speed-up (Welt's heavy: 2 m in 4
+     frames became 2 m in 19 frames), or make it a cut;
+   - a cut stays a cut, and the camera is already moving when the new picture starts;
+   - it does not work with orbit keys or `even_turn` (the content check says so).
+6. **Let the attacker go on through his own hit-stop.** Give the `hitstop` cue an `amount`: the share of his own pace the
+   attacker keeps while the target stands completely still. 0.35 for a heavy, 0.7 for a quick light. The length is
+   unchanged, so the hit keeps its weight. Leave it out when the weapon is *inside* the target (a sword that bites): there
+   both must stop.
+7. **Give the cloth a reason to move.** Add a `gust` cue on the hero himself (`who = 1`): a push of air through coat and
+   scarf. Welt: `away`, strength 0.5 (basic), 0.6 (light), 1.0 (heavy) for 10 to 14 frames at the hit, and a small `up`
+   of 0.3 in the close-up. It needs cloth bones that swing; the probe says how many ends ever move.
+8. **Measure again, with the before file next to it:** `python3 tools/anim/fluid_probe.py <now.json> <before.json>`.
+   Only then film, at normal speed, and compare with the reference.
+
+**Not every jerk is a fault.** Leave these: the first two pictures of a move that starts with a cut, a camera shake at a hit
+(the probe shows it as even numbers around 0.9 and 1.8), and a real fast swing. Leave a weapon still when it is planted
+in the ground, as Star Rail does.
+
+**Keep in step:** if a contact frame or the length of a move changes, the effects, sounds and damage numbers must move with
+it. For Welt none changed.
+
+## Heroes without Star Rail footage (Madara, Alice)
+
+- Take the *poses and the order of events* from their own reference (anime or game), and the *way of moving* from the
+  five points above. Use a Star Rail hero with the same kind of move as the measure for speed: probe Welt's or Archer's
+  finished move and aim for the same or fewer jerks and stops.
+- Drawn animation holds a pose for 2 or 3 pictures on purpose. Copy the pose, not the hold: let it drift.
+- **Alice and Archer** have no steer path in basic, light and heavy, so step 4 does not apply until they get holds; for
+  them begin with steps 3, 5 and 6. **Madara** has a steer path in his light only.
+- **Madara's and Alice's heavies** have six camera moves each. Every handover between two moves is a stop
+  or a cut: join the ones that are one shot into one move with `flows = true`.
+- Their clips come from other sources than Star Rail, so step 3 matters most there.
+
 ## Worked example: Welt's shot table (written before building)
 
 The clips themselves are fine: they are Star Rail's own, 60 poses a second, played evenly. What stops and starts is
@@ -16,8 +97,8 @@ Seconds count from the start of the move. References: `inbox/welt/references/` (
 | Basic 0.95-1.8, cane planted | cane stands still; scarf, coat and camera go on | same cane; camera almost still from 1.45 (0.03 m/s) | camera eases back to the end, a push of air through the coat at the hit |
 | Light 0.0-0.8, twirl and charge | cane goes round without a stop, body drifts, camera creeps in | cane still 0.07-0.18 and 0.53-0.78, camera stops three times | twirl on one curve, slow float while charging, camera one creep in |
 | Light 0.8-1.05, arm whips across | cane follows the arm through, camera swings wide in 0.15 s | cane jumps 160 degrees in one picture at 1.02 | the same turn spread over the whip; same fast camera swing |
-| Light 1.05-2.4, after the hits | body slows down, coat and scarf swing on, nothing freezes | everything exactly still for 0.2 s, then the cane is dead still | the enemy freezes, Welt goes on slowly; cane sinks a few degrees; air through the coat |
+| Light 1.05-2.4, after the hits | body slows down, coat and scarf swing on, nothing freezes | body, cane and cloth exactly still for 0.2 s, then the cane is dead still | the enemy freezes, Welt goes on slowly; cane sinks a few degrees; air through the coat |
 | Heavy 0.0-0.65, face shot | (the technique film has no face shot; Star Rail's close-ups always keep drifting) | nearly a photo from 0.3 to 0.55 | steady push in, coat and hair moving |
 | Heavy 0.65-0.9, cane sweep | one hard sweep, whole body in it | same, fast and hard | unchanged |
 | Heavy 0.9-1.4, the crush | camera rises and comes back without a stop | camera crawls, stops at 1.28, then leaps 2 m in 0.13 s | one move that speeds up into the hit |
-| Heavy 1.4-2.5, after the hit | body and coat settle slowly, camera drifts on | all still for 0.2 s, camera almost still from 2.1 | the enemy freezes for the full time, Welt settles slowly through it; camera drifts to the end |
+| Heavy 1.4-2.5, after the hit | body and coat settle slowly, camera drifts on | body, cane and cloth still for 0.2 s, camera almost still from 2.1 | the enemy freezes for the full time, Welt settles slowly through it; camera drifts to the end |
