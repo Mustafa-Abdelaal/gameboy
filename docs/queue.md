@@ -42,7 +42,7 @@ they name starts again.
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
 | A8 Jotaro's basic | READY | any | Opus | L7 (stills) |
-| A9 Mash's basic, then light | READY, CHECK FIRST | any | Opus | M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
+| A9 Mash's basic, then light | READY, CHECK FIRST | any | Opus | M3 |
 | A10 Shirou's pipe and reinforced pipe basics | READY, CHECK FIRST | any | Opus | M4 |
 | Archer's and Welt's basic, light, heavy | You looked: better, not fluid enough | | | A11, A13 |
 | Madara's moves | You looked: stiff, light and heavy fall short | | | A12, A14, A15 |
@@ -54,8 +54,8 @@ they name starts again.
 |---|---|---|---|---|
 | M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
 | M2 Face check for the other heroes | FOR OWNER | joined | Sonnet | List: `docs/research/faces-2026-12-28.md`. Jotaro's and Gintoki's open mouths still look wrong |
-| M3 Mash: shield on the right arm, sword in its scabbard | RUNNING | helper-5 | Sonnet | |
-| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | |
+| M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
+| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Built, in its last tests |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
@@ -72,7 +72,7 @@ they name starts again.
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | |
-| L6 Kenshiro reference pictures and notes (no kit ideas) | READY | any | Sonnet | |
+| L6 Kenshiro reference pictures and notes (no kit ideas) | RUNNING | no folder needed | Sonnet | |
 | L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | |
 | L8 Jotaro: the stand shows only during his moves | RUNNING | helper-1 | Sonnet | Built, in its last tests |
 | L9 Jotaro: kit data | READY | any | Sonnet | |
