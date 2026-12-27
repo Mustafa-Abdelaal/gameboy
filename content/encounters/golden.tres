@@ -8,9 +8,9 @@
 [ext_resource type="Resource" path="res://content/enemies/flame_reaver.tres" id="6_tyrant"]
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="7_char"]
 [ext_resource type="Resource" path="res://content/characters/welt.tres" id="8_welt"]
-[ext_resource type="Resource" path="res://content/characters/saber.tres" id="9_saber"]
+[ext_resource type="Resource" path="res://content/characters/alice.tres" id="9_alice"]
 [ext_resource type="Resource" path="res://content/characters/archer.tres" id="10_archer"]
-[ext_resource type="Resource" path="res://content/characters/mydei.tres" id="11_mydei"]
+[ext_resource type="Resource" path="res://content/characters/madara.tres" id="11_madara"]
 
 [ext_resource type="Resource" path="res://content/stages/obsidian_duel.tres" id="stage"]
 
@@ -30,6 +30,6 @@ id = &"golden"
 display_name = "The Golden Battle"
 stage = ExtResource("stage")
 enemies = Array[ExtResource("3_enemy")]([])
-party = Array[ExtResource("7_char")]([ExtResource("8_welt"), ExtResource("9_saber"), ExtResource("10_archer"), ExtResource("11_mydei")])
+party = Array[ExtResource("7_char")]([ExtResource("9_alice"), ExtResource("10_archer"), ExtResource("8_welt"), ExtResource("11_madara")])
 waves = Array[ExtResource("2_wave")]([SubResource("wave_1"), SubResource("wave_2")])
 start_energy_share = 0.7

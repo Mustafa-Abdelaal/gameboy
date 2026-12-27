@@ -107,6 +107,11 @@ static func save_audio(master: float, music: float, sfx: float) -> void:
 	cfg.save(_path())
 
 
+## False on a first start, before any squad was saved (an emptied squad still counts as saved).
+static func has_squad() -> bool:
+	return _open().has_section_key("squad", "ids")
+
+
 static func load_squad() -> PackedStringArray:
 	var value: Variant = _open().get_value("squad", "ids", PackedStringArray())
 	var ids := PackedStringArray()

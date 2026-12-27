@@ -184,7 +184,7 @@ func test_the_encounter_party_replaces_the_squad_and_leaves_it_saved() -> void:
 func test_golden_party_is_the_four_heroes_and_endless_is_unchanged() -> void:
 	var golden := registry.encounter(&"golden")
 	var run := EndlessRun.new(registry.endless(), registry.balance(), [], 7, golden)
-	assert_array(_ids(run.squad)).contains_exactly([&"welt", &"saber", &"archer", &"mydei"])
+	assert_array(_ids(run.squad)).contains_exactly([&"alice", &"archer", &"welt", &"madara"])
 	RunSetup.squad.clear()
 	var endless := EndlessRun.new(registry.endless(), registry.balance(), [], 7)
 	assert_array(_ids(endless.squad)).contains_exactly(registry.endless().squad.map(
