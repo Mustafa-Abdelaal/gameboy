@@ -175,3 +175,5 @@ opening_move = &"opening"
 kill_fov_kick = -3.0
 kill_fov_time = 0.35
 victory_panel_delay = 1.0
+victory_spacing = 0.9
+victory_step_back = 0.25

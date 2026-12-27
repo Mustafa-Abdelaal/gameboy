@@ -150,12 +150,12 @@ Replaces the `show_turn(null, false)` cut to `overview` in `_start_wave()` (`bat
 - 2.5 s slow push while the enemies walk in; `return_shot` empty, the first TURN_STARTED glides to idle A. `TALLEST` here means the tallest unit on the field, so the boss sets the room.
 
 ### Victory (move `victory_pose`)
-After `kill_finish` ends, a cut to the front of the party: all four front-row heroes shown (they are hidden while not acting today) playing their victory clips (G03 lookup). The end panel appears 1.0 s in.
+After `kill_finish` ends, a cut to the front of the party, as on Star Rail's win screen. The living heroes are moved side by side facing the camera (`victory_spacing`, `victory_step_back` in the rig; looks only), the fallen are hidden, and they play their victory clips (a skin's `victory_fx` with it). The shot starts on the hero who landed the last hit and pulls out to all of them by 1.2 s, left of the result panel, which appears 1.0 s in. Capture: `--golden --startwave=2 --autoplay=1 --endnow=<living heroes>`.
 
-| key | frame | anchor / look_at | back | side | height | look_share | look_height | roll | fov | path, ease | size_from |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 0 | PARTY_CENTRE / PARTY_CENTRE | -6.0 | 1.2 | 1.3 | - | 1.15 | 0 | 34 | LINE, LINEAR | TALLEST |
-| 1 | 75 | PARTY_CENTRE / PARTY_CENTRE | -5.0 | 2.6 | 1.1 | - | 1.15 | -2 | 32 | ORBIT, SINE_IN_OUT | TALLEST |
+| key | frame | anchor / look_at | back | side | height | look_height | fov | path, ease | screen_place x |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | ACTOR / ACTOR | -3.6 | 0.35 | 1.35 | 1.2 | 30 | LINE, LINEAR | -0.12 |
+| 1 | 36 | PARTY_CENTRE / PARTY_CENTRE | -5.9 | 0.45 | 1.15 | 1.0 | 30 | LINE, SINE_IN_OUT | 0.055 |
 
 ### Ultimate (G27; timeline `ultimate_template.tres` runs at 100 fps, contact at frame 169)
 Today only the field of view moves (`effects_player.gd`, the `zoom` tween); G27 sets `ult_fov_zoom` to 0 in `content/presentation/vfx.tres` so it doesn't shrink every key below. Three moves, `return_shot` empty; a LAST_HIT `camera_shot` cue `idle` at +50 (0.5 s) brings it home.

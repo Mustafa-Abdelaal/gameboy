@@ -1127,7 +1127,13 @@ func play_moment_fx(look: MomentFx) -> void:
 	add_child(holder)
 	var tween := holder.create_tween()
 	tween.tween_interval(maxf(look.delay, 0.001))  # tune-ok
-	tween.tween_callback(func() -> void: holder.add_child(look.scene.instantiate()))
+	tween.tween_callback(func() -> void:
+		var shown := look.scene.instantiate() as Node3D
+		if shown is SceneFx:
+			shown.size_scale = look.size
+		holder.add_child(shown)
+		if look.part != &"":
+			shown.global_position = follow_point(look.part))
 	tween.tween_interval(look.seconds)
 	tween.tween_callback(holder.queue_free)
 

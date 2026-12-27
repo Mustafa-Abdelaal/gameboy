@@ -14,6 +14,16 @@
 [ext_resource type="Resource" path="res://content/presentation/alice_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/alice_heavy_repeat.tres" id="tl_heavy_repeat"]
 [ext_resource type="Texture2D" path="res://assets/icons/alice.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="fx"]
+[ext_resource type="PackedScene" path="res://content/presentation/effects/alice_spark_hit.tscn" id="snap_spark"]
+
+[sub_resource type="Resource" id="snap"]
+script = ExtResource("fx")
+scene = ExtResource("snap_spark")
+seconds = 0.8
+delay = 0.9
+part = &"L_hand"
+size = 0.13
 
 [resource]
 script = ExtResource("script")
@@ -68,6 +78,7 @@ moments = {
 &"victory": &"custom/Alice_Victory"
 }
 ultimate_takeover = ExtResource("ult_takeover")
+victory_fx = SubResource("snap")
 hurt_sound = &"alice_vo_hurt"
 hurt_heavy_sound = &"alice_vo_hurt_heavy"
 defeat_sound = &"alice_vo_die"
