@@ -293,14 +293,14 @@ func _build_debris(rng: RandomNumberGenerator) -> void:
 	var shapes: Array[ArrayMesh] = []
 	for k in 5:  # tune-ok
 		var outline := PackedVector2Array()
-		for i in 6:  # tune-ok
-			outline.append(Vector2.from_angle(TAU * i / 6.0) * rng.randf_range(0.25, 0.65))  # tune-ok
+		for i in 9:  # tune-ok
+			outline.append(Vector2.from_angle(TAU * i / 9.0) * rng.randf_range(0.12, 0.65))  # tune-ok
 		shapes.append(_flat(outline))
 	for i in _look.rock_count:
 		var node := _mesh(_aim, shapes[i % shapes.size()], rock)
 		_rocks.append({"node": node, "x": (i + rng.randf()) / _look.rock_count * 2.0 - 1.0, "back": rng.randf_range(2.0, 4.5),  # tune-ok
 				"born": rng.randf(), "up": rng.randf_range(1.5, 6.5), "out": rng.randf_range(-2.5, 2.5),  # tune-ok
-				"size": rng.randf_range(0.5, 1.6), "spin": rng.randf_range(-9.0, 9.0)})  # tune-ok
+				"size": rng.randf_range(0.2, 0.95), "spin": rng.randf_range(-9.0, 9.0)})  # tune-ok
 	var lens := QuadMesh.new()
 	lens.center_offset = Vector3(0, 0.5, 0)  # tune-ok
 	var pale := _fire(STREAK_SHADER)

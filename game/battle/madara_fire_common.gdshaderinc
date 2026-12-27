@@ -35,9 +35,11 @@ vec4 fire(vec2 m, float depth, vec2 reach, float seed, float cool, float heart, 
 	share.x *= 1.35 - 0.35 * min(share.y * 2.5, 1.0);
 	// Every petal goes out at its own moment; just before, only its yellow is left.
 	float last = texture(petal_roots, vec2(root_at.x, -root_at.y)).g * 0.75 + 0.25 * (1.0 - min(share.y, 1.0)) - gone * 1.1;
-	// Outside the outline a petal thins out towards its own middle, so its end is a point and no loose scrap floats off.
-	float over = length(vec2(m.x, max(m.y, 0.0)) / max(reach, vec2(0.001))) - 1.12;
-	if (dot(share, share) > 1.0 || over > 0.42 * s.r || (gone > 0.0 && last < 0.1 * (1.0 - s.r))) {
+	// The outline breaks into pointed tongues that move with the fire, and outside it a petal thins out towards its own
+	// middle: the edge of the wall is never a smooth arc, its ends are points and no loose scrap floats off.
+	float tongue = 1.0 - abs(fract(atan(p.x, p.y) * 7.0 + soft.x * 1.6 + seed * 7.0 - flow * 0.4) * 2.0 - 1.0);
+	float over = length(vec2(m.x, max(m.y, 0.0)) / max(reach, vec2(0.001))) - 1.0 - 0.34 * tongue * tongue;
+	if (dot(share, share) > 1.0 || over > 0.26 * s.r || (gone > 0.0 && last < 0.1 * (1.0 - s.r))) {
 		return vec4(0.0, 0.0, 0.0, -1.0);
 	}
 	float patches = texture(petals, m / vec2(depth * 7.0, depth * 5.0) + vec2(seed * 3.0, -flow * 0.4)).g;
