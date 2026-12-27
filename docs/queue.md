@@ -74,7 +74,7 @@ they name starts again.
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | READY | any | Sonnet | |
 | L7 Jotaro: references, voices, sounds | READY | any | Sonnet | |
-| L8 Jotaro: the stand shows only during his moves | RUNNING | helper-1 | Sonnet | |
+| L8 Jotaro: the stand shows only during his moves | RUNNING | helper-1 | Sonnet | Built, in its last tests |
 | L9 Jotaro: kit data | READY | any | Sonnet | |
 | L10 Mash: her sounds and camera play with no target | READY, CHECK FIRST | any | Sonnet | |
 | L11 Shirou: references | READY, CHECK FIRST | any | Sonnet | |
