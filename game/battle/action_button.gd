@@ -107,6 +107,16 @@ func _grow(picked: bool) -> void:
 	_grow_tween.tween_method(_set_diameter, _diameter, _base_diameter(picked), _hud.action_grow_time)
 
 
+## The cast: the button presses in and comes back (the bar fades meanwhile; nothing waits for it).
+func press_in() -> void:
+	if not is_inside_tree():
+		return
+	var tween := create_tween()
+	var half := _hud.action_press_time / 2.0  # tune-ok
+	tween.tween_property(self, "scale", Vector2.ONE * _hud.action_press_scale, half)
+	tween.tween_property(self, "scale", Vector2.ONE, half)
+
+
 func _has_point(point: Vector2) -> bool:
 	return point.distance_to(size / 2.0) <= _diameter / 2.0  # tune-ok
 

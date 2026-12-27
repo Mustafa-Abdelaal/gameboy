@@ -8,6 +8,7 @@
    and each triangle gets its own square of a new picture, so no two places share paint.
 2. Mouth: the closed mouth is an invisible slit, so smile and frown did not show. A thin line is added along both
    lips; it copies their face shapes, so it follows every expression.
+The inside of the open mouth is painted dark.
 The hair and the tan are also made a little deeper, so they stay auburn and tan in the game's light.
 It also writes each bone as position and turn instead of one matrix, so the pipeline can read where the bones are.
 """
@@ -19,6 +20,8 @@ from PIL import Image
 SHADOW = np.array([0.79, 0.72, 0.72])  # shadow tan / lit tan in the 2D pictures
 LIGHT = np.array([1.05, 1.05, 1.04])
 LINE_RGB = (112, 58, 48)
+# The download paints the inside of the mouth salmon and the tongue pale pink: open, it read as a pink blob, like lipstick.
+MOUTH_RGB = {(237, 115, 119): (112, 48, 44), (255, 175, 200): (200, 104, 100)}
 # Our warm stage light and toon shading lift the download's colours to orange; deeper ones land on auburn and tan.
 HAIR_TONE = np.array([0.74, 0.68, 0.74])
 TAN_TONE = np.array([0.80, 0.79, 0.85])
@@ -231,6 +234,17 @@ def plain_bones(m):
         node["translation"], node["rotation"] = g[:3, 3].tolist(), [float(x), float(y), float(z), float(w)]
 
 
+def mouth_colours(m):
+    mat = next(i for i, x in enumerate(m.j["materials"]) if x["name"] == "mouth")
+    pic = np.asarray(m.picture(mat)).copy()
+    for old, new in MOUTH_RGB.items():
+        pic[np.abs(pic.astype(int) - old).max(2) < 8] = new
+    png = io.BytesIO()
+    Image.fromarray(pic).save(png, "PNG")
+    tex = m.j["materials"][mat]["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    m.j["images"][m.j["textures"][tex]["source"]]["bufferView"] = m.view(png.getvalue())
+
+
 def mouth_line(m):
     face = next(x for x in m.j["meshes"] if x["name"] == "Face")
     names = [x["name"] for x in m.j["materials"]]
@@ -280,6 +294,7 @@ if __name__ == "__main__":
     paint_clothes(model)
     deepen_hair(model)
     mouth_line(model)
+    mouth_colours(model)
     plain_bones(model)
     model.save(Path(sys.argv[2]))
     print("saved " + sys.argv[2])

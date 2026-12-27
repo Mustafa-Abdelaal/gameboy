@@ -136,3 +136,65 @@ After joining new work into a folder, run the import (Godot reading in new files
 before films of Welt had no glow, sky or vortex: the script that plays effects used a new class that Godot had not
 registered yet, so it did not load and every effect was skipped without an error on screen. Check that both films show the
 same effects. If they don't, the film flatters the change.
+
+## Worked example: Archer's shot table (written before building)
+
+His clips are Star Rail's own too, and he has no steer path in these three moves. What stops and starts is the camera,
+the freeze at each hit, one jump inside the light's clip, and a long held pose in the heavy that nothing moves around.
+References: `inbox/archer/references/` (basic, followup = our light, skill = our heavy). Seconds are of our own move.
+
+| Move, moment | What the reference shows | What ours shows today (measured) | What ours will show |
+|---|---|---|---|
+| Basic 0.0-0.25, dash | the camera flies along with him, he stays about 40% of the picture high | camera leaps up to 68 m/s, then brakes to a stop at once | the same dash, speeding up and braking over more pictures |
+| Basic 0.25-0.7, crouch and first cut | the camera keeps creeping closer, he grows | camera nearly still (0.04 m/s), then four jolts while it backs off | one slow creep that turns into the backing off, no stop |
+| Basic 0.8, second cut | he goes straight through into the deep lunge | body, blades and coat exactly still for 0.08 s | the target freezes; his blades go on through it slowly, his coat swings |
+| Basic 0.8-1.5, lunge with the X | he sinks on, the picture keeps drifting | camera 0.04 m/s | a visible slow drift, one direction |
+| Basic 1.5-2.1, leap back | camera goes with the leap, then a cut to the waiting view | goes, stops, goes, stops | one path to the end |
+| Light 0.0-0.23, face | slow push in | same, small | a little more push, already moving after the cut |
+| Light 0.23-0.77, swords fly out | camera flies far back, fast at first, slower and slower | flies back at 33 m/s and stops dead at 0.4 s | the same speed at the start, running out slowly |
+| Light 0.77-1.5, view of the target | swords cross; the camera barely creeps | target view creeps, good; his clip jumps 0.3 s ahead at 1.23 and freezes 0.17 s | creep stays; no jump and no full stop in his clip |
+| Light 1.5-2.2, shards and lightning | very slow drift, never dead still | slows to 0.03 m/s | drift to the end |
+| Heavy 0.3-0.77, close-up, bow overhead | he lowers the bow, camera drifts | body, bow and coat dead still from 0.28 to 1.78 | camera pushes in clearly; hair and coat blow |
+| Heavy 0.77-1.17, aim, going red | slow drift, hair moves | camera 0.04 m/s | clear drift, hair and coat blow |
+| Heavy 1.17-2.3, side view, red to blue | he is smaller, coat blows hard in the charge, camera drifts | nothing on him moves, he fills more of the picture | wider view, steady drift, strong wind up through the coat |
+| Heavy, lightning at about 2.0 s | long unbroken bolts that fade at their ends | straight vertical steps in the line, one end cut off square | joined bends, soft ends |
+| Heavy 2.8-3.3, three hits | flash after flash, he is hardly in the picture | body and coat still for 0.15 s three times | target freezes, he goes on slowly, a push of air away from the blast |
+| Heavy 3.1-4.1, red dome | he stands left, 55-60% high, feet in the picture, coat blowing, camera drifts | he is larger, feet cut off, coat still, camera 0.04 m/s | whole body in the picture, coat blowing, slow drift |
+| Heavy 4.1-6, back home | cut to the waiting view | camera 0.04 m/s for two seconds | slow drift to the end |
+
+### Archer's result, measured with the probe (before, then after)
+
+A jerk is a speed change too big for one picture. "Still" is time spent with nothing of that kind moving.
+
+| Measure | Basic | Light | Heavy |
+|---|---|---|---|
+| Body still | 0.08 s, 0 | 0.17 s, 0 | 1.95 s, 2.15 s |
+| Weapon still | 0.08 s, 0 | 0.17 s, 0.23 s | 4.12 s, 4.12 s |
+| Cloth and hair still | 0.08 s, 0 | 0.17 s, 0 | 2.82 s, 0.55 s |
+| Body jerks | 39, 37 | 6, 16 | 12, 12 |
+| Weapon jerks | 30, 29 | 0, 6 | 2, 2 |
+| Camera jerks | 51, 45 | 5, 10 | 9, 7 |
+| Worst camera jerk (m/s in one picture) | 23.9, 13.9 | 13.9, 2.6 | 1.8, 1.8 |
+
+The light has more jerks than before because his clip used to jump 0.3 s ahead over the swing, and now the swing is
+played. The heavy's still body is Star Rail's own held bow pose: camera drift and wind on the coat cover it.
+
+### What still differs from Archer's reference
+
+- Basic: the thin X of light in the lunge is thicker and stays longer than Star Rail's. On the way home he leaps close
+  to the camera and Star Rail cuts to the waiting view; ours glides back.
+- All three: the waiting view shows him at about half the picture's height, Star Rail's at almost nine tenths. That is
+  the shared battle camera, not his data.
+- Heavy: ours holds the waiting view about two seconds longer at the end.
+
+### Traps found on Archer
+
+- **In a dash, the body and the camera must travel together.** His camera ran ahead of him, so he left the picture at
+  the edge. Give the body path an `in_out` stretch over the same pictures as the camera's keys, then check a still from
+  the middle of the dash.
+- **Name the beat `wind-up` when a clip has to stretch.** `CuePlayer.fit_keys` only slows the wind-up of a beat with
+  that name. Without it the clip jumps ahead when the marks are further apart than the time allows.
+- **More jerks is not always worse.** Look at the pictures the probe names before undoing a change.
+- **Straight cuts inside an effect look like low resolution.** Two switches on `gravity_fx_ribbon.gdshader` cure
+  lightning: `joined` (the bends of a zigzag meet) and `far_soft` (the far end fades). `seamless` on
+  `gravity_fx_torn.gdshader` cures smoke puffs with straight, square borders. All are off unless an effect asks.
