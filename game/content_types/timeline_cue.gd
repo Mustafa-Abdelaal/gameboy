@@ -101,6 +101,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var tier: StringName
 ## Travel: fraction of the way to the target (0 = the effect style's own lunge fraction).
 @export var distance: float
+## Flash: how much of the tier's white (0 = all of it); under 1 the body stays readable.
 ## Shake: multiplies the tier's strength (0 = 1). Speed: the world's speed (1 = normal, 0.2 = a fifth).
 ## Light: how strong (1 = StageCueConfig's own). Dim: the share of the arena's light it takes away. Gust: how strong (1 = StageCueConfig's own).
 ## Jolt: how hard the arena and the camera shake (1 = StageCueConfig's own).

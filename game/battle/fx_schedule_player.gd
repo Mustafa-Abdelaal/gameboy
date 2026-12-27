@@ -27,6 +27,8 @@ var thing_held := Callable()
 var held := Callable()
 ## How a projectile rides on a thing.
 var thing_config: PropCueConfig
+## The owner of the battle's light, for a schedule with a `backdrop`. Null = that backdrop leaves the light alone.
+var lighting: LightingDirector
 ## Ready-made effects look the same every time (the test bench).
 var repeatable := false
 
@@ -43,6 +45,7 @@ var _target: Node3D
 var _enemies: Array[Node3D] = []
 var _camera: Camera3D
 var _hidden: Array[GeometryInstance3D] = []
+var _backdrop: BackdropPlayer
 var _warned := {}
 
 
@@ -78,6 +81,16 @@ func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[No
 			_length = maxf(_length, e.start + e.seconds)
 	if schedule.hide_arena:
 		_hide(arena)
+	if schedule.backdrop != null:
+		sweep()
+		_backdrop = BackdropPlayer.new()
+		_backdrop.backdrop = schedule.backdrop
+		_backdrop.lighting = lighting
+		_backdrop.arena = arena
+		_backdrop.actor = actor
+		_backdrop.target = target
+		_backdrop.camera = camera
+		add_child(_backdrop)
 	_advance()
 
 
@@ -98,6 +111,10 @@ func stop() -> void:
 		if is_instance_valid(mesh):
 			mesh.visible = true
 	_hidden.clear()
+	if _backdrop != null:
+		_backdrop.leave()
+		_backdrop.queue_free()
+		_backdrop = null
 	finished.emit()
 
 
@@ -143,6 +160,8 @@ func _is_held() -> bool:
 
 
 func _advance() -> void:
+	if _backdrop != null:
+		_backdrop.step(_t)
 	for i in range(_live.size() - 1, -1, -1):
 		if _t >= maxf(_live[i]["end"], _live[i].get("lies", 0.0)):
 			_remove(_live[i]["holder"])
@@ -183,7 +202,12 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.made.has("stays"):
 			item["anchor"] = _still.bind(holder.global_transform)
 			item["local"] = Transform3D.IDENTITY
-		holder.add_child(e.scene.instantiate() if e.made.is_empty() else _effect(e.made))
+		var shown: Node = e.scene.instantiate() if e.made.is_empty() else _effect(e.made)
+		if shown.has_method(&"set_fighter") and is_instance_valid(_actor):
+			shown.call(&"set_fighter", _actor)  # a scene that works on the attacker's own body (ArcherBowFx)
+		if shown.has_method(&"set_target") and is_instance_valid(_target):
+			shown.call(&"set_target", _target)  # a scene that goes from the attacker to the enemy (ThrownBlades)
+		holder.add_child(shown)
 		_live.append(item)
 
 

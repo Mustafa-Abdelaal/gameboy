@@ -31,6 +31,9 @@ extends Resource
 ## Enemy turns: the attacker's clip is warped so its hit marks land on this sheet's frames (contact_frame,
 ## then every fallback_hit_gap_frames), however long the clip is. See CuePlayer.fit_keys.
 @export var fit_clip: bool
+## fit_clip only: the seconds into the clip that are fitted to the blows, in place of the clip's own marks
+## (content/clip_marks/). For a move that lets go earlier than its clip was marked. Empty = the clip's marks.
+@export var fit_marks: PackedFloat32Array
 ## Clip speed during the "wind-up" beat (1 = normal): low = a readable near-hold.
 @export var windup_rate: float
 ## The fastest the clip may run into a blow; what does not fit is skipped.

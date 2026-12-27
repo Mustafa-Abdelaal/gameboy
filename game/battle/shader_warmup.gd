@@ -174,10 +174,14 @@ func _draw_schedules(party: Array[Combatant], at: Vector3) -> void:
 		var schedule := load(FxSchedule.DIR.path_join(file)) as FxSchedule
 		if schedule == null:
 			continue
+		if schedule.backdrop != null:
+			_draw_sample(BackdropPlayer.sample(), at)
 		for entry in schedule.entries:
 			if entry == null or entry.scene == null or schedule_scenes.has(entry.scene):
 				continue
 			var made := entry.scene.instantiate()
+			if made is ArcherBowFx and (made as ArcherBowFx).look != null:
+				_draw_sample(ArcherBowFx.sample((made as ArcherBowFx).look), at)
 			if not made is GravityFx:
 				if made is Node3D and made.has_meta(WARM_UP):
 					schedule_scenes.append(entry.scene)
@@ -190,6 +194,11 @@ func _draw_schedules(party: Array[Combatant], at: Vector3) -> void:
 			(made as GravityFx).warming = true
 			add_child(made)
 			(made as GravityFx).global_position = at
+
+
+func _draw_sample(sample: Node3D, at: Vector3) -> void:
+	add_child(sample)
+	sample.global_position = at
 
 
 ## A view of every enemy that is not on screen yet (later waves, the boss, its summons); their skins'

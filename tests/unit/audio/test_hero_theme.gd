@@ -55,6 +55,14 @@ func _listen(seconds := 0.3) -> void:
 	await get_tree().create_timer(seconds).timeout
 
 
+## The sound runs on its own clock: on a busy computer 0.3 seconds of waiting can be 0.02 seconds of music.
+func _until_past(player: AudioStreamPlayer, place: float) -> void:
+	for _try in 50:
+		await _listen(0.1)
+		if player.get_playback_position() > place:
+			return
+
+
 func test_it_covers_the_music_which_carries_on_and_changes_underneath() -> void:
 	_hub.play_music(&"battle")
 	_hub.start_hero_theme(&"one", 1.0)
@@ -73,7 +81,7 @@ func test_it_covers_the_music_which_carries_on_and_changes_underneath() -> void:
 func test_leaving_the_front_row_keeps_the_place_and_a_second_start_does_nothing() -> void:
 	_hub.start_hero_theme(&"one", 0.0)
 	var player := _player(&"one")
-	await _listen()
+	await _until_past(player, 0.1)
 	_hub.set_hero_theme_audible(false, &"", 0.0)
 	var at := player.get_playback_position()
 	assert_float(at).is_greater(0.1)
@@ -105,7 +113,7 @@ func test_an_ultimate_is_above_it_and_it_resumes_where_it_was() -> void:
 
 func test_the_latest_of_two_wins_and_the_earlier_returns() -> void:
 	_hub.start_hero_theme(&"one", 0.0)
-	await _listen()
+	await _until_past(_player(&"one"), 0.1)
 	_hub.start_hero_theme(&"two", 0.0)
 	var first := _player(&"one")
 	var at := first.get_playback_position()

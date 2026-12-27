@@ -8,6 +8,8 @@ const DIR := "res://content/presentation/fx_schedules"
 @export var entries: Array[FxScheduleEntry]
 ## The floor, props and particles of the stage are hidden while the schedule plays.
 @export var hide_arena: bool
+## Another sky, ground and light in place of the arena for a part of the schedule. Null = none.
+@export var backdrop: MoveBackdrop
 
 
 static func path_for(schedule_name: StringName, dir := DIR) -> String:
@@ -32,6 +34,13 @@ func validate() -> PackedStringArray:
 	var out := PackedStringArray()
 	if entries.is_empty():
 		out.append("fx schedule: no entries")
+	if backdrop != null:
+		for problem in backdrop.validate():
+			out.append("fx schedule: %s" % problem)
+		if hide_arena:
+			out.append("fx schedule: a backdrop hides the arena itself, turn hide_arena off")
+		if backdrop.end > length():
+			out.append("fx schedule: the backdrop ends at %.2f s, after the last entry (%.2f s)" % [backdrop.end, length()])
 	for i in entries.size():
 		var e := entries[i]
 		if e == null:

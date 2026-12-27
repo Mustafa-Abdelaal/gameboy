@@ -63,3 +63,34 @@ Decided by the coordinator on 26 December: his light copies Star Rail's follow-u
 ## Sound
 
 Not compared: our films are silent and the reference sounds were not listened to. The skins name no hit or weapon sound for either basic attack.
+
+## How to make an HSR-like cut in this project
+
+Learned on Archer's basic attack (`fx_schedules/archer_basic.tres`), after the owner turned down a first version. The first three are rules for every sword move (Archer, Welt's cane, Saber, Shirou).
+
+1. **The light comes from the blade.** Never place a crescent picture on the screen: it looks drawn at random and does not follow the sword. Use the ready-made effect `blade_afterimage` (`content/presentation/fx_presets/`). It notes where the grip and the tip of the real sword are in every frame and fills the space between with light, the way Gintoki's `blade_trail` does. It stays about half a second and thins out from white to blue. One schedule entry per swing: `preset`, `palette = &"azure"` (or the hero's own), `at`, and `bone` = the hand that holds the sword.
+2. **The hit starts on the enemy**, at the spot the blade crosses, turned the way the blade was moving. In layers: a soft wide glow, a white-hot star, a thin line through the enemy along the cut, splinters flying off, sparks, a short lamp. Archer's are `content/presentation/archer_basic_fx/`.
+3. **A dash is a shot, not a walk.** Four or five frames of travel, quickest at the start (`"7 toward 8.7 out"` in the timeline's `path`). Over it: a blur of the body along its way (`game/battle/gravity_fx_smear.gdshader`, scene `archer_basic_fx/dash_blur.tscn`), `dash_lines` and dust at the feet (see the traps: not solved on sand). Keep about half of the sharp picture in the blur (`clear` in `dash_blur.tres`), so the hero stays recognisable. If the clip shows walking legs, the short travel and the blur hide them.
+4. **Match the camera with numbers.** Measure the hero's height, crown to lowest foot, as a share of the screen in the footage and in ours, moment by moment. HSR keeps a hero at 80 to 90% while he stands and cuts and about 50% in a deep lunge. Then move the camera (`camera/moves/`), not the hero.
+5. **Find the swing before placing anything.** Measure the speed of the blade's tip per frame of the clip; the light starts where it gets fast and ends where it stops. Guessing from pictures was wrong by several frames.
+6. **White is for a few frames only.** The hottest layer lives 0.1 to 0.2 s, the blue body stays longer. Something white that stays looks like paint.
+
+Traps:
+- Timelines and camera moves count 30 frames a second, but `at = "contact-N"` in a schedule counts 60: timeline frame f is `contact-((contact frame - f) * 2)`.
+- Hand bones have other names per hero. Archer's are `RightHand` and `LeftHand`. With a wrong name the light simply does not show, without an error.
+- Slopes in a `Curve` inside a `.tres` must have a decimal point (`0.0`, not `0`).
+- Glow that only adds light vanishes on bright sand. Keep a darker blue layer under it that really covers (`additive = false`).
+- Two flashes need 0.34 s between them, and the flash limiter needs `flash_gated` and `flash_seconds` on the look.
+- Dust in the colour of the floor cannot be seen. The ready-made `dust_puff` vanished on the sand. A lighter one (`archer_basic_fx/dash_dust.tscn`) did not show on film either, so dust on sand is still unsolved.
+- The camera must not arrive before the hero does. If its key sits earlier than his travel, he is out of the picture for a frame or two.
+- `follow = "body"` in a camera move does not count a jump that is inside the body clip. In the air he is higher in the picture than the numbers say, so leave room above him or lift the look point.
+
+### Making the arena disappear for a move (the backdrop)
+
+In HSR the arena is gone during a big move: a night sky, then crimson, then deep blue, and at the end the arena is back. Any move can do this with data only.
+
+1. Make `content/presentation/backdrops/<move>.tres` (a `MoveBackdrop`; copy `archer_heavy.tres`). `start` and `end` are seconds of the move's effect schedule. `in_seconds` and `out_seconds` are how long it takes to come and go; 0 is a cut, which looks best on the frame where the camera cuts too.
+2. Fill `keys`, one per colour step: sky (top, middle, horizon), stars, clouds, ground, a pool of light on the ground, and `light` (a `LightingPreset` that lights the fighters instead of the arena's light). Between two keys everything blends. Two keys on the same second are a cut.
+3. Name it in the move's schedule: `backdrop = ExtResource(...)` in `content/presentation/fx_schedules/<move>.tres`. It must end before the last effect does.
+
+`BackdropPlayer` does the rest: it hides the floor, props, particles and lamps of the arena, and gives everything back when the schedule ends, is skipped, is replaced by the next move, or the battle goes away. So never hide the arena or change the light by hand next to it, and take the `dim` cues out of that move. The content check reads every backdrop; the test is `tests/unit/battle/test_move_backdrop.gd`.

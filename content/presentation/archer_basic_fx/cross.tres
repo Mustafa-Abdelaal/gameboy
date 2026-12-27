@@ -1,0 +1,190 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/archer_basic_fx/palette.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_needle.png" id="basic_needle"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+
+[sub_resource type="Curve" id="bloom"]
+_data = [Vector2(0, 0.5), 0.0, 4.16667, 1, 1, Vector2(0.12, 1), 4.16667, -0.90909, 1, 1, Vector2(0.45, 0.7), -0.90909, -1.27273, 1, 1, Vector2(1, 0), -1.27273, 0.0, 1, 1]
+point_count = 4
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, -0.25, 1, 1, Vector2(0.4, 0.9), -0.25, -1.5, 1, 1, Vector2(1, 0), -1.5, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="Resource" id="falling_glow"]
+script = ExtResource("ramp")
+name = &"falling_glow"
+kind = 0
+texture = ExtResource("basic_needle")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 0.82
+size_start = 1
+size_end = 1
+tone_low = &"glow"
+tone_mid = &"glow"
+tone_high = &"glow"
+edge_soft = 0.5
+erode_rim = 0
+draw_order = 0
+pull = 0.6
+additive = true
+stretch = Vector2(7.4, 0.5780000000000001)
+strength_curve = SubResource("bloom")
+turn_degrees = Vector3(0, 0, -19)
+move_share = 0.01
+opacity = 0.6
+
+[sub_resource type="Resource" id="falling_body"]
+script = ExtResource("ramp")
+name = &"falling_body"
+kind = 0
+texture = ExtResource("basic_needle")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 0.82
+size_start = 1
+size_end = 1
+tone_low = &"body"
+tone_mid = &"body"
+tone_high = &"body"
+edge_soft = 0.5
+erode_rim = 0
+draw_order = 1
+pull = 0.6
+additive = false
+stretch = Vector2(7.4, 0.17)
+strength_curve = SubResource("bloom")
+turn_degrees = Vector3(0, 0, -19)
+move_share = 0.01
+
+[sub_resource type="Resource" id="falling_core"]
+script = ExtResource("ramp")
+name = &"falling_core"
+kind = 0
+texture = ExtResource("basic_needle")
+noise = ExtResource("chunky_noise")
+delay = 0
+life = 0.656
+size_start = 1
+size_end = 1
+tone_low = &"core"
+tone_mid = &"core"
+tone_high = &"core"
+edge_soft = 0.5
+erode_rim = 0
+draw_order = 2
+pull = 0.6
+additive = false
+stretch = Vector2(7.4, 0.0714)
+strength_curve = SubResource("bloom")
+turn_degrees = Vector3(0, 0, -19)
+move_share = 0.01
+
+[sub_resource type="Resource" id="rising_glow"]
+script = ExtResource("ramp")
+name = &"rising_glow"
+kind = 0
+texture = ExtResource("basic_needle")
+noise = ExtResource("chunky_noise")
+delay = 0.034
+life = 0.76
+size_start = 1
+size_end = 1
+tone_low = &"glow"
+tone_mid = &"glow"
+tone_high = &"glow"
+edge_soft = 0.5
+erode_rim = 0
+draw_order = 0
+pull = 0.6
+additive = true
+stretch = Vector2(6.4, 0.714)
+strength_curve = SubResource("bloom")
+turn_degrees = Vector3(0, 0, 26)
+move_share = 0.01
+opacity = 0.6
+
+[sub_resource type="Resource" id="rising_body"]
+script = ExtResource("ramp")
+name = &"rising_body"
+kind = 0
+texture = ExtResource("basic_needle")
+noise = ExtResource("chunky_noise")
+delay = 0.034
+life = 0.76
+size_start = 1
+size_end = 1
+tone_low = &"body"
+tone_mid = &"body"
+tone_high = &"body"
+edge_soft = 0.5
+erode_rim = 0
+draw_order = 1
+pull = 0.6
+additive = false
+stretch = Vector2(6.4, 0.21)
+strength_curve = SubResource("bloom")
+turn_degrees = Vector3(0, 0, 26)
+move_share = 0.01
+
+[sub_resource type="Resource" id="rising_core"]
+script = ExtResource("ramp")
+name = &"rising_core"
+kind = 0
+texture = ExtResource("basic_needle")
+noise = ExtResource("chunky_noise")
+delay = 0.034
+life = 0.6080000000000001
+size_start = 1
+size_end = 1
+tone_low = &"core"
+tone_mid = &"core"
+tone_high = &"core"
+edge_soft = 0.5
+erode_rim = 0
+draw_order = 2
+pull = 0.6
+additive = false
+stretch = Vector2(6.4, 0.08819999999999999)
+strength_curve = SubResource("bloom")
+turn_degrees = Vector3(0, 0, 26)
+move_share = 0.01
+
+[sub_resource type="Resource" id="dashes"]
+script = ExtResource("ramp")
+name = &"dashes"
+kind = 3
+texture = ExtResource("streak")
+delay = 0.05
+life = 0.45
+spark_count = 14
+spark_size = 0.02
+bit_size_min = 0.4
+bit_stretch = 12
+spark_speed = 3
+spark_speed_min_share = 0.3
+spark_spread_degrees = 180
+spark_gravity = 0.4
+spark_damping_min_share = 1.2
+spark_damping_max_share = 2.2
+spark_emit_radius = 1.2
+bit_life_spread = 0.5
+size_curve = SubResource("fade")
+tone_low = &"body"
+tone_mid = &"body"
+tone_high = &"core"
+draw_order = 2
+pull = 0.6
+additive = false
+
+[resource]
+script = ExtResource("look")
+id = &"archer_basic_cross"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("falling_glow"), SubResource("falling_body"), SubResource("falling_core"), SubResource("rising_glow"), SubResource("rising_body"), SubResource("rising_core"), SubResource("dashes")])

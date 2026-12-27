@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/crimson.tres" id="crimson"]
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/steel.tres" id="steel"]
 [ext_resource type="Resource" path="res://content/presentation/fx_palettes/susanoo.tres" id="susanoo"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/azure.tres" id="azure"]
 
 [resource]
 script = ExtResource("1")
@@ -17,7 +18,8 @@ palettes = {
 &"fire": ExtResource("fire"),
 &"crimson": ExtResource("crimson"),
 &"steel": ExtResource("steel"),
-&"susanoo": ExtResource("susanoo")
+&"susanoo": ExtResource("susanoo"),
+&"azure": ExtResource("azure")
 }
 sizes = {
 &"S": 0.6,
