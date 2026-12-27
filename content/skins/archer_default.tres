@@ -63,7 +63,7 @@ move_hit_sounds = {
 }
 move_voice_sounds = {
 &"archer_basic": &"archer_vo_attack",
-&"archer_light": &"archer_vo_skill",
+&"archer_light": &"archer_vo_light",
 &"archer_heavy": &"archer_vo_skill",
 &"archer_ultimate": &"archer_vo_ult"
 }
