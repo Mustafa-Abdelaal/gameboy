@@ -5,15 +5,41 @@
 # waiting for that disk. The copy is refreshed with rsync (first run ~1 min, later runs a few
 # seconds: only changed files move). Files the game does not read (git, docs, inbox) are left out.
 # Set CAPTURE_MIRROR=keep to skip the refresh in a batch, CAPTURE_MIRROR=off to capture straight from the real folder; CAPTURE_MIRROR_DIR to move the copy.
+# CAPTURE_GPU=1 (film with the graphics card): the Windows Godot reads the project, so the copy is on a Windows drive instead,
+# one per work folder in $CAPTURE_GPU_DIR (default F:\Caches\gameboy-gpu); CAPTURE_MIRROR=off and CAPTURE_MIRROR_DIR do not count there.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [[ "${CAPTURE_MIRROR:-on}" == "off" ]] || ! command -v rsync >/dev/null 2>&1; then echo "$ROOT"; exit 0; fi
-DEST="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
+GPU="${CAPTURE_GPU:-0}"
+if [[ "$GPU" == 1 ]]; then
+  command -v rsync >/dev/null 2>&1 || { echo "capture: rsync is not installed" >&2; exit 1; }
+  DEST="${CAPTURE_GPU_DIR:-/mnt/f/Caches/gameboy-gpu}/$(basename "$ROOT")"
+else
+  if [[ "${CAPTURE_MIRROR:-on}" == "off" ]] || ! command -v rsync >/dev/null 2>&1; then echo "$ROOT"; exit 0; fi
+  DEST="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
+fi
 mkdir -p "$DEST"
 # CAPTURE_MIRROR=keep: reuse the copy as it is (saves the 4 s check; use in a batch of captures after one sync).
 if [[ "${CAPTURE_MIRROR:-on}" == "keep" && -f "$DEST/project.godot" ]]; then echo "$DEST"; exit 0; fi
-rsync -rt --delete --delete-excluded \
-  --exclude=/.git --exclude=/docs --exclude=/inbox --exclude=/trash --exclude=/reports \
-  --exclude=/pipeline --exclude=/addons/gdUnit4 --exclude=/tests --exclude=/.claude --exclude=/.godot/editor \
-  "$ROOT/" "$DEST/" >&2 || { echo "$ROOT"; exit 0; }
+LEAVE_OUT=(.git docs inbox trash reports pipeline addons/gdUnit4 tests .claude .godot/editor)
+full_copy() { rsync -rt --delete --delete-excluded "${LEAVE_OUT[@]/#/--exclude=/}" "$ROOT/" "$DEST/" >&2; }
+if [[ "$GPU" != 1 ]]; then full_copy || { echo "$ROOT"; exit 0; }; echo "$DEST"; exit 0; fi
+
+# Asking Windows about 16,000 files takes 28 s, so a list of what was copied last time (name, size, time) stays next to the
+# copy, and only the differences are sent. Delete the list to force a full comparison.
+export LC_ALL=C
+LIST="$(dirname "$DEST")/_lists/$(basename "$DEST").txt"; NEW="$(mktemp)"; trap 'rm -f "$NEW" "$NEW".*' EXIT
+mkdir -p "$(dirname "$LIST")"
+SKIP=(); for d in "${LEAVE_OUT[@]}"; do SKIP+=(-path "./$d" -prune -o); done
+(cd "$ROOT" && find . "${SKIP[@]}" -type f -printf '%P\t%s\t%T@\n' | sort) > "$NEW"
+if [[ -f "$LIST" && -f "$DEST/project.godot" ]]; then
+  tr -d '\r' < "$LIST" > "$NEW.old"
+  rm -f "$LIST"  # a refresh that is cut off must not look finished
+  comm -23 "$NEW" "$NEW.old" | cut -f1 > "$NEW.send"
+  comm -13 <(cut -f1 "$NEW" | sort) <(cut -f1 "$NEW.old" | sort) > "$NEW.gone"
+  (cd "$DEST" && tr '\n' '\0' < "$NEW.gone" | xargs -0 -r rm -f --) || exit 1
+  rsync -t --files-from="$NEW.send" "$ROOT/" "$DEST/" >&2 || exit 1
+else
+  full_copy || exit 1
+fi
+cp "$NEW" "$LIST"
 echo "$DEST"

@@ -8,6 +8,7 @@
 #   anything else                                                                    both pools, 2000 MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
+#   the same films, and the fx benches, with CAPTURE_GPU=1 (graphics card, Windows)   Windows pool, GPU_MB; one at a time on the whole PC
 # A film that runs too long is stopped (exit 124): a still after 6 minutes, any other film after 20. HEAVY_MAX=<seconds> changes it.
 # Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
@@ -19,6 +20,7 @@ running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '
 [ "$1" = --who ] && { running | cut -c1-200; exit 0; }
 plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+GPU_MB=2100   # one graphics-card film: 1360 to 2051 MB of Windows memory (golden battle), measured 27 Dec 2026; its 1.9 GB on the card is not counted
 line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
@@ -36,6 +38,14 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
 [ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *test.sh*res://*|*validate_content.gd*) mb=1500 ;; esac
+# CAPTURE_GPU=1: Windows Godot films with the graphics card (tools/lib_capture.sh). It needs Windows memory, and the card's 6 GB take one film.
+gpu=0
+if [ "${CAPTURE_GPU:-0}" = 1 ]; then
+  case "$line" in *fx_bench.sh*) film=1; alone=0 ;; esac
+  case "$line" in *" build "*|*import*|*blender*|*pipeline_probe*|*check_pose_cover*|*--windowed*) film=0 ;; esac
+  # anything that is not such a film takes its usual route and is counted that way
+  if [ $film = 1 ]; then gpu=1; pool=win; mb=$GPU_MB; linux_mb=""; else unset CAPTURE_GPU; fi
+fi
 # A picture that never came held the line for 45 minutes on 26 Dec 2026. The time counts from the start, not the wait.
 max=0; [ $film = 1 ] && max=1200
 case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
@@ -62,7 +72,8 @@ left() { local t=$((end - SECONDS)); [ $t -gt 0 ] && echo $t || echo 0; }
 # Which lock: a film works on a COPY of the project (tools/capture_mirror.sh), so films wait for each other per copy.
 # Set CAPTURE_MIRROR_DIR=<your own folder> and your films run beside films on other copies, memory allowing.
 key="$here"; kind=""
-if [ $film = 1 ] && [ "${CAPTURE_MIRROR:-on}" != off ]; then key="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
+if [ $gpu = 1 ]; then key="_graphics_card"
+elif [ $film = 1 ] && [ "${CAPTURE_MIRROR:-on}" != off ]; then key="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
 elif [ $film = 1 ]; then alone=1
 elif [ $alone != 1 ]; then kind="_films"; fi
 lock="$S/folder$(echo "$key" | tr '/ ' '__')$kind.lock"
