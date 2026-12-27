@@ -161,3 +161,40 @@ References: `inbox/archer/references/` (basic, followup = our light, skill = our
 | Heavy 2.8-3.3, three hits | flash after flash, he is hardly in the picture | body and coat still for 0.15 s three times | target freezes, he goes on slowly, a push of air away from the blast |
 | Heavy 3.1-4.1, red dome | he stands left, 55-60% high, feet in the picture, coat blowing, camera drifts | he is larger, feet cut off, coat still, camera 0.04 m/s | whole body in the picture, coat blowing, slow drift |
 | Heavy 4.1-6, back home | cut to the waiting view | camera 0.04 m/s for two seconds | slow drift to the end |
+
+### Archer's result, measured with the probe (before, then after)
+
+A jerk is a speed change too big for one picture. "Still" is time spent with nothing of that kind moving.
+
+| Measure | Basic | Light | Heavy |
+|---|---|---|---|
+| Body still | 0.08 s, 0 | 0.17 s, 0 | 1.95 s, 2.15 s |
+| Weapon still | 0.08 s, 0 | 0.17 s, 0.23 s | 4.12 s, 4.12 s |
+| Cloth and hair still | 0.08 s, 0 | 0.17 s, 0 | 2.82 s, 0.55 s |
+| Body jerks | 39, 37 | 6, 16 | 12, 12 |
+| Weapon jerks | 30, 29 | 0, 6 | 2, 2 |
+| Camera jerks | 51, 45 | 5, 10 | 9, 7 |
+| Worst camera jerk (m/s in one picture) | 23.9, 13.9 | 13.9, 2.6 | 1.8, 1.8 |
+
+The light has more jerks than before because his clip used to jump 0.3 s ahead over the swing, and now the swing is
+played. The heavy's still body is Star Rail's own held bow pose: camera drift and wind on the coat cover it.
+
+### What still differs from Archer's reference
+
+- Basic: the thin X of light in the lunge is thicker and stays longer than Star Rail's. On the way home he leaps close
+  to the camera and Star Rail cuts to the waiting view; ours glides back.
+- All three: the waiting view shows him at about half the picture's height, Star Rail's at almost nine tenths. That is
+  the shared battle camera, not his data.
+- Heavy: ours holds the waiting view about two seconds longer at the end.
+
+### Traps found on Archer
+
+- **In a dash, the body and the camera must travel together.** His camera ran ahead of him, so he left the picture at
+  the edge. Give the body path an `in_out` stretch over the same pictures as the camera's keys, then check a still from
+  the middle of the dash.
+- **Name the beat `wind-up` when a clip has to stretch.** `CuePlayer.fit_keys` only slows the wind-up of a beat with
+  that name. Without it the clip jumps ahead when the marks are further apart than the time allows.
+- **More jerks is not always worse.** Look at the pictures the probe names before undoing a change.
+- **Straight cuts inside an effect look like low resolution.** Two switches on `gravity_fx_ribbon.gdshader` cure
+  lightning: `joined` (the bends of a zigzag meet) and `far_soft` (the far end fades). `seamless` on
+  `gravity_fx_torn.gdshader` cures smoke puffs with straight, square borders. All are off unless an effect asks.
