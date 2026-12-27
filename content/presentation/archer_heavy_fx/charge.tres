@@ -70,6 +70,7 @@ fade_out = 0.2
 render_priority = -2
 shader = ExtResource("torn")
 shader_parameter/kind = 0
+shader_parameter/seamless = true
 shader_parameter/color_dark = Color(0.05, 0.0, 0.015, 1)
 shader_parameter/color_body = Color(0.3, 0.01, 0.05, 1)
 shader_parameter/color_hot = Color(0.55, 0.02, 0.09, 1)
@@ -100,6 +101,7 @@ fade_out = 0.5
 render_priority = -2
 shader = ExtResource("torn")
 shader_parameter/kind = 0
+shader_parameter/seamless = true
 shader_parameter/color_dark = Color(0.05, 0.0, 0.015, 1)
 shader_parameter/color_body = Color(0.3, 0.01, 0.05, 1)
 shader_parameter/color_hot = Color(0.55, 0.02, 0.09, 1)
@@ -130,6 +132,7 @@ fade_out = 0.5
 render_priority = -3
 shader = ExtResource("torn")
 shader_parameter/kind = 0
+shader_parameter/seamless = true
 shader_parameter/color_dark = Color(0.0, 0.03, 0.12, 1)
 shader_parameter/color_body = Color(0.0, 0.12, 0.38, 1)
 shader_parameter/color_hot = Color(0.0, 0.2, 0.55, 1)
@@ -229,6 +232,8 @@ shader_parameter/intensity = 2
 shader_parameter/cover = 0.3
 shader_parameter/reach_by = 0.15
 shader_parameter/leave_from = 0.75
+shader_parameter/joined = true
+shader_parameter/far_soft = 0.2
 
 [sub_resource type="Resource" id="l7"]
 script = ExtResource("layer")
@@ -262,6 +267,8 @@ shader_parameter/cover = 0.3
 shader_parameter/reach_by = 0.15
 shader_parameter/leave_from = 0.75
 shader_parameter/seed = 8
+shader_parameter/joined = true
+shader_parameter/far_soft = 0.2
 
 [sub_resource type="Resource" id="l8"]
 script = ExtResource("layer")
@@ -412,6 +419,8 @@ shader_parameter/cover = 0.3
 shader_parameter/reach_by = 0.12
 shader_parameter/leave_from = 0.9
 shader_parameter/seed = 3
+shader_parameter/joined = true
+shader_parameter/far_soft = 0.2
 
 [sub_resource type="Resource" id="l13"]
 script = ExtResource("layer")
@@ -445,6 +454,8 @@ shader_parameter/cover = 0.3
 shader_parameter/reach_by = 0.2
 shader_parameter/leave_from = 0.7
 shader_parameter/seed = 5
+shader_parameter/joined = true
+shader_parameter/far_soft = 0.2
 
 [sub_resource type="Resource" id="l14"]
 script = ExtResource("layer")
@@ -479,6 +490,8 @@ shader_parameter/reach_by = 0.3
 shader_parameter/leave_from = 0.9
 shader_parameter/seed = 9
 shader_parameter/near_soft = 0.15
+shader_parameter/joined = true
+shader_parameter/far_soft = 0.2
 
 [sub_resource type="Resource" id="l15"]
 script = ExtResource("layer")

@@ -84,6 +84,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_result_screen(res, problems)
 		elif res is AttributeIcons:
 			problems.append_array(res.validate())
+		elif res is StatusIcons:
+			problems.append_array(res.validate())
 		elif res is TeamSelectConfig:
 			_check_team_select(res, problems)
 		elif res is AudioMap:
@@ -1261,20 +1263,22 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: font is missing" % _label(p))
 	if not p.splash_path.contains("%s"):
 		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
-	for field in ["columns", "tile_size", "weapon_tile_size", "portrait_side", "name_font_size", "badge_side", "element_side",
+	for field in ["columns", "tile_size", "weapon_tile_size", "name_font_size", "badge_side", "element_side",
 			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
 			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
 			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
 			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
-			"start_flash", "start_flash_time", "subtitle_width", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
+			"start_flash", "start_flash_time", "subtitle_width", "tile_name_height", "stage_closeness", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
 		var value: Variant = p.get(field)
 		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
 		if smallest <= 0.0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
 			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
-			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin"]:
+			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin", "tile_tint", "badge_inset",
+			"tile_flash", "chip_on_light", "swap_rest_time", "swap_time", "swap_slide", "backdrop_share",
+			"info_edge_width", "slant_box_side"]:
 		if float(p.get(field)) < 0.0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
 	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:
@@ -1331,6 +1335,9 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
 		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
+		"hud.card_status_size": p.hud.card_status_size if p.hud != null else 0.0,
+		"hud.card_status_max": p.hud.card_status_max if p.hud != null else 0,
+		"hud.back_card_status_max": p.hud.back_card_status_max if p.hud != null else 0,
 		"swap_duration": p.swap_duration,
 	}
 	for field in must_be_positive:

@@ -10,6 +10,22 @@ var models_built := 0
 ## For tests: take the background-loading way even for a model already in memory.
 var load_in_background := false
 
+const FADE_SHADER := preload("res://game/ui/fade_down.gdshader")
+
+## Above 1 the hero stands closer, seen from about the knees up, melting away at the bottom, and slides in.
+## Set it before show_hero. The main menu uses it; 1 is the whole body.
+var closeness := 1.0
+
+## On: the hero on show stays until the next one is ready, then the two change places in one short slide.
+## No flat picture comes between them, the next model is made beside the game so nothing stutters, and the
+## name and elements are left to the screen. Set it before show_hero. Team select uses it.
+var swaps := false:
+	set(value):
+		swaps = value
+		_name.visible = not value
+## Which way the next change slides: 1 in from the right, -1 in from the left.
+var swap_side := 1.0
+
 var _config := TeamSelectConfig.get_config()
 var _hero: CharacterData
 var _skin: SkinData
@@ -19,6 +35,14 @@ var _pending := {}  # model path -> true, asked for and not collected yet
 var _wanted := ""  # the path the current hero waits for
 var _model: SubViewportContainer
 var _stage: PreviewStage
+var _held: SubViewportContainer  # swaps: the hero before this one, on show until this one is ready
+var _held_stage: PreviewStage
+var _held_key: Array = []
+var _leaving: SubViewportContainer  # swaps: sliding out
+var _to_make := false  # swaps: the current look still has to be made
+var _making := -1  # swaps: the background task, or -1
+var _made: Array[Node3D] = []  # what that task made
+var _made_skin: SkinData  # as the hero has it: worn() of a look with a base is a new object every time
 var _area := Control.new()
 var _standin := TextureRect.new()
 var _letter := CenterContainer.new()
@@ -93,21 +117,28 @@ func show_hero(who: CharacterData, look: SkinData = null) -> void:
 	if who == _hero and skin_id == _skin_id:
 		return
 	var same_hero := who == _hero
+	if swaps and _model != null:
+		_hold()
 	_hero = who
 	_skin = skin
 	_skin_id = skin_id
 	_wanted = ""  # whatever is still loading is stale now
+	_to_make = false
 	_free_model()
 	_name.text = who.display_name if who != null else ""
+	if swaps and _take_back([who, skin_id]):
+		return
 	_show_standin(who)
 	_show_elements(who)
 	_rest_left = 0.0
 	if who == null:
+		_drop_held()
 		return
-	if same_hero or _config.model_rest_time <= 0.0:
+	var rest := _config.swap_rest_time if swaps else _config.model_rest_time
+	if same_hero or rest <= 0.0:
 		_start_load()
 	else:
-		_rest_left = _config.model_rest_time
+		_rest_left = rest
 
 
 ## A line under the name ("No support move"); empty takes no space.
@@ -126,7 +157,7 @@ func _show_elements(who: CharacterData) -> void:
 		ids = who.elements
 	for id in ids:
 		_elements.add_child(AttributeBadge.make(id, _config.view_element_side))
-	_elements.visible = not ids.is_empty()
+	_elements.visible = not ids.is_empty() and not swaps
 
 
 func _process(delta: float) -> void:
@@ -135,6 +166,7 @@ func _process(delta: float) -> void:
 		if _rest_left <= 0.0:
 			_start_load()
 	_collect_loads()
+	_collect_made()
 	if _stage == null:
 		return
 	for device in Input.get_connected_joypads():
@@ -164,15 +196,21 @@ func _show_standin(who: CharacterData) -> void:
 			_letter.add_child(CharacterIcon.make(who, _config.standin_side))
 	_standin.texture = picture
 	_standin.modulate.a = 1.0
+	_letter.visible = _held == null
+	if _held != null or (closeness > 1.0 or swaps) and _skin != null and _skin.worn().model_scene != null:
+		_standin.modulate.a = 0.0  # the model slides in: a small picture first would only flash
 
 
 ## The highlight has rested: get the model, in the background when it is not in memory.
 func _start_load() -> void:
 	if _skin == null or _skin.worn().model_scene == null:
+		_drop_held()  # a hero without a model: only now, so running past one never empties the stage
+		_letter.visible = true
+		_standin.modulate.a = 1.0
 		return
 	var path := _skin.worn().model_scene.resource_path
 	if path.is_empty() or (not load_in_background and ResourceLoader.has_cached(path)):
-		_build()
+		_loaded()
 		return
 	_wanted = path
 	if not _pending.has(path):
@@ -194,10 +232,57 @@ func _collect_loads() -> void:
 		if path == _wanted:
 			_wanted = ""
 			if status == ResourceLoader.THREAD_LOAD_LOADED:
-				_build()
+				_loaded()
 
 
-func _build() -> void:
+## The model's file is in memory.
+func _loaded() -> void:
+	if swaps:
+		_to_make = true
+	else:
+		_build()
+
+
+## swaps: makes the model in the background, one at a time, and puts it on show when it is still wanted.
+func _collect_made() -> void:
+	if _making >= 0:
+		if not WorkerThreadPool.is_task_completed(_making):
+			return
+		var model := _finish_making()
+		if _to_make and _made_skin == _skin:
+			_to_make = false
+			_build(model)
+		elif model != null:
+			model.free()
+	if _to_make:
+		_made_skin = _skin
+		_made = []
+		_making = WorkerThreadPool.add_task(_make.bind(_skin.worn(), _made), true, "hero model")
+
+
+static func _make(skin: SkinData, into: Array[Node3D]) -> void:
+	into.append(PreviewStage.prepare(skin))
+
+
+func _finish_making() -> Node3D:
+	WorkerThreadPool.wait_for_task_completion(_making)
+	_making = -1
+	return _made.pop_back() as Node3D
+
+
+## The task shares ToonLook's stores with the next screen, so it must be over before this one goes.
+func _exit_tree() -> void:
+	if _making < 0:
+		return
+	while not WorkerThreadPool.is_task_completed(_making):
+		RenderingServer.force_sync()  # the task may be waiting for an answer from this thread
+		OS.delay_msec(1)
+	var model := _finish_making()
+	if model != null:
+		model.free()
+
+
+func _build(prepared: Node3D = null) -> void:
 	_free_model()
 	var container := SubViewportContainer.new()
 	container.stretch = true
@@ -212,14 +297,19 @@ func _build() -> void:
 	_area.add_child(container)  # in the tree first: the stage measures the model
 	var stage_node := PreviewStage.new()
 	viewport.add_child(stage_node)
-	if not stage_node.setup(_skin, false, false):
+	if not stage_node.setup(_skin, false, false, prepared):
 		_area.remove_child(container)
 		container.queue_free()
+		_drop_held()
 		return
 	_model = container
 	_stage = stage_node
 	models_built += 1
-	if is_inside_tree() and _config.model_fade_time > 0.0:
+	if closeness > 1.0:
+		_stand_closer(container, stage_node)
+	if _held != null:
+		_swap_in(container)
+	elif is_inside_tree() and _config.model_fade_time > 0.0:
 		container.modulate.a = 0.0
 		var tween := container.create_tween().set_parallel()
 		tween.tween_property(container, "modulate:a", 1.0, _config.model_fade_time)
@@ -232,9 +322,73 @@ func _build() -> void:
 	model_shown.emit(_hero)
 
 
+func _stand_closer(container: SubViewportContainer, stage_node: PreviewStage) -> void:
+	var style := UiStyle.get_style()
+	stage_node.look_closer(closeness)
+	var fade := ShaderMaterial.new()
+	fade.shader = FADE_SHADER
+	fade.set_shader_parameter("fade_from", style.hero_fade_from)
+	container.material = fade
+	if _held != null:
+		return  # _swap_in moves it
+	container.offset_transform_enabled = true
+	container.offset_transform_position = Vector2(style.hero_slide, 0.0)
+	container.create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT).tween_property(
+			container, "offset_transform_position", Vector2.ZERO, style.hero_slide_time)
+
+
 func _free_model() -> void:
 	if _model != null:
 		_model.get_parent().remove_child(_model)
 		_model.queue_free()
 		_model = null
 		_stage = null
+
+
+## swaps: keeps the model on show while the next one is made.
+func _hold() -> void:
+	_drop_held()
+	_held = _model
+	_held_stage = _stage
+	_held_key = [_hero, _skin_id]
+	_model = null
+	_stage = null
+
+
+## swaps: back on the hero that is still on show, so there is nothing to make.
+func _take_back(key: Array) -> bool:
+	if _held == null or _held_key != key:
+		return false
+	_model = _held
+	_stage = _held_stage
+	_held = null
+	_held_stage = null
+	_rest_left = 0.0
+	return true
+
+
+func _drop_held() -> void:
+	if _held != null:
+		_held.queue_free()
+	_held = null
+	_held_stage = null
+
+
+func _swap_in(container: SubViewportContainer) -> void:
+	if is_instance_valid(_leaving):
+		_leaving.queue_free()
+	_leaving = _held
+	_held = null
+	_held_stage = null
+	var way := Vector2(_config.swap_slide * swap_side, 0.0)
+	container.modulate.a = 0.0
+	container.offset_transform_enabled = true
+	container.offset_transform_position = way
+	_leaving.offset_transform_enabled = true
+	var time := _config.swap_time
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(container, "modulate:a", 1.0, time)
+	tween.tween_property(container, "offset_transform_position", Vector2.ZERO, time)
+	tween.tween_property(_leaving, "modulate:a", 0.0, time)
+	tween.tween_property(_leaving, "offset_transform_position", -way, time)
+	tween.chain().tween_callback(_leaving.queue_free)

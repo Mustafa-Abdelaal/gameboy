@@ -451,7 +451,7 @@ func _advance_move(delta: float) -> void:
 		if _move.keys[i].from_head or _move.keys[i].follow != &"" or _move.keys[i].set_view != &"":
 			_resolve_key(_move.keys[i], i)
 	var before := _base
-	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
+	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps, _move.flows)
 	if _crosses_cut(_move, was, _move_age):
 		_speed = _still()
 	else:
@@ -752,7 +752,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 		_base = poses[poses.size() - 1].copy()
 		_finish_move()
 	else:
-		_base = CameraMove.sample(move.keys, poses, pivots, _move_start, 0.0, move.fps)
+		_base = CameraMove.sample(move.keys, poses, pivots, _move_start, 0.0, move.fps, move.flows)
 	_apply()
 
 

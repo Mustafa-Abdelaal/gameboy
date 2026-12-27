@@ -13,6 +13,7 @@ var home_position: Vector3
 var _config: BattlePresentationConfig
 var _frozen := false  # a hit-stop is holding the body
 var _freeze_left := 0.0  # game seconds of hit-stop still to hold
+var _freeze_pace := 0.0  # the share of its own pace the body keeps meanwhile: 0 = it stands still
 var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0 stopped
 var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
 var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
@@ -1365,12 +1366,15 @@ func tick(dt: float) -> void:
 	if dt <= 0.0:
 		return
 	if _frozen:
+		var keeps := _freeze_pace
 		_freeze_left -= dt
 		_tick_shake(dt)
 		if _freeze_left <= FREEZE_DONE_SECONDS:
 			_end_freeze()
-		_update_face_shadow()
-		return  # the frame the count runs out is still held
+		if keeps <= 0.0:
+			_update_face_shadow()
+			return  # the frame the count runs out is still held
+		dt *= keeps
 	_advance_path(dt)
 	var step := dt * _time_factor
 	if _companion != null and step > 0.0:
@@ -1461,18 +1465,20 @@ func set_time_factor(factor: float) -> void:
 
 ## The factor the body moves at right now: 0 while a hit-stop holds it, else the set factor.
 func time_factor() -> float:
-	return 0.0 if _frozen else _time_factor
+	return _time_factor * _freeze_pace if _frozen else _time_factor
 
 
 ## Hit-stop: holds the body (the clip, the cloth and the movement tweens) for `seconds` of game
 ## time, counted by tick(), so slow motion stretches it. Effects, numbers and the camera are not
 ## touched. A new freeze while one runs restarts the count. Clip marks wait with the frozen clip.
-func freeze_body(seconds: float) -> void:
+## `keeps` above 0: the body goes on at that share of its pace instead of standing still.
+func freeze_body(seconds: float, keeps := 0.0) -> void:
 	if seconds <= 0.0 or not is_inside_tree():
 		return
 	_freeze_left = seconds
-	if not _frozen:
+	if not _frozen or keeps != _freeze_pace:
 		_frozen = true
+		_freeze_pace = keeps
 		_apply_clock_to_tweens()
 
 

@@ -13,6 +13,8 @@ signal action_pressed(kind: MoveData.Kind)
 signal swap_pressed
 signal aim_pressed  # the one big button of an aimed ultimate
 signal card_pressed(unit: Combatant)
+## A move button that cannot be paid was clicked.
+signal unaffordable_pressed
 signal locked_pressed  # a locked action button or a locked ultimate's card was clicked
 
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
@@ -29,6 +31,7 @@ var _marks: TargetMarks
 var _cards: Dictionary = {}  # unit key -> HeroCard
 var _bar_actor: Combatant  # whose actions the bar shows (it pops in when this changes)
 var _bar_tween: Tween
+var _keys_tween: Tween
 var _strip_title: Label
 var _strip: PanelContainer
 var _strip_items: HBoxContainer
@@ -86,7 +89,8 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 		button.locked_pressed.connect(locked_pressed.emit)
 		button.denied_pressed.connect(func() -> void:
 			_pips.shake()
-			locked_pressed.emit())
+			unaffordable_pressed.emit())
+		button.set_meta("silent_press", true)  # the battle plays "move picked" or "cast" itself
 		_action_row.add_child(button)
 		_action_buttons.append(button)
 	_swap_button = ActionButton.new()
@@ -129,6 +133,7 @@ func _build_strip() -> void:
 	_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_strip.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_strip.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.panel_border_color, int(_hud.strip_gap), _hud.panel_cut_small))
+	_strip.add_to_group(CompactHud.HIDE_GROUP)
 	_key_box.add_child(_strip)
 	_strip_items = HBoxContainer.new()
 	_strip_items.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -275,6 +280,12 @@ func set_active_card(key: String) -> void:
 		_cards[card_key].set_active(card_key == key)
 
 
+## The red "this enemy has the advantage over you" arrow on one hero's card (1 takes it off).
+func set_card_threat(key: String, multiplier: float) -> void:
+	if _cards.has(key):
+		_cards[key].set_threat(multiplier)
+
+
 func shake_card(unit: Combatant, heavy: bool) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].shake(heavy)
@@ -324,6 +335,9 @@ func set_actor_text(text: String) -> void:
 ## The key strip. `items` are [key, mouse, what it does] (an empty mouse is left out); `title` says what
 ## is being picked when that is not the current hero's move. No items: the strip is gone.
 func set_keys(title: String, items: Array) -> void:
+	if _keys_tween != null:
+		_keys_tween.kill()
+	_key_box.modulate.a = 1.0
 	for child in _strip_items.get_children():
 		_strip_items.remove_child(child)
 		child.queue_free()
@@ -379,6 +393,8 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 	_pips.preview(picked.skill_point_change if picked != null else 0)
 	for i in _action_buttons.size():
 		var button := _action_buttons[i]
+		if actor == null and button.skill != null:
+			continue  # fades out as it was, pressed-in pick included
 		var skill: MoveData = skills[i]
 		var locked: bool = actor != null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE and actor.is_locked(ACTION_KINDS[i])
 		button.visible = skill != null or locked or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
@@ -387,7 +403,7 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 	_swap_button.visible = back_row_exists
 	_swap_button.show_swap(actor != null and can_swap, swap_mode)
 	if actor == null:
-		set_keys("", [])
+		_fade_keys()
 	if actor != _bar_actor:
 		_bar_actor = actor
 		if _bar_tween != null:
@@ -407,10 +423,29 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 				_bar_tween.tween_property(node, "modulate:a", 0.0, _hud.action_fade_time)
 
 
+## The key strip leaves with the buttons: fades, then empties.
+func _fade_keys() -> void:
+	if not is_inside_tree() or not (_strip.visible or _strip_title.visible):
+		set_keys("", [])
+		return
+	if _keys_tween != null and _keys_tween.is_running():
+		return
+	_keys_tween = create_tween()
+	_keys_tween.tween_property(_key_box, "modulate:a", 0.0, _hud.action_fade_time)
+	_keys_tween.tween_callback(set_keys.bind("", []))
+
+
+## The picked button presses in as its move is cast.
+func press_cast() -> void:
+	for button in _action_buttons:
+		if button.visible and button.button_pressed:
+			button.press_in()
+
+
 ## A move key was pressed for a button that is dim: shakes the points when the cost is why.
 func deny_action(index: int) -> void:
 	var button := _action_buttons[index]
-	if button.skill != null and button.disabled:
+	if action_button_unaffordable(index):
 		_pips.shake()
 
 
@@ -426,6 +461,12 @@ func action_button_visible(index: int) -> bool:
 
 func action_button_enabled(index: int) -> bool:
 	return not _action_buttons[index].disabled
+
+
+## Dim because the cost cannot be paid (not locked or empty).
+func action_button_unaffordable(index: int) -> bool:
+	var button := _action_buttons[index]
+	return button.skill != null and button.disabled and not button.locked
 
 
 func action_button_count() -> int:
@@ -459,8 +500,8 @@ func blocked_rects() -> Array[Rect2]:
 
 
 ## The name plate of the aimed-at unit; null hides it.
-func show_plate(unit: Combatant, hp_color: Color) -> void:
+func show_plate(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) -> void:
 	if unit == null:
 		_plate.hide_plate()
 	else:
-		_plate.show_unit(unit, hp_color)
+		_plate.show_unit(unit, hp_color, no_hp, matchup)

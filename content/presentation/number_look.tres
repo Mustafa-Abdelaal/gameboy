@@ -126,3 +126,6 @@ spread_columns = 2
 spread_rows = 4
 spread_readable_share = 0.8
 spread_checks = 10
+area = Rect2(220, 140, 1480, 680)
+max_per_unit = 6
+capped_fade_time = 0.15

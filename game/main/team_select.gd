@@ -22,6 +22,7 @@ var _chosen_place := -1  # the place the player selected; -1 = the first empty f
 var _shown: CharacterData
 var _hub: AudioHub
 var _picker: LookPicker
+var _backdrop: MenuBackdrop
 var _quiet := true  # focus set by the screen itself makes no sound
 var _leaving := false
 ## The two ways out (tests replace them so no scene changes).
@@ -30,6 +31,7 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
 @onready var _roster: RosterGrid = %Roster
 @onready var _view: HeroView = %View
+@onready var _ghost: GhostWord = $GhostWord
 @onready var _info: HeroInfo = %Info
 @onready var _front_box: HBoxContainer = %FrontPlaces
 @onready var _back_box: HBoxContainer = %BackPlaces
@@ -44,8 +46,10 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
 
 func _ready() -> void:
-	UiTheme.apply(self)
-	UiTheme.swap_background(self)
+	UiTheme.apply(self, false)  # the wipe between screens opens on a finished background
+	_backdrop = UiTheme.swap_background(self)
+	_view.swaps = true
+	_view.closeness = _config.stage_closeness
 	_hub = AudioHub.get_hub(get_tree())
 	_hub.play_music(&"menu_loop")  # same key again does nothing
 	if not RunSetup.picked_squad:  # opened on its own: the battle last chosen on the main menu
@@ -66,7 +70,7 @@ func _ready() -> void:
 	_chips.named.connect(_on_chip_named)
 	_build_places()
 	_load_squad(registry)
-	_info.details_host = _view
+	_info.details_host = %DetailsArea
 	_add_subtitles()
 	_roster.highlighted.connect(_on_highlighted)
 	_roster.chosen.connect(_on_chosen)
@@ -88,6 +92,7 @@ func _ready() -> void:
 	_focus_first()
 	for i in _roster.heroes().size():
 		UiFx.pop_in(_roster.tile(_roster.heroes()[i].id), minf(i * _config.pop_stagger, _config.pop_total))
+	UiFx.enter([_chips, _chip_name, _battle, _info, _looks, $Places, _start], Vector2(UiStyle.get_style().enter_slide, 0.0))
 	_quiet = false
 
 
@@ -277,6 +282,7 @@ func _refresh() -> void:
 		_roster.set_blocked(hero.id, NO_SUPPORT if blocked else "")
 	var missing := _slots.slice(0, _front_size).count(null)
 	_start.disabled = missing > 0
+	_start.theme_type_variation = &"SlantButtonOff" if _start.disabled else &"SlantButton"
 	_start.text = "Start battle" if missing == 0 else "Pick %d more" % missing
 	_show_note()
 
@@ -287,6 +293,8 @@ func _show_note() -> void:
 
 
 func _show(hero: CharacterData) -> void:
+	if hero != _shown:
+		_set_place(hero)
 	_shown = hero
 	_view.show_hero(hero)
 	_info.show_hero(hero)
@@ -294,6 +302,19 @@ func _show(hero: CharacterData) -> void:
 	if _looks.visible:
 		_looks.text = "Looks %d" % hero.skins.size()
 	_show_note()
+
+
+## The place around the hero follows at once, before the model does: name, colour, and the way it all moves.
+func _set_place(hero: CharacterData) -> void:
+	var heroes := _roster.heroes()
+	var side := 1.0 if _shown == null or heroes.find(hero) > heroes.find(_shown) else -1.0
+	_view.swap_side = side
+	_ghost.show_word(hero.display_name.get_slice(" ", 0).to_upper(), side)
+	var color := UiStyle.get_style().backdrop_tint
+	if not hero.elements.is_empty():
+		color = color.lerp(AttributeIcons.get_icons().colour_of(hero.elements[0]), _config.backdrop_share)
+	_backdrop.set_tint(color)
+	_backdrop.nudge(side)
 
 
 func _on_highlighted(hero: CharacterData) -> void:

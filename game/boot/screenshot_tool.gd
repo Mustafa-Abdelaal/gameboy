@@ -98,6 +98,9 @@ func _run(args: Dictionary) -> void:
 			(not wanted.is_empty() and get_tree().current_scene.scene_file_path != wanted):
 		await get_tree().process_frame
 	var scene := get_tree().current_scene
+	if args.has("window"):  # `--window=1024x768`: this window size; CAPTURE_RES alone loses to the menu's own window fit
+		var size := String(args["window"]).split("x")
+		get_window().size = Vector2i(int(size[0]), int(size[1]))
 	# Skip drawing the lead-in: the game still runs every frame, only the (slow, software) render is off.
 	if args.has("autoplay") and scene != null and scene.has_method("is_autoplaying") \
 			and scene.is_autoplaying():

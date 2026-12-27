@@ -1,0 +1,158 @@
+# Menus that feel like a finished game
+
+> **Read this first**
+> 1. In the polished games every press is answered within 2 frames (1/30 s), and then something big reacts a moment later: the character, the light, the lettering. Ours changes one button colour and nothing else.
+> 2. One look for the whole game: a calm night sky with gold (the Star Rail side) cut by fast slanted shapes (the fighting-game side). Everything slanted leans by the same angle.
+> 3. Slice 1 is the main menu plus the shared pieces (screen wipe, travelling highlight, living background, big lettering, sounds). Slices 2 to 7 put the same pieces on the other screens.
+
+Words used here:
+- **Highlight**: the mark on the entry that Enter would press now.
+- **Wipe**: a shape that sweeps across the screen and hides the change from one screen to the next.
+- **Focus**: Godot's word for which button the keyboard or gamepad is on.
+- **Tween**: a value that slides from A to B over a set time instead of jumping.
+- **Shader**: a small program that paints a surface on the graphics card; it can move without costing much.
+
+Written 27 December 2026. The clips are in `inbox/ui_references/menu_clips/` with `SOURCES.md` (in the main
+project folder). They were measured frame by frame, at 60 frames a second unless a line says otherwise.
+Good Naruto Storm 4 footage could not be downloaded, so its successor by the same studio, Naruto Storm
+Connections, stands in for it.
+
+## What the real menus do
+
+### Guilty Gear Strive (main menu)
+| Moment | Time after the press |
+|---|---|
+| The highlight is on the next entry, and the line of explanation has changed | 1 to 2 frames (about 33 ms) |
+| The big character picture starts to dim | about 33 ms |
+| The old picture is gone | about 130 ms |
+| The new picture is in, with a small slide | 250 to 300 ms |
+| Everything is still | 350 to 400 ms, sometimes 220 |
+
+Behind it stripes and chains never stop moving. Bands are slanted and red, light is teal and magenta.
+
+### Street Fighter 6 (main menu)
+- Coming in: background first (130 ms), a round wipe (130 to 330 ms), then the words, then the title lights up
+  letter by letter (270 to 600 ms). All done in about 930 ms.
+- Highlight: 170 to 330 ms. The chosen word grows and the walls change colour with the mode.
+
+### Persona 5 Royal
+- The slanted highlight box jumps at once. The camera then swings to another figure in 380 to 470 ms.
+- Sounds are layered: the first comes 5 to 110 ms after the move, the tail lasts to about 490 ms.
+
+### Honkai: Star Rail
+- A pop-up: the whole screen darkens in the first frame, a dark band opens from the middle to full height
+  (170 to 250 ms), then emblem, title (200 to 300 ms), text (400 ms), a line along the edges (450 to 550 ms).
+  Closing takes about 350 ms.
+- One page to another: the page dims to a dark card, then the new page appears in layers, the list first.
+  About 350 ms out and 420 ms in.
+- The phone menu (25 frames a second clip): the camera turns to a character shown from the waist up, very large.
+- Changing character: 120 to 240 ms.
+
+### Naruto Storm Connections
+- A huge living character scene for each mode, brush lettering, a strip of paper with the explanation.
+- Changing mode takes 0.6 to 1.6 s with a white fade. It is pretty but too slow; we don't copy the time.
+
+### Sound
+Wherever sound could be told apart from the music, every move of the highlight and every confirm had one. In Strive and
+Street Fighter 6 the music hid them, so no times are given.
+
+## What ours did before slice 1
+
+| | Real games | Ours |
+|---|---|---|
+| Screen change | A shape with a colour and a sound | A plain fade to black, 0.18 s + 0.05 + 0.18, silent |
+| Highlight | One mark that travels, then a big second reaction | Each button has its own box that turns on and off |
+| Sound on keys and gamepad | Always | None (only the mouse had one) |
+| Background | Always moving, colour follows the choice | Still gradient with a few dots |
+| Character | Half the screen, cropped, close | Whole body, small, in a box |
+| Lettering | Very large, heavy, slanted | One plain weight, small |
+
+## The look, and why this one
+
+**Night sky and gold, cut on a slant.**
+- We already have the calm half: dark blue, gold, Star Rail characters. Going all the way to Strive's red metal
+  would fight with the characters and the battle display, which follows Star Rail.
+- Star Rail alone is quiet, though. What makes a menu feel quick is the fighting games' slanted, sharp movement.
+- It is cheap: slanted flat shapes, one font we already own (Saira, which has heavy and narrow versions built
+  in) and one shader. No painted art is needed, so nothing is copied.
+
+Rules every screen follows:
+1. **First answer within 2 frames**: highlight and sound. **Second answer within 0.3 s**: colour, big word, character.
+2. **Never wait for a picture.** Presses count while things still move. A screen change blocks the mouse only while
+   the screen is covered.
+3. **One angle.** Highlight, wipe, background bands and big lettering all use the lean set in `UiStyle`.
+4. **Gold means "this one".** Nothing else on a menu is solid gold.
+5. **Things enter in order**: background, title, list, character. All still within 0.7 s.
+6. Times, colours and sizes are in `content/ui/ui_style.tres`, never in a script.
+
+## Shared pieces (built in slice 1)
+
+| Piece | File | What it does |
+|---|---|---|
+| Wipe | `game/ui/ui_wipe.gd`, used by `UiNav.go` | Slanted dark band with a gold front edge covers the screen, the screen changes, the band leaves |
+| Highlight | `game/ui/ui_highlight.gd` | One gold bar that travels to the focused entry of a list |
+| Background | `game/ui/menu_backdrop.gd` + `.gdshader` | Moving slanted light; `set_tint(colour)` follows the choice |
+| Big word | `game/ui/ghost_word.gd` | Huge faint lettering behind the character |
+| Mouse and keys | `UiFx.focus_on_hover()` | Moving the pointer onto an entry highlights it; a resting pointer does not |
+| Entrances | `UiFx.enter()` in `game/ui/ui_fx.gd` | Slides a list or a panel in, piece by piece, without moving its click area |
+| Sounds | `game/ui/ui_sounds.gd` + `ui_*` lines in `content/audio/audio.tres` | A tick for every move by key or gamepad, a whoosh for a wipe |
+| Lettering | `content/ui/display_font.tres` | Heavy, narrow, slanted Saira for titles and lists |
+
+## Build slices
+
+Each is one helper of at most 60 turns. Every slice also ends with: `test_screen_layout.gd` and
+`test_menu_controls.gd` pass, the content check passes, and a before and after film of that screen.
+
+**Slice 1: main menu and the shared pieces.** Files: the table above, `game/main/main_menu.*`, `content/ui/`.
+Done when: every key press moves the bar and makes a sound, the background and big word follow, the character fills
+the right half, and every screen reached from the menu opens through the wipe. Built with it: the question box
+(`game/ui/choice_box.gd`) opens as a band from the middle.
+
+**Slice 2: team select. Built 28 December.** Left over: a heavy hero (Gintoki, Jotaro) takes longer than 0.24 s to
+arrive (the old one stands there meanwhile), and the pick that fills the squad still costs one slow frame (0.28 to 0.43 s
+in the films, cause not found: it isn't the voice file, the sound file or making the gold button). Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
+Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
+put the hero's name behind the model as the big word, crop the model at the thighs, and swap heroes in 0.12 to 0.24 s with
+a small slide (Star Rail's time). Today a big flat head picture shows for a moment before the 3D model appears when the hero
+changes: hide it the way `hero_view.gd` `_show_standin` already does for the main menu. Replace every
+`mouse_entered.connect(grab_focus)` (`game/main/squad_place.gd`, `game/ui/roster_grid.gd`, `filter_chips.gd`) with
+`UiFx.focus_on_hover(button)`, so a pointer that only rests there can't steal the highlight. Done when: `tests/integration/test_team_select*.gd` pass, and holding a
+direction key runs through the grid without the model making it stutter.
+
+Shot table for slice 2 (made from the films of 27 December, before building; the real games are the notes at the top of this page):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Arriving | The wipe leaves on a screen that is already there; its parts land one after another | The wipe leaves on plain dark for about 0.2 s, then everything fades up | Background and title stand there when the wipe leaves; grid, hero, panel and places slide in, still within 0.7 s |
+| One step in the grid | One mark jumps to the next hero in the same frame, with a tick | Corner brackets switch off here and on there | One leaning gold frame travels: its front edge leads, its back edge follows, 0.1 s |
+| The hero changes | The old one leaves while the new one slides in, 0.12 to 0.24 s, never a gap | Old hero gone at once, a flat head picture, then a small model | The old hero stays until the new one is built, then they swap with a short slide |
+| Hero at rest | Head to thigh, the biggest thing on the screen, name huge behind | Whole body, a fifth of the screen high | Head to thigh, most of the height, name as the big faint word, background in the hero's element colour |
+| Running through the grid | The mark never waits for a character | Each model costs a stop of 0.1 to 0.4 s | No model is built while the mark is running |
+| Hero picked | The place answers with a hit of light | The portrait pops in | The same, and the frame on the tile flashes outward |
+
+**Slice 3: pop-ups, options and pause.** Files: `game/main/options.*`,
+`game/main/pause_menu.*`, `game/ui/look_picker.gd`. They open the way the question box does since slice 1; options rows use the travelling
+highlight; a slider gives a tick for each step; pause slides in from the left over a darkened battle. Done when: opening and
+closing have their own sounds, answers still work in the first frame (`test_menu_controls.gd` checks this), and
+the tuning panel and battle display look unchanged.
+
+**Slice 4: characters page.** Files: `game/gallery/gallery.*`,
+`game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
+the menu tests pass and the page is recognisably the same game as team select.
+
+**Slice 5: into and out of a battle.** Files: `game/main/team_select.gd` (the start press), the result panel after a
+battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one
+reward line after another, skippable by any key. Done when: a player pressing Enter fast is in the fight no later than now.
+
+**Slice 6: run screens, shared look only.** Files: `game/run_ui/` (frozen: no new features). Check that the new
+background, wipe and lettering sit well there, and use the travelling highlight on their lists. Done when: the run tests pass
+unchanged.
+
+**Slice 7: sound pass.** Files: the `ui_*` lines of `content/audio/audio.tres`, `docs/assets.md`. Two-layer confirm (a click and
+a soft tail), a quiet hum under the main menu, music that dips during a wipe. Done when: the owner has listened to a film with all
+menu sounds at normal volume and nothing sticks out.
+
+## Not planned
+- A live 3D scene per menu entry, as Storm Connections has. It would be the biggest step up, but each scene is days
+  of work. Try one for the main menu after slice 5.
+- Painted portraits. We have none of our own, and the models look good large.

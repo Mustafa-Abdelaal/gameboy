@@ -8,6 +8,7 @@ const FALLBACK_FOLDER := "res://assets/icons/"
 const LETTER_SHARE := 0.55  # letter height as a share of the square
 const PALE := 0.7  # a square brighter than this gets a dark letter
 
+var leaning := false  ## the letter's square leans like the tiles of team select
 var _hero: CharacterData
 var _texture: Texture2D  # held: a picture loaded by path and then dropped draws as a white square
 
@@ -55,7 +56,10 @@ func _draw() -> void:
 		letter = _hero.display_name.substr(0, 1).to_upper() if not _hero.display_name.is_empty() else "?"
 		if _hero.default_skin != null:
 			color = _hero.default_skin.worn().placeholder_color
-	draw_rect(rect, color)
+	if leaning:
+		Slant.fill(self, rect, color)
+	else:
+		draw_rect(rect, color)
 	var font := ThemeDB.fallback_font
 	var font_size := int(size.y * LETTER_SHARE)
 	var text_size := font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)

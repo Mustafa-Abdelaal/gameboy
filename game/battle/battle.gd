@@ -88,6 +88,10 @@ var _warmup: ShaderWarmup  # one per battle scene: compiled pipelines outlive a 
 var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _move_total := 0
+## Unit key to its damage numbers still in the air (see _cap_numbers).
+var _unit_numbers: Dictionary = {}
+## The banner's plate as _notice_style made it.
+var _banner_plate: StyleBox
 var _total_token := 0
 var _swap_mode := false  # the player pressed Swap and is picking a back-row hero
 var _swap_target: Combatant
@@ -138,6 +142,7 @@ const HUD_SCENE := preload("res://game/battle/battle_hud.tscn")
 var _hud: HudConfig
 var hud: BattleHud
 var _banner_tween: Tween
+var _move_banner_up := false  # the banner shows a move's name, which leaves when the move is over
 var _valid_now: Array[Combatant] = []  # the units a bracket is drawn around
 var _rehearse_id: StringName = &""  # rehearsal mode (developer): the hero practising alone, else empty
 var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light, heavy or ultimate
@@ -736,13 +741,13 @@ func _add_overlay(node: Control) -> void:
 
 
 ## Hides every gameplay HUD element in one call (for the ultimate takeover): the HUD scene plus the
-## pieces that still live in this scene (wave label, support zone and its buff line, move total,
-## the overhead name and HP tags, the boss bar, the clock label). Developer overlays stay.
+## pieces that still live in this scene (wave label, support zone and its buff line,
+## the overhead name and HP tags, the boss bar, the clock label). The move total and developer overlays stay.
 ## `show_hud()` brings back exactly what was visible before; things hidden on purpose stay hidden.
 func hide_hud() -> void:
 	if not _hud_was_visible.is_empty():
 		return
-	for node: CanvasItem in [_wave_label, _support_column, _support_buff_label, _move_total_label, _status_layer, _boss_hud, _clock_label]:
+	for node: CanvasItem in [_wave_label, _support_column, _support_buff_label, _status_layer, _boss_hud, _clock_label]:
 		if node != null and is_instance_valid(node):
 			_hud_was_visible[node] = node.visible
 			node.visible = false
@@ -750,10 +755,12 @@ func hide_hud() -> void:
 
 
 func show_hud() -> void:
+	var total_came := _move_total_label.visible  # a move that hides the HUD may count its total meanwhile
 	hud.show_all()
 	for node: CanvasItem in _hud_was_visible:
 		if is_instance_valid(node):
 			node.visible = _hud_was_visible[node]
+	_move_total_label.visible = _move_total_label.visible or total_came
 	_hud_was_visible.clear()
 
 
@@ -786,9 +793,7 @@ func end_takeover() -> void:
 		return
 	_taken_over = false
 	_takeover.leave()
-	var total_shown := _move_total_label.visible  # the move's total came up while the HUD was hidden
 	show_hud()
-	_move_total_label.visible = total_shown
 	_hub.set_ducked(false)
 
 
@@ -853,7 +858,8 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 	for i in hud.action_button_count():
 		if event.is_action_pressed("battle_action_%d" % i):
 			if _choosing and hud.action_button_visible(i):
-				_sfx(&"ui_click" if hud.action_button_enabled(i) else &"ui_error")
+				if not hud.action_button_enabled(i):  # a usable one sounds in _on_action_button
+					_sfx(&"ui_denied" if hud.action_button_unaffordable(i) else &"ui_error")
 				hud.deny_action(i)
 				_on_action_button(ACTION_KINDS[i], true)
 			return true
@@ -920,7 +926,7 @@ func _cycle_target(step: int) -> void:
 	if list.size() < 2:  # tune-ok
 		return
 	list.sort_custom(_left_of)
-	_sfx(&"ui_hover")
+	_sfx(&"ui_tick")
 	var picked: Combatant = list[posmod(list.find(current) + step, list.size())]
 	if _swap_mode:
 		_swap_target = picked
@@ -1590,6 +1596,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	if gen != _generation:
 		return
 	end_takeover()  # also a move with no blow (a heal), or one cut short
+	_end_move_banner()
 	if sim.needs_replacement():
 		# Nothing else can run until a back-row hero steps in.
 		if _autoplaying:
@@ -1720,6 +1727,7 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 			end_takeover()
+			_end_move_banner()
 			_sfx(&"turn_start")
 			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
@@ -1729,6 +1737,7 @@ func _present(ev: BattleEvent) -> void:
 				_voices.offer(&"turn_start", ev.source)
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
 			hud.set_active_card(ev.source.key)
+			_show_threats(ev.source)
 			_stage_set_actor(ev.source)
 			_director.show_turn(ev.source, true)
 			_refresh_turn_strip()
@@ -1742,7 +1751,8 @@ func _present(ev: BattleEvent) -> void:
 			_move_total_label.visible = false
 			if _is_boss(ev.source) and _tele_active:
 				_clear_telegraph()  # the charged attack fires
-			_show_banner("%s: %s" % [ev.source.display_name, ev.move.display_name])
+			_show_banner(ev.move.display_name, false, _hud.rail_enemy_color if ev.source in sim.enemies else _hud.rail_party_color)
+			_move_banner_up = true
 			_cur_move = ev.move
 			_cur_source = ev.source
 			_count_use(ev)  # before anything asks for this use's timeline or clip
@@ -1938,7 +1948,7 @@ func _present(ev: BattleEvent) -> void:
 			hud.set_points(ev.value, sim.balance.skill_point_max)
 		BattleEvent.Type.ENERGY_CHANGED:
 			if ev.amount > 0 and not ev.target.is_locked(MoveData.Kind.ULTIMATE) and ev.target.max_energy > 0 and ev.value >= ev.target.max_energy and ev.value - ev.amount < ev.target.max_energy:
-				_sfx(&"ultimate_charge")
+				_sfx(&"ult_ready" if ev.target.is_party() else &"ultimate_charge")
 				if ev.target.is_party():
 					_voices.offer(&"ultimate_ready", ev.target)
 			statuses[ev.target.key].set_energy(ev.value, ev.target.max_energy)
@@ -2421,14 +2431,14 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 ## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier
 ## (FeedbackLibrary has the tiers and frames). Skipped while autoplaying fast.
 ## `forced_tier` (a FeedbackLibrary.Tier, -1 = none) is a timeline cue's own tier instead of the hit's,
-## `forced_seconds` (0 = none) its own length instead of the tier's.
-func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_seconds := 0.0) -> void:
+## `forced_seconds` (0 = none) its own length instead of the tier's, `attacker_keeps` the share of its pace the attacker keeps.
+func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_seconds := 0.0, attacker_keeps := 0.0) -> void:
 	if fx.fast or config.feedback == null:
 		return
 	var lib := config.feedback
 	var tier: FeedbackLibrary.Tier = _hit_tier(ev, move) if forced_tier < 0 else forced_tier
 	var seconds := forced_seconds if forced_seconds > 0.0 else lib.hitstop_seconds(tier)
-	views[ev.source.key].freeze_body(seconds)
+	views[ev.source.key].freeze_body(seconds, attacker_keeps)
 	var target_view: CombatantView = views[ev.target.key]
 	target_view.freeze_body(seconds)
 	target_view.react(lib, tier, target_view.global_position - views[ev.source.key].global_position, seconds)
@@ -2492,16 +2502,18 @@ func _card_hp(unit: Combatant, hp: int) -> void:
 	hud.set_card_hp(unit, hp)
 
 
-## Adds a landed hit to the move total and keeps it on screen a moment after the last one.
+## Adds a landed hit to the move total; from the second hit on it shows, and stays a moment after the last one.
 func _add_move_total(amount: int) -> void:
+	var first := _move_total == 0
 	_move_total += amount
-	_move_total_label.text = str(_move_total)
-	_move_total_label.visible = true
+	if first:
+		return
+	TotalCounter.present(_move_total_label, _move_total)
 	_total_token += 1
 	var token := _total_token
 	await _wait(config.move_total_hold)
 	if token == _total_token and is_inside_tree():
-		_move_total_label.visible = false
+		TotalCounter.leave(_move_total_label, _hud)
 
 
 ## Steps the actor toward its first target (not itself), if any.
@@ -2556,12 +2568,24 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	var anchor: Vector3 = views[unit.key].number_anchor()
 	var point := _camera.unproject_position(anchor)
 	if _director.numbers_follow():
-		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor))
+		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor, config.vfx.number_look.area))
 	else:
 		_number_layer.add_child(label)
 	var start := point - label.get_combined_minimum_size() / 2.0  # tune-ok
 	label.position = start
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
+	_cap_numbers(unit.key, label)
+
+
+## One unit keeps only so many numbers in the air: the oldest goes early.
+func _cap_numbers(key: Variant, label: Label) -> void:
+	var live: Array = _unit_numbers.get(key, []).filter(func(n: Variant) -> bool: return is_instance_valid(n) and not n.is_queued_for_deletion())
+	live.append(label)
+	var look := config.vfx.number_look
+	while live.size() > look.max_per_unit:
+		var old: Label = live.pop_front()
+		old.create_tween().tween_property(old, "self_modulate:a", 0.0, look.capped_fade_time).finished.connect(old.queue_free)
+	_unit_numbers[key] = live
 
 
 ## Two enemies with one name get "A" and "B", on their faces in the turn order and over their heads.
@@ -2651,15 +2675,21 @@ func _build_hud() -> void:
 	root.move_child(hud, 0)  # under the banner, toast and menus
 	hud.setup(_hud, config)
 	_build_subtitles()
+	var compact := CompactHud.new()
+	compact.setup(_hud, get_node("HUD"))
+	add_child(compact)
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
 	hud.aim_pressed.connect(_confirm_selected)
 	hud.card_pressed.connect(_on_card_pressed)
 	hud.locked_pressed.connect(_sfx.bind(&"ui_error"))
+	hud.unaffordable_pressed.connect(_sfx.bind(&"ui_denied"))
 	if _rehearse_id != &"":
 		hud.set_rehearsal()
 		_rehearsal_hint()
 	_notice_style(_banner, _hud.banner_accent_color, _hud.banner_color)
+	_banner_plate = _banner.get_theme_stylebox("normal")
+	TotalCounter.dress(_move_total_label, _hud)
 	_notice_style(_toast, _hud.toast_accent_color, _hud.toast_color)
 
 
@@ -2668,6 +2698,7 @@ func _build_hud() -> void:
 func _update_target_marks() -> void:
 	if hud == null or sim == null:
 		return
+	_update_matchups()
 	if not _choosing or _valid_now.is_empty():
 		hud.update_marks({})
 		hud.show_plate(null, Color.WHITE)  # tune-ok
@@ -2688,7 +2719,49 @@ func _update_target_marks() -> void:
 			points[unit.key] = feet.lerp(head, _hud.reticle_chest_height)
 	hud.update_marks(points)
 	var shown := hovered if hovered != null else (_swap_target if _swap_mode else _selected_target)
-	hud.show_plate(shown, config.party_hp_color if shown != null and shown.is_party() else config.enemy_hp_color)
+	var matchup := {}
+	if shown != null and not shown.is_party() and _picked_move() != null and _valid_now.has(shown):
+		matchup = sim.matchup(_picking_actor(), _picked_move(), shown)
+	hud.show_plate(shown, config.party_hp_color if shown != null and shown.is_party() else config.enemy_hp_color, _is_boss(shown), matchup)
+
+
+func _picking_actor() -> Combatant:
+	return _aiming if _aiming != null else sim.current_actor()
+
+
+## The move the player is aiming, else null.
+func _picked_move() -> MoveData:
+	return _selected_skill if _choosing and not _swap_mode else null
+
+
+## Every enemy the picked move can target shows whether it matches: weakness icons and the advantage arrow.
+func _update_matchups() -> void:
+	var move := _picked_move()
+	for unit in sim.enemies:
+		if not statuses.has(unit.key):
+			continue
+		var picking := move != null and _valid_now.has(unit)
+		var elements: Array[StringName] = []
+		var multiplier := 1.0
+		var removes := 0
+		if picking:
+			var answer := sim.matchup(_picking_actor(), move, unit)
+			elements = EffectContext.elements_of(_picking_actor(), move)
+			multiplier = answer["class_multiplier"] * answer["type_multiplier"]
+			removes = answer["layers"]
+		statuses[unit.key].set_match(picking, elements, multiplier, removes)
+		if _is_boss(unit) and _boss_hud != null:
+			_boss_hud.set_match(picking, elements, multiplier, removes)
+
+
+## On an enemy's turn, a red arrow on the card of each hero it has the advantage over.
+func _show_threats(actor: Combatant) -> void:
+	for unit in sim.party:
+		var multiplier := 1.0
+		if not actor.is_party():
+			var answer := sim.matchup(actor, null, unit)
+			multiplier = answer["class_multiplier"] * answer["type_multiplier"]
+		hud.set_card_threat(unit.key, multiplier)
 
 
 ## Where a unit's body is on screen: from its feet to its head, `width_share` of that height wide.
@@ -2762,8 +2835,10 @@ func _on_action_button(kind: MoveData.Kind, _from_key := false) -> void:
 	if skill == null or not sim.can_use(skill):
 		return
 	if skill == _selected_skill and not _swap_mode:
+		_sfx(&"ui_confirm")
 		_confirm_selected()
 		return
+	_sfx(&"ui_select")
 	_target_mode = skill != sim.usable_actions()[0]
 	_select_skill(skill)
 
@@ -2901,7 +2976,7 @@ func _on_view_clicked(view: CombatantView) -> void:
 		_sfx(&"ui_confirm")
 		_confirm_selected()
 		return
-	_sfx(&"ui_hover")
+	_sfx(&"ui_tick")
 	_selected_target = unit
 	_update_hint()
 	_refresh_rings()
@@ -2918,6 +2993,7 @@ func _confirm_selected() -> void:
 		_unaimed.erase(_aiming)
 		_aiming = null
 		_choosing = false
+		hud.press_cast()
 		sim.retarget_next(_selected_target if _selected_skill.needs_target_choice() else null)
 		var events := sim.resolve_next()
 		if events.is_empty():
@@ -2928,6 +3004,7 @@ func _confirm_selected() -> void:
 	if not sim.can_use(_selected_skill):
 		return
 	_target_mode = false
+	hud.press_cast()
 	_play(sim.perform(_selected_skill, _selected_target))
 
 
@@ -3169,12 +3246,15 @@ func _show_toast(text: String) -> void:
 	tween.tween_callback(_toast.hide)
 
 
-## The one notice style: a dark plate with a gold edge that slides down from above and fades in.
-func _show_banner(text: String, wave := false) -> void:
+## The one notice style: a dark plate with a gold edge that slides down from above and fades in. A move's
+## name is underlined in `underline`, its side's colour.
+func _show_banner(text: String, wave := false, underline := Color(0, 0, 0, 0)) -> void:
+	_move_banner_up = false
 	_banner.text = text
 	_banner.add_theme_font_size_override("font_size", _hud.banner_font_size if wave else _hud.action_banner_font_size)
+	MoveBanner.dress(_banner, _hud, _banner_plate, underline)
 	var center := _banner.get_parent() as Control
-	var top: float = _hud.banner_top_boss if _boss_hud != null else _hud.banner_top
+	var top := MoveBanner.place(center, _banner, _hud, _boss_hud != null)
 	if _banner_tween != null:
 		_banner_tween.kill()
 	_banner.visible = true
@@ -3183,6 +3263,13 @@ func _show_banner(text: String, wave := false) -> void:
 	_banner_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_banner_tween.tween_property(_banner, "modulate:a", 1.0, _hud.banner_in_time)
 	_banner_tween.tween_property(center, "position:y", top, _hud.banner_in_time)
+
+
+## The move's name plate fades once its move is over; a wave banner or a notice is left alone.
+func _end_move_banner() -> void:
+	if _move_banner_up:
+		_move_banner_up = false
+		_hide_banner()
 
 
 func _hide_banner(immediate := false) -> void:

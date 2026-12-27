@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bec5j8d06icxa" path="res://game/main/main_menu.gd" id="1_menu"]
 [ext_resource type="Script" path="res://game/ui/key_hints.gd" id="2_hints"]
+[ext_resource type="Script" path="res://game/ui/slant_strip.gd" id="3_strip"]
+[ext_resource type="Script" path="res://game/ui/ghost_word.gd" id="4_ghost"]
+[ext_resource type="Script" path="res://game/ui/ui_highlight.gd" id="5_highlight"]
 
 [sub_resource type="StyleBoxEmpty" id="caption_indent"]
-content_margin_left = 27.0
+content_margin_left = 22.0
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -24,6 +27,24 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.09, 0.13, 1)
 
+[node name="GhostWord" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 180.0
+script = ExtResource("4_ghost")
+
+[node name="Highlight" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("5_highlight")
+
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -32,9 +53,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 110
-theme_override_constants/margin_top = 48
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 40
+theme_override_constants/margin_bottom = 122
 
 [node name="Row" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
@@ -42,7 +63,7 @@ layout_mode = 2
 [node name="Left" type="VBoxContainer" parent="Margin/Row"]
 layout_mode = 2
 alignment = 1
-theme_override_constants/separation = 6
+theme_override_constants/separation = 0
 
 [node name="Tag" type="Label" parent="Margin/Row/Left"]
 unique_name_in_owner = true
@@ -54,22 +75,16 @@ text = "A TURN-BASED ROGUELIKE ADVENTURE"
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-theme_override_font_sizes/font_size = 92
-text = "Untitled"
+theme_override_font_sizes/font_size = 124
+text = "UNTITLED"
 
 [node name="TitleBottom" type="Label" parent="Margin/Row/Left"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"HeadingLabel"
-theme_override_font_sizes/font_size = 50
-text = "Roguelike RPG"
-
-[node name="Rule" type="ColorRect" parent="Margin/Row/Left"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 3)
-layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0.96, 0.8, 0.45, 0.8)
+theme_type_variation = &"TitleLabel"
+theme_override_colors/font_color = Color(0.96, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 40
+text = "ROGUELIKE RPG"
 
 [node name="Gap" type="Control" parent="Margin/Row/Left"]
 custom_minimum_size = Vector2(0, 22)
@@ -78,39 +93,27 @@ layout_mode = 2
 [node name="Menu" type="VBoxContainer" parent="Margin/Row/Left"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="StartButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
+custom_minimum_size = Vector2(430, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
 text = "Battle"
 
-[node name="BattleHint" type="Label" parent="Margin/Row/Left/Menu"]
-layout_mode = 2
-theme_type_variation = &"CaptionLabel"
-theme_override_styles/normal = SubResource("caption_indent")
-text = "Golden battle or endless waves"
-
 [node name="RunButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
+custom_minimum_size = Vector2(430, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
 text = "Run"
 
-[node name="RunHint" type="Label" parent="Margin/Row/Left/Menu"]
-layout_mode = 2
-theme_type_variation = &"CaptionLabel"
-theme_override_styles/normal = SubResource("caption_indent")
-text = "Map and shop"
-
 [node name="GalleryButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
+custom_minimum_size = Vector2(430, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
@@ -118,7 +121,7 @@ text = "Collection"
 
 [node name="OptionsButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
+custom_minimum_size = Vector2(430, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
@@ -126,7 +129,7 @@ text = "Options"
 
 [node name="QuitButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
+custom_minimum_size = Vector2(430, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
@@ -141,7 +144,7 @@ text = "Developer"
 
 [node name="AnimationsButton" type="Button" parent="Margin/Row/Left/Menu"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 58)
+custom_minimum_size = Vector2(430, 58)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
@@ -151,30 +154,35 @@ text = "Animations"
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.56
+anchor_left = 0.46
 anchor_top = 0.0
-anchor_right = 0.96
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 40.0
-offset_bottom = -64.0
+offset_bottom = -52.0
 mouse_filter = 2
 
-[node name="Explain" type="PanelContainer" parent="."]
+[node name="Explain" type="Control" parent="."]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 540.0
-offset_top = 40.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_top = -102.0
 offset_right = 940.0
-offset_bottom = 140.0
-grow_vertical = 2
+offset_bottom = -54.0
+grow_vertical = 0
 mouse_filter = 2
+script = ExtResource("3_strip")
 
 [node name="ExplainText" type="Label" parent="Explain"]
 unique_name_in_owner = true
-layout_mode = 2
-autowrap_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_right = -20.0
+theme_override_font_sizes/font_size = 23
 vertical_alignment = 1
 
 [node name="Hints" type="Label" parent="."]

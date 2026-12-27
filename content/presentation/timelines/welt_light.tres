@@ -105,6 +105,7 @@ frame = 1
 kind = &"hitstop"
 scope = 2
 tier = &"heavy"
+amount = 0.7
 
 [sub_resource type="Resource" id="cue_c2"]
 script = ExtResource("3")
@@ -119,7 +120,17 @@ frame = -29
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("1 twirl_down out", "5 twirl_down linear", "10 twirl_left linear", "11 twirl_up_left linear", "12 twirl_up linear", "13 twirl_up_right linear", "15 twirl_right linear", "23 twirl_right linear", "25 twirl_back_up linear", "26 twirl_up linear", "27 twirl_back_left linear", "28 twirl_back_left linear", "29 thrust linear", "30 aim cut", "32 aim linear", "36 aim_low out", "51 aim_low linear", "63 free")
+path = PackedStringArray("1 twirl_down out", "5 twirl_tip flow", "10 twirl_left flow", "11 twirl_up_left flow", "12 twirl_up flow", "13 twirl_up_right flow", "15 twirl_right flow", "23 twirl_right_on flow", "25 twirl_back_up flow", "26 twirl_up flow", "27 twirl_back_left flow", "29 thrust flow", "30 whip flow", "32 aim flow", "37 aim_low flow", "55 aim_on flow", "63 free")
+
+[sub_resource type="Resource" id="cue_wind"]
+script = ExtResource("3")
+frame = 0
+kind = &"gust"
+scope = 0
+name = &"away"
+amount = 0.6
+frames = 12
+who = 1
 
 [resource]
 script = ExtResource("1")
@@ -128,4 +139,4 @@ fps = 30
 contact_frame = 29
 fallback_hit_gap_frames = 7
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_cast"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_recover")])
-cues = Array[ExtResource("3")]([SubResource("cue_fx"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_7"), SubResource("cue_c1"), SubResource("cue_c2"), SubResource("cue_10"), SubResource("cue_cane")])
+cues = Array[ExtResource("3")]([SubResource("cue_fx"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_7"), SubResource("cue_c1"), SubResource("cue_c2"), SubResource("cue_10"), SubResource("cue_cane"), SubResource("cue_wind")])

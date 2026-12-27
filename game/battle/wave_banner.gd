@@ -1,6 +1,6 @@
 class_name WaveBanner
 extends Control
-## The plate that announces a wave ("Wave 1/2"): it slides in from the left, drifts while it is read and
+## The plate that announces a wave ("Wave 1 of 2"): it slides in from the left, drifts while it is read and
 ## leaves to the right. Also the words themselves, for this banner and the small text in the corner.
 ## Sizes, colours and times are TransitionsConfig's.
 

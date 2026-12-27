@@ -291,6 +291,12 @@ counter. It comes back 0.25 s after the last blow, sliding in as at the start of
 | Weakness break | toughness blocks fly apart 0.35 s, plate shakes | break sound (today) |
 | Enemy's turn | buttons and key strip fade out; cards stay | none |
 
+**Built (slice 8, 2026-12-27): every row.** The sounds are existing free files mapped in `content/audio/audio.tres`
+(`ui_select`, `ui_tick`, `ui_denied`, `ult_ready`); times and sizes are in `content/presentation/battle_hud.tres`.
+The orb pulse was slowed to once in 1.4 s (nothing faster than once a second) and the light sweep now runs once.
+The toughness preview left over from slice 7 is built too: the blocks a move would remove blink, counted by
+`BattleSim.matchup` ("layers") for a target that survives every hit.
+
 - Nothing blinks faster than once a second. Large flashes keep going through `FlashLimiter` (at most
   3 a second, for players sensitive to flashing light); no new full-screen flash is added.
 
@@ -303,6 +309,11 @@ screen instead of stretching it. Each piece is anchored to its own corner, so:
   target line, action values and subtitle speaker name hide, and the smallest text gets bigger. The display
   as a whole is not scaled up, because five heroes would no longer fit. Threshold and text sizes in `battle_hud.tres`;
 - smallest window: 960 x 540 (set as the window's minimum size).
+
+**Built (slice 9, 2026-12-28).** Compact mode is `game/battle/compact_hud.gd`; a piece that should hide joins its
+group before it enters the tree. The 960 x 540 minimum was already set by the menu (`game/main/window_fit.gd`).
+The action buttons moved up 16 px so the key strip no longer covers the move target line. Text that is cut to
+fit its box (`clip_text`) does not grow in compact mode.
 
 ## Slices, in build order
 
