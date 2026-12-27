@@ -1,6 +1,6 @@
 shader_type spatial;
-render_mode unshaded, cull_back, depth_draw_never, blend_mix, fog_disabled, shadows_disabled;
-// Laid over the breather's own materials: against the fire he is a dark shape with an orange rim.
+render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, fog_disabled, shadows_disabled;
+// Laid over the materials of the breather and the enemies: against the fire they are dark shapes with an orange rim.
 uniform float amount = 0.0;
 uniform vec3 dark : source_color = vec3(0.022, 0.008, 0.008);
 uniform vec3 rim : source_color = vec3(1.0, 0.45, 0.06);

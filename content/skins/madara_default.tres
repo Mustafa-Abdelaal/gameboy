@@ -25,8 +25,8 @@ weapon_offset = Vector3(-0.02, 0.005, 0.09)
 weapon_rotation_degrees = Vector3(-63.6, -168.0, 50.3)
 anim_idle = &"imported/Shared_mydei_idle"
 anim_attack = &"custom/Madara_Basic_GunbaiStrike"
-anim_hit = &"imported/Shared_mydei_light_hit"
-anim_defeat = &"imported/Shared_mydei_defeat"
+anim_hit = &"custom/Madara_Hit_Light"
+anim_defeat = &"custom/Madara_Defeat"
 skirt_physics = ExtResource("cloth")
 weapon_holds = ExtResource("weapon_holds")
 move_anims = {
@@ -36,11 +36,13 @@ move_anims = {
 &"madara_ultimate": [&"custom/Madara_Ultimate_TengaiShinsei"]
 }
 moments = {
-&"heavy_hit": &"imported/Shared_mydei_heavy_hit",
+&"entrance": &"custom/Madara_Entrance",
+&"heavy_hit": &"custom/Madara_Hit_Heavy",
+&"light_hit": &"custom/Madara_Hit_Light",
 &"stagger_start": &"imported/Shared_mydei_stagger_start",
 &"stagger_loop": &"imported/Shared_mydei_stagger_loop",
 &"stagger_recover": &"imported/Shared_mydei_stagger_recover",
-&"victory": &"imported/Shared_mydei_victory"
+&"victory": &"custom/Madara_Victory"
 }
 toon_preset = ExtResource("style_toon")
 timelines = {
