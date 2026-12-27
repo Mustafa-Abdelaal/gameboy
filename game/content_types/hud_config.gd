@@ -117,11 +117,31 @@ extends Resource
 @export var toughness_refill_time: float
 
 @export_group("Action bar")
-@export var action_size: Vector2
 @export var action_gap: float
+## The round move buttons sit inside this box of the 1920x1080 design screen (anchored to the bottom right);
+## each button's middle is given on the same screen. In order: basic, light, heavy, signature.
+@export var action_area: Rect2
+@export var action_centers: PackedVector2Array
+@export var swap_center: Vector2
+## Button widths: plain and picked (bigger), the signature move's, Swap's, and the one aimed-ultimate button.
+@export var action_diameter: float
+@export var action_picked_diameter: float
+@export var signature_diameter: float
+@export var signature_picked_diameter: float
+@export var swap_diameter: float
+@export var aim_diameter: float
+@export var action_grow_time: float
+## Widest a move's name under its button may be before it shrinks.
+@export var action_name_width: float
+## The symbol's width as a share of the button's, how far below the middle the cost diamonds sit (share of the
+## radius), the glow round a picked button, and the heavy rim's notches.
+@export var action_icon_share: float
+@export var cost_height_share: float
+@export var action_glow_width: float
+@export var action_notches: int
+@export var action_notch_degrees: float
 @export var action_font_size: int
 @export var action_small_font_size: int
-@export var action_icon_size: float
 @export var action_normal_color: Color
 @export var action_hover_color: Color
 @export var action_selected_color: Color
@@ -146,13 +166,6 @@ extends Resource
 @export var cost_gain_color: Color
 @export var tooltip_width: float
 @export var tooltip_font_size: int
-## Each action has its own outline: basic a slab with two small cuts (panel_cut), light a leaning
-## parallelogram, heavy a deep-cut octagon, ultimate pointed sides with a double line, swap a plain box.
-@export var action_slant: float
-@export var action_heavy_cut: float
-@export var action_point: float
-## Gap between the outline and the button's contents, on top of the shape's own inset.
-@export var action_padding: float
 @export var action_line_width: float
 @export var action_heavy_line_width: float
 ## Gap between the ultimate's outer and inner line.
@@ -160,14 +173,23 @@ extends Resource
 
 @export_group("Skill points")
 @export var pip_size: float
+## The skill points' row: its right end measured from the screen's right edge, its middle from the bottom, and
+## the number in front of the diamonds. The line naming whose turn it is sits above it.
+@export var pip_row_right: float
+@export var pip_row_middle: float
+@export var pip_number_font_size: int
+## A spent diamond of the picked move blinks once in this many seconds; a move that cannot be paid shakes them.
+@export var pip_blink_time: float
+@export var pip_shake_time: float
+@export var pip_shake_pixels: float
+## The key strip's gap to the bottom of the screen.
+@export var strip_bottom: float
 @export var pip_gap: float
 @export var pip_filled_color: Color
 @export var pip_empty_color: Color
 @export var pip_flash_color: Color
 @export var pip_pulse_time: float
 @export var pip_pulse_scale: float
-@export var pip_caption: String
-@export var pip_caption_font_size: int
 
 @export_group("Key strip")
 @export var hint_font_size: int

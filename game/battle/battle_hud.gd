@@ -11,6 +11,7 @@ extends Control
 
 signal action_pressed(kind: MoveData.Kind)
 signal swap_pressed
+signal aim_pressed  # the one big button of an aimed ultimate
 signal card_pressed(unit: Combatant)
 signal locked_pressed  # a locked action button or a locked ultimate's card was clicked
 
@@ -21,6 +22,7 @@ var _config: BattlePresentationConfig
 var _turn_rail: TurnRail
 var _action_buttons: Array[ActionButton] = []
 var _swap_button: ActionButton
+var _aim_button: ActionButton
 var _pips: SkillPips
 var _plate: TargetPlate
 var _marks: TargetMarks
@@ -36,10 +38,12 @@ var _slide_time := 0.0
 @onready var _cards_column: VBoxContainer = %Cards
 @onready var _back_cards_box: HBoxContainer = %BackCards
 @onready var _hero_cards_box: HBoxContainer = %HeroCards
-@onready var _column: VBoxContainer = %ActionColumn
+@onready var _column: Control = %ActionColumn
 @onready var _actor_label: Label = %ActorLabel
-@onready var _pip_caption: Label = %PipCaption
-@onready var _action_row: HBoxContainer = %ActionRow
+@onready var _pip_row: HBoxContainer = %PipRow
+@onready var _pip_number: Label = %PipNumber
+@onready var _action_row: Control = %ActionRow
+@onready var _key_box: VBoxContainer = %KeyBox
 
 
 ## Styles the scene's containers from the config and builds the generated pieces.
@@ -59,34 +63,49 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_back_cards_box.add_theme_constant_override("separation", int(hud.card_gap))
 	_hero_cards_box.add_theme_constant_override("separation", int(hud.card_gap))
 
-	_column.add_theme_constant_override("separation", int(hud.action_gap))
-	_column.offset_right = -margin
-	_column.offset_bottom = -margin
+	var design := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"),
+			ProjectSettings.get_setting("display/window/size/viewport_height"))
+	_place_from_corner(_action_row, Rect2(hud.action_area.position - design, hud.action_area.size))
+	var points_right := -hud.pip_row_right
+	_place_from_corner(_pip_row, Rect2(points_right, -hud.pip_row_middle, 0.0, 0.0))
 	_style_label(_actor_label, hud.actor_font_size)
-	var pip_row := _pip_caption.get_parent()
-	pip_row.add_theme_constant_override("separation", int(hud.action_gap))
-	_pip_caption.text = hud.pip_caption
-	_style_label(_pip_caption, hud.pip_caption_font_size, hud.dim_text_color)
+	_place_from_corner(_actor_label, Rect2(points_right, -hud.pip_row_middle - hud.pip_number_font_size, 0.0, 0.0))
+	_key_box.add_theme_constant_override("separation", int(hud.strip_gap))
+	_place_from_corner(_key_box, Rect2(-margin, -hud.strip_bottom, 0.0, 0.0))
+	_pip_row.add_theme_constant_override("separation", int(hud.action_gap))
+	_style_label(_pip_number, hud.pip_number_font_size)
 	_pips = SkillPips.new()
 	_pips.setup(hud)
-	pip_row.add_child(_pips)
-	_action_row.add_theme_constant_override("separation", int(hud.action_gap))
-	_action_row.alignment = BoxContainer.ALIGNMENT_END  # the key strip can be wider than the buttons
+	_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_pip_row.add_child(_pips)
 	var glyphs := [ActionButton.Glyph.BASIC, ActionButton.Glyph.LIGHT, ActionButton.Glyph.HEAVY, ActionButton.Glyph.SIGNATURE]
 	for i in glyphs.size():
 		var button := ActionButton.new()
-		button.setup(hud, glyphs[i], MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize(), hud.action_hotkeys[i])
+		button.setup(hud, glyphs[i], MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize(), hud.action_hotkeys[i], hud.action_centers[i] - hud.action_area.position)
 		button.pressed.connect(action_pressed.emit.bind(ACTION_KINDS[i]))
 		button.locked_pressed.connect(locked_pressed.emit)
+		button.denied_pressed.connect(func() -> void:
+			_pips.shake()
+			locked_pressed.emit())
 		_action_row.add_child(button)
 		_action_buttons.append(button)
 	_swap_button = ActionButton.new()
-	_swap_button.setup(hud, ActionButton.Glyph.SWAP, "Swap", hud.swap_hotkey)
+	_swap_button.setup(hud, ActionButton.Glyph.SWAP, "Swap", hud.swap_hotkey, hud.swap_center - hud.action_area.position)
 	_swap_button.name = "SwapButton"
 	_swap_button.unique_name_in_owner = true
 	_swap_button.pressed.connect(swap_pressed.emit)
 	_action_row.add_child(_swap_button)
 	_swap_button.owner = self
+	# The aimed ultimate's button takes the heavy button's corner, pulled in so it stays on screen.
+	_aim_button = ActionButton.new()
+	_aim_button.setup(hud, ActionButton.Glyph.AIM, "", "", hud.action_centers[2] - design)  # tune-ok
+	_aim_button.visible = false
+	_aim_button.pressed.connect(aim_pressed.emit)
+	var corner := Control.new()
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_column.add_child(corner)
+	_place_from_corner(corner, Rect2())
+	corner.add_child(_aim_button)
 	_build_strip()
 
 	_plate = TargetPlate.new()
@@ -104,18 +123,26 @@ func _build_strip() -> void:
 	_strip_title = HudKit.label(_hud, "", _hud.hint_font_size, _hud.card_active_color)
 	_strip_title.name = "StripTitle"
 	_strip_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_column.add_child(_strip_title)
+	_key_box.add_child(_strip_title)
 	_strip = PanelContainer.new()
 	_strip.name = "KeyStrip"
 	_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_strip.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_strip.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.panel_border_color, int(_hud.strip_gap), _hud.panel_cut_small))
-	_column.add_child(_strip)
+	_key_box.add_child(_strip)
 	_strip_items = HBoxContainer.new()
 	_strip_items.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_strip_items.add_theme_constant_override("separation", int(_hud.strip_item_gap))
 	_strip.add_child(_strip_items)
 	set_keys("", [])
+
+
+## `box` measured from the screen's bottom-right corner (negative = up and left).
+func _place_from_corner(piece: Control, box: Rect2) -> void:
+	piece.offset_left = box.position.x
+	piece.offset_top = box.position.y
+	piece.offset_right = box.end.x
+	piece.offset_bottom = box.end.y
 
 
 func _key_cap(text: String) -> Label:
@@ -316,6 +343,7 @@ func set_keys(title: String, items: Array) -> void:
 
 func set_points(value: int, max_points: int, animate := true) -> void:
 	_pips.set_points(value, max_points, animate)
+	_pip_number.text = str(value)
 
 
 ## Two enemies with one name: the letter each wears in the turn order (unit key -> "A").
@@ -340,19 +368,22 @@ func hide_action_bar() -> void:
 
 ## What only belongs on screen while a hero can pick a move: the name, the skill points and the buttons.
 func _turn_pieces() -> Array[Control]:
-	return [_actor_label, _pip_caption.get_parent() as Control, _action_row]
+	return [_actor_label, _pip_row, _action_row]
 
 
 ## Shows the action bar for `actor` (null: nobody can act, the bar fades out). `skills[i]` is the
 ## actor's move of kind `ACTION_KINDS[i]` (or null), `usable[i]` whether it can be used now.
-func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, selected: MoveData, swap_mode: bool, back_row_exists: bool, can_swap: bool) -> void:
+func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, selected: MoveData, swap_mode: bool, back_row_exists: bool, can_swap: bool, targets: Array[Combatant] = []) -> void:
+	_aim_button.visible = false
+	var picked := selected if actor != null and not swap_mode else null
+	_pips.preview(picked.skill_point_change if picked != null else 0)
 	for i in _action_buttons.size():
 		var button := _action_buttons[i]
 		var skill: MoveData = skills[i]
 		var locked: bool = actor != null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE and actor.is_locked(ACTION_KINDS[i])
 		button.visible = skill != null or locked or (actor == null and ACTION_KINDS[i] != MoveData.Kind.SIGNATURE)  # the signature button only shows for a hero who has the move
 		var kind_name: String = MoveData.Kind.keys()[ACTION_KINDS[i]].capitalize()
-		button.show_move(skill, kind_name, skill != null and usable[i], skill != null and skill == selected and not swap_mode, points, locked)
+		button.show_move(skill, kind_name, skill != null and usable[i], skill != null and skill == selected and not swap_mode, targets, locked)
 	_swap_button.visible = back_row_exists
 	_swap_button.show_swap(actor != null and can_swap, swap_mode)
 	if actor == null:
@@ -374,6 +405,19 @@ func show_buttons(actor: Combatant, points: int, skills: Array, usable: Array, s
 			_bar_tween = create_tween().set_parallel()
 			for node in _turn_pieces():
 				_bar_tween.tween_property(node, "modulate:a", 0.0, _hud.action_fade_time)
+
+
+## A move key was pressed for a button that is dim: shakes the points when the cost is why.
+func deny_action(index: int) -> void:
+	var button := _action_buttons[index]
+	if button.skill != null and button.disabled:
+		_pips.shake()
+
+
+## The one big button of an aimed ultimate, in place of the move buttons.
+func show_aim(ult: MoveData, unit: Combatant) -> void:
+	_aim_button.show_aim(ult, _hud.cast_hotkey, ult_hotkey(unit))
+	_aim_button.visible = true
 
 
 func action_button_visible(index: int) -> bool:
@@ -408,7 +452,7 @@ func update_marks(points: Dictionary) -> void:
 ## The parts of the display a tag over a model must stay off.
 func blocked_rects() -> Array[Rect2]:
 	var rects: Array[Rect2] = []
-	for piece: Control in [_turn_rail, _cards_column, _column, _plate]:
+	for piece: Control in [_turn_rail, _cards_column, _action_row, _pip_row, _key_box, _plate]:
 		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.01:  # tune-ok
 			rects.append(piece.get_global_rect())
 	return rects

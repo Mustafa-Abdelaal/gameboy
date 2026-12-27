@@ -837,6 +837,7 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 		if event.is_action_pressed("battle_action_%d" % i):
 			if _choosing and hud.action_button_visible(i):
 				_sfx(&"ui_click" if hud.action_button_enabled(i) else &"ui_error")
+				hud.deny_action(i)
 				_on_action_button(ACTION_KINDS[i], true)
 			return true
 	for unit in sim.party:
@@ -2629,6 +2630,7 @@ func _build_hud() -> void:
 	_build_subtitles()
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
+	hud.aim_pressed.connect(_confirm_selected)
 	hud.card_pressed.connect(_on_card_pressed)
 	hud.locked_pressed.connect(_sfx.bind(&"ui_error"))
 	if _rehearse_id != &"":
@@ -2699,7 +2701,8 @@ func _show_buttons_for(actor: Combatant) -> void:
 		skills.append(skill)
 		usable.append(skill != null and sim.can_use(skill))
 	hud.show_buttons(actor, sim.skill_points if sim != null else 0, skills, usable, _selected_skill, _swap_mode,
-			sim != null and not sim.back_row.is_empty(), actor != null and sim.can_swap())
+			sim != null and not sim.back_row.is_empty(), actor != null and sim.can_swap(),
+			sim.valid_targets(_selected_skill) if actor != null and _selected_skill != null else ([] as Array[Combatant]))
 
 
 ## The Swap button: pick which back-row hero trades places (press again to cancel).
@@ -2780,6 +2783,7 @@ func _begin_aim(unit: Combatant) -> void:
 	_selected_skill = sim.ultimate_of(unit)
 	_selected_target = _default_target(_selected_skill, _targets_of(_selected_skill))
 	_show_buttons_for(null)
+	hud.show_aim(_selected_skill, unit)
 	_update_hint()
 	_refresh_rings()
 	_director.show_pick(_selected_target)
