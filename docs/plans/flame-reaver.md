@@ -22,7 +22,7 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 | B | Export his real effects and pictures; find Star Rail footage, sounds and Japanese voice | No |
 | C | Put the real effects and sounds on his moves and body (after B) | Yes |
 | D | Recut the big move so he is in view, or gone on purpose | Yes |
-| E | Add his sink-and-drop attack (`Skill05`) to phase 2. **Changes his moves: ask the owner first** | Yes |
+| E | Add his sink-and-drop attack (`Skill05`) to phase 2. **The owner said yes on 27 December** | Yes |
 
 ## What Star Rail's version looks like (from the footage, 27 December)
 
@@ -30,7 +30,7 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 2. **Backdrop:** bright teal or blue behind him, so he reads. Ours is a black arena.
 3. **Size:** 1.5 to 2 times a hero's height on screen.
 4. **Attacks:** huge flat violet and black slash discs, crossing rings, a tall slam pillar. Ours are candle flames, thin pillars and plain rings.
-5. **Second phase:** he keeps his colours and summons grey copies of himself. Ours turned lilac. Summoning copies would change his moves, so that is the owner's call, like job E.
+5. **Second phase:** he keeps his colours and summons grey copies of himself. Ours turned lilac. The summoned copies are not planned: the owner agreed to the extra attack (job E), and the copies are a bigger job.
 
 Big move: `footage/15_ingame_big_move_coliseum.jpg` (black space, violet frames, he towers over the team, violet burst, white flash).
 
