@@ -44,6 +44,10 @@ func _ready() -> void:
 			_sizes.set_item_metadata(_sizes.item_count - 1, size)
 			if size == current:
 				_sizes.select(_sizes.item_count - 1)
+		if _sizes.item_count > 0 and not current in options.window_sizes:
+			_sizes.add_item("%d x %d" % [current.x, current.y])  # the list must show the size in use
+			_sizes.set_item_metadata(_sizes.item_count - 1, current)
+			_sizes.select(_sizes.item_count - 1)
 	_sizes.disabled = is_full or _sizes.item_count == 0
 	_hub = AudioHub.get_hub(get_tree())
 	_hub.play_music(&"menu_loop")  # same key again does nothing
@@ -154,8 +158,9 @@ func _on_size_keys(event: InputEvent) -> void:
 
 func close() -> void:
 	SaveStore.save_audio(_hub.master_volume, _hub.music_volume, _hub.sfx_volume)
-	var w := WindowFit.current_fitted_width()
-	SaveStore.save_settings(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, Vector2i(w, int(round(w * 9.0 / 16.0))))
+	if not Engine.is_embedded_in_editor():  # there the editor sets the size: not the owner's choice
+		var w := WindowFit.current_fitted_width()
+		SaveStore.save_settings(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, Vector2i(w, int(round(w * 9.0 / 16.0))))
 	closed.emit()
 	queue_free()
 
@@ -168,4 +173,5 @@ func _on_fullscreen_toggled(on: bool) -> void:
 func _on_size_selected(index: int) -> void:
 	var size: Vector2i = _sizes.get_item_metadata(index)
 	WindowFit.apply(size.x)
-	WindowFit.set_custom(true)
+	if not Engine.is_embedded_in_editor():
+		WindowFit.set_custom(true)

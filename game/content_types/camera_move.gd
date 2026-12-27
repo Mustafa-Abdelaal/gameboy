@@ -28,6 +28,10 @@ const MARKS: Array[StringName] = [&"there", &"release", &"hit", &"home"]
 ## On: with a target taller than CameraRig.tall_target_height every key stands further back from its look point, so
 ## a side view keeps both fighters in (a run up to a giant).
 @export var fits_tall_targets := false
+## On: the camera passes its keys without stopping, on one smooth curve (FlowCurve) from cut to cut that comes to rest at
+## the last key. The keys' own eases, orbits and even turns do not count. Off: each leg eases by itself, and the camera
+## stops at every key.
+@export var flows := false
 ## The key frame each moment of MARKS falls on. A camera_move cue that says when they happen in its own move
 ## (its `path`: "release 14", "hit 21") gets the keys stretched to fit, see `timed`. Empty = fixed times.
 @export var marks: Dictionary[StringName, int] = {}
@@ -104,7 +108,8 @@ func timed(times: Dictionary[StringName, int]) -> CameraMove:
 ## camera had when the move began, `frames_per_second` the move's `fps`.
 ## Before the first key (when its frame is above 0) the camera travels from `start` to key 0 with
 ## key 0's path and ease. Two keys on one frame are a cut. After the last key: the last pose.
-static func sample(keys: Array[CameraKey], poses: Array[CameraPose], pivots: Array[Vector3], start: CameraPose, t: float, frames_per_second: int) -> CameraPose:
+## `on_one_curve` is the move's `flows`.
+static func sample(keys: Array[CameraKey], poses: Array[CameraPose], pivots: Array[Vector3], start: CameraPose, t: float, frames_per_second: int, on_one_curve := false) -> CameraPose:
 	if keys.is_empty():
 		return start.copy()
 	var f := t * float(maxi(frames_per_second, 1))
@@ -112,6 +117,8 @@ static func sample(keys: Array[CameraKey], poses: Array[CameraPose], pivots: Arr
 	for n in keys.size():
 		if keys[n].frame <= f:
 			i = n
+	if on_one_curve and i < keys.size() - 1:
+		return _flowing(keys, poses, start, f, i)
 	if i < 0:
 		var span := float(keys[0].frame)
 		return leg(start, poses[0], pivots[0], keys[0].path, keys[0].ease, f / span, keys[0].even_turn)
@@ -120,6 +127,44 @@ static func sample(keys: Array[CameraKey], poses: Array[CameraPose], pivots: Arr
 	var next := keys[i + 1]
 	var w := (f - float(keys[i].frame)) / float(next.frame - keys[i].frame)
 	return leg(poses[i], poses[i + 1], pivots[i + 1], next.path, next.ease, w, next.even_turn)
+
+
+## The pose at frame `f`, between key i and the next one, on the curve of a move that `flows`. i = -1 is the way in from
+## `start`. After a cut the camera is under way at once, and it goes into a cut without slowing down.
+static func _flowing(keys: Array[CameraKey], poses: Array[CameraPose], start: CameraPose, f: float, i: int) -> CameraPose:
+	var frame_of := func(n: int) -> int: return 0 if n < 0 else keys[n].frame
+	var pose_of := func(n: int) -> CameraPose: return start if n < 0 else poses[n]
+	var first := -1 if keys[0].frame > 0 else 0
+	var a: CameraPose = pose_of.call(i)
+	var b: CameraPose = pose_of.call(i + 1)
+	var time := float(frame_of.call(i + 1) - frame_of.call(i))
+	var here := _speed_between(a, b, time)
+	var leaving := CameraPose.make(Vector3.ZERO, Vector3.ZERO, 0.0, 0.0)
+	var arriving := leaving.copy()
+	var before := 0.0 if i <= first else float(frame_of.call(i) - frame_of.call(i - 1))
+	if before > 0.0:
+		leaving = _speed_at(_speed_between(pose_of.call(i - 1), a, before), here, before, time)
+	elif i >= 0:
+		leaving = here
+	if i + 2 < keys.size():  # tune-ok
+		var after := float(frame_of.call(i + 2) - frame_of.call(i + 1))  # tune-ok
+		arriving = here if after <= 0.0 else _speed_at(here, _speed_between(b, pose_of.call(i + 2), after), time, after)  # tune-ok
+	var k: float = (f - float(frame_of.call(i))) / time
+	return CameraPose.make(FlowCurve.between3(a.position, b.position, leaving.position, arriving.position, time, k),
+			FlowCurve.between3(a.look, b.look, leaving.look, arriving.look, time, k),
+			FlowCurve.between(a.roll, b.roll, leaving.roll, arriving.roll, time, k),
+			FlowCurve.between(a.fov, b.fov, leaving.fov, arriving.fov, time, k))
+
+
+static func _speed_between(a: CameraPose, b: CameraPose, time: float) -> CameraPose:
+	return CameraPose.make((b.position - a.position) / time, (b.look - a.look) / time, (b.roll - a.roll) / time, (b.fov - a.fov) / time)
+
+
+static func _speed_at(before: CameraPose, after: CameraPose, time_before: float, time_after: float) -> CameraPose:
+	return CameraPose.make(FlowCurve.speed3(before.position, after.position, time_before, time_after),
+			FlowCurve.speed3(before.look, after.look, time_before, time_after),
+			FlowCurve.speed(before.roll, after.roll, time_before, time_after),
+			FlowCurve.speed(before.fov, after.fov, time_before, time_after))
 
 
 ## One leg `w` (0..1, before easing) of the way from pose a to pose b. LINE lerps the position.
@@ -162,6 +207,8 @@ func validate() -> PackedStringArray:
 			continue
 		for p in key.validate():
 			out.append("camera move key %d: %s" % [i, p])
+		if flows and (key.path == CameraKey.Path.ORBIT or key.even_turn):
+			out.append("camera move key %d: a move that flows cannot orbit or turn evenly, add keys instead" % i)
 		if key.frame < last:
 			out.append("camera move: key %d is on frame %d, before the key ahead of it (frame %d)" % [i, key.frame, last])
 		last = maxi(last, key.frame)

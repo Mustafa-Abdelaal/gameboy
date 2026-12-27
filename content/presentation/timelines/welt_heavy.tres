@@ -66,7 +66,7 @@ frame = -42
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("0 show cut", "19 show linear", "25 free", "33 free linear", "42 beside in", "76 beside linear", "86 free")
+path = PackedStringArray("0 show cut", "20 show_on flow", "25 free flow", "33 free linear", "42 beside in", "76 beside_on flow", "86 free")
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
@@ -98,6 +98,7 @@ frame = 0
 kind = &"hitstop"
 scope = 1
 tier = &"heavy"
+amount = 0.35
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
@@ -113,6 +114,26 @@ kind = &"camera_shot"
 scope = 2
 name = &"idle"
 
+[sub_resource type="Resource" id="cue_wind_face"]
+script = ExtResource("3")
+frame = -42
+kind = &"gust"
+scope = 0
+name = &"up"
+amount = 0.3
+frames = 18
+who = 1
+
+[sub_resource type="Resource" id="cue_wind"]
+script = ExtResource("3")
+frame = 0
+kind = &"gust"
+scope = 0
+name = &"away"
+amount = 1.0
+frames = 14
+who = 1
+
 [resource]
 script = ExtResource("1")
 id = &"welt_heavy"
@@ -126,4 +147,4 @@ windup_rate = 0.3
 strike_max_rate = 1.0
 follow_through_frames = 24
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_cast"), SubResource("beat_contact"), SubResource("beat_hold"), SubResource("beat_reaction"), SubResource("beat_recover")])
-cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10")])
+cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_wind_face"), SubResource("cue_wind")])

@@ -2423,14 +2423,14 @@ func _hit_effects(ev: BattleEvent, marked := false) -> void:
 ## Hit-stop: holds the attacker's and the target's bodies for the length of this hit's tier
 ## (FeedbackLibrary has the tiers and frames). Skipped while autoplaying fast.
 ## `forced_tier` (a FeedbackLibrary.Tier, -1 = none) is a timeline cue's own tier instead of the hit's,
-## `forced_seconds` (0 = none) its own length instead of the tier's.
-func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_seconds := 0.0) -> void:
+## `forced_seconds` (0 = none) its own length instead of the tier's, `attacker_keeps` the share of its pace the attacker keeps.
+func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_seconds := 0.0, attacker_keeps := 0.0) -> void:
 	if fx.fast or config.feedback == null:
 		return
 	var lib := config.feedback
 	var tier: FeedbackLibrary.Tier = _hit_tier(ev, move) if forced_tier < 0 else forced_tier
 	var seconds := forced_seconds if forced_seconds > 0.0 else lib.hitstop_seconds(tier)
-	views[ev.source.key].freeze_body(seconds)
+	views[ev.source.key].freeze_body(seconds, attacker_keeps)
 	var target_view: CombatantView = views[ev.target.key]
 	target_view.freeze_body(seconds)
 	target_view.react(lib, tier, target_view.global_position - views[ev.source.key].global_position, seconds)
