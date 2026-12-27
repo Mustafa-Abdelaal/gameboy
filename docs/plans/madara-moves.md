@@ -18,6 +18,23 @@ Frame 0 is the fire reaching the enemies. One wall of fire, which burns for four
 | -14 to 56 | Keeps blowing, does not move | wide from behind and beside him, pulls back and pans along with the wall | the wall opens, rolls over the enemies and **stands and burns** |
 | 56 to 98 | Closes his mouth, straightens, head turns to the enemies, tiny one-sided smirk | wide, him in the foreground | wall breaks up, ground burns, smoke, embers |
 
+### Shot table of the reworked light (28 December)
+
+The owner asked for the anime's order: the camera goes to his face for the signs, the head goes back, the breath starts as a small flame and then bursts into a fire that fills the screen. Reference: `inbox/madara/footage/b1_fire_signs_and_blow.jpg` (times are its labels). Frames count as above, 0 = the fire reaches the enemies. Total length, damage frames and the order stay.
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Camera to his face (-130 to -96) | 4:51.38: level, frontal, his face fills the picture, slow push in | Starts on his upper body from the front and travels to his face in one move; battle display hidden from the first frame |
+| Hand signs (-124 to -76) | 4:52.75: both gloved hands rise from below into the same close shot, fingertips together in a triangle before nose and mouth, only the eyes above it, held 1 s, head dips | Two quick signs on the way up, then the triangle before nose and mouth, held, eyes above it, head dips a little; same unbroken shot |
+| Head goes back (-76 to -52) | 4:53.88: hands drop out, the frame gets wider (chest and shoulders), chin up, sky behind him, held | The camera eases back and down so the sky stands behind him; chest fills, head and shoulders go clearly back and hold for a moment |
+| Head snaps down (-52 to -45) | 4:55.00: head whips down, hair flares up, then a cut to a very close shot, eyes wide | Snap forward, hair up (gust), cut to the very close shot of his face, eyes wide |
+| Small flame at the mouth (-46 to -38) | 4:55.38: pale orange light over the face, a small yellow flame at the mouth | A small ragged yellow flame at the lips, pale orange light over the face |
+| It bursts and fills the picture (-38 to -28) | 4:55.50 to 4:55.62: ragged yellow tongues with a see-through orange rim grow until the whole picture is mottled yellow fire | The same flame grows in ragged tongues until the whole picture is fire; the cut hides inside it |
+| Jet to the floor (-28 to -12) | 4:55.75: low side shot, he crouches and leans in, narrow orange jet with ragged edges, floor blown out white, dark red behind | Low side shot, deeper lean and bent knees, orange jet with a yellow core and ragged moving edges, white-hot floor |
+| The wall opens (-12 to 26) | 4:56.50: wide side view, he is a small black shape, billowing lobes grow behind: yellow with pale spots, orange gaps | Same camera as before (its fill is what the owner likes); lobes in three sizes, dark gaps, bright cores, clean edges |
+| Full frame of fire (26 to 60) | 4:58.62: only fire, many small lobes bursting from the middle of the floor, pale streaks, fine texture | Closer view with the enemies black inside it, fine detail at every size, streaks and rock scraps |
+| After (60 to 98) | cut to the victims | Smirk, the wall breaks up, the battle display comes back |
+
 ## Heavy: the half-body Susanoo (4.0 s, one enemy)
 
 Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers at 0, 32, and two at 84; each beat is worth more than the last, total damage as today.
