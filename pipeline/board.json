@@ -192,9 +192,10 @@
           "status": "own"
         },
         "hit_heavy": {
-          "clip": "imported/Ani_Hit_HB",
+          "clip": "imported/Ani_Hit_HF",
           "via": "moments.heavy_hit",
-          "status": "own"
+          "status": "same",
+          "same_as": "hit"
         },
         "stun": {
           "clip": "imported/Ani_Break_Occur",
@@ -230,8 +231,6 @@
       "library_clips": 16,
       "unused_clips": [
         "imported/Ani_Hit_Break",
-        "imported/Ani_Hit_HL",
-        "imported/Ani_Hit_HR",
         "imported/Ani_Skill03_Fly"
       ],
       "clips_without_hit_marks": [],
@@ -244,10 +243,10 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 5,
+        "hit": 5,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -258,7 +257,7 @@
       "problems": [
         "Ani_Skill01 shared by basic, light",
         "Ani_Skill03 shared by ultimate, special",
-        "4 unused clip(s)"
+        "2 unused clip(s)"
       ]
     },
     {
@@ -298,9 +297,10 @@
           "status": "own"
         },
         "hit_heavy": {
-          "clip": "imported/Ani_Hit_HB",
+          "clip": "imported/Ani_Hit_HF",
           "via": "moments.heavy_hit",
-          "status": "own"
+          "status": "same",
+          "same_as": "hit"
         },
         "stun": {
           "clip": "imported/Ani_Break_Occur",
@@ -326,9 +326,7 @@
       },
       "library_clips": 17,
       "unused_clips": [
-        "imported/Ani_Hit_Break",
-        "imported/Ani_Hit_HL",
-        "imported/Ani_Hit_HR"
+        "imported/Ani_Hit_Break"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -340,10 +338,10 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 5,
+        "hit": 5,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -352,7 +350,7 @@
         "move_styles": 0
       },
       "problems": [
-        "3 unused clip(s)"
+        "1 unused clip(s)"
       ]
     },
     {
@@ -382,7 +380,7 @@
           "status": "own"
         },
         "ultimate": {
-          "clip": "imported/Ani_Skill03",
+          "clip": "imported/Ani_Skill03_Full",
           "via": "move archer_ultimate",
           "status": "own"
         },
@@ -429,9 +427,12 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 16,
+      "library_clips": 20,
       "unused_clips": [
-        "imported/Ani_Hit_Stun"
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_Skill02toStandby",
+        "imported/Ani_Skill03",
+        "imported/Ani_Skill03_Ready"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -443,20 +444,20 @@
       "cloth": true,
       "weapon": false,
       "sounds": {
-        "present": false,
+        "present": true,
         "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "hit": 3,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
-        "present": false,
+        "present": true,
         "default_style": false,
-        "move_styles": 0
+        "move_styles": 3
       },
       "problems": [
         "Ani_Skill02 shared by heavy, signature",
-        "1 unused clip(s)"
+        "4 unused clip(s)"
       ]
     },
     {
@@ -970,14 +971,15 @@
           "status": "own"
         },
         "hit": {
-          "clip": "imported/Ani_Hit_HB",
+          "clip": "imported/Ani_Hit_HF",
           "via": "anim_hit",
           "status": "own"
         },
         "hit_heavy": {
           "clip": "imported/Ani_Hit_HF",
           "via": "moments.heavy_hit",
-          "status": "own"
+          "status": "same",
+          "same_as": "hit"
         },
         "stun": {
           "clip": "imported/Ani_Break_Occur",
@@ -1001,11 +1003,9 @@
           "imported/Ani_Skill03"
         ]
       },
-      "library_clips": 18,
+      "library_clips": 20,
       "unused_clips": [
         "imported/Ani_Hit_Break",
-        "imported/Ani_Hit_HL",
-        "imported/Ani_Hit_HR",
         "imported/Ani_Skill05_Attack",
         "imported/Ani_Skill05_Pre"
       ],
@@ -1019,10 +1019,10 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 5,
+        "hit": 5,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -1031,7 +1031,7 @@
         "move_styles": 0
       },
       "problems": [
-        "5 unused clip(s)"
+        "3 unused clip(s)"
       ]
     },
     {
@@ -1138,9 +1138,10 @@
           "status": "own"
         },
         "light": {
-          "clip": "imported/Ani_MazeAttack01",
+          "clip": "imported/Ani_Skill01",
           "via": "move gilgamesh_light",
-          "status": "own"
+          "status": "same",
+          "same_as": "basic"
         },
         "heavy": {
           "clip": "imported/Ani_Skill02",
@@ -1180,6 +1181,10 @@
         }
       },
       "shared_clips": {
+        "imported/Ani_Skill01": [
+          "basic",
+          "light"
+        ],
         "imported/Ani_Skill02": [
           "heavy",
           "signature"
@@ -1197,6 +1202,7 @@
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeAttack01",
         "imported/Ani_PassiveSkill_Combo",
         "imported/Ani_Skill02_Ready",
         "imported/Ani_Skill02_Ready_Loop",
@@ -1224,8 +1230,9 @@
         "move_styles": 0
       },
       "problems": [
+        "Ani_Skill01 shared by basic, light",
         "Ani_Skill02 shared by heavy, signature",
-        "6 unused clip(s)"
+        "7 unused clip(s)"
       ]
     },
     {
@@ -1235,41 +1242,39 @@
       "kind": "hero",
       "moments": {
         "idle": {
-          "clip": "custom/Idle",
+          "clip": "custom/Gintoki_Idle",
           "via": "anim_idle",
           "status": "own"
         },
         "basic": {
-          "clip": "imported/Shared_saber_basic",
+          "clip": "custom/Gintoki_Basic_OneCut",
           "via": "move gintoki_basic",
-          "status": "unknown"
+          "status": "own"
         },
         "light": {
-          "clip": "custom/Slash",
-          "via": "anim_attack",
+          "clip": "custom/Gintoki_Light_VanishCut",
+          "via": "move gintoki_light",
           "status": "own"
         },
         "heavy": {
-          "clip": "custom/Slash",
-          "via": "anim_attack",
-          "status": "same",
-          "same_as": "light"
-        },
-        "ultimate": {
-          "clip": "",
-          "via": "anim_ultimate",
-          "status": "missing"
-        },
-        "hit": {
-          "clip": "custom/Hit",
-          "via": "anim_hit",
+          "clip": "custom/Gintoki_Heavy_KickAndSend",
+          "via": "move gintoki_heavy",
           "status": "own"
         },
+        "ultimate": {
+          "clip": "custom/Gintoki_Ultimate_WhiteDemon",
+          "via": "move gintoki_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/HSR_Hit_Light",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
         "hit_heavy": {
-          "clip": "",
-          "via": "",
-          "status": "missing",
-          "note": "no slot, no clip"
+          "clip": "imported/HSR_Hit_Heavy",
+          "via": "moments.heavy_hit",
+          "status": "unknown"
         },
         "stun": {
           "clip": "",
@@ -1281,7 +1286,7 @@
           "clip": "",
           "via": "",
           "status": "missing",
-          "note": "no slot, no clip"
+          "note": "no slot plays it; library has imported/HSR_Acheron_BasicReady, imported/HSR_Phainon_BasicReady, imported/HSR_Saber_BasicReady, imported/HSR_Saber_LowReady"
         },
         "death": {
           "clip": "custom/Defeat",
@@ -1289,17 +1294,65 @@
           "status": "own"
         }
       },
-      "shared_clips": {
-        "custom/Slash": [
-          "light",
-          "heavy"
-        ]
-      },
+      "shared_clips": {},
       "other_moves": {},
-      "library_clips": 50,
+      "library_clips": 116,
       "unused_clips": [
         "imported/Dance_SenteMais_1",
         "imported/Dance_SenteMais_2",
+        "imported/HSR_Acheron_Basic",
+        "imported/HSR_Acheron_BasicReady",
+        "imported/HSR_AfterCut",
+        "imported/HSR_Archer_Basic",
+        "imported/HSR_Basic_KneelCut",
+        "imported/HSR_Basic_LeapCut",
+        "imported/HSR_Basic_StickThrust",
+        "imported/HSR_Basic_StickTwirl",
+        "imported/HSR_Cut_Crouch",
+        "imported/HSR_Cut_KneelBack",
+        "imported/HSR_Cut_SpinDraw",
+        "imported/HSR_Draw_Crouch",
+        "imported/HSR_Draw_Stand",
+        "imported/HSR_Follow_ArmBack",
+        "imported/HSR_Follow_DeepLunge",
+        "imported/HSR_Follow_LongLunge",
+        "imported/HSR_Follow_LungeToStand",
+        "imported/HSR_Follow_WideToStand",
+        "imported/HSR_Guard_Push",
+        "imported/HSR_Idle_ChestHand",
+        "imported/HSR_Idle_HandOnHip",
+        "imported/HSR_Idle_HeadScratch",
+        "imported/HSR_Idle_OpenHand",
+        "imported/HSR_Idle_Welt",
+        "imported/HSR_March_Basic",
+        "imported/HSR_March_Enhanced",
+        "imported/HSR_Phainon_Basic",
+        "imported/HSR_Phainon_BasicReady",
+        "imported/HSR_Resheath",
+        "imported/HSR_Return_KneelSalute",
+        "imported/HSR_Return_LowerSword",
+        "imported/HSR_Return_TwoSword",
+        "imported/HSR_Saber_Basic",
+        "imported/HSR_Saber_BasicReady",
+        "imported/HSR_Saber_LowReady",
+        "imported/HSR_Show_BladeLevel",
+        "imported/HSR_Stance_FightOpenHand",
+        "imported/HSR_Stance_Kneel",
+        "imported/HSR_Stance_OneSword",
+        "imported/HSR_Stance_TwoHandGuard",
+        "imported/HSR_Stance_TwoSword",
+        "imported/HSR_Sword_RaiseWide",
+        "imported/HSR_TwoSword_String",
+        "imported/HSR_Two_AirSpin",
+        "imported/HSR_Two_CockedLunge",
+        "imported/HSR_Two_CrossCut",
+        "imported/HSR_Two_Guard",
+        "imported/HSR_Two_LungeCut",
+        "imported/HSR_Two_SpinSpread",
+        "imported/Mix_Draw",
+        "imported/Mix_HorizontalSlash",
+        "imported/Mix_Idle",
+        "imported/Mix_Sheathe",
         "imported/Set_Attack",
         "imported/Set_Block",
         "imported/Set_Cast",
@@ -1309,6 +1362,18 @@
         "imported/Set_Idle",
         "imported/Set_Light",
         "imported/Set_Victory",
+        "imported/Shared_aml_minion02_Ani_Skill01",
+        "imported/Shared_aml_minion02_Ani_Skill02",
+        "imported/Shared_aml_minion02_Ani_Skill03",
+        "imported/Shared_hsr_male_FastRun",
+        "imported/Shared_hsr_male_Run",
+        "imported/Shared_mydei_Ani_Skill01",
+        "imported/Shared_mydei_Ani_Skill03_Full",
+        "imported/Shared_saber_basic",
+        "imported/Shared_stock_Stock_Flip_Kick",
+        "imported/Shared_stock_Stock_Martelo_2",
+        "imported/Shared_ual2_Melee_Hook",
+        "imported/Shared_ual2_Sword_Regular_Combo",
         "stock/Stock_Block",
         "stock/Stock_Brutal_Assassination",
         "stock/Stock_Butterfly_Twirl",
@@ -1349,8 +1414,10 @@
         "stock/Stock_Withdrawing_Sword"
       ],
       "clips_without_hit_marks": [
-        "custom/Slash",
-        "imported/Shared_saber_basic"
+        "custom/Gintoki_Basic_OneCut",
+        "custom/Gintoki_Heavy_KickAndSend",
+        "custom/Gintoki_Light_VanishCut",
+        "custom/Gintoki_Ultimate_WhiteDemon"
       ],
       "toon": {
         "present": false
@@ -1359,9 +1426,9 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 2,
+        "hit": 4,
         "defeat": false,
         "unknown_keys": []
       },
@@ -1371,9 +1438,7 @@
         "move_styles": 0
       },
       "problems": [
-        "Slash shared by light, heavy",
-        "no clip: ultimate",
-        "49 unused clip(s)"
+        "114 unused clip(s)"
       ]
     },
     {
@@ -2118,6 +2183,142 @@
       ]
     },
     {
+      "id": "madara_default",
+      "character": "madara",
+      "model": "assets/characters/madara/madara_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Shared_mydei_idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Shared_mydei_basic",
+          "via": "move madara_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Shared_mydei_light",
+          "via": "move madara_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Shared_mydei_heavy",
+          "via": "move madara_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Shared_mydei_ultimate",
+          "via": "move madara_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Shared_mydei_light_hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Shared_mydei_heavy_hit",
+          "via": "moments.heavy_hit",
+          "status": "unknown"
+        },
+        "stun": {
+          "clip": "imported/Shared_mydei_stagger_start",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": 62,
+      "unused_clips": [
+        "imported/Shared_saber_basic",
+        "imported/Shared_saber_defeat",
+        "imported/Shared_saber_heavy",
+        "imported/Shared_saber_heavy_hit",
+        "imported/Shared_saber_idle",
+        "imported/Shared_saber_light",
+        "imported/Shared_saber_light_hit",
+        "imported/Shared_saber_stagger_loop",
+        "imported/Shared_saber_stagger_recover",
+        "imported/Shared_saber_stagger_start",
+        "imported/Shared_saber_ultimate",
+        "imported/Shared_saber_victory",
+        "stock/Stock_Block",
+        "stock/Stock_Brutal_Assassination",
+        "stock/Stock_Butterfly_Twirl",
+        "stock/Stock_Chapa_Giratoria",
+        "stock/Stock_Defeated",
+        "stock/Stock_Dying",
+        "stock/Stock_Entry",
+        "stock/Stock_Female_Idle",
+        "stock/Stock_Flip_Kick",
+        "stock/Stock_Flying_Kick",
+        "stock/Stock_Getting_Smashed",
+        "stock/Stock_Hip_Hop_Dancing",
+        "stock/Stock_Hit_Reaction",
+        "stock/Stock_Hook_Punch",
+        "stock/Stock_Idle",
+        "stock/Stock_Kicking",
+        "stock/Stock_Magic_Spell_Casting",
+        "stock/Stock_Martelo_2",
+        "stock/Stock_Mma_Kick",
+        "stock/Stock_Sheathing_Sword",
+        "stock/Stock_Shooting_Arrow",
+        "stock/Stock_Shoulder_Hit_And_Fall",
+        "stock/Stock_Stable_Sword_Inward_Slash",
+        "stock/Stock_Stable_Sword_Outward_Slash",
+        "stock/Stock_Standing_Block_Start",
+        "stock/Stock_Standing_Death_Backward_01",
+        "stock/Stock_Standing_Death_Right_01",
+        "stock/Stock_Standing_Death_Right_02",
+        "stock/Stock_Standing_Melee_Attack_Horizontal",
+        "stock/Stock_Standing_React_Small_From_Right",
+        "stock/Stock_Sword_And_Shield_Block_Idle",
+        "stock/Stock_Sword_And_Shield_Casting",
+        "stock/Stock_Sword_Fight_One",
+        "stock/Stock_Taunt",
+        "stock/Stock_Victory_Idle",
+        "stock/Stock_Victory_Idle_1",
+        "stock/Stock_Victory_Idle_2",
+        "stock/Stock_Withdrawing_Sword"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": false
+      },
+      "face": false,
+      "cloth": true,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "50 unused clip(s)"
+      ]
+    },
+    {
       "id": "marsh_brute_default",
       "character": "marsh_brute",
       "model": "assets/enemies/marsh_brute.tscn",
@@ -2202,6 +2403,130 @@
       },
       "problems": [
         "no clip: basic,light,heavy,ultimate"
+      ]
+    },
+    {
+      "id": "mash_default",
+      "character": "mash",
+      "model": "assets/characters/mash/mash_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Shared_mydei_idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Shared_mydei_basic",
+          "via": "move mash_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Shared_mydei_light",
+          "via": "move mash_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Shared_mydei_heavy",
+          "via": "move mash_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Shared_mydei_ultimate",
+          "via": "move mash_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Shared_mydei_light_hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Shared_mydei_heavy_hit",
+          "via": "moments.heavy_hit",
+          "status": "unknown"
+        },
+        "stun": {
+          "clip": "imported/Shared_mydei_stagger_start",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": 50,
+      "unused_clips": [
+        "stock/Stock_Block",
+        "stock/Stock_Brutal_Assassination",
+        "stock/Stock_Butterfly_Twirl",
+        "stock/Stock_Chapa_Giratoria",
+        "stock/Stock_Defeated",
+        "stock/Stock_Dying",
+        "stock/Stock_Entry",
+        "stock/Stock_Female_Idle",
+        "stock/Stock_Flip_Kick",
+        "stock/Stock_Flying_Kick",
+        "stock/Stock_Getting_Smashed",
+        "stock/Stock_Hip_Hop_Dancing",
+        "stock/Stock_Hit_Reaction",
+        "stock/Stock_Hook_Punch",
+        "stock/Stock_Idle",
+        "stock/Stock_Kicking",
+        "stock/Stock_Magic_Spell_Casting",
+        "stock/Stock_Martelo_2",
+        "stock/Stock_Mma_Kick",
+        "stock/Stock_Sheathing_Sword",
+        "stock/Stock_Shooting_Arrow",
+        "stock/Stock_Shoulder_Hit_And_Fall",
+        "stock/Stock_Stable_Sword_Inward_Slash",
+        "stock/Stock_Stable_Sword_Outward_Slash",
+        "stock/Stock_Standing_Block_Start",
+        "stock/Stock_Standing_Death_Backward_01",
+        "stock/Stock_Standing_Death_Right_01",
+        "stock/Stock_Standing_Death_Right_02",
+        "stock/Stock_Standing_Melee_Attack_Horizontal",
+        "stock/Stock_Standing_React_Small_From_Right",
+        "stock/Stock_Sword_And_Shield_Block_Idle",
+        "stock/Stock_Sword_And_Shield_Casting",
+        "stock/Stock_Sword_Fight_One",
+        "stock/Stock_Taunt",
+        "stock/Stock_Victory_Idle",
+        "stock/Stock_Victory_Idle_1",
+        "stock/Stock_Victory_Idle_2",
+        "stock/Stock_Withdrawing_Sword"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": false
+      },
+      "face": false,
+      "cloth": true,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "38 unused clip(s)"
       ]
     },
     {
@@ -2416,7 +2741,7 @@
           "status": "own"
         },
         "ultimate": {
-          "clip": "imported/Ani_Skill22",
+          "clip": "imported/Ani_Skill03_Full",
           "via": "move mydei_ultimate",
           "status": "own"
         },
@@ -2458,11 +2783,13 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 18,
+      "library_clips": 21,
       "unused_clips": [
         "imported/Ani_Hit_Stun",
         "imported/Ani_Passive",
-        "imported/Ani_Skill21"
+        "imported/Ani_Skill03_Ready",
+        "imported/Ani_Skill21",
+        "imported/Ani_Skill22"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -2474,19 +2801,19 @@
       "cloth": true,
       "weapon": false,
       "sounds": {
-        "present": false,
+        "present": true,
         "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "hit": 3,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
-        "present": false,
+        "present": true,
         "default_style": false,
-        "move_styles": 0
+        "move_styles": 3
       },
       "problems": [
-        "3 unused clip(s)"
+        "5 unused clip(s)"
       ]
     },
     {
@@ -2598,7 +2925,7 @@
           "status": "own"
         },
         "heavy": {
-          "clip": "imported/Ani_Skill02",
+          "clip": "custom/Phainon_Heavy_Skyfall",
           "via": "move phainon_heavy",
           "status": "own"
         },
@@ -2633,12 +2960,7 @@
           "status": "own"
         }
       },
-      "shared_clips": {
-        "imported/Ani_Skill02": [
-          "heavy",
-          "signature"
-        ]
-      },
+      "shared_clips": {},
       "other_moves": {
         "phainon_assist": [
           "imported/Ani_MazeSkill01"
@@ -2650,7 +2972,7 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 22,
+      "library_clips": 25,
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
@@ -2658,9 +2980,14 @@
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_Ready_Loop",
         "imported/Ani_Skill02toSkill01",
-        "imported/Ani_Skill03_End"
+        "imported/Ani_Skill03_End",
+        "imported/Shared_aml_minion02_Ani_Appear",
+        "imported/Shared_hsr_male_Run",
+        "imported/Shared_hsr_male_RunStop_R"
       ],
-      "clips_without_hit_marks": [],
+      "clips_without_hit_marks": [
+        "custom/Phainon_Heavy_Skyfall"
+      ],
       "toon": {
         "present": true,
         "face_surface": true,
@@ -2670,9 +2997,9 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 1,
+        "hit": 1,
         "defeat": false,
         "unknown_keys": []
       },
@@ -2682,8 +3009,7 @@
         "move_styles": 0
       },
       "problems": [
-        "Ani_Skill02 shared by heavy, signature",
-        "7 unused clip(s)"
+        "10 unused clip(s)"
       ]
     },
     {
@@ -3002,7 +3328,7 @@
           "status": "own"
         },
         "ultimate": {
-          "clip": "imported/Ani_Skill03",
+          "clip": "imported/Ani_Skill03_Full",
           "via": "move saber_ultimate",
           "status": "own"
         },
@@ -3044,11 +3370,13 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 19,
+      "library_clips": 22,
       "unused_clips": [
         "imported/Ani_Hit_Stun",
         "imported/Ani_PassiveSkill_Combo",
-        "imported/Ani_Skill02_End"
+        "imported/Ani_Skill02_End",
+        "imported/Ani_Skill03",
+        "imported/Ani_Skill03_Ready"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -3060,19 +3388,19 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
+        "present": true,
         "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "hit": 3,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
-        "present": false,
+        "present": true,
         "default_style": false,
-        "move_styles": 0
+        "move_styles": 3
       },
       "problems": [
-        "3 unused clip(s)"
+        "5 unused clip(s)"
       ]
     },
     {
@@ -3808,10 +4136,9 @@
           "status": "own"
         },
         "ultimate": {
-          "clip": "imported/Ani_Ultimate",
+          "clip": "imported/Ani_Skill03_Full",
           "via": "move welt_ultimate",
-          "note": "clip not in pipeline/welt/clips.json",
-          "status": "unknown"
+          "status": "own"
         },
         "hit": {
           "clip": "imported/Ani_Hit_L",
@@ -3856,11 +4183,10 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 24,
+      "library_clips": 25,
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
-        "imported/Ani_Skill01_Ready_Loop",
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_Ready_Loop",
         "imported/Ani_Skill02toSkill01",
@@ -3888,12 +4214,11 @@
       "effects": {
         "present": true,
         "default_style": false,
-        "move_styles": 3
+        "move_styles": 4
       },
       "problems": [
-        "ultimate: clip not in pipeline/welt/clips.json",
         "Ani_Skill02 shared by light, signature",
-        "10 unused clip(s)"
+        "9 unused clip(s)"
       ]
     },
     {
