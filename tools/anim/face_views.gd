@@ -1,7 +1,7 @@
 extends SceneTree
 ## Close-ups of heroes' faces from the front, three-quarter and side, one PNG per hero, face and view, in one film job.
 ## (face_sheet.gd shows one hero and has no side view; the side is where a pushed-out mouth shows.)
-## Run: tools/heavy.sh tools/capture_clip_script.sh <abs path>/tools/anim/face_views.gd --out=/absolute/folder --heroes=<spec>,<spec>...
+## Run: CAPTURE_GPU=1 tools/heavy.sh tools/capture_clip_script.sh <abs path>/tools/anim/face_views.gd --out=/absolute/folder --heroes=<spec>,<spec>...
 ## A spec is id[:zoom[:look[:label:res://face_library.res]]]; look = metres above the head bone. Files: <out>/<label>/<face>_<view>.png
 ## Optional: --clips=neutral,shout (default: every face of the library), --views=front,three,side
 
@@ -109,7 +109,18 @@ func _film(vp: SubViewport, cam: Camera3D, spec: String, views: PackedStringArra
 	var head := skel.find_bone("Head")
 	var out := "%s/%s" % [String(args["out"]), label]
 	DirAccess.make_dir_recursive_absolute(out)
+	# A clip only names the face shapes it moves: put the rest back, or one face's mouth stays on the next.
+	var rest := {}
+	for n in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := n as MeshInstance3D
+		var values: Array[float] = []
+		for i in mesh.get_blend_shape_count():
+			values.append(mesh.get_blend_shape_value(i))
+		rest[mesh] = values
 	for clip: String in clips:
+		for mesh: MeshInstance3D in rest:
+			for i: int in rest[mesh].size():
+				mesh.set_blend_shape_value(i, rest[mesh][i])
 		if not lib.has_animation(StringName(clip)):
 			continue
 		var anim := lib.get_animation(StringName(clip))
