@@ -9,8 +9,11 @@ uniform float before_mouth = 0.1;  // metres towards the camera
 uniform float radius = 0.05;
 // 0 = the small flame that licks upward, 1 = the burst that goes every way.
 uniform float burst = 0.0;
+// How far its light washes over his face, in metres, and how strongly.
+uniform float glow = 0.1;
+uniform float glow_strength = 0.6;
 
-const float ROUND = TAU / 3.0;  // three pictures around the mouth, so they close
+const float ROUND = TAU / 2.0;  // two pictures around the mouth, so they close: a few huge lobes
 const float ROUND_SMALL = TAU / 8.0;
 
 void vertex() {
@@ -27,18 +30,19 @@ void fragment() {
 	float r = max(length(m * stretch), 0.0005);
 	vec2 polar = vec2(atan(m.x, m.y), log(r));
 	float run = flow;
-	float large = texture(petals, vec2(polar.x / ROUND + 0.13, (run - polar.y) / ROUND)).r;
-	vec4 s = texture(petals, vec2(polar.x / ROUND_SMALL, (run * 1.3 - polar.y) / ROUND_SMALL));
-	float fine = fine_fire(polar, run * 1.7);
-	// Small, it is a few smooth licks that climb; only the burst is made of many small ones that fly outward.
-	float lick = texture(petals, vec2(m.x / (radius * 6.0) + 0.2, run * 0.9 - m.y / (radius * 7.0))).r;
-	float detail = mix(lick - 0.5, dot(vec3(large, s.r, fine) - 0.5, vec3(0.55, 0.3, 0.15)), burst);
+	vec2 s = texture(petals, vec2(polar.x / ROUND + 0.13, (run - polar.y) / ROUND)).rg - 0.5;
+	vec2 small = texture(petals, vec2(polar.x / ROUND_SMALL, (run * 1.3 - polar.y) / ROUND_SMALL)).rg - 0.5;
+	// Small, it is a few smooth licks that climb; the burst is a few huge round lobes that fly outward.
+	float lick = texture(petals, vec2(m.x / (radius * 6.0) + 0.2, run * 0.9 - m.y / (radius * 7.0))).r - 0.5;
+	float detail = mix(lick, s.x * 0.75 + small.x * 0.25, burst);
 	float deep = 1.0 - r / radius;  // 1 at the mouth, 0 at the outline
 	float inside = deep + detail * mix(0.65, 1.2, burst);
 	float line = max(fwidth(inside), 0.001);
 	float flame = clamp(0.5 + inside / line, 0.0, 1.0);
-	float halo = exp(-pow(r / (radius * mix(2.0, 4.0, burst)), 2.0)) * mix(0.55, 1.0, burst);
-	float heat = mix(0.42, 0.45, burst) + clamp(deep, -0.2, 1.0) * mix(0.75, 0.2, burst) + detail * mix(0.35, 0.62, burst) + (s.g - 0.5) * 0.25 * burst;
-	ALBEDO = mix(mix(colour_orange, colour_core, 0.2), heat_colour(heat, 0.0), flame);
+	float lobe = smoothstep(-0.05, 0.05, s.x + small.x * 0.25 * (1.0 - abs(s.x) * 2.0));
+	float loud = mix(0.46 + small.y * 0.1, 0.68 + s.y * 0.6 + small.y * 0.3, lobe) + 0.12 * clamp(deep, 0.0, 1.0);
+	float heat = mix(0.42 + clamp(deep, -0.2, 1.0) * 0.75 + detail * 0.35, loud, burst);
+	float halo = exp(-dot(m, m) / (glow * glow)) * glow_strength;
+	ALBEDO = mix(mix(colour_orange, colour_core, 0.45), heat_colour(heat, 0.0), flame);
 	ALPHA = max(flame, halo);
 }

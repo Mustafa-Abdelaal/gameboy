@@ -6,6 +6,8 @@ extends Node3D
 ##
 ## The wall stays where it was first aimed; only the jet's root follows the mouth.
 
+enum Tone { NONE, FIRE, NIGHT }
+
 const LOOK := "res://content/presentation/madara_fire_tsunami.tres"
 const PETALS := preload("res://assets/effects/madara/fire_petals.png")
 const PUFF := preload("res://assets/effects/madara/fire_smoke.png")
@@ -51,7 +53,7 @@ var _floor_y := 0.0
 var _dressed: Array = []  # [mesh, its overlay before, ours]
 var _shades: Array = []  # [material, how dark]: on the one who breathes and on the enemies in the fire
 var _lighting: LightingDirector
-var _toned := false  # the battle's look is ours at the moment
+var _toned := Tone.NONE  # which of our looks the battle has at the moment
 
 
 func _process(delta: float) -> void:
@@ -73,7 +75,7 @@ func _exit_tree() -> void:
 	_dressed.clear()
 	for shade: Array in _shades:  # where another overlay lies over ours and puts it back later, it shows nothing
 		(shade[0] as ShaderMaterial).set_shader_parameter(&"amount", 0.0)
-	_tone(false, 0.0)
+	_tone(Tone.NONE, 0.0)
 
 
 func _build() -> void:
@@ -213,7 +215,10 @@ func _show() -> void:
 	var width := l.wall_width * lerpf(0.06, 1.0, open)  # tune-ok
 	var height := l.wall_height * lerpf(0.1, 1.0, open)  # tune-ok
 	var there := time >= l.open_start and gone < 1.0
-	_tone(time > l.breath_seconds * 0.7 and gone < 0.4, -1.0)  # tune-ok
+	if time >= l.night_start and time < l.night_end:
+		_tone(Tone.NIGHT, 0.0)
+	else:
+		_tone(Tone.FIRE if time > l.breath_seconds * 0.7 and gone < 0.4 else Tone.NONE, 0.0 if _toned == Tone.NIGHT else -1.0)  # tune-ok
 	for i in _sheets.size():
 		var row: Array = SHEETS[i]
 		var sheet := _sheets[i]
@@ -241,12 +246,13 @@ func _show() -> void:
 	var fm := _floor.material_override as ShaderMaterial
 	fm.set_shader_parameter(&"size", lit)
 	fm.set_shader_parameter(&"hit", Vector2(0, l.wall_start_ahead - _floor.position.z))
-	fm.set_shader_parameter(&"hit_metres", lerpf(4.2, 2.6, open))  # tune-ok
+	fm.set_shader_parameter(&"hit_metres", lerpf(5.5, 2.6, open))  # tune-ok
 	fm.set_shader_parameter(&"hit_strength", clampf((time - l.jet_start) / l.jet_seconds - 0.5, 0.0, 1.0) * (1.0 - gone))  # tune-ok
-	fm.set_shader_parameter(&"strength", 0.85 * maxf(open * burning, hot * 0.6))  # tune-ok
+	fm.set_shader_parameter(&"strength", 0.85 * open * burning)  # tune-ok
 	for i in _lights.size():
 		_lights[i].position = Vector3((i * 2 - 1) * minf(width, l.debris_width) * 0.22, _floor_y + 3.0, front - 3.5)  # tune-ok
 		_lights[i].light_energy = l.light_energy * hot
+		_lights[i].omni_range = lerpf(l.reach_metres * 0.5, l.debris_width * 0.75, open)  # tune-ok
 	if time >= l.break_start - 0.25 and not _embers.emitting and time < l.break_start + 0.4:  # tune-ok
 		_embers.emitting = true
 	var dark := open * (1.0 - clampf((time - l.break_start) / l.silhouette_fade, 0.0, 1.0))
@@ -262,25 +268,31 @@ func _front() -> float:
 	return _distance + l.wall_end_beyond * ease(clampf((time - l.arrive) / (l.break_start - l.arrive), 0.0, 1.0), 0.5)  # tune-ok
 
 
-## The battle's look while the wall stands, and back.
-func _tone(on: bool, seconds: float) -> void:
-	if on == _toned or not is_instance_valid(_lighting) or _lighting.base() == null:
+## The battle's look while the fire burns, nearly black around the jet, and back.
+func _tone(to: Tone, seconds: float) -> void:
+	if to == _toned or not is_instance_valid(_lighting) or _lighting.base() == null:
 		return
-	_toned = on
-	if not on:
+	_toned = to
+	if to == Tone.NONE:
 		_lighting.blend_back(_look.tone_out_seconds if seconds < 0.0 else seconds)
 		return
 	var look := LightingPreset.new()
 	look.copy_from(_lighting.base())
 	look.set_tone(_look.tone_white, _look.tone_contrast, _look.tone_saturation, _look.tone_glow_threshold)
-	_lighting.blend_to(look, _look.tone_in_seconds)
+	if to == Tone.NIGHT:
+		look.ambient_energy *= _look.night_light
+		look.sky_energy *= _look.night_light
+		look.key_energy *= _look.night_light
+		look.rim_energy *= _look.night_light
+		look.floor_glow *= _look.night_light
+	_lighting.blend_to(look, _look.tone_in_seconds if seconds < 0.0 else seconds)
 
 
 ## The small flame, then the burst: it grows by the same factor every moment, so it seems to come at the camera.
 func _show_breath() -> void:
 	var l := _look
 	var camera := get_viewport().get_camera_3d()
-	_breath.visible = time < l.jet_start + l.jet_seconds and camera != null \
+	_breath.visible = time < l.night_start and camera != null \
 			and camera.global_position.distance_to(global_position) < BREATH_SEEN_FROM
 	if not _breath.visible:
 		return
@@ -288,6 +300,8 @@ func _show_breath() -> void:
 	var burst := clampf((time - l.breath_seconds) / l.burst_seconds, 0.0, 1.0)
 	var m := _breath.material_override as ShaderMaterial
 	m.set_shader_parameter(&"radius", l.breath_radius * lerpf(0.25, 1.0, small) * pow(l.burst_radius / l.breath_radius, burst))  # tune-ok
+	m.set_shader_parameter(&"glow", l.face_glow * lerpf(0.3, 1.0, small) * (1.0 + 2.0 * burst))  # tune-ok
+	m.set_shader_parameter(&"glow_strength", lerpf(l.face_glow_strength * small, 1.0, burst))
 	m.set_shader_parameter(&"burst", smoothstep(0.0, 0.6, burst))  # tune-ok
 	m.set_shader_parameter(&"flow", time * l.breath_speed + burst * 0.8)  # tune-ok
 
@@ -299,7 +313,7 @@ func _show_jet(_front_at: float, gone: float) -> void:
 	var m := _jet.material_override as ShaderMaterial
 	m.set_shader_parameter(&"len", maxf(global_position.distance_to(hit) * clampf((time - l.jet_start) / l.jet_seconds, 0.0, 1.0), 0.05))  # tune-ok
 	m.set_shader_parameter(&"erode", clampf((time - l.break_start + 0.3) / 0.3, 0.0, 1.0))  # tune-ok
-	_jet.visible = time >= l.jet_start and time < l.break_start and gone <= 0.0
+	_jet.visible = time >= l.jet_start and time < l.break_start and gone <= 0.0 and not _breath.visible
 
 
 func _show_bank(front: float, width: float, height: float) -> void:

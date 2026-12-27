@@ -17,26 +17,26 @@ const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
 const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
 
 ## What both hands do. from, to: the frames it takes to get there. at: the left wrist in metres (x his left, y up, z ahead) from the middle
-## between the shoulders ("chest") or from the mouth; the right hand mirrors it. fingers, palm: the way they point.
+## between the shoulders ("chest") or from the mouth; or tip: where the tip of the index finger is. The right hand mirrors it. fingers, palm: the way they point.
 ## curl: thumb to little finger, 0 straight, 1 fist. The first row leaves the idle, `free` goes back to it.
 const HANDS := [
-	{"from": -130, "to": -120, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
-	{"from": -117, "to": -109, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
-	{"from": -107, "to": -97, "by": "mouth", "at": Vector3(0.09, -0.06, 0.08), "fingers": Vector3(-0.52, 0.83, 0.12), "palm": Vector3(-0.6, -0.3, -0.7), "curl": [0.0, 0.03, 0.12, 0.3, 0.35]},
-	{"from": -82, "to": -69, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
+	{"from": -130, "to": -115, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
+	{"from": -114, "to": -104, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
+	{"from": -102, "to": -90, "by": "mouth", "tip": Vector3(0.006, 0.03, 0.06), "fingers": Vector3(-0.62, 0.76, -0.12), "palm": Vector3(-0.15, -0.15, -1.0), "curl": [0.6, 0.0, 0.32, 0.5, 0.58]},
+	{"from": -80, "to": -66, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
 	{"from": -59, "to": -43, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
 	{"from": 56, "to": 70, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
 	{"from": 88, "to": 98, "free": true},
 ]
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
-const BACK := [[-130, 0], [-118, 3], [-98, 6], [-82, 8], [-69, -25], [-58, -30], [-49, 17], [-34, 27], [10, 24], [50, 18], [80, -3], [98, 0]]
-const HEAD := [[-130, 0], [-118, 5], [-100, 5], [-90, 11], [-82, 9], [-69, -38], [-58, -45], [-50, 8], [-42, -8], [-30, -17], [10, -15], [50, -10], [66, 3], [80, -5], [90, -4], [98, 0]]
+const BACK := [[-130, 0], [-116, 3], [-98, 6], [-80, 8], [-68, -25], [-58, -30], [-49, 17], [-34, 27], [-20, 21], [-4, 28], [12, 21], [28, 26], [50, 17], [80, -3], [98, 0]]
+const HEAD := [[-130, 0], [-118, 5], [-100, 5], [-90, 11], [-82, 9], [-69, -38], [-58, -45], [-50, 8], [-42, -8], [-30, -17], [-16, -11], [0, -19], [16, -11], [32, -16], [50, -8], [66, 3], [80, -5], [90, -4], [98, 0]]
 ## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
 const LOOK := [[-130, 0], [-124, -9], [-114, 0], [56, 0], [66, -10], [78, 4], [98, 0]]
 ## How far the hips sink (metres) and how far they go back, while the feet stay: he braces himself behind the blow.
-const SINK := [[-130, 0.0], [-80, 0.0], [-60, 0.02], [-52, 0.0], [-34, 0.2], [44, 0.17], [76, 0.0], [98, 0.0]]
-const SHIFT := [[-130, 0.0], [-80, 0.0], [-58, -0.05], [-34, -0.07], [44, -0.05], [76, 0.0], [98, 0.0]]
+const SINK := [[-130, 0.0], [-80, 0.0], [-60, 0.02], [-52, 0.0], [-34, 0.2], [-16, 0.16], [0, 0.21], [16, 0.16], [32, 0.19], [76, 0.0], [98, 0.0]]
+const SHIFT := [[-130, 0.0], [-80, 0.0], [-58, -0.05], [-34, -0.07], [-14, -0.03], [2, -0.09], [18, -0.04], [36, -0.07], [76, 0.0], [98, 0.0]]
 ## Frames each part comes after the one below it: the move runs up through him like a wave instead of all at once.
 const LATE := {"Spine": -2.0, "Chest": 0.0, "UpperChest": 1.5, "Neck": 1.0, "Head": 3.0}
 
@@ -245,8 +245,12 @@ func _place(row: Dictionary, side: float) -> Dictionary:
 	var tip := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "MiddleProximal")).origin
 	var rest := _frame((tip - hand.origin).normalized(), Vector3.DOWN)  # at rest the arms are out to the sides, palms down
 	var want := _frame(turned * (row.fingers as Vector3 * mirror).normalized(), turned * (row.palm as Vector3 * mirror))
-	return {"at": from + turned * (row.at as Vector3 * mirror) * _size, "curl": row.curl,
-			"turn": (want * rest.transposed() * hand.basis.orthonormalized()).get_rotation_quaternion()}
+	var at := from + turned * (row.get("at", row.get("tip")) as Vector3 * mirror) * _size
+	if row.has("tip"):  # the straight index finger ends there
+		var last := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "IndexDistal")).origin
+		var before := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "IndexIntermediate")).origin
+		at -= want * rest.transposed() * (last + (last - before) * 0.8 - hand.origin)
+	return {"at": at, "curl": row.curl, "turn": (want * rest.transposed() * hand.basis.orthonormalized()).get_rotation_quaternion()}
 
 
 static func _frame(along: Vector3, palm: Vector3) -> Basis:

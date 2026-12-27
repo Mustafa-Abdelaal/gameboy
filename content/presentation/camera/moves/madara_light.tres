@@ -26,7 +26,7 @@ look_at = 0
 side = 0
 look_share = 0
 look_ahead = 0
-path = 1
+path = 0
 ease = 1
 size_from = 1
 frame = 28
@@ -235,7 +235,7 @@ size_from = 1
 
 [sub_resource type="Resource" id="key_14"]
 script = ExtResource("2")
-frame = 216
+frame = 232
 anchor = 0
 look_at = 0
 back = -1.2
@@ -254,6 +254,7 @@ script = ExtResource("1")
 fps = 60
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9"), SubResource("key_10"), SubResource("key_11"), SubResource("key_12"), SubResource("key_13"), SubResource("key_14")])
 return_shot = &"idle"
+flows = true
 numbers_follow = true
 holds_camera = true
 heroes_only = true

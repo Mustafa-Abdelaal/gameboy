@@ -23,6 +23,6 @@ void fragment() {
 	float hot = (1.0 - smoothstep(0.15, 1.0, length(from) / hit_metres + (n - 0.5) * 0.35)) * hit_strength;
 	vec3 c = mix(colour_deep, colour_orange, smoothstep(0.4, 0.8, n));
 	c = mix(c, colour_gold, smoothstep(0.1, 0.4, hot));
-	ALBEDO = mix(c, colour_core * 1.4, smoothstep(0.4, 0.8, hot));
+	ALBEDO = mix(c, colour_core * 1.4, smoothstep(0.3, 0.65, hot));
 	ALPHA = clamp(max(lit, hot * 1.6), 0.0, 1.0);
 }

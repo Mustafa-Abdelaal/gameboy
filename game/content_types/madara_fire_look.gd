@@ -79,6 +79,14 @@ extends Resource
 ## Seconds the dark shapes take to get their colours back once the wall starts to break: his face is in the next picture.
 @export var silhouette_fade: float = 0.12  # tune-ok
 @export var light_energy: float = 4.0  # tune-ok
+## Metres the small flame at his lips lights his face, and how strongly (0 to 1).
+@export var face_glow: float = 0.3  # tune-ok
+@export_range(0.0, 1.0, 0.01) var face_glow_strength: float = 0.6  # tune-ok
+## The shot of the jet from above (the camera's cuts, in seconds): the world goes dark but for the fire. night_light =
+## the share of the arena's light that is left.
+@export var night_start: float = 0.433  # tune-ok
+@export var night_end: float = 0.7  # tune-ok
+@export_range(0.0, 1.0, 0.01) var night_light: float = 0.12  # tune-ok
 
 
 func validate() -> Array[String]:
@@ -95,6 +103,10 @@ func validate() -> Array[String]:
 		out.append("madara fire %s: the wall must reach the enemies after it opens and before it breaks" % id)
 	if open_start > break_start or break_start + break_seconds > total_seconds or burn_start + burn_seconds > total_seconds:
 		out.append("madara fire %s: the wall must open before it breaks, and everything must end by total_seconds" % id)
+	if night_start < jet_start or night_end <= night_start or night_end >= break_start:
+		out.append("madara fire %s: the dark shot starts once the jet runs and ends before the wall breaks" % id)
+	if face_glow <= 0.0:
+		out.append("madara fire %s: face_glow must be above 0" % id)
 	if rock_count < 0 or streak_count < 0 or patch_count < 0 or ember_count < 1:
 		out.append("madara fire %s: counts must not be negative, ember_count above 0" % id)
 	return out
