@@ -25,6 +25,8 @@ uniform float jag = 0.6;         // lightning: how far it bends, as a share of t
 uniform float bends = 5.0;       // lightning: big bends along it
 uniform float jumps = 12.0;      // lightning: new shapes per second
 uniform float near_soft = 0.0;   // share of the length over which the near (-X) end fades in; 0 = it starts at full strength
+uniform float far_soft = 0.0;    // lightning: share of the length over which the far (+X) end fades out; 0 = cut off square
+uniform bool joined = false;     // lightning: its bends meet exactly (off: small steps can show where two bends meet)
 uniform float seed = 0.0;
 
 varying float wide;
@@ -46,7 +48,10 @@ float zigzag(float x, float k) {
 	float i = floor(x);
 	float f = fract(x);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(gfx_hash(vec2(i, k)), gfx_hash(vec2(i + 1.0, k)), f) * 2.0 - 1.0;
+	// The hash gives another number for the slightest difference, so the next point must be worked out the way its own
+	// stretch will work it out.
+	float next = joined ? floor(x + 1.0) : i + 1.0;
+	return mix(gfx_hash(vec2(i, k)), gfx_hash(vec2(next, k)), f) * 2.0 - 1.0;
 }
 
 void fragment() {
@@ -64,7 +69,9 @@ void fragment() {
 		float thin = mix(1.0, 0.35, u);
 		hot = 1.0 - smoothstep(line * thin * 0.5, line * thin * 1.5, d);
 		light = max(hot, 0.55 * exp(-d / (glow * thin)));
-		light *= step(u, head) * smoothstep(tail - 0.2, tail, u + (1.0 - step(0.001, tail))) * (1.0 - smoothstep(0.85, 1.0, abs(v)));
+		float shown_to = far_soft > 0.0 ? 1.0 - smoothstep(head - far_soft, head, u) : step(u, head);
+		hot *= far_soft > 0.0 ? shown_to : 1.0;
+		light *= shown_to * smoothstep(tail - 0.2, tail, u + (1.0 - step(0.001, tail))) * (1.0 - smoothstep(0.85, 1.0, abs(v)));
 	} else {
 		float lines = gfx_noise(vec2(u * 3.0 - fx_age * speed * 3.0 + seed, v * 9.0 + seed)) * 0.6 + gfx_noise(vec2(u * 7.0 - fx_age * speed * 7.0, v * 23.0)) * 0.4;
 		float half_wide = 1.0;
