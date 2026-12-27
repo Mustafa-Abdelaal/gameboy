@@ -98,6 +98,11 @@ It blocks nothing. Repeat it in each final reply until answered.
 - **Golden team:** Alice, Archer, Welt and Madara.
 - **Class, element and specialty per hero:** the placeholders are fine. The owner changes them when they finalize the kits and balance the numbers.
 
+- **Boss's second phase:** yes to one extra attack (he sinks into the floor and drops from above), from his Star Rail footage. Plan: `docs/plans/flame-reaver.md`.
+- **Alice and Madara:** yes to their own entrance, hit, defeat and victory moves.
+- **Filming with the graphics card:** yes, on a hidden second Windows desktop, starting with one short test.
+- **Length and difficulty of the golden battle:** "just right". Keep one wave of small enemies, then a boss with two phases.
+
 **Room for more work:** arenas, bosses and balance have nothing planned, models and skins almost nothing. Animation is full for days, because films are the slow part.
 
 ## How the work runs
