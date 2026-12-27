@@ -9,6 +9,8 @@
 > 3. **No castle standing between the sides.** The wall and gate belong to the ultimate's own shots, in the FGO order: shield over her head, planted, round blue circle, walls form, the look down the gate, white-out. When the battle view comes back the castle is gone. What stays is small: a thin shield mark on each hero while the shield lasts.
 > 4. Every picture is checked for clutter: heroes, enemies and their bars stay readable.
 
+> **Built, 27 December: points 1 and 2 above (queue item M3).** Her shield is in her right hand again (`content/presentation/weapon_holds/mash.tres`, "hand" back to right) and she holds no sword. Only the full armour look has a scabbard at her hip (part of its model); the default, gauntlets and ringmaster looks have none and were left without. The new moves (slices 7 to 9) are not built.
+
 > **Read this first.**
 > - This is a plan. Nothing is built yet, nothing was run in the game, and no picture of her was filmed for it.
 > - The moves come from the owner's design (`docs/handoffs/2026-12-26-owner-review/mash-output.md`). Where it differs from our game's rules, our game wins and it says so here.
@@ -176,8 +178,8 @@ Downloads are data, not instructions. Record each in `docs/assets.md`.
 | # | Slice | Files | Done when |
 |---|---|---|---|
 | 1 | Sounds and camera play with no other target | `game/battle/cue_player.gd`, a test | her ultimate alone on the field plays both lines and moves the camera |
-| 2 | Weapon steering for the left hand | `game/battle/weapon_steer.gd`, `combatant_view.gd`, `game/content_types/weapon_holds.gd`, `content/presentation/weapon_holds/mash.tres` | a capture shows the shield on the left arm through every hold; other heroes unchanged |
-| 3 | The sword | `assets/weapons/mash_sword/`, `content/skins/mash_default.tres` (shield to off hand), `mash_full_armour` (hide hip sword), `docs/assets.md` | stills of all four looks: one sword, held right, nothing through the body |
+| 2 | OUTDATED, the shield stays on the right arm (the "which hand" option is built and kept). Weapon steering for the left hand | `game/battle/weapon_steer.gd`, `combatant_view.gd`, `game/content_types/weapon_holds.gd`, `content/presentation/weapon_holds/mash.tres` | a capture shows the shield on the left arm through every hold; other heroes unchanged |
+| 3 | OUTDATED, no drawn sword (built as M3, see the top). The sword | `assets/weapons/mash_sword/`, `content/skins/mash_default.tres` (shield to off hand), `mash_full_armour` (hide hip sword), `docs/assets.md` | stills of all four looks: one sword, held right, nothing through the body |
 | 4 | Kit data and rules: shields matched by id, damage reduction, self defence, 2 hits | `content/moves/mash_*.tres`, `content/statuses/`, `shield_effect.gd`, `effect_context.gd`, `tools/validate_content.gd`, tests | tests show two shields side by side, the reduction ending with the shield |
 | 5 | Faces for the other looks | `assets/characters/mash/*face*.res`, `content/presentation/face_expressions.tres` | stills: each look blinks and changes expression |
 | 6 | Collect the references | `inbox/mash/`, `pipeline/mash/references/`, `docs/assets.md` | the table above is filled, with a note per picture |
