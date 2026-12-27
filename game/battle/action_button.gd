@@ -90,8 +90,7 @@ func _set_diameter(value: float) -> void:
 
 func _place_label(label: Label, top: float) -> void:
 	label.reset_size()
-	if label.clip_text:  # a clipped label has no width of its own
-		label.size.x = _hud.action_name_width
+	label.size.x = _hud.action_name_width  # a clipped label has no width of its own; a wider one keeps its own
 	label.position = Vector2((_diameter - label.size.x) / 2.0, top)  # tune-ok
 
 
@@ -162,9 +161,34 @@ func _gui_input(event: InputEvent) -> void:
 		denied_pressed.emit()
 
 
-## One-line move name, shrunk to fit between its neighbours (never wrapped or cut mid-word).
+## The whole move name between the neighbours: one line, or two when it is too long for one. Only a word
+## that is still too wide at the smallest size is cut.
 func _fit_name(text: String) -> void:
-	HudKit.fit(_hud, _name, text, _hud.action_font_size, _hud.action_name_width)
+	var font := HudKit.theme_for(_hud).default_font
+	var width := _hud.action_name_width
+	var full := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_font_size).x
+	var words := text.split(" ", false)
+	if full <= width or words.size() < 2:  # tune-ok
+		HudKit.fit(_hud, _name, text, _hud.action_font_size, width)
+		_place_label(_name, _diameter)
+		return
+	var lines := ""  # the split whose longer line is shortest
+	var widest := INF
+	for cut in range(1, words.size()):
+		var first := " ".join(words.slice(0, cut))
+		var second := " ".join(words.slice(cut))
+		var longer := maxf(font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_font_size).x,
+				font.get_string_size(second, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_font_size).x)
+		if longer < widest:
+			widest = longer
+			lines = first + "\n" + second
+	var size_now := _hud.action_font_size
+	while size_now > _hud.min_fit_font_size and font.get_multiline_string_size(lines, HORIZONTAL_ALIGNMENT_LEFT, -1, size_now).x > width:
+		size_now -= 1
+	_name.clip_text = false
+	_name.text = lines
+	_name.add_theme_font_size_override("font_size", size_now)
+	_name.add_theme_constant_override("line_spacing", int(_hud.action_name_line_gap))
 	_place_label(_name, _diameter)
 
 

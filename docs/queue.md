@@ -20,16 +20,16 @@ they name starts again.
 
 | What | Folder | State | Needs |
 |---|---|---|---|
-| J0 Measure one import, alone, before any helper starts (skip while a game is open) | helper-2 | READY | `GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 tools/heavy.sh tools/godot.sh import`, then put the peak from `~/.cache/gameboy-heavy-peaks.tsv` plus about 10% in `IMPORT_MB` in `tools/heavy.sh`. This folder has new files to read in, so the number is honest |
-| J1 Battle display: status icons, top of the screen (boss bar, move banner, damage numbers), long move names | helper-2 | READY | Built and merged with main. Run its tests, look at stills, join |
-| J2 Madara: his own entrance, hit, defeat and victory moves, better light (wall of fire) | check | READY | Look at the pictures, run its tests, join. `helper-1` is inside it |
+| J0 Measure one import, alone, before any helper starts (skip while a game is open) | helper-2 | DONE | Three imports peaked at 777 to 1024 MB. The budget went from 4500 to 2500 MB, not lower: none of them held a whole character model |
+| J1 Battle display: status icons, top of the screen (boss bar, move banner, damage numbers), long move names | helper-2 | DONE | Joined 27 December. Tests pass, stills looked at |
+| J2 Madara: his own entrance, hit, defeat and victory moves, better light (wall of fire) | check | DONE | Joined 27 December. Tests and content check pass, pictures looked at |
 
 ## Animation lane (2 helpers at most, two different heroes)
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | READY | any | Opus | |
-| A12 Madara's light: the cinematic fire | READY | check | Opus | J2 joined |
+| A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | RUNNING | helper-4 | Opus | |
+| A12 Madara's light: the cinematic fire | RUNNING | check | Opus | J2 joined |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | READY | any | Opus | A11 |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | READY | check | Opus | J2 and A12 |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
@@ -52,7 +52,7 @@ they name starts again.
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| M1 Kenshiro's mouth faces | READY | any | Opus | Collect face pictures first |
+| M1 Kenshiro's mouth faces | RUNNING | helper-5 | Opus | Collect face pictures first |
 | M2 Face check for the other heroes | READY | any | Sonnet | |
 | M3 Mash: shield on the right arm, sword in its scabbard | READY, CHECK FIRST | any | Sonnet | |
 | M4 Shirou: pipe, glowing circuits, weapon swaps | READY, CHECK FIRST | any | Opus | |
@@ -64,8 +64,8 @@ they name starts again.
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| L12 Why does the game look low resolution? Find out and fix | READY | any | Opus | |
-| L13 Menu polish: study real games, plan it, build the first piece | READY | any | Opus | J1 |
+| L12 Why does the game look low resolution? Find out and fix | RUNNING | helper-1 | Opus | |
+| L13 Menu polish: study real games, plan it, build the first piece | RUNNING | helper-2 | Opus | J1 |
 | L14 Menu polish: build the rest of the plan | READY | any | Opus | L13 |
 | L1 Battle display 7: elements and classes on screen | READY | any | Sonnet | J1. Follow L13's look once it exists |
 | L2 Battle display 8: motion and sounds | READY | any | Sonnet | L1 |
@@ -200,7 +200,8 @@ into `inbox/kenshiro/face_reference/` (does not exist yet); `reports/night_1226/
 files. Done when (M1) all 16 faces have a comparison picture a reviewer recognises as him; (M2) a list of faces that don't look right.
 
 **L1, L2, L3.** Spec `docs/plans/ui-battle-hud.md` (slices 7, 8, 9, each with its files and check). Icons for L1 are in
-`content/ui/attribute_icons.tres`. CHECK FIRST for L3: the menus already set a 960 x 540 minimum window.
+`content/ui/attribute_icons.tres`. For L1: in a boss
+fight the boss's health shows twice (top bar and target box). CHECK FIRST for L3: the menus already set a 960 x 540 minimum window.
 
 **L4.** Spec `docs/handoffs/2026-12-26-owner-review/session-2-systems-and-menus.md`, job 1. Files `content/audio/`,
 `content/presentation/face_expressions.tres` and the tools that write them. Done when all three lists work per hero, the content check is

@@ -25,3 +25,10 @@ extends Resource
 @export var spread_rows: int
 @export var spread_readable_share: float
 @export var spread_checks: int
+
+## The part of the 1920x1080 screen numbers stay inside (clear of the cards and buttons), how many one unit may
+## have in the air, and how fast the oldest one goes when there is one too many.
+@export_group("Limits")
+@export var area: Rect2
+@export var max_per_unit: int
+@export var capped_fade_time: float

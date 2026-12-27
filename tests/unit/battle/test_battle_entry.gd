@@ -64,9 +64,9 @@ func _assert_boss_is_in(battle: Node3D) -> void:
 
 
 func test_banner_words_for_any_number_of_waves() -> void:
-	assert_str(WaveBanner.wave_words(_look, 1, 2)).is_equal("Wave 1/2")
-	assert_str(WaveBanner.wave_words(_look, 2, 2)).is_equal("Wave 2/2")
-	assert_str(WaveBanner.wave_words(_look, 3, 5)).is_equal("Wave 3/5")
+	assert_str(WaveBanner.wave_words(_look, 1, 2)).is_equal("Wave 1 of 2")
+	assert_str(WaveBanner.wave_words(_look, 2, 2)).is_equal("Wave 2 of 2")
+	assert_str(WaveBanner.wave_words(_look, 3, 5)).is_equal("Wave 3 of 5")
 	assert_str(WaveBanner.wave_words(_look, 1, 1)).is_empty()  # one wave: nothing to count
 	assert_str(WaveBanner.wave_words(_look, 7, 0)).is_equal("Wave 7")  # endless
 
@@ -110,7 +110,7 @@ func test_the_first_wave_opens_behind_the_glass_and_a_skip_ends_it() -> void:
 	battle.skip_opening()
 	_assert_ready_to_fight(battle)
 	assert_bool(battle._director.is_moving()).is_false()
-	assert_str(battle._wave_label.text).is_equal("Wave 1/2")
+	assert_str(battle._wave_label.text).is_equal("Wave 1 of 2")
 	assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
 	_assert_ready_to_fight(battle)
 
@@ -124,7 +124,7 @@ func test_the_boss_waits_for_the_warning() -> void:
 	assert_bool(battle.views[battle._boss.key].visible).is_false()
 	assert_str(String(battle._hub.music_override())).is_empty()
 	assert_bool(await _wait_until(func() -> bool: return battle._entry.banner.visible)).is_true()
-	assert_str(battle._entry.banner._label.text).is_equal("Wave 2/2")
+	assert_str(battle._entry.banner._label.text).is_equal("Wave 2 of 2")
 	assert_bool(await _wait_until(func() -> bool: return battle._entry.warning.visible)).is_true()
 	assert_str(battle._entry.warning._name_label.text).is_equal(battle._boss.display_name)
 	assert_bool(battle.views[battle._boss.key].visible).is_false()

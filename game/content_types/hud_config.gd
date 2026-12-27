@@ -69,6 +69,11 @@ extends Resource
 @export var card_hp_number_font_size: int
 @export var card_turn_bar: Rect2
 @export var card_chips_at: Vector2
+## The status icons under a hero card's bar (also the target plate's): side, and how many before "+2".
+@export var card_status_size: float
+@export var card_status_max: int
+## The small back-row card has room for fewer.
+@export var back_card_status_max: int
 ## How far (pixels) the card of the hero whose turn it is rises.
 @export var card_lift: float
 @export var ult_pulse_time: float
@@ -135,6 +140,8 @@ extends Resource
 @export var action_grow_time: float
 ## Widest a move's name under its button may be before it shrinks.
 @export var action_name_width: float
+## Added between the two lines of a long move name (negative pulls them together).
+@export var action_name_line_gap: float
 ## The symbol's width as a share of the button's, how far below the middle the cost diamonds sit (share of the
 ## radius), the glow round a picked button, and the heavy rim's notches.
 @export var action_icon_share: float
@@ -275,6 +282,20 @@ extends Resource
 @export var banner_font_size: int
 @export var banner_color: Color
 @export var banner_accent_color: Color
+## In a boss fight the banner sits in the left column: the x of its left edge (its y is banner_top_boss).
+@export var banner_left_boss: float
+## Height of the line in the actor's side colour under a move's name.
+@export var banner_underline: int
+## The move's total at the right edge (TotalCounter): its words, sizes, how far the words stand above the
+## number, the gold streak under it, and how it slides out.
+@export var total_caption: String
+@export var total_caption_font_size: int
+@export var total_font_size: int
+@export var total_caption_lift: float
+@export var total_streak_color: Color
+@export var total_streak_height: float
+@export var total_slide: float
+@export var total_slide_time: float
 @export var toast_accent_color: Color
 @export var toast_color: Color
 

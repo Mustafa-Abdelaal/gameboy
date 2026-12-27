@@ -1,25 +1,26 @@
 class_name StatusChips
 extends HBoxContainer
-## A row of small chips, one per status the player has SEEN land on a unit.
-## The sim runs ahead of the playback, so this keeps its own copy of each
-## status (stacks, turns, shield) and changes it only from events as they
-## are played back, never from the live `unit.status_list()`.
+## The one row of status icons, shared by the hero cards, the enemy plates and the target plate: a drawn
+## picture per kind of status, the turns left in its corner, and "+2" when there are more than fit.
+## The sim runs ahead of the playback, so on cards and plates this keeps its own copy of each status
+## (stacks, turns) and changes it only from events as they are played back. The target plate, shown only
+## while the player chooses, fills it from the unit with show_list().
 
 var _config: BattlePresentationConfig
-var _font_size := 0
-## Over an enemy's head the row is short: at most this many icons, then "+N", and no turn count. 0 = no limit.
+var _side := 0.0
 var _most := 0
-## ActiveStatus (identity) -> {effect, stacks, turns, shield}
+## ActiveStatus (identity) -> {effect, stacks, turns}; turns 0 = no number (a weapon's lasting status).
 var _shown: Dictionary = {}
 
 
-func setup(config: BattlePresentationConfig, small := false, most := 0) -> void:
+## `side` is one icon's width and height, `most` how many are drawn before "+N".
+func setup(config: BattlePresentationConfig, side: float, most: int) -> void:
 	_config = config
+	_side = side
 	_most = most
-	_font_size = config.chip_font_size_small if small else config.chip_font_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override("separation", config.chip_spacing)
-	custom_minimum_size = Vector2(0, config.chip_row_height)
+	custom_minimum_size = Vector2(0, side)
 	alignment = BoxContainer.ALIGNMENT_CENTER
 
 
@@ -27,17 +28,22 @@ func setup(config: BattlePresentationConfig, small := false, most := 0) -> void:
 func on_event(ev: BattleEvent) -> void:
 	match ev.type:
 		BattleEvent.Type.STATUS_APPLIED:
-			_shown[ev.status] = {"effect": ev.status.effect, "stacks": ev.amount, "turns": ev.value, "shield": ev.pool}
+			_shown[ev.status] = {"effect": ev.status.effect, "stacks": ev.amount, "turns": ev.value}
 		BattleEvent.Type.STATUS_TICKED:
 			if _shown.has(ev.status):
 				_shown[ev.status]["turns"] = ev.value
 		BattleEvent.Type.STATUS_EXPIRED:
 			_shown.erase(ev.status)
-		BattleEvent.Type.SHIELD_ABSORBED:
-			if _shown.has(ev.status):
-				_shown[ev.status]["shield"] = ev.value
 		_:
 			return
+	_rebuild()
+
+
+## Shows exactly these statuses, as they are now.
+func show_list(statuses: Array[ActiveStatus]) -> void:
+	_shown.clear()
+	for status in statuses:
+		_shown[status] = {"effect": status.effect, "stacks": status.stacks, "turns": 0 if status.permanent else status.turns_left}
 	_rebuild()
 
 
@@ -55,40 +61,12 @@ func _rebuild() -> void:
 		remove_child(child)
 		child.queue_free()
 	for key in _shown:
-		if _most > 0 and get_child_count() >= _most:
-			add_child(_make_chip("+%d" % (_shown.size() - _most), true))
+		if get_child_count() >= _most:
+			var more := StatusIcon.new()
+			more.setup(_config, _side, null, 1, 0, "+%d" % (_shown.size() - _most))
+			add_child(more)
 			break
 		var info: Dictionary = _shown[key]
-		var effect: StatusEffect = info["effect"]
-		var text := effect.chip_text()
-		if effect is ShieldEffect:
-			if _most == 0:
-				text += " %d" % info["shield"]
-		else:
-			if info["stacks"] > 1:
-				text += " x%d" % info["stacks"]
-			if _most == 0:
-				text += " %dt" % info["turns"]
-		add_child(_make_chip(text, effect.good))
-
-
-func _make_chip(text: String, good: bool) -> PanelContainer:
-	var chip := PanelContainer.new()
-	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var box := StyleBoxFlat.new()
-	box.bg_color = _config.status_good_color if good else _config.status_bad_color
-	box.set_corner_radius_all(4)  # tune-ok
-	box.content_margin_left = 4  # tune-ok
-	box.content_margin_right = 4  # tune-ok
-	box.content_margin_top = 0
-	box.content_margin_bottom = 0
-	chip.add_theme_stylebox_override("panel", box)
-	if _most > 0:
-		chip.custom_minimum_size = Vector2.ONE * _config.hud.enemy_status_size
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", _font_size)
-	label.add_theme_color_override("font_color", _config.status_text_color)
-	chip.add_child(label)
-	return chip
+		var icon := StatusIcon.new()
+		icon.setup(_config, _side, info["effect"], info["stacks"], info["turns"])
+		add_child(icon)
