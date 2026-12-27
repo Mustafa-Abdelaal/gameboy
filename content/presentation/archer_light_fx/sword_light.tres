@@ -72,7 +72,7 @@ shader_parameter/speed = -5
 shader_parameter/twist = 5
 shader_parameter/hole = 0.1
 shader_parameter/seed = 6
-shader_parameter/opacity = 0.42
+shader_parameter/opacity = 0.75
 shader_parameter/soft = 0.45
 
 [sub_resource type="Resource" id="l2"]
@@ -82,8 +82,8 @@ material = SubResource("m2")
 shape = 1
 delay = 0
 life = 3
-size_start = 1.674
-size_end = 1.674
+size_start = 2.604
+size_end = 2.604
 fade_in = 0.01
 fade_out = 0
 rotation_degrees = Vector3(58, 0, 0)
