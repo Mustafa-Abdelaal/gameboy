@@ -36,6 +36,7 @@ here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 # An import on the Linux Godot. A CAUTIOUS GUESS, nobody has measured it yet (27 Dec 2026). The old guess of 2000 is the main suspect for the
 # freeze that day. Replace it with the peak in gameboy-heavy-peaks.tsv (column peak_mb, kind "import") once one ran alone.
 IMPORT_MB=4500
+CONTENT_MB=1900   # the content check: 1842 MB, measured by the watchdog on 27 Dec 2026 (it was counted as 1500)
 GPU_MB=2100   # one graphics-card film: 1360 to 2051 MB of Windows memory (golden battle), measured 27 Dec 2026; its 1.9 GB on the card is not counted
 line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
 case "$line" in
@@ -53,7 +54,7 @@ case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; al
 # With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
-[ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *test.sh*res://*|*validate_content.gd*) mb=1500 ;; esac
+[ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *validate_content.gd*) mb=$CONTENT_MB ;; *test.sh*res://*) mb=1500 ;; esac
 import=0; [ $full = 1 ] || case "$line" in *"godot.sh import"*|*" --import"*|*make_icons.sh*) import=1 ;; esac
 [ $import = 1 ] && [ $pool = wsl ] && mb=$IMPORT_MB
 # these bring a model into the game and run an import on the way
@@ -76,7 +77,7 @@ case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
 max=${HEAVY_MAX:-$max}
 # How long nobody else may start after this job. A film copies the project before its Godot shows up, so it needs the full minute.
 # A small Linux check is running within seconds, and wsl_growing counts what it still has to grow (27 Dec 2026: 22 jobs stood in line behind this).
-settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $mb -le 1500 ] && settle=15
+settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $mb -le $CONTENT_MB ] && settle=15
 [ -n "${HEAVY_POOL:-}" ] && pool=$HEAVY_POOL
 [ -n "${HEAVY_MB:-}" ] && { mb=$HEAVY_MB; linux_mb=""; }
 # HEAVY_ALONE=0: for a command that only READS the project (one test file, a check script): it may run beside
@@ -90,7 +91,7 @@ HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL 
 CHECK_MB=1500  # a --headless check or test file, measured 1.3 GB
 BATTLE_TEST_MB=2100   # tests/integration/test_battle_scene.gd alone, measured 1845 MB on 26 Dec 2026
 REGISTRY_TEST_MB=2000   # tests/integration/test_content_registry.gd alone, measured 1761 MB on 26 Dec 2026
-wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB -v imp=$IMPORT_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/ --import( |$)/ ? imp : /test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB -v imp=$IMPORT_MB -v con=$CONTENT_MB '$2 ~ /^Godot_v4/ && /linux/ {g=(/ --import( |$)/ ? imp : /validate_content/ ? con : /test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
 wsl_free() { echo $(( $(awk '/^MemAvailable:/{print int($2/1024)}' "$meminfo") - $(wsl_growing) )); }   # may go below zero
 swap_extra() { awk '/^SwapFree:/{print ($2 < 1000*1024 ? 1000 : 0)}' "$meminfo"; }
