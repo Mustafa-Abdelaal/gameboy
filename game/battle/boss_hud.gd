@@ -8,6 +8,8 @@ extends Control
 var _vfx: VfxConfig
 var _bar: ProgressBar
 var _toughness: ToughnessBar
+var _weaknesses: WeaknessRow
+var _class_mark: ClassMark
 var _hp_label: Label
 var _name_label: Label
 var _ticks: Array[ColorRect] = []
@@ -48,16 +50,32 @@ func setup(unit: Combatant, config: BattlePresentationConfig) -> void:
 	column.add_child(_name_label)
 
 	_bar = ProgressBar.new()
-	_bar.custom_minimum_size = Vector2(_vfx.boss_bar_width, _vfx.boss_bar_height)
+	_bar.custom_minimum_size.y = _vfx.boss_bar_height
+	_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_bar.show_percentage = false
 	_bar.max_value = unit.max_hp
 	_bar.value = unit.hp
 	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_style(_bar, _vfx.boss_bar_color, config.bar_background_color)
-	column.add_child(_bar)
+	var hp_row := HBoxContainer.new()
+	hp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(hp_row)
+	_class_mark = ClassMark.new()
+	_class_mark.setup(config.hud, unit.combat_class)
+	hp_row.add_child(_class_mark)
+	hp_row.add_child(_bar)
+	var toughness_row := HBoxContainer.new()
+	toughness_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(toughness_row)
+	_weaknesses = WeaknessRow.new()
+	_weaknesses.setup(config.hud, unit.weaknesses)
+	toughness_row.add_child(_weaknesses)
 	_toughness = ToughnessBar.new()
 	_toughness.setup(config.hud, config.hud.toughness_boss_height)
-	column.add_child(_toughness)
+	_toughness.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_toughness.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	toughness_row.add_child(_toughness)
 	set_layers(unit.layers, unit.layers_max)
 	_hp_label = _label("", _vfx.boss_hp_font_size, Color.WHITE)  # tune-ok
 	_hp_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -148,6 +166,12 @@ func set_hp(value: int, max_hp: int) -> void:
 func set_layers(left: int, most: int, broken := false) -> void:
 	_toughness.visible = most > 0
 	_toughness.set_layers(left, most, broken)
+
+
+## While a move is picked that can target the boss: see UnitStatus.set_match.
+func set_match(picking: bool, elements: Array[StringName] = [], multiplier := 1.0) -> void:
+	_weaknesses.set_match(picking, elements)
+	_class_mark.set_multiplier(multiplier)
 
 
 ## A later phase: its own bar color and the phase's name next to the boss's.
