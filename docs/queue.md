@@ -29,7 +29,7 @@ they name starts again.
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
-| A12 Madara's light: the cinematic fire | RUNNING | check | Opus | J2 joined |
+| A12 Madara's light: the cinematic fire | RUNNING | check | Opus | Run 2 of 2 running: rounder flames, two flickers, the hand sign |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | RUNNING | helper-4 | Opus | A11 |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | READY | check | Opus | J2 and A12 |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
@@ -65,8 +65,8 @@ they name starts again.
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
-| L13 Menu polish: study real games, plan it, build the first piece | RUNNING | helper-2 | Opus | J1 |
-| L14 Menu polish: build the rest of the plan | READY | any | Opus | L13 |
+| L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
+| L14 Menu polish: build the rest of the plan | RUNNING | helper-2 | Opus | Slice 2 (team select) running. Slices 3 to 7 wait, one helper each |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | RUNNING | helper-1 | Sonnet | L1 |
 | L3 Battle display 9: small windows | READY, CHECK FIRST | any | Sonnet | L1 |
