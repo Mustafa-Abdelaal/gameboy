@@ -142,6 +142,7 @@ const HUD_SCENE := preload("res://game/battle/battle_hud.tscn")
 var _hud: HudConfig
 var hud: BattleHud
 var _banner_tween: Tween
+var _move_banner_up := false  # the banner shows a move's name, which leaves when the move is over
 var _valid_now: Array[Combatant] = []  # the units a bracket is drawn around
 var _rehearse_id: StringName = &""  # rehearsal mode (developer): the hero practising alone, else empty
 var _rehearse_last := ""  # the last move key pressed in rehearsal: basic, light, heavy or ultimate
@@ -1593,6 +1594,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	if gen != _generation:
 		return
 	end_takeover()  # also a move with no blow (a heal), or one cut short
+	_end_move_banner()
 	if sim.needs_replacement():
 		# Nothing else can run until a back-row hero steps in.
 		if _autoplaying:
@@ -1723,6 +1725,7 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 			end_takeover()
+			_end_move_banner()
 			_sfx(&"turn_start")
 			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
@@ -1747,6 +1750,7 @@ func _present(ev: BattleEvent) -> void:
 			if _is_boss(ev.source) and _tele_active:
 				_clear_telegraph()  # the charged attack fires
 			_show_banner(ev.move.display_name, false, _hud.rail_enemy_color if ev.source in sim.enemies else _hud.rail_party_color)
+			_move_banner_up = true
 			_cur_move = ev.move
 			_cur_source = ev.source
 			_count_use(ev)  # before anything asks for this use's timeline or clip
@@ -2669,6 +2673,9 @@ func _build_hud() -> void:
 	root.move_child(hud, 0)  # under the banner, toast and menus
 	hud.setup(_hud, config)
 	_build_subtitles()
+	var compact := CompactHud.new()
+	compact.setup(_hud, get_node("HUD"))
+	add_child(compact)
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
 	hud.aim_pressed.connect(_confirm_selected)
@@ -3240,6 +3247,7 @@ func _show_toast(text: String) -> void:
 ## The one notice style: a dark plate with a gold edge that slides down from above and fades in. A move's
 ## name is underlined in `underline`, its side's colour.
 func _show_banner(text: String, wave := false, underline := Color(0, 0, 0, 0)) -> void:
+	_move_banner_up = false
 	_banner.text = text
 	_banner.add_theme_font_size_override("font_size", _hud.banner_font_size if wave else _hud.action_banner_font_size)
 	MoveBanner.dress(_banner, _hud, _banner_plate, underline)
@@ -3253,6 +3261,13 @@ func _show_banner(text: String, wave := false, underline := Color(0, 0, 0, 0)) -
 	_banner_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_banner_tween.tween_property(_banner, "modulate:a", 1.0, _hud.banner_in_time)
 	_banner_tween.tween_property(center, "position:y", top, _hud.banner_in_time)
+
+
+## The move's name plate fades once its move is over; a wave banner or a notice is left alone.
+func _end_move_banner() -> void:
+	if _move_banner_up:
+		_move_banner_up = false
+		_hide_banner()
 
 
 func _hide_banner(immediate := false) -> void:

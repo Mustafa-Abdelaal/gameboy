@@ -13,6 +13,10 @@ extends Resource
 @export var panel_cut: int
 @export var panel_cut_small: int
 ## No text anywhere in the HUD is drawn smaller than this (pixels at the 1920x1080 design size).
+## A window lower than this many pixels switches the display to compact (CompactHud).
+@export var compact_window_height: int
+## In compact mode, smaller text is drawn at this size (in 1920 x 1080 layout pixels).
+@export var compact_min_font_size: int
 @export var min_font_size: int
 ## The battle HUD look: the Saira font, dark cut-corner panels and buttons (content/ui/hud_theme.tres).
 ## Merged over the shared menu theme, so anything it does not define keeps the menu look.

@@ -134,6 +134,7 @@ func _build_strip() -> void:
 	_strip.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_strip.add_theme_stylebox_override("panel", HudKit.panel_style(_hud, _hud.panel_color, _hud.panel_border_color, int(_hud.strip_gap), _hud.panel_cut_small))
 	_key_box.add_child(_strip)
+	_strip.add_to_group(CompactHud.HIDE_GROUP)
 	_strip_items = HBoxContainer.new()
 	_strip_items.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_strip_items.add_theme_constant_override("separation", int(_hud.strip_item_gap))

@@ -46,6 +46,7 @@ func setup(combatant: Combatant, hud: HudConfig, config: BattlePresentationConfi
 	_wait = HudKit.label(hud, "", hud.rail_wait_font_size)
 	_wait.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_wait)
+	_wait.add_to_group(CompactHud.HIDE_GROUP)
 	# A child of its own, so it is drawn over the portrait (which this node draws itself).
 	_letter = HudKit.label(hud, "", hud.rail_letter_font_size, hud.card_active_color)
 	_letter.visible = false

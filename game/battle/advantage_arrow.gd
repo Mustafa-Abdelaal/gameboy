@@ -24,7 +24,7 @@ func set_value(multiplier: float) -> void:
 	var wide := _hud.advantage_arrow_size.x
 	var high := _hud.advantage_arrow_size.y
 	if _with_text:
-		var text_size := get_theme_default_font().get_string_size(text(), HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.advantage_font_size)
+		var text_size := get_theme_default_font().get_string_size(text(), HORIZONTAL_ALIGNMENT_LEFT, -1, HudKit.drawn_size(_hud, _hud.advantage_font_size))
 		wide += _hud.advantage_gap + text_size.x
 		high = maxf(high, text_size.y)
 	custom_minimum_size = Vector2(wide, high)
@@ -51,7 +51,7 @@ func _draw() -> void:
 	if not _with_text:
 		return
 	var font := get_theme_default_font()
-	var font_size := _hud.advantage_font_size
+	var font_size := HudKit.drawn_size(_hud, _hud.advantage_font_size)
 	var at := Vector2(box.end.x + _hud.advantage_gap, (size.y + font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0)  # tune-ok
 	draw_string_outline(font, at, text(), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.outline_size, _hud.outline_color)
 	draw_string(font, at, text(), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)

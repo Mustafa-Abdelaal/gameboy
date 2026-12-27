@@ -74,12 +74,13 @@ func _draw() -> void:
 		color = _hud.hp_low_color
 	_draw_slab(fill / max_value, color)
 	if font_size > 0:
+		var drawn := HudKit.drawn_size(_hud, font_size)
 		var text := "%d / %d" % [int(round(_target)), int(max_value)]
 		var font := get_theme_default_font()
-		var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
-		var at := Vector2((size.x - text_size.x) / 2.0, (size.y + text_size.y) / 2.0 - font.get_descent(font_size))  # tune-ok
-		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.outline_size, _hud.outline_color)
-		draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, _hud.text_color)
+		var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, drawn)
+		var at := Vector2((size.x - text_size.x) / 2.0, (size.y + text_size.y) / 2.0 - font.get_descent(drawn))  # tune-ok
+		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, drawn, _hud.outline_size, _hud.outline_color)
+		draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, drawn, _hud.text_color)
 
 
 ## A slanted slab filling `share` of the bar from the left.
