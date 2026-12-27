@@ -7,11 +7,13 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/gilgamesh_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gilgamesh_ultimate.tres" id="tl_ult"]
+[ext_resource type="Texture2D" path="res://assets/icons/gilgamesh.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"gilgamesh_default"
 display_name = "Gilgamesh (Default)"
+portrait = ExtResource("portrait_tex")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"

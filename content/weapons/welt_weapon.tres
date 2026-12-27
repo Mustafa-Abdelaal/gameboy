@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"welt_weapon"
 display_name = "Gravity Cane"
-description = "The signature weapon of Welt. Class: sword (the cane is a melee weapon). PLACEHOLDER numbers."
+description = "The signature weapon of Welt. Class: sword (the cane is a melee weapon)."
 weapon_class = &"sword"
 rarity = 2
 max_hp = 40

@@ -312,6 +312,23 @@ func _debug_boss_move_id() -> StringName:
 	return &""
 
 
+## Debug for captures (with `--golden --startwave=2 --autoplay=1`): `--endnow=<living heroes>` leaves every
+## enemy 1 HP and only the first so many heroes standing, and the first of them takes the turn: the win picture.
+func _debug_end_now() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--endnow="):
+			continue
+		var living := arg.trim_prefix("--endnow=").to_int()
+		for i in range(living, sim.party.size()):
+			sim.party[i].hp = 0
+		for unit in sim.enemies:
+			unit.hp = 1
+			var enemy := unit.data as EnemyData
+			unit.phases_started = enemy.phases.size() if enemy != null else 0
+		sim.party[0].action_value = 0.0
+		sim._current = sim.party[0]
+
+
 func _debug_boss_move() -> void:
 	if "--audiolog" in OS.get_cmdline_user_args():
 		AudioHub.log_plays = true
@@ -476,13 +493,17 @@ func _process(_delta: float) -> void:
 		elif not unit.is_party():
 			raise = _hud.enemy_tag_lift
 		statuses[key].set_cue_hidden(views[key].is_cue_hidden() or _director.hides_tags())
-		statuses[key].follow(_camera.unproject_position(views[key].status_anchor()) - Vector2(0, raise))
+		var top: Vector3 = views[key].status_anchor()
+		if not unit.is_party():  # an enemy's plate sits above its real head, which tall ones carry higher
+			var body: float = _director.body_heights.get(key, 0.0)
+			top.y = maxf(top.y, views[key].global_position.y + body)
+		statuses[key].follow(_camera.unproject_position(top) - Vector2(0, raise))
 	_separate_tags()
 	_update_target_marks()
 
 
-## Pushes visible name tags up until no two overlap (a minimum gap from the HUD data), and keeps
-## each one inside the screen's top margin. The tag lowest on screen stays put.
+## Keeps visible tags off each other, off the heroes standing in front of their enemy and off the display
+## (turn order, cards, target plate). The tag lowest on screen stays put.
 func _separate_tags() -> void:
 	var tags: Array[UnitStatus] = []
 	for key: String in statuses:
@@ -490,8 +511,12 @@ func _separate_tags() -> void:
 		if tag.visible and not tag.is_cue_hidden() and tag.modulate.a > 0.01 and tag.get_combined_minimum_size().y > 1.0:  # tune-ok
 			tags.append(tag)
 	tags.sort_custom(func(a: UnitStatus, b: UnitStatus) -> bool: return a.position.y + a.size.y > b.position.y + b.size.y)
+	var blocked: Array[Rect2] = []
+	if hud != null:
+		blocked = hud.blocked_rects()
 	var placed: Array[UnitStatus] = []
 	for tag in tags:
+		_lift_over_heroes(tag)
 		var moved := true
 		var guard := 0
 		while moved and guard < tags.size():
@@ -510,7 +535,42 @@ func _separate_tags() -> void:
 						tag.position.x = other.position.x - _hud.tag_gap - tag.size.x
 					moved = true
 		tag.position.y = maxf(tag.position.y, _hud.tag_min_top)
+		for rect in blocked:
+			_push_out(tag, rect.grow(_hud.tag_gap))
 		placed.append(tag)
+
+
+## A hero standing in front of an enemy pushes its tag up above the hero's head, never across it.
+func _lift_over_heroes(tag: UnitStatus) -> void:
+	var enemy: Combatant = _units_by_key[statuses.find_key(tag)]
+	if enemy.is_party():
+		return
+	var eye := _camera.global_position
+	for hero in sim.party:
+		if not views.has(hero.key):
+			continue
+		var view: CombatantView = views[hero.key]
+		if not view.is_visible_in_tree() or view.is_cue_hidden():
+			continue
+		if eye.distance_to(view.global_position) >= eye.distance_to(views[enemy.key].global_position):
+			continue
+		var body := _screen_body(hero, _hud.tag_hero_width_share)
+		if Rect2(tag.position, tag.size).intersects(body):
+			tag.position.y = body.position.y - tag.size.y - _hud.tag_gap
+
+
+## Moves a tag out of a part of the display by the shortest way that stays on screen.
+func _push_out(tag: UnitStatus, rect: Rect2) -> void:
+	var box := Rect2(tag.position, tag.size)
+	if not box.intersects(rect):
+		return
+	var screen := Rect2(Vector2.ZERO, tag.get_viewport_rect().size)
+	var best := Vector2.ZERO
+	for move: Vector2 in [Vector2(rect.position.x - box.end.x, 0), Vector2(rect.end.x - box.position.x, 0),
+			Vector2(0, rect.position.y - box.end.y), Vector2(0, rect.end.y - box.position.y)]:
+		if screen.encloses(Rect2(box.position + move, box.size)) and (best == Vector2.ZERO or move.length() < best.length()):
+			best = move
+	tag.position += best
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -794,6 +854,7 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 		if event.is_action_pressed("battle_action_%d" % i):
 			if _choosing and hud.action_button_visible(i):
 				_sfx(&"ui_click" if hud.action_button_enabled(i) else &"ui_error")
+				hud.deny_action(i)
 				_on_action_button(ACTION_KINDS[i], true)
 			return true
 	for unit in sim.party:
@@ -1068,6 +1129,7 @@ func _start_wave() -> void:
 	_debug_boss_phase()
 	_debug_boss_move()
 	_debug_enemies()
+	_debug_end_now()
 	HeroLooks.dress(sim.party + sim.back_row)
 	_debug_hero_skin()
 	if not _keeps_stage():
@@ -1326,9 +1388,29 @@ func _build_support_zone() -> void:
 		_support_column.add_child(card)
 		_support_cards[unit.key] = card
 		skills.append(unit.support_skill)
+	_place_support_zone()
 	var parts := SupportText.buff_parts(skills)
 	_support_buff_label.text = "Support: " + ", ".join(parts) if not parts.is_empty() else ""
 	_support_buff_label.visible = not parts.is_empty()
+
+
+## The supporters sit at the right end of the back-row chips, the permanent-buff line just above that row.
+func _place_support_zone() -> void:
+	var at := hud.back_row_end(sim.back_row.size())
+	var height := config.back_card_size.y
+	_support_column.add_theme_constant_override("separation", int(config.hud.card_gap))
+	_place_bottom_left(_support_column, Rect2(at.x, at.y, sim.support.size() * (config.support_icon_size + config.hud.card_gap), height))
+	var line := _support_buff_label.get_combined_minimum_size()
+	_place_bottom_left(_support_buff_label, Rect2(config.hud.screen_margin, at.y + height + config.hud.card_gap, line.x, line.y))
+
+
+## `box`: x from the left edge, y from the bottom edge up, and the size.
+func _place_bottom_left(piece: Control, box: Rect2) -> void:
+	piece.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	piece.offset_left = box.position.x
+	piece.offset_right = box.end.x
+	piece.offset_bottom = -box.position.y
+	piece.offset_top = -box.end.y
 
 
 ## Floating text on a support card.
@@ -1646,7 +1728,6 @@ func _present(ev: BattleEvent) -> void:
 			if ev.source.is_party():
 				_voices.offer(&"turn_start", ev.source)
 			hud.set_actor_text("%s's turn" % ev.source.display_name)
-			hud.set_rail_compact(not ev.source.is_party())
 			hud.set_active_card(ev.source.key)
 			_stage_set_actor(ev.source)
 			_director.show_turn(ev.source, true)
@@ -2483,7 +2564,26 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
 
 
+## Two enemies with one name get "A" and "B", on their faces in the turn order and over their heads.
+func _name_twins() -> void:
+	var same: Dictionary = {}  # display name -> the enemies that carry it
+	for unit in sim.enemies:
+		if not same.has(unit.display_name):
+			same[unit.display_name] = []
+		same[unit.display_name].append(unit)
+	var letters: Dictionary = {}
+	for group: Array in same.values():
+		if group.size() < 2:  # tune-ok
+			continue
+		for i in group.size():
+			letters[group[i].key] = String.chr("A".unicode_at(0) + i)
+			if statuses.has(group[i].key):
+				statuses[group[i].key].set_letter(letters[group[i].key])
+	hud.set_letters(letters)
+
+
 func _refresh_turn_strip() -> void:
+	_name_twins()
 	var order := sim.preview_turns(config.turn_preview_count)
 	hud.show_turns(order, TurnTimes.of(order, sim.balance.action_value_base))
 
@@ -2553,7 +2653,7 @@ func _build_hud() -> void:
 	_build_subtitles()
 	hud.action_pressed.connect(_on_action_button)
 	hud.swap_pressed.connect(_on_swap_button)
-	hud.confirm_pressed.connect(_confirm_selected)
+	hud.aim_pressed.connect(_confirm_selected)
 	hud.card_pressed.connect(_on_card_pressed)
 	hud.locked_pressed.connect(_sfx.bind(&"ui_error"))
 	if _rehearse_id != &"":
@@ -2563,37 +2663,41 @@ func _build_hud() -> void:
 	_notice_style(_toast, _hud.toast_accent_color, _hud.toast_color)
 
 
-## Every frame: brackets around the units the action can hit, and the name plate of the hovered
-## (else the picked) target.
+## Every frame: the reticle on the picked target (on each one when the move hits everyone), and the name plate
+## of the hovered (else the picked) target.
 func _update_target_marks() -> void:
 	if hud == null or sim == null:
 		return
 	if not _choosing or _valid_now.is_empty():
-		hud.update_marks({}, {})
+		hud.update_marks({})
 		hud.show_plate(null, Color.WHITE)  # tune-ok
 		return
 	var mouse := get_viewport().get_mouse_position()
-	var rects := {}
-	var colors := {}
+	var points := {}
 	var hovered: Combatant
 	for unit in _valid_now:
 		if not views.has(unit.key):
 			continue
-		var feet := _camera.unproject_position(views[unit.key].global_position)
-		var head := _camera.unproject_position(views[unit.key].status_anchor())
-		var height := absf(feet.y - head.y)
-		var width := height * 0.6  # tune-ok
-		var rect := Rect2(feet.x - width / 2.0, minf(feet.y, head.y), width, height).grow(_hud.bracket_pad)  # tune-ok
-		rects[unit.key] = rect
+		var rect := _screen_body(unit, _hud.pick_width_share).grow(_hud.pick_pad)
 		var picked: bool = unit == _swap_target if _swap_mode else (unit == _selected_target or not _selected_skill.needs_target_choice())
 		if rect.has_point(mouse):
 			hovered = unit
-		colors[unit.key] = _hud.bracket_picked_color if picked else _hud.bracket_valid_color
-	if hovered != null:
-		colors[hovered.key] = _hud.bracket_hover_color
-	hud.update_marks(rects, colors)
+		if picked:
+			var feet := _camera.unproject_position(views[unit.key].global_position)
+			var head := _camera.unproject_position(views[unit.key].status_anchor())
+			points[unit.key] = feet.lerp(head, _hud.reticle_chest_height)
+	hud.update_marks(points)
 	var shown := hovered if hovered != null else (_swap_target if _swap_mode else _selected_target)
 	hud.show_plate(shown, config.party_hp_color if shown != null and shown.is_party() else config.enemy_hp_color)
+
+
+## Where a unit's body is on screen: from its feet to its head, `width_share` of that height wide.
+func _screen_body(unit: Combatant, width_share: float) -> Rect2:
+	var feet := _camera.unproject_position(views[unit.key].global_position)
+	var head := _camera.unproject_position(views[unit.key].status_anchor())
+	var height := absf(feet.y - head.y)
+	var width := height * width_share
+	return Rect2(feet.x - width / 2.0, minf(feet.y, head.y), width, height)  # tune-ok
 
 
 # --- The player's choice -----------------------------------------------------
@@ -2620,7 +2724,8 @@ func _show_buttons_for(actor: Combatant) -> void:
 		skills.append(skill)
 		usable.append(skill != null and sim.can_use(skill))
 	hud.show_buttons(actor, sim.skill_points if sim != null else 0, skills, usable, _selected_skill, _swap_mode,
-			sim != null and not sim.back_row.is_empty(), actor != null and sim.can_swap())
+			sim != null and not sim.back_row.is_empty(), actor != null and sim.can_swap(),
+			sim.valid_targets(_selected_skill) if actor != null and _selected_skill != null else ([] as Array[Combatant]))
 
 
 ## The Swap button: pick which back-row hero trades places (press again to cancel).
@@ -2701,6 +2806,7 @@ func _begin_aim(unit: Combatant) -> void:
 	_selected_skill = sim.ultimate_of(unit)
 	_selected_target = _default_target(_selected_skill, _targets_of(_selected_skill))
 	_show_buttons_for(null)
+	hud.show_aim(_selected_skill, unit)
 	_update_hint()
 	_refresh_rings()
 	_director.show_pick(_selected_target)
@@ -2752,18 +2858,30 @@ func _default_target(skill: MoveData, targets: Array[Combatant]) -> Combatant:
 	return best
 
 
+## The key strip for what can be done right now: [key, mouse, what it does] (BattleHud.set_keys).
 func _update_hint() -> void:
+	var pick := "%s %s" % [_hud.target_prev_hotkeys[0], _hud.target_next_hotkeys[0]]
 	if _swap_mode:
-		hud.set_hint("Swap with: %s. Click a highlighted back-row hero, or press Space." % _swap_target.display_name)
+		hud.set_keys(_hud.strip_swap_title % _swap_target.display_name, [[pick, "", _hud.strip_hero],
+				[_hud.cast_hotkey, _hud.cast_mouse, _hud.strip_swap], [_hud.back_hotkey, _hud.back_mouse, _hud.strip_back]])
 		return
 	if _selected_skill == null:
-		hud.set_hint(_hud.choose_hint)
+		hud.set_keys("", [])
 		return
-	var who := "%s's ultimate. " % _aiming.display_name if _aiming != null else ""
+	var keys: Array = []
 	if _selected_skill.needs_target_choice():
-		hud.set_hint("%sTarget: %s. A/D to change, Space to use.%s" % [who, _selected_target.display_name, " Esc takes it back." if _aiming != null else ""])
+		keys.append([pick, "", _hud.strip_target])
+	keys.append([_hud.cast_hotkey, _hud.cast_mouse, _hud.strip_release if _aiming != null else _hud.strip_cast])
+	if _aiming == null:
+		keys.append(["%s-%s" % [_hud.ult_hotkeys[0], _hud.ult_hotkeys[-1]], "", _hud.strip_ultimate])
+	# The back key and the right click take something back when there is something; else Esc opens the menu.
+	if _aiming != null:
+		keys.append([_hud.back_hotkey, _hud.back_mouse, _hud.strip_cancel])
+	elif _target_mode:
+		keys.append([_hud.back_hotkey, _hud.back_mouse, _hud.strip_back])
 	else:
-		hud.set_hint("%sHits every highlighted unit. Space to use.%s" % [who, " Esc takes it back." if _aiming != null else ""])
+		keys.append([_hud.back_hotkey, "", _hud.strip_menu])
+	hud.set_keys(_hud.strip_aiming_title % _aiming.display_name if _aiming != null else "", keys)
 
 
 ## A click on a unit picks it; a click on the picked one (or on any unit of a move that hits them
@@ -3176,18 +3294,49 @@ func _victory_moment() -> void:
 	_show_buttons_for(null)
 	hud.clear_turn()
 	hide_hud()
+	_hide_banner(true)  # the last move's name plate
 	if _fast:
 		_camera.h_offset = _hud.result_camera_shift
 	else:
 		_victory_tween = create_tween()
 		_victory_tween.tween_property(_camera, "h_offset", _hud.result_camera_shift, config.camera_rig.victory_panel_delay)
 	_stage_set_actor(null)
+	_line_up_for_victory()
 	for unit in sim.party:
 		if unit.is_alive() and views.has(unit.key):
 			views[unit.key].play_moment(&"victory")
-	_director.play_named(config.camera_rig.victory_move, null)
+			if unit.skin != null and not _fast:
+				views[unit.key].play_moment_fx(unit.skin.victory_fx)
+	var hitter := _cur_source if _cur_source != null and _cur_source.is_alive() and sim.party.has(_cur_source) else null
+	_director.play_named(config.camera_rig.victory_move, hitter)
 	if not _fast:
 		await _wait(config.camera_rig.victory_panel_delay)
+
+
+## The win picture: the living heroes close together, side by side in their slot order, facing the enemies'
+## side (where the victory camera stands); the fallen are not in it. Looks only.
+func _line_up_for_victory() -> void:
+	var rig := config.camera_rig
+	var living: Array[Combatant] = []
+	for unit in sim.party:
+		if not views.has(unit.key):
+			continue
+		if unit.is_alive():
+			living.append(unit)
+		else:
+			views[unit.key].visible = false
+	if rig.victory_spacing <= 0.0:
+		return
+	var ahead := config.enemy_center - config.party_center
+	ahead = Vector3(ahead.x, 0.0, ahead.z).normalized()
+	var right := ahead.cross(Vector3.UP)
+	if right.dot(config.party_slot_spacing) < 0.0:
+		right = -right
+	for i in living.size():
+		var off := i - (living.size() - 1) / 2.0  # tune-ok
+		var at := config.party_center + right * off * rig.victory_spacing - ahead * absf(off) * rig.victory_step_back
+		views[living[i].key].place(at, at + ahead)
+		views[living[i].key].set_ring(Color.TRANSPARENT)
 
 
 ## The start of an action: shows its targets and aims the camera (a hero's move keeps the target

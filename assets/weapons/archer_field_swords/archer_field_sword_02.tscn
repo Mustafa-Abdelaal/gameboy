@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/battle/toon_weapon.gd" id="1_script"]
+[ext_resource type="Resource" path="res://content/presentation/toon/archer_weapons_toon.tres" id="2_preset"]
+[ext_resource type="PackedScene" path="res://assets/weapons/archer_field_swords/archer_field_sword_02.glb" id="3_model"]
+
+[node name="ArcherFieldSword02" type="Node3D"]
+script = ExtResource("1_script")
+preset = ExtResource("2_preset")
+
+[node name="Sword" parent="." instance=ExtResource("3_model")]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.501, 0)

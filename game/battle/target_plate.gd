@@ -1,6 +1,6 @@
 class_name TargetPlate
 extends PanelContainer
-## The name plate of the unit you are aiming at (or hovering): name, HP with numbers, the
+## The name plate of the unit you are aiming at (or hovering), in the top right corner: name, HP with numbers, the
 ## white toughness bar. Slides in from the right edge when a target appears and fades when there is none.
 ## Values come from the sim while the player is choosing (nothing is playing then, so they are current).
 
@@ -18,11 +18,11 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_hud = hud
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	offset_left = hud.screen_margin
-	offset_right = hud.screen_margin + hud.plate_width
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	offset_left = -hud.screen_margin - hud.plate_width
+	offset_right = -hud.screen_margin
 	offset_top = hud.plate_top
-	grow_horizontal = Control.GROW_DIRECTION_END
+	grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	add_theme_stylebox_override("panel", HudKit.panel_style(hud, hud.panel_color, hud.panel_border_color, 10))  # tune-ok
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,20 +55,19 @@ func show_unit(unit: Combatant, hp_color: Color) -> void:
 	HudKit.fit(_hud, _name, unit.display_name, _hud.plate_name_font_size, _hud.plate_width - 20.0)  # tune-ok
 	_bar.set_value_now(unit.hp, unit.max_hp)
 	_bar.set_fill_color(hp_color)
-	var lines := PackedStringArray()
 	_toughness.visible = unit.layers_max > 0
 	_toughness.set_layers(unit.layers, unit.layers_max, unit.is_broken(), false)
 	var statuses := unit.status_list()
-	lines.append("%d status%s" % [statuses.size(), "" if statuses.size() == 1 else "es"] if not statuses.is_empty() else "no statuses")
-	_extra.text = "  |  ".join(lines)
+	_extra.text = "%d status%s" % [statuses.size(), "" if statuses.size() == 1 else "es"]
+	_extra.visible = not statuses.is_empty()
 	if _shown_key != unit.key or not visible:
 		_shown_key = unit.key
 		visible = true
 		if _tween != null:
 			_tween.kill()
 		modulate.a = 0.0
-		offset_left = _base_x - _hud.plate_slide
-		offset_right = _base_x + _hud.plate_width - _hud.plate_slide
+		offset_left = _base_x + _hud.plate_slide
+		offset_right = _base_x + _hud.plate_width + _hud.plate_slide
 		_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		_tween.tween_property(self, "modulate:a", 1.0, _hud.plate_time)
 		_tween.tween_property(self, "offset_left", _base_x, _hud.plate_time)

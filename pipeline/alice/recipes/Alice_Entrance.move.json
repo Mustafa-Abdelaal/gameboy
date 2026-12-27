@@ -1,0 +1,4 @@
+{"parts": [
+  {"clip": "Alice_Entrance_hand", "blend": 0.2},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
+]}

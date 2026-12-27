@@ -178,6 +178,10 @@ enum Chunk { ROCK, PLATE, SPLINTER, SPARK, DROP }
 ## The ribbon begins this far from the hand (share of the blade). `trail_seconds` is how long a slice stays,
 ## `erode_curve` and `width_curve` run over that time (width: how much of the blade's length still shows).
 @export_range(0.0, 0.9) var blade_from: float = 0.15  # tune-ok
+## Where the ribbon ends, share of the blade from the hand: 1 = at the tip, 1.4 = the light flies out past the tip.
+@export_range(1.0, 2.0) var blade_reach: float = 1.0  # tune-ok
+## 0 = every edge is cut sharp, like paint. Above 0 the edges melt over this share of the ribbon: it glows like light.
+@export_range(0.0, 1.0) var blade_soft: float = 0.0
 ## The brush threads: pictures of noise per metre travelled, and across the blade.
 @export var blade_threads: Vector2 = Vector2(0.35, 2.5)  # tune-ok
 ## Width of the razor edge along the tip, share of the blade, and how many metres behind the blade are bright while it is fast.

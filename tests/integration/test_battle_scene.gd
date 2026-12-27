@@ -18,6 +18,11 @@ func _battle(autoplay: int) -> Node3D:
 	return battle
 
 
+## Another test file may have picked a squad in this same process; these battles use their own.
+func before_test() -> void:
+	RunSetup.picked_squad = false
+
+
 func after_test() -> void:
 	Engine.time_scale = 1.0
 	RunSetup.fixed_encounter = &""

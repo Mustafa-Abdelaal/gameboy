@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_smear.gdshader" id="smear"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 2
+shader = ExtResource("smear")
+shader_parameter/metres = 1.1
+shader_parameter/height_share = 0.62
+shader_parameter/keeps = 2.2
+shader_parameter/clear = 0.45
+shader_parameter/edge = 0.4
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"smear"
+shape = 0
+material = SubResource("m0")
+delay = 0.0
+life = 0.14
+size_start = 5.0
+size_end = 5.0
+offset = Vector3(0, 0.2, -0.5)
+fade_in = 0.12
+fade_out = 0.4
+flash = false
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0")])
