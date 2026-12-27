@@ -176,11 +176,11 @@ scope = 0
 name = &"fire"
 amount = 0.55
 place = 1
-path = PackedStringArray("in 12", "hold 50", "out 16")
+path = PackedStringArray("in 10", "hold 36", "out 14")
 
 [sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
-frame = 8
+frame = 2
 kind = &"light"
 scope = 0
 name = &"fire"
