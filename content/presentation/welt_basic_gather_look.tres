@@ -1,0 +1,181 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_01.obj" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Line_18.png" id="r1"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_02.obj" id="r2"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_03.obj" id="r3"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_04.obj" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_01.png" id="r5"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("2")
+name = &"arc_0"
+shape = 2
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.1, 0.85, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.0
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(-0.3, -0.4, 0.0)
+rotation_degrees = Vector3(0.0, 20.0, 25.0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+name = &"arc_1"
+shape = 2
+mesh = ExtResource("r2")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.03, 0.42, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.045
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(0.3, -0.3, 0.0)
+rotation_degrees = Vector3(0.0, 80.0, -35.0)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+name = &"arc_2"
+shape = 2
+mesh = ExtResource("r3")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.1, 0.85, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.09
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(0.0, 0.0, 0.0)
+rotation_degrees = Vector3(0.0, 150.0, 60.0)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+name = &"arc_3"
+shape = 2
+mesh = ExtResource("r4")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.03, 0.42, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.135
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(-0.35, 0.1, 0.0)
+rotation_degrees = Vector3(0.0, 40.0, -70.0)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+name = &"arc_4"
+shape = 2
+mesh = ExtResource("r0")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.1, 0.85, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.18
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(0.35, -0.5, 0.0)
+rotation_degrees = Vector3(0.0, 110.0, 10.0)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("2")
+name = &"arc_5"
+shape = 2
+mesh = ExtResource("r2")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.03, 0.42, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.225
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(0.1, 0.1, 0.0)
+rotation_degrees = Vector3(0.0, 200.0, 100.0)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("2")
+name = &"arc_6"
+shape = 2
+mesh = ExtResource("r3")
+texture = ExtResource("r1")
+texture_channel = 2
+additive = false
+color = Color(1.0, 0.1, 0.85, 1.0)
+brightness = 1.6
+billboard = false
+size_start = 0.85
+size_end = 0.9
+delay = 0.27
+life = 0.1
+peak = 0.1
+hold_until = 0.7
+offset = Vector3(-0.1, -0.5, 0.0)
+rotation_degrees = Vector3(0.0, 250.0, -20.0)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("2")
+name = &"murk"
+shape = 0
+texture = ExtResource("r5")
+texture_channel = 3
+additive = false
+color = Color(0.45, 0.0, 0.4, 0.85)
+size_start = 0.8
+size_end = 1.7
+life = 0.4
+peak = 0.5
+hold_until = 0.8
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("2")
+name = &"bits"
+shape = 7
+color = Color(0.7, 0.05, 0.8, 1.0)
+brightness = 1.4
+life = 0.4
+spark_count = 8
+spark_speed = 1.6
+spark_size = 0.07
+shard_length = 0.12
+
+[resource]
+script = ExtResource("1")
+id = &"welt_basic_gather"
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])

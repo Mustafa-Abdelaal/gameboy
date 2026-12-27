@@ -60,6 +60,13 @@ command through `tools/heavy.sh <command...>`. It waits until the command fits i
 job that has waited longest go first. `tools/heavy.sh --who` lists what runs now. Exit code 75 means
 "still busy, try again later". The header of the script lists its settings.
 
+- **Exit code 76 means "stopped to save the PC".** A watchdog (`tools/heavy_watch.sh`, started by itself) looks at
+  the memory every 2 seconds. When Linux is nearly out, it stops the newest heavy job. Try that job again
+  later, alone. What it did is in `~/.cache/gameboy-watchdog.log`.
+- **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
+  `tools/heavy.sh` from there; the 4500 MB for an import is still a guess.
+- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only small Linux jobs start, one at a time.
+
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
 Godot 4.8-stable on 11 Dec 2026: tests ran headless, a failing test gave exit code 100 and
@@ -82,6 +89,7 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
 | `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 30 s |
 | `tools/move_strip.sh <out.png> [hero] [move] [game_frames]` | One move (rehearsal: a hero against the training dummy) as ONE PNG of 12 numbered frames spread over `game_frames` (default 180), 4 wide; prints the game frame and second of each number. Example `tools/move_strip.sh /tmp/s.png ashbrand heavy 120` | about 20 s |
 | `tools/move_video.sh <out.avi> [hero] [move] [slow=0.25] [seconds=12]` | One move as a slowed-down video with Godot's own movie writer (`--write-movie`; no ffmpeg needed, nothing from Blender). AVI, MJPEG, 30 fps; plays in VLC and Windows Media Player. Every frame is drawn, so it is slow: about 10 s of computing per video second | minutes |
+| `tools/capture_clip_script.sh <script.gd> [args]` | Runs your own film script (extends SceneTree) on the graphics card; start it through `tools/heavy.sh`. Never wrap `capture_run` yourself: that films on the processor and took over 18 minutes once | 1 to 2 min |
 | `tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]` | Same move as full-size numbered PNGs (`frame_0000.png` ...) plus `sheet.png`; use if the video does not suit | about 30 s |
 | `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background. Add `--times=1` for every frame's milliseconds (software renderer: only compare runs with each other) | about 3 min |
 | `tools/check_pose_cover.sh [--wash] [hero] [move]` | The effects-cover-the-pose check (below). Default Ashbrand's basic hit; exit 0 passes, 1 fails | about 2 min |

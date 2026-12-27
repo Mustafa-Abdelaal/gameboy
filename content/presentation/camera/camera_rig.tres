@@ -31,6 +31,8 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_draw.tres" id="40"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_ult_target.tres" id="41"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_cast.tres" id="42"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_light.tres" id="welt_light"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_basic.tres" id="welt_basic"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_sweep.tres" id="43"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_ult_impact.tres" id="44"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/welt_heavy_shot.tres" id="45"]
@@ -94,6 +96,8 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"heavy_strike": ExtResource("22"),
 &"light_shot": ExtResource("23"),
 &"welt_cast": ExtResource("42"),
+&"welt_light": ExtResource("welt_light"),
+&"welt_basic": ExtResource("welt_basic"),
 &"welt_ult_sweep": ExtResource("43"),
 &"welt_ult_impact": ExtResource("44"),
 &"welt_ult_wide": ExtResource("46"),
@@ -181,3 +185,5 @@ opening_move = &"opening"
 kill_fov_kick = -3.0
 kill_fov_time = 0.35
 victory_panel_delay = 1.0
+victory_spacing = 0.9
+victory_step_back = 0.25

@@ -21,6 +21,7 @@ func after_test() -> void:
 	RunSetup.squad = []
 	RunSetup.back_row = []
 	RunSetup.support = []
+	RunSetup.picked_squad = false  # team select sets it
 	RunSession.clear()
 
 
