@@ -31,8 +31,8 @@ they name starts again.
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
-| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 joined. Run 2 of 2: fire at the fists, bigger crossed blades, more dust after the first two hits |
-| A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
+| A14 Madara's heavy: Susanoo's look, and hits with weight | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
+| A15 Madara: fluid body movement in every move | RUNNING | check | Opus | Run 1 of 2: basic, light and heavy first, then the ultimate, then idle, hit, defeat, victory |
 | A16 Alice: fluid body movement in every move | RUNNING | helper-4 | Opus | Run 1 of 2: basic, light and heavy first, then idle, hit, defeat, victory; the ultimate last |
 | A1 Archer's ultimate, with the right swords | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page. The rain and the fireball are still weaker than Star Rail's |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
