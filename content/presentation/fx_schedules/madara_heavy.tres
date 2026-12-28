@@ -13,6 +13,12 @@
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_dust_2.tscn" id="s8"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/rise_dust.tscn" id="s9"]
 
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_near_1.tscn" id="s10"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_near_2.tscn" id="s11"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_rocks_1.tscn" id="s12"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_rocks_2.tscn" id="s13"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/rise_puffs.tscn" id="s14"]
+
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 preset = &"aura"
@@ -261,6 +267,45 @@ at = "contact-70"
 weight = &"light"
 on = &"hero"
 
+[sub_resource type="Resource" id="e28"]
+script = ExtResource("entry")
+scene = ExtResource("s10")
+start = 1.61
+seconds = 0.8
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e29"]
+script = ExtResource("entry")
+scene = ExtResource("s11")
+start = 2.13
+seconds = 0.72
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e30"]
+script = ExtResource("entry")
+scene = ExtResource("s12")
+start = 1.61
+seconds = 1.2
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e31"]
+script = ExtResource("entry")
+scene = ExtResource("s13")
+start = 2.13
+seconds = 0.78
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e32"]
+script = ExtResource("entry")
+scene = ExtResource("s14")
+start = 0.42
+seconds = 1.2
+upright = true
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32")])

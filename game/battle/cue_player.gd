@@ -1309,7 +1309,15 @@ func _clip_cue(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 		return
 	var track: CameraTrack = ev.source.skin.clip_camera(cue.name) if ev.source.skin != null else null
 	if track != null:
-		_b._director.play_track(track, actor.model_frame(), actor.clip_position.bind(cue.name), actor.set_clip_offset)
+		var frame := actor.model_frame()
+		var to_enemies := Vector3.ZERO
+		var middle := _spots(TimelineCue.Place.ENEMY_CENTRE, ev, actor, null)
+		if not middle.is_empty():
+			to_enemies = frame.affine_inverse() * middle[0]
+			to_enemies.y = 0.0  # the heights stay the hero's
+		_b._director.play_track(track, frame, actor.clip_position.bind(cue.name), actor.set_clip_offset, to_enemies)
+		if track.body_cuts:
+			actor.cut_to_clip()
 
 
 ## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue and stretched to the times the cue

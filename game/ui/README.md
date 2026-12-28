@@ -21,6 +21,8 @@ Plan and the measured times of real games: `docs/plans/ui-polish.md`. Every time
 | `SlantButton`, `SlantButtonOff` | leaning button that turns gold when chosen; the second for one that can't be pressed yet | set as `theme_type_variation` |
 | `HeroView.closeness` | the hero stands closer, from the knees up | set it above 1 before `show_hero` |
 | `HeroView.swaps` | the old hero stays until the next is ready, then they change places; the model is made in the background | set it before `show_hero`; `swap_side` says which way |
+| `StampWord` | a huge leaning word whose letters land one after another | set `word`, `color`, `echo`; its owner sets `time` and calls `queue_redraw()` (the result panel does) |
+| `TeamBanner` | the chosen heroes on leaning strips while the battle is read from disk | `TeamBanner.open(screen, battle_path, front, rest)`; call `read_ahead` earlier so nobody waits. Values: `content/ui/team_banner.tres`, with a face box per hero that has a big picture |
 
 Three things to know. A `MenuEntry` button has no look of its own when it is highlighted: without a
 `UiHighlight` nobody sees which entry is chosen. Move things inside a container with

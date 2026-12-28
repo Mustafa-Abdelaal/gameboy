@@ -29,14 +29,14 @@
 [ext_resource type="ArrayMesh" path="res://assets/props/madara_susanoo/trails.res" id="27_3a6l2"]
 [ext_resource type="AnimationLibrary" path="res://assets/props/madara_susanoo/susanoo_clips.res" id="28_4deng"]
 
-[node name="MadaraSusanoo" type="Node3D" unique_id=1389676062]
+[node name="MadaraSusanoo" type="Node3D" unique_id=1372124931]
 script = ExtResource("1_g833m")
 turns_itself = true
 
-[node name="Stand" type="Node3D" parent="." unique_id=1279733286]
+[node name="Stand" type="Node3D" parent="." unique_id=1360316280]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.02, -0.78000003)
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Stand" unique_id=264854863]
+[node name="Skeleton3D" type="Skeleton3D" parent="Stand" unique_id=500475929]
 bones/0/name = "Hips"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -718,190 +718,190 @@ bones/84/rotation = Quaternion(0.06104859, 0, 0, 0.9981348)
 bones/84/scale = Vector3(1, 1, 1)
 bones/84/skin_scale = Vector3(1, 1, 1)
 
-[node name="Body" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=251222471]
+[node name="Body" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1459676828]
 cast_shadow = 0
 mesh = ExtResource("2_tdpjp")
 skin = ExtResource("3_5cce4")
 skeleton = NodePath("..")
 
-[node name="Eyes" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1718600688]
+[node name="Eyes" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=235384870]
 cast_shadow = 0
 mesh = ExtResource("4_6vgxh")
 skin = ExtResource("5_rb223")
 skeleton = NodePath("..")
 
-[node name="Halo" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1350640778]
+[node name="Halo" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=702395979]
 cast_shadow = 0
 mesh = ExtResource("6_5jpeh")
 skin = ExtResource("7_8ntgt")
 skeleton = NodePath("..")
 
-[node name="Lines" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1994127593]
+[node name="Lines" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=2124805443]
 cast_shadow = 0
 mesh = ExtResource("8_h7jja")
 skin = ExtResource("9_ed8y0")
 skeleton = NodePath("..")
 
-[node name="Motes" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=28222104]
+[node name="Motes" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=493025288]
 cast_shadow = 0
 mesh = ExtResource("10_ehwou")
 skin = ExtResource("11_1v3dr")
 skeleton = NodePath("..")
 
-[node name="Outline" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1334474232]
+[node name="Outline" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=720777891]
 cast_shadow = 0
 mesh = ExtResource("12_xe8me")
 skin = ExtResource("13_41pqk")
 skeleton = NodePath("..")
 
-[node name="Ribs" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1278308751]
+[node name="Ribs" type="MeshInstance3D" parent="Stand/Skeleton3D" unique_id=1058673075]
 cast_shadow = 0
 mesh = ExtResource("14_x6a20")
 skin = ExtResource("15_tihbt")
 skeleton = NodePath("..")
 
-[node name="FrontLBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1648355239]
+[node name="FrontLBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=311579945]
 bone_name = "FrontL_Blade"
 bone_idx = 47
 
-[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontLBlade" unique_id=629363312]
+[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontLBlade" unique_id=937869385]
 cast_shadow = 0
 mesh = ExtResource("16_uc1eg")
 
-[node name="FrontRBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=2067325904]
+[node name="FrontRBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1193083060]
 bone_name = "FrontR_Blade"
 bone_idx = 67
 
-[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontRBlade" unique_id=217541227]
+[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontRBlade" unique_id=769222761]
 cast_shadow = 0
 mesh = ExtResource("16_uc1eg")
 
-[node name="BackLBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=455501333]
+[node name="BackLBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=2073319984]
 bone_name = "BackL_Blade"
 bone_idx = 7
 
-[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/BackLBlade" unique_id=2136185144]
+[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/BackLBlade" unique_id=456781714]
 cast_shadow = 0
 mesh = ExtResource("16_uc1eg")
 
-[node name="BackRBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=780242901]
+[node name="BackRBlade" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=503279436]
 bone_name = "BackR_Blade"
 bone_idx = 27
 
-[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/BackRBlade" unique_id=1280176279]
+[node name="Blade" type="MeshInstance3D" parent="Stand/Skeleton3D/BackRBlade" unique_id=612556722]
 cast_shadow = 0
 mesh = ExtResource("16_uc1eg")
 
-[node name="FrontLForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=830432532]
+[node name="FrontLForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1282447591]
 bone_name = "FrontL_ForeArm"
 bone_idx = 45
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontLForeArmFlame" unique_id=1908339168]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontLForeArmFlame" unique_id=1229387195]
 cast_shadow = 0
 mesh = ExtResource("17_aggf8")
 
-[node name="FrontRForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1825511556]
+[node name="FrontRForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=2020068469]
 bone_name = "FrontR_ForeArm"
 bone_idx = 65
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontRForeArmFlame" unique_id=1890649494]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontRForeArmFlame" unique_id=11960244]
 cast_shadow = 0
 mesh = ExtResource("17_aggf8")
 
-[node name="BackLForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=631481256]
+[node name="BackLForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=84868774]
 bone_name = "BackL_ForeArm"
 bone_idx = 5
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackLForeArmFlame" unique_id=1530155416]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackLForeArmFlame" unique_id=2106503657]
 cast_shadow = 0
 mesh = ExtResource("18_wdpnp")
 
-[node name="BackRForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1371810727]
+[node name="BackRForeArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=514138031]
 bone_name = "BackR_ForeArm"
 bone_idx = 25
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackRForeArmFlame" unique_id=305411662]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackRForeArmFlame" unique_id=1613845113]
 cast_shadow = 0
 mesh = ExtResource("18_wdpnp")
 
-[node name="FrontLUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=314908387]
+[node name="FrontLUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=32829729]
 bone_name = "FrontL_UpperArm"
 bone_idx = 44
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontLUpperArmFlame" unique_id=1903196013]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontLUpperArmFlame" unique_id=1541358750]
 cast_shadow = 0
 mesh = ExtResource("19_i523m")
 
-[node name="FrontRUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1518253245]
+[node name="FrontRUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=813529290]
 bone_name = "FrontR_UpperArm"
 bone_idx = 64
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontRUpperArmFlame" unique_id=515923588]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/FrontRUpperArmFlame" unique_id=1352650558]
 cast_shadow = 0
 mesh = ExtResource("19_i523m")
 
-[node name="BackLUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1241620892]
+[node name="BackLUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=881555700]
 bone_name = "BackL_UpperArm"
 bone_idx = 4
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackLUpperArmFlame" unique_id=1607132491]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackLUpperArmFlame" unique_id=1394247115]
 cast_shadow = 0
 mesh = ExtResource("20_nwgat")
 
-[node name="BackRUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1671447309]
+[node name="BackRUpperArmFlame" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=706153474]
 bone_name = "BackR_UpperArm"
 bone_idx = 24
 
-[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackRUpperArmFlame" unique_id=185954940]
+[node name="Flame" type="MeshInstance3D" parent="Stand/Skeleton3D/BackRUpperArmFlame" unique_id=1150029704]
 cast_shadow = 0
 mesh = ExtResource("20_nwgat")
 
-[node name="ShoulderFlame0" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=887098221]
+[node name="ShoulderFlame0" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=2100248114]
 bone_name = "Chest"
 bone_idx = 2
 
-[node name="ShoulderFlame0" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame0" unique_id=730150058]
+[node name="ShoulderFlame0" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame0" unique_id=1662875909]
 cast_shadow = 0
 mesh = ExtResource("21_sj1c3")
 
-[node name="ShoulderFlame1" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=63749124]
+[node name="ShoulderFlame1" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=588798203]
 bone_name = "Chest"
 bone_idx = 2
 
-[node name="ShoulderFlame1" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame1" unique_id=815568763]
+[node name="ShoulderFlame1" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame1" unique_id=787774687]
 cast_shadow = 0
 mesh = ExtResource("22_adwed")
 
-[node name="ShoulderFlame2" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1992623133]
+[node name="ShoulderFlame2" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=1457175748]
 bone_name = "Chest"
 bone_idx = 2
 
-[node name="ShoulderFlame2" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame2" unique_id=1171305621]
+[node name="ShoulderFlame2" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame2" unique_id=1472662084]
 cast_shadow = 0
 mesh = ExtResource("23_f7tln")
 
-[node name="ShoulderFlame3" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=739669098]
+[node name="ShoulderFlame3" type="BoneAttachment3D" parent="Stand/Skeleton3D" unique_id=2048003296]
 bone_name = "Chest"
 bone_idx = 2
 
-[node name="ShoulderFlame3" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame3" unique_id=3414574]
+[node name="ShoulderFlame3" type="MeshInstance3D" parent="Stand/Skeleton3D/ShoulderFlame3" unique_id=1306779281]
 cast_shadow = 0
 mesh = ExtResource("24_ud6gh")
 
-[node name="WaistFlame0" type="MeshInstance3D" parent="Stand" unique_id=1791884553]
+[node name="WaistFlame0" type="MeshInstance3D" parent="Stand" unique_id=859505097]
 cast_shadow = 0
 mesh = ExtResource("25_fxbf7")
 
-[node name="WaistFlame1" type="MeshInstance3D" parent="Stand" unique_id=2013760361]
+[node name="WaistFlame1" type="MeshInstance3D" parent="Stand" unique_id=1452919732]
 cast_shadow = 0
 mesh = ExtResource("26_p6tku")
 
-[node name="Trails" type="Node3D" parent="." unique_id=230291561]
+[node name="Trails" type="Node3D" parent="." unique_id=817344064]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.02, -0.78000003)
 
-[node name="Trails" type="MeshInstance3D" parent="Trails" unique_id=1123373748]
+[node name="Trails" type="MeshInstance3D" parent="Trails" unique_id=456646224]
 cast_shadow = 0
 mesh = ExtResource("27_3a6l2")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1925578438]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1798636873]
 libraries/ = ExtResource("28_4deng")

@@ -12,6 +12,7 @@ signal closed
 var _state: RunState
 var _cfg: HubPresentationConfig
 var _body: VBoxContainer
+var _sheet: PopSheet
 var _sel_weapon := -1  # index in the bag, -1 = none
 var _sel_hero: OwnedHero  # the hero picked for Unequip
 var _message := ""
@@ -21,28 +22,29 @@ func setup(run: RunState, config: HubPresentationConfig) -> void:
 	_state = run
 	_cfg = config
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var dim := ColorRect.new()
-	dim.color = _cfg.modal_dim_color
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(dim)
+	var block := Control.new()  # takes the clicks meant for the screen behind
+	block.set_anchors_preset(Control.PRESET_FULL_RECT)
+	block.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(block)
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 	var panel := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = _cfg.modal_panel_color
-	sb.set_corner_radius_all(_cfg.card_corner_radius * 2)  # tune-ok: look only
-	sb.set_content_margin_all(24)  # tune-ok: look only
-	sb.set_border_width_all(2)  # tune-ok: look only
-	sb.border_color = Color(1, 1, 1, 0.25)
-	panel.add_theme_stylebox_override("panel", sb)
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())  # the sheet is its background
 	center.add_child(panel)
+	_sheet = PopSheet.make(panel)
+	add_child(_sheet)
+	move_child(_sheet, 0)
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 14)  # tune-ok: look only
 	panel.add_child(_body)
 	_build()
+
+
+## The sheet shuts over `screen` after the window is gone.
+func leave(screen: Node) -> void:
+	_sheet.leave(screen)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -61,6 +63,7 @@ func _label(text: String, size: int, color := Color.WHITE) -> Label:
 
 func _button(text: String, size: int, min_size: Vector2) -> Button:
 	var b := Button.new()
+	b.theme_type_variation = &"SlantButtonRun"
 	b.text = text
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
@@ -101,7 +104,11 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 16)  # tune-ok: look only
 	_body.add_child(header)
-	header.add_child(_label("Weapons", _cfg.title_font_size))
+	var title := _label("Weapons", _cfg.title_font_size)
+	title.theme_type_variation = &"TitleLabel"
+	title.remove_theme_font_size_override("font_size")
+	title.uppercase = true
+	header.add_child(title)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
@@ -168,7 +175,7 @@ func _bag_column(bag: Array[OwnedWeapon]) -> Control:
 	if bag.is_empty():
 		grid.add_child(_label("The bag is empty. Won fights drop weapons.", _cfg.body_font_size, Color(1, 1, 1, 0.6)))  # tune-ok: look only
 	for i in bag.size():
-		var card := weapon_card(_state, _cfg, bag[i], _cfg.weapon_card_size)
+		var card := weapon_card(_state, _cfg, bag[i], Vector2(_cfg.weapon_card_size.x, UiTheme.THEME.get_constant("bag_card_height", &"RunStrip")))
 		card.name = "Weapon_%d" % i
 		card.set_selected(i == _sel_weapon)
 		card.pressed.connect(_on_pick_weapon.bind(i))

@@ -2,20 +2,22 @@ extends SceneTree
 ## Builds the shapes of the sword wasteland (Unlimited Blade Works) in assets/props/blade_works/: the ground with its
 ## mounds, one gear and where the gears hang, the swords of each kind and where they stand, embers, smoke columns, and the
 ## tube of the fire ring. Always the same field: the dice start from a fixed number.
-## Run after a change: tools/godot.sh headless -s res://tools/fx/make_blade_works.gd
+## Run after a change: tools/godot.sh headless -s res://tools/fx/make_blade_works.gd   (`-- swords`: only the swords)
 ##
 ## Metres; the middle is the middle of the enemies, +Z the way to the hero (StageSet).
 
 const OUT := "res://assets/props/blade_works/"
 const WEAPONS := "res://assets/weapons/"
 ## Kind -> [mesh file, how often, size].
+## The field swords of Star Rail's Archer: straight long blades with a cross guard, the nearest there is to the anime's field.
+## The wavy one (06) and the one with the round tip (04) stand in Archer's own field only.
 const KINDS := {
-	"kanshou": ["twin_blades/kanshou.glb", 2, 1.6],  # stands together with a bakuya
-	"bakuya": ["twin_blades/bakuya.glb", 0, 1.6],
-	"caladbolg": ["caladbolg/caladbolg.glb", 2, 1.3],
-	"caliburn": ["caliburn/caliburn.glb", 3, 1.45],
-	"gram": ["gram/gram.glb", 3, 1.45],
-	"excalibur": ["excalibur/excalibur.glb", 1, 1.45],
+	"field1": ["archer_field_swords/archer_field_sword_01.glb", 2, 0.85],
+	"field2": ["archer_field_swords/archer_field_sword_02.glb", 2, 0.85],
+	"field3": ["archer_field_swords/archer_field_sword_03.glb", 4, 0.9],
+	"field5": ["archer_field_swords/archer_field_sword_05.glb", 4, 0.88],
+	"field4": ["archer_field_swords/archer_field_sword_04.glb", 0, 0.85],
+	"field6": ["archer_field_swords/archer_field_sword_06.glb", 0, 0.85],
 }
 const SEED := 72
 const NEAR_COUNT := 210   # inside NEAR metres: these throw shadows
@@ -38,6 +40,10 @@ var _st: SurfaceTool
 func _initialize() -> void:
 	_rng.seed = SEED
 	DirAccess.make_dir_recursive_absolute(OUT)
+	if OS.get_cmdline_user_args().has("swords"):
+		_swords()
+		quit(0)
+		return
 	_save(_ground(), "ground")
 	_save(_gear(), "gear_shape")
 	_save(_tube(), "tube")
@@ -232,9 +238,6 @@ func _swords() -> void:
 			placed += 1
 			var kind: String = bag[_rng.randi() % bag.size()]
 			_stand(stand, zone[0], kind, p)
-			if kind == "kanshou":
-				var beside := p + Vector2.from_angle(_rng.randf() * TAU) * _rng.randf_range(0.35, 0.6)
-				_stand(stand, zone[0], "bakuya", beside)
 		print("make_blade_works: %d swords stand %s" % [placed, zone[0]])
 	for kind: String in KINDS:
 		_save(_sword_mesh(kind), "sword_" + kind)
