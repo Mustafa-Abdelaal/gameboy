@@ -13,6 +13,7 @@ script = ExtResource("1")
 id = &"kiana_default"
 display_name = "Kiana (Default)"
 portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.36, 0.39, 0.24, 0.25)
 placeholder_color = Color(1, 0.75, 0.85, 1)
 model_scene = ExtResource("2_model")
 tint_model = false

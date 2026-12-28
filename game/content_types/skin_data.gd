@@ -16,6 +16,9 @@ extends Resource
 @export var model_scene: PackedScene
 ## Optional portrait for menus and the turn-order strip.
 @export var portrait: Texture2D
+## Where the face is in the portrait, from the brows to the chin, as shares of the picture (x, y, width, height). The
+## menus' leaning tiles bring every face to the same size and height with it. Empty = the picture fills the tile.
+@export var portrait_face: Rect2
 ## False keeps the model's own textures (no color tint toward placeholder_color).
 @export var tint_model: bool = true
 

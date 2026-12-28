@@ -9,6 +9,8 @@ const GOLDEN_ID := &"golden"
 const HOVER_ARG := "--hover="
 const NO_SUPPORT := "No support move"
 const SQUAD_FULL := "Squad is full. Take someone out first."
+## Read from disk before the first pick; every pick plays two of them in one frame.
+const PICK_SOUNDS: Array[StringName] = [&"ui_hover", &"ui_click", &"ui_confirm", &"ui_back", &"ui_error"]
 const WASD := {KEY_W: SIDE_TOP, KEY_A: SIDE_LEFT, KEY_S: SIDE_BOTTOM, KEY_D: SIDE_RIGHT}
 
 var _config := TeamSelectConfig.get_config()
@@ -69,6 +71,7 @@ func _ready() -> void:
 	_chips.picked.connect(_on_filter)
 	_chips.named.connect(_on_chip_named)
 	_build_places()
+	_hub.warm(PICK_SOUNDS)
 	_load_squad(registry)
 	_info.details_host = %DetailsArea
 	_add_subtitles()
@@ -298,6 +301,7 @@ func _show(hero: CharacterData) -> void:
 	_shown = hero
 	_view.show_hero(hero)
 	_info.show_hero(hero)
+	_hub.warm([_battle_line(hero)])  # read before the pick needs it
 	_looks.visible = HeroLooks.has_choice(hero)
 	if _looks.visible:
 		_looks.text = "Looks %d" % hero.skins.size()
@@ -434,10 +438,15 @@ func _hover_sound() -> void:
 
 
 func _say_battle_line(hero: CharacterData) -> void:
-	var skin := HeroLooks.chosen(hero)
-	var key := StringName(skin.moment_voice_sounds.get(&"battle_start", &"")) if skin != null else &""
+	var key := _battle_line(hero)
 	if key != &"":
 		_sfx(key)
+
+
+## The sound key of the line a hero says when picked, or empty.
+func _battle_line(hero: CharacterData) -> StringName:
+	var skin := HeroLooks.chosen(hero)
+	return StringName(skin.moment_voice_sounds.get(&"battle_start", &"")) if skin != null else &""
 
 
 func _show_battle() -> void:

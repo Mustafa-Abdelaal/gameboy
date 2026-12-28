@@ -299,7 +299,8 @@ class Tile extends Control:
 		var high := Color(_config.panel_color, 1.0)
 		_face.draw_polygon(Slant.points(rect), PackedColorArray([high, high, low, low]))
 		if _picture != null:
-			Slant.picture(_face, rect, _picture, Color(1.0, 1.0, 1.0, 1.0 if reason.is_empty() else _config.blocked_opacity))
+			Slant.picture(_face, rect, _picture, Color(1.0, 1.0, 1.0, 1.0 if reason.is_empty() else _config.blocked_opacity),
+					CharacterIcon.face_for(hero), _config.face_size, _config.face_middle, rect.size.y - _config.tile_name_height)
 
 	func _draw_front() -> void:
 		var style := UiStyle.get_style()
