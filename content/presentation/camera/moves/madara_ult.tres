@@ -47,8 +47,7 @@ look_height = 1.45
 look_share = 0.0
 roll_degrees = 0.0
 fov = 46.0
-path = 1
-even_turn = true
+path = 0
 ease = 0
 size_from = 1
 
