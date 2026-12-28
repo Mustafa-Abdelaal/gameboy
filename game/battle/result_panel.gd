@@ -83,6 +83,7 @@ func open(hud: HudConfig, accent: Color, animate: bool, tally: BattleTally, choi
 	_style(cfg, choice)
 	_build(hud, cfg, tally)
 	visible = true
+	_make_room_for_subtitle(_cover())
 	_offer(cfg, choice)
 	if not animate:
 		_show_at(INF)
@@ -141,7 +142,21 @@ func _show_at(time: float) -> void:
 
 func close() -> void:
 	_reset()
+	_make_room_for_subtitle(0.0)
 	visible = false
+
+
+## How much of the window's right side the sheet covers at the window's foot, where it reaches furthest left.
+func _cover() -> float:
+	var style := UiStyle.get_style()
+	return look().width + style.result_side + style.result_lead + style.result_edge_width + style.slant * size.y / 2.0  # tune-ok
+
+
+## A hero may still be speaking (the line after a won battle): the subtitle moves into the part the sheet leaves free.
+func _make_room_for_subtitle(cover: float) -> void:
+	var subtitles := get_parent().get_node_or_null("Subtitles") as Control
+	if subtitles != null:
+		subtitles.offset_right = -cover
 
 
 ## 1234567 as "1,234,567".

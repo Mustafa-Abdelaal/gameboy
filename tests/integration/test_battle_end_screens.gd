@@ -169,3 +169,15 @@ func test_the_first_press_finishes_the_panel_and_the_next_one_answers(timeout :=
 	assert_array(_texts_in(panel)).contains([ResultPanel.grouped(battle._tally.total_damage)])
 	_press(battle, &"ui_accept")
 	assert_int(clicks[0]).is_equal(1)
+
+
+## A hero who still speaks when the panel opens stays readable: the subtitle box ends before the leaning sheet.
+func test_the_subtitle_stands_beside_the_sheet_and_goes_back(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(true)
+	var panel: ResultPanel = battle.get_node("%EndScreen")
+	var strip: SubtitleStrip = battle.get_node("HUD/Root/Subtitles")
+	await get_tree().process_frame
+	assert_float(strip._box.get_global_rect().end.x).is_less_equal(panel.size.x - panel._cover())
+	assert_float(strip._box.get_global_rect().position.x).is_greater_equal(0.0)
+	panel.close()
+	assert_float(strip.offset_right).is_equal(0.0)
