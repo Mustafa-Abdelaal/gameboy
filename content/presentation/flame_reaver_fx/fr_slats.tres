@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/slat_row.obj" id="o_slat_row"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 4
+shader = ExtResource("tex")
+shader_parameter/color_dark = Color(0.012, 0.008, 0.03, 1)
+shader_parameter/color_mid = Color(0.012, 0.008, 0.03, 1)
+shader_parameter/color_hot = Color(0.02, 0.012, 0.05, 1)
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"slats"
+material = SubResource("m0")
+shape = 10
+delay = 0
+life = 0.6
+size_start = 1.0
+size_end = 1.12
+grow_power = 1.4
+fade_in = 0.08
+fade_out = 0.08
+offset = Vector3(0.55, 0.72, 0)
+rotation_degrees = Vector3(0, -22, 24)
+travel = Vector3(-1, -0.42, 0)
+mesh = ExtResource("o_slat_row")
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 5
+shader = ExtResource("tex")
+shader_parameter/frame_width = 0.045
+shader_parameter/color_dark = Color(0, 0, 0, 1)
+shader_parameter/color_mid = Color(0.36, 0.14, 1, 1)
+shader_parameter/color_hot = Color(0.42, 0.2, 1, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/opacity = 0.9
+shader_parameter/additive = 1.0
+shader_parameter/side_fade = 0.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"slats_edge"
+material = SubResource("m1")
+shape = 10
+delay = 0
+life = 0.6
+size_start = 1.0
+size_end = 1.12
+grow_power = 1.4
+fade_in = 0.08
+fade_out = 0.08
+offset = Vector3(0.55, 0.72, 0)
+rotation_degrees = Vector3(0, -22, 24)
+travel = Vector3(-1, -0.42, 0)
+mesh = ExtResource("o_slat_row")
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1")])
