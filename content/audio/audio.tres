@@ -63,20 +63,19 @@ duck_seconds = 3.0
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("2_ent")
 key = &"enemy_bite"
-path = "res://assets/audio/sfx/kenney/impactSoft_heavy_000.ogg"
-volume_db = -3.0
+path = "res://assets/audio/sfx/enemies/Ev_sfx_avatar_atk_cast_hit_serval_02.ogg"
+volume_db = -8.0
 pitch_random = 0.06
-variants = Array[String](["res://assets/audio/sfx/kenney/impactSoft_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactSoft_heavy_002.ogg"])
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_avatar_atk_cast_hit_serval_03.ogg"])
 layers = Array[StringName]([&"layer_enemy_bite"])
 cooldown = 0.08
 
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("2_ent")
 key = &"enemy_defeat"
-path = "res://assets/audio/sfx/kenney/impactSoft_heavy_001.ogg"
-volume_db = 2.5
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion01_white_01.ogg"
+volume_db = -2.0
 pitch_random = 0.04
-variants = Array[String](["res://assets/audio/sfx/kenney/impactMining_000.ogg"])
 layers = Array[StringName]([&"layer_enemy_defeat"])
 cooldown = 0.15
 duck_seconds = 0.8
@@ -84,25 +83,25 @@ duck_seconds = 0.8
 [sub_resource type="Resource" id="e7"]
 script = ExtResource("2_ent")
 key = &"enemy_growl"
-path = "res://assets/audio/sfx/enemy_growl.wav"
-volume_db = -6.0
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_appear_aml_elite01_01.ogg"
+volume_db = -3.0
 pitch_random = 0.08
 cooldown = 0.3
 
 [sub_resource type="Resource" id="e8"]
 script = ExtResource("2_ent")
 key = &"enemy_spit"
-path = "res://assets/audio/sfx/enemy_spit.wav"
-volume_db = 0.0
+path = "res://assets/audio/sfx/enemies/Ev_sfx_avatar_atk_cast_serval_01.ogg"
+volume_db = -5.0
 pitch_random = 0.06
 
 [sub_resource type="Resource" id="e9"]
 script = ExtResource("2_ent")
 key = &"enemy_stomp"
-path = "res://assets/audio/sfx/kenney/impactWood_heavy_000.ogg"
-volume_db = -2.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_boss_hit_w2_xuanlu_01_common_01.ogg"
+volume_db = -3.0
 pitch_random = 0.05
-variants = Array[String](["res://assets/audio/sfx/kenney/impactWood_heavy_001.ogg", "res://assets/audio/sfx/kenney/impactWood_heavy_002.ogg"])
+variants = Array[String](["res://assets/audio/sfx/enemies/Ev_sfx_boss_hit_w2_xuanlu_01_common_02.ogg"])
 layers = Array[StringName]([&"layer_enemy_stomp"])
 cooldown = 0.12
 
@@ -184,22 +183,22 @@ cooldown = 0.08
 [sub_resource type="Resource" id="e18"]
 script = ExtResource("2_ent")
 key = &"layer_enemy_bite"
-path = "res://assets/audio/sfx/enemy_bite.wav"
-volume_db = -8.0
+path = "res://assets/audio/sfx/enemies/Ev_sfx_avatar_atk_cast_hit_serval_01.ogg"
+volume_db = -12.5
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e19"]
 script = ExtResource("2_ent")
 key = &"layer_enemy_defeat"
-path = "res://assets/audio/sfx/enemy_defeat.wav"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion01_black_02.ogg"
 volume_db = -4.0
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e20"]
 script = ExtResource("2_ent")
 key = &"layer_enemy_stomp"
-path = "res://assets/audio/sfx/enemy_stomp.wav"
-volume_db = -8.0
+path = "res://assets/audio/sfx/enemies/Ev_sfx_boss_hit_w2_xuanlu_01_common_03.ogg"
+volume_db = -7.0
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e21"]
@@ -653,8 +652,8 @@ fade_in_seconds = 0.0
 [sub_resource type="Resource" id="boss_arrive"]
 script = ExtResource("2_ent")
 key = &"boss_arrive"
-path = "res://assets/audio/sfx/kenney/impactPlate_heavy_000.ogg"
-volume_db = 0.0
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_appear_aml_elite01_01_short40.ogg"
+volume_db = -1.0
 pitch_random = 0.0
 duck_seconds = 1.5
 layers = Array[StringName]([&"enemy_stomp"])
@@ -854,85 +853,85 @@ duck_seconds = 2.0
 [sub_resource type="Resource" id="e_m2_cast_slash"]
 script = ExtResource("2_ent")
 key = &"m2_cast_slash"
-path = "res://assets/audio/sfx/aml_minion02/cast_slash.wav"
-volume_db = -7
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion02_01.wav"
+volume_db = -2.5
 pitch_random = 0.05
 
 [sub_resource type="Resource" id="e_m2_cast_rend"]
 script = ExtResource("2_ent")
 key = &"m2_cast_rend"
-path = "res://assets/audio/sfx/aml_minion02/cast_rend.wav"
-volume_db = -6
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion02_01.wav"
+volume_db = -7.0
 pitch_random = 0.04
 
 [sub_resource type="Resource" id="e_m2_hit_slash"]
 script = ExtResource("2_ent")
 key = &"m2_hit_slash"
-path = "res://assets/audio/sfx/aml_minion02/hit_slash.wav"
-volume_db = -5
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion02_01.wav"
+volume_db = -2.0
 pitch_random = 0.07
 
 [sub_resource type="Resource" id="e_m2_hit_rend"]
 script = ExtResource("2_ent")
 key = &"m2_hit_rend"
-path = "res://assets/audio/sfx/aml_minion02/hit_rend.wav"
-volume_db = -3
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_hit_aml_minion02_01.wav"
+volume_db = 1.5
 pitch_random = 0.04
 
 [sub_resource type="Resource" id="e_m2_appear"]
 script = ExtResource("2_ent")
 key = &"m2_appear"
-path = "res://assets/audio/sfx/aml_minion02/appear.wav"
-volume_db = -6
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_appear_aml_minion02_01.ogg"
+volume_db = 0.5
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e_m2_die"]
 script = ExtResource("2_ent")
 key = &"m2_die"
-path = "res://assets/audio/sfx/aml_minion02/die.wav"
-volume_db = -4
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion02_01.wav"
+volume_db = 2.0
 pitch_random = 0.05
 
 [sub_resource type="Resource" id="e_m3_cast_pulse"]
 script = ExtResource("2_ent")
 key = &"m3_cast_pulse"
-path = "res://assets/audio/sfx/aml_minion03/cast_pulse.wav"
-volume_db = -7
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_aml_minion03_01.wav"
+volume_db = -4.5
 pitch_random = 0.05
 
 [sub_resource type="Resource" id="e_m3_cast_warp"]
 script = ExtResource("2_ent")
 key = &"m3_cast_warp"
-path = "res://assets/audio/sfx/aml_minion03/cast_warp.wav"
-volume_db = -6
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_02_aml_minion03_04.wav"
+volume_db = -5.5
 pitch_random = 0.04
 
 [sub_resource type="Resource" id="e_m3_hit_pulse"]
 script = ExtResource("2_ent")
 key = &"m3_hit_pulse"
-path = "res://assets/audio/sfx/aml_minion03/hit_pulse.wav"
-volume_db = -5
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion03_01.wav"
+volume_db = -1.0
 pitch_random = 0.07
 
 [sub_resource type="Resource" id="e_m3_hit_warp"]
 script = ExtResource("2_ent")
 key = &"m3_hit_warp"
-path = "res://assets/audio/sfx/aml_minion03/hit_warp.wav"
-volume_db = -3
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_skill_01_hit_aml_minion03_04.wav"
+volume_db = -4.0
 pitch_random = 0.04
 
 [sub_resource type="Resource" id="e_m3_appear"]
 script = ExtResource("2_ent")
 key = &"m3_appear"
-path = "res://assets/audio/sfx/aml_minion03/appear.wav"
-volume_db = -6
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_appear_aml_minion03_01.ogg"
+volume_db = 2.0
 pitch_random = 0.03
 
 [sub_resource type="Resource" id="e_m3_die"]
 script = ExtResource("2_ent")
 key = &"m3_die"
-path = "res://assets/audio/sfx/aml_minion03/die.wav"
-volume_db = -4
+path = "res://assets/audio/sfx/enemies/Ev_sfx_monster_die_aml_minion03_01.wav"
+volume_db = 0.5
 pitch_random = 0.05
 
 [sub_resource type="Resource" id="knuckle_crack"]
