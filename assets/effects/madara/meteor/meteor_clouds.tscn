@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://assets/effects/madara/meteor/meteor_clouds.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/cloud_deck.glb" id="2"]
-[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/cloud_puffs.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/cloud_wisps.glb" id="3"]
 [ext_resource type="Shader" path="res://assets/effects/madara/meteor/cloud_deck.gdshader" id="4"]
-[ext_resource type="Shader" path="res://assets/effects/madara/meteor/cloud_puff.gdshader" id="5"]
+[ext_resource type="Shader" path="res://assets/effects/madara/meteor/cloud_wisp.gdshader" id="5"]
 
 [sub_resource type="ShaderMaterial" id="deck"]
 shader = ExtResource("4")
 
-[sub_resource type="ShaderMaterial" id="puff"]
+[sub_resource type="ShaderMaterial" id="wisp"]
 render_priority = 1
 shader = ExtResource("5")
 
@@ -23,13 +23,13 @@ radius = 60.0
 
 [node name="Mesh" parent="Body/Deck" index="0"]
 material_override = SubResource("deck")
-custom_aabb = AABB(-8, -2, -8, 16, 4, 16)
+custom_aabb = AABB(-8, -5, -8, 16, 8, 16)
 
-[node name="Puffs" parent="Body" instance=ExtResource("3")]
+[node name="Wisps" parent="Body" instance=ExtResource("3")]
 
-[node name="Mesh" parent="Body/Puffs" index="0"]
-material_override = SubResource("puff")
+[node name="Mesh" parent="Body/Wisps" index="0"]
+material_override = SubResource("wisp")
 custom_aabb = AABB(-4, -2, -4, 8, 4, 8)
 
 [editable path="Body/Deck"]
-[editable path="Body/Puffs"]
+[editable path="Body/Wisps"]

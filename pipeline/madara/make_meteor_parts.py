@@ -2,7 +2,7 @@
 
   python3 pipeline/madara/make_meteor_parts.py
 
-Writes assets/effects/madara/meteor/{cloud_deck,cloud_puffs,trail_dust,trail_crumbs}.glb, all in radii of the rock. The shaders of the same
+Writes assets/effects/madara/meteor/{cloud_deck,cloud_wisps,trail_dust,trail_crumbs}.glb, all in radii of the rock. The shaders of the same
 names in that folder move them; what each corner carries is said there.
 """
 import json
@@ -90,6 +90,6 @@ def crumbs(count, seed):
 
 
 deck()
-squares("cloud_puffs", 72, 1)
+squares("cloud_wisps", 22, 1)
 squares("trail_dust", 90, 2)
 crumbs(260, 3)

@@ -10,6 +10,7 @@ const HAZE := &"haze"
 const CRACK := &"crack"
 const STREAM := &"stream"
 const AMOUNT := &"amount"
+const DUST_GONE := 0.12      # broken: from here on no pale lines are left on the edges
 
 ## How large it is: metres from its middle to its surface.
 @export var radius := 1.0:
@@ -17,6 +18,7 @@ const AMOUNT := &"amount"
 		radius = value
 		_show()
 ## 0 = whole. Up to 1 pale dust runs along the lines where it will break, starting at the top (`crack_from` in its material).
+## It is gone by itself as soon as the blocks come apart.
 @export_range(0.0, 1.0) var crack := 0.0:
 	set(value):
 		crack = value
@@ -85,7 +87,7 @@ func _show() -> void:
 		else:
 			part.set_instance_shader_parameter(DAY, day)
 			part.set_instance_shader_parameter(HAZE, haze)
-			part.set_instance_shader_parameter(CRACK, crack)
+			part.set_instance_shader_parameter(CRACK, crack if broken <= 0.0 else 0.0 if broken >= DUST_GONE else crack * (1.0 - broken / DUST_GONE))
 	for block in _rests:
 		var out := _rests[block].normalized()
 		# a small block flies farther and turns faster than a large one

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bubhpg4yhsals"
-path="res://.godot/imported/cloud_puffs.glb-0b6b3ba89a873ddc180c03d783837d8f.scn"
+path="res://.godot/imported/cloud_wisps.glb-8f03c48aedd67747bda280f8fe17c6e1.scn"
 
 [deps]
 
-source_file="res://assets/effects/madara/meteor/cloud_puffs.glb"
-dest_files=["res://.godot/imported/cloud_puffs.glb-0b6b3ba89a873ddc180c03d783837d8f.scn"]
+source_file="res://assets/effects/madara/meteor/cloud_wisps.glb"
+dest_files=["res://.godot/imported/cloud_wisps.glb-8f03c48aedd67747bda280f8fe17c6e1.scn"]
 
 [params]
 

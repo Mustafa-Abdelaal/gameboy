@@ -5,14 +5,15 @@ render_mode unshaded, fog_disabled, blend_mix, cull_disabled, depth_draw_never, 
 #include "noise.gdshaderinc"
 
 uniform float reach = 7.0;                  // how wide the cloud is, in radii of the rock
-uniform float widest = 1.42;                // how wide the hole gets, in radii of the rock
+uniform float widest = 1.62;                // how wide the hole gets, in radii of the rock
 uniform float drift = 0.02;
 uniform vec3 white : source_color = vec3(0.93, 0.94, 0.97);
 uniform vec3 grey : source_color = vec3(0.64, 0.66, 0.75);
-uniform vec3 dark : source_color = vec3(0.42, 0.46, 0.60);
+uniform vec3 dark : source_color = vec3(0.54, 0.56, 0.68);
 instance uniform float open = 0.0;
 instance uniform float fade = 1.0;
 instance uniform float gloom = 0.0;
+instance uniform float wall = 1.0;
 
 varying vec2 side;
 varying float rest;        // where this bit of cloud was before the rock came
@@ -31,8 +32,8 @@ void vertex() {
 	float off = r - from;
 	// before it opens the rock presses the cloud down; once open the edge stands up like the wall of a bowl
 	float dent = -0.55 * exp(-rest * rest * 1.1) * smoothstep(0.0, 0.12, open) * (1.0 - smoothstep(0.12, 0.5, open));
-	float wall = 0.55 * exp(-off * 1.5) * smoothstep(0.1, 0.7, open);
-	VERTEX = vec3(side.x * r, dent + wall - 0.16 * sheet, side.y * r);
+	float edge = 0.20 * exp(-off * 1.5) * smoothstep(0.1, 0.7, open);
+	VERTEX = vec3(side.x * r, dent + edge - 0.10 * wall * off * off - 0.16 * sheet, side.y * r);
 }
 
 void fragment() {
@@ -62,5 +63,5 @@ void fragment() {
 	// the lower sheet is only rags
 	float rag = smoothstep(0.50, 0.60, body + 0.10 * bent) * exp(-off * 0.5);
 	ALBEDO = colour * mix(1.0, 0.42, gloom);
-	ALPHA = here * mix(smoothstep(0.24, 0.36, body + 0.2 * bent), rag, step(0.5, sheet)) * (1.0 - smoothstep(0.55, 1.0, rest / reach)) * fade;
+	ALPHA = here * mix(smoothstep(0.24, 0.36, body + 0.2 * bent), rag, step(0.5, sheet)) * (1.0 - smoothstep(mix(0.55, 0.8, wall), 1.0, rest / reach)) * fade;
 }

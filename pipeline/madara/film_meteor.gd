@@ -7,15 +7,17 @@ const PLACE := "res://assets/effects/madara/meteor/"
 const UP := Vector3(0.0, 0.25, 0.0)
 ## view: rock name -> [middle, then the values that are not the usual ones], camera [from, to, opening angle]
 const VIEWS := {
+	anime_1353 = {second = [Vector3(0, 68, 0), {stream = UP, haze = 0.5}], clouds = [Vector3.ZERO, {open = 1.0, radius = 85.0}], first = [Vector3(-19, -150, 45), {trail = 0.0, day = 0.7}],
+		cam = [Vector3(0, -150, 180), Vector3(0, -17, 0), 36.0]},
 	far = {first = [Vector3(0, 150, 0), {stream = UP}], cam = [Vector3(0, 0, 230), Vector3(0, 120, 0), 45.0]},
 	below = {first = [Vector3(0, 80, 0), {stream = UP}], cam = [Vector3(6, 0, 14), Vector3(0, 60, 0), 70.0]},
-	close = {first = [Vector3.ZERO, {trail = 0.0}], cam = [Vector3(-22, 12, 66), Vector3(-10, 4, 40), 45.0]},
+	close = {first = [Vector3.ZERO, {trail = 0.0}], cam = [Vector3(-34, 20, 62), Vector3(-20, 16, 50), 45.0]},
 	both = {first = [Vector3(-6, -61, 0), {}], second = [Vector3(6, 87, 0), {}], cam = [Vector3(0, -4, 78), Vector3(0, 0, 0), 42.0]},
 	second_below = {second = [Vector3(0, 110, 0), {stream = UP}], cam = [Vector3(-10, 0, 20), Vector3(0, 90, 0), 70.0]},
 	cracks = {first = [Vector3(-6, -61, 0), {crack = 0.45}], second = [Vector3(6, 82, 0), {}], cam = [Vector3(0, -4, 78), Vector3(0, -6, 0), 42.0]},
 	broken_a = {first = [Vector3.ZERO, {crack = 1.0, broken = 0.12}], cam = [Vector3(-60, 20, 170), Vector3.ZERO, 45.0]},
 	broken_b = {first = [Vector3.ZERO, {crack = 1.0, broken = 0.6}], cam = [Vector3(-60, 20, 200), Vector3.ZERO, 45.0]},
-	broken_near = {first = [Vector3.ZERO, {crack = 1.0, broken = 0.5}], cam = [Vector3(-30, 20, 105), Vector3.ZERO, 50.0]},
+	broken_near = {first = [Vector3.ZERO, {crack = 1.0, broken = 0.7}], cam = [Vector3(-70, 60, 110), Vector3(10, 10, 0), 50.0]},
 	second_broken = {second = [Vector3.ZERO, {crack = 1.0, broken = 0.4}], cam = [Vector3(60, -30, 270), Vector3.ZERO, 45.0]},
 	clouds_a = {clouds = [Vector3.ZERO, {open = 0.0}], cam = [Vector3(0, -100, 160), Vector3(0, 0, 0), 48.0]},
 	clouds_b = {first = [Vector3(0, 57, 0), {stream = UP}], clouds = [Vector3.ZERO, {open = 0.12}], cam = [Vector3(0, -100, 160), Vector3(0, 0, 0), 48.0]},
@@ -69,6 +71,8 @@ func _run() -> void:
 			for key: String in usual:
 				if key in things[thing]:
 					things[thing].set(key, seen[thing][1].get(key, usual[key]))
+			if thing == "clouds":
+				things[thing].radius = seen[thing][1].get("radius", 60.0)
 		camera.look_at_from_position(seen.cam[0], seen.cam[1])
 		camera.fov = seen.cam[2]
 		# only the last frames are drawn: on the processor each one takes seconds

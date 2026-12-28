@@ -144,31 +144,33 @@ def surface(d, spec, fine):
     bed = (d @ tilt) * 11.0 + 1.3 * n.fbm(d * 2.2 + 20, 5)
     part = bed - np.floor(bed)
     shown = step(-0.15, 0.35, n.fbm(d * 1.9 + 31, 3))
-    r += 0.022 * shown * (step(0.0, 0.8, part) - step(0.86, 1.0, part) - 0.4)
+    r += 0.022 * shown * (step(0.0, 0.8, part) - step(0.86, 1.0, part) - 0.4) if fine else 0.010 * shown * (step(0.0, 0.6, part) - step(0.6, 1.0, part))
     tone += shown * (0.10 * n(np.stack([np.floor(bed) * 7.7] * 3, 1)) - 0.16 * step(0.86, 0.97, part))
     # the surface comes off in flakes, longer along the beds than across them
     lying = d + (d @ tilt)[:, None] * tilt * 1.4
-    flakes = [(3.6, 3.2, 0.0060)] + [(11.0, 2.8, 0.0030), (27.0, 2.2, 0.0016)] * fine
+    # steps under 1.2: torn islands. More steps give rings of lines, which look like wood
+    flakes = [(3.4, 1.1, 0.0075), (6.5, 1.0, 0.0065), (11.0, 1.0, 0.0050), (17.0, 1.1, 0.0036), (28.0, 1.0, 0.0024), (52.0, 1.0, 0.0012)] * fine      # too fine for the mesh: its outline would get teeth
+    dry = step(0.02, 0.40, n.fbm(d * 2.3 + 55, 4))         # pale patches where the skin has come off
     for often, steps, high in flakes:
-        up, under, top = ledges(n.fbm(lying * often + 0.25 * warp * often + often, 5) * steps, high)
+        up, under, top = ledges(n.fbm(lying * often + 0.035 * warp * often + often * 3.1, 6) * steps * 1.6 + 0.15, high)
         r += up
-        tone += 0.13 * top - 0.17 * under
+        tone += (0.10 + 0.22 * dry) * top - 0.24 * under
     # large craters: a flat torn floor, a raised rim
     deep, rim = bowls(d, rng, 15, 0.10, 0.30, 1.6, 0.05, n)
-    r += -0.20 * deep + 0.07 * rim
+    r += -0.28 * deep + 0.08 * rim
     tone += -0.55 * deep + 0.5 * rim
 
     # MIDDLE. Craters, long cracks, ribs of harder stone
     deep, rim = bowls(d, rng, 190, 0.022, 0.085, 2.2, 0.02, n)
     r += -0.26 * deep + 0.10 * rim
     tone += -1.5 * deep + 1.6 * rim
-    r += 0.012 * (1 - 2 * np.abs(n.fbm(bent * 6.5, 4))) + 0.010 * n.fbm(d * 9 + 3, 4)
+    r += 0.005 * (1 - 2 * np.abs(n.fbm(bent * 6.5, 4 if fine else 2))) + 0.010 * n.fbm(d * 9 + 3, 4 if fine else 2)
     for count, wide, deep, often in ((38, 0.016, 0.030, 1.9), (420, 0.007, 0.010, 3.7)):
         edge, _ = plates(normed(d + 0.06 * warp + 0.02 * n.three(d * 13, 3)).astype(np.float32), count, rng)
         crack = (1 - step(0.0, wide, edge)) * step(0.05, 0.35, n.fbm(d * often + 70, 3))      # in pieces: whole cells would read as petals
         r -= deep * crack
         tone -= 0.40 * crack
-    tone += 0.20 * n.fbm(d * 1.7 + 40, 3) + 0.24 * n.fbm(bent * 7 + 2, 5)
+    tone += 0.16 * n.fbm(d * 1.7 + 40, 3) + 0.24 * n.fbm(bent * 7 + 2, 5) + 0.12 * dry
     brown = 0.5 + 0.55 * n.fbm(d * 2.1 + 80, 4)
     if not fine:
         return r, None, None
@@ -225,7 +227,7 @@ def pictures(name, spec, size):
     for what, faces in (("bumps", bumps), ("tone", tones)):
         picture = Image.fromarray(np.clip(np.concatenate(faces, 1), 0, 255).astype(np.uint8))
         path = os.path.join(OUT, "%s_%s.jpg" % (name, what))
-        picture.save(path, quality=90, subsampling=0)
+        picture.save(path, quality=86, subsampling=0)
         print("WROTE %s  %d x %d, %d KB" % (os.path.basename(path), *picture.size, os.path.getsize(path) // 1024))
 
 
@@ -338,8 +340,9 @@ def blocks(d, faces, spec):
     near = np.clip(1 - near / 0.05, 0, 1)
 
     out = []
-    for k in range(12):
-        f = np.array([[fix(i) for i in t] for t in own[k]])
+    skins = [np.array([[fix(i) for i in t] for t in own[k]]) for k in range(12)]
+    whose = {(a, b): k for k, f in enumerate(skins) for t in f for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))}
+    for k, f in enumerate(skins):
         used, back = np.unique(f, return_inverse=True)
         top = ways[used] * far[used, None]
         skin = back.reshape(-1, 3)
@@ -357,27 +360,31 @@ def blocks(d, faces, spec):
                 push = 0.030 * cut.noise.three(at * 3.5 + 7, 2)
                 row.append(at + push * min(1.0, share * 5) * (1 - share) ** 0.3)
             rows.append(row)
-        quads = []
-        for (a0, b0), (a1, b1) in zip(rows, rows[1:]):
-            quads += [np.stack((b0, a0, a1), 1), np.stack((b0, a1, b1), 1)]
+        across = np.array([whose[(b, a)] for a, b in rim])
+        for other in np.unique(across):
+            side = across == other
+            quads = []
+            for (a0, b0), (a1, b1) in zip(rows, rows[1:]):
+                quads += [np.stack((b0, a0, a1), 1)[side], np.stack((b0, a1, b1), 1)[side]]
+            parts.append(broken(np.concatenate(quads)))
         # the side to the core, flat
         a1, b1 = rows[-1]
         heart = cut.seeds[k] * cut.deep[k]
-        quads.append(np.stack((b1, a1, np.broadcast_to(heart, a1.shape)), 1))
-        parts.append(broken(np.concatenate(quads)))
+        parts.append(broken(np.stack((b1, a1, np.broadcast_to(heart, a1.shape)), 1)))
         out.append(joined("Block%d" % k, parts))
     cd, cf = ball(10)
     corner = (cd * (cut.core(cd) * (0.97 + 0.03 * cut.noise.fbm(cd * 5, 3)))[:, None])[cf]
-    out.append(joined(CORE, [broken(corner)]))
+    out.append(joined(CORE, [broken(np.array([t])) for t in corner]))
     return out
 
 
 def broken(corners):
-    """Triangles of a broken side -> one part of a block. Their corners are shared: rock.gdshader makes each triangle flat."""
+    """Triangles of one broken side -> one part of a block. All its corners face the same way, so it is lit as one flat face."""
+    way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]).sum(0)
     v, back = np.unique(np.round(corners.reshape(-1, 3), 6), axis=0, return_inverse=True)
     faces = back.reshape(-1, 3)
     faces = faces[(faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2]) & (faces[:, 2] != faces[:, 0])]
-    return v, smooth_normals(v, faces), np.ones(len(v)), np.zeros(len(v)), faces
+    return v, np.broadcast_to(way / max(np.linalg.norm(way), 1e-9), v.shape), np.ones(len(v)), np.zeros(len(v)), faces
 
 
 def joined(name, parts):
@@ -445,4 +452,5 @@ def main():
         rock(name, ROCKS[name], size)
 
 
-main()
+if __name__ == "__main__":
+    main()
