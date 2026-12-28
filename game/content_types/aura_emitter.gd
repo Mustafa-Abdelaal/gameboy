@@ -6,6 +6,9 @@ extends Resource
 @export var bone: StringName
 ## With a second bone the puffs rise from the whole line between the two.
 @export var bone_to: StringName
+## Without a second bone: a point in the bone's own space (the tip of a blade, say); the puffs rise from the
+## whole line between the bone and it. Zero = from the bone only.
+@export var bone_end: Vector3
 @export var offset: Vector3
 @export var amount: int = 12  # tune-ok
 @export var life: float = 0.6  # tune-ok

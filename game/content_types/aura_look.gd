@@ -15,6 +15,8 @@ extends Resource
 @export var flicker_speed: float = 7.0  # tune-ok
 ## Seconds the light takes to die with its bearer.
 @export var fade_out: float = 0.8  # tune-ok
+## Share of the fire and its light shown per phase (0 .. 1), indexed like SkinData.phase_tints. Empty = all of it.
+@export var phase_strength: Array[float] = []
 
 
 func validate() -> PackedStringArray:
@@ -28,6 +30,8 @@ func validate() -> PackedStringArray:
 			out.append("aura: an empty emitter")
 		else:
 			out.append_array(e.validate())
+	if phase_strength.any(func(s: float) -> bool: return s < 0.0 or s > 1.0):
+		out.append("aura: phase_strength must lie between 0 and 1")
 	if light_energy < 0.0 or light_range <= 0.0 or flicker_speed < 0.0 or fade_out <= 0.0:
 		out.append("aura: light values must not be negative, light_range and fade_out above 0")
 	return out

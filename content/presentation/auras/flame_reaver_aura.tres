@@ -16,27 +16,15 @@ shader_parameter/near_fade = 4.0
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("emit")
 bone = &"WeaponA_01_JNT"
-amount = 18
-life = 0.5
-radius = 0.1
-rise = 0.7
-size_min = 0.12
-size_max = 0.34
-color_young = Color(0.72, 0.4, 1, 0.6)
-color_mid = Color(0.46, 0.08, 1, 0.6)
-color_old = Color(0.1, 0.02, 0.3, 0)
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("emit")
-bone = &"WeaponB_01_JNT"
-amount = 18
-life = 0.5
-radius = 0.1
-rise = 0.7
-size_min = 0.12
-size_max = 0.34
-color_young = Color(0.72, 0.4, 1, 0.6)
-color_mid = Color(0.46, 0.08, 1, 0.6)
+bone_end = Vector3(0, 0, 2.6)
+amount = 90
+life = 0.55
+radius = 0.07
+rise = 0.45
+size_min = 0.16
+size_max = 0.42
+color_young = Color(0.62, 0.3, 1, 0.34)
+color_mid = Color(0.4, 0.06, 1, 0.3)
 color_old = Color(0.1, 0.02, 0.3, 0)
 
 [sub_resource type="Resource" id="e2"]
@@ -47,9 +35,9 @@ life = 0.45
 radius = 0.05
 rise = 0.4
 size_min = 0.08
-size_max = 0.18
-color_young = Color(0.72, 0.4, 1, 0.5)
-color_mid = Color(0.46, 0.08, 1, 0.48)
+size_max = 0.24
+color_young = Color(0.55, 0.22, 1, 0.3)
+color_mid = Color(0.4, 0.06, 1, 0.28)
 color_old = Color(0.1, 0.02, 0.3, 0)
 
 [sub_resource type="Resource" id="e3"]
@@ -60,15 +48,15 @@ life = 0.45
 radius = 0.05
 rise = 0.4
 size_min = 0.08
-size_max = 0.18
-color_young = Color(0.72, 0.4, 1, 0.5)
-color_mid = Color(0.46, 0.08, 1, 0.48)
+size_max = 0.24
+color_young = Color(0.55, 0.22, 1, 0.3)
+color_mid = Color(0.4, 0.06, 1, 0.28)
 color_old = Color(0.1, 0.02, 0.3, 0)
 
 [resource]
 script = ExtResource("look")
 material = SubResource("mat")
-emitters = Array[ExtResource("emit")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])
+emitters = Array[ExtResource("emit")]([SubResource("e0"), SubResource("e2"), SubResource("e3")])
 light_bone = &"RightHand"
 light_color = Color(0.5, 0.28, 1, 1)
 light_energy = 1.2
@@ -76,3 +64,4 @@ light_range = 3.0
 flicker = 0.3
 flicker_speed = 3.0
 fade_out = 0.8
+phase_strength = Array[float]([0.45, 1.0])

@@ -154,6 +154,18 @@ static func skin_cue_problems(skins: Array, faces: Array, owners: Dictionary, pr
 	return out
 
 
+## Problems with `mesh_shown_in`: a mesh or a clip the model lacks.
+static func mesh_shown_problems(skin: SkinData, clips: PackedStringArray, meshes: PackedStringArray) -> Array[String]:
+	var out: Array[String] = []
+	for mesh_name in skin.mesh_shown_in:
+		if not meshes.has(String(mesh_name)):
+			out.append("skin %s: mesh_shown_in: the model has no mesh '%s'" % [skin.id, mesh_name])
+		for clip in skin.mesh_shown_in[mesh_name]:
+			if not clips.has(String(clip)):
+				out.append("skin %s: mesh_shown_in[%s]: the model has no clip '%s'" % [skin.id, mesh_name, clip])
+	return out
+
+
 ## Problems with `repeat_move_anims`: an entry without clips, and a clip `has_clip` says the model lacks.
 ## `has_clip` as in SkinData.moment_problems().
 static func repeat_clip_problems(skin: SkinData, has_clip := Callable()) -> Array[String]:
@@ -233,6 +245,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		for kind in skin.weapon_shown_in:
 			if not MoveData.Kind.values().has(kind):
 				out.append("skin %s: weapon_shown_in has unknown move kind %d" % [skin.id, kind])
+		if not skin.mesh_shown_in.is_empty():
+			out.append_array(mesh_shown_problems(skin, PackedStringArray(_model_clips(skin)), _model_meshes(skin)))
 		if skin.model_scale < 0.0:
 			out.append("skin %s: model_scale is negative" % skin.id)
 		if skin.front_depth < 0.0:

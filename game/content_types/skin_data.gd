@@ -40,7 +40,7 @@ extends Resource
 ## Thin glowing edge round the body per phase, same indexing (toon meshes only): rgb may go above 1, alpha is
 ## its strength. Empty = none.
 @export var phase_rims: Array[Color] = []
-## How much stronger the glowing parts (ToonSurface.glow_key) and the aura are per phase (1 = as authored).
+## How much stronger the glowing parts (ToonSurface.glow_key) are per phase (1 = as authored).
 @export var phase_emit: Array[float] = []
 ## Alpha above 0: a charged move warns with a floor ring and an edge glow of this color, not the red ball.
 @export var telegraph_rim: Color = Color(0, 0, 0, 0)
@@ -73,6 +73,9 @@ extends Resource
 ## Move kinds during whose clip the skin's own weapons (both hands) are shown; hidden at every other
 ## moment (idle, other moves, hit, defeat). Empty = always shown.
 @export var weapon_shown_in: Array[MoveData.Kind] = []
+## Meshes of the model itself that are drawn only during some clips: mesh name -> clip names. For a prop
+## whose bone is parked in the air while he doesn't hold it. Empty = every mesh is always drawn.
+@export var mesh_shown_in: Dictionary = {}
 ## Name of the right-hand bone the run weapon (the placeholder from the weapon bag) is attached to.
 ## Empty = the first of the weapon looks' fallback bone names the skeleton has. Missing bone = no weapon shown.
 @export var hand_bone: StringName

@@ -591,6 +591,16 @@ func _update_weapon_visibility() -> void:
 		_own_left_holder.visible = shown
 
 
+## Draws the skin's mesh_shown_in meshes only while one of their clips plays.
+func _update_prop_meshes() -> void:
+	if _skin == null or _model == null:
+		return
+	for mesh_name in _skin.mesh_shown_in:
+		var mesh := _model.find_child(String(mesh_name), true, false) as Node3D
+		if mesh != null:
+			mesh.visible = _anim != null and _skin.mesh_shown_in[mesh_name].has(StringName(_anim.current_animation))
+
+
 ## An attack clip has just started: the skin's weapons show with it when its move kind asks for them.
 func _show_weapons_for(kind: MoveData.Kind, clip: StringName) -> void:
 	if _skin == null or _skin.weapon_shown_in.is_empty():
@@ -992,6 +1002,7 @@ func _switch_started(settle := false) -> void:
 	if not settle:
 		_queued_switch = false  # a new clip (a hit, say) replaced the idle handover: no settle fade
 	_update_weapon_visibility()
+	_update_prop_meshes()
 	if _inertia != null:
 		_inertia.switch_started(settle)
 
@@ -2223,6 +2234,8 @@ func set_phase_look(index: int) -> void:
 	var boost := _skin.phase_emit[mini(index, _skin.phase_emit.size() - 1)] if not _skin.phase_emit.is_empty() else 1.0
 	for mesh in _toon_meshes:
 		mesh.set_instance_shader_parameter("glow_boost", boost)
+	if _aura != null:
+		_aura.set_phase(index)
 	_set_floor_mark(_skin.phase_floor[mini(index, _skin.phase_floor.size() - 1)] if not _skin.phase_floor.is_empty() else Color.TRANSPARENT)
 
 

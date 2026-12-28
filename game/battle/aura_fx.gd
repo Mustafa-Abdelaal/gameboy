@@ -10,6 +10,7 @@ var _light: OmniLight3D
 var _light_bone := -1
 var _t := 0.0
 var _fade := 1.0
+var _strength := 1.0
 var _stopped := false
 
 
@@ -33,6 +34,16 @@ func setup(look: AuraLook, skeleton: Skeleton3D) -> void:
 		_light.omni_range = look.light_range
 		_light.shadow_enabled = false
 		add_child(_light)
+	set_phase(0)
+
+
+## How much of the fire shows in phase `index` (AuraLook.phase_strength).
+func set_phase(index: int) -> void:
+	if _look.phase_strength.is_empty():
+		return
+	_strength = _look.phase_strength[mini(index, _look.phase_strength.size() - 1)]
+	for item in _items:
+		(item["node"] as CPUParticles3D).color = Color(1.0, 1.0, 1.0, _strength)
 
 
 ## The fire goes out: no new puffs, the light fades.
@@ -85,8 +96,8 @@ func _process(delta: float) -> void:
 		var e: AuraEmitter = item["emitter"]
 		var node: CPUParticles3D = item["node"]
 		var at := _bone_position(item["from"])
-		if item["to"] >= 0:
-			var end := _bone_position(item["to"])
+		if item["to"] >= 0 or not e.bone_end.is_zero_approx():
+			var end := _bone_position(item["to"]) if item["to"] >= 0 else _bone_position(item["from"], e.bone_end)
 			var along := end - at
 			var length := along.length()
 			at += along * 0.5  # tune-ok
@@ -101,9 +112,9 @@ func _process(delta: float) -> void:
 		node.global_position = at + e.offset
 	if _light != null:
 		var wave := 0.5 + 0.25 * sin(_t * _look.flicker_speed * TAU) + 0.25 * sin(_t * _look.flicker_speed * 2.7)  # tune-ok
-		_light.light_energy = _look.light_energy * (1.0 - _look.flicker * wave) * _fade
+		_light.light_energy = _look.light_energy * (1.0 - _look.flicker * wave) * _fade * _strength
 		_light.global_position = _bone_position(_light_bone)
 
 
-func _bone_position(index: int) -> Vector3:
-	return _skeleton.global_transform * _skeleton.get_bone_global_pose(index).origin
+func _bone_position(index: int, local := Vector3.ZERO) -> Vector3:
+	return _skeleton.global_transform * (_skeleton.get_bone_global_pose(index) * local)
