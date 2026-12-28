@@ -44,6 +44,8 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 @onready var _looks: Button = %LooksButton
 @onready var _battle: Button = %BattleButton
 @onready var _hints: KeyHints = %KeyHints
+@onready var _all_keys := _hints.keyboard_text
+@onready var _all_pad := _hints.gamepad_text
 @onready var _chips: FilterChips = %FilterChips
 @onready var _chip_name: Label = %FilterName
 
@@ -321,6 +323,7 @@ func _show(hero: CharacterData) -> void:
 	_looks.visible = HeroLooks.has_choice(hero)
 	if _looks.visible:
 		_looks.text = "Looks %d" % hero.skins.size()
+	_hints.show_texts(LookPicker.hints_for(hero, _all_keys), LookPicker.hints_for(hero, _all_pad))
 	_show_note()
 
 

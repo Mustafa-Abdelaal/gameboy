@@ -39,6 +39,13 @@ static func open(screen: Control, who: CharacterData, view: HeroView = null, ove
 	return picker
 
 
+## A screen's line of key hints for `hero`: the looks key is left out when there is nothing to choose.
+static func hints_for(hero: CharacterData, text: String) -> String:
+	if HeroLooks.has_choice(hero):
+		return text
+	return text.replace("F  looks      ", "").replace("Y  looks      ", "")
+
+
 ## A look's name without the hero's: "Mash (Gauntlets)" is "Gauntlets".
 static func look_title(who: CharacterData, skin: SkinData) -> String:
 	var prefix := "%s (" % who.display_name
