@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
-// The daytime sky of Madara's ultimate, on a huge ball round the arena: blue, with clouds that the meteor has pushed
+// The sky of Madara's ultimate, on a huge ball round the arena: a dim grey-blue deck of cloud that the meteor has pushed
 // open in a ring. The ring is centred on where the meteor is seen from the camera, so it parts round it from any view.
 // It fades out above the horizon, where the arena's own backdrop stays.
 
@@ -8,10 +8,12 @@ uniform vec3 meteor_at = vec3(0.0, 60.0, -40.0);
 uniform float meteor_size = 30.0;
 uniform float open = 1.0;           // how wide the ring is pushed
 uniform float fade = 1.0;
-uniform vec3 high_blue : source_color = vec3(0.13, 0.36, 0.70);
-uniform vec3 low_blue : source_color = vec3(0.47, 0.68, 0.87);
-uniform vec3 cloud_light : source_color = vec3(0.90, 0.91, 0.94);
-uniform vec3 cloud_shade : source_color = vec3(0.46, 0.51, 0.66);
+uniform float closed = 1.0;         // how much of the sky the cloud covers
+uniform float gloom = 0.0;          // 1 = the light is taken away by what comes down
+uniform vec3 high_blue : source_color = vec3(0.22, 0.29, 0.40);
+uniform vec3 low_blue : source_color = vec3(0.44, 0.50, 0.59);
+uniform vec3 cloud_light : source_color = vec3(0.60, 0.64, 0.71);
+uniform vec3 cloud_shade : source_color = vec3(0.27, 0.31, 0.41);
 
 varying vec3 world;
 
@@ -19,8 +21,15 @@ void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+// Whole-number maths on purpose: with sin() the graphics card rounds the same corner differently in two places, and the
+// clouds fall apart into squares.
 float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+	uvec2 n = uvec2(ivec2(round(p)));
+	uint h = (n.x * 1597334677u) ^ (n.y * 3812015801u);
+	h = (h ^ (h >> 15u)) * 2246822519u;
+	h = (h ^ (h >> 13u)) * 3266489917u;
+	h ^= h >> 16u;
+	return float(h >> 8u) / 16777215.0;
 }
 
 float noise(vec2 p) {
@@ -57,7 +66,7 @@ void fragment() {
 	vec2 drift = vec2(TIME * 0.012, TIME * 0.005);
 	vec2 warp = vec2(fbm(flat_at * 1.3 + 7.0), fbm(flat_at * 1.3 + 19.0));
 	float body = fbm(flat_at * vec2(0.9, 1.7) + warp * 1.6 + drift);
-	float cover = smoothstep(0.43, 0.72, body);
+	float cover = smoothstep(mix(0.43, 0.12, closed), mix(0.72, 0.46, closed), body);
 	float lit = smoothstep(0.45, 0.8, fbm(flat_at * vec2(0.9, 1.7) + warp * 1.6 + drift + vec2(0.0, 0.14)));
 	vec3 cloud = mix(cloud_light, cloud_shade, lit * 0.8 + smoothstep(0.66, 0.85, body) * 0.3);
 
@@ -73,13 +82,16 @@ void fragment() {
 	float bank = smoothstep(-0.02, 0.015, x) * (1.0 - smoothstep(0.1, 0.34, x));
 	float puff = fbm(circle * 7.0 + vec2(away * 14.0, -away * 9.0));
 	vec3 bank_colour = mix(cloud_light * 1.05, cloud_shade, smoothstep(0.04, 0.26, x + (puff - 0.5) * 0.22));
-	cover *= 1.0 - clear * 0.93;
+	cover *= 1.0 - clear * 0.6;
 	colour = mix(colour, cloud, cover);
 	colour = mix(colour, bank_colour, bank * smoothstep(0.2, 0.45, puff + 0.12) * min(open + 0.4, 1.0));
 	// thin lines of air driven outward through the ring
 	float spoke = noise(circle * 38.0) * noise(circle * 17.0 + 3.0);
 	colour = mix(colour, cloud_light, smoothstep(0.45, 0.7, spoke) * smoothstep(0.0, 0.08, x) * (1.0 - smoothstep(0.1, 0.5, x)) * 0.55);
 
-	ALBEDO = colour;
-	ALPHA = smoothstep(0.0, 0.16, d.y) * fade;
+	// far away over the ground everything ends in one flat haze
+	colour = mix(mix(low_blue, cloud_light, 0.4), colour, smoothstep(0.01, 0.13, d.y));
+
+	ALBEDO = colour * mix(1.0, 0.45, gloom);
+	ALPHA = smoothstep(-0.45, -0.35, d.y) * fade;
 }

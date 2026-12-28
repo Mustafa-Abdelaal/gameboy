@@ -35,10 +35,10 @@ they name starts again.
 | A15 Madara: fluid body movement in every move | FOR OWNER | joined | Opus | Both runs done. Films on the morning page. The camera jerks left in the ultimate belong to A2 |
 | A16 Alice: fluid body movement in every move | FOR OWNER | joined | Opus | Both runs done. Films on the morning page |
 | A1 Archer's ultimate, with the right swords | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page. The rain and the fireball are still weaker than Star Rail's |
-| A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
+| A2 Madara's ultimate (two meteors) | RUNNING | helper-2 | Opus | Run 1 joined. Run 2 of 2: the climb without a cut, the second impact, the ruined field at the end, the rocks' white lines |
 | A3 Welt's ultimate: what still differs | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page; what still differs is in `docs/plans/welt-ultimate-demo-match.md` |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | FOR OWNER | joined | Opus | Both runs done. Pictures on the morning page. Still weaker than Star Rail's: the slam's bright discs |
-| A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
+| A5 Flame Reaver's big move, recut | RUNNING | helper-3 | Opus | Run 1 of 2 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
 | A8 Jotaro's basic | READY | any | Opus | L7 is done. Together with L9 |
