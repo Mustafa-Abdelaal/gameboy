@@ -9,10 +9,16 @@ const EDITED_SOUNDS := "res://content/audio/sounds/alice.tres"
 ## The edited file's original text while a test has it changed, else "".
 var _original_text := ""
 var _edited_file := EDITED_FILE
+var _reloaded := false
 
 
 func after_test() -> void:
 	_restore()
+	# A reload here takes the shared files out of Godot's cache, so the game's own registry would keep
+	# objects that no longer know their file (the next test could not save one).
+	if _reloaded:
+		_reloaded = false
+		Content.reload()
 
 
 func _restore() -> void:
@@ -76,6 +82,7 @@ func test_reload_reads_edited_nested_data() -> void:
 	_original_text = text
 	_write(EDITED_FILE, text.replace(needle, "multiplier = %s" % _tres_float(EDITED_MULTIPLIER)))
 
+	_reloaded = true
 	registry.reload()
 	var after := registry.character(&"ashbrand")
 	_restore()
@@ -98,6 +105,7 @@ func test_reload_reads_an_edited_hero_sound() -> void:
 	_original_text = text
 	_write(EDITED_SOUNDS, text.replace(needle, needle.replace(_tres_float(before), _tres_float(before - 1.0))))
 
+	_reloaded = true
 	registry.reload()
 	var after := registry.audio().entry(&"alice_vo_die").volume_db
 	_restore()
@@ -113,3 +121,13 @@ func test_shipped_sandbox_battle_reaches_an_end() -> void:
 	var lines := F.auto_play(sim)
 	assert_bool(sim.is_over()).is_true()
 	assert_str(lines[-1]).starts_with("BATTLE_ENDED")
+
+
+## F9 in a battle: the screens' own cached config files must be read again too.
+func test_a_content_reload_renews_the_cached_screen_configs() -> void:
+	var getters: Array[Callable] = [TeamSelectConfig.get_config, StatusIcons.get_icons,
+			TeamBannerConfig.get_config, AttributeIcons.get_icons, UiStyle.get_style]
+	var before := getters.map(func(g: Callable) -> Resource: return g.call())
+	Content.reload()
+	for i in getters.size():
+		assert_object(getters[i].call()).override_failure_message(str(getters[i])).is_not_same(before[i])

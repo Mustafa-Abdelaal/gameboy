@@ -12,6 +12,11 @@ const SCREENS := [
 ]
 
 
+func after_test() -> void:
+	RunSetup.fixed_encounter = &""  # team select sets these two
+	RunSetup.picked_squad = false
+
+
 func test_every_menu_screen_loads() -> void:
 	for path in SCREENS:
 		var screen: Node = load(path).instantiate()
