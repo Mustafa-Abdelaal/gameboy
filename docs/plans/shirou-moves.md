@@ -6,7 +6,8 @@
 > **Read this first.**
 > - **Source:** your design, `docs/handoffs/2026-12-26-owner-review/shirou-output-2.md` (the later, fuller one), with
 >   `shirou-output-1.md` only where 2 is silent. The older brief `pipeline/shirou/briefs/Shirou_moves.md` was not used.
-> - **Nothing is built yet.** This is a plan, five move forms and one shot card (the ultimate's shot-by-shot list). A
+> - **Built so far:** the change of state (slice 2) and the look before and after it (slice 3: pipe, lines of light on the
+>   right arm, lower waiting pose, pipe and swords changing places). His new moves are not. This is a plan, five move forms and one shot card (the ultimate's shot-by-shot list). A
 >   "form" is the text file that says frame by frame what a move does.
 > - **The five move forms pass the form checker.** The light keeps one warning: it runs 4.7 s and the usual limit is 4 s.
 > - **The ultimate's card fails only because two sword models do not exist yet** (5 lines, all "there is no prop scene").
@@ -165,7 +166,7 @@ Cancel returns to the traced idle and costs nothing.
 |---|---|---|---|
 | 1. References | the list above | `pipeline/shirou/references/` | each item has a picture or clip and its source |
 | 2. The change of state | two move lists, flag, transform effect, locked buttons | `game/combat/`, `game/content_types/`, `content/moves/`, `content/characters/shirou.tres` | tests: locked before, open after, kept through swap, wave, revive |
-| 3. Look of the state | pipe model, circuit glow, traced idle, weapon swaps | `assets/weapons/`, `content/skins/shirou_default.tres`, `combatant_view.gd` | captured stills before and after |
+| 3. Look of the state (**built 28 December**: `content/presentation/changed/shirou_trace.tres`, `game/battle/changed_body.gd`) | pipe model, circuit glow, traced idle, weapon swaps | `assets/weapons/`, `content/skins/shirou_default.tres`, `combatant_view.gd` | captured stills before and after |
 | 4. Pipe and reinforced pipe | build the two basic forms | `pipeline/shirou/recipes/`, his skin | film passes the checks, you have watched it |
 | 5. Trace On and the light | build both forms, circuit sounds | as above | same |
 | 6. Rho Aias | flower mesh, form, team shield | `content/presentation/props/`, `content/moves/` | all four allies show the shield; same |

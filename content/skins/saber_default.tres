@@ -21,6 +21,7 @@ script = ExtResource("script")
 fx_palette = ExtResource("fx_palette")
 id = &"saber_default"
 portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.35, 0.42, 0.26, 0.28)
 display_name = "Saber (Default)"
 model_scene = ExtResource("m")
 toon_preset = ExtResource("toon")

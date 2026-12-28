@@ -16,6 +16,7 @@ signal edge_left(side: Side)
 
 var _config := TeamSelectConfig.get_config()
 var _grid := GridContainer.new()
+var _mark := GridMark.new()
 var _order: Array[CharacterData] = []
 var _tiles := {}  # hero id -> Tile
 var _highlighted: CharacterData
@@ -34,6 +35,7 @@ func _init() -> void:
 	_grid.add_theme_constant_override("h_separation", _config.tile_gap)
 	_grid.add_theme_constant_override("v_separation", _config.tile_gap)
 	margin.add_child(_grid)
+	margin.add_child(_mark)  # after the grid: over the tiles, in the same box
 
 
 ## Finished heroes first, the stand-in dummies after them; each group by id.
@@ -132,6 +134,7 @@ func activate(id: StringName) -> void:
 	if found == null:
 		return
 	if found.reason.is_empty():
+		_mark.flash()
 		chosen.emit(found.hero)
 	else:
 		found.shake()
@@ -171,13 +174,27 @@ func move_focus(side: Side, from: StringName) -> void:
 		focus_hero(shown[to].id)
 
 
+## The light corner with the place a hero has ("1" to "4", "B", "S"), at the top right of a leaning box.
+static func draw_place_badge(canvas: CanvasItem, box: Rect2, text: String, size_px: int) -> void:
+	var config := TeamSelectConfig.get_config()
+	var style := UiStyle.get_style()
+	var side := config.badge_side
+	var corner := Slant.slice(Rect2(box.end.x - side, box.position.y, side, box.size.y), 0.0, side)
+	canvas.draw_colored_polygon(corner, style.text_main)
+	var middle := (corner[0] + corner[2]) / 2.0
+	var y := middle.y + (config.font.get_ascent(size_px) - config.font.get_descent(size_px)) / 2.0
+	canvas.draw_string(config.font, Vector2(middle.x - side / 2.0, y), text, HORIZONTAL_ALIGNMENT_CENTER, side,
+			size_px, style.highlight_text)
+
+
 func _on_focused(hero: CharacterData) -> void:
 	_highlighted = hero
+	_mark.go_to(_tiles[hero.id])
 	highlighted.emit(hero)
 
 
-## One tile. Picked = a gold frame and a badge. Focused = gold corner brackets outside the tile, and
-## the tile grows: the two differ in shape, not only in colour.
+## One tile. Picked = a light name strip and a light badge with the place. The gold frame around the
+## focused tile is the grid's one travelling GridMark, so gold only ever means "this one".
 class Tile extends Control:
 	signal pressed
 	signal right_clicked
@@ -190,7 +207,8 @@ class Tile extends Control:
 	var reason := ""
 	var _config := TeamSelectConfig.get_config()
 	var _face := Control.new()  # everything visible, so it can grow and shake inside the grid's cell
-	var _icon: CharacterIcon
+	var _icon: CharacterIcon  # only for a hero without a picture
+	var _picture: Texture2D
 	var _over := Control.new()  # drawn above the portrait
 
 	func _init(who: CharacterData) -> void:
@@ -204,10 +222,11 @@ class Tile extends Control:
 		_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_face.draw.connect(_draw_back)
 		add_child(_face)
-		_icon = CharacterIcon.make(who, _config.portrait_side)
-		_icon.size = _icon.custom_minimum_size
-		var inset := (_config.tile_size.x - _config.portrait_side) / 2.0  # tune-ok
-		_icon.position = Vector2(inset, inset)
+		_icon = CharacterIcon.make(who, _config.tile_size.x)
+		_icon.leaning = true
+		_icon.size = _config.tile_size
+		_picture = CharacterIcon.texture_for(who)
+		_icon.visible = _picture == null
 		_face.add_child(_icon)
 		_over.size = _config.tile_size
 		_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -215,7 +234,11 @@ class Tile extends Control:
 		_face.add_child(_over)
 		focus_entered.connect(_show_focus.bind(true))
 		focus_exited.connect(_show_focus.bind(false))
-		mouse_entered.connect(grab_focus)
+		UiFx.focus_on_hover(self)
+
+	## Only the leaning shape counts: the boxes of two neighbours overlap at their corners.
+	func _has_point(point: Vector2) -> bool:
+		return Slant.has(Rect2(Vector2.ZERO, size), point)
 
 	func set_badge(text: String) -> void:
 		badge = text
@@ -225,6 +248,7 @@ class Tile extends Control:
 		reason = text
 		tooltip_text = text
 		_icon.modulate.a = 1.0 if text.is_empty() else _config.blocked_opacity
+		_face.queue_redraw()
 		_over.queue_redraw()
 
 	func shake() -> void:
@@ -268,41 +292,41 @@ class Tile extends Control:
 
 	func _draw_back() -> void:
 		var rect := Rect2(Vector2.ZERO, _config.tile_size)
-		_face.draw_style_box(_config.panel_box(_config.panel_border, _config.panel_border_width), rect)
+		var low := _config.panel_color
+		if not hero.elements.is_empty():
+			low = low.lerp(AttributeIcons.get_icons().colour_of(hero.elements[0]), _config.tile_tint)
+		low.a = 1.0
+		var high := Color(_config.panel_color, 1.0)
+		_face.draw_polygon(Slant.points(rect), PackedColorArray([high, high, low, low]))
+		if _picture != null:
+			Slant.picture(_face, rect, _picture, Color(1.0, 1.0, 1.0, 1.0 if reason.is_empty() else _config.blocked_opacity),
+					CharacterIcon.face_for(hero), _config.face_size, _config.face_middle, rect.size.y - _config.tile_name_height)
 
 	func _draw_front() -> void:
 		var style := UiStyle.get_style()
 		var rect := Rect2(Vector2.ZERO, _config.tile_size)
 		var font := _config.font
 		var size_px := _config.name_font_size
-		var baseline := rect.size.y - font.get_descent(size_px)
-		var text_color := style.text_main if reason.is_empty() else style.text_dim
-		_over.draw_string(font, Vector2(0, baseline), RosterGrid.short_name(hero), HORIZONTAL_ALIGNMENT_CENTER,
+		var picked := not badge.is_empty()
+		var strip_top := rect.size.y - _config.tile_name_height
+		_over.draw_colored_polygon(Slant.slice(rect, strip_top, rect.size.y), style.text_main if picked else style.strip_color)
+		var middle := _config.tile_name_height / 2.0
+		var lean := style.slant * (rect.size.y / 2.0 - middle)  # the strip sits this far left of the tile's middle
+		var baseline := strip_top + middle + (font.get_ascent(size_px) - font.get_descent(size_px)) / 2.0
+		var text_color := style.highlight_text if picked else (style.text_main if reason.is_empty() else style.text_dim)
+		_over.draw_string(font, Vector2(-lean, baseline), RosterGrid.short_name(hero), HORIZONTAL_ALIGNMENT_CENTER,
 				rect.size.x, size_px, text_color)
 		if not reason.is_empty():  # a dark band over the greyed portrait
 			var lines := font.get_multiline_string_size(reason, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size_px)
-			var band := Rect2(0, (rect.size.y - lines.y) / 2.0, rect.size.x, lines.y)  # tune-ok
-			_over.draw_rect(band, _config.panel_color)
-			_over.draw_multiline_string(font, Vector2(0, band.position.y + font.get_ascent(size_px)), reason,
+			var top := (strip_top - lines.y) / 2.0
+			_over.draw_colored_polygon(Slant.slice(rect, top, top + lines.y), _config.panel_color)
+			_over.draw_multiline_string(font, Vector2(0, top + font.get_ascent(size_px)), reason,
 					HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size_px, -1, style.text_main)
 		var side := Vector2.ONE * _config.element_side
+		var from := Vector2(style.slant * rect.size.y / 2.0 + _config.badge_inset, _config.badge_inset)
 		for i in hero.elements.size():
-			AttributeBadge.paint(_over, Rect2(Vector2(_config.panel_border_width + i * side.x, _config.panel_border_width), side),
-					hero.elements[i])
-		if not badge.is_empty():
-			var frame := _config.panel_box(style.accent, _config.picked_border_width)
-			frame.draw_center = false
-			_over.draw_style_box(frame, rect)
-			var mark := Rect2(rect.size.x - _config.badge_side, 0, _config.badge_side, _config.badge_side)
-			_over.draw_rect(mark, style.accent)
-			var y := mark.position.y + (mark.size.y + font.get_ascent(size_px) - font.get_descent(size_px)) / 2.0  # tune-ok
-			_over.draw_string(font, Vector2(mark.position.x, y), badge, HORIZONTAL_ALIGNMENT_CENTER, mark.size.x,
-					size_px, style.bg_top)
-		if has_focus():
-			var out := rect.grow(_config.focus_gap)
-			var length := _config.focus_corner_length
-			for corner: Vector2 in [Vector2.ZERO, Vector2(1, 0), Vector2(0, 1), Vector2.ONE]:
-				var at := out.position + out.size * corner
-				var inward := Vector2.ONE - corner * 2.0  # tune-ok
-				_over.draw_polyline(PackedVector2Array([at + Vector2(inward.x * length, 0), at,
-						at + Vector2(0, inward.y * length)]), style.accent, _config.focus_border_width)
+			AttributeBadge.paint(_over, Rect2(from + Vector2(0, i * side.y).rotated(atan(style.slant)), side), hero.elements[i])
+		Slant.frame(_over, rect, style.text_main if picked else _config.panel_border,
+				_config.picked_border_width if picked else _config.panel_border_width)
+		if picked:
+			RosterGrid.draw_place_badge(_over, rect, badge, size_px)

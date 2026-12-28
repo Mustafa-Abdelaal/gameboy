@@ -40,6 +40,12 @@ extends Resource
 @export var dialog_band_color: Color
 @export var dialog_band_tilt: float  ## how much the band's long edges climb from left to right
 @export var dialog_band_line: float
+@export var dialog_close_time: float  ## the dark shape snapping shut after its pop-up is gone
+@export var dialog_side_color: Color
+@export var dialog_side_width: float  ## of the sheet from the left (pause), at half its height
+@export var dialog_side_dim: Color  ## lighter than dialog_dim: the battle stays in sight behind it
+@export var pause_title_size: int
+@export var pause_row_height: float
 
 @export_group("Options and controls list")
 @export var section_heading_size: int
@@ -53,6 +59,8 @@ extends Resource
 @export var slider_step: float
 @export var slider_value_width: float
 @export var options_column_gap: int
+@export var options_row_height: float
+@export var options_title_size: int
 
 @export_group("Leaning shapes")
 @export var slant: float  ## sideways pixels for each pixel of height
@@ -68,6 +76,9 @@ extends Resource
 @export var wipe_max_step: float  ## the most one slow frame may move it, in seconds
 @export var wipe_color: Color
 @export var wipe_second_color: Color
+@export var wipe_band_color: Color  ## the leaning bands on the sheet, so a covered screen is not plain dark
+@export var wipe_band_width: float
+@export var wipe_band_speed: float  ## pixels a second they drift
 @export var wipe_stripe_width: float
 @export var wipe_second_width: float
 

@@ -56,8 +56,11 @@ static func _decorate(button: BaseButton) -> void:
 	if button is Button and (button as Button).theme_type_variation == &"MenuEntry":
 		UiFx.focus_on_hover(button)  # UiHighlight draws the bar and follows the focus
 		return
+	var leaning := button is Button and (button as Button).theme_type_variation.begins_with("SlantButton")
+	if leaning:
+		UiFx.focus_on_hover(button)  # it turns gold as a whole instead of growing a bar
 	var bar: ColorRect = null
-	if button.get_class() == "Button":
+	if button.get_class() == "Button" and not leaning:
 		bar = ColorRect.new()
 		bar.color = style.accent
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE

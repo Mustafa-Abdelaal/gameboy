@@ -16,6 +16,9 @@ extends Resource
 @export var model_scene: PackedScene
 ## Optional portrait for menus and the turn-order strip.
 @export var portrait: Texture2D
+## Where the face is in the portrait, from the brows to the chin, as shares of the picture (x, y, width, height). The
+## menus' leaning tiles bring every face to the same size and height with it. Empty = the picture fills the tile.
+@export var portrait_face: Rect2
 ## False keeps the model's own textures (no color tint toward placeholder_color).
 @export var tint_model: bool = true
 
@@ -47,6 +50,8 @@ extends Resource
 @export var offhand_weapon_rotation_degrees: Vector3 = Vector3.ZERO
 ## The two weapons this body makes out of magic with a `blade` cue ("Trace On"). They are not in the hands before it.
 @export var traced_pair: TracedPair
+## What is different about this body once a move has changed it for good (`transforms` moves). Empty = it looks the same.
+@export var changed_look: ChangedLook
 ## How the big weapon in the right hand is steered by itself during a move (`steer` cues): a shield, a coffin. Empty = it hangs
 ## in the hand as the clip turns it.
 @export var weapon_holds: WeaponHolds

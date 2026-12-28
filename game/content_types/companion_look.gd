@@ -30,6 +30,9 @@ extends Resource
 @export var leave_clip: StringName
 
 @export_group("Coming and going")
+## Not there while its hero waits: a `companion` cue brings it in and it leaves when the cue's lines are over or the move is
+## broken off. Off = it stands at its hero's side the whole fight. Menus show it either way.
+@export var only_in_moves := false
 @export var appear_seconds: float
 @export var leave_seconds: float
 ## It comes and goes in noise with a glowing edge: the edge's colour, its share of the noise, and the size of a blob in metres.

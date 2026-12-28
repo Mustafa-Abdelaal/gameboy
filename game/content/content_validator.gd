@@ -997,6 +997,11 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 		problems.append("%s: icon must be a saved square picture (e.g. assets/icons/%s.png)" % [_label(c), c.id])
 	if c.default_skin != null and c.default_skin.worn().portrait == null and (c.icon != null or ResourceLoader.exists("res://assets/icons/%s.png" % c.id)):
 		problems.append("%s: has an icon but its default skin has no portrait, so the battle shows a letter" % _label(c))
+	for skin in [c.default_skin] + c.skins:
+		if skin != null and skin.worn().portrait != null and not Rect2(0, 0, 1, 1).encloses(skin.worn().portrait_face):
+			problems.append("%s: portrait_face of %s must lie inside the picture (shares from 0 to 1)" % [_label(c), skin.id])
+		elif skin != null and skin.portrait != null and not skin.portrait_face.has_area():
+			problems.append("%s: %s has a portrait but no portrait_face, so its face sits anywhere in the menus' tiles" % [_label(c), skin.id])
 	if c.default_skin == null:
 		problems.append("%s: default_skin is empty" % _label(c))
 	elif not c.skins.has(c.default_skin):
@@ -1263,20 +1268,23 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: font is missing" % _label(p))
 	if not p.splash_path.contains("%s"):
 		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
-	for field in ["columns", "tile_size", "weapon_tile_size", "portrait_side", "name_font_size", "badge_side", "element_side",
+	for field in ["columns", "tile_size", "weapon_tile_size", "name_font_size", "badge_side", "element_side",
 			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
 			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
 			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
 			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
-			"start_flash", "start_flash_time", "subtitle_width", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
+			"start_flash", "start_flash_time", "subtitle_width", "tile_name_height", "face_size", "face_middle",
+			"place_face_size", "place_face_middle", "stage_closeness", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
 		var value: Variant = p.get(field)
 		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
 		if smallest <= 0.0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
 			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
-			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin"]:
+			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin", "tile_tint", "badge_inset",
+			"tile_flash", "chip_on_light", "swap_rest_time", "swap_time", "swap_slide", "backdrop_share",
+			"info_edge_width", "slant_box_side"]:
 		if float(p.get(field)) < 0.0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
 	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:

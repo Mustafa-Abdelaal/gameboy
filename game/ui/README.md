@@ -8,15 +8,19 @@ Plan and the measured times of real games: `docs/plans/ui-polish.md`. Every time
 
 | Piece | What it does | How a screen uses it |
 |---|---|---|
-| `UiNav.go` / `UiWipe` | a leaning sheet sweeps over the old screen and off the new one; going to the main menu sweeps the other way | call `UiNav.go(get_tree(), path)`; never change scene directly |
-| `UiHighlight` | one gold bar that travels to the chosen entry | place it behind the list, call `track(buttons)`, give the buttons the `MenuEntry` theme type |
+| `UiNav.go` / `UiWipe` | a leaning sheet sweeps over the old screen and off the new one; going to the main menu sweeps the other way | call `UiNav.go(get_tree(), path)`; never change scene directly. It reads the new screen from disk while the sheet sweeps in, and faint bands drift over the closed sheet (`wipe_band_*` in `ui_style.tres`) |
+| `UiHighlight` | one gold bar that travels to the chosen entry | place it behind the list, call `track(buttons)`, or `add_row(focus, row, words)` for a row with a slider or list in it, give the buttons the `MenuEntry` theme type |
+| `PopSheet` | what a pop-up stands on: darkens the screen and opens a leaning band or a sheet from the left | `PopSheet.make(content, shape)` as the pop-up's first child; `leave(screen)` when it closes, `open()` if it is only hidden in between |
 | `MenuBackdrop` | the moving sky | `UiTheme.swap_background(self)` returns it; `set_tint(color)` and `nudge(-1 or 1)` when the choice changes |
 | `GhostWord` | a huge faint word behind the hero | `show_word(text, side)` |
 | `UiFx.enter` | things slide in one after another | `UiFx.enter(nodes, Vector2(-150, 0))`; usable from the first moment |
 | `UiFx.focus_on_hover` | a moving pointer highlights an entry, a resting one doesn't | built into `MenuEntry`; call it on other buttons |
 | `UiSounds` | direction keys and gamepad tick like the mouse does | comes with `swap_background`, or `UiSounds.listen(self)` |
-| `SlantStrip`, `Slant` | the leaning dark strip and the leaning shape itself | put a Label in the strip; `Slant.fill` inside `_draw` |
+| `SlantStrip`, `Slant` | the leaning dark strip and the leaning shape itself | put a Label in the strip; `Slant.fill`, `.frame`, `.picture` and `.slice` inside `_draw`, `Slant.has` in `_has_point` |
+| `GridMark` | one gold frame that travels over a grid | lay it over the grid in the same box, `go_to(tile)`, `flash()` when picked |
+| `SlantButton`, `SlantButtonOff` | leaning button that turns gold when chosen; the second for one that can't be pressed yet | set as `theme_type_variation` |
 | `HeroView.closeness` | the hero stands closer, from the knees up | set it above 1 before `show_hero` |
+| `HeroView.swaps` | the old hero stays until the next is ready, then they change places; the model is made in the background | set it before `show_hero`; `swap_side` says which way |
 
 Three things to know. A `MenuEntry` button has no look of its own when it is highlighted: without a
 `UiHighlight` nobody sees which entry is chosen. Move things inside a container with

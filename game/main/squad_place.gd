@@ -19,7 +19,8 @@ var is_target := false:
 		queue_redraw()
 
 var _config := TeamSelectConfig.get_config()
-var _icon: CharacterIcon
+var _icon: CharacterIcon  # only for a hero without a picture
+var _picture: Texture2D
 var _over := Control.new()  # drawn above the portrait
 var _time := 0.0
 
@@ -35,6 +36,7 @@ func setup(place_mark: String, wide: bool, text_when_empty := "") -> void:
 	_icon = CharacterIcon.make(null, _config.place_portrait if wide else _config.small_place_portrait)
 	_icon.size = _icon.custom_minimum_size
 	_icon.position = Vector2.ONE * (custom_minimum_size.y - _icon.size.y) / 2.0  # tune-ok
+	_icon.leaning = true
 	_icon.visible = false
 	add_child(_icon)
 	_over.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -43,13 +45,18 @@ func setup(place_mark: String, wide: bool, text_when_empty := "") -> void:
 	add_child(_over)
 	focus_entered.connect(_show_focus.bind(true))
 	focus_exited.connect(_show_focus.bind(false))
-	mouse_entered.connect(grab_focus)
+	UiFx.focus_on_hover(self)
+
+
+## Only the leaning shape counts: the boxes of two neighbours overlap at their corners.
+func _has_point(point: Vector2) -> bool:
+	return Slant.has(Rect2(Vector2.ZERO, size), point)
 
 
 func set_hero(who: CharacterData) -> void:
 	hero = who
 	_icon.set_hero(who)
-	_icon.visible = who != null
+	refresh_look()
 	_redraw()
 
 
@@ -64,7 +71,10 @@ func pop() -> void:
 
 ## The look may have changed: draw the portrait again.
 func refresh_look() -> void:
+	_picture = CharacterIcon.texture_for(hero)
+	_icon.visible = hero != null and _picture == null
 	_icon.queue_redraw()
+	queue_redraw()
 
 
 func _resting_scale() -> float:
@@ -103,15 +113,17 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
+	var style := UiStyle.get_style()
 	var rect := Rect2(Vector2.ZERO, size)
-	draw_style_box(_config.panel_box(_config.panel_border, _config.panel_border_width), rect)
+	Slant.fill(self, rect, _config.panel_color if hero != null else style.strip_color)
+	if _picture != null:
+		var wide := custom_minimum_size.x > custom_minimum_size.y
+		Slant.picture(self, Rect2(0, 0, _config.place_portrait if wide else size.x, size.y), _picture, Color.WHITE,
+				CharacterIcon.face_for(hero), _config.place_face_size, _config.place_face_middle, size.y)
+	Slant.frame(self, rect, style.text_main if hero != null else _config.panel_border, _config.panel_border_width)
 	if is_target:
-		var gold := UiStyle.get_style().accent
 		var wave := 0.5 + 0.5 * cos(_time * TAU / _config.target_pulse_time)  # tune-ok
-		gold.a = lerpf(_config.target_pulse_low, 1.0, wave)
-		var edge := _config.panel_box(gold, _config.picked_border_width)
-		edge.draw_center = false
-		draw_style_box(edge, rect)
+		Slant.frame(self, rect, Color(style.accent, lerpf(_config.target_pulse_low, 1.0, wave)), _config.picked_border_width)
 
 
 func _paint_elements(from: Vector2) -> void:
@@ -132,26 +144,15 @@ func _draw_front() -> void:
 		var y := (size.y + font.get_ascent(size_px) - font.get_descent(size_px)) / 2.0  # tune-ok
 		_over.draw_string(font, Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, size_px, style.text_dim)
 	else:
-		var frame := _config.panel_box(style.accent, _config.panel_border_width)
-		frame.draw_center = false
-		_over.draw_style_box(frame, rect)
-		var badge := Rect2(size.x - _config.badge_side, 0, _config.badge_side, _config.badge_side)
-		_over.draw_rect(badge, style.accent)
-		var y := badge.position.y + (badge.size.y + font.get_ascent(small_text) - font.get_descent(small_text)) / 2.0  # tune-ok
-		_over.draw_string(font, Vector2(badge.position.x, y), mark, HORIZONTAL_ALIGNMENT_CENTER, badge.size.x,
-				small_text, style.bg_top)
+		RosterGrid.draw_place_badge(_over, rect, mark, small_text)
 		if wide:
-			var left := _icon.position.x * 2.0 + _icon.size.x  # tune-ok
+			var left := _config.place_portrait + _config.padding
 			var name_y := size.y / 2.0  # tune-ok
 			_over.draw_string(font, Vector2(left, name_y), RosterGrid.short_name(hero), HORIZONTAL_ALIGNMENT_LEFT,
-					size.x - left - _icon.position.x, _config.body_font_size, style.text_main)
-		_paint_elements(Vector2(_icon.position.x * 2.0 + _icon.size.x, size.y / 2.0 + _config.row_gap) if wide  # tune-ok
-				else Vector2(0, size.y - _config.element_side))
+					size.x - left, _config.body_font_size, style.text_main)
+			_paint_elements(Vector2(left - _config.row_gap, name_y + _config.row_gap))
+		else:
+			_paint_elements(Vector2(-style.slant * (size.y - _config.element_side) / 2.0 + _config.badge_inset,
+					size.y - _config.element_side - _config.badge_inset))
 	if has_focus():
-		var out := rect.grow(_config.focus_gap)
-		var length := _config.focus_corner_length
-		for corner: Vector2 in [Vector2.ZERO, Vector2(1, 0), Vector2(0, 1), Vector2.ONE]:
-			var at := out.position + out.size * corner
-			var inward := Vector2.ONE - corner * 2.0  # tune-ok
-			_over.draw_polyline(PackedVector2Array([at + Vector2(inward.x * length, 0), at,
-					at + Vector2(0, inward.y * length)]), style.accent, _config.focus_border_width)
+		Slant.frame(_over, rect.grow(_config.focus_gap), style.accent, _config.focus_border_width)
