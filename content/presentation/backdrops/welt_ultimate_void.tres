@@ -387,7 +387,7 @@ light = SubResource("off")
 
 [sub_resource type="Resource" id="k11"]
 script = ExtResource("key")
-at = 4.89
+at = 4.78
 sky_top = Color(0.003, 0.001, 0.006, 1)
 sky_middle = Color(0.003, 0.001, 0.006, 1)
 sky_horizon = Color(0.003, 0.001, 0.006, 1)
@@ -402,7 +402,7 @@ light = SubResource("off")
 
 [sub_resource type="Resource" id="k12"]
 script = ExtResource("key")
-at = 4.89
+at = 4.78
 sky_top = Color(0.012, 0.002, 0.03, 1)
 sky_middle = Color(0.012, 0.002, 0.03, 1)
 sky_horizon = Color(0.012, 0.002, 0.03, 1)
