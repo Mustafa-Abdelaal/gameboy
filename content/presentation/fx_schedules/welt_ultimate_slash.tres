@@ -6,11 +6,12 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_space.tscn" id="welt_ult_space"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_embers.tscn" id="welt_ult_embers"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_lens.tscn" id="welt_ult_lens"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_flare.tscn" id="welt_ult_flare"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_torn.tscn" id="welt_ult_plate_torn"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_scar.tscn" id="welt_ult_scar"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_dim.tscn" id="welt_ult_dim"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_strike.tscn" id="welt_ult_strike"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_fade.tscn" id="welt_ult_fade"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_face.tscn" id="welt_ult_glass_face"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -44,11 +45,10 @@ bone = &"Head"
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
-scene = ExtResource("welt_ult_flare")
+scene = ExtResource("welt_ult_plate_torn")
 start = 8.42
-seconds = 0.25
+seconds = 0.24
 attach = 5
-scale = 4.0
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
@@ -82,6 +82,13 @@ seconds = 0.78
 attach = 5
 offset = Vector3(0.0, 0.0, -0.4)
 
+[sub_resource type="Resource" id="welt_ult_glass_face_entry"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_glass_face")
+start = 8.1
+seconds = 0.55
+attach = 5
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("welt_ult_glass_face_entry")])

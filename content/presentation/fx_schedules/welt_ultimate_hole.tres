@@ -2,16 +2,14 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_hole.tscn" id="welt_ult_hole"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_hole.tscn" id="plate_hole"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-scene = ExtResource("welt_ult_hole")
-start = 4.3
-seconds = 1.65
+scene = ExtResource("plate_hole")
+start = 4.37
+seconds = 1.39
 attach = 5
-offset = Vector3(0, 0, -30)
-scale = 3.0
 
 [resource]
 script = ExtResource("schedule")

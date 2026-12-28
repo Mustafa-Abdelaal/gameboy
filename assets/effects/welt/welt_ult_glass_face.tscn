@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/welt/plates/welt_shade_plate.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+render_priority = -5
+shader = ExtResource("shader")
+shader_parameter/glass = Color(0.8, 0.75, 0.9, 1)
+shader_parameter/press = 3.0
+shader_parameter/skin = 0.93
+shader_parameter/seconds = 0.55
+
+[sub_resource type="QuadMesh" id="sheet"]
+material = SubResource("look")
+size = Vector2(1, 1)
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.55]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="WeltUltGlassFace" type="Node3D"]
+metadata/warm_up = true
+
+[node name="Sheet0" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+custom_aabb = AABB(-50, -50, -50, 100, 100, 100)
+mesh = SubResource("sheet")
+instance_shader_parameters/age = 0.0
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"
