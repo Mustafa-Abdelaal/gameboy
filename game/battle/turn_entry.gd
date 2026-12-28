@@ -9,6 +9,7 @@ extends Control
 var unit: Combatant
 var token := ""
 var is_current := false
+var is_ult := false  # the extra entry of an ultimate: a mark where the action value stands
 var _hud: HudConfig
 var _style := StyleBoxFlat.new()
 var _portrait_style := StyleBoxFlat.new()
@@ -56,7 +57,17 @@ func setup(combatant: Combatant, hud: HudConfig, config: BattlePresentationConfi
 
 
 func _edge_color() -> Color:
-	return _hud.card_active_color if is_current else _hud.panel_border_color
+	return _hud.card_active_color if is_current or is_ult else _hud.panel_border_color
+
+
+func mark_ultimate() -> void:
+	is_ult = true
+	_wait.remove_from_group(CompactHud.HIDE_GROUP)  # the mark stays on a small screen
+	_wait.modulate.a = 1.0
+	_wait.text = _hud.rail_ult_text
+	_wait.add_theme_color_override("font_color", _hud.card_active_color)
+	_style.border_color = _edge_color()
+	_layout()
 
 
 func set_current(on: bool) -> void:

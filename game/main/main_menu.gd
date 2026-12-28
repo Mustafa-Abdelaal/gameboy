@@ -44,6 +44,7 @@ func _apply_saved_settings() -> void:
 	if _settings_applied:
 		return
 	_settings_applied = true
+	WindowFit.apply_sharp_at_start(get_tree().root, OS.get_cmdline_user_args())
 	var s := SaveStore.load_settings()
 	if s["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

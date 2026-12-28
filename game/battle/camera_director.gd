@@ -38,6 +38,8 @@ var camera: Camera3D
 var rig: CameraRig
 ## The battle's simulation and its unit views (key -> CombatantView), for the show_* helpers.
 var sim: BattleSim
+## The hero whose ultimate has the view, else null: picking frames from behind him, not the current actor.
+var ult_focus: Combatant
 var views: Dictionary = {}
 ## Unit key -> body height in metres (BodyMeasure), for shots and keys that scale by size.
 var body_heights: Dictionary = {}
@@ -625,7 +627,7 @@ func show_actor(actor: Combatant, shot_name: StringName, animate: bool, action: 
 	if shot == null:
 		return
 	var ctx := Context.make(BattleCamera.centroid(_homes(sim.party)), _enemy_centre())
-	if actor != null and actor.is_party() and not actor.in_back_row and views.has(actor.key):
+	if actor != null and actor.is_party() and (not actor.in_back_row or actor == ult_focus) and views.has(actor.key):
 		ctx.anchor = views[actor.key].home_position
 		ctx.anchor_key = actor.key
 	elif actor != null and not actor.is_party() and views.has(actor.key):
@@ -703,8 +705,8 @@ func show_turn(actor: Combatant, animate: bool) -> void:
 func show_pick(selected: Combatant) -> void:
 	if rig == null or sim == null or not staged or selected == null or not views.has(selected.key):
 		return
-	var actor := sim.current_actor()
-	if actor == null or not actor.is_party() or actor.in_back_row or not views.has(actor.key):
+	var actor := ult_focus if ult_focus != null else sim.current_actor()
+	if actor == null or not actor.is_party() or (actor.in_back_row and actor != ult_focus) or not views.has(actor.key):
 		return
 	show_actor(actor, &"target_pick", true, null, selected)
 

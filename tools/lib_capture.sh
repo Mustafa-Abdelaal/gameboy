@@ -1,6 +1,7 @@
 # Shared by tools/screenshot.sh and tools/capture_clip.sh (sourced, not run).
 # capture_run <project_root> "<extra engine args>" <args after -- ...>
 # Runs the Linux Godot invisibly: xvfb-run (virtual 1920x1080 screen) + Forward+ on lavapipe.
+# Every run gets the user arg --capture, so the game keeps the 3D picture at 100% (WindowFit.apply_sharp_at_start).
 # CAPTURE_GPU=1: the Windows Godot films with the graphics card instead, on a second Windows desktop that is never shown.
 
 CAPTURE_GPU_DIR="${CAPTURE_GPU_DIR:-/mnt/f/Caches/gameboy-gpu}"
@@ -24,7 +25,7 @@ capture_run() {
     export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
   fi
   # shellcheck disable=SC2086
-  xvfb-run -a -s "-screen 0 1920x1080x24" "$bin" --path "$root" --resolution ${CAPTURE_RES:-1920x1080} $engine_args "$@" \
+  xvfb-run -a -s "-screen 0 1920x1080x24" "$bin" --path "$root" --resolution ${CAPTURE_RES:-1920x1080} $engine_args "$@" --capture \
     2> >(grep -v "freedreno\|libasound\|libpulse\|audio drivers failed\|audio_driver.cpp" >&2)
 }
 
@@ -55,7 +56,7 @@ _capture_run_gpu() {
     echo "appdata=$(wslpath -w "$CAPTURE_GPU_DIR/_user")"
     echo "max=${CAPTURE_GPU_MAX:-900}"
     for word in --path "$(wslpath -m "$root")" --rendering-driver "${CAPTURE_GPU_DRIVER:-vulkan}" --audio-driver Dummy --disable-vsync \
-        --resolution "${CAPTURE_RES:-1920x1080}" $engine_args "$@"; do
+        --resolution "${CAPTURE_RES:-1920x1080}" $engine_args "$@" --capture; do
       case "$word" in
         --*=/*) word="${word%%=*}=$(_capture_win_path "${word#*=}")" ;;
         /*) word="$(_capture_win_path "$word")" ;;

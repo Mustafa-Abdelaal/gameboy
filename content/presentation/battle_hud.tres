@@ -31,6 +31,7 @@ rail_slide_time = 0.35
 rail_font_size = 24
 rail_letter_font_size = 22
 rail_wait_font_size = 20
+rail_ult_text = "ULT"
 rail_party_color = Color(0.4, 0.75, 1, 1)
 rail_enemy_color = Color(0.95, 0.4, 0.4, 1)
 rail_back_alpha = 0.55
