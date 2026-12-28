@@ -1286,6 +1286,7 @@ func _keeps_stage() -> bool:
 ## Debug hot reload (F9): re-reads every file in content/ and restarts.
 func reload_content() -> void:
 	if _warmup != null:
+		_warmup.set_scenes.clear()
 		_warmup.schedule_scenes.clear()  # a held scene would bring its old look back from the cache
 	Content.reload()
 	ToonLook.clear_cache()  # reloaded presets are new objects; drop the old materials and textures
