@@ -55,7 +55,7 @@ cooldown = 0.1
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("2_ent")
 key = &"defeat"
-path = "res://assets/audio/sfx/defeat.wav"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_combat_lose_01.ogg"
 volume_db = 0.0
 pitch_random = 0.0
 duck_seconds = 3.0
@@ -247,10 +247,9 @@ pitch_random = 0.03
 [sub_resource type="Resource" id="e27"]
 script = ExtResource("2_ent")
 key = &"node_select"
-path = "res://assets/audio/sfx/kenney/maximize_003.ogg"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_common_gamepad_item_select_01.ogg"
 volume_db = -6.0
-pitch_random = 0.04
-variants = Array[String](["res://assets/audio/sfx/kenney/maximize_006.ogg"])
+pitch_random = 0.0
 layers = Array[StringName]([&"ui_hover"])
 cooldown = 0.1
 bus = &"UI"
@@ -274,10 +273,9 @@ cooldown = 0.05
 [sub_resource type="Resource" id="e30"]
 script = ExtResource("2_ent")
 key = &"shop_buy"
-path = "res://assets/audio/sfx/kenney/select_006.ogg"
-volume_db = -4.0
-pitch_random = 0.03
-variants = Array[String](["res://assets/audio/sfx/kenney/select_007.ogg"])
+path = "res://assets/audio/sfx/ui/Ev_sfx_common_unlock_01.ogg"
+volume_db = -5.0
+pitch_random = 0.0
 layers = Array[StringName]([&"skill_point"])
 cooldown = 0.1
 bus = &"UI"
@@ -285,9 +283,9 @@ bus = &"UI"
 [sub_resource type="Resource" id="e31"]
 script = ExtResource("2_ent")
 key = &"skill_point"
-path = "res://assets/audio/sfx/skill_point.wav"
-volume_db = -6.0
-pitch_random = 0.03
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_common_word_click_01.ogg"
+volume_db = -1.5
+pitch_random = 0.02
 cooldown = 0.08
 
 [sub_resource type="Resource" id="e32"]
@@ -312,10 +310,9 @@ cooldown = 0.08
 [sub_resource type="Resource" id="e34"]
 script = ExtResource("2_ent")
 key = &"swap"
-path = "res://assets/audio/sfx/kenney/switch_004.ogg"
-volume_db = -8.0
-pitch_random = 0.05
-variants = Array[String](["res://assets/audio/sfx/kenney/toggle_002.ogg"])
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_common_gamepad_roulette_select_01.ogg"
+volume_db = -2.5
+pitch_random = 0.02
 layers = Array[StringName]([&"ui_hover"])
 cooldown = 0.1
 
@@ -342,63 +339,57 @@ cooldown = 0.12
 [sub_resource type="Resource" id="e37"]
 script = ExtResource("2_ent")
 key = &"turn_start"
-path = "res://assets/audio/sfx/kenney/switch_002.ogg"
-volume_db = -3.0
-pitch_random = 0.04
-variants = Array[String](["res://assets/audio/sfx/kenney/switch_004.ogg", "res://assets/audio/sfx/kenney/toggle_001.ogg"])
-volume_random_db = 2.0
+path = "res://assets/audio/sfx/ui/Ev_sfx_combat_common_mode_check_start_01.ogg"
+volume_db = -6.0
+pitch_random = 0.0
+volume_random_db = 1.0
 cooldown = 0.2
 
 [sub_resource type="Resource" id="e38"]
 script = ExtResource("2_ent")
 key = &"ui_back"
-path = "res://assets/audio/sfx/kenney/back_001.ogg"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_common_cancel_01.ogg"
 volume_db = -6.0
-pitch_random = 0.04
-variants = Array[String](["res://assets/audio/sfx/kenney/back_002.ogg", "res://assets/audio/sfx/kenney/back_003.ogg", "res://assets/audio/sfx/kenney/back_004.ogg"])
-volume_random_db = 2.0
+pitch_random = 0.02
+volume_random_db = 1.0
 cooldown = 0.05
 bus = &"UI"
 
 [sub_resource type="Resource" id="e39"]
 script = ExtResource("2_ent")
 key = &"ui_click"
-path = "res://assets/audio/sfx/kenney/click_001.ogg"
-volume_db = 2.0
-pitch_random = 0.04
-variants = Array[String](["res://assets/audio/sfx/kenney/click_002.ogg", "res://assets/audio/sfx/kenney/click_003.ogg", "res://assets/audio/sfx/kenney/click_004.ogg", "res://assets/audio/sfx/kenney/click_005.ogg"])
-volume_random_db = 2.0
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_global_common_click_01.ogg"
+volume_db = -1.5
+pitch_random = 0.02
+volume_random_db = 1.0
 cooldown = 0.03
 bus = &"UI"
 
 [sub_resource type="Resource" id="e40"]
 script = ExtResource("2_ent")
 key = &"ui_confirm"
-path = "res://assets/audio/sfx/kenney/confirmation_001.ogg"
-volume_db = -6.0
-pitch_random = 0.03
-variants = Array[String](["res://assets/audio/sfx/kenney/confirmation_002.ogg", "res://assets/audio/sfx/kenney/confirmation_003.ogg", "res://assets/audio/sfx/kenney/confirmation_004.ogg"])
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_common_confirm_01.ogg"
+volume_db = -3.0
+pitch_random = 0.0
 cooldown = 0.08
 bus = &"UI"
 
 [sub_resource type="Resource" id="e41"]
 script = ExtResource("2_ent")
 key = &"ui_error"
-path = "res://assets/audio/sfx/kenney/error_001.ogg"
-volume_db = -8.0
-pitch_random = 0.03
-variants = Array[String](["res://assets/audio/sfx/kenney/error_002.ogg"])
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_maze_warning_01.ogg"
+volume_db = -8.5
+pitch_random = 0.0
 cooldown = 0.15
 bus = &"UI"
 
 [sub_resource type="Resource" id="e42"]
 script = ExtResource("2_ent")
 key = &"ui_hover"
-path = "res://assets/audio/sfx/kenney/tick_001.ogg"
-volume_db = -6.0
-pitch_random = 0.05
-variants = Array[String](["res://assets/audio/sfx/kenney/tick_002.ogg", "res://assets/audio/sfx/kenney/tick_004.ogg"])
-volume_random_db = 3.0
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_common_gamepad_focus_transfer_01.ogg"
+volume_db = -11.5
+pitch_random = 0.02
+volume_random_db = 1.0
 bus = &"UI"
 
 [sub_resource type="Resource" id="e43"]
@@ -425,7 +416,7 @@ cooldown = 0.3
 [sub_resource type="Resource" id="e45"]
 script = ExtResource("2_ent")
 key = &"victory"
-path = "res://assets/audio/sfx/victory.wav"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_combat_win_01.ogg"
 volume_db = 0.0
 pitch_random = 0.0
 duck_seconds = 3.5
@@ -433,8 +424,8 @@ duck_seconds = 3.5
 [sub_resource type="Resource" id="e46"]
 script = ExtResource("2_ent")
 key = &"wave_start"
-path = "res://assets/audio/sfx/wave_start.wav"
-volume_db = -6.0
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_combat_start_01.ogg"
+volume_db = -6.5
 pitch_random = 0.0
 
 [sub_resource type="Resource" id="e47"]
@@ -974,35 +965,35 @@ cooldown = 0.1
 [sub_resource type="Resource" id="e_ui_select"]
 script = ExtResource("2_ent")
 key = &"ui_select"
-path = "res://assets/audio/sfx/kenney/select_002.ogg"
-volume_db = -8.0
-pitch_random = 0.04
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_common_select_01.ogg"
+volume_db = -3.0
+pitch_random = 0.02
 cooldown = 0.03
 bus = &"UI"
 
 [sub_resource type="Resource" id="e_ui_tick"]
 script = ExtResource("2_ent")
 key = &"ui_tick"
-path = "res://assets/audio/sfx/kenney/tick_002.ogg"
-volume_db = -9.0
-pitch_random = 0.04
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_common_slider_plus_01.ogg"
+volume_db = -7.0
+pitch_random = 0.02
 cooldown = 0.04
 bus = &"UI"
 
 [sub_resource type="Resource" id="e_ui_denied"]
 script = ExtResource("2_ent")
 key = &"ui_denied"
-path = "res://assets/audio/sfx/kenney/impactSoft_medium_000.ogg"
-volume_db = -8.0
-pitch_random = 0.03
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_common_unselect_01.ogg"
+volume_db = -5.0
+pitch_random = 0.02
 cooldown = 0.15
 bus = &"UI"
 
 [sub_resource type="Resource" id="e_ult_ready"]
 script = ExtResource("2_ent")
 key = &"ult_ready"
-path = "res://assets/audio/sfx/kenney/highUp.ogg"
-volume_db = -10.0
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_battlePass_lightCone_select_01.ogg"
+volume_db = -4.5
 pitch_random = 0.0
 cooldown = 0.5
 bus = &"UI"
@@ -1010,20 +1001,18 @@ bus = &"UI"
 [sub_resource type="Resource" id="ui_open"]
 script = ExtResource("2_ent")
 key = &"ui_open"
-path = "res://assets/audio/sfx/swoosh/swing_light_a.wav"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_common_popup_open_01.ogg"
 volume_db = -12.0
-pitch_random = 0.04
-variants = Array[String](["res://assets/audio/sfx/swoosh/swing_light_b.wav"])
+pitch_random = 0.0
 cooldown = 0.08
 bus = &"UI"
 
 [sub_resource type="Resource" id="ui_screen"]
 script = ExtResource("2_ent")
 key = &"ui_screen"
-path = "res://assets/audio/sfx/swoosh/slash_a.wav"
-volume_db = -11.0
-pitch_random = 0.05
-variants = Array[String](["res://assets/audio/sfx/swoosh/slash_b.wav", "res://assets/audio/sfx/swoosh/slash_c.wav"])
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_common_gamepad_scene_open_01.ogg"
+volume_db = -6.5
+pitch_random = 0.0
 cooldown = 0.15
 bus = &"UI"
 
