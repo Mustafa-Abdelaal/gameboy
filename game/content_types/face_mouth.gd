@@ -1,7 +1,7 @@
 class_name FaceMouth
 extends Resource
 ## How a face speaks: the shapes that open its mouth and by how much, laid over the expression of the moment.
-## Part of a FaceSet (content/presentation/face_expressions.tres). When the mouth opens is MouthTimings.
+## Part of a FaceSet (content/presentation/faces/<hero>.tres). When the mouth opens is MouthTimings.
 
 ## Face shape -> its strength when the mouth is fully open.
 @export var open_shapes: Dictionary[StringName, float] = {}

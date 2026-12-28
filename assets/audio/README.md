@@ -1,6 +1,6 @@
 # Audio
 
-Sounds are now layered: the map in `content/audio/audio.tres` gives each event a main file, extra variants
+Sounds are now layered: the sound map (`content/audio/audio.tres`, plus one file per hero in `content/audio/sounds/`) gives each event a main file, extra variants
 (random pick), layers (other entries played together) and per-sound volume, pitch, cooldown, bus and music ducking.
 - `sfx/kenney/`: CC0 Kenney impact, interface and digital sounds (credits in `docs/assets.md`).
 - `sfx/swoosh/`: whooshes made by `tools/make_swoosh_sounds.py`.
@@ -72,7 +72,7 @@ Every one of these six heroes also has `<hero>_<moment>.wav` files (battle start
 
 Five lines are cut from real clips of her Japanese voice (actor Kikuko Inoue). The other seven were spoken on this PC by a free voice model copying those clips. In `alice/voice/`, one file per line, mono 16-bit WAV. The list of lines, which are real, the mood of each and where it plays: `pipeline/alice/voice/lines.md`. Make them again, or add one: `tools/voice/voice.sh`, skill `voice-lines`. How far her mouth opens during each file: `content/audio/mouth/alice.tres`.
 
-## Welt voice and enemy sounds (from Honkai: Star Rail, exported 2026-12-18; wired through content/audio/audio.tres and the skins)
+## Welt voice and enemy sounds (from Honkai: Star Rail, exported 2026-12-18; wired through content/audio/ and the skins)
 
 All mono 16-bit WAV, named `<Wwise event name>_NN.wav` (the numbers are the resolver's, so there are gaps). Event names and when each animation fires them come from TurnBasedGameData commit `957e082a`, files `Config/ConfigAnimEvents/.../*_Audio_AnimEvent.json` and `Config/ConfigAbility/Monster/*_Ability.json`.
 
@@ -104,7 +104,7 @@ To export again: give `tools/hsr_audio/resolve_event.py` one folder holding link
 
 ## Battle voice coverage (what is in the repo, 2026-12-19)
 
-Each cell is the key in `content/audio/audio.tres`, then the event name. "-" means nothing is in the repo; the game files were not searched for it.
+Each cell is the key in `content/audio/sounds/<hero>.tres`, then the event name. "-" means nothing is in the repo; the game files were not searched for it.
 
 | Moment | Welt | Saber | Archer | Mydei |
 |---|---|---|---|---|

@@ -90,7 +90,7 @@ Placing a line:
 
 ## 5. The mouth
 
-`content/presentation/face_expressions.tres`, the hero's `Mouth_<hero>` block: `open_shapes` (which face shape opens and how
+`content/presentation/faces/<hero>.tres`, the hero's `Mouth_<hero>` block: `open_shapes` (which face shape opens and how
 far), `keep_expression` (how much of the smile's own mouth stays while she speaks; lower = words easier to see), `close_seconds`. `wire` makes the block once and never
 overwrites it. A new hero without `Mouth_A01`: put in the shape that opens the mouth (`docs/pipeline/face-expressions.md`).
 
@@ -107,11 +107,11 @@ tools/voice/voice.sh <hero> film <film.avi> <out.png> [--at 300,306,312] [--crop
 `game/battle/voice_director.gd` speaks them; how often and which wins: `content/presentation/voice_rules.tres`. A new hero needs
 data only. Do all of it for each file, and leave out a moment the hero has no line for (it stays quiet):
 - `assets/audio/<hero>/voice/<hero>_<moment>.wav` (turn start: `_1`, `_2`), Japanese, and its row in `docs/assets.md`.
-- `content/audio/audio.tres`: a sound with key `<hero>_vo_<moment>`, bus `Voice`, `priority` 1 (so moves and hurts replace it). Its
+- `content/audio/sounds/<hero>.tres`: a sound with key `<hero>_vo_<moment>`, bus `Voice`, `priority` 1 (so moves and hurts replace it). Its
   sub_resource id starts `moment_`, never `vo_`: `wire` deletes `vo_<hero>_*` blocks that lines.md doesn't name.
-- `content/audio/subtitles.tres`: an entry for the same key, the English for each file.
+- `content/audio/subtitles/<hero>.tres`: an entry for the same key, the English for each file.
 - The default skin's `moment_voice_sounds`: moment -> key. A skin with this one as its base speaks them by itself.
-- A face with a `Mouth_A01` shape: `tools/voice/moments.py <hero>`, after the sounds are in audio.tres.
+- A face with a `Mouth_A01` shape: `tools/voice/moments.py <hero>`, after the sounds are in the hero's file.
 Then the content check names any missing file or subtitle.
 
 ## 6. Check

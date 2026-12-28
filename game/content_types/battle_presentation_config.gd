@@ -121,7 +121,7 @@ extends Resource
 @export var toast_duration: float
 
 ## The boss's arrival in a fixed fight's later wave (same arena): it plays its entrance moment while the
-## camera rig's `boss_move` runs. Sound keys of content/audio/audio.tres; an empty name = none.
+## camera rig's `boss_move` runs. Sound keys of content/audio/; an empty name = none.
 @export var boss_music_key: StringName  # replaces the battle music until the battle restarts or is left
 @export var boss_arrival_sound: StringName
 @export var boss_phase_music_key: StringName  # takes over from boss_music_key when the boss enters a later phase
@@ -163,20 +163,17 @@ extends Resource
 @export var move_total_hold: float
 
 @export_group("Statuses")
-## Font size of the text on a status chip over a unit, and on a hero card.
+## Font size of the BROKEN / layers words on a unit's tag.
 @export var chip_font_size: int
-## Same, on the small back-row cards.
-@export var chip_font_size_small: int
-## Gap between chips, and the room kept for the chip row so bars do not jump.
+## Gap between status icons.
 @export var chip_spacing: int
-@export var chip_row_height: float
 ## Size of the short text pop ("Bleed", "Shield") when a status lands.
 @export var status_pop_font_size: int
 ## Size of the damage-over-time and shield numbers (a bit smaller than hits).
 @export var dot_font_size: int
 
 @export_group("Colors")
-## Chip background for a buff and for a debuff, and its text.
+## Status icon background for a buff and for a debuff, and the numbers on it.
 @export var status_good_color: Color
 @export var status_bad_color: Color
 @export var status_text_color: Color

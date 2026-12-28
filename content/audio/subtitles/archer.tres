@@ -1,0 +1,163 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("2_ent")
+key = &"archer_vo_attack"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; wordless: Ev_vo_avatar_atk_cast_archer_06
+"Ev_vo_avatar_atk_cast_archer_06": "",
+; wordless: Ev_vo_avatar_atk_cast_archer_07
+"Ev_vo_avatar_atk_cast_archer_07": "",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_archer_08
+"Ev_vo_avatar_atk_cast_archer_08": "Kanshou! Bakuya!"
+}
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("2_ent")
+key = &"archer_vo_skill"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_archer_03
+"Ev_vo_avatar_skill_cast01_archer_03": "Caladbolg!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_archer_04
+"Ev_vo_avatar_skill_cast01_archer_04": "Caladbolg!"
+}
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("2_ent")
+key = &"archer_vo_ult"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_archer_01
+"Ev_vo_avatar_ultra_skill_cast_archer_01": "Unlimited Blade Works!",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_archer_02
+"Ev_vo_avatar_ultra_skill_cast_archer_02": "Unlimited Blade Works!"
+}
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("2_ent")
+key = &"archer_vo_hurt"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_archer_06
+"Ev_vo_avatar_hit_light_archer_06": "",
+; Japanese, meaning checked: Ev_vo_avatar_hit_light_archer_07
+"Ev_vo_avatar_hit_light_archer_07": "Is that all...?",
+; wordless: Ev_vo_avatar_hit_light_archer_09
+"Ev_vo_avatar_hit_light_archer_09": ""
+}
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("2_ent")
+key = &"archer_vo_hurt_heavy"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_archer_01
+"Ev_vo_avatar_hit_heavy_archer_01": "",
+; Japanese, meaning checked: Ev_vo_avatar_hit_heavy_archer_02
+"Ev_vo_avatar_hit_heavy_archer_02": "Head-on again...",
+; wordless: Ev_vo_avatar_hit_heavy_archer_03
+"Ev_vo_avatar_hit_heavy_archer_03": ""
+}
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("2_ent")
+key = &"archer_vo_die"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_die_archer_03
+"Ev_vo_avatar_die_archer_03": "I am... defeated...",
+; wordless: Ev_vo_avatar_die_archer_04
+"Ev_vo_avatar_die_archer_04": ""
+}
+
+[sub_resource type="Resource" id="moment_archer_battle_start"]
+script = ExtResource("2_ent")
+key = &"archer_vo_battle_start"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_battle_start": "...Well, what will you do?"
+}
+
+[sub_resource type="Resource" id="moment_archer_turn_start"]
+script = ExtResource("2_ent")
+key = &"archer_vo_turn_start"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_turn_start_1": "My turn? Honestly, always something.",
+"archer_turn_start_2": "Hmph. You never learn."
+}
+
+[sub_resource type="Resource" id="moment_archer_weakness_break"]
+script = ExtResource("2_ent")
+key = &"archer_vo_weakness_break"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_weakness_break": "The time is ripe. I will cut off this calamity."
+}
+
+[sub_resource type="Resource" id="moment_archer_revived"]
+script = ExtResource("2_ent")
+key = &"archer_vo_revived"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_revived": "I made a sorry sight. I'll make up for it!"
+}
+
+[sub_resource type="Resource" id="moment_archer_healed"]
+script = ExtResource("2_ent")
+key = &"archer_vo_healed"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_healed": "You are reliable. Good call."
+}
+
+[sub_resource type="Resource" id="moment_archer_battle_won"]
+script = ExtResource("2_ent")
+key = &"archer_vo_battle_won"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_battle_won": "I expected a bit more of a fight."
+}
+
+[sub_resource type="Resource" id="moment_archer_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"archer_vo_ultimate_ready"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+"archer_ultimate_ready": "I am the bone of my sword."
+}
+
+[sub_resource type="Resource" id="archer_light_line"]
+script = ExtResource("2_ent")
+key = &"archer_vo_light"
+speaker = "Archer"
+color = Color(1, 0.45, 0.4, 1)
+lines = {
+; Japanese, meaning checked (kakuyoku sanren): Ev_vo_avatar_atk02_cast_archer_02
+"Ev_vo_avatar_atk02_cast_archer_02": "Triple Crane Wings!",
+; Japanese, meaning checked (senzan dansui): Ev_vo_avatar_atk02_cast_archer_01
+"Ev_vo_avatar_atk02_cast_archer_01": "Pierce the mountain, split the water!"
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"archer"
+entries = Array[ExtResource("2_ent")]([SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_archer_ultimate_ready"), SubResource("archer_light_line")])

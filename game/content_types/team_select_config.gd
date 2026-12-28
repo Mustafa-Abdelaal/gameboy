@@ -25,7 +25,6 @@ static var _cached: TeamSelectConfig
 @export var tile_gap: int = 0
 ## Empty edge around the grid, so the focus brackets are not cut off.
 @export var grid_padding: int = 0
-@export var portrait_side: float = 0.0
 @export var name_font_size: int = 0
 @export var badge_side: float = 0.0
 @export var element_side: float = 0.0
@@ -34,6 +33,18 @@ static var _cached: TeamSelectConfig
 @export var focus_gap: float = 0.0
 @export var focus_corner_length: float = 0.0
 @export var weapon_tile_size: Vector2
+## The dark strip at the bottom of a weapon tile: stars and class, then the name on up to two lines.
+@export var weapon_strip_height: float = 0.0
+## How much of the element's colour the lower part of a tile takes (0 to 1).
+@export var tile_tint: float = 0.0
+@export var tile_name_height: float = 0.0
+## Every hero's face, brows to chin, is this tall in a tile, and its middle sits this far under the tile's top.
+@export var face_size: float = 0.0
+@export var face_middle: float = 0.0
+## How far a badge sits inside the tile's corner.
+@export var badge_inset: float = 0.0
+## How strongly a tile lights up at the moment it is picked (0 to 1).
+@export var tile_flash: float = 0.0
 @export var blocked_opacity: float = 0.0
 @export var shake_distance: float = 0.0
 @export var shake_time: float = 0.0
@@ -42,6 +53,8 @@ static var _cached: TeamSelectConfig
 @export var chip_size: Vector2
 @export var chip_gap: int = 0
 @export var chip_icon_side: float = 0.0
+## How light the chip in use is behind its icon (0 to 1).
+@export var chip_on_light: float = 0.0
 
 @export_group("Looks panel")
 ## How much the rest of the screen darkens while the looks panel is open (0 to 1).
@@ -57,6 +70,14 @@ static var _cached: TeamSelectConfig
 @export var model_rest_time: float = 0.0
 @export var model_fade_time: float = 0.0
 @export var standin_side: float = 0.0
+## Where the view swaps heroes (team select): the highlight's rest before the next hero is made, the
+## seconds the two take to change places, and how far they slide.
+@export var swap_rest_time: float = 0.0
+@export var swap_time: float = 0.0
+@export var swap_slide: float = 0.0
+## Another look of the same hero: how white the figure flashes (1 = plain white) and how long it takes to fade.
+@export var look_flash: float = 0.0
+@export var look_flash_time: float = 0.0
 ## Picture shown for a hero without a portrait; %s is the hero id.
 @export var splash_path: String
 @export var view_name_font_size: int = 0
@@ -69,6 +90,9 @@ static var _cached: TeamSelectConfig
 @export var small_place_side: float = 0.0
 @export var place_portrait: float = 0.0
 @export var small_place_portrait: float = 0.0
+## The same two for a face in a squad place.
+@export var place_face_size: float = 0.0
+@export var place_face_middle: float = 0.0
 ## The number in an empty front place.
 @export var place_mark_font_size: int = 0
 ## A hero arriving grows from this scale in this many seconds.
@@ -79,6 +103,10 @@ static var _cached: TeamSelectConfig
 @export var target_pulse_low: float = 0.0
 
 @export_group("Screen")
+## How close the hero stands (1 = the whole body, more = seen from about the thigh up).
+@export var stage_closeness: float = 0.0
+## How much of the hero's element colour the background takes (0 to 1).
+@export var backdrop_share: float = 0.0
 ## The tiles pop in one after another, this far apart, all started within `pop_total` seconds.
 @export var pop_stagger: float = 0.0
 @export var pop_total: float = 0.0
@@ -94,9 +122,30 @@ static var _cached: TeamSelectConfig
 @export var heading_font_size: int = 0
 @export var body_font_size: int = 0
 @export var caption_font_size: int = 0
+## The coloured line down the left side of the info panel.
+@export var info_edge_width: int = 0
+## Space beside the text in a leaning box (stat boxes, tags).
+@export var slant_box_side: float = 0.0
 @export var stat_box_height: float = 0.0
 @export var kind_width: float = 0.0
 @export var details_scroll_step: int = 0
+## The full kit text (CharacterPanel): the portrait and the picture beside each move.
+@export var kit_portrait_side: float = 0.0
+@export var kit_icon_side: float = 0.0
+## The last lines fade out over this height while there is more to scroll to.
+@export var kit_more_fade: float = 0.0
+
+@export_group("Characters page")
+## How close the hero stands, and the free space above the head (share of the view's height): the page's view reaches
+## up behind the filter chips.
+@export var page_closeness: float = 0.0
+@export var page_headroom: float = 0.0
+## Wide hair and wings melt away over this share of the view's width at both sides.
+@export var page_side_fade: float = 0.0
+## How visible the hero stays behind the open kit text.
+@export var page_details_dim: float = 0.0
+## From one line to the next on a weapon tile.
+@export var weapon_line_height: float = 0.0
 
 
 static func get_config() -> TeamSelectConfig:
@@ -113,4 +162,13 @@ func panel_box(border: Color, width: int) -> StyleBoxFlat:
 	box.set_border_width_all(width)
 	box.set_corner_radius_all(corner_radius)
 	box.set_content_margin_all(padding)
+	return box
+
+
+## The same box leaning like everything else on the menus, for a word or a number. The text stays upright.
+func slant_box(border: Color, width: int) -> StyleBoxFlat:
+	var box := panel_box(border, width)
+	box.skew.x = UiStyle.get_style().slant
+	box.content_margin_left = slant_box_side
+	box.content_margin_right = slant_box_side
 	return box

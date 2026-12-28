@@ -1276,7 +1276,7 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 	if _vfx.number_look != null:
 		if _spread == null:
 			_spread = NumberSpread.new(_vfx.number_look)
-		start = _spread.place(start, label.get_combined_minimum_size(), drift, rise, now + delay, time, get_viewport().get_visible_rect() if is_inside_tree() else Rect2())
+		start = _spread.place(start, label.get_combined_minimum_size(), drift, rise, now + delay, time, _vfx.number_look.area.intersection(get_viewport().get_visible_rect()) if is_inside_tree() else Rect2())
 	var final_color := label.get_theme_color("font_color")
 	label.add_theme_color_override("font_shadow_color", _vfx.number_shadow_color)
 	label.add_theme_constant_override("shadow_offset_x", int(_vfx.number_shadow_offset.x))

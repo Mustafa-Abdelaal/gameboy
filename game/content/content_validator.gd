@@ -31,10 +31,14 @@ static func validate(resources: Array) -> PackedStringArray:
 	var prop_cues := _find_prop_cues(resources)
 	var stage_cues := _find_stage_cues(resources)
 	_check_duplicate_ids(resources, problems)
+	_check_lists(resources, problems)
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
 	_check_mouths(resources, problems)
 	_check_moment_voices(resources, problems)
+	var audio := _joined_audio(resources)
+	if audio != null:
+		_check_audio(audio, problems)
 	var checked_skills := {}
 	for res in resources:
 		if res is MoveData:
@@ -84,10 +88,12 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_result_screen(res, problems)
 		elif res is AttributeIcons:
 			problems.append_array(res.validate())
+		elif res is StatusIcons:
+			problems.append_array(res.validate())
+		elif res is TeamBannerConfig:
+			_check_team_banner(res, problems)
 		elif res is TeamSelectConfig:
 			_check_team_select(res, problems)
-		elif res is AudioMap:
-			_check_audio(res, problems)
 		elif res is AnimationMap:
 			_check_animation_map(res, resources, problems)
 		elif res is AnimationInteractions:
@@ -630,25 +636,22 @@ static func _check_presentation_sounds(resources: Array, problems: PackedStringA
 
 ## Every file of every voice line needs its entry in a SubtitleMap (an empty line = a sound with no words).
 static func _check_subtitles(resources: Array, problems: PackedStringArray) -> void:
-	var map: SubtitleMap
-	for res in resources:
-		if res is SubtitleMap:
-			map = res
-	for res in resources:
-		if not res is AudioMap:
+	var map := _joined_subtitles(resources)
+	var audio := _joined_audio(resources)
+	if audio == null:
+		return
+	for e in audio.sounds:
+		if e == null or e.bus != AudioHub.VOICE_BUS:
 			continue
-		for e in (res as AudioMap).sounds:
-			if e == null or e.bus != AudioHub.VOICE_BUS:
-				continue
-			var sub := map.entry(e.key) if map != null else null
-			if sub == null:
-				problems.append("subtitles: voice key %s has no text" % e.key)
-				continue
-			if sub.speaker.is_empty():
-				problems.append("subtitles: %s has no speaker" % e.key)
-			for path: String in [e.path] + Array(e.variants):
-				if not sub.lines.has(path.get_file().get_basename()):
-					problems.append("subtitles: %s: no line for %s" % [e.key, path.get_file()])
+		var sub := map.entry(e.key) if map != null else null
+		if sub == null:
+			problems.append("subtitles: voice key %s has no text" % e.key)
+			continue
+		if sub.speaker.is_empty():
+			problems.append("subtitles: %s has no speaker" % e.key)
+		for path: String in [e.path] + Array(e.variants):
+			if not sub.lines.has(path.get_file().get_basename()):
+				problems.append("subtitles: %s: no line for %s" % [e.key, path.get_file()])
 
 
 ## A hero whose mouth follows the voice needs a list for every voice file in that folder: without one the mouth
@@ -670,13 +673,8 @@ static func _check_mouths(resources: Array, problems: PackedStringArray) -> void
 
 ## Every line a skin names for a battle moment is a voice sound with its files and its words.
 static func _check_moment_voices(resources: Array, problems: PackedStringArray) -> void:
-	var audio: AudioMap
-	var subtitles: SubtitleMap
-	for res in resources:
-		if res is AudioMap:
-			audio = res
-		elif res is SubtitleMap:
-			subtitles = res
+	var audio := _joined_audio(resources)
+	var subtitles := _joined_subtitles(resources)
 	for res in resources:
 		if not res is SkinData:
 			continue
@@ -697,6 +695,64 @@ static func _check_moment_voices(resources: Array, problems: PackedStringArray) 
 					problems.append("%s: file %s does not exist" % [who, path])
 				if subtitles == null or (subtitles.line(key, path).is_empty() and not VoiceRules.FOE_MOMENTS.has(StringName(moment))):  # a boss may only roar
 					problems.append("%s: no subtitle for %s" % [who, path.get_file()])
+
+
+static func _joined_audio(resources: Array) -> AudioMap:
+	var parts := resources.filter(func(res: Variant) -> bool: return res is AudioMap)
+	return ContentRegistry.joined(parts, &"audio", &"sounds") as AudioMap
+
+
+static func _joined_subtitles(resources: Array) -> SubtitleMap:
+	var parts := resources.filter(func(res: Variant) -> bool: return res is SubtitleMap)
+	return ContentRegistry.joined(parts, &"subtitles", &"entries") as SubtitleMap
+
+
+## The sound, subtitle and face lists are one shared file plus one file per hero. No name is in two files, and
+## a name starting with a hero's id is in that hero's file.
+static func _check_lists(resources: Array, problems: PackedStringArray) -> void:
+	var heroes: Array[StringName] = []
+	for res in resources:
+		if res is CharacterData:
+			heroes.append((res as CharacterData).id)
+	var seen := {}  # "Type/name" -> the file that has it
+	for res: Variant in resources:
+		var list: Array  # [shared id, array, name field]
+		if res is AudioMap:
+			list = [&"audio", &"sounds", &"key"]
+			if res.id != &"audio":
+				_check_hero_settings(res, problems)
+		elif res is SubtitleMap:
+			list = [&"subtitles", &"entries", &"key"]
+		elif res is FaceExpressions:
+			list = [&"face_expressions", &"sets", &"skin_id"]
+		else:
+			continue
+		var file: String = res.resource_path if not res.resource_path.is_empty() else String(res.id)
+		var shared: bool = res.id == list[0]
+		if not shared and not heroes.is_empty() and not res.id in heroes:
+			problems.append("%s: its id '%s' is not a hero" % [file, res.id])
+		if not shared and not res.resource_path.is_empty() and res.resource_path.get_file().get_basename() != String(res.id):
+			problems.append("%s: a hero's file is named after its id '%s'" % [file, res.id])
+		for e: Variant in res.get(list[1]):
+			if e == null:
+				continue
+			var key := String(e.get(list[2]))
+			var mark := "%s/%s" % [list[1], key]
+			if seen.has(mark):
+				problems.append("%s: '%s' is defined twice, also in %s" % [file, key, seen[mark]])
+			else:
+				seen[mark] = file
+			for hero in heroes:
+				if key.begins_with(String(hero) + "_") and (shared or res.id != hero):
+					problems.append("%s: '%s' belongs in the file of hero '%s'" % [file, key, hero])
+
+
+## A hero's sound file holds sounds only: the settings are read from the shared file.
+static func _check_hero_settings(map: AudioMap, problems: PackedStringArray) -> void:
+	var fresh := AudioMap.new()
+	for p in map.get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and not p.name in ["id", "sounds"] and map.get(p.name) != fresh.get(p.name):
+			problems.append("audio map %s: '%s' is only read from the shared file, content/audio/audio.tres" % [map.id, p.name])
 
 
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
@@ -995,6 +1051,11 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 		problems.append("%s: icon must be a saved square picture (e.g. assets/icons/%s.png)" % [_label(c), c.id])
 	if c.default_skin != null and c.default_skin.worn().portrait == null and (c.icon != null or ResourceLoader.exists("res://assets/icons/%s.png" % c.id)):
 		problems.append("%s: has an icon but its default skin has no portrait, so the battle shows a letter" % _label(c))
+	for skin in [c.default_skin] + c.skins:
+		if skin != null and skin.worn().portrait != null and not Rect2(0, 0, 1, 1).encloses(skin.worn().portrait_face):
+			problems.append("%s: portrait_face of %s must lie inside the picture (shares from 0 to 1)" % [_label(c), skin.id])
+		elif skin != null and skin.portrait != null and not skin.portrait_face.has_area():
+			problems.append("%s: %s has a portrait but no portrait_face, so its face sits anywhere in the menus' tiles" % [_label(c), skin.id])
 	if c.default_skin == null:
 		problems.append("%s: default_skin is empty" % _label(c))
 	elif not c.skins.has(c.default_skin):
@@ -1261,20 +1322,24 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: font is missing" % _label(p))
 	if not p.splash_path.contains("%s"):
 		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
-	for field in ["columns", "tile_size", "weapon_tile_size", "portrait_side", "name_font_size", "badge_side", "element_side",
+	for field in ["columns", "tile_size", "weapon_tile_size", "weapon_strip_height", "look_flash", "look_flash_time",
+			"kit_portrait_side", "kit_icon_side", "kit_more_fade", "page_closeness", "weapon_line_height", "name_font_size", "badge_side", "element_side",
 			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
 			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
 			"details_scroll_step", "button_height", "place_size", "small_place_side", "place_portrait",
 			"small_place_portrait", "place_mark_font_size", "place_pop_scale", "place_pop_time", "target_pulse_time",
-			"start_flash", "start_flash_time", "subtitle_width", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
+			"start_flash", "start_flash_time", "subtitle_width", "tile_name_height", "face_size", "face_middle",
+			"place_face_size", "place_face_middle", "stage_closeness", "view_element_side", "chip_size", "chip_icon_side", "look_portrait"]:
 		var value: Variant = p.get(field)
 		var smallest: float = minf(value.x, value.y) if value is Vector2 else float(value)
 		if smallest <= 0.0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	for field in ["panel_border_width", "corner_radius", "padding", "row_gap", "tile_gap", "grid_padding",
 			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
-			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin"]:
+			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin", "tile_tint", "badge_inset",
+			"tile_flash", "chip_on_light", "swap_rest_time", "swap_time", "swap_slide", "backdrop_share",
+			"info_edge_width", "slant_box_side", "page_headroom", "page_side_fade", "page_details_dim"]:
 		if float(p.get(field)) < 0.0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
 	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:
@@ -1283,6 +1348,25 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: target_pulse_low must be between 0 and 1" % _label(p))
 	if p.stick_deadzone < 0.0 or p.stick_deadzone >= 1.0:
 		problems.append("%s: stick_deadzone must be 0 or more and below 1" % _label(p))
+
+
+## The team banner before a battle: its sizes and times, and the face boxes sit inside pictures that exist.
+static func _check_team_banner(p: TeamBannerConfig, problems: PackedStringArray) -> void:
+	for field in ["land_time", "land_step", "land_curve", "flash_time", "hold_time", "read_ahead_wait", "land_slide",
+			"small_share", "edge_width", "shade_height", "face_size", "face_middle", "icon_height",
+			"icon_middle", "icon_fade", "name_size", "name_bottom"]:
+		if float(p.get(field)) <= 0.0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	for field in ["gap", "tint", "drift", "name_side"]:
+		if float(p.get(field)) < 0.0:
+			problems.append("%s: %s must not be negative" % [_label(p), field])
+	if p.name_font == null:
+		problems.append("%s: name_font is missing" % _label(p))
+	for hero_id in p.faces:
+		if not p.faces[hero_id].has_area() or not Rect2(0, 0, 1, 1).encloses(p.faces[hero_id]):
+			problems.append("%s: the face of %s must be a box inside the picture (0 to 1)" % [_label(p), hero_id])
+		if not ResourceLoader.exists(TeamSelectConfig.get_config().splash_path % hero_id):
+			problems.append("%s: %s has a face but no big picture" % [_label(p), hero_id])
 
 
 static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringArray) -> void:
@@ -1295,28 +1379,13 @@ static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringAr
 	for field in must_have_text:
 		if must_have_text[field].strip_edges().is_empty():
 			problems.append("%s: %s is empty" % [_label(p), field])
-	var must_be_positive := {
-		"width": p.width, "title_font_size": p.title_font_size, "rule_size.x": p.rule_size.x, "rule_size.y": p.rule_size.y,
-		"info_font_size": p.info_font_size, "number_name_font_size": p.number_name_font_size,
-		"number_font_size": p.number_font_size, "portrait_size": p.portrait_size,
-		"hero_caption_font_size": p.hero_caption_font_size, "hero_name_font_size": p.hero_name_font_size,
-		"hero_damage_font_size": p.hero_damage_font_size, "button_height": p.button_height,
-		"button_font_size": p.button_font_size, "chosen_border_width": p.chosen_border_width,
-		"chosen_bar_width": p.chosen_bar_width, "in_time": p.in_time, "count_time": p.count_time,
-	}
-	for field in must_be_positive:
-		if must_be_positive[field] <= 0:
+	for field in ["width", "number_name_font_size", "number_font_size", "portrait_size", "hero_caption_font_size",
+			"hero_name_font_size", "hero_damage_font_size"]:
+		if p.get(field) <= 0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
-	var must_not_be_negative := {
-		"padding.x": p.padding.x, "padding.y": p.padding.y, "row_gap": p.row_gap, "slide": p.slide,
-		"number_band_padding.x": p.number_band_padding.x, "number_band_padding.y": p.number_band_padding.y,
-		"hero_card_padding": p.hero_card_padding, "hero_card_gap": p.hero_card_gap, "row_stagger": p.row_stagger,
-	}
-	for field in must_not_be_negative:
-		if must_not_be_negative[field] < 0:
+	for field in ["row_gap", "hero_card_gap"]:
+		if p.get(field) < 0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
-	if p.area_left < 0.0 or p.area_left >= 1.0:
-		problems.append("%s: area_left must be 0 or more and below 1" % _label(p))
 
 
 static func _check_presentation(p: BattlePresentationConfig, problems: PackedStringArray) -> void:
@@ -1331,6 +1400,9 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
 		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
+		"hud.card_status_size": p.hud.card_status_size if p.hud != null else 0.0,
+		"hud.card_status_max": p.hud.card_status_max if p.hud != null else 0,
+		"hud.back_card_status_max": p.hud.back_card_status_max if p.hud != null else 0,
 		"swap_duration": p.swap_duration,
 	}
 	for field in must_be_positive:

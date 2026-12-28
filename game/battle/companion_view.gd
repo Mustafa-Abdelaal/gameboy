@@ -1,6 +1,7 @@
 class_name CompanionView
 extends Node3D
-## The companion of a skin (SkinData.companion): the figure that stands beside or behind its hero through the whole fight.
+## The companion of a skin (SkinData.companion): the figure that stands beside or behind its hero through the whole fight,
+## or only while a move uses it (CompanionLook.only_in_moves).
 ## A child of the hero's CombatantView, so it walks, turns, hides and pops in with them, and it lives on their clock: a
 ## hit-stop or a slow cue on the hero holds the companion too. It comes the first time its hero is on the stage, flinches
 ## when they are hurt, leaves when they fall and comes back when they stand up again. It has no collision: a click goes
@@ -14,6 +15,7 @@ var body: CompanionBody
 var state := State.COMING
 
 var _hero: CombatantView
+var _only_in_moves := false
 var _gone := 1.0  # its coming and leaving: 0 here .. 1 away
 var _veil := 0.0  # the same, for being in a camera's way
 var _in_the_way := false
@@ -42,13 +44,22 @@ static func create(hero: CombatantView, from: CompanionLook, shared: CompanionCo
 	view.body = CompanionBody.create(from)
 	view.add_child(view.body)
 	view.body.set_gone(1.0)
+	view._only_in_moves = from.only_in_moves
+	if from.only_in_moves:
+		view.state = State.AWAY
 	view._stand()
 	return view
 
 
 ## One frame on the hero's clock (CombatantView.tick, which does not call it while a hit-stop holds them).
 func tick(delta: float) -> void:
-	if state == State.AWAY or not is_visible_in_tree():
+	if state == State.AWAY:
+		return
+	if not is_visible_in_tree():
+		if _only_in_moves and _path == null:  # nobody sees it leave: no rest of it when its hero shows again
+			_gone = 1.0
+			state = State.AWAY
+			body.set_gone(1.0)
 		return
 	match state:
 		State.COMING:
@@ -137,9 +148,15 @@ func leave() -> void:
 	state = State.AWAY if _gone >= 1.0 else State.LEAVING
 
 
-## The hero stands again.
+## A menu shows its hero with it, also one that only comes in moves.
+func stay_shown() -> void:
+	_only_in_moves = false
+	come_back()
+
+
+## The hero stands again. One that only comes in moves waits for the next.
 func come_back() -> void:
-	if state in [State.AWAY, State.LEAVING]:
+	if not _only_in_moves and state in [State.AWAY, State.LEAVING]:
 		state = State.COMING
 
 
@@ -156,6 +173,8 @@ func perform(path: CompanionPath, clock: Callable, target: CombatantView, middle
 	_hurt_left = 0.0
 	_clip_line = -1
 	_performance += 1
+	if _only_in_moves and state in [State.AWAY, State.LEAVING]:
+		state = State.COMING
 	return _performance
 
 
@@ -169,12 +188,14 @@ func is_performing(id: int) -> bool:
 	return false
 
 
-## Back at the hero's side at once: the move is over or was broken off.
+## Back at the hero's side at once: the move is over or was broken off. One that only comes in moves then leaves.
 func stop() -> void:
 	if _path != null:
 		_path = null
 		_blink = 0.0
 		_stand()
+	if _only_in_moves and state in [State.COMING, State.HERE]:
+		state = State.LEAVING
 
 
 func _perform(delta: float) -> void:

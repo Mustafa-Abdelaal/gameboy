@@ -5,7 +5,7 @@
   voice.py <hero> check [--only <file> ...] [--top 4]     measure the new takes, show the best of every line, pick one
   voice.py <hero> pick  <file> <take>         choose another take by hand (the name `check` prints)
   voice.py <hero> mouth                       cut, level and save the picked takes in assets/audio/<hero>/voice/, write the mouth timings
-  voice.py <hero> wire  [--dry-run]           write the sounds, subtitles, skin fields and the face's mouth into content/
+  voice.py <hero> wire  [--dry-run]           write the sounds, subtitles, skin fields and the face's mouth into the hero's files in content/
   voice.py <hero> film  <film.avi> <out.png> [--at 300,306] [--crop 0.3,0.1,0.7,0.9]      pictures out of a film of tools/move_video.sh
 Takes, models and environments live outside the repo in $VOICE_HOME."""
 import argparse
@@ -293,6 +293,19 @@ def mouth_tres(h, curves):
 
 # ---- wire: small edits in the .tres files of content/, each of them safe to repeat ----
 
+# The hero's own file of each list: kind -> (path, class, class script, entry script, array).
+LISTS = {"sounds": ("content/audio/sounds/%s.tres", "AudioMap", "audio_map.gd", "audio_entry.gd", "sounds"),
+         "subtitles": ("content/audio/subtitles/%s.tres", "SubtitleMap", "subtitle_map.gd", "subtitle_entry.gd", "entries")}
+FACE_FILE = "content/presentation/faces/%s.tres"
+
+
+def empty_list(kind, hero):
+    """A hero's file with nothing in it yet."""
+    _path, cls, script, entry, array = LISTS[kind]
+    return ('[gd_resource type="Resource" script_class="%s" format=3]\n\n[ext_resource type="Script" path="res://game/content_types/%s" id="1_map"]\n'
+            '[ext_resource type="Script" path="res://game/content_types/%s" id="2_ent"]\n\n[resource]\nscript = ExtResource("1_map")\nid = &"%s"\n%s = Array[ExtResource("2_ent")]([])\n'
+            % (cls, script, entry, hero, array))
+
 def put_block(text, sub_id, body, list_name):
     """Add or replace one [sub_resource] and make sure the list of the [resource] holds it."""
     block = '[sub_resource type="Resource" id="%s"]\n%s\n' % (sub_id, body.strip("\n"))
@@ -306,7 +319,8 @@ def put_block(text, sub_id, body, list_name):
     if not m:
         stop("no list %s found" % list_name)
     if 'SubResource("%s")' % sub_id not in m.group(0):
-        text = text[:m.end() - 2] + ', SubResource("%s")' % sub_id + text[m.end() - 2:]
+        comma = "" if m.group(0).endswith("([])") else ", "
+        text = text[:m.end() - 2] + comma + 'SubResource("%s")' % sub_id + text[m.end() - 2:]
     return text
 
 
@@ -315,7 +329,8 @@ def drop_blocks(text, prefix, keep):
     for sub_id in re.findall(r'\[sub_resource type="Resource" id="(%s\w+)"\]' % re.escape(prefix), text):
         if sub_id not in keep:
             text = re.sub(r'\[sub_resource type="Resource" id="%s"\]\n.*?\n\n(?=\[)' % re.escape(sub_id), "", text, flags=re.S)
-            text = text.replace(', SubResource("%s")' % sub_id, "")
+            for gone in (', SubResource("%s")' % sub_id, 'SubResource("%s"), ' % sub_id, 'SubResource("%s")' % sub_id):     # later, first, only one
+                text = text.replace(gone, "")
     return text
 
 
@@ -361,7 +376,7 @@ def wire_face(h, text):
     """Give the hero's face its mouth, if it has none. The amounts in it are yours to tune; this never overwrites them."""
     m = re.search(r'\[sub_resource type="Resource" id="[^"]*"\]\nscript = ExtResource\("[^"]*"\)\nskin_id = &"%s"\n.*?(?=\n\[)' % re.escape(h.v("skin")), text, re.S)
     if not m:
-        print("NOTE: %s has no face set in face_expressions.tres, so no mouth" % h.v("skin"))
+        print("NOTE: %s has no face set in %s, so no mouth" % (h.v("skin"), FACE_FILE % h.id))
         return text
     if "\nmouth = " in m.group(0):
         return text
@@ -389,17 +404,22 @@ def do_wire(h, a):
         if not os.path.exists(os.path.join(h.out, f + ".wav")):
             stop("%s.wav is not in %s yet: run `mouth` first" % (f, os.path.relpath(h.out, REPO)))
     changed = 0
-    for path, fix in (("content/audio/audio.tres", lambda t: wire_sounds(h, t, files)), ("content/audio/subtitles.tres", lambda t: wire_subtitles(h, t, files)),
-                      ("content/skins/%s.tres" % h.v("skin"), lambda t: wire_skin(h, t)), ("content/presentation/face_expressions.tres", lambda t: wire_face(h, t))):
+    sounds, subtitles, face = LISTS["sounds"][0] % h.id, LISTS["subtitles"][0] % h.id, FACE_FILE % h.id
+    for path, fix, fresh in ((sounds, lambda t: wire_sounds(h, t, files), empty_list("sounds", h.id)), (subtitles, lambda t: wire_subtitles(h, t, files), empty_list("subtitles", h.id)),
+                             ("content/skins/%s.tres" % h.v("skin"), lambda t: wire_skin(h, t), None), (face, lambda t: wire_face(h, t), None)):
         full = os.path.join(REPO, path)
-        old = open(full, encoding="utf-8", newline="").read()
-        new = fix(old.replace("\r\n", "\n"))
+        if not os.path.exists(full) and path == face:
+            print("NOTE: %s has no face set yet (%s), so no mouth" % (h.v("skin"), face))
+            continue
+        old = open(full, encoding="utf-8", newline="").read() if os.path.exists(full) or fresh is None else ""
+        new = fix(old.replace("\r\n", "\n") or fresh)
         if "\r\n" in old:
             new = new.replace("\n", "\r\n")
         if new != old:
             changed += 1
             print("%s %s" % ("WOULD CHANGE" if a.dry_run else "CHANGED", path))
             if not a.dry_run:
+                os.makedirs(os.path.dirname(full), exist_ok=True)
                 open(full, "w", encoding="utf-8", newline="").write(new)
     for key, (where, *_rest) in h.rows["K"].items():
         if where in SKIN_FIELDS:

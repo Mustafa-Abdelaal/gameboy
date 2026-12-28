@@ -7,7 +7,7 @@ extends Resource
 ## Seconds the scene stays before it is removed, and seconds after the moment before it starts.
 @export var seconds: float
 @export var delay: float
-## The sound played with it (a key of content/audio/audio.tres), empty = none.
+## The sound played with it (a sound key of content/audio/), empty = none.
 @export var sound: StringName
 ## Where it stands: a body part (CameraKey.FOLLOW_PARTS, such as "L_hand") as it is when the effect starts.
 ## Empty = at the feet.

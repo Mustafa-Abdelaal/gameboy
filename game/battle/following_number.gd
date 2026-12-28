@@ -6,9 +6,13 @@ extends Control
 var _camera: Camera3D
 var _place: Vector3
 var _start: Vector2
+var _label: Label
+var _bounds: Rect2
 
 
-func _init(label: Label, camera: Camera3D, place: Vector3) -> void:
+func _init(label: Label, camera: Camera3D, place: Vector3, bounds := Rect2()) -> void:
+	_label = label
+	_bounds = bounds
 	_camera = camera
 	_place = place
 	_start = camera.unproject_position(place)
@@ -21,3 +25,6 @@ func _process(_delta: float) -> void:
 	visible = not _camera.is_position_behind(_place)
 	if visible:
 		position = _camera.unproject_position(_place) - _start
+		if _bounds.has_area() and is_instance_valid(_label):  # held at the edge when a cut would carry it off
+			var at := _label.position + position
+			position += at.clamp(_bounds.position, _bounds.end - _label.size) - at

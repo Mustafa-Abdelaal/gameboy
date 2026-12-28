@@ -140,6 +140,7 @@ frame = 0
 kind = &"hitstop"
 scope = 3
 tier = &"light"
+amount = 0.7
 frames = 2
 
 [sub_resource type="Resource" id="cue_12"]

@@ -1,0 +1,222 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_madara_vo_basic"]
+script = ExtResource("2_ent")
+key = &"madara_vo_basic"
+path = "res://assets/audio/madara/voice/madara_unsightly.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/madara/voice/madara_dull.wav", "res://assets/audio/madara/voice/madara_your_limit.wav"])
+chance = 0.8
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_light"]
+script = ExtResource("2_ent")
+key = &"madara_vo_light"
+path = "res://assets/audio/madara/voice/madara_katon.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"madara_vo_heavy"
+path = "res://assets/audio/madara/voice/madara_end_it.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/madara/voice/madara_blow_away.wav", "res://assets/audio/madara/voice/madara_shatter.wav"])
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_ult_fall"]
+script = ExtResource("2_ent")
+key = &"madara_vo_ult_fall"
+path = "res://assets/audio/madara/voice/madara_fall.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_ult_second"]
+script = ExtResource("2_ent")
+key = &"madara_vo_ult_second"
+path = "res://assets/audio/madara/voice/madara_second_one.wav"
+volume_db = 1.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"madara_vo_hurt"
+path = "res://assets/audio/madara/voice/madara_oh.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/madara/voice/madara_not_bad.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"madara_vo_hurt_heavy"
+path = "res://assets/audio/madara/voice/madara_you_wretch.wav"
+volume_db = -3.0
+chance = 1.0
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_madara_vo_die"]
+script = ExtResource("2_ent")
+key = &"madara_vo_die"
+path = "res://assets/audio/madara/voice/madara_die.wav"
+volume_db = -2.0
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="madara_susanoo_rise"]
+script = ExtResource("2_ent")
+key = &"madara_susanoo_rise"
+path = "res://assets/audio/sfx/ultimate_charge.wav"
+volume_db = -5.0
+cooldown = 1.0
+layers = Array[StringName]([&"madara_layer_rise_stone", &"layer_lattice_hum"])
+duck_seconds = 1.0
+
+[sub_resource type="Resource" id="madara_layer_rise_stone"]
+script = ExtResource("2_ent")
+key = &"madara_layer_rise_stone"
+path = "res://assets/audio/sfx/kenney/impactMining_002.ogg"
+volume_db = -6.0
+
+[sub_resource type="Resource" id="madara_blade_flare"]
+script = ExtResource("2_ent")
+key = &"madara_blade_flare"
+path = "res://assets/audio/sfx/kenney/impactGlass_heavy_001.ogg"
+volume_db = -9.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_ring_a"])
+
+[sub_resource type="Resource" id="madara_blade_1"]
+script = ExtResource("2_ent")
+key = &"madara_blade_1"
+path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
+volume_db = -6.0
+cooldown = 0.2
+layers = Array[StringName]([&"madara_layer_boom_1", &"madara_layer_deep_1", &"layer_lattice_bell_c"])
+duck_seconds = 0.4
+
+[sub_resource type="Resource" id="madara_layer_boom_1"]
+script = ExtResource("2_ent")
+key = &"madara_layer_boom_1"
+path = "res://assets/audio/sfx/kenney/impactPunch_heavy_000.ogg"
+volume_db = -5.0
+
+[sub_resource type="Resource" id="madara_blade_2"]
+script = ExtResource("2_ent")
+key = &"madara_blade_2"
+path = "res://assets/audio/sfx/kenney/impactMining_001.ogg"
+volume_db = -3.0
+cooldown = 0.2
+layers = Array[StringName]([&"madara_layer_boom_2", &"madara_layer_deep_2", &"enemy_stomp", &"layer_lattice_bell_b"])
+duck_seconds = 0.6
+
+[sub_resource type="Resource" id="madara_layer_boom_2"]
+script = ExtResource("2_ent")
+key = &"madara_layer_boom_2"
+path = "res://assets/audio/sfx/kenney/impactPunch_heavy_002.ogg"
+volume_db = -3.0
+
+[sub_resource type="Resource" id="madara_blade_3"]
+script = ExtResource("2_ent")
+key = &"madara_blade_3"
+path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
+volume_db = 0.0
+cooldown = 0.2
+layers = Array[StringName]([&"madara_layer_boom_3", &"mydei_layer_quake_blast", &"enemy_stomp", &"layer_lattice_bell_a", &"layer_lattice_glass_b"])
+duck_seconds = 1.6
+
+[sub_resource type="Resource" id="madara_layer_boom_3"]
+script = ExtResource("2_ent")
+key = &"madara_layer_boom_3"
+path = "res://assets/audio/sfx/hit_heavy.wav"
+volume_db = -1.0
+
+[sub_resource type="Resource" id="moment_madara_battle_start"]
+script = ExtResource("2_ent")
+key = &"madara_vo_battle_start"
+path = "res://assets/audio/madara/voice/madara_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_madara_turn_start"]
+script = ExtResource("2_ent")
+key = &"madara_vo_turn_start"
+path = "res://assets/audio/madara/voice/madara_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/madara/voice/madara_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_madara_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"madara_vo_ultimate_ready"
+path = "res://assets/audio/madara/voice/madara_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_madara_battle_won"]
+script = ExtResource("2_ent")
+key = &"madara_vo_battle_won"
+path = "res://assets/audio/madara/voice/madara_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="madara_layer_deep_1"]
+script = ExtResource("2_ent")
+key = &"madara_layer_deep_1"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -13.0
+
+[sub_resource type="Resource" id="madara_layer_deep_2"]
+script = ExtResource("2_ent")
+key = &"madara_layer_deep_2"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -8.5
+
+[sub_resource type="Resource" id="madara_rocks_fall"]
+script = ExtResource("2_ent")
+key = &"madara_rocks_fall"
+path = "res://assets/audio/sfx/kenney/impactMining_001.ogg"
+volume_db = -13.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/kenney/impactMining_002.ogg"])
+
+[resource]
+script = ExtResource("1_map")
+id = &"madara"
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die"), SubResource("madara_susanoo_rise"), SubResource("madara_layer_rise_stone"), SubResource("madara_blade_flare"), SubResource("madara_blade_1"), SubResource("madara_layer_boom_1"), SubResource("madara_blade_2"), SubResource("madara_layer_boom_2"), SubResource("madara_blade_3"), SubResource("madara_layer_boom_3"), SubResource("moment_madara_battle_start"), SubResource("moment_madara_turn_start"), SubResource("moment_madara_ultimate_ready"), SubResource("moment_madara_battle_won"), SubResource("madara_layer_deep_1"), SubResource("madara_layer_deep_2"), SubResource("madara_rocks_fall")])

@@ -22,6 +22,7 @@ parts = Array[ExtResource("part")]([SubResource("body")])
 [resource]
 script = ExtResource("script")
 portrait = ExtResource("look_icon")
+portrait_face = Rect2(0.4, 0.48, 0.2, 0.22)
 id = &"mydei_midnight"
 display_name = "Mydei (Midnight)"
 base = ExtResource("base")

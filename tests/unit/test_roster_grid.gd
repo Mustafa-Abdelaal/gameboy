@@ -79,6 +79,10 @@ func test_hover_moves_the_focus_and_keys_and_clicks_choose() -> void:
 	_grid.chosen.connect(func(h: CharacterData) -> void: chosen.append(String(h.id)))
 	_grid.remove_requested.connect(func(h: CharacterData) -> void: removed.append(String(h.id)))
 	_grid.tile(&"h02").mouse_entered.emit()
+	assert_object(_grid.highlighted_hero()).is_null()  # the grid slid under a mouse that lies still
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2.ONE
+	_grid.tile(&"h02").gui_input.emit(motion)
 	assert_str(_focused()).is_equal("h02")
 	var accept := InputEventAction.new()
 	accept.action = &"ui_accept"

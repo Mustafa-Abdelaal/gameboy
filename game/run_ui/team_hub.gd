@@ -110,7 +110,7 @@ func _top_bar_row() -> Control:
 		RunSession.clear()
 		_go(RunSession.MENU_SCENE))
 	bar.add_child(menu)
-	return bar
+	return _strip(bar)
 
 
 func _action_row() -> Control:
@@ -281,6 +281,7 @@ func _open_weapons() -> void:
 
 func _close_weapons() -> void:
 	if _weapon_modal != null:
+		_weapon_modal.leave(self)
 		_weapon_modal.queue_free()
 		_weapon_modal = null
 		_after_change()
@@ -288,6 +289,7 @@ func _close_weapons() -> void:
 
 func _close_shop() -> void:
 	if _modal != null:
+		_modal.leave(self)
 		_modal.queue_free()
 		_modal = null
 		_after_change()

@@ -1,12 +1,14 @@
 class_name ChoiceBox
 extends Control
 ## A short question over the screen with one button per answer. Back (Escape, gamepad B) closes it with -1.
+## It opens as a leaning band across the screen; its buttons work from the first moment.
 ## Look: content/ui/ui_style.tres. It frees itself once answered.
 
 signal answered(index: int)
 
 var buttons: Array[Button] = []
 var _previous: Control
+var _sheet: PopSheet
 
 
 static func ask(parent: Node, question: String, answers: PackedStringArray, focused := 0) -> ChoiceBox:
@@ -18,13 +20,18 @@ static func ask(parent: Node, question: String, answers: PackedStringArray, focu
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	UiNav.keep_focus(box.buttons)
 	box.buttons[focused].grab_focus()
+	AudioHub.play(box.get_tree(), &"ui_open")
 	return box
 
 
 func answer(index: int) -> void:
 	if is_queued_for_deletion():
 		return
-	get_parent().remove_child(self)
+	if index < 0:
+		AudioHub.play(get_tree(), &"ui_back")
+	var screen := get_parent()
+	screen.remove_child(self)
+	_sheet.leave(screen)
 	queue_free()
 	if is_instance_valid(_previous) and _previous.is_inside_tree():  # an answer may move the focus on
 		_previous.grab_focus()
@@ -39,19 +46,20 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build(question: String, answers: PackedStringArray) -> void:
 	var style := UiStyle.get_style()
-	var dim := ColorRect.new()
-	dim.color = style.dialog_dim
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
-	var panel := PanelContainer.new()
-	center.add_child(panel)
 	var margin := MarginContainer.new()
 	for side: String in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, int(style.dialog_padding))
-	panel.add_child(margin)
+	center.add_child(margin)
+	_sheet = PopSheet.make(margin)
+	add_child(_sheet)
+	move_child(_sheet, 0)
+	var highlight := UiHighlight.new()
+	highlight.overhang = 0.0
+	highlight.shift = 0.0
+	margin.add_child(highlight)
 	var rows := VBoxContainer.new()
 	rows.custom_minimum_size.x = style.dialog_width
 	rows.add_theme_constant_override("separation", style.dialog_gap)
@@ -60,14 +68,17 @@ func _build(question: String, answers: PackedStringArray) -> void:
 	title.text = question
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.theme_type_variation = &"TitleLabel"
 	title.add_theme_font_size_override("font_size", style.dialog_title_size)
 	rows.add_child(title)
 	for i in answers.size():
 		var button := Button.new()
 		button.text = answers[i]
+		button.theme_type_variation = &"MenuEntry"
 		button.custom_minimum_size.y = style.dialog_button_height
 		button.add_theme_font_size_override("font_size", style.dialog_button_size)
 		button.pressed.connect(answer.bind(i))
-		button.mouse_entered.connect(button.grab_focus)  # one mark for mouse and keys
+		UiFx.focus_on_hover(button)  # one mark for mouse and keys
 		rows.add_child(button)
 		buttons.append(button)
+	highlight.track(buttons)

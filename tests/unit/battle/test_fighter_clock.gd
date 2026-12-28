@@ -89,6 +89,18 @@ func test_freeze_holds_clip_and_coat() -> void:
 	assert_float(view.clip_position(clip)).is_greater(pos_before)
 
 
+func test_a_freeze_can_let_the_body_go_on_slowly() -> void:
+	var view := _make_view()
+	var clip: StringName = await _start_attack(view)
+	await _frames(view, FRAMES_BEFORE_FREEZE)
+	var before := view.clip_position(clip)
+	view.freeze_body(FREEZE_FRAMES * STEP, 0.5)
+	assert_float(view.time_factor()).is_equal(0.5)
+	await _frames(view, FREEZE_FRAMES)
+	assert_float(view.time_factor()).is_equal(1.0)
+	assert_float(view.clip_position(clip) - before).is_equal_approx(FREEZE_FRAMES * STEP * 0.5, STEP)
+
+
 func test_coat_keeps_its_momentum_through_a_freeze() -> void:
 	var straight := _make_view()
 	await _start_attack(straight)
@@ -131,3 +143,23 @@ func test_springs_are_the_last_bone_helper() -> void:
 	var mods: Array[Node] = skel.get_children().filter(func(c: Node) -> bool: return c is SkeletonModifier3D)
 	assert_str(String(mods[-1].name)).is_equal("SkirtPhysics")
 	assert_bool(mods.find(look) < mods.size() - 1).is_true()
+
+
+func test_the_clock_leaves_a_finished_movement_tween_alone() -> void:
+	var view := _make_view()
+	# Inside `finished` a tween is still valid: play() on it then is an engine error.
+	var done := [false]
+	var ending := view._track_move(view.create_tween())
+	ending.tween_interval(STEP)
+	ending.finished.connect(func() -> void:
+		view.set_time_factor(1.0)
+		done[0] = true)
+	await assert_error(func() -> void:
+		while not done[0]:
+			await get_tree().process_frame).is_success()
+	var held := view._track_move(view.create_tween())
+	held.tween_interval(STEP)
+	view.set_time_factor(0.0)
+	assert_bool(held.is_running()).is_false()
+	view.set_time_factor(1.0)
+	assert_bool(held.is_running()).is_true()

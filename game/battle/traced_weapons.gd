@@ -39,6 +39,7 @@ class Blade:
 
 var pair: TracedPair
 var grip: GripHands  # null = the fingers are left alone
+var other_weapon: Array[Hand] = []  # the hands that hold a weapon of the skin's own: they stay closed without a traced one
 
 var _skeleton: Skeleton3D
 var _blades: Dictionary[Hand, Blade] = {}
@@ -173,7 +174,7 @@ func _close_hands() -> void:
 		return
 	for hand: Hand in _blades:
 		var state := _blades[hand].state
-		grip.close(hand, state == Blade.State.COMING or state == Blade.State.HELD, pair.look.grip_seconds)
+		grip.close(hand, other_weapon.has(hand) or state == Blade.State.COMING or state == Blade.State.HELD, pair.look.grip_seconds)
 
 
 ## Puts the state of one weapon into its meshes.

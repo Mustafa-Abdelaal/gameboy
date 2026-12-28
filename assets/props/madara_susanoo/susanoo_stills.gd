@@ -23,7 +23,7 @@ const SHOTS := {
 	"blow1_fall": ["four_blades", 1.18, Vector3(17.0, 2.4, 6.0), Vector3(0.0, 4.6, 3.0), 62.0],
 	"blow1": ["four_blades", 1.2, Vector3(17.0, 2.4, 6.0), Vector3(0.0, 4.6, 3.0), 62.0],
 	"blow2": ["four_blades", 1.667, Vector3(-17.0, 2.4, 6.0), Vector3(0.0, 4.6, 3.0), 62.0],
-	"cross": ["four_blades", 2.1, Vector3(1.5, 0.6, 15.0), Vector3(0.0, 7.6, -4.0), 72.0],
+	"cross": ["four_blades", 2.1, Vector3(-0.3, 3.4, 7.0), Vector3(-0.3, 6.0, 0.0), 56.0],
 	"blow3_fall": ["four_blades", 2.41, Vector3(15.0, 3.0, 17.0), Vector3(0.0, 4.4, 2.0), 62.0],
 	"blow3": ["four_blades", 2.434, Vector3(15.0, 3.0, 17.0), Vector3(0.0, 4.4, 2.0), 62.0],
 	"after": ["four_blades", 2.9, Vector3(15.0, 3.0, 17.0), Vector3(0.0, 4.4, 2.0), 62.0],
@@ -34,6 +34,9 @@ const SHOTS := {
 	"burn_a": ["fade", 0.3, Vector3(9.0, 1.8, 17.0), Vector3(0.0, 6.0, -4.0), 50.0],
 	"burn_b": ["fade", 0.65, Vector3(9.0, 1.8, 17.0), Vector3(0.0, 6.0, -4.0), 50.0],
 }
+
+## How many pictures the time is measured over; the first quarter is thrown away.
+const TIMED_PICTURES := 120
 
 @export var stage: StageData
 @export var battle: BattlePresentationConfig
@@ -110,12 +113,15 @@ func _run() -> void:
 		print("susanoo_stills: saved ", path)
 		if shot == "front_wide":
 			var whole := _cost()
+			var time_whole := await _time()
 			prop.visible = false
 			for i in 3:
 				await RenderingServer.frame_post_draw
 			var without := _cost()
+			var time_without := await _time()
 			prop.visible = true
 			print("susanoo_stills: the giant costs %d draw calls, %d triangles" % [whole.x - without.x, whole.y - without.y])
+			print("susanoo_stills: a picture takes %.2f ms with the giant, %.2f ms without: %.2f ms more" % [time_whole, time_without, time_whole - time_without])
 		_draw(false)
 	print("susanoo_stills: RESULT ok")
 	get_tree().quit()
@@ -124,6 +130,20 @@ func _run() -> void:
 func _draw(on: bool) -> void:
 	RenderingServer.viewport_set_update_mode(get_viewport().get_viewport_rid(),
 			RenderingServer.VIEWPORT_UPDATE_ALWAYS if on else RenderingServer.VIEWPORT_UPDATE_DISABLED)
+
+
+## The graphics card's time for one picture, in milliseconds: the middle one of many, so one slow picture doesn't count.
+func _time() -> float:
+	var screen := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(screen, true)
+	var times: Array[float] = []
+	for i in TIMED_PICTURES:
+		await RenderingServer.frame_post_draw
+		if i >= TIMED_PICTURES / 4:
+			times.append(RenderingServer.viewport_get_measured_render_time_gpu(screen))
+	RenderingServer.viewport_set_measure_render_time(screen, false)
+	times.sort()
+	return times[times.size() / 2]
 
 
 func _cost() -> Vector2i:

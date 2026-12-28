@@ -1,9 +1,8 @@
 {"parts": [
   {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03, "blend": 0.467},
   {"clip": "Alice_Heavy_TooMuchPowder_hand", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6},
-  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.13, "blend": 0.4},
-  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03, "blend": 0.2},
+  {"clip": "Alice_Heavy_TooMuchPowder_beat", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.2},
   {"clip": "Alice_Heavy_TooMuchPowder_hand2", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6},
-  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.27, "blend": 0.4},
-  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.6}
-]}
+  {"clip": "Alice_Heavy_TooMuchPowder_smile", "legs": "imported/HSR_Idle_HandOnHip", "to": 1.14, "blend": 0.1},
+  {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
+], "over": "Alice_Heavy_TooMuchPowder_breath"}

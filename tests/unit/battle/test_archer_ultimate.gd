@@ -14,11 +14,11 @@ func test_the_timeline_is_valid_and_lands_each_round_together() -> void:
 	assert_array(timeline.validate()).is_empty()
 	assert_array(timeline.warnings()).is_empty()
 	assert_bool(timeline.hits_in_turn and timeline.hits_in_rounds).is_true()
-	assert_float(CuePlayer.seconds(timeline.fallback_hit_gap_frames, timeline.fps)).is_equal_approx(0.416667, 0.001)  # the gap between the Star Rail clip's hit marks
+	assert_float(CuePlayer.seconds(timeline.fallback_hit_gap_frames, timeline.fps)).is_equal_approx(0.533333, 0.001)  # from the first blow to Star Rail's black and white drawing
 
 
 func test_every_named_effect_and_sound_of_his_timelines_exists() -> void:
-	var audio := load("res://content/audio/audio.tres") as AudioMap
+	var audio := AudioMap.load_all()
 	var keys := {}
 	for entry in audio.sounds:
 		keys[entry.key] = true

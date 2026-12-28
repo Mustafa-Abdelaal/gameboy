@@ -18,7 +18,7 @@ func test_the_timeline_is_valid_and_lands_each_round_together() -> void:
 
 
 func test_every_named_effect_and_sound_of_the_timeline_exists() -> void:
-	var audio := load("res://content/audio/audio.tres") as AudioMap
+	var audio := AudioMap.load_all()
 	var keys := {}
 	for entry in audio.sounds:
 		keys[entry.key] = true

@@ -2,7 +2,7 @@ class_name FacePace
 extends Resource
 ## How fast a face changes into one expression, part by part. All numbers are frames at 60 a second.
 ## Each part waits its delay, then travels to the new face on an S curve. 0 and 0 = there at once.
-## Part of a FaceSet (content/presentation/face_expressions.tres); FacePlayer plays it.
+## Part of a FaceSet (content/presentation/faces/<hero>.tres); FacePlayer plays it.
 
 @export var lids_travel: int = 0
 @export var brows_travel: int = 0

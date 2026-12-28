@@ -127,9 +127,11 @@ extends Resource
 @export var telegraph_text: String
 ## The line under the meter that says how to break the charge; {damage} becomes the damage needed.
 @export var telegraph_hint_font_size: int
-@export var telegraph_banner_top: float
-## Pixels the banner and meter sit right of the screen center (keeps them off the hero name tags).
-@export var telegraph_offset_x: float
+## Where the warning, its break meter and the boss's short notices stack: a column left of the boss, so they cover
+## neither the boss, its bar, the turn list nor the subtitles. The height is what the warning may take.
+@export var telegraph_area: Rect2
+## The y of the short notices ("BROKEN!"), in the same column.
+@export var notice_top: float
 @export var telegraph_banner_font_size: int
 @export var telegraph_meter_width: float
 @export var telegraph_meter_height: float
@@ -186,7 +188,7 @@ extends Resource
 ## Banner and burst color of a phase cinematic (the dim and lines come from the ultimate settings).
 @export var phase_color: Color
 @export var phase_shake: float
-## Sound of a phase change (key of content/audio/audio.tres) and seconds the battle waits after the
+## Sound of a phase change (key of content/audio/) and seconds the battle waits after the
 ## cinematic, so the phase-change clip is seen.
 @export var phase_sound: StringName
 @export var phase_hold_time: float
@@ -314,6 +316,8 @@ func validate() -> PackedStringArray:
 		var style: NumberStyle = number_look.get(kind)
 		if style == null or style.font == null:
 			problems.append("vfx: number_look %s needs a style with a font" % kind)
+	if not number_look.area.has_area() or number_look.max_per_unit < 1 or number_look.capped_fade_time <= 0.0:
+		problems.append("vfx: number_look needs an area, max_per_unit of at least 1 and a capped_fade_time above 0")
 	if number_look.blocked_text.is_empty() or number_look.blocked_font_size <= 0:
 		problems.append("vfx: number_look needs blocked_text and a blocked_font_size above 0")
 	if number_look.spread_columns < 0 or number_look.spread_rows < 0 or number_look.spread_checks < 1 \

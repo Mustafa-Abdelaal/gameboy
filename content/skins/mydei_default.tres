@@ -21,6 +21,7 @@ script = ExtResource("script")
 fx_palette = ExtResource("fx_palette")
 id = &"mydei_default"
 portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.4, 0.49, 0.3, 0.32)
 display_name = "Mydei (Default)"
 model_scene = ExtResource("m")
 toon_preset = ExtResource("toon")

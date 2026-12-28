@@ -75,9 +75,9 @@ offset = Vector3(0, 1.15, 0)
 script = ExtResource("entry")
 scene = ExtResource("cross")
 start = 0.933
-seconds = 0.9
+seconds = 0.8
 attach = 1
-offset = Vector3(-0.5, 1.0, 0.3)
+offset = Vector3(-0.35, 1.0, 0.3)
 
 [resource]
 script = ExtResource("schedule")

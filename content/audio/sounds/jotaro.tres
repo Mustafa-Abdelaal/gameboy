@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="jotaro_stand_appear"]
+script = ExtResource("2_ent")
+key = &"jotaro_stand_appear"
+path = "res://assets/audio/jotaro/sfx/stand_appear.wav"
+volume_db = -6.0
+
+[sub_resource type="Resource" id="jotaro_stand_leave"]
+script = ExtResource("2_ent")
+key = &"jotaro_stand_leave"
+path = "res://assets/audio/jotaro/sfx/stand_leave.wav"
+volume_db = -8.0
+
+[sub_resource type="Resource" id="jotaro_punch_1"]
+script = ExtResource("2_ent")
+key = &"jotaro_punch_1"
+path = "res://assets/audio/jotaro/sfx/punch_1.wav"
+volume_db = -4.0
+
+[sub_resource type="Resource" id="jotaro_punch_2"]
+script = ExtResource("2_ent")
+key = &"jotaro_punch_2"
+path = "res://assets/audio/jotaro/sfx/punch_2.wav"
+volume_db = -3.0
+
+[sub_resource type="Resource" id="jotaro_punch_3"]
+script = ExtResource("2_ent")
+key = &"jotaro_punch_3"
+path = "res://assets/audio/jotaro/sfx/punch_3.wav"
+volume_db = -2.0
+
+[sub_resource type="Resource" id="jotaro_arm_move"]
+script = ExtResource("2_ent")
+key = &"jotaro_arm_move"
+path = "res://assets/audio/jotaro/sfx/arm_move.wav"
+volume_db = -10.0
+
+[sub_resource type="Resource" id="jotaro_time_stop_build"]
+script = ExtResource("2_ent")
+key = &"jotaro_time_stop_build"
+path = "res://assets/audio/jotaro/sfx/time_stop_build.wav"
+volume_db = -5.0
+
+[sub_resource type="Resource" id="jotaro_time_stop_hit"]
+script = ExtResource("2_ent")
+key = &"jotaro_time_stop_hit"
+path = "res://assets/audio/jotaro/sfx/time_stop_hit.wav"
+volume_db = -2.0
+
+[sub_resource type="Resource" id="jotaro_stopped_world_tone"]
+script = ExtResource("2_ent")
+key = &"jotaro_stopped_world_tone"
+path = "res://assets/audio/jotaro/sfx/stopped_world_tone.wav"
+volume_db = -8.0
+
+[sub_resource type="Resource" id="jotaro_time_resume"]
+script = ExtResource("2_ent")
+key = &"jotaro_time_resume"
+path = "res://assets/audio/jotaro/sfx/time_resume.wav"
+volume_db = -4.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_hurt"
+path = "res://assets/audio/jotaro/voice/jotaro_hurt_01.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/jotaro/voice/jotaro_hurt_02.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_hurt_heavy"
+path = "res://assets/audio/jotaro/voice/jotaro_hurt_heavy_01.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/jotaro/voice/jotaro_hurt_heavy_02.wav"])
+chance = 1.0
+priority = 1
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_die"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_die"
+path = "res://assets/audio/jotaro/voice/jotaro_die_01.wav"
+volume_db = -2.0
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+chance = 1.0
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_jotaro_battle_start"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_battle_start"
+path = "res://assets/audio/jotaro/voice/jotaro_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_jotaro_battle_won"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_battle_won"
+path = "res://assets/audio/jotaro/voice/jotaro_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_jotaro_vo_ora"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora"
+path = "res://assets/audio/jotaro/voice/jotaro_ora_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/jotaro/voice/jotaro_ora_02.wav", "res://assets/audio/jotaro/voice/jotaro_ora_03.wav", "res://assets/audio/jotaro/voice/jotaro_ora_04.wav", "res://assets/audio/jotaro/voice/jotaro_ora_05.wav"])
+priority = 1
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_ora_hard"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora_hard"
+path = "res://assets/audio/jotaro/voice/jotaro_ora_hard_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/jotaro/voice/jotaro_ora_hard_02.wav", "res://assets/audio/jotaro/voice/jotaro_ora_hard_03.wav", "res://assets/audio/jotaro/voice/jotaro_ora_hard_04.wav", "res://assets/audio/jotaro/voice/jotaro_ora_hard_05.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_ora_rush"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora_rush"
+path = "res://assets/audio/jotaro/voice/jotaro_ora_rush_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/jotaro/voice/jotaro_ora_rush_02.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_star_platinum"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_star_platinum"
+path = "res://assets/audio/jotaro/voice/jotaro_star_platinum.wav"
+volume_db = -1.0
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jotaro_vo_the_world"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_the_world"
+path = "res://assets/audio/jotaro/voice/jotaro_the_world.wav"
+volume_db = -1.0
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[resource]
+script = ExtResource("1_map")
+id = &"jotaro"
+sounds = Array[ExtResource("2_ent")]([SubResource("jotaro_stand_appear"), SubResource("jotaro_stand_leave"), SubResource("jotaro_punch_1"), SubResource("jotaro_punch_2"), SubResource("jotaro_punch_3"), SubResource("jotaro_arm_move"), SubResource("jotaro_time_stop_build"), SubResource("jotaro_time_stop_hit"), SubResource("jotaro_stopped_world_tone"), SubResource("jotaro_time_resume"), SubResource("vo_jotaro_vo_hurt"), SubResource("vo_jotaro_vo_hurt_heavy"), SubResource("vo_jotaro_vo_die"), SubResource("moment_jotaro_battle_start"), SubResource("moment_jotaro_battle_won"), SubResource("vo_jotaro_vo_ora"), SubResource("vo_jotaro_vo_ora_hard"), SubResource("vo_jotaro_vo_ora_rush"), SubResource("vo_jotaro_vo_star_platinum"), SubResource("vo_jotaro_vo_the_world")])

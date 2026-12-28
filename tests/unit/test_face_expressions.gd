@@ -1,14 +1,13 @@
 extends GdUnitTestSuite
-## Face expressions (content/presentation/face_expressions.tres): the data is valid, Welt has every
+## Face expressions (content/presentation/faces/): the data is valid, Welt has every
 ## moment the brief asks for, and the validator names broken data. Data only: no model is loaded.
 
-const DATA_PATH := "res://content/presentation/face_expressions.tres"
 const WELT_SKIN := &"welt_default"
 const ALICE_SKIN := &"alice_default"
 
 
 func _data() -> FaceExpressions:
-	return load(DATA_PATH) as FaceExpressions
+	return FaceExpressions.load_all()
 
 
 func _library(ids: Array[StringName]) -> AnimationLibrary:

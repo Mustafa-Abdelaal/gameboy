@@ -112,6 +112,7 @@ shader_parameter/twist = 3.0
 shader_parameter/hole = 0.0
 shader_parameter/opacity = 0.92
 shader_parameter/soft = 0.12
+shader_parameter/seamless = true
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("layer")
@@ -236,6 +237,7 @@ shader_parameter/grain = Vector2(7, 4)
 shader_parameter/speed = 0.9
 shader_parameter/seed = 3.0
 shader_parameter/opacity = 0.95
+shader_parameter/seamless = true
 
 [sub_resource type="Resource" id="l7"]
 script = ExtResource("layer")
@@ -266,6 +268,7 @@ shader_parameter/grain = Vector2(7, 4)
 shader_parameter/speed = 0.9
 shader_parameter/seed = 7.0
 shader_parameter/opacity = 0.95
+shader_parameter/seamless = true
 
 [sub_resource type="Resource" id="l8"]
 script = ExtResource("layer")

@@ -39,6 +39,13 @@ static func open(screen: Control, who: CharacterData, view: HeroView = null, ove
 	return picker
 
 
+## A screen's line of key hints for `hero`: the looks key is left out when there is nothing to choose.
+static func hints_for(hero: CharacterData, text: String) -> String:
+	if HeroLooks.has_choice(hero):
+		return text
+	return text.replace("F  looks      ", "").replace("Y  looks      ", "")
+
+
 ## A look's name without the hero's: "Mash (Gauntlets)" is "Gauntlets".
 static func look_title(who: CharacterData, skin: SkinData) -> String:
 	var prefix := "%s (" % who.display_name
@@ -49,7 +56,7 @@ static func look_title(who: CharacterData, skin: SkinData) -> String:
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	theme = Theme.new()
+	theme = UiTheme.THEME.duplicate()
 	theme.default_font = _config.font
 	_hub = AudioHub.get_hub(get_tree())
 	_came_from = get_viewport().gui_get_focus_owner()
@@ -66,7 +73,8 @@ func _ready() -> void:
 	_current = maxi(hero.skins.find(worn), 0)
 	_rows[_current].grab_focus()
 	_preview(_current)
-	UiFx.panel_in(_panel)
+	UiFx.enter([_panel], Vector2(UiStyle.get_style().enter_slide, 0.0))
+	_sfx(&"ui_open")
 	_quiet = false
 
 
@@ -147,21 +155,28 @@ func _build_panel() -> void:
 		_panel.offset_right = _config.padding + _config.info_width
 		_panel.offset_top = _config.look_margin
 		_panel.offset_bottom = -_config.look_margin
-	_panel.add_theme_stylebox_override("panel", _config.panel_box(_config.panel_border, _config.panel_border_width))
+	var look := _config.panel_box(UiStyle.get_style().accent, 0)
+	look.border_width_left = _config.info_edge_width
+	_panel.add_theme_stylebox_override("panel", look)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", _config.padding)
 	_panel.add_child(box)
-	_label(box, "LOOKS  %s" % hero.display_name, _config.heading_font_size)
+	_label(box, "LOOKS  %s" % hero.display_name, _config.heading_font_size).theme_type_variation = &"TitleLabel"
 	var scroll := ScrollContainer.new()
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(scroll)
-	var room := MarginContainer.new()  # the highlighted row grows a little: it must not be cut off
+	var room := MarginContainer.new()  # the leaning corners of the gold bar must not be cut off
 	room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side: String in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
 		room.add_theme_constant_override(side, _config.padding)
 	scroll.add_child(room)
+	var highlight := UiHighlight.new()
+	highlight.overhang = 0.0
+	highlight.shift = 0.0
+	highlight.tail = false
+	room.add_child(highlight)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", _config.row_gap)
@@ -171,6 +186,7 @@ func _build_panel() -> void:
 		var row := Row.new(hero, hero.skins[i], hero.skins[i] == worn)
 		list.add_child(row)
 		_rows.append(row)
+		highlight.add_row(row, row, row.words)
 		row.focus_entered.connect(_preview.bind(i))
 		row.pressed.connect(func() -> void:
 			_preview(i)
@@ -202,6 +218,7 @@ func _label(box: Control, text: String, size_px: int) -> Label:
 func _button(box: Control, text: String, what: Callable) -> void:
 	var button := Button.new()
 	button.text = text
+	button.theme_type_variation = &"SlantButton"
 	button.focus_mode = Control.FOCUS_NONE  # keys and gamepad wear or cancel directly
 	button.custom_minimum_size.y = _config.button_height
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -257,6 +274,7 @@ class Row extends Button:
 	var skin: SkinData
 	var title: String
 	var worn := false
+	var words: Array[Control] = []  # dark while the gold bar is on the row
 
 	func _init(who: CharacterData, look: SkinData, is_worn: bool) -> void:
 		var config := TeamSelectConfig.get_config()
@@ -265,13 +283,14 @@ class Row extends Button:
 		worn = is_worn
 		custom_minimum_size.y = config.look_portrait + config.row_gap * 2
 		for state: String in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			var on := state == "focus"
-			var box := config.panel_box(UiStyle.get_style().accent if on else config.panel_border,
-					config.picked_border_width if on else config.panel_border_width)
-			box.draw_center = not on
-			add_theme_stylebox_override(state, box)
+			var box := config.slant_box(config.panel_border, config.panel_border_width)
+			box.draw_center = false  # the gold bar travels behind the rows
+			add_theme_stylebox_override(state, StyleBoxEmpty.new() if state == "focus" else box)
+		set_meta("no_fx", true)
 		var line := HBoxContainer.new()
 		line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, config.row_gap)
+		line.offset_left = config.padding  # clear of the leaning corner
+		line.offset_right = -config.padding
 		line.add_theme_constant_override("separation", config.padding)
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(line)
@@ -297,4 +316,5 @@ class Row extends Button:
 		mark.add_theme_font_size_override("font_size", config.caption_font_size)
 		mark.add_theme_color_override("font_color", UiStyle.get_style().accent)
 		line.add_child(mark)
-		mouse_entered.connect(grab_focus)
+		words = [named, mark]
+		UiFx.focus_on_hover(self)

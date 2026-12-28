@@ -93,6 +93,7 @@ var _track: CameraTrack
 var _track_frame := Transform3D.IDENTITY  # the hero model's transform when the track began
 var _track_clock := Callable()  # () -> seconds into the clip, INF once the clip is over or replaced
 var _track_body := Callable()  # (Vector3) -> moves the hero's body by the track's body offset
+var _track_enemies := Vector3.ZERO
 
 
 func setup(cam: Camera3D, camera_rig: CameraRig) -> void:
@@ -450,7 +451,7 @@ func _advance_move(delta: float) -> void:
 		if _move.keys[i].from_head or _move.keys[i].follow != &"" or _move.keys[i].set_view != &"":
 			_resolve_key(_move.keys[i], i)
 	var before := _base
-	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps)
+	_base = CameraMove.sample(_move.keys, _move_poses, _move_pivots, _move_start, _move_age, _move.fps, _move.flows)
 	if _crosses_cut(_move, was, _move_age):
 		_speed = _still()
 	else:
@@ -529,7 +530,8 @@ func _apply() -> void:
 ## clip ends the camera holds the last pose, or takes what was asked for meanwhile (show_actor waits).
 ## Any cut_to, blend_to, place_fixed, reset or play_move stops it. Returns false when it cannot play
 ## (no rig, not staged, fast mode, an empty track): the caller keeps its own camera then.
-func play_track(track: CameraTrack, frame: Transform3D, clock: Callable, body := Callable()) -> bool:
+## `to_enemies`: the middle of the enemies in the model's space, for a track that is measured from them later on.
+func play_track(track: CameraTrack, frame: Transform3D, clock: Callable, body := Callable(), to_enemies := Vector3.ZERO) -> bool:
 	if rig == null or not staged or fast or track == null or track.frame_count() < 2 or not clock.is_valid():  # tune-ok
 		return false
 	_stop_track()
@@ -541,7 +543,8 @@ func play_track(track: CameraTrack, frame: Transform3D, clock: Callable, body :=
 	_track_frame = frame
 	_track_clock = clock
 	_track_body = body
-	_jump(track.world_pose(frame, maxf(_clock_time(), 0.0)))
+	_track_enemies = to_enemies
+	_jump(track.world_pose(frame, maxf(_clock_time(), 0.0), to_enemies))
 	_speed = _still()
 	_apply()
 	return true
@@ -557,16 +560,16 @@ func _advance_track() -> void:
 	if is_inf(t) or t >= _track.duration():
 		_finish_track()
 		return
-	_base = _track.world_pose(_track_frame, t)
+	_base = _track.world_pose(_track_frame, t, _track_enemies)
 	_to = _base.copy()
 	_from = _base.copy()
 	if _track_body.is_valid():
-		_track_body.call(_track.body_offset_at(t))
+		_track_body.call(_track.body_offset_at(t) + _track.shift_at(t, _track_enemies))
 
 
 ## The clip is over: hold the track's last pose and hand the camera to whatever waited for it.
 func _finish_track() -> void:
-	var last := _track.world_pose(_track_frame, _track.duration())
+	var last := _track.world_pose(_track_frame, _track.duration(), _track_enemies)
 	_stop_track()
 	_shot = null
 	_jump(last)
@@ -749,7 +752,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 		_base = poses[poses.size() - 1].copy()
 		_finish_move()
 	else:
-		_base = CameraMove.sample(move.keys, poses, pivots, _move_start, 0.0, move.fps)
+		_base = CameraMove.sample(move.keys, poses, pivots, _move_start, 0.0, move.fps, move.flows)
 	_apply()
 
 

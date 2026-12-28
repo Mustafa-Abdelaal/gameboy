@@ -1,5 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field1.res" id="field1"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field2.res" id="field2"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field3.res" id="field3"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field4.res" id="field4"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field5.res" id="field5"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field6.res" id="field6"]
 [ext_resource type="Script" path="res://game/battle/stage_sets/archer_blade_works.gd" id="1"]
 [ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_sky.gdshader" id="sky"]
 [ext_resource type="Shader" path="res://game/battle/stage_sets/archer_blade_works_ground.gdshader" id="ground"]
@@ -11,12 +17,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/props/blade_works/gear_shape.res" id="gmm"]
 [ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Noise_106.png" id="cloud"]
 [ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Avatar_Archer_00_Skill03_Gears_01.png" id="face"]
-[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_caliburn.res" id="caliburn"]
-[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_excalibur.res" id="excalibur"]
-[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_gram.res" id="gram"]
-[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_caladbolg.res" id="caladbolg"]
-[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_kanshou.res" id="kanshou"]
-[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_bakuya.res" id="bakuya"]
 
 [sub_resource type="SphereMesh" id="Ball"]
 radius = 125.0
@@ -105,33 +105,92 @@ tracks/0/keys = {
 "values": [1.0, 0.0]
 }
 
+[sub_resource type="Animation" id="sky"]
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:floor_drop")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [38.6]
+}
+
+[sub_resource type="Animation" id="field"]
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:opened")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:floor_drop")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
 [sub_resource type="AnimationLibrary" id="Clips"]
 _data = {
 &"close": SubResource("close"),
 &"idle": SubResource("idle"),
-&"open": SubResource("open")
+&"field": SubResource("field"),
+&"open": SubResource("open"),
+&"sky": SubResource("sky")
 }
 
 [node name="UnlimitedBladeWorks" type="Node3D"]
 script = ExtResource("1")
-hides_arena_from = 0.9
+hides_arena_from = 0.0
 gives_arena_back_in = Array[StringName]([&"close"])
 gives_arena_back_from = 0.1
 hero_metres = 11.5
 burst_height = 0.9
-sword_meshes = Array[Mesh]([ExtResource("caliburn"), ExtResource("excalibur"), ExtResource("gram"), ExtResource("caladbolg"), ExtResource("kanshou"), ExtResource("bakuya")])
+sword_meshes = Array[Mesh]([ExtResource("field1"), ExtResource("field2"), ExtResource("field3"), ExtResource("field4"), ExtResource("field5"), ExtResource("field6")])
 sword_material = SubResource("m_swords")
 placing_seed = 7
-belts = Array[Vector4]([Vector4(4, 14, 55, 2.1), Vector4(14, 30, 240, 2.1), Vector4(30, 70, 320, 3.0)])
+belts = Array[Vector4]([Vector4(4, 14, 40, 1.6), Vector4(14, 30, 190, 1.75), Vector4(30, 70, 300, 1.9)])
 size_spread = 0.3
 lean_degrees = 28.0
 buried_share = 0.16
 clear_metres = 3.2
+clear_spots = Array[Vector3]([Vector3(0.9, 20.5, 2.6)])
 gear_mesh = ExtResource("gmm")
 gear_material = SubResource("m_gears")
 gear_spots = Array[Vector4]([Vector4(-22, 17, 88, 26), Vector4(9, 22, 95, 19), Vector4(30, 13, 90, 23), Vector4(-52, 34, 78, 20), Vector4(48, 38, 72, 17), Vector4(-20, 28, -92, 24), Vector4(34, 22, -88, 27), Vector4(-70, 30, -40, 18), Vector4(80, 24, 10, 20)])
 gear_turns = Array[Vector2]([Vector2(0.35, 0.1), Vector2(-0.5, 0.35), Vector2(0.4, 0.15), Vector2(-0.55, 0.3), Vector2(0.5, 0.4), Vector2(0.4, 0.15), Vector2(-0.32, 0.1), Vector2(0.5, 0.3), Vector2(-0.4, 0.3)])
-shard_count = 420
+shard_count = 700
 shard_size = Vector2(0.05, 0.32)
 shard_material = SubResource("m_shards")
 shard_room = Vector3(30, 0.5, 14)

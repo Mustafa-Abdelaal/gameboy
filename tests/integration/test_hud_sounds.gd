@@ -31,3 +31,11 @@ func test_keys_sound_when_they_work_and_when_they_do_not() -> void:
 	battle.sim.party[0].energy = 0
 	battle.hud.set_card_energy(battle.sim.party[0], 0)
 	assert_int(_press(battle, "battle_ult_0")).override_failure_message("an ultimate that is not ready is silent").is_equal(1)
+
+
+## Every sound of the display's motion table exists (a missing key is silent without an error).
+func test_the_motion_sounds_are_in_the_audio_map() -> void:
+	var map: AudioMap = AudioMap.load_all()
+	var keys := map.sounds.map(func(entry: AudioEntry) -> StringName: return entry.key)
+	for key in [&"ui_select", &"ui_tick", &"ui_confirm", &"ui_denied", &"ult_ready", &"turn_start", &"layers_break"]:
+		assert_bool(keys.has(key)).override_failure_message("no sound %s" % key).is_true()

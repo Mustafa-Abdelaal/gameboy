@@ -23,6 +23,15 @@ static var _theme_for: HudConfig
 static var _theme: Theme
 
 
+## Set by CompactHud while the window is under hud.compact_window_height.
+static var compact := false
+
+
+## The size to draw text at with draw_string (a Label gets the same from CompactHud).
+static func drawn_size(hud: HudConfig, size: int) -> int:
+	return maxi(size, hud.compact_min_font_size) if compact else size
+
+
 ## The theme for everything in the battle HUD: the shared menu theme with the HUD theme (Saira font, cut-corner
 ## panels and buttons) merged over it. Built once per HudConfig, so a hot reload of content/ builds a new one.
 static func theme_for(hud: HudConfig) -> Theme:

@@ -24,7 +24,6 @@ extends Resource
 @export var panel_in_slide := 18.0
 @export var stagger_step := 0.045
 @export var fade_time := 0.18
-@export var fade_hold := 0.05
 
 @export_group("Dialogs")
 @export var dialog_dim: Color
@@ -34,6 +33,42 @@ extends Resource
 @export var dialog_title_size: int
 @export var dialog_button_height: float
 @export var dialog_button_size: int
+
+@export var dialog_open_time: float
+@export var dialog_open_curve: float
+@export var dialog_slide: float
+@export var dialog_band_color: Color
+@export var dialog_band_tilt: float  ## how much the band's long edges climb from left to right
+@export var dialog_band_line: float
+@export var dialog_close_time: float  ## the dark shape snapping shut after its pop-up is gone
+@export var dialog_side_color: Color
+@export var dialog_side_width: float  ## of the sheet from the left (pause), at half its height
+@export var dialog_side_dim: Color  ## lighter than dialog_dim: the battle stays in sight behind it
+@export var pause_title_size: int
+@export var pause_row_height: float
+
+@export_group("Stamped word")
+@export var stamp_size: int
+@export var stamp_letter_time: float  ## one letter coming down
+@export var stamp_letter_step: float  ## the wait between one letter and the next
+@export var stamp_letter_grow: float  ## how big a letter starts
+@export var stamp_echo_offset: Vector2  ## the second print behind the letters
+
+@export_group("End of a battle")
+@export var result_sheet_time: float
+@export var result_sheet_slide: float  ## how far right the sheet starts
+@export var result_side: float  ## from the rows to the window's right side, at half its height
+@export var result_lead: float  ## from the sheet's leaning edge to the rows
+@export var result_edge_width: float
+@export var result_title_height: float
+@export var result_row_height: float
+@export var result_row_padding: float
+@export var result_hero_height: float
+@export var result_rows_at: float  ## when the first row under the title comes in
+@export var result_row_step: float
+@export var result_row_time: float
+@export var result_row_slide: float
+@export var result_count_time: float  ## the numbers counting up
 
 @export_group("Options and controls list")
 @export var section_heading_size: int
@@ -47,6 +82,80 @@ extends Resource
 @export var slider_step: float
 @export var slider_value_width: float
 @export var options_column_gap: int
+@export var options_row_height: float
+@export var options_title_size: int
+
+@export_group("Leaning shapes")
+@export var slant: float  ## sideways pixels for each pixel of height
+@export var strip_color: Color
+@export var strip_edge_width: float
+
+@export_group("Change of screen")
+@export var wipe_cover_time: float
+@export var wipe_hold_time: float
+@export var wipe_reveal_time: float
+@export var wipe_cover_curve: float  ## above 1 starts slower and ends faster
+@export var wipe_reveal_curve: float  ## above 1 starts faster and ends slower
+@export var wipe_max_step: float  ## the most one slow frame may move it, in seconds
+@export var wipe_color: Color
+@export var wipe_second_color: Color
+@export var wipe_band_color: Color  ## the leaning bands on the sheet, so a covered screen is not plain dark
+@export var wipe_band_width: float
+@export var wipe_band_speed: float  ## pixels a second they drift
+@export var wipe_stripe_width: float
+@export var wipe_second_width: float
+
+@export_group("Highlight bar")
+@export var highlight_time: float
+@export var highlight_lead_curve: float
+@export var highlight_lag_curve: float
+@export var highlight_text: Color
+@export var highlight_shift: float
+@export var highlight_rest: float  ## how strong the bar stays while a box has the focus
+@export var highlight_overhang: float
+@export var highlight_tail_gap: float
+@export var highlight_tail_width: float
+@export var highlight_shadow_offset: Vector2
+@export var highlight_shadow_alpha: float
+@export var highlight_flash_time: float
+@export var highlight_flash_grow: float
+@export var highlight_shine_every: float  ## seconds between two crossings of the light
+@export var highlight_shine_rest: float  ## the light crosses in one part of this many
+@export var highlight_shine_width: float
+@export var highlight_shine_alpha: float
+
+@export_group("Backdrop")
+@export var backdrop_tint: Color
+@export var tint_time: float
+@export var glow_at: Vector2
+@export var glow_strength: float
+@export var glow_tightness: float
+@export var band_strength: float
+@export var band_speed: float
+@export var nudge_size: float
+@export var nudge_time: float
+
+@export_group("Ghost word")
+@export var ghost_color: Color
+@export var ghost_size: int
+@export var ghost_tilt: float  ## in radians, climbing to the right
+@export var ghost_out_time: float
+@export var ghost_in_time: float
+@export var ghost_slide: float
+
+@export_group("Entrance")
+@export var enter_time: float
+@export var enter_step: float
+@export var enter_slide: float
+@export var enter_wait_frames: int
+
+@export_group("Main menu")
+@export var hero_closeness: float  ## 1 is the whole body, more stands closer
+@export var hero_fade_from: float
+@export var hero_slide: float
+@export var hero_slide_time: float
+@export var explain_slide: float  ## the explaining line jumps in from this far
+@export var entry_tints: Dictionary[String, Color]  ## the backdrop's color for each entry, by its text
 
 const PATH := "res://content/ui/ui_style.tres"  # loaded on first use (a preload would loop back into this script)
 static var _cached: UiStyle

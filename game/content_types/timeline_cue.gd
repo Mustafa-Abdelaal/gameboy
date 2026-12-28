@@ -19,7 +19,7 @@ const MUSIC_OUT: StringName = &"out"
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion", &"music"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion", &"music", &"circuits"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -43,7 +43,7 @@ const LOOK_AT_CAMERA: StringName = &"camera"
 const COMPANION: StringName = &"companion"
 
 ## The kinds that act on one body, chosen by `who`.
-const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear", &"blade", &"steer"]
+const BODY_KINDS: Array[StringName] = [&"path", &"hide", &"show", &"gust", &"look", &"wear", &"blade", &"steer", &"circuits"]
 
 ## What a wear cue can put on a fighter for a moment (WornLook).
 const WORN: Array[StringName] = [&"soot", &"crooked_hat"]
@@ -59,7 +59,7 @@ const BLOW_KINDS: Array[StringName] = [&"hitstop", &"shake", &"vfx", &"sfx", &"f
 const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule", &"music"]
 
 ## The kinds that read `frames`.
-const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt", &"blade", &"music"]
+const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt", &"blade", &"music", &"circuits"]
 
 ## What an ultimate's last hit flashes with: the black and white drawing, or a white-gold screen.
 const FINISHERS: Array[StringName] = [&"impact", &"white_gold"]
@@ -105,6 +105,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Shake: multiplies the tier's strength (0 = 1). Speed: the world's speed (1 = normal, 0.2 = a fifth).
 ## Light: how strong (1 = StageCueConfig's own). Dim: the share of the arena's light it takes away. Gust: how strong (1 = StageCueConfig's own).
 ## Jolt: how hard the arena and the camera shake (1 = StageCueConfig's own).
+## Hitstop: the share of its own pace the attacker keeps while the target stands still (0 = it stands still too).
 @export var amount: float
 ## Vfx with a name: where the named effect plays. Light: where the light stands.
 @export var place: Place = Place.TARGET

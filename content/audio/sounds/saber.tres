@@ -1,0 +1,241 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="saber_ult_cast"]
+script = ExtResource("2_ent")
+key = &"saber_ult_cast"
+path = "res://assets/audio/saber/sfx/Ev_sfx_avatar_Saber_Skill03_01.wav"
+volume_db = -4.0
+cooldown = 0.1
+duck_seconds = 3.0
+
+[sub_resource type="Resource" id="saber_light_hit"]
+script = ExtResource("2_ent")
+key = &"saber_light_hit"
+path = "res://assets/audio/sfx/swoosh/swing_light_a.wav"
+volume_db = -4.0
+cooldown = 0.1
+layers = Array[StringName]([&"saber_layer_light_slash"])
+
+[sub_resource type="Resource" id="saber_layer_light_slash"]
+script = ExtResource("2_ent")
+key = &"saber_layer_light_slash"
+path = "res://assets/audio/sfx/swoosh/slash_a.wav"
+volume_db = -6.0
+cooldown = 0.1
+delay = 0.05
+
+[sub_resource type="Resource" id="saber_heavy_hit"]
+script = ExtResource("2_ent")
+key = &"saber_heavy_hit"
+path = "res://assets/audio/sfx/swoosh/swing_heavy_b.wav"
+volume_db = -3.0
+cooldown = 0.1
+layers = Array[StringName]([&"saber_layer_heavy_metal"])
+
+[sub_resource type="Resource" id="saber_layer_heavy_metal"]
+script = ExtResource("2_ent")
+key = &"saber_layer_heavy_metal"
+path = "res://assets/audio/sfx/kenney/impactMetal_heavy_000.ogg"
+volume_db = -6.0
+cooldown = 0.1
+delay = 0.09
+
+[sub_resource type="Resource" id="saber_ult_hit"]
+script = ExtResource("2_ent")
+key = &"saber_ult_hit"
+path = "res://assets/audio/sfx/swoosh/slash_c.wav"
+volume_db = -10.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="saber_ult_gather"]
+script = ExtResource("2_ent")
+key = &"saber_ult_gather"
+path = "res://assets/audio/sfx/kenney/maximize_003.ogg"
+volume_db = -7.0
+cooldown = 0.2
+layers = Array[StringName]([&"saber_layer_gather_tone"])
+
+[sub_resource type="Resource" id="saber_layer_gather_tone"]
+script = ExtResource("2_ent")
+key = &"saber_layer_gather_tone"
+path = "res://assets/audio/sfx/kenney/threeTone2.ogg"
+volume_db = -10.0
+cooldown = 0.2
+delay = 0.55
+
+[sub_resource type="Resource" id="saber_ult_crescents"]
+script = ExtResource("2_ent")
+key = &"saber_ult_crescents"
+path = "res://assets/audio/sfx/swoosh/slash_a.wav"
+volume_db = -3.0
+cooldown = 0.1
+layers = Array[StringName]([&"saber_layer_cres_b", &"saber_layer_cres_c"])
+
+[sub_resource type="Resource" id="saber_layer_cres_b"]
+script = ExtResource("2_ent")
+key = &"saber_layer_cres_b"
+path = "res://assets/audio/sfx/swoosh/slash_b.wav"
+volume_db = -3.0
+cooldown = 0.1
+delay = 0.4
+
+[sub_resource type="Resource" id="saber_layer_cres_c"]
+script = ExtResource("2_ent")
+key = &"saber_layer_cres_c"
+path = "res://assets/audio/sfx/swoosh/slash_c.wav"
+volume_db = -2.0
+cooldown = 0.1
+delay = 0.8
+
+[sub_resource type="Resource" id="saber_ult_eye"]
+script = ExtResource("2_ent")
+key = &"saber_ult_eye"
+path = "res://assets/audio/sfx/kenney/highUp.ogg"
+volume_db = -7.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="saber_ult_scatter"]
+script = ExtResource("2_ent")
+key = &"saber_ult_scatter"
+path = "res://assets/audio/sfx/kenney/impactMetal_heavy_002.ogg"
+volume_db = -2.0
+cooldown = 0.2
+layers = Array[StringName]([&"saber_layer_scatter_blast"])
+duck_seconds = 1.6
+
+[sub_resource type="Resource" id="saber_layer_scatter_blast"]
+script = ExtResource("2_ent")
+key = &"saber_layer_scatter_blast"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -5.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="vo_saber_attack"]
+script = ExtResource("2_ent")
+key = &"saber_vo_attack"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_atk_cast_saber_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_atk_cast_saber_02.wav", "res://assets/audio/saber/voice/Ev_vo_avatar_atk_cast_saber_03.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_skill"]
+script = ExtResource("2_ent")
+key = &"saber_vo_skill"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_skill_cast01_saber_05.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_skill_cast01_saber_06.wav", "res://assets/audio/saber/voice/Ev_vo_avatar_skill_cast01_saber_07.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_ult"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ult"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_ultra_skill_cast_saber_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_ultra_skill_cast_saber_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_hurt"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_hit_light_saber_02.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_hit_light_saber_03.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt_heavy"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_hit_heavy_saber_06.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_hit_heavy_saber_07.wav", "res://assets/audio/saber/voice/Ev_vo_avatar_hit_heavy_saber_08.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_saber_die"]
+script = ExtResource("2_ent")
+key = &"saber_vo_die"
+path = "res://assets/audio/saber/voice/Ev_vo_avatar_die_saber_03.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/saber/voice/Ev_vo_avatar_die_saber_04.wav"])
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_saber_battle_start"]
+script = ExtResource("2_ent")
+key = &"saber_vo_battle_start"
+path = "res://assets/audio/saber/voice/saber_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_saber_turn_start"]
+script = ExtResource("2_ent")
+key = &"saber_vo_turn_start"
+path = "res://assets/audio/saber/voice/saber_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/saber/voice/saber_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_saber_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ultimate_ready"
+path = "res://assets/audio/saber/voice/saber_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_saber_weakness_break"]
+script = ExtResource("2_ent")
+key = &"saber_vo_weakness_break"
+path = "res://assets/audio/saber/voice/saber_weakness_break.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_saber_revived"]
+script = ExtResource("2_ent")
+key = &"saber_vo_revived"
+path = "res://assets/audio/saber/voice/saber_revived.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_saber_healed"]
+script = ExtResource("2_ent")
+key = &"saber_vo_healed"
+path = "res://assets/audio/saber/voice/saber_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_saber_battle_won"]
+script = ExtResource("2_ent")
+key = &"saber_vo_battle_won"
+path = "res://assets/audio/saber/voice/saber_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[resource]
+script = ExtResource("1_map")
+id = &"saber"
+sounds = Array[ExtResource("2_ent")]([SubResource("saber_ult_cast"), SubResource("saber_light_hit"), SubResource("saber_layer_light_slash"), SubResource("saber_heavy_hit"), SubResource("saber_layer_heavy_metal"), SubResource("saber_ult_hit"), SubResource("saber_ult_gather"), SubResource("saber_layer_gather_tone"), SubResource("saber_ult_crescents"), SubResource("saber_layer_cres_b"), SubResource("saber_layer_cres_c"), SubResource("saber_ult_eye"), SubResource("saber_ult_scatter"), SubResource("saber_layer_scatter_blast"), SubResource("vo_saber_attack"), SubResource("vo_saber_skill"), SubResource("vo_saber_ult"), SubResource("vo_saber_hurt"), SubResource("vo_saber_hurt_heavy"), SubResource("vo_saber_die"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won")])

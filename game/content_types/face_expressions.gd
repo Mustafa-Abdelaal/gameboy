@@ -1,14 +1,25 @@
 class_name FaceExpressions
 extends Resource
-## The faces of every character that has moving expressions: content/presentation/face_expressions.tres.
+## The faces of every character that has moving expressions. A hero's face is content/presentation/faces/<hero>.tres;
+## content/presentation/face_expressions.tres holds faces of no hero. Paces and eye looks several faces use are
+## files in content/presentation/face_parts/. load_all() joins the lists.
 ## FacePlayer (game/battle/face_player.gd) plays them. Look only: nothing here touches gameplay.
 
 ## The battle moments a face reacts to. The combatant view tells FacePlayer these names:
 ## idle (back to rest), attack, ultimate, hit, hit_heavy (a face without one uses hit), defeat, victory.
 const MOMENTS: Array[StringName] = [&"idle", &"attack", &"ultimate", &"hit", &"hit_heavy", &"defeat", &"victory"]
 
+const SHARED_PATH := "res://content/presentation/face_expressions.tres"
+## One file per hero, named after the hero's id.
+const HERO_DIR := "res://content/presentation/faces"
+
 @export var id: StringName
 @export var sets: Array[FaceSet] = []
+
+
+## The shared file and every hero file as one list.
+static func load_all() -> FaceExpressions:
+	return ContentRegistry.joined_files(SHARED_PATH, HERO_DIR, &"sets") as FaceExpressions
 
 
 ## The face for a skin, or null when that skin has none.

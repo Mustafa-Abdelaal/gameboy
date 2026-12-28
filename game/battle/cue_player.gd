@@ -632,7 +632,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		&"return":
 			await _return(actor)
 		&"hitstop":
-			_b._hit_stop(ev, ev.move, _tier(cue, ev), seconds(cue.frames, _tl.fps))
+			_b._hit_stop(ev, ev.move, _tier(cue, ev), seconds(cue.frames, _tl.fps), cue.amount)
 		&"impact":
 			if not _hurried() and _first_time(cue, idx):
 				_b.show_impact_cue(ev, seconds(cue.frames, _tl.fps))
@@ -696,6 +696,10 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			for body in _bodies(cue, ev, idx, actor, target):
 				if not _hurried() and not body.play_blades(cue.name, seconds(cue.frames, _tl.fps) if cue.frames > 0 else 0.0):
 					_warn_once("blade %s" % body.holder_id(), "blade cue: %s has no weapon to make for '%s', skipped. Its skin names the pair in traced_pair" % [body.holder_id(), cue.name])
+		&"circuits":
+			for body in _bodies(cue, ev, idx, actor, target):
+				if not _hurried():
+					body.flare_circuits(cue.amount, seconds(cue.frames, _tl.fps))
 		&"steer":
 			for body in _bodies(cue, ev, idx, actor, target):
 				var steering := SteerPath.parse(cue.path)
@@ -1307,7 +1311,15 @@ func _clip_cue(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 		return
 	var track: CameraTrack = ev.source.skin.clip_camera(cue.name) if ev.source.skin != null else null
 	if track != null:
-		_b._director.play_track(track, actor.model_frame(), actor.clip_position.bind(cue.name), actor.set_clip_offset)
+		var frame := actor.model_frame()
+		var to_enemies := Vector3.ZERO
+		var middle := _spots(TimelineCue.Place.ENEMY_CENTRE, ev, actor, null)
+		if not middle.is_empty():
+			to_enemies = frame.affine_inverse() * middle[0]
+			to_enemies.y = 0.0  # the heights stay the hero's
+		_b._director.play_track(track, frame, actor.clip_position.bind(cue.name), actor.set_clip_offset, to_enemies)
+		if track.body_cuts:
+			actor.cut_to_clip()
 
 
 ## Plays the rig's move `cue.name` on the camera, aimed like a camera_shot cue and stretched to the times the cue

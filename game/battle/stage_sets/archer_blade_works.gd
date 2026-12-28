@@ -3,13 +3,24 @@ extends StageSet
 ## Archer's Unlimited Blade Works, after his Star Rail ultimate: a blue dome bursts from him and behind its edge stand
 ## storm clouds, dim gears and a field of near-black planted swords. All colours and sizes are in the scene
 ## (archer_unlimited_blade_works.tscn); this script plants the swords and shards and hands every part the dome.
-## States: `open` (0 to 1: the dome grows past the picture), `idle`, `close` (the dome draws back in).
+## States: `open` (0 to 1: the dome grows past the picture), `idle` and `field` (it all stands), `sky` (the same with the
+## floor far below, for the shot up among the clouds), `close` (the dome draws back in).
 
 ## 0 = nothing there yet, 1 = it all stands. The clips move it.
 @export_range(0.0, 1.0) var opened := 1.0:
 	set(value):
 		opened = value
 		_hand(&"opened", value)
+## How far the ground with its swords and shards lies below its place. The recorded camera of the sky shot flies high up and
+## Star Rail puts Archer this far down for it. The clips move it.
+@export var floor_drop := 0.0:
+	set(value):
+		floor_drop = value
+		for part in get_children():
+			if part is GeometryInstance3D and not (part.name in STAYS_UP):
+				(part as GeometryInstance3D).position.y = -value
+			elif part.name == &"Gears":
+				(part as GeometryInstance3D).visible = value <= 0.0  # Star Rail's sky shot has no gears
 ## Where the dome bursts from: Archer, this far out on +Z and this high.
 @export var hero_metres: float
 @export var burst_height: float
@@ -25,6 +36,8 @@ extends StageSet
 @export var buried_share: float
 ## Kept free of swords: this far from the line between Archer and the enemies.
 @export var clear_metres: float
+## Also kept free, so that no sword stands right before the lens: x and y = where (x and z in the set), z = metres round it.
+@export var clear_spots: Array[Vector3]
 @export_group("Gears")
 @export var gear_mesh: Mesh
 @export var gear_material: Material
@@ -38,6 +51,9 @@ extends StageSet
 @export var shard_material: Material
 ## x = how far from the middle at most, y = lowest, z = highest.
 @export var shard_room: Vector3
+
+## The parts that `floor_drop` leaves where they are.
+const STAYS_UP: Array[StringName] = [&"Sky", &"Dome", &"Gears"]
 
 ## Where each planted sword stands (without a window Godot keeps no MultiMesh numbers).
 var sword_spots := PackedVector3Array()
@@ -104,11 +120,13 @@ func _plant() -> void:
 			var lean := Basis(Vector3(random.randf_range(-1.0, 1.0), 0.0, random.randf_range(-1.0, 1.0)).normalized(),
 					deg_to_rad(random.randf() * lean_degrees))
 			var turned := lean * Basis(Vector3.UP, random.randf() * TAU) * Basis(Vector3.RIGHT, PI)  # point down  # tune-ok
+			placed += 1
+			next += 1
+			if clear_spots.any(func(spot: Vector3) -> bool: return Vector2(at.x - spot.x, at.z - spot.y).length() <= spot.z):
+				continue
 			at.y = (box.end.y - box.size.y * buried_share) * size
 			(places[kind] as Array).append(Transform3D(turned.scaled(Vector3.ONE * size), at))
 			sword_spots.append(at)
-			placed += 1
-			next += 1
 	for kind in sword_meshes.size():
 		_add_copies("Swords%d" % kind, sword_meshes[kind], places[kind], sword_material, random)
 

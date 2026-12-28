@@ -82,18 +82,17 @@ class Chip extends Button:
 			add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		if of != &"":
 			tooltip_text = AttributeIcons.get_icons().name_of(of)
-		mouse_entered.connect(grab_focus)
+		UiFx.focus_on_hover(self)
 		focus_entered.connect(queue_redraw)
 		focus_exited.connect(queue_redraw)
 
-	## On = a gold frame and a gold bar under it; highlighted = a gold frame that stands out further.
+	## On = a lit box with a gold bar under it; highlighted = the gold frame every highlight has.
 	func _draw() -> void:
 		var style := UiStyle.get_style()
 		var on := _row.active == id
 		var rect := Rect2(Vector2.ZERO, size)
-		var box := _config.panel_box(style.accent if on else _config.panel_border,
-				_config.picked_border_width if on else _config.panel_border_width)
-		draw_style_box(box, rect)
+		Slant.fill(self, rect, _config.panel_color.lerp(style.text_main, _config.chip_on_light) if on else style.strip_color)
+		Slant.frame(self, rect, style.text_main if on else _config.panel_border, _config.panel_border_width)
 		if id == &"":
 			var font := _config.font
 			var size_px := _config.caption_font_size
@@ -103,8 +102,7 @@ class Chip extends Button:
 			var side := Vector2.ONE * _config.chip_icon_side
 			AttributeBadge.paint(self, Rect2((size - side) / 2.0, side), id)  # tune-ok
 		if on:
-			draw_rect(Rect2(0, size.y + _config.focus_gap, size.x, _config.focus_border_width), style.accent)
+			var low := style.slant * size.y / 2.0
+			draw_rect(Rect2(-low, size.y + _config.focus_gap, size.x, _config.focus_border_width), style.accent)
 		if has_focus():
-			var ring := _config.panel_box(style.accent, _config.focus_border_width)
-			ring.draw_center = false
-			draw_style_box(ring, rect.grow(_config.focus_gap))
+			Slant.frame(self, rect.grow(_config.focus_gap), style.accent, _config.focus_border_width)

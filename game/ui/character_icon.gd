@@ -8,6 +8,7 @@ const FALLBACK_FOLDER := "res://assets/icons/"
 const LETTER_SHARE := 0.55  # letter height as a share of the square
 const PALE := 0.7  # a square brighter than this gets a dark letter
 
+var leaning := false  ## the letter's square leans like the tiles of team select
 var _hero: CharacterData
 var _texture: Texture2D  # held: a picture loaded by path and then dropped draws as a white square
 
@@ -28,6 +29,12 @@ static func texture_for(hero: CharacterData) -> Texture2D:
 	return hero.default_skin.worn().portrait if hero.default_skin != null else null
 
 
+## Where the face is in that picture (see SkinData.portrait_face). Empty when nobody measured it.
+static func face_for(hero: CharacterData) -> Rect2:
+	var look := HeroLooks.chosen(hero) if hero != null else null
+	return look.worn().portrait_face if look != null else Rect2()
+
+
 ## Builds an icon of `side` pixels for `hero` (null hero gives a grey square).
 static func make(hero: CharacterData, side: float) -> CharacterIcon:
 	var icon := CharacterIcon.new()
@@ -35,6 +42,17 @@ static func make(hero: CharacterData, side: float) -> CharacterIcon:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.set_hero(hero)
 	return icon
+
+
+## The square's colour for a hero without a picture, and the letter's colour on it.
+static func colour_for(hero: CharacterData) -> Color:
+	if hero != null and hero.default_skin != null:
+		return hero.default_skin.worn().placeholder_color
+	return Color(0.4, 0.4, 0.45)
+
+
+static func letter_colour(back: Color) -> Color:
+	return Color(0.1, 0.1, 0.14, 0.9) if back.get_luminance() > PALE else Color(1, 1, 1, 0.9)
 
 
 func set_hero(hero: CharacterData) -> void:
@@ -49,16 +67,17 @@ func _draw() -> void:
 		draw_rect(rect, Color(0.12, 0.13, 0.18))
 		draw_texture_rect(_texture, rect, false)
 		return
-	var color := Color(0.4, 0.4, 0.45)
+	var color := colour_for(_hero)
 	var letter := "?"
 	if _hero != null:
 		letter = _hero.display_name.substr(0, 1).to_upper() if not _hero.display_name.is_empty() else "?"
-		if _hero.default_skin != null:
-			color = _hero.default_skin.worn().placeholder_color
-	draw_rect(rect, color)
+	if leaning:
+		Slant.fill(self, rect, color)
+	else:
+		draw_rect(rect, color)
 	var font := ThemeDB.fallback_font
 	var font_size := int(size.y * LETTER_SHARE)
 	var text_size := font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 	var baseline := Vector2((size.x - text_size.x) * 0.5, (size.y + font.get_ascent(font_size) - font.get_descent(font_size)) * 0.5)
 	draw_string(font, baseline, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size,
-			Color(0.1, 0.1, 0.14, 0.9) if color.get_luminance() > PALE else Color(1, 1, 1, 0.9))
+			letter_colour(color))

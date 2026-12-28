@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
-## Every sound in content/audio/audio.tres loads as a real, non-empty stream (variants and music too).
+## Every sound in the sound lists (content/audio/) loads as a real, non-empty stream (variants and music too).
 
-var _map: AudioMap = load("res://content/audio/audio.tres")
+var _map: AudioMap = AudioMap.load_all()
 
 
 func _length(stream: AudioStream) -> float:
@@ -42,6 +42,25 @@ func test_hub_creates_four_buses_and_plays() -> void:
 	hub.play_sfx(&"boss_break")
 	hub.play_sfx(&"boss_break")  # cooldown: the second one is skipped
 	assert_int(AudioHub.play_count).is_equal(before + 3)
+	hub.queue_free()
+
+
+func test_warmed_sounds_are_read_before_they_play() -> void:
+	var hub := AudioHub.new()
+	add_child(hub)
+	hub.map = _map
+	var paths: Array[String] = [_map.entry(&"ui_click").path]
+	paths.append_array(_map.entry(&"ui_click").variants)
+	hub.warm([&"ui_click", &""])  # a hero without a battle line gives an empty name
+	assert_array(hub._warming).contains(paths)
+	assert_object(hub._stream_for_path(paths[0])).is_not_null()  # asked for before the reading is done
+	for i in 300:
+		if hub._warming.is_empty():
+			break
+		await get_tree().process_frame
+	assert_array(hub._warming).is_empty()
+	for path in paths:
+		assert_object(hub._streams.get(AudioHub._cache_key(path))).is_not_null()
 	hub.queue_free()
 
 

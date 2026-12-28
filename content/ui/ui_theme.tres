@@ -1,8 +1,9 @@
-[gd_resource type="Theme" load_steps=24 format=3]
+[gd_resource type="Theme" load_steps=25 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/ui/check_off.svg" id="check_off"]
 [ext_resource type="Texture2D" path="res://assets/ui/check_on.svg" id="check_on"]
 [ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="font"]
+[ext_resource type="FontVariation" path="res://content/ui/display_font.tres" id="display"]
 
 [sub_resource type="StyleBoxFlat" id="normal"]
 bg_color = Color(0.055, 0.071, 0.102, 0.92)
@@ -84,21 +85,99 @@ content_margin_top = 10.0
 content_margin_right = 16.0
 content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="focus_menu"]
-bg_color = Color(0.96, 0.80, 0.45, 0.16)
-border_width_left = 5
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 0
-border_color = Color(0.96, 0.80, 0.45, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxFlat" id="slant_normal"]
+bg_color = Color(0.055, 0.071, 0.102, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.8, 0.95, 0.45)
+skew = Vector2(0.28, 0)
 content_margin_left = 22.0
-content_margin_top = 10.0
+content_margin_top = 4.0
 content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="slant_gold"]
+bg_color = Color(0.96, 0.80, 0.45, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.93, 0.72, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="slant_tab"]
+bg_color = Color(0.055, 0.071, 0.102, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.80, 0.45, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="slant_off"]
+bg_color = Color(0.055, 0.071, 0.102, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.8, 0.95, 0.2)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="slant_frame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.80, 0.45, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="run_cursor"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.93, 0.94, 0.98, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="run_strip"]
+bg_color = Color(0.02, 0.025, 0.05, 0.72)
+border_width_left = 8
+border_color = Color(0.96, 0.80, 0.45, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="menu_plain"]
+content_margin_left = 22.0
+content_margin_top = 0.0
+content_margin_right = 22.0
+content_margin_bottom = 0.0
 
 [sub_resource type="StyleBoxFlat" id="menu_normal"]
 bg_color = Color(0, 0, 0, 0)
@@ -107,38 +186,6 @@ border_width_top = 0
 border_width_right = 0
 border_width_bottom = 0
 border_color = Color(0.96, 0.80, 0.45, 0)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 22.0
-content_margin_top = 10.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxFlat" id="menu_hover"]
-bg_color = Color(0.96, 0.80, 0.45, 0.10)
-border_width_left = 5
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 0
-border_color = Color(0.96, 0.80, 0.45, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-content_margin_left = 22.0
-content_margin_top = 10.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxFlat" id="menu_dis"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 0
-border_color = Color(0, 0, 0, 0)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -362,18 +409,65 @@ CheckButton/colors/font_focus_color = Color(1, 1, 1, 1)
 CheckButton/colors/font_disabled_color = Color(0.45, 0.47, 0.56, 1)
 CheckButton/styles/focus = SubResource("focus")
 MenuEntry/base_type = &"Button"
-MenuEntry/font_sizes/font_size = 30
+MenuEntry/fonts/font = ExtResource("display")
+MenuEntry/font_sizes/font_size = 38
 MenuEntry/colors/font_color = Color(0.93, 0.94, 0.98, 1)
 MenuEntry/colors/font_hover_color = Color(1, 1, 1, 1)
 MenuEntry/colors/font_pressed_color = Color(0.96, 0.80, 0.45, 1)
 MenuEntry/colors/font_focus_color = Color(1, 1, 1, 1)
 MenuEntry/colors/font_disabled_color = Color(0.45, 0.47, 0.56, 1)
-MenuEntry/styles/normal = SubResource("menu_normal")
-MenuEntry/styles/hover = SubResource("menu_hover")
-MenuEntry/styles/pressed = SubResource("menu_hover")
-MenuEntry/styles/disabled = SubResource("menu_dis")
-MenuEntry/styles/focus = SubResource("focus_menu")
+MenuEntry/styles/normal = SubResource("menu_plain")
+MenuEntry/styles/hover = SubResource("menu_plain")
+MenuEntry/styles/pressed = SubResource("menu_plain")
+MenuEntry/styles/disabled = SubResource("menu_plain")
+MenuEntry/styles/focus = SubResource("menu_plain")
+SlantButton/base_type = &"Button"
+SlantButton/colors/font_color = Color(0.93, 0.94, 0.98, 1)
+SlantButton/colors/font_hover_color = Color(0.06, 0.05, 0.1, 1)
+SlantButton/colors/font_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButton/colors/font_hover_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButton/colors/font_focus_color = Color(0.06, 0.05, 0.1, 1)
+SlantButton/colors/font_disabled_color = Color(0.62, 0.65, 0.76, 1)
+SlantButton/styles/normal = SubResource("slant_normal")
+SlantButton/styles/hover = SubResource("slant_gold")
+SlantButton/styles/pressed = SubResource("slant_gold")
+SlantButton/styles/hover_pressed = SubResource("slant_gold")
+SlantButton/styles/disabled = SubResource("slant_off")
+SlantButton/styles/focus = SubResource("slant_gold")
+SlantButtonTab/base_type = &"SlantButton"
+SlantButtonTab/colors/font_pressed_color = Color(0.96, 0.80, 0.45, 1)
+SlantButtonTab/styles/pressed = SubResource("slant_tab")
+SlantButtonOff/base_type = &"Button"
+SlantButtonOff/colors/font_color = Color(0.62, 0.65, 0.76, 1)
+SlantButtonOff/colors/font_hover_color = Color(0.62, 0.65, 0.76, 1)
+SlantButtonOff/colors/font_pressed_color = Color(0.62, 0.65, 0.76, 1)
+SlantButtonOff/colors/font_hover_pressed_color = Color(0.62, 0.65, 0.76, 1)
+SlantButtonOff/colors/font_focus_color = Color(0.62, 0.65, 0.76, 1)
+SlantButtonOff/colors/font_disabled_color = Color(0.62, 0.65, 0.76, 1)
+SlantButtonOff/styles/normal = SubResource("slant_off")
+SlantButtonOff/styles/hover = SubResource("slant_off")
+SlantButtonOff/styles/pressed = SubResource("slant_off")
+SlantButtonOff/styles/hover_pressed = SubResource("slant_off")
+SlantButtonOff/styles/disabled = SubResource("slant_off")
+SlantButtonOff/styles/focus = SubResource("slant_frame")
+SlantButtonRun/base_type = &"SlantButton"
+SlantButtonRun/colors/font_hover_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonRun/colors/font_focus_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonRun/colors/font_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonRun/colors/font_hover_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonPick/base_type = &"SlantButton"
+SlantButtonPick/colors/font_hover_color = Color(1, 1, 1, 1)
+SlantButtonPick/colors/font_focus_color = Color(1, 1, 1, 1)
+SlantButtonPick/colors/font_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonPick/colors/font_hover_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonPick/styles/hover = SubResource("slant_normal")
+SlantButtonPick/styles/focus = SubResource("run_cursor")
+RunStrip/base_type = &"PanelContainer"
+RunStrip/constants/item_card_height = 400
+RunStrip/constants/bag_card_height = 280
+RunStrip/styles/panel = SubResource("run_strip")
 TitleLabel/base_type = &"Label"
+TitleLabel/fonts/font = ExtResource("display")
 TitleLabel/font_sizes/font_size = 40
 TitleLabel/colors/font_color = Color(1, 1, 1, 1)
 HeadingLabel/base_type = &"Label"

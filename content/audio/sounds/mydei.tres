@@ -1,0 +1,231 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="mydei_ult_cast"]
+script = ExtResource("2_ent")
+key = &"mydei_ult_cast"
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_Mydeimos_Skill03_02.wav"
+volume_db = -4.0
+cooldown = 0.1
+duck_seconds = 3.0
+
+[sub_resource type="Resource" id="mydei_light_hit"]
+script = ExtResource("2_ent")
+key = &"mydei_light_hit"
+path = "res://assets/audio/sfx/kenney/impactPunch_medium_000.ogg"
+volume_db = -3.0
+cooldown = 0.08
+
+[sub_resource type="Resource" id="mydei_heavy_hit"]
+script = ExtResource("2_ent")
+key = &"mydei_heavy_hit"
+path = "res://assets/audio/sfx/kenney/impactPunch_heavy_001.ogg"
+volume_db = -4.0
+cooldown = 0.1
+layers = Array[StringName]([&"mydei_layer_heavy_stone"])
+
+[sub_resource type="Resource" id="mydei_layer_heavy_stone"]
+script = ExtResource("2_ent")
+key = &"mydei_layer_heavy_stone"
+path = "res://assets/audio/sfx/kenney/impactMining_001.ogg"
+volume_db = -7.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="mydei_ult_hit"]
+script = ExtResource("2_ent")
+key = &"mydei_ult_hit"
+path = "res://assets/audio/sfx/kenney/impactPunch_medium_000.ogg"
+volume_db = -10.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="mydei_ult_heat"]
+script = ExtResource("2_ent")
+key = &"mydei_ult_heat"
+path = "res://assets/audio/sfx/kenney/lowDown.ogg"
+volume_db = -6.0
+cooldown = 0.2
+layers = Array[StringName]([&"mydei_layer_heat_rise"])
+
+[sub_resource type="Resource" id="mydei_layer_heat_rise"]
+script = ExtResource("2_ent")
+key = &"mydei_layer_heat_rise"
+path = "res://assets/audio/sfx/kenney/powerUp3.ogg"
+volume_db = -10.0
+cooldown = 0.2
+delay = 0.55
+
+[sub_resource type="Resource" id="mydei_ult_plates"]
+script = ExtResource("2_ent")
+key = &"mydei_ult_plates"
+path = "res://assets/audio/sfx/kenney/impactPlate_heavy_000.ogg"
+volume_db = -5.0
+cooldown = 0.2
+layers = Array[StringName]([&"mydei_layer_plate_b", &"mydei_layer_plate_c"])
+
+[sub_resource type="Resource" id="mydei_layer_plate_b"]
+script = ExtResource("2_ent")
+key = &"mydei_layer_plate_b"
+path = "res://assets/audio/sfx/kenney/impactPlate_heavy_001.ogg"
+volume_db = -4.0
+cooldown = 0.2
+delay = 0.2
+
+[sub_resource type="Resource" id="mydei_layer_plate_c"]
+script = ExtResource("2_ent")
+key = &"mydei_layer_plate_c"
+path = "res://assets/audio/sfx/kenney/impactPlate_heavy_002.ogg"
+volume_db = -3.0
+cooldown = 0.2
+delay = 0.4
+
+[sub_resource type="Resource" id="mydei_ult_press"]
+script = ExtResource("2_ent")
+key = &"mydei_ult_press"
+path = "res://assets/audio/sfx/kenney/phaserDown2.ogg"
+volume_db = -6.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="mydei_ult_quake"]
+script = ExtResource("2_ent")
+key = &"mydei_ult_quake"
+path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
+volume_db = -2.0
+cooldown = 0.2
+layers = Array[StringName]([&"enemy_stomp", &"mydei_layer_quake_blast"])
+duck_seconds = 1.6
+
+[sub_resource type="Resource" id="mydei_layer_quake_blast"]
+script = ExtResource("2_ent")
+key = &"mydei_layer_quake_blast"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -5.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="vo_mydei_attack"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_attack"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_atk_cast_mydei_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_atk_cast_mydei_02.wav", "res://assets/audio/mydei/voice/Ev_vo_avatar_atk_cast_mydei_03.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_skill"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_skill"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_skill_cast01_mydei_01.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_skill_cast01_mydei_03.wav", "res://assets/audio/mydei/voice/Ev_vo_avatar_skill_cast01_mydei_04.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_ult"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ult"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_ultra_skill_cast_mydei_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_ultra_skill_cast_mydei_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_hurt"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_hit_light_mydei_02.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_hit_light_mydei_03.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt_heavy"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_hit_heavy_mydei_01.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_hit_heavy_mydei_02.wav", "res://assets/audio/mydei/voice/Ev_vo_avatar_hit_heavy_mydei_03.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_mydei_die"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_die"
+path = "res://assets/audio/mydei/voice/Ev_vo_avatar_die_mydei_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/mydei/voice/Ev_vo_avatar_die_mydei_02.wav"])
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_mydei_battle_start"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_battle_start"
+path = "res://assets/audio/mydei/voice/mydei_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mydei_turn_start"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_turn_start"
+path = "res://assets/audio/mydei/voice/mydei_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/mydei/voice/mydei_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mydei_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ultimate_ready"
+path = "res://assets/audio/mydei/voice/mydei_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mydei_weakness_break"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_weakness_break"
+path = "res://assets/audio/mydei/voice/mydei_weakness_break.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mydei_revived"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_revived"
+path = "res://assets/audio/mydei/voice/mydei_revived.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mydei_healed"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_healed"
+path = "res://assets/audio/mydei/voice/mydei_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_mydei_battle_won"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_battle_won"
+path = "res://assets/audio/mydei/voice/mydei_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[resource]
+script = ExtResource("1_map")
+id = &"mydei"
+sounds = Array[ExtResource("2_ent")]([SubResource("mydei_ult_cast"), SubResource("mydei_light_hit"), SubResource("mydei_heavy_hit"), SubResource("mydei_layer_heavy_stone"), SubResource("mydei_ult_hit"), SubResource("mydei_ult_heat"), SubResource("mydei_layer_heat_rise"), SubResource("mydei_ult_plates"), SubResource("mydei_layer_plate_b"), SubResource("mydei_layer_plate_c"), SubResource("mydei_ult_press"), SubResource("mydei_ult_quake"), SubResource("mydei_layer_quake_blast"), SubResource("vo_mydei_attack"), SubResource("vo_mydei_skill"), SubResource("vo_mydei_ult"), SubResource("vo_mydei_hurt"), SubResource("vo_mydei_hurt_heavy"), SubResource("vo_mydei_die"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won")])

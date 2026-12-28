@@ -3,8 +3,8 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient_light_disabled;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 eye_color : source_color = vec3(0.86, 1.0, 1.0);
-uniform float glow = 1.5;
+uniform vec3 eye_color = vec3(0.60, 2.5, 3.0);
+uniform float glow = 1.0;
 
 varying vec3 rest;
 varying float birth;

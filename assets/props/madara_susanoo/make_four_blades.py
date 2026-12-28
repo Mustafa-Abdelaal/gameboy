@@ -14,10 +14,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 60
 START, END = -72, 160
-# two camera cuts hide a jump of the pose: the first at CUT_X, the last (on Madara, the giant upright behind him) at CUT_END
-CUT_X, CUT_END = 40, 121
+# three camera cuts hide a jump of the pose: at CUT_X the blades are crossed before the chest, at CUT_FALL the front pair is already
+# up over the head, and the last (on Madara, the giant upright behind him) at CUT_END
+CUT_X, CUT_FALL, CUT_END = 44, 70, 121
 # plan frame of a blow: how many frames everything stands still
-FREEZES = {0: 4, 32: 6, 84: 12}
+FREEZES = {0: 4, 32: 8, 84: 16}
+KEEPS = 0.4             # the share of its own pace it goes on at in a freeze (the `amount` of the hitstop cues)
+CATCH_UP = 4            # plan frames after a freeze in which the blade drives on through
 # where the enemy stands: straight ahead, this far from the giant's waist; the floor is LIFT below its zero
 ENEMY = 16.1
 FLOOR = -1.3
@@ -117,6 +120,8 @@ EASE = {
 # the blade's direction, where the blade's tip bends to (its sharp edge is the other side), where the elbow points.
 # Left arms; mirrored for the right ones where a table says so.
 AIMED_UP = ((0.86, 0.42, 0.10), 0.84, (0.50, 0.72, 0.48), (-0.7, 0.3, 0.2), (0.4, -1.0, -0.3))
+# under the crossed pair: the fists meet before the belly and the blades run out to the lower corners of the picture
+CROSSED_LOW = ((-0.42, -0.15, 0.895), 0.90, (0.86, -0.50, 0.06), (0.2, 0.9, 0.0), (0.9, -0.45, 0.0))
 AIMED_LOW = ((0.78, -0.34, 0.52), 0.90, (0.62, 0.05, 0.78), (-0.6, 0.7, 0.2), (0.7, -0.5, -0.6))
 
 
@@ -132,14 +137,18 @@ def lands(x, height, along, fist, elbow, bends=(0.0, 1.0, 0.2), stretch=0.97):
 KEYS = {
     "BackL": [
         (-72, "line", *AIMED_UP),
-        (-18, "slow", *AIMED_UP),
-        # lifted back over the shoulder
-        (-4, "slow", (0.34, 0.86, -0.36), 0.90, (0.10, 0.62, -0.78), (0.0, -0.80, -0.60), (0.9, 0.0, -0.4)),
+        (-28, "slow", *AIMED_UP),
+        # lifted back over the shoulder, slowly, and it hangs there a moment
+        (-10, "slow", (0.34, 0.86, -0.36), 0.90, (0.10, 0.66, -0.74), (0.0, -0.80, -0.60), (0.9, 0.0, -0.4)),
+        (-6, "line", (0.30, 0.87, -0.42), 0.92, (0.08, 0.54, -0.84), (0.0, -0.84, -0.54), (0.9, 0.0, -0.4)),
         (0, "fall", *lands(0.0, 0.25, 6.6, (-0.10, -0.12, 0.98), (0.9, 0.3, 0.0))),
         # through him and into the ground
         (9, "stop", *lands(-0.25, -1.0, 6.6, (-0.10, -0.24, 0.96), (0.9, 0.3, 0.0))),
-        (20, "line", *lands(-0.25, -1.0, 6.6, (-0.10, -0.24, 0.96), (0.9, 0.3, 0.0))),
-        (50, "slow", *AIMED_UP),
+        (20, "line", *lands(-0.3, -1.2, 6.6, (-0.10, -0.27, 0.95), (0.9, 0.3, 0.0))),
+        (CUT_X - 1, "line", *lands(-0.3, -1.2, 6.6, (-0.10, -0.27, 0.95), (0.9, 0.3, 0.0))),
+        (CUT_X, "line", *CROSSED_LOW),
+        (CUT_FALL - 1, "line", *CROSSED_LOW),
+        (CUT_FALL, "line", (0.88, 0.40, -0.10), 0.88, (0.62, 0.74, 0.10), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
         (74, "slow", (0.88, 0.40, -0.10), 0.88, (0.62, 0.74, 0.10), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
         (END, "slow", (0.88, 0.34, 0.04), 0.88, (0.66, 0.70, 0.22), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
     ],
@@ -147,12 +156,13 @@ KEYS = {
         (-72, "line", *mirrored(AIMED_UP)),
         (4, "slow", *mirrored(AIMED_UP)),
         # lifted out to his right, so that it comes down slanting
-        (26, "slow", (-0.62, 0.72, -0.34), 0.92, (-0.55, 0.52, -0.66), (0.50, -0.70, -0.70), (-0.9, -0.2, -0.4)),
+        (23, "slow", (-0.62, 0.72, -0.34), 0.92, (-0.55, 0.56, -0.62), (0.50, -0.70, -0.70), (-0.9, -0.2, -0.4)),
+        (26, "line", (-0.58, 0.74, -0.40), 0.93, (-0.52, 0.46, -0.72), (0.46, -0.74, -0.66), (-0.9, -0.2, -0.4)),
         (32, "fall", *lands(0.0, 0.0, 6.4, (0.02, -0.10, 0.98), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
         (CUT_X - 1, "stop", *lands(0.9, -0.95, 6.4, (0.16, -0.22, 0.95), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
-        # the next camera stands where the blade lies: it is already on its way up there
-        (CUT_X, "line", (-0.92, 0.16, 0.20), 0.88, (-0.80, 0.55, 0.20), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
-        (62, "slow", (-0.88, 0.40, -0.10), 0.88, (-0.62, 0.74, 0.10), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
+        (CUT_X, "line", *mirrored(CROSSED_LOW)),
+        (CUT_FALL - 1, "line", *mirrored(CROSSED_LOW)),
+        (CUT_FALL, "line", (-0.88, 0.40, -0.10), 0.88, (-0.62, 0.74, 0.10), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
         (END, "slow", (-0.88, 0.34, 0.04), 0.88, (-0.66, 0.70, 0.22), (0.7, 0.4, 0.0), (-0.4, -1.0, -0.3)),
     ],
     "FrontL": [
@@ -160,14 +170,19 @@ KEYS = {
         (-16, "slow", *AIMED_LOW),
         # drawn back past the hip, out of the picture of the first two blades
         (-3, "slow", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
-        (34, "slow", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
-        # the X high over the head, held, with one last pull back
-        (54, "slow", (0.10, 0.88, 0.46), 0.90, (-0.78, 0.46, 0.42), (0.40, 0.75, 0.0), (0.9, 0.0, 0.3)),
+        (36, "slow", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
+        (CUT_X - 1, "line", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
+        # the X before the chest, as wide as the picture, slammed shut and held
+        (CUT_X, "line", (0.62, -0.02, 0.78), 0.84, (-0.70, 0.62, 0.30), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
+        (50, "stop", (0.18, -0.10, 0.98), 0.75, (-0.94, 0.33, 0.04), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
+        (CUT_FALL - 1, "line", (0.14, -0.10, 0.98), 0.74, (-0.945, 0.32, 0.04), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
+        # up over the head, with one last pull back
+        (CUT_FALL, "line", (0.10, 0.90, 0.42), 0.91, (-0.77, 0.49, 0.40), (0.40, 0.75, 0.0), (0.9, 0.0, 0.3)),
         (74, "line", (0.10, 0.92, 0.38), 0.92, (-0.76, 0.52, 0.38), (0.40, 0.75, 0.0), (0.9, 0.0, 0.3)),
         (78, "slow", (-0.08, 0.97, 0.20), 0.92, (-0.52, 0.70, -0.46), (0.25, -0.4, -0.8), (0.9, 0.0, 0.4)),
         (84, "fall", *lands(0.0, 0.1, 6.0, (0.20, -0.20, 0.96), (0.9, 0.3, 0.0))),
         (99, "stop", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
-        (CUT_END - 1, "line", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
+        (CUT_END - 1, "line", *lands(-0.25, -1.3, 6.0, (0.20, -0.36, 0.91), (0.9, 0.3, 0.0))),
         # lowered and out to the sides while it burns away
         (CUT_END, "line", (0.80, -0.42, 0.32), 0.90, (0.82, -0.28, 0.36), (-0.3, 0.8, 0.2), (0.7, -0.3, -0.6)),
         (END, "slow", (0.80, -0.50, 0.26), 0.90, (0.80, -0.36, 0.30), (-0.3, 0.8, 0.2), (0.7, -0.3, -0.6)),
@@ -184,50 +199,66 @@ for key in KEYS["FrontL"]:
 BODY = [
     (-72, "line", -3, 0, 0, 2, 0.0),
     (-34, "slow", 2, 0, 0, 12, 0.0),
-    (-18, "slow", 4, 0, 0, 14, 0.0),
-    (-4, "slow", -6, 16, -3, 12, 0.0),
-    (0, "fall", 30, -24, 4, 12, 1.5),
-    (9, "stop", 33, -26, 5, 10, 1.7),
-    (18, "line", 31, -22, 4, 12, 1.6),
-    (26, "slow", 0, -18, 3, 14, 0.7),
-    (32, "fall", 30, 25, -4, 12, 1.6),
-    (41, "stop", 33, 27, -5, 10, 1.8),
-    (48, "line", 28, 20, -3, 12, 1.7),
-    (57, "slow", -4, 0, 0, 13, 0.6),
-    (74, "line", -6, 0, 0, 14, 0.5),
-    (78, "slow", -9, 0, 0, 16, 0.4),
-    (84, "fall", 36, 0, 0, 8, 2.0),
-    (99, "stop", 40, 0, 0, 4, 2.2),
-    (CUT_END - 1, "line", 39, 0, 0, 2, 2.2),
+    (-26, "slow", 3, 0, 0, 14, 0.0),
+    (-10, "slow", -9, 18, -3, 13, -0.3),
+    (-6, "line", -12, 20, -4, 13, -0.4),
+    (0, "fall", 31, -24, 4, 12, 1.5),
+    (9, "stop", 35, -27, 5, 10, 1.8),
+    (15, "line", 33, -24, 4, 12, 1.7),
+    (23, "slow", -5, -20, 3, 14, 0.5),
+    (26, "line", -9, -22, 4, 14, 0.3),
+    (32, "fall", 34, 25, -4, 12, 1.8),
+    (43, "stop", 39, 29, -6, 9, 2.1),
+    (CUT_X, "line", 10, 0, 0, 12, 0.8),
+    (52, "stop", -3, 0, 0, 13, 0.6),
+    (74, "line", -8, 0, 0, 14, 0.4),
+    (79, "slow", -14, 0, 0, 17, 0.0),
+    (84, "fall", 40, 0, 0, 8, 2.4),
+    (103, "stop", 46, 0, 0, 3, 2.8),
+    (CUT_END - 1, "line", 48, 0, 0, 1, 2.9),
     (CUT_END, "line", 1, 0, 0, 12, -2.5),
     (END, "slow", -3, 0, 0, 8, -2.5),
 ]
 BODY_SHARE = {"Hips": 0.15, "Spine": 0.40, "Chest": 0.45}
-BREATH = 0.9            # degrees the chest rises and falls while it only stands there
+BREATH = 1.8            # degrees the chest rises and falls while it only stands there
+# An arm that waits is never still: its fist rides up and down and in and out this many degrees, the blade a little after it.
+# Not in its own blow (the frames before and after it in which this fades), and only a share of it once the blade is in the ground.
+FLOAT, FLOAT_LATE = 3.2, 0.7
+FLOAT_OUT, FLOAT_BACK, STUCK = 12, 22, 0.3
 
 # the sliders of susanoo_prop.gd: plan frame and value
 KNOBS = {
     "build": [(-72, 0.0), (-52, 0.84), (-36, 1.0), (END, 1.0)],
     "dissolve": [(START, 0.0), (CUT_END + 4, 0.0), (END - 4, 0.84), (END, 1.0)],
     "blades": [(START, 1.0), (END, 1.0)],
-    "flames": [(START, 0.15), (END, 0.15)],
+    "flames": [(START, 0.50), (END, 0.40)],
 }
 # the light trails: arm, plan frames the blade is followed, from here to the tip (metres along the blade)
-TRAILS = [("BackL", -5, 6, 2.6), ("BackR", 24, 38, 2.6), ("FrontL", 77, 96, 2.6), ("FrontR", 77, 96, 2.6)]
+TRAILS = [("BackL", -7, 9, 2.6), ("BackR", 25, 43, 2.6), ("FrontL", 77, 104, 2.6), ("FrontR", 77, 104, 2.6)]
 TRAIL_STEPS = 16        # points of a trail per frame of the clip
 TRAIL_ACROSS = 10
+# points before and after over which a trail is rounded: the clip has 30 poses a second, and a fast cut would show corners
+TRAIL_ROUND = 10
 
 
 def clip_seconds(plan_frame):
-    lost = sum(min(max(plan_frame - at, 0), frames) for at, frames in FREEZES.items())
+    lost = sum(min(max(plan_frame - at, 0), frames) for at, frames in FREEZES.items()) * (1 - KEEPS)
     return (plan_frame - START - lost) / FPS
 
 
 def plan_frame(seconds):
+    """The plan frame whose pose is shown. In a freeze it creeps on, right after it the blade catches up."""
     left = seconds * FPS + START
     for at in sorted(FREEZES):
-        if left > at:
-            left += FREEZES[at]
+        if left <= at:
+            break
+        crept = FREEZES[at] * KEEPS
+        if left <= at + crept:
+            return left
+        left += FREEZES[at] - crept
+        since = left - at - FREEZES[at]
+        if since < CATCH_UP:
+            return at + crept + (FREEZES[at] - crept + CATCH_UP) * since / CATCH_UP
     return left
 
 
@@ -326,6 +357,8 @@ def pose_at(f, seconds, before=None):
         a, b, t = between(KEYS[arm], f)
         blade_q = slerp(blade_frame(a, shoulder, one + two, gone), blade_frame(b, shoulder, one + two, gone), t)
         way = slerp_way(unit(a[2]), unit(b[2]), t)
+        way = turn(floating(arm, f, seconds, 0.0), way)
+        blade_q = qmul(floating(arm, f, seconds, FLOAT_LATE), blade_q)
         far = (a[3] + (b[3] - a[3]) * t) * (one + two)
         elbow_way = across(tuple(x + (y - x) * t for x, y in zip(a[6], b[6])), way)
         far = min(far, (one + two) * BEFORE)
@@ -365,9 +398,32 @@ def pose_at(f, seconds, before=None):
     return pose, cache
 
 
+def floating(arm, f, seconds, late):
+    """The turn, in the giant's own axes, that keeps a waiting arm moving."""
+    blow, cut = {"BackL": (0, CUT_X), "BackR": (32, CUT_X)}.get(arm, (84, CUT_END))
+    share = 1.0
+    if blow - FLOAT_OUT < f < cut:
+        share = 1 - EASE["slow"](min(1.0, (f - blow + FLOAT_OUT) / (FLOAT_OUT - 4))) if f < blow else \
+            STUCK * EASE["slow"](min(1.0, (f - blow) / FLOAT_BACK))
+    side = 1 if arm.endswith("L") else -1
+    at = seconds * 2.7 - late + (1.3 if arm.startswith("Front") else 0.0) + (0.0 if side > 0 else 0.5)
+    return qmul(spin((1, 0, 0), math.radians(FLOAT * share * math.sin(at))), spin((0, 0, 1), math.radians(side * 0.7 * FLOAT * share * math.cos(at * 0.8))))
+
+
 def blade_point(pose, cache, arm, y):
     at, turned = place(pose, arm + "_Blade", cache)
     return add(add(at, turn(turned, middle(y))), (0.0, 0.0, pose["glide"]))
+
+
+def rounded(rows):
+    """The same trail without corners. Its two ends stay where the blade is."""
+    made = []
+    for i, (t, _) in enumerate(rows):
+        reach = min(TRAIL_ROUND, i, len(rows) - 1 - i)
+        near = [(1 + math.cos(math.pi * j / (reach + 1)), rows[i + j][1]) for j in range(-reach, reach + 1)]
+        whole = sum(w for w, _ in near)
+        made.append([t, [[round(sum(w * row[k][x] for w, row in near) / whole, 3) for x in range(3)] for k in range(TRAIL_ACROSS + 1)]])
+    return made
 
 
 def main():
@@ -395,7 +451,7 @@ def main():
             t = first + (final - first) * i / steps
             pose, cache = pose_at(plan_frame(t), t)
             rows.append([round(t, 4), [[round(x, 3) for x in blade_point(pose, cache, arm, root + (TIP - root) * k / TRAIL_ACROSS)] for k in range(TRAIL_ACROSS + 1)]])
-        trails.append(rows)
+        trails.append(rounded(rows))
     blows = [round(clip_seconds(at), 4) for at in FREEZES]
     out = {"fps": FPS, "length": count / FPS, "blows": blows, "glide": [round(p["glide"], 4) for p, _ in poses], "bones": bones, "trails": trails,
            "held": {b: [round(x, 5) for x in q] for b, q in HELD.items() if any(b.startswith(a) for a in ARMS) and b not in moving},

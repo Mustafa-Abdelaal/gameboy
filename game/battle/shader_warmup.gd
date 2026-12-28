@@ -22,6 +22,7 @@ var enemies: Array[StringName] = []
 var kept: Dictionary = {}  # Material -> true
 var props: Array[PackedScene] = []  # the things of prop cues: held, so the first throw does not read them from disk
 var schedule_scenes: Array[PackedScene] = []  # the layered effect scenes of the party's moves, held for the same reason
+var set_scenes: Array[PackedScene] = []  # the party's own stage sets: held, so opening one mid-move does not read it from disk
 
 
 ## Headless draws nothing, so there is nothing to compile.
@@ -78,6 +79,8 @@ func run(battle: Node) -> void:
 	_draw_schedules(battle.sim.party, chest)
 	_draw_traced(battle.sim.party, chest)
 	_draw_hero_scenes(battle.sim.party, chest)
+	hold_sets(battle.sim.party)
+	var stands := _draw_companions(battle.views.values(), chest)
 
 	var hero := Node3D.new()
 	var boss := Node3D.new()
@@ -112,6 +115,8 @@ func run(battle: Node) -> void:
 		if i == frames / 2:  # the looks that replace others get their own frames  # tune-ok
 			player.boss_break(boss, KEY)
 			player.defeat(feet, chest, Color.WHITE)  # tune-ok
+			for body in stands:
+				body.set_gone(0.5)  # any share draws the dissolve  # tune-ok
 			for view: CombatantView in views:
 				Dissolve.new().begin(view.body_meshes(), config.dissolve_edge_color, config.dissolve_edge_width, config.dissolve_cell_size)
 		_keep(self)
@@ -155,14 +160,35 @@ func _draw_hero_scenes(party: Array[Combatant], at: Vector3) -> void:
 		made.global_position = at
 
 
-## The traced weapons of the party: the metal, its lines of light and its shards.
+## The companions that only come in moves: hidden at the start, so their looks would else be drawn first in the move.
+func _draw_companions(views: Array, at: Vector3) -> Array[CompanionBody]:
+	var out: Array[CompanionBody] = []
+	for view: CombatantView in views:
+		var companion := view.companion()
+		if companion != null and companion.look.only_in_moves:
+			var body := CompanionBody.create(companion.look)
+			add_child(body)
+			body.global_position = at
+			out.append(body)
+	return out
+
+
+## The traced weapons of the party (the metal, its lines of light and its shards) and what a hero wears after it changed.
 func _draw_traced(party: Array[Combatant], at: Vector3) -> void:
 	for unit in party:
 		var pair: TracedPair = unit.skin.traced_pair if unit.skin != null else null
 		if pair != null:
-			var sample := TracedWeapons.sample(pair)
-			add_child(sample)
-			sample.global_position = at
+			_draw_sample(TracedWeapons.sample(pair), at)
+		if unit.skin != null and unit.skin.changed_look != null:
+			_draw_sample(ChangedBody.sample(unit.skin.changed_look), at)
+
+
+## The stage sets named after a party member ("<hero id>_<set>.tscn"), loaded now and kept.
+func hold_sets(party: Array[Combatant]) -> void:
+	set_scenes.clear()
+	for file in ResourceLoader.list_directory(StageSet.SCENES):
+		if file.ends_with(".tscn") and party.any(func(unit: Combatant) -> bool: return file.begins_with("%s_" % unit.data.id)):
+			set_scenes.append(load(StageSet.SCENES.path_join(file)) as PackedScene)
 
 
 ## Every layered effect scene (GravityFx) that the party's effect schedules start, all layers at once.

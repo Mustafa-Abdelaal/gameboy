@@ -18,6 +18,23 @@ Frame 0 is the fire reaching the enemies. One wall of fire, which burns for four
 | -14 to 56 | Keeps blowing, does not move | wide from behind and beside him, pulls back and pans along with the wall | the wall opens, rolls over the enemies and **stands and burns** |
 | 56 to 98 | Closes his mouth, straightens, head turns to the enemies, tiny one-sided smirk | wide, him in the foreground | wall breaks up, ground burns, smoke, embers |
 
+### Shot table of the reworked light (28 December)
+
+The owner asked for the anime's order: the camera goes to his face for the signs, the head goes back, the breath starts as a small flame and then bursts into a fire that fills the screen. Reference: `inbox/madara/footage/b1_fire_signs_and_blow.jpg` (times are its labels). Frames count as above, 0 = the fire reaches the enemies. Total length, damage frames and the order stay.
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Camera to his face (-130 to -102) | 4:51.38: level, frontal, his face fills the picture, slow push in | Starts on his upper body from the front and travels to his face in one move; battle display hidden from the first frame |
+| Hand signs (-124 to -76) | 4:52.75: both gloved hands rise from below into the same close shot, fingertips together in a triangle before nose and mouth, only the eyes above it, held 1 s, head dips | His bare face shows first, two soft signs low in the picture, then the triangle from below before nose and mouth, held from -90 to -80, eyes above it, head dips a little; same unbroken shot |
+| Head goes back (-76 to -58) | 4:53.88: hands drop out, the frame gets wider (chest and shoulders), chin up, sky behind him, held | The camera eases back and down so the sky stands behind him; chest fills, head and shoulders go clearly back and hold for a moment |
+| Head snaps down (-58 to -49, cut at -54) | 4:55.00: head whips down, hair flares up, then a cut to a very close shot, eyes wide | Snap forward, hair up (gust), cut to the very close shot of his face, eyes wide |
+| Small flame at the mouth (-54 to -38) | 4:55.38: pale orange light over the face, a small yellow flame at the mouth | A small ragged yellow flame at the lips; its light washes the whole face pale orange |
+| It bursts and fills the picture (-38 to -28) | 4:55.50 to 4:55.62: ragged yellow tongues with a see-through orange rim grow until the whole picture is mottled yellow fire | The same flame grows in a few huge pale yellow lobes until the whole picture is fire; it fills the picture until the cut |
+| Jet to the floor (-28 to -12) | 4:55.75: from above and to the side, he crouches in the upper left, narrow orange jet with ragged edges to the lower right, floor blown out white, dark red behind | From above and in front, him in the upper left; the surroundings go near-black for this shot, deep orange jet with a yellow core to the lower right, floor white-hot where it lands |
+| The wall opens (-12 to 26) | 4:56.50: wide side view, he is a small black shape, billowing lobes grow behind: yellow with pale spots, orange gaps | Same camera as before (its fill is what the owner likes); 8 to 12 big soft lobes in flat tones rolling up and outward, small tongues only along their edges, flat orange between them; he keeps swaying a little while he blows |
+| Full frame of fire (26 to 60) | 4:58.62: only fire, many small lobes bursting from the middle of the floor, pale streaks, fine texture | Closer view with the enemies black inside the same big lobes, streaks and rock scraps |
+| After (60 to 86, then back to the battle) | cut to the victims | Smirk, the wall breaks up, the battle display comes back |
+
 ## Heavy: the half-body Susanoo (4.0 s, one enemy)
 
 Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers at 0, 32, and two at 84; each beat is worth more than the last, total damage as today.
@@ -38,6 +55,51 @@ Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers a
 
 **What gives the blows weight:** slow lift, very fast drop, a freeze on contact, the enemy driven down (jolt, buckle, flat into the ground), broken ground that stays, and dust that outlives the blow by about a second. Sounds: deep percussion on each beat, crystal ring on top, bigger every time.
 
+### Shot table of the reworked heavy (28 December)
+
+Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/footage/a1` to `a5` and `stills/`.
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Rise, -72 to -34 | The ground blows up first, rocks fly, the face comes out of the dust | The same build-up as before, plus rocks and dust thrown up at its foot |
+| Held picture, -34 to -16 | Violet-blue body in two flat tones, a bright pale edge with a soft violet glow, curled flame tongues on shoulders and arms, loose scraps floating off | The same, in our light. The body breathes, his coat and hair keep blowing |
+| Lift 1, -16 to -3 | The arm goes up over about a second, then the drop takes 2 or 3 pictures | Slow lift that nearly stops at the top, then the whole drop in 3 pictures |
+| Blade 1, 0 to 6 | The blade fills the picture. Cream dust and dark rocks stand behind it | Short freeze, the enemy pressed down, a first dust burst and rocks that stay in the air over a second |
+| Blade 2, 32 to 40 | The next swing throws up more than the last | The same from the other side: longer freeze, deeper press, about half again as much dust, bigger rocks, cracks that stay |
+| X pose, 54 to 74 | Four crossed blades stand still for 0.8 s; only the flames move | Arms still, flames running, the camera drifts slowly in |
+| Eyes, 68 to 78 | The face fills the picture for 0.5 s, two solid white-cyan eyes in dark rings | The same, 0.3 s |
+| Blades 3 and 4, 84 to 96 | Cyan fills the picture, two blue pillars, then two cream dust walls with dark scraps for about 3 s | Longest freeze, the white-blue flash, pillars, the dust walls, the enemy flat in broken ground |
+| After, 96 to 144 | Dust still hangs when the picture has moved on | Dust and rocks still falling behind him while it burns away |
+
+### Shot table of the second run (28 December): only what changes
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Rise, -72 to -28 | Big round cream heaps in front of the waist, a few tan crescents; the giant stands in them | Four or five round heaps between him and the camera, waist hidden, gone before the first swing |
+| Every fist, all the time | A ragged ball of fire at the root of the blade, beside the visible fist. All its tongues run the same way, streaks of two pale tones inside, darker blue scraps round it, and it widens the root of the blade | The same |
+| Swing 1 and 2, -6 to 6 and 26 to 38 | A broad pale-cyan band right across the picture, mottled, both edges torn | The band the blade leaves is broad, pale, torn, and crosses the whole picture for 2 or 3 pictures |
+| Blade 1, 2 to 16 | Cream dust and big dark brown rocks fill the picture, close to the lens | Round dust from the picture's edges and four or five near rocks; the middle is clear again after half a second |
+| Blade 2, 34 to 50 | The same, more | More dust, more and bigger rocks; clear again after half a second |
+| Crossed blades, 44 to 60 | Two blades cross in front of the chest, tips in the upper corners. The other two run out to the lower corners. The four fires fill the middle. Loose outlined scraps float above the shoulders | The same picture: the camera level with the chest, about 13 m wide at the blades |
+| Blades 3 and 4 | as before | as before, the trail begins as a point and not as a square |
+
+**What differed before this work, largest first** (ours next to the stills):
+1. **Colour.** The reference is violet-blue (about 65, 80, 210 on screen). Ours was a plain sky blue (about 30, 80, 200): too little red.
+2. **Body texture.** The reference paints two flat tones with a sharp border (hood, upper shoulders, side of the body, underside of the arms) and soft streaks that run downward. Ours had blurry dark clouds.
+3. **Edge.** The reference has a bright pale violet line all round and a wide soft violet glow. Ours had a thin dark blue line that disappeared against the sky.
+4. **Light lines.** Pale violet-white and crisp in the reference, sky blue and thin in ours.
+5. **Ragged flame edge.** Torn tongues and hooks on shoulders, upper arms and elbows, small loose scraps. Ours was smooth there, with two wisps at the waist.
+6. **Blades.** A flat pale cyan heart with a big spiky ball of flame at the fist. Ours was burnt out to white and its ball was small and round.
+7. **Eyes.** Solid white-cyan and readable from far away. Ours were small.
+8. **See-through.** The reference fades into dust at the waist. Ours ended in clear air.
+9. **Weight.** Blows 1 and 2 left nothing behind: no dust, no rocks, no broken ground, and the enemy only stepped back.
+
+**After the first of two runs (28 December):** colour, two-tone body, pale edge, light lines, eyes and shoulder flames now match at first glance, and every blow leaves dust, rocks and cracks, more each time. The crossed blades are seen from the front (frames 42 to 60), the eyes from 60 to 70, then both blades are seen dropping. The enemy bends back 18 degrees on blow 1, 36 on blow 2 and lies flat on blade 3 and 4: a standing body may not sink into the floor (content check).
+
+**After the second run (28 December):** every fist holds a ragged ball of fire in two pale tones, wrapped round the hand and running into the blade. The crossed blades are now in front of the chest and fill the picture (film pictures 72 to 78). Blows 1 and 2 throw round cream dust and large dark rocks across the picture, more on blow 2, and leave the enemy and the numbers clear between them. The band behind a swing is broad, pale and torn, and starts as a point. The giant rises out of round dust heaps. The shoulders have curled hooks and loose outlined scraps, and the glow is narrower with a ragged edge.
+
+**Still different:** the swing band stands steep at the side of the picture, where the anime's lies across all of it, and its edges are less rough. The dust of blows 1 and 2 covers the lower half and the sides and never the whole picture, so the enemy stays readable. In the crossed picture the face is mostly behind the blades, and the lower two fires touch the bottom edge. The loose scraps are plain diamond shapes. The rise shows the heaps lower than the anime's, which reach the chest.
+
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 
 ## Ultimate: Tengai Shinsei (7.8 s, all enemies)
@@ -56,3 +118,27 @@ Frame 0 is the second meteor's impact. The first impact deals the smaller part o
 | 60 to 128 | Dust settles on a ruined field. Close-up, orange glow in his eyes, the faintest smirk; pulls back while he lowers his hand and turns away a little | No voice. Quiet |
 
 The rocks are dark grey with white torn air: no lava, no flames. The glow comes from the explosions only. The damage to the arena shows until the move ends, then the arena is as before.
+
+## Fluid movement (28 December): shot table
+
+What happens, the number of hits, the length and the moment of every hit stay. Only the movement changes. "Stop" means
+the body turns slower than 6 degrees a second, "jump" a change of more than 150 degrees a second in one picture
+(`tools/anim/fluid_probe.sh`, how to read it: `docs/animation/fluidity.md`). Times are seconds into the move. The
+reference is the anime footage of his light and his Susanoo in `inbox/madara/footage/`: there the head tips and the hair
+sways even while he only talks, the hands rise into a sign without stopping, and his outline keeps moving while he blows.
+
+| Move | Moment | What is stiff now (measured) | What ours will do |
+|---|---|---|---|
+| All | the whole time | his long hair is one hard block: its bones are in no cloth list | the hair swings like his cape does |
+| Basic | 0-1.1, he looks and vanishes | body stops for 1.1 s, camera stands, cape hangs still | he breathes, shifts his weight and lowers his chin; the camera drifts closer; he lands on soft knees |
+| Basic | 1.2-2.1, draw and strike | six stitched pieces: jumps of 875, 1800 and 5516 degrees a second, and the clip goes back in time once | one unbroken draw that keeps winding up slowly, then one sweep |
+| Basic | 2.1-2.3, the hit | a full stop for 0.2 s, then a jump of 1928 | the hit slows him to a third of his pace; the fan swings on |
+| Basic | 2.7, home | a jump of 4037 in plain sight, because the clip is behind the camera | he is back in his idle before he is shown again |
+| Light | 0.7-1.7, the signs | the hands stop dead between two signs (body 3-18 degrees a second) | the hands drift on through each sign and leave early for the next; head and chest move with them |
+| Light | 1.7-3.0, the blow | he blows like a statue (10-23) | he rocks against the push of the fire, the shoulders empty slowly |
+| Light | 0.9-1.05 and 2.2 | the camera jerks (2.4 m/s in one picture) | softer way between the same shots |
+| Heavy | 0.4-1.15 and after each blow | body stops 6 times (0.63 s), cape with it | slow weight shift, breath and head; the blows push him less hard to a stop |
+| Heavy | the giant between blows | arms held in one identical pose | arms sway and sink a little while they wait; blades land on the same frames |
+| Heavy | six camera moves | each slows to nothing before the cut (1.0, 1.8, 2.7, 3.5) | every shot is already moving after its cut and still moves into the next |
+| Ultimate | 1.5-6.8 | a statue with one hand up for 5.3 s; everything stands still in 54 pictures | he breathes, sways, his head follows the rocks and the cape blows |
+| Idle, light hit, heavy hit, defeat, victory | | not measured yet | after the four moves, if there is room |

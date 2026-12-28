@@ -2,7 +2,7 @@ class_name MouthTimings
 extends Resource
 ## How far a mouth is open at every moment of every voice line of one hero: content/audio/mouth/<hero>.tres.
 ## Written by `tools/voice/voice.sh <hero> mouth` from the sound files; don't edit it by hand. How the opening
-## looks on the face is FaceMouth, in content/presentation/face_expressions.tres.
+## looks on the face is FaceMouth, in content/presentation/faces/<hero>.tres.
 
 @export var id: StringName
 ## The folder with the voice files these lists belong to, ending in "/".

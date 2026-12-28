@@ -8,7 +8,7 @@ const GALLERY_SCENE := "res://game/gallery/gallery.tscn"
 const ANIMATION_GRID_SCENE := "res://game/animation_ui/animation_grid.tscn"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
-## What the box beside the list says about the highlighted entry, by the entry's text.
+## What the line under the list says about the highlighted entry, by the entry's text.
 const EXPLAIN := {
 	"Continue": "Pick up your saved run where you left it.",
 	"Battle": "One fight with a squad you pick: the golden battle or endless waves.",
@@ -30,6 +30,10 @@ const EXPLAIN := {
 
 static var _settings_applied := false
 
+var _backdrop: MenuBackdrop
+var _marked := -1  # the place in the list of the entry last explained
+var _explain_tween: Tween
+
 ## How the launch flags change scene (tests replace it).
 var _change_scene: Callable = func(path: String) -> void: get_tree().change_scene_to_file.call_deferred(path)
 ## How Battle goes on to team select (tests replace it).
@@ -50,8 +54,8 @@ func _apply_saved_settings() -> void:
 
 
 func _ready() -> void:
-	UiTheme.apply(self)
-	UiTheme.swap_background(self)
+	UiTheme.apply(self, false)  # no fade: the sheet of UiWipe uncovers the screen
+	_backdrop = UiTheme.swap_background(self)
 	var emblem := MenuEmblem.new()
 	add_child(emblem)
 	move_child(emblem, 1)  # just above the backdrop, below the menu
@@ -97,19 +101,50 @@ func _ready() -> void:
 	_options_button.pressed.connect(_on_options_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_start_button.grab_focus()
-	var menu: Control = %Menu
-	for child in menu.get_children():
+	var entries: Array[Button] = []
+	for child in %Menu.get_children():
 		if child is Button:
+			entries.append(child)
 			(child as Button).focus_entered.connect(_explain.bind(child))
-	_explain(get_viewport().gui_get_focus_owner() as Button if get_viewport().gui_get_focus_owner() is Button else _start_button)
+	var highlight: UiHighlight = %Highlight
+	highlight.track(entries)
+	_join_ends(entries)
+	_explain(_start_button)
 	_show_leader(emblem)
-	UiFx.stagger(menu, 0.15)  # tune-ok: look only
-	for title: Control in [%Tag, %TitleTop, %TitleBottom]:
-		UiFx.pop_in(title)
+	var arriving: Array = [%Tag, %TitleTop, %TitleBottom, highlight]
+	UiFx.enter(arriving + %Menu.get_children(), Vector2(-UiStyle.get_style().enter_slide, 0.0))
 
 
+## Down on the last entry goes to the first, and up on the first to the last.
+func _join_ends(entries: Array[Button]) -> void:
+	var shown := entries.filter(func(entry: Button) -> bool: return entry.visible)
+	var first: Button = shown.front()
+	var last: Button = shown.back()
+	first.focus_neighbor_top = first.get_path_to(last)
+	last.focus_neighbor_bottom = last.get_path_to(first)
+
+
+## Everything around the list answers the highlighted entry: the line that explains it, the big faint
+## word, and the color and push of the backdrop.
 func _explain(entry: Button) -> void:
-	(%ExplainText as Label).text = EXPLAIN.get(entry.text, "")
+	var text: Label = %ExplainText
+	text.text = EXPLAIN.get(entry.text, "")
+	if entry.get_index() == _marked:
+		return
+	var style := UiStyle.get_style()
+	var side := 1.0 if entry.get_index() > _marked else -1.0
+	_marked = entry.get_index()
+	(%GhostWord as GhostWord).show_word(entry.text, side)
+	_backdrop.set_tint(style.entry_tints.get(entry.text, style.backdrop_tint))
+	_backdrop.nudge(side)
+	if _explain_tween != null:
+		_explain_tween.kill()
+	text.offset_transform_enabled = true
+	text.offset_transform_position = Vector2(style.explain_slide, 0.0)
+	text.modulate.a = 0.0
+	_explain_tween = text.create_tween().set_parallel(true).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	_explain_tween.tween_property(text, "offset_transform_position", Vector2.ZERO, style.ghost_in_time)
+	_explain_tween.tween_property(text, "modulate:a", 1.0, style.ghost_in_time)
 
 
 ## The saved squad's first hero stands where the emblem is; with no saved squad the emblem stays.
@@ -121,6 +156,7 @@ func _show_leader(emblem: Control) -> void:
 	emblem.hide()
 	var view := HeroView.new()
 	view.name = "Leader"
+	view.closeness = UiStyle.get_style().hero_closeness
 	(%LeaderSlot as Control).add_child(view)
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	view.show_hero(leader)

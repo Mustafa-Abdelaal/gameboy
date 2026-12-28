@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_attack"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_mydei_01
+"Ev_vo_avatar_atk_cast_mydei_01": "Hmph!",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_mydei_02
+"Ev_vo_avatar_atk_cast_mydei_02": "Too soft!",
+; wordless: Ev_vo_avatar_atk_cast_mydei_03
+"Ev_vo_avatar_atk_cast_mydei_03": ""
+}
+
+[sub_resource type="Resource" id="s18"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_skill"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_mydei_01
+"Ev_vo_avatar_skill_cast01_mydei_01": "Burn!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_mydei_03
+"Ev_vo_avatar_skill_cast01_mydei_03": "Burn with me!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_mydei_04
+"Ev_vo_avatar_skill_cast01_mydei_04": "The eternal abyss!"
+}
+
+[sub_resource type="Resource" id="s19"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ult"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_mydei_01
+"Ev_vo_avatar_ultra_skill_cast_mydei_01": "I'll grant you... the right to die!",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_mydei_02
+"Ev_vo_avatar_ultra_skill_cast_mydei_02": "Accept your death!"
+}
+
+[sub_resource type="Resource" id="s20"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_mydei_02
+"Ev_vo_avatar_hit_light_mydei_02": "",
+; wordless: Ev_vo_avatar_hit_light_mydei_03
+"Ev_vo_avatar_hit_light_mydei_03": ""
+}
+
+[sub_resource type="Resource" id="s21"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_hurt_heavy"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_mydei_01
+"Ev_vo_avatar_hit_heavy_mydei_01": "",
+; wordless: Ev_vo_avatar_hit_heavy_mydei_02
+"Ev_vo_avatar_hit_heavy_mydei_02": "",
+; wordless: Ev_vo_avatar_hit_heavy_mydei_03
+"Ev_vo_avatar_hit_heavy_mydei_03": ""
+}
+
+[sub_resource type="Resource" id="s22"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_die"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_die_mydei_01
+"Ev_vo_avatar_die_mydei_01": "So this is... as far as I go...",
+; wordless: Ev_vo_avatar_die_mydei_02
+"Ev_vo_avatar_die_mydei_02": ""
+}
+
+[sub_resource type="Resource" id="moment_mydei_battle_start"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_battle_start"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_battle_start": "Let's see who's left standing at the end."
+}
+
+[sub_resource type="Resource" id="moment_mydei_turn_start"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_turn_start"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_turn_start_1": "Come, show me your nerve.",
+"mydei_turn_start_2": "I'm going all out... This land will witness glory!"
+}
+
+[sub_resource type="Resource" id="moment_mydei_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_ultimate_ready"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_ultimate_ready": "Dying soul, face me!"
+}
+
+[sub_resource type="Resource" id="moment_mydei_weakness_break"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_weakness_break"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_weakness_break": "So brittle... Give it everything you have!"
+}
+
+[sub_resource type="Resource" id="moment_mydei_revived"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_revived"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_revived": "Death rejects me."
+}
+
+[sub_resource type="Resource" id="moment_mydei_healed"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_healed"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_healed": "Hmph... You have my thanks."
+}
+
+[sub_resource type="Resource" id="moment_mydei_battle_won"]
+script = ExtResource("2_ent")
+key = &"mydei_vo_battle_won"
+speaker = "Mydei"
+color = Color(1, 0.62, 0.3, 1)
+lines = {
+"mydei_battle_won": "The winds of the battlefield never stop."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"mydei"
+entries = Array[ExtResource("2_ent")]([SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("moment_mydei_battle_start"), SubResource("moment_mydei_turn_start"), SubResource("moment_mydei_ultimate_ready"), SubResource("moment_mydei_weakness_break"), SubResource("moment_mydei_revived"), SubResource("moment_mydei_healed"), SubResource("moment_mydei_battle_won")])

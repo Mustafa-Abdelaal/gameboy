@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="alice_ult_swell"]
+script = ExtResource("2_ent")
+key = &"alice_ult_swell"
+path = "res://assets/audio/alice/sfx/alice_storybook_swell.wav"
+volume_db = -4.0
+cooldown = 0.1
+duck_seconds = 3.0
+
+[sub_resource type="Resource" id="vo_alice_vo_basic"]
+script = ExtResource("2_ent")
+key = &"alice_vo_basic"
+path = "res://assets/audio/alice/voice/alice_pop.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/alice/voice/alice_boop.wav"])
+chance = 0.8
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_light"]
+script = ExtResource("2_ent")
+key = &"alice_vo_light"
+path = "res://assets/audio/alice/voice/alice_off_you_go.wav"
+volume_db = -1.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_pinch"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_pinch"
+path = "res://assets/audio/alice/voice/alice_pinch.wav"
+volume_db = -1.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_oh"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_oh"
+path = "res://assets/audio/alice/voice/alice_oh.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_oops"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_oops"
+path = "res://assets/audio/alice/voice/alice_oops.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_ult_once"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ult_once"
+path = "res://assets/audio/alice/voice/alice_once.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_ult_end"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ult_end"
+path = "res://assets/audio/alice/voice/alice_the_end.wav"
+volume_db = 2.5
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"alice_vo_hurt"
+path = "res://assets/audio/alice/voice/alice_hey.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/alice/voice/alice_rude.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"alice_vo_hurt_heavy"
+path = "res://assets/audio/alice/voice/alice_ow.wav"
+volume_db = -3.0
+chance = 1.0
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_alice_vo_die"]
+script = ExtResource("2_ent")
+key = &"alice_vo_die"
+path = "res://assets/audio/alice/voice/alice_noted.wav"
+volume_db = -2.0
+layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="alice_boop"]
+script = ExtResource("2_ent")
+key = &"alice_boop"
+path = "res://assets/audio/sfx/kenney/drop_002.ogg"
+volume_db = -3.0
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="alice_lockon"]
+script = ExtResource("2_ent")
+key = &"alice_lockon"
+path = "res://assets/audio/sfx/kenney/glass_001.ogg"
+volume_db = -5.0
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="alice_stamp"]
+script = ExtResource("2_ent")
+key = &"alice_stamp"
+path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
+volume_db = 1.0
+pitch_random = 0.03
+layers = Array[StringName]([&"hit_heavy_body", &"layer_hit_heavy"])
+duck_seconds = 1.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="moment_alice_battle_start"]
+script = ExtResource("2_ent")
+key = &"alice_vo_battle_start"
+path = "res://assets/audio/alice/voice/alice_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_turn_start"]
+script = ExtResource("2_ent")
+key = &"alice_vo_turn_start"
+path = "res://assets/audio/alice/voice/alice_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/alice/voice/alice_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ultimate_ready"
+path = "res://assets/audio/alice/voice/alice_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_weakness_break"]
+script = ExtResource("2_ent")
+key = &"alice_vo_weakness_break"
+path = "res://assets/audio/alice/voice/alice_weakness_break.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_healed"]
+script = ExtResource("2_ent")
+key = &"alice_vo_healed"
+path = "res://assets/audio/alice/voice/alice_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_alice_battle_won"]
+script = ExtResource("2_ent")
+key = &"alice_vo_battle_won"
+path = "res://assets/audio/alice/voice/alice_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[resource]
+script = ExtResource("1_map")
+id = &"alice"
+sounds = Array[ExtResource("2_ent")]([SubResource("alice_ult_swell"), SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("alice_boop"), SubResource("alice_lockon"), SubResource("alice_stamp"), SubResource("moment_alice_battle_start"), SubResource("moment_alice_turn_start"), SubResource("moment_alice_ultimate_ready"), SubResource("moment_alice_weakness_break"), SubResource("moment_alice_healed"), SubResource("moment_alice_battle_won")])

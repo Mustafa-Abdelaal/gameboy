@@ -148,14 +148,14 @@ func test_a_hold_that_lets_go_leaves_the_weapon_standing_and_the_arm_to_the_clip
 
 
 func test_the_other_hand_comes_to_the_shield() -> void:
-	var hold := _hold(Vector3(-0.1, -0.1, 0.35))
+	var hold := _hold(Vector3(0.1, -0.1, 0.35))
 	hold.left_hand = true
 	hold.left_at = Vector2(-0.2, 0.1)
 	var view := _mash({&"both": hold})
 	view.steer_weapon(_path(["1 both", "20 both", "30 free"]), FPS)
 	await _run(view, 0.3)
 	var way: Vector3 = _seen.other_hand - _seen.grip
-	assert_float(way.x).is_between(0.05, 0.45)  # the shield is on the left arm: the right hand lies to the right of the grip
+	assert_float(way.x).is_between(-0.45, -0.05)  # the shield is on the right arm: the left hand lies to the left of the grip
 	assert_float(way.length()).is_less(0.45)
 
 
@@ -175,6 +175,35 @@ func test_a_weapon_that_turns_in_the_fist_leaves_the_arm_to_the_clip() -> void:
 	assert_float((_seen.elbow as Vector3).distance_to(arm[1])).is_less(0.005)
 	var slid: Vector3 = arm[2] - _seen.grip  # the fist is 0.2 m along the weapon, so the grip lies that far back
 	assert_float(slid.distance_to(Vector3.RIGHT * 0.2)).is_less(0.01)
+
+
+## How far the weapon's long end turns (degrees) in each 1/60 s of a path of three holds, 45 degrees apart.
+func _turns_of(ease_name: String) -> PackedFloat32Array:
+	var view := _mash({&"a": _hold(Vector3(0.1, -0.1, 0.35)), &"b": _hold(Vector3(0.1, -0.1, 0.35), 0.0, 0.0, 45.0),
+		&"c": _hold(Vector3(0.1, -0.1, 0.35), 0.0, 0.0, 90.0)})
+	view.steer_weapon(_path(["1 a cut", "11 b %s" % ease_name, "21 c %s" % ease_name, "40 c linear", "50 free"]), FPS)
+	await _run(view, 1.5 / FPS)
+	var out := PackedFloat32Array()
+	var last: Vector3 = _seen.long_end
+	for i in 40:
+		await _run(view, STEP)
+		out.append(rad_to_deg(last.angle_to(_seen.long_end)))
+		last = _seen.long_end
+	return out
+
+
+func test_flow_lines_pass_a_hold_without_stopping_and_rest_at_the_ends() -> void:
+	var flowing := await _turns_of("flow")
+	var stopping := await _turns_of("in_out")
+	var middle := 19  # the weapon is at the middle hold here, 11 frames into the path
+	assert_float(stopping[middle]).is_less(0.7)
+	assert_float(flowing[middle]).is_greater(2.0)
+	assert_float(flowing[0]).is_less(1.0)  # it gets under way gently
+	assert_float(flowing[38]).is_less(1.0)  # and comes to rest at the last flow line
+	var total := 0.0
+	for turn in flowing:
+		total += turn
+	assert_float(total).is_equal_approx(90.0, 2.0)  # never past a hold and back
 
 
 func test_a_freeze_holds_the_shield() -> void:
@@ -215,24 +244,37 @@ func test_a_hero_without_holds_is_left_alone() -> void:
 	assert_object(view._steer).is_null()
 
 
-func test_her_shield_is_on_the_left_arm_and_that_is_what_is_steered() -> void:
-	var view := _mash({&"a": _hold(Vector3(-0.1, -0.1, 0.35))})
-	assert_str((view._own_left_holder as BoneAttachment3D).bone_name).is_equal("LeftHand")
-	assert_str(view._own_left_holder.get_child(0).name).is_equal("MashWeapon")
+func test_her_shield_is_on_the_right_arm_and_that_is_what_is_steered() -> void:
+	var view := _mash({&"a": _hold(Vector3(0.1, -0.1, 0.35))})
+	assert_str((view._own_right_holder as BoneAttachment3D).bone_name).is_equal("RightHand")
+	assert_str(view._own_right_holder.get_child(0).name).is_equal("MashWeapon")
+	assert_object(view._own_left_holder).is_null()  # no sword in her hand
 	assert_bool(view.steer_weapon(_path(["1 a", "2 free"]), FPS)).is_true()
-	assert_object(view._steer._weapon).is_same(view._own_left_holder.get_child(0))
+	assert_object(view._steer._weapon).is_same(view._own_right_holder.get_child(0))
+
+
+func test_holds_that_name_the_left_hand_steer_the_left_hands_weapon() -> void:
+	var view := _hero("mash")
+	var skin: SkinData = view._skin.duplicate()
+	skin.offhand_weapon_scene = skin.weapon_scene
+	skin.weapon_scene = null
+	skin.weapon_holds = skin.weapon_holds.duplicate()
+	skin.weapon_holds.hand = WeaponHolds.Hand.LEFT
+	var character: CharacterData = load("res://content/characters/mash.tres").duplicate()
+	var fighter := Combatant.from_character(character, 0)
+	fighter.skin = skin
+	var other: CombatantView = VIEW_SCENE.instantiate()
+	other.auto_tick = false
+	add_child(other)
+	auto_free(other)
+	other.setup(fighter, load(CONFIG_PATH))
+	assert_bool(other.steer_weapon(_path(["1 bash", "2 free"]), FPS)).is_true()
+	assert_object(other._steer._weapon).is_same(other._own_left_holder.get_child(0))
+	assert_str((other._own_left_holder as BoneAttachment3D).bone_name).is_equal("LeftHand")
 
 
 func test_holds_that_name_no_hand_steer_the_right_hands_weapon_as_before() -> void:
 	assert_int(WeaponHolds.new().hand).is_equal(WeaponHolds.Hand.RIGHT)
-	var view := _hero("saber")
-	var skin: SkinData = view._skin.duplicate()
-	skin.weapon_holds = (load("res://content/presentation/weapon_holds/mash.tres") as WeaponHolds).duplicate()
-	skin.weapon_holds.hand = WeaponHolds.Hand.RIGHT
-	view._skin = skin
-	assert_bool(view.steer_weapon(_path(["1 bash", "2 free"]), FPS)).is_true()
-	assert_object(view._steer._weapon).is_same(view._own_right_holder.get_child(0))
-	assert_str((view._own_right_holder as BoneAttachment3D).bone_name).is_equal("RightHand")
 
 
 func test_steer_lines_that_cannot_be_played_are_told() -> void:
