@@ -17,8 +17,9 @@ func _build() -> void:
 	title.add_theme_color_override("font_color", UiStyle.get_style().success if state.won else UiStyle.get_style().danger)
 	box.add_child(title)
 	var panel := PanelContainer.new()
+	panel.theme_type_variation = &"RunStrip"
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	panel.custom_minimum_size = Vector2(560, 0)  # tune-ok: look only
+	panel.custom_minimum_size = Vector2(700, 0)  # tune-ok: look only
 	var summary := _label("Nodes cleared: %d / %d\nGold: %d\nSquad: %s" % [state.nodes_cleared, state.map.nodes.size(), state.gold, ",  ".join(state.owned.map(RunSession.hero_text))], 30, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
 	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(summary)

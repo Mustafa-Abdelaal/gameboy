@@ -36,6 +36,7 @@ func _build() -> void:
 	for character in roster:
 		var id := str(character.id)
 		var b := _button(character.display_name, 28, Vector2(260, 130))  # tune-ok
+		b.theme_type_variation = &"SlantButtonPick"
 		b.toggle_mode = true
 		b.name = "Pick_" + id
 		b.toggled.connect(_on_toggled.bind(b))
@@ -60,6 +61,7 @@ func _build() -> void:
 	_start.pressed.connect(_begin)
 	row.add_child(_start)
 	_update()
+	_start.theme_type_variation = &"SlantButtonPick"  # focused while still disabled: a frame, not gold
 	_start.grab_focus()
 	UiFx.stagger(grid, 0.1)  # tune-ok: look only
 
