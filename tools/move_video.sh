@@ -11,11 +11,11 @@
 # Options:
 #   --enemy=<id>[,<id>]  real enemies from content/enemies/ instead of the training dummy: their real HP and
 #                        shield layers, so they react, break and fall as in a battle. They never act.
-#   --boss=<move id>     the golden battle's boss uses this move (e.g. flame_reaver_ultimate)
+#   --boss=<move id>     the golden battle's boss uses this move (e.g. flame_reaver_heavy)
 #   --fps=30|60          pictures a second (default 30; 60 with --enemy or --boss)
 #   any other --x[=y]    passed to the game, e.g. --enemyhp=1 (next hit defeats), --enemylayers=1 (next hit breaks)
 # Examples: tools/move_video.sh /tmp/a.avi archer heavy 1.0 8 --enemy=aml_minion02
-#           tools/move_video.sh /tmp/b.avi --boss=flame_reaver_ultimate
+#           tools/move_video.sh /tmp/b.avi --boss=flame_reaver_heavy
 # For a quick look use tools/move_strip.sh.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

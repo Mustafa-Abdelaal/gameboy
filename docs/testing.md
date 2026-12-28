@@ -119,7 +119,7 @@ Start it through `tools/heavy.sh`, so it uses the graphics card. Give the full p
 - Hero against a real enemy that reacts:
   `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <path>.avi archer heavy 1.0 8 --enemy=aml_minion02`
 - A boss's move:
-  `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <path>.avi --boss=flame_reaver_ultimate` (normal speed, 16 s; change with two more
+  `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <path>.avi --boss=flame_reaver_heavy` (normal speed, 16 s; change with two more
   words, `<speed> <seconds>`)
 
 Enemy ids are the file names in `content/enemies/`; `--enemy=a,b` puts two there. The enemy keeps its real HP and shield layers and never
