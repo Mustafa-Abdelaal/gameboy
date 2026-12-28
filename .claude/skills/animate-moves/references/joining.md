@@ -26,6 +26,9 @@ For the whole move: `"loop": true` (idles only), `"hold_end": true` (defeat only
 moves made of real clips. Its times are seconds of the finished move. It may only have keys for `Hips_pos`, `Hips`,
 `Spine`, `Chest`, `UpperChest`, `Neck` and `Head`. Only what it changes from its own first key counts, and the feet stay put.
 Let it end close to its first key, or the way into the idle jumps. Example: `Alice_Ultimate_StorybookRewrite_breath`.
+It cannot move an arm or slide a foot. For a recoil, a wind-up or a tremble on top of a finished clip, copy
+`pipeline/archer/heavy/overlay_clip.gd` (keys in seconds of the move, in the hero's own space, feet and hands solved
+to a place) and print hand and foot places before and after with `measure.gd` beside it: metres do not guess well.
 
 **The blend adds time.** A part lasts (`to` - `from`) / `speed`, and then its `blend` comes on top.
 Move length = all parts + all blends except the last part's.
