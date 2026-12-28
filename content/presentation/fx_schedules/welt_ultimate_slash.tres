@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_lens.tscn" id="lens"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_torn.tscn" id="plate_torn"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_scar.tscn" id="scar"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_silhouette.tscn" id="silhouette"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_gather.tscn" id="gather"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_blast_plate.tscn" id="blast_plate"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_strike.tscn" id="strike"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_face.tscn" id="glass_face"]
@@ -59,20 +61,34 @@ offset = Vector3(-1.7, 1.7, 1.0)
 
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
-scene = ExtResource("blast_plate")
-start = 9.150
-seconds = 1.000
+scene = ExtResource("silhouette")
+start = 7.120
+seconds = 2.900
 attach = 5
 
 [sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+scene = ExtResource("gather")
+start = 8.250
+seconds = 0.850
+attach = 7
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+scene = ExtResource("blast_plate")
+start = 9.080
+seconds = 1.070
+attach = 5
+
+[sub_resource type="Resource" id="e9"]
 script = ExtResource("entry")
 scene = ExtResource("strike")
 start = 9.150
 seconds = 1.000
 attach = 5
-offset = Vector3(0.0, 0.0, 0.0)
+offset = Vector3(-0.6, -0.16, 0.0)
 
-[sub_resource type="Resource" id="e8"]
+[sub_resource type="Resource" id="e10"]
 script = ExtResource("entry")
 scene = ExtResource("glass_face")
 start = 6.900
@@ -81,4 +97,4 @@ attach = 5
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10")])

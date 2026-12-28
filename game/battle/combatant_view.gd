@@ -1022,17 +1022,32 @@ func play_callback(clip: StringName) -> Tween:
 ## Plays `clip` (`library/clip`) once right away, then back to idle: a timeline `clip` cue (an
 ## ultimate's wind-up, then its body clip). During an ultimate the new clip counts as the ultimate's (no
 ## head turn, the weapons stay out). False when the model lacks the clip.
-func play_now(clip: StringName) -> bool:
+## `pace` above 0 = how fast it runs (1 = its own speed); for the clip that is already playing only the pace changes.
+func play_now(clip: StringName, pace: float = 0.0) -> bool:
 	if _existing_clip(clip) == &"":
 		return false
+	if pace > 0.0 and _anim.current_animation == String(clip):
+		_set_pace(pace)
+		return true
 	_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 	if not _weapon_clip.is_empty():
 		_weapon_clip = String(clip)
 	if not _ultimate_clip.is_empty():
 		_ultimate_clip = String(clip)
 	_play_clip(clip)
+	if pace > 0.0:
+		_set_pace(pace)
 	_update_weapon_visibility()
 	return true
+
+
+## The playing clip goes on from where it is at `pace` times its own speed; what is queued behind it stays.
+func _set_pace(pace: float) -> void:
+	var rest := _anim.get_queue()
+	_anim.play(_anim.current_animation, 0.0, pace)
+	_anim.clear_queue()
+	for next in rest:
+		_anim.queue(next)
 
 
 ## The model's transform in the world: the space a recorded camera (CameraTrack) is in. The view's own

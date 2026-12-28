@@ -11,14 +11,14 @@
 script = ExtResource("entry")
 scene = ExtResource("gather")
 start = 1.280
-seconds = 1.170
+seconds = 1.210
 attach = 7
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("glass_night")
-start = 1.280
-seconds = 1.170
+start = 1.260
+seconds = 1.230
 attach = 5
 
 [sub_resource type="Resource" id="e2"]

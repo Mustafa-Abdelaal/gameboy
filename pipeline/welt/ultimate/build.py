@@ -13,7 +13,7 @@ CAMERAS = {
     "wide": dict(anchor=0, look=0, head=True, keys=[
         (0, 2.25, 2.05, -0.10, 0, 34, -0.58, 0.60), (18, 1.95, 1.80, -0.16, -2, 33, -0.56, 0.62), (36, 1.55, 1.50, -0.25, -5, 32, -0.54, 0.66)]),
     "low": dict(anchor=0, look=0, head=True, keys=[
-        (0, -1.05, 0.85, -0.72, -20, 40, 0.22, 0.70), (15, -0.82, 0.74, -0.86, -28, 41, 0.24, 0.78), (30, -0.62, 0.62, -0.98, -37, 43, 0.22, 0.80)]),
+        (0, -1.02, 0.86, -0.80, -27, 41, 0.26, 0.72), (15, -0.84, 0.75, -0.88, -31, 42, 0.26, 0.78), (30, -0.62, 0.62, -0.98, -38, 44, 0.22, 0.80)]),
     "hole": dict(anchor=3, look=0, head=False, look_height=1.0, keys=[
         (0, 0, -11.5, 1.2, 0, 36, 0.74, -0.34), (20, 0, -9.0, 1.2, 5, 34, 0.76, -0.38), (44, 0, -6.0, 1.2, 14, 30, 0.86, -0.46), (76, 0, -4.0, 1.2, 30, 24, 0.95, -0.58)]),
     "face": dict(anchor=0, look=3, head=True, size_from=1, numbers_follow=True, keys=[
@@ -72,15 +72,15 @@ FX = "res://assets/effects/welt/welt_ult_%s.tscn"
 V = CUT["low"]
 SCHEDULES = {
     "": [("splash", 0.0, CUT["side"] + 0.02, 3, "")],
-    "_cane": [("gather", 1.28, 1.17, 7, ""), ("glass_night", 1.28, 1.17, 5, ""), ("smear", 1.36, 1.05, 5, "offset = Vector3(-0.67, -0.2, -2.6)"),
+    "_cane": [("gather", 1.28, 1.21, 7, ""), ("glass_night", 1.26, 1.23, 5, ""), ("smear", 1.36, 1.05, 5, "offset = Vector3(-0.67, -0.2, -2.6)"),
               ("plate_hand", CUT["hole"] - 0.24, 0.25, 5, "")],
     "_hole": [("plate_hole", CUT["hole"], 1.42, 5, "")],
     "_dive": [("plate_dive", CUT["fall"] - 0.02, 1.10, 5, ""), ("blackbar", 5.93, 0.06, 5, "")],
     "_slash": [("slash_plate", CUT["slash"], 0.92, 5, ""), ("space", 6.90, 0.30, 5, "offset = Vector3(0.0, 0.0, -7.0)"), ("embers", 6.90, 0.55, 5, ""),
                ("lens", 6.92, 0.50, 4, 'bone = &"Head"'), ("plate_torn", 7.08, 0.24, 5, ""),
                ("scar", CUT["arena"] - 0.05, HIT2 - CUT["arena"] + 0.09, 6, "offset = Vector3(-1.7, 1.7, 1.0)"),
-               ("blast_plate", HIT2, 1.0, 5, ""), ("strike", HIT2, 1.0, 5, "offset = Vector3(0.0, 0.0, 0.0)"), ("glass_face", 6.90, 0.27, 5, "")],
-    "_void": [("void", 0.0, CUT["arena"] - V, 5, ""), ("plate_cast", 0.0, 0.98, 5, ""), ("tendrils", 0.05, 0.9, 5, "offset = Vector3(0.1, 0, -1.5)")],
+               ("silhouette", 7.12, 2.9, 5, ""), ("gather", 8.25, 0.85, 7, ""), ("blast_plate", HIT2 - 0.07, 1.07, 5, ""), ("strike", HIT2, 1.0, 5, "offset = Vector3(-0.6, -0.16, 0.0)"), ("glass_face", 6.90, 0.27, 5, "")],
+    "_void": [("void", 0.0, CUT["arena"] - V, 5, ""), ("plate_cast", 0.0, 0.98, 5, ""), ("tendrils", 0.05, 0.9, 5, "offset = Vector3(0.1, 0, -1.5)"), ("embers", 0.0, 0.98, 5, "")],
 }
 
 
@@ -130,19 +130,20 @@ CUES = [
     (0.0, "fx_schedule", 0, 'name = &"welt_ultimate"'), (0.0, "fx_schedule", 0, 'name = &"welt_ultimate_cane"'),
     (0.0, "fx_schedule", 0, 'name = &"welt_ultimate_hole"'), (0.0, "fx_schedule", 0, 'name = &"welt_ultimate_dive"'),
     (0.0, "fx_schedule", 0, 'name = &"welt_ultimate_slash"'),
-    (0.08, "burst", 0, ""), (0.08, "overlay", 0, 'name = &"in"'), (0.08, "banner", 0, 'name = &"in"'),
-    (CUT["side"], "overlay", 0, 'name = &"out"'), (CUT["side"], "banner", 0, 'name = &"out"'),
+    (0.08, "banner", 0, 'name = &"in"'),
+    (CUT["side"], "banner", 0, 'name = &"out"'),
     (1.0, "path", 0, "who = 1\n" + path_lines(1.0, [(1.05, NEAR + " cut"), (3.38, NEAR), (3.40, "home cut")])),
-    (6.85, "path", 3, "who = 1\n" + path_lines(6.85, [(6.88, NEAR + " cut"), (HIT2, NEAR), (HIT2 + 0.2, "up 1.2 toward 4.6 out"), (HIT2 + 0.6, "toward 2.6 fall"),
-        (HIT2 + 1.0, "toward 2.2 out"), (HIT2 + 1.6, "home in_out")])),
+    (6.85, "path", 3, "who = 1\n" + path_lines(6.85, [(6.88, NEAR + " cut"), (HIT2, NEAR), (HIT2 + 0.32, "up 1.5 toward 4.4 out"), (HIT2 + 0.8, "toward 2.4 fall"),
+        (HIT2 + 1.1, "toward 2.0 out"), (HIT2 + 1.6, "home in_out")])),
     (1.18, "clip", 0, 'name = &"imported/Ani_Skill02"'),
-    (CUT["side"], "camera_move", 0, 'name = &"welt_ult_wide"'),
-    (2.36, "clip", 0, 'name = &"imported/Ani_Skill03"'),
-    (2.35, "swing", 0, ""), (V, "camera_move", 0, 'name = &"welt_ult_low"'), (V, "fx_schedule", 0, 'name = &"welt_ultimate_void"'),
-    (CUT["hole"], "camera_move", 0, 'name = &"welt_ult_hole"'),
+    (CUT["side"] - 0.05, "camera_move", 0, 'name = &"welt_ult_wide"'),
+    (2.30, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.5'), (2.60, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 0.2'),
+    (3.22, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.4'),
+    (2.35, "swing", 0, ""), (V - 0.02, "camera_move", 0, 'name = &"welt_ult_low"'), (V, "fx_schedule", 0, 'name = &"welt_ultimate_void"'),
+    (CUT["hole"] - 0.02, "camera_move", 0, 'name = &"welt_ult_hole"'),
     (CUT["slash"] - 0.02, "camera_move", 3, 'name = &"welt_ult_slash"'),
     (6.70, "clip", 3, 'name = &"imported/Ani_Skill03_End"'), (CUT["face"], "camera_move", 3, 'name = &"welt_ult_face"'),
-    (HIT1, "number", 1, ""), (HIT1, "hitstop", 3, "frames = 3"), (HIT1, "vfx", 1, "own_shake = true"), (HIT1, "flash", 1, "amount = 0.6"),
+    (HIT1, "number", 1, ""), (HIT1, "hitstop", 3, "frames = 3"), (HIT1, "flash", 1, "amount = 0.6"),
     (HIT2, "hitstop", 2, "frames = 9"), (HIT2, "react", 2, 'name = &"launch"'), (HIT2 + 1.0, "react", 2, 'name = &"get_up"'), (HIT2, "jolt", 2, "amount = 1.5\nframes = 16"),
     (HIT2 + END_HOME, "return", 2, ""), (HIT2 + END_HOME, "camera_shot", 2, 'name = &"idle"'),
 ]

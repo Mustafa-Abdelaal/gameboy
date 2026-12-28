@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_void.tscn" id="void"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_cast.tscn" id="plate_cast"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_tendrils.tscn" id="tendrils"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_embers.tscn" id="embers"]
 [ext_resource type="Resource" path="res://content/presentation/backdrops/welt_ultimate_void.tres" id="backdrop"]
 
 [sub_resource type="Resource" id="e0"]
@@ -29,7 +30,14 @@ seconds = 0.900
 attach = 5
 offset = Vector3(0.1, 0, -1.5)
 
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("embers")
+start = 0.000
+seconds = 0.980
+attach = 5
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])
 backdrop = ExtResource("backdrop")
