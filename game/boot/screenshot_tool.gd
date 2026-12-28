@@ -20,6 +20,9 @@ extends Node
 ## (every frame is drawn, so 1 s of move at 0.25 is 120 video frames). Used by tools/move_video.sh. `--seqdir=<dir>` (clip mode)
 ## also saves every kept frame as a full-size numbered PNG there (tools/move_frames.sh).
 ##
+## `--enemy=<id>[,<id>]` (movie and clip mode, with `--rehearse=`): the practising hero faces these real enemies instead
+## of the training dummy.
+##
 ## Pose-cover mode: `--cover=1 --scene=... --rehearse=<hero> --rehearse-move=<move>` runs PoseCoverProbe (B24); see tools/check_pose_cover.sh.
 ##
 ## Watch mode: `--watch=<out.json> --scene=... --rehearse=<hero> --watch-move=<move>` runs MoveWatchProbe; see tools/anim/watch_move.py.
@@ -67,6 +70,26 @@ func _set_up_battle(args: Dictionary) -> void:
 		RunSetup.squad = heroes
 		if args.has("picked"):  # `--picked=1`: a fixed fight (the golden battle) plays with this squad too
 			RunSetup.picked_squad = true
+
+
+## `--enemy=<id>[,<id>]`: puts the real enemies into the rehearsal encounter (in memory only). They keep their HP,
+## shield layers and looks, and get the dummy's speed so the hero still moves first; rehearsal gives them no turn.
+## Called after the autoloads are ready (Content comes after this one) and before the battle scene opens.
+func _set_real_enemies(args: Dictionary) -> void:
+	if not args.has("enemy"):
+		return
+	var rehearsal := Content.registry.encounter(&"rehearsal")
+	var real: Array[EnemyData] = []
+	for id in String(args["enemy"]).split(","):
+		var found := Content.registry.enemy(StringName(id))
+		if found == null:
+			printerr("screenshot: no enemy '%s'" % id)
+			get_tree().quit(1)
+			return
+		var copy := found.duplicate() as EnemyData
+		copy.speed = rehearsal.enemies[0].speed
+		real.append(copy)
+	rehearsal.enemies = real
 
 
 func _parse_user_args() -> Dictionary:
@@ -278,6 +301,7 @@ func _force_react(scene: Node, args: Dictionary) -> void:
 # --- Movie mode ----------------------------------------------------------------
 
 func _run_movie(args: Dictionary) -> void:
+	_set_real_enemies(args)
 	if args.has("scene"):
 		get_tree().change_scene_to_file(args["scene"])
 	Engine.time_scale = float(args["movie"])
@@ -383,6 +407,7 @@ func _run_clip(args: Dictionary) -> void:
 	var max_frames := int(args.get("maxframes", 180))
 	var cell_w := int(args.get("cellw", 480))
 	var fps := float(args.get("fps", 30))  # only for the time labels; match --fixed-fps
+	_set_real_enemies(args)
 	if args.has("scene"):
 		get_tree().change_scene_to_file(args["scene"])
 	var wanted: String = args.get("scene", "")
