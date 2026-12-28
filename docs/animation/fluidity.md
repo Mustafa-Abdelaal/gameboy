@@ -220,3 +220,45 @@ lie under the white flashes of the hit.
 - **Straight cuts inside an effect look like low resolution.** Two switches on `gravity_fx_ribbon.gdshader` cure
   lightning: `joined` (the bends of a zigzag meet) and `far_soft` (the far end fades). `seamless` on
   `gravity_fx_torn.gdshader` cures smoke puffs with straight, square borders. All are off unless an effect asks.
+
+## Worked example: Madara, first pass (basic, light, heavy)
+
+His shot table is in `docs/plans/madara-moves.md` ("Fluid movement"). His clips are made by our own scripts
+(`pipeline/madara/make_basic.gd`, `make_light.gd`, `make_idles.gd -- heavy`). Each row is before, then after. The number
+in brackets is the worst jerk.
+
+| Measure | Basic | Light | Heavy |
+|---|---|---|---|
+| Body jerks (deg/s) | 42 (6995), now 19 (1575) | 2 (198), now 0 | 5 (283), now 0 |
+| Weapon jerks (deg/s) | 22 (9378), now 3 (2168) | 0, now 0 | 0, now 0 |
+| Camera jerks (m/s) | 3 (1.8), now 3 (1.8) | 17 (2.4), now 12 (2.4) | 9 (2.4), now 10 (2.4) |
+| Body still | 1.43 s, now 0 | 0.08 s, now 0 | 0.63 s, now 0 |
+| Weapon still | 1.35 s, now 0.10 s | 3.08 s, now 2.85 s (the fan stands in the ground) | 0.97 s, now 0.23 s |
+| Camera still | 0.27 s, now 0 | 0, now 0 | 0, now 0 |
+| Cloth and hair still | 1.45 s, now 0 | 0, now 0 | 0.73 s, now 0.13 s |
+| Feet slide, left and right | 2.32 and 0.98 m, now 0.07 and 0.17 m | 0.04 and 0.09 m, now 0.05 and 0.07 m | 0.01 and 0.01 m, now 0.04 and 0.05 m |
+
+The basic's last body jerks are the strike itself, and about 7 of them happen while he is out of the picture. The camera
+jerks left over are the first cut and the shake of the hits.
+**Not done yet:** the ultimate (body still for 5.68 s, camera for 0.93 s, 62 camera jerks), idle, light hit, heavy hit,
+defeat and victory.
+
+### What Madara taught
+
+- **Let the parts of the body overlap.** Each blow's movement starts before the last one ends: trunk first, then upper
+  arm, forearm, hand and head, each a few hundredths of a second later. He also drives on a little after the blow.
+- **A waiting arm of the giant floats** by about 3 degrees, the blade a little behind it, and the float fades out
+  around that arm's own blow.
+- **The last camera move decides when the move ends.** With `holds_camera` on, the battle waits for its last key. A last
+  key 10 frames later kept the camera 0.32 s too long. Push last keys past a handover only when another camera move takes
+  over. The probe's stops and jerks don't show this, so compare the picture numbers of the cuts too.
+- **A new camera move must be listed in `content/presentation/camera/camera_rig.tres`.** Without it the move is skipped
+  without an error.
+- **A camera that follows the body jerks when the body's path starts at full speed.** Use `in_out` in the path cue, and
+  the same curve for the feet in the clip.
+- **Hips may only move if the legs bend for it.** Outside a running scene, `get_bone_global_pose` can answer with an old
+  pose, so the feet travel with the hips. Work the places out from the bone poses (`_where` in `make_idles.gd`).
+- **Hair in front of the face needs to be stiff** (about 2.6 in `madara_cloth.tres`; the back is 1.3). At 0.9 a push of
+  air from below flipped it up like horns.
+- **Hands that hold a sign drift by the same amount,** or the fingertips come apart.
+- **Fast clips made by script need 60 poses a second.** At 30 a blow shows corners.
