@@ -2,7 +2,7 @@ extends SceneTree
 ## The Godot half of tools/anim/move.sh (don't run it by hand).
 ## --mode=make: builds one move clip from parts into a SCRATCH library and measures it.
 ##   --model=res://x.tscn --spec=res://<scratch>/spec.json --out=res://<scratch>/x.res
-##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "arms"?, "arms_lib"?, "arms_sway"?, "arms_keys"?, "wave"?, "weapons"?, "at_home"?}], "drift_speed", "flow"?}
+##   spec: {"name", "loop"?, "blend", "parts": [{"clip", "lib", "from"?, "to"?, "speed"?, "hold"?, "blend"?, "swap"?, "drift"?, "real"?, "legs"?, "legs_lib"?, "arms"?, "arms_lib"?, "arms_sway"?, "arms_keys"?, "wave"?, "weapons"?, "at_home"?}], "drift_speed", "flow"?, "over"?, "over_lib"?, "over_keys"?}
 ##   One part with no from/to/speed/hold is copied as it is. Otherwise the parts are played one after
 ##   another, "blend" seconds of smooth cross-fade between them, sword states taken from every part.
 ##   drift: during "hold" the clip goes on very slowly instead of standing dead still.
@@ -16,6 +16,8 @@ extends SceneTree
 ##   flow: {"order": {bone: 0 to 1}, "spread", "over", "arrive"}: in a change between two parts on the same feet the hips go first and the hand
 ##   last, and in the change into the last part the body swings a little past its place and comes back.
 ##   wave: {"hand": "R", "times": 2, "deg": 12}: the hand waves that often during the change after the part.
+##   over: a hand-keyed clip (breath, a slow shift of weight) laid on top of the finished move, in seconds of the finished move. Only what
+##   it changes from its own first key counts, only in the trunk, and both feet stay where they were.
 ##   Prints "PROBLEM FAIL|WARN <text>", "FASTEST <seconds>" and "LENGTH <seconds>".
 ##   --dump=res://<scratch>/x.json: writes where every main bone is, 60 times a second, for move_checks.py.
 ## --mode=probe: --model= --lib=res://x.res --dump=res://<scratch>/x.json: the same numbers for every clip of a library.
@@ -238,6 +240,8 @@ func _make() -> int:
 		out = _join(parts, spans, spec.get("flow", {}))
 		if bool(spec.get("loop", false)):
 			out.loop_mode = Animation.LOOP_LINEAR
+	if spec.has("over"):
+		_lay_over(out, (load(String(spec["over_lib"])) as AnimationLibrary).get_animation(String(spec["over"])), spec["over_keys"])
 	for pi in parts.size():
 		print("SPAN %.3f %.3f %.3f %d %s" % [spans[pi][0], spans[pi][1], spans[pi][2], int(parts[pi]["real"]), parts[pi]["name"]])
 	_measure(out, parts, spans)
@@ -280,6 +284,48 @@ func _arms_of(anim: Animation, pose: Animation, sway: float, keys: Array) -> voi
 		var fresh := _fresh_track(anim, path, rot)
 		for f in steps:
 			_put(anim, fresh, rot, minf(f * STEP, anim.length), turns[f])
+
+
+## Lays what `breath` changes from its first moment on top of `anim`, for the trunk bones in `keys`. Both feet stay where they were.
+func _lay_over(anim: Animation, breath: Animation, keys: Array) -> void:
+	var rot := Animation.TYPE_ROTATION_3D
+	var steps := int(round(anim.length / STEP)) + 1
+	var above := skel.get_bone_global_rest(skel.get_bone_parent(hips)) if skel.get_bone_parent(hips) >= 0 else Transform3D.IDENTITY
+	var from := _global(breath, hips, 0.0).origin
+	var turns := {}    # humanoid name -> [turn per frame]
+	var places: Array[Vector3] = []
+	for f in steps:    # all of it worked out first, written after, so no frame reads a changed one
+		var t := minf(f * STEP, anim.length)
+		var at := minf(t, breath.length)
+		for h: String in ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head"]:
+			if not keys.has(h) and h != "Hips" or not dumped.has(h):
+				continue
+			var path := _path(dumped[h])
+			var track := breath.find_track(path, rot)
+			var q: Quaternion = _value(anim, anim.find_track(path, rot), rot, t, path)
+			if keys.has(h) and track >= 0:
+				q = (q * breath.rotation_track_interpolate(track, 0.0).inverse() * breath.rotation_track_interpolate(track, at)).normalized()
+			if not turns.has(h):
+				turns[h] = []
+			turns[h].append(q)
+		var legs := {"Left": _leg_of(anim, "Left", t), "Right": _leg_of(anim, "Right", t)}
+		var body_at := Transform3D(above.basis * Basis(turns["Hips"][f]), _global(anim, hips, t).origin + _global(breath, hips, at).origin - from)
+		body_at.origin.y -= _drop(body_at, legs)
+		places.append(above.affine_inverse() * body_at.origin)
+		for side: String in legs:
+			var q := _reach(body_at, legs[side], Quaternion.IDENTITY)
+			for i in 3:
+				var bone: String = side + ["UpperLeg", "LowerLeg", "Foot"][i]
+				if not turns.has(bone):
+					turns[bone] = []
+				turns[bone].append(q[i])
+	for h: String in turns:
+		var track := _fresh_track(anim, _path(dumped[h]), rot)
+		for f in steps:
+			_put(anim, track, rot, minf(f * STEP, anim.length), turns[h][f])
+	var moved := _fresh_track(anim, _path(hips), Animation.TYPE_POSITION_3D)
+	for f in steps:
+		_put(anim, moved, Animation.TYPE_POSITION_3D, minf(f * STEP, anim.length), places[f])
 
 
 ## The part stands on the feet of `stance`: hips = the stance's hips plus the recipe's own shift and turn, legs bent to reach the

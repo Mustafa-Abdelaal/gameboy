@@ -22,6 +22,10 @@ The join file is `pipeline/<id>/recipes/<Name>.move.json`.
 A run is a loop: `plan` cuts it to whole steps, so the same clip may stand there twice. Leave its `speed`.
 
 For the whole move: `"loop": true` (idles only), `"hold_end": true` (defeat only).
+`"over": "<recipe>"`: a hand-keyed recipe laid on top of the finished move, for breath and a slow shift of weight in
+moves made of real clips. Its times are seconds of the finished move. It may only have keys for `Hips_pos`, `Hips`,
+`Spine`, `Chest`, `UpperChest`, `Neck` and `Head`. Only what it changes from its own first key counts, and the feet stay put.
+Let it end close to its first key, or the way into the idle jumps. Example: `Alice_Ultimate_StorybookRewrite_breath`.
 
 **The blend adds time.** A part lasts (`to` - `from`) / `speed`, and then its `blend` comes on top.
 Move length = all parts + all blends except the last part's.

@@ -17,23 +17,23 @@ roll_degrees = 0.0
 fov = 63.0
 path = 0
 ease = 5
-even_turn = true
+even_turn = false
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
 frame = 9
 anchor = 0
 look_at = 1
-back = -6.9
-side = -0.3
+back = -6.7
+side = -0.2
 height = 3.4
 look_height = 6.0
 look_share = 0.0
 roll_degrees = 0.0
-fov = 60.0
+fov = 59.0
 path = 0
 ease = 5
-even_turn = true
+even_turn = false
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
@@ -49,27 +49,28 @@ roll_degrees = 0.0
 fov = 17.0
 path = 0
 ease = 5
-even_turn = true
+even_turn = false
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 14
+frame = 22
 anchor = 0
 look_at = 1
 back = -5.0
-side = -0.3
+side = -0.18
 height = 8.9
 look_height = 8.75
 look_share = 0.0
 roll_degrees = 0.0
-fov = 15.0
+fov = 13.8
 path = 0
 ease = 5
-even_turn = true
+even_turn = false
 
 [resource]
 script = ExtResource("1")
 fps = 30
+flows = true
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3")])
 return_shot = &""
 heroes_only = true

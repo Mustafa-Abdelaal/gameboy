@@ -27,8 +27,8 @@
    "from": 0.75,
    "to": 1.22,
    "speed": 0.85,
-   "blend": 0,
-   "hold": 1.52,
+   "blend": 0.1,
+   "hold": 1.437,
    "drift": true
   },
   {
@@ -54,5 +54,6 @@
    "from": 0.1,
    "to": 0.55
   }
- ]
+ ],
+ "over": "Alice_Ultimate_StorybookRewrite_breath"
 }

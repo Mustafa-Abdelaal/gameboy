@@ -242,40 +242,54 @@ hair and skirt that live on. Seconds are film seconds.
 | Basic, the two rests (0.43-0.65, 1.35-1.62) | trunk stops at both, 3 parts on the same picture | trunk drifts through the first rest and settles through the second |
 | Basic, the freeze (1.55-1.60) | full stop | she keeps most of her pace |
 | Basic, camera (1.82-2.08) | dead for 0.27 s | only if it is not the shared battle camera |
+| Ultimate, opening close-up (0.08-1.20) | body dead for 1.1 s, 1-5 degrees a second; hips, chest, thighs still | one slow breath in while she thinks of the story: weight sinks into one hip, chest lifts after it, head tilts last. Arms only ride along |
+| Ultimate, hovering between the set pictures (3.10-5.50) | body dead for 2.2 s (hidden 2.77-4.63), cloth too | she sways in the air like something that floats: hips lead, chest and head follow late |
+| Ultimate, glow in the cupped hands (5.93-6.42) | hips, chest and thighs still, only the hands live | she leans slowly over the light, breath included. Hands unchanged |
+| Ultimate, the palm press (7.98) | the whole pose jumps in one picture | the same press on the same picture, but the body glides into it |
+| Ultimate, the release (8.98) | one jump (1831) | left: it lies inside the explosion, where nobody sees her |
+| Ultimate, landed (9.77-10.07) and home (10.53-10.95) | body dead twice, 8 body parts stop on the same picture (10.53) | a breath out: the hips settle first, head last, and it goes on until the cut home |
+| Ultimate, camera (4.42-4.63, 5.28-5.45, 8.20-8.28) | the camera stands dead at the end of a move | it still creeps when the picture changes. Same cuts, same pictures |
+| Idle (4.00 s, looping) | 2.3-4.5 degrees a second on average | left: it is Star Rail's own clip, and Welt's and Archer's idles move less (2.3-2.6) |
 
 "Everything still at once" is 0 in all three moves, because the camera always creeps. So for her the number to watch is
 the still time of the body and of the cloth.
 
 ### Alice's result, measured with the probe
 
-Before, then after. "Still" is time in which that part stands completely still.
+Before, then after. "Still" is time in which that part stands completely still. The heavy was done in two runs; its
+"after" is the second one (after the first: body 1.17 s, cloth 0.60 s, added up 26.57 s).
 
-| Measure | Basic | Light | Heavy |
-|---|---|---|---|
-| Body still | 0.10 s, 0.00 s | 0.65 s, 0.08 s | 4.13 s, 1.17 s |
-| Hair and skirt still | 0.05 s, 0.00 s | 0.22 s, 0.00 s | 2.58 s, 0.60 s |
-| Camera still | 0.27 s, 0.27 s | 0, 0 | 0.25 s, 0.00 s |
-| Still time added up over 14 body parts | 8.98 s, 6.48 s | 15.52 s, 9.57 s | 56.07 s, 26.57 s |
-| Body jerks | 3, 3 | 1, 1 | 3, 3 |
-| Camera jerks | 3, 3 | 32, 32 | 4, 4 |
-| Length in pictures (60 a second) | 129, 126 | 194, 190 | 410, 407 |
+| Measure | Basic | Light | Heavy | Ultimate |
+|---|---|---|---|---|
+| Body still | 0.10 s, 0.00 s | 0.65 s, 0.08 s | 4.13 s, 0.33 s | 4.07 s, 0.45 s |
+| Hair and skirt still | 0.05 s, 0.00 s | 0.22 s, 0.00 s | 2.58 s, 0.23 s | 2.13 s, 0.32 s |
+| Camera still | 0.27 s, 0.27 s | 0, 0 | 0.25 s, 0.00 s | 0.47 s, 0.05 s |
+| Everything still at once | 0, 0 | 0, 0 | 0, 0 | 14 pictures, 0 |
+| Still time added up over 14 body parts | 8.98 s, 6.48 s | 15.52 s, 9.57 s | 56.07 s, 21.37 s | 37.55 s, 11.47 s |
+| Body jerks | 3, 3 | 1, 1 | 3, 3 | 7, 8 |
+| Camera jerks | 3, 3 | 32, 32 | 4, 4 | 35, 35 |
+| Length in pictures (60 a second) | 129, 126 | 194, 190 | 410, 407 | 658, 658 |
 
 What did it: slow drifts of hips and trunk in place of held keys, ends spread over several pictures, a share of her
 own pace during the hit freeze (0.7 in basic and light, 0.35 in the heavy), and a camera key moved past the cut. No arm
 gesture was added. The two hit reactions, the defeat and the victory got the same drifts, but were not measured with
-the probe. The ultimate was only measured, not changed.
+the probe. In the strong hit reaction her left hand now holds the hat brim beside her head, so the face shows (hidden
+for 0.10 s instead of about half a second).
+
+The ultimate and the heavy's second run used one new tool: a breath recipe laid over the finished clip (`"over"`, see
+the lessons). The palm press of the ultimate (7.98) fell from 1826 to 262 with a 0.1 s blend instead of a hard join.
 
 ### What is still stiff on Alice
 
-- Heavy, 1.70-2.10: the end of the proud hold is still a hold. This is the first place to go on.
-- Heavy, 3.12-3.25, 3.50-3.65 and 3.70-3.80: the silence and the freeze. Meant.
-- Heavy, 4.22 and 6.70: up to 4 body parts still stop on the same picture (it was 8).
+- Heavy, 3.23-3.37, 3.50-3.65 and 6.72-6.77: the silence, the freeze and the last pictures. The first two are meant.
+- Ultimate, 0.63-0.68, 3.40-3.57 and 4.53-4.77: the short moments in which her sway turns round. In the last two she is
+  hidden or tiny.
+- Ultimate, 8.97-9.00: a jump (1426) inside the explosion, where nobody sees her. Left.
+- Ultimate, 10.53: 4 parts stop together (it was 8): the planted feet and legs.
+- Idle: unchanged. It is Star Rail's own clip and moves more than Welt's and Archer's.
 - Basic, camera 1.82-2.08: untouched. It is probably the shared hand-over to the battle camera (not proven).
 - Light, the 32 camera jerks: the shared flight behind the thrown toy, untouched.
 - Planted feet are a large share of the added-up still time, so that number will never reach zero.
-- Ultimate (658 pictures), for the next run: body still 4.07 s (0.08-1.20, 3.10-5.33, 9.77-10.07, 10.53-10.95),
-  hair and skirt still 2.13 s, camera still 0.47 s (4.42-4.63, 5.28-5.45, 8.20-8.28), everything still at once for
-  14 pictures, 8 parts stopping together at 10.53. Whole-pose jumps at 7.98 and 8.98 lie near cuts: look before fixing.
 
 ### Lessons for Madara, who has no footage of his body either
 
@@ -291,3 +305,52 @@ the probe. The ultimate was only measured, not changed.
 - **Ask what a hold was for before you remove it.** Comic silence stays: let only breath, hair and cloth live in it.
 - **Hair and skirt follow the trunk.** Nothing had to change in the cloth settings: once hips and chest drifted, the
   heavy's dead cloth fell from 2.58 to 0.60 s.
+- **A stop spread over many joined parts needs one layer, not ten edits.** `"over": "<recipe>"` in a `.move.json` lays a
+  recipe with only trunk keys on top of the finished clip, in seconds of the finished clip. Only what differs from its
+  first key counts, and the feet stay planted. See `.claude/skills/animate-moves/references/joining.md`.
+- **One slow drift of the hips is enough** (7-10 degrees a second), because hips turn every part above them.
+- **Drift the way the body already turns.** Against its own turn the two cancel out and make a new still stretch.
+- **End the layer at the clip's real length** (`move.sh try` prints it), near its first key, or the hand-over jumps.
+- **A camera that parks before a cut:** give it one more mark a little further on for its last key. No frame or cut moves.
+
+## Worked example: Madara, first pass (basic, light, heavy)
+
+His shot table is in `docs/plans/madara-moves.md` ("Fluid movement"). His clips are made by our own scripts
+(`pipeline/madara/make_basic.gd`, `make_light.gd`, `make_idles.gd -- heavy`). Each row is before, then after. The number
+in brackets is the worst jerk.
+
+| Measure | Basic | Light | Heavy |
+|---|---|---|---|
+| Body jerks (deg/s) | 42 (6995), now 19 (1575) | 2 (198), now 0 | 5 (283), now 0 |
+| Weapon jerks (deg/s) | 22 (9378), now 3 (2168) | 0, now 0 | 0, now 0 |
+| Camera jerks (m/s) | 3 (1.8), now 3 (1.8) | 17 (2.4), now 12 (2.4) | 9 (2.4), now 10 (2.4) |
+| Body still | 1.43 s, now 0 | 0.08 s, now 0 | 0.63 s, now 0 |
+| Weapon still | 1.35 s, now 0.10 s | 3.08 s, now 2.85 s (the fan stands in the ground) | 0.97 s, now 0.23 s |
+| Camera still | 0.27 s, now 0 | 0, now 0 | 0, now 0 |
+| Cloth and hair still | 1.45 s, now 0 | 0, now 0 | 0.73 s, now 0.13 s |
+| Feet slide, left and right | 2.32 and 0.98 m, now 0.07 and 0.17 m | 0.04 and 0.09 m, now 0.05 and 0.07 m | 0.01 and 0.01 m, now 0.04 and 0.05 m |
+
+The basic's last body jerks are the strike itself, and about 7 of them happen while he is out of the picture. The camera
+jerks left over are the first cut and the shake of the hits.
+**Not done yet:** the ultimate (body still for 5.68 s, camera for 0.93 s, 62 camera jerks), idle, light hit, heavy hit,
+defeat and victory.
+
+### What Madara taught
+
+- **Let the parts of the body overlap.** Each blow's movement starts before the last one ends: trunk first, then upper
+  arm, forearm, hand and head, each a few hundredths of a second later. He also drives on a little after the blow.
+- **A waiting arm of the giant floats** by about 3 degrees, the blade a little behind it, and the float fades out
+  around that arm's own blow.
+- **The last camera move decides when the move ends.** With `holds_camera` on, the battle waits for its last key. A last
+  key 10 frames later kept the camera 0.32 s too long. Push last keys past a handover only when another camera move takes
+  over. The probe's stops and jerks don't show this, so compare the picture numbers of the cuts too.
+- **A new camera move must be listed in `content/presentation/camera/camera_rig.tres`.** Without it the move is skipped
+  without an error.
+- **A camera that follows the body jerks when the body's path starts at full speed.** Use `in_out` in the path cue, and
+  the same curve for the feet in the clip.
+- **Hips may only move if the legs bend for it.** Outside a running scene, `get_bone_global_pose` can answer with an old
+  pose, so the feet travel with the hips. Work the places out from the bone poses (`_where` in `make_idles.gd`).
+- **Hair in front of the face needs to be stiff** (about 2.6 in `madara_cloth.tres`; the back is 1.3). At 0.9 a push of
+  air from below flipped it up like horns.
+- **Hands that hold a sign drift by the same amount,** or the fingertips come apart.
+- **Fast clips made by script need 60 poses a second.** At 30 a blow shows corners.

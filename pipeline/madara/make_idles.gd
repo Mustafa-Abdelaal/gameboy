@@ -8,11 +8,12 @@ extends SceneTree
 
 const DIR := "res://assets/characters/madara/"
 const FPS := 30.0
+const HEAVY_FPS := 60.0  # its blows are over in a few frames: at 30 poses a second they show corners
 ## His heavy: seconds from its start to the first blade, and how long each blow stops him (hit-stop, frames of 60).
 ## The clip nearly stands still for that long, so most of those frames are not in it.
 const LEAD := 1.6
 const STOPS := {0: 4, 32: 8, 84: 16}
-const KEEPS := 0.25  # the share of his pace he goes on at in a stop: the `amount` of the hitstop cues
+const KEEPS := 0.4  # the share of his pace he goes on at in a stop: the `amount` of the hitstop cues
 const HEAVY_END := 144
 const UPPER := ["Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "Arm", "Hand", "Thumb", "Index", "Middle", "Ring", "Little"]
 
@@ -56,7 +57,9 @@ func _window(t: float, from: float, rise: float, until: float, fall: float) -> f
 func _build(seconds: float, folded: Animation, heavy := false) -> Animation:
 	var anim := Animation.new()
 	anim.length = seconds if heavy else ceilf(seconds / _idle.length) * _idle.length
+	var fps := HEAVY_FPS if heavy else FPS
 	var rotations := {}  # bone index -> track
+	var positions := {}
 	for i in _idle.get_track_count():
 		var type := _idle.track_get_type(i)
 		if type != Animation.TYPE_ROTATION_3D and type != Animation.TYPE_POSITION_3D:
@@ -66,12 +69,12 @@ func _build(seconds: float, folded: Animation, heavy := false) -> Animation:
 		if type == Animation.TYPE_ROTATION_3D:
 			rotations[_skeleton.find_bone(_idle.track_get_path(i).get_subname(0))] = [track, i]
 		else:
-			for frame in int(anim.length * FPS) + 1:
-				var at := minf(frame / FPS, anim.length)
-				anim.position_track_insert_key(track, at, _idle.position_track_interpolate(i, fmod(at, _idle.length)))
-	for frame in int(anim.length * FPS) + 1:
-		var at := minf(frame / FPS, anim.length)
+			positions[_skeleton.find_bone(_idle.track_get_path(i).get_subname(0))] = [track, i]
+	for frame in int(anim.length * fps) + 1:
+		var at := minf(frame / fps, anim.length)
 		_skeleton.reset_bone_poses()
+		for bone: int in positions:
+			_skeleton.set_bone_pose_position(bone, _idle.position_track_interpolate(positions[bone][1], fmod(at, _idle.length)))
 		for bone: int in rotations:
 			_skeleton.set_bone_pose_rotation(bone, _idle.rotation_track_interpolate(rotations[bone][1], fmod(at, _idle.length)))
 		if folded != null:
@@ -82,6 +85,8 @@ func _build(seconds: float, folded: Animation, heavy := false) -> Animation:
 			_shift(at)
 		for bone: int in rotations:
 			anim.rotation_track_insert_key(rotations[bone][0], at, _skeleton.get_bone_pose_rotation(bone))
+		for bone: int in positions:
+			anim.position_track_insert_key(positions[bone][0], at, _skeleton.get_bone_pose_position(bone))
 	return anim
 
 
@@ -134,44 +139,112 @@ func _rise(at: float, from: float, to: float) -> float:
 	return smoothstep(_heavy_at(from), _heavy_at(to), at)
 
 
+## How far he is in each blow at a second of the clip: x lifted, y struck, z driving on through it. Every window reaches into
+## the next one, so nothing in him ever arrives and waits.
+func _blows(at: float) -> Array[Vector3]:
+	return [
+		Vector3((0.35 * _rise(at, -62.0, -26.0) + 0.65 * _rise(at, -30.0, -8.0)) * (1.0 - _rise(at, -9.0, 3.0)),
+				_rise(at, -8.0, 3.0) * (1.0 - _rise(at, 4.0, 27.0)), _rise(at, -2.0, 13.0) * (1.0 - _rise(at, 11.0, 28.0))),
+		Vector3(_rise(at, 5.0, 25.0) * (1.0 - _rise(at, 23.0, 35.0)),
+				_rise(at, 24.0, 35.0) * (1.0 - _rise(at, 39.0, 66.0)), _rise(at, 30.0, 46.0) * (1.0 - _rise(at, 44.0, 68.0))),
+		Vector3((0.4 * _rise(at, 38.0, 64.0) + 0.6 * _rise(at, 56.0, 77.0)) * (1.0 - _rise(at, 75.0, 87.0)),
+				_rise(at, 76.0, 87.0) * (1.0 - _rise(at, 96.0, 140.0)), _rise(at, 82.0, 108.0) * (1.0 - _rise(at, 104.0, 142.0))),
+	]
+
+
+## Degrees his trunk leans forward (x) and turns to his left (y). Back before a blow, forward with it, and a little further after.
+func _trunk(at: float) -> Vector2:
+	var b := _blows(at)
+	return Vector2(-4.5 * b[0].x + 6.0 * b[0].y + 3.0 * b[0].z - 6.0 * b[1].x + 8.0 * b[1].y + 4.0 * b[1].z - 9.0 * b[2].x + 11.0 * b[2].y + 7.0 * b[2].z,
+			9.0 * b[0].x - 10.0 * b[0].y - 4.0 * b[0].z - 10.0 * b[1].x + 12.0 * b[1].y + 4.0 * b[1].z - 5.0 * b[2].x + 3.0 * b[2].y + 5.0 * b[2].z)
+
+
 func _command(at: float) -> void:
-	# his free hand leads the giant: it lifts before each blow and falls with it, each time a little further
-	var up := _rise(at, -92.0, -66.0)
-	var gone := _rise(at, 98.0, 130.0)
-	var hand := up * (1.0 - gone)
-	var lift_1 := _rise(at, -28.0, -8.0) * (1.0 - _rise(at, -6.0, 1.0))
-	var lift_2 := _rise(at, 10.0, 26.0) * (1.0 - _rise(at, 26.0, 33.0))
-	var lift_3 := _rise(at, 44.0, 78.0) * (1.0 - _rise(at, 78.0, 85.0))
-	var press_1 := _rise(at, -6.0, 1.0) * (1.0 - _rise(at, 6.0, 26.0))
-	var press_2 := _rise(at, 26.0, 33.0) * (1.0 - _rise(at, 40.0, 66.0))
-	var press_3 := _rise(at, 78.0, 85.0) * (1.0 - _rise(at, 98.0, 134.0))
-	var lift := 0.45 * lift_1 + 0.6 * lift_2 + lift_3
-	var press := 0.55 * press_1 + 0.75 * press_2 + press_3
+	# his free hand leads the giant: it lifts before each blow and falls with it, each time a little further. The trunk goes
+	# first, then the upper arm, the forearm, the hand and the head, each a few hundredths of a second after the one before
+	var share := func(b: Array[Vector3]) -> Vector2: return Vector2(0.45 * b[0].x + 0.6 * b[1].x + b[2].x, 0.55 * b[0].y + 0.75 * b[1].y + b[2].y)
+	var gone := _rise(at, 98.0, 142.0)
+	var hand := _rise(at, -94.0, -58.0) * (1.0 - gone)
+	var here := _rise(at, -96.0, -66.0) * (1.0 - _rise(at, 112.0, 144.0))
+	var arm: Vector2 = share.call(_blows(at))
+	var elbow: Vector2 = share.call(_blows(at - 0.025))
+	var wrist: Vector2 = share.call(_blows(at - 0.055))
 	# he never stands like a statue: breath, and his weight going slowly from one leg to the other
 	var breath := sin(at * TAU * 0.55)
 	var sway := sin(at * TAU * 0.36 + 0.8)
+	var late := sin(at * TAU * 0.36 + 0.2)
+	var lean := _trunk(at + 0.03)
+	_settle(Vector3(0.022 * sway * here, -(0.012 + 0.008 * breath + 0.0022 * absf(lean.x)) * here, 0.0022 * lean.x * here))
 	# his idle holds this arm out to the side, which reads as a wave: in the heavy it hangs, and only the forearm lifts
-	var held := _rise(at, -96.0, -90.0)
-	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.22, 0.72, 0.66), lift).slerp(Vector3(0.25, -0.60, 0.76), press)
-	fore = (fore + Vector3(0.05 * sway, 0.07 * breath, 0.0)).normalized()
-	var upper := Vector3(0.30, -0.93, 0.10).lerp(Vector3(0.44, -0.78, 0.36), lift).lerp(Vector3(0.28, -0.90, 0.32), press)
+	var held := _rise(at, -96.0, -72.0)
+	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.22, 0.72, 0.66), elbow.x).slerp(Vector3(0.25, -0.60, 0.76), elbow.y)
+	fore = (fore + Vector3(0.09 * late, 0.10 * breath, 0.0)).normalized()
+	var upper := Vector3(0.30, -0.93, 0.10).lerp(Vector3(0.44, -0.78, 0.36), arm.x).lerp(Vector3(0.28, -0.90, 0.32), arm.y)
+	upper += Vector3(0.05 * sway, 0.0, 0.05 * breath)
 	_aim("LeftUpperArm", "LeftLowerArm", Vector3(0.28, -0.95, 0.02).lerp(upper, hand), held)
 	_aim("LeftLowerArm", "LeftHand", Vector3(0.16, -0.97, 0.20).lerp(fore, hand), held)
-	_turn("LeftHand", Vector3.RIGHT, (-14.0 - 16.0 * lift + 44.0 * press) * hand)
-	# the shoulders go with the giant's arms: left, right, then both; back before a blow, forward with it
-	var twist := 9.0 * lift_1 - 10.0 * press_1 - 10.0 * lift_2 + 12.0 * press_2
-	var lean := -4.0 * lift_1 - 5.0 * lift_2 - 9.0 * lift_3 + 5.0 * press_1 + 7.0 * press_2 + 12.0 * press_3
-	_turn("Spine", Vector3.UP, 0.4 * twist)
-	_turn("Spine", Vector3.RIGHT, 0.4 * lean)
-	_turn("Spine", Vector3.BACK, 2.6 * sway)
-	_turn("Chest", Vector3.UP, 0.6 * twist + 3.0 * sway)
-	_turn("Chest", Vector3.RIGHT, 0.6 * lean + 2.4 * breath)
+	_turn("LeftHand", Vector3.RIGHT, (-14.0 - 16.0 * wrist.x + 44.0 * wrist.y + 5.0 * late) * hand)
+	# the shoulders go with the giant's arms: left, right, then both
+	_turn("Spine", Vector3.UP, 0.4 * lean.y)
+	_turn("Spine", Vector3.RIGHT, 0.4 * lean.x)
+	_turn("Spine", Vector3.BACK, 3.4 * sway * here)
+	var chest := _trunk(at)
+	_turn("Chest", Vector3.UP, 0.6 * chest.y + 4.0 * late * here)
+	_turn("Chest", Vector3.RIGHT, 0.6 * chest.x + 3.0 * breath * here)
+	# the arm with the fan hangs: it comes after the trunk
+	_turn("RightUpperArm", Vector3.RIGHT, -0.35 * _trunk(at - 0.05).x + 1.5 * late * here)
 	# head: tilted and a little away while it towers, to the enemy before the second blade, chin up under the X
-	var away := _rise(at, -60.0, -36.0) * (1.0 - _rise(at, 10.0, 28.0))
-	var chin := _rise(at, 42.0, 60.0) * (1.0 - _rise(at, 100.0, 130.0))
-	_turn("Head", Vector3.UP, 13.0 * away - 0.7 * twist - 2.0 * sway)
-	_turn("Head", Vector3.BACK, 6.0 * away - 2.5 * sway)
-	_turn("Head", Vector3.RIGHT, 4.0 * away - 9.0 * chin - 0.6 * lean)
+	var away := _rise(at, -76.0, -30.0) * (1.0 - _rise(at, 8.0, 30.0))
+	var chin := _rise(at, 38.0, 62.0) * (1.0 - _rise(at, 98.0, 140.0))
+	var nod := _trunk(at - 0.03)
+	_turn("Head", Vector3.UP, 13.0 * away - 0.7 * nod.y - 2.5 * late * here)
+	_turn("Head", Vector3.BACK, 6.0 * away - 3.0 * late * here)
+	_turn("Head", Vector3.RIGHT, 4.0 * away - 9.0 * chin - 0.6 * nod.x - 1.5 * breath * here)
+
+
+## Moves his hips this far (metres) and bends the legs so that both feet stay where they stood.
+func _settle(moved: Vector3) -> void:
+	var feet := {}
+	for side: String in ["Left", "Right"]:
+		feet[side] = _where(side + "Foot")
+	var hips := _skeleton.find_bone("Hips")
+	_skeleton.set_bone_pose_position(hips, _skeleton.get_bone_pose_position(hips) + moved)
+	for side: String in feet:
+		var top := _where(side + "UpperLeg").origin
+		var knee := _where(side + "LowerLeg").origin
+		var foot: Transform3D = feet[side]
+		var a := top.distance_to(knee)
+		var b := knee.distance_to(_where(side + "Foot").origin)
+		var way := (foot.origin - top).limit_length((a + b) * 0.998)
+		var line := way.normalized()
+		var along := (way.length_squared() + a * a - b * b) / (2.0 * way.length())
+		var out := knee - top  # the way the knee points already
+		out = (out - line * out.dot(line)).normalized()
+		_point(side + "UpperLeg", side + "LowerLeg", top + line * along + out * sqrt(maxf(a * a - along * along, 0.0)))
+		_point(side + "LowerLeg", side + "Foot", top + way)
+		_face(side + "Foot", foot.basis.get_rotation_quaternion())
+
+
+## Where a bone is in its pose. Worked out here: a skeleton that no frame has drawn yet still answers with its rest.
+func _where(bone_name: String) -> Transform3D:
+	var bone := _skeleton.find_bone(bone_name)
+	var at := Transform3D.IDENTITY
+	while bone >= 0:
+		at = _skeleton.get_bone_pose(bone) * at
+		bone = _skeleton.get_bone_parent(bone)
+	return at
+
+
+func _point(bone_name: String, child_name: String, goal: Vector3) -> void:
+	var from := _where(bone_name)
+	var along := (_where(child_name).origin - from.origin).normalized()
+	_face(bone_name, Quaternion(along, (goal - from.origin).normalized()) * from.basis.get_rotation_quaternion())
+
+
+func _face(bone_name: String, turned: Quaternion) -> void:
+	var bone := _skeleton.find_bone(bone_name)
+	var above := _where(_skeleton.get_bone_name(_skeleton.get_bone_parent(bone))).basis.get_rotation_quaternion()
+	_skeleton.set_bone_pose_rotation(bone, above.inverse() * turned)
 
 
 func _shift(at: float) -> void:

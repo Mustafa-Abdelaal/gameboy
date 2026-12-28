@@ -1513,6 +1513,11 @@ transform = Transform3D(0.8106792, 0.18361828, 0.5559528, 0, 0.9495504, -0.31361
 gizmo_extents = 0.5
 metadata/fov = 62.0
 
+[node name="works_on" type="Marker3D" parent="." unique_id=1341015001]
+transform = Transform3D(0.8106792, 0.18361828, 0.5559528, 0, 0.9495504, -0.3136144, -0.5854906, 0.25424066, 0.76978076, -2.976, 1.22, 2.814)
+gizmo_extents = 0.5
+metadata/fov = 62.0
+
 [node name="whole_from" type="Marker3D" parent="." unique_id=520213175]
 transform = Transform3D(0.99751794, 0.0065817176, 0.07010474, 0, 0.9956218, -0.09347302, -0.07041302, 0.09324101, 0.9931506, -4, 2.6, 4.5)
 gizmo_extents = 0.5
@@ -1520,6 +1525,11 @@ metadata/fov = 52.0
 
 [node name="whole_to" type="Marker3D" parent="." unique_id=1092418134]
 transform = Transform3D(0.98158777, 0.05350975, -0.18336348, 0, 0.9599596, 0.28013864, 0.19101167, -0.27498066, 0.9422846, -3.6, 8.2, 18.5)
+gizmo_extents = 0.5
+metadata/fov = 52.0
+
+[node name="whole_on" type="Marker3D" parent="." unique_id=1341015002]
+transform = Transform3D(0.98158777, 0.05350975, -0.18336348, 0, 0.9599596, 0.28013864, 0.19101167, -0.27498066, 0.9422846, -3.59, 8.31, 18.78)
 gizmo_extents = 0.5
 metadata/fov = 52.0
 
@@ -1545,6 +1555,11 @@ metadata/fov = 64.0
 
 [node name="blast_from" type="Marker3D" parent="." unique_id=489481070]
 transform = Transform3D(0.90028435, 0.06389846, -0.4305869, 0, 0.9891675, 0.146791, 0.4353023, -0.13215363, 0.8905321, -8.6, 6.6, 17.2)
+gizmo_extents = 0.5
+metadata/fov = 64.0
+
+[node name="blast_on" type="Marker3D" parent="." unique_id=1341015003]
+transform = Transform3D(0.90028435, 0.06389846, -0.4305869, 0, 0.9891675, 0.146791, 0.4353023, -0.13215363, 0.8905321, -8.678, 6.713, 17.261)
 gizmo_extents = 0.5
 metadata/fov = 64.0
 
