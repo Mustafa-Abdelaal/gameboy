@@ -60,10 +60,10 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | S1 Collect real game sounds for all 150 fake ones | DONE | joined | Sonnet | goes first |
 | T1 Films with real enemies, and of the boss | DONE | joined | Sonnet | |
 | S2 Menus and battle screen: put the real sounds in | DONE | helper-5 | Sonnet | Joined `110906c9`. Loudness measured in the game for 7 of 19 |
-| S3 Heroes and enemies: put the real sounds in | RUNNING | helper-3 | Sonnet | after S1. One hero at a time, never one an animation helper is working on |
+| S3 Heroes and enemies: put the real sounds in | DONE | helper-3 | Sonnet | Joined `7e0c6521`. Madara, Archer and Welt go with their animation items; Jotaro's effect sounds wait for his moves |
 | L16 Options: 3D picture at 150%, a switch, on by default | DONE | helper-6 | Sonnet | Joined `d9c0b62a`. Speed not measured in a battle |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
-| L18 Jotaro's time stop (the code) | READY | any | Opus | after L15, S2 and S3 are joined |
+| L18 Jotaro's time stop (the code) | RUNNING | helper-3 | Opus | after L15, S2 and S3 are joined |
 | L19 Shirou's own music in battle | READY | any | Sonnet | after L18 |
 | Kenshiro's kit and moves, Gintoki's kit | LOCKED | | | You write the kit (`pipeline/<hero>/briefs/`) |
 | Sonic, Kurama | LOCKED | | | You write their kits |
