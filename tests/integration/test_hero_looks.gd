@@ -24,6 +24,7 @@ func after_test() -> void:
 	RunSetup.back_row = []
 	RunSetup.support = []
 	RunSetup.picked_squad = false  # team select sets it
+	RunSetup.fixed_encounter = &""  # and this: left golden, a later battle would play its own heroes
 	RunSession.clear()
 
 

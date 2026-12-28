@@ -38,6 +38,11 @@ const PATH := "res://content/ui/team_banner.tres"
 static var _cached: TeamBannerConfig
 
 
+## After a content reload: the next call reads the new file (Content.reload).
+static func forget() -> void:
+	_cached = null
+
+
 static func get_config() -> TeamBannerConfig:
 	if _cached == null:
 		_cached = load(PATH) as TeamBannerConfig

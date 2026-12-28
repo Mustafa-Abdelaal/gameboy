@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/battle/frozen_copy.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/flame_reaver_default.tres" id="2"]
+
+[node name="FrCopies" type="Node3D"]
+
+[node name="Left" type="Node3D" parent="."]
+transform = Transform3D(4.9317, 0, 1.8002, 0, 5.25, 0, -1.8002, 0, 4.9317, -1.36, 3.45, -18.05)
+script = ExtResource("1")
+skin = ExtResource("2")
+clip = &"imported/Ani_Skill06C"
+at_second = 5.3
+tint = Color(0.2, 0.15, 0.42, 0.42)
+edge = Color(0.72, 0.62, 1, 1)
+
+[node name="Right" type="Node3D" parent="."]
+transform = Transform3D(3.2878, 0, -1.2001, 0, 3.5, 0, 1.2001, 0, 3.2878, 9.2, 2.7, -5.6)
+script = ExtResource("1")
+skin = ExtResource("2")
+clip = &"imported/Ani_Skill06C"
+at_second = 5.75
+tint = Color(0.2, 0.15, 0.42, 0.42)
+edge = Color(0.72, 0.62, 1, 1)

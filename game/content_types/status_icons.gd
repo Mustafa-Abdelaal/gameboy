@@ -26,6 +26,11 @@ static var _cached: StatusIcons
 @export var arrow_colour: Color
 
 
+## After a content reload: the next call reads the new file (Content.reload).
+static func forget() -> void:
+	_cached = null
+
+
 static func get_icons() -> StatusIcons:
 	if _cached == null:
 		_cached = load(PATH) as StatusIcons

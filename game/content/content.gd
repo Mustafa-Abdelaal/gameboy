@@ -19,4 +19,10 @@ func _ready() -> void:
 
 func reload() -> void:
 	registry.reload()
+	# These hold a file of content/ for good; kept, they would still name the old objects (the dummy models).
+	TeamSelectConfig.forget()
+	StatusIcons.forget()
+	TeamBannerConfig.forget()
+	AttributeIcons.forget()
+	UiStyle.forget()
 	reloaded.emit()

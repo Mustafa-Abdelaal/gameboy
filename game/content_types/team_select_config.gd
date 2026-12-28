@@ -148,6 +148,11 @@ static var _cached: TeamSelectConfig
 @export var weapon_line_height: float = 0.0
 
 
+## After a content reload: the next call reads the new file (Content.reload).
+static func forget() -> void:
+	_cached = null
+
+
 static func get_config() -> TeamSelectConfig:
 	if _cached == null:
 		_cached = load(PATH) as TeamSelectConfig

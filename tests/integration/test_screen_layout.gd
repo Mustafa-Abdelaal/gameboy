@@ -28,6 +28,8 @@ func after_test() -> void:
 	RunSetup.back_row = [] as Array[CharacterData]
 	RunSetup.support = [] as Array[CharacterData]
 	RunSetup.rehearse_hero = &""
+	RunSetup.fixed_encounter = &""  # team select sets these two
+	RunSetup.picked_squad = false
 	Engine.time_scale = 1.0
 
 

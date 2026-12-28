@@ -4,10 +4,15 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_void.tscn" id="fr_void"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_blade.tscn" id="fr_blade"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_edge.tscn" id="fr_edge"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_staff.tscn" id="fr_staff"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_giant.tscn" id="fr_giant"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_pass.tscn" id="fr_pass"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_cross.tscn" id="fr_cross"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_hole.tscn" id="fr_hole"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_slats.tscn" id="fr_slats"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_copies.tscn" id="fr_copies"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_white_out.tscn" id="fr_white_out"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -20,8 +25,8 @@ upright = false
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("fr_blade")
-start = 0.2
-seconds = 3.2
+start = 0
+seconds = 3.37
 attach = 4
 upright = true
 bone = &"WeaponA_01_JNT"
@@ -29,7 +34,7 @@ bone = &"WeaponA_01_JNT"
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("fr_giant")
-start = 3.42
+start = 3.37
 seconds = 1.0
 attach = 4
 upright = true
@@ -39,7 +44,7 @@ offset = Vector3(0, -1.8, 0)
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
 scene = ExtResource("fr_pass")
-start = 1.56
+start = 1.6
 seconds = 0.3
 attach = 5
 upright = false
@@ -48,7 +53,7 @@ offset = Vector3(0, 0, -3)
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
 scene = ExtResource("fr_pass")
-start = 2.7
+start = 2.17
 seconds = 0.3
 attach = 5
 upright = false
@@ -58,7 +63,7 @@ offset = Vector3(0, 0, -3)
 script = ExtResource("entry")
 scene = ExtResource("fr_cross")
 start = 4.33
-seconds = 0.58
+seconds = 0.49
 attach = 5
 upright = false
 offset = Vector3(0, 0, -3)
@@ -72,7 +77,53 @@ attach = 5
 upright = false
 offset = Vector3(0, 0, -3)
 
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+scene = ExtResource("fr_slats")
+start = 2.8
+seconds = 0.57
+attach = 5
+upright = false
+offset = Vector3(0, 0, -2.4)
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+scene = ExtResource("fr_white_out")
+start = 5.06
+seconds = 0.38
+attach = 5
+upright = false
+offset = Vector3(0, 0, -0.4)
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+scene = ExtResource("fr_copies")
+start = 3.37
+seconds = 1.05
+attach = 4
+upright = true
+bone = &"Hips"
+offset = Vector3(0, -1.8, 0)
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("entry")
+scene = ExtResource("fr_edge")
+start = 0
+seconds = 4.3
+attach = 4
+upright = false
+bone = &"WeaponA_01_JNT"
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("entry")
+scene = ExtResource("fr_staff")
+start = 0
+seconds = 4.3
+attach = 4
+upright = false
+bone = &"WeaponB_01_JNT"
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11")])
 hide_arena = true
