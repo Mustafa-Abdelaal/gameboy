@@ -220,3 +220,28 @@ lie under the white flashes of the hit.
 - **Straight cuts inside an effect look like low resolution.** Two switches on `gravity_fx_ribbon.gdshader` cure
   lightning: `joined` (the bends of a zigzag meet) and `far_soft` (the far end fades). `seamless` on
   `gravity_fx_torn.gdshader` cures smoke puffs with straight, square borders. All are off unless an effect asks.
+
+## Worked example: Alice's shot table (written before building)
+
+Alice has no Star Rail footage and no weapon, so the numbers below come from the probe alone. She is relaxed and lazy:
+the cure is never more arm movement. It is breath, a slow shift of weight, parts that stop one after another, and
+hair and skirt that live on. Seconds are film seconds.
+
+| Move, moment | What looks stiff today (measured) | What ours will show |
+|---|---|---|
+| Heavy, proud while the bomb swells (0.50-2.18) | body almost dead for 1.7 s (0-4 degrees a second), hair and skirt too from 0.9 | she swells with the bomb: weight goes slowly from one leg to the other, chest lifts, chin follows a little later. Arms only ride along |
+| Heavy, one-finger boop (2.32-2.35) | two jumps (350) | still on purpose: it is the hit, and fast is allowed |
+| Heavy, hand home (2.70-3.05), then the silent beat (3.12-3.48) | body dead, hair and skirt nearly | the silence stays: no gesture. Only breath, and hair and skirt that swing out |
+| Heavy, the freeze on the blast (3.48-3.68) | everything stops, cloth too | she keeps a third of her own pace; the target still stops fully |
+| Heavy, leaning back in the blast (3.88-4.97) | 8 body parts stop on the same picture (4.27), then dead twice; camera dead 4.70-4.95 | the lean arrives hips first, head last, and goes on slowly; the camera's one move lasts until the cut |
+| Heavy, soot, two blinks, smile (5.55-6.82) | body dead for 1.3 s | a breath out and a small settling of the weight under the smile. Face and arms unchanged |
+| Light, waiting for the stamp (0.42-0.72) | body dead for 0.3 s | a slow turn of the trunk towards the target. Hand stays on her hip |
+| Light, three stamps (2.00, 2.23, 2.47) | full stops, hair and skirt too, the last one 0.11 s | she keeps most of her pace through the stamps |
+| Light, end of the gesture (2.62-2.70) | everything reaches its last key together | trunk, head and arm end one after another, straight into the way home |
+| Light, flight of the camera (1.03-1.38) | 32 jumps | still on purpose: one even flight, shared with another hero |
+| Basic, the two rests (0.43-0.65, 1.35-1.62) | trunk stops at both, 3 parts on the same picture | trunk drifts through the first rest and settles through the second |
+| Basic, the freeze (1.55-1.60) | full stop | she keeps most of her pace |
+| Basic, camera (1.82-2.08) | dead for 0.27 s | only if it is not the shared battle camera |
+
+"Everything still at once" is 0 in all three moves, because the camera always creeps. So for her the number to watch is
+the still time of the body and of the cloth.
