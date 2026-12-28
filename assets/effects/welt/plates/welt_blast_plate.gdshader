@@ -1,91 +1,177 @@
 shader_type spatial;
-// The red line blows up on the enemy: magenta light fills the picture for a moment, then a wave of it runs from the
-// enemy over the whole picture and bends what is behind it, bolts reach out, and dark shreds with pink edges fall.
-render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
+// The blow of Welt's ultimate, from the first picture of the contact. The picture is black and a white burst with sharp
+// spikes stands at the enemy; it turns magenta and breaks into torn shards; the shards become thin red-pink lightning;
+// black ribbons hang in the air and crumble; blue-violet crystals stay at the enemy. He stands dark in front of all of it.
+// For the first third of a second the plate redraws the whole picture, after that it only adds to it.
+render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled, blend_premul_alpha;
 
 #include "welt_plate.gdshaderinc"
 
 uniform sampler2D screen : hint_screen_texture, filter_linear, repeat_disable;
-uniform vec4 magenta : source_color = vec4(1.0, 0.04, 0.5, 1.0);
-uniform vec4 violet : source_color = vec4(0.5, 0.12, 1.0, 1.0);
-uniform vec2 source_at = vec2(0.51, 0.34);
-uniform float lead = 0.07; // seconds before the blow that the plate begins
-uniform float seconds = 1.0;
+uniform sampler2D depth_picture : hint_depth_texture, filter_nearest, repeat_disable;
+uniform vec4 magenta : source_color = vec4(1.0, 0.05, 0.85, 1.0);
+uniform vec4 red : source_color = vec4(1.0, 0.05, 0.22, 1.0);
+uniform vec4 crystal : source_color = vec4(0.28, 0.2, 1.0, 1.0);
+uniform vec2 source_at = vec2(0.66, 0.3); // where the camera shows the enemy
+uniform vec2 him_at = vec2(0.36, 0.5); // where the camera shows him
+uniform float near_metres = 3.4; // what stands nearer than this is him
+uniform float seconds = 1.3;
+
+// 1 = this place of the picture shows him, 0 = arena, enemy or ground.
+float him(vec2 uv, mat4 from_screen, mat4 to_world) {
+	vec4 v = from_screen * vec4(uv * 2.0 - 1.0, texture(depth_picture, uv).r, 1.0);
+	v.xyz /= v.w;
+	float up = (to_world * vec4(v.xyz, 1.0)).y;
+	return step(-v.z, near_metres) * step(0.06, up);
+}
+
+// A long thin kite from `from` to `to` metres along the direction `ang`. 1 inside, soft edge `soft`.
+float kite(vec2 rel, float ang, float from, float to, float wide, float soft) {
+	vec2 d = vec2(cos(ang), sin(ang));
+	float u = dot(rel, d);
+	float v = abs(dot(rel, vec2(-d.y, d.x)));
+	float s = (u - from) / (to - from);
+	float w = wide * min(s / 0.28, (1.0 - s) / 0.72);
+	return smoothstep(w + soft, w - soft, v) * step(0.0, s) * step(s, 1.0) * step(0.0, w);
+}
+
+// A black ribbon along the curve from a to b, bent sideways by `bow`; `gone` 0..1 eats it to pieces.
+float ribbon(vec2 p, vec2 a, vec2 b, float bow, float wide, float seed, float gone, float t) {
+	vec2 d = b - a;
+	float len = length(d);
+	d /= len;
+	float s = dot(p - a, d) / len;
+	float v = dot(p - a, vec2(-d.y, d.x));
+	v -= bow * sin(s * PI) + 0.022 * sin(s * 8.0 + seed + t * 3.0) + 0.008 * sin(s * 21.0 + seed * 2.0);
+	float w = wide * smoothstep(0.0, 0.25, s) * smoothstep(1.0, 0.55, s) * (0.65 + 0.7 * noise2(vec2(s * 7.0, seed)));
+	float bits = noise2(vec2(s * 15.0 + seed, v * 24.0 + seed));
+	return smoothstep(w, w * 0.65, abs(v)) * step(0.0, s) * step(s, 1.0) * smoothstep(gone - 0.06, gone, bits);
+}
 
 void fragment() {
 	float aspect = VIEWPORT_SIZE.x / VIEWPORT_SIZE.y;
 	vec2 p = vec2((SCREEN_UV.x - 0.5) * aspect, SCREEN_UV.y - 0.5);
-	vec2 rel = p - place(source_at.x, source_at.y, aspect);
+	vec2 source = place(source_at.x, source_at.y, aspect);
+	vec2 rel = p - source;
 	float r = length(rel);
-	float t = age - lead;
-	vec2 way_out = rel / max(r, 0.001);
-	float torn = fbm(way_out * 2.3 + vec2(r * 1.5, -t * 2.0));
-	vec3 col = vec3(0.0);
-	float cover = 0.0;
+	float t = age;
+	float me = him(SCREEN_UV, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
+	vec3 seen = texture(screen, SCREEN_UV).rgb;
+	float bright = dot(seen, vec3(0.3, 0.5, 0.2));
 
-	// Light over the whole picture, brightest at the enemy; never plain white.
-	float flash = exp(-max(t - 0.05, 0.0) / 0.085);
-	float ray = smoothstep(0.35, 0.8, fbm(way_out * 5.0 + floor(age * 24.0) * 0.6 + r * 0.5));
-	vec3 fill = mix(mtnta.rgb * 1.2, vec3(1.0, 0.82, 0.92) * 2.6, clamp(exp(-r / 0.34) + 0.35 * ray, 0.0, 1.0));
-	col += fill * flash;
-	cover = max(cover, flash * (0.55 + 0.45 * exp(-r / 0.5) + 0.25 * ray));
+	float white = 1.0 - smoothstep(0.06, 0.064, t); // the first pictures
+	float hot = smoothstep(0.06, 0.064, t); // from then on: magenta
+	float whole = 1.0 - smoothstep(0.2, 0.4, t); // the plate stands for the whole picture
 
-	// The wave: a torn front that leaves the picture after a third of a second.
-	float front = 0.08 + 3.4 * max(t - 0.03, 0.0) * exp(-t * 0.5);
-	float edge = r - front * (0.88 + 0.24 * torn);
-	float wave = exp(-pow(edge / 0.085, 2.0));
-	float behind = smoothstep(0.0, -0.42, edge) * smoothstep(-0.9, -0.3, edge);
-	float strength = smoothstep(0.55, 0.12, t) * smoothstep(0.02, 0.06, t);
-	vec2 bend = normalize(rel + 0.0001) * wave * 0.07 * strength;
-	vec3 seen = texture(screen, SCREEN_UV - vec2(bend.x / aspect, bend.y)).rgb;
-	vec3 front_light = seen + mix(mtnta.rgb, vec3(1.0, 0.8, 0.95), wave * wave * 0.7) * (2.4 * wave);
-	float wave_cover = wave * strength;
-	col = mix(col, front_light, wave_cover * (1.0 - flash));
-	cover = max(cover, wave_cover);
-	col += violet.rgb * behind * strength * 0.5;
-	cover = max(cover, behind * strength * 0.3);
+	// --- the picture behind: black, then ground and ruins in magenta light, then in fading red
+	vec3 tone = mix(magenta.rgb, red.rgb, smoothstep(0.16, 0.3, t));
+	vec3 lit_ground = tone * (0.1 + 1.5 * bright) * (0.35 + 1.5 * exp(-r / 0.55)) + tone * 0.9 * exp(-r / 0.2);
+	vec3 base = mix(seen * 0.02, lit_ground, hot);
+	base = mix(base, seen, smoothstep(0.2, 0.38, t));
 
-	// Bolts from the enemy, a new set every few pictures.
-	float set_ = floor(age * 15.0);
-	float life = smoothstep(0.85, 0.3, t) * smoothstep(0.04, 0.09, t);
-	for (int i = 0; i < 5; i++) {
+	// --- light in front of the arena, behind him
+	vec3 light = vec3(0.0);
+	float grown = 1.0 + 2.2 * min(t, 0.08);
+	float blob_r = r * (1.0 + 0.22 * noise2(rel / max(r, 0.001) * 2.6 + 4.0));
+	float burst = smoothstep(0.42 * grown, 0.25 * grown, blob_r);
+	float spikes = 0.0;
+	for (int i = 0; i < 9; i++) { // sharp ones downward and to the sides, two long beams to the left
 		float fi = float(i);
-		float way = hash1(fi * 3.0 + set_ * 1.7) * TAU;
-		vec2 to = vec2(cos(way), sin(way) * 0.8) * (0.22 + 0.4 * hash1(fi + set_));
-		vec2 b = bolt(rel, vec2(0.0), to, fi * 9.0 + set_ * 5.0, 0.12);
-		float l = line(b.x, 0.0024 * (1.3 - b.y)) + 0.0;
-		col += (mix(violet.rgb, vec3(1.0, 0.75, 1.0), 0.6) * l * 5.0 + violet.rgb * exp(-b.x / 0.016) * 0.7) * life;
-		cover = max(cover, clamp(l + exp(-b.x / 0.016) * 0.5, 0.0, 1.0) * life);
+		float ang = 0.25 + fi * 0.34 + (hash1(fi + 3.0) - 0.5) * 0.2;
+		float reach = (0.42 + 0.3 * hash1(fi + 11.0)) * grown;
+		if (i == 7) { ang = PI - 0.2; reach = 1.25; }
+		if (i == 8) { ang = PI + 0.2; reach = 1.35; }
+		vec2 d = vec2(cos(ang), sin(ang));
+		float u = dot(rel, d);
+		float v = abs(dot(rel, vec2(-d.y, d.x)));
+		float w = (i > 6 ? 0.075 : 0.085) * (1.0 - u / reach);
+		spikes = max(spikes, smoothstep(w + 0.004, w - 0.004, v) * step(0.0, u) * step(0.0, w));
+	}
+	light += vec3(1.0, 0.98, 1.0) * max(burst, spikes) * 4.0 * white;
+	light += vec3(0.8, 0.7, 0.8) * exp(-max(r - 0.3, 0.0) / 0.09) * 0.5 * white;
+
+	// Torn shards round a white-hot middle; they get thinner and longer and end as lightning.
+	float thin = smoothstep(0.09, 0.22, t);
+	float shards = 0.0;
+	float shard_edge = 0.0;
+	float turn = floor(t * 30.0);
+	for (int i = 0; i < 20; i++) {
+		float fi = float(i);
+		float ang = (fi + 0.8 * hash1(fi + turn * 3.0)) / 20.0 * TAU;
+		float from = 0.05 + 0.27 * hash1(fi + 20.0 + turn) + 0.18 * thin * hash1(fi + 5.0);
+		float to = from + 0.1 + 0.4 * pow(hash1(fi + 31.0 + turn), 1.6);
+		float wide = mix(0.052, 0.0035, thin) * (0.4 + hash1(fi + 47.0));
+		shards = max(shards, kite(rel, ang, from, to, wide, mix(0.012, 0.0025, thin)));
+		shard_edge = max(shard_edge, kite(rel, ang, from - 0.02, to + 0.04, wide * 1.7 + 0.006, 0.012));
+	}
+	float shard_life = hot * smoothstep(0.34, 0.2, t);
+	light += mix(magenta.rgb, vec3(1.0, 0.86, 1.0), 0.82) * shards * 3.6 * shard_life;
+	light += magenta.rgb * shard_edge * 1.0 * shard_life;
+	light += vec3(1.0, 0.8, 1.0) * smoothstep(0.24, 0.07, blob_r * (1.0 + 2.2 * smoothstep(0.07, 0.22, t))) * 4.0 * hot * smoothstep(0.28, 0.14, t);
+
+	// Lightning, a new set every second picture: red-pink lines out of the enemy, over the whole width.
+	float set_ = floor(t * 15.0);
+	float life = smoothstep(0.1, 0.17, t) * smoothstep(0.52, 0.32, t);
+	if (life > 0.0) {
+		for (int i = 0; i < 9; i++) {
+			float fi = float(i);
+			float way = (fi + 0.7 * hash1(fi * 3.0 + set_ * 1.7)) / 9.0 * TAU;
+			vec2 to = vec2(cos(way) * 1.15, sin(way) * 0.62) * (0.55 + 0.6 * hash1(fi + set_));
+			vec2 b = bolt(rel, vec2(0.0), to, fi * 9.0 + set_ * 5.0, 0.13);
+			vec3 own = mix(red.rgb, magenta.rgb, step(0.55, hash1(fi + set_ * 2.0)));
+			light += (mix(own, vec3(1.0), 0.6) * line(b.x, 0.0034 * (1.25 - b.y)) * 5.0 + own * exp(-b.x / 0.013) * 0.8) * life;
+		}
+	}
+	// One heavy bolt runs along the line and jumps past him, twice.
+	float heavy = smoothstep(0.26, 0.29, t) * smoothstep(0.47, 0.41, t);
+	if (heavy > 0.0) {
+		vec2 b = bolt(p, place(-0.03, 0.4, aspect), source + vec2(-0.02, 0.05), 3.0 + floor(t * 12.0) * 4.0, 0.42);
+		light += (vec3(1.0, 0.85, 0.95) * line(b.x, 0.0075) * 5.0 + mix(red.rgb, magenta.rgb, 0.5) * exp(-b.x / 0.03) * 1.1) * heavy;
+	}
+	float down = smoothstep(0.15, 0.18, t) * smoothstep(0.3, 0.25, t);
+	vec2 bd = bolt(p, source + vec2(0.05, 0.02), place(1.0, 1.05, aspect), 40.0 + set_, 0.16);
+	light += (vec3(1.0, 0.8, 1.0) * line(bd.x, 0.005) * 5.0 + magenta.rgb * exp(-bd.x / 0.02)) * down;
+
+	// Crystals: ice-blue splinters that point up and out of the enemy.
+	float stand = smoothstep(0.26, 0.33, t) * smoothstep(seconds - 0.05, seconds - 0.4, t);
+	if (stand > 0.0) {
+		vec2 foot = rel - vec2(0.0, 0.05);
+		float ice = 0.0;
+		float ice_edge = 0.0;
+		for (int i = 0; i < 7; i++) {
+			float fi = float(i);
+			float ang = i > 4 ? 2.1 + 0.4 * (fi - 5.0) : -1.05 + (fi - 2.0) * 0.38 + (hash1(fi + 71.0) - 0.5) * 0.3; // five up to the right, two down to the left
+			float to = (i > 4 ? 0.15 : 0.14 + 0.2 * hash1(fi + 83.0)) * (0.6 + 0.4 * stand);
+			ice = max(ice, kite(foot, ang, -0.04, to, 0.017 + 0.016 * hash1(fi + 91.0), 0.0025) * (0.5 + 0.5 * hash1(fi + 60.0)));
+			ice_edge = max(ice_edge, kite(foot, ang, -0.05, to + 0.02, 0.034, 0.012));
+		}
+		float shiver = 0.85 + 0.15 * sin(t * 50.0);
+		light += (mix(crystal.rgb, vec3(1.0), 0.72) * ice * 2.4 + crystal.rgb * ice_edge * 0.9 + crystal.rgb * exp(-length(foot) / 0.1) * 0.55) * stand * shiver;
 	}
 
-	// Black ribbons torn off the enemy: each flies out, hangs and falls, pink light on one edge.
-	for (int i = 0; i < 7; i++) {
-		float fi = float(i) + 3.0;
-		vec2 fly = vec2(hash1(fi) * 1.5 - 0.62, -0.25 - 0.3 * hash1(fi + 9.0));
-		vec2 at = place(source_at.x, source_at.y, aspect) + fly * (1.0 - exp(-t / 0.16)) * 0.7 + vec2(0.0, 0.62 * t * t);
-		float long_ = 0.09 + 0.13 * hash1(fi + 17.0);
-		vec2 q = p - at;
-		float along = q.y / long_;
-		float bow = (hash1(fi + 23.0) - 0.5) * 0.5 * q.y + 0.022 * sin(along * 3.2 + t * 6.0 + fi * 2.0);
-		float wide = 0.011 * (0.5 + hash1(fi + 31.0)) * max(1.0 - along * along, 0.0);
-		float side = q.x - bow;
-		float shred = smoothstep(wide, wide * 0.7, abs(side)) * step(abs(along), 1.0) * smoothstep(0.03, 0.1, t) * smoothstep(0.92, 0.66, t);
-		vec3 cloth = mix(vec3(0.012, 0.003, 0.015), magenta.rgb * 1.8, smoothstep(wide * 0.35, wide * 0.9, side));
-		col = mix(col, cloth, shred);
-		cover = max(cover, shred);
-	}
+	// --- black ribbons: one hangs right of the enemy, one behind him to the left, a short one at his shoulder
+	float gone = smoothstep(0.5, 0.95, t);
+	float there = smoothstep(0.08, 0.14, t);
+	float fall = 0.12 * t * t;
+	float black = ribbon(p, source + vec2(0.1, 0.08 + fall), source + vec2(0.24, 0.74 + fall), 0.05, 0.016, 2.0, gone, t);
+	black = max(black, ribbon(p, place(him_at.x, 0.43 + fall, aspect), place(-0.04, 0.5 + fall, aspect), 0.07, 0.02, 5.0, gone, t));
+	black = max(black, ribbon(p, place(him_at.x + 0.06, 0.38 + fall, aspect), source + vec2(-0.12, 0.13 + fall), 0.09, 0.017, 9.0, gone, t));
+	black *= there;
 
-	// The three pictures before it: the red line turns white and tears open toward the right (the arena goes dark:
-	// welt_silhouette_plate).
-	if (t < 0.0) {
-		vec2 w = p - place(0.40, 0.17, aspect);
-		float open = 0.10 + 0.22 * smoothstep(-0.07, 0.0, t);
-		float across = w.y - w.x * 0.16;
-		float wedge = smoothstep(open * w.x, open * w.x * 0.8 - 0.004, abs(across)) * smoothstep(0.0, 0.03, w.x);
-		float glow = exp(-max(abs(across) - open * max(w.x, 0.0), 0.0) / 0.03) * smoothstep(-0.1, 0.1, w.x);
-		col = vec3(1.0, 0.9, 0.96) * wedge * 4.0 + magenta.rgb * glow * 0.8;
-		cover = max(wedge, glow * 0.7);
-	}
+	// --- him, in front of the light
+	float near_blow = exp(-length(rel * vec2(1.0, 0.8)) / 0.3);
+	vec3 body = seen * mix(0.03, 1.0, smoothstep(0.2, 0.36, t));
+	body += tone * hot * smoothstep(0.34, 0.12, t) * (0.03 + 0.35 * near_blow);
+	body += vec3(1.0, 0.95, 1.0) * near_blow * near_blow * 3.0 * white;
+
+	vec3 col = base * whole + light;
+	col = mix(col, vec3(0.012, 0.003, 0.012), black);
+	float cover = max(whole, black);
+	// The light may shine over his edge a little, but he is never lost in it.
+	vec3 over_him = body * whole + light * 0.06 * hot;
+	col = mix(col, over_him, me);
+	cover = mix(cover, whole, me);
 	ALBEDO = col * gain;
 	ALPHA = clamp(cover, 0.0, 1.0);
+	PREMUL_ALPHA_FACTOR = 1.0;
 }

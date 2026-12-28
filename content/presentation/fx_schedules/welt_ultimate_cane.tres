@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_gather.tscn" id="gather"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_night.tscn" id="glass_night"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_smear.tscn" id="smear"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_ribbon.tscn" id="ribbon"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_hand.tscn" id="plate_hand"]
 
 [sub_resource type="Resource" id="e0"]
@@ -23,11 +23,10 @@ attach = 5
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-scene = ExtResource("smear")
+scene = ExtResource("ribbon")
 start = 1.360
-seconds = 1.050
+seconds = 1.100
 attach = 5
-offset = Vector3(-0.67, -0.2, -2.6)
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")

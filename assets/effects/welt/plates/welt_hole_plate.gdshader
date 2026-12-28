@@ -62,13 +62,12 @@ void fragment() {
 
 	// The inner ring: thin, white, broken into pieces.
 	float ring_r = 0.35 + (noise2(vec2(a * 3.0 + 9.0, age * 1.5)) - 0.5) * 0.012;
-	float gaps = smoothstep(0.3 + 0.12 * t, 0.42 + 0.12 * t, fbm(vec2(a * 3.4 + 2.0, 4.0 + age * 0.6)));
-	gaps *= 0.7 + 0.3 * smoothstep(0.35, 0.5, noise2(vec2(a * 26.0, 1.0 + age)));
-	float thick = 0.6 + 3.4 * pow(noise2(vec2(a * 1.6 + 3.0, age * 3.2)), 2.0); // the ring swells and thins as it feeds
-	float strong = 0.45 + 0.55 * smoothstep(-0.5, 0.8, cos(a - 2.7));
+	float gaps = smoothstep(0.24, 0.32, fbm(rel / max(r, 0.001) * 2.4 + vec2(4.0, age * 0.6)));
+		float thick = 0.8 + 1.1 * pow(noise2(rel / max(r, 0.001) * 1.6 + vec2(3.0, age * 3.2)), 2.0); // the ring swells and thins as it feeds
+	float strong = 0.7 + 0.3 * smoothstep(-0.5, 0.8, cos(a - 2.7));
 	col += vec3(1.0, 0.86, 1.0) * line(r - ring_r, 0.0028 * thick) * 7.0 * gaps * strong;
 	col += vec3(0.9, 0.5, 1.0) * line(r - ring_r * 1.035, 0.0018) * 2.2 * smoothstep(0.5, 0.62, noise2(vec2(a * 9.0, 7.0)));
-	col += mix(violet.rgb, magenta.rgb, 0.6) * exp(-abs(r - ring_r) / (0.016 * thick)) * 1.1 * (0.3 + 0.7 * gaps) * strong;
+	col += mix(violet.rgb, magenta.rgb, 0.6) * exp(-abs(r - ring_r) / (0.016 * thick)) * 0.6 * (0.3 + 0.7 * gaps) * strong;
 
 	// The crescent: several thin lines of light, hot at the flare, thinning to the lower right.
 	vec2 c2 = (place(0.62, 0.31, aspect) - centre);
@@ -86,15 +85,15 @@ void fragment() {
 		float fi = float(i);
 		float own = (noise2(vec2(a2 * 3.0 + fi * 11.0, fi)) - 0.5) * 0.012;
 		float cut = smoothstep(0.25, 0.5, noise2(vec2(a2 * 7.0 + fi * 5.0, fi * 3.0 + age * 1.5)));
-		float w = 0.0026 + 0.0085 * along;
+		float w = 0.0036 + 0.0125 * along;
 		vec3 tone = mix(magenta.rgb * 1.4, vec3(1.0, 0.8, 1.0), clamp(along * 1.0 - fi * 0.14, 0.0, 1.0));
-		col += tone * line(r2 - base_r - fi * 0.026 - own, w) * cut * (0.5 + 9.0 * along) * (1.0 - fi * 0.1);
+		col += tone * line(r2 - base_r - fi * 0.026 - own, w) * cut * (0.8 + 11.0 * along) * (1.0 - fi * 0.1);
 	}
 	float outside = max(r2 - base_r, 0.0);
 	float inside = max(base_r - r2, 0.0);
 	col += magenta.rgb * exp(-outside / 0.075) * step(base_r, r2) * along * 2.6;
 	col += magenta.rgb * exp(-inside / 0.05) * step(r2, base_r) * along * 1.3;
-	col += violet.rgb * step(r2, base_r) * step(ring_r, r) * 0.3 * (0.25 + along) * (0.6 + 0.8 * fbm(vec2(a * 2.0, r * 7.0 - age)));
+	col += violet.rgb * step(r2, base_r) * step(ring_r, r) * 0.1 * (0.25 + along) * (0.6 + 0.8 * fbm(vec2(a * 2.0, r * 7.0 - age)));
 
 	// The flare: white-hot, with a fan of magenta light to its left.
 	vec2 f = rel - flare;
@@ -119,7 +118,7 @@ void fragment() {
 	float id = floor(slice);
 	float from_r = 0.08 + 0.42 * hash1(id + 3.0 + floor(age * 5.0 + hash1(id)) * 7.0);
 	float sliver = line((fract(slice) - 0.5) * r * TAU / 46.0, 0.0011) * smoothstep(from_r, from_r + 0.01, r)
-			* smoothstep(from_r + 0.02 + 0.05 * hash1(id + 9.0), from_r + 0.012, r) * step(0.5, hash1(id + 17.0));
+			* smoothstep(from_r + 0.02 + 0.05 * hash1(id + 9.0), from_r + 0.012, r) * step(0.75, hash1(id + 17.0));
 	col += vec3(1.0, 0.9, 1.0) * sliver * 2.4;
 	for (int i = 0; i < 3; i++) {
 		float fi = float(i);
@@ -131,8 +130,8 @@ void fragment() {
 		}
 		vec2 b = bolt(rel, from, to, fi * 13.0 + floor(beat / 2.0) * 3.0, 0.075);
 		float shine = 1.0 - 0.75 * b.y;
-		col += vec3(1.0, 0.12, 0.3) * line(b.x, 0.0026) * 3.6 * shine;
-		col += vec3(0.8, 0.02, 0.14) * exp(-b.x / 0.012) * 0.4 * shine;
+		col += vec3(1.0, 0.12, 0.3) * line(b.x, 0.0052 * (1.15 - 0.6 * b.y)) * 4.6 * shine;
+		col += vec3(0.8, 0.02, 0.14) * exp(-b.x / 0.02) * 0.75 * shine;
 	}
 	// Pink ribbons of light thrown off the ring in the first moments.
 	float early = smoothstep(0.35, 0.05, t);
@@ -173,7 +172,7 @@ void fragment() {
 	for (int i = 0; i < 3; i++) {
 		float fi = float(i);
 		float share = (0.3 - fi * 0.05) * smoothstep(ring_r * 0.3, ring_r * 1.25, r);
-		vec2 k = falling_rocks(rel, 34.0 - fi * 9.0, share, fallen * (1.0 + fi * 0.3), 1.1, fi * 23.0);
+		vec2 k = falling_rocks(rel, 22.0 - fi * 6.0, share, fallen * (1.0 + fi * 0.3), 1.1, fi * 23.0);
 		vec3 stone = vec3(0.012, 0.009, 0.018) + mix(magenta.rgb, vec3(1.0, 0.8, 0.9), 0.35) * k.y * 1.1;
 		col = mix(col, stone, k.x);
 	}
@@ -181,7 +180,7 @@ void fragment() {
 	float lane = (a + 1.1 * log(r + 0.002)) / TAU * 60.0;
 	float lane_id = floor(lane);
 	float run = fract(hash1(lane_id) + (log(r + 0.002) * 0.9 + fallen * 0.32));
-	col += mix(magenta.rgb, vec3(1.0, 0.8, 1.0), hash1(lane_id + 4.0)) * step(0.62, hash1(lane_id + 9.0)) * line(fract(lane) - 0.5, 0.09)
+	col += mix(magenta.rgb, vec3(1.0, 0.8, 1.0), hash1(lane_id + 4.0)) * step(0.86, hash1(lane_id + 9.0)) * line(fract(lane) - 0.5, 0.09)
 			* smoothstep(0.72, 0.98, run) * smoothstep(ring_r * 0.5, ring_r * 1.4, r) * (0.5 + 2.2 * t);
 	ALBEDO = col * gain;
 	ALPHA = 1.0;
