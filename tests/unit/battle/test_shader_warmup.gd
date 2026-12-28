@@ -52,3 +52,13 @@ func test_golden_warm_up_covers_vfx_and_wave_two_and_changes_nothing() -> void:
 	assert_array(units.map(func(unit: Combatant) -> int: return unit.hp)).is_equal(hp)
 	await await_idle_frame()
 	assert_int(warm.get_child_count()).is_equal(0)
+
+
+func test_a_heros_own_stage_set_is_held_from_the_load() -> void:
+	var archer := Combatant.new()
+	archer.data = load("res://content/characters/archer.tres")
+	var warm: ShaderWarmup = auto_free(ShaderWarmup.new())
+	var party: Array[Combatant] = [archer]
+	warm.hold_sets(party)
+	var held := warm.set_scenes.map(func(scene: PackedScene) -> String: return scene.resource_path.get_file())
+	assert_array(held).contains_exactly(["archer_unlimited_blade_works.tscn"])
