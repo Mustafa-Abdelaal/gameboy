@@ -13701,7 +13701,7 @@ tracks/24/path = NodePath("BlastTwo:visible")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0, 0.933),
+"times": PackedFloat32Array(0, 0.967),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -19128,7 +19128,7 @@ tracks/476/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-3.234, 0.28, 15.5)]
+"values": [Vector3(-0.634, 0.385, 15.5)]
 }
 tracks/477/type = "value"
 tracks/477/imported = false
@@ -19152,7 +19152,7 @@ tracks/478/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.6, 1.2, 0.48)]
+"values": [Vector3(0.825, 1.65, 0.66)]
 }
 tracks/479/type = "value"
 tracks/479/imported = false
@@ -19176,7 +19176,7 @@ tracks/480/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-4.248, 0.315, 16.5)]
+"values": [Vector3(-0.348, 0.42, 16.5)]
 }
 tracks/481/type = "value"
 tracks/481/imported = false
@@ -19200,7 +19200,7 @@ tracks/482/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.675, 1.35, 0.54)]
+"values": [Vector3(0.9, 1.8, 0.72)]
 }
 tracks/483/type = "value"
 tracks/483/imported = false

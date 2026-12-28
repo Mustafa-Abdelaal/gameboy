@@ -390,7 +390,7 @@ def ruin(at, big, seed):
     # what the last close-up sees behind him: the middle of its picture runs off to the left, so x counts from that line
     seen = lambda x, z: 0.7 - (z - 9.5) * 0.364 + x
     behind = [(seen(x, z), z, k) for x, z, k in ((-5.6, 33.0, 1.9), (-3.0, 45.0, 3.2), (2.9, 30.0, 1.2), (5.0, 37.0, 2.6), (1.0, 54.0, 3.0), (9.0, 47.0, 3.8), (-8.6, 42.0, 3.4), (3.4, 44.0, 2.0), (-7.3, 60.0, 6.0), (13.5, 58.0, 6.0),
-                                                       (-1.75, 15.5, 0.8), (-2.4, 16.5, 0.9))]      # the last two hide a neat brick wall
+                                                       (0.85, 15.5, 1.1), (1.5, 16.5, 1.2))]      # the last two hide a neat brick wall; +x is left in this picture
     front = []
     for i in range(16):
         turn, far = rng.uniform(0, 2 * math.pi), big * rng.uniform(0.35, 1.5)
@@ -527,7 +527,7 @@ def build():
     track(shade, "transparency", lambda f: 0.1)
 
     burst("BlastOne", (-12.0, 0.0, -50.0), HIT_ONE, 44.0, WIDE, 31, fire=False, floor=30.0, ring_at=(-14.0, 0.0, -68.0))
-    burst("BlastTwo", (-6.0, 0.0, -44.0), HIT_TWO, 66.0, 109, 47, seen_to=56, fire=True, floor=34.0, tones=("warm", "glare", "reek"))
+    burst("BlastTwo", (-6.0, 0.0, -44.0), HIT_TWO, 66.0, 109, 47, seen_to=58, fire=True, floor=34.0, tones=("warm", "glare", "reek"))
     ruin((-6.0, 0.0, -44.0), 42.0, 5)
 
     # the light the meteors and the fire throw on the arena and the bodies
