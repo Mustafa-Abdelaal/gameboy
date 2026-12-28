@@ -71,6 +71,18 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 | Blades 3 and 4, 84 to 96 | Cyan fills the picture, two blue pillars, then two cream dust walls with dark scraps for about 3 s | Longest freeze, the white-blue flash, pillars, the dust walls, the enemy flat in broken ground |
 | After, 96 to 144 | Dust still hangs when the picture has moved on | Dust and rocks still falling behind him while it burns away |
 
+### Shot table of the second run (28 December): only what changes
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Rise, -72 to -28 | Big round cream heaps in front of the waist, a few tan crescents; the giant stands in them | Four or five round heaps between him and the camera, waist hidden, gone before the first swing |
+| Every fist, all the time | A ragged ball of fire at the root of the blade, beside the visible fist. All its tongues run the same way, streaks of two pale tones inside, darker blue scraps round it, and it widens the root of the blade | The same |
+| Swing 1 and 2, -6 to 6 and 26 to 38 | A broad pale-cyan band right across the picture, mottled, both edges torn | The band the blade leaves is broad, pale, torn, and crosses the whole picture for 2 or 3 pictures |
+| Blade 1, 2 to 16 | Cream dust and big dark brown rocks fill the picture, close to the lens | Round dust from the picture's edges and four or five near rocks; the middle is clear again after half a second |
+| Blade 2, 34 to 50 | The same, more | More dust, more and bigger rocks; clear again after half a second |
+| Crossed blades, 44 to 60 | Two blades cross in front of the chest, tips in the upper corners. The other two run out to the lower corners. The four fires fill the middle. Loose outlined scraps float above the shoulders | The same picture: the camera level with the chest, about 13 m wide at the blades |
+| Blades 3 and 4 | as before | as before, the trail begins as a point and not as a square |
+
 **What differed before this work, largest first** (ours next to the stills):
 1. **Colour.** The reference is violet-blue (about 65, 80, 210 on screen). Ours was a plain sky blue (about 30, 80, 200): too little red.
 2. **Body texture.** The reference paints two flat tones with a sharp border (hood, upper shoulders, side of the body, underside of the arms) and soft streaks that run downward. Ours had blurry dark clouds.
