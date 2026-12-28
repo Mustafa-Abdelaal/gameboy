@@ -33,8 +33,9 @@ uniform float glow_reach = 1.7;
 uniform float burst_size = 1.15;
 uniform float burst_at = 1.15;
 uniform float burst_tongue = 0.95;
+uniform float burst_spike = 0.42;
 // the burst is drawn as if it were this much nearer, so it covers the thumb side of the fist
-uniform float burst_pull = 1.0;
+uniform float burst_pull = 1.8;
 // the root of the blade is fire too: how much wider it is there, and how far up the blade that goes
 uniform float root_fire = 0.62;
 uniform float root_long = 2.9;
@@ -123,8 +124,12 @@ void fragment() {
 		float fine = noise3(vec3(side * 4.6, along * 0.95 - TIME * 4.4, seed + 9.0));
 		float tongue = pow(1.0 - abs(big * 2.0 - 1.0), 1.4) * 0.62 + pow(1.0 - abs(fine * 2.0 - 1.0), 1.4) * 0.38;
 		// longer on the side the fire runs to
-		float reach = burst_tongue * mix(0.16, 1.0, smoothstep(-0.9, 0.9, along / burst_size));
-		inside = burst_size * (0.80 + 0.45 * swell) + reach * (tongue - 0.42) - far;
+		float reach = burst_tongue * mix(0.42, 1.0, smoothstep(-0.9, 0.9, along / burst_size));
+		// short spikes on every side, by the direction from the middle
+		vec2 way = at / max(length(at), 0.01);
+		float spike = noise3(vec3(way * 3.6, TIME * 3.4 + seed));
+		spike = pow(1.0 - abs(spike * 2.0 - 1.0), 2.2) * smoothstep(0.4, 1.0, length(at) / burst_size);
+		inside = burst_size * (0.76 + 0.45 * swell) + reach * (tongue - 0.42) + burst_spike * (spike - 0.2) - far;
 		// blue scraps torn off it, darker than the ball
 		float rag = noise3(vec3(side * 2.7, along * 0.7 - TIME * 3.3, seed + 17.0)) * 0.6 + fine * 0.4;
 		wisp = smoothstep(0.0, 0.05, inside + reach * (1.35 * rag - 0.34));

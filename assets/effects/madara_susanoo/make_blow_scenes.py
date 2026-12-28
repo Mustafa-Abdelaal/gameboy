@@ -41,7 +41,7 @@ SCENES = {
         ((8.4, -0.4, 3.0), {"own": 3.4, "late": 0.02, "heap": (3.0, 3.4)}),
         ((9.0, -0.4, -6.2), {"own": 5.6, "late": 0.03, "heap": (2.8, 1.7)}),
     ]],
-    "blade_near_2": ["puff", (12, 11), {"torn_from": 0.32, "torn_to": 0.9, "lump": 1.6}, 1.0, [
+    "blade_near_2": ["puff", (12, 11), {"torn_from": 0.24, "torn_to": 0.66, "lump": 1.6}, 0.72, [
         ((-8.0, -0.4, -11.0), {"own": 2.1, "heap": (4.6, 6.6)}),
         ((-8.4, -0.4, 3.4), {"own": 4.3, "late": 0.02, "heap": (3.8, 5.6)}),
         ((-9.0, -0.4, -6.4), {"own": 6.5, "late": 0.03, "heap": (3.6, 2.5)}),
@@ -51,13 +51,13 @@ SCENES = {
         ((8.6, -0.3, -7.6), {"own": 1.7, "heap": (3.0, 11.0)}),
         ((8.2, -0.3, 1.6), {"own": 3.8, "heap": (2.0, 9.0)}),
     ]],
-    "blade_rocks_2": ["rocks", (14, 13), {"smallest": 0.2, "largest": 1.0, "rocks": 9}, 1.4, [
+    "blade_rocks_2": ["rocks", (14, 13), {"smallest": 0.2, "largest": 1.0, "rocks": 9}, 0.78, [
         ((-8.8, -0.3, -7.8), {"own": 2.9, "heap": (3.4, 13.0)}),
         ((-8.0, -0.3, 2.4), {"own": 5.3, "heap": (2.6, 11.5)}),
         ((-2.0, -0.3, 2.6), {"own": 6.1, "heap": (3.0, 13.0)}),
     ]],
     # big round heaps between Madara and the giant's waist: it comes up out of them (this one stands on Madara)
-    "rise_puffs": ["puff", (11, 8), {"torn_from": 0.65, "torn_to": 1.35, "lump": 1.2, "shoot": 9}, 1.4, [
+    "rise_puffs": ["puff", (11, 8), {"torn_from": 0.6, "torn_to": 1.12, "lump": 1.2, "shoot": 9}, 1.2, [
         ((-3.4, -0.4, -3.0), {"own": 1.4, "heap": (3.4, 3.0)}),
         ((3.2, -0.4, -2.8), {"own": 3.7, "late": 0.03, "heap": (3.4, 2.7)}),
         ((0.0, -0.4, -3.3), {"own": 5.2, "late": 0.05, "heap": (2.8, 1.9)}),

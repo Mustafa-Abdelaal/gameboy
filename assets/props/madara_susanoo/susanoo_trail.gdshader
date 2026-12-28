@@ -17,7 +17,7 @@ uniform vec2 lens_free = vec2(3.5, 7.0);
 // where the band begins along the blade, and how deep its two edges are torn (shares of the blade)
 uniform float inner = 0.24;
 uniform float inner_torn = 0.42;
-uniform float outer_torn = 0.13;
+uniform float outer_torn = 0.20;
 
 void fragment() {
 	float age = moment - UV.x;
@@ -26,7 +26,7 @@ void fragment() {
 	}
 	float gone = age / life;
 	// spots drawn out along the way of the cut
-	vec2 at = vec2(UV.x * 42.0, UV.y * 13.0);
+	vec2 at = vec2(UV.x * 95.0, UV.y * 13.0);
 	float big = noise3(vec3(at.x, at.y * 0.55, 1.0));
 	float small = noise3(vec3(at.x * 2.6, at.y * 2.2, 5.0));
 	float torn = big * 0.6 + small * 0.4;
@@ -40,7 +40,7 @@ void fragment() {
 	float cover = smoothstep(0.0, 0.02, inside);
 	// blue rags hang on the band
 	float rags = smoothstep(0.0, 0.03, inside + 0.13 * small) * (1.0 - 0.6 * gone);
-	vec3 band = mix(mid_color, pale_color, smoothstep(0.34, 0.52, torn + 0.18 * (1.0 - gone)));
+	vec3 band = mix(mid_color, pale_color, smoothstep(0.36, 0.50, torn + 0.08 * (1.0 - gone)));
 	ALBEDO = mix(rag_color, band, cover);
 	ALPHA = max(cover * 0.94, rags * 0.62) * (1.0 - smoothstep(0.75, 1.0, gone)) * smoothstep(lens_free.x, lens_free.y, length(VERTEX));
 }

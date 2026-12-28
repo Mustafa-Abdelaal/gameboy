@@ -29,6 +29,7 @@ shader_parameter/glow_reach = null
 shader_parameter/burst_size = null
 shader_parameter/burst_at = null
 shader_parameter/burst_tongue = null
+shader_parameter/burst_spike = null
 shader_parameter/burst_pull = null
 shader_parameter/root_fire = null
 shader_parameter/root_long = null

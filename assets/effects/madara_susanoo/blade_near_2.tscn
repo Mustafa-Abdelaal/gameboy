@@ -6,8 +6,8 @@
 render_priority = 1
 shader = ExtResource("shader")
 shader_parameter/size = Vector2(12, 11)
-shader_parameter/torn_from = 0.32
-shader_parameter/torn_to = 0.9
+shader_parameter/torn_from = 0.24
+shader_parameter/torn_to = 0.66
 shader_parameter/lump = 1.6
 
 [sub_resource type="QuadMesh" id="sheet"]
@@ -17,7 +17,7 @@ center_offset = Vector3(0, 5.5, 0)
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
-length = 1
+length = 0.72
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -25,10 +25,10 @@ tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.72),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [0.0, 0.72]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -37,10 +37,10 @@ tracks/1/path = NodePath("Sheet1:instance_shader_parameters/age")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.72),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [0.0, 0.72]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -49,10 +49,10 @@ tracks/2/path = NodePath("Sheet2:instance_shader_parameters/age")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.72),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [0.0, 0.72]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -61,10 +61,10 @@ tracks/3/path = NodePath("Sheet3:instance_shader_parameters/age")
 tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.72),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [0.0, 0.72]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]

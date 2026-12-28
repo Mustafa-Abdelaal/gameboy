@@ -279,7 +279,7 @@ upright = true
 script = ExtResource("entry")
 scene = ExtResource("s11")
 start = 2.13
-seconds = 1.0
+seconds = 0.72
 attach = 1
 upright = true
 
@@ -295,7 +295,7 @@ upright = true
 script = ExtResource("entry")
 scene = ExtResource("s13")
 start = 2.13
-seconds = 1.4
+seconds = 0.78
 attach = 1
 upright = true
 
@@ -303,7 +303,7 @@ upright = true
 script = ExtResource("entry")
 scene = ExtResource("s14")
 start = 0.42
-seconds = 1.28
+seconds = 1.2
 upright = true
 
 [resource]
