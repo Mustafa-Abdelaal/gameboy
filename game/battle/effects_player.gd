@@ -306,7 +306,13 @@ func _mat(color: Color, tex: Texture2D = null, additive := true) -> StandardMate
 func _add_temp(node: Node3D, at: Vector3, life: float) -> void:
 	add_child(node)
 	node.global_position = at
-	get_tree().create_timer(life, true, false, false).timeout.connect(node.queue_free)
+	_effect_tween(node, life).tween_callback(node.queue_free).set_delay(life)
+
+
+## A tween of the effect `node` itself, so both hang still while time is stopped (WorldStop). `life` = its seconds.
+func _effect_tween(node: Node3D, life: float) -> Tween:
+	node.set_meta(WorldStop.LIFE, life)
+	return node.create_tween()
 
 
 func _fade(mat: StandardMaterial3D, time: float) -> Tween:
@@ -364,7 +370,7 @@ func _flash(at: Vector3, color: Color, size: float, time: float, energy: float, 
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	quad.material_override = mat
 	_add_temp(quad, at, time + 0.05)  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(quad, time).set_parallel()
 	t.tween_property(quad, "scale", Vector3.ONE * 1.6, time)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", 0.0, time)
 	if energy > 0.0:
@@ -487,7 +493,7 @@ func _ribbon(points: PackedVector3Array, width: float, color: Color, core: Color
 	mat.set_shader_parameter("progress", 0.0)
 	node.material_override = mat
 	add_child(node)
-	var t := create_tween()
+	var t := _effect_tween(node, time)
 	t.tween_property(mat, "shader_parameter/progress", 1.0 + tail, time)
 	t.tween_callback(node.queue_free)
 
@@ -527,7 +533,7 @@ func _slash(style: EffectStyle, at: Vector3, s: float, color: Color) -> void:
 	var roll := randf_range(-0.6, 0.6)  # tune-ok
 	quad.rotate_object_local(Vector3.FORWARD, roll - 0.9)  # tune-ok
 	quad.scale = Vector3(0.5, 0.5, 1.0)  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(quad, style.slash_time).set_parallel()
 	t.tween_property(quad, "scale", Vector3.ONE, style.slash_time * 0.5).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)  # tune-ok
 	t.tween_property(quad, "rotation:z", quad.rotation.z + 1.6, style.slash_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", 0.0, style.slash_time).set_delay(style.slash_time * 0.4)  # tune-ok
@@ -546,7 +552,7 @@ func _ring(feet: Vector3, color: Color, radius: float, time: float) -> void:
 	add_child(ring)
 	ring.global_position = feet + Vector3.UP * 0.06  # tune-ok
 	ring.scale = Vector3(0.2, 0.15, 0.2)  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(ring, time).set_parallel()
 	t.tween_property(ring, "scale", Vector3(radius, 0.15, radius), time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", 0.0, time)
 	t.chain().tween_callback(ring.queue_free)
@@ -750,7 +756,7 @@ func _pop(at: Vector3, tex: Texture2D, color: Color, size: float, time: float, s
 	add_child(quad)
 	quad.global_position = at
 	quad.scale = Vector3.ONE * start
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(quad, time).set_parallel()
 	t.tween_property(quad, "scale", Vector3.ONE, time * 0.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", 0.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.chain().tween_callback(quad.queue_free)
@@ -960,7 +966,7 @@ func ult_charge(style: EffectStyle, feet: Vector3, chest: Vector3) -> void:
 	add_child(aura)
 	aura.global_position = chest
 	aura.scale = Vector3.ONE * 0.4  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(aura, time).set_parallel()
 	t.tween_property(aura, "scale", Vector3.ONE * 1.4, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", _vfx.ult_aura_alpha, time * 0.8)  # tune-ok
 	t.chain().tween_callback(aura.queue_free)
@@ -997,7 +1003,7 @@ func windup_tell(style: EffectStyle, feet: Vector3, chest: Vector3, time: float)
 	add_child(aura)
 	aura.global_position = chest
 	aura.scale = Vector3.ONE * 0.4  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(aura, time).set_parallel()
 	t.tween_property(aura, "scale", Vector3.ONE, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(mat, "albedo_color:a", style.color.a, time * 0.7)  # tune-ok
 	t.chain().tween_callback(aura.queue_free)
@@ -1012,7 +1018,7 @@ func _ring_in(feet: Vector3, color: Color, radius: float, time: float, delay: fl
 	add_child(quad)
 	quad.global_position = feet + Vector3.UP * 0.07  # tune-ok
 	quad.scale = Vector3.ONE * radius
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(quad, delay + time).set_parallel()
 	t.tween_property(quad, "scale", Vector3.ONE * 0.25, time).set_delay(delay).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", color.a, time * 0.7).set_delay(delay)  # tune-ok
 	t.chain().tween_callback(quad.queue_free)
@@ -1204,7 +1210,7 @@ func _rising_ring(feet: Vector3, color: Color, radius: float, height: float, tim
 	mat.albedo_texture = _tex_soft_ring()
 	add_child(quad)
 	quad.global_position = feet + Vector3.UP * 0.1  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(quad, time).set_parallel()
 	t.tween_property(quad, "global_position:y", feet.y + height, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.tween_property(quad, "scale", Vector3.ONE * 0.6, time)  # tune-ok
 	t.tween_property(mat, "albedo_color:a", 0.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -1561,7 +1567,7 @@ func _pop_flat(feet: Vector3, color: Color, diameter: float, time: float) -> voi
 	add_child(quad)
 	quad.global_position = feet + Vector3.UP * 0.05  # tune-ok
 	quad.scale = Vector3.ONE * 0.2  # tune-ok
-	var t := create_tween().set_parallel()
+	var t := _effect_tween(quad, time).set_parallel()
 	t.tween_property(quad, "scale", Vector3.ONE, time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	t.tween_property(mat, "albedo_color:a", 0.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.chain().tween_callback(quad.queue_free)
