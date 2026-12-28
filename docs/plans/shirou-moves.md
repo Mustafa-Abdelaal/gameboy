@@ -170,7 +170,7 @@ Cancel returns to the traced idle and costs nothing.
 | 4. Pipe and reinforced pipe | build the two basic forms | `pipeline/shirou/recipes/`, his skin | film passes the checks, you have watched it |
 | 5. Trace On and the light | build both forms, circuit sounds | as above | same |
 | 6. Rho Aias | flower mesh, form, team shield | `content/presentation/props/`, `content/moves/` | all four allies show the shield; same |
-| 7. Music | hero theme layer, EMIYA | `game/audio/audio_hub.gd`, `content/audio/` | starts on Trace On, stops on swap or knockout, resumes; no replay of Trace On |
+| 7. Music (**built 29 December**, not listened to) | hero theme layer, EMIYA | `game/audio/audio_hub.gd`, `content/audio/` | starts on Trace On, stops on swap or knockout, resumes; no replay of Trace On |
 | 8. UBW daylight and swords | colours, two sword prop scenes | `content/presentation/stage_sets/`, `props/` | stills from the card's camera angles |
 | 9. Ultimate | card to film, aim step with cancel | card, `battle.gd` | cancel keeps energy; works on small, large and flying enemies |
 

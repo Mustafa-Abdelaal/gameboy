@@ -36,6 +36,7 @@ static func validate(resources: Array) -> PackedStringArray:
 	_check_subtitles(resources, problems)
 	_check_mouths(resources, problems)
 	_check_moment_voices(resources, problems)
+	_check_themes(resources, problems)
 	var audio := _joined_audio(resources)
 	if audio != null:
 		_check_audio(audio, problems)
@@ -669,6 +670,20 @@ static func _check_mouths(resources: Array, problems: PackedStringArray) -> void
 			for path: String in files:
 				if path.begins_with(res.folder) and not res.has_file(path):
 					problems.append("%s: no mouth timings for %s; run tools/voice/voice.sh <hero> mouth" % [_label(res), path.get_file()])
+
+
+## A hero's own music is a track that exists, on a hero who can change (it starts with the change).
+static func _check_themes(resources: Array, problems: PackedStringArray) -> void:
+	var audio := _joined_audio(resources)
+	for res in resources:
+		var hero := res as CharacterData
+		if hero == null or hero.changed_theme.is_empty():
+			continue
+		var entry := audio.entry(hero.changed_theme) if audio != null else null
+		if entry == null or not ResourceLoader.exists(entry.path):
+			problems.append("%s: changed_theme %s is not a track in the audio map" % [_label(hero), hero.changed_theme])
+		if not hero.all_moves().any(func(m: MoveData) -> bool: return m.effects.any(func(e: EffectData) -> bool: return e is TransformEffect)):
+			problems.append("%s: changed_theme needs a move with a TransformEffect" % _label(hero))
 
 
 ## Every line a skin names for a battle moment is a voice sound with its files and its words.
