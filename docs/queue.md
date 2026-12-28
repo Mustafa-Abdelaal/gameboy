@@ -56,7 +56,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| L15 Ultimates out of turn: focus on their owner, extra place in the turn list | RUNNING | helper-4 | Sonnet | goes first. Shared battle code: `code-reviewer` reads it before it is joined |
+| L15 Ultimates out of turn: focus on their owner, extra place in the turn list | DONE | helper-4 | Sonnet | Joined `c9e6fcbb`. `pipeline/ult_focus/film.gd` never reaches the enemy turn: it must play the other heroes' turns first |
 | S1 Collect real game sounds for all 150 fake ones | DONE | joined | Sonnet | goes first |
 | T1 Films with real enemies, and of the boss | DONE | joined | Sonnet | |
 | S2 Menus and battle screen: put the real sounds in | RUNNING | helper-5 | Sonnet | after S1 |
