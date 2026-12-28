@@ -21,6 +21,7 @@ var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand wi
 var _companion: CompanionView  # the skin's second model, or null
 var _aura: AuraFx  # the fire the skin carries, null = none
 var _move_tweens: Array[Tween] = []
+const HELD_TWEEN := &"clock_held"  # meta on a movement tween the clock has paused
 var _material: StandardMaterial3D
 var _visor_material: StandardMaterial3D
 var _ring_material: StandardMaterial3D
@@ -1981,10 +1982,15 @@ func _apply_clock_to_tweens() -> void:
 func _clock_tween(t: Tween) -> void:
 	var f := time_factor()
 	if f <= 0.0:
-		t.pause()
+		if t.is_running():
+			t.pause()
+			t.set_meta(HELD_TWEEN, true)
 	else:
 		t.set_speed_scale(f)
-		t.play()
+		# Only what the clock paused: play() on a tween that finished or was killed is an error.
+		if t.has_meta(HELD_TWEEN):
+			t.remove_meta(HELD_TWEEN)
+			t.play()
 
 
 ## Where shots leave from: the weapon's Muzzle, else a spot in front of the chest.
