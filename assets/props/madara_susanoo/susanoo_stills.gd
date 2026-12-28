@@ -23,7 +23,7 @@ const SHOTS := {
 	"blow1_fall": ["four_blades", 1.18, Vector3(17.0, 2.4, 6.0), Vector3(0.0, 4.6, 3.0), 62.0],
 	"blow1": ["four_blades", 1.2, Vector3(17.0, 2.4, 6.0), Vector3(0.0, 4.6, 3.0), 62.0],
 	"blow2": ["four_blades", 1.667, Vector3(-17.0, 2.4, 6.0), Vector3(0.0, 4.6, 3.0), 62.0],
-	"cross": ["four_blades", 2.1, Vector3(1.5, 0.6, 15.0), Vector3(0.0, 7.6, -4.0), 72.0],
+	"cross": ["four_blades", 2.1, Vector3(-0.3, 3.4, 7.0), Vector3(-0.3, 6.0, 0.0), 56.0],
 	"blow3_fall": ["four_blades", 2.41, Vector3(15.0, 3.0, 17.0), Vector3(0.0, 4.4, 2.0), 62.0],
 	"blow3": ["four_blades", 2.434, Vector3(15.0, 3.0, 17.0), Vector3(0.0, 4.4, 2.0), 62.0],
 	"after": ["four_blades", 2.9, Vector3(15.0, 3.0, 17.0), Vector3(0.0, 4.4, 2.0), 62.0],

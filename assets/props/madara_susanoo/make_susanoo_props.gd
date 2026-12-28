@@ -316,10 +316,11 @@ func _turns(clip: Animation, bone: String, keys: Array, fps: float) -> void:
 		clip.rotation_track_insert_key(track, i / fps, Quaternion(q[0], q[1], q[2], q[3]).normalized())
 
 
-## The surfaces the falling blades sweep. UV: the second of the clip, and the share along the blade.
+## The surfaces the falling blades sweep. UV: the second of the clip, and the share along the blade. UV2: seconds since the trail began.
 func _swept(trails: Array) -> Array:
 	var points := PackedVector3Array()
 	var uvs := PackedVector2Array()
+	var since := PackedVector2Array()
 	var faces := PackedInt32Array()
 	for trail: Array in trails:
 		var wide: int = (trail[0][1] as Array).size()
@@ -329,6 +330,7 @@ func _swept(trails: Array) -> Array:
 				var p: Array = trail[row][1][k]
 				points.append(Vector3(p[0], p[1], p[2]))
 				uvs.append(Vector2(trail[row][0], float(k) / (wide - 1)))
+				since.append(Vector2(trail[row][0] - trail[0][0], 0.0))
 		for row in trail.size() - 1:
 			for k in wide - 1:
 				var a := first + row * wide + k
@@ -337,6 +339,7 @@ func _swept(trails: Array) -> Array:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = since
 	arrays[Mesh.ARRAY_INDEX] = faces
 	return arrays
 
