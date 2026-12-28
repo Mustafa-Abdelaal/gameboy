@@ -31,10 +31,10 @@ they name starts again.
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
-| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 of 2 |
+| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 of 2, carried on after the PC crash of 28 December |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
 | A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
-| A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Run 1 of 2: the swords first, then the shots |
+| A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Run 2 of 2. Run 1 put the right swords in; several shots still differ |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
 | A3 Welt's ultimate: what still differs | READY | any | Opus | A11 |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
@@ -55,7 +55,7 @@ they name starts again.
 | M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
 | M2 Face check for the other heroes | FOR OWNER | joined | Sonnet | List: `docs/research/faces-2026-12-28.md`. Jotaro's and Gintoki's open mouths still look wrong |
 | M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
-| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Clash with the stand solved, last tests again |
+| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Clash with the stand solved, last tests again after the crash |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
@@ -73,7 +73,7 @@ they name starts again.
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | Also: the game sometimes logs \"Can't play finished Tween\" (`_clock_tween` in `game/battle/combatant_view.gd`); harmless so far |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | DONE | in `inbox/kenshiro/references/` | Sonnet | 18 sheets, 13 clips, 9 stills, 8 techniques, his lines with translation. Sound not checked |
-| L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | |
+| L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | Built and committed; last tests, then join |
 | L8 Jotaro: the stand shows only during his moves | FOR OWNER | joined | Sonnet | Picture on the morning page |
 | L9 Jotaro: kit data | READY | any | Sonnet | |
 | L10 Mash: her sounds and camera play with no target | DONE | in main | Sonnet | Was already built on 26 December (`c170521a`); its test passed again on 28 December |
