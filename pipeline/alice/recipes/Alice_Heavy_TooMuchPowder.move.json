@@ -5,4 +5,4 @@
   {"clip": "Alice_Heavy_TooMuchPowder_hand2", "legs": "imported/HSR_Idle_HandOnHip", "blend": 0.6},
   {"clip": "Alice_Heavy_TooMuchPowder_smile", "legs": "imported/HSR_Idle_HandOnHip", "to": 1.14, "blend": 0.1},
   {"clip": "imported/HSR_Idle_HandOnHip", "to": 0.03}
-]}
+], "over": "Alice_Heavy_TooMuchPowder_breath"}
