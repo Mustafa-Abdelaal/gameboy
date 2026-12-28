@@ -9,7 +9,7 @@ extends SceneTree
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const DIR := "res://assets/characters/madara/"
 const CLIP := &"Madara_Light_GreatFire"
-const FPS := 30.0
+const FPS := 60.0
 const START := -130.0
 const END := 98.0
 const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
@@ -20,23 +20,27 @@ const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
 ## between the shoulders ("chest") or from the mouth; or tip: where the tip of the index finger is. The right hand mirrors it. fingers, palm: the way they point.
 ## curl: thumb to little finger, 0 straight, 1 fist. The first row leaves the idle, `free` goes back to it.
 const HANDS := [
-	{"from": -130, "to": -115, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
-	{"from": -114, "to": -104, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
-	{"from": -102, "to": -90, "by": "mouth", "tip": Vector3(0.006, 0.07, 0.07), "fingers": Vector3(-0.62, 0.76, -0.12), "palm": Vector3(-0.15, -0.15, -1.0), "curl": [0.6, 0.0, 0.32, 0.5, 0.58]},
-	{"from": -80, "to": -66, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
-	{"from": -59, "to": -43, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
+	{"from": -130, "to": -112, "by": "chest", "at": Vector3(0.05, -0.16, 0.27), "fingers": Vector3(-0.45, 0.62, 0.64), "palm": Vector3(-0.9, -0.3, -0.3), "curl": [0.1, 0.72, 0.72, 0.72, 0.72]},
+	{"from": -117, "to": -101, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
+	{"from": -104, "to": -88, "by": "mouth", "tip": Vector3(0.006, 0.07, 0.07), "fingers": Vector3(-0.62, 0.76, -0.12), "palm": Vector3(-0.15, -0.15, -1.0), "curl": [0.6, 0.0, 0.32, 0.5, 0.58]},
+	{"from": -83, "to": -62, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
+	{"from": -63, "to": -39, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
-	{"from": 56, "to": 70, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
-	{"from": 88, "to": 98, "free": true},
+	{"from": 46, "to": 76, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
+	{"from": 70, "to": 98, "free": true},
 ]
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
-const BACK := [[-130, 0], [-116, 3], [-98, 6], [-80, 8], [-68, -25], [-58, -30], [-49, 17], [-34, 27], [-20, 21], [-4, 28], [12, 21], [28, 26], [50, 17], [80, -3], [98, 0]]
-const HEAD := [[-130, 0], [-118, 5], [-100, 5], [-90, 11], [-82, 9], [-69, -38], [-58, -45], [-50, 8], [-42, -8], [-30, -17], [-16, -11], [0, -19], [16, -11], [32, -16], [50, -8], [66, 3], [80, -5], [90, -4], [98, 0]]
+const BACK := [[-130, 0], [-114, 4], [-98, 1], [-82, 9], [-66, -25], [-57, -30], [-48, 17], [-34, 29], [-20, 17], [-4, 30], [12, 18], [28, 28], [50, 14], [72, -4], [88, 2], [98, 0]]
+const HEAD := [[-130, 0], [-116, 6], [-100, 2], [-88, 12], [-81, 9], [-67, -38], [-57, -45], [-49, 8], [-41, -8], [-28, -19], [-14, -8], [2, -21], [18, -8], [34, -18], [50, -7], [66, 4], [82, -5], [98, 0]]
 ## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
-const LOOK := [[-130, 0], [-124, -9], [-114, 0], [56, 0], [66, -10], [78, 4], [98, 0]]
+const LOOK := [[-130, 0], [-122, -9], [-108, 2], [-92, -2], [-70, 0], [-40, 0], [-24, 5], [-6, -5], [12, 5], [30, -5], [48, 0], [64, -10], [82, 5], [98, 0]]
+## The chest turned to his left (+) or right (-): he rocks in the blow, and is never quite still between two signs.
+const TWIST := [[-130, 0], [-118, -5], [-101, 5], [-82, -4], [-62, 3], [-46, -3], [-28, 6], [-10, -6], [8, 6], [26, -5], [46, 3], [66, -5], [84, 3], [98, 0]]
+## How far the hands float (metres), and how many times a second: a hand held out is never still.
+const FLOAT := [0.009, 0.75]
 ## How far the hips sink (metres) and how far they go back, while the feet stay: he braces himself behind the blow.
-const SINK := [[-130, 0.0], [-80, 0.0], [-60, 0.02], [-52, 0.0], [-34, 0.2], [-16, 0.16], [0, 0.21], [16, 0.16], [32, 0.19], [76, 0.0], [98, 0.0]]
-const SHIFT := [[-130, 0.0], [-80, 0.0], [-58, -0.05], [-34, -0.07], [-14, -0.03], [2, -0.09], [18, -0.04], [36, -0.07], [76, 0.0], [98, 0.0]]
+const SINK := [[-130, 0.0], [-114, 0.012], [-98, 0.0], [-82, 0.02], [-68, -0.004], [-58, 0.01], [-34, 0.2], [-16, 0.15], [0, 0.22], [16, 0.15], [32, 0.2], [80, 0.0], [98, 0.0]]
+const SHIFT := [[-130, 0.0], [-112, 0.012], [-92, -0.006], [-78, 0.012], [-57, -0.05], [-34, -0.08], [-14, -0.02], [2, -0.1], [18, -0.03], [36, -0.08], [80, 0.0], [98, 0.0]]
 ## Frames each part comes after the one below it: the move runs up through him like a wave instead of all at once.
 const LATE := {"Spine": -2.0, "Chest": 0.0, "UpperChest": 1.5, "Neck": 1.0, "Head": 3.0}
 
@@ -107,6 +111,7 @@ func _act(frame: float) -> void:
 	_legs(frame)
 	for part: Array in [["Spine", 0.35], ["Chest", 0.35], ["UpperChest", 0.3]]:
 		_turn(part[0], Vector3.RIGHT, _row(BACK, _late(part[0], frame)) * part[1])
+		_turn(part[0], Vector3.UP, _row(TWIST, _late(part[0], frame)) * part[1])
 	_turn("Neck", Vector3.RIGHT, _row(HEAD, _late("Neck", frame)) * 0.45)
 	_turn("Head", Vector3.RIGHT, _row(HEAD, _late("Head", frame)) * 0.55)
 	_turn("Head", Vector3.UP, _row(LOOK, frame))
@@ -212,6 +217,9 @@ func _hand(side: float, frame: float) -> void:
 			curl.append(lerpf(now.curl[f], there.curl[f], k))
 		now.curl = curl
 	var curls := relaxed
+	if ours > 0.0:
+		var turn := frame / 60.0 * TAU * FLOAT[1]
+		now.at += Vector3(sin(turn) * 0.6, cos(turn * 1.3), sin(turn * 0.8 + 1.0)) * FLOAT[0] * _size  # both alike, so a sign stays closed
 	if ours > 0.0:
 		_reach(bones, now.at, now.turn, side)
 		for i in bones.size():

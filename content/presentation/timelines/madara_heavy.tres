@@ -175,7 +175,7 @@ frame = 0
 kind = &"hitstop"
 scope = 3
 tier = &"heavy"
-amount = 0.25
+amount = 0.4
 frames = 2
 
 [sub_resource type="Resource" id="cue_17"]
@@ -214,7 +214,7 @@ frame = 0
 kind = &"hitstop"
 scope = 2
 tier = &"ultimate"
-amount = 0.25
+amount = 0.4
 frames = 8
 
 [sub_resource type="Resource" id="cue_22"]
@@ -310,7 +310,7 @@ frame = 16
 kind = &"hitstop"
 scope = 3
 tier = &"heavy"
-amount = 0.25
+amount = 0.4
 frames = 4
 
 [sub_resource type="Resource" id="cue_34"]

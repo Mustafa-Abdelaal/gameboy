@@ -19,7 +19,7 @@ START, END = -72, 160
 CUT_X, CUT_FALL, CUT_END = 44, 70, 121
 # plan frame of a blow: how many frames everything stands still
 FREEZES = {0: 4, 32: 8, 84: 16}
-KEEPS = 0.25            # the share of its own pace it goes on at in a freeze (the `amount` of the hitstop cues)
+KEEPS = 0.4             # the share of its own pace it goes on at in a freeze (the `amount` of the hitstop cues)
 CATCH_UP = 4            # plan frames after a freeze in which the blade drives on through
 # where the enemy stands: straight ahead, this far from the giant's waist; the floor is LIFT below its zero
 ENEMY = 16.1
@@ -220,7 +220,11 @@ BODY = [
     (END, "slow", -3, 0, 0, 8, -2.5),
 ]
 BODY_SHARE = {"Hips": 0.15, "Spine": 0.40, "Chest": 0.45}
-BREATH = 0.9            # degrees the chest rises and falls while it only stands there
+BREATH = 1.8            # degrees the chest rises and falls while it only stands there
+# An arm that waits is never still: its fist rides up and down and in and out this many degrees, the blade a little after it.
+# Not in its own blow (the frames before and after it in which this fades), and only a share of it once the blade is in the ground.
+FLOAT, FLOAT_LATE = 3.2, 0.7
+FLOAT_OUT, FLOAT_BACK, STUCK = 12, 22, 0.3
 
 # the sliders of susanoo_prop.gd: plan frame and value
 KNOBS = {
@@ -353,6 +357,8 @@ def pose_at(f, seconds, before=None):
         a, b, t = between(KEYS[arm], f)
         blade_q = slerp(blade_frame(a, shoulder, one + two, gone), blade_frame(b, shoulder, one + two, gone), t)
         way = slerp_way(unit(a[2]), unit(b[2]), t)
+        way = turn(floating(arm, f, seconds, 0.0), way)
+        blade_q = qmul(floating(arm, f, seconds, FLOAT_LATE), blade_q)
         far = (a[3] + (b[3] - a[3]) * t) * (one + two)
         elbow_way = across(tuple(x + (y - x) * t for x, y in zip(a[6], b[6])), way)
         far = min(far, (one + two) * BEFORE)
@@ -390,6 +396,18 @@ def pose_at(f, seconds, before=None):
         pose[arm + "_twist"] = math.degrees(twist)
     pose["glide"] = gone
     return pose, cache
+
+
+def floating(arm, f, seconds, late):
+    """The turn, in the giant's own axes, that keeps a waiting arm moving."""
+    blow, cut = {"BackL": (0, CUT_X), "BackR": (32, CUT_X)}.get(arm, (84, CUT_END))
+    share = 1.0
+    if blow - FLOAT_OUT < f < cut:
+        share = 1 - EASE["slow"](min(1.0, (f - blow + FLOAT_OUT) / (FLOAT_OUT - 4))) if f < blow else \
+            STUCK * EASE["slow"](min(1.0, (f - blow) / FLOAT_BACK))
+    side = 1 if arm.endswith("L") else -1
+    at = seconds * 2.7 - late + (1.3 if arm.startswith("Front") else 0.0) + (0.0 if side > 0 else 0.5)
+    return qmul(spin((1, 0, 0), math.radians(FLOAT * share * math.sin(at))), spin((0, 0, 1), math.radians(side * 0.7 * FLOAT * share * math.cos(at * 0.8))))
 
 
 def blade_point(pose, cache, arm, y):

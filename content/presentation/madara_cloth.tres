@@ -16,6 +16,38 @@ chains = Array[Dictionary]([{
 "drag": 0.4, "end": &"R_sidecape_bone2", "gravity": 0.3, "radius": 0.0201, "root": &"R_sidecape_bone1", "stiffness": 0.6
 }, {
 "drag": 0.4, "end": &"R_backcape_bone2", "gravity": 0.3, "radius": 0.0201, "root": &"R_backcape_bone1", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"hair_B04", "gravity": 0.05, "radius": 0.012, "root": &"hair_B02", "stiffness": 1.3
+}, {
+"drag": 0.4, "end": &"hair_L03", "gravity": 0.05, "radius": 0.012, "root": &"hair_L02", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_L05", "gravity": 0.05, "radius": 0.012, "root": &"hair_L04", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_L12", "gravity": 0.05, "radius": 0.012, "root": &"hair_L11", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_R03", "gravity": 0.05, "radius": 0.012, "root": &"hair_R02", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_R05", "gravity": 0.05, "radius": 0.012, "root": &"hair_R04", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_R18", "gravity": 0.05, "radius": 0.012, "root": &"hair_R17", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_R16", "gravity": 0.05, "radius": 0.012, "root": &"hair_R15", "stiffness": 2.6
+}, {
+"drag": 0.4, "end": &"hair_R14", "gravity": 0.05, "radius": 0.012, "root": &"hair_R12", "stiffness": 2.6
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_B11", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_B11", "stiffness": 1.1
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_BL01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_BL01", "stiffness": 1.1
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_BR01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_BR01", "stiffness": 1.1
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_T01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_T01", "stiffness": 1.1
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_T02", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_T02", "stiffness": 1.1
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_TL01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_TL01", "stiffness": 1.1
+}, {
+"direction": &"from_parent", "drag": 0.4, "end": &"hair_TR01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_TR01", "stiffness": 1.1
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05

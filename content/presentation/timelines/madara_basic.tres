@@ -86,7 +86,7 @@ script = ExtResource("3")
 frame = -63
 kind = &"camera_move"
 scope = 0
-name = &"face_front"
+name = &"madara_basic_face"
 path = PackedStringArray("there 0")
 
 [sub_resource type="Resource" id="cue_2"]
@@ -111,7 +111,7 @@ frame = -46
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("for 11.5", "2 toward 9.5 cut", "17 toward 9.5", "26 toward 10.2", "46 toward 10.2", "54 toward 10.2", "55 toward 10.2", "57 home cut")
+path = PackedStringArray("for 11.5", "2 toward 9.5 cut", "14 toward 9.5", "30 toward 10.2 in_out", "46 toward 10.2", "56 toward 10.2", "58 home cut")
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
@@ -125,7 +125,7 @@ script = ExtResource("3")
 frame = -44
 kind = &"camera_move"
 scope = 0
-name = &"walk_side"
+name = &"madara_basic_walk"
 path = PackedStringArray("there 0")
 
 [sub_resource type="Resource" id="cue_7"]
@@ -158,9 +158,9 @@ frame = -20
 kind = &"gust"
 scope = 3
 name = &"toward"
-amount = 0.35
+amount = 0.5
 who = 1
-frames = 8
+frames = 12
 
 [sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")
@@ -198,6 +198,7 @@ scope = 1
 script = ExtResource("3")
 frame = 0
 kind = &"hitstop"
+amount = 0.35
 scope = 3
 tier = &"heavy"
 
@@ -221,9 +222,9 @@ frame = 1
 kind = &"gust"
 scope = 3
 name = &"toward"
-amount = 0.35
+amount = 0.5
 who = 1
-frames = 8
+frames = 12
 
 [sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")
