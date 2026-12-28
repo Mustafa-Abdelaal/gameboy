@@ -21,6 +21,14 @@ const FACING := -35.0
 ## "elbow": way the elbow points; lhand_w / rhand_w: how much of the arm is ours, 0 = the idle}; rhand "fan": way the gunbai points from the fist, "face": way its flat side looks;
 ## lhand "fingers", "palm": way they point.
 
+## A clip with a "flow" passes its keys on one curve (a key with a named ease still stops), moves the parts one after the
+## other and never stands still. flow: {"later": {part: seconds behind the hips}, "breath": [degrees, seconds a breath],
+## "sway": [degrees of the hips, seconds there and back], "from": second the breath starts, "home": it ends in the idle}.
+## larm, rarm: degrees that arm swings on top of the idle (pitch, yaw, roll); the forearm does it again, later.
+const FLOW_FPS := 60.0
+const HOME := 0.28  # seconds before the end in which the late parts catch up
+const RISE := 0.35  # seconds in which the breath comes up
+
 var _skeleton: Skeleton3D
 var _idle: Animation
 var _fan_axis := Vector3.UP
@@ -118,9 +126,10 @@ func _build(spec: Dictionary) -> Animation:
 				var track := anim.add_track(Animation.TYPE_ROTATION_3D)
 				anim.track_set_path(track, NodePath("%s:%s" % [base, side + part]))
 				tracks.append([track, bone, false])
-	var last := int(roundf(anim.length * FPS))
+	var fps := FLOW_FPS if spec.has("flow") else FPS
+	var last := int(roundf(anim.length * fps))
 	for frame in last + 1:
-		var at := minf(frame / FPS, anim.length)
+		var at := minf(frame / fps, anim.length)
 		_pose_idle(at)
 		_act(spec, at)
 		var hand := _at(_skeleton.find_bone("RightHand"))
@@ -148,12 +157,44 @@ func _value(spec: Dictionary, channel: String, t: float, size: int) -> Array:
 		return keys[0][1]
 	for i in range(1, keys.size()):
 		if t <= keys[i][0]:
-			var k := _eased((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]), keys[i][2] if keys[i].size() > 2 else "inout")
 			var out := []
+			var along: float = (t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])
+			if spec.has("flow") and keys[i].size() < 3 and not channel.contains("foot"):
+				for j in keys[i][1].size():
+					out.append(FlowCurve.between(keys[i - 1][1][j], keys[i][1][j], _speed(keys, i - 1, j), _speed(keys, i, j), keys[i][0] - keys[i - 1][0], along))
+				return out
+			var k := _eased(along, keys[i][2] if keys[i].size() > 2 else "inout")
 			for j in keys[i][1].size():
 				out.append(lerpf(keys[i - 1][1][j], keys[i][1][j], k))
 			return out
 	return keys[-1][1]
+
+
+## How fast a flowing channel goes through key n: 0 at both ends and at a key with a named ease before or after it.
+static func _speed(keys: Array, n: int, j: int) -> float:
+	if n == 0 or n == keys.size() - 1 or keys[n].size() > 2 or keys[n + 1].size() > 2:
+		return 0.0
+	var before: float = keys[n][0] - keys[n - 1][0]
+	var after: float = keys[n + 1][0] - keys[n][0]
+	return FlowCurve.speed((keys[n][1][j] - keys[n - 1][1][j]) / before, (keys[n + 1][1][j] - keys[n][1][j]) / after, before, after)
+
+
+## 1, going to 0 at the end of a clip that ends in the idle.
+static func _still_out(spec: Dictionary, t: float) -> float:
+	return 1.0 - smoothstep(spec.length - HOME, spec.length, t) if spec.flow.get("home", false) else 1.0
+
+
+## The moment this part is at: a little behind the hips in a clip with a flow.
+static func _late(spec: Dictionary, part: String, t: float) -> float:
+	return t - float(spec.flow.later.get(part, 0.0)) * _still_out(spec, t) if spec.has("flow") else t
+
+
+## A slow wave that starts from nothing: `kind` is "breath" or "sway", `behind` the part of a round it comes later.
+static func _wave(spec: Dictionary, kind: String, t: float, behind: float) -> float:
+	if not spec.has("flow"):
+		return 0.0
+	var from: float = spec.flow.get("from", 0.0)
+	return spec.flow[kind][0] * sin(TAU * ((t - from) / spec.flow[kind][1] - behind)) * smoothstep(from, from + RISE, t) * _still_out(spec, t)
 
 
 static func _eased(k: float, ease_name: String) -> float:
@@ -184,8 +225,11 @@ func _act(spec: Dictionary, t: float) -> void:
 	var hips := _skeleton.find_bone("Hips")
 	var move := _v(_value(spec, "hips", t, 3))
 	var turn := _value(spec, "turn", t, 3)
+	var sway := _wave(spec, "sway", t, 0.0)
+	var breath := _wave(spec, "breath", t, 0.0)
+	move += Vector3(0.003 * sway, 0.002 * breath, 0.0)
 	var front := Quaternion(Vector3.UP, deg_to_rad(FACING))
-	var turned := front * _euler(_v(turn)) * front.inverse()
+	var turned := front * _euler(_v(turn) + Vector3(0.4 * _wave(spec, "sway", t, 0.25), sway, 0.0)) * front.inverse()
 	var pose := _at(hips)
 	var above := _at(_skeleton.get_bone_parent(hips)) if _skeleton.get_bone_parent(hips) >= 0 else Transform3D.IDENTITY
 	var yawed := Quaternion(Vector3.UP, deg_to_rad(turn[1]))
@@ -194,10 +238,17 @@ func _act(spec: Dictionary, t: float) -> void:
 	_set_global(hips, turned * pose.basis.get_rotation_quaternion())
 	var back := _v(_value(spec, "back", t, 3))
 	for part: Array in [["Spine", 0.35], ["Chest", 0.35], ["UpperChest", 0.3]]:
-		_turn(part[0], yawed * front * _euler(back * part[1]) * front.inverse() * yawed.inverse())
+		var bent := _v(_value(spec, "back", _late(spec, part[0], t), 3))
+		bent += Vector3(-breath, 0.0, 0.5 * _wave(spec, "sway", t, 0.15))
+		_turn(part[0], yawed * front * _euler(bent * part[1]) * front.inverse() * yawed.inverse())
 	var head := _v(_value(spec, "head", t, 3))
 	var faced := yawed * front * Quaternion(Vector3.UP, deg_to_rad(back.y))
+	var nod := Vector3(0.9 * _wave(spec, "breath", t, 0.2), -0.6 * _wave(spec, "sway", t, 0.2), 0.0)
+	if spec.has("flow"):
+		head = _v(_value(spec, "head", _late(spec, "Neck", t), 3)) + nod
 	_turn("Neck", faced * _euler(head * 0.45) * faced.inverse())
+	if spec.has("flow"):
+		head = _v(_value(spec, "head", _late(spec, "Head", t), 3)) + nod
 	_turn("Head", faced * _euler(head * 0.55) * faced.inverse())
 	for side: String in SIDES:
 		_leg(spec, side, t, legs[side], yawed, middle)
@@ -223,10 +274,16 @@ func _leg(spec: Dictionary, side: String, t: float, was: Dictionary, yawed: Quat
 
 
 func _arm(spec: Dictionary, side: String, t: float, yaw: float) -> void:
+	var swing := side.left(1).to_lower() + "arm"
+	if spec.has(swing):
+		var body := Quaternion(Vector3.UP, deg_to_rad(yaw + FACING))
+		for part: String in ["UpperArm", "LowerArm"]:
+			_turn(side + part, body * _euler(_v(_value(spec, swing, _late(spec, part, t), 3))) * body.inverse())
 	var key := side.left(1).to_lower() + "hand"
 	var keys: Array = spec.get(key, [])
 	if keys.is_empty():
 		return
+	t = _late(spec, side + "Hand", t)
 	var weight: float = _value(spec, key + "_w", t, 1)[0]
 	if weight <= 0.0:
 		return
@@ -234,7 +291,7 @@ func _arm(spec: Dictionary, side: String, t: float, yaw: float) -> void:
 	var idle := bones.map(func(bone: int) -> Quaternion: return _skeleton.get_bone_pose_rotation(bone))
 	var value := _value(spec, key, t, 12)
 	var yawed := Quaternion(Vector3.UP, deg_to_rad(yaw + FACING))
-	var goal := yawed * _v(value)
+	var goal := yawed * (_v(value) + Vector3(0.004 * _wave(spec, "sway", t, 0.1), 0.003 * _wave(spec, "breath", t, 0.1), 0.0) * float(spec.get("flow", {}).get("hands", 0.0)))
 	_two_bone(bones, goal, yawed * _v(value, 3).normalized())
 	var first := (yawed * _v(value, 6)).normalized()
 	var second := yawed * _v(value, 9)
