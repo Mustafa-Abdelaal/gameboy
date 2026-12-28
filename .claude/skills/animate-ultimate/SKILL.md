@@ -20,6 +20,19 @@ Run everything from the repo root, one step at a time.
 - **Clip**: one saved body animation. **Set**: scenery that unfolds around the fight. **Prop**: a thing, like a book.
 - **Grey version**: body, camera and timing work; some art or effects are still missing.
 
+## Before the card: does the body move while the camera looks?
+
+This was the hidden reason Welt's ultimate looked like a slideshow, and no command here checks it. Star Rail's long clip
+(`Ani_Skill03_Full`) holds the body still for seconds and acts after the picture has already cut away.
+
+- Measure first: play each clip headless and print how fast the hands and the head move, every tenth of a second.
+- A shot whose body speed is about zero needs another clip. The short ones (`Ani_Skill02`, `Ani_Skill03`,
+  `Ani_Skill03_End`) are the same acting in pieces: one `clip` cue per shot puts each action where it is seen. A `clip` cue may
+  also start between the two hits (scope FIRST_HIT).
+- A `clip` cue's `amount` is its pace. A second cue for the same clip changes only the pace: fast in, slow while he loads, fast out.
+- A recorded camera linked to a clip in the skin (`clip_cameras`) takes the picture away from your own cameras. Take the link
+  out when the owner's film has no such shot.
+
 ## The six commands
 
 | Command | What it does |

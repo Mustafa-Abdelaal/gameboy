@@ -14,7 +14,6 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/welt_ultimate.tres" id="tl_ult"]
 [ext_resource type="Resource" path="res://content/presentation/toon/welt_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/hsr/heroes/welt.png" id="portrait_tex"]
-[ext_resource type="Resource" path="res://content/presentation/camera/tracks/welt_ultimate.tres" id="ult_cam"]
 [ext_resource type="Resource" path="res://content/presentation/welt_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/scene_fx_palette.tres" id="fx_palette"]
 [ext_resource type="Resource" path="res://content/presentation/weapon_holds/welt.tres" id="weapon_holds"]
@@ -81,9 +80,6 @@ move_effect_styles = {
 &"welt_light": ExtResource("st_light"),
 &"welt_heavy": ExtResource("st_heavy"),
 &"welt_ultimate": ExtResource("st_ult")
-}
-clip_cameras = {
-&"imported/Ani_Skill03_Full": ExtResource("ult_cam")
 }
 clip_ends = {
 &"imported/Ani_Skill03_Full": 6.35

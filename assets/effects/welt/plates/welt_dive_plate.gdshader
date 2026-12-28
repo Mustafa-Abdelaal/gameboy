@@ -30,7 +30,7 @@ float ring_piece(vec2 rel, float at, float w) {
 	float a = atan(rel.y, rel.x);
 	float r = length(rel * vec2(1.0, 0.72));
 	float wob = (noise2(vec2(a * 4.0, 2.0)) - 0.5) * 0.06;
-	return line(r - at - wob, w) * smoothstep(0.42, 0.55, noise2(vec2(a * 4.0 + 1.0, 3.0))) * step(0.0, -rel.x);
+	return line(r - at - wob, w) * smoothstep(0.42, 0.55, noise2(vec2(a * 4.0 + 1.0, 3.0))) * smoothstep(0.02, 0.32, -rel.x);
 }
 
 void fragment() {

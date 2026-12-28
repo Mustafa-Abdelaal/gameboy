@@ -125,7 +125,9 @@ func validate() -> PackedStringArray:
 		if cue.place != TimelineCue.Place.TARGET and cue.kind != &"light" and (cue.kind != &"vfx" or cue.name.is_empty()):
 			out.append("cue %s: a place belongs to light cues and vfx cues with a named effect" % cue.kind)
 		# The battle display may also hide during any move told in close-ups; everything else belongs to an opening.
-		if cue.is_opening_kind() and not (cue.scope == TimelineCue.Scope.MOVE and (hits_in_turn or cue.kind == &"hud")):
+		# A clip may also start after the first or the last blow: an ultimate whose body acts between its hits.
+		var between_hits := hits_in_turn and cue.kind == &"clip" and cue.scope in [TimelineCue.Scope.FIRST_HIT, TimelineCue.Scope.LAST_HIT]
+		if cue.is_opening_kind() and not between_hits and not (cue.scope == TimelineCue.Scope.MOVE and (hits_in_turn or cue.kind == &"hud")):
 			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:
 		out.append("has no number cue: the damage number and HP bars would never update")

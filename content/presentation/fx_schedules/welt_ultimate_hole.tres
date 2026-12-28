@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("plate_hole")
-start = 4.37
-seconds = 1.39
+start = 3.430
+seconds = 1.420
 attach = 5
 
 [resource]

@@ -1373,7 +1373,7 @@ func _open(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 ## Plays the attacker's clip `cue.name` now. When the skin links a recorded camera to it (SkinData.clip_cameras)
 ## the camera follows the clip frame by frame until it ends; otherwise the timeline's camera moves stay in charge.
 func _clip_cue(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
-	if not actor.play_now(cue.name):
+	if not actor.play_now(cue.name, cue.amount):
 		var warned_key := "clip %s" % cue.name
 		if not _warned.has(warned_key):
 			_warned[warned_key] = true
