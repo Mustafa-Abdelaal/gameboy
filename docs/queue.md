@@ -59,7 +59,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | L15 Ultimates out of turn: focus on their owner, extra place in the turn list | DONE | helper-4 | Sonnet | Joined `c9e6fcbb`. `pipeline/ult_focus/film.gd` never reaches the enemy turn: it must play the other heroes' turns first |
 | S1 Collect real game sounds for all 150 fake ones | DONE | joined | Sonnet | goes first |
 | T1 Films with real enemies, and of the boss | DONE | joined | Sonnet | |
-| S2 Menus and battle screen: put the real sounds in | RUNNING | helper-5 | Sonnet | after S1 |
+| S2 Menus and battle screen: put the real sounds in | DONE | helper-5 | Sonnet | Joined `110906c9`. Loudness measured in the game for 7 of 19 |
 | S3 Heroes and enemies: put the real sounds in | RUNNING | helper-3 | Sonnet | after S1. One hero at a time, never one an animation helper is working on |
 | L16 Options: 3D picture at 150%, a switch, on by default | DONE | helper-6 | Sonnet | Joined `d9c0b62a`. Speed not measured in a battle |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
