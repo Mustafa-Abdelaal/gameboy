@@ -104,6 +104,8 @@ The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The
 
 ## Ultimate: Tengai Shinsei (7.8 s, all enemies)
 
+> **Replaced on 28 December 2026** by `docs/handoffs/2026-12-28-owner-review/README.md` (arms crossed, both meteors shown in full, about 12 s).
+
 Frame 0 is the second meteor's impact. The first impact deals the smaller part of the damage.
 
 | Frames | Picture | Sound |

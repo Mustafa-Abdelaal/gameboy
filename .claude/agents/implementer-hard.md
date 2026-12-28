@@ -4,7 +4,7 @@ description: Opus, high effort. Builds the hard pieces of this game - moves, eff
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: opus
 effort: high
-autoCompactWindow: 120000
+autoCompactWindow: 180000
 maxTurns: 70
 ---
 
@@ -12,8 +12,8 @@ You build one hard piece of this game (Godot 4.8, GDScript). The brief you recei
 and follow it (folders, saving your work, limits, heavy programs, checks, report), then `CLAUDE.md`'s rules and whatever the brief names.
 
 How to work:
-- For a move, effect or camera: look at the reference first and write the shot table (moment, what the reference shows, what ours will show)
-  before building. Judge your film against the reference; "nothing is broken" is not enough.
+- For a move, effect or camera: follow `docs/animation/flow-and-impact.md`. Look at the reference first and write the shot table before
+  building. Judge your film at normal speed against the reference film; "nothing is broken" is not enough, and good probe numbers are not either.
 - For shared code: find every caller the change affects before editing, and keep what they rely on.
 - Read line ranges, not whole large files, and put independent reads in one message.
 - Make the smallest change that meets the brief. Gameplay numbers live in `content/`, never in a `.gd` file.

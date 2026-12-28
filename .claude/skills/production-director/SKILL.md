@@ -5,6 +5,8 @@ description: How to take a player-facing piece of the game (an attack, a charact
 
 # Production director
 
+For any move or effect, `docs/animation/flow-and-impact.md` is the method, and it holds what earlier moves taught us.
+
 The question is never "does the feature work?" but "would a player think this is a finished
 game?". Tests prove the rules; only captures prove the look.
 

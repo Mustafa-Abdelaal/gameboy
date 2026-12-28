@@ -5,6 +5,9 @@ description: Build a character's move from a filled-in move form (pipeline/<id>/
 
 # animate-moves
 
+**First read `docs/animation/flow-and-impact.md`** (the weight chain, cuts, what earlier moves taught us, how to let Gemini watch the film). Where it
+and this skill disagree, that page wins. Add your lessons to it before you finish.
+
 One command does the building: `build`. **Never invent a number.**
 
 ## Words

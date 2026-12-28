@@ -5,6 +5,9 @@ description: Build a character's cinematic ultimate (5 to 8 seconds, up to 11 if
 
 # animate-ultimate
 
+**First read `docs/animation/flow-and-impact.md`** (why our ultimates looked like slideshows, the six rules, what earlier moves taught us, how to
+let Gemini watch the film). Where it and this skill disagree, that page wins. Add your lessons to it before you finish.
+
 A **shot card** holds every decision about one ultimate. You turn it into a move that plays in the game.
 The commands write all game files. **You never type a number into a game file.**
 Run everything from the repo root, one step at a time.

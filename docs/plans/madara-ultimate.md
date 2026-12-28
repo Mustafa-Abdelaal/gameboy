@@ -1,5 +1,8 @@
 # Madara's ultimate, Tengai Shinsei: shot table
 
+> **Replaced on 28 December 2026.** The owner asked for the anime scene itself. The new shots and his pose are in
+> `docs/handoffs/2026-12-28-owner-review/README.md`. The table below only says what the game shows today.
+
 The owner's table in `docs/plans/madara-moves.md` ("Ultimate: Tengai Shinsei") is the order. This page sets it beside the
 anime and beside what the game shows. Pictures: `inbox/madara/footage/` in the main folder (c2 to c4 anime, c5 the
 Storm 3 game). Frames: 60 a second, 0 = the second impact. A cut may lie up to about 12 frames from the owner's frame,

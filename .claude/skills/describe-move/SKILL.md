@@ -5,6 +5,9 @@ description: Turn the owner's words about a move ("she flicks a spark and it pop
 
 # describe-move
 
+**First read `docs/animation/flow-and-impact.md`**: a form starts from its chain line (he does A, which causes B ...), and no link of the weight
+chain may be missing from the form.
+
 The owner says a sentence. You make every decision and write them down as a **move form**, a small table of
 what each body part, effect and camera does at each moment. A small model then builds it with
 `animate-moves` and decides nothing. Whatever you leave vague, it will get wrong.

@@ -4,7 +4,7 @@ description: Builds one well-defined piece of this game (screens, data, tests, t
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 effort: medium
-autoCompactWindow: 120000
+autoCompactWindow: 180000
 maxTurns: 70
 ---
 
