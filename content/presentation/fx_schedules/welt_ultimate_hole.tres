@@ -7,10 +7,11 @@
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_hole")
-start = 4.45
-seconds = 1.5
+start = 4.3
+seconds = 1.65
 attach = 5
-offset = Vector3(0, 0, -10)
+offset = Vector3(0, 0, -30)
+scale = 3.0
 
 [resource]
 script = ExtResource("schedule")

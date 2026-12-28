@@ -167,16 +167,16 @@ name = &"plasma_0"
 texture = ExtResource("t_Line_18")
 texture_channel = 2
 erode_texture = ExtResource("t_Noise_17")
-erode_from = 0.0
+erode_from = 0.25
 billboard = false
 delay = 0.05
 life = 1.9
 peak = 0.01
 hold_until = 1.0
-color = Color(0.85, 0.06, 1.0, 1.0)
-brightness = 1.3
+color = Color(1, 0.05, 0.62, 1)
+brightness = 1.8
 size_start = 0.33
-size_end = 0.66
+size_end = 0.78
 grow_share = 0.03
 squash = Vector3(1.0, 0.3, 1.0)
 offset = Vector3(0.0548, 0.0038, -0.915)
@@ -189,16 +189,16 @@ name = &"plasma_1"
 texture = ExtResource("t_Line_18")
 texture_channel = 2
 erode_texture = ExtResource("t_Noise_17")
-erode_from = 0.0
+erode_from = 0.35
 billboard = false
 delay = 0.05
 life = 1.9
 peak = 0.01
 hold_until = 1.0
-color = Color(1.0, 0.45, 1.0, 1.0)
+color = Color(1, 0.4, 0.9, 1)
 brightness = 1.0
 size_start = 0.25
-size_end = 0.5
+size_end = 0.62
 grow_share = 0.03
 squash = Vector3(1.0, 0.2, 1.0)
 offset = Vector3(0.004, -0.0119, -0.913)
@@ -287,14 +287,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0166
-size_end = 0.0207
+size_start = 0.0315
+size_end = 0.0393
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.0794, -0.0707, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 19.7486)
 grow_power = 1.0
 
 [sub_resource type="Resource" id="l15"]
+script = ExtResource("2")
+name = &"fleck_0_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0221
+size_end = 0.0275
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.1293, -0.1332, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 19.7486)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l16"]
 script = ExtResource("2")
 name = &"fleck_1"
 texture = ExtResource("t_Glow_44")
@@ -308,14 +329,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0258
-size_end = 0.0322
+size_start = 0.049
+size_end = 0.0612
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.1447, -0.1248, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 52.0226)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l16"]
+[sub_resource type="Resource" id="l17"]
+script = ExtResource("2")
+name = &"fleck_1_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0343
+size_end = 0.0428
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0785, -0.0674, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 52.0226)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l18"]
 script = ExtResource("2")
 name = &"fleck_2"
 texture = ExtResource("t_Glow_44")
@@ -329,14 +371,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.019
-size_end = 0.0238
+size_start = 0.0361
+size_end = 0.0452
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.1348, 0.0847, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 25.8341)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l17"]
+[sub_resource type="Resource" id="l19"]
+script = ExtResource("2")
+name = &"fleck_2_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.5, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0253
+size_end = 0.0316
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.1061, 0.1271, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 25.8341)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l20"]
 script = ExtResource("2")
 name = &"fleck_3"
 texture = ExtResource("t_Glow_44")
@@ -350,14 +413,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0134
-size_end = 0.0167
+size_start = 0.0255
+size_end = 0.0317
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.1059, -0.0881, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 58.3738)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l18"]
+[sub_resource type="Resource" id="l21"]
+script = ExtResource("2")
+name = &"fleck_3_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.75, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0178
+size_end = 0.0222
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.1553, -0.0396, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 58.3738)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l22"]
 script = ExtResource("2")
 name = &"fleck_4"
 texture = ExtResource("t_Glow_44")
@@ -371,14 +455,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0237
-size_end = 0.0296
+size_start = 0.045
+size_end = 0.0562
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.172, 0.0882, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 21.6718)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l19"]
+[sub_resource type="Resource" id="l23"]
+script = ExtResource("2")
+name = &"fleck_4_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0315
+size_end = 0.0393
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.1274, 0.0806, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 21.6718)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l24"]
 script = ExtResource("2")
 name = &"fleck_5"
 texture = ExtResource("t_Glow_44")
@@ -392,14 +497,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0225
-size_end = 0.0281
+size_start = 0.0427
+size_end = 0.0534
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.0342, -0.0693, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 54.7324)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l20"]
+[sub_resource type="Resource" id="l25"]
+script = ExtResource("2")
+name = &"fleck_5_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0299
+size_end = 0.0374
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0874, -0.0050, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 54.7324)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l26"]
 script = ExtResource("2")
 name = &"fleck_6"
 texture = ExtResource("t_Glow_44")
@@ -413,14 +539,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0203
-size_end = 0.0253
+size_start = 0.0386
+size_end = 0.0481
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.1751, 0.1267, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 45.5851)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l21"]
+[sub_resource type="Resource" id="l27"]
+script = ExtResource("2")
+name = &"fleck_6_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.5, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.027
+size_end = 0.0337
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.1367, 0.1939, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 45.5851)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l28"]
 script = ExtResource("2")
 name = &"fleck_7"
 texture = ExtResource("t_Glow_44")
@@ -434,14 +581,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0179
-size_end = 0.0224
+size_start = 0.034
+size_end = 0.0426
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.0361, 0.0003, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 16.4673)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l22"]
+[sub_resource type="Resource" id="l29"]
+script = ExtResource("2")
+name = &"fleck_7_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.75, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0238
+size_end = 0.0298
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.0550, -0.0519, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 16.4673)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l30"]
 script = ExtResource("2")
 name = &"fleck_8"
 texture = ExtResource("t_Glow_44")
@@ -455,14 +623,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0192
-size_end = 0.024
+size_start = 0.0365
+size_end = 0.0456
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.2109, 0.1245, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 27.0123)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l23"]
+[sub_resource type="Resource" id="l31"]
+script = ExtResource("2")
+name = &"fleck_8_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0255
+size_end = 0.0319
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.1834, 0.1256, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 27.0123)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l32"]
 script = ExtResource("2")
 name = &"fleck_9"
 texture = ExtResource("t_Glow_44")
@@ -476,14 +665,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0251
-size_end = 0.0314
+size_start = 0.0477
+size_end = 0.0597
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.1958, 0.1231, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 54.4022)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l24"]
+[sub_resource type="Resource" id="l33"]
+script = ExtResource("2")
+name = &"fleck_9_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0334
+size_end = 0.0418
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.2492, 0.1863, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 54.4022)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l34"]
 script = ExtResource("2")
 name = &"fleck_10"
 texture = ExtResource("t_Glow_44")
@@ -497,14 +707,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0201
-size_end = 0.0252
+size_start = 0.0382
+size_end = 0.0479
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.0448, -0.0092, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 33.5522)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l25"]
+[sub_resource type="Resource" id="l35"]
+script = ExtResource("2")
+name = &"fleck_10_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.5, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0267
+size_end = 0.0335
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.0185, -0.0181, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 33.5522)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l36"]
 script = ExtResource("2")
 name = &"fleck_11"
 texture = ExtResource("t_Glow_44")
@@ -518,14 +749,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0239
-size_end = 0.0299
+size_start = 0.0454
+size_end = 0.0568
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.1062, -0.0972, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 14.1619)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l26"]
+[sub_resource type="Resource" id="l37"]
+script = ExtResource("2")
+name = &"fleck_11_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.75, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0318
+size_end = 0.0398
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0942, -0.1631, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 14.1619)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l38"]
 script = ExtResource("2")
 name = &"fleck_12"
 texture = ExtResource("t_Glow_44")
@@ -539,14 +791,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0145
-size_end = 0.0182
+size_start = 0.0276
+size_end = 0.0346
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.1492, -0.1357, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 38.7311)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l27"]
+[sub_resource type="Resource" id="l39"]
+script = ExtResource("2")
+name = &"fleck_12_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0193
+size_end = 0.0242
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.1756, -0.1198, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 38.7311)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l40"]
 script = ExtResource("2")
 name = &"fleck_13"
 texture = ExtResource("t_Glow_44")
@@ -560,14 +833,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0272
-size_end = 0.0339
+size_start = 0.0517
+size_end = 0.0644
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.027, -0.0165, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 21.7787)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l28"]
+[sub_resource type="Resource" id="l41"]
+script = ExtResource("2")
+name = &"fleck_13_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0362
+size_end = 0.0451
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.0805, -0.0773, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 21.7787)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l42"]
 script = ExtResource("2")
 name = &"fleck_14"
 texture = ExtResource("t_Glow_44")
@@ -581,14 +875,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0207
-size_end = 0.0259
+size_start = 0.0393
+size_end = 0.0492
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.0022, -0.0263, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 25.8152)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l29"]
+[sub_resource type="Resource" id="l43"]
+script = ExtResource("2")
+name = &"fleck_14_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.5, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0275
+size_end = 0.0344
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.0137, -0.0748, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 25.8152)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l44"]
 script = ExtResource("2")
 name = &"fleck_15"
 texture = ExtResource("t_Glow_44")
@@ -602,14 +917,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0152
-size_end = 0.0191
+size_start = 0.0289
+size_end = 0.0363
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.0107, -0.0623, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 39.9264)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l30"]
+[sub_resource type="Resource" id="l45"]
+script = ExtResource("2")
+name = &"fleck_15_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.75, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0202
+size_end = 0.0254
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0291, -0.0144, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 39.9264)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l46"]
 script = ExtResource("2")
 name = &"fleck_16"
 texture = ExtResource("t_Glow_44")
@@ -623,14 +959,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0107
-size_end = 0.0134
+size_start = 0.0203
+size_end = 0.0255
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.1846, 0.1343, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 23.4435)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l31"]
+[sub_resource type="Resource" id="l47"]
+script = ExtResource("2")
+name = &"fleck_16_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0142
+size_end = 0.0178
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.2217, 0.0724, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 23.4435)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l48"]
 script = ExtResource("2")
 name = &"fleck_17"
 texture = ExtResource("t_Glow_44")
@@ -644,14 +1001,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0138
-size_end = 0.0172
+size_start = 0.0262
+size_end = 0.0327
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.1446, 0.0717, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 28.5533)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l32"]
+[sub_resource type="Resource" id="l49"]
+script = ExtResource("2")
+name = &"fleck_17_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0183
+size_end = 0.0229
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.1540, 0.0705, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 28.5533)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l50"]
 script = ExtResource("2")
 name = &"fleck_18"
 texture = ExtResource("t_Glow_44")
@@ -665,14 +1043,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0104
-size_end = 0.0129
+size_start = 0.0198
+size_end = 0.0245
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.0958, -0.0975, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 46.8646)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l33"]
+[sub_resource type="Resource" id="l51"]
+script = ExtResource("2")
+name = &"fleck_18_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.5, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0139
+size_end = 0.0171
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.1536, -0.0295, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 46.8646)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l52"]
 script = ExtResource("2")
 name = &"fleck_19"
 texture = ExtResource("t_Glow_44")
@@ -686,14 +1085,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0225
-size_end = 0.0282
+size_start = 0.0427
+size_end = 0.0536
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.199, 0.1081, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 59.9934)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l34"]
+[sub_resource type="Resource" id="l53"]
+script = ExtResource("2")
+name = &"fleck_19_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.75, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0299
+size_end = 0.0375
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(0.1317, 0.1766, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 59.9934)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l54"]
 script = ExtResource("2")
 name = &"fleck_20"
 texture = ExtResource("t_Glow_44")
@@ -707,14 +1127,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0266
-size_end = 0.0333
+size_start = 0.0505
+size_end = 0.0633
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.1675, -0.1348, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 50.762)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l35"]
+[sub_resource type="Resource" id="l55"]
+script = ExtResource("2")
+name = &"fleck_20_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0353
+size_end = 0.0443
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.2293, -0.0803, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 50.762)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l56"]
 script = ExtResource("2")
 name = &"fleck_21"
 texture = ExtResource("t_Glow_44")
@@ -728,14 +1169,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0205
-size_end = 0.0257
+size_start = 0.0389
+size_end = 0.0488
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.0192, -0.0567, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 52.8964)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l36"]
+[sub_resource type="Resource" id="l57"]
+script = ExtResource("2")
+name = &"fleck_21_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0272
+size_end = 0.0342
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0274, -0.0588, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 52.8964)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l58"]
 script = ExtResource("2")
 name = &"fleck_22"
 texture = ExtResource("t_Glow_44")
@@ -749,14 +1211,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0174
-size_end = 0.0218
+size_start = 0.0331
+size_end = 0.0414
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.053, -0.0581, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 18.8219)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l37"]
+[sub_resource type="Resource" id="l59"]
+script = ExtResource("2")
+name = &"fleck_22_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.5, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0232
+size_end = 0.029
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0941, -0.1231, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 18.8219)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l60"]
 script = ExtResource("2")
 name = &"fleck_23"
 texture = ExtResource("t_Glow_44")
@@ -770,14 +1253,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0154
-size_end = 0.0193
+size_start = 0.0293
+size_end = 0.0367
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(0.0069, -0.0643, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 12.4698)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l38"]
+[sub_resource type="Resource" id="l61"]
+script = ExtResource("2")
+name = &"fleck_23_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.75, 0.5)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0205
+size_end = 0.0257
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0195, -0.0308, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 12.4698)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l62"]
 script = ExtResource("2")
 name = &"fleck_24"
 texture = ExtResource("t_Glow_44")
@@ -791,14 +1295,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0234
-size_end = 0.0292
+size_start = 0.0445
+size_end = 0.0555
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.1584, -0.1247, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 30.1362)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l39"]
+[sub_resource type="Resource" id="l63"]
+script = ExtResource("2")
+name = &"fleck_24_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.0, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0311
+size_end = 0.0388
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.1130, -0.1269, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 30.1362)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l64"]
 script = ExtResource("2")
 name = &"fleck_25"
 texture = ExtResource("t_Glow_44")
@@ -812,14 +1337,35 @@ delay = 0.1
 life = 0.63
 peak = 0.05
 hold_until = 0.97
-size_start = 0.0269
-size_end = 0.0336
+size_start = 0.0511
+size_end = 0.0638
 squash = Vector3(1.0, 0.55, 1.0)
 offset = Vector3(-0.0568, -0.0556, -0.905)
 rotation_degrees = Vector3(0.0, 0.0, 33.1976)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l40"]
+[sub_resource type="Resource" id="l65"]
+script = ExtResource("2")
+name = &"fleck_25_b"
+texture = ExtResource("t_Glow_44")
+texture_channel = 0
+billboard = false
+additive = false
+color = Color(0.12, 0.0, 0.2, 1.0)
+scroll_tiles = Vector2(0.25, 0.5)
+scroll_from = Vector2(0.25, 0.0)
+delay = 0.1
+life = 0.63
+peak = 0.05
+hold_until = 0.97
+size_start = 0.0358
+size_end = 0.0447
+squash = Vector3(1.0, 0.55, 1.0)
+offset = Vector3(-0.0381, -0.0409, -0.905)
+rotation_degrees = Vector3(0.0, 0.0, 33.1976)
+grow_power = 1.0
+
+[sub_resource type="Resource" id="l66"]
 script = ExtResource("2")
 name = &"snap_line"
 texture = ExtResource("t_Line_18")
@@ -838,7 +1384,7 @@ offset = Vector3(-0.03, 0.0, -0.92)
 rotation_degrees = Vector3(0.0, 0.0, 37.0)
 grow_power = 1.0
 
-[sub_resource type="Resource" id="l41"]
+[sub_resource type="Resource" id="l67"]
 script = ExtResource("2")
 name = &"snap_ring"
 shape = 4
@@ -861,4 +1407,4 @@ grow_power = 1.0
 [resource]
 script = ExtResource("1")
 id = &"welt_ult_slash"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40"), SubResource("l41")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40"), SubResource("l41"), SubResource("l42"), SubResource("l43"), SubResource("l44"), SubResource("l45"), SubResource("l46"), SubResource("l47"), SubResource("l48"), SubResource("l49"), SubResource("l50"), SubResource("l51"), SubResource("l52"), SubResource("l53"), SubResource("l54"), SubResource("l55"), SubResource("l56"), SubResource("l57"), SubResource("l58"), SubResource("l59"), SubResource("l60"), SubResource("l61"), SubResource("l62"), SubResource("l63"), SubResource("l64"), SubResource("l65"), SubResource("l66"), SubResource("l67")])

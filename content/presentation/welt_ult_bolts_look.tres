@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_03.png" id="r6"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_40.png" id="r7"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r8"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Symbol_72.png" id="t_Symbol_72"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")
@@ -20,16 +21,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.2047
 size_end = 1.2047
 delay = 0.0
-life = 0.0829
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(0.5954, 226.7578, 14.6488)
 offset = Vector3(-0.3653, 0.3641, -0.1411)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
@@ -39,16 +41,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.4893
-size_end = 1.4893
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.234
+size_end = 2.234
 delay = 0.0
-life = 0.1158
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(5.7781, 56.6979, -24.25)
 offset = Vector3(0.0255, 0.0715, -0.0764)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
@@ -58,16 +61,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1643
 size_end = 1.1643
 delay = 0.0545
-life = 0.1063
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(7.0146, 179.9183, 8.1225)
 offset = Vector3(-0.0384, 0.3338, 0.4485)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
@@ -77,16 +81,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
-size_start = 1.3548
-size_end = 1.3548
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.032
+size_end = 2.032
 delay = 0.1543
-life = 0.0721
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(3.1571, 38.8537, -19.6098)
 offset = Vector3(-0.1882, 0.0802, -0.189)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
@@ -96,16 +101,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.182
 size_end = 1.182
 delay = 0.2354
-life = 0.0994
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(3.3121, 71.4564, 8.7455)
 offset = Vector3(-0.1468, 0.3735, -0.1902)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l5"]
 script = ExtResource("2")
@@ -115,16 +121,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.6, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.3242
-size_end = 1.3242
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.986
+size_end = 1.986
 delay = 0.3
-life = 0.0742
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(14.8511, 63.9641, 2.9648)
 offset = Vector3(-0.0473, 0.2288, 0.2757)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l6"]
 script = ExtResource("2")
@@ -134,16 +141,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1369
 size_end = 1.1369
 delay = 0.3478
-life = 0.07
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(18.2167, 350.9485, 4.637)
 offset = Vector3(0.4481, 0.0236, -0.0783)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l7"]
 script = ExtResource("2")
@@ -153,16 +161,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
-size_start = 1.4936
-size_end = 1.4936
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.24
+size_end = 2.24
 delay = 0.3478
-life = 0.1009
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-24.5212, 219.7199, 16.5145)
 offset = Vector3(-0.1024, 0.0891, -0.0643)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l8"]
 script = ExtResource("2")
@@ -172,16 +181,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.2608
 size_end = 1.2608
 delay = 0.3478
-life = 0.1136
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-18.6389, 211.4177, 16.618)
 offset = Vector3(-0.3278, 0.4633, 0.2077)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l9"]
 script = ExtResource("2")
@@ -191,16 +201,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
-size_start = 1.0139
-size_end = 1.0139
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.521
+size_end = 1.521
 delay = 0.4065
-life = 0.1181
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-5.5895, 173.7058, -21.0751)
 offset = Vector3(-0.4073, 0.1309, 0.133)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l10"]
 script = ExtResource("2")
@@ -210,16 +221,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1525
 size_end = 1.1525
 delay = 0.4618
-life = 0.0905
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-16.2283, 259.3272, -21.5612)
 offset = Vector3(-0.2444, 0.6712, 0.3541)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l11"]
 script = ExtResource("2")
@@ -229,16 +241,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
-size_start = 1.0274
-size_end = 1.0274
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.541
+size_end = 1.541
 delay = 0.4618
-life = 0.1224
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-21.5423, 148.1136, -12.5468)
 offset = Vector3(-0.4081, 0.3384, 0.1452)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l12"]
 script = ExtResource("2")
@@ -248,16 +261,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1173
 size_end = 1.1173
 delay = 0.4618
-life = 0.1386
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(7.8466, 248.8398, 4.222)
 offset = Vector3(-0.3237, 0.0421, -0.1884)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l13"]
 script = ExtResource("2")
@@ -267,16 +281,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.6, 1.0, 1.0)
-brightness = 4.0
-size_start = 0.9128
-size_end = 0.9128
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.369
+size_end = 1.369
 delay = 0.5564
-life = 0.1038
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(11.5249, 114.8056, 24.9679)
 offset = Vector3(-0.3823, 0.6553, 0.2791)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l14"]
 script = ExtResource("2")
@@ -286,16 +301,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 2
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.478
 size_end = 1.478
 delay = 0.5564
-life = 0.0946
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(9.2573, 324.3009, 18.5551)
 offset = Vector3(-0.0746, 0.9486, 0.3613)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l15"]
 script = ExtResource("2")
@@ -305,16 +321,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.2974
-size_end = 1.2974
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.946
+size_end = 1.946
 delay = 0.5564
-life = 0.1108
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(5.4433, 28.8727, 6.9702)
 offset = Vector3(0.444, 1.0558, 0.2733)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l16"]
 script = ExtResource("2")
@@ -324,16 +341,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.6, 1.0, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1776
 size_end = 1.1776
 delay = 0.6197
-life = 0.1063
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(0.7266, 111.6846, -20.6134)
 offset = Vector3(-0.4299, 1.1489, -0.1266)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l17"]
 script = ExtResource("2")
@@ -343,16 +361,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
-size_start = 1.4379
-size_end = 1.4379
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.157
+size_end = 2.157
 delay = 0.6197
-life = 0.0911
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(8.9068, 72.9268, -16.5196)
 offset = Vector3(0.3651, 0.792, 0.0873)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l18"]
 script = ExtResource("2")
@@ -362,16 +381,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1429
 size_end = 1.1429
 delay = 0.6197
-life = 0.0839
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-3.4552, 290.1558, 20.7111)
 offset = Vector3(0.3422, 0.4613, 0.179)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l19"]
 script = ExtResource("2")
@@ -381,16 +401,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.6, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.1104
-size_end = 1.1104
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.666
+size_end = 1.666
 delay = 0.6787
-life = 0.1198
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(22.5, 99.6466, -16.5436)
 offset = Vector3(-0.0444, 0.3302, -0.0608)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l20"]
 script = ExtResource("2")
@@ -400,16 +421,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.0892
 size_end = 1.0892
 delay = 0.7435
-life = 0.0924
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(16.4364, 100.1245, 5.3777)
 offset = Vector3(0.1604, 0.3373, 0.0302)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l21"]
 script = ExtResource("2")
@@ -419,16 +441,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
-size_start = 0.9815
-size_end = 0.9815
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.472
+size_end = 1.472
 delay = 0.7435
-life = 0.0833
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(13.4607, 95.9085, 13.9627)
 offset = Vector3(0.2672, 1.1808, -0.1251)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l22"]
 script = ExtResource("2")
@@ -438,16 +461,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.2212
 size_end = 1.2212
 delay = 0.7435
-life = 0.1371
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(9.2246, 71.7629, -1.2429)
 offset = Vector3(-0.2892, 0.0129, 0.1069)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l23"]
 script = ExtResource("2")
@@ -457,16 +481,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
-size_start = 1.3672
-size_end = 1.3672
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.051
+size_end = 2.051
 delay = 0.8264
-life = 0.0975
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(14.5966, 326.2453, -20.6395)
 offset = Vector3(0.3893, 0.8669, -0.1156)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l24"]
 script = ExtResource("2")
@@ -476,16 +501,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.23
 size_end = 1.23
 delay = 0.8936
-life = 0.1025
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(7.5661, 73.762, 11.0968)
 offset = Vector3(0.2865, 0.7699, 0.2665)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l25"]
 script = ExtResource("2")
@@ -495,16 +521,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.6, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.44
-size_end = 1.44
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.16
+size_end = 2.16
 delay = 0.8936
-life = 0.1384
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(1.8478, 284.6834, -8.9803)
 offset = Vector3(0.369, 1.0269, 0.0265)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l26"]
 script = ExtResource("2")
@@ -514,16 +541,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.1645
 size_end = 1.1645
 delay = 0.8936
-life = 0.1238
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-0.6276, 10.2277, 15.457)
 offset = Vector3(-0.3923, 0.9598, -0.0876)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l27"]
 script = ExtResource("2")
@@ -533,16 +561,17 @@ texture = ExtResource("r6")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.4999
-size_end = 1.4999
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 2.25
+size_end = 2.25
 delay = 0.9537
-life = 0.1362
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-0.3709, 341.6956, -20.6988)
 offset = Vector3(-0.2507, 0.632, -0.0114)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l28"]
 script = ExtResource("2")
@@ -552,16 +581,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 0.2, 0.85, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 1.2085
 size_end = 1.2085
 delay = 1.0374
-life = 0.0918
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(-5.9392, 304.2938, 20.0263)
 offset = Vector3(-0.2626, 1.0209, 0.4295)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l29"]
 script = ExtResource("2")
@@ -571,16 +601,17 @@ texture = ExtResource("r3")
 shape = 2
 texture_channel = 0
 billboard = false
-color = Color(1.0, 1.0, 1.0, 1.0)
-brightness = 4.0
-size_start = 1.1986
-size_end = 1.1986
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
+size_start = 1.798
+size_end = 1.798
 delay = 1.0374
-life = 0.1075
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(0.1587, 217.882, -23.6122)
 offset = Vector3(0.4225, 0.6192, 0.0604)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l30"]
 script = ExtResource("2")
@@ -590,16 +621,17 @@ texture = ExtResource("r1")
 shape = 2
 texture_channel = 1
 billboard = false
-color = Color(1.0, 0.118, 0.541, 1.0)
-brightness = 4.0
+color = Color(1, 0.42, 0.92, 1)
+brightness = 5.0
 size_start = 0.9559
 size_end = 0.9559
 delay = 1.0374
-life = 0.0746
+life = 0.17
 peak = 0.2
 hold_until = 0.6
 rotation_degrees = Vector3(1.9358, 148.9587, 22.8433)
 offset = Vector3(0.3811, 0.3231, 0.1076)
+squash = Vector3(1, 2.4, 1)
 
 [sub_resource type="Resource" id="l31"]
 script = ExtResource("2")
@@ -1020,7 +1052,349 @@ hold_until = 0.9
 grow_power = 1.0
 offset = Vector3(0.0, 0.9, 0.1)
 
+[sub_resource type="Resource" id="l54"]
+script = ExtResource("2")
+name = &"beam_glow_0"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 1.836
+size_end = 1.998
+squash = Vector3(1, 0.20, 1)
+delay = 0.02
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.065, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l55"]
+script = ExtResource("2")
+name = &"beam_core_0"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.7
+size_end = 1.85
+squash = Vector3(1, 0.20, 1)
+delay = 0.02
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.065, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l56"]
+script = ExtResource("2")
+name = &"beam_glow_1"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 1.966
+size_end = 2.128
+squash = Vector3(1, 0.25, 1)
+delay = 0.13
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, -0.047, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l57"]
+script = ExtResource("2")
+name = &"beam_core_1"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.82
+size_end = 1.97
+squash = Vector3(1, 0.25, 1)
+delay = 0.13
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, -0.047, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l58"]
+script = ExtResource("2")
+name = &"beam_glow_2"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 2.095
+size_end = 2.257
+squash = Vector3(1, 0.20, 1)
+delay = 0.24
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.083, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l59"]
+script = ExtResource("2")
+name = &"beam_core_2"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.94
+size_end = 2.09
+squash = Vector3(1, 0.20, 1)
+delay = 0.24
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.083, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l60"]
+script = ExtResource("2")
+name = &"beam_glow_3"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 1.836
+size_end = 1.998
+squash = Vector3(1, 0.25, 1)
+delay = 0.35
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, -0.049, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l61"]
+script = ExtResource("2")
+name = &"beam_core_3"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.7
+size_end = 1.85
+squash = Vector3(1, 0.25, 1)
+delay = 0.35
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, -0.049, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l62"]
+script = ExtResource("2")
+name = &"beam_glow_4"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 1.966
+size_end = 2.128
+squash = Vector3(1, 0.20, 1)
+delay = 0.46
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.043, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l63"]
+script = ExtResource("2")
+name = &"beam_core_4"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.82
+size_end = 1.97
+squash = Vector3(1, 0.20, 1)
+delay = 0.46
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.043, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l64"]
+script = ExtResource("2")
+name = &"beam_glow_5"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 2.095
+size_end = 2.257
+squash = Vector3(1, 0.25, 1)
+delay = 0.57
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, -0.039, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l65"]
+script = ExtResource("2")
+name = &"beam_core_5"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.94
+size_end = 2.09
+squash = Vector3(1, 0.25, 1)
+delay = 0.57
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, -0.039, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l66"]
+script = ExtResource("2")
+name = &"beam_glow_6"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 1.836
+size_end = 1.998
+squash = Vector3(1, 0.20, 1)
+delay = 0.68
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.051, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l67"]
+script = ExtResource("2")
+name = &"beam_core_6"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.7
+size_end = 1.85
+squash = Vector3(1, 0.20, 1)
+delay = 0.68
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.051, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l68"]
+script = ExtResource("2")
+name = &"beam_glow_7"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 1.966
+size_end = 2.128
+squash = Vector3(1, 0.25, 1)
+delay = 0.79
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.000, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l69"]
+script = ExtResource("2")
+name = &"beam_core_7"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.82
+size_end = 1.97
+squash = Vector3(1, 0.25, 1)
+delay = 0.79
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.000, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l70"]
+script = ExtResource("2")
+name = &"beam_glow_8"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.08, 0.6, 1)
+brightness = 2.4
+size_start = 2.095
+size_end = 2.257
+squash = Vector3(1, 0.20, 1)
+delay = 0.9
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.043, 0)
+spin_degrees_per_second = 0.0
+
+[sub_resource type="Resource" id="l71"]
+script = ExtResource("2")
+name = &"beam_core_8"
+shape = 0
+texture = ExtResource("t_Symbol_72")
+texture_channel = 0
+billboard_scales = true
+color = Color(1, 0.8, 1, 1)
+brightness = 3.4
+size_start = 1.94
+size_end = 2.09
+squash = Vector3(1, 0.20, 1)
+delay = 0.9
+life = 0.2
+peak = 0.1
+hold_until = 0.55
+offset = Vector3(0, 0.043, 0)
+spin_degrees_per_second = 0.0
+
 [resource]
 script = ExtResource("1")
 id = &"welt_ult_bolts"
-layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40"), SubResource("l41"), SubResource("l42"), SubResource("l43"), SubResource("l44"), SubResource("l45"), SubResource("l46"), SubResource("l47"), SubResource("l48"), SubResource("l49"), SubResource("l50"), SubResource("l51"), SubResource("l52"), SubResource("l53")])
+layers = Array[ExtResource("2")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11"), SubResource("l12"), SubResource("l13"), SubResource("l14"), SubResource("l15"), SubResource("l16"), SubResource("l17"), SubResource("l18"), SubResource("l19"), SubResource("l20"), SubResource("l21"), SubResource("l22"), SubResource("l23"), SubResource("l24"), SubResource("l25"), SubResource("l26"), SubResource("l27"), SubResource("l28"), SubResource("l29"), SubResource("l30"), SubResource("l31"), SubResource("l32"), SubResource("l33"), SubResource("l34"), SubResource("l35"), SubResource("l36"), SubResource("l37"), SubResource("l38"), SubResource("l39"), SubResource("l40"), SubResource("l41"), SubResource("l42"), SubResource("l43"), SubResource("l44"), SubResource("l45"), SubResource("l46"), SubResource("l47"), SubResource("l48"), SubResource("l49"), SubResource("l50"), SubResource("l51"), SubResource("l52"), SubResource("l53"), SubResource("l54"), SubResource("l55"), SubResource("l56"), SubResource("l57"), SubResource("l58"), SubResource("l59"), SubResource("l60"), SubResource("l61"), SubResource("l62"), SubResource("l63"), SubResource("l64"), SubResource("l65"), SubResource("l66"), SubResource("l67"), SubResource("l68"), SubResource("l69"), SubResource("l70"), SubResource("l71")])

@@ -1,0 +1,463 @@
+[gd_resource type="Resource" script_class="MoveBackdrop" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_backdrop.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/backdrop_key.gd" id="key"]
+[ext_resource type="Script" path="res://game/content_types/lighting_preset.gd" id="light"]
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("light")
+id = &"welt_ultimate_cast"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.5, 0.42, 0.5, 1)
+ambient_energy = 0.25
+key_color = Color(1, 0.86, 0.72, 1)
+key_energy = 0.5
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(1, 0.18, 0.7, 1)
+rim_energy = 1.0
+rim_angle_degrees = Vector2(-22, 165)
+
+[sub_resource type="Resource" id="red"]
+script = ExtResource("light")
+id = &"welt_ultimate_red"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.6, 0.08, 0.2, 1)
+ambient_energy = 0.22
+key_color = Color(1, 0.3, 0.36, 1)
+key_energy = 0.42
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(1, 0.1, 0.45, 1)
+rim_energy = 1.2
+rim_angle_degrees = Vector2(-22, 165)
+
+[sub_resource type="Resource" id="burst"]
+script = ExtResource("light")
+id = &"welt_ultimate_burst"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.9, 0.05, 0.2, 1)
+ambient_energy = 0.3
+key_color = Color(1, 0.12, 0.25, 1)
+key_energy = 0.6
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(1, 0.1, 0.4, 1)
+rim_energy = 1.6
+rim_angle_degrees = Vector2(-22, 165)
+
+[sub_resource type="Resource" id="violet"]
+script = ExtResource("light")
+id = &"welt_ultimate_violet"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.2, 0.08, 0.3, 1)
+ambient_energy = 0.1
+key_color = Color(0.5, 0.3, 1, 1)
+key_energy = 0.05
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(0.8, 0.25, 1, 1)
+rim_energy = 2.6
+rim_angle_degrees = Vector2(-15, 205)
+
+[sub_resource type="Resource" id="yellow"]
+script = ExtResource("light")
+id = &"welt_ultimate_yellow"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.2, 0.08, 0.3, 1)
+ambient_energy = 0.1
+key_color = Color(0.5, 0.3, 1, 1)
+key_energy = 0.05
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(1, 0.75, 0.12, 1)
+rim_energy = 3.0
+rim_angle_degrees = Vector2(-15, 205)
+
+[sub_resource type="Resource" id="off"]
+script = ExtResource("light")
+id = &"welt_ultimate_off"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.05, 0.02, 0.08, 1)
+ambient_energy = 0.03
+key_color = Color(0, 0, 0, 1)
+key_energy = 0.0
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(0, 0, 0, 1)
+rim_energy = 0.0
+rim_angle_degrees = Vector2(-15, 205)
+
+[sub_resource type="Resource" id="face"]
+script = ExtResource("light")
+id = &"welt_ultimate_face"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.1, 0.07, 0.2, 1)
+ambient_energy = 0.12
+key_color = Color(0.4, 0.3, 0.6, 1)
+key_energy = 0.05
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(0.6, 0.6, 1, 1)
+rim_energy = 0.35
+rim_angle_degrees = Vector2(-22, 165)
+
+[sub_resource type="Resource" id="shade"]
+script = ExtResource("light")
+id = &"welt_ultimate_shade"
+sky_energy = 0.0
+rim_on_surfaces = 0.0
+rim_specular = 0.0
+exposure = 0.7
+agx_white = 16.29
+agx_contrast = 1.4
+saturation = 1.12
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.08
+glow_hdr_threshold = 0.9
+floor_glow = 0.0
+ambient_color = Color(0.1, 0.07, 0.09, 1)
+ambient_energy = 0.12
+key_color = Color(0.4, 0.3, 0.3, 1)
+key_energy = 0.05
+key_angle_degrees = Vector2(-38, -15)
+rim_color = Color(1, 0.8, 0.5, 1)
+rim_energy = 0.4
+rim_angle_degrees = Vector2(-22, 165)
+
+[sub_resource type="Resource" id="k0"]
+script = ExtResource("key")
+at = 0
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("cast")
+
+[sub_resource type="Resource" id="k1"]
+script = ExtResource("key")
+at = 0.12
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("cast")
+
+[sub_resource type="Resource" id="k2"]
+script = ExtResource("key")
+at = 0.32
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("red")
+
+[sub_resource type="Resource" id="k3"]
+script = ExtResource("key")
+at = 0.68
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("red")
+
+[sub_resource type="Resource" id="k4"]
+script = ExtResource("key")
+at = 0.72
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("burst")
+
+[sub_resource type="Resource" id="k5"]
+script = ExtResource("key")
+at = 0.97
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("burst")
+
+[sub_resource type="Resource" id="k6"]
+script = ExtResource("key")
+at = 0.97
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("violet")
+
+[sub_resource type="Resource" id="k7"]
+script = ExtResource("key")
+at = 1.15
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("violet")
+
+[sub_resource type="Resource" id="k8"]
+script = ExtResource("key")
+at = 1.27
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("yellow")
+
+[sub_resource type="Resource" id="k9"]
+script = ExtResource("key")
+at = 2.25
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("yellow")
+
+[sub_resource type="Resource" id="k10"]
+script = ExtResource("key")
+at = 2.6
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("off")
+
+[sub_resource type="Resource" id="k11"]
+script = ExtResource("key")
+at = 4.77
+sky_top = Color(0.003, 0.001, 0.006, 1)
+sky_middle = Color(0.003, 0.001, 0.006, 1)
+sky_horizon = Color(0.003, 0.001, 0.006, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.002, 0.0, 0.004, 1)
+pool = Color(0.002, 0.0, 0.004, 1)
+pool_metres = 7.0
+light = SubResource("off")
+
+[sub_resource type="Resource" id="k12"]
+script = ExtResource("key")
+at = 4.77
+sky_top = Color(0.012, 0.002, 0.03, 1)
+sky_middle = Color(0.012, 0.002, 0.03, 1)
+sky_horizon = Color(0.012, 0.002, 0.03, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.01, 0.002, 0.022, 1)
+pool = Color(0.01, 0.002, 0.022, 1)
+pool_metres = 7.0
+light = SubResource("face")
+
+[sub_resource type="Resource" id="k13"]
+script = ExtResource("key")
+at = 5.32
+sky_top = Color(0.012, 0.002, 0.03, 1)
+sky_middle = Color(0.012, 0.002, 0.03, 1)
+sky_horizon = Color(0.012, 0.002, 0.03, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.01, 0.002, 0.022, 1)
+pool = Color(0.01, 0.002, 0.022, 1)
+pool_metres = 7.0
+light = SubResource("face")
+
+[sub_resource type="Resource" id="k14"]
+script = ExtResource("key")
+at = 5.32
+sky_top = Color(0.5, 0.42, 0.42, 1)
+sky_middle = Color(0.75, 0.66, 0.64, 1)
+sky_horizon = Color(0.95, 0.88, 0.84, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.95, 0.92, 0.9, 1)
+pool = Color(0.95, 0.92, 0.9, 1)
+pool_metres = 7.0
+light = SubResource("shade")
+
+[sub_resource type="Resource" id="k15"]
+script = ExtResource("key")
+at = 5.45
+sky_top = Color(0.5, 0.42, 0.42, 1)
+sky_middle = Color(0.75, 0.66, 0.64, 1)
+sky_horizon = Color(0.95, 0.88, 0.84, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.95, 0.92, 0.9, 1)
+pool = Color(0.95, 0.92, 0.9, 1)
+pool_metres = 7.0
+light = SubResource("shade")
+
+[sub_resource type="Resource" id="k16"]
+script = ExtResource("key")
+at = 5.95
+sky_top = Color(0.02, 0.025, 0.05, 1)
+sky_middle = Color(0.05, 0.05, 0.08, 1)
+sky_horizon = Color(0.16, 0.14, 0.17, 1)
+stars = 0.0
+clouds = 0.0
+cloud_color = Color(0, 0, 0, 1)
+cloud_light = Color(0, 0, 0, 1)
+ground = Color(0.3, 0.29, 0.3, 1)
+pool = Color(0.3, 0.29, 0.3, 1)
+pool_metres = 7.0
+light = SubResource("shade")
+
+[resource]
+script = ExtResource("1")
+start = 0.0
+end = 6.85
+in_seconds = 0.0
+out_seconds = 1.1
+keys = Array[ExtResource("key")]([SubResource("k0"), SubResource("k1"), SubResource("k2"), SubResource("k3"), SubResource("k4"), SubResource("k5"), SubResource("k6"), SubResource("k7"), SubResource("k8"), SubResource("k9"), SubResource("k10"), SubResource("k11"), SubResource("k12"), SubResource("k13"), SubResource("k14"), SubResource("k15"), SubResource("k16")])
+cloud_speed = 0.0
+cloud_size = 1.0
+ground_grain = 0.5
