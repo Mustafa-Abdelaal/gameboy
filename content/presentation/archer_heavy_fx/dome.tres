@@ -18,7 +18,7 @@ shader_parameter/color_body = Color(0.75, 0.06, 0.13, 1)
 shader_parameter/color_edge = Color(0.25, 0, 0.05, 1)
 shader_parameter/glow = 0.8
 shader_parameter/glow_fall = 2.6
-shader_parameter/intensity = 1.0
+shader_parameter/intensity = 1.6
 shader_parameter/cover = 0.3
 shader_parameter/floor_cut = 0
 
@@ -27,13 +27,13 @@ script = ExtResource("layer")
 name = &"sky_glow"
 material = SubResource("m0")
 shape = 0
-delay = 0
-life = 0.8
+delay = 0.0
+life = 1.52
 size_start = 12
 size_end = 14
 offset = Vector3(0, 1.8, 0)
 fade_in = 0.05
-fade_out = 0.2
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = -2
@@ -59,13 +59,13 @@ script = ExtResource("layer")
 name = &"low_cloud_a"
 material = SubResource("m1")
 shape = 0
-delay = 0
-life = 0.8
+delay = 0.0
+life = 1.52
 size_start = 5.5
 size_end = 6
 offset = Vector3(-5.6, 0.3, 2.5)
 fade_in = 0.1
-fade_out = 0.2
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m2"]
 render_priority = -2
@@ -91,13 +91,13 @@ script = ExtResource("layer")
 name = &"low_cloud_b"
 material = SubResource("m2")
 shape = 0
-delay = 0
-life = 0.8
+delay = 0.0
+life = 1.52
 size_start = 5.5
 size_end = 6
 offset = Vector3(5.6, 0.3, 2.5)
 fade_in = 0.1
-fade_out = 0.2
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m3"]
 render_priority = 0
@@ -106,8 +106,8 @@ shader_parameter/color_heart = Color(1.3, 0.72, 0.13, 1)
 shader_parameter/color_skin = Color(0.9, 0.09, 0.14, 1)
 shader_parameter/color_deep = Color(0.32, 0.01, 0.05, 1)
 shader_parameter/color_vein = Color(1, 0.72, 0.55, 1)
-shader_parameter/heart_energy = 2.5
-shader_parameter/vein_energy = 2.2
+shader_parameter/heart_energy = 4.0
+shader_parameter/vein_energy = 3.0
 shader_parameter/heart_size = 0.32
 shader_parameter/heart_low = -0.25
 shader_parameter/veins = 10
@@ -121,13 +121,13 @@ script = ExtResource("layer")
 name = &"dome"
 material = SubResource("m3")
 shape = 2
-delay = 0
-life = 0.8
+delay = 0.0
+life = 1.52
 size_start = 4.2
 size_end = 6.0
 grow_power = 5
 fade_in = 0.04
-fade_out = 0.06
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 1
@@ -152,15 +152,15 @@ script = ExtResource("layer")
 name = &"disc_low"
 material = SubResource("m4")
 shape = 1
-delay = 0.03
-life = 0.77
+delay = 0.057
+life = 1.463
 size_start = 8
 size_end = 12
 offset = Vector3(0, 3.4, 0)
 rotation_degrees = Vector3(7, 0, -5)
 grow_power = 4
 fade_in = 0.08
-fade_out = 0.08
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m5"]
 render_priority = 1
@@ -185,15 +185,15 @@ script = ExtResource("layer")
 name = &"disc_high"
 material = SubResource("m5")
 shape = 1
-delay = 0.05
-life = 0.75
+delay = 0.095
+life = 1.425
 size_start = 9
 size_end = 16
 offset = Vector3(0, 4.7, 0)
 rotation_degrees = Vector3(-6, 0, 6)
 grow_power = 4
 fade_in = 0.08
-fade_out = 0.08
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m6"]
 render_priority = 2
@@ -217,8 +217,8 @@ script = ExtResource("layer")
 name = &"band_high"
 material = SubResource("m6")
 shape = 3
-delay = 0.04
-life = 0.76
+delay = 0.076
+life = 1.444
 size_start = 5.4
 size_end = 7.0
 height = 0.7
@@ -226,7 +226,7 @@ offset = Vector3(0, 1.9, 0)
 rotation_degrees = Vector3(-5, 0, 4)
 grow_power = 4
 fade_in = 0.08
-fade_out = 0.08
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m7"]
 render_priority = 3
@@ -251,15 +251,15 @@ script = ExtResource("layer")
 name = &"rocks"
 material = SubResource("m7")
 shape = 4
-delay = 0
-life = 0.8
+delay = 0.0
+life = 1.52
 size_start = 1
 size_end = 1
 offset = Vector3(0, 0.8, 0)
 count = 90
 seed_value = 3
 fade_in = 0
-fade_out = 0.08
+fade_out = 0.35
 mesh = ExtResource("rock")
 
 [sub_resource type="ShaderMaterial" id="m8"]
@@ -285,15 +285,15 @@ script = ExtResource("layer")
 name = &"embers"
 material = SubResource("m8")
 shape = 5
-delay = 0
-life = 0.8
+delay = 0.0
+life = 1.52
 size_start = 1
 size_end = 1
 offset = Vector3(0, 0.6, 0)
 count = 80
 seed_value = 11
 fade_in = 0
-fade_out = 0.08
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m9"]
 render_priority = 3
@@ -318,15 +318,15 @@ script = ExtResource("layer")
 name = &"rocks_hanging"
 material = SubResource("m9")
 shape = 4
-delay = 0.05
-life = 0.8
+delay = 0.095
+life = 1.52
 size_start = 1
 size_end = 1
 mesh = ExtResource("rock")
 count = 70
 seed_value = 21
 fade_in = 0
-fade_out = 0.05
+fade_out = 0.35
 
 [sub_resource type="ShaderMaterial" id="m10"]
 render_priority = 2
@@ -350,8 +350,8 @@ script = ExtResource("layer")
 name = &"band_low"
 material = SubResource("m10")
 shape = 3
-delay = 0.04
-life = 0.76
+delay = 0.076
+life = 1.444
 size_start = 5.4
 size_end = 7.0
 height = 0.5
@@ -359,7 +359,7 @@ offset = Vector3(0, 0.9, 0)
 rotation_degrees = Vector3(4, 0, -3)
 grow_power = 4
 fade_in = 0.08
-fade_out = 0.08
+fade_out = 0.35
 
 [resource]
 script = ExtResource("look")

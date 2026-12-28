@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/archer/heavy/archer_heavy_light.gdshader" id="light"]
+[ext_resource type="Shader" path="res://assets/effects/archer/heavy/archer_heavy_front.gdshader" id="front"]
+
+[sub_resource type="ShaderMaterial" id="look_0"]
+render_priority = -4
+shader = ExtResource("light")
+shader_parameter/pierce_at = 2.783333333333333
+shader_parameter/blast_at = 3.0833333333333335
+shader_parameter/calm_at = 4.05
+shader_parameter/gone_at = 4.9
+shader_parameter/scar_gone_at = 5.2
+
+[sub_resource type="QuadMesh" id="mesh_0"]
+material = SubResource("look_0")
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="look_1"]
+render_priority = 110
+shader = ExtResource("front")
+shader_parameter/release_at = 1.95
+shader_parameter/ride_at = 2.37
+shader_parameter/pierce_at = 2.783333333333333
+shader_parameter/ink_at = 3.0
+shader_parameter/blast_at = 3.0833333333333335
+
+[sub_resource type="QuadMesh" id="mesh_1"]
+material = SubResource("look_1")
+size = Vector2(1, 1)
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 5.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 5.3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sheet1:instance_shader_parameters/age")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 5.3]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherHeavyFrame" type="Node3D"]
+metadata/warm_up = true
+
+[node name="Sheet0" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+custom_aabb = AABB(-60, -60, -60, 120, 120, 120)
+mesh = SubResource("mesh_0")
+instance_shader_parameters/age = 0.0
+
+[node name="Sheet1" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+custom_aabb = AABB(-60, -60, -60, 120, 120, 120)
+mesh = SubResource("mesh_1")
+instance_shader_parameters/age = 0.0
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"
