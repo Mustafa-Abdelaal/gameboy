@@ -118,3 +118,27 @@ Frame 0 is the second meteor's impact. The first impact deals the smaller part o
 | 60 to 128 | Dust settles on a ruined field. Close-up, orange glow in his eyes, the faintest smirk; pulls back while he lowers his hand and turns away a little | No voice. Quiet |
 
 The rocks are dark grey with white torn air: no lava, no flames. The glow comes from the explosions only. The damage to the arena shows until the move ends, then the arena is as before.
+
+## Fluid movement (28 December): shot table
+
+What happens, the number of hits, the length and the moment of every hit stay. Only the movement changes. "Stop" means
+the body turns slower than 6 degrees a second, "jump" a change of more than 150 degrees a second in one picture
+(`tools/anim/fluid_probe.sh`, how to read it: `docs/animation/fluidity.md`). Times are seconds into the move. The
+reference is the anime footage of his light and his Susanoo in `inbox/madara/footage/`: there the head tips and the hair
+sways even while he only talks, the hands rise into a sign without stopping, and his outline keeps moving while he blows.
+
+| Move | Moment | What is stiff now (measured) | What ours will do |
+|---|---|---|---|
+| All | the whole time | his long hair is one hard block: its bones are in no cloth list | the hair swings like his cape does |
+| Basic | 0-1.1, he looks and vanishes | body stops for 1.1 s, camera stands, cape hangs still | he breathes, shifts his weight and lowers his chin; the camera drifts closer; he lands on soft knees |
+| Basic | 1.2-2.1, draw and strike | six stitched pieces: jumps of 875, 1800 and 5516 degrees a second, and the clip goes back in time once | one unbroken draw that keeps winding up slowly, then one sweep |
+| Basic | 2.1-2.3, the hit | a full stop for 0.2 s, then a jump of 1928 | the hit slows him to a third of his pace; the fan swings on |
+| Basic | 2.7, home | a jump of 4037 in plain sight, because the clip is behind the camera | he is back in his idle before he is shown again |
+| Light | 0.7-1.7, the signs | the hands stop dead between two signs (body 3-18 degrees a second) | the hands drift on through each sign and leave early for the next; head and chest move with them |
+| Light | 1.7-3.0, the blow | he blows like a statue (10-23) | he rocks against the push of the fire, the shoulders empty slowly |
+| Light | 0.9-1.05 and 2.2 | the camera jerks (2.4 m/s in one picture) | softer way between the same shots |
+| Heavy | 0.4-1.15 and after each blow | body stops 6 times (0.63 s), cape with it | slow weight shift, breath and head; the blows push him less hard to a stop |
+| Heavy | the giant between blows | arms held in one identical pose | arms sway and sink a little while they wait; blades land on the same frames |
+| Heavy | six camera moves | each slows to nothing before the cut (1.0, 1.8, 2.7, 3.5) | every shot is already moving after its cut and still moves into the next |
+| Ultimate | 1.5-6.8 | a statue with one hand up for 5.3 s; everything stands still in 54 pictures | he breathes, sways, his head follows the rocks and the cape blows |
+| Idle, light hit, heavy hit, defeat, victory | | not measured yet | after the four moves, if there is room |
