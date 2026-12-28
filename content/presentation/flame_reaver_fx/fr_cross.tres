@@ -8,14 +8,16 @@
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_slash.gdshader" id="slash"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_disk.gdshader" id="disk"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/flake.obj" id="o_flake"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
 render_priority = 8
 shader = ExtResource("tex")
 shader_parameter/face_camera = 1
-shader_parameter/color_dark = Color(0.2, 0.03, 0.36, 1)
-shader_parameter/color_mid = Color(0.2, 0.03, 0.36, 1)
-shader_parameter/color_hot = Color(0.2, 0.03, 0.36, 1)
+shader_parameter/color_dark = Color(0.075, 0.035, 0.24, 1)
+shader_parameter/color_mid = Color(0.075, 0.035, 0.24, 1)
+shader_parameter/color_hot = Color(0.075, 0.035, 0.24, 1)
 shader_parameter/opacity = 0.94
 shader_parameter/additive = 0.0
 shader_parameter/noise_tex = ExtResource("t_cloud_noise")
@@ -31,7 +33,7 @@ life = 0.62
 size_start = 14
 size_end = 14
 grow_power = 2
-fade_in = 0.05
+fade_in = 0.02
 fade_out = 0
 offset = Vector3(0, 0, -0.6)
 
@@ -39,10 +41,10 @@ offset = Vector3(0, 0, -0.6)
 render_priority = 9
 shader = ExtResource("sprite")
 shader_parameter/kind = 0
-shader_parameter/color_a = Color(0.54, 0.06, 1, 1)
-shader_parameter/color_b = Color(0.22, 0.02, 0.44, 1)
-shader_parameter/intensity = 0.7
-shader_parameter/falloff = 2.4
+shader_parameter/color_a = Color(0.4, 0.26, 1, 1)
+shader_parameter/color_b = Color(0.26, 0.08, 0.7, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/falloff = 2.0
 
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("layer")
@@ -51,8 +53,8 @@ material = SubResource("m1")
 shape = 0
 delay = 0
 life = 0.62
-size_start = 1.5
-size_end = 2.3
+size_start = 3.4
+size_end = 5
 grow_power = 2
 fade_in = 0.05
 fade_out = 0
@@ -94,10 +96,10 @@ render_priority = 10
 shader = ExtResource("sprite")
 shader_parameter/kind = 6
 shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
-shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.46, 0.2, 1, 1)
 shader_parameter/intensity = 1.6
 shader_parameter/falloff = 2.2
-shader_parameter/width = 0.016
+shader_parameter/width = 0.022
 shader_parameter/streak_angle = 30.0
 shader_parameter/streak_rim = 0.0
 shader_parameter/streak_rim_width = 0.5
@@ -125,7 +127,7 @@ shader_parameter/color_a = Color(1, 1, 1, 1)
 shader_parameter/color_b = Color(0.88, 0.68, 1, 1)
 shader_parameter/intensity = 4.5
 shader_parameter/falloff = 2.0
-shader_parameter/width = 0.005
+shader_parameter/width = 0.008
 shader_parameter/streak_angle = 30.0
 shader_parameter/streak_rim = 0.0
 shader_parameter/streak_rim_width = 0.6
@@ -150,14 +152,14 @@ render_priority = 11
 shader = ExtResource("sprite")
 shader_parameter/kind = 6
 shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
-shader_parameter/intensity = 3.2
+shader_parameter/color_b = Color(0.84, 0.78, 1, 1)
+shader_parameter/intensity = 4.5
 shader_parameter/falloff = 1.8
-shader_parameter/width = 0.005
+shader_parameter/width = 0.012
 shader_parameter/streak_angle = 90.0
 shader_parameter/streak_rim = 0.0
 shader_parameter/streak_rim_width = 0.5
-shader_parameter/streak_wobble = 0.03
+shader_parameter/streak_wobble = 0.02
 shader_parameter/speed = 9.0
 
 [sub_resource type="Resource" id="l5"]
@@ -167,8 +169,8 @@ material = SubResource("m5")
 shape = 0
 delay = 0
 life = 0.62
-size_start = 2.4
-size_end = 4.6
+size_start = 3.0
+size_end = 5.6
 grow_power = 5
 fade_in = 0.04
 fade_out = 0.12
@@ -206,7 +208,7 @@ render_priority = 12
 shader = ExtResource("sprite")
 shader_parameter/kind = 0
 shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.46, 0.2, 1, 1)
 shader_parameter/intensity = 6.0
 shader_parameter/falloff = 2.2
 
@@ -217,8 +219,8 @@ material = SubResource("m7")
 shape = 0
 delay = 0
 life = 0.62
-size_start = 0.5
-size_end = 1.05
+size_start = 0.6
+size_end = 1.0
 grow_power = 4
 fade_in = 0.03
 fade_out = 0.1
@@ -234,10 +236,10 @@ shader_parameter/burst_drag = 1.5
 shader_parameter/fall = 0.0
 shader_parameter/stagger = 0.1
 shader_parameter/size_min = 0.01
-shader_parameter/size_max = 0.035
+shader_parameter/size_max = 0.05
 shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
-shader_parameter/intensity = 3.0
+shader_parameter/color_b = Color(0.46, 0.2, 1, 1)
+shader_parameter/intensity = 4.0
 shader_parameter/stretch = 1.4
 shader_parameter/max_length = 0.5
 
@@ -253,7 +255,7 @@ size_end = 1
 grow_power = 2
 fade_in = 0
 fade_out = 0.2
-count = 60
+count = 130
 seed_value = 13
 
 [sub_resource type="ShaderMaterial" id="m9"]
@@ -261,10 +263,10 @@ render_priority = 10
 shader = ExtResource("sprite")
 shader_parameter/kind = 6
 shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
-shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.46, 0.2, 1, 1)
 shader_parameter/intensity = 1.6
 shader_parameter/falloff = 2.2
-shader_parameter/width = 0.016
+shader_parameter/width = 0.022
 shader_parameter/streak_angle = 150.0
 shader_parameter/streak_rim = 0.0
 shader_parameter/streak_rim_width = 0.5
@@ -292,7 +294,7 @@ shader_parameter/color_a = Color(1, 1, 1, 1)
 shader_parameter/color_b = Color(0.88, 0.68, 1, 1)
 shader_parameter/intensity = 4.5
 shader_parameter/falloff = 2.0
-shader_parameter/width = 0.005
+shader_parameter/width = 0.008
 shader_parameter/streak_angle = 150.0
 shader_parameter/streak_rim = 0.0
 shader_parameter/streak_rim_width = 0.6
@@ -312,6 +314,120 @@ grow_power = 5
 fade_in = 0.04
 fade_out = 0.12
 
+[sub_resource type="ShaderMaterial" id="mx_upright_glow"]
+render_priority = 10
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(0.84, 0.78, 1, 1)
+shader_parameter/color_b = Color(0.46, 0.2, 1, 1)
+shader_parameter/intensity = 1.1
+shader_parameter/falloff = 2.2
+shader_parameter/width = 0.02
+shader_parameter/streak_angle = 90.0
+shader_parameter/streak_rim = 0.0
+shader_parameter/streak_rim_width = 0.5
+shader_parameter/streak_wobble = 0.012
+shader_parameter/speed = 6.0
+
+[sub_resource type="Resource" id="lx_upright_glow"]
+script = ExtResource("layer")
+name = &"upright_glow"
+material = SubResource("mx_upright_glow")
+shape = 0
+delay = 0
+life = 0.62
+size_start = 3.2
+size_end = 5.8
+grow_power = 5
+fade_in = 0.04
+fade_out = 0.12
+
+[sub_resource type="ShaderMaterial" id="mx_rays"]
+render_priority = 11
+shader = ExtResource("sprite")
+shader_parameter/kind = 1
+shader_parameter/color_a = Color(0.75, 0.62, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.22, 1, 1)
+shader_parameter/intensity = 0.8
+shader_parameter/falloff = 1.9
+shader_parameter/detail = 34.0
+shader_parameter/speed = 2.0
+
+[sub_resource type="Resource" id="lx_rays"]
+script = ExtResource("layer")
+name = &"rays"
+material = SubResource("mx_rays")
+shape = 0
+delay = 0
+life = 0.62
+size_start = 3.0
+size_end = 5.0
+grow_power = 4
+fade_in = 0.03
+fade_out = 0.1
+offset = Vector3(0, 0, -0.1)
+
+[sub_resource type="ShaderMaterial" id="mx_rays_fine"]
+render_priority = 11
+shader = ExtResource("sprite")
+shader_parameter/kind = 1
+shader_parameter/color_a = Color(0.75, 0.62, 1, 1)
+shader_parameter/color_b = Color(0.42, 0.22, 1, 1)
+shader_parameter/intensity = 0.6
+shader_parameter/falloff = 2.2
+shader_parameter/detail = 80.0
+shader_parameter/speed = 2.0
+
+[sub_resource type="Resource" id="lx_rays_fine"]
+script = ExtResource("layer")
+name = &"rays_fine"
+material = SubResource("mx_rays_fine")
+shape = 0
+delay = 0
+life = 0.62
+size_start = 4.2
+size_end = 7.0
+grow_power = 4
+fade_in = 0.03
+fade_out = 0.1
+offset = Vector3(0, 0, -0.1)
+
+[sub_resource type="ShaderMaterial" id="mx_shards"]
+render_priority = 13
+shader = ExtResource("chunks")
+shader_parameter/motion = 2
+shader_parameter/radius_min = 0.7
+shader_parameter/radius_max = 2.0
+shader_parameter/burst_speed = 4.0
+shader_parameter/burst_drag = 1.6
+shader_parameter/fall = 0.0
+shader_parameter/upward_bias = 0.0
+shader_parameter/stagger = 0.05
+shader_parameter/size_min = 0.03
+shader_parameter/size_max = 0.15
+shader_parameter/color_dark = Color(0.05, 0.025, 0.17, 1)
+shader_parameter/color_lit = Color(0.3, 0.2, 0.7, 1)
+shader_parameter/color_edge = Color(0.75, 0.6, 1, 1)
+shader_parameter/edge_intensity = 2.5
+shader_parameter/tumble = 6.0
+
+[sub_resource type="Resource" id="lx_shards"]
+script = ExtResource("layer")
+name = &"shards"
+material = SubResource("mx_shards")
+shape = 4
+delay = 0
+life = 0.62
+size_start = 1
+size_end = 1
+grow_power = 2
+fade_in = 0
+fade_out = 0.1
+offset = Vector3(0, 0, 0.3)
+count = 46
+seed_value = 21
+mesh = ExtResource("o_flake")
+
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l9"), SubResource("l10"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l9"), SubResource("l10"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("lx_upright_glow"), SubResource("lx_rays"), SubResource("lx_rays_fine"), SubResource("lx_shards")])

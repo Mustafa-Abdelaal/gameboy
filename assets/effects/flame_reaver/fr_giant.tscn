@@ -6,3 +6,10 @@
 [node name="FrGiant" type="Node3D"]
 script = ExtResource("1")
 look = ExtResource("2")
+
+[node name="Fill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.6, 3.4)
+light_color = Color(0.74, 0.68, 1, 1)
+light_energy = 7.0
+light_specular = 0.2
+omni_range = 9.0

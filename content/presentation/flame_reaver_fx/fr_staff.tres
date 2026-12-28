@@ -1,0 +1,189 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[sub_resource type="ShaderMaterial" id="mx_beam_haze"]
+render_priority = 1
+shader = ExtResource("tex")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.4294
+shader_parameter/color_dark = Color(0.46, 0.2, 1, 1)
+shader_parameter/color_mid = Color(0.46, 0.2, 1, 1)
+shader_parameter/color_hot = Color(0.46, 0.2, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/view_push = 0.25
+shader_parameter/intensity = 0.5
+shader_parameter/opacity = 1.0
+shader_parameter/side_fade = 0.5
+shader_parameter/inner_fade = 0.4
+shader_parameter/outer_fade = 0.4
+shader_parameter/noise_st = Vector4(0.4, 1.2, 0, 0)
+shader_parameter/noise_scroll = Vector2(1, 9)
+shader_parameter/noise_bite = 0.6
+
+[sub_resource type="Resource" id="lx_beam_haze"]
+script = ExtResource("layer")
+name = &"beam_haze"
+material = SubResource("mx_beam_haze")
+shape = 0
+delay = 0
+life = 3.37
+size_start = 2.89
+size_end = 2.89
+grow_power = 1
+fade_in = 0.01
+fade_out = 0.08
+rotation_degrees = Vector3(90, 0, 0)
+offset = Vector3(0, 0, 0.45)
+
+[sub_resource type="ShaderMaterial" id="mx_beam_flame0"]
+render_priority = 2
+shader = ExtResource("tex")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.1426
+shader_parameter/color_dark = Color(0.52, 0.26, 1, 1)
+shader_parameter/color_mid = Color(0.52, 0.26, 1, 1)
+shader_parameter/color_hot = Color(0.52, 0.26, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/view_push = 0.25
+shader_parameter/intensity = 1.9
+shader_parameter/opacity = 1.0
+shader_parameter/side_fade = 0.5
+shader_parameter/inner_fade = 0.3
+shader_parameter/outer_fade = 0.3
+shader_parameter/noise_st = Vector4(0.7, 4.5, 0.0, 0)
+shader_parameter/noise_scroll = Vector2(2.5, 16)
+shader_parameter/noise_bite = 1.0
+
+[sub_resource type="Resource" id="lx_beam_flame0"]
+script = ExtResource("layer")
+name = &"beam_flame0"
+material = SubResource("mx_beam_flame0")
+shape = 0
+delay = 0
+life = 3.37
+size_start = 2.81
+size_end = 2.81
+grow_power = 1
+fade_in = 0.01
+fade_out = 0.08
+rotation_degrees = Vector3(90, 0, 0)
+offset = Vector3(0, -0.05, 0.45)
+
+[sub_resource type="ShaderMaterial" id="mx_beam_core0"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.0509
+shader_parameter/color_dark = Color(0.86, 0.76, 1, 1)
+shader_parameter/color_mid = Color(0.86, 0.76, 1, 1)
+shader_parameter/color_hot = Color(0.86, 0.76, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/view_push = 0.25
+shader_parameter/intensity = 2.6
+shader_parameter/opacity = 1.0
+shader_parameter/side_fade = 0.5
+shader_parameter/inner_fade = 0.25
+shader_parameter/outer_fade = 0.25
+shader_parameter/noise_st = Vector4(0.3, 5, 0.4, 0)
+shader_parameter/noise_scroll = Vector2(1.5, -20)
+shader_parameter/noise_bite = 1.0
+
+[sub_resource type="Resource" id="lx_beam_core0"]
+script = ExtResource("layer")
+name = &"beam_core0"
+material = SubResource("mx_beam_core0")
+shape = 0
+delay = 0
+life = 3.37
+size_start = 2.75
+size_end = 2.75
+grow_power = 1
+fade_in = 0.01
+fade_out = 0.08
+rotation_degrees = Vector3(90, 0, 0)
+offset = Vector3(0, -0.05, 0.45)
+
+[sub_resource type="ShaderMaterial" id="mx_beam_flame1"]
+render_priority = 2
+shader = ExtResource("tex")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.1426
+shader_parameter/color_dark = Color(0.52, 0.26, 1, 1)
+shader_parameter/color_mid = Color(0.52, 0.26, 1, 1)
+shader_parameter/color_hot = Color(0.52, 0.26, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/view_push = 0.25
+shader_parameter/intensity = 1.9
+shader_parameter/opacity = 1.0
+shader_parameter/side_fade = 0.5
+shader_parameter/inner_fade = 0.3
+shader_parameter/outer_fade = 0.3
+shader_parameter/noise_st = Vector4(0.7, 4.5, 0.3, 0)
+shader_parameter/noise_scroll = Vector2(2.5, -18)
+shader_parameter/noise_bite = 1.0
+
+[sub_resource type="Resource" id="lx_beam_flame1"]
+script = ExtResource("layer")
+name = &"beam_flame1"
+material = SubResource("mx_beam_flame1")
+shape = 0
+delay = 0
+life = 3.37
+size_start = 2.81
+size_end = 2.81
+grow_power = 1
+fade_in = 0.01
+fade_out = 0.08
+rotation_degrees = Vector3(90, 0, 0)
+offset = Vector3(0, 0.07, 0.45)
+
+[sub_resource type="ShaderMaterial" id="mx_beam_core1"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.0509
+shader_parameter/color_dark = Color(0.86, 0.76, 1, 1)
+shader_parameter/color_mid = Color(0.86, 0.76, 1, 1)
+shader_parameter/color_hot = Color(0.86, 0.76, 1, 1)
+shader_parameter/additive = 1.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/view_push = 0.25
+shader_parameter/intensity = 2.6
+shader_parameter/opacity = 1.0
+shader_parameter/side_fade = 0.5
+shader_parameter/inner_fade = 0.25
+shader_parameter/outer_fade = 0.25
+shader_parameter/noise_st = Vector4(0.3, 5, 0.7, 0)
+shader_parameter/noise_scroll = Vector2(1.5, 22)
+shader_parameter/noise_bite = 1.0
+
+[sub_resource type="Resource" id="lx_beam_core1"]
+script = ExtResource("layer")
+name = &"beam_core1"
+material = SubResource("mx_beam_core1")
+shape = 0
+delay = 0
+life = 3.37
+size_start = 2.75
+size_end = 2.75
+grow_power = 1
+fade_in = 0.01
+fade_out = 0.08
+rotation_degrees = Vector3(90, 0, 0)
+offset = Vector3(0, 0.07, 0.45)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("lx_beam_haze"), SubResource("lx_beam_flame0"), SubResource("lx_beam_core0"), SubResource("lx_beam_flame1"), SubResource("lx_beam_core1")])

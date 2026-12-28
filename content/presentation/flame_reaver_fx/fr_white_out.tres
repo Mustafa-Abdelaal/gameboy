@@ -12,7 +12,7 @@ shader_parameter/face_camera = 1
 shader_parameter/color_dark = Color(1, 1, 1, 1)
 shader_parameter/color_mid = Color(1, 1, 1, 1)
 shader_parameter/color_hot = Color(1, 1, 1, 1)
-shader_parameter/intensity = 6.0
+shader_parameter/intensity = 60.0
 shader_parameter/opacity = 1.0
 shader_parameter/additive = 0.0
 shader_parameter/noise_tex = ExtResource("t_cloud_noise")
@@ -29,7 +29,7 @@ size_start = 14
 size_end = 14
 grow_power = 2
 fade_in = 0
-fade_out = 0.3
+fade_out = 0.16
 
 [resource]
 script = ExtResource("look")

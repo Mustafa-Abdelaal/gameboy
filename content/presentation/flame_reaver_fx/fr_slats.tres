@@ -5,13 +5,15 @@
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
 [ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
 [ext_resource type="Mesh" path="res://assets/effects/flame_reaver/slat_row.obj" id="o_slat_row"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/slat_tips.obj" id="o_slat_tips"]
 
 [sub_resource type="ShaderMaterial" id="m0"]
 render_priority = 4
 shader = ExtResource("tex")
-shader_parameter/color_dark = Color(0.012, 0.008, 0.03, 1)
-shader_parameter/color_mid = Color(0.012, 0.008, 0.03, 1)
-shader_parameter/color_hot = Color(0.02, 0.012, 0.05, 1)
+shader_parameter/color_dark = Color(0.03, 0.022, 0.09, 1)
+shader_parameter/color_mid = Color(0.03, 0.022, 0.09, 1)
+shader_parameter/color_hot = Color(0.05, 0.04, 0.14, 1)
 shader_parameter/opacity = 1.0
 shader_parameter/additive = 0.0
 shader_parameter/noise_tex = ExtResource("t_cloud_noise")
@@ -25,23 +27,23 @@ shape = 10
 delay = 0
 life = 0.6
 size_start = 1.0
-size_end = 1.12
+size_end = 1.04
 grow_power = 1.4
-fade_in = 0.08
+fade_in = 0.05
 fade_out = 0.08
-offset = Vector3(0.55, 0.72, 0)
-rotation_degrees = Vector3(0, -22, 24)
-travel = Vector3(-1, -0.42, 0)
+offset = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+travel = Vector3(-0.25, 0.1, 0.3)
 mesh = ExtResource("o_slat_row")
 
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = 5
 shader = ExtResource("tex")
-shader_parameter/frame_width = 0.045
+shader_parameter/frame_width = 0.1
 shader_parameter/color_dark = Color(0, 0, 0, 1)
 shader_parameter/color_mid = Color(0.36, 0.14, 1, 1)
-shader_parameter/color_hot = Color(0.42, 0.2, 1, 1)
-shader_parameter/intensity = 1.0
+shader_parameter/color_hot = Color(0.5, 0.34, 1, 1)
+shader_parameter/intensity = 1.1
 shader_parameter/opacity = 0.9
 shader_parameter/additive = 1.0
 shader_parameter/side_fade = 0.0
@@ -56,15 +58,66 @@ shape = 10
 delay = 0
 life = 0.6
 size_start = 1.0
-size_end = 1.12
+size_end = 1.04
 grow_power = 1.4
-fade_in = 0.08
+fade_in = 0.05
 fade_out = 0.08
-offset = Vector3(0.55, 0.72, 0)
-rotation_degrees = Vector3(0, -22, 24)
-travel = Vector3(-1, -0.42, 0)
+offset = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+travel = Vector3(-0.25, 0.1, 0.3)
 mesh = ExtResource("o_slat_row")
+
+[sub_resource type="ShaderMaterial" id="mx_slats_light"]
+render_priority = 6
+shader = ExtResource("tex")
+shader_parameter/color_dark = Color(0.72, 0.66, 0.9, 1)
+shader_parameter/color_mid = Color(0.72, 0.66, 0.9, 1)
+shader_parameter/color_hot = Color(0.72, 0.66, 0.9, 1)
+shader_parameter/intensity = 0.95
+shader_parameter/opacity = 1.0
+shader_parameter/additive = 1.0
+shader_parameter/outer_fade = 1.0
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+
+[sub_resource type="Resource" id="lx_slats_light"]
+script = ExtResource("layer")
+name = &"slats_light"
+material = SubResource("mx_slats_light")
+shape = 10
+delay = 0
+life = 0.6
+size_start = 1.0
+size_end = 1.04
+grow_power = 1.4
+fade_in = 0.05
+fade_out = 0.08
+travel = Vector3(-0.25, 0.1, 0.3)
+mesh = ExtResource("o_slat_tips")
+
+[sub_resource type="ShaderMaterial" id="mx_ball"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.46, 0.2, 1, 1)
+shader_parameter/intensity = 4.0
+shader_parameter/falloff = 2.2
+
+[sub_resource type="Resource" id="lx_ball"]
+script = ExtResource("layer")
+name = &"ball"
+material = SubResource("mx_ball")
+shape = 0
+delay = 0
+life = 0.6
+size_start = 0.55
+size_end = 0.75
+grow_power = 1.4
+fade_in = 0.05
+fade_out = 0.08
+offset = Vector3(0.9, -0.75, -4.5)
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1")])
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("lx_slats_light"), SubResource("lx_ball")])
