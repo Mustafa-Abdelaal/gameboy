@@ -45,3 +45,19 @@ later shots need scenery and effects that we did not have.
 1. Play the recorded camera and body clip to 7.5 s; splash, then stance, then the clip; blows on Star Rail's moments.
 2. Background per shot: storm behind the dome, floor far below for the sky shot, light per shot.
 3. Effects: flames, sky swords, flying swords, wipe, rain, fireball. 4. Sound: his own exported sounds.
+
+## Run 2: what still differed, shot by shot (28 December)
+
+Pair the two films with **ours = Star Rail's film second - 1.40** (run 1's sheet used 1.20, so its pairs were 0.2 s apart).
+
+| Star Rail second | What Star Rail shows | What run 1 showed | What ours will show |
+|---|---|---|---|
+| 2.7-3.4 face | Head fills the height, tilted, dusk skin, dark violet-blue behind, thin line of light, gloved hand near the lens | Upright, farther back, flat bright blue arena | Recorded face camera, dark backdrop, line of light |
+| 3.6-4.5 dome | Low dome with bright cyan tufts, sparks, mist; gears barely visible; blue flames on the ground | Even thin ring, hard gears, black ground | Tufted rim, mist, faint gears, ground flames |
+| 4.7-7.4 sky | Silver two-tone blades, cyan edge and lightning, slivers rushing by; soft brown mist far below | Plaster-white blades, poster clouds, dark hill with a hard edge | Steel with its own paint, cyan edge, more slivers, mist to the horizon |
+| 7.45-8.0 sweep | Him large and left with a warm rim, orange-pink clouds, 8 thin blades with crisp cyan outlines | Upside-down clouds, white blades | Clouds the right way up, steel with cyan outline, warm rim |
+| 8.05-8.2 wipe | One blade covers the whole picture, cyan with white bands | A flat striped band with a pointed end | Full cover, then the blade shrinks away left |
+| 8.2-9.4 rain | Ten or more thick white-cored beams from every side meet at the enemy; swords, rocks, blue mist; last a fan of wide shafts | 2 to 6 thin grey tubes, cartoon puffs | Thick tapered beams, crowded, mist, planted swords, fan of shafts |
+| 9.4-9.7 burst | Black with a white crown, white with a black one, black with a white fan | Soft pink star on the normal scene | The same three drawings, full screen |
+| 9.7-10.4 fireball | Fire fills the picture, blue plume, black rocks, streaks | A small cartoon cloud to the side | Full-width fire, blue column, rocks, streaks |
+| after | Plain cut back to him | Empty arena | Cut home to him |
