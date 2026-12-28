@@ -1268,7 +1268,8 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: font is missing" % _label(p))
 	if not p.splash_path.contains("%s"):
 		problems.append("%s: splash_path needs a %%s for the hero id" % _label(p))
-	for field in ["columns", "tile_size", "weapon_tile_size", "name_font_size", "badge_side", "element_side",
+	for field in ["columns", "tile_size", "weapon_tile_size", "weapon_strip_height", "look_flash", "look_flash_time",
+			"kit_portrait_side", "kit_icon_side", "kit_more_fade", "page_closeness", "weapon_line_height", "name_font_size", "badge_side", "element_side",
 			"picked_border_width", "focus_border_width", "focus_corner_length", "view_size", "standin_side",
 			"view_name_font_size", "drag_degrees_per_pixel", "stick_degrees_per_second", "info_width",
 			"heading_font_size", "body_font_size", "caption_font_size", "stat_box_height", "kind_width",
@@ -1284,7 +1285,7 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 			"focus_gap", "shake_distance", "shake_time", "model_rest_time", "model_fade_time", "pop_stagger",
 			"pop_total", "subtitle_bottom", "chip_gap", "look_dim", "look_margin", "tile_tint", "badge_inset",
 			"tile_flash", "chip_on_light", "swap_rest_time", "swap_time", "swap_slide", "backdrop_share",
-			"info_edge_width", "slant_box_side"]:
+			"info_edge_width", "slant_box_side", "page_headroom", "page_side_fade", "page_details_dim"]:
 		if float(p.get(field)) < 0.0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
 	if p.blocked_opacity <= 0.0 or p.blocked_opacity > 1.0:

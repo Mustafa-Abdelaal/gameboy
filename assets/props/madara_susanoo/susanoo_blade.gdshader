@@ -16,20 +16,20 @@ uniform vec3 glow_color = vec3(0.01, 0.0, 1.5);
 uniform float tip = 9.2;
 uniform float pommel = 1.4;
 // how far the sharp edge and the back stand from the middle line where the blade is widest
-uniform float edge_width = 0.50;
-uniform float back_width = 0.44;
+uniform float edge_width = 0.60;
+uniform float back_width = 0.52;
 uniform float grip_width = 0.22;
 uniform float curve = 2.6;
 uniform float sway = 0.15;
 // how much of its width the fire eats out of the back and out of the sharp edge
-uniform float back_torn = 0.12;
+uniform float back_torn = 0.20;
 uniform float edge_torn = 0.0;
-uniform vec3 heart_color = vec3(1.0, 3.1, 4.2);
-uniform vec3 burst_heart = vec3(0.32, 2.5, 4.0);
+uniform vec3 heart_color = vec3(0.16, 1.55, 2.9);
+uniform vec3 burst_heart = vec3(0.16, 1.55, 2.9);
 uniform float glow_reach = 1.7;
-uniform float burst_size = 1.25;
+uniform float burst_size = 1.75;
 // how much further the fist's flame reaches along the blade than to the sides
-uniform float burst_long = 1.35;
+uniform float burst_long = 1.12;
 // the burst is drawn as if it were this much nearer, so it covers the fist
 uniform float burst_pull = 1.3;
 
@@ -99,8 +99,11 @@ void fragment() {
 		float flicker = 0.90 + 0.20 * noise3(vec3(TIME * 9.0, birth * 60.0, 2.0));
 		// torn into uneven tongues on every side, never twice the same
 		vec2 way = at / max(length(at), 0.01);
-		float tongue = noise3(vec3(way * 1.5, TIME * 6.0 + birth * 40.0)) * 0.6 + noise3(vec3(way * 3.0 + 4.0, TIME * 8.0 + birth * 25.0)) * 0.4;
-		inside = burst_size * flicker * (0.42 + 0.85 * tongue + 1.3 * (lick - 0.5)) - far;
+		float big = noise3(vec3(way * 2.1, TIME * 6.0 + birth * 40.0));
+		float small = noise3(vec3(way * 5.2 + 4.0, TIME * 9.0 + birth * 25.0));
+		// points, not waves: each tongue ends in a spike
+		float tongue = pow(1.0 - abs(big * 2.0 - 1.0), 1.5) * 0.55 + pow(1.0 - abs(small * 2.0 - 1.0), 1.5) * 0.45;
+		inside = burst_size * flicker * (0.52 + 0.62 * tongue + 0.45 * (lick - 0.5)) - far;
 	} else {
 		float torn = noise3(vec3(at.x * 2.4, at.y * 0.75 - TIME * 3.0, birth * 40.0)) * 0.6
 				+ noise3(vec3(at.x * 5.5, at.y * 1.7 - TIME * 4.5, 3.0)) * 0.4;
@@ -116,10 +119,10 @@ void fragment() {
 	float deep = smoothstep(0.01, 0.10, inside);
 	float mottle = cloud(vec3(at.x * 1.6, at.y * 0.6 - TIME * 2.0, 1.0));
 	vec3 hot = mix(blade_color, pale_color, deep);
-	if (COLOR.b > 0.5) {  // no hard rim: it swells from blue to a pale heart
-		flame = smoothstep(0.0, 0.26, inside);
-		hot = mix(blade_color, pale_color, smoothstep(0.08, 0.42, inside));
-		hot = mix(hot, burst_heart, smoothstep(0.35, 0.90, inside));
+	if (COLOR.b > 0.5) {  // a thin blue rim round a flat pale heart, as on the blade
+		flame = smoothstep(0.0, 0.07, inside);
+		hot = mix(blade_color, pale_color, smoothstep(0.05, 0.22, inside));
+		hot = mix(hot, burst_heart, smoothstep(0.16, 0.48, inside));
 	} else {
 		hot = mix(hot, heart_color, smoothstep(0.08, 0.30, inside) * mix(0.72, 1.0, smoothstep(0.25, 0.55, mottle)));
 	}

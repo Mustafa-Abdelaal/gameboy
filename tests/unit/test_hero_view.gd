@@ -107,6 +107,24 @@ func test_swapping_keeps_the_old_hero_until_the_next_is_ready() -> void:
 	assert_int(_on_show().size()).is_equal(1)  # only one model stays in memory
 
 
+## Another look of the same hero stands there solid and white at once; with the player's flashes off it just fades in.
+func test_another_look_flashes_unless_the_player_switched_flashes_off() -> void:
+	await _swapping_on(&"mash")
+	_view.closeness = 2.0
+	_view.flashes = true
+	var mash := _hero(&"mash")
+	for on: bool in [true, false]:
+		SaveStore.save_flashes(on)
+		var made := _view.models_built + 1
+		_view.show_hero(mash, mash.skins[1 if on else 2])
+		await _built(made)
+		var lit: Variant = (_view._model.material as ShaderMaterial).get_shader_parameter("flash")
+		assert_bool(lit != null).is_equal(on)
+		if on:
+			assert_float(_view._model.modulate.a).is_equal(1.0)
+	SaveStore.save_flashes(true)
+
+
 ## A look built on another look: its worn() is a new object every time it is asked for.
 func test_swapping_to_a_look_with_a_base_shows_it_once() -> void:
 	await _swapping_on(&"mash")
