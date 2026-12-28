@@ -937,8 +937,8 @@ pitch_random = 0.05
 [sub_resource type="Resource" id="knuckle_crack"]
 script = ExtResource("2_ent")
 key = &"knuckle_crack"
-path = "res://assets/audio/sfx/kenney/impactWood_heavy_001.ogg"
-volume_db = -9.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_turn_begin_luka_01.ogg"
+volume_db = -13.0
 pitch_random = 0.05
 layers = Array[StringName]([&"layer_knuckle_b", &"layer_knuckle_c", &"layer_knuckle_d"])
 cooldown = 0.1
@@ -946,28 +946,28 @@ cooldown = 0.1
 [sub_resource type="Resource" id="layer_knuckle_b"]
 script = ExtResource("2_ent")
 key = &"layer_knuckle_b"
-path = "res://assets/audio/sfx/kenney/tick_004.ogg"
-volume_db = 0.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_turn_begin_luka_02.ogg"
+volume_db = -10.5
 pitch_random = 0.05
-delay = 0.05
+delay = 0.0
 cooldown = 0.1
 
 [sub_resource type="Resource" id="layer_knuckle_c"]
 script = ExtResource("2_ent")
 key = &"layer_knuckle_c"
-path = "res://assets/audio/sfx/kenney/impactWood_heavy_002.ogg"
-volume_db = -12.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_turn_begin_luka_03.ogg"
+volume_db = -14.5
 pitch_random = 0.05
-delay = 0.09
+delay = 0.0
 cooldown = 0.1
 
 [sub_resource type="Resource" id="layer_knuckle_d"]
 script = ExtResource("2_ent")
 key = &"layer_knuckle_d"
-path = "res://assets/audio/sfx/kenney/tick_004.ogg"
-volume_db = -3.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_turn_begin_luka_04.ogg"
+volume_db = -12.5
 pitch_random = 0.05
-delay = 0.16
+delay = 0.07
 cooldown = 0.1
 
 [sub_resource type="Resource" id="e_ui_select"]
