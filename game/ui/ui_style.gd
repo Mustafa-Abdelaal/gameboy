@@ -47,6 +47,29 @@ extends Resource
 @export var pause_title_size: int
 @export var pause_row_height: float
 
+@export_group("Stamped word")
+@export var stamp_size: int
+@export var stamp_letter_time: float  ## one letter coming down
+@export var stamp_letter_step: float  ## the wait between one letter and the next
+@export var stamp_letter_grow: float  ## how big a letter starts
+@export var stamp_echo_offset: Vector2  ## the second print behind the letters
+
+@export_group("End of a battle")
+@export var result_sheet_time: float
+@export var result_sheet_slide: float  ## how far right the sheet starts
+@export var result_side: float  ## from the rows to the window's right side, at half its height
+@export var result_lead: float  ## from the sheet's leaning edge to the rows
+@export var result_edge_width: float
+@export var result_title_height: float
+@export var result_row_height: float
+@export var result_row_padding: float
+@export var result_hero_height: float
+@export var result_rows_at: float  ## when the first row under the title comes in
+@export var result_row_step: float
+@export var result_row_time: float
+@export var result_row_slide: float
+@export var result_count_time: float  ## the numbers counting up
+
 @export_group("Options and controls list")
 @export var section_heading_size: int
 @export var row_text_size: int

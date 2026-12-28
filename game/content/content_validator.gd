@@ -86,6 +86,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is StatusIcons:
 			problems.append_array(res.validate())
+		elif res is TeamBannerConfig:
+			_check_team_banner(res, problems)
 		elif res is TeamSelectConfig:
 			_check_team_select(res, problems)
 		elif res is AudioMap:
@@ -1295,6 +1297,24 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 		problems.append("%s: stick_deadzone must be 0 or more and below 1" % _label(p))
 
 
+## The team banner before a battle: its sizes and times, and the face boxes sit inside pictures that exist.
+static func _check_team_banner(p: TeamBannerConfig, problems: PackedStringArray) -> void:
+	for field in ["land_time", "land_step", "land_curve", "flash_time", "hold_time", "read_ahead_wait", "land_slide",
+			"small_share", "edge_width", "shade_height", "face_size", "face_middle", "name_size", "name_bottom"]:
+		if float(p.get(field)) <= 0.0:
+			problems.append("%s: %s must be above 0" % [_label(p), field])
+	for field in ["gap", "tint", "drift", "name_side"]:
+		if float(p.get(field)) < 0.0:
+			problems.append("%s: %s must not be negative" % [_label(p), field])
+	if p.name_font == null:
+		problems.append("%s: name_font is missing" % _label(p))
+	for hero_id in p.faces:
+		if not p.faces[hero_id].has_area() or not Rect2(0, 0, 1, 1).encloses(p.faces[hero_id]):
+			problems.append("%s: the face of %s must be a box inside the picture (0 to 1)" % [_label(p), hero_id])
+		if not ResourceLoader.exists(TeamSelectConfig.get_config().splash_path % hero_id):
+			problems.append("%s: %s has a face but no big picture" % [_label(p), hero_id])
+
+
 static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringArray) -> void:
 	var must_have_text := {
 		"victory_title": p.victory_title, "defeat_title": p.defeat_title, "gave_up_title": p.gave_up_title,
@@ -1305,28 +1325,13 @@ static func _check_result_screen(p: ResultScreenConfig, problems: PackedStringAr
 	for field in must_have_text:
 		if must_have_text[field].strip_edges().is_empty():
 			problems.append("%s: %s is empty" % [_label(p), field])
-	var must_be_positive := {
-		"width": p.width, "title_font_size": p.title_font_size, "rule_size.x": p.rule_size.x, "rule_size.y": p.rule_size.y,
-		"info_font_size": p.info_font_size, "number_name_font_size": p.number_name_font_size,
-		"number_font_size": p.number_font_size, "portrait_size": p.portrait_size,
-		"hero_caption_font_size": p.hero_caption_font_size, "hero_name_font_size": p.hero_name_font_size,
-		"hero_damage_font_size": p.hero_damage_font_size, "button_height": p.button_height,
-		"button_font_size": p.button_font_size, "chosen_border_width": p.chosen_border_width,
-		"chosen_bar_width": p.chosen_bar_width, "in_time": p.in_time, "count_time": p.count_time,
-	}
-	for field in must_be_positive:
-		if must_be_positive[field] <= 0:
+	for field in ["width", "number_name_font_size", "number_font_size", "portrait_size", "hero_caption_font_size",
+			"hero_name_font_size", "hero_damage_font_size"]:
+		if p.get(field) <= 0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
-	var must_not_be_negative := {
-		"padding.x": p.padding.x, "padding.y": p.padding.y, "row_gap": p.row_gap, "slide": p.slide,
-		"number_band_padding.x": p.number_band_padding.x, "number_band_padding.y": p.number_band_padding.y,
-		"hero_card_padding": p.hero_card_padding, "hero_card_gap": p.hero_card_gap, "row_stagger": p.row_stagger,
-	}
-	for field in must_not_be_negative:
-		if must_not_be_negative[field] < 0:
+	for field in ["row_gap", "hero_card_gap"]:
+		if p.get(field) < 0:
 			problems.append("%s: %s must not be negative" % [_label(p), field])
-	if p.area_left < 0.0 or p.area_left >= 1.0:
-		problems.append("%s: area_left must be 0 or more and below 1" % _label(p))
 
 
 static func _check_presentation(p: BattlePresentationConfig, problems: PackedStringArray) -> void:

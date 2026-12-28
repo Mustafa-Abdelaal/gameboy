@@ -149,3 +149,23 @@ func test_a_run_fight_keeps_the_gold_and_offers_continue() -> void:
 	assert_str((battle.get_node("%StatsLabel") as Label).text).contains("Gold won:")
 	assert_array(_shown_buttons(battle)).is_equal([look.continue_text, look.main_menu_text])
 	assert_bool(_button(battle, "RestartButton").has_focus()).is_true()
+
+
+## The first press while the lines come in shows the finished panel and chooses nothing; the next one answers.
+func test_the_first_press_finishes_the_panel_and_the_next_one_answers(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(true)
+	var panel: ResultPanel = battle.get_node("%EndScreen")
+	panel.close()
+	panel.open(battle._hud, Color.GOLD, true, battle._tally, ResultPanel.Choice.LOST)
+	Engine.time_scale = 1.0
+	var clicks := [0]
+	for connection in _button(battle, "RestartButton").pressed.get_connections():
+		_button(battle, "RestartButton").pressed.disconnect(connection.callable)
+	_button(battle, "RestartButton").pressed.connect(func() -> void: clicks[0] += 1)
+	assert_bool(panel._tween.is_running()).is_true()
+	_press(battle, &"ui_accept")
+	assert_int(clicks[0]).is_equal(0)
+	assert_float(_button(battle, "RestartButton").modulate.a).is_equal(1.0)
+	assert_array(_texts_in(panel)).contains([ResultPanel.grouped(battle._tally.total_damage)])
+	_press(battle, &"ui_accept")
+	assert_int(clicks[0]).is_equal(1)

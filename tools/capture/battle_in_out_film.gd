@@ -59,6 +59,7 @@ func _enter(what: String, mash: bool, save: bool) -> void:
 		await process_frame
 		if frames == 1:
 			_key(KEY_ENTER, false)
+		OS.delay_msec(maxi(0, int(FRAME_MS) - (Time.get_ticks_msec() - last)))  # work in the background gets a real frame
 		var now := Time.get_ticks_msec()
 		real += maxf(now - last, FRAME_MS)
 		if now - last > 60:

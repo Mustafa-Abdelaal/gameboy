@@ -27,8 +27,9 @@ var _picker: LookPicker
 var _backdrop: MenuBackdrop
 var _quiet := true  # focus set by the screen itself makes no sound
 var _leaving := false
+var _read_ahead_at := Timer.new()
 ## The two ways out (tests replace them so no scene changes).
-var _cut_to := func(path: String) -> void: UiNav.cut(get_tree(), path)
+var _cut_to := func(path: String) -> void: TeamBanner.open(self, path, RunSetup.squad, RunSetup.back_row + RunSetup.support)
 var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
 @onready var _roster: RosterGrid = %Roster
@@ -52,6 +53,9 @@ func _ready() -> void:
 	_backdrop = UiTheme.swap_background(self)
 	_view.swaps = true
 	_view.closeness = _config.stage_closeness
+	_read_ahead_at.one_shot = true
+	_read_ahead_at.timeout.connect(_read_ahead)
+	add_child(_read_ahead_at)
 	_hub = AudioHub.get_hub(get_tree())
 	_hub.play_music(&"menu_loop")  # same key again does nothing
 	if not RunSetup.picked_squad:  # opened on its own: the battle last chosen on the main menu
@@ -288,6 +292,18 @@ func _refresh() -> void:
 	_start.theme_type_variation = &"SlantButtonOff" if _start.disabled else &"SlantButton"
 	_start.text = "Start battle" if missing == 0 else "Pick %d more" % missing
 	_show_note()
+	if missing == 0 and _read_ahead_at.is_stopped() and is_inside_tree():
+		_read_ahead_at.start(TeamBannerConfig.get_config().read_ahead_wait)
+
+
+## The front is full: the battle is read from disk while the player still looks around.
+func _read_ahead() -> void:
+	if _front_full():
+		TeamBanner.read_ahead(BATTLE_SCENE, _slots.filter(func(hero: CharacterData) -> bool: return hero != null))
+
+
+func _exit_tree() -> void:
+	TeamBanner.stop_reading()
 
 
 func _show_note() -> void:
