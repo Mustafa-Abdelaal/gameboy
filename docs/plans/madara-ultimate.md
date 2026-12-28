@@ -23,3 +23,9 @@ one are not copied). Fire is only in the second explosion.
 
 Wishes the game cannot do yet: the music going out and coming back, a real muffling filter for the first impact, a
 reflection in his eyes. They stay open.
+
+Still open after the first run: a real white crack on black at the second impact, a dense scale pattern of white air on the
+rocks, softer dust, a ruined field that can be seen in the last close-up, one unbroken climb from his hand to the sky, and
+his small smile (it cannot be seen in the stills). The camera measurement shows no shake at the second impact, only the
+pull back that starts 6 frames later. That pull back is faster than 40 metres a second, so the measuring tool counts most of
+it as a cut and does not judge it; its positions follow an even curve.
