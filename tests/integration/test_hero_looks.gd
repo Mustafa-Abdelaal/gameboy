@@ -4,7 +4,9 @@ extends GdUnitTestSuite
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEAM_SELECT := "res://game/main/team_select.tscn"
+const COLLECTION := "res://game/gallery/gallery.tscn"
 const SAVE := "user://test_hero_looks.cfg"
+const SETTLE_SECONDS := 0.8  # tune-ok: panels slide in before the mouse can find them
 
 var _mash: CharacterData
 
@@ -94,6 +96,115 @@ func test_wearing_a_look_saves_it_and_it_is_still_on_after_a_restart() -> void:
 	await get_tree().process_frame
 	var again := _team_select()
 	assert_object((again.get_node("%View") as HeroView).shown_look()).is_same(_mash.skins.back())
+
+
+func test_the_looks_panel_works_with_the_mouse_alone() -> void:
+	for path: String in [TEAM_SELECT, COLLECTION]:
+		SaveStore.save_look(&"mash", &"")
+		var screen := _screen(path)
+		var button: Button = screen.get_node("%LooksButton")
+		await _settle()
+		_click(button)
+		var picker := _picker(screen)
+		await _settle()
+		var row: LookPicker.Row = picker.rows()[2]
+		_mouse_to(row)
+		assert_object(picker.current_look()).is_same(_mash.skins[2])
+		var cancel: Button = picker.find_children("*", "Button", true, false).filter(
+				func(b: Button) -> bool: return b.text == "Cancel")[0]
+		_click(cancel)
+		assert_bool(picker.is_queued_for_deletion()).override_failure_message(path).is_true()
+		assert_str(str(SaveStore.load_look(&"mash"))).is_equal("")
+		await _settle()
+		_click(button)
+		picker = _picker(screen)
+		await _settle()
+		_click(picker.rows()[2])
+		assert_str(str(SaveStore.load_look(&"mash"))).override_failure_message(path).is_equal(str(_mash.skins[2].id))
+		screen.free()
+
+
+func test_the_looks_panel_works_with_a_gamepad_alone() -> void:
+	for path: String in [TEAM_SELECT, COLLECTION]:
+		SaveStore.save_look(&"mash", &"")
+		var screen := _screen(path)
+		var tile := get_viewport().gui_get_focus_owner()
+		_pad(JOY_BUTTON_Y)
+		var picker := _picker(screen)
+		_pad(JOY_BUTTON_DPAD_DOWN)
+		assert_object(picker.current_look()).override_failure_message(path).is_same(_mash.skins[1])
+		_pad(JOY_BUTTON_B)
+		assert_str(str(SaveStore.load_look(&"mash"))).is_equal("")
+		assert_object(get_viewport().gui_get_focus_owner()).is_same(tile)
+		await get_tree().process_frame  # the closed panel goes
+		_pad(JOY_BUTTON_Y)
+		_pad(JOY_BUTTON_DPAD_DOWN)
+		_pad(JOY_BUTTON_A)
+		assert_str(str(SaveStore.load_look(&"mash"))).override_failure_message(path).is_equal(str(_mash.skins[1].id))
+		screen.free()
+
+
+func test_the_looks_key_is_named_only_for_a_hero_with_a_choice() -> void:
+	for path: String in [TEAM_SELECT, COLLECTION]:
+		var screen := _screen(path)
+		var grid: RosterGrid = screen.get_node("%Roster")
+		var single: CharacterData = grid.heroes().filter(
+				func(h: CharacterData) -> bool: return not HeroLooks.has_choice(h))[0]
+		var hints: KeyHints = screen.get_node("%KeyHints")
+		assert_str(hints.keyboard_text).contains("F  looks")
+		assert_str(hints.gamepad_text).contains("Y  looks")
+		grid.focus_hero(single.id)
+		assert_str(hints.text).override_failure_message(path).not_contains("looks")
+		assert_str(hints.keyboard_text).not_contains("looks")
+		assert_str(hints.gamepad_text).not_contains("looks")
+		grid.focus_hero(&"mash")
+		assert_str(hints.text).override_failure_message(path).contains("looks")
+		screen.free()
+
+
+func _screen(path: String) -> Control:
+	if path == TEAM_SELECT:
+		return _team_select()
+	var screen: Control = load(path).instantiate()
+	add_child(screen)
+	auto_free(screen)
+	(screen.get_node("%Roster") as RosterGrid).focus_hero(&"mash")
+	return screen
+
+
+func _settle() -> void:
+	await get_tree().create_timer(SETTLE_SECONDS).timeout
+
+
+func _mouse_to(control: Control) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = control.get_global_rect().get_center()
+	motion.global_position = motion.position
+	get_viewport().push_input(motion, true)
+	# Hover takes the focus on a real move over the control, not on it merely appearing under the pointer.
+	var moved := motion.duplicate() as InputEventMouseMotion
+	moved.relative = Vector2.RIGHT
+	get_viewport().push_input(moved, true)
+
+
+func _click(control: Control) -> void:
+	_mouse_to(control)
+	for down: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		event.pressed = down
+		event.position = control.get_global_rect().get_center()
+		event.global_position = event.position
+		get_viewport().push_input(event, true)
+
+
+func _pad(button: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		get_viewport().push_input(event)
 
 
 func _team_select() -> Control:

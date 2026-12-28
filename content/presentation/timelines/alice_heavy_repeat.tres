@@ -141,6 +141,7 @@ frame = 0
 kind = &"hitstop"
 scope = 3
 tier = &"ultimate"
+amount = 0.35
 frames = 5
 
 [sub_resource type="Resource" id="cue_11"]

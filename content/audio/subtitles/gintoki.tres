@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_gintoki_vo_basic"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_basic"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_there": "And that's that."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_light"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_light"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_dont_blink": "Let's get this over with."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_heavy"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_next": "I win."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_ult_sigh"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ult_sigh"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_pain": "What a pain."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_ult_fine"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ult_fine"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_fine": "...Guess I've got no choice."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_ult_end"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ult_end"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_weeks_issue": "And that was this week's Jump."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_hurt"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_ow": "Ow, that hurts!",
+"gintoki_hey": "Hey, hey, seriously?"
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_hurt_heavy"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_that_hurt": "I'm not down yet."
+}
+
+[sub_resource type="Resource" id="vo_gintoki_vo_die"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_die"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_five_minutes": "Guess I blew it..."
+}
+
+[sub_resource type="Resource" id="moment_gintoki_battle_start"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_battle_start"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_battle_start": "Well now, how's this gonna go?"
+}
+
+[sub_resource type="Resource" id="moment_gintoki_turn_start"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_turn_start"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_turn_start_1": "I'm reading Jump, can it wait?"
+}
+
+[sub_resource type="Resource" id="moment_gintoki_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_ultimate_ready"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_ultimate_ready": "As far as this sword of mine reaches, that's my country."
+}
+
+[sub_resource type="Resource" id="moment_gintoki_healed"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_healed"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_healed": "Seems my luck's pretty good today."
+}
+
+[sub_resource type="Resource" id="moment_gintoki_battle_won"]
+script = ExtResource("2_ent")
+key = &"gintoki_vo_battle_won"
+speaker = "Gintoki"
+color = Color(0.75, 0.84, 0.95, 1)
+lines = {
+"gintoki_battle_won": "And that's that!"
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"gintoki"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_gintoki_vo_basic"), SubResource("vo_gintoki_vo_light"), SubResource("vo_gintoki_vo_heavy"), SubResource("vo_gintoki_vo_ult_sigh"), SubResource("vo_gintoki_vo_ult_fine"), SubResource("vo_gintoki_vo_ult_end"), SubResource("vo_gintoki_vo_hurt"), SubResource("vo_gintoki_vo_hurt_heavy"), SubResource("vo_gintoki_vo_die"), SubResource("moment_gintoki_battle_start"), SubResource("moment_gintoki_turn_start"), SubResource("moment_gintoki_ultimate_ready"), SubResource("moment_gintoki_healed"), SubResource("moment_gintoki_battle_won")])

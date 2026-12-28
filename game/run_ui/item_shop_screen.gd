@@ -28,7 +28,7 @@ func _rebuild() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 24)  # tune-ok: look only
 	_body.add_child(header)
-	header.add_child(_label("Item shop", _cfg.title_font_size))
+	header.add_child(_title("Item shop"))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
@@ -73,7 +73,7 @@ func _offer_card(slot: int, offer: WeaponData) -> Control:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)  # tune-ok: look only
 	column.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var card_size := Vector2(_cfg.shop_card_size.x, 270)  # tune-ok: look only, compact card
+	var card_size := Vector2(_cfg.shop_card_size.x, get_theme_constant("item_card_height", &"RunStrip"))
 	if offer == null:
 		var empty := HubCard.make_text(_cfg, card_size, "Sold", [], Color.WHITE, true)
 		empty.disabled = true

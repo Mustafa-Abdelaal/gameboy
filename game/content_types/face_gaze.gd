@@ -1,7 +1,7 @@
 class_name FaceGaze
 extends Resource
 ## One character's eyes: which bones turn them, how far, and the small life in a held face. Part of a
-## FaceSet (content/presentation/face_expressions.tres); EyeGaze plays it. Degrees; frames at 60 a second.
+## FaceSet (content/presentation/faces/<hero>.tres); EyeGaze plays it. Degrees; frames at 60 a second.
 ## Look only: nothing here touches gameplay.
 
 ## The eye bones, her own left eye first. A model without them keeps its eyes as the clips have them.

@@ -4,9 +4,11 @@ extends GdUnitTestSuite
 const F := preload("res://tests/helpers/combat_fixtures.gd")
 const EDITED_FILE := "res://content/moves/ashbrand_basic.tres"
 const EDITED_MULTIPLIER := 3.25  # tune-ok
+const EDITED_SOUNDS := "res://content/audio/sounds/alice.tres"
 
 ## The edited file's original text while a test has it changed, else "".
 var _original_text := ""
+var _edited_file := EDITED_FILE
 
 
 func after_test() -> void:
@@ -16,7 +18,7 @@ func after_test() -> void:
 func _restore() -> void:
 	if _original_text.is_empty():
 		return
-	_write(EDITED_FILE, _original_text)
+	_write(_edited_file, _original_text)
 	_original_text = ""
 
 
@@ -82,6 +84,27 @@ func test_reload_reads_edited_nested_data() -> void:
 	assert_float(after.basic.effects[0].multiplier).is_equal(EDITED_MULTIPLIER)
 	assert_float(before.basic.effects[0].multiplier).is_equal(old_multiplier)
 	assert_str(FileAccess.get_file_as_string(EDITED_FILE)).is_equal(text)
+
+
+## The sound list is the shared file plus one per hero: an edit in a hero's file shows after F9 too.
+func test_reload_reads_an_edited_hero_sound() -> void:
+	var registry := _registry()
+	var before := registry.audio().entry(&"alice_vo_die").volume_db
+	var shared := registry.audio().entry(&"swing")
+	var text := FileAccess.get_file_as_string(EDITED_SOUNDS)
+	var needle := 'path = "res://assets/audio/alice/voice/alice_noted.wav"\nvolume_db = %s' % _tres_float(before)
+	assert_bool(text.contains(needle)).is_true()
+	_edited_file = EDITED_SOUNDS
+	_original_text = text
+	_write(EDITED_SOUNDS, text.replace(needle, needle.replace(_tres_float(before), _tres_float(before - 1.0))))
+
+	registry.reload()
+	var after := registry.audio().entry(&"alice_vo_die").volume_db
+	_restore()
+
+	assert_object(shared).is_not_null()
+	assert_float(after).is_equal(before - 1.0)
+	assert_str(FileAccess.get_file_as_string(EDITED_SOUNDS)).is_equal(text)
 
 
 func test_shipped_sandbox_battle_reaches_an_end() -> void:

@@ -1,0 +1,264 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="e49"]
+script = ExtResource("2_ent")
+key = &"welt_basic_swing"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_welt_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e50"]
+script = ExtResource("2_ent")
+key = &"welt_basic_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_hit_welt_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e51"]
+script = ExtResource("2_ent")
+key = &"welt_skill_swing"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_welt_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e52"]
+script = ExtResource("2_ent")
+key = &"welt_skill_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_hit_welt_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e53"]
+script = ExtResource("2_ent")
+key = &"welt_skill_maze"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_maze_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e54"]
+script = ExtResource("2_ent")
+key = &"welt_maze_swing"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_welt_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_welt_03.wav"])
+layers = Array[StringName]([&"welt_skill_maze"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="e55"]
+script = ExtResource("2_ent")
+key = &"welt_maze_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="e56"]
+script = ExtResource("2_ent")
+key = &"welt_ult_cast"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_cast_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_cast_welt_02.wav"])
+cooldown = 0.1
+duck_seconds = 3.0
+
+[sub_resource type="Resource" id="e57"]
+script = ExtResource("2_ent")
+key = &"welt_ult_hit"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_02.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_03.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_04.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_05.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_06.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_07.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_08.wav", "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_09.wav"])
+cooldown = 0.04
+duck_seconds = 1.0
+
+[sub_resource type="Resource" id="welt_ult_demo"]
+script = ExtResource("2_ent")
+key = &"welt_ult_demo"
+path = "res://assets/audio/welt/sfx/Ev_sfx_welt_ult_demo_mix.wav"
+volume_db = -3.0
+pitch_random = 0.0
+cooldown = 1.0
+duck_seconds = 11.6
+
+[sub_resource type="Resource" id="e58"]
+script = ExtResource("2_ent")
+key = &"welt_die"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vx0"]
+script = ExtResource("2_ent")
+key = &"welt_vo_attack"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_atk_cast_welt_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_atk_cast_welt_02.wav", "res://assets/audio/welt/voice/Ev_vo_avatar_atk_cast_welt_03.wav"])
+chance = 0.8
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx1"]
+script = ExtResource("2_ent")
+key = &"welt_vo_skill"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_skill_cast_welt_01.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_skill_cast_welt_02.wav", "res://assets/audio/welt/voice/Ev_vo_avatar_skill_cast_welt_03.wav"])
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx2"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ult"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_ultra_skill_cast_welt_01.wav"
+volume_db = 0.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_ultra_skill_cast_welt_02.wav"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx3"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_hit_light_welt_01.wav"
+volume_db = -4.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_hit_light_welt_02.wav"])
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vx4"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt_heavy"
+path = "res://assets/audio/welt/voice/Ev_vo_avatar_hit_heavy_welt_02.wav"
+volume_db = -3.0
+variants = Array[String](["res://assets/audio/welt/voice/Ev_vo_avatar_hit_heavy_welt_03.wav", "res://assets/audio/welt/voice/Ev_vo_avatar_hit_heavy_welt_04.wav"])
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="welt_lattice_gather"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_gather"
+path = "res://assets/audio/sfx/ultimate_charge.wav"
+volume_db = -9.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_hum", &"layer_lattice_ring_a", &"layer_lattice_ring_b"])
+
+[sub_resource type="Resource" id="welt_lattice_rise"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_rise"
+path = "res://assets/audio/sfx/kenney/phaserUp5.ogg"
+volume_db = -9.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_bell_a", &"layer_lattice_bell_b", &"layer_lattice_bell_c"])
+
+[sub_resource type="Resource" id="welt_lattice_collapse"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_collapse"
+path = "res://assets/audio/sfx/kenney/phaserDown2.ogg"
+volume_db = -6.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_suck"])
+
+[sub_resource type="Resource" id="welt_lattice_break"]
+script = ExtResource("2_ent")
+key = &"welt_lattice_break"
+path = "res://assets/audio/sfx/ultimate_blast.wav"
+volume_db = -5.0
+cooldown = 0.2
+layers = Array[StringName]([&"layer_lattice_glass_a", &"layer_lattice_glass_b", &"layer_lattice_thud", &"layer_lattice_chime"])
+duck_seconds = 1.4
+
+[sub_resource type="Resource" id="vo_welt_die"]
+script = ExtResource("2_ent")
+key = &"welt_vo_die"
+path = "res://assets/audio/welt/voice/Ev_archive_vo_avatar_die_welt_01.wav"
+volume_db = -2.0
+layers = Array[StringName]([&"welt_die"])
+priority = 3
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_welt_battle_start"]
+script = ExtResource("2_ent")
+key = &"welt_vo_battle_start"
+path = "res://assets/audio/welt/voice/welt_battle_start.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_welt_turn_start"]
+script = ExtResource("2_ent")
+key = &"welt_vo_turn_start"
+path = "res://assets/audio/welt/voice/welt_turn_start_1.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/welt/voice/welt_turn_start_2.wav"])
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_welt_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ultimate_ready"
+path = "res://assets/audio/welt/voice/welt_ultimate_ready.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_welt_weakness_break"]
+script = ExtResource("2_ent")
+key = &"welt_vo_weakness_break"
+path = "res://assets/audio/welt/voice/welt_weakness_break.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_welt_revived"]
+script = ExtResource("2_ent")
+key = &"welt_vo_revived"
+path = "res://assets/audio/welt/voice/welt_revived.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_welt_healed"]
+script = ExtResource("2_ent")
+key = &"welt_vo_healed"
+path = "res://assets/audio/welt/voice/welt_healed.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_welt_battle_won"]
+script = ExtResource("2_ent")
+key = &"welt_vo_battle_won"
+path = "res://assets/audio/welt/voice/welt_battle_won.wav"
+volume_db = -2.0
+priority = 1
+bus = &"Voice"
+
+[resource]
+script = ExtResource("1_map")
+id = &"welt"
+sounds = Array[ExtResource("2_ent")]([SubResource("e49"), SubResource("e50"), SubResource("e51"), SubResource("e52"), SubResource("e53"), SubResource("e54"), SubResource("e55"), SubResource("e56"), SubResource("e57"), SubResource("welt_ult_demo"), SubResource("e58"), SubResource("vx0"), SubResource("vx1"), SubResource("vx2"), SubResource("vx3"), SubResource("vx4"), SubResource("welt_lattice_gather"), SubResource("welt_lattice_rise"), SubResource("welt_lattice_collapse"), SubResource("welt_lattice_break"), SubResource("vo_welt_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won")])

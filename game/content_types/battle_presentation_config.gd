@@ -121,7 +121,7 @@ extends Resource
 @export var toast_duration: float
 
 ## The boss's arrival in a fixed fight's later wave (same arena): it plays its entrance moment while the
-## camera rig's `boss_move` runs. Sound keys of content/audio/audio.tres; an empty name = none.
+## camera rig's `boss_move` runs. Sound keys of content/audio/; an empty name = none.
 @export var boss_music_key: StringName  # replaces the battle music until the battle restarts or is left
 @export var boss_arrival_sound: StringName
 @export var boss_phase_music_key: StringName  # takes over from boss_music_key when the boss enters a later phase

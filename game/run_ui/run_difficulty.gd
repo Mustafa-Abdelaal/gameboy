@@ -16,9 +16,17 @@ func _build() -> void:
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 24)  # tune-ok
-	_root.add_child(box)
-	box.add_child(_label("Choose the run length", 56, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
-	var hint := _label("A longer run has more nodes and a bigger boss.", 20, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
+	var column := MarginContainer.new()  # down the left, as on the main menu
+	column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_theme_constant_override("margin_left", 96)  # tune-ok: layout
+	_root.add_child(column)
+	var highlight := UiHighlight.new()  # the one gold bar, behind the list
+	column.add_child(highlight)
+	column.add_child(box)
+	var entries: Array[Button] = []
+	box.add_child(_label("Choose the run length", 56))  # tune-ok
+	var hint := _label("A longer run has more nodes and a bigger boss.", 20)  # tune-ok
 	hint.theme_type_variation = &"CaptionLabel"
 	box.add_child(hint)
 	var first: Button
@@ -30,7 +38,9 @@ func _build() -> void:
 		if not open:
 			text += "\nLocked: win %s first" % config.difficulty(d.unlock_requires).display_name
 		var b := _button(text, 32 if open else 26, Vector2(480, 72 if open else 96))  # tune-ok
-		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_as_entry(b, entries)
+		if open:
+			b.remove_theme_font_size_override("font_size")  # the list's own size
 		b.disabled = not open
 		b.name = "Pick_" + str(d.id)
 		b.pressed.connect(_pick.bind(d.id))
@@ -38,11 +48,19 @@ func _build() -> void:
 		if first == null:
 			first = b
 	var back := _button("Back", 28, Vector2(480, 64))  # tune-ok
-	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_as_entry(back, entries)
+	back.remove_theme_font_size_override("font_size")
 	back.pressed.connect(func() -> void: _go(RunSession.MENU_SCENE))
 	box.add_child(back)
+	highlight.track(entries)
 	first.grab_focus()
 	UiFx.stagger(box)
+
+
+func _as_entry(b: Button, entries: Array[Button]) -> void:
+	b.theme_type_variation = &"MenuEntry"
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	entries.append(b)
 
 
 func _pick(id: StringName) -> void:

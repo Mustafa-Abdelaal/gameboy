@@ -72,16 +72,34 @@ func _label(text: String, size: int = 28, align := HORIZONTAL_ALIGNMENT_LEFT) ->
 	l.horizontal_alignment = align
 	if size >= 48:  # tune-ok: type scale: big = title, mid = heading, small = caption
 		l.theme_type_variation = &"TitleLabel"
+		l.uppercase = true
 	return l
 
 
 func _button(text: String, size: int = 28, min_size := Vector2(0, 64)) -> Button:  # tune-ok
 	var b := Button.new()
+	b.theme_type_variation = &"SlantButtonRun"
 	b.text = text
-	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
 	b.add_theme_font_size_override("font_size", maxi(size - 4, 20))  # tune-ok: buttons read a bit smaller than headings
 	return b
+
+
+## A heading in the shared title lettering.
+func _title(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.theme_type_variation = &"TitleLabel"
+	l.uppercase = true
+	return l
+
+
+## The dark leaning strip with a gold edge that rows of numbers stand on.
+static func _strip(content: Control) -> PanelContainer:
+	var strip := PanelContainer.new()
+	strip.theme_type_variation = &"RunStrip"
+	strip.add_child(content)
+	return strip
 
 
 ## Gold on the left, the squad on the right; shared by map and reward.
@@ -95,4 +113,4 @@ func _top_bar() -> Control:
 	squad.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	squad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bar.add_child(squad)
-	return bar
+	return _strip(bar)

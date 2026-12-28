@@ -2,7 +2,7 @@ class_name FacePlayer
 extends Node
 ## Moves a fighter's face: a blink that runs by itself, and expressions that follow battle moments
 ## (hurt on a hit, shout on an ultimate, focused at rest, smile on victory). Which expression plays on
-## which moment, and every time in seconds, is data: content/presentation/face_expressions.tres (FaceSet).
+## which moment, and every time in seconds, is data: content/presentation/faces/<hero>.tres (FaceSet).
 ##
 ## A face is made of channels: one face shape, one face bone or one shader setting each. The player reads the
 ## expression clips itself and writes every channel every tick. On a new expression each channel goes from the
@@ -16,7 +16,6 @@ extends Node
 ## Speaking (FaceSet.mouth): while one of the hero's own voice files plays, the mouth opening is laid over the
 ## expression. It follows the sound's clock, not the fighter's, because a line runs on through a hit-stop.
 
-const DATA_PATH := "res://content/presentation/face_expressions.tres"
 const BLINK := &"blink"
 const FRAMES_PER_SECOND := 60.0  # tune-ok
 
@@ -67,7 +66,7 @@ var _held := false  # a `face` cue chose the expression: it stays until the next
 ## null when the skin has no face data or the model has no body AnimationPlayer. The caller keeps the
 ## result and calls tick(); the node adds itself under the model.
 static func create(model: Node3D, skin_ids: Array[StringName]) -> FacePlayer:
-	var data := load(DATA_PATH) as FaceExpressions
+	var data := FaceExpressions.load_all()
 	if data == null or model == null:
 		return null
 	var face := data.set_for_any(skin_ids)

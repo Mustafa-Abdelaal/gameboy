@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FacePace" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/face_pace.gd" id="pace"]
+
+[resource]
+script = ExtResource("pace")
+lids_travel = 8
+brows_travel = 8
+mouth_travel = 8
+gaze_travel = 8
+mouth_delay = 1
