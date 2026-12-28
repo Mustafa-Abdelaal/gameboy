@@ -44,6 +44,7 @@ extends Resource
 @export var rail_letter_font_size: int
 ## The action value at the right end of a chip.
 @export var rail_wait_font_size: int
+@export var rail_ult_text: String  # the mark on an ultimate's extra entry
 @export var rail_party_color: Color
 @export var rail_enemy_color: Color
 @export var rail_back_alpha: float

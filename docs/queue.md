@@ -29,7 +29,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| A17 Welt's ultimate: one flowing event, not a slideshow | READY | any | Opus | goes first |
+| A17 Welt's ultimate: one flowing event, not a slideshow | RUNNING | helper-2 | Opus | goes first |
 | A18 Madara's ultimate: the anime scene, both meteors | READY | any | Opus | after A17 run 1, and M8 |
 | A19 Archer's heavy: weight and impact | READY | any | Opus | after A17 run 1. Starts first if M8 isn't done |
 | A20 Madara's light: the fire travels, hits, dies down | READY | any | Opus | after A18 (same hero) |
@@ -45,7 +45,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| M8 The two meteors: real rock, clouds round them, pieces that break off | READY | any | Opus | goes first, A18 waits for it |
+| M8 The two meteors: real rock, clouds round them, pieces that break off | RUNNING | helper-1 | Opus | goes first, A18 waits for it |
 | M9 Shirou's flower shield (Rho Aias) | READY | any | Sonnet | after M8 |
 | M10 Mash's Camelot wall and gate | READY | any | Sonnet | after M9 |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
@@ -56,14 +56,14 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| L15 Ultimates out of turn: focus on their owner, extra place in the turn list | READY | any | Sonnet | goes first. Shared battle code: `code-reviewer` reads it before it is joined |
-| S1 Collect real game sounds for all 150 fake ones | READY | any | Sonnet | goes first |
-| T1 Films with real enemies, and of the boss | READY | any | Sonnet | |
-| S2 Menus and battle screen: put the real sounds in | READY | any | Sonnet | after S1 |
-| S3 Heroes and enemies: put the real sounds in | READY | any | Sonnet | after S1. One hero at a time, never one an animation helper is working on |
-| L16 Options: 3D picture at 150%, a switch, on by default | READY | any | Sonnet | |
+| L15 Ultimates out of turn: focus on their owner, extra place in the turn list | DONE | helper-4 | Sonnet | Joined `c9e6fcbb`. `pipeline/ult_focus/film.gd` never reaches the enemy turn: it must play the other heroes' turns first |
+| S1 Collect real game sounds for all 150 fake ones | DONE | joined | Sonnet | goes first |
+| T1 Films with real enemies, and of the boss | DONE | joined | Sonnet | |
+| S2 Menus and battle screen: put the real sounds in | DONE | helper-5 | Sonnet | Joined `110906c9`. Loudness measured in the game for 7 of 19 |
+| S3 Heroes and enemies: put the real sounds in | DONE | helper-3 | Sonnet | Joined `7e0c6521`. Madara, Archer and Welt go with their animation items; Jotaro's effect sounds wait for his moves |
+| L16 Options: 3D picture at 150%, a switch, on by default | DONE | helper-6 | Sonnet | Joined `d9c0b62a`. Speed not measured in a battle |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
-| L18 Jotaro's time stop (the code) | READY | any | Opus | after L15, S2 and S3 are joined |
+| L18 Jotaro's time stop (the code) | RUNNING | helper-3 | Opus | after L15, S2 and S3 are joined |
 | L19 Shirou's own music in battle | READY | any | Sonnet | after L18 |
 | Kenshiro's kit and moves, Gintoki's kit | LOCKED | | | You write the kit (`pipeline/<hero>/briefs/`) |
 | Sonic, Kurama | LOCKED | | | You write their kits |

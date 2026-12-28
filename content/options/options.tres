@@ -8,4 +8,5 @@ id = &"options"
 default_master_volume = 1.0
 default_music_volume = 0.6
 default_sfx_volume = 0.8
+sharp_picture_scale = 1.5
 window_sizes = Array[Vector2i]([Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)])
