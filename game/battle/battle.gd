@@ -2026,6 +2026,9 @@ func _present(ev: BattleEvent) -> void:
 				end_takeover()
 			while _director.is_holding() and gen == _generation:  # the last kill's move runs out
 				await get_tree().process_frame
+			if gen == _generation:  # a back-row winner must not stay out behind the victory line-up
+				_ult_focus = null
+				_director.ult_focus = null
 			if gen == _generation and ev.outcome == BattleSim.Outcome.VICTORY and _is_last_fight():
 				_voices.offer_one(&"battle_won", sim.party, _cur_source)
 				await _victory_moment()
@@ -2649,7 +2652,7 @@ func _refresh_turn_strip() -> void:
 func _show_turn_strip() -> void:
 	var ults: Array[Combatant] = []
 	for action in sim.action_queue:
-		if action.kind == QueuedAction.Kind.ULTIMATE:
+		if action.kind == QueuedAction.Kind.ULTIMATE and action.actor.is_alive():
 			ults.append(action.actor)
 	if _ult_focus != null and not ults.has(_ult_focus):
 		ults.push_front(_ult_focus)  # playing: already off the queue

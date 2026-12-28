@@ -147,3 +147,24 @@ func test_a_back_row_hero_comes_into_view_for_the_ultimate() -> void:
 	_assert_focus(battle, hero)
 	battle._take_back()
 	assert_bool(battle.views[hero.key].visible).is_false()
+
+
+func test_the_mark_shows_after_a_small_window_hid_the_label() -> void:
+	var battle: Node3D = await _battle()
+	var entry: TurnEntry = battle.hud._turn_rail._entries["%s#0" % battle.sim.current_actor().key]
+	entry._wait.modulate.a = 0.0  # as CompactHud leaves it
+	entry.mark_ultimate()
+	assert_float(entry._wait.modulate.a).is_equal(1.0)  # tune-ok
+
+
+func test_a_hero_who_fell_while_waiting_has_no_entry() -> void:
+	var battle: Node3D = await _battle()
+	var first := _others(battle)[0]
+	var second := _others(battle)[1]
+	_fill(battle, first)
+	_fill(battle, second)
+	battle._on_card_pressed(first)
+	battle._on_card_pressed(second)
+	second.hp = 0
+	battle._show_turn_strip()
+	assert_array(_ult_tokens(battle)).contains_exactly(["ult:%s" % first.key])

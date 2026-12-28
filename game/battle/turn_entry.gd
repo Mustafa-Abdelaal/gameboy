@@ -63,6 +63,7 @@ func _edge_color() -> Color:
 func mark_ultimate() -> void:
 	is_ult = true
 	_wait.remove_from_group(CompactHud.HIDE_GROUP)  # the mark stays on a small screen
+	_wait.modulate.a = 1.0
 	_wait.text = _hud.rail_ult_text
 	_wait.add_theme_color_override("font_color", _hud.card_active_color)
 	_style.border_color = _edge_color()
