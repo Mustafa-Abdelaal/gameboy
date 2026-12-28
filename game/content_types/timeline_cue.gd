@@ -19,7 +19,7 @@ const MUSIC_OUT: StringName = &"out"
 const KINDS: Array[StringName] = [&"travel", &"return", &"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"camera_shot", &"camera_move", &"trail_on", &"trail_off", &"tell",
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover", &"clip", &"fx_schedule",
 		&"path", &"speed", &"hide", &"show", &"react", &"finisher",
-		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion", &"music", &"circuits"]
+		&"face", &"prop", &"impact", &"light", &"dim", &"gust", &"set", &"lights_up", &"look", &"jolt", &"wear", &"blade", &"steer", &"companion", &"music", &"circuits", &"world_stop"]
 
 ## The kinds that make up an ultimate's opening. They need no target, and only the opening of a timeline
 ## with `hits_in_turn` plays them.
@@ -56,7 +56,11 @@ const BLADE_VERBS: Array[StringName] = [&"trace", &"trace_left", &"trace_right",
 const BLOW_KINDS: Array[StringName] = [&"hitstop", &"shake", &"vfx", &"sfx", &"flash", &"number", &"react"]
 
 ## With scope LAST_HIT: there is one stage and one screen, so these belong to the last blow of the move that really lands.
-const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule", &"music"]
+const STAGE_KINDS: Array[StringName] = [&"impact", &"finisher", &"speed", &"jolt", &"light", &"dim", &"fx_schedule", &"music", &"world_stop"]
+
+## The names of a world_stop cue: time stops, and runs on.
+const TIME_STOPS: StringName = &"start"
+const TIME_RUNS: StringName = &"end"
 
 ## The kinds that read `frames`.
 const LASTING_KINDS: Array[StringName] = [&"speed", &"gust", &"impact", &"hitstop", &"look", &"jolt", &"blade", &"music", &"circuits"]
@@ -95,6 +99,7 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 ## Look: what the head turns to and keeps following: a thing of a `prop` cue, or LOOK_AT_CAMERA. Empty = the other fighter.
 ## Wear: what the fighter has on for a moment, one of WORN.
 ## Music: `out` (MUSIC_OUT), the battle music fades to silence here and comes back after `frames`.
+## World_stop: `start` (in the opening) and `end` (after the last hit), see WorldStop.
 @export var name: StringName
 ## A feedback tier (light, heavy, crit, kill, ultimate) for hitstop and shake. Empty = the tier
 ## of the hit itself, so a crit hits harder than a plain blow.
@@ -132,6 +137,8 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var look: StringName
 ## Sfx: the sound plays as if heard through a wall (AudioMap.muffled_cutoff_hz), the other sounds stay clear.
 @export var muffled: bool
+## World_stop `start`: the numbers and health bars of the hits wait for the end too. Off = they show at each hit.
+@export var holds_hits: bool
 
 
 ## The `path` of a music cue: "fade <seconds>" (into the silence) and "back <seconds>" (out of it), each optional.
