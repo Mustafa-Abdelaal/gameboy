@@ -35,6 +35,12 @@ func switch_started(settle := false) -> void:
 	_pending_settle = settle
 
 
+## The new clip shows its own pose at once: for a switch that the camera cuts on, where nobody saw the old pose.
+func cut() -> void:
+	_pending = false
+	_fading = false
+
+
 ## True while an old-pose difference is still being faded out.
 func is_fading() -> bool:
 	return _fading
