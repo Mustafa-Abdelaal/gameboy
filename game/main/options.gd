@@ -8,6 +8,7 @@ signal closed
 
 @onready var _fullscreen: CheckBox = %FullscreenCheck
 @onready var _flashes: CheckBox = %FlashesCheck
+@onready var _sharp: CheckBox = %SharpCheck
 @onready var _sizes: OptionButton = %SizeOption
 @onready var _close: Button = %CloseButton
 @onready var _reset: Button = %ResetButton
@@ -22,7 +23,7 @@ var _quiet := false  # a reset moves the sliders without a tick for each
 
 func _ready() -> void:
 	var style := UiStyle.get_style()
-	for plain: Control in [_fullscreen, _flashes]:
+	for plain: Control in [_fullscreen, _sharp, _flashes]:
 		plain.set_meta("no_fx", true)  # the travelling bar marks it: no growing as well
 	UiTheme.apply(self, false)  # no fade: the band opens instead
 	var vbox: Control = $Center/VBox
@@ -71,13 +72,15 @@ func _ready() -> void:
 	_add_slider("Effects", _hub.sfx_volume, func(v: float) -> void: _hub.sfx_volume = v)
 	_flashes.set_pressed_no_signal(SaveStore.flashes_on())
 	_flashes.toggled.connect(SaveStore.save_flashes)
+	_sharp.set_pressed_no_signal(SaveStore.sharp_picture_on())
+	_sharp.toggled.connect(_on_sharp_toggled)
 	_add_subtitle_check()
 	_fullscreen.toggled.connect(_on_fullscreen_toggled)
 	_sizes.item_selected.connect(_on_size_selected)
 	_close.pressed.connect(close)
 	_reset.pressed.connect(reset_to_defaults)
 	_sizes.gui_input.connect(_on_size_keys)
-	var order: Array = [_fullscreen, _sizes]
+	var order: Array = [_fullscreen, _sizes, _sharp]
 	order.append_array(_sliders)
 	order.append_array([_subtitles, _flashes, _reset, _close])
 	UiNav.keep_focus(order)
@@ -86,7 +89,7 @@ func _ready() -> void:
 	for box: String in ["normal", "hover", "pressed", "disabled", "focus"]:
 		_sizes.add_theme_stylebox_override(box, StyleBoxEmpty.new())
 	_sizes.add_theme_constant_override("modulate_arrow", 1)
-	for button: Button in [_fullscreen, _subtitles, _flashes, _reset, _close]:
+	for button: Button in [_fullscreen, _sharp, _subtitles, _flashes, _reset, _close]:
 		for box: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 			button.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the other rows
 		_highlight.add_row(button, button, [button])
@@ -172,7 +175,7 @@ func _add_subtitle_check() -> void:
 
 
 ## Back to how a fresh game starts: windowed at the biggest size that fits, the volumes of
-## content/options/options.tres, subtitles and flashes on.
+## content/options/options.tres, sharper picture, subtitles and flashes on.
 func reset_to_defaults() -> void:
 	_fullscreen.button_pressed = false
 	WindowFit.set_custom(false)
@@ -184,6 +187,7 @@ func reset_to_defaults() -> void:
 		for i in _sliders.size():
 			_sliders[i].value = volumes[i]
 		_quiet = false
+	_sharp.button_pressed = true
 	_subtitles.button_pressed = true
 	_flashes.button_pressed = true
 
@@ -211,6 +215,11 @@ func close() -> void:
 func _on_fullscreen_toggled(on: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 	_sizes.disabled = on or _sizes.item_count == 0
+
+
+func _on_sharp_toggled(on: bool) -> void:
+	SaveStore.save_sharp_picture(on)
+	WindowFit.apply_sharp(get_tree().root)
 
 
 func _on_size_selected(index: int) -> void:
