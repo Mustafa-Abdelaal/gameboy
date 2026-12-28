@@ -44,6 +44,25 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 | Third move (`heavy`) | `05_attack_leap_and_slam`: star flash, slam, tall violet pillar with a white core, cracked floor | Star flash: one long thin horizontal streak, small white-hot core, crackling vertical lines, dark blue behind. Slam: thin leaning white slash in a violet pillar, a violet disc sweeping round its foot | star flash done; slam partly open: their foot is a bowl of thick, bright violet discs with broad pink-white edges, ours is one flatter, dimmer sweep |
 | Sounds | One cast, hit and voice sound per move, from the game's own files | Named per move and moment in his skin | done |
 
+## Job D, the big move shot by shot (28 December)
+
+The move is Falling Pyre (`flame_reaver_heavy`). Pictures: sheet 15 is
+`inbox/flame_reaver/footage/15_ingame_big_move_coliseum.jpg` (real speed), sheet 09 is
+`09_big_move_cry_not_for_the_discarded.jpg` (slowed down). "Before" is what our film showed
+before this job.
+
+| Moment | Star Rail shows | Ours showed before | State |
+|---|---|---|---|
+| 1. Staff before the chest | From the front, seen from the thighs up, nested violet squares behind him in black space (15 at 308 s, 09 at 139 s) | He shrinks to a tiny figure in the dark | open |
+| 2. From the side | Close from the side, the burning blade points left, the cloak spreads right with a bright violet edge (15 at 309 s, 09 at 151.8 s) | Tiny, then cut off at the picture's edge | open |
+| 3. Blade across the picture | From the front, the long blade runs from low left to high right (15 at 310 s, 09 at 164.5 s) | The camera is inside his coat | open |
+| 4. Black slats rush past | A row of about ten black slats with violet edges, close to the camera (15 at 311 s, 09 at 173 s) | Not there | open |
+| 5. The giant | He towers over the tiny team, head at the top edge, on a violet star floor inside a ring of slats, with a hooded copy on each side (15 at 312 s, 09 at 177 s) | He floats in black at half the picture's height, the team far off to the left, no slats, no copies | open |
+| 6. The cross | A six-pointed violet and white star of light fills the picture (15 at 313 s) | There, but small | open |
+| 7. The black hole | A black hole with a white and violet rim, shards flying (15 at 314 s, 09 at 194 s) | There | open |
+| 8. White | The picture is fully white for a moment (15 at 315 s) | There | open |
+| 9. Back in the battle | The normal battle, nothing left over (15 at 316 s) | Grey rings and a trailing flame stay behind | open |
+
 ## What Star Rail's version looks like (from the footage, 27 December)
 
 1. **Body:** a clean, near-black shape with no fire around it. What the names call fire is violet energy on his blade and hands. Ours is washed out and wrapped in orange-pink flames.
