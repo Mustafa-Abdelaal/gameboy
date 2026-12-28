@@ -178,6 +178,17 @@ unchanged.
 a soft tail), a quiet hum under the main menu, music that dips during a wipe. Done when: the owner has listened to a film with all
 menu sounds at normal volume and nothing sticks out.
 
+Shot table for slice 6 (stills: `reports/morning/2026-12-28/run_screens_before.png`), most out of place first:
+
+| Screen | Ours before | Ours after |
+|---|---|---|
+| Shop and weapon pop-ups | rounded grey box on a dim screen, plain buttons | the shared slanted sheet, shuts over the screen when closed; slanted title; leaning buttons and cards |
+| Item shop | small plain heading, square cards, last card's text spills out | slanted title, leaning cards tall enough for their text, leaning buttons |
+| Team hub and run map | square boxes, numbers floating on the background | numbers on a leaning dark strip, leaning map nodes, cards and buttons, gold marks the chosen one |
+| Difficulty | centred stack of boxes | a list down the left like the main menu, slanted title, the travelling gold bar |
+| Squad pick | four flat boxes | leaning cards: gold fill when picked, white frame on the one under the cursor |
+| Reward and run over | plain centred text and boxes | slanted title, leaning buttons, summary on the dark strip |
+
 ## Not planned
 - A live 3D scene per menu entry, as Storm Connections has. It would be the biggest step up, but each scene is days
   of work. Try one for the main menu after slice 5.
