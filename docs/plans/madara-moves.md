@@ -82,6 +82,10 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 8. **See-through.** The reference fades into dust at the waist. Ours ended in clear air.
 9. **Weight.** Blows 1 and 2 left nothing behind: no dust, no rocks, no broken ground, and the enemy only stepped back.
 
+**After the first of two runs (28 December):** colour, two-tone body, pale edge, light lines, eyes and shoulder flames now match at first glance, and every blow leaves dust, rocks and cracks, more each time. The crossed blades are seen from the front (frames 42 to 60), the eyes from 60 to 70, then both blades are seen dropping. The enemy bends back 18 degrees on blow 1, 36 on blow 2 and lies flat on blade 3 and 4: a standing body may not sink into the floor (content check).
+
+**Still different, for the second run:** the flame at each fist is a flat spiky star instead of soft wisps wrapped round the hand; the glow round the body is wider and smoother than the reference's; the trail of blade 3 begins with a square edge; the shoulder flames have few curled hooks; few loose outlined scraps float off; the rise has no big round dust heaps in front of the waist.
+
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 
 ## Ultimate: Tengai Shinsei (7.8 s, all enemies)

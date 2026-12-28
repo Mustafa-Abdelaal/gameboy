@@ -251,7 +251,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"jolt"
 scope = 2
-amount = 2.0
+amount = 1.5
 frames = 20
 
 [sub_resource type="Resource" id="cue_27"]
@@ -351,7 +351,7 @@ script = ExtResource("3")
 frame = 16
 kind = &"path"
 scope = 3
-path = PackedStringArray("2 away 0.25 down 0.34 spin 0.05 out", "10 away 0.4 down 0.3 spin 0.04", "18 home in_out")
+path = PackedStringArray("2 away 0.3 down 0.17 spin 0.1 out", "10 away 0.42 down 0.14 spin 0.09", "18 home in_out")
 
 [sub_resource type="Resource" id="cue_39"]
 script = ExtResource("3")
@@ -439,7 +439,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"path"
 scope = 3
-path = PackedStringArray("2 away 0.1 down 0.18 out", "8 away 0.15 down 0.14", "14 home in_out")
+path = PackedStringArray("2 away 0.15 down 0.04 spin 0.05 out", "8 away 0.2 down 0.02 spin 0.04", "14 home in_out")
 
 [sub_resource type="Resource" id="cue_50"]
 script = ExtResource("3")
