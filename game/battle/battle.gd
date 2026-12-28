@@ -159,6 +159,9 @@ const REHEARSE_REPLAY_KEY := KEY_T
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
 var _target_mode := false  # the player picked another move than the default, so Escape backs out of it
 var _aiming: Combatant  # the hero whose called ultimate is waiting for its target to be confirmed, else null
+var _ult_focus: Combatant  # the hero whose ultimate has the view (aimed or playing), else null
+var _turn_order: Array[Combatant] = []  # the turn list as of the last turn start; ultimate entries go on top
+var _turn_waits := PackedFloat32Array()
 var _unaimed: Array[Combatant] = []  # heroes whose ultimate the player called but has not confirmed yet
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 
@@ -705,6 +708,7 @@ func _rehearsal_fire(which: String) -> void:
 		var targets := sim.valid_targets_for(actor, ult)
 		var target := _default_target(ult, targets) if ult.needs_target_choice() else null
 		if sim.queue_ultimate(actor, target):
+			_enter_ult_focus(actor, false)
 			_play(sim.resolve_all())
 		return
 	var move := actor.move_of_kind(REHEARSE_KINDS.get(which, MoveData.Kind.BASIC))
@@ -1114,6 +1118,10 @@ func _start_wave() -> void:
 	_tele_dealt = 0
 	_boss_stunned = false
 	_stage_actor = null
+	_ult_focus = null
+	_director.ult_focus = null
+	_turn_order.clear()
+	_turn_waits.clear()
 	_revealed.clear()
 
 	config = Content.registry.presentation()
@@ -1610,6 +1618,7 @@ func _play(events: Array[BattleEvent]) -> void:
 		return
 	end_takeover()  # also a move with no blow (a heal), or one cut short
 	_end_move_banner()
+	_leave_ult_focus()  # back to whoever was interrupted, if this was an ultimate
 	if sim.needs_replacement():
 		# Nothing else can run until a back-row hero steps in.
 		if _autoplaying:
@@ -1691,13 +1700,17 @@ func _fire_queued() -> bool:
 		if not sim.can_ultimate(next.actor):
 			_unaimed.erase(next.actor)
 			sim.cancel_next()
+			_show_turn_strip()
 			return _fire_queued()
 		if not _autoplaying:
 			_begin_aim(next.actor)
 			return true
 		_unaimed.erase(next.actor)
+	if next.kind == QueuedAction.Kind.ULTIMATE:
+		_enter_ult_focus(next.actor, false)
 	var events := sim.resolve_next()
 	if events.is_empty():
+		_leave_ult_focus()
 		return _fire_queued()
 	_play(events)
 	return true
@@ -1739,6 +1752,8 @@ func _present(ev: BattleEvent) -> void:
 			await _return_lunger()
 			if gen != _generation:
 				return
+			_ult_focus = null  # the new turn takes the view
+			_director.ult_focus = null
 			end_takeover()
 			_end_move_banner()
 			_sfx(&"turn_start")
@@ -2011,6 +2026,9 @@ func _present(ev: BattleEvent) -> void:
 				end_takeover()
 			while _director.is_holding() and gen == _generation:  # the last kill's move runs out
 				await get_tree().process_frame
+			if gen == _generation:  # a back-row winner must not stay out behind the victory line-up
+				_ult_focus = null
+				_director.ult_focus = null
 			if gen == _generation and ev.outcome == BattleSim.Outcome.VICTORY and _is_last_fight():
 				_voices.offer_one(&"battle_won", sim.party, _cur_source)
 				await _victory_moment()
@@ -2625,8 +2643,54 @@ func _name_twins() -> void:
 
 func _refresh_turn_strip() -> void:
 	_name_twins()
-	var order := sim.preview_turns(config.turn_preview_count)
-	hud.show_turns(order, TurnTimes.of(order, sim.balance.action_value_base))
+	_turn_order = sim.preview_turns(config.turn_preview_count)
+	_turn_waits = TurnTimes.of(_turn_order, sim.balance.action_value_base)
+	_show_turn_strip()
+
+
+## The turn list, with one extra entry on top for each ultimate that is waiting or playing, in order.
+func _show_turn_strip() -> void:
+	var ults: Array[Combatant] = []
+	for action in sim.action_queue:
+		if action.kind == QueuedAction.Kind.ULTIMATE and action.actor.is_alive():
+			ults.append(action.actor)
+	if _ult_focus != null and not ults.has(_ult_focus):
+		ults.push_front(_ult_focus)  # playing: already off the queue
+	hud.show_turns(_turn_order, _turn_waits, ults)
+
+
+## The view, the card and the stage go to `unit`.
+func _focus(unit: Combatant, animate: bool) -> void:
+	if unit.is_party() and views.has(unit.key):
+		views[unit.key].begin_ready()
+	hud.set_active_card(unit.key)
+	_show_threats(unit)
+	_stage_set_actor(unit)
+	_director.show_turn(unit, animate)
+
+
+## `hero`'s ultimate takes the view, on anybody's turn and from the back row too.
+func _enter_ult_focus(hero: Combatant, animate: bool) -> void:
+	_ult_focus = hero
+	_director.ult_focus = hero
+	_focus(hero, animate)
+	_show_turn_strip()
+
+
+## The ultimate is over or taken back: view and list return to the unit whose turn it is.
+func _leave_ult_focus() -> void:
+	if _ult_focus == null:
+		return
+	var hero := _ult_focus
+	var actor := sim.current_actor()
+	_ult_focus = null
+	_director.ult_focus = null
+	if actor == null:
+		return  # the battle is over: the end screen has the view
+	if hero != actor and views.has(hero.key):
+		views[hero.key].end_ready()
+	_focus(actor, true)
+	_show_turn_strip()
 
 
 ## Rings: the actor's in one color; while choosing, valid targets in another
@@ -2638,7 +2702,7 @@ func _clear_rings() -> void:
 
 
 func _refresh_rings() -> void:
-	var actor := sim.current_actor()
+	var actor := _ult_focus if _ult_focus != null else sim.current_actor()
 	var valid: Array[Combatant] = []
 	if _choosing and _swap_mode:
 		valid = sim.replacement_choices()
@@ -2885,6 +2949,7 @@ func _try_ultimate(unit: Combatant) -> void:
 	if not sim.queue_ultimate(unit, target):
 		return
 	_unaimed.append(unit)
+	_show_turn_strip()  # the extra entry shows at once, also while something else plays
 	if _choosing and _aiming == null:  # idle: nothing is playing, so aim it now
 		_fire_queued()
 
@@ -2899,6 +2964,7 @@ func _begin_aim(unit: Combatant) -> void:
 	_selected_target = _default_target(_selected_skill, _targets_of(_selected_skill))
 	_show_buttons_for(null)
 	hud.show_aim(_selected_skill, unit)
+	_enter_ult_focus(unit, true)
 	_update_hint()
 	_refresh_rings()
 	_director.show_pick(_selected_target)
@@ -2906,6 +2972,8 @@ func _begin_aim(unit: Combatant) -> void:
 
 func _stop_aiming() -> void:
 	_aiming = null
+	_ult_focus = null
+	_director.ult_focus = null
 	_unaimed.clear()
 
 
@@ -2917,6 +2985,7 @@ func _cancel_aim() -> void:
 	_selected_skill = null
 	sim.cancel_next()
 	_clear_rings()
+	_leave_ult_focus()
 	_resume()
 
 
@@ -3014,6 +3083,7 @@ func _confirm_selected() -> void:
 		sim.retarget_next(_selected_target if _selected_skill.needs_target_choice() else null)
 		var events := sim.resolve_next()
 		if events.is_empty():
+			_leave_ult_focus()
 			_resume()
 		else:
 			_play(events)
@@ -3477,7 +3547,7 @@ func _stage_refresh() -> void:
 			continue
 		var view: CombatantView = views[key]
 		var picking := _choosing and _selected_skill != null and not _selected_skill.targets_opponents() and _valid_now.has(unit)
-		var on := BattleCamera.party_visible(config.only_actor_visible, unit.in_back_row, unit == _stage_actor, _revealed.has(key) or picking, hero_turn)
+		var on := unit == _ult_focus or BattleCamera.party_visible(config.only_actor_visible, unit.in_back_row, unit == _stage_actor, _revealed.has(key) or picking, hero_turn)
 		if on and not view.visible:
 			_stage_pop(view, unit, statuses[key])
 		view.visible = on

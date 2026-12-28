@@ -55,6 +55,21 @@ static func apply(requested_width: int) -> Vector2i:
 	return size
 
 
+## Draws this viewport's 3D picture bigger (content/options) when the player's "Sharper picture" switch is on,
+## and at its real size when it is off. The 2D interface keeps its size either way.
+static func apply_sharp(viewport: Viewport) -> void:
+	var options := Content.registry.options()
+	var sharp := options != null and SaveStore.sharp_picture_on()
+	viewport.scaling_3d_scale = options.sharp_picture_scale if sharp else 1.0  # tune-ok
+
+
+## The same at game start. Films and stills (tools/lib_capture.sh adds --capture) keep the real size:
+## they run with an empty save, so they would otherwise all get slower.
+static func apply_sharp_at_start(viewport: Viewport, user_args: PackedStringArray) -> void:
+	if not "--capture" in user_args:
+		apply_sharp(viewport)
+
+
 ## Width to save: the fitted 16:9 width of the current window (or the raw width if it cannot be fitted).
 static func current_fitted_width() -> int:
 	var size := DisplayServer.window_get_size()
