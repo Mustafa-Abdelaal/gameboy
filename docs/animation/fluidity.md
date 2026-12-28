@@ -339,8 +339,8 @@ The ultimate, measured in the battle over the same 480 pictures. Its hits, cuts 
 | Measure, ultimate | Before | After |
 |---|---|---|
 | Body jerks (deg/s) | 2 (171) | 0 |
-| Body still | 5.68 s | 0.23 s |
-| Fan still | 5.75 s | 0.82 s |
+| Body still | 5.68 s | 0.72 s |
+| Fan still | 5.75 s | 0.73 s |
 | Camera jerks (m/s) | 62 (47) | 36 (47) |
 | Camera still | 0.93 s | 0.58 s |
 | Cloth and hair still | 3.85 s | 0.52 s |
@@ -391,5 +391,8 @@ not meant to reach zero. His entrance was left as it was.
 - **A hand that turns nearly half a round between two keys jumps.** A hand key says where the weapon points and where its face
   looks. Halfway between two far-apart keys both can point the same way, so the hand has no clear pose and snaps round in one
   picture. Put middle keys in between, worked out by turning evenly from the first pose to the second.
+- **A small sway moves the tip of a long weapon a lot.** Fourteen degrees spread over three arm joints lifted the fan 0.3 m,
+  right in front of his chest in the opening close shot. Start the sway in the direction that takes the weapon out of the
+  picture, and compare the films shot by shot: the probe's numbers looked fine.
 - **Foot slide is counted per picture.** A clip saved at 60 pictures a second instead of 30 counts more of each step's lift and
   landing as "on the ground". Compare the slide by moment before you believe it got worse.
