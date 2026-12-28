@@ -242,6 +242,14 @@ hair and skirt that live on. Seconds are film seconds.
 | Basic, the two rests (0.43-0.65, 1.35-1.62) | trunk stops at both, 3 parts on the same picture | trunk drifts through the first rest and settles through the second |
 | Basic, the freeze (1.55-1.60) | full stop | she keeps most of her pace |
 | Basic, camera (1.82-2.08) | dead for 0.27 s | only if it is not the shared battle camera |
+| Ultimate, opening close-up (0.08-1.20) | body dead for 1.1 s, 1-5 degrees a second; hips, chest, thighs still | one slow breath in while she thinks of the story: weight sinks into one hip, chest lifts after it, head tilts last. Arms only ride along |
+| Ultimate, hovering between the set pictures (3.10-5.50) | body dead for 2.2 s (hidden 2.77-4.63), cloth too | she sways in the air like something that floats: hips lead, chest and head follow late |
+| Ultimate, glow in the cupped hands (5.93-6.42) | hips, chest and thighs still, only the hands live | she leans slowly over the light, breath included. Hands unchanged |
+| Ultimate, the palm press (7.98) | the whole pose jumps in one picture | the same press on the same picture, but the body glides into it |
+| Ultimate, the release (8.98) | one jump (1831) | left: it lies inside the explosion, where nobody sees her |
+| Ultimate, landed (9.77-10.07) and home (10.53-10.95) | body dead twice, 8 body parts stop on the same picture (10.53) | a breath out: the hips settle first, head last, and it goes on until the cut home |
+| Ultimate, camera (4.42-4.63, 5.28-5.45, 8.20-8.28) | the camera stands dead at the end of a move | it still creeps when the picture changes. Same cuts, same pictures |
+| Idle (4.00 s, looping) | 2.3-4.5 degrees a second on average | left: it is Star Rail's own clip, and Welt's and Archer's idles move less (2.3-2.6) |
 
 "Everything still at once" is 0 in all three moves, because the camera always creeps. So for her the number to watch is
 the still time of the body and of the cloth.
