@@ -245,3 +245,49 @@ hair and skirt that live on. Seconds are film seconds.
 
 "Everything still at once" is 0 in all three moves, because the camera always creeps. So for her the number to watch is
 the still time of the body and of the cloth.
+
+### Alice's result, measured with the probe
+
+Before, then after. "Still" is time in which that part stands completely still.
+
+| Measure | Basic | Light | Heavy |
+|---|---|---|---|
+| Body still | 0.10 s, 0.00 s | 0.65 s, 0.08 s | 4.13 s, 1.17 s |
+| Hair and skirt still | 0.05 s, 0.00 s | 0.22 s, 0.00 s | 2.58 s, 0.60 s |
+| Camera still | 0.27 s, 0.27 s | 0, 0 | 0.25 s, 0.00 s |
+| Still time added up over 14 body parts | 8.98 s, 6.48 s | 15.52 s, 9.57 s | 56.07 s, 26.57 s |
+| Body jerks | 3, 3 | 1, 1 | 3, 3 |
+| Camera jerks | 3, 3 | 32, 32 | 4, 4 |
+| Length in pictures (60 a second) | 129, 126 | 194, 190 | 410, 407 |
+
+What did it: slow drifts of hips and trunk in place of held keys, ends spread over several pictures, a share of her
+own pace during the hit freeze (0.7 in basic and light, 0.35 in the heavy), and a camera key moved past the cut. No arm
+gesture was added. The two hit reactions, the defeat and the victory got the same drifts, but were not measured with
+the probe. The ultimate was only measured, not changed.
+
+### What is still stiff on Alice
+
+- Heavy, 1.70-2.10: the end of the proud hold is still a hold. This is the first place to go on.
+- Heavy, 3.12-3.25, 3.50-3.65 and 3.70-3.80: the silence and the freeze. Meant.
+- Heavy, 4.22 and 6.70: up to 4 body parts still stop on the same picture (it was 8).
+- Basic, camera 1.82-2.08: untouched. It is probably the shared hand-over to the battle camera (not proven).
+- Light, the 32 camera jerks: the shared flight behind the thrown toy, untouched.
+- Planted feet are a large share of the added-up still time, so that number will never reach zero.
+- Ultimate (658 pictures), for the next run: body still 4.07 s (0.08-1.20, 3.10-5.33, 9.77-10.07, 10.53-10.95),
+  hair and skirt still 2.13 s, camera still 0.47 s (4.42-4.63, 5.28-5.45, 8.20-8.28), everything still at once for
+  14 pictures, 8 parts stopping together at 10.53. Whole-pose jumps at 7.98 and 8.98 lie near cuts: look before fixing.
+
+### Lessons for Madara, who has no footage of his body either
+
+- **Read the real idle pose before you write a recipe that ends in it.** Guessed idle angles made a jump (188 degrees
+  a second from one picture to the next) at the end of the heavy. For each bone, recipe degrees = `E_parent * local_rotation * E_bone^-1`, read as
+  Euler XYZ, with the `eff` values of `tools/anim/pose_lib.gd`. With `legs` set to idle, hips keys are added on top.
+- **A hitstop `amount` shortens the move** by the freeze times the amount, because the attacker does not wait. Give
+  the time back after the last hit, never before, or the hits move.
+- **Blend seconds add to a clip's length.** To lengthen the way home, raise either the recipe or the last blend. Raising
+  both made a new still stretch.
+- **`flows` does not work with `even_turn` camera keys.** If the camera stops just before a cut, move its last key past
+  the cut, with the same end pose, so it is still travelling when the picture changes. It also travels a little slower.
+- **Ask what a hold was for before you remove it.** Comic silence stays: let only breath, hair and cloth live in it.
+- **Hair and skirt follow the trunk.** Nothing had to change in the cloth settings: once hips and chest drifted, the
+  heavy's dead cloth fell from 2.58 to 0.60 s.
