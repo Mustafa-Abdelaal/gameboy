@@ -29,7 +29,7 @@ var swaps := false:
 ## Which way the next change slides: 1 in from the right, -1 in from the left.
 var swap_side := 1.0
 ## On: the same hero in another look flashes white once while the two change places. Needs swaps and closeness
-## above 1. The characters page uses it.
+## above 1. The characters page uses it. The player's switch for flashes turns it off too.
 var flashes := false
 
 var _config := TeamSelectConfig.get_config()
@@ -381,26 +381,28 @@ func _drop_held() -> void:
 	_held_stage = null
 
 
-## Lights the figure up and lets it fade back.
+## Lights the figure up: white at once, held a moment, then it falls back to its colours.
 func _flash(container: SubViewportContainer) -> void:
 	var fade := container.material as ShaderMaterial
 	if fade == null:
 		return
-	container.create_tween().tween_method(func(share: float) -> void: fade.set_shader_parameter("flash", share),
-			_config.look_flash, 0.0, _config.look_flash_time)
+	var light := func(share: float) -> void: fade.set_shader_parameter("flash", share)
+	container.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_method(
+			light, _config.look_flash, 0.0, _config.look_flash_time)
 
 
 func _swap_in(container: SubViewportContainer) -> void:
 	if is_instance_valid(_leaving):
 		_leaving.queue_free()
 	_leaving = _held
-	if flashes and not _held_key.is_empty() and _held_key[0] == _hero:
+	var lit: bool = flashes and SaveStore.flashes_on() and not _held_key.is_empty() and _held_key[0] == _hero
+	if lit:
 		_flash(_leaving)
 		_flash(container)
 	_held = null
 	_held_stage = null
 	var way := Vector2(_config.swap_slide * swap_side, 0.0)
-	container.modulate.a = 0.0
+	container.modulate.a = 1.0 if lit else 0.0  # two half-clear white figures would look grey, not lit
 	container.offset_transform_enabled = true
 	container.offset_transform_position = way
 	_leaving.offset_transform_enabled = true

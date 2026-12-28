@@ -149,7 +149,10 @@ Shot table for slice 3 (Star Rail's times: dark in the first frame, band open in
 | It closes | Shuts in about 0.35 s, the screen behind works | Gone in one frame | Snaps shut in 0.24 s over a screen that already takes keys, with its own sound |
 | Choosing a look | A panel slides in beside the character | A bordered box with bordered rows | The panel slides in from its side with a gold edge, the gold bar travels over the looks |
 
-**Slice 4: characters page.** Files: `game/gallery/gallery.*`,
+**Slice 4: characters page. Built 28 December.** Left over: a heavy hero still takes up to about 0.7 s to arrive (the old
+one stands there meanwhile), the outermost tips of Alice's hat and Kiana's wings run behind the filter chips and the info
+panel, and the key line names "F looks" for heroes with a single look too (as in team select).
+Files: `game/gallery/gallery.*`,
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
 the menu tests pass and the page is recognisably the same game as team select.
 

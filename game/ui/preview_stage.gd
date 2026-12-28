@@ -162,6 +162,7 @@ func _play_idle(model: Node3D, skin: SkinData) -> void:
 		if clip != &"" and player.has_animation(clip):
 			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 			player.play(clip)
+			player.advance(0.0)  # take the pose now, or the first frame shows the arms stretched out
 			return
 
 

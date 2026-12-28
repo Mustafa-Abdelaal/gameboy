@@ -4,12 +4,13 @@ extends SceneTree
 ##       --out=/abs/folder --keys=40:right,70:tab,100:escape --shots=60:alice,90:kit --frames=120
 ## `--keys=<frame>:<key name>` presses and releases that key (names as OS.find_keycode_from_string knows them).
 ## `--shots=<frame>:<name>` saves <name>.png. `--film=1` saves every frame as f_0000.jpg too (30 per second).
-## `--window=1280x720` films in that window size. Other `--name=value` words reach the game as usual.
+## `CAPTURE_RES=1280x720` in front of the command films in that window size. Other `--name=value` words reach the game as usual.
 ## Frames last their real 1/30 s, so what loads in the background takes as long as in the game.
 
 const FRAME_USEC := 33333
 
 var _args := {}
+var _saving: Array[int] = []
 
 
 func _initialize() -> void:
@@ -25,9 +26,6 @@ func _run() -> void:
 	var shots := _timed("shots")
 	change_scene_to_file(_args["scene"])
 	await scene_changed
-	if _args.has("window"):
-		var size: PackedStringArray = String(_args["window"]).split("x")
-		root.size = Vector2i(int(size[0]), int(size[1]))
 	var film := _args.has("film")
 	var next := Time.get_ticks_usec()
 	for frame in int(_args.get("frames", "120")):
@@ -45,11 +43,18 @@ func _run() -> void:
 			var picture := root.get_texture().get_image()
 			for shot: String in shots.get(frame, []):
 				picture.save_png(out.path_join(shot + ".png"))
-				print("menu_film: saved ", shot)
+				print("menu_film: saved ", shot, " ", picture.get_size())
 			if film:
-				WorkerThreadPool.add_task(picture.save_jpg.bind(out.path_join("f_%04d.jpg" % frame), 0.9))
+				_save_later(picture, out.path_join("f_%04d.jpg" % frame))
 		OS.delay_usec(maxi(next - Time.get_ticks_usec(), 0))
+	for task in _saving:
+		WorkerThreadPool.wait_for_task_completion(task)
 	quit()
+
+
+## Saves on another thread. The lambda holds the picture; `picture.save_jpg.bind()` would not, and it would be gone.
+func _save_later(picture: Image, path: String) -> void:
+	_saving.append(WorkerThreadPool.add_task(func() -> void: picture.save_jpg(path, 0.9)))
 
 
 ## "40:right,70:tab" as {40: ["right"], 70: ["tab"]}.
