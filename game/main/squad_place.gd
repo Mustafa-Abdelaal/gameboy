@@ -118,7 +118,8 @@ func _draw() -> void:
 	Slant.fill(self, rect, _config.panel_color if hero != null else style.strip_color)
 	if _picture != null:
 		var wide := custom_minimum_size.x > custom_minimum_size.y
-		Slant.picture(self, Rect2(0, 0, _config.place_portrait if wide else size.x, size.y), _picture)
+		Slant.picture(self, Rect2(0, 0, _config.place_portrait if wide else size.x, size.y), _picture, Color.WHITE,
+				CharacterIcon.face_for(hero), _config.place_face_size, _config.place_face_middle, size.y)
 	Slant.frame(self, rect, style.text_main if hero != null else _config.panel_border, _config.panel_border_width)
 	if is_target:
 		var wave := 0.5 + 0.5 * cos(_time * TAU / _config.target_pulse_time)  # tune-ok

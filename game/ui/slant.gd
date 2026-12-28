@@ -48,13 +48,23 @@ static func frame(canvas: CanvasItem, box: Rect2, color: Color, width: float) ->
 
 
 ## A picture that fills the leaning box: whole in width, from its top down, never stretched.
-static func picture(canvas: CanvasItem, box: Rect2, texture: Texture2D, color := Color.WHITE) -> void:
+##
+## With a `face` (its box as shares of the picture) the picture is laid so that the face is `face_size` pixels tall with
+## its middle `face_middle` pixels under the box's top, and the picture still reaches down to `bottom`.
+static func picture(canvas: CanvasItem, box: Rect2, texture: Texture2D, color := Color.WHITE, face := Rect2(),
+		face_size := 0.0, face_middle := 0.0, bottom := 0.0) -> void:
 	var corners := points(box)
 	var width := corners[1].x - corners[3].x
 	var shown := Vector2(width, width * texture.get_height() / maxf(texture.get_width(), 1.0))
 	if shown.y < box.size.y:
 		shown *= box.size.y / shown.y
 	var from := Vector2(box.get_center().x - shown.x / 2.0, box.position.y)
+	if face.has_area():
+		shown = Vector2(texture.get_width() / maxf(texture.get_height(), 1.0), 1.0) * face_size / face.size.y
+		var middle := Vector2(box.get_center().x + UiStyle.get_style().slant * (box.size.y / 2.0 - face_middle),
+				box.position.y + face_middle)
+		from = middle - face.get_center() * shown
+		from.y = maxf(from.y, box.position.y + bottom - shown.y)
 	var uvs := PackedVector2Array()
 	for corner in corners:
 		uvs.append((corner - from) / shown)

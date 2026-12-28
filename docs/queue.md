@@ -55,7 +55,7 @@ they name starts again.
 | M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
 | M2 Face check for the other heroes | FOR OWNER | joined | Sonnet | List: `docs/research/faces-2026-12-28.md`. Jotaro's and Gintoki's open mouths still look wrong |
 | M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
-| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Built, in its last tests |
+| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Clash with the stand solved, last tests again |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
@@ -66,7 +66,7 @@ they name starts again.
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
-| L14 Menu polish: build the rest of the plan | RUNNING | helper-1 | Opus | Slices 1 and 2 joined. Slice 3 (pop-ups, options, pause) built in helper-2, in its last tests. Slice 4 (characters page) running in helper-1. Slices 5 to 7 wait, one helper each |
+| L14 Menu polish: build the rest of the plan | RUNNING | helper-1, helper-2 | Opus | Slices 1 to 3 joined. Slice 4 (characters page) running in helper-1, slice 5 (into and out of a battle) in helper-2. Slices 6 and 7 wait, one helper each |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |

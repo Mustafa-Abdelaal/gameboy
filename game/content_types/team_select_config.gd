@@ -36,6 +36,9 @@ static var _cached: TeamSelectConfig
 ## How much of the element's colour the lower part of a tile takes (0 to 1).
 @export var tile_tint: float = 0.0
 @export var tile_name_height: float = 0.0
+## Every hero's face, brows to chin, is this tall in a tile, and its middle sits this far under the tile's top.
+@export var face_size: float = 0.0
+@export var face_middle: float = 0.0
 ## How far a badge sits inside the tile's corner.
 @export var badge_inset: float = 0.0
 ## How strongly a tile lights up at the moment it is picked (0 to 1).
@@ -82,6 +85,9 @@ static var _cached: TeamSelectConfig
 @export var small_place_side: float = 0.0
 @export var place_portrait: float = 0.0
 @export var small_place_portrait: float = 0.0
+## The same two for a face in a squad place.
+@export var place_face_size: float = 0.0
+@export var place_face_middle: float = 0.0
 ## The number in an empty front place.
 @export var place_mark_font_size: int = 0
 ## A hero arriving grows from this scale in this many seconds.

@@ -9,6 +9,7 @@
 [resource]
 script = ExtResource("1_eb3q4")
 portrait = ExtResource("look_icon")
+portrait_face = Rect2(0.35, 0.28, 0.3, 0.32)
 id = &"liora_dawn"
 display_name = "Liora (Dawn)"
 placeholder_color = Color(0.95, 0.8, 0.55, 1)
