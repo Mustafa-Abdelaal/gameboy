@@ -29,9 +29,9 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| A17 Welt's ultimate: one flowing event, not a slideshow | RUNNING | helper-2 | Opus | goes first |
+| A17 Welt's ultimate: one flowing event, not a slideshow | RUNNING (run 1 joined, run 2 of 2) | helper-2 | Opus | goes first |
 | A18 Madara's ultimate: the anime scene, both meteors | READY | any | Opus | after A17 run 1, and M8 |
-| A19 Archer's heavy: weight and impact | READY | any | Opus | after A17 run 1. Starts first if M8 isn't done |
+| A19 Archer's heavy: weight and impact | RUNNING (run 1 of 2) | helper-4 | Opus | after A17 run 1. Starts first if M8 isn't done |
 | A20 Madara's light: the fire travels, hits, dies down | READY | any | Opus | after A18 (same hero) |
 | A21 Archer's ultimate: rain, impact, speed lines | READY | any | Opus | after A19 (same hero) |
 | A22 Madara's heavy: he commands, light, dust, the giant's exit | READY | any | Opus | after A20 (same hero) |
