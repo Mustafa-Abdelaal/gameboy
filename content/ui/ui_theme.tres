@@ -111,6 +111,19 @@ content_margin_top = 4.0
 content_margin_right = 22.0
 content_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxFlat" id="slant_tab"]
+bg_color = Color(0.055, 0.071, 0.102, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.80, 0.45, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="slant_off"]
 bg_color = Color(0.055, 0.071, 0.102, 0.75)
 border_width_left = 1
@@ -398,6 +411,9 @@ SlantButton/styles/pressed = SubResource("slant_gold")
 SlantButton/styles/hover_pressed = SubResource("slant_gold")
 SlantButton/styles/disabled = SubResource("slant_off")
 SlantButton/styles/focus = SubResource("slant_gold")
+SlantButtonTab/base_type = &"SlantButton"
+SlantButtonTab/colors/font_pressed_color = Color(0.96, 0.80, 0.45, 1)
+SlantButtonTab/styles/pressed = SubResource("slant_tab")
 SlantButtonOff/base_type = &"Button"
 SlantButtonOff/colors/font_color = Color(0.62, 0.65, 0.76, 1)
 SlantButtonOff/colors/font_hover_color = Color(0.62, 0.65, 0.76, 1)

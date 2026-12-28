@@ -1,83 +1,97 @@
 class_name CharacterPanel
 extends PanelContainer
-## Info panel for one character: icon, name, description, stats and the list of moves
-## (Basic, Light, Heavy, Ultimate, assist, support) with their text and hit counts.
-## Everything is read from the CharacterData; show_hero() fills it. Used by the team
-## select screen and the gallery.
+## Info panel for one character: portrait, name, element, description, stats in leaning boxes, then a row per move
+## (picture, slot and hits, name, cost, text). show_weapon() lays out a weapon the same way. Everything is read from
+## the content; sizes and colours: TeamSelectConfig and UiStyle. Used by the Details panel and the characters page.
 
-const ICON_SIDE := 112.0
-const NAME_FONT_SIZE := 32
-const TEXT_FONT_SIZE := 20
-const MOVE_FONT_SIZE := 20
 const EMPTY_TEXT := "Hover or click a hero to see their stats and moves."
+const GLYPHS := {"Basic": ActionButton.Glyph.BASIC, "Light": ActionButton.Glyph.LIGHT, "Heavy": ActionButton.Glyph.HEAVY,
+		"Ultimate": ActionButton.Glyph.SIGNATURE, "Signature": ActionButton.Glyph.SIGNATURE}
+
+var _config := TeamSelectConfig.get_config()
+var _hero: CharacterData
 
 @onready var _header: HBoxContainer = %Header
 @onready var _icon_holder: Control = %IconHolder
 @onready var _name: Label = %NameLabel
+@onready var _badges: HFlowContainer = %Badges
 @onready var _description: Label = %DescriptionLabel
-@onready var _stats: Label = %StatsLabel
+@onready var _stats: HBoxContainer = %Stats
 @onready var _moves: VBoxContainer = %Moves
 @onready var _empty: Label = %EmptyLabel
 
 
 func _ready() -> void:
+	theme = Theme.new()
+	theme.default_font = _config.font
 	_empty.text = EMPTY_TEXT
-	_name.add_theme_font_size_override("font_size", NAME_FONT_SIZE)
-	_description.add_theme_font_size_override("font_size", TEXT_FONT_SIZE)
-	_stats.add_theme_font_size_override("font_size", TEXT_FONT_SIZE)
+	_name.add_theme_font_size_override("font_size", _config.heading_font_size)
+	_style(_description, _config.name_font_size, UiStyle.get_style().text_main)
+	_badges.add_theme_constant_override("h_separation", _config.padding)
+	_stats.add_theme_constant_override("separation", _config.row_gap)
+	_moves.add_theme_constant_override("separation", _config.row_gap)
 	show_hero(null)
 
 
 ## Shows `hero`, or the empty hint when null.
 func show_hero(hero: CharacterData) -> void:
-	_header.visible = hero != null
-	_stats.visible = hero != null
-	_moves.visible = hero != null
-	_empty.visible = hero == null
-	for child in _icon_holder.get_children():
-		child.queue_free()
-	for child in _moves.get_children():
-		child.queue_free()
+	_clear(hero != null)
+	_hero = hero
 	if hero == null:
 		return
-	_icon_holder.add_child(CharacterIcon.make(hero, ICON_SIDE))
-	_icon_holder.custom_minimum_size = Vector2(ICON_SIDE, ICON_SIDE)
+	_icon_holder.add_child(CharacterIcon.make(hero, _config.kit_portrait_side))
+	_icon_holder.custom_minimum_size = Vector2.ONE * _config.kit_portrait_side
 	_name.text = hero.display_name
 	_description.text = hero.description
-	_stats.text = "HP %d     Attack %d     Defense %d     Speed %d     Energy %d" % [
-		hero.max_hp, hero.attack, hero.defense, hero.speed, hero.max_energy]
+	for element in hero.elements:
+		_add_badge(element)
+	for stat: Array in [["HP", hero.max_hp], ["Attack", hero.attack], ["Defense", hero.defense],
+			["Speed", hero.speed], ["Energy", hero.max_energy]]:
+		_add_stat(stat[0], str(stat[1]))
 	_add_move_sets(hero)
 	_add_move("Assist (back row)", hero.assist)
-	_add_move("Support", hero.support_skill)
 	if hero.support_skill != null:
-		_add_line("    " + SupportText.describe(hero.support_skill), Color(0.7, 0.75, 0.85))
+		_add_move("Support", hero.support_skill, SupportText.describe(hero.support_skill))
 	var weapon := GalleryLogic.signature_weapon(hero.id)
 	if weapon != null:
-		_add_line("Signature weapon: %s" % weapon.display_name, Color(0.55, 0.9, 1.0))
+		_add_heading("Signature weapon: %s" % weapon.display_name)
 		_add_move("Signature", weapon.signature_move)
 
 
 ## Shows a weapon: name, rarity, class, base stats, normal effect, signature owner and move.
 func show_weapon(weapon: WeaponData) -> void:
-	_header.visible = weapon != null
-	_stats.visible = weapon != null
-	_moves.visible = weapon != null
-	_empty.visible = weapon == null
-	for child in _icon_holder.get_children():
-		child.queue_free()
-	for child in _moves.get_children():
-		child.queue_free()
+	_clear(weapon != null)
+	_hero = null
 	if weapon == null:
 		return
 	_icon_holder.custom_minimum_size = Vector2.ZERO
-	_name.text = "%s  %s" % [weapon.display_name, WeaponText.stars(weapon)]
+	_name.text = weapon.display_name
 	_description.text = weapon.description
-	_stats.text = "%s     Class: %s" % [GalleryLogic.stats_text(weapon), WeaponText.class_label(weapon.weapon_class)]
-	_add_line("Normal effect (same class only): %s" % WeaponText.effects(weapon), Color.WHITE)
+	var stars := Label.new()
+	stars.text = WeaponText.stars(weapon)
+	_style(stars, _config.body_font_size, UiStyle.get_style().accent)
+	_badges.add_child(stars)
+	_add_badge(weapon.weapon_class, "Class: %s" % WeaponText.class_label(weapon.weapon_class))
+	for stat: Array in [["HP", weapon.max_hp], ["Attack", weapon.attack], ["Defense", weapon.defense], ["Speed", weapon.speed]]:
+		if stat[1] != 0:
+			_add_stat(stat[0], "%+d" % stat[1])
+	_stats.visible = _stats.get_child_count() > 0
+	_add_heading("Normal effect (same class only)")
+	_add_text(_moves, WeaponText.effects(weapon), _config.name_font_size, UiStyle.get_style().text_main)
 	var sig := WeaponText.signature(weapon)
 	if not sig.is_empty():
-		_add_line(sig, Color(0.55, 0.9, 1.0))
+		_add_heading(sig)
 		_add_move("Signature", weapon.signature_move)
+
+
+func _clear(filled: bool) -> void:
+	for part: Control in [_header, _stats, _moves]:
+		part.visible = filled
+	_empty.visible = not filled
+	for holder: Control in [_icon_holder, _badges, _stats, _moves]:
+		for child in holder.get_children():
+			holder.remove_child(child)
+			child.queue_free()
 
 
 ## A hero who changes during the battle shows both sets, headed by the move that does it.
@@ -93,37 +107,119 @@ func _add_move_sets(hero: CharacterData) -> void:
 			_add_move(slots[i], moves[i])
 		return
 	var changed: Array[MoveData] = [hero.changed_basic, hero.changed_light, hero.changed_heavy, hero.changed_ultimate]
-	_add_line("Before %s" % changer.display_name, Color(1.0, 0.85, 0.45))
+	_add_heading("Before %s" % changer.display_name)
 	for i in slots.size():
 		if moves[i] == null:
-			_add_line("%s: Locked" % slots[i], Color(0.7, 0.75, 0.85))
+			_add_row(_symbol(slots[i], null), slots[i], "Locked", "", [])
 		else:
 			_add_move(slots[i], moves[i])
-	_add_line("After %s" % changer.display_name, Color(1.0, 0.85, 0.45))
+	_add_heading("After %s" % changer.display_name)
 	for i in slots.size():
 		_add_move(slots[i], changed[i])
 
 
-func _add_move(slot: String, move: MoveData) -> void:
+func _add_move(slot: String, move: MoveData, more := "") -> void:
 	if move == null:
 		return
-	var line := "%s: %s" % [slot, move.display_name]
+	var caption := slot
 	var hits := move.hit_count()
 	if hits > 0:
-		line += "  (%d hit%s)" % [hits, "" if hits == 1 else "s"]
-	if move.kind == MoveData.Kind.ULTIMATE:
-		line += "  costs %d energy" % move.energy_cost
-	elif move.skill_point_change != 0:
-		line += "  %+d skill points" % move.skill_point_change
-	_add_line(line, Color.WHITE)
-	if not move.description.is_empty():
-		_add_line("    " + move.description, Color(0.7, 0.75, 0.85))
+		caption += " · %d hit%s" % [hits, "" if hits == 1 else "s"]
+	_add_row(_symbol(slot, move), caption, move.display_name, HeroInfo.cost_text(move), [move.description, more])
 
 
-func _add_line(text: String, color: Color) -> void:
+## One move: its picture, then slot and name with the cost at the right, then its text.
+func _add_row(symbol: Control, caption: String, title: String, cost: String, texts: Array[String]) -> void:
+	var style := UiStyle.get_style()
+	var card := PanelContainer.new()
+	var back := StyleBoxFlat.new()
+	back.bg_color = style.strip_color
+	back.set_content_margin_all(_config.row_gap)
+	card.add_theme_stylebox_override("panel", back)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", _config.padding)
+	card.add_child(row)
+	symbol.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(symbol)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_theme_constant_override("separation", 0)
+	row.add_child(words)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", _config.row_gap)
+	words.add_child(top)
+	_add_text(top, caption, _config.name_font_size, style.text_dim)
+	var price := Label.new()
+	price.text = cost
+	_style(price, _config.caption_font_size, style.text_main)
+	top.add_child(price)
+	_add_text(words, title, _config.body_font_size, style.text_main)
+	for text in texts:
+		if not text.is_empty():
+			_add_text(words, text, _config.name_font_size, style.text_dim)
+	_moves.add_child(card)
+
+
+## The move's own picture, else the same drawn symbol as its battle button. An ultimate without a picture shows
+## the hero's element, a support skill their class, a slot without a move a padlock.
+func _symbol(slot: String, move: MoveData) -> Control:
+	var side := _config.kit_icon_side
+	if move != null and move.icon == null and _hero != null:
+		if slot == "Ultimate" and not _hero.elements.is_empty():
+			return AttributeBadge.make(_hero.elements[0], side)
+		if slot == "Support" and _hero.combat_class != &"":
+			return AttributeBadge.make(_hero.combat_class, side)
+	var icon := ActionButton.Icon.new()
+	icon.setup(Content.registry.presentation().hud, GLYPHS.get(slot, ActionButton.Glyph.SWAP))
+	icon.side = side
+	icon.custom_minimum_size = Vector2.ONE * side
+	icon.locked = move == null
+	icon.texture = move.icon if move != null else null
+	return icon
+
+
+func _add_badge(id: StringName, text := "") -> void:
+	var pair := HBoxContainer.new()
+	pair.add_theme_constant_override("separation", _config.row_gap)
+	pair.add_child(AttributeBadge.make(id, _config.element_side))
+	var label := Label.new()
+	label.text = text if not text.is_empty() else AttributeIcons.get_icons().name_of(id)
+	_style(label, _config.name_font_size, UiStyle.get_style().text_dim)
+	pair.add_child(label)
+	_badges.add_child(pair)
+
+
+func _add_stat(caption: String, value: String) -> void:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", _config.slant_box(_config.panel_border, _config.panel_border_width))
+	card.custom_minimum_size.y = _config.stat_box_height
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var inside := VBoxContainer.new()
+	inside.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_child(inside)
+	for part: Array in [[caption, _config.name_font_size, UiStyle.get_style().text_dim],
+			[value, _config.body_font_size, UiStyle.get_style().text_main]]:
+		var label := Label.new()
+		label.text = part[0]
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_style(label, part[1], part[2])
+		inside.add_child(label)
+	_stats.add_child(card)
+
+
+func _add_heading(text: String) -> void:
+	_add_text(_moves, text, _config.body_font_size, UiStyle.get_style().accent)
+
+
+func _add_text(into: Control, text: String, font_size: int, color: Color) -> void:
 	var label := Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", MOVE_FONT_SIZE)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style(label, font_size, color)
+	into.add_child(label)
+
+
+func _style(label: Label, font_size: int, color: Color) -> void:
+	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
-	_moves.add_child(label)

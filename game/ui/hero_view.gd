@@ -25,6 +25,9 @@ var swaps := false:
 		_name.visible = not value
 ## Which way the next change slides: 1 in from the right, -1 in from the left.
 var swap_side := 1.0
+## On: the same hero in another look flashes white once while the two change places. Needs swaps and closeness
+## above 1. The characters page uses it.
+var flashes := false
 
 var _config := TeamSelectConfig.get_config()
 var _hero: CharacterData
@@ -374,10 +377,22 @@ func _drop_held() -> void:
 	_held_stage = null
 
 
+## Lights the figure up and lets it fade back.
+func _flash(container: SubViewportContainer) -> void:
+	var fade := container.material as ShaderMaterial
+	if fade == null:
+		return
+	container.create_tween().tween_method(func(share: float) -> void: fade.set_shader_parameter("flash", share),
+			_config.look_flash, 0.0, _config.look_flash_time)
+
+
 func _swap_in(container: SubViewportContainer) -> void:
 	if is_instance_valid(_leaving):
 		_leaving.queue_free()
 	_leaving = _held
+	if flashes and not _held_key.is_empty() and _held_key[0] == _hero:
+		_flash(_leaving)
+		_flash(container)
 	_held = null
 	_held_stage = null
 	var way := Vector2(_config.swap_slide * swap_side, 0.0)
