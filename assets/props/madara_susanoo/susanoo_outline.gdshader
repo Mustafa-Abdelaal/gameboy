@@ -3,11 +3,11 @@ shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_light_disabled;
 #include "susanoo_common.gdshaderinc"
 
-uniform vec3 line_color = vec3(0.17, 0.06, 4.6);
+uniform vec3 line_color = vec3(1.05, 0.80, 4.6);
 // what is seen of its far side through a hole the fire has burned: deep blue, light at the burning edge
-uniform vec3 inside_color = vec3(0.012, 0.03, 0.55);
+uniform vec3 inside_color = vec3(0.05, 0.03, 0.60);
 uniform vec3 burn_color = vec3(0.10, 0.90, 4.5);
-uniform float pixels = 3.4;
+uniform float pixels = 3.2;
 uniform float most_metres = 0.16;
 
 varying vec3 rest;
