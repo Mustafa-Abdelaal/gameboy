@@ -14,7 +14,7 @@ func test_the_timeline_is_valid_and_lands_each_round_together() -> void:
 	assert_array(timeline.validate()).is_empty()
 	assert_array(timeline.warnings()).is_empty()
 	assert_bool(timeline.hits_in_turn and timeline.hits_in_rounds).is_true()
-	assert_float(CuePlayer.seconds(timeline.fallback_hit_gap_frames, timeline.fps)).is_equal_approx(6.2, 0.001)  # the demo: small hit at 4.45 s, big hit at 10.65 s
+	assert_float(CuePlayer.seconds(timeline.fallback_hit_gap_frames, timeline.fps)).is_equal_approx(5.55, 0.001)  # the hole closes at 3.6 s, the snapped cane blows the line up at 9.15 s
 
 
 func test_every_named_effect_and_sound_of_the_timeline_exists() -> void:
@@ -41,6 +41,22 @@ func test_a_place_needs_a_named_effect_and_rounds_need_a_gap() -> void:
 	var problems := "\n".join(timeline.validate())
 	assert_str(problems).contains("cue sfx: a place belongs to light cues and vfx cues with a named effect")
 	assert_str(problems).contains("hits_in_rounds needs")
+
+
+func test_a_clip_may_start_between_the_hits_of_an_ultimate_only() -> void:
+	var timeline := _timeline().duplicate(true) as MoveTimeline
+	var clip := TimelineCue.new()
+	clip.kind = &"clip"
+	clip.scope = TimelineCue.Scope.FIRST_HIT
+	clip.frame = 60
+	clip.name = &"imported/Ani_Skill03_End"
+	timeline.cues.append(clip)
+	assert_array(timeline.validate()).is_empty()
+	clip.scope = TimelineCue.Scope.EACH_HIT
+	assert_str("\n".join(timeline.validate())).contains("cue clip is part of an opening")
+	clip.scope = TimelineCue.Scope.FIRST_HIT
+	timeline.hits_in_turn = false
+	assert_str("\n".join(timeline.validate())).contains("cue clip is part of an opening")
 
 
 func test_the_new_layer_numbers_are_checked() -> void:

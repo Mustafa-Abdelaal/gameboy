@@ -14,7 +14,7 @@ height = 1.2
 look_height = 1.0
 look_share = 0.0
 roll_degrees = 0.0
-fov = 34.0
+fov = 36.0
 path = 0
 ease = 0
 size_from = 0
@@ -23,43 +23,43 @@ screen_place = Vector2(0.74, -0.34)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 39
+frame = 20
 anchor = 3
 look_at = 0
 back = 0
-side = -8.0
+side = -9.0
 height = 1.2
 look_height = 1.0
 look_share = 0.0
-roll_degrees = 0.0
+roll_degrees = 5.0
 fov = 34.0
 path = 0
-ease = 5
+ease = 0
 size_from = 0
 from_head = false
-screen_place = Vector2(0.76, -0.32)
+screen_place = Vector2(0.76, -0.38)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 56
+frame = 44
 anchor = 3
 look_at = 0
 back = 0
-side = -4.5
+side = -6.0
 height = 1.2
 look_height = 1.0
 look_share = 0.0
-roll_degrees = 0.0
+roll_degrees = 14.0
 fov = 30.0
 path = 0
-ease = 1
+ease = 0
 size_from = 0
 from_head = false
-screen_place = Vector2(0.97, -0.6)
+screen_place = Vector2(0.86, -0.46)
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 85
+frame = 76
 anchor = 3
 look_at = 0
 back = 0
@@ -67,13 +67,13 @@ side = -4.0
 height = 1.2
 look_height = 1.0
 look_share = 0.0
-roll_degrees = 0.0
+roll_degrees = 30.0
 fov = 24.0
 path = 0
 ease = 0
 size_from = 0
 from_head = false
-screen_place = Vector2(0.97, -0.6)
+screen_place = Vector2(0.95, -0.58)
 
 [resource]
 script = ExtResource("1")
@@ -81,3 +81,4 @@ fps = 30
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3")])
 return_shot = &""
 heroes_only = true
+flows = true

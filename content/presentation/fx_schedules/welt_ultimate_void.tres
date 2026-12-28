@@ -6,38 +6,30 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_cast.tscn" id="plate_cast"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_tendrils.tscn" id="tendrils"]
 [ext_resource type="Resource" path="res://content/presentation/backdrops/welt_ultimate_void.tres" id="backdrop"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_cast.tscn" id="welt_ult_glass_cast"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("void")
-start = 0.0
-seconds = 6.85
+start = 0.000
+seconds = 4.720
 attach = 5
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("plate_cast")
-start = 0.0
-seconds = 1.04
+start = 0.000
+seconds = 0.980
 attach = 5
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("tendrils")
-start = 0.05
-seconds = 0.92
+start = 0.050
+seconds = 0.900
 attach = 5
 offset = Vector3(0.1, 0, -1.5)
 
-[sub_resource type="Resource" id="welt_ult_glass_cast_entry"]
-script = ExtResource("entry")
-scene = ExtResource("welt_ult_glass_cast")
-start = 0.0
-seconds = 1.04
-attach = 5
-
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("welt_ult_glass_cast_entry")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])
 backdrop = ExtResource("backdrop")
