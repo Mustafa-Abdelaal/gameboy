@@ -153,7 +153,7 @@ Shot table for slice 3 (Star Rail's times: dark in the first frame, band open in
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
 the menu tests pass and the page is recognisably the same game as team select.
 
-**Slice 5: into and out of a battle.** Files: `game/main/team_select.gd` (the start press), the result panel after a
+**Slice 5: into and out of a battle. Built 28 December.** Files: `game/main/team_select.gd` (the start press), the result panel after a
 battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one
 reward line after another, skippable by any key. Done when: a player pressing Enter fast is in the fight no later than now.
 
@@ -171,6 +171,21 @@ and first-time drawing work); a later battle the same way 2.4 s; a later battle 
 | The fight is lost | The same layout, cold or red | The same box with a red edge | The same sheet, pale red word, red edge |
 | The buttons | One bright choice | Three boxes, the chosen one with a cyan frame | The gold bar with dark lettering, as in pause |
 | A key too early | The first press shows everything, the next one answers | The first press answers a panel that is still fading in | The first press shows the end state, the next one answers |
+
+What was built: `game/ui/team_banner.gd` (the banner; look, times and face boxes in `content/ui/team_banner.tres`), `game/ui/stamp_word.gd`
+(the word that lands letter by letter) and a rebuilt `game/battle/result_panel.gd`. Team select reads the battle and the
+heroes' big pictures from disk in the background once it has stood for 0.8 s, one file at a time.
+Start press to first turn, old and new way filmed on the same evening with the same script (`tools/capture/battle_in_out_film.gd`):
+
+| Start pressed 2.7 s after team select opened | Old way | With the banner |
+|---|---|---|
+| First battle after opening the game, Enter pressed again and again | 7.5 s | 4.1 s |
+| A later battle, Enter pressed again and again | 2.30 s (one run) | 2.33 s and 2.36 s (two runs; one to two frames more) |
+
+Known limits: pressing start 0.8 to 1.6 s after team select first opens may be slower than before, because the background
+reading has begun and must finish (worked out from the numbers, not measured). Heroes without a big picture (Mash,
+Jotaro, Kenshiro, Kiana, the placeholder heroes) show their small square portrait, which is soft at that size.
+Never call `load()` on a file that a thread is still reading: it froze the whole game once.
 
 **Slice 6: run screens, shared look only.** Files: `game/run_ui/` (frozen: no new features). Check that the new
 background, wipe and lettering sit well there, and use the travelling highlight on their lists. Done when: the run tests pass

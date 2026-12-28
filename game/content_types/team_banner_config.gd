@@ -25,6 +25,9 @@ extends Resource
 @export_group("Pictures and names")
 @export var face_size: float
 @export var face_middle: float  ## from the top of the screen
+@export var icon_height: float  ## the part of the strip a small square portrait fills (a hero without a big picture)
+@export var icon_middle: float  ## its middle, from the top of the screen
+@export var icon_fade: float  ## how much of its foot fades out
 @export var name_size: int
 @export var name_bottom: float  ## from the foot of the screen
 @export var name_side: float  ## space beside the name

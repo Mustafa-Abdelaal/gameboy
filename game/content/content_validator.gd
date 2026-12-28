@@ -1300,7 +1300,8 @@ static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray)
 ## The team banner before a battle: its sizes and times, and the face boxes sit inside pictures that exist.
 static func _check_team_banner(p: TeamBannerConfig, problems: PackedStringArray) -> void:
 	for field in ["land_time", "land_step", "land_curve", "flash_time", "hold_time", "read_ahead_wait", "land_slide",
-			"small_share", "edge_width", "shade_height", "face_size", "face_middle", "name_size", "name_bottom"]:
+			"small_share", "edge_width", "shade_height", "face_size", "face_middle", "icon_height",
+			"icon_middle", "icon_fade", "name_size", "name_bottom"]:
 		if float(p.get(field)) <= 0.0:
 			problems.append("%s: %s must be above 0" % [_label(p), field])
 	for field in ["gap", "tint", "drift", "name_side"]:

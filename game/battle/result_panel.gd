@@ -55,7 +55,8 @@ func _ready() -> void:
 	_highlight.track(buttons)
 	_rule.visible = false
 	_info.visible = false  # its lines are shown as rows
-	_title.clip_text = true  # the letters are drawn by the stamped word, which may run out of the row
+	# The letters are drawn by the stamped word, which may run out of the row. clip_text would cut the word too.
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_CHAR
 	_title.self_modulate.a = 0.0
 	_title.custom_minimum_size.y = style.result_title_height
 	_word.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -16,12 +16,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-## When the last letter has landed.
-func landed_at() -> float:
-	var style := UiStyle.get_style()
-	return word.length() * style.stamp_letter_step + style.stamp_letter_time
-
-
 func _draw() -> void:
 	var style := UiStyle.get_style()
 	var wide := word_font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, style.stamp_size).x

@@ -163,11 +163,13 @@ func _draw_sheet() -> void:
 	var shares := 0.0
 	for strip in _strips:
 		shares += strip.share
-	var room := area.x + lean - _config.gap * (_strips.size() - 1)
-	var left := -lean / 2.0  # tune-ok: half of it hangs out on each side
+	var room := area.x - _config.gap * (_strips.size() - 1)
+	var left := -lean / 2.0  # tune-ok: the outer strips are wider by the part that hangs out of the window
 	for i in _strips.size():
 		var strip := _strips[i]
 		var width := room * strip.share / maxf(shares, 1.0)
+		for end: int in [0, _strips.size() - 1]:
+			width += lean / 2.0 if i == end else 0.0  # tune-ok
 		var since := _time - i * _config.land_step
 		if since >= 0.0:
 			_draw_strip(strip, Rect2(left, 0.0, width, area.y), since, -1.0 if i % 2 == 0 else 1.0)  # tune-ok
@@ -180,12 +182,24 @@ func _draw_strip(strip: Strip, place: Rect2, since: float, side: float) -> void:
 	var way := side * _config.land_slide * (1.0 - landed)
 	_sheet.draw_set_transform(Vector2(-UiStyle.get_style().slant * way, way))
 	Slant.fill(_sheet, place, _config.back_color.lerp(strip.color, _config.tint))
-	if strip.picture != null:
-		Slant.picture(_sheet, place, strip.picture, Color.WHITE, strip.face, _config.face_size,
-				_config.face_middle + side * _config.drift * since, place.size.y)
-	var top := place.size.y - _config.shade_height
-	_sheet.draw_polygon(Slant.slice(place, top, place.size.y), PackedColorArray([Color(_config.back_color, 0.0),
+	var foot := place.size.y
+	var fade := _config.shade_height
+	if strip.picture != null and strip.face.has_area():
+		var middle := _config.face_middle + side * _config.drift * since
+		_draw_picture(place, strip.picture, strip.face, _config.face_size, middle)
+	elif strip.picture != null:
+		# A hero with only the small square portrait: it fills the upper part of the strip and fades out below.
+		var slant := UiStyle.get_style().slant
+		var upper := Rect2(place.position + Vector2(slant * (place.size.y / 2.0 - _config.icon_middle),  # tune-ok
+				_config.icon_middle - _config.icon_height / 2.0), Vector2(place.size.x, _config.icon_height))  # tune-ok
+		var tall := upper.size.x + slant * upper.size.y
+		_draw_picture(upper, strip.picture, Rect2(0.0, 0.0, 1.0, 1.0), tall, tall / 2.0)  # tune-ok
+		foot = upper.end.y
+		fade = _config.icon_fade
+	_sheet.draw_polygon(Slant.slice(place, foot - fade, foot), PackedColorArray([Color(_config.back_color, 0.0),
 			Color(_config.back_color, 0.0), _config.back_color, _config.back_color]))
+	if foot < place.size.y:
+		_sheet.draw_colored_polygon(Slant.slice(place, foot, place.size.y), _config.back_color)
 	_draw_name(strip, place)
 	Slant.fill(_sheet, Rect2(place.position, Vector2(_config.edge_width, place.size.y)), strip.color)
 	var flash := 1.0 - (since - _config.land_time) / _config.flash_time
@@ -194,12 +208,21 @@ func _draw_strip(strip: Strip, place: Rect2, since: float, side: float) -> void:
 	_sheet.draw_set_transform(Vector2.ZERO)
 
 
+## The picture with its face in the middle of what the window shows of the box; the outer strips hang half outside.
+func _draw_picture(box: Rect2, texture: Texture2D, face: Rect2, face_size: float, middle: float) -> void:
+	var left := box.position.x + UiStyle.get_style().slant * (box.size.y / 2.0 - middle)  # tune-ok
+	var seen := (maxf(left, 0.0) + minf(left + box.size.x, _sheet.size.x)) / 2.0  # tune-ok
+	var wide := face_size / face.size.y * texture.get_width() / maxf(texture.get_height(), 1.0)
+	face.position.x -= (seen - left - box.size.x / 2.0) / wide  # tune-ok
+	Slant.picture(_sheet, box, texture, Color.WHITE, face, face_size, middle, box.size.y)
+
+
 func _draw_name(strip: Strip, place: Rect2) -> void:
 	var text := RosterGrid.short_name(strip.hero).to_upper()
-	var room := place.size.x - _config.edge_width - _config.name_side * 2.0  # both sides  # tune-ok
+	var foot := place.size.y - _config.name_bottom
+	var edge := place.position.x + UiStyle.get_style().slant * (place.size.y / 2.0 - foot)  # tune-ok
+	var left := maxf(edge + _config.edge_width, 0.0) + _config.name_side
+	var room := minf(edge + place.size.x, _sheet.size.x) - _config.name_side - left
 	var wide := _config.name_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _config.name_size).x
 	var size := int(_config.name_size * minf(1.0, room / maxf(wide, 1.0)))
-	var foot := place.size.y - _config.name_bottom
-	var left := place.position.x + UiStyle.get_style().slant * (place.size.y / 2.0 - foot) \
-			+ _config.edge_width + _config.name_side
 	_sheet.draw_string(_config.name_font, Vector2(left, foot), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size)
