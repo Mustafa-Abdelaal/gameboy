@@ -15,6 +15,9 @@ const FADE_SHADER := preload("res://game/ui/fade_down.gdshader")
 ## Above 1 the hero stands closer, seen from about the knees up, melting away at the bottom, and slides in.
 ## Set it before show_hero. The main menu uses it; 1 is the whole body.
 var closeness := 1.0
+## With closeness: the share of the height left free above the head, and of the width that melts away at both sides.
+var headroom := 0.0
+var side_fade := 0.0
 
 ## On: the hero on show stays until the next one is ready, then the two change places in one short slide.
 ## No flat picture comes between them, the next model is made beside the game so nothing stutters, and the
@@ -25,6 +28,9 @@ var swaps := false:
 		_name.visible = not value
 ## Which way the next change slides: 1 in from the right, -1 in from the left.
 var swap_side := 1.0
+## On: the same hero in another look flashes white once while the two change places. Needs swaps and closeness
+## above 1. The characters page uses it. The player's switch for flashes turns it off too.
+var flashes := false
 
 var _config := TeamSelectConfig.get_config()
 var _hero: CharacterData
@@ -324,10 +330,11 @@ func _build(prepared: Node3D = null) -> void:
 
 func _stand_closer(container: SubViewportContainer, stage_node: PreviewStage) -> void:
 	var style := UiStyle.get_style()
-	stage_node.look_closer(closeness)
+	stage_node.look_closer(closeness, headroom)
 	var fade := ShaderMaterial.new()
 	fade.shader = FADE_SHADER
 	fade.set_shader_parameter("fade_from", style.hero_fade_from)
+	fade.set_shader_parameter("side_fade", side_fade)
 	container.material = fade
 	if _held != null:
 		return  # _swap_in moves it
@@ -374,14 +381,28 @@ func _drop_held() -> void:
 	_held_stage = null
 
 
+## Lights the figure up: white at once, held a moment, then it falls back to its colours.
+func _flash(container: SubViewportContainer) -> void:
+	var fade := container.material as ShaderMaterial
+	if fade == null:
+		return
+	var light := func(share: float) -> void: fade.set_shader_parameter("flash", share)
+	container.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_method(
+			light, _config.look_flash, 0.0, _config.look_flash_time)
+
+
 func _swap_in(container: SubViewportContainer) -> void:
 	if is_instance_valid(_leaving):
 		_leaving.queue_free()
 	_leaving = _held
+	var lit: bool = flashes and SaveStore.flashes_on() and not _held_key.is_empty() and _held_key[0] == _hero
+	if lit:
+		_flash(_leaving)
+		_flash(container)
 	_held = null
 	_held_stage = null
 	var way := Vector2(_config.swap_slide * swap_side, 0.0)
-	container.modulate.a = 0.0
+	container.modulate.a = 1.0 if lit else 0.0  # two half-clear white figures would look grey, not lit
 	container.offset_transform_enabled = true
 	container.offset_transform_position = way
 	_leaving.offset_transform_enabled = true

@@ -1,7 +1,7 @@
 class_name Gallery
 extends Control
-## Collection: every hero and weapon, built from team select's parts (roster grid, large live hero,
-## info panel with Details, looks panel). Same keys as team select; Q and E switch the two tabs.
+## Collection: every hero and weapon, built from team select's parts (roster grid, large live hero on a stage
+## in the element's colour, info panel with Details, looks panel). Same keys as team select; Q and E switch the two tabs.
 
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 const HOVER_ARG := "--hover="
@@ -9,6 +9,8 @@ const ICON_SIDE := 128.0
 const NAME_FONT_SIZE := 20
 const TILE_WIDTH := 170.0
 const WEAPON_COLUMNS := 3
+const WEAPON_KEYS := "WASD  move      Q  E  heroes or weapons      Esc  back"
+const WEAPON_PAD := "LB  RB  heroes or weapons      B  back"
 const WASD := {KEY_W: SIDE_TOP, KEY_A: SIDE_LEFT, KEY_S: SIDE_BOTTOM, KEY_D: SIDE_RIGHT}
 
 var _config := TeamSelectConfig.get_config()
@@ -16,6 +18,9 @@ var _heroes: Array[CharacterData] = []
 var _weapon_buttons: Dictionary = {}  # weapon id -> Button
 var _weapon: WeaponData  # the one shown
 var _shown: CharacterData
+var _on_stage: CharacterData  # the hero in the large view: the one shown, or the shown weapon's owner
+var _backdrop: MenuBackdrop
+var _weapon_mark := GridMark.new()
 var _weapons_open := false
 var _hub: AudioHub
 var _picker: LookPicker
@@ -24,6 +29,7 @@ var _quiet := true  # focus set by the screen itself makes no sound
 var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
 @onready var _roster: RosterGrid = %Roster
+@onready var _ghost: GhostWord = $GhostWord
 @onready var _view: HeroView = %View
 @onready var _info: HeroInfo = %Info
 @onready var _looks: Button = %LooksButton
@@ -32,18 +38,25 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 @onready var _weapons_tab: Button = %WeaponsTab
 @onready var _weapon_scroll: ScrollContainer = %WeaponScroll
 @onready var _weapon_grid: GridContainer = %WeaponGrid
+@onready var _weapon_margin: MarginContainer = %WeaponMargin
 @onready var _weapon_view: VBoxContainer = %WeaponView
-@onready var _weapon_picture: CenterContainer = %WeaponPicture
 @onready var _weapon_owner: Label = %WeaponOwner
 @onready var _weapon_panel: CharacterPanel = %WeaponPanel
 @onready var _chips: FilterChips = %FilterChips
 @onready var _chip_name: Label = %FilterName
 @onready var _hints: KeyHints = %KeyHints
+@onready var _hero_keys := _hints.keyboard_text
+@onready var _hero_pad := _hints.gamepad_text
 
 
 func _ready() -> void:
-	UiTheme.apply(self)
-	UiTheme.swap_background(self)
+	UiTheme.apply(self, false)  # the wipe opens on a finished background
+	_backdrop = UiTheme.swap_background(self)
+	_view.swaps = true
+	_view.flashes = true
+	_view.closeness = _config.page_closeness
+	_view.headroom = _config.page_headroom
+	_view.side_fade = _config.page_side_fade
 	_hub = AudioHub.get_hub(get_tree())
 	_hub.play_music(&"menu_loop")
 	var heroes: Array[CharacterData] = []
@@ -55,18 +68,31 @@ func _ready() -> void:
 	_chips.picked.connect(_on_filter)
 	_chips.named.connect(_on_chip_named)
 	_weapon_grid.columns = WEAPON_COLUMNS
+	for gap in ["h_separation", "v_separation"]:
+		_weapon_grid.add_theme_constant_override(gap, _config.tile_gap)
+	for side in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
+		_weapon_margin.add_theme_constant_override(side, _config.grid_padding)
+	_weapon_margin.add_child(_weapon_mark)  # after the grid: over the tiles, scrolling along
 	for weapon in GalleryLogic.all_weapons():
 		_add_weapon_tile(weapon)
-	_info.details_host = _view
+	_info.details_host = %DetailsArea
 	_roster.highlighted.connect(_on_highlighted)
 	_roster.chosen.connect(func(_hero: CharacterData) -> void: _open_details())
 	_roster.edge_left.connect(_on_edge_left)
-	_info.details_opened.connect(func() -> void: UiFx.panel_in(_info.details()))
-	_info.details_closed.connect(_sfx.bind(&"ui_back"))
+	_info.details_opened.connect(func() -> void:
+		UiFx.panel_in(_info.details())
+		_dim_hero(_config.page_details_dim))
+	_info.details_closed.connect(func() -> void:
+		_sfx(&"ui_back")
+		_dim_hero(1.0))
 	_looks.pressed.connect(_open_looks)
 	_back.pressed.connect(_leave)
 	_characters_tab.pressed.connect(_switch_tab.bind(false))
 	_weapons_tab.pressed.connect(_switch_tab.bind(true))
+	for tab: Button in [_characters_tab, _weapons_tab]:  # the open tab is a gold outline; solid gold is the highlight
+		tab.theme_type_variation = &"SlantButtonTab"
+		tab.focus_entered.connect(func() -> void: tab.theme_type_variation = &"SlantButton")
+		tab.focus_exited.connect(func() -> void: tab.theme_type_variation = &"SlantButtonTab")
 	for button: Button in [_back, _looks, _characters_tab, _weapons_tab, _info.details_button()]:
 		button.focus_entered.connect(_hover_sound)
 	get_viewport().gui_focus_changed.connect(_keep_details_focus)
@@ -76,6 +102,8 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():  # for screenshots: --hover=<hero id>
 		if arg.begins_with(HOVER_ARG):
 			_roster.focus_hero(StringName(arg.trim_prefix(HOVER_ARG)))
+	UiFx.enter([_characters_tab, _weapons_tab, _chips, _chip_name, _info, _weapon_panel, _looks],
+			Vector2(UiStyle.get_style().enter_slide, 0.0))
 	for i in _heroes.size():
 		UiFx.pop_in(_roster.tile(_heroes[i].id), minf(i * _config.pop_stagger, _config.pop_total))
 	_quiet = false
@@ -93,10 +121,11 @@ func _show_tab(weapons: bool) -> void:
 	_weapons_open = weapons
 	_characters_tab.button_pressed = not weapons
 	_weapons_tab.button_pressed = weapons
-	for control: Control in [_roster, _view, _info]:
+	for control: Control in [_roster, _info, %DetailsArea]:
 		control.visible = not weapons
 	for control: Control in [_weapon_scroll, _weapon_view, _weapon_panel]:
 		control.visible = weapons
+	_hints.show_texts(WEAPON_KEYS if weapons else _hero_keys, WEAPON_PAD if weapons else _hero_pad)
 	var filters := not weapons and not _chips.chips().is_empty()
 	_chips.visible = filters
 	_chip_name.visible = filters
@@ -108,48 +137,61 @@ func _show_tab(weapons: bool) -> void:
 	else:
 		var last := _roster.highlighted_hero()
 		_roster.focus_hero(last.id if last != null else &"")
+		if _shown != null:
+			_set_stage(_shown, -1.0)  # after the weapons tab its last owner still stands there
 	_quiet = was_quiet
 
 
-## One weapon: stars, full name and class. The highlight shows it.
+## One weapon tile. The highlight shows it.
 func _add_weapon_tile(weapon: WeaponData) -> void:
-	var tile := Button.new()
-	tile.toggle_mode = true
-	tile.custom_minimum_size = _config.weapon_tile_size
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, _config.row_gap)
-	for text in [WeaponText.stars(weapon), weapon.display_name, WeaponText.class_label(weapon.weapon_class)]:
-		var label := Label.new()
-		label.text = text
-		label.add_theme_font_size_override("font_size", _config.caption_font_size)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		box.add_child(label)
-	tile.add_child(box)
-	tile.pressed.connect(_select_weapon.bind(weapon))
+	var tile := WeaponTile.new(weapon, GalleryLogic.owner_of(weapon, _heroes))
+	tile.pressed.connect(func() -> void:
+		_select_weapon(weapon)
+		_weapon_mark.flash())
 	tile.focus_entered.connect(func() -> void:
 		_select_weapon(weapon)
 		_hover_sound())
-	tile.mouse_entered.connect(tile.grab_focus)
 	_weapon_grid.add_child(tile)
 	_weapon_buttons[weapon.id] = tile
 
 
 func _select_weapon(weapon: WeaponData) -> void:
+	var ids := _weapon_buttons.keys()
+	var side := 1.0 if _weapon == null or ids.find(weapon.id) > ids.find(_weapon.id) else -1.0
 	_weapon = weapon
-	for id in _weapon_buttons:
-		_weapon_buttons[id].set_pressed_no_signal(id == weapon.id)
+	for id: StringName in _weapon_buttons:
+		(_weapon_buttons[id] as Button).set_pressed_no_signal(id == weapon.id)
+	_weapon_mark.go_to(_weapon_buttons[weapon.id])
 	_weapon_panel.show_weapon(weapon)
-	for child in _weapon_picture.get_children():
-		_weapon_picture.remove_child(child)
-		child.queue_free()
 	var owner_hero := GalleryLogic.owner_of(weapon, _heroes)
-	if owner_hero != null:
-		_weapon_picture.add_child(CharacterIcon.make(owner_hero, _config.standin_side))
+	var edge := UiStyle.get_style().text_dim
+	if owner_hero != null and not owner_hero.elements.is_empty():
+		edge = AttributeIcons.get_icons().colour_of(owner_hero.elements[0])
+	var box := _config.panel_box(edge, 0)  # the same coloured edge as the hero's panel
+	box.border_width_left = _config.info_edge_width
+	_weapon_panel.add_theme_stylebox_override("panel", box)
+	_set_stage(owner_hero, side)
 	_weapon_owner.text = "Signature weapon of %s" % owner_hero.display_name if owner_hero != null else ""
+
+
+## The hero steps back behind the open kit text.
+func _dim_hero(to: float) -> void:
+	create_tween().tween_property(_view, "modulate:a", to, UiStyle.get_style().hover_time)
+
+
+## Puts `hero` on the stage: the large model, the faint name behind and the light of their element, all moving to
+## `side` (1 = the new one comes in from the right).
+func _set_stage(hero: CharacterData, side: float) -> void:
+	if hero != _on_stage:
+		_on_stage = hero
+		_view.swap_side = side
+		_ghost.show_word(RosterGrid.short_name(hero).to_upper() if hero != null else "", side)
+		var color := UiStyle.get_style().backdrop_tint
+		if hero != null and not hero.elements.is_empty():
+			color = color.lerp(AttributeIcons.get_icons().colour_of(hero.elements[0]), _config.backdrop_share)
+		_backdrop.set_tint(color)
+		_backdrop.nudge(side)
+	_view.show_hero(hero)
 
 
 ## One grid tile (icon and name). Used by the animation screen's character grid.
@@ -182,8 +224,8 @@ func _on_highlighted(hero: CharacterData) -> void:
 
 
 func _show(hero: CharacterData) -> void:
+	_set_stage(hero, 1.0 if _shown == null or _heroes.find(hero) > _heroes.find(_shown) else -1.0)
 	_shown = hero
-	_view.show_hero(hero)
 	_info.show_hero(hero)
 	_looks.visible = not _weapons_open and HeroLooks.has_choice(hero)
 	if _looks.visible:
@@ -253,6 +295,7 @@ func _open_looks() -> void:
 		return
 	var from := get_viewport().gui_get_focus_owner()
 	var dim: Array[Control] = [_roster, _back, _characters_tab, _weapons_tab, _chips, _chip_name, _hints, $Title]
+	_view.swap_side = 1.0  # a new look always slides in from the right
 	_picker = LookPicker.open(self, hero, _view, _info, dim, [_looks])
 	_picker.closed.connect(func() -> void:
 		_picker = null

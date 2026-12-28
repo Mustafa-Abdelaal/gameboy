@@ -149,13 +149,56 @@ Shot table for slice 3 (Star Rail's times: dark in the first frame, band open in
 | It closes | Shuts in about 0.35 s, the screen behind works | Gone in one frame | Snaps shut in 0.24 s over a screen that already takes keys, with its own sound |
 | Choosing a look | A panel slides in beside the character | A bordered box with bordered rows | The panel slides in from its side with a gold edge, the gold bar travels over the looks |
 
-**Slice 4: characters page.** Files: `game/gallery/gallery.*`,
+**Slice 4: characters page. Built 28 December.** Left over: a heavy hero still takes up to about 0.7 s to arrive (the old
+one stands there meanwhile), the outermost tips of Alice's hat and Kiana's wings run behind the filter chips and the info
+panel, and the key line names "F looks" for heroes with a single look too (as in team select).
+Files: `game/gallery/gallery.*`,
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
 the menu tests pass and the page is recognisably the same game as team select.
 
-**Slice 5: into and out of a battle.** Files: `game/main/team_select.gd` (the start press), the result panel after a
+Shot table for slice 4 (written before building, 28 December):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Page opens | Parts slide in one after another over a coloured stage | Plain indigo page, rounded boxes, upright title | Team select's title, leaning buttons and entrance; stage in the hero's element colour with the faint big name |
+| Moving to another hero | Frame jumps at once, old hero stays until the new one stands there | Frame travels, small whole-body hero is replaced | Same frame, large hero from the knees up, old one slides out as the new one slides in |
+| Changing the look | A short flash of light, then the new outfit | The model is replaced | Both models flash white once while the new one slides in |
+| Reading the kit | Picture, name and cost on one line, the text under it | One run-on line per move, then its text | A row per move: picture, slot and name, cost at the right, text below; stats in leaning boxes |
+| Weapons tab | The same grid, the weapon's owner in view | Plain boxes with three lines, a portrait | Leaning weapon tiles with the same travelling frame, the owner large on the stage, the same kit rows |
+
+**Slice 5: into and out of a battle. Built 28 December.** Files: `game/main/team_select.gd` (the start press), the result panel after a
 battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one
 reward line after another, skippable by any key. Done when: a player pressing Enter fast is in the fight no later than now.
+
+Shot table for slice 5 (made from our own film of 28 December, before building; the real games are the notes at the top of this page).
+Start press to first turn, before building: first battle after opening the game, Enter pressed again and again, 10.3 s (loading
+and first-time drawing work); a later battle the same way 2.4 s; a later battle with nothing pressed 5.0 s.
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Start pressed | The screen answers in the same frame and the chosen fighters are shown big, by name | The screen stands frozen until the battle is there | The first strip is in the next frame; the chosen heroes land on leaning strips one after another, all by about 0.2 s |
+| While it loads | Loading hides behind the fighters | A frozen picture for up to 9 s the first time | The battle is read from disk while the player still picks; the banner stands over what is left |
+| Into the fight | The picture breaks or wipes into the arena | The cracks start on the menu | The banner is the picture that breaks; a second press breaks it at once |
+| The fight is won | Dark at once, a huge word lands letter by letter in 0.3 to 0.6 s | A small box fades in, gold "Victory" in its middle | The battle darkens, a dark leaning sheet stands on the right, a huge white slanted word lands on its edge letter by letter |
+| The numbers | One line after another, each a leaning strip | Boxed rows fade in | The rows slide in from the right one by one, the best hero as a strip with the face |
+| The fight is lost | The same layout, cold or red | The same box with a red edge | The same sheet, pale red word, red edge |
+| The buttons | One bright choice | Three boxes, the chosen one with a cyan frame | The gold bar with dark lettering, as in pause |
+| A key too early | The first press shows everything, the next one answers | The first press answers a panel that is still fading in | The first press shows the end state, the next one answers |
+
+What was built: `game/ui/team_banner.gd` (the banner; look, times and face boxes in `content/ui/team_banner.tres`), `game/ui/stamp_word.gd`
+(the word that lands letter by letter) and a rebuilt `game/battle/result_panel.gd`. Team select reads the battle and the
+heroes' big pictures from disk in the background once it has stood for 0.8 s, one file at a time.
+Start press to first turn, old and new way filmed on the same evening with the same script (`tools/capture/battle_in_out_film.gd`):
+
+| Start pressed 2.7 s after team select opened | Old way | With the banner |
+|---|---|---|
+| First battle after opening the game, Enter pressed again and again | 7.5 s | 4.1 s |
+| A later battle, Enter pressed again and again | 2.30 s (one run) | 2.33 s and 2.36 s (two runs; one to two frames more) |
+
+Known limits: pressing start 0.8 to 1.6 s after team select first opens may be slower than before, because the background
+reading has begun and must finish (worked out from the numbers, not measured). Heroes without a big picture (Mash,
+Jotaro, Kenshiro, Kiana, the placeholder heroes) show their small square portrait, which is soft at that size.
+Never call `load()` on a file that a thread is still reading: it froze the whole game once.
 
 **Slice 6: run screens, shared look only.** Files: `game/run_ui/` (frozen: no new features). Check that the new
 background, wipe and lettering sit well there, and use the travelling highlight on their lists. Done when: the run tests pass

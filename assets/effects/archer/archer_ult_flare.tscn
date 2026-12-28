@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Noise_106.png" id="e0"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_flare.gdshader" id="e1"]
+
+[sub_resource type="ShaderMaterial" id="glare"]
+shader = ExtResource("e1")
+shader_parameter/noise = ExtResource("e0")
+shader_parameter/stage = 0.0
+
+[sub_resource type="Animation" id="play"]
+length = 0.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GlareLayer/Glare:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.29, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GlareLayer/Glare:material:shader_parameter/stage")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.29, 0.35, 0.45, 0.52),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.0, 2.0, 3.0, 4.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GlareLayer/Glare:material:shader_parameter/left")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.58, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherUltFlare" type="Node3D"]
+
+[node name="GlareLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Glare" type="ColorRect" parent="GlareLayer"]
+material = SubResource("glare")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("clips")
+}
+autoplay = "play"

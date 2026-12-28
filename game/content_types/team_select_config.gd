@@ -33,6 +33,8 @@ static var _cached: TeamSelectConfig
 @export var focus_gap: float = 0.0
 @export var focus_corner_length: float = 0.0
 @export var weapon_tile_size: Vector2
+## The dark strip at the bottom of a weapon tile: stars and class, then the name on up to two lines.
+@export var weapon_strip_height: float = 0.0
 ## How much of the element's colour the lower part of a tile takes (0 to 1).
 @export var tile_tint: float = 0.0
 @export var tile_name_height: float = 0.0
@@ -73,6 +75,9 @@ static var _cached: TeamSelectConfig
 @export var swap_rest_time: float = 0.0
 @export var swap_time: float = 0.0
 @export var swap_slide: float = 0.0
+## Another look of the same hero: how white the figure flashes (1 = plain white) and how long it takes to fade.
+@export var look_flash: float = 0.0
+@export var look_flash_time: float = 0.0
 ## Picture shown for a hero without a portrait; %s is the hero id.
 @export var splash_path: String
 @export var view_name_font_size: int = 0
@@ -124,6 +129,23 @@ static var _cached: TeamSelectConfig
 @export var stat_box_height: float = 0.0
 @export var kind_width: float = 0.0
 @export var details_scroll_step: int = 0
+## The full kit text (CharacterPanel): the portrait and the picture beside each move.
+@export var kit_portrait_side: float = 0.0
+@export var kit_icon_side: float = 0.0
+## The last lines fade out over this height while there is more to scroll to.
+@export var kit_more_fade: float = 0.0
+
+@export_group("Characters page")
+## How close the hero stands, and the free space above the head (share of the view's height): the page's view reaches
+## up behind the filter chips.
+@export var page_closeness: float = 0.0
+@export var page_headroom: float = 0.0
+## Wide hair and wings melt away over this share of the view's width at both sides.
+@export var page_side_fade: float = 0.0
+## How visible the hero stays behind the open kit text.
+@export var page_details_dim: float = 0.0
+## From one line to the next on a weapon tile.
+@export var weapon_line_height: float = 0.0
 
 
 static func get_config() -> TeamSelectConfig:
