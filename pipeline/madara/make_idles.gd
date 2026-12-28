@@ -1,16 +1,18 @@
 extends SceneTree
 ## Builds three clips into madara_anims.res from his own idle (legs and hips stay, so nothing pops):
 ## Madara_Idle_ArmsCrossed (arms folded, the pose of UAL2's Idle_FoldArms_Loop) and Madara_Idle_GunbaiShift
-## (turns the fan in his hand, looks at it, then at the enemy, a small chuckle), and Madara_Heavy_SusanooSweep: he hardly
-## moves while the Susanoo fights for him (docs/plans/madara-moves.md, the column "Madara"). Animation, not gameplay.
+## (turns the fan in his hand, looks at it, then at the enemy, a small chuckle), and Madara_Heavy_SusanooSweep: he leads
+## the Susanoo with his free hand (docs/plans/madara-moves.md, the column "Madara"). Animation, not gameplay.
 ## Run after import, then grip_fingers.gd:  tools/godot.sh headless --script res://pipeline/madara/make_idles.gd
+## With `-- heavy` at the end it builds only the heavy's clip and leaves the others as they are.
 
 const DIR := "res://assets/characters/madara/"
 const FPS := 30.0
 ## His heavy: seconds from its start to the first blade, and how long each blow stops him (hit-stop, frames of 60).
-## The clip stands still for that long, so those frames are not in it.
+## The clip nearly stands still for that long, so most of those frames are not in it.
 const LEAD := 1.6
-const STOPS := {0: 4, 32: 6, 84: 12}
+const STOPS := {0: 4, 32: 8, 84: 16}
+const KEEPS := 0.25  # the share of his pace he goes on at in a stop: the `amount` of the hitstop cues
 const HEAVY_END := 144
 const UPPER := ["Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "Arm", "Hand", "Thumb", "Index", "Middle", "Ring", "Little"]
 
@@ -24,12 +26,17 @@ func _init() -> void:
 	var imported := load(DIR + "madara_imported.res") as AnimationLibrary
 	var made := load(DIR + "madara_anims.res") as AnimationLibrary
 	_idle = imported.get_animation(&"Shared_mydei_idle")
-	_save(made, &"Madara_Idle_ArmsCrossed", _build(7.6, imported.get_animation(&"Shared_ual2_Idle_FoldArms")))
-	_save(made, &"Madara_Idle_GunbaiShift", _build(5.0, null))
+	if not OS.get_cmdline_user_args().has("heavy"):  # `-- heavy`: only that clip, the others stay as they are
+		_save_idles(made, imported)
 	_save(made, &"Madara_Heavy_SusanooSweep", _build(_heavy_at(HEAVY_END), null, true))
 	print("saved: ", ResourceSaver.save(made, DIR + "madara_anims.res") == OK)
 	model.free()
 	quit()
+
+
+func _save_idles(made: AnimationLibrary, imported: AnimationLibrary) -> void:
+	_save(made, &"Madara_Idle_ArmsCrossed", _build(7.6, imported.get_animation(&"Shared_ual2_Idle_FoldArms")))
+	_save(made, &"Madara_Idle_GunbaiShift", _build(5.0, null))
 
 
 func _save(library: AnimationLibrary, clip: StringName, anim: Animation) -> void:
@@ -119,7 +126,7 @@ func _heavy_at(frame: float) -> float:
 	var lost := 0.0
 	for blow: int in STOPS:
 		lost += clampf(frame - blow, 0.0, STOPS[blow])
-	return LEAD + (frame - lost) / 60.0
+	return LEAD + (frame - lost * (1.0 - KEEPS)) / 60.0
 
 
 ## Rises to 1 between two frames of the plan's table.
@@ -128,28 +135,43 @@ func _rise(at: float, from: float, to: float) -> float:
 
 
 func _command(at: float) -> void:
-	# one hand comes up a little and stays, gives the last blow a small nod downward, then sinks
+	# his free hand leads the giant: it lifts before each blow and falls with it, each time a little further
 	var up := _rise(at, -92.0, -66.0)
-	var down := _rise(at, 77.0, 84.0)
-	var gone := _rise(at, 98.0, 124.0)
+	var gone := _rise(at, 98.0, 130.0)
 	var hand := up * (1.0 - gone)
+	var lift_1 := _rise(at, -28.0, -8.0) * (1.0 - _rise(at, -6.0, 1.0))
+	var lift_2 := _rise(at, 10.0, 26.0) * (1.0 - _rise(at, 26.0, 33.0))
+	var lift_3 := _rise(at, 44.0, 78.0) * (1.0 - _rise(at, 78.0, 85.0))
+	var press_1 := _rise(at, -6.0, 1.0) * (1.0 - _rise(at, 6.0, 26.0))
+	var press_2 := _rise(at, 26.0, 33.0) * (1.0 - _rise(at, 40.0, 66.0))
+	var press_3 := _rise(at, 78.0, 85.0) * (1.0 - _rise(at, 98.0, 134.0))
+	var lift := 0.45 * lift_1 + 0.6 * lift_2 + lift_3
+	var press := 0.55 * press_1 + 0.75 * press_2 + press_3
+	# he never stands like a statue: breath, and his weight going slowly from one leg to the other
+	var breath := sin(at / 60.0 * TAU * 0.55)
+	var sway := sin(at / 60.0 * TAU * 0.36 + 0.8)
 	# his idle holds this arm out to the side, which reads as a wave: in the heavy it hangs, and only the forearm lifts
 	var held := _rise(at, -96.0, -90.0)
-	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.25, -0.55, 0.80), down)
-	_aim("LeftUpperArm", "LeftLowerArm", Vector3(0.28, -0.95, 0.02).lerp(Vector3(0.30, -0.92, 0.18), hand), held)
+	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.22, 0.72, 0.66), lift).slerp(Vector3(0.25, -0.60, 0.76), press)
+	fore = (fore + Vector3(0.05 * sway, 0.07 * breath, 0.0)).normalized()
+	var upper := Vector3(0.30, -0.93, 0.10).lerp(Vector3(0.44, -0.78, 0.36), lift).lerp(Vector3(0.28, -0.90, 0.32), press)
+	_aim("LeftUpperArm", "LeftLowerArm", Vector3(0.28, -0.95, 0.02).lerp(upper, hand), held)
 	_aim("LeftLowerArm", "LeftHand", Vector3(0.16, -0.97, 0.20).lerp(fore, hand), held)
-	_turn("LeftHand", Vector3.RIGHT, (-14.0 + 40.0 * down) * hand)
-	# the shoulders go a little with each arm of the giant: left, right, then both
-	var left := _rise(at, -16.0, -4.0) * (1.0 - _rise(at, 8.0, 24.0))
-	var right := _rise(at, 12.0, 26.0) * (1.0 - _rise(at, 42.0, 58.0))
-	_turn("Chest", Vector3.UP, 7.0 * left - 7.0 * right)
-	_turn("Chest", Vector3.RIGHT, -3.0 * _rise(at, 44.0, 74.0) * (1.0 - _rise(at, 78.0, 84.0)))
+	_turn("LeftHand", Vector3.RIGHT, (-14.0 - 16.0 * lift + 44.0 * press) * hand)
+	# the shoulders go with the giant's arms: left, right, then both; back before a blow, forward with it
+	var twist := 9.0 * lift_1 - 10.0 * press_1 - 10.0 * lift_2 + 12.0 * press_2
+	var lean := -4.0 * lift_1 - 5.0 * lift_2 - 9.0 * lift_3 + 5.0 * press_1 + 7.0 * press_2 + 12.0 * press_3
+	_turn("Spine", Vector3.UP, 0.4 * twist)
+	_turn("Spine", Vector3.RIGHT, 0.4 * lean)
+	_turn("Spine", Vector3.BACK, 2.6 * sway)
+	_turn("Chest", Vector3.UP, 0.6 * twist + 3.0 * sway)
+	_turn("Chest", Vector3.RIGHT, 0.6 * lean + 2.4 * breath)
 	# head: tilted and a little away while it towers, to the enemy before the second blade, chin up under the X
 	var away := _rise(at, -60.0, -36.0) * (1.0 - _rise(at, 10.0, 28.0))
 	var chin := _rise(at, 42.0, 60.0) * (1.0 - _rise(at, 100.0, 130.0))
-	_turn("Head", Vector3.UP, 13.0 * away - 5.0 * left + 5.0 * right)
-	_turn("Head", Vector3.BACK, 6.0 * away)
-	_turn("Head", Vector3.RIGHT, 4.0 * away - 9.0 * chin)
+	_turn("Head", Vector3.UP, 13.0 * away - 0.7 * twist - 2.0 * sway)
+	_turn("Head", Vector3.BACK, 6.0 * away - 2.5 * sway)
+	_turn("Head", Vector3.RIGHT, 4.0 * away - 9.0 * chin - 0.6 * lean)
 
 
 func _shift(at: float) -> void:

@@ -21,7 +21,7 @@ even_turn = true
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 14
+frame = 11
 anchor = 0
 look_at = 1
 back = -10.3
@@ -37,7 +37,7 @@ even_turn = true
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 14
+frame = 11
 anchor = 0
 look_at = 1
 back = -5.0
@@ -53,7 +53,7 @@ even_turn = true
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 19
+frame = 17
 anchor = 0
 look_at = 1
 back = -5.0

@@ -42,12 +42,14 @@ const ARM_FLAMES := {
 }
 ## The loose scraps beside the waist, metres: sideways, from, to, half width.
 const WAIST_FLAMES: Array[Array] = [[3.0, 0.2, 5.4, 1.2], [-3.0, 0.0, 4.8, 1.3]]
+## The torn flames that stand on its shoulders, metres from the chest bone: sideways, from, to, half width.
+const SHOULDER_FLAMES: Array[Array] = []
 ## The flames of the back pair of arms are this much of the front pair's width.
 const BACK_FLAMES := 0.5
 ## How many steps a blade's sheet has along it, so that it can bend.
 const BLADE_STEPS := 40
 ## How big the flames round the arms are while it holds blades (1 = the big ones of the hand signs).
-const ARMED_FLAMES := 0.15
+const ARMED_FLAMES := 0.50
 
 
 func _initialize() -> void:
@@ -148,6 +150,11 @@ func _sheets(root: Node3D, stand: Node3D, bones: Skeleton3D) -> int:
 		var look: Array = WAIST_FLAMES[i]
 		var mesh := _save_mesh(_sheet(Vector3(look[0], look[1], 0.0), Vector3(look[0], look[2], 0.0), look[3], 8, 0.3, false), "Flame", "flame_waist%d" % i)
 		_piece(stand, root, "WaistFlame%d" % i, mesh)
+		total += _triangles(mesh)
+	for i in SHOULDER_FLAMES.size():
+		var look: Array = SHOULDER_FLAMES[i]
+		var mesh := _save_mesh(_sheet(Vector3(look[0], look[1], -0.6), Vector3(look[0] * 1.15, look[2], -0.9), look[3], 8, 0.6, false), "Flame", "flame_shoulder%d" % i)
+		_piece(_hand(bones, root, "Chest", "ShoulderFlame%d" % i), root, "ShoulderFlame%d" % i, mesh)
 		total += _triangles(mesh)
 	return total
 

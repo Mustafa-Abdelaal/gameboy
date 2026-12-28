@@ -15,14 +15,36 @@ SCENES = {
     "blade_cut_3": ["cut", (18, 18), {"roll": 58, "reach": 7.0, "thick": 0.17, "glow_wide": 2.6, "line_life": 0.36}, 0.4, [((0, 1.2, 0), {})]],
     "blade_cut_4": ["cut", (18, 18), {"roll": 122, "reach": 7.0, "thick": 0.17, "glow_wide": 2.6, "line_life": 0.36}, 0.4, [((0, 1.2, 0), {})]],
     "blade_pillars": ["pillar", (12, 16), {}, 0.88, [((-5.2, -0.1, 0.6), {"own": 1.3, "bend": -1}), ((5.2, -0.1, 0.6), {"own": 4.7, "bend": 1})]],
+    # it breaks out of the ground: heaps at its foot, 4.6 m behind Madara (this one stands on him, not on the enemy)
+    "rise_dust": ["dust", (16, 12), {"torn_from": 0.6, "torn_to": 1.3, "lump": 1.7, "peaks": 0.55, "sink": 0.45}, 1.3, [
+        ((-4.4, -0.3, -4.4), {"own": 0.9, "heap": (2.8, 3.6)}),
+        ((4.6, -0.3, -4.8), {"own": 2.7, "late": 0.04, "heap": (3.0, 4.2)}),
+        ((0.2, -0.3, -8.4), {"own": 5.1, "late": 0.07, "heap": (4.6, 5.0)}),
+    ]],
+    # the first two blows: low heaps beside the enemy that stay up for more than a second, the second half as big again
+    "blade_dust_1": ["dust", (9, 7), {"torn_from": 0.6, "torn_to": 1.4, "lump": 1.3, "peaks": 0.7, "sink": 0.4}, 1.4, [
+        ((-2.9, -0.3, 1.4), {"own": 0.7, "heap": (2.0, 3.4)}),
+        ((2.7, -0.3, 1.0), {"own": 2.2, "late": 0.03, "heap": (1.7, 2.6)}),
+        ((0.4, -0.3, 3.4), {"own": 4.1, "late": 0.05, "heap": (2.4, 4.2)}),
+    ]],
+    "blade_dust_2": ["dust", (12, 11), {"torn_from": 0.65, "torn_to": 1.5, "lump": 1.8, "peaks": 0.55, "sink": 0.4}, 1.5, [
+        ((-4.0, -0.3, 1.2), {"own": 1.6, "heap": (3.0, 5.4)}),
+        ((4.2, -0.3, 1.6), {"own": 3.3, "late": 0.03, "heap": (3.2, 6.4)}),
+        ((0.6, -0.3, 4.6), {"own": 5.8, "late": 0.05, "heap": (3.6, 7.6)}),
+        ((-8.6, -0.3, -6.0), {"own": 6.4, "late": 0.08, "heap": (2.8, 3.2)}),
+        ((8.8, -0.3, -6.2), {"own": 7.7, "late": 0.09, "heap": (3.0, 3.6)}),
+    ]],
     # walls to the left and the right, open in the middle: the giant and the enemy stay in the picture
-    "blade_dust": ["dust", (16, 19), {}, 1.5, [
+    "blade_dust": ["dust", (16, 19), {"torn_from": 0.9, "torn_to": 1.95, "sink": 0.35}, 2.0, [
         ((-15.5, -0.3, -4.5), {"own": 0.3, "late": 0.09, "heap": (6.6, 17.5)}),
         ((-9.4, -0.3, -2.6), {"own": 1.1, "late": 0.03, "heap": (5.2, 14.5)}),
         ((-7.6, -0.3, 0.2), {"own": 2.7, "late": 0.06, "heap": (3.4, 6.0)}),
         ((9.0, -0.3, -2.8), {"own": 5.2, "late": 0.03, "heap": (5.2, 15.0)}),
         ((14.8, -0.3, -4.3), {"own": 6.8, "late": 0.08, "heap": (6.6, 17.8)}),
         ((7.4, -0.3, 0.1), {"own": 3.9, "late": 0.07, "heap": (3.2, 5.4)}),
+        # behind the giant too, so that it still hangs there when the picture is back on Madara
+        ((-9.5, -0.3, -22.0), {"own": 8.3, "late": 0.12, "heap": (5.4, 7.5)}),
+        ((8.5, -0.3, -24.0), {"own": 9.6, "late": 0.15, "heap": (6.0, 9.0)}),
     ]],
 }
 
