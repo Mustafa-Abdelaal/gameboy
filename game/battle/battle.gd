@@ -469,7 +469,7 @@ func _debug_boss_fx(spec: String) -> void:
 	get_tree().paused = true
 
 
-## A sound effect through the shared AudioHub (sound keys live in content/audio/audio.tres).
+## A sound effect through the shared AudioHub (sound keys live in content/audio/).
 func _sfx(key: StringName, muffled := false) -> void:
 	if _hub != null:
 		_hub.play_sfx(key, muffled)

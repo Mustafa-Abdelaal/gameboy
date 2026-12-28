@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
-## Every sound in content/audio/audio.tres loads as a real, non-empty stream (variants and music too).
+## Every sound in the sound lists (content/audio/) loads as a real, non-empty stream (variants and music too).
 
-var _map: AudioMap = load("res://content/audio/audio.tres")
+var _map: AudioMap = AudioMap.load_all()
 
 
 func _length(stream: AudioStream) -> float:

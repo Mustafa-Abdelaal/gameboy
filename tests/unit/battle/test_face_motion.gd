@@ -27,7 +27,7 @@ func _tick(face: FacePlayer, frames: int) -> void:
 
 
 func _set_of(skin: StringName) -> FaceSet:
-	return (load(FacePlayer.DATA_PATH) as FaceExpressions).set_for(skin)
+	return FaceExpressions.load_all().set_for(skin)
 
 
 func _channel(face: FacePlayer, key: String, type := -1) -> FacePlayer.Channel:

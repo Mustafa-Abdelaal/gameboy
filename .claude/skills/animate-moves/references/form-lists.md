@@ -38,7 +38,7 @@ wired. Sounds are per move, so both looks share them. `watch` cannot film a repe
 | `M` camera | frames, shot, move, amount, what must be in frame | at most 4 |
 | `W` surroundings | frames, what changes, note | rare |
 | `T` time | frames, speed, note | slow motion only |
-| `N` sound | frame, sound of audio.tres, what it is | a spoken line, or a sound on its own frame |
+| `N` sound | frame, sound of content/audio/, what it is | a spoken line, or a sound on its own frame |
 | `D` loose parts | frames, part (hair, coat), what it does | one or more |
 | `X` exception | `hits` or `end`, the reason | only when the owner wants a light with one hit, or a basic or light that ends slowly |
 
@@ -156,11 +156,11 @@ Very fast hits, then a stop, then one big one. Without the head line every hit n
 | `D` | part `shield` (or `weapon`): a hold and, if you like, an ease: "bash in" | a big weapon is steered by itself: over the frames of the row it moves into that hold and stays there until the next `shield` row, whatever the clip does with the hand; the right arm follows the grip. The last row must be "free", which gives it back to the hand. The holds are in `content/presentation/weapon_holds/<hero>.tres` (place, which way its face looks, left hand on it, standing on the floor); eases: in_out (none written), in, out, linear, cut. Skins with `weapon_holds` only (Mash) |
 | `D` | part `hat`, "crooked" | her hat sits askew, straight again at the row's last frame |
 | `W` | `jolt` ("strong", "weak") | the arena itself jumps, twice, and rolls out; its lamps swing |
-| `N` | a frame, a sound of audio.tres, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |
+| `N` | a frame, a sound of content/audio/, what it is | a spoken line or a sound on its own frame, for example frame -30, `alice_vo_heavy_oh`, "...Oh." (the names: `voice-lines` skill) |
 | `E` | `notice` | the enemy's head follows the thing the sentence names (the hero if none) |
 | `E` | `brace` | leans away before the hit and flows into the hit |
 
-Sounds for a hero with none of his own, from `content/audio/audio.tres`: blade `swing`, `slash`, `saber_light_hit`; wood or fist
+Sounds for a hero with none of his own, from `content/audio/` (`audio.tres` and `sounds/<hero>.tres`): blade `swing`, `slash`, `saber_light_hit`; wood or fist
 `hit_heavy_body`, `mydei_light_hit`, `mydei_heavy_hit`, `knuckle_crack`; ground `mydei_ult_quake`, `mydei_layer_heavy_stone`; magic
 `layer_lattice_ring_a`, `layer_lattice_chime`, `buff_up`. A voice line not recorded gets no `N` row: write it above the form.
 

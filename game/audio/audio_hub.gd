@@ -2,7 +2,7 @@ class_name AudioHub
 extends Node
 ## Plays every sound and the music. No autoload: the first scene that calls
 ## AudioHub.get_hub(tree) creates one node under the tree root, which then lives on across scenes.
-## Sounds come from content/audio/audio.tres (AudioMap). Missing files or a missing map are skipped quietly.
+## Sounds come from content/audio/ (AudioMap: audio.tres plus sounds/<hero>.tres). Missing files or a missing map are skipped quietly.
 ##
 ##   AudioHub.play(tree, &"ui_click")
 ##

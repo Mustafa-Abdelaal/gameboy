@@ -29,6 +29,7 @@ var failed_paths: PackedStringArray = []
 var _by_type: Dictionary = {}  # type name -> { id -> Resource }
 var _all: Array[Resource] = []
 var _maps := {}  # character id -> AnimationMap or null
+var _joined := {}  # type name -> the list joined from the shared file and the hero files
 
 
 func _init(content_root: String = DEFAULT_ROOT) -> void:
@@ -40,6 +41,7 @@ func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_R
 	_by_type.clear()
 	_all.clear()
 	_maps.clear()
+	_joined.clear()
 	failed_paths.clear()
 	for path in list_files(root):
 		var res := ResourceLoader.load(path, "", cache_mode)
@@ -188,8 +190,9 @@ func options(id: StringName = &"options") -> OptionsConfig:
 	return find(&"OptionsConfig", id) as OptionsConfig
 
 
+## The sounds, subtitles and faces are one shared file plus one file per hero; these give the whole list.
 func subtitles(id: StringName = &"subtitles") -> SubtitleMap:
-	return find(&"SubtitleMap", id) as SubtitleMap
+	return _list(&"SubtitleMap", id, &"subtitles", &"entries") as SubtitleMap
 
 
 func voice_rules(id: StringName = &"voice_rules") -> VoiceRules:
@@ -197,7 +200,7 @@ func voice_rules(id: StringName = &"voice_rules") -> VoiceRules:
 
 
 func audio(id: StringName = &"audio") -> AudioMap:
-	return find(&"AudioMap", id) as AudioMap
+	return _list(&"AudioMap", id, &"audio", &"sounds") as AudioMap
 
 
 func upgrades() -> Array[SquadUpgradeData]:
@@ -273,6 +276,43 @@ func timeline_for(skin: SkinData, move: MoveData, enemy := false, repeat := fals
 
 func weapon_looks(id: StringName = &"weapon_looks") -> WeaponLookConfig:
 	return find(&"WeaponLookConfig", id) as WeaponLookConfig
+
+
+## `id` = the shared file's: all files of that type joined. Any other id: that one file.
+func _list(type: StringName, id: StringName, shared_id: StringName, field: StringName) -> Resource:
+	if id != shared_id:
+		return find(type, id)
+	if not _joined.has(type):
+		_joined[type] = joined(all_of(type), shared_id, field)
+	return _joined[type]
+
+
+## Joins list files into one. The array `field` is the shared file's (id `shared_id`) followed by every other
+## file's; every other value is the shared file's. One file alone is returned as it is, none gives null.
+static func joined(parts: Array, shared_id: StringName, field: StringName) -> Resource:
+	if parts.size() < 2:
+		return parts[0] if parts.size() == 1 else null
+	var shared: Resource = parts[0]
+	for part: Resource in parts:
+		if id_of(part) == shared_id:
+			shared = part
+	var rows: Array = (shared.get(field) as Array).duplicate()
+	for part: Resource in parts:
+		if part != shared:
+			rows.append_array(part.get(field))
+	var out: Resource = shared.duplicate()
+	out.set(field, rows)
+	return out
+
+
+## joined() for code that reads the files itself: `shared_path` and every resource file in `hero_dir`.
+static func joined_files(shared_path: String, hero_dir: String, field: StringName) -> Resource:
+	var parts: Array = []
+	for path: String in [shared_path] + Array(list_files(hero_dir)):
+		var res := load(path) as Resource
+		if res != null:
+			parts.append(res)
+	return joined(parts, id_of(parts[0]), field) if not parts.is_empty() else null
 
 
 ## The class_name of the resource's script, or the built-in class name.

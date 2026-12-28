@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_basic"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_basic"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_boring": "Boring."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_light"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_light"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_play": "This is mere play. Enjoy it.",
+"gilgamesh_piqued": "Heh... now I'm amused."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_heavy"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_chains": "Come forth, Chains of Heaven!",
+"gilgamesh_worship": "Worship me! Hahahahaha!"
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_ult"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_ult"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_enuma_elish": "Know the truth of the beginning... Enuma Elish!"
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_hurt"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_tch": "Tch."
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_hurt_heavy"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_curse_you": "Curse you, curse you, curse you!"
+}
+
+[sub_resource type="Resource" id="vo_gilgamesh_vo_die"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_die"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_withdraw": "I shall withdraw first...!"
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_battle_start"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_battle_start"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_battle_start": "That ugly bluster of yours... I shall enjoy watching it."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_turn_start"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_turn_start"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_turn_start_1": "You mean to call this a battle?",
+"gilgamesh_turn_start_2": "What a pitiful face. Kneel, at once."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_ultimate_ready"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_ultimate_ready": "Awaken, Ea!"
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_weakness_break"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_weakness_break"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_weakness_break": "Struggle as you please, mongrel."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_revived"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_revived"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_revived": "Cheer! The king has returned!"
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_healed"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_healed"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_healed": "Heh, a true oasis in the desert."
+}
+
+[sub_resource type="Resource" id="moment_gilgamesh_battle_won"]
+script = ExtResource("2_ent")
+key = &"gilgamesh_vo_battle_won"
+speaker = "Gilgamesh"
+color = Color(1, 0.78, 0.25, 1)
+lines = {
+"gilgamesh_battle_won": "None but I shall reign over all under heaven!"
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"gilgamesh"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_gilgamesh_vo_basic"), SubResource("vo_gilgamesh_vo_light"), SubResource("vo_gilgamesh_vo_heavy"), SubResource("vo_gilgamesh_vo_ult"), SubResource("vo_gilgamesh_vo_hurt"), SubResource("vo_gilgamesh_vo_hurt_heavy"), SubResource("vo_gilgamesh_vo_die"), SubResource("moment_gilgamesh_battle_start"), SubResource("moment_gilgamesh_turn_start"), SubResource("moment_gilgamesh_ultimate_ready"), SubResource("moment_gilgamesh_weakness_break"), SubResource("moment_gilgamesh_revived"), SubResource("moment_gilgamesh_healed"), SubResource("moment_gilgamesh_battle_won")])

@@ -1,8 +1,13 @@
 class_name AudioMap
 extends Resource
-## Every sound the game plays. One file: content/audio/audio.tres.
-## To add a sound: put the file in assets/audio/, add an AudioEntry row here, call
+## Every sound the game plays. A hero's sounds (keys starting "<hero>_") are in content/audio/sounds/<hero>.tres,
+## all other sounds and every setting in content/audio/audio.tres; the game joins them (ContentRegistry.audio()).
+## To add a sound: put the file in assets/audio/, add an AudioEntry row to the right file, call
 ## AudioHub.play(&"key") from the code that should trigger it.
+
+const SHARED_PATH := "res://content/audio/audio.tres"
+## One file per hero, named after the hero's id.
+const HERO_DIR := "res://content/audio/sounds"
 
 @export var id: StringName
 @export var sounds: Array[AudioEntry] = []
@@ -50,6 +55,11 @@ extends Resource
 @export var limiter_ceiling_db: float = -1.0  # tune-ok
 ## Seconds the limiter takes to let go after a loud moment.
 @export var limiter_release: float = 0.1  # tune-ok
+
+
+## The shared file and every hero file as one list.
+static func load_all() -> AudioMap:
+	return ContentRegistry.joined_files(SHARED_PATH, HERO_DIR, &"sounds") as AudioMap
 
 
 func entry(key: StringName) -> AudioEntry:

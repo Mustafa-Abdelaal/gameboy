@@ -188,7 +188,7 @@ extends Resource
 ## Banner and burst color of a phase cinematic (the dim and lines come from the ultimate settings).
 @export var phase_color: Color
 @export var phase_shake: float
-## Sound of a phase change (key of content/audio/audio.tres) and seconds the battle waits after the
+## Sound of a phase change (key of content/audio/) and seconds the battle waits after the
 ## cinematic, so the phase-change clip is seen.
 @export var phase_sound: StringName
 @export var phase_hold_time: float

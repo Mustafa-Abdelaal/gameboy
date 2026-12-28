@@ -124,7 +124,7 @@ func test_a_skins_cues_are_checked_against_its_character() -> void:
 	skin.id = &"welt_default"
 	var timeline := _timeline([_cue(&"face", -11, &"made_up_face"), _cue(&"face", -5, &"grin"), _cue(&"prop", -11, &"spark", SPARK)])
 	skin.timelines = {&"welt_heavy": timeline}
-	var faces := [load("res://content/presentation/face_expressions.tres")]
+	var faces := [FaceExpressions.load_all()]
 	ContentValidator.warnings = PackedStringArray()
 	var problems: Array = checks.skin_cue_problems([skin], faces, {&"welt_default": [&"welt"]})
 	assert_array(problems).has_size(1)

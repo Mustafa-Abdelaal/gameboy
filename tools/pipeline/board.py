@@ -4,7 +4,7 @@ Reads only data files as text (never Godot, never the stale pipeline/<id>/status
   content/skins/*.tres          which clip each moment plays (anim_* slots, move_anims), sounds, effects, cloth, weapon
   content/animation_map/*.tres  extra clip rules (a heavy hit, death by projectile ...)
   content/clip_marks/*.tres     hit marks per clip
-  content/audio/audio.tres      sound keys that exist
+  content/audio/audio.tres      sound keys that exist (with content/audio/sounds/<hero>.tres)
   pipeline/<id>/clips.json      the clips in the character's library and where each came from
 Writes pipeline/board.json and prints a compact table. Standard library only.
 """
@@ -66,7 +66,8 @@ def names_in(s):
 
 
 def load_audio_keys():
-    return set(re.findall(r'^key = &"([^"]+)"', read("content/audio/audio.tres"), re.M))
+    paths = ["content/audio/audio.tres"] + sorted(glob.glob("content/audio/sounds/*.tres"))
+    return {k for p in paths for k in re.findall(r'^key = &"([^"]+)"', read(p), re.M)}
 
 
 def load_marks(char):
@@ -330,7 +331,7 @@ def problems(rec, plays):
     if rec["unused_clips"]:
         out.append("%d unused clip(s)" % len(rec["unused_clips"]))
     if rec["sounds"]["unknown_keys"]:
-        out.append("sound keys not in audio.tres: " + ",".join(rec["sounds"]["unknown_keys"]))
+        out.append("sound keys not in content/audio/: " + ",".join(rec["sounds"]["unknown_keys"]))
     return out
 
 

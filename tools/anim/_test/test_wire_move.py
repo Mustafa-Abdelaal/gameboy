@@ -17,7 +17,7 @@ import wire_move as wm  # noqa: E402
 
 NEEDED = ["content/presentation/timelines", "content/presentation/fx_schedules", "content/presentation/fx_presets",
           "content/presentation/fx_picks.tres", "content/presentation/body_cues.tres", "content/presentation/prop_cues.tres", "content/skins/alice_default.tres", "content/presentation/feedback.tres",
-          "content/audio/audio.tres", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
+          "content/audio/audio.tres", "content/audio/sounds", "content/moves", "content/clip_marks/alice.tres", "game/content_types", "game/battle/cue_player.gd"]
 ALICE = [os.path.join(REPO, n + ".form.md") for n in ("pipeline/alice/forms/Alice_Basic_TinySpark", "tools/anim/_test/forms/bomb_heavy", "pipeline/alice/forms/Alice_Light_PrototypeB")]    # the heavy is a fixed copy
 EXAMPLES = [os.path.join(REPO, "docs/animation/examples/Pounce_Swipes_Launch_Punch.form.md")] + sorted(
     f for hero in ("gintoki", "phainon") for f in glob.glob(os.path.join(REPO, "pipeline", hero, "forms", "*.form.md")))
@@ -205,8 +205,8 @@ class Wire(unittest.TestCase):
 
     def test_a_sound_that_is_not_in_the_library_is_reported(self):
         self.assertNotIn("WARN  the sound", self.wire(BASIC, dry=True))
-        path = "content/audio/audio.tres"
-        wm.put(path, wm.read(path).replace('key = &"swing"', 'key = &"swing_old"').replace('key = &"welt_basic_hit"', 'key = &"gone"').replace('key = &"hit_light"', 'key = &"gone_too"'))
+        for path in ("content/audio/audio.tres", "content/audio/sounds/welt.tres"):
+            wm.put(path, wm.read(path).replace('key = &"swing"', 'key = &"swing_old"').replace('key = &"welt_basic_hit"', 'key = &"gone"').replace('key = &"hit_light"', 'key = &"gone_too"'))
         said = self.wire(BASIC, dry=True)
         self.assertIn("WARN  the sound swing (skin, move_swing_sounds)", said)
         self.assertIn("WARN  the sound hit_light (skin, move_hit_sounds)", said)
