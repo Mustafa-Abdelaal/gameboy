@@ -71,6 +71,18 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 | Blades 3 and 4, 84 to 96 | Cyan fills the picture, two blue pillars, then two cream dust walls with dark scraps for about 3 s | Longest freeze, the white-blue flash, pillars, the dust walls, the enemy flat in broken ground |
 | After, 96 to 144 | Dust still hangs when the picture has moved on | Dust and rocks still falling behind him while it burns away |
 
+### Shot table of the second run (28 December): only what changes
+
+| Moment (our frames) | What the reference shows | What ours will show |
+|---|---|---|
+| Rise, -72 to -28 | Big round cream heaps in front of the waist, a few tan crescents; the giant stands in them | Four or five round heaps between him and the camera, waist hidden, gone before the first swing |
+| Every fist, all the time | A ragged ball of fire at the root of the blade, beside the visible fist. All its tongues run the same way, streaks of two pale tones inside, darker blue scraps round it, and it widens the root of the blade | The same |
+| Swing 1 and 2, -6 to 6 and 26 to 38 | A broad pale-cyan band right across the picture, mottled, both edges torn | The band the blade leaves is broad, pale, torn, and crosses the whole picture for 2 or 3 pictures |
+| Blade 1, 2 to 16 | Cream dust and big dark brown rocks fill the picture, close to the lens | Round dust from the picture's edges and four or five near rocks; the middle is clear again after half a second |
+| Blade 2, 34 to 50 | The same, more | More dust, more and bigger rocks; clear again after half a second |
+| Crossed blades, 44 to 60 | Two blades cross in front of the chest, tips in the upper corners. The other two run out to the lower corners. The four fires fill the middle. Loose outlined scraps float above the shoulders | The same picture: the camera level with the chest, about 13 m wide at the blades |
+| Blades 3 and 4 | as before | as before, the trail begins as a point and not as a square |
+
 **What differed before this work, largest first** (ours next to the stills):
 1. **Colour.** The reference is violet-blue (about 65, 80, 210 on screen). Ours was a plain sky blue (about 30, 80, 200): too little red.
 2. **Body texture.** The reference paints two flat tones with a sharp border (hood, upper shoulders, side of the body, underside of the arms) and soft streaks that run downward. Ours had blurry dark clouds.
@@ -84,7 +96,9 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 
 **After the first of two runs (28 December):** colour, two-tone body, pale edge, light lines, eyes and shoulder flames now match at first glance, and every blow leaves dust, rocks and cracks, more each time. The crossed blades are seen from the front (frames 42 to 60), the eyes from 60 to 70, then both blades are seen dropping. The enemy bends back 18 degrees on blow 1, 36 on blow 2 and lies flat on blade 3 and 4: a standing body may not sink into the floor (content check).
 
-**Still different, for the second run:** the flame at each fist is a flat spiky star instead of soft wisps wrapped round the hand; the glow round the body is wider and smoother than the reference's; the trail of blade 3 begins with a square edge; the shoulder flames have few curled hooks; few loose outlined scraps float off; the rise has no big round dust heaps in front of the waist.
+**After the second run (28 December):** every fist holds a ragged ball of fire in two pale tones, wrapped round the hand and running into the blade. The crossed blades are now in front of the chest and fill the picture (film pictures 72 to 78). Blows 1 and 2 throw round cream dust and large dark rocks across the picture, more on blow 2, and leave the enemy and the numbers clear between them. The band behind a swing is broad, pale and torn, and starts as a point. The giant rises out of round dust heaps. The shoulders have curled hooks and loose outlined scraps, and the glow is narrower with a ragged edge.
+
+**Still different:** the swing band stands steep at the side of the picture, where the anime's lies across all of it, and its edges are less rough. The dust of blows 1 and 2 covers the lower half and the sides and never the whole picture, so the enemy stays readable. In the crossed picture the face is mostly behind the blades, and the lower two fires touch the bottom edge. The loose scraps are plain diamond shapes. The rise shows the heaps lower than the anime's, which reach the chest.
 
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 

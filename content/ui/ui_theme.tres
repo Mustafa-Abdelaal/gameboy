@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=23 format=3]
+[gd_resource type="Theme" load_steps=25 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/ui/check_off.svg" id="check_off"]
 [ext_resource type="Texture2D" path="res://assets/ui/check_on.svg" id="check_on"]
@@ -143,6 +143,29 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
+border_color = Color(0.96, 0.80, 0.45, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="run_cursor"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.93, 0.94, 0.98, 1)
+skew = Vector2(0.28, 0)
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="run_strip"]
+bg_color = Color(0.02, 0.025, 0.05, 0.72)
+border_width_left = 8
 border_color = Color(0.96, 0.80, 0.45, 1)
 skew = Vector2(0.28, 0)
 content_margin_left = 22.0
@@ -427,6 +450,22 @@ SlantButtonOff/styles/pressed = SubResource("slant_off")
 SlantButtonOff/styles/hover_pressed = SubResource("slant_off")
 SlantButtonOff/styles/disabled = SubResource("slant_off")
 SlantButtonOff/styles/focus = SubResource("slant_frame")
+SlantButtonRun/base_type = &"SlantButton"
+SlantButtonRun/colors/font_hover_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonRun/colors/font_focus_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonRun/colors/font_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonRun/colors/font_hover_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonPick/base_type = &"SlantButton"
+SlantButtonPick/colors/font_hover_color = Color(1, 1, 1, 1)
+SlantButtonPick/colors/font_focus_color = Color(1, 1, 1, 1)
+SlantButtonPick/colors/font_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonPick/colors/font_hover_pressed_color = Color(0.06, 0.05, 0.1, 1)
+SlantButtonPick/styles/hover = SubResource("slant_normal")
+SlantButtonPick/styles/focus = SubResource("run_cursor")
+RunStrip/base_type = &"PanelContainer"
+RunStrip/constants/item_card_height = 400
+RunStrip/constants/bag_card_height = 280
+RunStrip/styles/panel = SubResource("run_strip")
 TitleLabel/base_type = &"Label"
 TitleLabel/fonts/font = ExtResource("display")
 TitleLabel/font_sizes/font_size = 40

@@ -67,7 +67,7 @@ func _style(b: Button, node: RunNode, is_available: bool) -> void:
 	var color := _kind_color(node)
 	var cleared := _state.current_node >= 0 and node.layer <= _state.current().layer
 	var sb := StyleBoxFlat.new()
-	sb.set_corner_radius_all(8)  # tune-ok: look only
+	sb.skew = Vector2(UiStyle.get_style().slant, 0.0)
 	sb.set_border_width_all(4 if is_available else 1)  # tune-ok: look only
 	sb.border_color = Color.WHITE if is_available else Color(1, 1, 1, 0.25)
 	sb.bg_color = color if is_available else color.darkened(0.55)
@@ -80,6 +80,9 @@ func _style(b: Button, node: RunNode, is_available: bool) -> void:
 	focus.set_border_width_all(6)  # tune-ok: look only
 	focus.border_color = UiStyle.get_style().accent
 	b.add_theme_stylebox_override("focus", focus)
+	b.set_meta("no_fx", true)  # no straight accent bar on a leaning node
+	if is_available:
+		b.add_theme_stylebox_override("hover", focus)
 	b.disabled = not is_available
 	if _state.current_node == node.id:
 		b.text += " (done)"

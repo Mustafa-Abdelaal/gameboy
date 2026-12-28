@@ -4,7 +4,7 @@ render_mode unshaded, cull_front, depth_draw_never, shadows_disabled, ambient_li
 #include "susanoo_common.gdshaderinc"
 
 uniform vec3 halo_color = vec3(0.12, 0.05, 2.7);
-uniform float reach = 1.15;
+uniform float reach = 0.80;
 uniform float strength : hint_range(0.0, 1.0) = 0.62;
 
 varying vec3 rest;
@@ -22,5 +22,7 @@ void fragment() {
 	float left = left_over(birth, height, rest, going());
 	float facing = abs(dot(normalize(NORMAL), VIEW));
 	ALBEDO = halo_color;
-	ALPHA = strength * pow(facing, 2.2) * above_ground(height) * smoothstep(0.0, 0.12, left);
+	// licks of light, not a smooth skin
+	float licks = noise3(vec3(rest.x * 1.5, rest.y * 0.7 - TIME * 1.4, rest.z * 1.5)) * 0.6 + noise3(vec3(rest.x * 4.0, rest.y * 1.8 - TIME * 2.4, rest.z * 4.0)) * 0.4;
+	ALPHA = strength * smoothstep(0.18, 0.62, pow(facing, 1.5) * (0.45 + 1.1 * licks)) * above_ground(height) * smoothstep(0.0, 0.12, left);
 }
