@@ -332,8 +332,37 @@ in brackets is the worst jerk.
 
 The basic's last body jerks are the strike itself, and about 7 of them happen while he is out of the picture. The camera
 jerks left over are the first cut and the shake of the hits.
-**Not done yet:** the ultimate (body still for 5.68 s, camera for 0.93 s, 62 camera jerks), idle, light hit, heavy hit,
-defeat and victory.
+### Second pass: the ultimate and the small moves
+
+The ultimate, measured in the battle over the same 480 pictures. Its hits, cuts and length did not move.
+
+| Measure, ultimate | Before | After |
+|---|---|---|
+| Body jerks (deg/s) | 2 (171) | 0 |
+| Body still | 5.68 s | 0.23 s |
+| Fan still | 5.75 s | 0.82 s |
+| Camera jerks (m/s) | 62 (47) | 36 (47) |
+| Camera still | 0.93 s | 0.58 s |
+| Cloth and hair still | 3.85 s | 0.52 s |
+| Everything still at once | 51 pictures | 2 pictures |
+
+The camera jerks left over are the slow tilt over the sky, the shake of the first impact and the blast shot. They belong to the
+later rebuild of the ultimate's shots.
+
+The small moves, measured in the clip itself (whole-body turning, before then after):
+
+| Clip | Average turning (deg/s) | Body still | Jerks over 150 (worst) |
+|---|---|---|---|
+| Light hit, 0.5 s | 49, now 81 | 0, now 0 | 1 (286), now 0 |
+| Heavy hit, 1.3 s | 92, now 92 | 0.13 s, now 0 | 3 (612), now 0 |
+| Defeat, 2.2 s | 60, now 64 | 0.20 s, now 0 | 3 (283), now 0 |
+| Victory, 2.6 s | 57, now 59 | 0.93 s, now 0 | 0, now 0 |
+| Waiting idle, 2.33 s, now 7 s | 1.3, now 6.0 | all of it, now 3.20 of 7 s | 0, now 0 |
+| Idle with crossed arms, 9.33 s | 26, now 29 | 2.63 s, now 0.27 s | 0, now 0 |
+| Idle with the fan, 7 s | 7.6, now 11.7 | 4.60 s, now 2.10 s | 0, now 0 |
+
+An idle under 6 degrees a second counts as "still" here, but Star Rail's own idles average 2.3 to 4.5, so the waiting idle is
+not meant to reach zero. His entrance was left as it was.
 
 ### What Madara taught
 
@@ -354,3 +383,13 @@ defeat and victory.
   air from below flipped it up like horns.
 - **Hands that hold a sign drift by the same amount,** or the fingertips come apart.
 - **Fast clips made by script need 60 poses a second.** At 30 a blow shows corners.
+- **A borrowed idle can be nearly a photo.** His came from another hero at 1.3 degrees a second. The new one
+  (`Madara_Idle_Stand`, made by `make_idles.gd`) starts and ends in the same pose, so every move that begins or ends there
+  still fits, and only the skin's `anim_idle` had to change.
+- **A calm pose can stay calm.** In the ultimate he still stands with one hand up while the meteor comes. Weight from leg to
+  leg, breath, a drifting arm and soft gusts on his own cloth (`who = 1`) took the dead time out without changing the pose.
+- **A hand that turns nearly half a round between two keys jumps.** A hand key says where the weapon points and where its face
+  looks. Halfway between two far-apart keys both can point the same way, so the hand has no clear pose and snaps round in one
+  picture. Put middle keys in between, worked out by turning evenly from the first pose to the second.
+- **Foot slide is counted per picture.** A clip saved at 60 pictures a second instead of 30 counts more of each step's lift and
+  landing as "on the ground". Compare the slide by moment before you believe it got worse.

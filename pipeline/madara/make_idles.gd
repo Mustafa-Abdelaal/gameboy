@@ -1,5 +1,6 @@
 extends SceneTree
-## Builds three clips into madara_anims.res from his own idle (legs and hips stay, so nothing pops):
+## Builds four clips into madara_anims.res from Mydei's idle, the pose he waits in (they start and end in it, so nothing pops):
+## Madara_Idle_Stand (the loop he waits in: he breathes and his weight goes slowly from leg to leg, `_alive`),
 ## Madara_Idle_ArmsCrossed (arms folded, the pose of UAL2's Idle_FoldArms_Loop) and Madara_Idle_GunbaiShift
 ## (turns the fan in his hand, looks at it, then at the enemy, a small chuckle), and Madara_Heavy_SusanooSweep: he leads
 ## the Susanoo with his free hand (docs/plans/madara-moves.md, the column "Madara"). Animation, not gameplay.
@@ -15,6 +16,7 @@ const LEAD := 1.6
 const STOPS := {0: 4, 32: 8, 84: 16}
 const KEEPS := 0.4  # the share of his pace he goes on at in a stop: the `amount` of the hitstop cues
 const HEAVY_END := 144
+const STAND := 6.9  # his waiting loop: three rounds of Mydei's idle
 const UPPER := ["Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "Arm", "Hand", "Thumb", "Index", "Middle", "Ring", "Little"]
 
 var _skeleton: Skeleton3D
@@ -29,15 +31,18 @@ func _init() -> void:
 	_idle = imported.get_animation(&"Shared_mydei_idle")
 	if not OS.get_cmdline_user_args().has("heavy"):  # `-- heavy`: only that clip, the others stay as they are
 		_save_idles(made, imported)
-	_save(made, &"Madara_Heavy_SusanooSweep", _build(_heavy_at(HEAVY_END), null, true))
+	_save(made, &"Madara_Heavy_SusanooSweep", _build(_heavy_at(HEAVY_END), null, &"heavy"))
 	print("saved: ", ResourceSaver.save(made, DIR + "madara_anims.res") == OK)
 	model.free()
 	quit()
 
 
 func _save_idles(made: AnimationLibrary, imported: AnimationLibrary) -> void:
-	_save(made, &"Madara_Idle_ArmsCrossed", _build(7.6, imported.get_animation(&"Shared_ual2_Idle_FoldArms")))
-	_save(made, &"Madara_Idle_GunbaiShift", _build(5.0, null))
+	var stand := _build(STAND, null, &"stand")
+	stand.loop_mode = Animation.LOOP_LINEAR
+	_save(made, &"Madara_Idle_Stand", stand)
+	_save(made, &"Madara_Idle_ArmsCrossed", _build(7.6, imported.get_animation(&"Shared_ual2_Idle_FoldArms"), &"fold"))
+	_save(made, &"Madara_Idle_GunbaiShift", _build(5.0, null, &"shift"))
 
 
 func _save(library: AnimationLibrary, clip: StringName, anim: Animation) -> void:
@@ -54,7 +59,8 @@ func _window(t: float, from: float, rise: float, until: float, fall: float) -> f
 
 ## A copy of his idle at least `seconds` long (whole loops, so it ends where the idle starts), changed per frame.
 ## The heavy is exactly `seconds` long: the idle blends in after it.
-func _build(seconds: float, folded: Animation, heavy := false) -> Animation:
+func _build(seconds: float, folded: Animation, kind: StringName) -> Animation:
+	var heavy := kind == &"heavy"
 	var anim := Animation.new()
 	anim.length = seconds if heavy else ceilf(seconds / _idle.length) * _idle.length
 	var fps := HEAVY_FPS if heavy else FPS
@@ -77,17 +83,51 @@ func _build(seconds: float, folded: Animation, heavy := false) -> Animation:
 			_skeleton.set_bone_pose_position(bone, _idle.position_track_interpolate(positions[bone][1], fmod(at, _idle.length)))
 		for bone: int in rotations:
 			_skeleton.set_bone_pose_rotation(bone, _idle.rotation_track_interpolate(rotations[bone][1], fmod(at, _idle.length)))
-		if folded != null:
-			_fold(folded, at, anim.length)
-		elif heavy:
+		if heavy:
 			_command(at)
 		else:
-			_shift(at)
+			var free := 1.0  # how much his arms hang free to sway
+			if folded != null:
+				_fold(folded, at, anim.length)
+				free = 1.0 - _window(at, 0.1, 0.9, anim.length - 0.1, 0.9)
+			elif kind == &"shift":
+				_shift(at)
+			_alive(at, anim.length, free)
 		for bone: int in rotations:
 			anim.rotation_track_insert_key(rotations[bone][0], at, _skeleton.get_bone_pose_rotation(bone))
 		for bone: int in positions:
 			anim.position_track_insert_key(positions[bone][0], at, _skeleton.get_bone_pose_position(bone))
 	return anim
+
+
+## A slow wave with `rounds` whole rounds in the clip, 0 at its start and end. `behind` is the part of a round it comes later.
+func _wave(at: float, length: float, rounds: int, behind: float) -> float:
+	return sin(TAU * (rounds * at / length - behind)) + sin(TAU * behind)
+
+
+## He never stands like a statue: his weight goes from leg to leg, and spine, chest, head and arms each follow a little later.
+func _alive(at: float, length: float, free: float) -> void:
+	var rounds := roundi(length / 3.5)
+	var breaths := roundi(length / 2.4)
+	var sway := func(behind: float) -> float: return _wave(at, length, rounds, behind)
+	var breath := func(behind: float) -> float: return _wave(at, length, breaths, behind)
+	_settle(Vector3(0.012 * sway.call(0.0), -0.004 + 0.004 * cos(TAU * rounds * 2 * at / length) + 0.002 * breath.call(0.0), 0.005 * sway.call(0.2)),
+			Quaternion(Vector3.UP, deg_to_rad(2.8 * sway.call(0.0))) * Quaternion(Vector3.BACK, deg_to_rad(1.2 * sway.call(0.1))))
+	_turn("Spine", Vector3.BACK, -1.6 * sway.call(0.08))
+	_turn("Chest", Vector3.RIGHT, -1.8 * breath.call(0.0))
+	_turn("Chest", Vector3.UP, 1.4 * sway.call(0.14))
+	_turn("UpperChest", Vector3.RIGHT, -0.9 * breath.call(0.06))
+	_turn("Neck", Vector3.RIGHT, 1.0 * breath.call(0.14))
+	_turn("Head", Vector3.RIGHT, 1.2 * breath.call(0.2))
+	_turn("Head", Vector3.UP, -2.8 * sway.call(0.22))
+	_turn("Head", Vector3.BACK, 1.2 * sway.call(0.3))
+	# the open hand floats, the arm with the fan hangs heavy
+	_turn("LeftUpperArm", Vector3.BACK, 2.2 * breath.call(0.12) * free)
+	_turn("LeftLowerArm", Vector3.RIGHT, -3.0 * breath.call(0.22) * free)
+	_turn("LeftHand", Vector3.RIGHT, 4.0 * breath.call(0.32) * free)
+	_turn("RightUpperArm", Vector3.RIGHT, 1.8 * sway.call(0.15) * free)
+	_turn("RightLowerArm", Vector3.RIGHT, -2.0 * sway.call(0.25) * free)
+	_turn("RightHand", Vector3.RIGHT, 1.6 * sway.call(0.33) * free)
 
 
 func _fold(folded: Animation, at: float, length: float) -> void:
@@ -202,13 +242,15 @@ func _command(at: float) -> void:
 	_turn("Head", Vector3.RIGHT, 4.0 * away - 9.0 * chin - 0.6 * nod.x - 1.5 * breath * here)
 
 
-## Moves his hips this far (metres) and bends the legs so that both feet stay where they stood.
-func _settle(moved: Vector3) -> void:
+## Moves his hips this far (metres), turns them about the body's axes and bends the legs so that both feet stay where they stood.
+func _settle(moved: Vector3, turned := Quaternion.IDENTITY) -> void:
 	var feet := {}
 	for side: String in ["Left", "Right"]:
 		feet[side] = _where(side + "Foot")
 	var hips := _skeleton.find_bone("Hips")
 	_skeleton.set_bone_pose_position(hips, _skeleton.get_bone_pose_position(hips) + moved)
+	if turned != Quaternion.IDENTITY:
+		_face("Hips", turned * _where("Hips").basis.get_rotation_quaternion())
 	for side: String in feet:
 		var top := _where(side + "UpperLeg").origin
 		var knee := _where(side + "LowerLeg").origin
@@ -243,7 +285,8 @@ func _point(bone_name: String, child_name: String, goal: Vector3) -> void:
 
 func _face(bone_name: String, turned: Quaternion) -> void:
 	var bone := _skeleton.find_bone(bone_name)
-	var above := _where(_skeleton.get_bone_name(_skeleton.get_bone_parent(bone))).basis.get_rotation_quaternion()
+	var parent := _skeleton.get_bone_parent(bone)
+	var above := _where(_skeleton.get_bone_name(parent)).basis.get_rotation_quaternion() if parent >= 0 else Quaternion.IDENTITY
 	_skeleton.set_bone_pose_rotation(bone, above.inverse() * turned)
 
 
