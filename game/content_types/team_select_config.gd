@@ -132,6 +132,20 @@ static var _cached: TeamSelectConfig
 ## The full kit text (CharacterPanel): the portrait and the picture beside each move.
 @export var kit_portrait_side: float = 0.0
 @export var kit_icon_side: float = 0.0
+## The last lines fade out over this height while there is more to scroll to.
+@export var kit_more_fade: float = 0.0
+
+@export_group("Characters page")
+## How close the hero stands, and the free space above the head (share of the view's height): the page's view reaches
+## up behind the filter chips.
+@export var page_closeness: float = 0.0
+@export var page_headroom: float = 0.0
+## Wide hair and wings melt away over this share of the view's width at both sides.
+@export var page_side_fade: float = 0.0
+## How visible the hero stays behind the open kit text.
+@export var page_details_dim: float = 0.0
+## From one line to the next on a weapon tile.
+@export var weapon_line_height: float = 0.0
 
 
 static func get_config() -> TeamSelectConfig:

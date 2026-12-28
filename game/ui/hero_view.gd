@@ -15,6 +15,9 @@ const FADE_SHADER := preload("res://game/ui/fade_down.gdshader")
 ## Above 1 the hero stands closer, seen from about the knees up, melting away at the bottom, and slides in.
 ## Set it before show_hero. The main menu uses it; 1 is the whole body.
 var closeness := 1.0
+## With closeness: the share of the height left free above the head, and of the width that melts away at both sides.
+var headroom := 0.0
+var side_fade := 0.0
 
 ## On: the hero on show stays until the next one is ready, then the two change places in one short slide.
 ## No flat picture comes between them, the next model is made beside the game so nothing stutters, and the
@@ -327,10 +330,11 @@ func _build(prepared: Node3D = null) -> void:
 
 func _stand_closer(container: SubViewportContainer, stage_node: PreviewStage) -> void:
 	var style := UiStyle.get_style()
-	stage_node.look_closer(closeness)
+	stage_node.look_closer(closeness, headroom)
 	var fade := ShaderMaterial.new()
 	fade.shader = FADE_SHADER
 	fade.set_shader_parameter("fade_from", style.hero_fade_from)
+	fade.set_shader_parameter("side_fade", side_fade)
 	container.material = fade
 	if _held != null:
 		return  # _swap_in moves it

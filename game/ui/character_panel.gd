@@ -10,7 +10,9 @@ const GLYPHS := {"Basic": ActionButton.Glyph.BASIC, "Light": ActionButton.Glyph.
 
 var _config := TeamSelectConfig.get_config()
 var _hero: CharacterData
+var _more := Control.new()  # fades the last lines while there is more to scroll to
 
+@onready var _scroll: ScrollContainer = $Margin/Scroll
 @onready var _header: HBoxContainer = %Header
 @onready var _icon_holder: Control = %IconHolder
 @onready var _name: Label = %NameLabel
@@ -30,6 +32,12 @@ func _ready() -> void:
 	_badges.add_theme_constant_override("h_separation", _config.padding)
 	_stats.add_theme_constant_override("separation", _config.row_gap)
 	_moves.add_theme_constant_override("separation", _config.row_gap)
+	_more.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_more.draw.connect(_draw_more)
+	add_child(_more)
+	var bar := _scroll.get_v_scroll_bar()
+	bar.changed.connect(_more.queue_redraw)
+	bar.value_changed.connect(func(_at: float) -> void: _more.queue_redraw())
 	show_hero(null)
 
 
@@ -41,6 +49,7 @@ func show_hero(hero: CharacterData) -> void:
 		return
 	_icon_holder.add_child(CharacterIcon.make(hero, _config.kit_portrait_side))
 	_icon_holder.custom_minimum_size = Vector2.ONE * _config.kit_portrait_side
+	_icon_holder.visible = true
 	_name.text = hero.display_name
 	_description.text = hero.description
 	for element in hero.elements:
@@ -64,7 +73,7 @@ func show_weapon(weapon: WeaponData) -> void:
 	_hero = null
 	if weapon == null:
 		return
-	_icon_holder.custom_minimum_size = Vector2.ZERO
+	_icon_holder.visible = false
 	_name.text = weapon.display_name
 	_description.text = weapon.description
 	var stars := Label.new()
@@ -218,6 +227,19 @@ func _add_text(into: Control, text: String, font_size: int, color: Color) -> voi
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style(label, font_size, color)
 	into.add_child(label)
+
+
+func _draw_more() -> void:
+	var bar := _scroll.get_v_scroll_bar()
+	if not bar.visible or bar.value + bar.page >= bar.max_value - 1.0:  # tune-ok: at the end
+		return
+	var solid := Color(_config.panel_color, 1.0)
+	var clear := Color(solid, 0.0)
+	var bottom := _more.size.y - ($Margin as MarginContainer).get_theme_constant("margin_bottom")
+	var right := _more.size.x - bar.size.x
+	var top := bottom - _config.kit_more_fade
+	_more.draw_polygon(PackedVector2Array([Vector2(0.0, top), Vector2(right, top), Vector2(right, bottom), Vector2(0.0, bottom)]),
+			[clear, clear, solid, solid])
 
 
 func _style(label: Label, font_size: int, color: Color) -> void:

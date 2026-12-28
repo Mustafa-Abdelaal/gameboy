@@ -44,6 +44,17 @@ static func make(hero: CharacterData, side: float) -> CharacterIcon:
 	return icon
 
 
+## The square's colour for a hero without a picture, and the letter's colour on it.
+static func colour_for(hero: CharacterData) -> Color:
+	if hero != null and hero.default_skin != null:
+		return hero.default_skin.worn().placeholder_color
+	return Color(0.4, 0.4, 0.45)
+
+
+static func letter_colour(back: Color) -> Color:
+	return Color(0.1, 0.1, 0.14, 0.9) if back.get_luminance() > PALE else Color(1, 1, 1, 0.9)
+
+
 func set_hero(hero: CharacterData) -> void:
 	_hero = hero
 	queue_redraw()
@@ -56,12 +67,10 @@ func _draw() -> void:
 		draw_rect(rect, Color(0.12, 0.13, 0.18))
 		draw_texture_rect(_texture, rect, false)
 		return
-	var color := Color(0.4, 0.4, 0.45)
+	var color := colour_for(_hero)
 	var letter := "?"
 	if _hero != null:
 		letter = _hero.display_name.substr(0, 1).to_upper() if not _hero.display_name.is_empty() else "?"
-		if _hero.default_skin != null:
-			color = _hero.default_skin.worn().placeholder_color
 	if leaning:
 		Slant.fill(self, rect, color)
 	else:
@@ -71,4 +80,4 @@ func _draw() -> void:
 	var text_size := font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 	var baseline := Vector2((size.x - text_size.x) * 0.5, (size.y + font.get_ascent(font_size) - font.get_descent(font_size)) * 0.5)
 	draw_string(font, baseline, letter, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size,
-			Color(0.1, 0.1, 0.14, 0.9) if color.get_luminance() > PALE else Color(1, 1, 1, 0.9))
+			letter_colour(color))

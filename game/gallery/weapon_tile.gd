@@ -61,13 +61,15 @@ func _draw_face() -> void:
 	if _picture != null:
 		Slant.picture(_face, rect, _picture, Color.WHITE, CharacterIcon.face_for(_owner), _config.face_size,
 				strip_top / 2.0, strip_top)  # tune-ok: the middle of what the strip leaves free
+	elif _owner != null:
+		_draw_letter(rect, strip_top)
 	_face.draw_colored_polygon(Slant.slice(rect, strip_top, rect.size.y), style.strip_color)
 	var from := Vector2(style.slant * rect.size.y / 2.0 + _config.badge_inset, _config.badge_inset)
 	AttributeBadge.paint(_face, Rect2(from, side), weapon.weapon_class)
 
 	var font := _config.font
 	var size_px := _config.name_font_size
-	var line := font.get_height(size_px)
+	var line := _config.weapon_line_height
 	var width := rect.size.x - _config.slant_box_side
 	var top := strip_top + (_config.weapon_strip_height - line * 3.0) / 2.0  # tune-ok: three lines of text
 	var stars := WeaponText.stars(weapon) + " "
@@ -77,11 +79,30 @@ func _draw_face() -> void:
 	var at := Vector2(_text_left(rect, width, top + line / 2.0) + (width - both) / 2.0, top + font.get_ascent(size_px))  # tune-ok
 	_face.draw_string(font, at, stars, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, style.accent)
 	_face.draw_string(font, at + Vector2(stars_width, 0.0), kind, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, style.text_dim)
-	var tall := font.get_multiline_string_size(weapon.display_name, HORIZONTAL_ALIGNMENT_CENTER, width, size_px).y
-	var name_top := top + line + maxf(line * 2.0 - tall, 0.0) / 2.0  # tune-ok: a one-line name sits in the middle
-	_face.draw_multiline_string(font, Vector2(_text_left(rect, width, name_top + tall / 2.0), name_top + font.get_ascent(size_px)),
-			weapon.display_name, HORIZONTAL_ALIGNMENT_CENTER, width, size_px, 2, style.text_main)  # tune-ok
+	var words := TextParagraph.new()
+	words.width = width
+	words.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.max_lines_visible = 2  # tune-ok
+	words.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	words.add_string(weapon.display_name, font, size_px)
+	var lines := mini(words.get_line_count(), 2)  # tune-ok
+	var name_top := top + line + line * (2 - lines) / 2.0  # tune-ok: a one-line name sits in the middle
+	for i in lines:
+		var middle := name_top + line * (i + 0.5)  # tune-ok
+		words.draw_line(_face.get_canvas_item(), Vector2(_text_left(rect, width, middle)
+				+ (width - words.get_line_width(i)) / 2.0, name_top + line * i), i, style.text_main)  # tune-ok
 	Slant.frame(_face, rect, _config.panel_border, _config.panel_border_width)
+
+
+## An owner without a picture: their colour and first letter, as on their hero tile.
+func _draw_letter(rect: Rect2, bottom: float) -> void:
+	var back := CharacterIcon.colour_for(_owner)
+	_face.draw_colored_polygon(Slant.slice(rect, 0.0, bottom), back)
+	var middle := bottom / 2.0  # tune-ok
+	var size_px := int(_config.face_size)
+	var at := Vector2(_text_left(rect, rect.size.x, middle), middle + (_config.font.get_ascent(size_px) - _config.font.get_descent(size_px)) / 2.0)  # tune-ok
+	_face.draw_string(_config.font, at, _owner.display_name.left(1).to_upper(), HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size_px,
+			CharacterIcon.letter_colour(back))
 
 
 ## Where centred text of `width` starts at height `at`, following the lean.

@@ -9,6 +9,8 @@ const ICON_SIDE := 128.0
 const NAME_FONT_SIZE := 20
 const TILE_WIDTH := 170.0
 const WEAPON_COLUMNS := 3
+const WEAPON_KEYS := "WASD  move      Q  E  heroes or weapons      Esc  back"
+const WEAPON_PAD := "LB  RB  heroes or weapons      B  back"
 const WASD := {KEY_W: SIDE_TOP, KEY_A: SIDE_LEFT, KEY_S: SIDE_BOTTOM, KEY_D: SIDE_RIGHT}
 
 var _config := TeamSelectConfig.get_config()
@@ -43,6 +45,8 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 @onready var _chips: FilterChips = %FilterChips
 @onready var _chip_name: Label = %FilterName
 @onready var _hints: KeyHints = %KeyHints
+@onready var _hero_keys := _hints.keyboard_text
+@onready var _hero_pad := _hints.gamepad_text
 
 
 func _ready() -> void:
@@ -50,7 +54,9 @@ func _ready() -> void:
 	_backdrop = UiTheme.swap_background(self)
 	_view.swaps = true
 	_view.flashes = true
-	_view.closeness = _config.stage_closeness
+	_view.closeness = _config.page_closeness
+	_view.headroom = _config.page_headroom
+	_view.side_fade = _config.page_side_fade
 	_hub = AudioHub.get_hub(get_tree())
 	_hub.play_music(&"menu_loop")
 	var heroes: Array[CharacterData] = []
@@ -73,8 +79,12 @@ func _ready() -> void:
 	_roster.highlighted.connect(_on_highlighted)
 	_roster.chosen.connect(func(_hero: CharacterData) -> void: _open_details())
 	_roster.edge_left.connect(_on_edge_left)
-	_info.details_opened.connect(func() -> void: UiFx.panel_in(_info.details()))
-	_info.details_closed.connect(_sfx.bind(&"ui_back"))
+	_info.details_opened.connect(func() -> void:
+		UiFx.panel_in(_info.details())
+		_dim_hero(_config.page_details_dim))
+	_info.details_closed.connect(func() -> void:
+		_sfx(&"ui_back")
+		_dim_hero(1.0))
 	_looks.pressed.connect(_open_looks)
 	_back.pressed.connect(_leave)
 	_characters_tab.pressed.connect(_switch_tab.bind(false))
@@ -115,6 +125,7 @@ func _show_tab(weapons: bool) -> void:
 		control.visible = not weapons
 	for control: Control in [_weapon_scroll, _weapon_view, _weapon_panel]:
 		control.visible = weapons
+	_hints.show_texts(WEAPON_KEYS if weapons else _hero_keys, WEAPON_PAD if weapons else _hero_pad)
 	var filters := not weapons and not _chips.chips().is_empty()
 	_chips.visible = filters
 	_chip_name.visible = filters
@@ -153,8 +164,19 @@ func _select_weapon(weapon: WeaponData) -> void:
 	_weapon_mark.go_to(_weapon_buttons[weapon.id])
 	_weapon_panel.show_weapon(weapon)
 	var owner_hero := GalleryLogic.owner_of(weapon, _heroes)
+	var edge := UiStyle.get_style().text_dim
+	if owner_hero != null and not owner_hero.elements.is_empty():
+		edge = AttributeIcons.get_icons().colour_of(owner_hero.elements[0])
+	var box := _config.panel_box(edge, 0)  # the same coloured edge as the hero's panel
+	box.border_width_left = _config.info_edge_width
+	_weapon_panel.add_theme_stylebox_override("panel", box)
 	_set_stage(owner_hero, side)
 	_weapon_owner.text = "Signature weapon of %s" % owner_hero.display_name if owner_hero != null else ""
+
+
+## The hero steps back behind the open kit text.
+func _dim_hero(to: float) -> void:
+	create_tween().tween_property(_view, "modulate:a", to, UiStyle.get_style().hover_time)
 
 
 ## Puts `hero` on the stage: the large model, the faint name behind and the light of their element, all moving to

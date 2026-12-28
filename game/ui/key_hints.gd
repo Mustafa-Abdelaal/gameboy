@@ -12,6 +12,14 @@ func _ready() -> void:
 	text = keyboard_text if Input.get_connected_joypads().is_empty() else gamepad_text
 
 
+## Other hints from now on (another tab), for the device in use.
+func show_texts(keyboard: String, gamepad: String) -> void:
+	var on_pad := text == gamepad_text
+	keyboard_text = keyboard
+	gamepad_text = gamepad
+	text = gamepad if on_pad else keyboard
+
+
 func _input(event: InputEvent) -> void:
 	var motion := event as InputEventJoypadMotion
 	if event is InputEventJoypadButton or (motion != null and absf(motion.axis_value) > STICK_DEADZONE):
