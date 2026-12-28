@@ -37,7 +37,7 @@ they name starts again.
 | A1 Archer's ultimate, with the right swords | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page. The rain and the fireball are still weaker than Star Rail's |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
 | A3 Welt's ultimate: what still differs | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page; what still differs is in `docs/plans/welt-ultimate-demo-match.md` |
-| A4 Flame Reaver's effects (second phase, real effects and sounds) | RUNNING | helper-6 | Opus | Run 1 joined. Run 2 of 2: pale cloak lining in fast moves, violet puffs that hang, too grey, the plain star flash |
+| A4 Flame Reaver's effects (second phase, real effects and sounds) | FOR OWNER | joined | Opus | Both runs done. Pictures on the morning page. Still weaker than Star Rail's: the slam's bright discs |
 | A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
