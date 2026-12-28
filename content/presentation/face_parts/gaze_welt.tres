@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="FaceGaze" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/face_gaze.gd" id="gaze"]
+
+[resource]
+script = ExtResource("gaze")
+eye_bones = Array[StringName]([&"eye_L", &"eye_R"])
+head_bone = &"Head"
+cue_only = true
+inward_degrees = 18.0
+outward_degrees = 30.0
+up_degrees = 15.0
+down_degrees = 20.0
+away_degrees = Vector2(20, -4)
+lid_follow_frames = 8.0
+small_frames = 4.0
+big_degrees = 6.0
+big_frames_min = 8.0
+big_frames_max = 12.0
+biggest_degrees = 16.0
+blink_from_degrees = 6.0
+jump_degrees = 2.0
+glance_degrees = 4.0
+glance_after_frames = 45.0
+glance_min_frames = 20.0
+glance_max_frames = 30.0
+glance_wait_min_frames = 120.0
+glance_wait_max_frames = 180.0
+glance_face_share = 0.12
+face_metres = 0.2

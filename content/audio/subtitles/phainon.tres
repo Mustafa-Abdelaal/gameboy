@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_phainon_vo_basic"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_basic"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_get_started": "Here we go!"
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_light"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_light"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_new_world": "A new world will surely come!",
+"phainon_next_tomorrow": "For the tomorrow that is coming!"
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_heavy"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_eternal_night": "Burn away the long night!",
+"phainon_shatter_cage": "Break open the prison!"
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_ult"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_ult"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_dawn": "I'll bring a dawn that burns out every star."
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_hurt"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_fine": "I'm all right."
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_hurt_heavy"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_let_down": "I can't let them down..."
+}
+
+[sub_resource type="Resource" id="vo_phainon_vo_die"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_die"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_forget": "I won't... forget..."
+}
+
+[sub_resource type="Resource" id="moment_phainon_battle_start"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_battle_start"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_battle_start": "A chance to sharpen myself."
+}
+
+[sub_resource type="Resource" id="moment_phainon_turn_start"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_turn_start"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_turn_start_1": "There's no way but forward.",
+"phainon_turn_start_2": "My life was never worth much."
+}
+
+[sub_resource type="Resource" id="moment_phainon_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_ultimate_ready"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_ultimate_ready": "Into the fury of countless Coreflames, I'll cast myself!"
+}
+
+[sub_resource type="Resource" id="moment_phainon_weakness_break"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_weakness_break"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_weakness_break": "Let's finish them in one go."
+}
+
+[sub_resource type="Resource" id="moment_phainon_revived"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_revived"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_revived": "I'll stake everything once again."
+}
+
+[sub_resource type="Resource" id="moment_phainon_healed"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_healed"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_healed": "I can still fight!"
+}
+
+[sub_resource type="Resource" id="moment_phainon_battle_won"]
+script = ExtResource("2_ent")
+key = &"phainon_vo_battle_won"
+speaker = "Phainon"
+color = Color(0.98, 0.85, 0.5, 1)
+lines = {
+"phainon_battle_won": "One day, Amphoreus will greet a true dawn."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"phainon"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won")])

@@ -30,7 +30,7 @@ func _tick(view: CombatantView, seconds: float) -> void:
 
 
 func _mouth() -> FaceMouth:
-	return (load(FacePlayer.DATA_PATH) as FaceExpressions).set_for(&"alice_default").mouth
+	return FaceExpressions.load_all().set_for(&"alice_default").mouth
 
 
 ## A file of hers and the second at which its mouth is widest.
@@ -121,7 +121,7 @@ func test_another_voice_leaves_her_mouth_shut() -> void:
 
 
 func test_a_face_without_a_mouth_is_never_asked() -> void:
-	var welt: FaceSet = (load(FacePlayer.DATA_PATH) as FaceExpressions).set_for(&"welt_default")
+	var welt: FaceSet = FaceExpressions.load_all().set_for(&"welt_default")
 	assert_object(welt.mouth).is_null()
 	var view: CombatantView = VIEW_SCENE.instantiate()
 	add_child(view)
@@ -135,7 +135,7 @@ func test_the_hub_tells_which_line_sounds_and_for_how_long() -> void:
 	var hub := AudioHub.new()
 	add_child(hub)
 	auto_free(hub)
-	hub.map = load("res://content/audio/audio.tres")
+	hub.map = AudioMap.load_all()
 	assert_float(hub.voice_seconds()).is_equal(0.0)
 	hub.play_sfx(&"alice_vo_ult_once")
 	assert_bool(_mouth().timings.has_file(hub.voice_path())).is_true()
@@ -172,5 +172,5 @@ func test_the_validator_wants_a_mouth_for_every_line_in_the_heros_folder() -> vo
 func test_a_mouth_shape_must_be_on_the_face() -> void:
 	var mouth := _mouth().duplicate() as FaceMouth
 	mouth.open_shapes = {&"Mouth_Nowhere": 1.0} as Dictionary[StringName, float]
-	var library: AnimationLibrary = (load(FacePlayer.DATA_PATH) as FaceExpressions).set_for(&"alice_default").library
+	var library: AnimationLibrary = FaceExpressions.load_all().set_for(&"alice_default").library
 	assert_str("\n".join(mouth.validate(library))).contains("Mouth_Nowhere")

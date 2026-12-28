@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_alice_vo_basic"]
+script = ExtResource("2_ent")
+key = &"alice_vo_basic"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_pop": "Boom, boom!",
+"alice_boop": "Ta-ta-daa!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_light"]
+script = ExtResource("2_ent")
+key = &"alice_vo_light"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_off_you_go": "Well then, off we go!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_pinch"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_pinch"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_pinch": "Just a tiny bit more..."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_oh"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_oh"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_oh": "...Oh?"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_heavy_oops"]
+script = ExtResource("2_ent")
+key = &"alice_vo_heavy_oops"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_oops": "Oh dear, now I'm in trouble."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_ult_once"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ult_once"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_once": "Once upon a time..."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_ult_end"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ult_end"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_the_end": "...The end."
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"alice_vo_hurt"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_hey": "Hey!",
+"alice_rude": "Eek!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"alice_vo_hurt_heavy"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_ow": "Owww!"
+}
+
+[sub_resource type="Resource" id="vo_alice_vo_die"]
+script = ExtResource("2_ent")
+key = &"alice_vo_die"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_noted": "Goodbye..."
+}
+
+[sub_resource type="Resource" id="moment_alice_battle_start"]
+script = ExtResource("2_ent")
+key = &"alice_vo_battle_start"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_battle_start": "Come on, let's play!"
+}
+
+[sub_resource type="Resource" id="moment_alice_turn_start"]
+script = ExtResource("2_ent")
+key = &"alice_vo_turn_start"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_turn_start_1": "Yes, yeees~",
+"alice_turn_start_2": "Oh? Looking for me?"
+}
+
+[sub_resource type="Resource" id="moment_alice_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"alice_vo_ultimate_ready"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_ultimate_ready": "I'm the greatest witch in the whole world, after all!"
+}
+
+[sub_resource type="Resource" id="moment_alice_weakness_break"]
+script = ExtResource("2_ent")
+key = &"alice_vo_weakness_break"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_weakness_break": "Let's blow it all sky-high!"
+}
+
+[sub_resource type="Resource" id="moment_alice_healed"]
+script = ExtResource("2_ent")
+key = &"alice_vo_healed"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_healed": "Thank you!"
+}
+
+[sub_resource type="Resource" id="moment_alice_battle_won"]
+script = ExtResource("2_ent")
+key = &"alice_vo_battle_won"
+speaker = "Alice"
+color = Color(0.98, 0.62, 0.55, 1)
+lines = {
+"alice_battle_won": "Today was so much fun!"
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"alice"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_alice_vo_basic"), SubResource("vo_alice_vo_light"), SubResource("vo_alice_vo_heavy_pinch"), SubResource("vo_alice_vo_heavy_oh"), SubResource("vo_alice_vo_heavy_oops"), SubResource("vo_alice_vo_ult_once"), SubResource("vo_alice_vo_ult_end"), SubResource("vo_alice_vo_hurt"), SubResource("vo_alice_vo_hurt_heavy"), SubResource("vo_alice_vo_die"), SubResource("moment_alice_battle_start"), SubResource("moment_alice_turn_start"), SubResource("moment_alice_ultimate_ready"), SubResource("moment_alice_weakness_break"), SubResource("moment_alice_healed"), SubResource("moment_alice_battle_won")])

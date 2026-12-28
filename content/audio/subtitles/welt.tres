@@ -1,0 +1,149 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("2_ent")
+key = &"welt_vo_attack"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_welt_01
+"Ev_vo_avatar_atk_cast_welt_01": "Hmph.",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_welt_02
+"Ev_vo_avatar_atk_cast_welt_02": "Out of my way.",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_welt_03
+"Ev_vo_avatar_atk_cast_welt_03": "Stand back!"
+}
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2_ent")
+key = &"welt_vo_skill"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast_welt_01
+"Ev_vo_avatar_skill_cast_welt_01": "You should cool your head.",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast_welt_02
+"Ev_vo_avatar_skill_cast_welt_02": "I won't hold back!",
+; wordless: Ev_vo_avatar_skill_cast_welt_03
+"Ev_vo_avatar_skill_cast_welt_03": ""
+}
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ult"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_welt_01
+"Ev_vo_avatar_ultra_skill_cast_welt_01": "Life or death... you don't get to choose.",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_welt_02
+"Ev_vo_avatar_ultra_skill_cast_welt_02": "Watch the stars shatter. Life or death... you don't get to choose."
+}
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_light_welt_01
+"Ev_vo_avatar_hit_light_welt_01": "",
+; wordless: Ev_vo_avatar_hit_light_welt_02
+"Ev_vo_avatar_hit_light_welt_02": ""
+}
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2_ent")
+key = &"welt_vo_hurt_heavy"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_welt_02
+"Ev_vo_avatar_hit_heavy_welt_02": "",
+; wordless: Ev_vo_avatar_hit_heavy_welt_03
+"Ev_vo_avatar_hit_heavy_welt_03": "",
+; wordless: Ev_vo_avatar_hit_heavy_welt_04
+"Ev_vo_avatar_hit_heavy_welt_04": ""
+}
+
+[sub_resource type="Resource" id="vo_welt_die"]
+script = ExtResource("2_ent")
+key = &"welt_vo_die"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+; Japanese, meaning checked: Ev_archive_vo_avatar_die_welt_01
+"Ev_archive_vo_avatar_die_welt_01": "I'm leaving it... to you all..."
+}
+
+[sub_resource type="Resource" id="moment_welt_battle_start"]
+script = ExtResource("2_ent")
+key = &"welt_vo_battle_start"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_battle_start": "Stay calm."
+}
+
+[sub_resource type="Resource" id="moment_welt_turn_start"]
+script = ExtResource("2_ent")
+key = &"welt_vo_turn_start"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_turn_start_1": "Leave the rest to me.",
+"welt_turn_start_2": "If you leave now, I'll let you go."
+}
+
+[sub_resource type="Resource" id="moment_welt_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"welt_vo_ultimate_ready"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_ultimate_ready": "You know nothing about this power."
+}
+
+[sub_resource type="Resource" id="moment_welt_weakness_break"]
+script = ExtResource("2_ent")
+key = &"welt_vo_weakness_break"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_weakness_break": "Looks like you want to get hurt."
+}
+
+[sub_resource type="Resource" id="moment_welt_revived"]
+script = ExtResource("2_ent")
+key = &"welt_vo_revived"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_revived": "I can't help worrying after all."
+}
+
+[sub_resource type="Resource" id="moment_welt_healed"]
+script = ExtResource("2_ent")
+key = &"welt_vo_healed"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_healed": "A well-timed treatment. Good work."
+}
+
+[sub_resource type="Resource" id="moment_welt_battle_won"]
+script = ExtResource("2_ent")
+key = &"welt_vo_battle_won"
+speaker = "Welt"
+color = Color(0.93, 0.78, 0.42, 1)
+lines = {
+"welt_battle_won": "This galaxy accepts every possibility."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"welt"
+entries = Array[ExtResource("2_ent")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("vo_welt_die"), SubResource("moment_welt_battle_start"), SubResource("moment_welt_turn_start"), SubResource("moment_welt_ultimate_ready"), SubResource("moment_welt_weakness_break"), SubResource("moment_welt_revived"), SubResource("moment_welt_healed"), SubResource("moment_welt_battle_won")])

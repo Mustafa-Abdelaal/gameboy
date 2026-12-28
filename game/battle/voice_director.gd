@@ -3,7 +3,7 @@ extends Node
 ## Heroes speak at battle moments (turn start, weakness break, battle won...). The battle scene offers
 ## a moment as it shows the event; the director rolls the chance, keeps the winner and starts it on the
 ## AudioHub's one voice player when that is silent. A move's own line and a hurt line are never cut: moment
-## lines carry a lower `priority` in audio.tres, so those replace them. Rules: VoiceRules (content/).
+## lines carry a lower `priority` in content/audio/, so those replace them. Rules: VoiceRules (content/).
 
 var rules: VoiceRules
 var rng := RandomNumberGenerator.new()

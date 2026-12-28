@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_jotaro_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_hurt"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_hurt_01": "Ngh...",
+"jotaro_hurt_02": "Ugh!"
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_hurt_heavy"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_hurt_heavy_01": "Nnngh!",
+"jotaro_hurt_heavy_02": "Uoooh!"
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_die"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_die"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_die_01": "Uuugh..."
+}
+
+[sub_resource type="Resource" id="moment_jotaro_battle_start"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_battle_start"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_battle_start": "Good grief."
+}
+
+[sub_resource type="Resource" id="moment_jotaro_battle_won"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_battle_won"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_battle_won": "Good grief."
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_ora"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_ora_01": "Ora!",
+"jotaro_ora_02": "Ora!",
+"jotaro_ora_03": "Ora!",
+"jotaro_ora_04": "Ora!",
+"jotaro_ora_05": "Ora!"
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_ora_hard"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora_hard"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_ora_hard_01": "Orraaa!",
+"jotaro_ora_hard_02": "Orraaa!",
+"jotaro_ora_hard_03": "Orraaa!",
+"jotaro_ora_hard_04": "Orraaa!",
+"jotaro_ora_hard_05": "Orraaa!"
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_ora_rush"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora_rush"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_ora_rush_01": "Ora ora ora ora ora!",
+"jotaro_ora_rush_02": "Ora ora ora ora ora!"
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_star_platinum"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_star_platinum"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_star_platinum": "Star Platinum..."
+}
+
+[sub_resource type="Resource" id="vo_jotaro_vo_the_world"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_the_world"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_the_world": "The World!"
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"jotaro"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_jotaro_vo_hurt"), SubResource("vo_jotaro_vo_hurt_heavy"), SubResource("vo_jotaro_vo_die"), SubResource("moment_jotaro_battle_start"), SubResource("moment_jotaro_battle_won"), SubResource("vo_jotaro_vo_ora"), SubResource("vo_jotaro_vo_ora_hard"), SubResource("vo_jotaro_vo_ora_rush"), SubResource("vo_jotaro_vo_star_platinum"), SubResource("vo_jotaro_vo_the_world")])

@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("2_ent")
+key = &"saber_vo_attack"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; wordless: Ev_vo_avatar_atk_cast_saber_01
+"Ev_vo_avatar_atk_cast_saber_01": "",
+; wordless: Ev_vo_avatar_atk_cast_saber_02
+"Ev_vo_avatar_atk_cast_saber_02": "",
+; Japanese, meaning checked: Ev_vo_avatar_atk_cast_saber_03
+"Ev_vo_avatar_atk_cast_saber_03": "Take this!"
+}
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("2_ent")
+key = &"saber_vo_skill"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_saber_05
+"Ev_vo_avatar_skill_cast01_saber_05": "Rise, raging winds!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_saber_06
+"Ev_vo_avatar_skill_cast01_saber_06": "Strike Air!",
+; Japanese, meaning checked: Ev_vo_avatar_skill_cast01_saber_07
+"Ev_vo_avatar_skill_cast01_saber_07": "Strike Air!"
+}
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ult"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_saber_01
+"Ev_vo_avatar_ultra_skill_cast_saber_01": "Excalibur!",
+; Japanese, meaning checked: Ev_vo_avatar_ultra_skill_cast_saber_02
+"Ev_vo_avatar_ultra_skill_cast_saber_02": "Excalibur!"
+}
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; Japanese, meaning checked: Ev_vo_avatar_hit_light_saber_02
+"Ev_vo_avatar_hit_light_saber_02": "This is nothing...",
+; wordless: Ev_vo_avatar_hit_light_saber_03
+"Ev_vo_avatar_hit_light_saber_03": ""
+}
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("2_ent")
+key = &"saber_vo_hurt_heavy"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; wordless: Ev_vo_avatar_hit_heavy_saber_06
+"Ev_vo_avatar_hit_heavy_saber_06": "",
+; wordless: Ev_vo_avatar_hit_heavy_saber_07
+"Ev_vo_avatar_hit_heavy_saber_07": "",
+; wordless: Ev_vo_avatar_hit_heavy_saber_08
+"Ev_vo_avatar_hit_heavy_saber_08": ""
+}
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("2_ent")
+key = &"saber_vo_die"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+; wordless: Ev_vo_avatar_die_saber_03
+"Ev_vo_avatar_die_saber_03": "",
+; Japanese, meaning checked: Ev_vo_avatar_die_saber_04
+"Ev_vo_avatar_die_saber_04": "I'm sorry... Master..."
+}
+
+[sub_resource type="Resource" id="moment_saber_battle_start"]
+script = ExtResource("2_ent")
+key = &"saber_vo_battle_start"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_battle_start": "A formidable one... Stay on guard, Master."
+}
+
+[sub_resource type="Resource" id="moment_saber_turn_start"]
+script = ExtResource("2_ent")
+key = &"saber_vo_turn_start"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_turn_start_1": "A battle. Your orders, Master.",
+"saber_turn_start_2": "My sword, lead us to victory!"
+}
+
+[sub_resource type="Resource" id="moment_saber_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"saber_vo_ultimate_ready"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_ultimate_ready": "This light is the hope of the stars, proof of the life that lights the earth... Behold!"
+}
+
+[sub_resource type="Resource" id="moment_saber_weakness_break"]
+script = ExtResource("2_ent")
+key = &"saber_vo_weakness_break"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_weakness_break": "I'll end this!"
+}
+
+[sub_resource type="Resource" id="moment_saber_revived"]
+script = ExtResource("2_ent")
+key = &"saber_vo_revived"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_revived": "My sword is not yet broken...!"
+}
+
+[sub_resource type="Resource" id="moment_saber_healed"]
+script = ExtResource("2_ent")
+key = &"saber_vo_healed"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_healed": "Thank you for the healing!"
+}
+
+[sub_resource type="Resource" id="moment_saber_battle_won"]
+script = ExtResource("2_ent")
+key = &"saber_vo_battle_won"
+speaker = "Saber"
+color = Color(0.55, 0.76, 1, 1)
+lines = {
+"saber_battle_won": "I offer this victory to you, Master."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"saber"
+entries = Array[ExtResource("2_ent")]([SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("moment_saber_battle_start"), SubResource("moment_saber_turn_start"), SubResource("moment_saber_ultimate_ready"), SubResource("moment_saber_weakness_break"), SubResource("moment_saber_revived"), SubResource("moment_saber_healed"), SubResource("moment_saber_battle_won")])

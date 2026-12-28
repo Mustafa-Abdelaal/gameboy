@@ -652,7 +652,7 @@ def check(card):
         if len(r) < 2 or not re.fullmatch(r"-?\d+", r[0]):
             bad("N %s" % r[0], "not a sound row", "write `N | frame | sound name | what it is`")
         elif r[1] not in sounds:
-            bad("N %s" % r[0], "there is no sound '%s'" % r[1], "a name of content/audio/audio.tres")
+            bad("N %s" % r[0], "there is no sound '%s'" % r[1], "a name of the sound lists in content/audio/")
     for r in rows["B"]:
         path = re.split(r" holds | says |\s", r[2])[0] if len(r) > 2 else ""
         if "/" in path and not os.path.exists(os.path.join(ROOT, path)):

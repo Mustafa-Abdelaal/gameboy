@@ -32,7 +32,7 @@ func test_the_recorded_camera_stops_when_the_blow_lands() -> void:
 
 func test_every_named_effect_and_sound_exists() -> void:
 	var keys := {}
-	for entry in (load("res://content/audio/audio.tres") as AudioMap).sounds:
+	for entry in AudioMap.load_all().sounds:
 		keys[entry.key] = true
 	assert_array(Validator.cue_name_problems(_skin().timelines.values(), [load("res://content/presentation/vfx.tres")], keys)).is_empty()
 

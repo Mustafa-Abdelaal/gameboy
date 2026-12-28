@@ -102,8 +102,8 @@ func test_catches_bad_presentation_values() -> void:
 
 func test_catches_bad_boss_arrival_values() -> void:
 	var config: BattlePresentationConfig = load("res://content/presentation/battle_presentation.tres").duplicate()
-	var audio: AudioMap = load("res://content/audio/audio.tres")
-	var subtitles: SubtitleMap = load("res://content/audio/subtitles.tres")
+	var audio: AudioMap = AudioMap.load_all()
+	var subtitles: SubtitleMap = SubtitleMap.load_all()
 	assert_array(Array(ContentValidator.validate([config, audio, subtitles]))).is_empty()
 	config.boss_music_key = &"no_such_track"
 	config.boss_bar_slide_time = 0.0
@@ -181,3 +181,28 @@ func test_pending_roster_hero_needs_no_weapon_but_others_do() -> void:
 	var problems := " | ".join(ContentValidator.validate([weapon, owner, pending, missing]))
 	assert_bool(problems.contains("character p must own")).override_failure_message(problems).is_false()
 	assert_bool(problems.contains("character m must own exactly one signature weapon")).override_failure_message(problems).is_true()
+
+
+func test_catches_a_sound_in_two_files_or_in_the_wrong_one() -> void:
+	var hero := CharacterData.new()
+	hero.id = &"alice"
+	var shared := _sound_file(&"audio", ["swing", "alice_pop"])
+	var file := _sound_file(&"alice", ["swing", "mydei_die"])
+	file.duck_db = -1.0
+	var other := CharacterData.new()
+	other.id = &"mydei"
+	_problems_contain([hero, other, shared, file], "'swing' is defined twice")
+	_problems_contain([hero, other, shared, file], "'alice_pop' belongs in the file of hero 'alice'")
+	_problems_contain([hero, other, shared, file], "'mydei_die' belongs in the file of hero 'mydei'")
+	_problems_contain([hero, other, shared, file], "'duck_db' is only read from the shared file")
+
+
+func _sound_file(id: StringName, keys: Array) -> AudioMap:
+	var map := AudioMap.new()
+	map.id = id
+	for key: String in keys:
+		var entry := AudioEntry.new()
+		entry.key = StringName(key)
+		map.sounds.append(entry)
+	return map
+

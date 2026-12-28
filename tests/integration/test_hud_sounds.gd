@@ -35,7 +35,7 @@ func test_keys_sound_when_they_work_and_when_they_do_not() -> void:
 
 ## Every sound of the display's motion table exists (a missing key is silent without an error).
 func test_the_motion_sounds_are_in_the_audio_map() -> void:
-	var map: AudioMap = load("res://content/audio/audio.tres")
+	var map: AudioMap = AudioMap.load_all()
 	var keys := map.sounds.map(func(entry: AudioEntry) -> StringName: return entry.key)
 	for key in [&"ui_select", &"ui_tick", &"ui_confirm", &"ui_denied", &"ult_ready", &"turn_start", &"layers_break"]:
 		assert_bool(keys.has(key)).override_failure_message("no sound %s" % key).is_true()

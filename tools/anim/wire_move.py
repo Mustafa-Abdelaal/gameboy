@@ -8,6 +8,7 @@ Exit code: 0 done, 1 the form has a FAIL or a file cannot be changed, 2 could no
 import argparse
 import hashlib
 import json
+import glob
 import os
 import re
 import shutil
@@ -26,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 
 WRITTEN, NOT_NEEDED, NOT_YET = "WRITTEN", "NOT NEEDED", "NOT IN THE GAME YET"
 
-# Words of a form's sound field -> sound name in content/audio/audio.tres. The first line that matches wins.
+# Words of a form's sound field -> sound name in the sound lists (content/audio/). The first line that matches wins.
 HIT_SOUNDS = ((r"crack|boom|thud|crash|heavy|blast", "hit_heavy"), (r"pop|sparkle|chime|magic|spark|burst", "welt_basic_hit"),
               (r"light|tap|slap|cut", "hit_light"))
 NO_SWING = re.compile(r"\bno swing sound\b", re.I)    # in the sound field of any C row
@@ -52,7 +53,7 @@ STRENGTHS = ((r"\b(weak|soft|faint|slight)\b", 0.6), (r"\b(strong|hard|bright|bi
 # Words of a W row that shakes the whole arena, and the camera with it: "0>50 | jolt | strong, the second kick after 0.4 s"
 JOLT = re.compile(r"\bjolts?\b", re.I)
 # A W row that takes the battle music away for its frames: "-300>0 | music out, fade=0.6, back=0.15" (seconds, both
-# optional: audio.tres holds the usual ones)
+# optional: content/audio/ holds the usual ones)
 MUSIC_OUT = re.compile(r"\bmusic out\b", re.I)
 # A sound row (N) with this word in its last field plays as if heard through a wall
 MUFFLED = re.compile(r"\bmuffled\b", re.I)
@@ -164,14 +165,20 @@ def limits():
     return {k: float(v) for k, v in re.findall(r"^(path_max_\w+|speed_\w+|blade_max_frames) = ([\d.]+)", text, re.M)}
 
 
+def sound_lists():
+    """The text of the game's sound library: the shared list and one file per hero."""
+    heroes = sorted(glob.glob(os.path.join(ROOT, "content", "audio", "sounds", "*.tres")))
+    return "\n".join(read(p) for p in ["content/audio/audio.tres"] + [os.path.relpath(h, ROOT) for h in heroes])
+
+
 def known_sounds():
     """The names in the game's sound library."""
-    return set(re.findall(r'^key = &"(\w+)"', read("content/audio/audio.tres"), re.M))
+    return set(re.findall(r'^key = &"(\w+)"', sound_lists(), re.M))
 
 
 def voice_sounds():
     """The names of the spoken lines: the sounds on the Voice bus."""
-    blocks = re.split(r"^\[", read("content/audio/audio.tres"), flags=re.M)
+    blocks = re.split(r"^\[", sound_lists(), flags=re.M)
     return {m[1] for b in blocks if re.search(r'^bus = &"Voice"', b, re.M) for m in [re.search(r'^key = &"(\w+)"', b, re.M)] if m}
 
 
@@ -1021,9 +1028,9 @@ def preset_place(name):
 
 def warnings(cid, moment, name, plan, skin_text="", anims="move_anims"):
     keys = known_sounds()
-    out = ["WARN  the sound %s (skin, %s) is not in content/audio/audio.tres: the game would play nothing. Report it." % (name, where)
+    out = ["WARN  the sound %s (skin, %s) is not in the sound lists (content/audio/): the game would play nothing. Report it." % (name, where)
            for where, name in sorted(plan["sounds"].items()) if name and name not in keys]
-    out += ["WARN  the sound %s (N row) is not in content/audio/audio.tres: the game would play nothing." % c["name"]
+    out += ["WARN  the sound %s (N row) is not in the sound lists (content/audio/): the game would play nothing." % c["name"]
             for c in plan["cues"] if c["kind"] == "sfx" and c.get("name") and c["name"] not in keys]
     played = re.findall(r'"([^"]+)"', dict_get(skin_text, anims, "%s_%s" % (cid, moment)) or "") if skin_text else []
     if played and "custom/" + name not in played:

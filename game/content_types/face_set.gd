@@ -1,7 +1,7 @@
 class_name FaceSet
 extends Resource
 ## One character's face: the expressions it has and which battle moment plays which one
-## (content/presentation/face_expressions.tres lists one FaceSet per skin; the player is FacePlayer).
+## (content/presentation/faces/<hero>.tres lists one FaceSet per skin; the player is FacePlayer).
 ## Look only: nothing here touches gameplay.
 
 ## The parts of a face. Each one changes on its own time.

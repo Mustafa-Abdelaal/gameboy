@@ -31,10 +31,14 @@ static func validate(resources: Array) -> PackedStringArray:
 	var prop_cues := _find_prop_cues(resources)
 	var stage_cues := _find_stage_cues(resources)
 	_check_duplicate_ids(resources, problems)
+	_check_lists(resources, problems)
 	_check_presentation_sounds(resources, problems)
 	_check_subtitles(resources, problems)
 	_check_mouths(resources, problems)
 	_check_moment_voices(resources, problems)
+	var audio := _joined_audio(resources)
+	if audio != null:
+		_check_audio(audio, problems)
 	var checked_skills := {}
 	for res in resources:
 		if res is MoveData:
@@ -90,8 +94,6 @@ static func validate(resources: Array) -> PackedStringArray:
 			_check_team_banner(res, problems)
 		elif res is TeamSelectConfig:
 			_check_team_select(res, problems)
-		elif res is AudioMap:
-			_check_audio(res, problems)
 		elif res is AnimationMap:
 			_check_animation_map(res, resources, problems)
 		elif res is AnimationInteractions:
@@ -634,25 +636,22 @@ static func _check_presentation_sounds(resources: Array, problems: PackedStringA
 
 ## Every file of every voice line needs its entry in a SubtitleMap (an empty line = a sound with no words).
 static func _check_subtitles(resources: Array, problems: PackedStringArray) -> void:
-	var map: SubtitleMap
-	for res in resources:
-		if res is SubtitleMap:
-			map = res
-	for res in resources:
-		if not res is AudioMap:
+	var map := _joined_subtitles(resources)
+	var audio := _joined_audio(resources)
+	if audio == null:
+		return
+	for e in audio.sounds:
+		if e == null or e.bus != AudioHub.VOICE_BUS:
 			continue
-		for e in (res as AudioMap).sounds:
-			if e == null or e.bus != AudioHub.VOICE_BUS:
-				continue
-			var sub := map.entry(e.key) if map != null else null
-			if sub == null:
-				problems.append("subtitles: voice key %s has no text" % e.key)
-				continue
-			if sub.speaker.is_empty():
-				problems.append("subtitles: %s has no speaker" % e.key)
-			for path: String in [e.path] + Array(e.variants):
-				if not sub.lines.has(path.get_file().get_basename()):
-					problems.append("subtitles: %s: no line for %s" % [e.key, path.get_file()])
+		var sub := map.entry(e.key) if map != null else null
+		if sub == null:
+			problems.append("subtitles: voice key %s has no text" % e.key)
+			continue
+		if sub.speaker.is_empty():
+			problems.append("subtitles: %s has no speaker" % e.key)
+		for path: String in [e.path] + Array(e.variants):
+			if not sub.lines.has(path.get_file().get_basename()):
+				problems.append("subtitles: %s: no line for %s" % [e.key, path.get_file()])
 
 
 ## A hero whose mouth follows the voice needs a list for every voice file in that folder: without one the mouth
@@ -674,13 +673,8 @@ static func _check_mouths(resources: Array, problems: PackedStringArray) -> void
 
 ## Every line a skin names for a battle moment is a voice sound with its files and its words.
 static func _check_moment_voices(resources: Array, problems: PackedStringArray) -> void:
-	var audio: AudioMap
-	var subtitles: SubtitleMap
-	for res in resources:
-		if res is AudioMap:
-			audio = res
-		elif res is SubtitleMap:
-			subtitles = res
+	var audio := _joined_audio(resources)
+	var subtitles := _joined_subtitles(resources)
 	for res in resources:
 		if not res is SkinData:
 			continue
@@ -701,6 +695,64 @@ static func _check_moment_voices(resources: Array, problems: PackedStringArray) 
 					problems.append("%s: file %s does not exist" % [who, path])
 				if subtitles == null or subtitles.line(key, path).is_empty():
 					problems.append("%s: no subtitle for %s" % [who, path.get_file()])
+
+
+static func _joined_audio(resources: Array) -> AudioMap:
+	var parts := resources.filter(func(res: Variant) -> bool: return res is AudioMap)
+	return ContentRegistry.joined(parts, &"audio", &"sounds") as AudioMap
+
+
+static func _joined_subtitles(resources: Array) -> SubtitleMap:
+	var parts := resources.filter(func(res: Variant) -> bool: return res is SubtitleMap)
+	return ContentRegistry.joined(parts, &"subtitles", &"entries") as SubtitleMap
+
+
+## The sound, subtitle and face lists are one shared file plus one file per hero. No name is in two files, and
+## a name starting with a hero's id is in that hero's file.
+static func _check_lists(resources: Array, problems: PackedStringArray) -> void:
+	var heroes: Array[StringName] = []
+	for res in resources:
+		if res is CharacterData:
+			heroes.append((res as CharacterData).id)
+	var seen := {}  # "Type/name" -> the file that has it
+	for res: Variant in resources:
+		var list: Array  # [shared id, array, name field]
+		if res is AudioMap:
+			list = [&"audio", &"sounds", &"key"]
+			if res.id != &"audio":
+				_check_hero_settings(res, problems)
+		elif res is SubtitleMap:
+			list = [&"subtitles", &"entries", &"key"]
+		elif res is FaceExpressions:
+			list = [&"face_expressions", &"sets", &"skin_id"]
+		else:
+			continue
+		var file: String = res.resource_path if not res.resource_path.is_empty() else String(res.id)
+		var shared: bool = res.id == list[0]
+		if not shared and not heroes.is_empty() and not res.id in heroes:
+			problems.append("%s: its id '%s' is not a hero" % [file, res.id])
+		if not shared and not res.resource_path.is_empty() and res.resource_path.get_file().get_basename() != String(res.id):
+			problems.append("%s: a hero's file is named after its id '%s'" % [file, res.id])
+		for e: Variant in res.get(list[1]):
+			if e == null:
+				continue
+			var key := String(e.get(list[2]))
+			var mark := "%s/%s" % [list[1], key]
+			if seen.has(mark):
+				problems.append("%s: '%s' is defined twice, also in %s" % [file, key, seen[mark]])
+			else:
+				seen[mark] = file
+			for hero in heroes:
+				if key.begins_with(String(hero) + "_") and (shared or res.id != hero):
+					problems.append("%s: '%s' belongs in the file of hero '%s'" % [file, key, hero])
+
+
+## A hero's sound file holds sounds only: the settings are read from the shared file.
+static func _check_hero_settings(map: AudioMap, problems: PackedStringArray) -> void:
+	var fresh := AudioMap.new()
+	for p in map.get_property_list():
+		if p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE and not p.name in ["id", "sounds"] and map.get(p.name) != fresh.get(p.name):
+			problems.append("audio map %s: '%s' is only read from the shared file, content/audio/audio.tres" % [map.id, p.name])
 
 
 static func _check_audio(map: AudioMap, problems: PackedStringArray) -> void:
