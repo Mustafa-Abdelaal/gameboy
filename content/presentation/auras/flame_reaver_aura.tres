@@ -23,8 +23,8 @@ radius = 0.07
 rise = 0.45
 size_min = 0.16
 size_max = 0.42
-color_young = Color(0.62, 0.3, 1, 0.34)
-color_mid = Color(0.4, 0.06, 1, 0.3)
+color_young = Color(0.45, 0.12, 1, 0.36)
+color_mid = Color(0.3, 0.03, 0.95, 0.32)
 color_old = Color(0.1, 0.02, 0.3, 0)
 
 [sub_resource type="Resource" id="e2"]
@@ -36,7 +36,7 @@ radius = 0.05
 rise = 0.4
 size_min = 0.08
 size_max = 0.24
-color_young = Color(0.55, 0.22, 1, 0.3)
+color_young = Color(0.42, 0.1, 1, 0.3)
 color_mid = Color(0.4, 0.06, 1, 0.28)
 color_old = Color(0.1, 0.02, 0.3, 0)
 
@@ -49,14 +49,27 @@ radius = 0.05
 rise = 0.4
 size_min = 0.08
 size_max = 0.24
-color_young = Color(0.55, 0.22, 1, 0.3)
+color_young = Color(0.42, 0.1, 1, 0.3)
 color_mid = Color(0.4, 0.06, 1, 0.28)
 color_old = Color(0.1, 0.02, 0.3, 0)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("emit")
+bone = &"Hips"
+amount = 26
+life = 1.1
+radius = 0.75
+rise = 0.5
+size_min = 0.45
+size_max = 1.0
+color_young = Color(0.3, 0.05, 0.9, 0)
+color_mid = Color(0.28, 0.03, 0.85, 0.16)
+color_old = Color(0.08, 0.02, 0.25, 0)
 
 [resource]
 script = ExtResource("look")
 material = SubResource("mat")
-emitters = Array[ExtResource("emit")]([SubResource("e0"), SubResource("e2"), SubResource("e3")])
+emitters = Array[ExtResource("emit")]([SubResource("e0"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
 light_bone = &"RightHand"
 light_color = Color(0.5, 0.28, 1, 1)
 light_energy = 1.2
@@ -64,4 +77,4 @@ light_range = 3.0
 flicker = 0.3
 flicker_speed = 3.0
 fade_out = 0.8
-phase_strength = Array[float]([0.45, 1.0])
+phase_strength = Array[float]([0.35, 1.0])
