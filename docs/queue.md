@@ -66,7 +66,7 @@ they name starts again.
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
-| L14 Menu polish: build the rest of the plan | RUNNING | helper-1, helper-2 | Opus | Slices 1 to 5 joined. Slice 6 (the run's screens, look only, no new features) running in helper-1. Slice 7 (sounds) waits: it changes the same sound list, and needs your ears |
+| L14 Menu polish: build the rest of the plan | FOR OWNER | joined | Opus | Slices 1 to 6 joined. Slice 7 (menu sounds) needs your ears, and waits for the sound lists per hero (L4) |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
