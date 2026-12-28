@@ -32,15 +32,15 @@ BODY = {
               (4.05, 17, 4, 0, ""), (4.50, 0, 0, 0, "in_out")],
     "Head": [(0, 0, 0, 0, ""), (0.38, -8, 0, 0, "out"), (0.80, 0, 0, 0, "in_out"), (R, 4, 0, 0, ""), (R + 0.08, -10, 0, 0, "out"), (2.5, 2, 0, 0, "in_out"), (W + 0.09, -8, 8, 0, "out"),
              (3.72, 6, 0, 0, "in_out"), (4.5, 0, 0, 0, "in_out")],
-    "LeftHand": [(0, 0.05, 0.10, -0.25, ""), (0.34, -0.04, 0.44, -0.30, "out"), (0.46, -0.04, 0.45, -0.31, ""), (0.80, 0, -0.02, 0.03, "in_out"), (R, 0, -0.02, 0.05, ""),
-                 (R + 0.07, 0.0, 0.42, -0.16, "out"), (R + 0.18, 0.02, 0.38, -0.12, "out"), (2.55, 0, 0.02, 0.05, "in_out"), (W, 0, 0.0, 0.05, ""), (W + 0.10, 0.08, 0.26, -0.18, "out"),
-                 (3.80, 0.02, -0.06, 0.02, "in_out"), (4.10, 0, -0.04, 0, ""), (4.50, 0, 0, 0, "in_out")],
-    "RightHand": [(0, 0.12, 0.15, 0.20, ""), (0.34, 0.12, 0.46, 0.22, "out"), (0.46, 0.12, 0.47, 0.22, ""), (0.80, 0, -0.02, -0.10, "in_out"), (R - 0.10, 0, -0.02, -0.18, ""), (R, 0, -0.02, -0.22, "in"),
+    "LeftHand": [(0, 0.05, 0.10, -0.25, ""), (0.34, 0.30, 0.40, -0.40, "out"), (0.46, 0.31, 0.41, -0.41, ""), (0.80, 0, -0.02, 0.03, "in_out"), (R, 0, -0.02, 0.05, ""),
+                 (R + 0.07, 0.0, 0.42, -0.16, "out"), (R + 0.18, 0.02, 0.38, -0.12, "out"), (2.55, -0.26, 0.12, 0.22, "in_out"), (W, -0.28, 0.12, 0.22, ""), (W + 0.10, -0.26, 0.24, 0.08, "out"),
+                 (3.80, -0.32, 0.04, 0.28, "in_out"), (4.10, -0.16, 0, 0.10, ""), (4.50, 0, 0, 0, "in_out")],
+    "RightHand": [(0, 0.12, 0.15, 0.20, ""), (0.34, -0.08, 0.46, 0.16, "out"), (0.46, -0.08, 0.47, 0.15, ""), (0.80, 0, -0.02, -0.10, "in_out"), (R - 0.10, 0, -0.02, -0.18, ""), (R, 0, -0.02, -0.22, "in"),
                   (R + 0.06, -0.38, 0.10, -0.28, "out"), (R + 0.18, -0.42, -0.02, -0.30, "out"), (2.55, -0.26, -0.30, -0.18, "in_out"), (W, -0.26, -0.32, -0.16, ""),
                   (W + 0.10, -0.40, 0.05, -0.26, "out"), (3.80, -0.22, -0.36, -0.08, "in_out"), (4.10, -0.18, -0.34, -0.05, ""), (4.50, 0, 0, 0, "in_out")],
     "LeftFoot": [(0, 0, 0, 0, ""), (R, 0, 0, 0, ""), (R + 0.05, 0, 0.03, 0, "out"), (R + 0.30, 0, 0, -0.05, "in"), (4.10, 0, 0, -0.05, ""), (4.45, 0, 0, 0, "in_out")],
-    "RightFoot": [(0, 0, 0, 0, ""), (0.55, 0, 0, 0, ""), (0.68, 0, 0.05, -0.05, "out"), (0.80, 0, 0, -0.08, "in"), (R, 0, 0, -0.08, ""), (R + 0.32, -0.03, 0, -0.32, "out"), (W, -0.03, 0, -0.32, ""),
-                  (W + 0.26, -0.03, 0, -0.44, "out"), (4.10, -0.03, 0, -0.44, ""), (4.28, -0.02, 0.06, -0.24, "in_out"), (4.46, 0, 0, 0, "in_out")],
+    "RightFoot": [(0, 0, 0, 0, ""), (0.55, 0, 0, 0, ""), (0.68, 0, 0.05, -0.05, "out"), (0.80, 0, 0, -0.08, "in"), (R, 0, 0, -0.08, ""), (R + 0.32, -0.20, 0, -0.32, "out"), (W, -0.20, 0, -0.32, ""),
+                  (W + 0.26, -0.22, 0, -0.44, "out"), (4.10, -0.22, 0, -0.44, ""), (4.28, -0.10, 0.06, -0.24, "in_out"), (4.46, 0, 0, 0, "in_out")],
     "Tremble": [(0, 0, ""), (0.82, 0, ""), (WIDE, 0.003, ""), (R - 0.05, 0.012, "in"), (R, 0.014, ""), (R + 0.02, 0, ""), (W, 0, ""), (W + 0.1, 0.007, ""), (3.9, 0.002, ""), (4.1, 0, "")],
 }
 CLIP = {"model": "res://assets/characters/archer/archer_model.tscn", "from": "res://assets/characters/archer/archer_imported.res", "clip": "Ani_Skill02",
@@ -49,15 +49,15 @@ CLIP = {"model": "res://assets/characters/archer/archer_model.tscn", "from": "re
 # --- camera: (second, back, side, height, look height, share, fov, roll, place x, place y); a cut = the same second twice ---
 FACE, BODY_, FAR = dict(from_head=True), {}, {}
 CAMERA = [
-    (0.00, -1.75, 0.50, 0.10, 0.04, 0, 40, -5, -0.06, -0.10, FACE), (0.42, -1.45, 0.38, 0.16, 0.04, 0, 38, -4, -0.06, -0.10, FACE), (SIDE, -1.10, 0.26, -0.02, -0.06, 0, 35, -1, -0.10, 0.10, FACE),
-    (SIDE, -1.42, 1.27, 0.02, -0.16, 0, 41, -3, -0.42, 0.20, FACE), (WIDE, -1.15, 1.00, 0.00, -0.14, 0, 34, -4, -0.42, 0.20, FACE),
+    (0.00, -1.42, 0.20, -0.16, 0.0, 0, 33, -5, -0.10, 0.06, FACE), (0.44, -1.10, 0.14, -0.12, 0.0, 0, 31, -4, -0.10, 0.08, FACE), (SIDE, -0.96, 0.20, -0.10, -0.04, 0, 30, -1, -0.14, 0.12, FACE),
+    (SIDE, -1.42, 1.27, 0.02, -0.16, 0, 36, -3, -0.40, 0.20, FACE), (WIDE, -1.15, 1.00, 0.00, -0.14, 0, 30, -4, -0.40, 0.20, FACE),
     (WIDE, -2.35, 3.50, 1.05, 1.35, 0, 38, -3, -0.45, 0.30, BODY_), (R - 0.12, -1.80, 2.60, 1.05, 1.38, 0, 29, -5, -0.42, 0.24, BODY_), (R, -1.75, 2.52, 1.05, 1.38, 0, 27, -5, -0.42, 0.24, BODY_),
     (R, -2.05, 1.95, 0.75, 1.10, 0, 58, 4, -0.36, 0.06, BODY_), (R + 0.06, -2.45, 2.25, 0.62, 1.15, 0, 66, 9, -0.38, 0.02, BODY_), (R + 0.18, -2.35, 2.20, 0.70, 1.10, 0, 60, 4, -0.36, 0.06, BODY_),
     (RIDE, -2.20, 2.10, 0.72, 1.08, 0, 56, 5, -0.34, 0.06, BODY_),
-    (RIDE, -0.60, 1.55, 0.95, 1.10, 1, 58, 12, 0.34, -0.05, FAR), (C - 0.14, -3.90, 1.95, 0.85, 1.10, 1, 50, 10, 0.34, -0.05, FAR), (C, -4.80, 2.20, 0.75, 1.10, 1, 42, 8, 0.30, -0.05, FAR),
-    (C + 0.10, -4.95, 2.25, 0.75, 1.10, 1, 41, 8, 0.30, -0.05, FAR), (B, -5.05, 2.30, 0.75, 1.10, 1, 40, 7, 0.28, -0.05, FAR),
-    (B, 4.70, 3.35, 0.85, 0.70, 1, 30, 10, 0.40, 0.00, FAR), (W, 5.60, 3.80, 1.05, 0.62, 1, 31, 5, 0.40, 0.02, FAR), (3.52, 5.35, 3.65, 0.85, 0.60, 1, 29, 9, 0.40, -0.01, FAR),
-    (3.86, 5.50, 3.70, 1.00, 0.60, 1, 28.5, 6, 0.40, 0.01, FAR), (4.20, 5.30, 3.55, 0.92, 0.62, 1, 28, 7, 0.40, 0.00, FAR), (HOME, 5.20, 3.30, 1.00, 0.75, 0.9, 29.5, 5, 0.34, 0.00, FAR),
+    (RIDE, -0.60, 1.55, 0.95, 1.10, 1, 58, 12, 0.34, -0.05, FAR), (C - 0.14, -3.90, 1.95, 0.85, 1.10, 1, 47, 10, 0.32, -0.05, FAR), (C, -4.80, 2.20, 0.75, 1.10, 1, 33, 8, 0.24, -0.05, FAR),
+    (C + 0.10, -4.95, 2.25, 0.75, 1.10, 1, 36, 8, 0.24, -0.05, FAR), (B, -5.05, 2.30, 0.75, 1.10, 1, 40, 7, 0.22, -0.05, FAR),
+    (B, 4.20, 3.75, 0.85, 0.70, 1, 30, 10, 0.40, 0.00, FAR), (W, 5.10, 4.25, 1.05, 0.62, 1, 31, 5, 0.40, 0.02, FAR), (3.52, 4.85, 4.10, 0.85, 0.60, 1, 29, 9, 0.40, -0.01, FAR),
+    (3.86, 5.00, 4.15, 1.00, 0.60, 1, 28.5, 6, 0.40, 0.01, FAR), (4.20, 4.80, 4.00, 0.92, 0.62, 1, 28, 7, 0.40, 0.00, FAR), (HOME, 4.80, 3.60, 1.00, 0.75, 0.9, 29.5, 5, 0.34, 0.00, FAR),
     (END, 4.60, 1.90, 1.50, 1.30, 0.55, 38, 1, 0.0, 0.0, dict(look_at=3)),
 ]
 
@@ -149,7 +149,7 @@ def scenes():
     quad = ("QuadMesh", "size = Vector2(1, 1)")
     scene("archer_heavy_frame", 5.3, [
         ("light", -4, quad, "MeshInstance3D", dict(pierce_at=C, blast_at=B, calm_at=CALM, gone_at=NIGHT_ENDS + SKY_BACK, scar_gone_at=5.2), {}),
-        ("front", 110, quad, "MeshInstance3D", dict(release_at=R, ride_at=RIDE, pierce_at=C, ink_at=INK, blast_at=B - 0.017), {})])
+        ("front", 110, quad, "MeshInstance3D", dict(release_at=R, ride_at=RIDE, pierce_at=C, ink_at=INK, blast_at=B), {})])
     tail = "MeshInstance3D"
     lying = "Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -3.4)"      # the quad's top points forward, seen from above
     standing = "Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, -3.4)"
@@ -173,12 +173,15 @@ ENTRIES = [
     (NEW % "archer_heavy_kick", R, 0.9, 0, "offset = Vector3(0, 0, 0)"),
     (OLD % "archer_bow_beam", R + 0.02, 0.72, 4, HAND % 0.6 + "\nstretch_to_target = true\nfly_to = Vector3(0, 1.1, 0)"),
     (NEW % "archer_heavy_arrow_flight", RIDE - 0.06, 0.50, 4, HAND % 0.6 + f"\nfly_seconds = {C - RIDE + 0.06:.3f}\nfly_to = Vector3(0, 1.1, 0)"),
-    (OLD % "archer_bow_burst", B - 0.67, 1.1, 1, "offset = Vector3(0, 1.1, 0)"), (OLD % "archer_bow_dome", B + 0.04, 1.65, 1, ""),
+    (OLD % "archer_bow_burst", B - 0.67, 1.1, 1, "offset = Vector3(0, 1.1, 0)"), (OLD % "archer_bow_dome", B + 0.04, 1.65, 1, "upright = true\nscale = 1.35\noffset = Vector3(0, 0, 2.4)"),
     (NEW % "archer_heavy_dust", B, 1.9, 1, ""), (NEW % "archer_heavy_frame", 0, 5.25, 1, ""),
 ]
 DOME_STRETCH = 1.9
 DOME = {"sky_glow": (0, 0.8), "low_cloud_a": (0, 0.8), "low_cloud_b": (0, 0.8), "dome": (0, 0.8), "disc_low": (0.03, 0.77), "disc_high": (0.05, 0.75), "band_high": (0.04, 0.76),
         "rocks": (0, 0.8), "embers": (0, 0.8), "rocks_hanging": (0.05, 0.8), "band_low": (0.04, 0.76)}
+
+# The ring lands with the arrow; the white ball waits, so the freeze shows the enemy with the arrow in him.
+BURST = {"hit_glow": (0.33, 0.24), "ring": (0.34, 0.32), "ring_small": (0.42, 0.24), "ball_rays": (0.54, 0.145), "ball": (0.54, 0.145)}
 
 
 def schedule():
@@ -188,12 +191,17 @@ def schedule():
             for i, (_, at, secs, attach, extra) in enumerate(ENTRIES)]
     tail = f'script = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([{refs("e", len(ENTRIES))}])\nbackdrop = ExtResource("backdrop")\n'
     (P / "fx_schedules/archer_heavy.tres").write_text(resource("FxSchedule", out, subs, tail))
-    path = P / "archer_heavy_fx/dome.tres"
+    layers("dome", {name: (delay * DOME_STRETCH, life * DOME_STRETCH) for name, (delay, life) in DOME.items()})
+    layers("burst", BURST)
+
+
+def layers(file, times):
+    path = P / f"archer_heavy_fx/{file}.tres"
     t = path.read_text()
-    for name, (delay, life) in DOME.items():
+    for name, (delay, life) in times.items():
         def longer(m):
-            block = re.sub(r"\ndelay = [\d.]+", f"\ndelay = {round(delay * DOME_STRETCH, 3)}", m.group(0))
-            return re.sub(r"\nlife = [\d.]+", f"\nlife = {round(life * DOME_STRETCH, 3)}", block)
+            block = re.sub(r"\ndelay = [\d.]+", f"\ndelay = {round(delay, 3)}", m.group(0))
+            return re.sub(r"\nlife = [\d.]+", f"\nlife = {round(life, 3)}", block)
         t, n = re.subn(r'\nname = &"%s"\n(?:(?!\n\[).)*' % name, longer, t, flags=re.S)
         assert n == 1, name
     path.write_text(t)
@@ -201,8 +209,8 @@ def schedule():
 
 # --- sky, ground and light: key -> second ----------------------------------------------------------------------------
 SKY = {"k0": 0.0, "k1": SIDE, "k2": SIDE, "k3": WIDE + 0.06, "k4": WIDE + 0.26, "k5": RIDE, "k6": RIDE, "k7": B, "k8": B, "k8b": B + 0.35, "k9": NIGHT_ENDS}
-BOW = {"bow_at": 0.04, "arrow_at": 0.36, "draw_from": 0.44, "draw_seconds": 0.36, "release_at": R, "break_at": 4.45, "heat_from": 0.5, "heat_full": 0.78, "cool_from": WIDE, "cool_full": WIDE + 0.2,
-       "arrow_fx_at": 0.5}
+BOW = {"bow_at": 0.04, "arrow_at": 0.72, "draw_from": 0.44, "draw_seconds": 0.36, "release_at": R, "break_at": 4.45, "heat_from": 0.74, "heat_full": 0.90, "cool_from": WIDE, "cool_full": WIDE + 0.2,
+       "arrow_fx_at": 0.74}
 
 
 def sky_and_bow():
@@ -211,7 +219,7 @@ def sky_and_bow():
     for k, at in SKY.items():
         t, n = re.subn(r'(id="%s"\]\nscript = ExtResource\("key"\)\nat = )[\d.]+' % k, lambda m: m.group(1) + f"{at:.3f}", t)
         assert n == 1, k
-    for k, v in {"start": 0.0, "end": NIGHT_ENDS, "out_seconds": SKY_BACK}.items():
+    for k, v in {"start": 0.0, "end": NIGHT_ENDS + SKY_BACK, "out_seconds": SKY_BACK}.items():
         t, n = re.subn(rf"\n{k} = [\d.]+", f"\n{k} = {v:.3f}", t)
         assert n == 1, k
     path.write_text(t)
@@ -239,12 +247,12 @@ CUES = [
     (2.62, "music", 0, 'name = &"out"\nframes = 40'),
     gust(0.10, "up", 0.35, 0.8), gust(0.85, "toward", 0.5, 0.6), gust(1.2, "toward", 0.9, 0.5), gust(1.55, "toward", 1.3, 0.4),
     gust(R, "away", 2.0, 0.45), gust(W, "away", 2.6, 0.5), gust(W + 0.35, "away", 1.5, 0.5), gust(4.0, "away", 0.6, 0.6),
-    (R, "light", 0, 'name = &"azure"\namount = 1.6\nplace = 1\npath = PackedStringArray("in 1", "hold 5", "out 20")'),
-    (R, "jolt", 0, "amount = 0.7\nframes = 14"), (C, "jolt", 3, "amount = 0.5\nframes = 5"), (B, "jolt", 2, "amount = 1.7\nframes = 66"),
+    (R, "light", 0, 'name = &"azure"\namount = 1.6\nplace = 1\npath = PackedStringArray("in 2", "hold 5", "out 20")'),
+    (R, "jolt", 0, "amount = 0.7\nframes = 14"), (C, "jolt", 3, "amount = 0.5\nframes = 5"), (B, "jolt", 2, "amount = 1.5\nframes = 66"),
     (C, "hitstop", 3, "amount = 0.35\nframes = 8"), (C, "flash", 3, "amount = 0.5"), (C, "react", 3, 'name = &"heavy"'),
     (B, "react", 2, 'name = &"launch"'), (4.25, "react", 2, 'name = &"get_up"'),
-    (C, "path", 3, way(C, [(C + 0.05, "away 0.35 out"), (B, "away 0.4"), (B + 0.30, "up 1.7 away 1.5 rise"), (B + 0.42, "up 1.75 away 1.9 out"), (B + 0.78, "away 2.8 fall"), (4.25, "away 3.0 out"), (4.95, "home in_out")])),
-    (B + 1 / FPS, "number", 1, ""),
+    (C, "path", 3, way(C, [(C + 0.05, "away 0.35 out"), (B, "away 0.4"), (B + 0.36, "up 2.3 toward 1.3 spin 0.6 rise"), (B + 0.76, "toward 2.7 spin 1 fall"), (4.25, "toward 2.9 spin 1 out"), (4.95, "home in_out")])),
+    (B + 0.05, "number", 1, 'name = &"one"'),  # the three hits read as one blow: one number, their sum
     (HOME + 0.1, "return", 2, ""), (END - 0.05, "camera_shot", 2, 'name = &"idle"'),
 ]
 BEATS = [("raise", 0, 0.46), ("pull", 0.46, SIDE), ("hold", SIDE, R), ("release", R, RIDE), ("travel", RIDE, C), ("contact", C, B), ("blast", B, CALM), ("aftermath", CALM, HOME), ("return", HOME, END)]
