@@ -24,6 +24,26 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 | D | Recut the big move so he is in view, or gone on purpose | Yes |
 | E | Add his sink-and-drop attack (`Skill05`) to phase 2. **The owner said yes on 27 December** | Yes |
 
+## Jobs A and C, point by point (28 December, before building)
+
+"Star Rail" names the picture in `inbox/flame_reaver/footage/`. "Ours" is the joined work folder, looked at in stills.
+
+| Point | Star Rail shows | Ours shows | State |
+|---|---|---|---|
+| Phase 1, standing | `10_ingame_battle_start`: near-black shape, long sword low, no staff, no fire, teal behind him | Right size and backdrop; blue-white cloak; the crescent staff hangs in the air beside him with a candle flame on it | open |
+| Phase 2, standing | `16_ingame_red_phase_entry`: keeps his own colours, violet light round him | Own colours and a violet edge; same loose staff and candle flames | open |
+| Wind-up warning | `13_ingame_joint_attack_warning`: warning strip below the health bar, he stays visible | Red ring on the floor and a red edge on him, box below the bar | done |
+| Size | `10`, `11_ingame_demises_storm`: 1.5 to 2 times a hero | About 1.8 times | done |
+| Readable on the background | `10`: bright teal behind a dark figure | Teal glow behind him | done |
+| Material | `01_entrance_and_idle`: near-black cloth, pale grey bone, violet only on the blade | Cloak edges and lining burn out to white and blue | open |
+| Energy on blade and hands | `01`, `06_summon_copies_with_crescent_staff` (92 to 96 s): violet streams along the whole blade | Pale candle flames at the hilt, the staff and the hands | open |
+| Crescent staff | `06`, `08_big_move_charge_moon`: only in his hands while he uses it | Always drawn; its bone is parked 2 to 7 m away in 17 of 21 clips | open |
+| Cinder Reap (`basic`) | `03_attack_sweeping_ground_ring`: flat violet disc with a white-hot end, then a black one with a white edge | The same two discs across the party | done |
+| Ashen Sweep (`light`) | `03`, `11`: the same discs, crossed | The same | done |
+| Dirge of Embers (`special`) | `04_attack_dark_orb_and_crossing_rings`: black orb with a violet rim and a light streak, then crossing black rings with white edges | The same | done |
+| Third move (`heavy`) | `05_attack_leap_and_slam`: star flash, slam, tall violet pillar with a white core, cracked floor | The same | done |
+| Sounds | One cast, hit and voice sound per move, from the game's own files | Named per move and moment in his skin | done |
+
 ## What Star Rail's version looks like (from the footage, 27 December)
 
 1. **Body:** a clean, near-black shape with no fire around it. What the names call fire is violet energy on his blade and hands. Ours is washed out and wrapped in orange-pink flames.
