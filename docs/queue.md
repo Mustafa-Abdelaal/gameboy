@@ -61,7 +61,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | T1 Films with real enemies, and of the boss | RUNNING | helper-3 | Sonnet | |
 | S2 Menus and battle screen: put the real sounds in | READY | any | Sonnet | after S1 |
 | S3 Heroes and enemies: put the real sounds in | READY | any | Sonnet | after S1. One hero at a time, never one an animation helper is working on |
-| L16 Options: 3D picture at 150%, a switch, on by default | READY | any | Sonnet | |
+| L16 Options: 3D picture at 150%, a switch, on by default | RUNNING | helper-6 | Sonnet | |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
 | L18 Jotaro's time stop (the code) | READY | any | Opus | after L15, S2 and S3 are joined |
 | L19 Shirou's own music in battle | READY | any | Sonnet | after L18 |
