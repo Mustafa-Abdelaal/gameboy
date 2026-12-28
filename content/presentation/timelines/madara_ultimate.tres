@@ -203,7 +203,7 @@ frame = -80
 kind = &"set"
 scope = 0
 name = &"tengai"
-path = PackedStringArray("-80 appear", "-48 descend", "-9 first", "21 second", "57 fall", "72>126 blast")
+path = PackedStringArray("-80 appear", "-48 descend", "-9 first", "26 second", "57 fall", "72>126 blast")
 
 [sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
@@ -223,7 +223,7 @@ who = 0
 
 [sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
-frame = -63
+frame = -79
 kind = &"sfx"
 scope = 0
 name = &"madara_vo_ult_fall"
@@ -237,13 +237,13 @@ name = &"half_smile"
 
 [sub_resource type="Resource" id="cue_23"]
 script = ExtResource("3")
-frame = -47
+frame = 100
 kind = &"light"
-scope = 0
-name = &"light"
-amount = 0.6
+scope = 3
+name = &"fire"
+amount = 0.35
 place = 1
-path = PackedStringArray("in 2", "hold 7", "out 27")
+path = PackedStringArray("in 2", "hold 18", "out 6")
 
 [sub_resource type="Resource" id="cue_24"]
 script = ExtResource("3")
@@ -330,44 +330,44 @@ frames = 12
 
 [sub_resource type="Resource" id="cue_35"]
 script = ExtResource("3")
-frame = 21
+frame = 26
 kind = &"hide"
 scope = 3
 who = 1
 
 [sub_resource type="Resource" id="cue_36"]
 script = ExtResource("3")
-frame = 21
+frame = 26
 kind = &"look"
 scope = 3
 name = &"MeteorTwo"
 who = 0
-frames = 36
+frames = 31
 
 [sub_resource type="Resource" id="cue_37"]
 script = ExtResource("3")
-frame = 24
+frame = 27
 kind = &"sfx"
 scope = 3
 name = &"layer_lattice_suck"
 
 [sub_resource type="Resource" id="cue_38"]
 script = ExtResource("3")
-frame = 24
+frame = -29
 kind = &"sfx"
-scope = 3
+scope = 0
 name = &"madara_vo_ult_second"
 
 [sub_resource type="Resource" id="cue_39"]
 script = ExtResource("3")
-frame = 39
+frame = 43
 kind = &"show"
 scope = 3
 who = 1
 
 [sub_resource type="Resource" id="cue_40"]
 script = ExtResource("3")
-frame = 39
+frame = 43
 kind = &"hide"
 scope = 3
 who = 0
@@ -458,14 +458,14 @@ name = &"mydei_layer_quake_blast"
 
 [sub_resource type="Resource" id="cue_52"]
 script = ExtResource("3")
-frame = 93
+frame = 100
 kind = &"hide"
 scope = 3
 who = 0
 
 [sub_resource type="Resource" id="cue_53"]
 script = ExtResource("3")
-frame = 93
+frame = 100
 kind = &"face"
 scope = 3
 name = &"half_smile"
@@ -474,7 +474,7 @@ look = &"ahead"
 
 [sub_resource type="Resource" id="cue_54"]
 script = ExtResource("3")
-frame = 105
+frame = 114
 kind = &"face"
 scope = 3
 name = &"neutral"
@@ -549,13 +549,13 @@ frames = 16
 
 [sub_resource type="Resource" id="cue_63"]
 script = ExtResource("3")
-frame = 34
+frame = 43
 kind = &"gust"
 scope = 3
 name = &"up"
 amount = 0.45
 who = 1
-frames = 18
+frames = 14
 
 [sub_resource type="Resource" id="cue_64"]
 script = ExtResource("3")
@@ -569,7 +569,7 @@ frames = 14
 
 [sub_resource type="Resource" id="cue_65"]
 script = ExtResource("3")
-frame = 92
+frame = 98
 kind = &"gust"
 scope = 3
 name = &"up"
@@ -579,7 +579,7 @@ frames = 18
 
 [sub_resource type="Resource" id="cue_66"]
 script = ExtResource("3")
-frame = 104
+frame = 112
 kind = &"gust"
 scope = 3
 name = &"away"

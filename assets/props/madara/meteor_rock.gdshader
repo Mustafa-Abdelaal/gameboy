@@ -9,21 +9,53 @@ uniform sampler2D pits_normal : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D cracks : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D cracks_normal : hint_normal, filter_linear_mipmap_anisotropic;
 
-uniform vec3 rock_colour : source_color = vec3(0.33, 0.34, 0.33);
+uniform vec3 rock_colour : source_color = vec3(0.46, 0.47, 0.46);
 uniform vec3 sky_light : source_color = vec3(0.80, 0.87, 0.95);
-uniform vec3 under_light : source_color = vec3(0.16, 0.18, 0.21);
+uniform vec3 under_light : source_color = vec3(0.50, 0.54, 0.58);
 uniform vec3 edge_light : source_color = vec3(0.75, 0.80, 0.86);
 uniform vec3 key_from = vec3(-0.65, 0.45, 0.55);
 uniform float detail_tiles = 2.3;
 uniform float bump = 1.1;
+uniform float lumps = 0.15;           // how deep the hollows between the lumps go, as a share of the radius
+uniform float day = 1.0;             // 0 = in the full shade of the other rock
 
 varying vec3 at;
 varying vec3 way;
 varying mat3 turn;
+varying float hollow;
+
+float hash(vec3 p) {
+	uvec3 n = uvec3(ivec3(round(p)));
+	uint h = (n.x * 1597334677u) ^ (n.y * 3812015801u) ^ (n.z * 2798796415u);
+	h = (h ^ (h >> 15u)) * 2246822519u;
+	h = (h ^ (h >> 13u)) * 3266489917u;
+	h ^= h >> 16u;
+	return float(h >> 8u) / 16777215.0;
+}
+
+float noise(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec2 e = vec2(0.0, 1.0);
+	float a = mix(mix(hash(i), hash(i + e.yxx), f.x), mix(hash(i + e.xyx), hash(i + e.yyx), f.x), f.y);
+	float b = mix(mix(hash(i + e.xxy), hash(i + e.yxy), f.x), mix(hash(i + e.xyy), hash(i + e.yyy), f.x), f.y);
+	return mix(a, b, f.z);
+}
+
+// 0 = on top of a lump, 1 = at the bottom of a hollow
+float depth_at(vec3 p) {
+	return smoothstep(0.25, 0.8, noise(p * 2.6 + 11.0)) * 0.65 + noise(p * 6.5 + 5.0) * 0.35;
+}
 
 void vertex() {
 	at = VERTEX;
-	way = NORMAL;
+	hollow = depth_at(at);
+	float s = 0.03;
+	vec3 slope = vec3(depth_at(at + vec3(s, 0.0, 0.0)), depth_at(at + vec3(0.0, s, 0.0)), depth_at(at + vec3(0.0, 0.0, s))) - hollow;
+	slope *= lumps / s;
+	way = normalize(NORMAL + slope - NORMAL * dot(slope, NORMAL));
+	VERTEX *= 1.0 - lumps * hollow;
 	turn = mat3(normalize(MODEL_MATRIX[0].xyz), normalize(MODEL_MATRIX[1].xyz), normalize(MODEL_MATRIX[2].xyz));
 }
 
@@ -66,10 +98,10 @@ void fragment() {
 	float up = smoothstep(-0.55, 0.9, world.y * 0.6 + ball.y * 0.4);
 	float key = max(dot(world, normalize(key_from)), 0.0);
 	vec3 light = mix(under_light, sky_light, up) + sky_light * key * key * 1.3;
-	vec3 colour = albedo * light;
+	vec3 colour = albedo * light * mix(1.25, 0.55, hollow);
 	// the speckled rough edge where the light catches it
 	float rim = pow(1.0 - clamp(dot(smooth_world, eye), 0.0, 1.0), 2.6);
 	float speck = smoothstep(0.38, 0.75, fine) * smoothstep(0.25, 0.65, grain) + smoothstep(0.62, 0.9, shade);
 	colour += edge_light * rim * (0.03 + 0.55 * speck) * (0.35 + 0.65 * smoothstep(-0.2, 0.8, dot(smooth_world, normalize(key_from))));
-	ALBEDO = colour;
+	ALBEDO = colour * mix(0.28, 1.0, day);
 }
