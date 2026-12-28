@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_sweep.tscn" id="sweep_scene"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_rain.tscn" id="rain_scene"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_flare.tscn" id="flare_scene"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_fan.tscn" id="fan_scene"]
 [ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_blast.tscn" id="blast_scene"]
 
 [sub_resource type="Resource" id="splash"]
@@ -53,6 +54,13 @@ start = 6.83
 seconds = 1.35
 attach = 6
 
+[sub_resource type="Resource" id="fan"]
+script = ExtResource("entry")
+scene = ExtResource("fan_scene")
+start = 7.72
+seconds = 0.32
+attach = 5
+
 [sub_resource type="Resource" id="flare"]
 script = ExtResource("entry")
 scene = ExtResource("flare_scene")
@@ -64,9 +72,9 @@ attach = 5
 script = ExtResource("entry")
 scene = ExtResource("blast_scene")
 start = 8.3
-seconds = 0.55
+seconds = 0.62
 attach = 6
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("splash"), SubResource("flames"), SubResource("sky_swords"), SubResource("streaks"), SubResource("sweep"), SubResource("rain"), SubResource("flare"), SubResource("blast")])
+entries = Array[ExtResource("entry")]([SubResource("splash"), SubResource("flames"), SubResource("sky_swords"), SubResource("streaks"), SubResource("sweep"), SubResource("rain"), SubResource("fan"), SubResource("flare"), SubResource("blast")])

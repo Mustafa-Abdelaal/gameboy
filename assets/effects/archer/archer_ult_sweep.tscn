@@ -36,7 +36,6 @@ shader_parameter/bolt_share = 0.0
 shader_parameter/halo = Color(0.05, 0.45, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="wipe"]
-render_priority = 100
 shader = ExtResource("e11")
 shader_parameter/share = 0.0
 
@@ -261,26 +260,50 @@ tracks/17/keys = {
 tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
-tracks/18/path = NodePath("Wipe:material_override:shader_parameter/share")
+tracks/18/path = NodePath("I:transform")
 tracks/18/interp = 1
 tracks/18/loop_wrap = false
 tracks/18/keys = {
-"times": PackedFloat32Array(0.0, 0.62, 0.79),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.0, 0.41, 0.52, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 1.0]
+"values": [Transform3D(-0.096518, -1.9683, -1.0356, -0.38485, 1.0357, -1.9326, 2.1905, 0.095238, -0.38517, 7.8233, -3.5258, -3.3429), Transform3D(-0.3412, -1.9249, -1.1867, -0.69982, 1.2311, -1.7957, 2.1503, 0.095238, -0.77272, 6.2995, -2.7247, -3.3429), Transform3D(-0.28729, -1.9094, -1.185, -0.62046, 1.2156, -1.8083, 2.1598, 0.095238, -0.67708, 3.5673, -1.0861, -3.3429), Transform3D(-0.22215, -1.7977, -1.1297, -0.51896, 1.1474, -1.7238, 2.0588, 0.095238, -0.55642, -0.35094, 1.309, -3.3429)]
 }
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("Wipe:visible")
+tracks/19/path = NodePath("I:visible")
 tracks/19/interp = 1
 tracks/19/loop_wrap = false
 tracks/19/keys = {
-"times": PackedFloat32Array(0.0, 0.62, 0.79),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0.0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, true, false]
+"values": [true, false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("WipeLayer/Wipe:material:shader_parameter/share")
+tracks/20/interp = 1
+tracks/20/loop_wrap = false
+tracks/20/keys = {
+"times": PackedFloat32Array(0.0, 0.57, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("WipeLayer/Wipe:visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0, 0.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="clips"]
@@ -308,7 +331,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="B" type="MeshInstance3D" parent="."]
@@ -323,7 +346,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="C" type="MeshInstance3D" parent="."]
@@ -338,7 +361,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="D" type="MeshInstance3D" parent="."]
@@ -353,7 +376,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="E" type="MeshInstance3D" parent="."]
@@ -368,7 +391,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="F" type="MeshInstance3D" parent="."]
@@ -383,7 +406,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="G" type="MeshInstance3D" parent="."]
@@ -398,7 +421,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
 [node name="H" type="MeshInstance3D" parent="."]
@@ -413,14 +436,33 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.45
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
 
-[node name="Wipe" type="MeshInstance3D" parent="."]
-material_override = SubResource("wipe")
+[node name="I" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.096518, -1.9683, -1.0356, -0.38485, 1.0357, -1.9326, 2.1905, 0.095238, -0.38517, 7.8233, -3.5258, -3.3429)
+material_override = SubResource("steel")
 cast_shadow = 0
-extra_cull_margin = 16384.0
+extra_cull_margin = 50.0
+mesh = ExtResource("e6")
+
+[node name="Trail" type="MeshInstance3D" parent="I"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 50.0
+instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
+
+[node name="WipeLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Wipe" type="ColorRect" parent="WipeLayer"]
+material = SubResource("wipe")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

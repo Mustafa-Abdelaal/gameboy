@@ -5,9 +5,9 @@ instance uniform float opened : instance_index(0) = 1.0;            // 0 nothing
 instance uniform vec3 burst_at : instance_index(1) = vec3(0.0);     // Archer, in the world
 
 const float DOME_FULL = 0.9;    // at this share the dome is past every corner of the picture
-const float DOME_FIRST = 0.4;   // its size as it appears, in half screen heights
-const float DOME_GROW = 1.6;    // what it gains while it is seen: fast, then slower
-const float DOME_REACH = 5.0;   // and in the very end, to be past the corners at DOME_FULL
+const float DOME_FIRST = 0.3;   // its size as it appears, in half screen heights
+const float DOME_GROW = 1.3;    // what it gains while it is seen: fast, then slower
+const float DOME_REACH = 5.3;   // and in the very end, to be past the corners at DOME_FULL
 const float DOME_WIDE = 0.82;   // a little wider than tall
 
 float dome_radius(float share) {
@@ -33,12 +33,12 @@ uniform float outside_light = 0.42;              // how bright sky and ground ar
 uniform sampler2D cloud_map : filter_linear_mipmap, repeat_enable;
 uniform float cloud_low = 0.32;                  // the darkest and the lightest the picture gets
 uniform float cloud_high = 0.92;
-uniform float cloud_soft = 1.3;                   // how much of the finest grain is left out
+uniform float cloud_soft = 2.4;                   // how much of the finest grain is left out
 uniform vec3 cloud_dark : source_color = vec3(0.13, 0.075, 0.07);
 uniform vec3 cloud_cool : source_color = vec3(0.24, 0.19, 0.25);
-uniform vec3 cloud_mid : source_color = vec3(0.4, 0.23, 0.18);
-uniform vec3 cloud_lit : source_color = vec3(0.93, 0.54, 0.31);
-uniform vec3 cloud_hot : source_color = vec3(1.0, 0.86, 0.64);
+uniform vec3 cloud_mid : source_color = vec3(0.36, 0.21, 0.17);
+uniform vec3 cloud_lit : source_color = vec3(0.72, 0.4, 0.25);
+uniform vec3 cloud_hot : source_color = vec3(0.82, 0.55, 0.36);
 uniform vec3 glow_way = vec3(0.15, 0.2, -1.0);   // where the light stands behind the clouds, mirrored to both ends of the set
 uniform float cloud_drift = 0.01;
 

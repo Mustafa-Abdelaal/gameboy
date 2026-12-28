@@ -1,0 +1,37 @@
+shader_type spatial;
+// Behind the fireball: the whole picture filled with brown smoke torn outwards from the middle, orange near the fire,
+// a dark ring of smoke that opens, and a few thin violet lines. Always as wide as the picture, a little behind the enemies.
+render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+
+uniform float t = 0.0;
+uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
+uniform vec2 middle = vec2(0.56, 0.64);
+uniform vec3 smoke : source_color = vec3(0.34, 0.2, 0.14);
+uniform vec3 dark : source_color = vec3(0.07, 0.045, 0.05);
+uniform vec3 fire : source_color = vec3(1.0, 0.48, 0.08);
+uniform vec3 violet : source_color = vec3(0.6, 0.35, 1.0);
+varying vec2 at;
+
+void vertex() {
+	at = VERTEX.xy + 0.5;
+	at.y = 1.0 - at.y;
+	float away = -(VIEW_MATRIX * MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).z + 9.0;
+	vec4 there = PROJECTION_MATRIX * vec4(0.0, 0.0, -away, 1.0);
+	POSITION = vec4(VERTEX.xy * 2.0 * there.w, there.z, there.w);
+}
+
+void fragment() {
+	vec2 from = (at - middle) * vec2(VIEWPORT_SIZE.x / VIEWPORT_SIZE.y, 1.0);
+	float far = length(from);
+	float turn = atan(from.y, from.x) / TAU;
+	float torn = texture(noise, vec2(turn * 5.0, far * 0.25 - t * 0.9)).r * 0.6 + texture(noise, vec2(turn * 13.0, far * 0.4 - t * 1.4)).r * 0.4;
+	vec3 color = mix(dark, smoke, smoothstep(0.25, 0.7, torn));
+	float heat = exp(-far * 1.7) * smoothstep(0.0, 0.12, t);
+	color += fire * smoothstep(0.45, 0.75, torn) * heat * 2.6;
+	float ring = smoothstep(0.1, 0.35, t) * 1.0;
+	color *= 1.0 - 0.7 * exp(-pow((far - ring) / 0.16, 2.0));
+	float line = smoothstep(0.985, 1.0, cos((turn - 0.09) * TAU * 3.0 + sin(far * 3.0) * 0.4)) * smoothstep(0.2, 0.3, t) * (1.0 - smoothstep(0.36, 0.46, t));
+	color += violet * line * 0.9 * smoothstep(0.1, 0.4, far);
+	ALBEDO = color;
+	ALPHA = smoothstep(0.0, 0.05, t);
+}

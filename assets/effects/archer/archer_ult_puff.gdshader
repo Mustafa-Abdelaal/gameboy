@@ -8,9 +8,9 @@ uniform float t;
 uniform sampler2D puffs : filter_linear_mipmap;
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform float starts_at = 0.45;  // of the way out
-uniform vec3 white_hot : source_color = vec3(1.0, 0.93, 0.62);
-uniform vec3 hot : source_color = vec3(1.0, 0.66, 0.12);
-uniform vec3 warm : source_color = vec3(0.95, 0.22, 0.03);
+uniform vec3 white_hot : source_color = vec3(1.0, 0.9, 0.42);
+uniform vec3 hot : source_color = vec3(1.0, 0.55, 0.05);
+uniform vec3 warm : source_color = vec3(0.85, 0.15, 0.02);
 uniform vec3 smoke : source_color = vec3(0.13, 0.09, 0.09);
 uniform float strength = 1.6;
 uniform float soft = 0.16;       // how wide the edge fades
@@ -45,7 +45,7 @@ void fragment() {
 	float body = puff * round_edge;
 	float eaten = smoothstep(0.35, 1.0, age) * 0.75;
 	float shape = smoothstep(eaten, eaten + soft, body * (0.6 + grain * 0.8));
-	float fire = heat * (1.0 - age * cooling) + (body - 0.5) * 0.7 + (grain - 0.5) * 0.5;
+	float fire = heat * (1.0 - age * cooling) + (body - 0.5) * 1.1 + (grain - 0.5) * 0.5;
 	vec3 color = mix(smoke * (0.5 + body), warm, smoothstep(0.12, 0.32, fire));
 	color = mix(color, hot * strength, smoothstep(0.32, 0.55, fire));
 	color = mix(color, white_hot * strength * 1.25, smoothstep(white_from, white_from + 0.3, fire));

@@ -6,10 +6,12 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabl
 uniform float t;
 uniform sampler2D clouds : filter_linear_mipmap;
 uniform float metres = 45.0;
-uniform vec3 shade : source_color = vec3(0.32, 0.17, 0.2);
-uniform vec3 middle : source_color = vec3(0.86, 0.4, 0.2);
-uniform vec3 lit : source_color = vec3(1.0, 0.86, 0.66);
+uniform vec3 shade : source_color = vec3(0.42, 0.25, 0.25);
+uniform vec3 middle : source_color = vec3(0.82, 0.47, 0.35);
+uniform vec3 lit : source_color = vec3(1.0, 0.8, 0.58);
 uniform float drift = 0.012;
+uniform vec3 glow : source_color = vec3(1.0, 0.6, 0.18);
+uniform vec2 glow_at = vec2(0.12, 0.42);
 uniform vec4 places[6];   // x, y of the middle, width, height in shares of the picture
 uniform vec3 kinds[6];    // 0 = the flat pair, 1 = the tall one; how bright; how solid
 
@@ -22,20 +24,22 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 at = vec2(ndc.x, -ndc.y) * 0.5 + 0.5;
-	vec4 sum = vec4(0.0);
+	vec2 at = SCREEN_UV;
+	// the soft dusk behind them, warm where the light stands on the left, dark to the upper right
+	float warm = exp(-3.0 * dot(at - glow_at, at - glow_at));
+	vec4 sum = vec4(mix(shade * mix(1.0, 0.45, smoothstep(0.55, 1.1, at.x + 0.4 - at.y)), middle, warm), 0.9);
 	for (int i = 0; i < 6; i++) {
 		vec2 p = (at + vec2(t * drift * (1.0 + float(i) * 0.3), 0.0) - places[i].xy) / places[i].zw + 0.5;
 		if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) {
 			continue;
 		}
-		vec2 both = textureLod(clouds, p, 0.0).rg;
+		vec2 both = textureLod(clouds, p, 2.0).rg;
 		float v = mix(both.r, both.g, kinds[i].x);
-		float a = smoothstep(0.03, 0.3, v) * kinds[i].z;
+		float a = smoothstep(0.0, 0.55, v) * kinds[i].z;
 		float light = clamp(v * kinds[i].y, 0.0, 1.0);
-		vec3 c = mix(mix(shade, middle, smoothstep(0.1, 0.5, light)), lit * 1.25, smoothstep(0.45, 0.95, light));
+		vec3 c = mix(mix(shade, middle, smoothstep(0.0, 0.7, light)), lit * 1.25, smoothstep(0.4, 1.1, light));
 		sum = vec4(mix(sum.rgb, c, a), max(sum.a, a));
 	}
-	ALBEDO = sum.rgb;
+	ALBEDO = sum.rgb + glow * exp(-14.0 * dot(at - glow_at, at - glow_at)) * 1.6;
 	ALPHA = sum.a;
 }

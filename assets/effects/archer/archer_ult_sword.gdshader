@@ -1,5 +1,5 @@
 shader_type spatial;
-// A sword being made in the air in Archer's ultimate: a silver blade with plate lines from the tip up to `made`, a bright
+// A sword being made in the air in Archer's ultimate: a painted steel blade from the tip up to `made`, a bright
 // blue seam there, and a violet-blue see-through wire frame from the seam to the hilt. `made` 1 = the whole sword.
 render_mode unshaded, blend_mix, cull_disabled, depth_draw_always, shadows_disabled, fog_disabled;
 
@@ -8,12 +8,16 @@ instance uniform float shown : instance_index(1) = 1.0;
 uniform sampler2D paint : source_color, filter_linear_mipmap;
 uniform float tip = 1.5;      // where the blade ends and the grip starts on the model
 uniform float grip = -0.18;
-uniform vec3 dark_steel : source_color = vec3(0.24, 0.3, 0.4);
-uniform vec3 light_steel : source_color = vec3(0.86, 0.94, 1.0);
+uniform vec3 dark_steel : source_color = vec3(0.3, 0.38, 0.52);
+uniform vec3 light_steel : source_color = vec3(0.9, 0.96, 1.0);
 uniform vec3 seam : source_color = vec3(0.25, 0.9, 1.0);
 uniform vec3 wire_low : source_color = vec3(0.1, 0.4, 1.0);
 uniform vec3 wire_high : source_color = vec3(0.32, 0.26, 0.95);
 uniform float blue_light = 0.25;
+uniform float contrast = 1.5;
+uniform float shine = 2.6;     // the bright ridge
+uniform float outline = 2.2;   // the cyan light along the edges
+uniform float engraving = 0.7;
 
 varying vec3 at;
 
@@ -36,19 +40,23 @@ void fragment() {
 	float side = at.z > 0.0 ? 1.0 : 0.0;
 	vec2 plate = vec2(floor(at.y * 7.0 + side * 0.4), side);
 	float edge = made * 1.08 + (hash(plate) - 0.5) * 0.1 * (1.0 - made);
-	float paint_light = dot(texture(paint, UV).rgb, vec3(0.33));
-	float facet = clamp(0.5 + 0.55 * dot(normalize(NORMAL), normalize(vec3(-0.5, 0.7, 0.35))), 0.0, 1.0);
-	float wave = smoothstep(0.25, 0.75, facet);
-	vec3 steel = mix(dark_steel, light_steel, wave) * (0.55 + 0.75 * paint_light);
-	float gap = thin_line(at.y * 7.0 + side * 0.4, 0.012);
-	steel = mix(steel, dark_steel * 0.5, gap * 0.7 * step(from_tip, 0.75));
-	float rim = pow(1.0 - abs(dot(normalize(NORMAL), VIEW)), 2.0);
-	steel += seam * (rim * 0.5 + blue_light * from_tip);
+	vec3 painted = texture(paint, UV).rgb;
+	float level = dot(painted, vec3(0.33));
+	vec3 n = normalize(NORMAL);
+	// The steel is as dark or bright as the way each ground face of the blade looks, with one hard bright ridge.
+	float facet = 0.5 + 0.5 * dot(n, normalize(vec3(-0.5, 0.7, 0.35)));
+	vec3 steel = painted * mix(dark_steel, light_steel, smoothstep(0.4, 0.62, facet)) * contrast;
+	float mirror = pow(max(dot(reflect(-VIEW, n), normalize(vec3(-0.35, 0.8, 0.45))), 0.0), 14.0);
+	steel += light_steel * mirror * shine * smoothstep(0.1, 0.6, level);
+	// Fine engraved lines along the blade, lit from inside while the sword is new.
+	float engraved = thin_line(at.y * 2.3 + abs(at.z) * 5.0, 0.012) * smoothstep(0.02, 0.05, abs(at.z)) * step(0.0, at.y);
+	float rim = pow(1.0 - abs(dot(n, VIEW)), 3.0);
+	steel += seam * (rim * outline + blue_light * from_tip * 0.6 + engraved * engraving);
 	float over = from_tip - edge;
-	float glow = exp(-abs(over) / 0.05) * step(made, 0.99);
+	float glow = exp(-abs(over) / 0.04) * step(made, 0.99);
 	float mesh_lines = max(thin_line(at.y * 9.0, 0.015), thin_line(at.z * 14.0, 0.015));
-	vec3 wire = mix(wire_low, wire_high, smoothstep(0.0, 0.4, over)) * (0.6 + mesh_lines * 0.5);
+	vec3 wire = mix(wire_low, wire_high, smoothstep(0.0, 0.4, over)) * (0.6 + mesh_lines * 0.9 + level);
 	float solid = step(over, 0.0);
-	ALBEDO = mix(wire, steel, solid) + seam * glow * 2.4;
-	ALPHA = shown * mix(clamp(0.68 + mesh_lines * 0.2 + rim * 0.3 + glow, 0.0, 1.0), 1.0, solid);
+	ALBEDO = mix(wire, steel, solid) + seam * glow * 4.0;
+	ALPHA = shown * mix(clamp(0.6 + mesh_lines * 0.3 + rim * 0.4 + glow, 0.0, 1.0), 1.0, solid);
 }

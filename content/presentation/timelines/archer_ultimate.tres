@@ -130,7 +130,7 @@ name = &"archer_ult_draw"
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -46
+frame = -87
 kind = &"show"
 scope = 0
 

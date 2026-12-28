@@ -6,7 +6,7 @@ render_mode unshaded, cull_back, shadows_disabled, fog_disabled;
 
 uniform sampler2D face : source_color, filter_linear_mipmap, repeat_enable;  // the gear picture of the Star Rail ultimate
 uniform vec3 iron : source_color = vec3(0.14, 0.075, 0.06);
-uniform float least_lost = 0.6;
+uniform float least_lost = 0.86;
 
 varying vec3 at;
 varying vec2 on_gear;
@@ -35,5 +35,5 @@ void fragment() {
 	vec3 color = iron * (0.5 + paint * 2.5) + cloud_lit * lit * 0.04;
 	float veil = smoothstep(0.4, 0.75, cloud_at(way.xy * 0.9 + way.z * 0.4 + TIME * cloud_drift));
 	float low = 1.0 - smoothstep(-0.05, 0.25, way.y);
-	ALBEDO = mix(color, sky, clamp(least_lost + lost * 0.25 + veil * 0.45 + low * low * 0.25, 0.0, 0.93));
+	ALBEDO = mix(color, sky, clamp(least_lost + lost * 0.25 + veil * 0.45 + low * low * 0.25, 0.0, 0.97));
 }
