@@ -30,18 +30,18 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 
 | Point | Star Rail shows | Ours shows | State |
 |---|---|---|---|
-| Phase 1, standing | `10_ingame_battle_start`: near-black shape, long sword low, no staff, no fire, teal behind him | Dark cloth and grey bone, long blade low with a little violet along it, no loose staff, teal behind him | done |
-| Phase 2, standing | `16_ingame_red_phase_entry`: keeps his own colours, violet light round him | Keeps his own colours; violet edge and cloak lining, stronger violet on the blade, a faint violet haze | done |
+| Phase 1, standing | `10_ingame_battle_start`: near-black shape, long sword low, no staff, no fire, teal behind him | Near-black cloth, grey bone, long blade low with a little violet along it, no loose staff, teal behind him | done |
+| Phase 2, standing | `16_ingame_red_phase_entry`: keeps his own colours, violet light round him | Keeps his own colours; thin violet edge on the body and hood, stronger violet on the blade | done |
 | Wind-up warning | `13_ingame_joint_attack_warning`: warning strip below the health bar, he stays visible | Red ring on the floor and a red edge on him, box below the bar | done |
 | Size | `10`, `11_ingame_demises_storm`: 1.5 to 2 times a hero | About 1.8 times | done |
 | Readable on the background | `10`: bright teal behind a dark figure | Teal glow behind him | done |
-| Material | `01_entrance_and_idle`: near-black cloth, pale grey bone, violet only on the blade | Dark cloth when he stands; in fast moves the cloak lining still turns pale | mostly done: pale lining in motion is open |
-| Energy on blade and hands | `01`, `06_summon_copies_with_crescent_staff` (92 to 96 s): violet streams along the whole blade | Violet along the whole blade and at the hands, calmer in phase 1; in fast swings the puffs stay in the air for about half a second | mostly done: the trailing puffs are open |
+| Material | `01_entrance_and_idle`: near-black cloth, pale grey bone, violet only on the blade | Near-black cloth and trousers, darker bone. The cloak lining stays near-black in `light`, `special` and `heavy`. It turned pale because the glowing edge of his phases covered thin cloth seen from the side | done; `basic` was not filmed again |
+| Energy on blade and hands | `01`, `06_summon_copies_with_crescent_staff` (92 to 96 s): violet streams along the whole blade | Violet along the whole blade and at the hands, calmer in phase 1. In `light` it moves with the blade and leaves no puffs in the air | done; `basic` was not filmed again |
 | Crescent staff | `06`, `08_big_move_charge_moon`: only in his hands while he uses it | Drawn only in the moves where he holds it (`mesh_shown_in` in his skin) | done |
 | Cinder Reap (`basic`) | `03_attack_sweeping_ground_ring`: flat violet disc with a white-hot end, then a black one with a white edge | The same two discs across the party | done |
 | Ashen Sweep (`light`) | `03`, `11`: the same discs, crossed | The same | done |
-| Dirge of Embers (`special`) | `04_attack_dark_orb_and_crossing_rings`: black orb with a violet rim and a light streak, then crossing black rings with white edges | The same | done |
-| Third move (`heavy`) | `05_attack_leap_and_slam`: star flash, slam, tall violet pillar with a white core, cracked floor | The same | done |
+| Dirge of Embers (`special`) | `04_attack_dark_orb_and_crossing_rings`: black orb with a violet rim and a light streak, then crossing black rings with white edges | Black orb with a violet rim and a light streak, then wide thin crossing arcs with dark smoke inside | mostly done: the nearest arc is still thicker than theirs, and the smoke is a little grey at the first hit |
+| Third move (`heavy`) | `05_attack_leap_and_slam`: star flash, slam, tall violet pillar with a white core, cracked floor | Star flash: one long thin horizontal streak, small white-hot core, crackling vertical lines, dark blue behind. Slam: thin leaning white slash in a violet pillar, a violet disc sweeping round its foot | star flash done; slam partly open: their foot is a bowl of thick, bright violet discs with broad pink-white edges, ours is one flatter, dimmer sweep |
 | Sounds | One cast, hit and voice sound per move, from the game's own files | Named per move and moment in his skin | done |
 
 ## What Star Rail's version looks like (from the footage, 27 December)
