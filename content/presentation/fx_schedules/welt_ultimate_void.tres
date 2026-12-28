@@ -3,49 +3,41 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_void.tscn" id="void"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_bolts.tscn" id="bolts"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_cane_arcs.tscn" id="cane_arcs"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_beam.tscn" id="beam"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_cast.tscn" id="plate_cast"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_tendrils.tscn" id="tendrils"]
+[ext_resource type="Resource" path="res://content/presentation/backdrops/welt_ultimate_void.tres" id="backdrop"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_cast.tscn" id="welt_ult_glass_cast"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("void")
 start = 0.0
-seconds = 5.5
+seconds = 6.85
 attach = 5
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-scene = ExtResource("bolts")
+scene = ExtResource("plate_cast")
 start = 0.0
-seconds = 1.12
-attach = 7
-scale = 1.2
+seconds = 1.04
+attach = 5
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-scene = ExtResource("cane_arcs")
-start = 0.0
-seconds = 1.12
-attach = 7
-
-[sub_resource type="Resource" id="e_beam"]
-script = ExtResource("entry")
-scene = ExtResource("beam")
-start = 0.0
-seconds = 1.12
-attach = 7
-
-[sub_resource type="Resource" id="e_tendrils"]
-script = ExtResource("entry")
 scene = ExtResource("tendrils")
 start = 0.05
-seconds = 1.07
+seconds = 0.92
 attach = 5
 offset = Vector3(0.1, 0, -1.5)
 
+[sub_resource type="Resource" id="welt_ult_glass_cast_entry"]
+script = ExtResource("entry")
+scene = ExtResource("welt_ult_glass_cast")
+start = 0.0
+seconds = 1.04
+attach = 5
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e_beam"), SubResource("e_tendrils")])
-hide_arena = true
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("welt_ult_glass_cast_entry")])
+backdrop = ExtResource("backdrop")

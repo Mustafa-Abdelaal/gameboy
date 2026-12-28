@@ -32,11 +32,11 @@ they name starts again.
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
-| A15 Madara: fluid body movement in every move | RUNNING | check | Opus | Run 1 joined (basic, light, heavy). Run 2 of 2: the ultimate, then idle, hits, defeat, victory |
+| A15 Madara: fluid body movement in every move | FOR OWNER | joined | Opus | Both runs done. Films on the morning page. The camera jerks left in the ultimate belong to A2 |
 | A16 Alice: fluid body movement in every move | FOR OWNER | joined | Opus | Both runs done. Films on the morning page |
 | A1 Archer's ultimate, with the right swords | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page. The rain and the fireball are still weaker than Star Rail's |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
-| A3 Welt's ultimate: what still differs | RUNNING | helper-1 | Opus | Run 2 of 2. Run 1 (cameras, black space, black hole) is saved in the folder, not joined yet |
+| A3 Welt's ultimate: what still differs | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page; what still differs is in `docs/plans/welt-ultimate-demo-match.md` |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | RUNNING | helper-6 | Opus | Run 1 of 2. First job: bring in the newest main (the sound lists are split now), then finish what the freeze stopped |
 | A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |

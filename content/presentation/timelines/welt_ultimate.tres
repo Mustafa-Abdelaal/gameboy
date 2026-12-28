@@ -177,7 +177,7 @@ name = &"welt_ult_low"
 
 [sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
-frame = 0
+frame = -5
 kind = &"camera_move"
 scope = 0
 name = &"welt_ult_hole"
@@ -191,7 +191,7 @@ name = &"welt_ult_slash"
 
 [sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
-frame = 219
+frame = 227
 kind = &"camera_move"
 scope = 3
 name = &"welt_ult_face"
