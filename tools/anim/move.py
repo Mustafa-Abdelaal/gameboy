@@ -43,7 +43,8 @@ import wire_move  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MIN_FREE_MB = 2000
-MOVE_KEYS = {"parts", "blend", "loop", "hold_end"}
+MOVE_KEYS = {"parts", "blend", "loop", "hold_end", "over"}
+OVER_KEYS = {"Hips_pos", "Hips", "Spine", "Chest", "UpperChest", "Neck", "Head"}    # the only bones an "over" recipe may move
 PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "arms", "wave", "floor", "weapons", "at_home", "planned_speed"}
 LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
 # QA message -> what to do about it
@@ -148,6 +149,11 @@ def load_move(cid, name):
             if p["clip"] in recipes or not recipe_path(cid, p["arms"]):
                 raise Stop('"arms" on part %r. Fix: only a real clip takes "arms", and it names a recipe such as Arms_Back.' % p["clip"])
             recipes[p["arms"]] = recipe_path(cid, p["arms"])
+    if "over" in move:
+        path = recipe_path(cid, move["over"])
+        if not path or set(read_json(path)["keys"]) - OVER_KEYS:
+            raise Stop('"over": %r. Fix: it names a recipe of this hero that only has keys for %s.' % (move["over"], ", ".join(sorted(OVER_KEYS))))
+        recipes[move["over"]] = path
     files += sorted(recipes.values())
     for kind, end in LIBRARIES.items():
         if any(c.startswith(kind + "/") for p in parts for c in (p["clip"], p.get("legs", ""))):
@@ -199,6 +205,8 @@ def build(cid, name, move, recipes, work, problems):
     spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "flow": find_clip.LIMITS["body"]["flow"], "home_most": find_clip.LIMITS["travel"]["home_most_m"], "home_lift": find_clip.LIMITS["travel"]["home_from_m"], "parts": []}
     if "blend" in move:
         spec["blend"] = move["blend"]
+    if "over" in move:
+        spec.update(over=move["over"], over_lib=res(parts_lib), over_keys=sorted(read_json(recipes[move["over"]])["keys"]))
     for p in move["parts"]:
         clip = p["clip"]
         end = LIBRARIES.get(clip.split("/")[0])
