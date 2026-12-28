@@ -33,8 +33,8 @@ they name starts again.
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 joined. Run 2 of 2: fire at the fists, bigger crossed blades, more dust after the first two hits |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
-| A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
-| A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Run 2 of 2. Run 1 put the right swords in; several shots still differ |
+| A16 Alice: fluid body movement in every move | RUNNING | helper-4 | Opus | Run 1 of 2: basic, light and heavy first, then idle, hit, defeat, victory; the ultimate last |
+| A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Both runs done, last tests before joining |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
 | A3 Welt's ultimate: what still differs | READY | any | Opus | A11 |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
