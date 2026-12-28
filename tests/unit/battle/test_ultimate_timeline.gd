@@ -17,6 +17,9 @@ const OLD_HITS := {
 ## How far the gap between two numbers may be off, whatever number of the ultimate it is (seconds).
 const GAP_TOLERANCE := 0.05
 const GIVE_UP := 3000  # frames
+## Ultimates that open without the dim and the name band, because the film they are rebuilt from has none
+## (docs/plans/archer-ultimate.md, "Ours before this work", shot A). Every other hero must show both.
+const NO_BANNER: Array[StringName] = [&"archer"]
 const SPEED := 2.0
 const SAVE_FILE := "user://test_ultimate_tmp.cfg"
 
@@ -213,7 +216,8 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
 			if done[0] and not battle.fx._cine_rect.visible and not battle.fx._banner_bar.visible:
 				break
 		assert_bool(done[0]).override_failure_message("%s: the ultimate never ended" % hero).is_true()
-		assert_bool(opened).override_failure_message("%s: no dim and banner" % hero).is_true()
+		var plain: bool = hero in NO_BANNER
+		assert_bool(opened).override_failure_message("%s: %s" % [hero, "a dim and banner" if plain else "no dim and banner"]).is_equal(not plain)
 		assert_array(cues.log_lines).override_failure_message("%s: %s, not %s" % [hero, cues.log_lines, want]).is_equal(want)
 		assert_bool(battle.fx._cine_rect.visible).override_failure_message("%s: the dim stays" % hero).is_false()
 		assert_bool(battle.fx._banner_bar.visible).override_failure_message("%s: the banner stays" % hero).is_false()
