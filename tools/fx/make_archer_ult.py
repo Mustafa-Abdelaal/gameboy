@@ -482,7 +482,7 @@ def blast():
     for k in range(110):   # the ball of fire, from the middle outwards, hottest in the middle
         a = rnd.uniform(-0.15, 1.15) * math.pi
         far = math.sqrt(rnd.random())
-        puff(mid[0] + math.cos(a) * 12.5 * far, mid[1] + math.sin(a) * 8.0 * far, 2.5 - 3.5 * far, rnd.uniform(3.4, 5.6) * (1.25 - 0.4 * far),
+        puff(mid[0] + 10 + math.cos(a) * 24.0 * far, mid[1] + math.sin(a) * 15.0 * far, 2.5 - 3.5 * far, rnd.uniform(6.5, 10.0) * (1.25 - 0.4 * far),
              0.1 + 0.16 * far + rnd.uniform(0, 0.03), rnd.uniform(1.1, 1.6), 1.25 - 0.75 * far + rnd.uniform(-0.12, 0.12))
     s.many("Fire", q, s.material("fire", "archer_ult_puff.gdshader", 3, puffs=tex(s, "Eff_Smoke_10"), noise=tex(s, "Eff_Noise_106"), strength="1.25", white_from="0.85", cooling="1.1"), items)
     stones = []

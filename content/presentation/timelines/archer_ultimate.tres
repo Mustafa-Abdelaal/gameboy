@@ -180,7 +180,7 @@ scope = 2
 
 [sub_resource type="Resource" id="cue_18"]
 script = ExtResource("3")
-frame = 49
+frame = 47
 kind = &"camera_shot"
 scope = 2
 name = &"cut_home"
