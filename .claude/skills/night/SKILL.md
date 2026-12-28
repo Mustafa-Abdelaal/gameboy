@@ -100,10 +100,10 @@ to date all night, so it exists even after a crash. Keep it to one page:
 6. **Usage:** points used tonight, and by lane (your estimate from the reading before and after each item).
 
 **Clips.** `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <full path>.avi <hero> <basic|light|heavy|ultimate> 1.0 <seconds>` films
-one move at normal speed (1.0; the default is a quarter speed). It writes an AVI video, which Windows plays. It only films a hero alone
-against a training dummy (until the queue's item T1 is done), so a boss move needs stills (`tools/screenshot.sh ... --golden --bossmove=<move>`) or `tools/capture_clip.sh`.
-Then make the small MP4 the owner can upload anywhere: `tools/watch_film.sh shrink <film.avi> <film.mp4>`, and link that one on the morning
-page. If a video comes out wrong on the graphics card, add `CAPTURE_GPU=0` (slow). The reference is its own file: give both paths. Write into the
+one move at normal speed (1.0; the default is a quarter speed). It writes an AVI video, which Windows plays, and a small MP4 beside it that
+the owner can upload anywhere: link that one on the morning page. Add `--enemy=<enemy id>` to film against a real enemy that reacts
+(60 pictures a second). A boss's move: `... tools/move_video.sh <full path>.avi --boss=<move id>`. More in `docs/testing.md`, "Films of a
+move". If a video comes out wrong on the graphics card, add `CAPTURE_GPU=0` (slow). The reference is its own file: give both paths. Write into the
 main folder's `reports/`, also when filming from a work folder. `reports/` is not saved in git, so clips exist only on this PC.
 
 ## 7. Finish an item
