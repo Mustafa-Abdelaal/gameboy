@@ -18,6 +18,7 @@ script = ExtResource("script")
 id = &"madara_default"
 display_name = "Madara (Default)"
 portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.36, 0.39, 0.28, 0.28)
 model_scene = ExtResource("m")
 tint_model = false
 weapon_scene = ExtResource("w_weapon")

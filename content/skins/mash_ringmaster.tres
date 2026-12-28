@@ -10,6 +10,7 @@
 [resource]
 script = ExtResource("script")
 portrait = ExtResource("look_icon")
+portrait_face = Rect2(0.34, 0.6, 0.36, 0.34)
 id = &"mash_ringmaster"
 display_name = "Mash (Ringmaster)"
 base = ExtResource("base")

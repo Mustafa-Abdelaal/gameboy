@@ -109,8 +109,9 @@ the right half, and every screen reached from the menu opens through the wipe. B
 (`game/ui/choice_box.gd`) opens as a band from the middle.
 
 **Slice 2: team select. Built 28 December.** Left over: a heavy hero (Gintoki, Jotaro) takes longer than 0.24 s to
-arrive (the old one stands there meanwhile), and the pick that fills the squad still costs one slow frame (0.28 to 0.43 s
-in the films, cause not found: it isn't the voice file, the sound file or making the gold button). Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
+arrive (the old one stands there meanwhile). The slow frame on the pick that fills the squad is repaired: that press
+read three new sound files from disk while the picture waited. `AudioHub.warm()` now reads them in the background
+beforehand (62 ms of work in that frame became 23 ms). Files: `game/main/team_select.*`, `game/ui/hero_view.gd`, `content/ui/team_select.tres`.
 Use the highlight for the hero grid (a slanted gold frame that travels), tint the background with the hero's element,
 put the hero's name behind the model as the big word, crop the model at the thighs, and swap heroes in 0.12 to 0.24 s with
 a small slide (Star Rail's time). Today a big flat head picture shows for a moment before the 3D model appears when the hero
@@ -130,11 +131,23 @@ Shot table for slice 2 (made from the films of 27 December, before building; the
 | Running through the grid | The mark never waits for a character | Each model costs a stop of 0.1 to 0.4 s | No model is built while the mark is running |
 | Hero picked | The place answers with a hit of light | The portrait pops in | The same, and the frame on the tile flashes outward |
 
-**Slice 3: pop-ups, options and pause.** Files: `game/main/options.*`,
+**Slice 3: pop-ups, options and pause. Built 28 December.** New shared piece: `game/ui/pop_sheet.gd`, the dark leaning
+band or side sheet every pop-up stands on. Files: `game/main/options.*`,
 `game/main/pause_menu.*`, `game/ui/look_picker.gd`. They open the way the question box does since slice 1; options rows use the travelling
 highlight; a slider gives a tick for each step; pause slides in from the left over a darkened battle. Done when: opening and
 closing have their own sounds, answers still work in the first frame (`test_menu_controls.gd` checks this), and
 the tuning panel and battle display look unchanged.
+
+Shot table for slice 3 (Star Rail's times: dark in the first frame, band open in 0.17 to 0.25 s, words by 0.4 s):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| A pop-up opens | The screen behind goes dark at once, a band opens from its middle | Options: a bordered box fades up on nearly black. Pause: a grey box in the middle | Options and questions: a leaning band opens in 0.2 s with a whoosh. Pause: a leaning dark sheet comes from the left, the battle in sight beside it |
+| At rest | Few lines, big title, the choice is the only bright thing | Every button in its own box, small centred title | Big slanted title at the left, entries without boxes, one gold bar with dark lettering |
+| One step in the list | One mark jumps on in the same frame, with a tick | One frame goes off, the next one on | The gold bar travels (0.1 s), over whole rows in the options, sliders included |
+| A slider moves | A tick for each step | Silent | A tick for each step, dark knob on the gold bar |
+| It closes | Shuts in about 0.35 s, the screen behind works | Gone in one frame | Snaps shut in 0.24 s over a screen that already takes keys, with its own sound |
+| Choosing a look | A panel slides in beside the character | A bordered box with bordered rows | The panel slides in from its side with a gold edge, the gold bar travels over the looks |
 
 **Slice 4: characters page.** Files: `game/gallery/gallery.*`,
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:

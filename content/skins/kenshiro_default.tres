@@ -8,6 +8,7 @@
 [resource]
 script = ExtResource("script")
 portrait = ExtResource("look_icon")
+portrait_face = Rect2(0.32, 0.44, 0.36, 0.4)
 id = &"kenshiro_default"
 display_name = "Kenshiro (Default)"
 model_scene = ExtResource("m")

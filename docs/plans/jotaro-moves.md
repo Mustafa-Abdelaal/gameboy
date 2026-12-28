@@ -195,7 +195,7 @@ Left to do with slice 9: put these keys into the new moves' timelines, and give 
 
 | Slice | Files | Done when |
 |---|---|---|
-| 1. Companion only during moves | `companion_look.gd`, `companion_view.gd`, `content/presentation/companions/star_platinum.tres` | `tests/test_companion_battle.gd` shows it absent at idle and in the basic, present in a move, gone after, and gone after a broken-off move |
+| 1. Companion only during moves (**built**, 28 December; the four old moves bring the stand in, the old ultimate through `jotaro_ultimate.tres`) | `companion_look.gd`, `companion_view.gd`, `content/presentation/companions/star_platinum.tres` | `tests/test_companion_battle.gd` shows it absent at idle and in the basic, present in a move, gone after, and gone after a broken-off move |
 | 2. World freeze, with hanging bursts | `timeline_cue.gd`, `cue_player.gd`, `battle.gd`, and the four players named above | New test: other fighters' time factor is 0 during the cue and 1 after, also when broken off; an effect started during it is still there at its end |
 | 3. Held hits | `cue_player.gd`, `battle.gd` | New test: health bars and numbers change only at release; totals equal the sim's |
 | 4. Grey world | `cue_player.gd`, `lighting_director.gd` | A still during the freeze is grey, one after is normal |

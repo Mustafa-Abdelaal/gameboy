@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/jotaro.png" id="portrait_tex"]
 
 [resource]
@@ -15,6 +16,7 @@ script = ExtResource("script")
 id = &"jotaro_default"
 display_name = "Jotaro (Default)"
 portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.4, 0.52, 0.2, 0.21)
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle_Calm"
@@ -40,7 +42,8 @@ moments = {
 timelines = {
 &"jotaro_heavy": ExtResource("tl_heavy"),
 &"jotaro_basic": ExtResource("tl_basic"),
-&"jotaro_light": ExtResource("tl_light")
+&"jotaro_light": ExtResource("tl_light"),
+&"jotaro_ultimate": ExtResource("tl_ultimate")
 }
 hurt_sound = &"jotaro_vo_hurt"
 hurt_heavy_sound = &"jotaro_vo_hurt_heavy"
