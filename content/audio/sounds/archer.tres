@@ -75,16 +75,47 @@ cooldown = 0.08
 [sub_resource type="Resource" id="archer_heavy_hit"]
 script = ExtResource("2_ent")
 key = &"archer_heavy_hit"
-path = "res://assets/audio/sfx/kenney/pluck_002.ogg"
-volume_db = -5.0
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_archer_Skill02_02_blast.ogg"
+volume_db = 1.0
 cooldown = 0.1
-layers = Array[StringName]([&"archer_layer_heavy_metal"])
+layers = Array[StringName]([&"archer_layer_heavy_metal", &"archer_layer_heavy_boom"])
+duck_seconds = 0.8
 
 [sub_resource type="Resource" id="archer_layer_heavy_metal"]
 script = ExtResource("2_ent")
 key = &"archer_layer_heavy_metal"
-path = "res://assets/audio/sfx/kenney/impactMetal_heavy_001.ogg"
-volume_db = -9.0
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_saber_Skill02_Hit_01.ogg"
+volume_db = 1.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="archer_layer_heavy_boom"]
+script = ExtResource("2_ent")
+key = &"archer_layer_heavy_boom"
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_archer_Skill01_Hit_04.ogg"
+volume_db = 0.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="archer_heavy_draw"]
+script = ExtResource("2_ent")
+key = &"archer_heavy_draw"
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_archer_Skill02_01.ogg"
+volume_db = -2.0
+cooldown = 0.5
+delay = 0.65
+
+[sub_resource type="Resource" id="archer_heavy_pierce"]
+script = ExtResource("2_ent")
+key = &"archer_heavy_pierce"
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_archer_Skill01_Hit_05.ogg"
+volume_db = 1.0
+cooldown = 0.1
+layers = Array[StringName]([&"archer_layer_heavy_ring"])
+
+[sub_resource type="Resource" id="archer_layer_heavy_ring"]
+script = ExtResource("2_ent")
+key = &"archer_layer_heavy_ring"
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_skill_cast_hit_yanqing_01.ogg"
+volume_db = -4.0
 cooldown = 0.1
 
 [sub_resource type="Resource" id="vo_archer_attack"]
@@ -222,4 +253,4 @@ pitch_random = 0.0
 [resource]
 script = ExtResource("1_map")
 id = &"archer"
-sounds = Array[ExtResource("2_ent")]([SubResource("archer_ult_cast"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("vo_archer_attack"), SubResource("vo_archer_skill"), SubResource("vo_archer_ult"), SubResource("vo_archer_hurt"), SubResource("vo_archer_hurt_heavy"), SubResource("vo_archer_die"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_archer_ultimate_ready"), SubResource("vo_archer_light")])
+sounds = Array[ExtResource("2_ent")]([SubResource("archer_ult_cast"), SubResource("archer_ult_mark"), SubResource("archer_layer_mark_glass"), SubResource("archer_ult_draw"), SubResource("archer_ult_converge"), SubResource("archer_ult_pierce"), SubResource("archer_layer_pierce"), SubResource("archer_ult_hit"), SubResource("archer_light_hit"), SubResource("archer_heavy_hit"), SubResource("archer_layer_heavy_metal"), SubResource("archer_layer_heavy_boom"), SubResource("archer_heavy_draw"), SubResource("archer_heavy_pierce"), SubResource("archer_layer_heavy_ring"), SubResource("vo_archer_attack"), SubResource("vo_archer_skill"), SubResource("vo_archer_ult"), SubResource("vo_archer_hurt"), SubResource("vo_archer_hurt_heavy"), SubResource("vo_archer_die"), SubResource("moment_archer_battle_start"), SubResource("moment_archer_turn_start"), SubResource("moment_archer_weakness_break"), SubResource("moment_archer_revived"), SubResource("moment_archer_healed"), SubResource("moment_archer_battle_won"), SubResource("moment_archer_ultimate_ready"), SubResource("vo_archer_light")])
