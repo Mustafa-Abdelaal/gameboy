@@ -32,7 +32,7 @@ they name starts again.
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
 | A14 Madara's heavy: Susanoo's look, and hits with weight | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
-| A15 Madara: fluid body movement in every move | RUNNING | check | Opus | Run 1 joined (basic, light, heavy). Run 2 of 2: the ultimate, then idle, hits, defeat, victory |
+| A15 Madara: fluid body movement in every move | FOR OWNER | joined | Opus | Both runs done. Films on the morning page. The camera jerks left in the ultimate belong to A2 |
 | A16 Alice: fluid body movement in every move | FOR OWNER | joined | Opus | Both runs done. Films on the morning page |
 | A1 Archer's ultimate, with the right swords | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page. The rain and the fireball are still weaker than Star Rail's |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
