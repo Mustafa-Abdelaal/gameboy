@@ -106,17 +106,17 @@ mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 3.3
 instance_shader_parameters/late = 0.03
-instance_shader_parameters/heap = Vector2(3.2, 6.4)
+instance_shader_parameters/heap = Vector2(3, 5)
 
 [node name="Sheet2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.3, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.3, 4.2)
 cast_shadow = 0
 custom_aabb = AABB(-6, -6, -6, 12, 18, 12)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 5.8
 instance_shader_parameters/late = 0.05
-instance_shader_parameters/heap = Vector2(3.6, 7.6)
+instance_shader_parameters/heap = Vector2(4, 3.4)
 
 [node name="Sheet3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, -0.3, -6)
