@@ -57,9 +57,9 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
 | L15 Ultimates out of turn: focus on their owner, extra place in the turn list | RUNNING | helper-4 | Sonnet | goes first. Shared battle code: `code-reviewer` reads it before it is joined |
-| S1 Collect real game sounds for all 150 fake ones | RUNNING | helper-5 | Sonnet | goes first |
+| S1 Collect real game sounds for all 150 fake ones | DONE | joined | Sonnet | goes first |
 | T1 Films with real enemies, and of the boss | RUNNING | helper-3 | Sonnet | |
-| S2 Menus and battle screen: put the real sounds in | READY | any | Sonnet | after S1 |
+| S2 Menus and battle screen: put the real sounds in | RUNNING | helper-5 | Sonnet | after S1 |
 | S3 Heroes and enemies: put the real sounds in | READY | any | Sonnet | after S1. One hero at a time, never one an animation helper is working on |
 | L16 Options: 3D picture at 150%, a switch, on by default | RUNNING | helper-6 | Sonnet | |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
