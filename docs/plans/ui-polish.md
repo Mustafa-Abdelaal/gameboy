@@ -149,9 +149,22 @@ Shot table for slice 3 (Star Rail's times: dark in the first frame, band open in
 | It closes | Shuts in about 0.35 s, the screen behind works | Gone in one frame | Snaps shut in 0.24 s over a screen that already takes keys, with its own sound |
 | Choosing a look | A panel slides in beside the character | A bordered box with bordered rows | The panel slides in from its side with a gold edge, the gold bar travels over the looks |
 
-**Slice 4: characters page.** Files: `game/gallery/gallery.*`,
+**Slice 4: characters page. Built 28 December.** Left over: a heavy hero still takes up to about 0.7 s to arrive (the old
+one stands there meanwhile), the outermost tips of Alice's hat and Kiana's wings run behind the filter chips and the info
+panel, and the key line names "F looks" for heroes with a single look too (as in team select).
+Files: `game/gallery/gallery.*`,
 `game/ui/character_panel.*`. Same grid and model as slice 2; changing look flashes the model once and slides the new one in. Done when:
 the menu tests pass and the page is recognisably the same game as team select.
+
+Shot table for slice 4 (written before building, 28 December):
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Page opens | Parts slide in one after another over a coloured stage | Plain indigo page, rounded boxes, upright title | Team select's title, leaning buttons and entrance; stage in the hero's element colour with the faint big name |
+| Moving to another hero | Frame jumps at once, old hero stays until the new one stands there | Frame travels, small whole-body hero is replaced | Same frame, large hero from the knees up, old one slides out as the new one slides in |
+| Changing the look | A short flash of light, then the new outfit | The model is replaced | Both models flash white once while the new one slides in |
+| Reading the kit | Picture, name and cost on one line, the text under it | One run-on line per move, then its text | A row per move: picture, slot and name, cost at the right, text below; stats in leaning boxes |
+| Weapons tab | The same grid, the weapon's owner in view | Plain boxes with three lines, a portrait | Leaning weapon tiles with the same travelling frame, the owner large on the stage, the same kit rows |
 
 **Slice 5: into and out of a battle. Built 28 December.** Files: `game/main/team_select.gd` (the start press), the result panel after a
 battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one

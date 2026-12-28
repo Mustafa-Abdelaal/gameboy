@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/idle_flat.tres" id="11"]
 [ext_resource type="Resource" path="res://content/presentation/camera/idle_shoulder_a.tres" id="12"]
 [ext_resource type="Resource" path="res://content/presentation/camera/idle_shoulder_b.tres" id="13"]
+[ext_resource type="Resource" path="res://content/presentation/camera/cut_home.tres" id="cut_home"]
 [ext_resource type="Script" path="res://game/content_types/camera_shot.gd" id="8"]
 [ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="9"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/basic_strike.tres" id="20"]
@@ -86,7 +87,8 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"enemy_turn": ExtResource("7"),
 &"idle_flat": ExtResource("11"),
 &"idle_shoulder_a": ExtResource("12"),
-&"idle_shoulder_b": ExtResource("13")
+&"idle_shoulder_b": ExtResource("13"),
+&"cut_home": ExtResource("cut_home")
 })
 moves = Dictionary[StringName, ExtResource("9")]({
 &"mash_ult_wall": ExtResource("mash_ult_wall"),

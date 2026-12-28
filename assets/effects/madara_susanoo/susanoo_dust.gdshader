@@ -12,6 +12,7 @@ uniform vec2 size = vec2(16.0, 13.0);
 uniform float shoot = 7.0;
 uniform float torn_from = 0.95;
 uniform float torn_to = 1.48;
+uniform float sink = 0.0;  // the share of its height it loses while it is torn apart
 uniform float peaks = 0.42;  // points in a metre
 uniform float lump = 2.6;  // metres from one shadow to the next
 uniform vec3 light_color : source_color = vec3(0.90, 0.85, 0.68);
@@ -66,7 +67,7 @@ void fragment() {
 	vec2 p = vec2((UV.x - 0.5) * size.x, (1.0 - UV.y) * size.y);
 	float grown = (1.0 - exp(-t * shoot)) * (1.0 + 0.14 * t);
 	float wide = heap.x * (0.7 + 0.3 * grown);
-	float tall = max(heap.y * grown, 0.01);
+	float tall = max(heap.y * grown * (1.0 - sink * smoothstep(torn_from, torn_to, age)), 0.01);
 	float over = crest(p, wide) - p.y / tall;
 	float n = noise3(vec3(p * vec2(0.8, 0.5) - vec2(0.0, t * 1.2), own * 13.0)) * 0.65 + noise3(vec3(p * 2.1, own * 3.0)) * 0.35;
 	float torn = smoothstep(torn_from, torn_to, age) * 1.15 - 0.1;

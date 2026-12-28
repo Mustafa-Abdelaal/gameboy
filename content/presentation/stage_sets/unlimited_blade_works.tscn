@@ -6,24 +6,16 @@
 [ext_resource type="ArrayMesh" path="res://assets/props/blade_works/ground.res" id="4"]
 [ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_gears.gdshader" id="5"]
 [ext_resource type="MultiMesh" path="res://assets/props/blade_works/gears.tres" id="6"]
-[ext_resource type="Texture2D" path="res://assets/weapons/twin_blades/twin_blades_color.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_color.png" id="7"]
 [ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_swords.gdshader" id="8"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_kanshou_near.tres" id="9"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_kanshou_far.tres" id="10"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_bakuya_near.tres" id="11"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_bakuya_far.tres" id="12"]
-[ext_resource type="Texture2D" path="res://assets/weapons/caladbolg/caladbolg_color.png" id="13"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caladbolg_near.tres" id="14"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caladbolg_far.tres" id="15"]
-[ext_resource type="Texture2D" path="res://assets/weapons/caliburn/caliburn_color.png" id="16"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caliburn_near.tres" id="17"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_caliburn_far.tres" id="18"]
-[ext_resource type="Texture2D" path="res://assets/weapons/gram/gram_color.png" id="19"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_gram_near.tres" id="20"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_gram_far.tres" id="21"]
-[ext_resource type="Texture2D" path="res://assets/weapons/excalibur/excalibur_color.png" id="22"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_excalibur_near.tres" id="23"]
-[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_excalibur_far.tres" id="24"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field1_near.tres" id="field1_near"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field1_far.tres" id="field1_far"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field2_near.tres" id="field2_near"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field2_far.tres" id="field2_far"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field3_near.tres" id="field3_near"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field3_far.tres" id="field3_far"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field5_near.tres" id="field5_near"]
+[ext_resource type="MultiMesh" path="res://assets/props/blade_works/swords_field5_far.tres" id="field5_far"]
 [ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_smoke.gdshader" id="25"]
 [ext_resource type="MultiMesh" path="res://assets/props/blade_works/smoke.tres" id="26"]
 [ext_resource type="Shader" path="res://game/battle/stage_sets/blade_works_embers.gdshader" id="27"]
@@ -56,30 +48,10 @@ shader = ExtResource("3")
 render_priority = 0
 shader = ExtResource("5")
 
-[sub_resource type="ShaderMaterial" id="Kinds_twin"]
+[sub_resource type="ShaderMaterial" id="Kinds_field"]
 render_priority = 0
 shader = ExtResource("8")
 shader_parameter/paint = ExtResource("7")
-
-[sub_resource type="ShaderMaterial" id="Kinds_caladbolg"]
-render_priority = 0
-shader = ExtResource("8")
-shader_parameter/paint = ExtResource("13")
-
-[sub_resource type="ShaderMaterial" id="Kinds_caliburn"]
-render_priority = 0
-shader = ExtResource("8")
-shader_parameter/paint = ExtResource("16")
-
-[sub_resource type="ShaderMaterial" id="Kinds_gram"]
-render_priority = 0
-shader = ExtResource("8")
-shader_parameter/paint = ExtResource("19")
-
-[sub_resource type="ShaderMaterial" id="Kinds_excalibur"]
-render_priority = 0
-shader = ExtResource("8")
-shader_parameter/paint = ExtResource("22")
 
 [sub_resource type="ShaderMaterial" id="Smoke"]
 render_priority = 1
@@ -183,65 +155,45 @@ material_override = SubResource("Gears")
 cast_shadow = 0
 multimesh = ExtResource("6")
 
-[node name="KanshouNear" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_twin")
+[node name="Field1Near" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 1
-multimesh = ExtResource("9")
+multimesh = ExtResource("field1_near")
 
-[node name="KanshouFar" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_twin")
+[node name="Field1Far" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 0
-multimesh = ExtResource("10")
+multimesh = ExtResource("field1_far")
 
-[node name="BakuyaNear" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_twin")
+[node name="Field2Near" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 1
-multimesh = ExtResource("11")
+multimesh = ExtResource("field2_near")
 
-[node name="BakuyaFar" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_twin")
+[node name="Field2Far" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 0
-multimesh = ExtResource("12")
+multimesh = ExtResource("field2_far")
 
-[node name="CaladbolgNear" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_caladbolg")
+[node name="Field3Near" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 1
-multimesh = ExtResource("14")
+multimesh = ExtResource("field3_near")
 
-[node name="CaladbolgFar" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_caladbolg")
+[node name="Field3Far" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 0
-multimesh = ExtResource("15")
+multimesh = ExtResource("field3_far")
 
-[node name="CaliburnNear" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_caliburn")
+[node name="Field5Near" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 1
-multimesh = ExtResource("17")
+multimesh = ExtResource("field5_near")
 
-[node name="CaliburnFar" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_caliburn")
+[node name="Field5Far" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("Kinds_field")
 cast_shadow = 0
-multimesh = ExtResource("18")
-
-[node name="GramNear" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_gram")
-cast_shadow = 1
-multimesh = ExtResource("20")
-
-[node name="GramFar" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_gram")
-cast_shadow = 0
-multimesh = ExtResource("21")
-
-[node name="ExcaliburNear" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_excalibur")
-cast_shadow = 1
-multimesh = ExtResource("23")
-
-[node name="ExcaliburFar" type="MultiMeshInstance3D" parent="."]
-material_override = SubResource("Kinds_excalibur")
-cast_shadow = 0
-multimesh = ExtResource("24")
+multimesh = ExtResource("field5_far")
 
 [node name="Smoke" type="MultiMeshInstance3D" parent="."]
 material_override = SubResource("Smoke")

@@ -1511,6 +1511,7 @@ func _add_view(unit: Combatant, at: Vector3, look_target: Vector3) -> void:
 	view.idle_foe = _first_foe_view.bind(unit)
 	view.place(at, look_target)
 	_show_run_weapon(view, unit)
+	view.set_changed(unit.transformed, true)
 	_director.body_heights[unit.key] = BodyMeasure.height_of(view, config, Content.registry)
 	if unit.in_back_row:
 		view.set_size_factor(config.back_row_scale)
@@ -1957,6 +1958,7 @@ func _present(ev: BattleEvent) -> void:
 			# Placeholder until the change has its own effect and clip. The buttons read the new moves next turn.
 			hud.refresh_card(ev.source)
 			if views.has(ev.source.key):
+				views[ev.source.key].set_changed(true)
 				fx.ultimate(_style_for(ev.source, ev.move), views[ev.source.key].global_position, views[ev.source.key].chest_position())
 		BattleEvent.Type.SWAPPED:
 			_sfx(&"swap")

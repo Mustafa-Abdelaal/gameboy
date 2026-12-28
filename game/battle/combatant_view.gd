@@ -69,6 +69,8 @@ var _wobble: Tween
 var _smooth: MotionSmoothing  # blend times, interpolation, easing, hit-stop (content/animation_map/motion_smoothing.tres)
 var _inertia: PoseInertializer  # the clip switch fade (bone helper), or null when off or no skeleton
 var _traced: TracedWeapons  # weapons made by magic, made by the first blade cue
+var _grip: GripHands  # closes the fingers round a weapon (bone helper), or null
+var _changed: ChangedBody  # the look after a change for good, made by the first set_changed(true)
 var _steer: WeaponSteer  # holds a big weapon where the move wants it (bone helper), made by the first steer cue
 var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
@@ -255,6 +257,7 @@ func _setup_model(model: Node3D) -> void:
 				_smooth.smooth_animation(_anim.get_animation(clip_name))
 		for kind in [&"idle", &"attack", &"hit", &"defeat", &"ultimate"]:
 			_clips[kind] = _resolve_clip(kind)
+		_close_round_own_weapon()
 		_loop_idle()
 		_play_idle()
 		_add_head_look()
@@ -271,6 +274,8 @@ func _resolve_clip(kind: StringName) -> StringName:
 	var candidates: Array = []
 	if kind == &"idle":
 		candidates.append(_pair_clip)
+		if _changed != null and _changed.on:
+			candidates.append(_changed.look.idle_clip)
 		candidates.append(AnimationResolver.resolve(_map, &"idle", _with_weapon({&"holder_id": _holder_id})))
 	if _skin != null:
 		candidates.append(_skin.get("anim_" + kind))
@@ -483,22 +488,70 @@ func _make_traced() -> void:
 	_traced.name = "TracedWeapons"
 	add_child(_traced)
 	_traced.setup(_skin.traced_pair, _skeleton)
+	if _grip == null:
+		_grip = _make_grip()
+	_traced.grip = _grip
+	if _own_right_holder != null:
+		_traced.other_weapon = [TracedWeapons.Hand.RIGHT]
+
+
+## Null when the skin names no closed hand, or the model does not have it.
+func _make_grip() -> GripHands:
 	var clip := _skin.traced_pair.grip_clip
 	if clip == &"" or _anim == null or not _anim.has_animation(clip):
-		return
+		return null
 	var grip := GripHands.new()
 	grip.name = "GripHands"
 	if grip.learn(_skeleton, _anim.get_animation(clip), _skin.traced_pair.grip_clip_second):
 		_add_bone_helper(_skeleton, grip, &"grip")
-		_traced.grip = grip
-	else:
-		grip.free()
+		return grip
+	grip.free()
+	return null
 
 
-## The placeholder of the run's weapon steps aside while a traced weapon is in its hand.
+## A fighter that makes weapons by magic and also has one of its own keeps its fingers round that one.
+func _close_round_own_weapon() -> void:
+	if _skin == null or _skin.traced_pair == null or _own_right_holder == null:
+		return
+	_grip = _make_grip()
+	if _grip != null:
+		_grip.close(TracedWeapons.Hand.RIGHT, true, _skin.traced_pair.look.grip_seconds)
+		_grip.snap()
+
+
+## The weapon that is in the right hand anyway (the run's placeholder, or else the skin's own) steps aside while a traced one
+## is there, and is back when that one goes.
 func _make_room_for_traced() -> void:
+	var free := not _traced.holds(TracedWeapons.Hand.RIGHT)
 	if _run_weapon_holder != null and is_instance_valid(_run_weapon_holder):
-		_run_weapon_holder.visible = not _traced.holds(TracedWeapons.Hand.RIGHT)
+		_run_weapon_holder.visible = free
+	elif _own_right_holder != null and is_instance_valid(_own_right_holder) and _skin.weapon_shown_in.is_empty():
+		_own_right_holder.visible = free
+
+
+## A move changed this fighter for good, or not any more: the skin's `changed_look` (waiting clip, light on the arm and the
+## weapon). `instant` = without the light running out, for a fighter that comes to the field already changed. It stays through
+## moves, defeat and revival. A skin without the look ignores it.
+func set_changed(on: bool, instant := false) -> void:
+	if _skin == null or _skin.changed_look == null or _model == null or (_changed == null and not on):
+		return
+	if _changed == null:
+		var weapon: Array[MeshInstance3D] = []
+		if _own_right_holder != null:
+			weapon.assign(_own_right_holder.find_children("*", "MeshInstance3D", true, false))
+		_changed = ChangedBody.new(_skin.changed_look, _toon_meshes, weapon)
+	_changed.set_on(on, instant)
+	_change_idle()
+
+
+func is_changed() -> bool:
+	return _changed != null and _changed.on
+
+
+## A `circuits` cue: the light of the changed look flares. Nothing on a fighter that has not changed.
+func flare_circuits(amount: float, seconds: float) -> void:
+	if _changed != null:
+		_changed.flare(amount, seconds)
 
 
 func _release_look() -> void:
@@ -686,11 +739,26 @@ func set_pair_idle(clip: StringName) -> void:
 	if clip == _pair_clip or _anim == null:
 		return
 	_pair_clip = clip
+	_change_idle()
+
+
+## Works out the waiting clip again: at once when the old one plays, else behind the clip that plays now.
+func _change_idle() -> void:
+	if _anim == null:
+		return
 	var old: StringName = _clips.get(&"idle", &"")
-	_clips[&"idle"] = _resolve_clip(&"idle")
+	var new := _resolve_clip(&"idle")
+	_clips[&"idle"] = new
 	_loop_idle()
-	if _clips[&"idle"] != old and _anim.current_animation == String(old):
+	if new == old:
+		return
+	if _anim.current_animation == String(old):
 		_play_idle()
+	elif _anim.get_queue().has(old):
+		var waiting := _anim.get_queue()
+		_anim.clear_queue()
+		for clip in waiting:
+			_anim.queue(new if clip == old else clip)
 
 
 func _has_clip(kind: StringName) -> bool:
@@ -955,6 +1023,12 @@ func play_now(clip: StringName) -> bool:
 ## when there is no model.
 func model_frame() -> Transform3D:
 	return _model.global_transform if _model != null else global_transform
+
+
+## The clip that just started shows its first pose at once, without the clip switch fade (CameraTrack.body_cuts).
+func cut_to_clip() -> void:
+	if _inertia != null:
+		_inertia.cut()
 
 
 ## Moves the model by `offset` in its own space (a recorded camera's body offset: Star Rail moves or hides
@@ -1405,6 +1479,8 @@ func tick(dt: float) -> void:
 	if _traced != null:
 		_traced.tick(step)
 		_make_room_for_traced()
+	if _changed != null:
+		_changed.tick(step)
 	_update_face_shadow()
 
 

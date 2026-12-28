@@ -31,17 +31,17 @@ they name starts again.
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
-| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 of 2 |
+| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 joined. Run 2 of 2: fire at the fists, bigger crossed blades, more dust after the first two hits |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
-| A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
-| A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Run 1 of 2: the swords first, then the shots |
+| A16 Alice: fluid body movement in every move | RUNNING | helper-4 | Opus | Run 1 of 2: basic, light and heavy first, then idle, hit, defeat, victory; the ultimate last |
+| A1 Archer's ultimate, with the right swords | FOR OWNER | joined | Opus | Both runs done. Film and comparison on the morning page. The rain and the fireball are still weaker than Star Rail's |
 | A2 Madara's ultimate (two meteors) | READY, CHECK FIRST | check | Opus | A15 |
 | A3 Welt's ultimate: what still differs | READY | any | Opus | A11 |
 | A4 Flame Reaver's effects (second phase, real effects and sounds) | READY | helper-6 | Opus | Main is merged in (27 December, the sound lists clashed and were combined). First run an import, then the content check: it couldn't run yet |
 | A5 Flame Reaver's big move, recut | READY | helper-6 | Opus | A4 |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | helper-6 | Opus | A4 |
 | A7 Madara's basic, smirk and idles | READY | check | Opus | A2 |
-| A8 Jotaro's basic | READY | any | Opus | L7 (stills) |
+| A8 Jotaro's basic | READY | any | Opus | L7 is done. Together with L9 |
 | A9 Mash's basic, then light | READY, CHECK FIRST | any | Opus | M3 |
 | A10 Shirou's pipe and reinforced pipe basics | READY, CHECK FIRST | any | Opus | M4 |
 | Archer's and Welt's basic, light, heavy | You looked: better, not fluid enough | | | A11, A13 |
@@ -55,7 +55,7 @@ they name starts again.
 | M1 Kenshiro's mouth faces | FOR OWNER | joined | Opus | Run 1 of 2 done. Pictures on the morning page |
 | M2 Face check for the other heroes | FOR OWNER | joined | Sonnet | List: `docs/research/faces-2026-12-28.md`. Jotaro's and Gintoki's open mouths still look wrong |
 | M3 Mash: shield on the right arm, sword in its scabbard | FOR OWNER | joined | Sonnet | Picture on the morning page. Only the full armour look has a scabbard |
-| M4 Shirou: pipe, glowing circuits, weapon swaps | RUNNING | helper-5 | Opus | Clash with the stand solved, last tests again |
+| M4 Shirou: pipe, glowing circuits, weapon swaps | FOR OWNER | joined | Opus | Picture on the morning page |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
@@ -66,16 +66,16 @@ they name starts again.
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
-| L14 Menu polish: build the rest of the plan | RUNNING | helper-1 | Opus | Slices 1 and 2 joined. Slice 3 (pop-ups, options, pause) built in helper-2, in its last tests. Slice 4 (characters page) running in helper-1. Slices 5 to 7 wait, one helper each |
+| L14 Menu polish: build the rest of the plan | RUNNING | helper-1, helper-2 | Opus | Slices 1 to 4 joined. Slice 5 (into and out of a battle) running in helper-2, slice 6 (the run's screens, look only, no new features) in helper-1. Slice 7 (sounds) waits: it changes the same sound list, and needs your ears |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
 | L4 One sound, subtitle and face list per hero | READY, CHECK FIRST | any | Sonnet | Nothing else writing those lists |
 | L5 Loose ends in the screens | READY, CHECK FIRST | any | Sonnet | Also: the game sometimes logs \"Can't play finished Tween\" (`_clock_tween` in `game/battle/combatant_view.gd`); harmless so far |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | DONE | in `inbox/kenshiro/references/` | Sonnet | 18 sheets, 13 clips, 9 stills, 8 techniques, his lines with translation. Sound not checked |
-| L7 Jotaro: references, voices, sounds | RUNNING | helper-4 | Sonnet | |
+| L7 Jotaro: references, voices, sounds | FOR OWNER | joined | Sonnet | Nobody has listened yet; the hurt and defeat grunts are the least sure |
 | L8 Jotaro: the stand shows only during his moves | FOR OWNER | joined | Sonnet | Picture on the morning page |
-| L9 Jotaro: kit data | READY | any | Sonnet | |
+| L9 Jotaro: kit data | READY | any | Sonnet | Goes in together with A8: the old moves have other hit counts |
 | L10 Mash: her sounds and camera play with no target | DONE | in main | Sonnet | Was already built on 26 December (`c170521a`); its test passed again on 28 December |
 | L11 Shirou: references | DONE | in main | Sonnet | Was already collected: every item of the plan's list is in `inbox/shirou/references/` |
 | Menus (all 9 parts of the menu plan) | You looked: good start, not polished enough | | | L13, L14 |

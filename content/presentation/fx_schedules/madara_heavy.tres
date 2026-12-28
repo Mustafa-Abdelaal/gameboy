@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://content/presentation/effects/madara_heavy_flash.tscn" id="s4"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_pillars.tscn" id="s5"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_dust.tscn" id="s6"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_dust_1.tscn" id="s7"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_dust_2.tscn" id="s8"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/rise_dust.tscn" id="s9"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -81,7 +84,7 @@ weight = &"heavy"
 script = ExtResource("entry")
 preset = &"debris_rocks"
 palette = &"susanoo"
-size = &"S"
+size = &"L"
 direction = &"auto"
 at = "contact+32"
 weight = &"light"
@@ -117,7 +120,7 @@ weight = &"heavy"
 script = ExtResource("entry")
 preset = &"debris_rocks"
 palette = &"susanoo"
-size = &"S"
+size = &"XL"
 direction = &"auto"
 at = "contact+84"
 weight = &"heavy"
@@ -185,10 +188,79 @@ upright = true
 script = ExtResource("entry")
 scene = ExtResource("s6")
 start = 3.03
+seconds = 1.98
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e20"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"susanoo"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+
+[sub_resource type="Resource" id="e21"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"susanoo"
+size = &"M"
+direction = &"auto"
+at = "contact+1"
+weight = &"light"
+
+[sub_resource type="Resource" id="e22"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"susanoo"
+size = &"L"
+direction = &"auto"
+at = "contact+33"
+weight = &"light"
+
+[sub_resource type="Resource" id="e23"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+palette = &"susanoo"
+size = &"XL"
+direction = &"auto"
+at = "contact+85"
+weight = &"heavy"
+
+[sub_resource type="Resource" id="e24"]
+script = ExtResource("entry")
+scene = ExtResource("s7")
+start = 1.62
+seconds = 1.38
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e25"]
+script = ExtResource("entry")
+scene = ExtResource("s8")
+start = 2.15
 seconds = 1.48
 attach = 1
 upright = true
 
+[sub_resource type="Resource" id="e26"]
+script = ExtResource("entry")
+scene = ExtResource("s9")
+start = 0.42
+seconds = 1.28
+upright = true
+
+[sub_resource type="Resource" id="e27"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+palette = &"susanoo"
+size = &"L"
+direction = &"auto"
+at = "contact-70"
+weight = &"light"
+on = &"hero"
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27")])

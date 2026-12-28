@@ -31,6 +31,11 @@ extends Resource
 ## Where the source clip's top bone puts the body per frame (Star Rail hides or moves the whole body with it,
 ## and our clips drop that bone). Empty = the body stays where it stands.
 @export var body_offsets := PackedVector3Array()
+## From this frame on camera and body are measured from the middle of the enemies instead of from the hero (0 = never).
+## Star Rail records its later shots round the enemies; the way to them is longer in our arena.
+@export var at_enemies_from := 0
+## The body takes the clip's first pose at once, as the camera cuts too. False = it glides there from its last pose.
+@export var body_cuts := false
 
 
 func frame_count() -> int:
@@ -97,10 +102,17 @@ func body_offset_at(t: float) -> Vector3:
 	return body_offsets[i].lerp(body_offsets[j], w)
 
 
+## What is added to the camera's and the body's place `t` seconds in: `to_enemies` (the middle of the enemies in the
+## character's space) once the shots are measured from them (see `at_enemies_from`).
+func shift_at(t: float, to_enemies: Vector3) -> Vector3:
+	var f := int(floor(_skipped(clampf(t * float(maxi(fps, 1)), 0.0, float(maxi(frame_count() - 1, 0))))))
+	return to_enemies if at_enemies_from > 0 and f >= at_enemies_from else Vector3.ZERO
+
+
 ## The pose `t` seconds in, placed in the world by `frame` (the character model's global transform).
-func world_pose(frame: Transform3D, t: float) -> CameraPose:
+func world_pose(frame: Transform3D, t: float, to_enemies := Vector3.ZERO) -> CameraPose:
 	var local := pose_at(t)
-	var pos := frame * local.position
+	var pos := frame * (local.position + shift_at(t, to_enemies))
 	var dir := (frame.basis.orthonormalized() * (local.look - local.position)).normalized()
 	return CameraPose.make(pos, pos + dir, local.roll, local.fov)
 
@@ -119,6 +131,8 @@ func problems() -> Array[String]:
 		out.append("camera track %s: body_offsets must be empty or have one entry per frame" % id)
 	if end_frame < 0 or (end_frame > 0 and end_frame >= n):
 		out.append("camera track %s: end_frame %d is outside the track" % [id, end_frame])
+	if at_enemies_from != 0 and not cuts.has(at_enemies_from):
+		out.append("camera track %s: at_enemies_from %d must be a cut" % [id, at_enemies_from])
 	for c in cuts:
 		if c <= 0 or c >= n:
 			out.append("camera track %s: cut at frame %d is outside the track" % [id, c])

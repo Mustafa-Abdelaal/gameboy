@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Noise_106.png" id="e0"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_beam.gdshader" id="e1"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_crown.gdshader" id="e2"]
+
+[sub_resource type="QuadMesh" id="quad"]
+
+
+[sub_resource type="ShaderMaterial" id="beam"]
+render_priority = 6
+shader = ExtResource("e1")
+shader_parameter/noise = ExtResource("e0")
+
+[sub_resource type="MultiMesh" id="mm_Beams"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("quad")
+instance_count = 14
+buffer = PackedFloat32Array(1.2472, 0.65935, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.0, 0.32, 0.46301, 0.7, 1.3606, 0.61014, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.07, 0.25, 0.37331, 1, 0.6803, 1.4958, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.07, 0.25, 0.13854, 0.8, 0.6803, -3.1295, 0.0, 0.13626, 0.0, 1.4543, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.08, 0.24, 0.86656, 0.6, 0.90706, -3.1295, 0.0, 0.13626, 0.0, 2.437, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.06, 0.26, 0.0064351, 0.55, 0.90706, 2.7752, 0.0, 0.13626, 0.0, 2.1422, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.08, 0.24, 0.50278, 0.5, 1.0204, 2.7752, 0.0, 0.13626, 0.0, 0.76647, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.07, 0.25, 0.8983, 0.6, 1.0204, -1.1612, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.08, 0.24, 0.080815, 0.35, 0.6803, -0.47237, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.09, 0.23, 0.55427, 0.45, 0.79368, -3.1295, 0.0, 0.13626, 0.0, 0.37341, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.08, 0.24, 0.61665, 0.7, 0.79368, 2.7752, 0.0, 0.13626, 0.0, -0.11792, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.07, 0.25, 0.040896, 0.55, 0.79368, -2.0469, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.1, 0.22, 0.37902, 0.4, 0.79368, 2.3815, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.1, 0.22, 0.70348, 0.4, 0.52156, 0.019682, 0.0, 0.13626, 0.0, 2.7318, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.1, 0.22, 0.45202, 0.5)
+
+[sub_resource type="ShaderMaterial" id="crown"]
+render_priority = 7
+shader = ExtResource("e2")
+
+[sub_resource type="MultiMesh" id="mm_Crowns"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("quad")
+instance_count = 3
+buffer = PackedFloat32Array(1.7007, 0.0, 0.0, 0.13626, 0.0, 1.1338, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.0, 0.3, 0.72507, 0.0, 2.6078, 0.0, 0.0, 0.13626, 0.0, 1.7385, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.08, 0.3, 0.15716, 0.0, 2.8346, 0.0, 0.0, 0.13626, 0.0, 1.8897, 0.0, -0.82391, 0.0, 0.0, 1, -3, 0.18, 0.3, 0.23801, 0.0)
+
+[sub_resource type="Animation" id="play"]
+length = 0.32
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Beams:material_override:shader_parameter/t")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.32]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crowns:material_override:shader_parameter/t")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.32),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.32]
+}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherUltFan" type="Node3D"]
+
+[node name="Beams" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("beam")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Beams")
+
+[node name="Crowns" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("crown")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Crowns")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("clips")
+}
+autoplay = "play"

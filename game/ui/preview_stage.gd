@@ -162,6 +162,7 @@ func _play_idle(model: Node3D, skin: SkinData) -> void:
 		if clip != &"" and player.has_animation(clip):
 			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 			player.play(clip)
+			player.advance(0.0)  # take the pose now, or the first frame shows the arms stretched out
 			return
 
 
@@ -239,10 +240,11 @@ func zoom_by(factor: float, min_zoom: float = 0.4, max_zoom: float = 3.0) -> voi
 
 
 ## Moves the frame closer by `factor` and keeps its top edge, so the head stays in and the feet go out.
-func look_closer(factor: float) -> void:
+## `headroom` leaves that share of the frame free above.
+func look_closer(factor: float, headroom := 0.0) -> void:
 	if _cam == null or factor <= 0.0:
 		return
 	var size := _base_cam_size / factor
-	_cam.position.y += (_base_cam_size - size) / 2.0
+	_cam.position.y += (_base_cam_size - size) / 2.0 + size * headroom
 	_base_cam_size = size
 	_cam.size = size / _zoom
