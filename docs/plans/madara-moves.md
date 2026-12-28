@@ -140,5 +140,14 @@ sways even while he only talks, the hands rise into a sign without stopping, and
 | Heavy | 0.4-1.15 and after each blow | body stops 6 times (0.63 s), cape with it | slow weight shift, breath and head; the blows push him less hard to a stop |
 | Heavy | the giant between blows | arms held in one identical pose | arms sway and sink a little while they wait; blades land on the same frames |
 | Heavy | six camera moves | each slows to nothing before the cut (1.0, 1.8, 2.7, 3.5) | every shot is already moving after its cut and still moves into the next |
-| Ultimate | 1.5-6.8 | a statue with one hand up for 5.3 s; everything stands still in 54 pictures | he breathes, sways, his head follows the rocks and the cape blows |
-| Idle, light hit, heavy hit, defeat, victory | | not measured yet | after the four moves, if there is room |
+| Ultimate | 0-0.55 | stands dead, then the fan flicks to his side in 0.2 s (428 degrees a second), then dead again | one soft change of 0.55 s: hips first, then the arm with the fan, then its hand; the left arm is already on its way up |
+| Ultimate | 0.5-1.4 | the left arm goes up in one piece and parks | shoulder, forearm, wrist, fingers one after the other; the chin follows the hand |
+| Ultimate | 1.4-6.8 | a statue with one hand up for 5.4 s, fan arm dead; everything stands still in 51 pictures | the pose stays (he is sure of himself), but his weight goes slowly from leg to leg, he breathes, the raised arm and the fan drift, the head goes on its own time. In the footage of the original (`c1`) the body is calm too, and it is the hair and coat that never rest: soft gusts on him in every shot that shows him |
+| Ultimate | 6.8-8.0 | the arm comes down, he stops at 7.4, then the fan flicks back (570 degrees a second) and he is dead again | the arm comes down and goes on into his idle without a stop between |
+| Ultimate, camera | 1.5-2.1, 5.5-6.7, 6.75-7.8 | five shots do not move at all; the pull back from his face starts at full speed | the still shots creep in slowly; the pull back starts softly. Cuts stay on the same pictures |
+| Idle | loop of 2.3 s | the clip is Star Rail's own but nearly a photo: 1.2 degrees a second on average (Star Rail's other idles: 2.3-4.5) | the same pose with breath, weight going from leg to leg and a slow head, in one loop of 7 s |
+| Idle, arms crossed; idle, fan | 9.3 s; 7 s | dead for 4.2 s and 5.0 s of it | the same breath and weight under them |
+| Light hit | 0-0.5 | trunk and head all peak on the same picture; both arms do not move at all | trunk first, then neck, head, and both arms swing after; still back in the idle at 0.5 |
+| Heavy hit | 0-1.3 | folds, then waits at the bottom (0.33-0.72); every part arrives together | the fold goes on sinking a little, head and arms arrive later, and he rises in a wave from the hips |
+| Defeat | 0-2.2 | knee, trunk and head stop at 2.0 together | trunk before head, last breaths in the held pose |
+| Victory | 0-2.6 | still from 1.67 to the end, fan still for 1.3 s | the look over the shoulder settles slowly, and he keeps breathing to the last picture |
