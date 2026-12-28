@@ -63,7 +63,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | S3 Heroes and enemies: put the real sounds in | DONE | helper-3 | Sonnet | Joined `7e0c6521`. Madara, Archer and Welt go with their animation items; Jotaro's effect sounds wait for his moves |
 | L16 Options: 3D picture at 150%, a switch, on by default | DONE | helper-6 | Sonnet | Joined `d9c0b62a`. Speed not measured in a battle |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
-| L18 Jotaro's time stop (the code) | RUNNING | helper-3 | Opus | after L15, S2 and S3 are joined |
+| L18 Jotaro's time stop (the code) | DONE | helper-3 | Opus | after L15, S2 and S3 are joined |
 | L19 Shirou's own music in battle | RUNNING | helper-5 | Sonnet | started beside L18, no shared files |
 | Kenshiro's kit and moves, Gintoki's kit | LOCKED | | | You write the kit (`pipeline/<hero>/briefs/`) |
 | Sonic, Kurama | LOCKED | | | You write their kits |
