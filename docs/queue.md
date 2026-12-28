@@ -31,7 +31,7 @@ they name starts again.
 | A11 Welt's basic, light, heavy: as fluid as Star Rail, and write down how | FOR OWNER | joined | Opus | Run 1 of 2 done. Films on the morning page, how-to in `docs/animation/fluidity.md` |
 | A12 Madara's light: the cinematic fire | FOR OWNER | joined | Opus | Both runs done. Films and a comparison with the anime on the morning page |
 | A13 Archer's basic, light, heavy: as fluid as Star Rail | FOR OWNER | joined | Opus | Both runs done. Films and a comparison on the morning page |
-| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 of 2, carried on after the PC crash of 28 December |
+| A14 Madara's heavy: Susanoo's look, and hits with weight | RUNNING | check | Opus | Run 1 joined. Run 2 of 2: fire at the fists, bigger crossed blades, more dust after the first two hits |
 | A15 Madara: fluid body movement in every move | READY | check | Opus | A11 and A14 |
 | A16 Alice: fluid body movement in every move | READY | any | Opus | A11 |
 | A1 Archer's ultimate, with the right swords | RUNNING | helper-3 | Opus | Run 2 of 2. Run 1 put the right swords in; several shots still differ |
