@@ -13,13 +13,13 @@ side = 0.65
 height = -0.9
 look_height = 0.0
 look_share = 0.0
-roll_degrees = -14.0
+roll_degrees = -30.0
 fov = 41.0
 path = 0
 ease = 0
 size_from = 0
 from_head = true
-screen_place = Vector2(0.48, 0.9)
+screen_place = Vector2(0.26, 0.9)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
@@ -31,13 +31,13 @@ side = 0.65
 height = -0.9
 look_height = 0.0
 look_share = 0.0
-roll_degrees = -14.0
+roll_degrees = -30.0
 fov = 41.0
 path = 0
 ease = 0
 size_from = 0
 from_head = true
-screen_place = Vector2(0.48, 0.9)
+screen_place = Vector2(0.26, 0.9)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
@@ -49,13 +49,13 @@ side = 0.7
 height = -0.94
 look_height = 0.0
 look_share = 0.0
-roll_degrees = -13.0
+roll_degrees = -29.0
 fov = 41.0
 path = 0
 ease = 5
 size_from = 0
 from_head = true
-screen_place = Vector2(0.44, 0.86)
+screen_place = Vector2(0.23, 0.86)
 
 [resource]
 script = ExtResource("1")

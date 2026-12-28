@@ -17,29 +17,29 @@
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_slash")
 start = 7.27
-seconds = 0.84
+seconds = 0.95
 attach = 5
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_space")
-start = 8.1
-seconds = 0.55
+start = 8.21
+seconds = 0.44
 attach = 5
 offset = Vector3(0.0, 0.0, -7.0)
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_embers")
-start = 8.1
-seconds = 0.55
+start = 8.21
+seconds = 0.44
 attach = 5
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_lens")
-start = 8.12
-seconds = 0.53
+start = 8.22
+seconds = 0.43
 attach = 4
 bone = &"Head"
 
@@ -85,8 +85,8 @@ offset = Vector3(0.0, 0.0, -0.4)
 [sub_resource type="Resource" id="welt_ult_glass_face_entry"]
 script = ExtResource("entry")
 scene = ExtResource("welt_ult_glass_face")
-start = 8.1
-seconds = 0.55
+start = 8.21
+seconds = 0.44
 attach = 5
 
 [resource]

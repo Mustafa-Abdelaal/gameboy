@@ -7,8 +7,8 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 
 uniform sampler2D screen : hint_screen_texture, filter_linear, repeat_disable;
 uniform vec4 magenta : source_color = vec4(0.9, 0.08, 0.92, 1.0);
-uniform vec4 violet : source_color = vec4(0.42, 0.08, 0.85, 1.0);
-uniform vec4 enemy_color : source_color = vec4(1.0, 0.66, 0.05, 1.0);
+uniform vec4 violet : source_color = vec4(0.52, 0.07, 0.7, 1.0);
+uniform vec4 enemy_color : source_color = vec4(1.0, 0.84, 0.02, 1.0);
 uniform float enemy_gain = 14.0;
 uniform float seconds = 1.5;
 
@@ -57,11 +57,11 @@ void fragment() {
 	// The inner ring: thin, white, broken into pieces.
 	float ring_r = 0.35 + (noise2(vec2(a * 3.0 + 9.0, age * 1.5)) - 0.5) * 0.012;
 	float gaps = smoothstep(0.3 + 0.12 * t, 0.42 + 0.12 * t, fbm(vec2(a * 3.4 + 2.0, 4.0 + age * 0.6)));
-	gaps *= 0.35 + 0.65 * smoothstep(0.35, 0.5, noise2(vec2(a * 26.0, 1.0 + age)));
+	gaps *= 0.7 + 0.3 * smoothstep(0.35, 0.5, noise2(vec2(a * 26.0, 1.0 + age)));
 	float strong = 0.45 + 0.55 * smoothstep(-0.5, 0.8, cos(a - 2.7));
 	col += vec3(1.0, 0.86, 1.0) * line(r - ring_r, 0.0028) * 7.0 * gaps * strong;
 	col += vec3(0.9, 0.5, 1.0) * line(r - ring_r * 1.035, 0.0018) * 2.2 * smoothstep(0.5, 0.62, noise2(vec2(a * 9.0, 7.0)));
-	col += violet.rgb * exp(-abs(r - ring_r) / 0.022) * 1.0 * (0.3 + 0.7 * gaps) * strong;
+	col += mix(violet.rgb, magenta.rgb, 0.6) * exp(-abs(r - ring_r) / 0.022) * 1.1 * (0.3 + 0.7 * gaps) * strong;
 
 	// The crescent: several thin lines of light, hot at the flare, thinning to the lower right.
 	vec2 c2 = (place(0.62, 0.31, aspect) - centre);
@@ -80,12 +80,12 @@ void fragment() {
 		float own = (noise2(vec2(a2 * 3.0 + fi * 11.0, fi)) - 0.5) * 0.012;
 		float cut = smoothstep(0.25, 0.5, noise2(vec2(a2 * 7.0 + fi * 5.0, fi * 3.0 + age * 1.5)));
 		float w = 0.0026 + 0.0085 * along;
-		vec3 tone = mix(magenta.rgb * 1.4, vec3(1.0, 0.8, 1.0), clamp(along * 1.4 - fi * 0.06, 0.0, 1.0));
+		vec3 tone = mix(magenta.rgb * 1.4, vec3(1.0, 0.8, 1.0), clamp(along * 1.0 - fi * 0.14, 0.0, 1.0));
 		col += tone * line(r2 - base_r - fi * 0.026 - own, w) * cut * (0.5 + 9.0 * along) * (1.0 - fi * 0.1);
 	}
 	float outside = max(r2 - base_r, 0.0);
 	float inside = max(base_r - r2, 0.0);
-	col += magenta.rgb * exp(-outside / 0.075) * step(base_r, r2) * along * 1.9;
+	col += magenta.rgb * exp(-outside / 0.075) * step(base_r, r2) * along * 2.6;
 	col += magenta.rgb * exp(-inside / 0.05) * step(r2, base_r) * along * 1.3;
 	col += violet.rgb * step(r2, base_r) * step(ring_r, r) * 0.3 * (0.25 + along) * (0.6 + 0.8 * fbm(vec2(a * 2.0, r * 7.0 - age)));
 
@@ -97,7 +97,7 @@ void fragment() {
 	float left = smoothstep(0.1, -0.7, cos(fa - (flare_a + PI) ) * 1.0);
 	col += vec3(1.0, 0.82, 1.0) * exp(-pow(fd / 0.034, 2.0)) * 12.0;
 	col += magenta.rgb * exp(-fd / 0.06) * 2.6 * (0.6 + rays);
-	col += magenta.rgb * exp(-fd / 0.2) * left * smoothstep(0.35, 0.75, rays) * 1.5;
+	col += magenta.rgb * exp(-fd / 0.2) * left * (0.45 + 0.6 * smoothstep(0.35, 0.75, rays)) * 1.4;
 	col += vec3(1.0, 0.45, 0.9) * line(f.y + f.x * 0.06, 0.0035) * exp(-abs(f.x) / 0.12) * 3.0;
 	// A second, smaller one at the right edge.
 	vec2 f3 = rel - (place(0.97, 0.25, aspect) - centre);
@@ -107,7 +107,7 @@ void fragment() {
 	// Inside: black, with olive-grey swirls, short white slivers and thin red arcs from the right.
 	float in_ring = smoothstep(ring_r, ring_r - 0.05, r);
 	float swirl = fbm(vec2(a * 2.0 / TAU * 4.0 + log(r + 0.02) * 2.4, log(r + 0.02) * 5.0 + age * 0.8));
-	col += vec3(0.075, 0.072, 0.06) * pow(smoothstep(0.58, 0.82, swirl), 1.6) * in_ring * smoothstep(0.03, 0.14, r);
+	col += vec3(0.04, 0.038, 0.032) * pow(smoothstep(0.58, 0.82, swirl), 1.6) * in_ring * smoothstep(0.03, 0.14, r);
 	float slice = a / TAU * 46.0;
 	float id = floor(slice);
 	float from_r = 0.08 + 0.42 * hash1(id + 3.0 + floor(age * 5.0 + hash1(id)) * 7.0);
@@ -118,9 +118,13 @@ void fragment() {
 		float fi = float(i);
 		vec2 from = vec2(0.42 - fi * 0.03, (fi - 0.8) * 0.13);
 		vec2 to = vec2(0.1 + fi * 0.05, (fi - 1.0) * 0.055 + 0.01);
+		if (i == 1) { // one reaches in from the flare
+			from = vec2(-0.6, 0.01);
+			to = vec2(-0.17, 0.05);
+		}
 		vec2 b = bolt(rel, from, to, fi * 13.0 + floor(beat / 2.0) * 3.0, 0.075);
 		float shine = 1.0 - 0.75 * b.y;
-		col += vec3(1.0, 0.16, 0.2) * line(b.x, 0.0019) * 3.6 * shine;
+		col += vec3(1.0, 0.12, 0.3) * line(b.x, 0.0026) * 3.6 * shine;
 		col += vec3(0.8, 0.02, 0.14) * exp(-b.x / 0.012) * 0.4 * shine;
 	}
 	// Pink ribbons of light thrown off the ring in the first moments.
@@ -138,12 +142,12 @@ void fragment() {
 	float where_enemy = smoothstep(0.7, 0.78, SCREEN_UV.x) * smoothstep(0.42, 0.5, SCREEN_UV.y);
 	float lit = dot(seen.rgb, vec3(0.4, 0.4, 0.2));
 	float grain = 0.35 + 0.9 * fbm(p * 34.0 + age);
-	col += enemy_color.rgb * smoothstep(0.004, 0.12, lit) * grain * where_enemy * enemy_gain * 0.42;
+	col += enemy_color.rgb * smoothstep(0.004, 0.12, lit) * grain * where_enemy * enemy_gain * 0.65;
 	col += vec3(1.0, 0.9, 0.5) * smoothstep(0.1, 0.45, lit) * grain * where_enemy * enemy_gain * 0.5;
 	// Light it throws around itself, in torn chunks.
 	vec2 e = p - place(0.89, 0.7, aspect);
 	float chunks = smoothstep(0.56, 0.7, fbm(p * 13.0 + vec2(age * 0.4, 0.0)));
-	col += enemy_color.rgb * exp(-dot(e, e) / 0.018) * (0.08 + 1.5 * chunks);
+	col += enemy_color.rgb * exp(-dot(e, e) / 0.018) * (0.12 + 2.4 * chunks);
 
 	// Rocks in front: a crowd along the bottom and in the corners, small ones in between.
 	vec2 lamp = normalize(vec2(0.0001) - rel);

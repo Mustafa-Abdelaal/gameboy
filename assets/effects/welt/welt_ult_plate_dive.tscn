@@ -7,7 +7,7 @@ render_priority = 127
 shader = ExtResource("shader")
 shader_parameter/plate_metres = 0.0
 shader_parameter/gain = 1.0
-shader_parameter/white_at = 1.13
+shader_parameter/white_at = 1.02
 
 [sub_resource type="QuadMesh" id="sheet"]
 material = SubResource("look")

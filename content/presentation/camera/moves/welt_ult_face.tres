@@ -23,7 +23,7 @@ screen_place = Vector2(-0.56, 0.44)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 24
+frame = 20
 anchor = 0
 look_at = 3
 back = 0.68
@@ -41,7 +41,7 @@ screen_place = Vector2(-0.56, 0.44)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 42
+frame = 38
 anchor = 0
 look_at = 3
 back = 1.72
@@ -59,7 +59,7 @@ screen_place = Vector2(-0.29, 0.6)
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 99
+frame = 95
 anchor = 0
 look_at = 3
 back = 1.95

@@ -5,7 +5,7 @@
 [sub_resource type="ShaderMaterial" id="look"]
 render_priority = -5
 shader = ExtResource("shader")
-shader_parameter/glass = Color(0.55, 0.66, 0.98, 1)
+shader_parameter/glass = Color(0.74, 0.7, 0.86, 1)
 shader_parameter/seconds = 1.38
 
 [sub_resource type="QuadMesh" id="sheet"]

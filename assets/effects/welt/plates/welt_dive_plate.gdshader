@@ -7,7 +7,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 
 uniform sampler2D screen : hint_screen_texture, filter_linear, repeat_disable;
 uniform vec4 magenta : source_color = vec4(1.0, 0.07, 0.55, 1.0);
-uniform vec4 violet : source_color = vec4(0.42, 0.08, 0.85, 1.0);
+uniform vec4 violet : source_color = vec4(0.52, 0.07, 0.7, 1.0);
 uniform float white_at = 0.95; // seconds: the fire has filled the picture
 
 // Thin streaks around the point, running outward. q: angle and distance.
@@ -60,7 +60,7 @@ void fragment() {
 		float vio = streaks(ac, r, 58.0, 0.28, 77.0, 2.1, 0.006);
 		float wide = streaks(ac, r, 24.0, 0.55, 15.0, 1.4, 0.05);
 		vec3 sum = vec3(0.9, 0.8, 1.0) * white * 1.1 + vec3(1.0, 0.05, 0.25) * red * 1.3
-				+ vec3(0.55, 0.2, 1.0) * vio * 1.2 + vec3(0.03, 0.03, 0.08) * wide;
+				+ vec3(0.55, 0.2, 1.0) * vio * 1.2 + vec3(0.012, 0.012, 0.03) * wide;
 		col[c] += sum[c];
 	}
 	// Red and magenta lightning that runs out of the point at first.
@@ -77,7 +77,7 @@ void fragment() {
 	col.r += ring_piece(rel, at + split * 2.5, 0.014) * 3.5 * gone;
 	col.g += ring_piece(rel, at, 0.011) * 2.6 * gone;
 	col.b += ring_piece(rel, at - split * 2.5, 0.016) * 3.8 * gone;
-	col += violet.rgb * smoothstep(at, at - 0.3, r) * smoothstep(0.1, -0.7, rel.x) * 0.42 * gone;
+	col += violet.rgb * smoothstep(at, at - 0.3, r) * smoothstep(0.1, -0.7, rel.x) * 0.26 * gone;
 	// The enemy, last seen as broken yellow light.
 	for (int c = 0; c < 3; c++) {
 		vec2 look = SCREEN_UV - (point / vec2(aspect, 1.0) + 0.5);
@@ -88,6 +88,15 @@ void fragment() {
 		float bars = smoothstep(0.35, 0.6, noise2(vec2(look.x * 9.0, look.y * 40.0)));
 		float there = smoothstep(0.72, 0.8, SCREEN_UV.x) * smoothstep(0.42, 0.5, SCREEN_UV.y) * smoothstep(0.5, 0.3, age);
 		col[c] += vec3(1.0, 0.75, 0.06)[c] * lit * bars * there * 5.0;
+	}
+
+	// Broken yellow bars where it was, thrown outward.
+	for (int c = 0; c < 3; c++) {
+		vec2 e = p - place(0.89 + age * 0.12 + (float(c) - 1.0) * split * 1.2, 0.66 + age * 0.12, aspect);
+		e.y += e.x * 0.35;
+		float bars = smoothstep(0.48, 0.62, fbm(vec2(e.x * 5.0 + 3.0, e.y * 34.0 + floor(age * 15.0))));
+		col[c] += vec3(1.0, 0.86, 0.02)[c] * bars * exp(-dot(e * vec2(1.0, 2.2), e * vec2(1.0, 2.2)) / 0.02)
+				* smoothstep(0.45, 0.25, age) * 3.5;
 	}
 
 	// The fire. u runs up and to the right, v across it.
@@ -105,7 +114,7 @@ void fragment() {
 			* smoothstep(reach * 1.2, reach * 0.3, u);
 	float spot = exp(-pow(r / mix(0.016, 0.05, grow), 2.0));
 	float star = max(line(rel.y + rel.x * 0.25, 0.0035) * exp(-abs(rel.x) / 0.022), line(rel.x - rel.y * 0.25, 0.0035) * exp(-abs(rel.y) / 0.03));
-	col += vec3(1.0, 0.15, 0.03) * halo * (0.35 + 0.7 * grow) * (0.75 + torn);
+	col += vec3(1.0, 0.15, 0.03) * halo * (0.3 + 0.45 * grow) * (0.75 + torn);
 	col += vec3(1.0, 0.42, 0.12) * pow(halo, 2.5) * 1.5 * grow;
 	col += vec3(1.0, 0.78, 0.5) * heat * mix(4.0, 11.0, grow);
 	col += vec3(1.0, 0.85, 0.7) * (spot * 9.0 + star * 7.0);

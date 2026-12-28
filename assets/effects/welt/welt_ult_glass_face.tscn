@@ -6,9 +6,9 @@
 render_priority = -5
 shader = ExtResource("shader")
 shader_parameter/glass = Color(0.8, 0.75, 0.9, 1)
-shader_parameter/press = 3.0
-shader_parameter/skin = 0.93
-shader_parameter/seconds = 0.55
+shader_parameter/press = 2.0
+shader_parameter/skin = 0.82
+shader_parameter/seconds = 0.44
 
 [sub_resource type="QuadMesh" id="sheet"]
 material = SubResource("look")
