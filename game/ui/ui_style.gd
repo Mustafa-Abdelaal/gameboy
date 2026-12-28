@@ -161,6 +161,11 @@ const PATH := "res://content/ui/ui_style.tres"  # loaded on first use (a preload
 static var _cached: UiStyle
 
 
+## After a content reload: the next call reads the new file (Content.reload).
+static func forget() -> void:
+	_cached = null
+
+
 static func get_style() -> UiStyle:
 	if _cached == null:
 		_cached = load(PATH) as UiStyle

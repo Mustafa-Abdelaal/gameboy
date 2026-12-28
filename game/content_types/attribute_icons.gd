@@ -16,6 +16,11 @@ static var _cached: AttributeIcons
 @export var letter_share: float = 0.0
 
 
+## After a content reload: the next call reads the new file (Content.reload).
+static func forget() -> void:
+	_cached = null
+
+
 static func get_icons() -> AttributeIcons:
 	if _cached == null:
 		_cached = load(PATH) as AttributeIcons
