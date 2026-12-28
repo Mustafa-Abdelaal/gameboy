@@ -6,62 +6,62 @@
 [sub_resource type="Resource" id="jotaro_stand_appear"]
 script = ExtResource("2_ent")
 key = &"jotaro_stand_appear"
-path = "res://assets/audio/jotaro/sfx/stand_appear.wav"
-volume_db = -6.0
+path = "res://assets/audio/jotaro/sfx/hftf_wmbM_263.ogg"
+volume_db = -7.0
 
 [sub_resource type="Resource" id="jotaro_stand_leave"]
 script = ExtResource("2_ent")
 key = &"jotaro_stand_leave"
-path = "res://assets/audio/jotaro/sfx/stand_leave.wav"
-volume_db = -8.0
+path = "res://assets/audio/jotaro/sfx/hftf_wmbM_274.ogg"
+volume_db = -13.5
 
 [sub_resource type="Resource" id="jotaro_punch_1"]
 script = ExtResource("2_ent")
 key = &"jotaro_punch_1"
-path = "res://assets/audio/jotaro/sfx/punch_1.wav"
-volume_db = -4.0
+path = "res://assets/audio/jotaro/sfx/hftf_wmbM_280.ogg"
+volume_db = -9.0
 
 [sub_resource type="Resource" id="jotaro_punch_2"]
 script = ExtResource("2_ent")
 key = &"jotaro_punch_2"
-path = "res://assets/audio/jotaro/sfx/punch_2.wav"
-volume_db = -3.0
+path = "res://assets/audio/jotaro/sfx/hftf_wmbM_160.ogg"
+volume_db = -4.5
 
 [sub_resource type="Resource" id="jotaro_punch_3"]
 script = ExtResource("2_ent")
 key = &"jotaro_punch_3"
-path = "res://assets/audio/jotaro/sfx/punch_3.wav"
-volume_db = -2.0
+path = "res://assets/audio/jotaro/sfx/hftf_wmbM_231.ogg"
+volume_db = -4.5
 
 [sub_resource type="Resource" id="jotaro_arm_move"]
 script = ExtResource("2_ent")
 key = &"jotaro_arm_move"
-path = "res://assets/audio/jotaro/sfx/arm_move.wav"
-volume_db = -10.0
+path = "res://assets/audio/jotaro/sfx/hftf_wmbM_290.ogg"
+volume_db = -17.0
 
 [sub_resource type="Resource" id="jotaro_time_stop_build"]
 script = ExtResource("2_ent")
 key = &"jotaro_time_stop_build"
-path = "res://assets/audio/jotaro/sfx/time_stop_build.wav"
-volume_db = -5.0
+path = "res://assets/audio/jotaro/sfx/hftf_Uu_Z_001.ogg"
+volume_db = -7.5
 
 [sub_resource type="Resource" id="jotaro_time_stop_hit"]
 script = ExtResource("2_ent")
 key = &"jotaro_time_stop_hit"
-path = "res://assets/audio/jotaro/sfx/time_stop_hit.wav"
-volume_db = -2.0
+path = "res://assets/audio/jotaro/sfx/hftf_YG7z_014.ogg"
+volume_db = 1.0
 
 [sub_resource type="Resource" id="jotaro_stopped_world_tone"]
 script = ExtResource("2_ent")
 key = &"jotaro_stopped_world_tone"
-path = "res://assets/audio/jotaro/sfx/stopped_world_tone.wav"
-volume_db = -8.0
+path = "res://assets/audio/jotaro/sfx/hftf_YG7z_009.ogg"
+volume_db = -21.0
 
 [sub_resource type="Resource" id="jotaro_time_resume"]
 script = ExtResource("2_ent")
 key = &"jotaro_time_resume"
-path = "res://assets/audio/jotaro/sfx/time_resume.wav"
-volume_db = -4.0
+path = "res://assets/audio/jotaro/sfx/hftf_Uu_Z_002.ogg"
+volume_db = -3.0
 
 [sub_resource type="Resource" id="vo_jotaro_vo_hurt"]
 script = ExtResource("2_ent")
