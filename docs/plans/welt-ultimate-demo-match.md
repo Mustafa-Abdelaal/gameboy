@@ -71,3 +71,42 @@ All paths under `assets/effects/welt/textures/` or `meshes/`, prefix `Eff_` left
 ## Jobs, in order
 
 1. Retime: timeline, clip ends, hit timing, camera shots. 2. Sound from the demo (in parallel with 1). 3. Effects for beats 2-5 (cane glow, star space, hand burst, new black hole). 4. Effects for beats 6-8 plus the colour split. 5. Effects for beats 9-13. 6. Final review and a full-move strip against the demo.
+
+## Shot table, 28 December (queue item A3, run 1)
+
+The 18 differences found on 26 December, sorted by how much each one shows. First the shots and where
+Welt stands in the picture, then background and light, then effects. Times are the demo's seconds; ours
+is 0.85 s later. "Head at 22 / 15" means 22% from the left edge and 15% from the top edge.
+State: open, partly (made better on 26 December, still different), closed.
+
+### Shots and framing
+
+| Point | State | The film shows | Ours shows | Ours will show |
+|---|---|---|---|---|
+| 14 First arena shot (1.10-2.48) | open | Seen from behind his right side, thighs up, head at 22 / 15, face in profile, the enemy at 50-60% across | Exactly from behind, waist up, head at 27% | Camera moved round to his side, further back, head pinned at 22 / 15 |
+| 9 Casting shot (2.48-3.20) | open | Very close, from below, strongly tilted, head at 70 / 8 and cut by the edge, hand at 58 / 40, cane from the lower left corner, body cut at the thigh, dark red coat | Whole upper body to the thigh, smaller, pale pink coat | Camera closer and lower, more tilt, head pinned at 70 / 8, dark red light |
+| 13 Hand on the face (7.25-7.57) | open | Almost black figure, big head at 22 / 28, only the glasses glow, dark violet space with small red motes | Bright lilac coat and skin, red and blue star clouds | Same place in the picture, almost no light on him, dark violet space |
+| 6 Black hole (3.45-4.90) | open | Bigger than the screen and off centre: inner circle at 66 / 24 running off the top, thin crescent from a flare at 31 / 23 to the bottom at 63 / 87, red lightning arcs | One whole ring, a thick white-pink crescent, red veins and white ticks in the middle | The film's sizes and places, thin crescent, no ticks, a few red arcs |
+| 7 Enemy pulled in (3.6-5.1) | open | An enemy drawn in yellow lines at 87 / 67, lower right | Nothing | A yellow-lined figure at the same place, pulled inwards |
+| 8 Rocks (3.8-4.9) | open | Many small rocks crowding the lower edge | Few large dark ones | More and smaller, along the lower edge |
+
+### Background and light
+
+| Point | State | The film shows | Ours shows | Ours will show |
+|---|---|---|---|---|
+| 1 Arena colour | open | Neutral dark night, dark blue sky, his coat grey-white | Everything violet and pink | A neutral dark night light; his coat keeps its colours |
+| 17 Opening | open | The arena simply darkens into the card | A black band with a purple edge wipes across | No band, only the darkening |
+
+### Effects
+
+| Point | State | The film shows | Ours shows | Ours will show |
+|---|---|---|---|---|
+| 10 Lightning (2.5-3.2) | open | Thick, branching, magenta-white, across the whole picture | Few thin short lines | Bolts two to three times as large that live longer |
+| 11 Hand burst (3.20-3.45) | open | White with blurred magenta rays and colour fringes, then hot pink-red | Flat pink | White first, then hot pink with rays and stronger colour split |
+| 15 Cane glow (1.2-2.4) | open | A long magenta sweep of light, low on the left | Faint pink specks | A long bright sweep in the same place |
+| 12 Slash (6.42-7.25) | partly | Curved blade with a ragged grainy strip under it | Straight, smooth and pale | Torn, darker underside with many dark flecks |
+| 5 Bar on black (6.30-6.42) | open | Pure white, thin, both ends visible | Grey, twice as wide, runs off the picture | Pure white, half as wide, both ends inside |
+| 2, 3 Dive (4.9-5.8) | partly | Dense streaks, torn flame pouring up and right | Round ball of fire, thin streaks | Run 2 |
+| 4 Whiteout (5.8-6.25) | partly | Bright white with orange rays | Close, a little grey | Run 2 |
+| 16 First number | open | 160 at the lower right, by the enemy | 176, left of the middle | Run 2: the numbers are placed by shared code |
+| 18 Splash card | partly | Small dark red ribbons | Larger, redder lightning | Run 2 |
