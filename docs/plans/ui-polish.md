@@ -178,6 +178,11 @@ unchanged.
 a soft tail), a quiet hum under the main menu, music that dips during a wipe. Done when: the owner has listened to a film with all
 menu sounds at normal volume and nothing sticks out.
 
+**Slice 6: the run's screens. Built 28 December.** Look only (`game/run_ui/`, `content/ui/ui_theme.tres`;
+stills `reports/morning/2026-12-28/run_screens_after.png` and `run_screens_1280x720.png`). Left over: text-heavy
+weapon and hero cards stay upright because leaning edges cut their words; the travelling gold bar is only on the
+difficulty list; the hub's 3D board panel is still a flat grey box; no new sounds were added.
+
 Shot table for slice 6 (stills: `reports/morning/2026-12-28/run_screens_before.png`), most out of place first:
 
 | Screen | Ours before | Ours after |
