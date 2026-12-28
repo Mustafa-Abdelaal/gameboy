@@ -5,6 +5,7 @@ extends Button
 ## Look only; the screen decides what a click does.
 
 var _selected := false
+var _lean := false  # icon cards lean; text-heavy ones stay upright so the words fit
 var _cfg: HubPresentationConfig
 var _fill: Color
 var _selected_fill: Color
@@ -14,8 +15,10 @@ var _selected_fill: Color
 static func make(config: HubPresentationConfig, size: Vector2, character: CharacterData, rank: int, lines: Array = [], max_rank := 0) -> HubCard:
 	var card := HubCard.new()
 	card._cfg = config
+	card.set_meta("no_fx", true)  # its border answers instead of a straight accent bar
 	card.custom_minimum_size = size
 	card.focus_mode = Control.FOCUS_NONE
+	card._lean = true
 	card._fill = config.card_color if character != null else config.card_empty_color
 	card._selected_fill = config.card_selected_color
 	card._paint()
@@ -42,6 +45,7 @@ static func make(config: HubPresentationConfig, size: Vector2, character: Charac
 static func make_text(config: HubPresentationConfig, size: Vector2, title: String, lines: Array = [], title_color := Color.WHITE, top_align := false) -> HubCard:
 	var card := HubCard.new()
 	card._cfg = config
+	card.set_meta("no_fx", true)  # its border answers instead of a straight accent bar
 	card.custom_minimum_size = size
 	card.focus_mode = Control.FOCUS_NONE
 	card._fill = config.card_color
@@ -87,8 +91,8 @@ func set_selected(on: bool) -> void:
 
 
 func _paint() -> void:
-	var normal := _box(_selected_fill if _selected else _fill, 4 if _selected else 1, Color(1, 0.85, 0.2) if _selected else Color(1, 1, 1, 0.2))  # tune-ok: look only
-	var hover := _box((_selected_fill if _selected else _fill).lightened(0.12), 2, Color(1, 1, 1, 0.6))  # tune-ok: look only
+	var normal := _box(_selected_fill if _selected else _fill, 4 if _selected else 1, UiStyle.get_style().accent if _selected else Color(1, 1, 1, 0.2))  # tune-ok: look only
+	var hover := _box((_selected_fill if _selected else _fill).lightened(0.12), 3, UiStyle.get_style().accent)  # tune-ok: look only
 	add_theme_stylebox_override("normal", normal)
 	add_theme_stylebox_override("hover", hover)
 	add_theme_stylebox_override("pressed", hover)
@@ -99,7 +103,7 @@ func _paint() -> void:
 func _box(color: Color, border: int, border_color: Color) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = color
-	sb.set_corner_radius_all(_cfg.card_corner_radius)
+	sb.skew = Vector2(UiStyle.get_style().slant if _lean else 0.0, 0.0)
 	sb.set_border_width_all(border)
 	sb.border_color = border_color
 	return sb

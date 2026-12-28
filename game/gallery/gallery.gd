@@ -125,7 +125,10 @@ func _show_tab(weapons: bool) -> void:
 		control.visible = not weapons
 	for control: Control in [_weapon_scroll, _weapon_view, _weapon_panel]:
 		control.visible = weapons
-	_hints.show_texts(WEAPON_KEYS if weapons else _hero_keys, WEAPON_PAD if weapons else _hero_pad)
+	if weapons:
+		_hints.show_texts(WEAPON_KEYS, WEAPON_PAD)
+	else:
+		_show_hero_hints()
 	var filters := not weapons and not _chips.chips().is_empty()
 	_chips.visible = filters
 	_chip_name.visible = filters
@@ -230,6 +233,8 @@ func _show(hero: CharacterData) -> void:
 	_looks.visible = not _weapons_open and HeroLooks.has_choice(hero)
 	if _looks.visible:
 		_looks.text = "Looks %d" % hero.skins.size()
+	if not _weapons_open:
+		_show_hero_hints()
 
 
 ## Where "back to the grid" leads from the side buttons, the tabs and the chips.
@@ -334,6 +339,10 @@ func _step(side: Side) -> void:
 		var to := from.find_valid_focus_neighbor(side)
 		if to != null:
 			to.grab_focus()
+
+
+func _show_hero_hints() -> void:
+	_hints.show_texts(LookPicker.hints_for(_shown, _hero_keys), LookPicker.hints_for(_shown, _hero_pad))
 
 
 ## The screen's own buttons, as on team select. Seen before the focused control, so Tab does not
