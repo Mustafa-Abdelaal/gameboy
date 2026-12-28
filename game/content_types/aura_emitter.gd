@@ -22,6 +22,8 @@ extends Resource
 @export var color_young: Color = Color.WHITE
 @export var color_mid: Color = Color.WHITE
 @export var color_old: Color = Color(1, 1, 1, 0)
+## The puffs move with the bone (or the blade), so a fast swing takes its fire along. Off = they stay where they were born.
+@export var follow: bool = false
 
 
 func validate() -> PackedStringArray:

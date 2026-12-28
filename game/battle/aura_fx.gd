@@ -59,7 +59,7 @@ static func _particles(e: AuraEmitter, mesh: Mesh, material: Material) -> CPUPar
 	p.material_override = material
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	p.top_level = true
-	p.local_coords = false
+	p.local_coords = e.follow
 	p.amount = e.amount
 	p.lifetime = e.life
 	p.preprocess = e.life
@@ -109,6 +109,8 @@ func _process(delta: float) -> void:
 				node.emission_box_extents = Vector3(e.radius, e.radius, length * 0.5)  # tune-ok
 				# Up stays the world's up, whatever way the box lies.
 				node.direction = node.global_basis.inverse() * Vector3.UP
+				if e.follow:
+					node.gravity = node.direction * e.rise
 		node.global_position = at + e.offset
 	if _light != null:
 		var wave := 0.5 + 0.25 * sin(_t * _look.flicker_speed * TAU) + 0.25 * sin(_t * _look.flicker_speed * 2.7)  # tune-ok

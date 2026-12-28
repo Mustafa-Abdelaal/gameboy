@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_death.tscn" id="death_scene"]
 
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_erupt.tscn" id="appear_scene"]
+[ext_resource type="Script" path="res://game/content_types/skin_recolour.gd" id="recolour"]
+[ext_resource type="Script" path="res://game/content_types/recolour_part.gd" id="part"]
 
 [sub_resource type="Resource" id="appear"]
 script = ExtResource("mfx")
@@ -28,6 +30,28 @@ script = ExtResource("mfx")
 scene = ExtResource("death_scene")
 seconds = 3.2
 delay = 0.25
+
+[sub_resource type="Resource" id="dye_body"]
+script = ExtResource("part")
+mesh_name = "Body"
+dyes = {
+0: Color(0.58, 0.58, 0.62, 0.9),
+2: Color(0.5, 0.5, 0.54, 1),
+4: Color(0.58, 0.58, 0.62, 0.9),
+5: Color(0.78, 0.78, 0.8, 0.8)
+}
+
+[sub_resource type="Resource" id="dye_cloak"]
+script = ExtResource("part")
+mesh_name = "Cloak"
+dyes = {
+0: Color(0.55, 0.55, 0.6, 1),
+4: Color(0.5, 0.5, 0.55, 1)
+}
+
+[sub_resource type="Resource" id="dyes"]
+script = ExtResource("recolour")
+parts = Array[ExtResource("part")]([SubResource("dye_body"), SubResource("dye_cloak")])
 
 [resource]
 script = ExtResource("script")
@@ -43,7 +67,7 @@ front_depth = 1.05
 stand_forward = 2.0
 tint_model = false
 toon_preset = ExtResource("toon")
-phase_rims = Array[Color]([Color(0.72, 0.68, 0.95, 0.35), Color(0.85, 0.5, 1.5, 1)])
+phase_rims = Array[Color]([Color(0.6, 0.62, 0.8, 0.25), Color(0.7, 0.4, 1.4, 0.7)])
 phase_emit = Array[float]([1.0, 1.5])
 telegraph_rim = Color(1.25, 0.22, 0.3, 1)
 back_glow = Color(0.24, 0.55, 0.68, 0.6)
@@ -120,3 +144,4 @@ moment_voice_sounds = {
 hurt_sound = &"fr_vo_hurt"
 hurt_heavy_sound = &"fr_vo_hurt_heavy"
 defeat_sound = &"fr_die"
+recolour = SubResource("dyes")
