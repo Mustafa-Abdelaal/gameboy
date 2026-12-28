@@ -5,10 +5,16 @@
 [resource]
 render_priority = 2
 shader = ExtResource("1_57si6")
-shader_parameter/edge_color = null
-shader_parameter/body_color = null
-shader_parameter/old_color = null
+shader_parameter/floor_y = null
+shader_parameter/full_height = null
+shader_parameter/ground_from = null
+shader_parameter/ground_to = null
+shader_parameter/pale_color = null
+shader_parameter/mid_color = null
+shader_parameter/rag_color = null
 shader_parameter/life = null
-shader_parameter/bright = null
+shader_parameter/starts = null
 shader_parameter/lens_free = null
-shader_parameter/strength = null
+shader_parameter/inner = null
+shader_parameter/inner_torn = null
+shader_parameter/outer_torn = null
