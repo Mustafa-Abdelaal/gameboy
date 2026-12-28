@@ -6,19 +6,19 @@
 [node name="FrCopies" type="Node3D"]
 
 [node name="Left" type="Node3D" parent="."]
-transform = Transform3D(3.2878, 0, 1.2001, 0, 3.5, 0, -1.2001, 0, 3.2878, -2.343, 1.3, -11.386)
+transform = Transform3D(4.9317, 0, 1.8002, 0, 5.25, 0, -1.8002, 0, 4.9317, -1.36, 3.45, -18.05)
 script = ExtResource("1")
 skin = ExtResource("2")
 clip = &"imported/Ani_Skill06C"
-at_second = 4.1
-tint = Color(0.3, 0.26, 0.5, 0.26)
+at_second = 5.3
+tint = Color(0.2, 0.15, 0.42, 0.42)
 edge = Color(0.72, 0.62, 1, 1)
 
 [node name="Right" type="Node3D" parent="."]
-transform = Transform3D(3.2878, 0, -1.2001, 0, 3.5, 0, 1.2001, 0, 3.2878, 9.939, 1.3, -6.029)
+transform = Transform3D(3.2878, 0, -1.2001, 0, 3.5, 0, 1.2001, 0, 3.2878, 9.2, 2.7, -5.6)
 script = ExtResource("1")
 skin = ExtResource("2")
 clip = &"imported/Ani_Skill06C"
-at_second = 4.75
-tint = Color(0.3, 0.26, 0.5, 0.26)
+at_second = 5.75
+tint = Color(0.2, 0.15, 0.42, 0.42)
 edge = Color(0.72, 0.62, 1, 1)
