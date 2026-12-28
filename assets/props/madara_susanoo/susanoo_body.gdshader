@@ -6,7 +6,7 @@ render_mode unshaded, cull_back, depth_draw_always, shadows_disabled, ambient_li
 
 uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform vec3 mid_color = vec3(0.092, 0.050, 1.05);
-uniform vec3 deep_color = vec3(0.046, 0.019, 0.27);
+uniform vec3 deep_color = vec3(0.062, 0.029, 0.50);
 uniform vec3 light_color = vec3(0.16, 0.10, 1.7);
 uniform vec3 edge_color = vec3(0.10, 0.90, 4.5);
 uniform float solid : hint_range(0.0, 1.0) = 0.93;
@@ -38,7 +38,7 @@ void fragment() {
 	vec3 p = rest * vec3(streaks.x, streaks.y, streaks.x) - vec3(0.0, TIME * drift * streaks.y, 0.0);
 	float lumps = cloud(p * 0.62 + 3.0) - 0.5;
 	// how far a point is inside the dark tone, above 0: dark
-	float dark = lumps * 2.4 - 0.62;
+	float dark = lumps * 2.4 - 0.78;
 	dark = max(dark, -up - 0.30 + lumps * 1.1);
 	float neck = 1.0 - smoothstep(1.4, 1.9, abs(rest.x));
 	float edge = brow + 0.30 * cos(rest.x * 2.4) + lumps * 0.9 - (rest.z < 0.0 ? 1.6 : 0.0);

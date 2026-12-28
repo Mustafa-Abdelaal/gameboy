@@ -43,9 +43,11 @@ const ARM_FLAMES := {
 ## The loose scraps beside the waist, metres: sideways, from, to, half width.
 const WAIST_FLAMES: Array[Array] = [[3.0, 0.2, 5.4, 1.2], [-3.0, 0.0, 4.8, 1.3]]
 ## The torn flames that stand on its shoulders, metres from the chest bone: sideways, from, to, half width.
-const SHOULDER_FLAMES: Array[Array] = []
+const SHOULDER_FLAMES: Array[Array] = [[3.5, 0.9, 4.7, 1.25], [-3.5, 0.8, 4.4, 1.25], [2.1, 1.5, 4.0, 0.8], [-2.3, 1.5, 4.2, 0.8]]
 ## The flames of the back pair of arms are this much of the front pair's width.
 const BACK_FLAMES := 0.5
+## The eyes fill the outlined rings drawn round them: this much bigger than the model's own.
+const EYE_SIZE := 1.24
 ## How many steps a blade's sheet has along it, so that it can bend.
 const BLADE_STEPS := 40
 ## How big the flames round the arms are while it holds blades (1 = the big ones of the hand signs).
@@ -84,7 +86,10 @@ func _initialize() -> void:
 			continue
 		var source := _mesh_of(node)
 		var skin: Skin = node.get("skin")
-		var mesh := _save_mesh(source.surface_get_arrays(0), key, key.to_lower())
+		var arrays := source.surface_get_arrays(0)
+		if key == "Eyes":
+			_grow_eyes(arrays)
+		var mesh := _save_mesh(arrays, key, key.to_lower())
 		total += _triangles(mesh)
 		var piece := _piece(bones, root, key, mesh)
 		if skin != null:
@@ -200,6 +205,19 @@ func _sheet(from: Vector3, to: Vector3, half_width: float, steps: int, birth: fl
 	arrays[Mesh.ARRAY_TEX_UV2] = births
 	arrays[Mesh.ARRAY_INDEX] = faces
 	return arrays
+
+
+## Each of the four eyes grows about its own middle: left or right, front or back.
+func _grow_eyes(arrays: Array) -> void:
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var boxes := {}
+	for p in points:
+		var eye := Vector2(signf(p.x), signf(p.z))
+		boxes[eye] = (boxes[eye] as AABB).expand(p) if boxes.has(eye) else AABB(p, Vector3.ZERO)
+	for i in points.size():
+		var middle := (boxes[Vector2(signf(points[i].x), signf(points[i].z))] as AABB).get_center()
+		points[i] = Vector3(lerpf(middle.x, points[i].x, EYE_SIZE), lerpf(middle.y, points[i].y, EYE_SIZE), points[i].z)
+	arrays[Mesh.ARRAY_VERTEX] = points
 
 
 func _save_mesh(arrays: Array, key: String, file: String) -> ArrayMesh:

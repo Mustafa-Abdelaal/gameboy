@@ -222,6 +222,8 @@ KNOBS = {
 TRAILS = [("BackL", -7, 9, 2.6), ("BackR", 25, 43, 2.6), ("FrontL", 77, 104, 2.6), ("FrontR", 77, 104, 2.6)]
 TRAIL_STEPS = 16        # points of a trail per frame of the clip
 TRAIL_ACROSS = 10
+# points before and after over which a trail is rounded: the clip has 30 poses a second, and a fast cut would show corners
+TRAIL_ROUND = 10
 
 
 def clip_seconds(plan_frame):
@@ -384,6 +386,17 @@ def blade_point(pose, cache, arm, y):
     return add(add(at, turn(turned, middle(y))), (0.0, 0.0, pose["glide"]))
 
 
+def rounded(rows):
+    """The same trail without corners. Its two ends stay where the blade is."""
+    made = []
+    for i, (t, _) in enumerate(rows):
+        reach = min(TRAIL_ROUND, i, len(rows) - 1 - i)
+        near = [(1 + math.cos(math.pi * j / (reach + 1)), rows[i + j][1]) for j in range(-reach, reach + 1)]
+        whole = sum(w for w, _ in near)
+        made.append([t, [[round(sum(w * row[k][x] for w, row in near) / whole, 3) for x in range(3)] for k in range(TRAIL_ACROSS + 1)]])
+    return made
+
+
 def main():
     count = round(clip_seconds(END) * FPS)
     poses = []
@@ -409,7 +422,7 @@ def main():
             t = first + (final - first) * i / steps
             pose, cache = pose_at(plan_frame(t), t)
             rows.append([round(t, 4), [[round(x, 3) for x in blade_point(pose, cache, arm, root + (TIP - root) * k / TRAIL_ACROSS)] for k in range(TRAIL_ACROSS + 1)]])
-        trails.append(rows)
+        trails.append(rounded(rows))
     blows = [round(clip_seconds(at), 4) for at in FREEZES]
     out = {"fps": FPS, "length": count / FPS, "blows": blows, "glide": [round(p["glide"], 4) for p, _ in poses], "bones": bones, "trails": trails,
            "held": {b: [round(x, 5) for x in q] for b, q in HELD.items() if any(b.startswith(a) for a in ARMS) and b not in moving},

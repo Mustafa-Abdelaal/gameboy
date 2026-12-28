@@ -5,7 +5,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 
 // the second of the clip that is showing
 instance uniform float moment = -10.0;
-uniform vec3 edge_color = vec3(1.6, 3.6, 4.4);
+uniform vec3 edge_color = vec3(0.24, 1.75, 3.1);
 uniform vec3 body_color = vec3(0.01, 0.16, 2.3);
 uniform vec3 old_color = vec3(0.02, 0.0, 1.2);
 // seconds a stretch of the trail lives, and how much of it is the bright front
@@ -37,7 +37,7 @@ void fragment() {
 	float body = smoothstep(gone * 0.95 - 0.10, gone * 0.95 + 0.30, thread * 0.85 + tipward * 0.45);
 	float front = exp(-age / bright);
 	// blue and see-through; only the line right behind the blade and the way of the tip are pale
-	float pale = max(front, tipward * (1.0 - gone) * (0.35 + 0.5 * thread));
+	float pale = max(front, tipward * (1.0 - gone) * (0.25 + 0.4 * thread));
 	ALBEDO = mix(mix(body_color, old_color, smoothstep(0.1, 0.8, gone)), edge_color, pale);
 	ALPHA = reach * body * (1.0 - gone) * mix(strength * (0.45 + 0.55 * thread), 0.95, pale) * smoothstep(lens_free.x, lens_free.y, length(VERTEX));
 }

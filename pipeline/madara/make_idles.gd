@@ -148,8 +148,8 @@ func _command(at: float) -> void:
 	var lift := 0.45 * lift_1 + 0.6 * lift_2 + lift_3
 	var press := 0.55 * press_1 + 0.75 * press_2 + press_3
 	# he never stands like a statue: breath, and his weight going slowly from one leg to the other
-	var breath := sin(at / 60.0 * TAU * 0.55)
-	var sway := sin(at / 60.0 * TAU * 0.36 + 0.8)
+	var breath := sin(at * TAU * 0.55)
+	var sway := sin(at * TAU * 0.36 + 0.8)
 	# his idle holds this arm out to the side, which reads as a wave: in the heavy it hangs, and only the forearm lifts
 	var held := _rise(at, -96.0, -90.0)
 	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.22, 0.72, 0.66), lift).slerp(Vector3(0.25, -0.60, 0.76), press)
