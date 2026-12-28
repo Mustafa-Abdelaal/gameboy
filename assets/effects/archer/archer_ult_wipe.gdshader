@@ -29,7 +29,7 @@ void fragment() {
 	float lines = at.y - at.x * slant + 0.02 * sin(at.x * 5.0);
 	// racing past: everything soft along the way it flies, a bright cyan flat with one white streak above and a white one below
 	float fine = 0.5 + 0.5 * sin(lines * 90.0 + sin(at.x * 3.0) * 1.5);
-	vec3 whole = mix(bright, deep, band(lines, 0.2, 0.5, 0.12)) * (0.92 + 0.12 * fine);
+	vec3 whole = mix(bright, deep, band(lines, 0.2, 0.5, 0.12)) * (0.97 + 0.04 * fine);
 	whole = mix(whole, pale, (1.0 - smoothstep(-0.02, 0.1, lines)) * 0.9);
 	whole = mix(whole, pale, band(lines, 0.6, 0.86, 0.07));
 	whole = mix(whole, deep * 0.55, smoothstep(0.86, 1.1, lines) * 0.6);

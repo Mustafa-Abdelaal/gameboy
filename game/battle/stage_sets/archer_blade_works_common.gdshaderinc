@@ -34,11 +34,11 @@ uniform sampler2D cloud_map : filter_linear_mipmap, repeat_enable;
 uniform float cloud_low = 0.32;                  // the darkest and the lightest the picture gets
 uniform float cloud_high = 0.92;
 uniform float cloud_soft = 2.4;                   // how much of the finest grain is left out
-uniform vec3 cloud_dark : source_color = vec3(0.13, 0.075, 0.07);
+uniform vec3 cloud_dark : source_color = vec3(0.2, 0.12, 0.11);
 uniform vec3 cloud_cool : source_color = vec3(0.24, 0.19, 0.25);
-uniform vec3 cloud_mid : source_color = vec3(0.36, 0.21, 0.17);
-uniform vec3 cloud_lit : source_color = vec3(0.72, 0.4, 0.25);
-uniform vec3 cloud_hot : source_color = vec3(0.82, 0.55, 0.36);
+uniform vec3 cloud_mid : source_color = vec3(0.4, 0.25, 0.2);
+uniform vec3 cloud_lit : source_color = vec3(0.62, 0.37, 0.25);
+uniform vec3 cloud_hot : source_color = vec3(0.74, 0.5, 0.34);
 uniform vec3 glow_way = vec3(0.15, 0.2, -1.0);   // where the light stands behind the clouds, mirrored to both ends of the set
 uniform float cloud_drift = 0.01;
 

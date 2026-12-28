@@ -36,6 +36,8 @@ extends StageSet
 @export var buried_share: float
 ## Kept free of swords: this far from the line between Archer and the enemies.
 @export var clear_metres: float
+## Also kept free, so that no sword stands right before the lens: x and y = where (x and z in the set), z = metres round it.
+@export var clear_spots: Array[Vector3]
 @export_group("Gears")
 @export var gear_mesh: Mesh
 @export var gear_material: Material
@@ -118,11 +120,13 @@ func _plant() -> void:
 			var lean := Basis(Vector3(random.randf_range(-1.0, 1.0), 0.0, random.randf_range(-1.0, 1.0)).normalized(),
 					deg_to_rad(random.randf() * lean_degrees))
 			var turned := lean * Basis(Vector3.UP, random.randf() * TAU) * Basis(Vector3.RIGHT, PI)  # point down  # tune-ok
+			placed += 1
+			next += 1
+			if clear_spots.any(func(spot: Vector3) -> bool: return Vector2(at.x - spot.x, at.z - spot.y).length() <= spot.z):
+				continue
 			at.y = (box.end.y - box.size.y * buried_share) * size
 			(places[kind] as Array).append(Transform3D(turned.scaled(Vector3.ONE * size), at))
 			sword_spots.append(at)
-			placed += 1
-			next += 1
 	for kind in sword_meshes.size():
 		_add_copies("Swords%d" % kind, sword_meshes[kind], places[kind], sword_material, random)
 

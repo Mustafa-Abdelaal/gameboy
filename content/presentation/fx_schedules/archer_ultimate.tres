@@ -72,7 +72,7 @@ attach = 5
 script = ExtResource("entry")
 scene = ExtResource("blast_scene")
 start = 8.3
-seconds = 0.62
+seconds = 0.56
 attach = 6
 
 [resource]

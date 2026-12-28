@@ -33,8 +33,8 @@ void fragment() {
 	// Soft light on the rim, brightest in a few large tufts, and smoke that rises from him inside it.
 	float x = far / (radius * (0.86 + 0.28 * cloud_at(spoke * 0.5 + vec2(TIME * 0.05, 0.0))));
 	float tuft = cloud_at(way / radius * 0.3 + vec2(TIME * 0.06, 0.45));
-	float edge = exp(-pow((x - 1.0) / 0.13, 2.0)) * (0.22 + 0.9 * smoothstep(0.25, 0.65, tuft));
-	float hot = exp(-pow((x - 0.99) / 0.07, 2.0)) * smoothstep(0.52, 0.7, tuft);
+	float edge = exp(-pow((x - 1.0) / 0.09, 2.0)) * (0.22 + 0.9 * smoothstep(0.25, 0.65, tuft));
+	float hot = exp(-pow((x - 0.99) / 0.05, 2.0)) * smoothstep(0.52, 0.7, tuft);
 	float curl = cloud_at(way / radius * 0.45 + vec2(0.2, TIME * 0.12));
 	float smoke = (1.0 - smoothstep(0.0, 0.1, abs(curl - 0.5))) * smoothstep(0.15, 0.4, x) * (1.0 - smoothstep(0.85, 1.0, x));
 	float inside = 1.0 - smoothstep(0.9, 1.05, x);

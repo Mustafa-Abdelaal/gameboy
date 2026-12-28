@@ -61,3 +61,10 @@ Pair the two films with **ours = Star Rail's film second - 1.40** (run 1's sheet
 | 9.4-9.7 burst | Black with a white crown, white with a black one, black with a white fan | Soft pink star on the normal scene | The same three drawings, full screen |
 | 9.7-10.4 fireball | Fire fills the picture, blue plume, black rocks, streaks | A small cartoon cloud to the side | Full-width fire, blue column, rocks, streaks |
 | after | Plain cut back to him | Empty arena | Cut home to him |
+
+**Hand edits in the recorded camera** (`content/presentation/camera/tracks/archer_ultimate.tres`); importing the track again
+loses them:
+- frames 0-52 (the face) look a little to the side and have a 13% narrower view, so the face fills the picture;
+- 24 frames of the still camera before the last pull back (388 to 411) are taken out, because the freeze on the last blow
+  already spends that time. Without this the camera pulls back in the middle of the fireball instead of behind the flash;
+- `end_frame` is 422, and the timeline then cuts to him with the camera shot `cut_home`.

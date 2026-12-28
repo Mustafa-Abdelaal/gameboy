@@ -5,9 +5,9 @@ render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shado
 
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 deep : source_color = vec3(0.045, 0.035, 0.12);
-uniform vec3 body : source_color = vec3(0.02, 0.2, 0.95);
+uniform vec3 body : source_color = vec3(0.015, 0.09, 0.5);
 uniform vec3 hot : source_color = vec3(0.08, 0.5, 1.0);
-uniform float strength = 0.34;
+uniform float strength = 0.3;
 uniform float cover = 0.94;
 uniform float behind_metres = 0.6;
 uniform float rise_speed = 0.55;

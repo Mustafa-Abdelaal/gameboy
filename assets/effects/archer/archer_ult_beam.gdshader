@@ -10,9 +10,9 @@ uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform float fall_seconds = 0.05;
 uniform float brightness = 2.8;
 uniform vec3 core : source_color = vec3(0.86, 0.99, 1.0);
-uniform vec3 sheath : source_color = vec3(0.0, 0.72, 1.0);
+uniform vec3 sheath : source_color = vec3(0.0, 0.82, 1.0);
 uniform vec3 haze : source_color = vec3(0.02, 0.16, 0.95);
-uniform vec3 shaft : source_color = vec3(0.3, 0.68, 1.0);
+uniform vec3 shaft : source_color = vec3(0.05, 0.42, 1.0);
 
 varying float age;
 varying float stay;
@@ -53,11 +53,11 @@ void fragment() {
 		float wide = mix(0.12, 1.0, smoothstep(max(front, 0.0), max(front, 0.0) + 0.42, up)) * mix(0.3, 1.0, left);
 		float x = abs(UV.x * 2.0 - 1.0) / wide;
 		float thread = texture(noise, vec2(UV.x * 0.55 + seed * 5.0, up * 0.05 - t * 0.9 + seed * 3.0)).r;
-		float middle = 1.0 - smoothstep(0.06, 0.26, x + (thread - 0.5) * 0.3);
+		float middle = 1.0 - smoothstep(0.03, 0.17, x + (thread - 0.5) * 0.3);
 		float sides = 1.0 - smoothstep(0.32, 0.62, x + (thread - 0.5) * 0.45);
 		float around = pow(1.0 - clamp(x, 0.0, 1.0), 2.0);
-		float share = reached * mix(0.5, 1.0, left);
-		ALBEDO = (haze * around * 0.9 + sheath * sides * 1.5 + core * middle * brightness) * share;
+		float share = reached * mix(0.5, 1.0, left) * (1.0 - smoothstep(0.6, 0.98, up));
+		ALBEDO = (haze * around * 0.6 + sheath * sides * 1.15 + core * middle * brightness) * share;
 		ALPHA = clamp(sides * 0.75 + middle + around * 0.25, 0.0, 1.0) * share;
 	}
 }

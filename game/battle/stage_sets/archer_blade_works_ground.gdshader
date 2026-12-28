@@ -1,10 +1,10 @@
 shader_type spatial;
-// The ground of Archer's sword wasteland: nearly black blue, brown haze seen from above, blue light round Archer.
+// The ground of Archer's sword wasteland: dark brown, brown haze seen from above, blue light round Archer while the dome opens.
 render_mode unshaded, cull_back, shadows_disabled, fog_disabled;
 #include "res://game/battle/stage_sets/archer_blade_works_common.gdshaderinc"
 
-uniform vec3 earth : source_color = vec3(0.035, 0.035, 0.06);
-uniform vec3 earth_patch : source_color = vec3(0.07, 0.065, 0.1);
+uniform vec3 earth : source_color = vec3(0.05, 0.036, 0.036);
+uniform vec3 earth_patch : source_color = vec3(0.12, 0.08, 0.075);
 uniform vec3 far_haze : source_color = vec3(0.14, 0.09, 0.1);
 uniform vec3 archer_light : source_color = vec3(0.14, 0.36, 0.72);
 uniform vec3 ochre : source_color = vec3(0.62, 0.44, 0.2);  // the glow round him seen from the sky
@@ -32,5 +32,5 @@ void fragment() {
 	float pool = exp(-from_him * from_him / (light_metres * light_metres));
 	color += ochre * exp(-from_him * from_him / 90.0) * down * (0.4 + 0.6 * fine);
 	float light = outside_dome(VERTEX, VIEW_MATRIX, PROJECTION_MATRIX) ? outside_light : 1.0;
-	ALBEDO = color * light + archer_light * pool * (1.0 - down) * light_strength * (0.5 + smoothstep(0.4, 0.75, fine));
+	ALBEDO = color * light + archer_light * pool * (1.0 - down) * (1.0 - smoothstep(0.7, 1.0, opened)) * light_strength * (0.5 + smoothstep(0.4, 0.75, fine));
 }
