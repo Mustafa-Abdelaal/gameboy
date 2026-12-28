@@ -29,7 +29,7 @@ size_start = 14
 size_end = 14
 grow_power = 2
 fade_in = 0
-fade_out = 0.55
+fade_out = 0.3
 
 [resource]
 script = ExtResource("look")

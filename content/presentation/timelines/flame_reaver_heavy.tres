@@ -98,7 +98,7 @@ script = ExtResource("3")
 frame = -105
 kind = &"path"
 scope = 0
-path = PackedStringArray("0 toward 15.4 left 3.8 cut", "104 home cut")
+path = PackedStringArray("0 toward 14.6 left 1.2 cut", "104 home cut")
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")

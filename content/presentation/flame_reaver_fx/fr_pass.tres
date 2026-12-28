@@ -5,32 +5,6 @@
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 
-[sub_resource type="ShaderMaterial" id="m0"]
-render_priority = 7
-shader = ExtResource("sprite")
-shader_parameter/kind = 6
-shader_parameter/color_a = Color(1, 1, 1, 1)
-shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
-shader_parameter/intensity = 2.2
-shader_parameter/falloff = 2.0
-shader_parameter/width = 0.02
-shader_parameter/streak_angle = 0.0
-shader_parameter/view_push = 0.8
-
-[sub_resource type="Resource" id="l0"]
-script = ExtResource("layer")
-name = &"light_line"
-material = SubResource("m0")
-shape = 0
-delay = 0
-life = 0.28
-size_start = 3.0
-size_end = 5.0
-grow_power = 2
-fade_in = 0.1
-fade_out = 0.5
-offset = Vector3(0, 0, 0)
-
 [sub_resource type="ShaderMaterial" id="m1"]
 render_priority = 0
 shader = ExtResource("sprite")
@@ -88,4 +62,4 @@ seed_value = 5
 
 [resource]
 script = ExtResource("look")
-layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])
+layers = Array[ExtResource("layer")]([SubResource("l1"), SubResource("l2")])

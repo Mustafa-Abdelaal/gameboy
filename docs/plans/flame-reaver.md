@@ -21,7 +21,7 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 | A | Second phase, wind-up ball, size, contrast, material (points 1, 2, 4 and the line above) | Stills only |
 | B | Export his real effects and pictures; find Star Rail footage, sounds and Japanese voice | No |
 | C | Put the real effects and sounds on his moves and body (after B) | Yes |
-| D | Recut the big move so he is in view, or gone on purpose | Yes |
+| D | Recut the big move so he is in view, or gone on purpose (first run built 28 December, see "Job D" below) | Yes |
 | E | Add his sink-and-drop attack (`Skill05`) to phase 2. **The owner said yes on 27 December** | Yes |
 
 ## Jobs A and C, point by point (28 December)
@@ -43,6 +43,29 @@ No outline on the staff, no glow or rim settings, and the three shine tables are
 | Dirge of Embers (`special`) | `04_attack_dark_orb_and_crossing_rings`: black orb with a violet rim and a light streak, then crossing black rings with white edges | Black orb with a violet rim and a light streak, then wide thin crossing arcs with dark smoke inside | mostly done: the nearest arc is still thicker than theirs, and the smoke is a little grey at the first hit |
 | Third move (`heavy`) | `05_attack_leap_and_slam`: star flash, slam, tall violet pillar with a white core, cracked floor | Star flash: one long thin horizontal streak, small white-hot core, crackling vertical lines, dark blue behind. Slam: thin leaning white slash in a violet pillar, a violet disc sweeping round its foot | star flash done; slam partly open: their foot is a bowl of thick, bright violet discs with broad pink-white edges, ours is one flatter, dimmer sweep |
 | Sounds | One cast, hit and voice sound per move, from the game's own files | Named per move and moment in his skin | done |
+
+## Job D, the big move shot by shot (28 December)
+
+The move is Falling Pyre (`flame_reaver_heavy`). Pictures: sheet 15 is
+`inbox/flame_reaver/footage/15_ingame_big_move_coliseum.jpg` (real speed), sheet 09 is
+`09_big_move_cry_not_for_the_discarded.jpg` (slowed down). "Before" is what our film showed
+before this job.
+
+| Moment | Star Rail shows | Ours showed before | State |
+|---|---|---|---|
+| 1. Staff before the chest | From the front, seen from the thighs up, nested violet squares behind him in black space (15 at 308 s, 09 at 139 s) | He shrinks to a tiny figure in the dark | done: from the thighs up, squares behind him |
+| 2. From the side | Close from the side, the burning blade points left, the cloak spreads right with a bright violet edge (15 at 309 s, 09 at 151.8 s) | Tiny, then cut off at the picture's edge | half done: close and readable, but his pose differs: the empty hand reaches right, the blade glows behind his head and points up, and the cloak hangs instead of spreading |
+| 3. Blade across the picture | From the front, the long blade runs from low left to high right (15 at 310 s, 09 at 164.5 s) | The camera is inside his coat | mostly done: he fills the picture, the blade runs to the upper right only, not from the low left |
+| 4. Black slats rush past | A row of about ten black slats with violet edges, close to the camera (15 at 311 s, 09 at 173 s) | Not there | done: one row of black slats with violet edges, he stays visible below them |
+| 5. The giant | He towers over the tiny team, head at the top edge, on a violet star floor inside a ring of slats, with a hooded copy on each side (15 at 312 s, 09 at 177 s) | He floats in black at half the picture's height, the team far off to the left, no slats, no copies | done: he is as tall as the picture, the small team stands beside him, slat ring at his knees, two copies, star floor |
+| 6. The cross | A six-pointed violet and white star of light fills the picture (15 at 313 s) | There, but small | done: six points across the whole picture on violet |
+| 7. The black hole | A black hole with a white and violet rim, shards flying (15 at 314 s, 09 at 194 s) | There | done (was good before); fewer shards than Star Rail |
+| 8. White | The picture is fully white for a moment (15 at 315 s) | There | done: no hero shows through any more |
+| 9. Back in the battle | The normal battle, nothing left over (15 at 316 s) | Grey rings and a trailing flame stay behind | mostly done: nothing stays behind; the white still turns grey for about a tenth of a second while it fades |
+
+The camera of this move is our own work now (`content/presentation/camera/tracks/flame_reaver_heavy.tres`),
+not the recorded one: that one was made for a scene of another size and lost him. It must cut at frames
+99, 168 and 202, because the clip jumps to a new pose there.
 
 ## What Star Rail's version looks like (from the footage, 27 December)
 

@@ -1,13 +1,13 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, blend_mix, cull_back, depth_draw_never, shadows_disabled;
-// The torn air round a falling meteor, drawn on a ball a little larger than the rock: thin white lines that leave the
-// lowest point (the mesh's -Y) and curl over like petals, short streaks above them and a shell of air on the lower rim.
+// The torn air round a falling meteor, drawn on a ball a little larger than the rock: soft white lines that lie
+// over the underside like scales, row over row from the lowest point (the mesh's -Y), short streaks above them and a shell of air on the lower rim.
 // The lines ripple and run upward.
 
 uniform vec3 air_colour : source_color = vec3(0.93, 0.95, 0.98);
-uniform float petals = 7.0;
-uniform float height = 1.12;      // how far up the petals reach, in radians from the lowest point
-uniform float line = 0.022;       // half the width of a line, in radians
+uniform float petals = 9.0;
+uniform float height = 1.35;      // how far up the petals reach, in radians from the lowest point
+uniform float line = 0.024;       // half the width of a line, in radians
 uniform float speed = 0.5;
 uniform float strength = 1.0;
 uniform bool petals_on = true;
@@ -18,8 +18,15 @@ void vertex() {
 	at = VERTEX;
 }
 
+// Whole-number maths on purpose: with sin() the graphics card rounds the same corner differently in two places, and the
+// clouds fall apart into squares.
 float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+	uvec2 n = uvec2(ivec2(round(p)));
+	uint h = (n.x * 1597334677u) ^ (n.y * 3812015801u);
+	h = (h ^ (h >> 15u)) * 2246822519u;
+	h = (h ^ (h >> 13u)) * 3266489917u;
+	h ^= h >> 16u;
+	return float(h >> 8u) / 16777215.0;
 }
 
 float noise(vec3 p) {
@@ -35,7 +42,8 @@ float noise(vec3 p) {
 
 // a line of half width `w` at distance `d`, with a soft edge
 float stroke(float d, float w) {
-	return 1.0 - smoothstep(w * 0.55, w, abs(d));
+	float k = clamp(1.0 - abs(d) / w, 0.0, 1.0);
+	return k * k * (3.0 - 2.0 * k);
 }
 
 void fragment() {
@@ -58,10 +66,17 @@ void fragment() {
 		a = max(a, stroke(theta - top, wide * 1.35));
 		// its two sides, down to the lowest point
 		float side = (1.0 - abs(u)) * PI / petals * max(sin(theta), 0.02);
-		a = max(a, stroke(side, wide) * step(theta, tall * 0.68));
-		// an inner tongue in every other petal
-		float inner = tall * (0.36 + 0.16 * sqrt(max(1.0 - u * u * 3.0, 0.0)));
-		a = max(a, stroke(theta - inner, wide * 0.8) * step(abs(u), 0.55) * step(0.45, hash(vec2(cell, 8.0))));
+		a = max(a, stroke(side, wide) * (1.0 - smoothstep(height * 0.3, height * 0.6, theta)));
+		// rows of scales above and below, each half a petal further round
+		for (int row = 0; row < 4; row++) {
+			float turned = s + 0.5 * float(row % 2) + float(row) * 3.0;
+			float one = mod(floor(turned), petals);
+			float v = fract(turned) * 2.0 - 1.0;
+			float base = height * (0.34 + 0.3 * float(row)) * (0.86 + 0.28 * hash(vec2(one, 11.0 + float(row))));
+			float arch = base + 0.26 * sqrt(max(1.0 - v * v, 0.0)) + ragged * 0.12;
+			float torn_line = smoothstep(0.25, 0.6, noise(flow * 6.0 + float(row) * 7.0));
+			a = max(a, stroke(theta - arch, wide * 1.2) * torn_line * (0.95 - 0.16 * float(row)));
+		}
 		// short streaks that fly up past the petals
 		float lane = phi / TAU * 46.0 + ragged * 0.25;
 		float which = mod(floor(lane), 46.0);
@@ -77,10 +92,12 @@ void fragment() {
 	float rim = 1.0 - facing;
 	float lower = 1.0 - smoothstep(0.85, 1.75, theta);
 	float wisp = noise(vec3(phi * 5.0, theta * 2.2 - run * 3.0, 1.0));
-	a = max(a, smoothstep(0.45, 0.85, rim + 0.25 * (wisp - 0.5)) * lower * (0.25 + 0.75 * wisp));
-	a = max(a, smoothstep(0.72, 0.95, rim) * (1.0 - smoothstep(1.3, 2.2, theta)) * smoothstep(0.5, 0.75, noise(vec3(phi * 9.0, theta * 5.0 - run * 5.0, 4.0))));
+	a = max(a, smoothstep(0.45, 0.85, rim + 0.25 * (wisp - 0.5)) * lower * 0.6 * wisp * wisp);
 	// a soft bright cap where it meets the air first
 	a = max(a, (1.0 - smoothstep(0.03, 0.2, theta + ragged * 0.12)) * 0.8);
+
+	// no hard outline: right at the edge of the ball the air is gone, or it looks like a glass bubble
+	a *= smoothstep(0.2, 0.55, facing);
 
 	ALBEDO = air_colour;
 	ALPHA = clamp(a * strength, 0.0, 1.0);
