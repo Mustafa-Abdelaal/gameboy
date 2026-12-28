@@ -219,6 +219,8 @@ static func _build_shading(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial
 	m.set_shader_parameter("emission_strength", s.emission_strength)
 	m.set_shader_parameter("bloom_boost", s.bloom_boost)
 	m.set_shader_parameter("rim_strength", s.rim_strength)
+	m.set_shader_parameter("edge_glow_width", preset.edge_glow_width)
+	m.set_shader_parameter("edge_glow_strength", s.edge_glow_strength)
 	m.set_shader_parameter("spec_shininess", s.shininess_16())
 	m.set_shader_parameter("spec_roughness", s.roughness_16())
 	m.set_shader_parameter("spec_strength", s.strength_16())
@@ -252,7 +254,6 @@ static func _build_face(preset: ToonPreset, s: ToonSurface) -> ShaderMaterial:
 	m.set_shader_parameter("glow_key", s.glow_key)
 	m.set_shader_parameter("glow_key_range", s.glow_key_range)
 	m.set_shader_parameter("glow_key_strength", s.glow_key_strength)
-	m.set_shader_parameter("edge_glow_width", preset.edge_glow_width)
 	return m
 
 

@@ -64,6 +64,9 @@ enum Kind { BODY, HAIR, FACE }
 @export var bloom_boost := 0.0
 ## Share of the stage rim light this surface takes (0 = none).
 @export var rim_strength := 1.0
+## Share of the fighter's own glowing silhouette (boss phase, big-move warning) this surface takes. 0 for thin cloth,
+## which is seen edge-on when it streams and would turn pale all over.
+@export_range(0.0, 1.0) var edge_glow_strength := 1.0
 
 ## Parts whose colour is near this glow (for art whose alpha is no emission mask): eyes, gems, bright lines.
 @export var glow_key: Color = Color.BLACK

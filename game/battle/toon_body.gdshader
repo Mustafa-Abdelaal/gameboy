@@ -76,6 +76,7 @@ uniform vec4 glow_key : source_color = vec4(0.0, 0.0, 0.0, 1.0);  // colours nea
 uniform float glow_key_range = 0.2;
 uniform float glow_key_strength = 0.0;
 uniform float edge_glow_width = 0.25;
+uniform float edge_glow_strength = 1.0;
 
 varying flat int v_id;          // material ID 0..7 (ramp row)
 varying flat int v_spec_index;  // 0..15 (ID plus 8 for the second set)
@@ -152,7 +153,7 @@ void fragment() {
 	float side = clamp(dot(NORMAL, rim_dir_view) * 2.0 + 0.5, 0.0, 1.0);
 	emit += toon_rim_color.rgb * toon_rim_color.a * band * side * lm.r * rim_strength;
 	emit *= 1.0 + bloom_boost;
-	emit += edge_glow.rgb * edge_glow.a * smoothstep(1.0 - edge_glow_width - rim_softness, 1.0 - edge_glow_width + rim_softness, fres);
+	emit += edge_glow.rgb * edge_glow.a * edge_glow_strength * smoothstep(1.0 - edge_glow_width - rim_softness, 1.0 - edge_glow_width + rim_softness, fres);
 	v_close = vec4(0.0);
 	if (face_light.w > 0.5) {
 		vec2 ruv = ramp_uv(1.0, id);
