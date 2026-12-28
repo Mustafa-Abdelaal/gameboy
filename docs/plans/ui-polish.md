@@ -157,6 +157,21 @@ the menu tests pass and the page is recognisably the same game as team select.
 battle (ask first who owns `game/battle/` that night). A team banner before the fight, big slanted result lettering, one
 reward line after another, skippable by any key. Done when: a player pressing Enter fast is in the fight no later than now.
 
+Shot table for slice 5 (made from our own film of 28 December, before building; the real games are the notes at the top of this page).
+Start press to first turn, before building: first battle after opening the game, Enter pressed again and again, 10.3 s (loading
+and first-time drawing work); a later battle the same way 2.4 s; a later battle with nothing pressed 5.0 s.
+
+| Moment | The real games | Ours before | Ours after |
+|---|---|---|---|
+| Start pressed | The screen answers in the same frame and the chosen fighters are shown big, by name | The screen stands frozen until the battle is there | The first strip is in the next frame; the chosen heroes land on leaning strips one after another, all by about 0.2 s |
+| While it loads | Loading hides behind the fighters | A frozen picture for up to 9 s the first time | The battle is read from disk while the player still picks; the banner stands over what is left |
+| Into the fight | The picture breaks or wipes into the arena | The cracks start on the menu | The banner is the picture that breaks; a second press breaks it at once |
+| The fight is won | Dark at once, a huge word lands letter by letter in 0.3 to 0.6 s | A small box fades in, gold "Victory" in its middle | The battle darkens, a dark leaning sheet stands on the right, a huge white slanted word lands on its edge letter by letter |
+| The numbers | One line after another, each a leaning strip | Boxed rows fade in | The rows slide in from the right one by one, the best hero as a strip with the face |
+| The fight is lost | The same layout, cold or red | The same box with a red edge | The same sheet, pale red word, red edge |
+| The buttons | One bright choice | Three boxes, the chosen one with a cyan frame | The gold bar with dark lettering, as in pause |
+| A key too early | The first press shows everything, the next one answers | The first press answers a panel that is still fading in | The first press shows the end state, the next one answers |
+
 **Slice 6: run screens, shared look only.** Files: `game/run_ui/` (frozen: no new features). Check that the new
 background, wipe and lettering sit well there, and use the travelling highlight on their lists. Done when: the run tests pass
 unchanged.
