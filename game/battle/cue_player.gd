@@ -696,6 +696,10 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			for body in _bodies(cue, ev, idx, actor, target):
 				if not _hurried() and not body.play_blades(cue.name, seconds(cue.frames, _tl.fps) if cue.frames > 0 else 0.0):
 					_warn_once("blade %s" % body.holder_id(), "blade cue: %s has no weapon to make for '%s', skipped. Its skin names the pair in traced_pair" % [body.holder_id(), cue.name])
+		&"circuits":
+			for body in _bodies(cue, ev, idx, actor, target):
+				if not _hurried():
+					body.flare_circuits(cue.amount, seconds(cue.frames, _tl.fps))
 		&"steer":
 			for body in _bodies(cue, ev, idx, actor, target):
 				var steering := SteerPath.parse(cue.path)

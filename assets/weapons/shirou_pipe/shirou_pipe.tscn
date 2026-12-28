@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/weapons/shirou_pipe/shirou_pipe.glb" id="1_pipe"]
+
+[node name="ShirouPipe" type="Node3D"]
+
+[node name="Pipe" parent="." instance=ExtResource("1_pipe")]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
