@@ -45,6 +45,13 @@ timelines = {
 &"jotaro_light": ExtResource("tl_light"),
 &"jotaro_ultimate": ExtResource("tl_ultimate")
 }
+hurt_sound = &"jotaro_vo_hurt"
+hurt_heavy_sound = &"jotaro_vo_hurt_heavy"
+defeat_sound = &"jotaro_vo_die"
+moment_voice_sounds = {
+&"battle_start": &"jotaro_vo_battle_start",
+&"battle_won": &"jotaro_vo_battle_won"
+}
 move_hit_sounds = {
 &"jotaro_heavy": &"hit_heavy",
 &"jotaro_basic": &"hit_heavy",

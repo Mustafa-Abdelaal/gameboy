@@ -222,6 +222,9 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 					out.append("skin %s: the traced weapon %s has no Marker3D named Muzzle" % [skin.id, scene.resource_path])
 				if weapon != null:
 					weapon.free()
+		if skin.changed_look != null and skin.model_scene != null:
+			for p in skin.changed_look.validate(PackedStringArray(_model_clips(skin)), _model_meshes(skin)):
+				out.append("skin %s: %s" % [skin.id, p])
 		out.append_array(_steer_problems(skin))
 		if weapons > 0 and muzzles == 0:
 			out.append("skin %s: no held weapon has a Marker3D named Muzzle" % skin.id)
@@ -435,6 +438,16 @@ func _timeline_clips(skin: SkinData) -> Array[StringName]:
 		for cue in timeline.cues:
 			if cue != null and cue.kind == &"clip" and not cue.name.is_empty() and not out.has(cue.name):
 				out.append(cue.name)
+	return out
+
+
+## The names of the meshes of a skin's model.
+func _model_meshes(skin: SkinData) -> PackedStringArray:
+	var out := PackedStringArray()
+	var model := skin.model_scene.instantiate()
+	for mesh in model.find_children("*", "MeshInstance3D", true, false):
+		out.append(mesh.name)
+	model.free()
 	return out
 
 

@@ -145,7 +145,7 @@ Hit counts and weights are `hits` and `hit_weights` (`game/content_types/damage_
 | Grey world | Colour strength exists for the whole 3D picture (`lighting_director.gd:157-158`), so it greys the hero too | First version: ease that value down. If hero and companion must keep colour, a screen shader with a mask (more work) |
 | Inverted picture | None found. There is a black and white impact drawing (`impact_frame.gd`) | The design does not ask for it. Skip |
 | Music stops | Exists: the `music` cue and `music out` rows (`game/audio/audio_hub.gd:190-198`) | Nothing to add |
-| Time-stop sound, punch voice lines | No rows for Jotaro in `content/audio/audio.tres` or `subtitles.tres` | Data rows once real Japanese recordings are found |
+| Time-stop sound, punch voice lines | The rows exist (slice 8, table below), no move plays them yet | Sound cues in the new move timelines (slice 9) |
 | Companion appears, vanishes, moves, strikes many times | Exists: `go`, `rush`, `leap`, `blink` (`companion_path.gd:9`) | Nothing to add beyond the first row |
 | Splash picture with title | The splash card exists (`game/battle/splash_card.gd`, `splash_card_look.gd`); Jotaro has no picture or look file | Owner supplies or approves a picture, then a `jotaro_ult_splash_look.tres`. Check how the title text is drawn before adding any |
 | Star Platinum in an ultimate | The tool that builds ultimates (`tools/ult/ult.py`) doesn't read the stand's lines (`K` rows) | Let it read them and write the same `companion` cue the other moves use (`tools/anim/wire_move.py:696`) |
@@ -157,8 +157,39 @@ Hit counts and weights are `hits` and `hit_weights` (`game/content_types/damage_
 
 - Models: `inbox/jotaro/Jotaro Kujo (Part 4)/` and `inbox/star_platinum/Star Platinum/` (already the Part 3 stand);
   converted copies in `assets/characters/`.
-- No reference video and no voice recordings in `inbox/jotaro/`.
+- Reference pictures and clips: `inbox/jotaro/references/` (NOTES.md). Voice recordings: `inbox/jotaro/voice/` (SOURCES.md).
 - Today's skin file, `content/skins/jotaro_default.tres`, still plays the retired moves.
+
+## Voices and sounds (slice 8)
+
+Voices: Daisuke Ono, Japanese, files in `assets/audio/jotaro/voice/` (`jotaro_<name>.wav`), English subtitles in
+`content/audio/subtitles.tres`. "ASBR" and "Last Survivor" are the two voice collections in `inbox/jotaro/voice/SOURCES.md`.
+"Sure" means how sure we are that it is what it says; nobody has listened, only speech recognition and loudness pictures.
+Sounds: `assets/audio/jotaro/sfx/`, made by `pipeline/jotaro/make_sounds.py`.
+
+| Wanted | Sound key (files) | Source | Sure | Plays today? |
+|---|---|---|---|---|
+| Heavy: calm ORA | `jotaro_vo_ora` (`ora_01` to `ora_05`) | ASBR | high | no, for slice 9 |
+| Heavy: the last, forceful ones | `jotaro_vo_ora_hard` (`ora_hard_01` to `ora_hard_05`) | ASBR | high | no, for slice 9 |
+| Heavy: a rapid ORA ORA run | `jotaro_vo_ora_rush` (`ora_rush_01`, `ora_rush_02`) | `_01` Last Survivor, `_02` ASBR | high / medium | no, for slice 9 |
+| Ultimate: 「スタープラチナ…」 | `jotaro_vo_star_platinum` | Last Survivor | high | no, for slice 9 |
+| Ultimate: 「ザ・ワールド！」 | `jotaro_vo_the_world` | Last Survivor | good | no, for slice 9 |
+| 「やれやれだぜ」 at battle start | `jotaro_vo_battle_start` | ASBR | high | yes |
+| 「やれやれだぜ」 on victory | `jotaro_vo_battle_won` | ASBR | high | yes |
+| Hurt | `jotaro_vo_hurt` (`hurt_01`, `hurt_02`) | ASBR grunts | medium-low: which grunt the game uses when hit is unknown | yes |
+| Heavy hurt | `jotaro_vo_hurt_heavy` (`hurt_heavy_01`, `_02`) | ASBR grunts | medium-low, same reason | yes |
+| Defeat | `jotaro_vo_die` (`die_01`) | ASBR grunt | low: not known to be a defeat line | yes |
+| Basic and light: no voice | none | | | nothing added |
+| Stand appears (low) | `jotaro_stand_appear` | own synthesis | made for this | no: the companion has no sound slot |
+| Stand leaves (short, reversed) | `jotaro_stand_leave` | own synthesis | made for this | no: the same |
+| Deep punch, deeper, deepest with a sharp end | `jotaro_punch_1`, `_2`, `_3` | Kenney impacts (CC0) with own layers | made for this | no, for slice 9 |
+| Arm movement | `jotaro_arm_move` | own synthesis | made for this | no, for slice 9 |
+| Time-stop build-up and hit | `jotaro_time_stop_build`, `jotaro_time_stop_hit` | own synthesis | made for this | no, for slice 9 |
+| Quiet tone in the stopped world (4 s) | `jotaro_stopped_world_tone` | own synthesis | made for this | no, for slice 9 |
+| Time running again | `jotaro_time_resume` | own synthesis | made for this | no, for slice 9 |
+
+Left to do with slice 9: put these keys into the new moves' timelines, and give the companion look
+(`game/content_types/companion_look.gd`) an appear and a leave sound.
 
 ## Build order (one helper each)
 
@@ -171,7 +202,7 @@ Hit counts and weights are `hits` and `hit_weights` (`game/content_types/damage_
 | 5. Kit data | `content/moves/jotaro_*.tres` | `tools/validate_content.gd` passes with 1, 3, 11 and 9 hits, the heavy at 1 skill point and the ultimate on one enemy. Together with slice 9: the old scripts have other hit counts |
 | 6. Flurry | `tools/anim/reading.py`, `check_form.py`, `wire_move.py`, `tools/ult/ult.py`, `content/clip_marks/jotaro.tres` | The heavy form passes the check, a form without the flurry word is as strict as before, and the heavy's hits land at -48 to -12 and 0, the ultimate's at -76, -56 to -32 and 0 |
 | 7. Stand in the ultimate tool | `tools/ult/ult.py` | `tools/ult/ult.sh jotaro card` has no FAIL line, and `wire` writes the stand's lines |
-| 8. References, voices, sounds | `inbox/jotaro/`, `content/audio/audio.tres`, `subtitles.tres` | The table above is filled with stills and times; Japanese lines cut and named; appearing, leaving, punch and time-stop sounds chosen |
+| 8. References, voices, sounds (BUILT 28 December) | `inbox/jotaro/`, `content/audio/audio.tres`, `subtitles.tres` | The table above is filled with stills and times; Japanese lines cut and named; appearing, leaving, punch and time-stop sounds chosen |
 | 9. Build the moves | the four forms, `content/skins/jotaro_default.tres`, `content/presentation/timelines/` | One move per helper: film beside the reference stills, broken things fixed, then the owner plays it |
 | 10. Splash picture and look | picture and `jotaro_ult_splash_look.tres`, colour set and burst | The owner has approved the picture |
 
