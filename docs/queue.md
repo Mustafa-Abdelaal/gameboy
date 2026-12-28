@@ -66,11 +66,11 @@ they name starts again.
 |---|---|---|---|---|
 | L12 Why does the game look low resolution? Find out and fix | FOR OWNER | joined | Opus | Page: `docs/research/sharpness.md`. Two questions on the morning page |
 | L13 Menu polish: study real games, plan it, build the first piece | FOR OWNER | joined | Opus | Before and after films on the morning page. Plan: `docs/plans/ui-polish.md` |
-| L14 Menu polish: build the rest of the plan | FOR OWNER | joined | Opus | Slices 1 to 6 joined. Slice 7 (menu sounds) needs your ears, and waits for the sound lists per hero (L4) |
+| L14 Menu polish: build the rest of the plan | FOR OWNER | joined | Opus | Slices 1 to 6 joined. Slice 7 (menu sounds) needs your ears |
 | L1 Battle display 7: elements and classes on screen | FOR OWNER | joined | Sonnet | Stills on the morning page. The toughness preview moved to L2 |
 | L2 Battle display 8: motion and sounds | FOR OWNER | joined | Sonnet | Listen to the new sounds while playing. Film pictures on the morning page |
 | L3 Battle display 9: small windows | FOR OWNER | joined | Sonnet | Pictures on the morning page |
-| L4 One sound, subtitle and face list per hero | RUNNING | helper-3 | Sonnet | Until it's joined, nobody else adds sounds, subtitles or faces |
+| L4 One sound, subtitle and face list per hero | DONE | joined | Sonnet | Hero sounds go in `content/audio/sounds/<hero>.tres`, subtitles in `content/audio/subtitles/`, faces in `content/presentation/faces/` |
 | L5 Loose ends in the screens | DONE | joined | Sonnet | All six points answered; what was found is on the morning page of 28 December |
 | L6 Kenshiro reference pictures and notes (no kit ideas) | DONE | in `inbox/kenshiro/references/` | Sonnet | 18 sheets, 13 clips, 9 stills, 8 techniques, his lines with translation. Sound not checked |
 | L7 Jotaro: references, voices, sounds | FOR OWNER | joined | Sonnet | Nobody has listened yet; the hurt and defeat grunts are the least sure |
