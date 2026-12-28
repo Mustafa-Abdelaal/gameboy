@@ -285,6 +285,7 @@ def sky(centres):
     track(ball, "material_override:shader_parameter/open", lambda f: centres(f)[2])
     track(ball, "material_override:shader_parameter/fade", lambda f: keys(f, [(-304, 0.0), (-276, 1.0)]))
     track(ball, "material_override:shader_parameter/gloom", lambda f: keys(f, [(-92, 0.0), (-58, 0.6), (HIT_TWO, 0.6), (4, 0.0), (56, 0.25)]))
+    track(ball, "material_override:shader_parameter/burn", lambda f: keys(f, [(-1, 0.0), (1, 1.0), (56, 0.9), (108, 0.75)]))
 
 
 def ball(name, parent, material, seed):
@@ -293,9 +294,10 @@ def ball(name, parent, material, seed):
                 extra_cull_margin="4.0", **{"instance_shader_parameters/seed": num(seed)})
 
 
-def burst(tag, at, hit, big, gone, seed, fire, floor=0.0, tones=("dust", "pale", "smoke"), seen_to=None):
+def burst(tag, at, hit, big, gone, seed, fire, floor=0.0, tones=("dust", "pale", "smoke"), seen_to=None, ring_at=None):
     """Where a meteor lands: a white flash, a flat ring racing out, a wall of dust along the floor, a crown of dust that
-    climbs, stones. `fire`: orange-white fire in the middle of it. big: metres. floor: how high the ring starts.
+    climbs, stones. `fire`: orange-white fire in the middle of it. big: metres. floor: how high the ring runs.
+    ring_at: its middle on the floor, if that is not `at`.
     tones: the paints of the dust, of its bright puffs and of its dark ones. With fire the dust thins sooner: the field under it must be seen."""
     rng = random.Random(seed)
     root = node(tag, "Node3D", ".")
@@ -306,11 +308,11 @@ def burst(tag, at, hit, big, gone, seed, fire, floor=0.0, tones=("dust", "pale",
     # the wall that runs out over the floor
     for i in range(30):
         turn = 2 * math.pi * i / 30 + rng.uniform(-0.09, 0.09)
-        far, size = big * rng.uniform(1.75, 2.35), big * rng.uniform(0.34, 0.55)
+        far, size = big * rng.uniform(1.75, 2.35) * (0.6 if fire else 1.0), big * rng.uniform(0.34, 0.55)
         puff = ball("D%d" % i, root, tones[0] if i % 3 else tones[1], rng.random())
         track(puff, "position", lambda f, t=turn, r=far, s=size: (at[0] + math.cos(t) * (big * 0.45 + r * out_(age(f) / 80.0)), s * (0.35 + 0.35 * clamp(age(f) / 60.0)), at[2] + math.sin(t) * (big * 0.45 + r * out_(age(f) / 80.0))))
         track(puff, "scale", lambda f, s=size: (s * keys(age(f), [(-1, 0.1), (8, 0.7), (40, 1.15), (110, 1.45)]),) * 3)
-        track(puff, "transparency", lambda f, k=i: keys(age(f), [(0, 0.0), (28, 0.05), (52, 0.65), (end, 0.85)] if fire else [(0, 0.0), (44, 0.1), (max(end, 70), 0.75)]))
+        track(puff, "transparency", lambda f, k=i: keys(age(f), [(0, 0.0), (30, 0.0), (60, 0.35), (end, 0.85)] if fire else [(0, 0.0), (44, 0.1), (max(end, 70), 0.75)]))
 
     # the crown: thrown up and outward, then it hangs and rolls
     for i in range(26):
@@ -320,24 +322,40 @@ def burst(tag, at, hit, big, gone, seed, fire, floor=0.0, tones=("dust", "pale",
         puff = ball("S%d" % i, root, tones[0] if i % 3 else tones[2], rng.random())
         track(puff, "position", lambda f, t=turn, w=wide, h=high, l=late: add(at, (math.cos(t) * w * out_((age(f) - l) / 46.0), h * out_((age(f) - l) / 56.0) + big * 0.12 * clamp((age(f) - 40) / 70.0), math.sin(t) * w * out_((age(f) - l) / 46.0))))
         track(puff, "scale", lambda f, s=size, l=late: (s * keys(age(f) - l, [(-1, 0.06), (8, 0.65), (34, 1.05), (110, 1.35)]),) * 3)
-        track(puff, "transparency", lambda f: keys(age(f), [(0, 0.0), (32, 0.05), (56, 0.5), (end, 0.8)] if fire else [(0, 0.0), (50, 0.05), (max(end, 70), 0.6)]))
+        track(puff, "transparency", lambda f: keys(age(f), [(0, 0.0), (34, 0.0), (60, 0.3), (end, 0.8)] if fire else [(0, 0.0), (50, 0.05), (max(end, 70), 0.6)]))
 
     # the fire: white-orange, it lifts and goes out inside the dust
     if fire:
         for i in range(28):
             turn = 2 * math.pi * i / 28 * 3 + rng.uniform(-0.3, 0.3)
             lift = rng.uniform(0.0, 1.0)
-            wide, high = big * rng.uniform(0.35, 1.45) * (1.1 - lift * 0.6), big * (0.1 + 1.15 * lift)
+            wide, high = big * rng.uniform(0.35, 1.15) * (1.1 - lift * 0.6), big * (0.1 + 1.15 * lift)
             size, late = big * rng.uniform(0.42, 0.72), i % 4
             puff = ball("F%d" % i, root, "fire", rng.random())
             track(puff, "position", lambda f, t=turn, w=wide, h=high, l=late: add(at, (math.cos(t) * w * out_((age(f) - l) / 30.0), h * out_((age(f) - l) / 40.0) + big * 0.1 * clamp((age(f) - 30) / 60.0), math.sin(t) * w * out_((age(f) - l) / 30.0) + big * 0.3)))
             track(puff, "scale", lambda f, s=size, l=late: (s * keys(age(f) - l, [(-1, 0.1), (7, 0.85), (26, 1.15), (62, 0.8), (90, 0.45)]),) * 3)
-            track(puff, "transparency", lambda f, l=late: keys(age(f) - l, [(0, 0.0), (34, 0.0), (66, 0.6), (90, 1.0)]))
+            track(puff, "transparency", lambda f, l=late: keys(age(f) - l, [(0, 0.0), (44, 0.0), (70, 0.4), (90, 1.0)]))
 
-    ring = node("Ring", "MeshInstance3D", root, cast_shadow="0", mesh=resource("PlaneMesh", "ring_%s" % tag, material=mat["ring"], size="Vector2(2, 2)"))
-    track(ring, "position", lambda f: (at[0], keys(age(f), [(0, max(floor, 0.4)), (24, 0.4)]), at[2]))
-    track(ring, "scale", lambda f: (keys(age(f), [(0, big * 0.2), (40, big * 4.2)], out_), 1.0, keys(age(f), [(0, big * 0.2), (40, big * 4.2)], out_)))
-    track(ring, "transparency", lambda f: keys(age(f), [(0, 0.0), (20, 0.1), (42, 1.0)]))
+    ring = node("Ring", "MeshInstance3D", root, cast_shadow="0", mesh=resource("PlaneMesh", "ring_%s" % tag, material=mat["ring_hot" if fire else "ring"], size="Vector2(2, 2)"))
+    # it hangs in the air, its near edge a little higher: lying on the floor a low camera sees only a line of it
+    middle = ring_at or at
+    track(ring, "position", lambda f: (middle[0], floor, middle[2]))
+    track(ring, "rotation", lambda f: (-0.12, 0.0, 0.0))
+    wide_at = lambda f: keys(age(f), [(0, big * 0.35), (34, big * 1.5)] if fire else [(0, big * 1.4), (46, big * 2.9)], lambda t: 1 - (1 - t) ** 1.6)
+    track(ring, "scale", lambda f: (wide_at(f), 1.0, wide_at(f)))
+    track(ring, "transparency", lambda f: keys(age(f), [(0, 0.0), (18, 0.0), (34, 1.0)] if fire else [(0, 0.0), (26, 0.1), (46, 1.0)]))
+
+    # spikes of the floor that the blow drives up, black against the light; none where the fighters stand
+    for i in range(16):
+        turn = math.radians(-20 + 110 * (i + 0.5) / 16 + rng.uniform(-3, 3))        # 0 = +X, 90 = towards Madara: the side the camera is on
+        far, k, tall = big * rng.uniform(0.5, 0.8), big * rng.uniform(0.025, 0.05), rng.uniform(2.6, 4.4)
+        x, z = at[0] + math.cos(turn) * far, at[2] + math.sin(turn) * far
+        if abs(x) < 16 and z > -14:
+            continue
+        lean = norm((math.cos(turn) * rng.uniform(0.2, 0.7), 1.0, math.sin(turn) * rng.uniform(0.2, 0.7)))
+        foot = node("G%d" % i, "Node3D", root, transform=up_along(lean, (x, 0.0, z)))
+        spike, _ = model("Spike", foot, "chunk", mat["fang" if fire else "dark"])
+        track(spike, "scale", lambda f, w=k, h=tall, l=i % 3: (w, w * h * keys(age(f) - l, [(0, 0.05), (7, 1.0), (60, 0.85)], out_), w * 0.8))
 
     # stones: broken blocks that fly out and stay lying
     for i in range(30):
@@ -358,7 +376,7 @@ def burst(tag, at, hit, big, gone, seed, fire, floor=0.0, tones=("dust", "pale",
     # the white one stands far behind the rock, as seen from the camera: a flat square through the rock would whiten its back half
     track(glow, "position", lambda f: add(at, (0, big * 0.35, big * 0.5) if fire else (-big * 1.2, big * 0.9, -big * 2.7)))
     track(glow, "scale", lambda f: (keys(age(f), [(-1, 0.4), (5, 1.0), (60, 1.15)], smooth) * (1.0 if fire else 1.7),) * 3)
-    track(glow, "transparency", lambda f: keys(age(f), [(-1, 0.6), (1, 0.0), (6, 0.1), (24, 0.7), (40, 1.0)]))
+    track(glow, "transparency", lambda f: keys(age(f), [(-1, 0.6), (0, 0.0), (3, 0.1), (8, 0.7), (30, 0.88), (56, 1.0)] if fire else [(-1, 0.6), (1, 0.0), (6, 0.1), (24, 0.7), (40, 1.0)]))
 
 
 def ruin(at, big, seed):
@@ -367,27 +385,38 @@ def ruin(at, big, seed):
     rng = random.Random(seed)
     root = node("Ruin", "Node3D", ".")
     shown(root, HIT_TWO + 3, 109)
-    ash = node("Ash", "MeshInstance3D", root, cast_shadow="0", mesh=resource("PlaneMesh", "ash_plane", material=mat["ash"], size="Vector2(230, 230)"))
+    ash = node("Ash", "MeshInstance3D", root, cast_shadow="0", mesh=resource("PlaneMesh", "ash_plane", material=mat["ash"], size="Vector2(420, 420)"))
     track(ash, "position", lambda f: (at[0], 0.05, at[2]))
-    behind = [(-6.0, 38.0, 1.3), (-2.6, 45.0, 1.7), (1.4, 41.0, 0.9), (4.8, 49.0, 1.8), (8.0, 38.0, 1.2), (-10.0, 47.0, 1.6)]
+    # what the last close-up sees behind him: the middle of its picture runs off to the left, so x counts from that line
+    seen = lambda x, z: 0.7 - (z - 9.5) * 0.364 + x
+    behind = [(seen(x, z), z, k) for x, z, k in ((-5.6, 33.0, 1.9), (-3.0, 45.0, 3.2), (2.9, 30.0, 1.2), (5.0, 37.0, 2.6), (1.0, 54.0, 3.0), (9.0, 47.0, 3.8), (-8.6, 42.0, 3.4), (3.4, 44.0, 2.0), (-7.3, 60.0, 6.0), (13.5, 58.0, 6.0),
+                                                       (-1.75, 15.5, 0.8), (-2.4, 16.5, 0.9))]      # the last two hide a neat brick wall
     front = []
     for i in range(16):
         turn, far = rng.uniform(0, 2 * math.pi), big * rng.uniform(0.35, 1.5)
         front.append((at[0] + math.cos(turn) * far, min(at[2] + math.sin(turn) * far, 1.0), big * rng.uniform(0.07, 0.24)))
     for i, (x, z, k) in enumerate(front + behind):
-        bit, _ = model("R%d" % i, root, "chunk" if i % 3 else "one", mat["rock"])
+        bit, _ = model("R%d" % i, root, "chunk" if i % 3 else "one", mat["scorched"])
         if i >= len(front):
             shown(bit, 56, 109)         # only for the last close-up: the far pictures would look over them
-        track(bit, "position", lambda f, p=(x, k * 0.12, z): p)
+        track(bit, "position", lambda f, p=(x, k * (0.12 if i < len(front) else 0.35), z): p)
         track(bit, "rotation", lambda f, r=(rng.uniform(-0.6, 0.6), rng.uniform(0, 6), rng.uniform(-0.6, 0.6)): r)
-        track(bit, "scale", lambda f, s=k: (s, s * 1.25, s))
-    for i in range(12):
-        x, z, k = rng.uniform(-12, 12), rng.uniform(36, 56), rng.uniform(2, 4)
-        puff = ball("W%d" % i, root, "smoke" if i % 2 else "dust", rng.random())
+        track(bit, "scale", lambda f, s=k, far=i >= len(front): (s * 0.75, s * 1.5, s * 0.6) if far else (s, s * 1.25, s))
+    # smoke: a low bank between the pieces, and columns that climb from them; a dull glow at their feet
+    puffs = [(rng.uniform(-11, 11), rng.uniform(34, 56), rng.uniform(1.6, 3.0), 0.3) for _ in range(12)]
+    puffs += [(-7.0, 57.0, 5.5, 0.9), (-4.0, 58.0, 5.0, 1.5), (13.0, 56.0, 5.0, 0.8)]      # in front of the blue hills far away
+    for x, z in ((-6.4, 36.0), (-2.6, 50.0), (3.6, 40.0), (7.2, 50.0)):
+        puffs += [(x + 0.5 * j + rng.uniform(-0.4, 0.4), z, 0.9 + 0.55 * j, (0.6 + 1.5 * j) / (0.9 + 0.55 * j)) for j in range(6)]
+        coal = node("C%d" % len(puffs), "MeshInstance3D", root, cast_shadow="0", mesh=resource("QuadMesh", "coal", material=mat["coal"], size="Vector2(9, 9)"))
+        shown(coal, 56, 109)
+        track(coal, "position", lambda f, p=(seen(x, z), 0.5, z + 1.0): p)
+        track(coal, "transparency", lambda f, k=len(puffs): 0.25 + 0.15 * math.sin(f * 0.13 + k))
+    for i, (x, z, k, up) in enumerate(puffs):
+        puff = ball("W%d" % i, root, "haze" if i % 3 == 0 else "reek", rng.random())
         shown(puff, 56, 109)
-        track(puff, "position", lambda f, p=(x, k * 0.45, z): add(p, (f * 0.012, f * 0.03, 0)))
-        track(puff, "scale", lambda f, s=k: (s * (1 + f * 0.0015),) * 3)
-        track(puff, "transparency", lambda f: 0.25)
+        track(puff, "position", lambda f, p=(seen(x, z), k * up, z), u=up: add(p, (f * 0.006 * (1 + u), f * 0.01 * (1 + u), 0)))
+        track(puff, "scale", lambda f, s=k: (s * (1 + f * 0.002),) * 3)
+        track(puff, "transparency", lambda f, u=up: min(0.12 + 0.07 * u, 0.6))
     for i in range(26):
         x, y, z = rng.uniform(-9, 9), rng.uniform(0.2, 5.5), rng.uniform(13, 24)
         bit, _ = model("E%d" % i, root, "chunk", mat["spark"])
@@ -395,8 +424,8 @@ def ruin(at, big, seed):
         track(bit, "scale", lambda f, k=rng.uniform(0.012, 0.035), n=i: (k * (0.8 + 0.4 * math.sin(f * 0.21 + n)),) * 3)
 
 
-def lamp(name, at_fn, reach, energy_fn, tint):
-    path = node(name, "OmniLight3D", ".", light_color=colour(tint), light_energy="0", light_specular="0", omni_range=num(reach), omni_attenuation="1.2")
+def lamp(name, at_fn, reach, energy_fn, tint, fall=1.2):
+    path = node(name, "OmniLight3D", ".", light_color=colour(tint), light_energy="0", light_specular="0", omni_range=num(reach), omni_attenuation=num(fall))
     track(path, "position", at_fn)
     track(path, "light_energy", energy_fn)
 
@@ -412,7 +441,7 @@ def shake(name, at, to, hit, strength, long):
         if not 0 <= s < long:
             return at
         k = strength * (1 - s / long) ** 1.6
-        return add(at, (k * math.sin(s * 2.3), k * 0.8 * math.sin(s * 3.1 + 1.0), k * 0.5 * math.sin(s * 1.7 + 2.0)))
+        return add(at, (k * math.sin(s * 0.8 + 1.0), k * 0.8 * math.sin(s * 1.1 + 1.5), k * 0.5 * math.sin(s * 0.6 + 2.0)))
     track(name, "position", moved)
 
 
@@ -426,23 +455,32 @@ def build():
     tex = {n: texture("meteor_%s.jpg" % n) for n in ("pits", "pits_nor", "cracks", "cracks_nor")}
     mat["rock"] = shader("m_rock", "rock", pits=tex["pits"], pits_normal=tex["pits_nor"], cracks=tex["cracks"], cracks_normal=tex["cracks_nor"])
     mat["air"] = shader("m_air", "air", priority=2)
-    mat["wisps"] = shader("m_wisps", "air", priority=3, petals_on="false", strength="0.35")
+    mat["wisps"] = shader("m_wisps", "air", priority=3, scales_on="false", strength="0.35")
     mat["sky"] = shader("m_sky", "sky", priority=-20)
     mat["glow"] = paint("m_glow", (1.0, 1.0, 1.0), add_=True, verts=False, billboard=True,
                         texture=radial("glow", [(0.0, (3.0, 2.6, 2.0, 1.0)), (0.3, (2.2, 1.3, 0.55, 0.7)), (0.65, (1.0, 0.42, 0.12, 0.22)), (1.0, (0.6, 0.2, 0.05, 0.0))]))
     mat["white"] = paint("m_white", (1.0, 1.0, 1.0), add_=True, verts=False, billboard=True,
                          texture=radial("white", [(0.0, (3.0, 3.0, 3.1, 1.0)), (0.35, (1.8, 1.9, 2.1, 0.6)), (0.7, (0.8, 0.88, 1.0, 0.18)), (1.0, (0.5, 0.55, 0.7, 0.0))]))
     mat["ring"] = shader("m_ring", "ring", priority=1)
+    mat["ring_hot"] = shader("m_ring_hot", "ring", priority=4, band="0.13", trail="0.2", light_tone="Color(1, 0.95, 0.86, 1)", shade_tone="Color(1, 0.62, 0.3, 1)")
     mat["dust"] = shader("m_dust", "dust", light_tone="Color(0.7, 0.7, 0.71, 1)", shade_tone="Color(0.42, 0.43, 0.47, 1)")
     mat["pale"] = shader("m_pale", "dust", light_tone="Color(0.86, 0.87, 0.9, 1)", shade_tone="Color(0.56, 0.58, 0.63, 1)")
-    mat["warm"] = shader("m_warm", "dust", light_tone="Color(0.9, 0.68, 0.48, 1)", shade_tone="Color(0.42, 0.3, 0.27, 1)")
-    mat["glare"] = shader("m_glare", "dust", light_tone="Color(1, 0.84, 0.64, 1)", shade_tone="Color(0.62, 0.43, 0.34, 1)")
+    mat["warm"] = shader("m_warm", "dust", light_tone="Color(0.74, 0.42, 0.21, 1)", shade_tone="Color(0.24, 0.12, 0.08, 1)")
+    mat["glare"] = shader("m_glare", "dust", light_tone="Color(1, 0.6, 0.27, 1)", shade_tone="Color(0.45, 0.2, 0.1, 1)")
     mat["smoke"] = shader("m_smoke", "dust", light_tone="Color(0.47, 0.48, 0.51, 1)", shade_tone="Color(0.25, 0.26, 0.3, 1)")
-    mat["fire"] = shader("m_fire", "dust", priority=1, light_tone="Color(1, 0.62, 0.24, 1)", shade_tone="Color(0.82, 0.3, 0.09, 1)",
-                         hot_tone="Color(1, 0.88, 0.66, 1)", hot="0.75", power="2.4", churn="0.9")
+    mat["fire"] = shader("m_fire", "dust", priority=1, light_tone="Color(1, 0.42, 0.08, 1)", shade_tone="Color(0.72, 0.14, 0.02, 1)",
+                         hot_tone="Color(1, 0.8, 0.42, 1)", hot="0.45", power="1.9", churn="0.9")
+    mat["reek"] = shader("m_reek", "dust", light_tone="Color(0.47, 0.29, 0.19, 1)", shade_tone="Color(0.15, 0.09, 0.08, 1)", churn="0.2")
+    mat["haze"] = shader("m_haze", "dust", light_tone="Color(0.7, 0.43, 0.26, 1)", shade_tone="Color(0.32, 0.19, 0.14, 1)", churn="0.2")
+    mat["scorched"] = shader("m_scorched", "rock", pits=tex["pits"], pits_normal=tex["pits_nor"], cracks=tex["cracks"], cracks_normal=tex["cracks_nor"],
+                             sky_light="Color(1, 0.6, 0.34, 1)", under_light="Color(0.4, 0.2, 0.13, 1)", edge_light="Color(1, 0.55, 0.25, 1)", key_from="Vector3(-0.5, 0.35, -0.8)")
+    mat["coal"] = paint("m_coal", (1.0, 1.0, 1.0), add_=True, verts=False, billboard=True,
+                        texture=radial("coal", [(0.0, (1.1, 0.42, 0.1, 0.7)), (0.4, (0.8, 0.24, 0.05, 0.3)), (1.0, (0.4, 0.1, 0.02, 0.0))]))
+    mat["fang"] = paint("m_fang", (0.022, 0.012, 0.01), verts=False)
+    mat["dark"] = paint("m_dark", (0.05, 0.052, 0.06), verts=False)
     mat["spark"] = paint("m_spark", (3.2, 1.3, 0.35), verts=False)
     mat["ash"] = paint("m_ash", (1.0, 1.0, 1.0), see=True, verts=False,
-                       texture=radial("ash", [(0.0, (0.05, 0.05, 0.055, 0.95)), (0.5, (0.10, 0.10, 0.11, 0.85)), (0.8, (0.16, 0.16, 0.17, 0.5)), (1.0, (0.2, 0.2, 0.2, 0.0))]))
+                       texture=radial("ash", [(0.0, (0.06, 0.045, 0.035, 0.95)), (0.5, (0.10, 0.07, 0.05, 0.9)), (0.8, (0.15, 0.10, 0.07, 0.7)), (1.0, (0.2, 0.13, 0.09, 0.0))]))
     mat["shadow"] = paint("m_shadow", (1.0, 1.0, 1.0), see=True, verts=False,
                           texture=radial("shadow", [(0.0, (0, 0, 0, 0.85)), (0.6, (0, 0, 0, 0.75)), (1.0, (0, 0, 0, 0.0))]))
 
@@ -488,15 +526,19 @@ def build():
     track(shade, "scale", lambda f: (70.0, 1.0, 70.0))
     track(shade, "transparency", lambda f: 0.1)
 
-    burst("BlastOne", (-12.0, 0.0, -50.0), HIT_ONE, 44.0, WIDE, 31, fire=False)
-    burst("BlastTwo", (-6.0, 0.0, -44.0), HIT_TWO, 42.0, 109, 47, seen_to=56, fire=True, floor=34.0, tones=("warm", "glare", "smoke"))
+    burst("BlastOne", (-12.0, 0.0, -50.0), HIT_ONE, 44.0, WIDE, 31, fire=False, floor=30.0, ring_at=(-14.0, 0.0, -68.0))
+    burst("BlastTwo", (-6.0, 0.0, -44.0), HIT_TWO, 66.0, 109, 47, seen_to=56, fire=True, floor=34.0, tones=("warm", "glare", "reek"))
     ruin((-6.0, 0.0, -44.0), 42.0, 5)
 
     # the light the meteors and the fire throw on the arena and the bodies
     lamp("ColdLamp", lambda f: (0.0, 6.0, -4.0), 34.0, lambda f: keys(f, [(-146, 0.0), (-143, 5.0), (-120, 0.0)]), (0.85, 0.92, 1.0))
     # from the last cut on it stands low in front of Madara: the fire he looks at, in his face and his eyes
     lamp("FireLamp", lambda f: (0.0, 6.0, -5.0) if f < 56 else (-1.6, 1.2, 7.6), 30.0,
-         lambda f: keys(f, [(-2, 0.0), (3, 8.0), (30, 5.0), (55, 3.0), (56, 1.5), (108, 1.1)]) * (1 + 0.12 * math.sin(f * 0.6) * (f > 10)), (1.0, 0.55, 0.22))
+         lambda f: keys(f, [(-2, 0.0), (3, 8.0), (30, 5.0), (55, 3.0), (56, 1.4), (108, 1.2)]) * (1 + 0.12 * math.sin(f * 0.6) * (f > 10)), (1.0, 0.6, 0.2))
+
+    # the same fire on the whole field: its hills and walls are blue otherwise. At the end it lights only what is behind him
+    lamp("FieldLamp", lambda f: (10.0, 45.0, 10.0) if f < 56 else (-3.0, 7.0, 15.0), 260.0,
+         lambda f: keys(f, [(-1, 0.0), (2, 7.0), (55, 4.5), (56, 1.6), (108, 1.4)]), (1.0, 0.5, 0.16), fall=0.2)
 
     # the cameras of the S rows SET:sky, SET:first, SET:second and SET:blast
     marker("sky_a", (2.2, 1.2, 15.4), (0.9, 1.9, 5.4), 56)
@@ -512,9 +554,12 @@ def build():
     marker("blast_a", (32.0, 5.0, 46.0), (-6.0, 36.0, -44.0), 74)
     marker("blast_b", (32.6, 5.2, 47.0), (-6.0, 36.0, -44.0), 74)
     marker("blast_c", (62.0, 30.0, 98.0), (-5.0, 20.0, -34.0), 70)
-    marker("blast_d", (78.0, 62.0, 132.0), (-4.0, 10.0, -30.0), 68)
+    marker("blast_d", (66.0, 33.0, 104.0), (-5.0, 19.0, -34.0), 70)
     shake("first_a", (46.0, 13.0, 60.0), None, HIT_ONE, 1.6, 40)
     shake("first_b", (48.0, 14.0, 63.0), None, HIT_ONE, 1.6, 40)
+    # the camera glides from one of these to the next while the blow still shakes it, so they shake as one
+    for name, at in (("blast_a", (32.0, 5.0, 46.0)), ("blast_b", (32.6, 5.2, 47.0)), ("blast_c", (62.0, 30.0, 98.0))):
+        shake(name, at, None, HIT_TWO, 2.4, 50)
 
 
 def write():

@@ -10,6 +10,8 @@ uniform float open = 1.0;           // how wide the ring is pushed
 uniform float fade = 1.0;
 uniform float closed = 1.0;         // how much of the sky the cloud covers
 uniform float gloom = 0.0;          // 1 = the light is taken away by what comes down
+uniform float burn = 0.0;           // 1 = the whole sky is lit by the fire on the ground: dark orange, bright over it
+uniform vec3 fire_at = vec3(0.0, 0.0, -44.0);
 uniform vec3 high_blue : source_color = vec3(0.22, 0.29, 0.40);
 uniform vec3 low_blue : source_color = vec3(0.44, 0.50, 0.59);
 uniform vec3 cloud_light : source_color = vec3(0.60, 0.64, 0.71);
@@ -91,6 +93,13 @@ void fragment() {
 
 	// far away over the ground everything ends in one flat haze
 	colour = mix(mix(low_blue, cloud_light, 0.4), colour, smoothstep(0.01, 0.13, d.y));
+
+	// the light of the explosion under the clouds: brown-red high up, orange near the fire
+	float grey = dot(colour, vec3(0.3, 0.59, 0.11));
+	float off = acos(clamp(dot(d, normalize(fire_at - eye)), -1.0, 1.0));
+	vec3 lit_by_fire = mix(vec3(0.07, 0.018, 0.008), vec3(0.50, 0.15, 0.035), smoothstep(0.10, 0.42, grey));
+	lit_by_fire += vec3(1.0, 0.40, 0.09) * exp(-off * off * 2.2) * (0.35 + 1.1 * grey);
+	colour = mix(colour, lit_by_fire, burn);
 
 	ALBEDO = colour * mix(1.0, 0.45, gloom);
 	ALPHA = smoothstep(-0.45, -0.35, d.y) * fade;

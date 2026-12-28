@@ -468,7 +468,7 @@ script = ExtResource("3")
 frame = 100
 kind = &"face"
 scope = 3
-name = &"half_smile"
+name = &"smug"
 cut = true
 look = &"ahead"
 
@@ -477,7 +477,7 @@ script = ExtResource("3")
 frame = 114
 kind = &"face"
 scope = 3
-name = &"neutral"
+name = &"smug"
 look = &"target"
 
 [sub_resource type="Resource" id="cue_55"]

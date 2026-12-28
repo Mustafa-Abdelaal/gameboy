@@ -12,7 +12,7 @@ Choices the design left open, decided by the card's writer:
 - **Two hits.** A small number with the first meteor (frame -144, a quarter of the damage), the big one with the second.
 - **The two meteors are one set** (`content/presentation/stage_sets/madara_tengai.tscn`), not props: a prop can be 5 m at most.
   The set also holds the sky, the clouds, both explosions and the cameras `SET:sky`, `SET:first`, `SET:second`, `SET:blast`.
-  The camera shake of the first impact is in the set (`first_b` shakes), because a `jolt` row before the hit does nothing.
+  The camera shake of the first impact is in the set (`first_b` shakes), because a `jolt` row before the hit does nothing. The one of the second impact is there too (`blast_a` to `blast_c`): the shake cue of the hit only turns the picture a few degrees and is over in half a second.
 - **A flash at the second impact, no black and white drawing.**
 - **The last close-up then pulls back**, from the design's last suggestion.
 
@@ -38,8 +38,8 @@ MUST_READ_AS: he is not even trying; a meteor far bigger than the fighters falls
 MUST_NOT: strain; hand signs; shouting or a victory pose; tired breathing afterwards
 WEAPON: gunbai: in the right hand
 COLOUR: dark grey rock with white torn air under a dim blue-grey sky; pale grey dust at the first impact; orange and white only in the second explosion
-S | -360>-270 | cut | HALF@150 | push | 0 | middle | not seen | he stands with arms relaxed, lifts his chin, his eyes go up, a small smile, one hand rises
-S | -270>-210 | cut | SET:sky | travel, stand=24 | 0 | left, bottom | middle, bottom | from behind his raised hand up into the sky: past the ruins in one climb: a grey rock pushes through the clouds, too big for the picture, the enemies tiny under it
+S | -360>-306 | cut | HALF@150 | push | 0 | middle | not seen | he stands with arms relaxed, lifts his chin, his eyes go up, a small smile, one hand rises
+S | -306>-210 | runs on | SET:sky | travel | 0 | left, bottom | middle, bottom | no cut: round his side past his raised hand, over the ruins and up into the sky in one climb: a grey rock pushes through the clouds, too big for the picture, the enemies tiny under it
 S | -210>-162 | cut | FACE@160 | still, size=3.8 | 0 | middle | not seen | cold light on his face, he looks at the meteor, then back at them, and smiles with one corner of the mouth
 S | -162>-92 | cut | SET:first | still | 0 | left, bottom | middle, bottom | very wide: the first meteor hits: a white flash, a pale ring racing out, a wall of dust, and the picture stays on it
 S | -92>-58 | cut | SET:second | travel | 0 | not seen | middle, bottom | a shadow slides over the field, then the camera tilts up: a second, bigger meteor closes the sky
@@ -93,8 +93,8 @@ F | -240>-210 | half_smile | up | looks up at the meteor, brows relaxed
 F | -210>-162 | smug | target | eyes back to them, narrowed, one corner of the mouth
 F | -162>-30 | calm_menace | target | level, unmoved
 F | -30>42 | calm_menace | target | unchanged
-F | 42>66 | half_smile | ahead | the faintest smirk
-F | 66>120 | neutral | target | the same face as at the start
+F | 42>66 | smug | ahead | the faintest smirk (half_smile cannot be seen at this distance)
+F | 66>120 | smug | target | the smirk stays while he turns away
 H | -360>-312 | grip | relaxed
 H | -312>54 | grip | open
 H | 54>120 | grip | relaxed

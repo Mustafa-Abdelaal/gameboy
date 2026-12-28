@@ -1,21 +1,30 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, blend_mix, cull_back, depth_draw_never, shadows_disabled;
-// The torn air round a falling meteor, drawn on a ball a little larger than the rock: soft white lines that lie
-// over the underside like scales, row over row from the lowest point (the mesh's -Y), short streaks above them and a shell of air on the lower rim.
-// The lines ripple and run upward.
+// The torn air round a falling meteor, drawn on a ball a little larger than the rock: it lies
+// over the underside like the scales of a fish, row over row from the lowest point (the mesh's -Y), each with a pale torn upper edge and dark
+// rock under it, and a shell of air on the lower rim. The rows run upward.
 
 uniform vec3 air_colour : source_color = vec3(0.93, 0.95, 0.98);
-uniform float petals = 9.0;
-uniform float height = 1.35;      // how far up the petals reach, in radians from the lowest point
-uniform float line = 0.024;       // half the width of a line, in radians
+uniform vec3 gap_colour : source_color = vec3(0.09, 0.10, 0.12);
+uniform float scales = 22.0;      // how many stand side by side in one row round the rock
+uniform float height = 1.35;      // how far up they are full, in radians from the lowest point
 uniform float speed = 0.5;
 uniform float strength = 1.0;
-uniform bool petals_on = true;
+uniform bool scales_on = true;
 
 varying vec3 at;
 
 void vertex() {
 	at = VERTEX;
+	// The rock is bumpy and pokes out of the ball. Only the depth is pulled a little towards the camera, so the air lies over
+	// the bumps instead of being cut by them; its place in the picture stays the same.
+	vec3 seen = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 middle = (MODELVIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	vec4 here = PROJECTION_MATRIX * vec4(seen, 1.0);
+	float pull = min(0.3 * length(seen - middle), 0.5 * length(seen));
+	vec4 nearer = PROJECTION_MATRIX * vec4(seen - normalize(seen) * pull, 1.0);
+	here.z = nearer.z / max(nearer.w, 0.001) * here.w;
+	POSITION = here;
 }
 
 // Whole-number maths on purpose: with sin() the graphics card rounds the same corner differently in two places, and the
@@ -40,12 +49,6 @@ float noise(vec3 p) {
 	return mix(a, b, f.z);
 }
 
-// a line of half width `w` at distance `d`, with a soft edge
-float stroke(float d, float w) {
-	float k = clamp(1.0 - abs(d) / w, 0.0, 1.0);
-	return k * k * (3.0 - 2.0 * k);
-}
-
 void fragment() {
 	vec3 d = normalize(at);
 	float theta = acos(clamp(-d.y, -1.0, 1.0));
@@ -55,36 +58,35 @@ void fragment() {
 	float ragged = noise(flow * 9.0) - 0.5 + 0.5 * (noise(flow * 23.0) - 0.5);
 	float a = 0.0;
 
-	if (petals_on) {
-		float s = phi / TAU * petals + 0.09 * sin(theta * 5.0 - run * 6.0) + ragged * 0.07;
-		float cell = mod(floor(s), petals);
-		float u = fract(s) * 2.0 - 1.0;                  // -1 and 1 are the sides of a petal
-		float tall = height * (0.72 + 0.42 * hash(vec2(cell, 3.0)));
-		float top = tall * (0.66 + 0.34 * sqrt(max(1.0 - u * u * u * u, 0.0))) + ragged * 0.07;
-		float wide = line * (0.6 + 1.1 * noise(flow * 5.0)) * smoothstep(0.02, 0.45, theta);
-		// the round top of the petal
-		a = max(a, stroke(theta - top, wide * 1.35));
-		// its two sides, down to the lowest point
-		float side = (1.0 - abs(u)) * PI / petals * max(sin(theta), 0.02);
-		a = max(a, stroke(side, wide) * (1.0 - smoothstep(height * 0.3, height * 0.6, theta)));
-		// rows of scales above and below, each half a petal further round
-		for (int row = 0; row < 4; row++) {
-			float turned = s + 0.5 * float(row % 2) + float(row) * 3.0;
-			float one = mod(floor(turned), petals);
-			float v = fract(turned) * 2.0 - 1.0;
-			float base = height * (0.34 + 0.3 * float(row)) * (0.86 + 0.28 * hash(vec2(one, 11.0 + float(row))));
-			float arch = base + 0.26 * sqrt(max(1.0 - v * v, 0.0)) + ragged * 0.12;
-			float torn_line = smoothstep(0.25, 0.6, noise(flow * 6.0 + float(row) * 7.0));
-			a = max(a, stroke(theta - arch, wide * 1.2) * torn_line * (0.95 - 0.16 * float(row)));
+	float dark = 0.0;
+
+	if (scales_on) {
+		// Rows from the lowest point upward. With the logarithm a scale is as high as it is wide everywhere: small where the air
+		// meets the rock, larger up the sides.
+		float n = floor(scales * 0.5) * 2.0;
+		float row_at = log(tan(clamp(theta, 0.02, 3.0) * 0.5)) * n / TAU * 1.25 + 40.0 - run + ragged * 0.5;
+		float around = phi / TAU * n + ragged * 0.16;
+		// the scale nearest to the lowest point lies on top of those behind it
+		for (int back = 0; back <= 3; back++) {
+			float row = floor(row_at) - float(back);
+			float s = around + 0.5 * mod(row, 2.0);
+			float cell = mod(floor(s), n);
+			float u = fract(s) * 2.0 - 1.0;
+			float own = hash(vec2(cell, row));
+			float top = 1.0 + 1.5 * sqrt(max(1.0 - u * u * 0.96, 0.0)) + (own - 0.5) * 0.5;
+			float inside = top - (row_at - row);             // 0 = on the scale's upper edge
+			float over = smoothstep(-0.03, 0.05, inside);
+			// fine hairs of air that hang from the edge into the scale
+			float hair = noise(vec3(u * 7.0 + cell * 19.0, row * 7.0, inside * 0.7)) * 0.6 + noise(vec3(u * 17.0 + cell * 31.0, row * 11.0, inside * 1.3)) * 0.4;
+			float band = 1.0 - smoothstep(0.0, 0.10 + 0.8 * hair * hair, inside);
+			band *= 0.55 + 0.45 * own;
+			a = mix(a, band, over);
+			dark = mix(dark, smoothstep(0.25, 1.1, inside), over);
 		}
-		// short streaks that fly up past the petals
-		float lane = phi / TAU * 46.0 + ragged * 0.25;
-		float which = mod(floor(lane), 46.0);
-		float along = fract(theta * 0.9 - run * (0.8 + hash(vec2(which, 1.0))) + hash(vec2(which, 2.0)));
-		float dash = smoothstep(0.0, 0.3, along) * (1.0 - smoothstep(0.3, 0.42, along));
-		float thin = (0.5 - abs(fract(lane) - 0.5)) / 46.0 * TAU * sin(theta);
-		a = max(a, (1.0 - smoothstep(0.0, 0.012 * dash + 0.0001, abs(thin - 0.06 * TAU / 46.0))) * dash
-				* step(0.62, hash(vec2(which, 5.0))) * smoothstep(height * 0.75, height * 1.05, theta) * (1.0 - smoothstep(1.7, 2.3, theta)) * 0.85);
+		float torn = 0.62 + 0.6 * noise(flow * 3.5);
+		float reach = 1.0 - 0.8 * smoothstep(height, height + 0.7, theta);
+		a *= torn * reach;
+		dark *= reach;
 	}
 
 	// the shell of air that hugs the lower rim
@@ -92,13 +94,15 @@ void fragment() {
 	float rim = 1.0 - facing;
 	float lower = 1.0 - smoothstep(0.85, 1.75, theta);
 	float wisp = noise(vec3(phi * 5.0, theta * 2.2 - run * 3.0, 1.0));
-	a = max(a, smoothstep(0.45, 0.85, rim + 0.25 * (wisp - 0.5)) * lower * 0.6 * wisp * wisp);
+	a = max(a, smoothstep(0.45, 0.85, rim + 0.25 * (wisp - 0.5)) * lower * 0.35 * wisp * wisp);
 	// a soft bright cap where it meets the air first
 	a = max(a, (1.0 - smoothstep(0.03, 0.2, theta + ragged * 0.12)) * 0.8);
 
 	// no hard outline: right at the edge of the ball the air is gone, or it looks like a glass bubble
 	a *= smoothstep(0.2, 0.55, facing);
 
-	ALBEDO = air_colour;
-	ALPHA = clamp(a * strength, 0.0, 1.0);
+	a = clamp(a * strength, 0.0, 1.0);
+	float under = clamp(dark * 0.75 * strength, 0.0, 1.0) * smoothstep(0.2, 0.55, facing) * (1.0 - a);
+	ALBEDO = mix(gap_colour, air_colour, a / max(a + under, 0.001));
+	ALPHA = a + under;
 }
