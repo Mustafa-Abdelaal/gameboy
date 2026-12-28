@@ -64,13 +64,13 @@ color = Color(0.9, 0.8, 0.3, 1)
 script = ExtResource("2")
 name = &"impact"
 start_frame = 549
-end_frame = 624
+end_frame = 608
 color = Color(0.9, 0.8, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_9"]
 script = ExtResource("2")
 name = &"return"
-start_frame = 624
+start_frame = 608
 end_frame = 645
 color = Color(0.4, 0.5, 0.6, 1)
 
@@ -156,7 +156,7 @@ frame = 195
 kind = &"path"
 scope = 3
 who = 1
-path = PackedStringArray("2 toward 6.4 cut", "138 toward 6.4", "156 up 0.5 toward 5.8 out", "195 toward 5.6 fall", "204 toward 5.5 out", "234 home in_out")
+path = PackedStringArray("2 toward 6.4 cut", "138 toward 6.4", "156 up 0.5 toward 5.8 out", "186 toward 5.7 fall", "198 toward 5.7", "199 home cut")
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
@@ -182,7 +182,7 @@ amount = 1.5
 
 [sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
-frame = -56
+frame = -55
 kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill03"
@@ -302,13 +302,13 @@ frames = 16
 
 [sub_resource type="Resource" id="cue_32"]
 script = ExtResource("3")
-frame = 75
+frame = 59
 kind = &"return"
 scope = 2
 
 [sub_resource type="Resource" id="cue_33"]
 script = ExtResource("3")
-frame = 75
+frame = 59
 kind = &"camera_shot"
 scope = 2
 name = &"idle"

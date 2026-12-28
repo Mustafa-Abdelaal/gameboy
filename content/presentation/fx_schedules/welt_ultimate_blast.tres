@@ -8,7 +8,7 @@
 script = ExtResource("entry")
 scene = ExtResource("blast_plate")
 start = 0.000
-seconds = 1.300
+seconds = 1.450
 attach = 5
 
 [resource]

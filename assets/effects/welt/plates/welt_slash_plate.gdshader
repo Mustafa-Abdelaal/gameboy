@@ -109,7 +109,7 @@ void fragment() {
 		}
 		// The last pictures: the light behind the cut swells; it is behind him in the next shot.
 		float swell = smoothstep(seconds - 0.1, seconds, age);
-		col += vec3(1.0, 0.75, 0.95) * exp(-abs(v) / (0.02 + 0.25 * swell)) * swell * 3.0;
+		col += vec3(1.0, 0.75, 0.95) * exp(-abs(v) / (0.012 + 0.035 * swell)) * swell * 2.0;
 	}
 	ALBEDO = col * gain;
 	ALPHA = 1.0;

@@ -7,7 +7,7 @@ P = Path("content/presentation")
 HIT1, HIT2 = 3.60, 9.15
 LANDS = 8.98  # when hit 2 really lands in the film: the opening's own effects run on this clock, hits come 0.15 s early
 CUT = {"side": 1.28, "low": 2.45, "hole": 3.43, "fall": 4.85, "slash": 5.98, "face": 6.90, "arena": 7.17}
-END_HOME = 1.25  # seconds after the blast that he goes home
+END_HOME = 0.98  # seconds after the blast that he goes home; the blast plate is black then
 
 # --- cameras: (frame at 30 a second, back, side, height, roll, fov, place x, place y) -------------------------------
 CAMERAS = {
@@ -81,7 +81,7 @@ SCHEDULES = {
                ("lens", 6.92, 0.50, 4, 'bone = &"Head"'), ("plate_torn", 7.08, 0.24, 5, ""),
                ("scar", CUT["arena"] - 0.05, 3.2, 6, "offset = Vector3(-1.7, 1.7, 1.0)"),
                ("silhouette", 7.12, LANDS + 0.2 - 7.12, 5, ""), ("cane_red", 8.26, LANDS + 0.1 - 8.26, 7, ""), ("glass_face", 6.90, 0.27, 5, "")],
-    "_blast": [("blast_plate", 0.0, 1.3, 5, "")],  # starts with hit 2 itself (scope 2), not with the opening
+    "_blast": [("blast_plate", 0.0, 1.45, 5, "")],  # starts with hit 2 itself (scope 2), not with the opening
     "_void": [("void", 0.0, CUT["arena"] - V, 5, ""), ("plate_cast", 0.0, 0.98, 5, ""), ("tendrils", 0.05, 0.9, 5, "offset = Vector3(0.1, 0, -1.5)"), ("embers", 0.0, 0.98, 5, "")],
 }
 
@@ -133,11 +133,11 @@ CUES = [
     (0.08, "banner", 0, 'name = &"in"'),
     (CUT["side"], "banner", 0, 'name = &"out"'),
     (1.0, "path", 0, "who = 1\n" + path_lines(1.0, [(1.05, "toward 8.8 cut"), (3.38, "toward 8.8"), (3.40, "home cut")])),
-    (6.85, "path", 3, "who = 1\n" + path_lines(6.85, [(6.88, NEAR + " cut"), (HIT2, NEAR), (HIT2 + 0.3, "up 0.5 toward 5.8 out"), (HIT2 + 0.95, "toward 5.6 fall"),
-        (HIT2 + 1.1, "toward 5.5 out"), (HIT2 + 1.6, "home in_out")])),
+    (6.85, "path", 3, "who = 1\n" + path_lines(6.85, [(6.88, NEAR + " cut"), (HIT2, NEAR), (HIT2 + 0.3, "up 0.5 toward 5.8 out"), (HIT2 + 0.8, "toward 5.7 fall"),
+        (HIT2 + 1.0, "toward 5.7"), (HIT2 + 1.02, "home cut")])),
     (1.18, "clip", 0, 'name = &"imported/Ani_Skill03_Ready"'),
     (CUT["side"] - 0.05, "camera_move", 0, 'name = &"welt_ult_wide"'),
-    (2.30, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.5'), (2.66, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 0.12'),
+    (2.30, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.5'), (2.69, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 0.12'),
     (3.22, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.4'),
     (2.35, "swing", 0, ""), (V - 0.02, "camera_move", 0, 'name = &"welt_ult_low"'), (V, "fx_schedule", 0, 'name = &"welt_ultimate_void"'),
     (CUT["hole"] - 0.02, "camera_move", 0, 'name = &"welt_ult_hole"'),

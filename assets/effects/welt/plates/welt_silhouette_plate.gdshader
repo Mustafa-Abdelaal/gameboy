@@ -8,7 +8,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 
 uniform sampler2D screen : hint_screen_texture, filter_linear, repeat_disable;
 uniform sampler2D depth_picture : hint_depth_texture, filter_nearest, repeat_disable;
-uniform vec4 red : source_color = vec4(1.0, 0.03, 0.22, 1.0);
+uniform vec4 red : source_color = vec4(1.0, 0.0, 0.3, 1.0);
 uniform vec2 source_at = vec2(0.66, 0.3);
 uniform float light_at = 1.08; // seconds after the plate began that his colours start to come back, and how long it takes
 uniform float light_for = 0.32;
@@ -60,7 +60,7 @@ void fragment() {
 
 	// Him: black against it. In the dark before the blow he is only just there.
 	float dark = 1.0 - smoothstep(light_at, light_at + light_for, age);
-	vec3 body = seen * mix(vec3(1.0), vec3(0.05, 0.026, 0.045), dark);
+	vec3 body = seen * mix(vec3(1.0), vec3(0.028, 0.012, 0.024), dark);
 	body = mix(body, seen * 0.16, hush);
 	ALBEDO = mix(arena, body, me);
 	ALPHA = 1.0;

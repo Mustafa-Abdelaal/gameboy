@@ -15,7 +15,9 @@ uniform vec4 crystal : source_color = vec4(0.28, 0.2, 1.0, 1.0);
 uniform vec2 source_at = vec2(0.66, 0.3); // where the camera shows the enemy
 uniform vec2 him_at = vec2(0.36, 0.5); // where the camera shows him
 uniform float near_metres = 3.4; // what stands nearer than this is him
-uniform float seconds = 1.3;
+uniform float out_at = 0.66; // the shot ends in black, like a blink: he walks home and the camera leaves under it
+uniform float back_at = 1.2;
+uniform float seconds = 1.45;
 
 // 1 = this place of the picture shows him, 0 = arena, enemy or ground.
 float him(vec2 uv, mat4 from_screen, mat4 to_world) {
@@ -133,7 +135,7 @@ void fragment() {
 	light += (vec3(1.0, 0.8, 1.0) * line(bd.x, 0.005) * 5.0 + magenta.rgb * exp(-bd.x / 0.02)) * down;
 
 	// Crystals: ice-blue splinters that point up and out of the enemy.
-	float stand = smoothstep(0.26, 0.33, t) * smoothstep(seconds - 0.05, seconds - 0.4, t);
+	float stand = smoothstep(0.26, 0.33, t) * step(t, back_at);
 	if (stand > 0.0) {
 		vec2 foot = rel - vec2(0.0, 0.05);
 		float ice = 0.0;
@@ -162,15 +164,18 @@ void fragment() {
 	float near_blow = exp(-length(rel * vec2(1.0, 0.8)) / 0.3);
 	vec3 body = seen * mix(0.03, 1.0, smoothstep(0.2, 0.36, t));
 	body += tone * hot * smoothstep(0.34, 0.12, t) * (0.03 + 0.35 * near_blow);
-	body += vec3(1.0, 0.95, 1.0) * near_blow * near_blow * 3.0 * white;
+	body += vec3(1.0, 0.95, 1.0) * near_blow * near_blow * 0.9 * white;
 
 	vec3 col = base * whole + light;
 	col = mix(col, vec3(0.012, 0.003, 0.012), black);
 	float cover = max(whole, black);
 	// The light may shine over his edge a little, but he is never lost in it.
-	vec3 over_him = body * whole + light * 0.06 * hot;
+	vec3 over_him = body * whole + light * 0.015 * hot;
 	col = mix(col, over_him, me);
 	cover = mix(cover, whole, me);
+	float shut = smoothstep(out_at, out_at + 0.13, t) * smoothstep(seconds, back_at, t);
+	col *= 1.0 - shut;
+	cover = max(cover, shut);
 	ALBEDO = col * gain;
 	ALPHA = clamp(cover, 0.0, 1.0);
 	PREMUL_ALPHA_FACTOR = 1.0;
