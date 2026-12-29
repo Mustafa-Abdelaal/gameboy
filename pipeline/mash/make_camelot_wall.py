@@ -2,7 +2,7 @@
 """Builds the model of Lord Camelot (Mash's white wall and gate) from numbers. Plain Python 3, no extra modules:
     python3 pipeline/mash/make_camelot_wall.py
 Writes into assets/effects/mash/camelot/: one .glb per part, camelot_bay.tscn and camelot_wall.tscn. The materials (stone.tres,
-circle.tres and their two shaders) are edited by hand. The soft shading is worked out here and baked into the vertex colours' alpha.
+circle.tres, blaze.tres, far_glow.tres and their two shaders) are edited by hand. The soft shading is worked out here and baked into the vertex colours' alpha.
 Everything is in metres, y up, the wall faces +Z. All the paint (crosses, banners, sunbursts, diamonds) is real flat geometry with
 vertex colours, so it stays sharp however close the camera comes. Notes: pipeline/mash/camelot-wall-notes.md."""
 import json, math, os, struct
@@ -495,7 +495,8 @@ def soft(colours, power=2.0, strength=1.0, count=9):
     return out
 
 
-CYAN, ICE, DEEP_LIGHT = (0.0, 0.66, 1.0), (0.30, 0.88, 1.0), (0.0, 0.17, 0.62)
+CYAN, ICE, DEEP_LIGHT = (0.0, 0.52, 1.0), (0.0, 0.74, 1.0), (0.0, 0.13, 0.50)
+SPOKE = (0.0, 0.42, 0.95)
 RIM, FAR = 2.7, 1.165  # radius in metres; how far the spokes reach, in radii
 
 
@@ -503,7 +504,7 @@ def circle():
     """Flat, drawn in light; its middle is the origin. The fourth colour number says how strong each stroke glows."""
     m = Mesh()
     polar = lambda r, a: (RIM * r * math.cos(a), RIM * r * math.sin(a))
-    def band(r0, r1, colour, a0, a1=None, steps=96):
+    def band(r0, r1, colour, a0, a1=None, steps=80):
         a1 = a0 if a1 is None else a1
         for k in range(steps):
             a, b = k / steps * math.tau, (k + 1) / steps * math.tau
@@ -514,10 +515,10 @@ def circle():
         long = math.hypot(dx, dy)
         nx, ny = -dy / long * wide / 2, dx / long * wide / 2
         m.quad((p[0] - nx, p[1] - ny, 0), (q[0] - nx, q[1] - ny, 0), (q[0] + nx, q[1] + ny, 0), (p[0] + nx, p[1] + ny, 0), colour, alpha)
-    band(0.0, 0.70, DEEP_LIGHT, 0.75, 0.62)          # the disc
-    band(0.70, 1.0, DEEP_LIGHT, 0.62, 0.8)
-    band(1.0, 1.05, CYAN, 0.55, 0.22)                # halo outside the rim
-    band(1.05, 1.22, CYAN, 0.22, 0.0)
+    band(0.0, 0.70, DEEP_LIGHT, 0.82, 0.74)          # the disc
+    band(0.70, 1.0, DEEP_LIGHT, 0.74, 0.86)
+    band(1.0, 1.07, CYAN, 0.75, 0.34)                # halo outside the rim
+    band(1.07, 1.3, CYAN, 0.34, 0.0)
     band(0.83, 0.90, CYAN, 0.34)
     for r, wide, alpha in ((1.0, 0.016, 1.0), (0.965, 0.005, 0.8), (0.945, 0.005, 0.8), (0.90, 0.009, 0.95), (0.83, 0.009, 0.95), (0.80, 0.004, 0.7),
                            (0.70, 0.007, 0.9), (0.685, 0.003, 0.7), (0.44, 0.006, 0.9)):
@@ -542,9 +543,9 @@ def circle():
         flat = lambda r, side: (*at(r, side), 0.0)
         far = 1.2 if k in (0, 1, 7) else FAR
         glow_quad(m, [flat(0.32, -0.055), flat(0.72, -0.125), flat(0.72, 0.125), flat(0.32, 0.055)],
-                  [(*CYAN, 0.9), (*CYAN, 0.62), (*CYAN, 0.62), (*CYAN, 0.9)])
+                  [(*CYAN, 0.75), (*SPOKE, 0.5), (*SPOKE, 0.5), (*CYAN, 0.75)])
         glow_quad(m, [flat(0.72, -0.125), flat(far - 0.02, -0.125), flat(far - 0.02, 0.125), flat(0.72, 0.125)],
-                  [(*CYAN, 0.62), (*CYAN, 0.25), (*CYAN, 0.25), (*CYAN, 0.62)])
+                  [(*SPOKE, 0.5), (*SPOKE, 0.3), (*SPOKE, 0.3), (*SPOKE, 0.5)])
         for s in (-1, 1):
             stroke(at(0.32, 0.055 * s), at(0.72, 0.125 * s), 0.022, ICE, 0.9)
             stroke(at(0.72, 0.125 * s), at(far, 0.13 * s), 0.024, ICE, 0.9)
@@ -571,18 +572,18 @@ def blaze():
     """The white blaze at the circle's foot: standing light, and a pool of it on the floor in front."""
     m = Mesh()
     white = (1.0, 1.0, 1.0)
-    burst(m, 0, 0.15, 3.6, 3.4, soft([white, ICE, CYAN, DEEP_LIGHT], 2.4, 0.8))
-    burst(m, 0, 0.0, 2.3, 2.3, soft([white, white, ICE], 1.8, 1.0))
-    burst(m, 0, 0.2, 3.4, 2.4, soft([white, ICE, CYAN, DEEP_LIGHT], 2.4, 0.6), z=0.03, place=lambda x, y, z: (x, z, y))
+    burst(m, 0, 0.2, 3.9, 5.0, soft([white, ICE, CYAN, DEEP_LIGHT], 2.0, 0.85), steps=28)
+    burst(m, 0, 0.0, 2.9, 3.9, soft([white, white, white, ICE], 1.1, 1.0), steps=28)
+    burst(m, 0, 0.2, 3.6, 2.6, soft([white, ICE, CYAN, DEEP_LIGHT], 2.2, 0.75), z=0.03, steps=28, place=lambda x, y, z: (x, z, y))
     return m
 
 
 def far_glow():
     m = Mesh()
     white, pink, blue = (1.0, 0.97, 1.0), (0.85, 0.42, 1.0), (0.18, 0.30, 1.0)
-    burst(m, 0, 1.0, 2.0, 2.7, soft([pink, pink, blue], 2.0, 0.8))
-    burst(m, 0, 0.9, 0.42, 1.25, soft([white, white, pink], 1.6, 1.0), z=0.02)
-    burst(m, 0, 0.6, 1.5, 1.7, soft([white, pink, blue], 2.2, 0.55), z=0.03, place=lambda x, y, z: (x, z, y))
+    burst(m, 0, 1.0, 2.0, 2.7, soft([pink, pink, blue], 2.0, 0.8), steps=24)
+    burst(m, 0, 0.9, 0.42, 1.25, soft([white, white, pink], 1.6, 1.0), steps=24, z=0.02)
+    burst(m, 0, 0.6, 1.5, 1.7, soft([white, pink, blue], 2.2, 0.55), steps=24, z=0.03, place=lambda x, y, z: (x, z, y))
     for k in range(46):  # small four-pointed stars over the towers; the numbers only scatter them
         x, y = math.sin(k * 2.4) * (0.5 + 1.9 * ((k * 37) % 46) / 46), 4.4 + 4.0 * ((k * 17) % 46) / 46
         r = 0.10 + 0.20 * ((k * 29) % 11) / 11
@@ -775,7 +776,7 @@ def scenes():
     s.group("WallRight")
     bay(s, "Bay1", "WallRight", edge, "span_right", BAY, "pillar_green")
     s.part("MagicCircle", "circle", ".", (0, RIM * FAR, -1.0), material="circle", shadow=False)
-    s.part("Blaze", "blaze", ".", (0, 0, 0.35), material="circle", shadow=False)
+    s.part("Blaze", "blaze", ".", (0, 0, 0.35), material="blaze", shadow=False)
     s.group("Corridor")
     s.group("Left", "Corridor")
     s.group("Right", "Corridor")
@@ -787,7 +788,7 @@ def scenes():
     s.part("Floor", "floor", "Corridor", (0, 0, -0.9), shadow=False)
     end = -0.9 - BAY * CORRIDOR_BAYS - 0.3
     s.part("FarEnd", "far_end", "Corridor", (0, 0, end))
-    s.part("FarGlow", "far_glow", "Corridor", (0, 0, end + 0.75), material="circle", shadow=False)
+    s.part("FarGlow", "far_glow", "Corridor", (0, 0, end + 0.75), material="far_glow", shadow=False)
     s.save("camelot_wall.tscn")
 
 

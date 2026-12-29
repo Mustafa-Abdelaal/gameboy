@@ -8,7 +8,7 @@ const DIR := "res://assets/effects/mash/camelot/"
 const VIEWS := {
 	front = ["wall_front_flat.jpg", Vector3(1.76, 6.31, 20.1), Vector3(1.76, 6.31, 0.0), 12.0, Color(0.27, 0.47, 0.53)],
 	below = ["wall_from_below_depth.jpg", Vector3(-2.8, 0.9, 8.6), Vector3(3.8, 6.2, 0.0), 44.0, Color(0.36, 0.60, 0.68)],
-	long = ["wall_long_side_view.jpg", Vector3(-9.0, 9.0, 27.0), Vector3(5.5, 10.4, 0.0), 34.0, Color(0.06, 0.06, 0.07)],
+	long = ["wall_long_side_view.jpg", Vector3(20.0, 9.0, 27.0), Vector3(5.5, 10.4, 0.0), 34.0, Color(0.06, 0.06, 0.07)],
 	gate = ["gate_and_magic_circle.jpg", Vector3(0.0, 3.0, 9.2), Vector3(0.0, 5.15, 0.0), 45.0, Color(0.012, 0.012, 0.018)],
 	corridor = ["game_gate_corridor.jpg", Vector3(0.0, 3.2, 8.0), Vector3(0.0, 4.25, 0.0), 50.0, Color(0.02, 0.022, 0.07)],
 	close = ["", Vector3(1.3, 6.2, 3.8), Vector3(0.45, 6.35, 0.0), 32.0, Color(0.27, 0.47, 0.53)],  # no reference: is the paint sharp
@@ -18,7 +18,7 @@ const VIEWS := {
 ## strength), then lamps [place, colour, strength, reach]. Views that are not named use "front".
 const LIGHTS := {
 	front = [Vector2(-42, -28), Color(0.80, 0.94, 1.0), 1.35, Color(0.42, 0.62, 0.70), 0.35, []],
-	below = [Vector2(-50, 40), Color(0.72, 0.93, 1.0), 1.2, Color(0.34, 0.54, 0.72), 0.32, []],
+	below = [Vector2(-38, -76), Color(0.72, 0.95, 1.0), 1.25, Color(0.26, 0.46, 0.68), 0.22, []],
 	long = [Vector2(-40, -40), Color(0.80, 0.95, 0.84), 0.7, Color(0.48, 0.56, 0.50), 0.2, []],
 	gate = [Vector2(-35, 0), Color(0.86, 0.84, 1.0), 0.5, Color(0.48, 0.45, 0.62), 0.35, [
 			[Vector3(0, 2.4, 0.2), Color(0.45, 0.85, 1.0), 5.0, 9.0], [Vector3(-5.5, 0.4, 3.0), Color(1.0, 0.55, 0.85), 3.0, 6.0],

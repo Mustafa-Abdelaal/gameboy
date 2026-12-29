@@ -4,7 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform float strength = 1.0;  // turn down to 0 to fade it out
-uniform float boost = 1.6;     // extra light for the strongest strokes, so that they glow
+uniform float boost = 0.9;     // extra light for the strongest strokes, so that they glow
 uniform float cover = 0.92;    // how much a full stroke hides what is behind it
 
 varying vec4 paint;
