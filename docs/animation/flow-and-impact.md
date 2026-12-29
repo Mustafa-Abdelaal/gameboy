@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Madara's heavy, run 1 (29 December): a master and his giant.** Plan: `docs/plans/madara-moves.md`, "Shot table of the rework".
+- **A small gesture needs its own near picture.** Cut to him while the hand is up, let it fall, cut to the blade already falling. Lift the hand to the SIDE of the shoulder: an arm that points at the camera does not seem to rise (`_blows` and `_command` in `pipeline/madara/make_idles.gd`).
+- **A `prop` clip does not wait for a slowed hit-stop.** The giant ran ahead of the film; draw the hold into its own clip (`FREEZES` in `assets/props/madara_susanoo/make_four_blades.py`).
+- **Dust looks like marble when the noise pulls the billows too far, and like cardboard with one hard edge.** Pull at most half a billow (`bend`), 2 m of soft edge, dark foot, each heap with its own start, height and lean (`susanoo_dust.gdshader`).
+- **Straight blocks in a fading trail come from noise that lies square to the mesh.** Bend its coordinates first, and widen the soft edge as it goes out (`susanoo_trail.gdshader`).
+- **Stones thrown toward the hero end up in front of the next camera.** Shrink them away before that cut; put big ones only on the side away from the lens.
+
 **Madara's light, round 2 (29 December): his body and the hit.** Same table and script as round 1.
 - **A body thrown back is only seen from the side.** Filmed from the front, a 30 cm jolt of the hips was invisible; with the camera about 50 degrees round to his side the same jolt reads. The enemy's bend on the hit had the same fault (camera straight behind him).
 - **Brace = wide feet, hands on the knees, back first thrown up, then pressed down.** The feet step into the stance while the picture shows only his face (`STANCE_AT` in `pipeline/madara/make_light.gd`), so nobody sees them slide.

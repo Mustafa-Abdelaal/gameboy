@@ -151,6 +151,11 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 | Blades 3 and 4, 77 to 114 | 19.6 to 20.4: whole picture pale blue, then two pillars; 21.2: tall dust walls | Whole picture pale blue for 3 pictures, longest freeze, pillars, two uneven dust walls, slabs pushed up that sink back | Glowing orange slabs and flat boulders go |
 | It leaves, 114 to 150 | | He is large in front, hand open and sinking, the giant whole behind him burns from the bottom up in 0.4 s in clear air; the sky clears with it | Camera further back, dust thinner behind him |
 
+**After run 1 (29 December).** Every row above is built. Added on the way: the last blow's dust also rolls past Madara (`blast_dust`), the first two
+blows push the enemy 0.6 m and 1.1 m back, and the shared crack preset is replaced by the move's own cracks, which close again. Still open for run 2: the
+end after the giant is gone (4.3 s) is a plain standing picture; the line "Shatter." lies over his chest in the first command; the enemy is small
+in the picture of the first blade.
+
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 
 ## Ultimate: Tengai Shinsei (7.8 s, all enemies)
