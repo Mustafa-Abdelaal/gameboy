@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 0
+shader = ExtResource("chunks")
+shader_parameter/motion = 2
+shader_parameter/burst_speed = 5.0
+shader_parameter/burst_drag = 1.6
+shader_parameter/fall = 9.0
+shader_parameter/upward_bias = 0.7
+shader_parameter/size_min = 0.03
+shader_parameter/size_max = 0.12
+shader_parameter/tumble = 8.0
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_lit = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/color_edge = Color(0.54, 0.06, 1, 1)
+shader_parameter/edge_intensity = 0.8
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"flakes"
+material = SubResource("m0")
+shape = 4
+size_start = 1
+size_end = 1
+fade_in = 0
+fade_out = 0
+delay = 0
+life = 0.9
+count = 22
+seed_value = 6
+offset = Vector3(0, 1.0, 0)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/burst_speed = 9.0
+shader_parameter/burst_drag = 2.6
+shader_parameter/fall = 4.0
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.05
+shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 3.0
+shader_parameter/stretch = 1.2
+shader_parameter/max_length = 0.7
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"sparks"
+material = SubResource("m1")
+shape = 5
+size_start = 1
+size_end = 1
+fade_in = 0
+fade_out = 0.3
+delay = 0
+life = 0.5
+count = 16
+seed_value = 8
+offset = Vector3(0, 1.0, 0)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1")])

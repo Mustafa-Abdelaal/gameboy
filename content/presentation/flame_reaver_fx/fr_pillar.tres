@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/flame_wave.png" id="t_flame_wave"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_flame_wave")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.4
+shader_parameter/main_channel = 6
+shader_parameter/color_dark = Color(0.012, 0.004, 0.03, 1)
+shader_parameter/color_mid = Color(0.13, 0.012, 0.3, 1)
+shader_parameter/color_hot = Color(0.18, 0.016, 0.38, 1)
+shader_parameter/taper = 0.55
+shader_parameter/side_fade = 0.9
+shader_parameter/noise_bite = 0.95
+shader_parameter/noise_st = Vector4(1.6, 0.55, 0, 0)
+shader_parameter/noise_scroll = Vector2(0, -2)
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.4
+shader_parameter/opacity = 0.85
+shader_parameter/additive = 0.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"shroud"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 1.2
+size_start = 9.75
+size_end = 13.0
+grow_power = 8
+fade_in = 0.02
+fade_out = 0.35
+rotation_degrees = Vector3(0, 0, -4)
+offset = Vector3(-0.7071, 5.98, -0.7071)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_flame_wave")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.2
+shader_parameter/main_channel = 6
+shader_parameter/color_dark = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(0.88, 0.68, 1, 1)
+shader_parameter/taper = 0.55
+shader_parameter/side_fade = 0.9
+shader_parameter/noise_bite = 0.95
+shader_parameter/noise_st = Vector4(1.6, 0.55, 0, 0)
+shader_parameter/noise_scroll = Vector2(0, -2)
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.4
+shader_parameter/intensity = 1.3
+shader_parameter/additive = 0.35
+shader_parameter/hot_at = 0.9
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"fire"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 1.05
+size_start = 9.75
+size_end = 13.0
+grow_power = 8
+fade_in = 0.02
+fade_out = 0.35
+rotation_degrees = Vector3(0, 0, -6)
+offset = Vector3(-0.7071, 5.98, -0.7071)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 1
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_flame_wave")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/face_camera = 2
+shader_parameter/squash = 0.07
+shader_parameter/main_channel = 6
+shader_parameter/color_dark = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_mid = Color(1, 1, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/taper = 0.92
+shader_parameter/side_fade = 0.3
+shader_parameter/noise_bite = 0.2
+shader_parameter/noise_st = Vector4(1.6, 0.55, 0, 0)
+shader_parameter/noise_scroll = Vector2(0, -2)
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.4
+shader_parameter/intensity = 2.6
+shader_parameter/additive = 0.8
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"white"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 0.75
+size_start = 8.25
+size_end = 11.0
+grow_power = 8
+fade_in = 0.02
+fade_out = 0.35
+rotation_degrees = Vector3(0, 0, -7)
+offset = Vector3(-0.9192, 5.06, -0.495)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

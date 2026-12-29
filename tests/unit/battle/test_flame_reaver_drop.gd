@@ -87,7 +87,7 @@ func test_he_lands_in_the_same_moment_as_the_blow() -> void:
 	var pace := 0.0
 	var last := 0
 	for cue in _timeline().cues:
-		if cue.kind != &"clip" or cue.name != StringName(DROP_CLIP):
+		if cue.kind != &"clip" or cue.name != StringName(DROP_CLIP) or cue.frame >= 0:
 			continue
 		at += pace * (cue.frame - last) / _timeline().fps
 		pace = cue.amount
@@ -101,7 +101,7 @@ func test_he_lands_in_the_same_moment_as_the_blow() -> void:
 func test_he_comes_down_on_the_marked_hero_wherever_that_hero_stands() -> void:
 	var ways := 0
 	for cue in _timeline().cues:
-		if cue.kind != &"path" or cue.path.is_empty():
+		if cue.kind != &"path" or cue.who != TimelineCue.Who.ACTOR or cue.path.is_empty():
 			continue
 		ways += 1
 		var way := BodyPath.parse(cue.path)
@@ -109,3 +109,13 @@ func test_he_comes_down_on_the_marked_hero_wherever_that_hero_stands() -> void:
 		assert_float(way.planned_gap).is_greater(0.0)
 		assert_bool(way.fitted(way.planned_gap + 1.0).faces_other).is_true()
 	assert_int(ways).is_equal(1)
+
+
+## The blast reaches all four, but only the marked hero is thrown off her feet and has to get up again.
+func test_only_the_marked_hero_is_thrown_into_the_air() -> void:
+	var thrown := 0
+	for cue in _timeline().cues:
+		if cue.name in [&"launch", &"get_up"] or (cue.kind == &"path" and "rise" in "/".join(cue.path)):
+			thrown += 1
+			assert_bool(cue.marked_only).is_true()
+	assert_int(thrown).is_equal(3)

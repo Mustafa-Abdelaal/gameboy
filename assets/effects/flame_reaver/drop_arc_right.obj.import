@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b8wkdlvbul7s2"
+path="res://.godot/imported/drop_arc_right.obj-e2b4b2ef3ca25fd79d4ce78b0e1a9eec.mesh"
+
+[deps]
+
+files=["res://.godot/imported/drop_arc_right.obj-e2b4b2ef3ca25fd79d4ce78b0e1a9eec.mesh"]
+
+source_file="res://assets/effects/flame_reaver/drop_arc_right.obj"
+dest_files=["res://.godot/imported/drop_arc_right.obj-e2b4b2ef3ca25fd79d4ce78b0e1a9eec.mesh", "res://.godot/imported/drop_arc_right.obj-e2b4b2ef3ca25fd79d4ce78b0e1a9eec.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

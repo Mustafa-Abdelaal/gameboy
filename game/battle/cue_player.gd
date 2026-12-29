@@ -824,7 +824,7 @@ func _bodies(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, 
 		for view in _enemy_views(ev):
 			if not (view as CombatantView).is_defeated():  # one of them may have fallen in the middle of the move
 				out.append(view as CombatantView)
-	elif target != null and target != actor:
+	elif target != null and target != actor and (not cue.marked_only or ev.target == _aimed_at(_action if _action != null else ev)):
 		out.append(target)
 	return out
 
