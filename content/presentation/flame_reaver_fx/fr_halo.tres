@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -2
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_b = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/falloff = 1.6
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"halo"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 1.08
+size_start = 7
+size_end = 15
+grow_power = 3
+fade_in = 0.2
+fade_out = 0.3
+offset = Vector3(0, 0, 0)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0")])

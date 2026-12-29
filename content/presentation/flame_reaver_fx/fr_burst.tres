@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 6
+shader = ExtResource("sprite")
+shader_parameter/kind = 0
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/falloff = 2.2
+shader_parameter/view_push = 0.5
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"light"
+material = SubResource("m0")
+shape = 0
+delay = 0
+life = 0.42
+size_start = 8
+size_end = 13
+grow_power = 3
+fade_in = 0
+fade_out = 0.75
+offset = Vector3(0, 1.2, 0)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.6
+shader_parameter/falloff = 2.0
+shader_parameter/width = 0.03
+shader_parameter/streak_angle = 0.0
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"line"
+material = SubResource("m1")
+shape = 0
+delay = 0
+life = 0.42
+size_start = 12
+size_end = 20
+grow_power = 3
+fade_in = 0
+fade_out = 0.7
+offset = Vector3(0, 0.8, 0)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 7
+shader = ExtResource("sprite")
+shader_parameter/kind = 6
+shader_parameter/color_a = Color(1, 1, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/falloff = 2.0
+shader_parameter/width = 0.02
+shader_parameter/streak_angle = 82.0
+shader_parameter/view_push = 0.8
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"line_up"
+material = SubResource("m2")
+shape = 0
+delay = 0
+life = 0.36
+size_start = 9
+size_end = 14
+grow_power = 3
+fade_in = 0
+fade_out = 0.7
+offset = Vector3(0, 1.2, 0)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2")])

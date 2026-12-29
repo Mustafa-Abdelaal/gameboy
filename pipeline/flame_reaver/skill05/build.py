@@ -2,7 +2,7 @@
 
     python3 pipeline/flame_reaver/skill05/build.py      (from the repo's root)
 
-Writes the timeline, the two effect schedules, the camera move, the effect looks (fr_sink, fr_mark, fr_fall) with
+Writes the timeline, the two effect schedules, the camera move, the effect looks (fr_sink, fr_mark, fr_halo, fr_fall, fr_burst) with
 their scenes, and the hit mark of the drop clip. Change a number here, never in the files it writes.
 """
 import os
@@ -19,21 +19,23 @@ def f(seconds):
 
 # --- The times, in seconds of the move -----------------------------------------------------------------------
 TURN = 0.40        # clip Pre reaches its turn (clip second 0.40)
-DIVE = 0.83        # clip second 0.533: from here the floor takes him
-GONE = 1.63        # clip second 0.567: his horns are under the floor
+DIVE = 0.83        # clip second 0.538: from here the floor takes him
+GONE = 1.60        # clip second 0.561: his horns are under the floor
 MARK = 1.80        # the ring appears under the hero
+AIM = 1.70         # hidden: he turns to the marked hero
 LOOK_DOWN = 1.90   # cut to the hero
-STAR = 2.50        # the star opens in the sky, cut to it
+STAR = 2.40        # the star opens in the sky, cut to it
 SHOW = 2.63        # he stands in the star: clip Attack starts
 FALL = 3.37        # clip second 0.63: he starts to fall
 HIT = 3.63         # clip second 0.89: he lands
 HANG_PACE = 0.633 / (FALL - SHOW)
-TURN_PACE = 0.133 / (DIVE - TURN)
-DIVE_PACE = 0.036 / (GONE - DIVE)
+TURN_PACE = 0.138 / (DIVE - TURN)
+DIVE_PACE = 0.023 / (GONE - DIVE)
 STAY = 1.75        # after the blow: he has floated home (clip second 2.6)
 LANDS_AT = 0.89    # second of the drop clip
 
-HANGS = (0, 8.5 * BIG, 3.9 * BIG)      # where his hips hang, from his own place
+# his hips hang at (0, 12.75, 5.85), from his own place
+STAR_AT = (0, 15.2, -8.1)               # from the marked hero: behind him in the picture of the camera on the floor, so he is dark against it
 SANK = -1.45 * BIG                     # the clip leans this far back while he dives
 
 HOT, MID, DEEP, BLACK = "Color(0.88, 0.68, 1, 1)", "Color(0.54, 0.06, 1, 1)", "Color(0.22, 0.02, 0.44, 1)", "Color(0.012, 0.004, 0.03, 1)"
@@ -56,6 +58,8 @@ CUES = [
     (TURN, "clip", OPENING, {"name": PRE, "amount": round(TURN_PACE, 3)}),
     (DIVE, "clip", OPENING, {"name": PRE, "amount": round(DIVE_PACE, 4)}),
     (GONE, "hide", OPENING, {"who": ACTOR}),
+    # Under the floor he turns to the marked hero, so the clip's own flight ends in front of that hero, near or far.
+    (AIM, "path", OPENING, {"who": ACTOR, "path": ["for 11.5", "1 toward 0.3 cut", f"{f(HIT + 0.8 - AIM)} toward 0.3", f"{f(HIT + STAY - 0.05 - AIM)} home in_out"]}),
     (1.75, "dim", OPENING, {"amount": 0.6, "path": ["in 8", "hold 42", "out 9"]}),
     (STAR, "sfx", OPENING, {"name": "fr_drop_fall"}),
     (SHOW, "clip", OPENING, {"name": ATTACK, "amount": round(HANG_PACE, 3)}),
@@ -80,11 +84,12 @@ CUES = [
 SINK_FX = [
     ("fr_sink", 0.05, 2.0, 0, {"upright": True, "offset": (0, 0, SANK)}),
     ("fr_mark", MARK, HIT - MARK + 0.05, 1, {"upright": True}),
-    ("fr_omen", STAR, 0.75, 0, {"upright": True, "offset": HANGS, "scale": 1.7}),
+    ("fr_omen", STAR, 0.75, 1, {"upright": True, "offset": STAR_AT, "scale": 1.9}),
+    ("fr_halo", STAR + 0.1, HIT - STAR - 0.15, 1, {"upright": True, "offset": STAR_AT}),
     ("fr_fall", FALL - 0.12, HIT - FALL + 0.2, 4, {"upright": True, "bone": "Hips"}),
 ]
 HIT_FX = [
-    ("fr_white_out", 0, 0.3, 5, {"offset": (0, 0, -0.4)}),
+    ("fr_burst", 0, 0.42, 1, {"upright": True}),
     ("fr_slam", 0, 1.75, 1, {"upright": True, "scale": 1.15}),
     ("fr_hit_dark", 0.12, 0.92, 2, {"upright": True}),
     ("fr_ash", 0.55, 1.4, 1, {"upright": True}),
@@ -93,14 +98,15 @@ HIT_FX = [
 # (second, anchor, look_at, back, side, height, look_height, look_share, fov, roll, ease). Anchor 0 him, 1 the marked hero.
 # Two rows on one frame are a cut. Ease: 0 even, 2 fast then settles, 5 soft at both ends, 7 slow then rushes.
 CAMERA = [
-    (0, 0, 1, -8.6, -2.8, 1.5, 2.7, 0, 44, 0, 0),
-    (0.75, 0, 1, -8.0, -2.6, 1.6, 2.5, 0, 43, 0, 5),
-    (GONE, 0, 1, -7.0, -2.2, 2.2, 0.7, 0, 42, 0, 5),
-    (LOOK_DOWN, 0, 1, -6.8, -2.1, 2.3, 0.5, 0, 42, 0, 0),
+    # From his side: the clip walks him 2 m back, and straight from the front he would go through the teal glow behind him.
+    (0, 0, 1, -2.6, -8.8, 1.5, 2.7, 0, 44, 0, 0),
+    (TURN, 0, 1, -2.0, -8.6, 1.5, 2.6, 0, 43, 0, 5),
+    (GONE, 0, 1, -0.6, -7.8, 2.2, 0.9, 0, 42, 0, 5),
+    (LOOK_DOWN, 0, 1, -0.4, -7.6, 2.3, 0.6, 0, 42, 0, 0),
     (LOOK_DOWN, 1, 0, 6.4, 2.8, 4.8, 0.5, 0.06, 40, 0, 0),
     (STAR, 1, 0, 5.8, 2.5, 4.4, 0.5, 0.06, 39, 0, 0),
-    (STAR, 1, 0, 5.6, 1.6, 0.55, 12.0, 0.5, 44, 0, 0),
-    (FALL, 1, 0, 5.4, 1.6, 0.55, 12.2, 0.5, 40, 0, 0),
+    (STAR, 1, 0, 5.6, 1.6, 0.55, 12.6, 0.5, 40, 0, 0),
+    (FALL, 1, 0, 5.4, 1.6, 0.55, 12.4, 0.5, 35, 0, 0),
     (HIT, 1, 0, 6.8, 2.6, 1.1, 1.8, 0.12, 52, 0, 7),
     (HIT + 0.07, 1, 0, 6.5, 2.6, 1.1, 1.9, 0.12, 47, -3, 2),
     (HIT + 0.6, 1, 0, 8.4, 3.6, 2.2, 2.6, 0.12, 50, 0, 5),
@@ -159,10 +165,17 @@ MARKED = [
                                  streak_sharpness=2.4, orbit_lines=0.0, orbit_strength=0.0, uneven=0.4, prio=1),
      dict(delay=0.1, life=LONG - 0.1, size_start=3.2, size_end=2.8, fade_in=0.25, fade_out=0.02, y=0.045)),
 ]
+HANGING = HIT - STAR - 0.15
+HALO = [("halo", QUAD, "sprite", glow(MID, DEEP, 0.9, 1.6, prio=-2), dict(delay=0, life=HANGING, size_start=7, size_end=15, grow_power=3, fade_in=0.2, fade_out=0.3))]
+BURST = [
+    ("light", QUAD, "sprite", glow(WHITE, MID, 1.5, 2.2, view_push=0.5, prio=6), dict(delay=0, life=0.42, size_start=8, size_end=13, grow_power=3, fade_in=0, fade_out=0.75, y=1.2)),
+    ("line", QUAD, "sprite", dict(line(0.0, 2.6, 0.03), prio=7), dict(delay=0, life=0.42, size_start=12, size_end=20, grow_power=3, fade_in=0, fade_out=0.7, y=0.8)),
+    ("line_up", QUAD, "sprite", dict(line(82.0, 2.0), prio=7), dict(delay=0, life=0.36, size_start=9, size_end=14, grow_power=3, fade_in=0, fade_out=0.7, y=1.2)),
+]
 THROUGH = HIT - FALL + 0.2
 FALLING = [
-    ("flame", QUAD, "tex", dict(main_tex="t:flame_wave", noise_tex="t:cloud_noise", face_camera=2, squash=0.42, main_channel=6, color_dark=BLACK, color_mid=MID, color_hot=MID,
-                                intensity=1.3, additive=0.4, taper=0.85, side_fade=0.6, noise_bite=0.9, noise_st="Vector4(1.8, 0.5, 0.3, 0)", noise_scroll="Vector2(0, -2.6)",
+    ("flame", QUAD, "tex", dict(main_tex="t:flame_wave", noise_tex="t:cloud_noise", face_camera=2, squash=0.5, main_channel=6, color_dark=BLACK, color_mid=MID, color_hot=MID,
+                                intensity=1.1, additive=0.4, taper=0.45, side_fade=1.0, noise_bite=1.0, noise_st="Vector4(1.8, 0.5, 0.3, 0)", noise_scroll="Vector2(0, -2.6)",
                                 dissolve_to=1.0, dissolve_start=0.6, prio=2),
      dict(delay=0, life=THROUGH, size_start=5.0, size_end=9.0, grow_power=2, fade_in=0.2, fade_out=0.3, y=4.2)),
     ("line", QUAD, "sprite", dict(line(0.0, 2.4), prio=7), dict(delay=0, life=THROUGH, size_start=5, size_end=11, grow_power=2, fade_in=0.15, fade_out=0.4, y=0.4)),
@@ -203,7 +216,7 @@ def timeline(path):
         frame = f(at) - (f(HIT) if scope == OPENING else 0)
         out.append(f'[sub_resource type="Resource" id="cue_{i}"]\nscript = ExtResource("3")\nframe = {frame}\nkind = &"{kind}"\nscope = {scope}\n' + "".join(f"{k} = {val(k, v)}\n" for k, v in more.items()))
     subs = lambda word, n: ", ".join(f'SubResource("{word}_{i}")' for i in range(n))
-    out.append(f'[resource]\nscript = ExtResource("1")\nid = &"{MOVE}"\nfps = {FPS}\ncontact_frame = {f(HIT)}\nfallback_hit_gap_frames = 4\none_clip = true\nhits_in_turn = true\nhits_in_rounds = true\n'
+    out.append(f'[resource]\nscript = ExtResource("1")\nid = &"{MOVE}"\nfps = {FPS}\ncontact_frame = {f(HIT)}\nfallback_hit_gap_frames = 1\none_clip = true\nhits_in_turn = true\nhits_in_rounds = true\n'
                f'beats = Array[ExtResource("2")]([{subs("beat", len(BEATS))}])\ncues = Array[ExtResource("3")]([{subs("cue", len(CUES))}])\n')
     save(path, out)
 
@@ -275,4 +288,6 @@ camera(f"content/presentation/camera/moves/{MOVE}.tres")
 look("fr_sink", SINK)
 look("fr_mark", MARKED)
 look("fr_fall", FALLING)
+look("fr_halo", HALO)
+look("fr_burst", BURST)
 hit_mark("content/clip_marks/flame_reaver.tres")

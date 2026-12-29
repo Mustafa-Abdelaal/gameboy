@@ -674,7 +674,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_start_schedule(cue, ev, actor, target)  # not awaited: the timeline goes on beside it
 		&"path":
 			for body in _bodies(cue, ev, idx, actor, target):
-				_send_along(cue, body, _way_to_other(body, ev, actor, target), body == actor and ev.source.is_party(),
+				_send_along(cue, body, _way_to_other(body, ev, actor, target), body == actor,
 						_front_extra(target) if body == actor else 0.0, body != actor and _is_huge(body))  # not awaited either
 		&"hide", &"show":
 			if cue.kind == &"show" or not _hurried():  # a show is never dropped
@@ -840,15 +840,15 @@ func _way_to_other(body: CombatantView, ev: BattleEvent, actor: CombatantView, t
 
 
 ## Moves one body along the cue's points. The move is not over before the body is home (`_drain_hits` waits),
-## unless another path took it over. A hero's own path with a `for` line is fitted to the real distance (`toward`).
-func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, own_hero: bool, other_extra := 0.0, heavy_body := false) -> void:
+## unless another path took it over. The attacker's own path with a `for` line is fitted to the real distance (`toward`).
+func _send_along(cue: TimelineCue, body: CombatantView, toward: Vector3, attackers_own: bool, other_extra := 0.0, heavy_body := false) -> void:
 	if _hurried():
 		return
 	var path := BodyPath.parse(cue.path)
 	if not path.problems.is_empty():
 		_warn_once("path %s" % "/".join(cue.path), "path cue skipped: %s" % path.problems[0])
 		return
-	if own_hero:
+	if attackers_own:
 		path = path.fitted(Vector2(toward.x, toward.z).length(), other_extra)
 	var too_deep: bool = path.lies_down() and _b.config.body_cues != null and _front_extra(body) > _b.config.body_cues.lies_down_front_extra
 	if (heavy_body or too_deep) and _b.config.body_cues != null:

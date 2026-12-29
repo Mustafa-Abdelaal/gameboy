@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sink.tscn" id="fr_sink"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_mark.tscn" id="fr_mark"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_omen.tscn" id="fr_omen"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_halo.tscn" id="fr_halo"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_fall.tscn" id="fr_fall"]
 
 [sub_resource type="Resource" id="e0"]
@@ -27,14 +28,23 @@ upright = true
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("fr_omen")
-start = 2.5
+start = 2.4
 seconds = 0.75
-attach = 0
+attach = 1
 upright = true
-offset = Vector3(0, 12.75, 5.85)
-scale = 1.7
+offset = Vector3(0, 15.2, -8.1)
+scale = 1.9
 
 [sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("fr_halo")
+start = 2.5
+seconds = 1.08
+attach = 1
+upright = true
+offset = Vector3(0, 15.2, -8.1)
+
+[sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
 scene = ExtResource("fr_fall")
 start = 3.25
@@ -45,4 +55,4 @@ bone = &"Hips"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
