@@ -75,10 +75,10 @@ SCENES = {
         ((0, 0, 0.4), [5, 24, (1.5, 3.0), (0.08, 0.42), (5.0, 9.0), (2.0, 5.5)])]],
     "blade_rocks_2": ["stones", None, {"clear": 2, "sink_from": 1.05, "sink_to": 1.35}, 1.7, [
         ((0, 0, 0.4), [8, 36, (1.8, 3.8), (0.09, 0.62), (5.0, 10.5), (2.2, 6.5)])]],
-    "blade_rocks_3": ["stones", None, {"clear": 1, "lane": 2.6, "short": 1.4, "sink_from": 0.95, "sink_to": 1.4}, 1.8, [
-        ((0, 0, 0.4), [13, 76, (2.4, 6.8), (0.09, 1.10), (6.0, 15.0), (2.5, 8.0)]),
+    "blade_rocks_3": ["stones", None, {"clear": 1, "lane": 2.6, "short": 1.4, "lens": (-3.7, 9.7), "sink_from": 0.95, "sink_to": 1.4}, 1.8, [
+        ((0, 0, 0.4), [13, 80, (2.4, 6.8), (0.09, 0.90), (6.0, 15.0), (2.5, 8.0)]),
         # these come past the lens
-        ((0, 0, 3.2), [29, 24, (2.8, 5.2), (0.30, 1.05), (6.5, 12.5), (1.5, 4.5)])]],
+        ((0, 0, 3.2), [29, 28, (2.8, 5.2), (0.18, 0.55), (6.5, 12.5), (1.5, 4.5)])]],
     # small ones that were thrown so high that they are still falling when it is over
     "blade_pebbles": ["stones", None, {"short": 1.4, "sink_from": 2.3, "sink_to": 2.6}, 2.9, [
         ((0, 0, 0.4), [47, 60, (1.0, 5.5), (0.05, 0.20), (9.5, 18.0), (0.8, 3.4)])]],
@@ -173,6 +173,7 @@ def stones_scene(name, numbers, seconds, groups):
     clear = numbers.pop("clear", 0)  # small stones only on the side of the camera: 1 = it looks from z +, 2 = from the side (x + and -)
     lane = numbers.pop("lane", 0)  # so many metres to the left and right of the enemy's way through the air stay free
     short = numbers.pop("short", 0)  # metres a second it flies toward Madara at most: a stone may not land before his own picture
+    lens = numbers.pop("lens", None)  # where the camera stands (x, z): a stone that comes close to it, or flies between it and the enemy, stays small
     head = look("stones", numbers)
     head += ['', '[sub_resource type="SphereMesh" id="stone"]', 'material = SubResource("look")', 'radius = 1.0', 'height = 2.0',
              'radial_segments = 7', 'rings = 3']
@@ -196,6 +197,11 @@ def stones_scene(name, numbers, seconds, groups):
                 beside = math.copysign(lane + dice.uniform(0.0, 1.2), x)
             if short:
                 far = max(far, -short)
+            if lens:
+                spots = [(place[0] + beside + x * fast * t / 10, place[2] + z * start + far * t / 10) for t in range(11)]
+                big = min([big] + [0.09 * math.dist(spot, lens) for spot in spots])
+                if any(lens[0] - 1.5 < px < 1.5 and pz > 0.5 for px, pz in spots):
+                    big = min(big, 0.24)
             buffer += [1, 0, 0, beside, 0, 1, 0, 0, 0, 0, 1, z * start, x * fast, lift, far, big]
         head += ['', '[sub_resource type="MultiMesh" id="stones%d"]' % i, 'transform_format = 1', 'use_custom_data = true', 'instance_count = %d' % many,
                  'mesh = SubResource("stone")', 'buffer = PackedFloat32Array(%s)' % ", ".join("%.4g" % v for v in buffer)]
