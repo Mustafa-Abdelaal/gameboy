@@ -31,10 +31,9 @@ HOLDS = {
     "sweep_hit": ((0.2, -0.2, 0.5), -68, 0, 90),
     "sweep_press": ((0.12, -0.2, 0.52), -80, 0, 90),
     "sweep_through": ((-0.14, -0.3, 0.4), -132, 0, 78),
-    "sweep_sink": ((0.02, -0.52, 0.32), -140, 0, 62),
 }
 STEER = (GONE, ["1 sweep_low cut", "15 sweep_back flow", "26 sweep_far flow", "28 sweep_side in", "29 sweep_hit linear", "31 sweep_press out", "37 sweep_through in_out",
-                "50 sweep_sink out", "53 sweep_sink linear", "55 free cut"])
+                "53 sweep_through linear", "55 free cut"])
 PATH = (GONE, ["for 11.5", "1 toward 9.3 cut", "54 toward 9.3", "55 home cut"])
 
 # frame, back, side, height, look_height, look_ahead, fov, ease, roll in degrees
@@ -51,13 +50,13 @@ CUES = [
     (4, "face", MOVE, {"name": "cold", "look": "target"}),
     (GONE, "hide", MOVE, {"who": HE}), (THERE, "show", MOVE, {"who": HE}),
     (THERE, "face", MOVE, {"name": "cold", "cut": True, "look": "target"}),
-    (THERE, "sfx", MOVE, {"name": "madara_vo_basic"}),
+    (2, "sfx", MOVE, {"name": "madara_vo_basic"}),
     (THERE + 4, "look", MOVE, {"name": "", "frames": 9}),
     (-11, "react", FIRST, {"name": "brace"}),
     (CONTACT - 3, "sfx", MOVE, {"name": "swing_heavy"}),
     (0, "number", EACH, {}), (0, "sfx", EACH, {}), (0, "sfx", FIRST, {"name": "madara_heavy_punch"}), (0, "flash", EACH, {"amount": 0.35}),
     (0, "react", FIRST, {"name": "heavy"}), (1, "hitstop", FIRST, {"tier": "heavy", "frames": FREEZE}), (0, "shake", FIRST, {"tier": "heavy", "amount": 1.4}),
-    (0, "path", FIRST, {"path": ["1 away 0.15 spin 0.055", "5 away 0.36 spin 0.08 out", "11 away 0.6 spin 0.04 out", "16 away 0.6 spin 0 in_out", "25 home in_out"]}),
+    (0, "path", FIRST, {"path": ["1 away 0.15 spin 0.055", "5 away 0.36 spin 0.08 out", "11 away 0.6 spin 0.04 out", "16 away 0.6 spin 0 in_out", "24 away 0.6 spin 0 linear", "25 home cut"]}),
     (0, "gust", FIRST, {"name": "toward", "amount": 0.6, "who": HE, "frames": 10}),
     (CLOSE - CONTACT, "face", FIRST, {"name": "cold", "cut": True, "look": "target"}),
     (CLOSE + 2 - CONTACT, "face", FIRST, {"name": "half_smile", "look": "camera"}),

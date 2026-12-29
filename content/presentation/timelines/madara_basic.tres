@@ -89,7 +89,7 @@ frame = -29
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("1 sweep_low cut", "15 sweep_back flow", "26 sweep_far flow", "28 sweep_side in", "29 sweep_hit linear", "31 sweep_press out", "37 sweep_through in_out", "50 sweep_sink out", "53 sweep_sink linear", "55 free cut")
+path = PackedStringArray("1 sweep_low cut", "15 sweep_back flow", "26 sweep_far flow", "28 sweep_side in", "29 sweep_hit linear", "31 sweep_press out", "37 sweep_through in_out", "53 sweep_through linear", "55 free cut")
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
@@ -141,7 +141,7 @@ look = &"target"
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -27
+frame = -44
 kind = &"sfx"
 scope = 0
 name = &"madara_vo_basic"
@@ -222,7 +222,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"path"
 scope = 3
-path = PackedStringArray("1 away 0.15 spin 0.055", "5 away 0.36 spin 0.08 out", "11 away 0.6 spin 0.04 out", "16 away 0.6 spin 0 in_out", "25 home in_out")
+path = PackedStringArray("1 away 0.15 spin 0.055", "5 away 0.36 spin 0.08 out", "11 away 0.6 spin 0.04 out", "16 away 0.6 spin 0 in_out", "24 away 0.6 spin 0 linear", "25 home cut")
 
 [sub_resource type="Resource" id="cue_22"]
 script = ExtResource("3")
