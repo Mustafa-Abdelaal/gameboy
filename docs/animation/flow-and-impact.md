@@ -64,6 +64,12 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
+- **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally) and `delay_per_metre` (1 / speed of the wave). One line works for one to four heroes. Put the sound in that scene, then there are as many tones as heroes.
+- **A big weapon tumbles when the steering goes through a hold with another `roll`.** Mash's `carry` holds the shield upside down behind her: right for a run, wrong for a move on the spot. Leave it out and go straight from her idle to the first hold.
+- **From the side you see a shield's edge.** Turn the hold (`yaw` 80, not 0) toward the camera, or nothing on its face can be read.
+- **Feet that never move:** in the move recipe give the stance `"legs"` of the idle, and let a weight list lift or lower the hips. A stock block stance is a deep crouch; lifted about 0.2 m she looks sure of herself and not in trouble.
+
 **Mash's ultimate, Lord Camelot (29 December): a hero alone in scenery of its own.** Shot table: `pipeline/mash/ultimate/shot-table.md`; one script writes everything: `pipeline/mash/ultimate/build.py`.
 - **Film it with four heroes before you polish.** Alone it looked right; with four, the others stood in her pictures and the camera looked at the gate from the side. `pipeline/mash/film_party.gd` films the real battle; a `hide` cue with `allies = true` empties the picture, `along_body = true` on the camera move keeps it on the hero's own line.
 - **Look at the stance from both sides before choosing the camera side.** A fighting stance turns the chest away from one side: from there you see a back, and no head turn saves it. Film from the open side, even if the reference is the other way round.

@@ -79,7 +79,7 @@ def camera():
     for i, (t, anchor, back, side, height, look, ahead, fov, ease) in enumerate(CAMERA):
         out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = %d\nlook_at = 3\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nlook_ahead = %s\nroll_degrees = 0.0\nfov = %s\npath = 0\nease = %d\n'
                    % (i, f(t), anchor, float(back), float(side), height, look, ahead, float(fov), ease))
-    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_heavy"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &"idle"\nheroes_only = true\n'
+    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_heavy"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &"idle"\nheroes_only = true\nnumbers_follow = true\n'
                % (FPS, ", ".join('SubResource("key_%d")' % i for i in range(len(CAMERA)))))
     write(SHOW / "camera/moves/mash_heavy.tres", "\n".join(out))
     rig = SHOW / "camera/camera_rig.tres"

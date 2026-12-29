@@ -90,3 +90,4 @@ fps = 60
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4")])
 return_shot = &"idle"
 heroes_only = true
+numbers_follow = true
