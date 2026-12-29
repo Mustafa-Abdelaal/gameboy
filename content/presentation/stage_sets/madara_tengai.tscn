@@ -667,7 +667,7 @@ tracks/46/keys = {
 tracks/47/type = "value"
 tracks/47/imported = false
 tracks/47/enabled = true
-tracks/47/path = NodePath("WallRight:visible")
+tracks/47/path = NodePath("WallMid:visible")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
@@ -679,7 +679,7 @@ tracks/47/keys = {
 tracks/48/type = "value"
 tracks/48/imported = false
 tracks/48/enabled = true
-tracks/48/path = NodePath("WallFront:visible")
+tracks/48/path = NodePath("WallRight:visible")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
@@ -691,7 +691,7 @@ tracks/48/keys = {
 tracks/49/type = "value"
 tracks/49/imported = false
 tracks/49/enabled = true
-tracks/49/path = NodePath("VeilBack:visible")
+tracks/49/path = NodePath("VeilBackLeft:visible")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
@@ -703,7 +703,7 @@ tracks/49/keys = {
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("VeilLeft:visible")
+tracks/50/path = NodePath("VeilBackRight:visible")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
@@ -715,7 +715,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("VeilRight:visible")
+tracks/51/path = NodePath("VeilLeft:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -727,7 +727,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("RingCrash:visible")
+tracks/52/path = NodePath("VeilRight:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -739,7 +739,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("Crack:visible")
+tracks/53/path = NodePath("RingCrash:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -751,166 +751,178 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("tilt_to:position")
+tracks/54/path = NodePath("Crack:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"update": 1,
+"values": [false]
 }
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("tilt_to:rotation")
+tracks/55/path = NodePath("tilt_to:position")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.087, 0.14, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("land_to:position")
+tracks/56/path = NodePath("tilt_to:rotation")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-58, 6, 21)]
+"values": [Vector3(0.087, 0.14, 0)]
 }
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("land_to:rotation")
+tracks/57/path = NodePath("land_to:position")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-58, 6, 21)]
 }
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("second_to:position")
+tracks/58/path = NodePath("land_to:rotation")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("second_to:rotation")
+tracks/59/path = NodePath("second_to:position")
 tracks/59/interp = 1
 tracks/59/loop_wrap = true
 tracks/59/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.07, 0.087, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("gap_to:position")
+tracks/60/path = NodePath("second_to:rotation")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.07, 0.087, 0)]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("gap_to:rotation")
+tracks/61/path = NodePath("gap_to:position")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("crack_to:position")
+tracks/62/path = NodePath("gap_to:rotation")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("crack_to:rotation")
+tracks/63/path = NodePath("crack_to:position")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("seam_to:position")
+tracks/64/path = NodePath("crack_to:rotation")
 tracks/64/interp = 1
 tracks/64/loop_wrap = true
 tracks/64/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("seam_to:rotation")
+tracks/65/path = NodePath("seam_to:position")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(2.188, 198.334, 105.182)]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("crash_to:position")
+tracks/66/path = NodePath("seam_to:rotation")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(-0.134, 0, 0)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("crash_to:rotation")
+tracks/67/path = NodePath("crash_to:position")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("crash_to:rotation")
+tracks/68/interp = 1
+tracks/68/loop_wrap = true
+tracks/68/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -941,7 +953,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-6, 238, -72), Vector3(-6, 186.001, -72)]
+"values": [Vector3(-6, 226, -72), Vector3(-6, 186.001, -72)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -1178,10 +1190,10 @@ tracks/21/path = NodePath("Clouds:open")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 1.05, 2.3, 3.75, 4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.65, 3.55, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0.865, 0.982, 1.088, 1.179, 1.191]
+"values": [0.969, 1.08, 1.174, 1.191]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
@@ -1486,7 +1498,7 @@ tracks/46/keys = {
 tracks/47/type = "value"
 tracks/47/imported = false
 tracks/47/enabled = true
-tracks/47/path = NodePath("WallRight:visible")
+tracks/47/path = NodePath("WallMid:visible")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
@@ -1498,7 +1510,7 @@ tracks/47/keys = {
 tracks/48/type = "value"
 tracks/48/imported = false
 tracks/48/enabled = true
-tracks/48/path = NodePath("WallFront:visible")
+tracks/48/path = NodePath("WallRight:visible")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
@@ -1510,7 +1522,7 @@ tracks/48/keys = {
 tracks/49/type = "value"
 tracks/49/imported = false
 tracks/49/enabled = true
-tracks/49/path = NodePath("VeilBack:visible")
+tracks/49/path = NodePath("VeilBackLeft:visible")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
@@ -1522,7 +1534,7 @@ tracks/49/keys = {
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("VeilLeft:visible")
+tracks/50/path = NodePath("VeilBackRight:visible")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
@@ -1534,7 +1546,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("VeilRight:visible")
+tracks/51/path = NodePath("VeilLeft:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -1546,7 +1558,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("RingCrash:visible")
+tracks/52/path = NodePath("VeilRight:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -1558,7 +1570,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("Crack:visible")
+tracks/53/path = NodePath("RingCrash:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -1570,166 +1582,178 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("tilt_to:position")
+tracks/54/path = NodePath("Crack:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"update": 1,
+"values": [false]
 }
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("tilt_to:rotation")
+tracks/55/path = NodePath("tilt_to:position")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(3.4, 0.55, 9.2)]
+}
+tracks/56/type = "value"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("tilt_to:rotation")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
 "times": PackedFloat32Array(0, 0.6, 3.7, 4),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.087, 0.14, 0), Vector3(0.113, 0.127, 0), Vector3(0.945, 0.059, 0), Vector3(0.977, 0.052, 0)]
 }
-tracks/56/type = "value"
-tracks/56/imported = false
-tracks/56/enabled = true
-tracks/56/path = NodePath("land_to:position")
-tracks/56/interp = 1
-tracks/56/loop_wrap = true
-tracks/56/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-58, 6, 21)]
-}
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("land_to:rotation")
+tracks/57/path = NodePath("land_to:position")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-58, 6, 21)]
 }
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("second_to:position")
+tracks/58/path = NodePath("land_to:rotation")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("second_to:rotation")
+tracks/59/path = NodePath("second_to:position")
 tracks/59/interp = 1
 tracks/59/loop_wrap = true
 tracks/59/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.07, 0.087, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("gap_to:position")
+tracks/60/path = NodePath("second_to:rotation")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.07, 0.087, 0)]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("gap_to:rotation")
+tracks/61/path = NodePath("gap_to:position")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("crack_to:position")
+tracks/62/path = NodePath("gap_to:rotation")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("crack_to:rotation")
+tracks/63/path = NodePath("crack_to:position")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("seam_to:position")
+tracks/64/path = NodePath("crack_to:rotation")
 tracks/64/interp = 1
 tracks/64/loop_wrap = true
 tracks/64/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("seam_to:rotation")
+tracks/65/path = NodePath("seam_to:position")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(2.188, 198.334, 105.182)]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("crash_to:position")
+tracks/66/path = NodePath("seam_to:rotation")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(-0.134, 0, 0)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("crash_to:rotation")
+tracks/67/path = NodePath("crash_to:position")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/68/type = "value"
+tracks/68/imported = false
+tracks/68/enabled = true
+tracks/68/path = NodePath("crash_to:rotation")
+tracks/68/interp = 1
+tracks/68/loop_wrap = true
+tracks/68/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -4921,7 +4945,7 @@ tracks/264/keys = {
 tracks/265/type = "value"
 tracks/265/imported = false
 tracks/265/enabled = true
-tracks/265/path = NodePath("WallRight:visible")
+tracks/265/path = NodePath("WallMid:visible")
 tracks/265/interp = 1
 tracks/265/loop_wrap = true
 tracks/265/keys = {
@@ -4933,7 +4957,7 @@ tracks/265/keys = {
 tracks/266/type = "value"
 tracks/266/imported = false
 tracks/266/enabled = true
-tracks/266/path = NodePath("WallFront:visible")
+tracks/266/path = NodePath("WallRight:visible")
 tracks/266/interp = 1
 tracks/266/loop_wrap = true
 tracks/266/keys = {
@@ -4945,7 +4969,7 @@ tracks/266/keys = {
 tracks/267/type = "value"
 tracks/267/imported = false
 tracks/267/enabled = true
-tracks/267/path = NodePath("VeilBack:visible")
+tracks/267/path = NodePath("VeilBackLeft:visible")
 tracks/267/interp = 1
 tracks/267/loop_wrap = true
 tracks/267/keys = {
@@ -4957,31 +4981,31 @@ tracks/267/keys = {
 tracks/268/type = "value"
 tracks/268/imported = false
 tracks/268/enabled = true
-tracks/268/path = NodePath("VeilBack:position")
+tracks/268/path = NodePath("VeilBackLeft:position")
 tracks/268/interp = 1
 tracks/268/loop_wrap = true
 tracks/268/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-4, -1, 40)]
+"values": [Vector3(-15, -1, 40)]
 }
 tracks/269/type = "value"
 tracks/269/imported = false
 tracks/269/enabled = true
-tracks/269/path = NodePath("VeilBack:scale")
+tracks/269/path = NodePath("VeilBackLeft:scale")
 tracks/269/interp = 1
 tracks/269/loop_wrap = true
 tracks/269/keys = {
-"times": PackedFloat32Array(0, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.3, 1.4, 1.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.95, 1.05, 1.15, 1.3, 1.45, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(26, 5, 1), Vector3(26, 5, 1), Vector3(28.035, 5.725, 1), Vector3(29.841, 6.384, 1), Vector3(31.442, 6.984, 1), Vector3(32.862, 7.529, 1), Vector3(34.121, 8.025, 1), Vector3(35.238, 8.476, 1), Vector3(36.229, 8.886, 1), Vector3(37.108, 9.259, 1), Vector3(37.887, 9.598, 1), Vector3(38.579, 9.906, 1), Vector3(39.192, 10.186, 1), Vector3(39.735, 10.441, 1), Vector3(40.645, 10.884, 1), Vector3(41.361, 11.25, 1), Vector3(41.924, 11.553, 1)]
+"values": [Vector3(12, 9, 1), Vector3(12, 9, 1), Vector3(12.905, 9.906, 1), Vector3(13.707, 10.73, 1), Vector3(14.419, 11.48, 1), Vector3(15.05, 12.161, 1), Vector3(15.61, 12.781, 1), Vector3(16.546, 13.857, 1), Vector3(17.283, 14.747, 1), Vector3(17.863, 15.483, 1), Vector3(18.509, 16.355, 1), Vector3(18.96, 17.011, 1), Vector3(19.077, 17.191, 1)]
 }
 tracks/270/type = "value"
 tracks/270/imported = false
 tracks/270/enabled = true
-tracks/270/path = NodePath("VeilBack:instance_shader_parameters/age")
+tracks/270/path = NodePath("VeilBackLeft:instance_shader_parameters/age")
 tracks/270/interp = 1
 tracks/270/loop_wrap = true
 tracks/270/keys = {
@@ -4993,7 +5017,7 @@ tracks/270/keys = {
 tracks/271/type = "value"
 tracks/271/imported = false
 tracks/271/enabled = true
-tracks/271/path = NodePath("VeilLeft:visible")
+tracks/271/path = NodePath("VeilBackRight:visible")
 tracks/271/interp = 1
 tracks/271/loop_wrap = true
 tracks/271/keys = {
@@ -5005,43 +5029,43 @@ tracks/271/keys = {
 tracks/272/type = "value"
 tracks/272/imported = false
 tracks/272/enabled = true
-tracks/272/path = NodePath("VeilLeft:position")
+tracks/272/path = NodePath("VeilBackRight:position")
 tracks/272/interp = 1
 tracks/272/loop_wrap = true
 tracks/272/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-14, -1, 30)]
+"values": [Vector3(13, -1, 38)]
 }
 tracks/273/type = "value"
 tracks/273/imported = false
 tracks/273/enabled = true
-tracks/273/path = NodePath("VeilLeft:scale")
+tracks/273/path = NodePath("VeilBackRight:scale")
 tracks/273/interp = 1
 tracks/273/loop_wrap = true
 tracks/273/keys = {
-"times": PackedFloat32Array(0, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.1, 1.2, 1.3, 1.45, 1.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.65, 0.7, 0.75, 0.8, 0.85, 0.95, 1.05, 1.15, 1.3, 1.45, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(9, 2, 1), Vector3(9, 2, 1), Vector3(10.018, 2.453, 1), Vector3(10.92, 2.865, 1), Vector3(11.721, 3.24, 1), Vector3(12.431, 3.581, 1), Vector3(13.061, 3.891, 1), Vector3(13.619, 4.172, 1), Vector3(14.554, 4.662, 1), Vector3(15.289, 5.066, 1), Vector3(15.868, 5.401, 1), Vector3(16.512, 5.797, 1), Vector3(16.68, 5.906, 1)]
+"values": [Vector3(11, 8, 1), Vector3(11, 8, 1), Vector3(11.792, 8.725, 1), Vector3(12.494, 9.384, 1), Vector3(13.116, 9.984, 1), Vector3(13.669, 10.529, 1), Vector3(14.593, 11.476, 1), Vector3(15.32, 12.259, 1), Vector3(15.892, 12.906, 1), Vector3(16.529, 13.673, 1), Vector3(16.974, 14.25, 1), Vector3(17.09, 14.409, 1)]
 }
 tracks/274/type = "value"
 tracks/274/imported = false
 tracks/274/enabled = true
-tracks/274/path = NodePath("VeilLeft:instance_shader_parameters/age")
+tracks/274/path = NodePath("VeilBackRight:instance_shader_parameters/age")
 tracks/274/interp = 1
 tracks/274/loop_wrap = true
 tracks/274/keys = {
-"times": PackedFloat32Array(0, 0.7, 1.5),
+"times": PackedFloat32Array(0, 0.65, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.8]
+"values": [0.0, 0.0, 0.85]
 }
 tracks/275/type = "value"
 tracks/275/imported = false
 tracks/275/enabled = true
-tracks/275/path = NodePath("VeilRight:visible")
+tracks/275/path = NodePath("VeilLeft:visible")
 tracks/275/interp = 1
 tracks/275/loop_wrap = true
 tracks/275/keys = {
@@ -5053,43 +5077,43 @@ tracks/275/keys = {
 tracks/276/type = "value"
 tracks/276/imported = false
 tracks/276/enabled = true
-tracks/276/path = NodePath("VeilRight:position")
+tracks/276/path = NodePath("VeilLeft:position")
 tracks/276/interp = 1
 tracks/276/loop_wrap = true
 tracks/276/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(14, -1, 28)]
+"values": [Vector3(-12, -1, 28)]
 }
 tracks/277/type = "value"
 tracks/277/imported = false
 tracks/277/enabled = true
-tracks/277/path = NodePath("VeilRight:scale")
+tracks/277/path = NodePath("VeilLeft:scale")
 tracks/277/interp = 1
 tracks/277/loop_wrap = true
 tracks/277/keys = {
-"times": PackedFloat32Array(0, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.15, 1.25, 1.35, 1.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(9, 1.5, 1), Vector3(9, 1.5, 1), Vector3(9.905, 1.863, 1), Vector3(10.707, 2.192, 1), Vector3(11.419, 2.492, 1), Vector3(12.05, 2.765, 1), Vector3(12.61, 3.012, 1), Vector3(13.546, 3.443, 1), Vector3(14.283, 3.799, 1), Vector3(14.863, 4.093, 1), Vector3(15.509, 4.442, 1)]
+"values": [Vector3(5, 3.5, 1), Vector3(5, 3.5, 1), Vector3(5.853, 4.452, 1), Vector3(6.525, 5.239, 1), Vector3(7.053, 5.89, 1), Vector3(7.642, 6.661, 1), Vector3(8.052, 7.241, 1), Vector3(8.413, 7.797, 1)]
 }
 tracks/278/type = "value"
 tracks/278/imported = false
 tracks/278/enabled = true
-tracks/278/path = NodePath("VeilRight:instance_shader_parameters/age")
+tracks/278/path = NodePath("VeilLeft:instance_shader_parameters/age")
 tracks/278/interp = 1
 tracks/278/loop_wrap = true
 tracks/278/keys = {
-"times": PackedFloat32Array(0, 0.8, 1.5),
+"times": PackedFloat32Array(0, 0.7, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.7]
+"values": [0.0, 0.0, 0.8]
 }
 tracks/279/type = "value"
 tracks/279/imported = false
 tracks/279/enabled = true
-tracks/279/path = NodePath("RingCrash:visible")
+tracks/279/path = NodePath("VeilRight:visible")
 tracks/279/interp = 1
 tracks/279/loop_wrap = true
 tracks/279/keys = {
@@ -5101,178 +5125,226 @@ tracks/279/keys = {
 tracks/280/type = "value"
 tracks/280/imported = false
 tracks/280/enabled = true
-tracks/280/path = NodePath("Crack:visible")
+tracks/280/path = NodePath("VeilRight:position")
 tracks/280/interp = 1
 tracks/280/loop_wrap = true
 tracks/280/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector3(12, -1, 27)]
 }
 tracks/281/type = "value"
 tracks/281/imported = false
 tracks/281/enabled = true
-tracks/281/path = NodePath("tilt_to:position")
+tracks/281/path = NodePath("VeilRight:scale")
 tracks/281/interp = 1
 tracks/281/loop_wrap = true
 tracks/281/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"values": [Vector3(5, 3, 1), Vector3(5, 3, 1), Vector3(5.853, 3.779, 1), Vector3(6.525, 4.423, 1), Vector3(7.053, 4.955, 1), Vector3(7.642, 5.586, 1), Vector3(8.052, 6.061, 1), Vector3(8.254, 6.31, 1)]
 }
 tracks/282/type = "value"
 tracks/282/imported = false
 tracks/282/enabled = true
-tracks/282/path = NodePath("tilt_to:rotation")
+tracks/282/path = NodePath("VeilRight:instance_shader_parameters/age")
 tracks/282/interp = 1
 tracks/282/loop_wrap = true
 tracks/282/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.8, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [0.0, 0.0, 0.7]
 }
 tracks/283/type = "value"
 tracks/283/imported = false
 tracks/283/enabled = true
-tracks/283/path = NodePath("land_to:position")
+tracks/283/path = NodePath("RingCrash:visible")
 tracks/283/interp = 1
 tracks/283/loop_wrap = true
 tracks/283/keys = {
-"times": PackedFloat32Array(0, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-58, 6, 21), Vector3(-58, 6, 21), Vector3(-58.353, 4.486, 20.513), Vector3(-58.887, 7.403, 20.432), Vector3(-56.51, 4.714, 21.625), Vector3(-59.182, 7.165, 21.294), Vector3(-57.755, 4.959, 20.35), Vector3(-57.284, 6.918, 20.958), Vector3(-59.152, 5.203, 21.581), Vector3(-57.116, 6.679, 20.844), Vector3(-58.159, 5.434, 20.552), Vector3(-58.549, 6.46, 21.281), Vector3(-57.158, 5.638, 21.287), Vector3(-58.621, 6.273, 20.671), Vector3(-57.906, 5.807, 20.868), Vector3(-57.611, 6.124, 21.312), Vector3(-58.565, 5.936, 21.007), Vector3(-57.604, 6.016, 20.751), Vector3(-58.048, 6.023, 21.073), Vector3(-58.242, 5.949, 21.167), Vector3(-57.673, 6.072, 20.896)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 tracks/284/type = "value"
 tracks/284/imported = false
 tracks/284/enabled = true
-tracks/284/path = NodePath("land_to:rotation")
+tracks/284/path = NodePath("Crack:visible")
 tracks/284/interp = 1
 tracks/284/loop_wrap = true
 tracks/284/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"update": 1,
+"values": [false]
 }
 tracks/285/type = "value"
 tracks/285/imported = false
 tracks/285/enabled = true
-tracks/285/path = NodePath("second_to:position")
+tracks/285/path = NodePath("tilt_to:position")
 tracks/285/interp = 1
 tracks/285/loop_wrap = true
 tracks/285/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/286/type = "value"
 tracks/286/imported = false
 tracks/286/enabled = true
-tracks/286/path = NodePath("second_to:rotation")
+tracks/286/path = NodePath("tilt_to:rotation")
 tracks/286/interp = 1
 tracks/286/loop_wrap = true
 tracks/286/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.07, 0.087, 0)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/287/type = "value"
 tracks/287/imported = false
 tracks/287/enabled = true
-tracks/287/path = NodePath("gap_to:position")
+tracks/287/path = NodePath("land_to:position")
 tracks/287/interp = 1
 tracks/287/loop_wrap = true
 tracks/287/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(-58, 6, 21), Vector3(-58, 6, 21), Vector3(-58.551, 3.636, 20.239), Vector3(-59.39, 8.199, 20.109), Vector3(-55.655, 3.976, 21.984), Vector3(-59.87, 7.842, 21.466), Vector3(-57.611, 4.345, 19.967), Vector3(-56.856, 7.467, 20.934), Vector3(-59.852, 4.719, 21.934), Vector3(-56.569, 7.099, 20.747), Vector3(-58.259, 5.077, 20.269), Vector3(-58.901, 6.756, 21.461), Vector3(-56.604, 5.399, 21.476), Vector3(-59.04, 6.457, 20.449), Vector3(-57.84, 5.673, 20.777), Vector3(-57.333, 6.212, 21.534), Vector3(-58.983, 5.888, 21.012), Vector3(-57.3, 6.028, 20.559), Vector3(-58.087, 6.041, 21.131), Vector3(-58.447, 5.906, 21.309), Vector3(-57.381, 6.136, 20.802)]
 }
 tracks/288/type = "value"
 tracks/288/imported = false
 tracks/288/enabled = true
-tracks/288/path = NodePath("gap_to:rotation")
+tracks/288/path = NodePath("land_to:rotation")
 tracks/288/interp = 1
 tracks/288/loop_wrap = true
 tracks/288/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/289/type = "value"
 tracks/289/imported = false
 tracks/289/enabled = true
-tracks/289/path = NodePath("crack_to:position")
+tracks/289/path = NodePath("second_to:position")
 tracks/289/interp = 1
 tracks/289/loop_wrap = true
 tracks/289/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/290/type = "value"
 tracks/290/imported = false
 tracks/290/enabled = true
-tracks/290/path = NodePath("crack_to:rotation")
+tracks/290/path = NodePath("second_to:rotation")
 tracks/290/interp = 1
 tracks/290/loop_wrap = true
 tracks/290/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0.07, 0.087, 0)]
 }
 tracks/291/type = "value"
 tracks/291/imported = false
 tracks/291/enabled = true
-tracks/291/path = NodePath("seam_to:position")
+tracks/291/path = NodePath("gap_to:position")
 tracks/291/interp = 1
 tracks/291/loop_wrap = true
 tracks/291/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/292/type = "value"
 tracks/292/imported = false
 tracks/292/enabled = true
-tracks/292/path = NodePath("seam_to:rotation")
+tracks/292/path = NodePath("gap_to:rotation")
 tracks/292/interp = 1
 tracks/292/loop_wrap = true
 tracks/292/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/293/type = "value"
 tracks/293/imported = false
 tracks/293/enabled = true
-tracks/293/path = NodePath("crash_to:position")
+tracks/293/path = NodePath("crack_to:position")
 tracks/293/interp = 1
 tracks/293/loop_wrap = true
 tracks/293/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/294/type = "value"
 tracks/294/imported = false
 tracks/294/enabled = true
-tracks/294/path = NodePath("crash_to:rotation")
+tracks/294/path = NodePath("crack_to:rotation")
 tracks/294/interp = 1
 tracks/294/loop_wrap = true
 tracks/294/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/295/type = "value"
+tracks/295/imported = false
+tracks/295/enabled = true
+tracks/295/path = NodePath("seam_to:position")
+tracks/295/interp = 1
+tracks/295/loop_wrap = true
+tracks/295/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.188, 198.334, 105.182)]
+}
+tracks/296/type = "value"
+tracks/296/imported = false
+tracks/296/enabled = true
+tracks/296/path = NodePath("seam_to:rotation")
+tracks/296/interp = 1
+tracks/296/loop_wrap = true
+tracks/296/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.134, 0, 0)]
+}
+tracks/297/type = "value"
+tracks/297/imported = false
+tracks/297/enabled = true
+tracks/297/path = NodePath("crash_to:position")
+tracks/297/interp = 1
+tracks/297/loop_wrap = true
+tracks/297/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/298/type = "value"
+tracks/298/imported = false
+tracks/298/enabled = true
+tracks/298/path = NodePath("crash_to:rotation")
+tracks/298/interp = 1
+tracks/298/loop_wrap = true
+tracks/298/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -5896,7 +5968,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("WallRight:visible")
+tracks/51/path = NodePath("WallMid:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -5908,7 +5980,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("WallFront:visible")
+tracks/52/path = NodePath("WallRight:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -5920,7 +5992,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("VeilBack:visible")
+tracks/53/path = NodePath("VeilBackLeft:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -5932,31 +6004,31 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("VeilBack:position")
+tracks/54/path = NodePath("VeilBackLeft:position")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-4, -1, 40)]
+"values": [Vector3(-15, -1, 40)]
 }
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("VeilBack:scale")
+tracks/55/path = NodePath("VeilBackLeft:scale")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.3, 0.5, 0.8, 1.25, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.75, 1.2, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(41.924, 11.553, 1), Vector3(42.552, 11.912, 1), Vector3(42.99, 12.182, 1), Vector3(43.375, 12.44, 1), Vector3(43.696, 12.684, 1), Vector3(43.897, 12.865, 1), Vector3(43.972, 12.953, 1)]
+"values": [Vector3(19.077, 17.191, 1), Vector3(19.429, 17.763, 1), Vector3(19.687, 18.231, 1), Vector3(19.847, 18.565, 1), Vector3(19.948, 18.815, 1), Vector3(19.988, 18.941, 1)]
 }
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("VeilBack:instance_shader_parameters/age")
+tracks/56/path = NodePath("VeilBackLeft:instance_shader_parameters/age")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
@@ -5968,7 +6040,7 @@ tracks/56/keys = {
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("VeilLeft:visible")
+tracks/57/path = NodePath("VeilBackRight:visible")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
@@ -5980,43 +6052,43 @@ tracks/57/keys = {
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("VeilLeft:position")
+tracks/58/path = NodePath("VeilBackRight:position")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-14, -1, 30)]
+"values": [Vector3(13, -1, 38)]
 }
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("VeilLeft:scale")
+tracks/59/path = NodePath("VeilBackRight:scale")
 tracks/59/interp = 1
 tracks/59/loop_wrap = true
 tracks/59/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.35, 0.65, 1.15, 1.8),
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.8, 1.35, 1.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(16.681, 5.906, 1), Vector3(17.079, 6.178, 1), Vector3(17.43, 6.438, 1), Vector3(17.723, 6.682, 1), Vector3(17.916, 6.877, 1), Vector3(17.982, 6.964, 1)]
+"values": [Vector3(17.09, 14.409, 1), Vector3(17.437, 14.912, 1), Vector3(17.691, 15.323, 1), Vector3(17.867, 15.652, 1), Vector3(17.964, 15.878, 1), Vector3(17.988, 15.948, 1)]
 }
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("VeilLeft:instance_shader_parameters/age")
+tracks/60/path = NodePath("VeilBackRight:instance_shader_parameters/age")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0, 1.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.8, 2.6]
+"values": [0.85, 2.65]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("VeilRight:visible")
+tracks/61/path = NodePath("VeilLeft:visible")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
@@ -6028,226 +6100,274 @@ tracks/61/keys = {
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("VeilRight:position")
+tracks/62/path = NodePath("VeilLeft:position")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(14, -1, 28)]
+"values": [Vector3(-12, -1, 28)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("VeilRight:scale")
+tracks/63/path = NodePath("VeilLeft:scale")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.35, 0.65, 1.1, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.25, 0.6, 1.1, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(15.509, 4.442, 1), Vector3(15.96, 4.704, 1), Vector3(16.356, 4.956, 1), Vector3(16.687, 5.192, 1), Vector3(16.894, 5.369, 1), Vector3(16.98, 5.465, 1)]
+"values": [Vector3(8.414, 7.797, 1), Vector3(8.678, 8.252, 1), Vector3(8.861, 8.615, 1), Vector3(8.958, 8.851, 1), Vector3(8.992, 8.961, 1)]
 }
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("VeilRight:instance_shader_parameters/age")
+tracks/64/path = NodePath("VeilLeft:instance_shader_parameters/age")
 tracks/64/interp = 1
 tracks/64/loop_wrap = true
 tracks/64/keys = {
 "times": PackedFloat32Array(0, 1.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.7, 2.5]
+"values": [0.8, 2.6]
 }
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("RingCrash:visible")
+tracks/65/path = NodePath("VeilRight:visible")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("Crack:visible")
+tracks/66/path = NodePath("VeilRight:position")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector3(12, -1, 27)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("tilt_to:position")
+tracks/67/path = NodePath("VeilRight:scale")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.25, 0.6, 1.1, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"values": [Vector3(8.255, 6.31, 1), Vector3(8.591, 6.76, 1), Vector3(8.823, 7.119, 1), Vector3(8.947, 7.353, 1), Vector3(8.99, 7.461, 1)]
 }
 tracks/68/type = "value"
 tracks/68/imported = false
 tracks/68/enabled = true
-tracks/68/path = NodePath("tilt_to:rotation")
+tracks/68/path = NodePath("VeilRight:instance_shader_parameters/age")
 tracks/68/interp = 1
 tracks/68/loop_wrap = true
 tracks/68/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [0.7, 2.5]
 }
 tracks/69/type = "value"
 tracks/69/imported = false
 tracks/69/enabled = true
-tracks/69/path = NodePath("land_to:position")
+tracks/69/path = NodePath("RingCrash:visible")
 tracks/69/interp = 1
 tracks/69/loop_wrap = true
 tracks/69/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"update": 1,
+"values": [false]
 }
 tracks/70/type = "value"
 tracks/70/imported = false
 tracks/70/enabled = true
-tracks/70/path = NodePath("land_to:rotation")
+tracks/70/path = NodePath("Crack:visible")
 tracks/70/interp = 1
 tracks/70/loop_wrap = true
 tracks/70/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"update": 1,
+"values": [false]
 }
 tracks/71/type = "value"
 tracks/71/imported = false
 tracks/71/enabled = true
-tracks/71/path = NodePath("second_to:position")
+tracks/71/path = NodePath("tilt_to:position")
 tracks/71/interp = 1
 tracks/71/loop_wrap = true
 tracks/71/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/72/type = "value"
 tracks/72/imported = false
 tracks/72/enabled = true
-tracks/72/path = NodePath("second_to:rotation")
+tracks/72/path = NodePath("tilt_to:rotation")
 tracks/72/interp = 1
 tracks/72/loop_wrap = true
 tracks/72/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.07, 0.087, 0)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/73/type = "value"
 tracks/73/imported = false
 tracks/73/enabled = true
-tracks/73/path = NodePath("gap_to:position")
+tracks/73/path = NodePath("land_to:position")
 tracks/73/interp = 1
 tracks/73/loop_wrap = true
 tracks/73/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/74/type = "value"
 tracks/74/imported = false
 tracks/74/enabled = true
-tracks/74/path = NodePath("gap_to:rotation")
+tracks/74/path = NodePath("land_to:rotation")
 tracks/74/interp = 1
 tracks/74/loop_wrap = true
 tracks/74/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/75/type = "value"
 tracks/75/imported = false
 tracks/75/enabled = true
-tracks/75/path = NodePath("crack_to:position")
+tracks/75/path = NodePath("second_to:position")
 tracks/75/interp = 1
 tracks/75/loop_wrap = true
 tracks/75/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/76/type = "value"
 tracks/76/imported = false
 tracks/76/enabled = true
-tracks/76/path = NodePath("crack_to:rotation")
+tracks/76/path = NodePath("second_to:rotation")
 tracks/76/interp = 1
 tracks/76/loop_wrap = true
 tracks/76/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0.07, 0.087, 0)]
 }
 tracks/77/type = "value"
 tracks/77/imported = false
 tracks/77/enabled = true
-tracks/77/path = NodePath("seam_to:position")
+tracks/77/path = NodePath("gap_to:position")
 tracks/77/interp = 1
 tracks/77/loop_wrap = true
 tracks/77/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/78/type = "value"
 tracks/78/imported = false
 tracks/78/enabled = true
-tracks/78/path = NodePath("seam_to:rotation")
+tracks/78/path = NodePath("gap_to:rotation")
 tracks/78/interp = 1
 tracks/78/loop_wrap = true
 tracks/78/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/79/type = "value"
 tracks/79/imported = false
 tracks/79/enabled = true
-tracks/79/path = NodePath("crash_to:position")
+tracks/79/path = NodePath("crack_to:position")
 tracks/79/interp = 1
 tracks/79/loop_wrap = true
 tracks/79/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/80/type = "value"
 tracks/80/imported = false
 tracks/80/enabled = true
-tracks/80/path = NodePath("crash_to:rotation")
+tracks/80/path = NodePath("crack_to:rotation")
 tracks/80/interp = 1
 tracks/80/loop_wrap = true
 tracks/80/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/81/type = "value"
+tracks/81/imported = false
+tracks/81/enabled = true
+tracks/81/path = NodePath("seam_to:position")
+tracks/81/interp = 1
+tracks/81/loop_wrap = true
+tracks/81/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.188, 198.334, 105.182)]
+}
+tracks/82/type = "value"
+tracks/82/imported = false
+tracks/82/enabled = true
+tracks/82/path = NodePath("seam_to:rotation")
+tracks/82/interp = 1
+tracks/82/loop_wrap = true
+tracks/82/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.134, 0, 0)]
+}
+tracks/83/type = "value"
+tracks/83/imported = false
+tracks/83/enabled = true
+tracks/83/path = NodePath("crash_to:position")
+tracks/83/interp = 1
+tracks/83/loop_wrap = true
+tracks/83/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/84/type = "value"
+tracks/84/imported = false
+tracks/84/enabled = true
+tracks/84/path = NodePath("crash_to:rotation")
+tracks/84/interp = 1
+tracks/84/loop_wrap = true
+tracks/84/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -6871,7 +6991,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("WallRight:visible")
+tracks/51/path = NodePath("WallMid:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -6883,7 +7003,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("WallFront:visible")
+tracks/52/path = NodePath("WallRight:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -6895,7 +7015,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("VeilBack:visible")
+tracks/53/path = NodePath("VeilBackLeft:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -6907,7 +7027,7 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("VeilLeft:visible")
+tracks/54/path = NodePath("VeilBackRight:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
@@ -6919,7 +7039,7 @@ tracks/54/keys = {
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("VeilRight:visible")
+tracks/55/path = NodePath("VeilLeft:visible")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
@@ -6931,7 +7051,7 @@ tracks/55/keys = {
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("RingCrash:visible")
+tracks/56/path = NodePath("VeilRight:visible")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
@@ -6943,7 +7063,7 @@ tracks/56/keys = {
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("Crack:visible")
+tracks/57/path = NodePath("RingCrash:visible")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
@@ -6955,166 +7075,178 @@ tracks/57/keys = {
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("tilt_to:position")
+tracks/58/path = NodePath("Crack:visible")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"update": 1,
+"values": [false]
 }
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("tilt_to:rotation")
+tracks/59/path = NodePath("tilt_to:position")
 tracks/59/interp = 1
 tracks/59/loop_wrap = true
 tracks/59/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("land_to:position")
+tracks/60/path = NodePath("tilt_to:rotation")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("land_to:rotation")
+tracks/61/path = NodePath("land_to:position")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("second_to:position")
+tracks/62/path = NodePath("land_to:rotation")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("second_to:rotation")
+tracks/63/path = NodePath("second_to:position")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 50, 180)]
+}
+tracks/64/type = "value"
+tracks/64/imported = false
+tracks/64/enabled = true
+tracks/64/path = NodePath("second_to:rotation")
+tracks/64/interp = 1
+tracks/64/loop_wrap = true
+tracks/64/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.25, 0.4, 0.9, 1.05, 1.2, 1.75, 1.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.07, 0.087, 0), Vector3(0.078, 0.086, 0), Vector3(0.119, 0.083, 0), Vector3(0.185, 0.076, 0), Vector3(0.463, 0.044, 0), Vector3(0.528, 0.033, 0), Vector3(0.568, 0.023, 0), Vector3(0.61, 0, 0), Vector3(0.611, 0, 0)]
 }
-tracks/64/type = "value"
-tracks/64/imported = false
-tracks/64/enabled = true
-tracks/64/path = NodePath("gap_to:position")
-tracks/64/interp = 1
-tracks/64/loop_wrap = true
-tracks/64/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 196, 78)]
-}
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("gap_to:rotation")
+tracks/65/path = NodePath("gap_to:position")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("crack_to:position")
+tracks/66/path = NodePath("gap_to:rotation")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("crack_to:rotation")
+tracks/67/path = NodePath("crack_to:position")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/68/type = "value"
 tracks/68/imported = false
 tracks/68/enabled = true
-tracks/68/path = NodePath("seam_to:position")
+tracks/68/path = NodePath("crack_to:rotation")
 tracks/68/interp = 1
 tracks/68/loop_wrap = true
 tracks/68/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/69/type = "value"
 tracks/69/imported = false
 tracks/69/enabled = true
-tracks/69/path = NodePath("seam_to:rotation")
+tracks/69/path = NodePath("seam_to:position")
 tracks/69/interp = 1
 tracks/69/loop_wrap = true
 tracks/69/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(2.188, 198.334, 105.182)]
 }
 tracks/70/type = "value"
 tracks/70/imported = false
 tracks/70/enabled = true
-tracks/70/path = NodePath("crash_to:position")
+tracks/70/path = NodePath("seam_to:rotation")
 tracks/70/interp = 1
 tracks/70/loop_wrap = true
 tracks/70/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(-0.134, 0, 0)]
 }
 tracks/71/type = "value"
 tracks/71/imported = false
 tracks/71/enabled = true
-tracks/71/path = NodePath("crash_to:rotation")
+tracks/71/path = NodePath("crash_to:position")
 tracks/71/interp = 1
 tracks/71/loop_wrap = true
 tracks/71/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/72/type = "value"
+tracks/72/imported = false
+tracks/72/enabled = true
+tracks/72/path = NodePath("crash_to:rotation")
+tracks/72/interp = 1
+tracks/72/loop_wrap = true
+tracks/72/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -7690,7 +7822,7 @@ tracks/46/keys = {
 tracks/47/type = "value"
 tracks/47/imported = false
 tracks/47/enabled = true
-tracks/47/path = NodePath("WallRight:visible")
+tracks/47/path = NodePath("WallMid:visible")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
@@ -7702,7 +7834,7 @@ tracks/47/keys = {
 tracks/48/type = "value"
 tracks/48/imported = false
 tracks/48/enabled = true
-tracks/48/path = NodePath("WallFront:visible")
+tracks/48/path = NodePath("WallRight:visible")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
@@ -7714,7 +7846,7 @@ tracks/48/keys = {
 tracks/49/type = "value"
 tracks/49/imported = false
 tracks/49/enabled = true
-tracks/49/path = NodePath("VeilBack:visible")
+tracks/49/path = NodePath("VeilBackLeft:visible")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
@@ -7726,7 +7858,7 @@ tracks/49/keys = {
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("VeilLeft:visible")
+tracks/50/path = NodePath("VeilBackRight:visible")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
@@ -7738,7 +7870,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("VeilRight:visible")
+tracks/51/path = NodePath("VeilLeft:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -7750,7 +7882,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("RingCrash:visible")
+tracks/52/path = NodePath("VeilRight:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -7762,7 +7894,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("Crack:visible")
+tracks/53/path = NodePath("RingCrash:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -7774,178 +7906,190 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("Crack:instance_shader_parameters/grown")
+tracks/54/path = NodePath("Crack:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.35]
+"update": 1,
+"values": [false]
 }
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("tilt_to:position")
+tracks/55/path = NodePath("Crack:instance_shader_parameters/grown")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"values": [0.35]
 }
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("tilt_to:rotation")
+tracks/56/path = NodePath("tilt_to:position")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("land_to:position")
+tracks/57/path = NodePath("tilt_to:rotation")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("land_to:rotation")
+tracks/58/path = NodePath("land_to:position")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("second_to:position")
+tracks/59/path = NodePath("land_to:rotation")
 tracks/59/interp = 1
 tracks/59/loop_wrap = true
 tracks/59/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("second_to:rotation")
+tracks/60/path = NodePath("second_to:position")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.611, 0, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("gap_to:position")
+tracks/61/path = NodePath("second_to:rotation")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.611, 0, 0)]
 }
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("gap_to:rotation")
+tracks/62/path = NodePath("gap_to:position")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("crack_to:position")
+tracks/63/path = NodePath("gap_to:rotation")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("crack_to:rotation")
+tracks/64/path = NodePath("crack_to:position")
 tracks/64/interp = 1
 tracks/64/loop_wrap = true
 tracks/64/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("seam_to:position")
+tracks/65/path = NodePath("crack_to:rotation")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("seam_to:rotation")
+tracks/66/path = NodePath("seam_to:position")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(2.188, 198.334, 105.182)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("crash_to:position")
+tracks/67/path = NodePath("seam_to:rotation")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(-0.134, 0, 0)]
 }
 tracks/68/type = "value"
 tracks/68/imported = false
 tracks/68/enabled = true
-tracks/68/path = NodePath("crash_to:rotation")
+tracks/68/path = NodePath("crash_to:position")
 tracks/68/interp = 1
 tracks/68/loop_wrap = true
 tracks/68/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("crash_to:rotation")
+tracks/69/interp = 1
+tracks/69/loop_wrap = true
+tracks/69/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -8569,7 +8713,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("WallRight:visible")
+tracks/51/path = NodePath("WallMid:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -8581,7 +8725,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("WallFront:visible")
+tracks/52/path = NodePath("WallRight:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -8593,7 +8737,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("VeilBack:visible")
+tracks/53/path = NodePath("VeilBackLeft:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -8605,7 +8749,7 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("VeilLeft:visible")
+tracks/54/path = NodePath("VeilBackRight:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
@@ -8617,7 +8761,7 @@ tracks/54/keys = {
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("VeilRight:visible")
+tracks/55/path = NodePath("VeilLeft:visible")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
@@ -8629,7 +8773,7 @@ tracks/55/keys = {
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("RingCrash:visible")
+tracks/56/path = NodePath("VeilRight:visible")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
@@ -8641,190 +8785,202 @@ tracks/56/keys = {
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("Crack:visible")
+tracks/57/path = NodePath("RingCrash:visible")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("Crack:instance_shader_parameters/grown")
+tracks/58/path = NodePath("Crack:visible")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/59/type = "value"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Crack:instance_shader_parameters/grown")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.15, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0.35, 0.892, 1.0, 1.0]
 }
-tracks/59/type = "value"
-tracks/59/imported = false
-tracks/59/enabled = true
-tracks/59/path = NodePath("tilt_to:position")
-tracks/59/interp = 1
-tracks/59/loop_wrap = true
-tracks/59/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
-}
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("tilt_to:rotation")
+tracks/60/path = NodePath("tilt_to:position")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("land_to:position")
+tracks/61/path = NodePath("tilt_to:rotation")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("land_to:rotation")
+tracks/62/path = NodePath("land_to:position")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("second_to:position")
+tracks/63/path = NodePath("land_to:rotation")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("second_to:rotation")
+tracks/64/path = NodePath("second_to:position")
 tracks/64/interp = 1
 tracks/64/loop_wrap = true
 tracks/64/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.611, 0, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("gap_to:position")
+tracks/65/path = NodePath("second_to:rotation")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.611, 0, 0)]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("gap_to:rotation")
+tracks/66/path = NodePath("gap_to:position")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("crack_to:position")
+tracks/67/path = NodePath("gap_to:rotation")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/68/type = "value"
 tracks/68/imported = false
 tracks/68/enabled = true
-tracks/68/path = NodePath("crack_to:rotation")
+tracks/68/path = NodePath("crack_to:position")
 tracks/68/interp = 1
 tracks/68/loop_wrap = true
 tracks/68/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/69/type = "value"
 tracks/69/imported = false
 tracks/69/enabled = true
-tracks/69/path = NodePath("seam_to:position")
+tracks/69/path = NodePath("crack_to:rotation")
 tracks/69/interp = 1
 tracks/69/loop_wrap = true
 tracks/69/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.188, 198.334, 105.182)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/70/type = "value"
 tracks/70/imported = false
 tracks/70/enabled = true
-tracks/70/path = NodePath("seam_to:rotation")
+tracks/70/path = NodePath("seam_to:position")
 tracks/70/interp = 1
 tracks/70/loop_wrap = true
 tracks/70/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.134, 0, 0)]
+"values": [Vector3(2.188, 198.334, 105.182)]
 }
 tracks/71/type = "value"
 tracks/71/imported = false
 tracks/71/enabled = true
-tracks/71/path = NodePath("crash_to:position")
+tracks/71/path = NodePath("seam_to:rotation")
 tracks/71/interp = 1
 tracks/71/loop_wrap = true
 tracks/71/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
+"values": [Vector3(-0.134, 0, 0)]
 }
 tracks/72/type = "value"
 tracks/72/imported = false
 tracks/72/enabled = true
-tracks/72/path = NodePath("crash_to:rotation")
+tracks/72/path = NodePath("crash_to:position")
 tracks/72/interp = 1
 tracks/72/loop_wrap = true
 tracks/72/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/73/type = "value"
+tracks/73/imported = false
+tracks/73/enabled = true
+tracks/73/path = NodePath("crash_to:rotation")
+tracks/73/interp = 1
+tracks/73/loop_wrap = true
+tracks/73/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -12508,7 +12664,7 @@ tracks/305/keys = {
 tracks/306/type = "value"
 tracks/306/imported = false
 tracks/306/enabled = true
-tracks/306/path = NodePath("WallRight:visible")
+tracks/306/path = NodePath("WallMid:visible")
 tracks/306/interp = 1
 tracks/306/loop_wrap = true
 tracks/306/keys = {
@@ -12520,7 +12676,7 @@ tracks/306/keys = {
 tracks/307/type = "value"
 tracks/307/imported = false
 tracks/307/enabled = true
-tracks/307/path = NodePath("WallFront:visible")
+tracks/307/path = NodePath("WallRight:visible")
 tracks/307/interp = 1
 tracks/307/loop_wrap = true
 tracks/307/keys = {
@@ -12532,7 +12688,7 @@ tracks/307/keys = {
 tracks/308/type = "value"
 tracks/308/imported = false
 tracks/308/enabled = true
-tracks/308/path = NodePath("VeilBack:visible")
+tracks/308/path = NodePath("VeilBackLeft:visible")
 tracks/308/interp = 1
 tracks/308/loop_wrap = true
 tracks/308/keys = {
@@ -12544,7 +12700,7 @@ tracks/308/keys = {
 tracks/309/type = "value"
 tracks/309/imported = false
 tracks/309/enabled = true
-tracks/309/path = NodePath("VeilLeft:visible")
+tracks/309/path = NodePath("VeilBackRight:visible")
 tracks/309/interp = 1
 tracks/309/loop_wrap = true
 tracks/309/keys = {
@@ -12556,7 +12712,7 @@ tracks/309/keys = {
 tracks/310/type = "value"
 tracks/310/imported = false
 tracks/310/enabled = true
-tracks/310/path = NodePath("VeilRight:visible")
+tracks/310/path = NodePath("VeilLeft:visible")
 tracks/310/interp = 1
 tracks/310/loop_wrap = true
 tracks/310/keys = {
@@ -12568,7 +12724,7 @@ tracks/310/keys = {
 tracks/311/type = "value"
 tracks/311/imported = false
 tracks/311/enabled = true
-tracks/311/path = NodePath("RingCrash:visible")
+tracks/311/path = NodePath("VeilRight:visible")
 tracks/311/interp = 1
 tracks/311/loop_wrap = true
 tracks/311/keys = {
@@ -12580,214 +12736,226 @@ tracks/311/keys = {
 tracks/312/type = "value"
 tracks/312/imported = false
 tracks/312/enabled = true
-tracks/312/path = NodePath("RingCrash:position")
+tracks/312/path = NodePath("RingCrash:visible")
 tracks/312/interp = 1
 tracks/312/loop_wrap = true
 tracks/312/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-2, 98, -44)]
+"update": 1,
+"values": [false]
 }
 tracks/313/type = "value"
 tracks/313/imported = false
 tracks/313/enabled = true
-tracks/313/path = NodePath("RingCrash:scale")
+tracks/313/path = NodePath("RingCrash:position")
 tracks/313/interp = 1
 tracks/313/loop_wrap = true
 tracks/313/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(40, 1, 40)]
+"values": [Vector3(-2, 98, -44)]
 }
 tracks/314/type = "value"
 tracks/314/imported = false
 tracks/314/enabled = true
-tracks/314/path = NodePath("RingCrash:transparency")
+tracks/314/path = NodePath("RingCrash:scale")
 tracks/314/interp = 1
 tracks/314/loop_wrap = true
 tracks/314/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector3(40, 1, 40)]
 }
 tracks/315/type = "value"
 tracks/315/imported = false
 tracks/315/enabled = true
-tracks/315/path = NodePath("Crack:visible")
+tracks/315/path = NodePath("RingCrash:transparency")
 tracks/315/interp = 1
 tracks/315/loop_wrap = true
 tracks/315/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [0.0]
 }
 tracks/316/type = "value"
 tracks/316/imported = false
 tracks/316/enabled = true
-tracks/316/path = NodePath("tilt_to:position")
+tracks/316/path = NodePath("Crack:visible")
 tracks/316/interp = 1
 tracks/316/loop_wrap = true
 tracks/316/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"update": 1,
+"values": [false]
 }
 tracks/317/type = "value"
 tracks/317/imported = false
 tracks/317/enabled = true
-tracks/317/path = NodePath("tilt_to:rotation")
+tracks/317/path = NodePath("tilt_to:position")
 tracks/317/interp = 1
 tracks/317/loop_wrap = true
 tracks/317/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/318/type = "value"
 tracks/318/imported = false
 tracks/318/enabled = true
-tracks/318/path = NodePath("land_to:position")
+tracks/318/path = NodePath("tilt_to:rotation")
 tracks/318/interp = 1
 tracks/318/loop_wrap = true
 tracks/318/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/319/type = "value"
 tracks/319/imported = false
 tracks/319/enabled = true
-tracks/319/path = NodePath("land_to:rotation")
+tracks/319/path = NodePath("land_to:position")
 tracks/319/interp = 1
 tracks/319/loop_wrap = true
 tracks/319/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/320/type = "value"
 tracks/320/imported = false
 tracks/320/enabled = true
-tracks/320/path = NodePath("second_to:position")
+tracks/320/path = NodePath("land_to:rotation")
 tracks/320/interp = 1
 tracks/320/loop_wrap = true
 tracks/320/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/321/type = "value"
 tracks/321/imported = false
 tracks/321/enabled = true
-tracks/321/path = NodePath("second_to:rotation")
+tracks/321/path = NodePath("second_to:position")
 tracks/321/interp = 1
 tracks/321/loop_wrap = true
 tracks/321/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.611, 0, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/322/type = "value"
 tracks/322/imported = false
 tracks/322/enabled = true
-tracks/322/path = NodePath("gap_to:position")
+tracks/322/path = NodePath("second_to:rotation")
 tracks/322/interp = 1
 tracks/322/loop_wrap = true
 tracks/322/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.611, 0, 0)]
 }
 tracks/323/type = "value"
 tracks/323/imported = false
 tracks/323/enabled = true
-tracks/323/path = NodePath("gap_to:rotation")
+tracks/323/path = NodePath("gap_to:position")
 tracks/323/interp = 1
 tracks/323/loop_wrap = true
 tracks/323/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/324/type = "value"
 tracks/324/imported = false
 tracks/324/enabled = true
-tracks/324/path = NodePath("crack_to:position")
+tracks/324/path = NodePath("gap_to:rotation")
 tracks/324/interp = 1
 tracks/324/loop_wrap = true
 tracks/324/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/325/type = "value"
 tracks/325/imported = false
 tracks/325/enabled = true
-tracks/325/path = NodePath("crack_to:rotation")
+tracks/325/path = NodePath("crack_to:position")
 tracks/325/interp = 1
 tracks/325/loop_wrap = true
 tracks/325/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/326/type = "value"
 tracks/326/imported = false
 tracks/326/enabled = true
-tracks/326/path = NodePath("seam_to:position")
+tracks/326/path = NodePath("crack_to:rotation")
 tracks/326/interp = 1
 tracks/326/loop_wrap = true
 tracks/326/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/327/type = "value"
+tracks/327/imported = false
+tracks/327/enabled = true
+tracks/327/path = NodePath("seam_to:position")
+tracks/327/interp = 1
+tracks/327/loop_wrap = true
+tracks/327/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(2.188, 198.334, 105.182), Vector3(-0.498, 193.962, 103.712), Vector3(-1.222, 198.134, 104.017), Vector3(1.999, 194.575, 106.039), Vector3(-1.54, 197.917, 105.983), Vector3(0.308, 195.188, 105.181), Vector3(0.87, 197.715, 106.35), Vector3(-1.343, 195.772, 107.477), Vector3(0.983, 197.555, 107.026), Vector3(-0.168, 196.303, 107.128), Vector3(-0.544, 197.456, 108.278), Vector3(0.776, 196.766, 108.665), Vector3(-0.526, 197.431, 108.522), Vector3(0.072, 197.153, 109.099), Vector3(0.261, 197.483, 109.809), Vector3(-0.323, 197.463, 110.004), Vector3(0.182, 197.607, 110.285), Vector3(-0.016, 197.708, 110.825), Vector3(-0.052, 197.789, 111.236), Vector3(0.029, 197.906, 111.591), Vector3(0, 198, 111.999)]
 }
-tracks/327/type = "value"
-tracks/327/imported = false
-tracks/327/enabled = true
-tracks/327/path = NodePath("seam_to:rotation")
-tracks/327/interp = 1
-tracks/327/loop_wrap = true
-tracks/327/keys = {
+tracks/328/type = "value"
+tracks/328/imported = false
+tracks/328/enabled = true
+tracks/328/path = NodePath("seam_to:rotation")
+tracks/328/interp = 1
+tracks/328/loop_wrap = true
+tracks/328/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-0.134, 0, 0), Vector3(-0.142, 0, 0)]
 }
-tracks/328/type = "value"
-tracks/328/imported = false
-tracks/328/enabled = true
-tracks/328/path = NodePath("crash_to:position")
-tracks/328/interp = 1
-tracks/328/loop_wrap = true
-tracks/328/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(72.693, 11.873, 47.455)]
-}
 tracks/329/type = "value"
 tracks/329/imported = false
 tracks/329/enabled = true
-tracks/329/path = NodePath("crash_to:rotation")
+tracks/329/path = NodePath("crash_to:position")
 tracks/329/interp = 1
 tracks/329/loop_wrap = true
 tracks/329/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273)]
+}
+tracks/330/type = "value"
+tracks/330/imported = false
+tracks/330/enabled = true
+tracks/330/path = NodePath("crash_to:rotation")
+tracks/330/interp = 1
+tracks/330/loop_wrap = true
+tracks/330/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -16586,7 +16754,7 @@ tracks/315/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-34, -2, 60)]
+"values": [Vector3(-30, -2, 60)]
 }
 tracks/316/type = "value"
 tracks/316/imported = false
@@ -16598,7 +16766,7 @@ tracks/316/keys = {
 "times": PackedFloat32Array(0, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(34, 22, 1), Vector3(34, 22, 1), Vector3(36.035, 24.175, 1), Vector3(37.841, 26.153, 1), Vector3(39.442, 27.952, 1), Vector3(40.862, 29.587, 1), Vector3(42.121, 31.075, 1), Vector3(43.238, 32.427, 1), Vector3(44.229, 33.657, 1), Vector3(45.108, 34.776, 1), Vector3(45.887, 35.793, 1), Vector3(46.579, 36.718, 1), Vector3(47.19, 37.558, 1)]
+"values": [Vector3(26, 26, 1), Vector3(26, 26, 1), Vector3(27.583, 28.9, 1), Vector3(28.987, 31.537, 1), Vector3(30.233, 33.936, 1), Vector3(31.337, 36.116, 1), Vector3(32.317, 38.1, 1), Vector3(33.185, 39.903, 1), Vector3(33.956, 41.543, 1), Vector3(34.639, 43.035, 1), Vector3(35.246, 44.391, 1), Vector3(35.783, 45.624, 1), Vector3(36.259, 46.744, 1)]
 }
 tracks/317/type = "value"
 tracks/317/imported = false
@@ -16634,7 +16802,7 @@ tracks/319/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(30, -2, 58)]
+"values": [Vector3(26, -2, 58)]
 }
 tracks/320/type = "value"
 tracks/320/imported = false
@@ -16646,7 +16814,7 @@ tracks/320/keys = {
 "times": PackedFloat32Array(0, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(30, 16, 1), Vector3(30, 16, 1), Vector3(32.262, 17.994, 1), Vector3(34.267, 19.807, 1), Vector3(36.046, 21.456, 1), Vector3(37.624, 22.955, 1), Vector3(39.024, 24.319, 1), Vector3(40.265, 25.558, 1), Vector3(41.366, 26.686, 1), Vector3(42.342, 27.711, 1), Vector3(43.208, 28.644, 1), Vector3(43.975, 29.49, 1)]
+"values": [Vector3(24, 22, 1), Vector3(24, 22, 1), Vector3(25.583, 24.719, 1), Vector3(26.987, 27.191, 1), Vector3(28.233, 29.44, 1), Vector3(29.337, 31.484, 1), Vector3(30.317, 33.343, 1), Vector3(31.185, 35.034, 1), Vector3(31.956, 36.572, 1), Vector3(32.639, 37.97, 1), Vector3(33.246, 39.242, 1), Vector3(33.782, 40.396, 1)]
 }
 tracks/321/type = "value"
 tracks/321/imported = false
@@ -16682,7 +16850,7 @@ tracks/323/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-26, -2, 44)]
+"values": [Vector3(-25, -2, 44)]
 }
 tracks/324/type = "value"
 tracks/324/imported = false
@@ -16694,7 +16862,7 @@ tracks/324/keys = {
 "times": PackedFloat32Array(0, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(18, 9, 1), Vector3(18, 9, 1), Vector3(19.809, 10.359, 1), Vector3(21.414, 11.596, 1), Vector3(22.837, 12.72, 1), Vector3(24.099, 13.742, 1), Vector3(25.219, 14.672, 1), Vector3(26.212, 15.517, 1), Vector3(27.093, 16.286, 1), Vector3(27.874, 16.985, 1), Vector3(28.565, 17.62, 1)]
+"values": [Vector3(13, 12, 1), Vector3(13, 12, 1), Vector3(14.244, 13.541, 1), Vector3(15.347, 14.942, 1), Vector3(16.326, 16.216, 1), Vector3(17.193, 17.374, 1), Vector3(17.963, 18.428, 1), Vector3(18.646, 19.386, 1), Vector3(19.251, 20.257, 1), Vector3(19.788, 21.05, 1), Vector3(20.264, 21.769, 1)]
 }
 tracks/325/type = "value"
 tracks/325/imported = false
@@ -16711,7 +16879,7 @@ tracks/325/keys = {
 tracks/326/type = "value"
 tracks/326/imported = false
 tracks/326/enabled = true
-tracks/326/path = NodePath("WallRight:visible")
+tracks/326/path = NodePath("WallMid:visible")
 tracks/326/interp = 1
 tracks/326/loop_wrap = true
 tracks/326/keys = {
@@ -16723,43 +16891,43 @@ tracks/326/keys = {
 tracks/327/type = "value"
 tracks/327/imported = false
 tracks/327/enabled = true
-tracks/327/path = NodePath("WallRight:position")
+tracks/327/path = NodePath("WallMid:position")
 tracks/327/interp = 1
 tracks/327/loop_wrap = true
 tracks/327/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(22, -2, 42)]
+"values": [Vector3(0, -2, 47)]
 }
 tracks/328/type = "value"
 tracks/328/imported = false
 tracks/328/enabled = true
-tracks/328/path = NodePath("WallRight:scale")
+tracks/328/path = NodePath("WallMid:scale")
 tracks/328/interp = 1
 tracks/328/loop_wrap = true
 tracks/328/keys = {
-"times": PackedFloat32Array(0, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(18, 7, 1), Vector3(18, 7, 1), Vector3(19.809, 8.088, 1), Vector3(21.414, 9.076, 1), Vector3(22.837, 9.976, 1), Vector3(24.099, 10.794, 1), Vector3(25.219, 11.537, 1), Vector3(26.212, 12.214, 1), Vector3(27.093, 12.829, 1), Vector3(27.872, 13.387, 1)]
+"values": [Vector3(13, 9, 1), Vector3(13, 9, 1), Vector3(13.695, 9.831, 1), Vector3(14.747, 11.115, 1), Vector3(15.68, 12.283, 1), Vector3(16.508, 13.345, 1), Vector3(17.242, 14.31, 1), Vector3(17.893, 15.189, 1), Vector3(18.471, 15.987, 1), Vector3(18.983, 16.713, 1), Vector3(19.436, 17.372, 1)]
 }
 tracks/329/type = "value"
 tracks/329/imported = false
 tracks/329/enabled = true
-tracks/329/path = NodePath("WallRight:instance_shader_parameters/age")
+tracks/329/path = NodePath("WallMid:instance_shader_parameters/age")
 tracks/329/interp = 1
 tracks/329/loop_wrap = true
 tracks/329/keys = {
-"times": PackedFloat32Array(0, 1, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.95, 1, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.4]
+"values": [0.0, 0.0, 0.03, 0.43]
 }
 tracks/330/type = "value"
 tracks/330/imported = false
 tracks/330/enabled = true
-tracks/330/path = NodePath("WallFront:visible")
+tracks/330/path = NodePath("WallRight:visible")
 tracks/330/interp = 1
 tracks/330/loop_wrap = true
 tracks/330/keys = {
@@ -16771,43 +16939,43 @@ tracks/330/keys = {
 tracks/331/type = "value"
 tracks/331/imported = false
 tracks/331/enabled = true
-tracks/331/path = NodePath("WallFront:position")
+tracks/331/path = NodePath("WallRight:position")
 tracks/331/interp = 1
 tracks/331/loop_wrap = true
 tracks/331/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-3, -2, 34)]
+"values": [Vector3(23, -2, 42)]
 }
 tracks/332/type = "value"
 tracks/332/imported = false
 tracks/332/enabled = true
-tracks/332/path = NodePath("WallFront:scale")
+tracks/332/path = NodePath("WallRight:scale")
 tracks/332/interp = 1
 tracks/332/loop_wrap = true
 tracks/332/keys = {
-"times": PackedFloat32Array(0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(22, 2, 1), Vector3(22, 2, 1), Vector3(23.583, 2.453, 1), Vector3(24.987, 2.865, 1), Vector3(26.233, 3.24, 1), Vector3(27.337, 3.581, 1), Vector3(28.317, 3.891, 1), Vector3(29.185, 4.172, 1), Vector3(29.955, 4.428, 1)]
+"values": [Vector3(13, 10, 1), Vector3(13, 10, 1), Vector3(14.131, 11.359, 1), Vector3(15.134, 12.596, 1), Vector3(16.023, 13.72, 1), Vector3(16.812, 14.742, 1), Vector3(17.512, 15.672, 1), Vector3(18.132, 16.517, 1), Vector3(18.683, 17.286, 1), Vector3(19.17, 17.984, 1)]
 }
 tracks/333/type = "value"
 tracks/333/imported = false
 tracks/333/enabled = true
-tracks/333/path = NodePath("WallFront:instance_shader_parameters/age")
+tracks/333/path = NodePath("WallRight:instance_shader_parameters/age")
 tracks/333/interp = 1
 tracks/333/loop_wrap = true
 tracks/333/keys = {
-"times": PackedFloat32Array(0, 1.05, 1.4),
+"times": PackedFloat32Array(0, 1, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 0.35]
+"values": [0.0, 0.0, 0.4]
 }
 tracks/334/type = "value"
 tracks/334/imported = false
 tracks/334/enabled = true
-tracks/334/path = NodePath("VeilBack:visible")
+tracks/334/path = NodePath("VeilBackLeft:visible")
 tracks/334/interp = 1
 tracks/334/loop_wrap = true
 tracks/334/keys = {
@@ -16819,7 +16987,7 @@ tracks/334/keys = {
 tracks/335/type = "value"
 tracks/335/imported = false
 tracks/335/enabled = true
-tracks/335/path = NodePath("VeilLeft:visible")
+tracks/335/path = NodePath("VeilBackRight:visible")
 tracks/335/interp = 1
 tracks/335/loop_wrap = true
 tracks/335/keys = {
@@ -16831,7 +16999,7 @@ tracks/335/keys = {
 tracks/336/type = "value"
 tracks/336/imported = false
 tracks/336/enabled = true
-tracks/336/path = NodePath("VeilRight:visible")
+tracks/336/path = NodePath("VeilLeft:visible")
 tracks/336/interp = 1
 tracks/336/loop_wrap = true
 tracks/336/keys = {
@@ -16843,226 +17011,238 @@ tracks/336/keys = {
 tracks/337/type = "value"
 tracks/337/imported = false
 tracks/337/enabled = true
-tracks/337/path = NodePath("RingCrash:visible")
+tracks/337/path = NodePath("VeilRight:visible")
 tracks/337/interp = 1
 tracks/337/loop_wrap = true
 tracks/337/keys = {
-"times": PackedFloat32Array(0, 0.45),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/338/type = "value"
-tracks/338/imported = false
-tracks/338/enabled = true
-tracks/338/path = NodePath("RingCrash:position")
-tracks/338/interp = 1
-tracks/338/loop_wrap = true
-tracks/338/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-2, 98, -44)]
-}
-tracks/339/type = "value"
-tracks/339/imported = false
-tracks/339/enabled = true
-tracks/339/path = NodePath("RingCrash:scale")
-tracks/339/interp = 1
-tracks/339/loop_wrap = true
-tracks/339/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(40, 1, 40), Vector3(59.363, 1, 59.363), Vector3(76.309, 1, 76.309), Vector3(90.999, 1, 90.999), Vector3(103.594, 1, 103.594), Vector3(114.255, 1, 114.255), Vector3(123.145, 1, 123.145), Vector3(130.422, 1, 130.422), Vector3(136.25, 1, 136.25), Vector3(140.789, 1, 140.789), Vector3(144.199, 1, 144.199), Vector3(146.643, 1, 146.643), Vector3(148.281, 1, 148.281), Vector3(149.275, 1, 149.275), Vector3(149.785, 1, 149.785), Vector3(149.973, 1, 149.973), Vector3(150, 1, 150)]
-}
-tracks/340/type = "value"
-tracks/340/imported = false
-tracks/340/enabled = true
-tracks/340/path = NodePath("RingCrash:transparency")
-tracks/340/interp = 1
-tracks/340/loop_wrap = true
-tracks/340/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.6, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.3, 1.0, 1.0]
-}
-tracks/341/type = "value"
-tracks/341/imported = false
-tracks/341/enabled = true
-tracks/341/path = NodePath("Crack:visible")
-tracks/341/interp = 1
-tracks/341/loop_wrap = true
-tracks/341/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
+tracks/338/type = "value"
+tracks/338/imported = false
+tracks/338/enabled = true
+tracks/338/path = NodePath("RingCrash:visible")
+tracks/338/interp = 1
+tracks/338/loop_wrap = true
+tracks/338/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/339/type = "value"
+tracks/339/imported = false
+tracks/339/enabled = true
+tracks/339/path = NodePath("RingCrash:position")
+tracks/339/interp = 1
+tracks/339/loop_wrap = true
+tracks/339/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2, 98, -44)]
+}
+tracks/340/type = "value"
+tracks/340/imported = false
+tracks/340/enabled = true
+tracks/340/path = NodePath("RingCrash:scale")
+tracks/340/interp = 1
+tracks/340/loop_wrap = true
+tracks/340/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(40, 1, 40), Vector3(59.363, 1, 59.363), Vector3(76.309, 1, 76.309), Vector3(90.999, 1, 90.999), Vector3(103.594, 1, 103.594), Vector3(114.255, 1, 114.255), Vector3(123.145, 1, 123.145), Vector3(130.422, 1, 130.422), Vector3(136.25, 1, 136.25), Vector3(140.789, 1, 140.789), Vector3(144.199, 1, 144.199), Vector3(146.643, 1, 146.643), Vector3(148.281, 1, 148.281), Vector3(149.275, 1, 149.275), Vector3(149.785, 1, 149.785), Vector3(149.973, 1, 149.973), Vector3(150, 1, 150)]
+}
+tracks/341/type = "value"
+tracks/341/imported = false
+tracks/341/enabled = true
+tracks/341/path = NodePath("RingCrash:transparency")
+tracks/341/interp = 1
+tracks/341/loop_wrap = true
+tracks/341/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.6, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.3, 1.0, 1.0]
+}
 tracks/342/type = "value"
 tracks/342/imported = false
 tracks/342/enabled = true
-tracks/342/path = NodePath("tilt_to:position")
+tracks/342/path = NodePath("Crack:visible")
 tracks/342/interp = 1
 tracks/342/loop_wrap = true
 tracks/342/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"update": 1,
+"values": [false]
 }
 tracks/343/type = "value"
 tracks/343/imported = false
 tracks/343/enabled = true
-tracks/343/path = NodePath("tilt_to:rotation")
+tracks/343/path = NodePath("tilt_to:position")
 tracks/343/interp = 1
 tracks/343/loop_wrap = true
 tracks/343/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/344/type = "value"
 tracks/344/imported = false
 tracks/344/enabled = true
-tracks/344/path = NodePath("land_to:position")
+tracks/344/path = NodePath("tilt_to:rotation")
 tracks/344/interp = 1
 tracks/344/loop_wrap = true
 tracks/344/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/345/type = "value"
 tracks/345/imported = false
 tracks/345/enabled = true
-tracks/345/path = NodePath("land_to:rotation")
+tracks/345/path = NodePath("land_to:position")
 tracks/345/interp = 1
 tracks/345/loop_wrap = true
 tracks/345/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/346/type = "value"
 tracks/346/imported = false
 tracks/346/enabled = true
-tracks/346/path = NodePath("second_to:position")
+tracks/346/path = NodePath("land_to:rotation")
 tracks/346/interp = 1
 tracks/346/loop_wrap = true
 tracks/346/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/347/type = "value"
 tracks/347/imported = false
 tracks/347/enabled = true
-tracks/347/path = NodePath("second_to:rotation")
+tracks/347/path = NodePath("second_to:position")
 tracks/347/interp = 1
 tracks/347/loop_wrap = true
 tracks/347/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.611, 0, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/348/type = "value"
 tracks/348/imported = false
 tracks/348/enabled = true
-tracks/348/path = NodePath("gap_to:position")
+tracks/348/path = NodePath("second_to:rotation")
 tracks/348/interp = 1
 tracks/348/loop_wrap = true
 tracks/348/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.611, 0, 0)]
 }
 tracks/349/type = "value"
 tracks/349/imported = false
 tracks/349/enabled = true
-tracks/349/path = NodePath("gap_to:rotation")
+tracks/349/path = NodePath("gap_to:position")
 tracks/349/interp = 1
 tracks/349/loop_wrap = true
 tracks/349/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/350/type = "value"
 tracks/350/imported = false
 tracks/350/enabled = true
-tracks/350/path = NodePath("crack_to:position")
+tracks/350/path = NodePath("gap_to:rotation")
 tracks/350/interp = 1
 tracks/350/loop_wrap = true
 tracks/350/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/351/type = "value"
 tracks/351/imported = false
 tracks/351/enabled = true
-tracks/351/path = NodePath("crack_to:rotation")
+tracks/351/path = NodePath("crack_to:position")
 tracks/351/interp = 1
 tracks/351/loop_wrap = true
 tracks/351/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/352/type = "value"
 tracks/352/imported = false
 tracks/352/enabled = true
-tracks/352/path = NodePath("seam_to:position")
+tracks/352/path = NodePath("crack_to:rotation")
 tracks/352/interp = 1
 tracks/352/loop_wrap = true
 tracks/352/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 198, 112)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/353/type = "value"
 tracks/353/imported = false
 tracks/353/enabled = true
-tracks/353/path = NodePath("seam_to:rotation")
+tracks/353/path = NodePath("seam_to:position")
 tracks/353/interp = 1
 tracks/353/loop_wrap = true
 tracks/353/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.142, 0, 0)]
+"values": [Vector3(0, 198, 112)]
 }
 tracks/354/type = "value"
 tracks/354/imported = false
 tracks/354/enabled = true
-tracks/354/path = NodePath("crash_to:position")
+tracks/354/path = NodePath("seam_to:rotation")
 tracks/354/interp = 1
 tracks/354/loop_wrap = true
 tracks/354/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(72.693, 11.873, 47.455), Vector3(69.573, 6.321, 45.284), Vector3(68.823, 11.519, 45.29), Vector3(73.248, 6.751, 47.561), Vector3(68.698, 11.121, 47.123), Vector3(71.435, 7.211, 45.595), Vector3(72.473, 10.707, 46.826), Vector3(69.352, 7.671, 48.083), Vector3(73.172, 10.307, 46.922), Vector3(71.517, 8.106, 46.553), Vector3(71.025, 9.944, 47.999), Vector3(73.698, 8.493, 48.161), Vector3(71.296, 9.635, 47.215), Vector3(72.768, 8.819, 47.716), Vector3(73.491, 9.395, 48.654), Vector3(71.995, 9.073, 48.262), Vector3(73.904, 9.228, 47.956), Vector3(73.314, 9.253, 48.679), Vector3(73.169, 9.134, 48.997), Vector3(74.38, 9.362, 48.664), Vector3(73.625, 9.107, 48.843), Vector3(74.234, 9.41, 49.324), Vector3(74.606, 9.134, 49.353), Vector3(74.359, 9.411, 49.331), Vector3(74.93, 9.2, 49.602), Vector3(74.993, 9.384, 49.805), Vector3(75.159, 9.283, 49.889), Vector3(75.422, 9.354, 50.041), Vector3(75.6, 9.35, 50.2)]
+"values": [Vector3(-0.142, 0, 0)]
 }
 tracks/355/type = "value"
 tracks/355/imported = false
 tracks/355/enabled = true
-tracks/355/path = NodePath("crash_to:rotation")
+tracks/355/path = NodePath("crash_to:position")
 tracks/355/interp = 1
 tracks/355/loop_wrap = true
 tracks/355/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(74.207, 13.489, 48.273), Vector3(69.214, 4.778, 44.788), Vector3(67.901, 12.979, 44.699), Vector3(74.831, 5.385, 48.225), Vector3(67.412, 12.387, 47.443), Vector3(71.708, 6.051, 44.871), Vector3(73.292, 11.757, 46.779), Vector3(67.998, 6.735, 48.765), Vector3(74.242, 11.129, 46.733), Vector3(71.318, 7.398, 45.993), Vector3(70.314, 10.54, 48.363), Vector3(74.83, 8.006, 48.547), Vector3(70.426, 10.018, 46.755), Vector3(72.906, 8.536, 47.523), Vector3(74.089, 9.585, 49.133), Vector3(71.078, 8.968, 48.274), Vector3(74.586, 9.255, 47.527), Vector3(73.225, 9.295, 48.813), Vector3(72.688, 9.032, 49.33), Vector3(75.089, 9.515, 48.437), Vector3(73.118, 8.913, 48.631), Vector3(74.285, 9.635, 49.587), Vector3(74.967, 8.888, 49.446), Vector3(73.856, 9.67, 49.082), Vector3(75.27, 8.938, 49.606), Vector3(74.969, 9.639, 50.001), Vector3(74.929, 9.043, 49.825), Vector3(75.708, 9.567, 49.919), Vector3(75.438, 9.175, 50.274)]
+}
+tracks/356/type = "value"
+tracks/356/imported = false
+tracks/356/enabled = true
+tracks/356/path = NodePath("crash_to:rotation")
+tracks/356/interp = 1
+tracks/356/loop_wrap = true
+tracks/356/keys = {
 "times": PackedFloat32Array(0, 1.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -17453,7 +17633,7 @@ tracks/31/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-34, -2, 60)]
+"values": [Vector3(-30, -2, 60)]
 }
 tracks/32/type = "value"
 tracks/32/imported = false
@@ -17462,10 +17642,10 @@ tracks/32/path = NodePath("WallBackLeft:scale")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.65, 0.8, 1, 1.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.45, 0.55, 0.65, 0.8, 0.95, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(47.192, 37.559, 1), Vector3(47.735, 38.324, 1), Vector3(48.218, 39.02, 1), Vector3(49.025, 40.228, 1), Vector3(49.659, 41.227, 1), Vector3(50.159, 42.053, 1), Vector3(50.552, 42.736, 1), Vector3(50.99, 43.545, 1), Vector3(51.295, 44.154, 1), Vector3(51.564, 44.738, 1), Vector3(51.696, 45.05, 1)]
+"values": [Vector3(36.26, 46.746, 1), Vector3(36.683, 47.766, 1), Vector3(37.058, 48.693, 1), Vector3(37.391, 49.537, 1), Vector3(37.686, 50.304, 1), Vector3(37.948, 51.001, 1), Vector3(38.385, 52.212, 1), Vector3(38.73, 53.214, 1), Vector3(39.001, 54.042, 1), Vector3(39.214, 54.727, 1), Vector3(39.452, 55.539, 1), Vector3(39.617, 56.149, 1), Vector3(39.763, 56.734, 1)]
 }
 tracks/33/type = "value"
 tracks/33/imported = false
@@ -17501,7 +17681,7 @@ tracks/35/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(30, -2, 58)]
+"values": [Vector3(26, -2, 58)]
 }
 tracks/36/type = "value"
 tracks/36/imported = false
@@ -17510,10 +17690,10 @@ tracks/36/path = NodePath("WallBackRight:scale")
 tracks/36/interp = 1
 tracks/36/loop_wrap = true
 tracks/36/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.25, 0.35, 0.45, 0.6, 0.75, 0.9, 1.1, 1.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.45, 0.55, 0.65, 0.8, 0.95, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(43.976, 29.492, 1), Vector3(44.657, 30.263, 1), Vector3(45.261, 30.964, 1), Vector3(45.797, 31.602, 1), Vector3(46.694, 32.709, 1), Vector3(47.399, 33.624, 1), Vector3(47.954, 34.382, 1), Vector3(48.573, 35.279, 1), Vector3(49.004, 35.954, 1), Vector3(49.305, 36.461, 1), Vector3(49.57, 36.948, 1), Vector3(49.619, 37.043, 1)]
+"values": [Vector3(33.783, 40.398, 1), Vector3(34.26, 41.449, 1), Vector3(34.683, 42.405, 1), Vector3(35.058, 43.275, 1), Vector3(35.391, 44.066, 1), Vector3(35.686, 44.785, 1), Vector3(36.18, 46.033, 1), Vector3(36.568, 47.066, 1), Vector3(36.874, 47.92, 1), Vector3(37.114, 48.626, 1), Vector3(37.382, 49.462, 1), Vector3(37.569, 50.092, 1), Vector3(37.733, 50.695, 1)]
 }
 tracks/37/type = "value"
 tracks/37/imported = false
@@ -17549,7 +17729,7 @@ tracks/39/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-26, -2, 44)]
+"values": [Vector3(-25, -2, 44)]
 }
 tracks/40/type = "value"
 tracks/40/imported = false
@@ -17558,10 +17738,10 @@ tracks/40/path = NodePath("WallLeft:scale")
 tracks/40/interp = 1
 tracks/40/loop_wrap = true
 tracks/40/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.55, 0.7, 0.9, 1.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.55, 0.7, 0.9, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(28.566, 17.621, 1), Vector3(29.181, 18.199, 1), Vector3(29.726, 18.725, 1), Vector3(30.638, 19.637, 1), Vector3(31.355, 20.392, 1), Vector3(31.92, 21.017, 1), Vector3(32.549, 21.756, 1), Vector3(32.987, 22.313, 1), Vector3(33.373, 22.846, 1), Vector3(33.656, 23.282, 1)]
+"values": [Vector3(20.264, 21.77, 1), Vector3(21.062, 23.021, 1), Vector3(21.689, 24.056, 1), Vector3(22.182, 24.911, 1), Vector3(22.57, 25.619, 1), Vector3(23.002, 26.457, 1), Vector3(23.304, 27.088, 1), Vector3(23.569, 27.692, 1), Vector3(23.764, 28.187, 1)]
 }
 tracks/41/type = "value"
 tracks/41/imported = false
@@ -17578,7 +17758,7 @@ tracks/41/keys = {
 tracks/42/type = "value"
 tracks/42/imported = false
 tracks/42/enabled = true
-tracks/42/path = NodePath("WallRight:visible")
+tracks/42/path = NodePath("WallMid:visible")
 tracks/42/interp = 1
 tracks/42/loop_wrap = true
 tracks/42/keys = {
@@ -17590,43 +17770,43 @@ tracks/42/keys = {
 tracks/43/type = "value"
 tracks/43/imported = false
 tracks/43/enabled = true
-tracks/43/path = NodePath("WallRight:position")
+tracks/43/path = NodePath("WallMid:position")
 tracks/43/interp = 1
 tracks/43/loop_wrap = true
 tracks/43/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(22, -2, 42)]
+"values": [Vector3(0, -2, 47)]
 }
 tracks/44/type = "value"
 tracks/44/imported = false
 tracks/44/enabled = true
-tracks/44/path = NodePath("WallRight:scale")
+tracks/44/path = NodePath("WallMid:scale")
 tracks/44/interp = 1
 tracks/44/loop_wrap = true
 tracks/44/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.25, 0.35, 0.45, 0.6, 0.75, 0.95, 1.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.75, 0.95, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(27.874, 13.388, 1), Vector3(28.566, 13.897, 1), Vector3(29.181, 14.359, 1), Vector3(29.726, 14.78, 1), Vector3(30.638, 15.51, 1), Vector3(31.355, 16.114, 1), Vector3(31.92, 16.613, 1), Vector3(32.549, 17.205, 1), Vector3(32.987, 17.65, 1), Vector3(33.373, 18.077, 1), Vector3(33.612, 18.369, 1)]
+"values": [Vector3(19.437, 17.374, 1), Vector3(20.197, 18.52, 1), Vector3(20.795, 19.469, 1), Vector3(21.266, 20.253, 1), Vector3(21.79, 21.182, 1), Vector3(22.156, 21.881, 1), Vector3(22.411, 22.406, 1), Vector3(22.636, 22.91, 1), Vector3(22.774, 23.255, 1)]
 }
 tracks/45/type = "value"
 tracks/45/imported = false
 tracks/45/enabled = true
-tracks/45/path = NodePath("WallRight:instance_shader_parameters/age")
+tracks/45/path = NodePath("WallMid:instance_shader_parameters/age")
 tracks/45/interp = 1
 tracks/45/loop_wrap = true
 tracks/45/keys = {
 "times": PackedFloat32Array(0, 1.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.4, 1.55]
+"values": [0.43, 1.58]
 }
 tracks/46/type = "value"
 tracks/46/imported = false
 tracks/46/enabled = true
-tracks/46/path = NodePath("WallFront:visible")
+tracks/46/path = NodePath("WallRight:visible")
 tracks/46/interp = 1
 tracks/46/loop_wrap = true
 tracks/46/keys = {
@@ -17638,43 +17818,43 @@ tracks/46/keys = {
 tracks/47/type = "value"
 tracks/47/imported = false
 tracks/47/enabled = true
-tracks/47/path = NodePath("WallFront:position")
+tracks/47/path = NodePath("WallRight:position")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-3, -2, 34)]
+"values": [Vector3(23, -2, 42)]
 }
 tracks/48/type = "value"
 tracks/48/imported = false
 tracks/48/enabled = true
-tracks/48/path = NodePath("WallFront:scale")
+tracks/48/path = NodePath("WallRight:scale")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.25, 0.35, 0.45, 0.6, 0.75, 0.95, 1.15),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.55, 0.7, 0.9, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(29.956, 4.429, 1), Vector3(30.639, 4.662, 1), Vector3(31.246, 4.874, 1), Vector3(31.783, 5.066, 1), Vector3(32.683, 5.401, 1), Vector3(33.391, 5.678, 1), Vector3(33.948, 5.906, 1), Vector3(34.568, 6.178, 1), Vector3(35.001, 6.382, 1), Vector3(35.382, 6.577, 1), Vector3(35.617, 6.711, 1)]
+"values": [Vector3(19.171, 17.985, 1), Vector3(19.988, 19.199, 1), Vector3(20.631, 20.203, 1), Vector3(21.136, 21.033, 1), Vector3(21.534, 21.719, 1), Vector3(21.977, 22.533, 1), Vector3(22.286, 23.145, 1), Vector3(22.558, 23.731, 1), Vector3(22.758, 24.211, 1)]
 }
 tracks/49/type = "value"
 tracks/49/imported = false
 tracks/49/enabled = true
-tracks/49/path = NodePath("WallFront:instance_shader_parameters/age")
+tracks/49/path = NodePath("WallRight:instance_shader_parameters/age")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
 "times": PackedFloat32Array(0, 1.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.35, 1.5]
+"values": [0.4, 1.55]
 }
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("VeilBack:visible")
+tracks/50/path = NodePath("VeilBackLeft:visible")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
@@ -17686,7 +17866,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("VeilLeft:visible")
+tracks/51/path = NodePath("VeilBackRight:visible")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
@@ -17698,7 +17878,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("VeilRight:visible")
+tracks/52/path = NodePath("VeilLeft:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = {
@@ -17710,7 +17890,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("RingCrash:visible")
+tracks/53/path = NodePath("VeilRight:visible")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
@@ -17722,7 +17902,7 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("Crack:visible")
+tracks/54/path = NodePath("RingCrash:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = true
 tracks/54/keys = {
@@ -17734,166 +17914,178 @@ tracks/54/keys = {
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("tilt_to:position")
+tracks/55/path = NodePath("Crack:visible")
 tracks/55/interp = 1
 tracks/55/loop_wrap = true
 tracks/55/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(3.4, 0.55, 9.2)]
+"update": 1,
+"values": [false]
 }
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("tilt_to:rotation")
+tracks/56/path = NodePath("tilt_to:position")
 tracks/56/interp = 1
 tracks/56/loop_wrap = true
 tracks/56/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.977, 0.052, 0)]
+"values": [Vector3(3.4, 0.55, 9.2)]
 }
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("land_to:position")
+tracks/57/path = NodePath("tilt_to:rotation")
 tracks/57/interp = 1
 tracks/57/loop_wrap = true
 tracks/57/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-57.674, 6.07, 20.895)]
+"values": [Vector3(0.977, 0.052, 0)]
 }
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("land_to:rotation")
+tracks/58/path = NodePath("land_to:position")
 tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.235, -0.821, 0)]
+"values": [Vector3(-57.381, 6.133, 20.802)]
 }
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("second_to:position")
+tracks/59/path = NodePath("land_to:rotation")
 tracks/59/interp = 1
 tracks/59/loop_wrap = true
 tracks/59/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 50, 180)]
+"values": [Vector3(0.235, -0.821, 0)]
 }
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("second_to:rotation")
+tracks/60/path = NodePath("second_to:position")
 tracks/60/interp = 1
 tracks/60/loop_wrap = true
 tracks/60/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.611, 0, 0)]
+"values": [Vector3(0, 50, 180)]
 }
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("gap_to:position")
+tracks/61/path = NodePath("second_to:rotation")
 tracks/61/interp = 1
 tracks/61/loop_wrap = true
 tracks/61/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.611, 0, 0)]
 }
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("gap_to:rotation")
+tracks/62/path = NodePath("gap_to:position")
 tracks/62/interp = 1
 tracks/62/loop_wrap = true
 tracks/62/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.045, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("crack_to:position")
+tracks/63/path = NodePath("gap_to:rotation")
 tracks/63/interp = 1
 tracks/63/loop_wrap = true
 tracks/63/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 196, 78)]
+"values": [Vector3(0.045, 0, 0)]
 }
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("crack_to:rotation")
+tracks/64/path = NodePath("crack_to:position")
 tracks/64/interp = 1
 tracks/64/loop_wrap = true
 tracks/64/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 196, 78)]
 }
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("seam_to:position")
+tracks/65/path = NodePath("crack_to:rotation")
 tracks/65/interp = 1
 tracks/65/loop_wrap = true
 tracks/65/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 198, 112)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("seam_to:rotation")
+tracks/66/path = NodePath("seam_to:position")
 tracks/66/interp = 1
 tracks/66/loop_wrap = true
 tracks/66/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(-0.142, 0, 0)]
+"values": [Vector3(0, 198, 112)]
 }
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("crash_to:position")
+tracks/67/path = NodePath("seam_to:rotation")
 tracks/67/interp = 1
 tracks/67/loop_wrap = true
 tracks/67/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(75.6, 9.35, 50.2)]
+"values": [Vector3(-0.142, 0, 0)]
 }
 tracks/68/type = "value"
 tracks/68/imported = false
 tracks/68/enabled = true
-tracks/68/path = NodePath("crash_to:rotation")
+tracks/68/path = NodePath("crash_to:position")
 tracks/68/interp = 1
 tracks/68/loop_wrap = true
 tracks/68/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(75.437, 9.176, 50.274)]
+}
+tracks/69/type = "value"
+tracks/69/imported = false
+tracks/69/enabled = true
+tracks/69/path = NodePath("crash_to:rotation")
+tracks/69/interp = 1
+tracks/69/loop_wrap = true
+tracks/69/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -19115,7 +19307,7 @@ cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown_dark")
-rotation = Vector3(0, 2.653, 0)
+rotation = Vector3(0, 2.703, 0)
 instance_shader_parameters/seed = 0.15
 
 [node name="WallBackRight" type="MeshInstance3D" parent="."]
@@ -19123,7 +19315,7 @@ cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown_dark")
-rotation = Vector3(0, -2.691, 0)
+rotation = Vector3(0, -2.745, 0)
 instance_shader_parameters/seed = 0.62
 
 [node name="WallLeft" type="MeshInstance3D" parent="."]
@@ -19131,39 +19323,47 @@ cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown")
-rotation = Vector3(0, 2.645, 0)
+rotation = Vector3(0, 2.661, 0)
 instance_shader_parameters/seed = 0.41
+
+[node name="WallMid" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("crown")
+material_override = SubResource("m_crown")
+rotation = Vector3(0, 3.142, 0)
+instance_shader_parameters/seed = 0.33
 
 [node name="WallRight" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown")
-rotation = Vector3(0, -2.695, 0)
+rotation = Vector3(0, -2.678, 0)
 instance_shader_parameters/seed = 0.88
 
-[node name="WallFront" type="MeshInstance3D" parent="."]
-cast_shadow = 0
-gi_mode = 0
-mesh = SubResource("crown")
-material_override = SubResource("m_crown")
-rotation = Vector3(0, 3.063, 0)
-instance_shader_parameters/seed = 0.27
-
-[node name="VeilBack" type="MeshInstance3D" parent="."]
+[node name="VeilBackLeft" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown_dark")
-rotation = Vector3(0, 3.051, 0)
+rotation = Vector3(0, 2.813, 0)
 instance_shader_parameters/seed = 0.55
+
+[node name="VeilBackRight" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("crown")
+material_override = SubResource("m_crown_dark")
+rotation = Vector3(0, -2.841, 0)
+instance_shader_parameters/seed = 0.19
 
 [node name="VeilLeft" type="MeshInstance3D" parent="."]
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown")
-rotation = Vector3(0, 2.751, 0)
+rotation = Vector3(0, 2.783, 0)
 instance_shader_parameters/seed = 0.09
 
 [node name="VeilRight" type="MeshInstance3D" parent="."]
@@ -19171,7 +19371,7 @@ cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("crown")
 material_override = SubResource("m_crown")
-rotation = Vector3(0, -2.729, 0)
+rotation = Vector3(0, -2.772, 0)
 instance_shader_parameters/seed = 0.77
 
 [node name="RingCrash" type="MeshInstance3D" parent="."]

@@ -375,7 +375,7 @@ def build():
     share = lambda shot, t: (t - SHOTS[shot][0]) / (SHOTS[shot][1] - SHOTS[shot][0])
 
     TILT = (-6.0, 0.0, -72.0)           # under it: a ceiling that no picture can hold
-    tilt_y = lambda t: lerp(238.0, 186.0, share("tilt", t))
+    tilt_y = lambda t: lerp(226.0, 186.0, share("tilt", t))
     LAND = (-4.0, 0.0, -44.0)           # from the side: it stands on the ruins and its flank hangs over the enemies
     land_y = lambda t: keys(t, [(SHOTS["land"][0], 90.0), (HIT1, 56.0), (HIT1 + 0.4, 51.0), (SHOTS["land"][1], 49.0)])
     second_y = lambda t: UP + keys(share("second", t), [(0.0, 198.0), (0.3, 170.0), (1.0, 122.0)])
@@ -485,11 +485,11 @@ def build():
          + dust_ring(rng, touch, 18, 44.0, 110.0, 13.0, 1.2, high=0.0))
     # behind him: walls of the same dust, already high when the picture opens and still rising
     him = (0.0, 1.0, -4.0)
-    crowns("dust", SHOTS["dust"][0] - 0.55, him, [("WallBackLeft", (-34.0, -2.0, 60.0), 34, 52, 22, 46, 0.0, 0.15), ("WallBackRight", (30.0, -2.0, 58.0), 30, 50, 16, 38, 0.05, 0.62),
-                                                  ("WallLeft", (-26.0, -2.0, 44.0), 18, 34, 9, 24, 0.1, 0.41), ("WallRight", (22.0, -2.0, 42.0), 18, 34, 7, 19, 0.15, 0.88),
-                                                  ("WallFront", (-3.0, -2.0, 34.0), 22, 36, 2, 7, 0.2, 0.27)])
-    crowns("face", SHOTS["face"][0] - 0.9, him, [("VeilBack", (-4.0, -1.0, 40.0), 26, 44, 5, 13, 0.0, 0.55), ("VeilLeft", (-14.0, -1.0, 30.0), 9, 18, 2, 7, 0.1, 0.09),
-                                                 ("VeilRight", (14.0, -1.0, 28.0), 9, 17, 1.5, 5.5, 0.2, 0.77)])
+    crowns("dust", SHOTS["dust"][0] - 0.55, him, [("WallBackLeft", (-30.0, -2.0, 60.0), 26, 40, 26, 58, 0.0, 0.15), ("WallBackRight", (26.0, -2.0, 58.0), 24, 38, 22, 52, 0.05, 0.62),
+                                                  ("WallLeft", (-25.0, -2.0, 44.0), 13, 24, 12, 29, 0.1, 0.41), ("WallMid", (0.0, -2.0, 47.0), 13, 23, 9, 24, 0.12, 0.33),
+                                                  ("WallRight", (23.0, -2.0, 42.0), 13, 23, 10, 25, 0.15, 0.88)])
+    crowns("face", SHOTS["face"][0] - 0.9, him, [("VeilBackLeft", (-15.0, -1.0, 40.0), 12, 20, 9, 19, 0.0, 0.55), ("VeilBackRight", (13.0, -1.0, 38.0), 11, 18, 8, 16, 0.05, 0.19),
+                                                 ("VeilLeft", (-12.0, -1.0, 28.0), 5, 9, 3.5, 9, 0.1, 0.09), ("VeilRight", (12.0, -1.0, 27.0), 5, 9, 3, 7.5, 0.2, 0.77)])
 
     for tag, shot, hit, at, a, b in (("RingCrash", "crash", HIT2, touch, 40.0, 150.0),):
         ring = node(tag, "MeshInstance3D", ".", cast_shadow="0", mesh=resource("PlaneMesh", "mesh_" + tag, material=mat["ring"], size="Vector2(2, 2)"))
@@ -509,12 +509,12 @@ def build():
 
     # --- the cameras ---
     camera("tilt", lambda t: (3.4, 0.55, 9.2), lambda t: add((3.4, 0.55, 9.2), aim(-8.0 + 5.0 * share("tilt", t), keys(share("tilt", t), [(0.0, 5.0), (0.15, 6.5), (0.92, 54.0), (1.0, 56.0)], None))), 60)
-    camera("land", lambda t: SEE["land"], lambda t: (0.0, 25.0, -33.0), 60, [(HIT1, 1.8, 1.4)])
+    camera("land", lambda t: SEE["land"], lambda t: (0.0, 25.0, -33.0), 60, [(HIT1, 2.8, 1.5)])
     camera("second", lambda t: (0.0, UP - 150.0, 180.0), lambda t: add((0.0, UP - 150.0, 180.0), aim(keys(share("second", t), [(0, -5.0), (1, 0.0)], smooth), keys(share("second", t), [(0.0, 4.0), (0.72, 33.0), (1.0, 35.0)], smooth))), 46)
     camera("gap", lambda t: (0.0, UP - 4.0, 78.0), lambda t: (0.0, UP - 0.5, 0.0), 30)
     camera("crack", lambda t: (0.0, UP - 4.0, 78.0), lambda t: (0.0, UP - 4.0, 0.0), 42)
     camera("seam", lambda t: (0.0, UP - 4.0 + 2.0 * share("seam", t), 104.0 + 8.0 * share("seam", t)), lambda t: (0.0, UP - 18.0, 0.0), 48, [(LANDS, 2.6, 1.0)])
-    camera("crash", lambda t: add(SEE["crash"], mul((0.8, 0.05, 0.6), 7.0 * share("crash", t))), lambda t: (-2.0, 40.0, -42.0), 62, [(HIT2, 3.2, 1.4)])
+    camera("crash", lambda t: add(SEE["crash"], mul((0.8, 0.05, 0.6), 7.0 * share("crash", t))), lambda t: (-2.0, 40.0, -42.0), 62, [(HIT2, 5.0, 1.6)])
 
 
 def aim(yaw, pitch):
