@@ -1,0 +1,464 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/Eff_Noise_106.png" id="e0"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_beam.gdshader" id="e1"]
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_color.png" id="e2"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_sword.gdshader" id="e3"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field1.res" id="e4"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field3.res" id="e5"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field5.res" id="e6"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field2.res" id="e7"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field4.res" id="e8"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_mist.gdshader" id="e9"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_crown.gdshader" id="e10"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/archer/heavy_rock.obj" id="e11"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_rock.gdshader" id="e12"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_spark.gdshader" id="e13"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_lines.gdshader" id="e14"]
+
+[sub_resource type="QuadMesh" id="quad"]
+
+
+[sub_resource type="ShaderMaterial" id="beam"]
+render_priority = 4
+shader = ExtResource("e1")
+shader_parameter/noise = ExtResource("e0")
+shader_parameter/brightness = 3.2
+shader_parameter/core = Color(0.72, 1, 1, 1)
+shader_parameter/sheath = Color(0, 0.86, 1, 1)
+shader_parameter/haze = Color(0, 0.62, 1, 1)
+
+[sub_resource type="MultiMesh" id="mm_Beams"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("quad")
+instance_count = 5
+buffer = PackedFloat32Array(2.6, -16.62, 0.0, -0.6, 0.0, 17.211, 0.0, 0.02, 0.0, -1.8844, 1, -1.4, 0.11167, 0.17, 0.54423, 0.0, 2.6, 9.68, 0.0, 2.6, 0.0, 21.742, 0.0, 0.02, 0.0, -3.0979, 1, -2.2, 0.17667, 0.17, 0.60392, 0.0, 2.8, -22.779, 0.0, -1.8, 0.0, 7.4014, 0.0, 0.02, 0.0, -1.5279, 1, 1.6, 0.23167, 0.17, 0.065529, 0.0, 2.8, 18.902, 0.0, -3.2, 0.0, 14.768, 0.0, 0.02, 0.0, -0.78701, 1, -1.2, 0.28167, 0.17, 0.83747, 0.0, 4, 6.5754, 0.0, 0.1, 0.0, 22.931, 0.0, 0.02, 0.0, -2.6334, 1, -0.4, 0.32667, 0.17, 0.23433, 0.0)
+
+[sub_resource type="ShaderMaterial" id="steel"]
+render_priority = 0
+shader = ExtResource("e3")
+shader_parameter/paint = ExtResource("e2")
+shader_parameter/contrast = 0.9
+shader_parameter/shine = 1.0
+shader_parameter/blue_light = 0.4
+shader_parameter/outline = 1.6
+
+[sub_resource type="ShaderMaterial" id="dim"]
+render_priority = 0
+shader = ExtResource("e3")
+shader_parameter/paint = ExtResource("e2")
+shader_parameter/contrast = 0.42
+shader_parameter/shine = 0.4
+shader_parameter/blue_light = 0.1
+shader_parameter/outline = 0.7
+shader_parameter/engraving = 0.0
+
+[sub_resource type="ShaderMaterial" id="mist"]
+render_priority = 2
+shader = ExtResource("e9")
+shader_parameter/noise = ExtResource("e0")
+
+[sub_resource type="MultiMesh" id="mm_Mist"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("quad")
+instance_count = 15
+buffer = PackedFloat32Array(7.5959, 0.0, 0.0, -0.6, 0.0, 3.0384, 0.0, 0.62767, 0.0, 0.0, 1, -2, 0.11167, 0.96036, 0.11321, 0.78763, 1.4923, 0.0, 0.0, -0.49648, 0.0, 0.91499, 0.0, 0.19908, 0.0, 0.0, 1, -1.3, 0.11167, 0.20262, 0.21673, 2, 1.518, 0.0, 0.0, -0.22798, 0.0, 1.1004, 0.0, 0.20216, 0.0, 0.0, 1, -1.3, 0.11167, 0.23192, 0.79715, 2, 5.0723, 0.0, 0.0, 2.6, 0.0, 2.0289, 0.0, 0.42578, 0.0, 0.0, 1, -2.8, 0.17667, 0.9151, 0.36618, 0.83141, 1.3071, 0.0, 0.0, 2.1533, 0.0, 0.60651, 0.0, 0.17685, 0.0, 0.0, 1, -2.1, 0.17667, 0.39104, 0.19652, 2, 1.8895, 0.0, 0.0, 3.2189, 0.0, 1.3772, 0.0, 0.24674, 0.0, 0.0, 1, -2.1, 0.17667, 0.26888, 0.35479, 2, 8.7992, 0.0, 0.0, -1.8, 0.0, 3.5197, 0.0, 0.72394, 0.0, 0.0, 1, 1, 0.23167, 0.85216, 0.78801, 0.64265, 1.765, 0.0, 0.0, -1.3174, 0.0, 0.87329, 0.0, 0.2318, 0.0, 0.0, 1, 1.7, 0.23167, 0.25896, 0.45315, 2, 2.2394, 0.0, 0.0, -1.1336, 0.0, 1.5803, 0.0, 0.28873, 0.0, 0.0, 1, 1.7, 0.23167, 0.29071, 0.48816, 2, 6.3915, 0.0, 0.0, -3.2, 0.0, 2.5566, 0.0, 0.53132, 0.0, 0.0, 1, -1.8, 0.28167, 0.85763, 0.73783, 0.93128, 1.694, 0.0, 0.0, -2.6821, 0.0, 1.1907, 0.0, 0.22328, 0.0, 0.0, 1, -1.1, 0.28167, 0.33767, 0.97612, 2, 2.2035, 0.0, 0.0, -3.1589, 0.0, 1.3341, 0.0, 0.28442, 0.0, 0.0, 1, -1.1, 0.28167, 0.23323, 0.83662, 2, 6.6402, 0.0, 0.0, 0.1, 0.0, 2.6561, 0.0, 0.55121, 0.0, 0.0, 1, -1, 0.32667, 0.64603, 0.83137, 0.74955, 2.0433, 0.0, 0.0, -0.46725, 0.0, 1.2956, 0.0, 0.26519, 0.0, 0.0, 1, -0.3, 0.32667, 0.30904, 0.33937, 2, 2.6971, 0.0, 0.0, 0.54593, 0.0, 1.9891, 0.0, 0.34365, 0.0, 0.0, 1, -0.3, 0.32667, 0.28382, 0.81299, 2)
+
+[sub_resource type="ShaderMaterial" id="crown"]
+render_priority = 5
+shader = ExtResource("e10")
+
+[sub_resource type="MultiMesh" id="mm_Crowns"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("quad")
+instance_count = 5
+buffer = PackedFloat32Array(5.3388, 0.0, 0.0, -0.6, 0.0, 2.182, 0.0, 0.02, 0.0, 0.0, 1, -1.4, 0.11167, 0.22656, 0.94336, 0.0, 5.4212, 0.0, 0.0, 2.6, 0.0, 2.2056, 0.0, 0.02, 0.0, 0.0, 1, -2.2, 0.17667, 0.25498, 0.84488, 0.0, 5.0292, 0.0, 0.0, -1.8, 0.0, 3.2767, 0.0, 0.02, 0.0, 0.0, 1, 1.6, 0.23167, 0.19306, 0.73166, 0.0, 4.9777, 0.0, 0.0, -3.2, 0.0, 3.2107, 0.0, 0.02, 0.0, 0.0, 1, -1.2, 0.28167, 0.24474, 0.79763, 0.0, 7, 0.0, 0.0, 0.1, 0.0, 2.8014, 0.0, 0.02, 0.0, 0.0, 1, -0.4, 0.32667, 0.22054, 0.27853, 0.0)
+
+[sub_resource type="ShaderMaterial" id="stone"]
+render_priority = 0
+shader = ExtResource("e12")
+shader_parameter/glow = Color(0.02, 0.3, 1, 1)
+
+[sub_resource type="MultiMesh" id="mm_Rocks"]
+transform_format = 1
+use_custom_data = true
+mesh = ExtResource("e11")
+instance_count = 25
+buffer = PackedFloat32Array(-0.10992, 0.0, 0.099956, -0.9733, 0.0, 0.14857, 0.0, 0.12, -0.099956, 0.0, -0.10992, -1.8982, 0.12167, 4.5499, 1.4189, -4.5523, 0.30869, 0.0, 0.31892, -0.81069, 0.0, 0.44385, 0.0, 0.12, -0.31892, 0.0, 0.30869, -0.93852, 0.12167, 3.3873, 2.3557, -4.7235, -0.15644, 0.0, 0.39983, -0.13344, 0.0, 0.42934, 0.0, 0.12, -0.39983, 0.0, -0.15644, -1.0063, 0.12167, 2.5458, 1.7224, -5.3447, 0.13852, 0.0, -0.060089, -0.79864, 0.0, 0.151, 0.0, 0.12, 0.060089, 0.0, 0.13852, -1.2969, 0.12167, 1.5118, 2.3559, -2.5937, 0.087008, 0.0, 0.18946, -0.61925, 0.0, 0.20849, 0.0, 0.12, -0.18946, 0.0, 0.087008, -1.5842, 0.12167, 3.1843, 2.4093, -7.088, 0.045433, 0.0, 0.27998, 2.2081, 0.0, 0.28365, 0.0, 0.12, -0.27998, 0.0, 0.045433, -1.9516, 0.18667, 4.2903, 2.7194, -7.4139, 0.36221, 0.0, -0.23365, 2.4407, 0.0, 0.43103, 0.0, 0.12, 0.23365, 0.0, 0.36221, -2.0892, 0.18667, 4.7133, 1.6799, 6.7872, -0.1112, 0.0, -0.2687, 2.4168, 0.0, 0.2908, 0.0, 0.12, 0.2687, 0.0, -0.1112, -2.5225, 0.18667, 1.7737, 1.2977, 3.0268, 0.23686, 0.0, -0.38127, 2.1486, 0.0, 0.44885, 0.0, 0.12, 0.38127, 0.0, 0.23686, -1.7133, 0.18667, 3.3674, 1.8118, -4.2026, 0.14201, 0.0, 0.27318, 2.5557, 0.0, 0.30789, 0.0, 0.12, -0.27318, 0.0, 0.14201, -2.2782, 0.18667, 1.695, 2.8321, -7.4765, -0.35225, 0.0, -0.046654, -2.009, 0.0, 0.35533, 0.0, 0.12, 0.046654, 0.0, -0.35225, 1.5038, 0.24167, 2.0128, 1.754, 7.8142, -0.30442, 0.0, 0.31204, -1.8007, 0.0, 0.43594, 0.0, 0.12, -0.31204, 0.0, -0.30442, 1.4385, 0.24167, 1.812, 1.5446, 4.5123, -0.25984, 0.0, -0.30881, -1.514, 0.0, 0.40359, 0.0, 0.12, 0.30881, 0.0, -0.25984, 1.8749, 0.24167, 3.9311, 2.328, 4.1542, -0.064114, 0.0, 0.21797, -2.0191, 0.0, 0.2272, 0.0, 0.12, -0.21797, 0.0, -0.064114, 1.5857, 0.24167, 4.1941, 2.3818, -3.2984, -0.25398, 0.0, 0.34815, -1.7193, 0.0, 0.43094, 0.0, 0.12, -0.34815, 0.0, -0.25398, 1.1116, 0.24167, 3.4145, 1.5014, 2.7463, -0.42371, 0.0, -0.061013, -3.0086, 0.0, 0.42808, 0.0, 0.12, 0.061013, 0.0, -0.42371, -0.98031, 0.29167, 4.0562, 1.3437, 4.4859, -0.15348, 0.0, 0.2616, -3.2792, 0.0, 0.3033, 0.0, 0.12, -0.2616, 0.0, -0.15348, -1.0763, 0.29167, 4.2115, 2.2737, 3.5266, 0.058749, 0.0, -0.092604, -3.2589, 0.0, 0.10967, 0.0, 0.12, 0.092604, 0.0, 0.058749, -1.0499, 0.29167, 2.2666, 2.3719, 2.0938, -0.11283, 0.0, -0.020361, -3.4738, 0.0, 0.11465, 0.0, 0.12, 0.020361, 0.0, -0.11283, -1.6459, 0.29167, 1.9673, 1.6347, -5.0952, 0.16349, 0.0, -0.037253, -3.2347, 0.0, 0.16768, 0.0, 0.12, 0.037253, 0.0, 0.16349, -1.3197, 0.29167, 3.6413, 2.1803, -4.1945, -0.22151, 0.0, -0.23755, -0.25789, 0.0, 0.3248, 0.0, 0.12, 0.23755, 0.0, -0.22151, -0.30406, 0.33667, 3.4735, 2.9144, 7.488, -0.18576, 0.0, -0.25194, 0.49347, 0.0, 0.31301, 0.0, 0.12, 0.25194, 0.0, -0.18576, -0.89905, 0.33667, 1.8777, 2.1316, 1.8427, -0.10254, 0.0, 0.10845, 0.49128, 0.0, 0.14925, 0.0, 0.12, -0.10845, 0.0, -0.10254, -0.52415, 0.33667, 3.0109, 1.4527, -3.3361, -0.32059, 0.0, -0.30189, 0.56114, 0.0, 0.44036, 0.0, 0.12, 0.30189, 0.0, -0.32059, 0.013747, 0.33667, 3.5853, 1.5196, 7.6957, -0.23602, 0.0, -0.1386, -0.080847, 0.0, 0.27371, 0.0, 0.12, 0.1386, 0.0, -0.23602, 0.084277, 0.33667, 3.2211, 1.5728, -0.36903)
+
+[sub_resource type="ShaderMaterial" id="spark"]
+render_priority = 5
+shader = ExtResource("e13")
+shader_parameter/color_a = Color(0.1, 0.9, 1, 1)
+shader_parameter/color_b = Color(0.1, 0.3, 1, 1)
+
+[sub_resource type="MultiMesh" id="mm_Sparks"]
+transform_format = 1
+use_custom_data = true
+mesh = SubResource("quad")
+instance_count = 30
+buffer = PackedFloat32Array(1, 0.0, 0.0, 2.5708, 0.0, 1, 0.0, 4.3959, 0.0, 0.0, 1, 2.4721, 0.11167, 0.27328, 0.043451, 0.82681, 1, 0.0, 0.0, 3.1141, 0.0, 1, 0.0, 3.4337, 0.0, 0.0, 1, 0.25893, 0.11167, 0.43381, 0.043457, 0.24566, 1, 0.0, 0.0, -0.87464, 0.0, 1, 0.0, 4.1965, 0.0, 0.0, 1, 7.8372, 0.11167, 0.2733, 0.038241, 0.47463, 1, 0.0, 0.0, -2.922, 0.0, 1, 0.0, 5.7428, 0.0, 0.0, 1, -3.7611, 0.11167, 0.22954, 0.042812, 0.30069, 1, 0.0, 0.0, -3.6435, 0.0, 1, 0.0, 2.9961, 0.0, 0.0, 1, -0.77838, 0.11167, 0.33247, 0.03393, 0.36104, 1, 0.0, 0.0, -0.064938, 0.0, 1, 0.0, 2.4608, 0.0, 0.0, 1, -2.0735, 0.11167, 0.26311, 0.033668, 0.91657, 1, 0.0, 0.0, 1.5685, 0.0, 1, 0.0, 2.3015, 0.0, 0.0, 1, -1.3321, 0.17667, 0.3946, 0.032832, 0.57564, 1, 0.0, 0.0, -0.95668, 0.0, 1, 0.0, 4.5979, 0.0, 0.0, 1, -3.5568, 0.17667, 0.42793, 0.031564, 0.39187, 1, 0.0, 0.0, 2.4537, 0.0, 1, 0.0, 2.4426, 0.0, 0.0, 1, -3.2938, 0.17667, 0.40751, 0.021982, 0.83628, 1, 0.0, 0.0, -1.1668, 0.0, 1, 0.0, 3.2482, 0.0, 0.0, 1, -3.2169, 0.17667, 0.39518, 0.04732, 0.14268, 1, 0.0, 0.0, -3.9431, 0.0, 1, 0.0, 4.4717, 0.0, 0.0, 1, 0.53813, 0.17667, 0.28268, 0.024606, 0.58585, 1, 0.0, 0.0, 1.5389, 0.0, 1, 0.0, 1.6359, 0.0, 0.0, 1, -3.7604, 0.17667, 0.4049, 0.043753, 0.6636, 1, 0.0, 0.0, 5.1295, 0.0, 1, 0.0, 7.1912, 0.0, 0.0, 1, 0.83072, 0.23167, 0.44958, 0.041037, 0.048893, 1, 0.0, 0.0, 3.1816, 0.0, 1, 0.0, 3.6595, 0.0, 0.0, 1, -4.8727, 0.23167, 0.43806, 0.041373, 0.13463, 1, 0.0, 0.0, -0.52676, 0.0, 1, 0.0, 3.3483, 0.0, 0.0, 1, 1.9259, 0.23167, 0.35265, 0.032418, 0.16118, 1, 0.0, 0.0, -2.4629, 0.0, 1, 0.0, 1.2523, 0.0, 0.0, 1, -2.3839, 0.23167, 0.2948, 0.02216, 0.057561, 1, 0.0, 0.0, -4.2526, 0.0, 1, 0.0, 6.7519, 0.0, 0.0, 1, -2.1754, 0.23167, 0.23358, 0.03295, 0.31457, 1, 0.0, 0.0, -4.8487, 0.0, 1, 0.0, 6.2054, 0.0, 0.0, 1, -3.5329, 0.23167, 0.29355, 0.021673, 0.6973, 1, 0.0, 0.0, 2.1979, 0.0, 1, 0.0, 4.7082, 0.0, 0.0, 1, 3.0699, 0.28167, 0.42761, 0.036647, 0.62088, 1, 0.0, 0.0, -0.24962, 0.0, 1, 0.0, 3.3855, 0.0, 0.0, 1, 2.9922, 0.28167, 0.38764, 0.03551, 0.13378, 1, 0.0, 0.0, 0.55073, 0.0, 1, 0.0, 4.8282, 0.0, 0.0, 1, 5.608, 0.28167, 0.24483, 0.041399, 0.65501, 1, 0.0, 0.0, 1.8581, 0.0, 1, 0.0, 2.813, 0.0, 0.0, 1, 1.1027, 0.28167, 0.2312, 0.037819, 0.23859, 1, 0.0, 0.0, 2.4738, 0.0, 1, 0.0, 3.5285, 0.0, 0.0, 1, -2.4147, 0.28167, 0.39912, 0.020884, 0.72501, 1, 0.0, 0.0, 7.2759, 0.0, 1, 0.0, 4.057, 0.0, 0.0, 1, 2.5505, 0.28167, 0.37028, 0.026693, 0.11608, 1, 0.0, 0.0, 4.7657, 0.0, 1, 0.0, 6.2761, 0.0, 0.0, 1, -0.82566, 0.32667, 0.23494, 0.038744, 0.3543, 1, 0.0, 0.0, 0.49048, 0.0, 1, 0.0, 4.1742, 0.0, 0.0, 1, 5.1953, 0.32667, 0.28717, 0.031572, 0.13643, 1, 0.0, 0.0, 2.3599, 0.0, 1, 0.0, 6.1529, 0.0, 0.0, 1, -4.2232, 0.32667, 0.30835, 0.045547, 0.51749, 1, 0.0, 0.0, -4.0589, 0.0, 1, 0.0, 5.6356, 0.0, 0.0, 1, -2.6708, 0.32667, 0.29888, 0.02291, 0.033166, 1, 0.0, 0.0, 2.3111, 0.0, 1, 0.0, 2.8177, 0.0, 0.0, 1, 7.4967, 0.32667, 0.32025, 0.04281, 0.00043963, 1, 0.0, 0.0, -3.4438, 0.0, 1, 0.0, 5.7297, 0.0, 0.0, 1, 0.65276, 0.32667, 0.30716, 0.033967, 0.099748)
+
+[sub_resource type="ShaderMaterial" id="lines"]
+shader = ExtResource("e14")
+shader_parameter/noise = ExtResource("e0")
+shader_parameter/strength = 0.0
+
+[sub_resource type="Animation" id="play"]
+length = 1.6333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Turn/Beams:material_override:shader_parameter/t")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.34333, 0.37667, 0.45667, 0.59667, 0.66333, 0.74333, 0.93667, 1.0367, 1.1167, 1.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.34333, 0.34333, 0.45667, 0.59667, 0.59667, 0.74333, 0.93667, 0.93667, 1.1167, 1.6333]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Turn/H0:transform")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.061667, 0.11167, 0.14167, 0.18167),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.0069521, 0.90617, 0.94395, 0.13578, -0.93837, 0.90181, 1.3014, 0.10274, -0.089046, -7.1644, 6.8177, -2.1443), Transform3D(-0.0069521, 0.90617, 0.94395, 0.13578, -0.93837, 0.90181, 1.3014, 0.10274, -0.089046, -1.6243, 1.0807, -1.5161), Transform3D(-0.0069521, 0.90617, 0.94395, 0.13578, -0.93837, 0.90181, 1.3014, 0.10274, -0.089046, -1.5843, 1.1007, -1.5161), Transform3D(-0.0069521, 0.90617, 0.94395, 0.13578, -0.93837, 0.90181, 1.3014, 0.10274, -0.089046, -1.6243, 1.0807, -1.5161)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Turn/H0:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.061667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Turn/H1:transform")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.12667, 0.17667, 0.20667, 0.24667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.13271, -0.55061, 1.2421, 0.24939, -1.2367, -0.52156, 1.3356, 0.17621, 0.22081, 6.4491, 8.6652, -3.4318), Transform3D(-0.13271, -0.55061, 1.2421, 0.24939, -1.2367, -0.52156, 1.3356, 0.17621, 0.22081, 3.2224, 1.4179, -2.3992), Transform3D(-0.13271, -0.55061, 1.2421, 0.24939, -1.2367, -0.52156, 1.3356, 0.17621, 0.22081, 3.2624, 1.4379, -2.3992), Transform3D(-0.13271, -0.55061, 1.2421, 0.24939, -1.2367, -0.52156, 1.3356, 0.17621, 0.22081, 3.2224, 1.4179, -2.3992)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Turn/H1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.12667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Turn/H2:transform")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.18167, 0.23167, 0.26167, 0.30167),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(-0.042995, 1.3198, 0.43576, 0.15285, -0.42884, 1.3139, 1.3815, 0.088525, -0.13182, -10.885, 2.9719, 0.99064), Transform3D(-0.042995, 1.3198, 0.43576, 0.15285, -0.42884, 1.3139, 1.3815, 0.088525, -0.13182, -3.2919, 0.50476, 1.4999), Transform3D(-0.042995, 1.3198, 0.43576, 0.15285, -0.42884, 1.3139, 1.3815, 0.088525, -0.13182, -3.2519, 0.52476, 1.4999), Transform3D(-0.042995, 1.3198, 0.43576, 0.15285, -0.42884, 1.3139, 1.3815, 0.088525, -0.13182, -3.2919, 0.50476, 1.4999)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Turn/H2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0, 0.18167),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Turn/H3:transform")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.23167, 0.28167, 0.31167, 0.35167),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(0.18201, -1.1504, 0.88149, -0.15617, -0.89881, -1.1408, 1.4409, 0.047899, -0.23499, 4.4011, 5.9587, -1.5165), Transform3D(0.18201, -1.1504, 0.88149, -0.15617, -0.89881, -1.1408, 1.4409, 0.047899, -0.23499, -1.8996, 1.036, -1.2541), Transform3D(0.18201, -1.1504, 0.88149, -0.15617, -0.89881, -1.1408, 1.4409, 0.047899, -0.23499, -1.8596, 1.056, -1.2541), Transform3D(0.18201, -1.1504, 0.88149, -0.15617, -0.89881, -1.1408, 1.4409, 0.047899, -0.23499, -1.8996, 1.036, -1.2541)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Turn/H3:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0, 0.23167),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Turn/H4:transform")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.27667, 0.32667, 0.35667, 0.39667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(0.06167, -0.37376, 1.3106, 0.13802, -1.3035, -0.37823, 1.3558, 0.14969, -0.02111, 2.7143, 9.1371, -1.447), Transform3D(0.06167, -0.37376, 1.3106, 0.13802, -1.3035, -0.37823, 1.3558, 0.14969, -0.02111, 0.5225, 1.4934, -0.56921), Transform3D(0.06167, -0.37376, 1.3106, 0.13802, -1.3035, -0.37823, 1.3558, 0.14969, -0.02111, 0.5625, 1.5134, -0.56921), Transform3D(0.06167, -0.37376, 1.3106, 0.13802, -1.3035, -0.37823, 1.3558, 0.14969, -0.02111, 0.5225, 1.4934, -0.56921)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Turn/H4:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = false
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0, 0.27667, 0.46667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Turn/Mist:material_override:shader_parameter/t")
+tracks/11/interp = 1
+tracks/11/loop_wrap = false
+tracks/11/keys = {
+"times": PackedFloat32Array(0.0, 0.34333, 0.37667, 0.45667, 0.59667, 0.66333, 0.74333, 0.93667, 1.0367, 1.1167, 1.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.34333, 0.34333, 0.45667, 0.59667, 0.59667, 0.74333, 0.93667, 0.93667, 1.1167, 1.6333]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Turn/Crowns:material_override:shader_parameter/t")
+tracks/12/interp = 1
+tracks/12/loop_wrap = false
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0, 0.34333, 0.37667, 0.45667, 0.59667, 0.66333, 0.74333, 0.93667, 1.0367, 1.1167, 1.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.34333, 0.34333, 0.45667, 0.59667, 0.59667, 0.74333, 0.93667, 0.93667, 1.1167, 1.6333]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Turn/Rocks:material_override:shader_parameter/t")
+tracks/13/interp = 1
+tracks/13/loop_wrap = false
+tracks/13/keys = {
+"times": PackedFloat32Array(0.0, 0.34333, 0.37667, 0.45667, 0.59667, 0.66333, 0.74333, 0.93667, 1.0367, 1.1167, 1.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.34333, 0.34333, 0.45667, 0.59667, 0.59667, 0.74333, 0.93667, 0.93667, 1.1167, 1.6333]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Turn/Sparks:material_override:shader_parameter/t")
+tracks/14/interp = 1
+tracks/14/loop_wrap = false
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0, 0.34333, 0.37667, 0.45667, 0.59667, 0.66333, 0.74333, 0.93667, 1.0367, 1.1167, 1.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.34333, 0.34333, 0.45667, 0.59667, 0.59667, 0.74333, 0.93667, 0.93667, 1.1167, 1.6333]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("LinesLayer/Lines:material:shader_parameter/t")
+tracks/15/interp = 1
+tracks/15/loop_wrap = false
+tracks/15/keys = {
+"times": PackedFloat32Array(0.0, 0.34333, 0.37667, 0.45667, 0.59667, 0.66333, 0.74333, 0.93667, 1.0367, 1.1167, 1.6333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.34333, 0.34333, 0.45667, 0.59667, 0.59667, 0.74333, 0.93667, 0.93667, 1.1167, 1.6333]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("LinesLayer/Lines:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = false
+tracks/16/keys = {
+"times": PackedFloat32Array(0.0, 0.32667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("LinesLayer/Lines:material:shader_parameter/air")
+tracks/17/interp = 1
+tracks/17/loop_wrap = false
+tracks/17/keys = {
+"times": PackedFloat32Array(0.0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.11667, 0.13333, 0.15, 0.16667, 0.18333, 0.2, 0.21667, 0.23333, 0.25, 0.26667, 0.28333, 0.3, 0.31667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0206e-15, 0.086667, 0.17333, 0.26, 0.26, 0.26, 0.26, 0.30764, 0.26, 0.26, 0.26, 0.31506, 0.26, 0.26, 0.36754, 0.26336, 0.26, 0.38689, 0.27722, 0.26]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("LinesLayer/Lines:material:shader_parameter/strength")
+tracks/18/interp = 1
+tracks/18/loop_wrap = false
+tracks/18/keys = {
+"times": PackedFloat32Array(0.0, 0.016667, 0.033333, 0.05, 0.066667, 0.083333, 0.1, 0.11667, 0.13333, 0.15, 0.16667, 0.18333, 0.2, 0.21667, 0.23333, 0.25, 0.26667, 0.28333, 0.3, 0.31667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherUltRain" type="Node3D"]
+
+[node name="Turn" type="Node3D" parent="."]
+transform = Transform3D(0.51194, 0.0, -0.85902, 0.0, 1, 0.0, 0.85902, 0.0, 0.51194, 0.0, 0.0, 0.0)
+
+[node name="Beams" type="MultiMeshInstance3D" parent="Turn"]
+material_override = SubResource("beam")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Beams")
+
+[node name="Planted0" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(-0.65009, 0.73311, 1.6334, -0.058306, -1.7455, 0.76022, 1.7894, 0.20946, 0.61818, 1.8003, 2.2683, 4.6858)
+material_override = SubResource("dim")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e4")
+
+[node name="Planted1" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(0.74498, -0.22947, 1.4731, 0.074388, -1.639, -0.29293, 1.489, 0.19668, -0.72239, -2.9558, 2.1086, 3.505)
+material_override = SubResource("dim")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e5")
+
+[node name="Planted2" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(-0.63673, -0.50977, 1.5885, 0.38579, -1.6992, -0.39064, 1.6231, 0.20391, 0.71602, 5.5646, 2.1988, 0.49414)
+material_override = SubResource("dim")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e6")
+
+[node name="Planted3" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(0.64174, 0.54709, 1.4376, 0.40275, -1.5631, 0.41507, 1.4845, 0.18757, -0.73406, -6.2206, 1.9947, -0.88136)
+material_override = SubResource("dim")
+cast_shadow = 0
+extra_cull_margin = 50.0
+mesh = ExtResource("e4")
+
+[node name="H0" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(-0.0069521, 0.90617, 0.94395, 0.13578, -0.93837, 0.90181, 1.3014, 0.10274, -0.089046, -1.6243, 1.0807, -1.5161)
+material_override = SubResource("steel")
+cast_shadow = 0
+visible = false
+extra_cull_margin = 50.0
+mesh = ExtResource("e4")
+
+[node name="H1" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(-0.13271, -0.55061, 1.2421, 0.24939, -1.2367, -0.52156, 1.3356, 0.17621, 0.22081, 3.2224, 1.4179, -2.3992)
+material_override = SubResource("steel")
+cast_shadow = 0
+visible = false
+extra_cull_margin = 50.0
+mesh = ExtResource("e7")
+
+[node name="H2" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(-0.042995, 1.3198, 0.43576, 0.15285, -0.42884, 1.3139, 1.3815, 0.088525, -0.13182, -3.2919, 0.50476, 1.4999)
+material_override = SubResource("steel")
+cast_shadow = 0
+visible = false
+extra_cull_margin = 50.0
+mesh = ExtResource("e5")
+
+[node name="H3" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(0.18201, -1.1504, 0.88149, -0.15617, -0.89881, -1.1408, 1.4409, 0.047899, -0.23499, -1.8996, 1.036, -1.2541)
+material_override = SubResource("steel")
+cast_shadow = 0
+visible = false
+extra_cull_margin = 50.0
+mesh = ExtResource("e8")
+
+[node name="H4" type="MeshInstance3D" parent="Turn"]
+transform = Transform3D(0.06167, -0.37376, 1.3106, 0.13802, -1.3035, -0.37823, 1.3558, 0.14969, -0.02111, 0.5225, 1.4934, -0.56921)
+material_override = SubResource("steel")
+cast_shadow = 0
+visible = false
+extra_cull_margin = 50.0
+mesh = ExtResource("e6")
+
+[node name="Mist" type="MultiMeshInstance3D" parent="Turn"]
+material_override = SubResource("mist")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Mist")
+
+[node name="Crowns" type="MultiMeshInstance3D" parent="Turn"]
+material_override = SubResource("crown")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Crowns")
+
+[node name="Rocks" type="MultiMeshInstance3D" parent="Turn"]
+material_override = SubResource("stone")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Rocks")
+
+[node name="Sparks" type="MultiMeshInstance3D" parent="Turn"]
+material_override = SubResource("spark")
+cast_shadow = 0
+extra_cull_margin = 400.0
+multimesh = SubResource("mm_Sparks")
+
+[node name="LinesLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Lines" type="ColorRect" parent="LinesLayer"]
+material = SubResource("lines")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("clips")
+}
+autoplay = "play"

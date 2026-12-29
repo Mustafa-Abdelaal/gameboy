@@ -6,11 +6,11 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabl
 uniform float t;
 uniform sampler2D clouds : filter_linear_mipmap;
 uniform float metres = 45.0;
-uniform vec3 shade : source_color = vec3(0.42, 0.25, 0.25);
-uniform vec3 middle : source_color = vec3(0.82, 0.47, 0.35);
-uniform vec3 lit : source_color = vec3(1.0, 0.8, 0.58);
+uniform vec3 shade : source_color = vec3(0.32, 0.19, 0.21);
+uniform vec3 middle : source_color = vec3(0.74, 0.38, 0.27);
+uniform vec3 lit : source_color = vec3(1.0, 0.72, 0.42);
 uniform float drift = 0.012;
-uniform vec3 glow : source_color = vec3(1.0, 0.6, 0.18);
+uniform vec3 glow : source_color = vec3(1.0, 0.55, 0.08);
 uniform vec2 glow_at = vec2(0.12, 0.42);
 uniform vec4 places[6];   // x, y of the middle, width, height in shares of the picture
 uniform vec3 kinds[6];    // 0 = the flat pair, 1 = the tall one; how bright; how solid
@@ -40,6 +40,9 @@ void fragment() {
 		vec3 c = mix(mix(shade, middle, smoothstep(0.0, 0.7, light)), lit * 1.25, smoothstep(0.4, 1.1, light));
 		sum = vec4(mix(sum.rgb, c, a), max(sum.a, a));
 	}
+	// away from the light the dusk is grey, not red
+	float grey = smoothstep(0.35, 0.9, at.x) * 0.75;
+	sum.rgb = mix(sum.rgb, dot(sum.rgb, vec3(0.4, 0.45, 0.15)) * vec3(0.95, 0.86, 0.98), grey);
 	ALBEDO = sum.rgb + glow * exp(-14.0 * dot(at - glow_at, at - glow_at)) * 1.6;
 	ALPHA = sum.a;
 }

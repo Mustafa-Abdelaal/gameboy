@@ -72,6 +72,22 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Anime dust is a flat drawing:** two greys, torn tongues, dark crumbs, hard edges (`drawn_crown.gdshader`). Several plates about as high as they are wide look drawn; one very wide plate, or a heap of round puffs, looks like camouflage cloth.
 - **Try scenery and cameras in a bench scene** (`game/dev/tengai_bench.tscn`: 12 moments in one sheet, 1 minute), and only then film. A shader value animated with whole numbers (`0` instead of `0.0`) is ignored without any error: dust that never grows, cracks that never come.
 
+**Archer's ultimate, run 2 (29 December): three waves that weigh something.** Numbers: `KICKS` and `HOLDS` in `pipeline/archer/ultimate/`.
+- **A wave is a knock and a hold, not a shake:** the camera jumps on the picture of the hit (2, 4, 6.5 % of the picture, tilted to another side each time),
+  everything stands still for 2, 4, 6 pictures, then it slides back. Still between waves. One long shake made them float.
+- **Pale beams were see-through beams:** over an orange sky a half-solid cyan turns grey-white. Raise how solid it is, not how bright, then compare
+  the middle blue pixel with the reference's by number.
+- **Rocks in front of a fire hide it.** Throw most of them to the sides, most of them small. In a MultiMesh, `NODE_POSITION_WORLD` is the single
+  stone, not the scene, so give each stone its own direction.
+- **A light cue needs 2 pictures to come in,** and on hit 1 it can't start before the hit; the content check says so, so run it before filming.
+
+**Archer's ultimate, run 1 (29 December).** Film: `reports/morning/2026-12-29/archer_ultimate.mp4`; table: `pipeline/archer/ultimate/shot-table.md`.
+- **An effect in the enemies' middle keeps the stage's directions, not the camera's.** Ours stood 59 degrees turned away, so half the fireball was missing and the rain leaned to one side. Turn the whole scene towards the heroes once (`turned()` in `tools/fx/make_archer_ult.py`).
+- **Growing waves need gaps.** Five single blades, a dense wave, one from every side, then a quarter of a second of nothing with only the huge blade's tip in the picture. The nothing makes the last blade big.
+- **A fireball is one picture, not many puffs:** one upright plane whose shader heaps up 48 round clouds with their own birth times (`archer_ult_fireball.gdshader`). Loose puffs looked like popcorn.
+- **Clear the coloured haze and speed lines on the picture of the hit,** or they tint the black and white drawing.
+- **Put the close-up beside the reference too.** Next to Star Rail's, his face was bleached white and his eyes were open from the start; the single sheets never showed it. Lamps for a coloured edge stand behind him, and the main light goes down.
+
 **Welt's ultimate, run 2 (29 December).** Film and sheet: `reports/morning/2026-12-29/welt_ultimate_final*`.
 - **Give the blow its own effect schedule with scope LAST_HIT, and draw its strongest picture at age 0.** Number, white enemy, freeze and blast then fall on the same picture, and the freeze holds the drawing instead of an empty arena. Such a schedule can't start before the hit: the dark moment before the blow stays in the opening's schedule.
 - **A blast is several drawings, not one shape that grows:** black with a white burst (2 pictures), torn shards on flat magenta, lightning, then only black ribbons and crystals. Switch between them hard; a soft mix gave see-through grey spikes (`welt_blast_plate.gdshader`).

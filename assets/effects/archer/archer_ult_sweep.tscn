@@ -27,13 +27,18 @@ shader_parameter/kinds = PackedVector3Array(1, 0.5, 0.85, 0, 0.85, 0.9, 1, 1.35,
 render_priority = 0
 shader = ExtResource("e3")
 shader_parameter/paint = ExtResource("e2")
-shader_parameter/blue_light = 0.5
+shader_parameter/contrast = 0.9
+shader_parameter/shine = 1.6
+shader_parameter/blue_light = 0.4
+shader_parameter/outline = 3.0
+shader_parameter/edge_light = 1.6
 
 [sub_resource type="ShaderMaterial" id="trail"]
 render_priority = 1
 shader = ExtResource("e4")
 shader_parameter/bolt_share = 0.0
-shader_parameter/halo = Color(0.05, 0.45, 1, 1)
+shader_parameter/core = Color(0.1, 0.9, 1, 1)
+shader_parameter/halo = Color(0, 0.66, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="wipe"]
 shader = ExtResource("e11")
@@ -284,22 +289,46 @@ tracks/19/keys = {
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("WipeLayer/Wipe:material:shader_parameter/share")
+tracks/20/path = NodePath("Sunset:light_energy")
 tracks/20/interp = 1
 tracks/20/loop_wrap = false
 tracks/20/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [6.3, 9, 9]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Swords:light_energy")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0, 0.35, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.5, 5, 5]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("WipeLayer/Wipe:material:shader_parameter/share")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
 "times": PackedFloat32Array(0.0, 0.57, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
 }
-tracks/21/type = "value"
-tracks/21/imported = false
-tracks/21/enabled = true
-tracks/21/path = NodePath("WipeLayer/Wipe:visible")
-tracks/21/interp = 1
-tracks/21/loop_wrap = false
-tracks/21/keys = {
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("WipeLayer/Wipe:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
 "times": PackedFloat32Array(0.0, 0.57),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -327,11 +356,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
 [node name="Trail" type="MeshInstance3D" parent="A"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="B" type="MeshInstance3D" parent="."]
@@ -342,11 +371,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
 [node name="Trail" type="MeshInstance3D" parent="B"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="C" type="MeshInstance3D" parent="."]
@@ -357,11 +386,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
 [node name="Trail" type="MeshInstance3D" parent="C"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="D" type="MeshInstance3D" parent="."]
@@ -372,11 +401,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
 [node name="Trail" type="MeshInstance3D" parent="D"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="E" type="MeshInstance3D" parent="."]
@@ -387,11 +416,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
 [node name="Trail" type="MeshInstance3D" parent="E"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="F" type="MeshInstance3D" parent="."]
@@ -402,11 +431,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e10")
 
 [node name="Trail" type="MeshInstance3D" parent="F"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="G" type="MeshInstance3D" parent="."]
@@ -417,11 +446,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
 [node name="Trail" type="MeshInstance3D" parent="G"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="H" type="MeshInstance3D" parent="."]
@@ -432,11 +461,11 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
 [node name="Trail" type="MeshInstance3D" parent="H"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="I" type="MeshInstance3D" parent="."]
@@ -447,12 +476,24 @@ extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
 [node name="Trail" type="MeshInstance3D" parent="I"]
-transform = Transform3D(0.0, 0.0, -1, 0.0, 3.6, 0.0, 0.38, 0.0, 0.0, 0.05, -0.2, 0.0)
+transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1, 0.0)
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.8
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
+
+[node name="Sunset" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.5, -3.9)
+light_color = Color(1, 0.3, 0, 1)
+light_energy = 0.0
+omni_range = 9
+
+[node name="Swords" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.4, -5.8)
+light_color = Color(0.05, 0.55, 1, 1)
+light_energy = 0.0
+omni_range = 9
 
 [node name="WipeLayer" type="CanvasLayer" parent="."]
 layer = -1
