@@ -6,7 +6,8 @@ Welt's face moves (Alice's too, by face shapes, see below): a blink that runs by
 ## What the game ships
 
 - The Star Rail face clips (`Emo_Welt_00_*`, container `assets/asbres/characters/emotionclip/avatar/welt_00/`)
-  drive 73 face **bones** (brows, lids, lips, jaw). Welt's model has no blend shapes.
+  drive 73 face **bones** (brows, lids, lips, jaw). Welt's own export has no face shapes;
+  his 17 mouth shapes were added later ("Giving a Star Rail hero a mouth" below).
   Their rest poses equal Welt's, so keys are copied as they are.
 - `assets/characters/welt/welt_face.res`: the face library (clips `neutral`, `focused`, `shout`, `hurt`, `smile`,
   `blink`). Rebuild: `tools/anim/face_import.sh` (reads `pipeline/welt/face_clips.json`).
