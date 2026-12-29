@@ -45,8 +45,8 @@ void fragment() {
 			smoothstep(w * arm.y * arm.y, w * arm.y * arm.y * 0.5, abs(rel.x)) * step(0.001, arm.y));
 	two += mix(magenta.rgb, vec3(1.0), 0.35) * star * 4.0 + magenta.rgb * exp(-r / 0.06) * 1.3;
 
-	// 3: flat hot pink, he is a darker shape in it; it whitens out of the hand.
-	vec3 three = mix(vec3(0.75, 0.0, 0.2), vec3(1.0, 0.22, 0.48) * 1.5, smoothstep(0.01, 0.22, bright));
+	// 3: flat hot pink, he (the only lit thing before the black) is a deep red shape in it; it whitens out of the hand.
+	vec3 three = mix(vec3(1.0, 0.1, 0.42) * 1.35, vec3(0.22, 0.0, 0.035), smoothstep(0.004, 0.05, bright) * (1.0 - 0.75 * smoothstep(0.25, 0.7, bright)));
 	three += vec3(1.0, 0.7, 0.85) * exp(-r / mix(0.08, 0.55, smoothstep(0.75, 1.0, t))) * mix(0.7, 1.6, smoothstep(0.75, 1.0, t));
 
 	vec3 col = mix(two, one, smear);

@@ -28,7 +28,8 @@ This was the hidden reason Welt's ultimate looked like a slideshow, and no comma
 - Measure first: play each clip headless and print how fast the hands and the head move, every tenth of a second.
 - A shot whose body speed is about zero needs another clip. The short ones (`Ani_Skill02`, `Ani_Skill03`,
   `Ani_Skill03_End`) are the same acting in pieces: one `clip` cue per shot puts each action where it is seen. A `clip` cue may
-  also start between the two hits (scope FIRST_HIT).
+  also start between the two hits (scope FIRST_HIT). The effects of the blow itself go in their own schedule with scope LAST_HIT,
+  never on the move's own clock: the real hit comes a little earlier or later than planned, and the blast then misses it.
 - A `clip` cue's `amount` is its pace. A second cue for the same clip changes only the pace: fast in, slow while he loads, fast out.
 - A recorded camera linked to a clip in the skin (`clip_cameras`) takes the picture away from your own cameras. Take the link
   out when the owner's film has no such shot.

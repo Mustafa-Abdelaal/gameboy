@@ -67,8 +67,8 @@ attach = 5
 [sub_resource type="Resource" id="e7"]
 script = ExtResource("entry")
 scene = ExtResource("cane_red")
-start = 8.260
-seconds = 0.820
+start = 7.780
+seconds = 1.300
 attach = 7
 
 [sub_resource type="Resource" id="e8"]

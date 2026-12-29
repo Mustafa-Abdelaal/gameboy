@@ -80,7 +80,7 @@ SCHEDULES = {
     "_slash": [("slash_plate", CUT["slash"], 0.92, 5, ""), ("space", 6.90, 0.30, 5, "offset = Vector3(0.0, 0.0, -7.0)"), ("embers", 6.90, 0.55, 5, ""),
                ("lens", 6.92, 0.50, 4, 'bone = &"Head"'), ("plate_torn", 7.08, 0.24, 5, ""),
                ("scar", CUT["arena"] - 0.05, 3.2, 6, "offset = Vector3(-1.7, 1.7, 1.0)"),
-               ("silhouette", 7.12, LANDS + 0.2 - 7.12, 5, ""), ("cane_red", 8.26, LANDS + 0.1 - 8.26, 7, ""), ("glass_face", 6.90, 0.27, 5, "")],
+               ("silhouette", 7.12, LANDS + 0.2 - 7.12, 5, ""), ("cane_red", 7.78, LANDS + 0.1 - 7.78, 7, ""), ("glass_face", 6.90, 0.27, 5, "")],
     "_blast": [("blast_plate", 0.0, 1.45, 5, "")],  # starts with hit 2 itself (scope 2), not with the opening
     "_void": [("void", 0.0, CUT["arena"] - V, 5, ""), ("plate_cast", 0.0, 0.98, 5, ""), ("tendrils", 0.05, 0.9, 5, "offset = Vector3(0.1, 0, -1.5)"), ("embers", 0.0, 0.98, 5, "")],
 }

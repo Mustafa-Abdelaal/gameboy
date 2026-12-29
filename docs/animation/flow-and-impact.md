@@ -59,6 +59,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Welt's ultimate, run 2 (29 December).** Film and sheet: `reports/morning/2026-12-29/welt_ultimate_final*`.
+- **Give the blow its own effect schedule with scope LAST_HIT, and draw its strongest picture at age 0.** Number, white enemy, freeze and blast then fall on the same picture, and the freeze holds the drawing instead of an empty arena. Such a schedule can't start before the hit: the dark moment before the blow stays in the opening's schedule.
+- **A blast is several drawings, not one shape that grows:** black with a white burst (2 pictures), torn shards on flat magenta, lightning, then only black ribbons and crystals. Switch between them hard; a soft mix gave see-through grey spikes (`welt_blast_plate.gdshader`).
+- **End close, then a blink of black (about 0.4 s) hides the way home:** hero, enemy and camera jump back under it (`out_at` and `back_at` in the same file). Before that the shot fell apart into him turning round and a wide view.
+- **Try full-screen drawings outside the game first:** a tiny Godot project with a still from the film behind the shader gives a sheet in a minute instead of a film in 4 or more. Shader colours are linear, so a dark background is about a fifth of the number you expect.
+- **Search the film's log for `SHADER ERROR` and `Cannot open file` too.** In run 1 the blast's shader had a typo and never drew at all, and nobody noticed. After joining main run `tools/godot.sh import` once, or new sounds are silent.
+
 **Welt's ultimate, run 1 (29 December).** Film and sheets: `reports/morning/2026-12-29/welt_ultimate_run1_*`; what is still wrong: `pipeline/welt/ultimate/shot-table.md`.
 - **Measure when the body moves, per clip, before the shot table.** His one long clip stood still from 1.4 to 3.8 s and did its thrust just after the cut, so nobody ever saw it. One short clip per shot, started on the beat, fixed that. A second `clip` cue for the same clip with another `amount` changes only its pace: slow on the best pose, fast on the release.
 - **Keep all times in one small script** (`pipeline/welt/ultimate/build.py` writes the timeline, effect schedules and cameras). Moving a cut is then one number. Tie an effect of the hit to the hit (scope LAST_HIT), not to the start of the move: in our film the number came 0.15 s before the blast.
