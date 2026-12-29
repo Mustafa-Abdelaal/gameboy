@@ -23,6 +23,9 @@ void vertex() {
 	vec3 axis = normalize(vec3(UV.x - 0.5, UV.y - 0.4, own - 0.5) + 0.001);
 	vec3 v = VERTEX * smoothstep(0.0, 0.08, age) * (1.0 - smoothstep(0.75, 1.0, age)) * step(own, amount);
 	v = v * cos(spin) + cross(axis, v) * sin(spin) + axis * dot(axis, v) * (1.0 - cos(spin));
+	// a stone that comes right up to the camera would fill the picture as a plain box
+	float near = distance((MODEL_MATRIX * vec4(middle, 1.0)).xyz, CAMERA_POSITION_WORLD) / length(MODEL_MATRIX[0].xyz);
+	v *= smoothstep(0.35, 0.80, near);
 	VERTEX = middle + v;
 	place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }

@@ -15,8 +15,8 @@ uniform sampler2D cracks_normal : filter_linear_mipmap_anisotropic, repeat_enabl
 
 uniform vec3 stone : source_color = vec3(0.45, 0.47, 0.43);
 uniform vec3 earth : source_color = vec3(0.45, 0.44, 0.385);
-uniform vec3 broken_light : source_color = vec3(0.50, 0.50, 0.465);     // a broken side in the light
-uniform vec3 broken_dark : source_color = vec3(0.255, 0.255, 0.29);    // and one in the shade
+uniform vec3 broken_light : source_color = vec3(0.455, 0.455, 0.42);     // a broken side in the light
+uniform vec3 broken_dark : source_color = vec3(0.235, 0.235, 0.265);    // and one in the shade
 uniform vec3 key_from = vec3(-0.55, 0.35, 0.60);      // where the light comes from, in the world
 uniform vec3 key_light : source_color = vec3(0.98, 0.99, 0.94);
 uniform vec3 sky_light : source_color = vec3(0.56, 0.62, 0.68);
@@ -90,7 +90,7 @@ void fragment() {
 	// fresh stone, drawn as in the anime: two plain tones, light and shade, with thin dark cracks
 	float lit = smoothstep(-0.02, 0.10, dot(flat_world, from) + (torn - 0.4) * 0.10);
 	float line_ = 0.0;
-	vec3 wobble = (vec3(noise(at * 9.0), noise(at * 9.0 + 31.0), noise(at * 9.0 + 67.0)) - 0.5) * 0.05;
+	vec3 wobble = (vec3(noise(at * 9.0), noise(at * 9.0 + 31.0), noise(at * 9.0 + 67.0)) - 0.5) * 0.022;
 	for (int i = 0; i < 9; i++) {
 		vec3 k = vec3(float(i) + 1.0, float(i) * 3.0 + 5.0, float(i) * 7.0 + 2.0);
 		vec3 across = normalize(vec3(hash(k), hash(k + 20.0), hash(k + 40.0)) * 2.0 - 1.0);
@@ -98,7 +98,7 @@ void fragment() {
 		float there = smoothstep(0.42, 0.56, noise(at * 3.1 + k));                                       // each line runs only part of the way
 		line_ = max(line_, (1.0 - smoothstep(0.0025, 0.0025 + max(fwidth(off), 0.0015) * 1.5, off / max(there, 0.05))) * step(0.02, there));
 	}
-	vec3 fresh = mix(broken_dark, broken_light, lit) * (0.86 + 0.28 * grain) * (0.90 + 0.10 * smoothstep(-0.6, 0.8, flat_world.y)) * mix(1.0, 0.30, line_);
+	vec3 fresh = mix(broken_dark, broken_light, lit) * (0.78 + 0.28 * grain + 0.30 * min(torn, 0.5)) * (0.90 + 0.10 * smoothstep(-0.6, 0.8, flat_world.y)) * mix(1.0, 0.30, line_);
 	colour = mix(colour, fresh, cut);
 
 	// the speckled pale edge where it turns away from the camera
@@ -110,10 +110,15 @@ void fragment() {
 	float gone = acos(clamp(dot(way, normalize(crack_from)), -1.0, 1.0)) / 3.1416;
 	float ahead = smoothstep(0.0, 0.25, crack * 1.3 - gone);
 	float line = COLOR.r * ahead * (1.0 - cut);
-	float dust = smoothstep(0.62, 0.70, line * (0.55 + 0.45 * ahead) + (fbm(at * 16.0, 4) - 0.5) * 1.7 + (torn - 0.4) * 0.2 - 0.12) * step(0.02, line);
-	colour = mix(colour, vec3(0.52, 0.53, 0.52) * (0.8 + 0.4 * grain), dust);
+	float teeth = 1.0 - abs(noise(at * 34.0) * 2.0 - 1.0);            // sharp points, so the dust stands off the line like torn flames
+	float need = 0.92 - 0.78 * teeth * teeth * teeth + 0.25 * (noise(at * 80.0) - 0.5);
+	float dust = smoothstep(0.0, 0.03, line - need);
+	float shade = smoothstep(0.47, 0.53, noise(at * 13.0 + 5.0));     // two plain greys, as drawn in the anime
+	colour = mix(colour, mix(vec3(0.27), vec3(0.47, 0.48, 0.48), shade), dust);
 
-	// the air lies thickest on its upper part, in soft upright streaks
-	float veil = smoothstep(-0.55, 0.45, ball.y) * (0.75 + 0.9 * (texture(pits, vec2(ball.x * 0.11 + ball.z * 0.07, 0.37)).r - 0.4));
-	ALBEDO = mix(colour * bright * mix(0.30, 1.0, day), air, clamp(haze * mix(mix(0.05, 1.4, veil), 1.0, haze * haze), 0.0, 1.0));
+	// seen through air: its middle stays dark, the air lies on the upper part in soft upright streaks and along the edge
+	float streaks = 0.55 + 0.9 * smoothstep(0.30, 0.75, noise(vec3(ball.x * 5.0, 3.0, ball.z * 5.0)));
+	float veil = smoothstep(-0.80, 0.10, ball.y) * streaks + 0.55 * pow(1.0 - facing, 1.5);
+	colour += edge_light * haze * pow(1.0 - facing, 1.6) * (1.0 - cut) * smoothstep(0.30, 0.65, light_stone * 0.6 + grain * 0.5) * 0.35;
+	ALBEDO = mix(colour * bright * mix(0.30, 1.0, day), air, clamp(haze * mix(veil, 1.0, haze * haze * haze), 0.0, 1.0));
 }
