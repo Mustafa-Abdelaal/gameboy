@@ -1,0 +1,9 @@
+{"name": "Shirou_Arms_PipeBack",
+ "about": "Draws the pipe back with the elbow close to the body. Times are those of the swing clip (Stock_Standing_Melee_Attack_Horizontal): the turn is 0.30 to 0.60, the wait 0.60 to 0.70. Only for \"arms\" in a join file.",
+ "length": 0.75, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, 10, -12, 50], [0.3, 10, -12, 50], [0.58, 22, -34, 48, "inout"], [0.7, 25, -38, 47, "inout"]],
+  "R_LowerArm": [[0, -80, 0, 0], [0.3, -80, 0, 0], [0.58, -112, 0, 0, "inout"], [0.7, -117, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.58, 0, 0, 0, "inout"], [0.7, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "grip"], [0.7, "grip"]]
+ }}

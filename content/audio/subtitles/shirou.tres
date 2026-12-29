@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="shirou_effort"]
+script = ExtResource("2_ent")
+key = &"shirou_effort"
+speaker = "Shirou"
+lines = {
+"shirou_effort": ""
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"shirou"
+entries = Array[ExtResource("2_ent")]([SubResource("shirou_effort")])

@@ -1,0 +1,6 @@
+{"name": "Shirou_Arms_PipeGrip",
+ "about": "Only closes the right hand around the pipe; the arm goes on as the clip moves it. Only for \"arms\" in a join file.",
+ "length": 0.5, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed",
+ "keys": {
+  "R_hand_shape": [[0, "grip"], [0.5, "grip"]]
+ }}

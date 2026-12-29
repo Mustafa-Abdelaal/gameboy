@@ -71,6 +71,14 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A following camera hides a leap.** Drop the camera to 0.8 m at the top of the arc and lift it again at the landing; then the ground and her shadow fall away.
 - **No standing around at home:** let her arrive in a crouch and rise into the idle (a last row of the `_weight` recipe and `free in_out` on the weapon). For a film without the guard-break shot, use `--enemyhp=900`.
 
+**Shirou's pipe (29 December): a blunt hit, not a cut.** Shot table: `pipeline/shirou/basic/shot-table.md`.
+- **A blunt weapon must stop ON the body.** With the full swing at full speed the pipe was through the enemy and on his other side in one picture: a sword cut. End the fast part a little before the arm points straight at him, then play the next 0.025 s of the clip at a quarter of the speed (0.1 s of pressing), then let go (parts 6 to 8 of `Shirou_Basic_PipeStrike.move.json`).
+- **Numbers in a `path` line count from the path's own start, not from the hit,** and the freeze holds the path up too. Put "home cut" about 4 frames before the `show` cue, or he is seen standing at the enemy in the battle view.
+- **Effects aim at 72% of the enemy's full height,** so on a boss the sparks fly far above the weapon. `on` "floor" with an `offset` of 1.1 m up puts them where a pipe lands on every enemy; `hit_blunt` follows the body by itself and needs no offset.
+- **`glint` and `glint_snap` sit in the hero's hand, before the hit.** For the enemy's body use `hit_blunt`; `hit_burst` is a big magic burst and its lamp colours the hero too.
+- **A slowed stock wind-up reads as standing still.** Keep turning through the whole wait: hips to 30 degrees and chest to 20 more, body 17 cm down and 20 cm back, head turned against it. The weight layer does it without touching the times.
+- **The same trail in another colour is another weapon.** The `steel` colours are bright blue and look like a sword; grey `iron` looks like plain metal.
+
 **Mash's basic and light (29 December): a shield bigger than its hero.** One script writes both: `pipeline/mash/basic_light/build.py`.
 - **A big weapon hides its hero from the side.** Wind up with it BEHIND her (long end to the rear), and she is in full view until the blow; the hit then turns its broad face to the enemy. Where it must point at the enemy, hold it lower and raise the camera to 1.55 m.
 - **Planted feet and a slow sink before the blow** (hips 0.13 m down over 0.5 s, shoulders turned 40 degrees away, then all of it through in 0.18 s) gave more weight than any effect. The turns are laid over the clip as a `_weight` recipe.
