@@ -74,7 +74,8 @@
   },
   {
    "clip": "imported/Shared_mydei_idle",
-   "to": 0.23
+   "to": 0.23,
+   "blend": 0.05
   }
  ],
  "over": "Shirou_Basic_PipeStrike_weight"

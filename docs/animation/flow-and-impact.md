@@ -67,8 +67,9 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 **Shirou's pipe (29 December): a blunt hit, not a cut.** Shot table: `pipeline/shirou/basic/shot-table.md`.
 - **A blunt weapon must stop ON the body.** With the full swing at full speed the pipe was through the enemy and on his other side in one picture: a sword cut. End the fast part a little before the arm points straight at him, then play the next 0.025 s of the clip at a quarter of the speed (0.1 s of pressing), then let go (parts 6 to 8 of `Shirou_Basic_PipeStrike.move.json`).
 - **Numbers in a `path` line count from the path's own start, not from the hit,** and the freeze holds the path up too. Put "home cut" about 4 frames before the `show` cue, or he is seen standing at the enemy in the battle view.
-- **Effects aim at 72% of the enemy's full height, horns included.** Sparks flew above his head; `offset` y -0.5 in the effect list brings them to where a pipe lands.
+- **Effects aim at 72% of the enemy's full height,** so on a boss the sparks fly far above the weapon. `on` "floor" with an `offset` of 1.1 m up puts them where a pipe lands on every enemy; `hit_blunt` follows the body by itself and needs no offset.
 - **`glint` and `glint_snap` sit in the hero's hand, before the hit.** For the enemy's body use `hit_blunt`; `hit_burst` is a big magic burst and its lamp colours the hero too.
+- **A slowed stock wind-up reads as standing still.** Keep turning through the whole wait: hips to 30 degrees and chest to 20 more, body 17 cm down and 20 cm back, head turned against it. The weight layer does it without touching the times.
 - **The same trail in another colour is another weapon.** The `steel` colours are bright blue and look like a sword; grey `iron` looks like plain metal.
 
 **Flame Reaver's drop, round two (29 December): how a landing gets heavy.** Same script; the shaders are `assets/effects/flame_reaver/drop_*.gdshader`.

@@ -50,7 +50,6 @@ size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
-offset = Vector3(0, -0.5, 0)
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
@@ -60,7 +59,8 @@ size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
-offset = Vector3(0, -0.5, 0)
+on = &"floor"
+offset = Vector3(0, 1.1, 0)
 
 [resource]
 script = ExtResource("schedule")
