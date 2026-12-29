@@ -140,7 +140,16 @@ lines = {
 "mash_battle_won": "Battle over... we managed somehow."
 }
 
+[sub_resource type="Resource" id="vo_mash_vo_guard"]
+script = ExtResource("2_ent")
+key = &"mash_vo_guard"
+speaker = "Mash"
+color = Color(0.72, 0.62, 0.92, 1)
+lines = {
+"mash_shield_effect": "Shield effect, activating!"
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"mash"
-entries = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won")])
+entries = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("vo_mash_vo_guard")])

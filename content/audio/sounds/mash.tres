@@ -260,7 +260,61 @@ key = &"mash_ult_light"
 path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_ultra_skill_cast_natasha_01.ogg"
 volume_db = -5.0
 
+[sub_resource type="Resource" id="mash_ward_lift"]
+script = ExtResource("2_ent")
+key = &"mash_ward_lift"
+path = "res://assets/audio/saber/sfx/Ev_sfx_avatar_saber_Skill01_Hit_07.ogg"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="mash_ward_hum"]
+script = ExtResource("2_ent")
+key = &"mash_ward_hum"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_maze_welt_01.wav"
+volume_db = -12.0
+
+[sub_resource type="Resource" id="mash_ward_rise"]
+script = ExtResource("2_ent")
+key = &"mash_ward_rise"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_fuxuan_02.ogg"
+volume_db = -13.0
+
+[sub_resource type="Resource" id="mash_ward_set"]
+script = ExtResource("2_ent")
+key = &"mash_ward_set"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_clara_02.ogg"
+volume_db = -7.0
+layers = Array[StringName]([&"mash_ward_low", &"mash_ward_lift"])
+
+[sub_resource type="Resource" id="mash_ward_low"]
+script = ExtResource("2_ent")
+key = &"mash_ward_low"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_luka_01.ogg"
+volume_db = -9.0
+
+[sub_resource type="Resource" id="mash_ward_pulse"]
+script = ExtResource("2_ent")
+key = &"mash_ward_pulse"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_tingyun_02.ogg"
+volume_db = -8.0
+
+[sub_resource type="Resource" id="mash_ward_wave"]
+script = ExtResource("2_ent")
+key = &"mash_ward_wave"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_natasha_02.ogg"
+volume_db = -11.0
+
+[sub_resource type="Resource" id="mash_vo_guard"]
+script = ExtResource("2_ent")
+key = &"mash_vo_guard"
+path = "res://assets/audio/mash/voice/mash_shield_effect.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"mash"
-sounds = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("sfx_mash_shield_heavy"), SubResource("sfx_mash_shield_first"), SubResource("sfx_mash_shield_thud"), SubResource("sfx_mash_shield_clang"), SubResource("sfx_mash_shield_ring"), SubResource("sfx_mash_step"), SubResource("sfx_mash_plant"), SubResource("sfx_mash_guard_up"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("mash_ult_glow"), SubResource("mash_ult_plant"), SubResource("mash_ult_deep"), SubResource("mash_ult_circle"), SubResource("mash_ult_rise"), SubResource("mash_ult_stand"), SubResource("mash_ult_stones"), SubResource("mash_ult_light")])
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("sfx_mash_shield_heavy"), SubResource("sfx_mash_shield_first"), SubResource("sfx_mash_shield_thud"), SubResource("sfx_mash_shield_clang"), SubResource("sfx_mash_shield_ring"), SubResource("sfx_mash_step"), SubResource("sfx_mash_plant"), SubResource("sfx_mash_guard_up"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("mash_ult_glow"), SubResource("mash_ult_plant"), SubResource("mash_ult_deep"), SubResource("mash_ult_circle"), SubResource("mash_ult_rise"), SubResource("mash_ult_stand"), SubResource("mash_ult_stones"), SubResource("mash_ult_light"), SubResource("mash_ward_lift"), SubResource("mash_ward_hum"), SubResource("mash_ward_rise"), SubResource("mash_ward_set"), SubResource("mash_ward_low"), SubResource("mash_ward_pulse"), SubResource("mash_ward_wave"), SubResource("mash_vo_guard")])

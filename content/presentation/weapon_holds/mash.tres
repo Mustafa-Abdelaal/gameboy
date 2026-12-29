@@ -219,6 +219,30 @@ yaw = 150.0
 tilt = 0.0
 roll = 120.0
 
+[sub_resource type="Resource" id="ward_up"]
+script = ExtResource("hold")
+place = Vector3(0.3, 0.02, 0.42)
+yaw = 52.0
+tilt = 0.0
+roll = 0.0
+
+[sub_resource type="Resource" id="ward_high"]
+script = ExtResource("hold")
+place = Vector3(0.3, 0.14, 0.4)
+yaw = 52.0
+tilt = 6.0
+roll = 0.0
+
+[sub_resource type="Resource" id="ward_set"]
+script = ExtResource("hold")
+place = Vector3(0.34, 0.0, 0.5)
+yaw = 52.0
+tilt = 0.0
+roll = 0.0
+stands = true
+left_hand = true
+left_at = Vector2(-0.2, 0.25)
+
 [resource]
 script = ExtResource("script")
 holds = Dictionary[StringName, ExtResource("hold")]({
@@ -253,7 +277,10 @@ holds = Dictionary[StringName, ExtResource("hold")]({
 &"guard": SubResource("guard"),
 &"drawn_far": SubResource("drawn_far"),
 &"drop": SubResource("drop"),
-&"low_back": SubResource("low_back")
+&"low_back": SubResource("low_back"),
+&"ward_up": SubResource("ward_up"),
+&"ward_high": SubResource("ward_high"),
+&"ward_set": SubResource("ward_set")
 })
 face = Vector3(0, 1, 0)
 long_end = Vector3(-1, 0, 0)

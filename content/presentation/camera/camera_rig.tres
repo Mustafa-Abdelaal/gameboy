@@ -74,6 +74,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/gintoki_ult.tres" id="gintoki_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_ult_camelot.tres" id="mash_ult_camelot"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_light.tres" id="mash_light"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_heavy.tres" id="mash_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_basic.tres" id="mash_basic"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_sign.tres" id="madara_ult_sign"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_face.tres" id="madara_ult_face"]
@@ -112,6 +113,7 @@ shots = Dictionary[StringName, ExtResource("8")]({
 moves = Dictionary[StringName, ExtResource("9")]({
 &"mash_ult_camelot": ExtResource("mash_ult_camelot"),
 &"mash_light": ExtResource("mash_light"),
+&"mash_heavy": ExtResource("mash_heavy"),
 &"mash_basic": ExtResource("mash_basic"),
 &"mash_slam_leap": ExtResource("mash_slam_leap"),
 &"basic_strike": ExtResource("20"),

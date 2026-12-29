@@ -30,7 +30,7 @@ anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
 &"mash_basic": [&"custom/Mash_Basic_ShieldStrike"],
 &"mash_light": [&"custom/Mash_Light_CombatTechnique"],
-&"mash_heavy": [&"custom/Mash_Heavy_ShieldSlam"],
+&"mash_heavy": [&"custom/Mash_Heavy_GuardiansProtection"],
 &"mash_ultimate": [&"custom/Mash_Ultimate_Camelot"]
 }
 timelines = {
@@ -51,7 +51,6 @@ hurt_sound = &"mash_vo_hurt"
 hurt_heavy_sound = &"mash_vo_hurt_heavy"
 defeat_sound = &"mash_vo_die"
 move_voice_sounds = {
-&"mash_heavy": &"mash_vo_heavy",
 &"mash_assist": &"mash_vo_assist"
 }
 weapon_scene = ExtResource("w_weapon")
@@ -67,11 +66,7 @@ move_effect_styles = {
 }
 move_hit_sounds = {
 &"mash_basic": &"mash_shield_heavy",
-&"mash_light": &"mash_shield_heavy",
-&"mash_heavy": &"hit_heavy"
-}
-move_swing_sounds = {
-&"mash_heavy": &"swing_heavy"
+&"mash_light": &"mash_shield_heavy"
 }
 moment_voice_sounds = {
 &"battle_start": &"mash_vo_battle_start",

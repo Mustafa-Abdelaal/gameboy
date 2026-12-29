@@ -2,63 +2,36 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/heavy/ward_pattern.tscn" id="ward_pattern"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/heavy/ward_wave.tscn" id="ward_wave"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/heavy/ward_outline.tscn" id="ward_outline"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"dust_puff"
-palette = &"steel"
-size = &"M"
-direction = &"auto"
-at = "contact-78"
-weight = &"light"
-on = &"hero"
+scene = ExtResource("ward_pattern")
+start = 0.5000
+seconds = 1.2000
+attach = 7
+offset = Vector3(0, 0.09, 0)
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-preset = &"air_streaks"
-palette = &"steel"
-size = &"L"
-direction = &"auto"
-at = "contact-10"
-weight = &"light"
-on = &"hero"
+scene = ExtResource("ward_wave")
+start = 1.2000
+seconds = 0.7083
+attach = 0
+offset = Vector3(0, 0.03, 0)
+upright = true
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-preset = &"hit_blunt"
-palette = &"steel"
-size = &"L"
-direction = &"down"
-at = "contact"
-weight = &"light"
-
-[sub_resource type="Resource" id="e3"]
-script = ExtResource("entry")
-preset = &"ground_slam"
-palette = &"steel"
-size = &"L"
-direction = &"auto"
-at = "contact"
-weight = &"light"
-
-[sub_resource type="Resource" id="e4"]
-script = ExtResource("entry")
-preset = &"ground_crack"
-palette = &"steel"
-size = &"L"
-direction = &"auto"
-at = "contact"
-weight = &"light"
-
-[sub_resource type="Resource" id="e5"]
-script = ExtResource("entry")
-preset = &"spark_shower"
-palette = &"steel"
-size = &"M"
-direction = &"auto"
-at = "contact+1"
-weight = &"light"
+scene = ExtResource("ward_outline")
+start = 1.2200
+seconds = 0.6600
+attach = 9
+offset = Vector3(0, 0, 0)
+delay_per_metre = 0.0833
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])
