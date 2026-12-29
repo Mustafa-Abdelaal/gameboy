@@ -221,14 +221,14 @@ volume_db = -8.0
 script = ExtResource("2_ent")
 key = &"mash_ult_plant"
 path = "res://assets/audio/madara/sfx/ult_touch.ogg"
-volume_db = 2.0
+volume_db = 6.0
 layers = Array[StringName]([&"mash_ult_deep", &"mash_shield_thud", &"mash_shield_clang", &"mash_shield_ring", &"hit_heavy_body"])
 
 [sub_resource type="Resource" id="mash_ult_deep"]
 script = ExtResource("2_ent")
 key = &"mash_ult_deep"
 path = "res://assets/audio/madara/sfx/ult_land.ogg"
-volume_db = 3.0
+volume_db = -8.0
 
 [sub_resource type="Resource" id="mash_ult_circle"]
 script = ExtResource("2_ent")

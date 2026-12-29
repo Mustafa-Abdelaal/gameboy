@@ -331,8 +331,8 @@ hide_arena = %s
 SFX = "res://assets/audio/"
 SOUNDS = {
     "mash_ult_glow": ("sfx/shared/Ev_sfx_avatar_skill_cast_fuxuan_01.ogg", -8.0, ""),
-    "mash_ult_plant": ("madara/sfx/ult_touch.ogg", 2.0, 'layers = Array[StringName]([&"mash_ult_deep", &"mash_shield_thud", &"mash_shield_clang", &"mash_shield_ring", &"hit_heavy_body"])\n'),
-    "mash_ult_deep": ("madara/sfx/ult_land.ogg", 3.0, ""),
+    "mash_ult_plant": ("madara/sfx/ult_touch.ogg", 6.0, 'layers = Array[StringName]([&"mash_ult_deep", &"mash_shield_thud", &"mash_shield_clang", &"mash_shield_ring", &"hit_heavy_body"])\n'),
+    "mash_ult_deep": ("madara/sfx/ult_land.ogg", -8.0, ""),
     "mash_ult_circle": ("sfx/shared/Ev_sfx_avatar_skill_cast_fuxuan_02.ogg", -6.5, ""),
     "mash_ult_rise": ("madara/sfx/ult_sink.ogg", -5.0, ""),
     "mash_ult_stand": ("madara/sfx/ult_land.ogg", -5.0, ""),
