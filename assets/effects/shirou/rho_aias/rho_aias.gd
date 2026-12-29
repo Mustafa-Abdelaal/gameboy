@@ -74,6 +74,7 @@ func _show() -> void:
 	$Body.scale = Vector3.ONE * diameter / 2.0
 	$Body.visible = open > 0.0 and broken < 1.0
 	var spark := smoothstep(0.0, spark_end, open)
+	var aim_gone := smoothstep(spark_end, spark_end * 2.0, open)
 	var bud := smoothstep(bud_start, unwind_start, open)
 	var unwind := clampf(inverse_lerp(unwind_start, unwind_end, open), 0.0, 1.0)
 	var pulse := clampf(inverse_lerp(unwind_end, 1.0, open), 0.0, 1.0)
@@ -82,8 +83,9 @@ func _show() -> void:
 		&"unwind": unwind,
 		&"pulse": pulse,
 		&"broken": broken,
-		&"spark": spark * gone,
-		&"core": smoothstep(0.0, bud_start, open) * (1.0 - bud),
+		&"aim": spark,
+		&"aim_gone": aim_gone,
+		&"core": smoothstep(spark_end * 0.5, bud_start, open) * (1.0 - bud),
 		&"rings": smoothstep(spark_end, spark_end * 2.0, open) * (1.0 - bud),
 		&"bud": bud * (1.0 - smoothstep(0.0, 0.45, unwind)),
 		&"heart": smoothstep(0.0, 0.5, unwind) * gone,

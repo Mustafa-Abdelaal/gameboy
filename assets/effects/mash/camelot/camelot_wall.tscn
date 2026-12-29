@@ -1,0 +1,212 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_span_left.glb" id="1"]
+[ext_resource type="Material" path="res://assets/effects/mash/camelot/stone.tres" id="2"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_pillar_orange.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_tower.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_span_right.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_pillar_green.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_circle.glb" id="7"]
+[ext_resource type="Material" path="res://assets/effects/mash/camelot/circle.tres" id="8"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_span.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_pillar_long.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/camelot/camelot_far_end.glb" id="11"]
+
+[node name="CamelotWall" type="Node3D"]
+
+[node name="WallLeft" type="Node3D" parent="."]
+
+[node name="Bay1" type="Node3D" parent="WallLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.55, 0, 0)
+
+[node name="Span" parent="WallLeft/Bay1" instance=ExtResource("1")]
+
+[node name="Mesh" parent="WallLeft/Bay1/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="WallLeft/Bay1" instance=ExtResource("3")]
+
+[node name="Mesh" parent="WallLeft/Bay1/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Gate" type="Node3D" parent="."]
+
+[node name="TowerLeft" parent="Gate" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.775, 0, 0)
+
+[node name="Mesh" parent="Gate/TowerLeft" index="0"]
+material_override = ExtResource("2")
+
+[node name="TowerRight" parent="Gate" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.775, 0, 0)
+
+[node name="Mesh" parent="Gate/TowerRight" index="0"]
+material_override = ExtResource("2")
+
+[node name="WallRight" type="Node3D" parent="."]
+
+[node name="Bay1" type="Node3D" parent="WallRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.35, 0, 0)
+
+[node name="Span" parent="WallRight/Bay1" instance=ExtResource("5")]
+
+[node name="Mesh" parent="WallRight/Bay1/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="WallRight/Bay1" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 0, 0)
+
+[node name="Mesh" parent="WallRight/Bay1/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="MagicCircle" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.5, -0.25)
+
+[node name="Mesh" parent="MagicCircle" index="0"]
+material_override = ExtResource("8")
+cast_shadow = 0
+
+[node name="Corridor" type="Node3D" parent="."]
+
+[node name="Left" type="Node3D" parent="Corridor"]
+
+[node name="Right" type="Node3D" parent="Corridor"]
+
+[node name="Bay1" type="Node3D" parent="Corridor/Left"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.54, 0, -0.9)
+
+[node name="Span" parent="Corridor/Left/Bay1" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Left/Bay1/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Left/Bay1" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 0, 0)
+
+[node name="Mesh" parent="Corridor/Left/Bay1/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay1" type="Node3D" parent="Corridor/Right"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.54, 0, -4.1)
+
+[node name="Span" parent="Corridor/Right/Bay1" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Right/Bay1/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Right/Bay1" instance=ExtResource("10")]
+
+[node name="Mesh" parent="Corridor/Right/Bay1/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay2" type="Node3D" parent="Corridor/Left"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.54, 0, -4.1)
+
+[node name="Span" parent="Corridor/Left/Bay2" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Left/Bay2/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Left/Bay2" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 0, 0)
+
+[node name="Mesh" parent="Corridor/Left/Bay2/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay2" type="Node3D" parent="Corridor/Right"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.54, 0, -7.3)
+
+[node name="Span" parent="Corridor/Right/Bay2" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Right/Bay2/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Right/Bay2" instance=ExtResource("10")]
+
+[node name="Mesh" parent="Corridor/Right/Bay2/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay3" type="Node3D" parent="Corridor/Left"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.54, 0, -7.3)
+
+[node name="Span" parent="Corridor/Left/Bay3" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Left/Bay3/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Left/Bay3" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 0, 0)
+
+[node name="Mesh" parent="Corridor/Left/Bay3/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay3" type="Node3D" parent="Corridor/Right"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.54, 0, -10.5)
+
+[node name="Span" parent="Corridor/Right/Bay3" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Right/Bay3/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Right/Bay3" instance=ExtResource("10")]
+
+[node name="Mesh" parent="Corridor/Right/Bay3/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay4" type="Node3D" parent="Corridor/Left"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.54, 0, -10.5)
+
+[node name="Span" parent="Corridor/Left/Bay4" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Left/Bay4/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Left/Bay4" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 0, 0)
+
+[node name="Mesh" parent="Corridor/Left/Bay4/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="Bay4" type="Node3D" parent="Corridor/Right"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.54, 0, -13.7)
+
+[node name="Span" parent="Corridor/Right/Bay4" instance=ExtResource("9")]
+
+[node name="Mesh" parent="Corridor/Right/Bay4/Span" index="0"]
+material_override = ExtResource("2")
+
+[node name="Pillar" parent="Corridor/Right/Bay4" instance=ExtResource("10")]
+
+[node name="Mesh" parent="Corridor/Right/Bay4/Pillar" index="0"]
+material_override = ExtResource("2")
+
+[node name="FarEnd" parent="Corridor" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -14)
+
+[node name="Mesh" parent="Corridor/FarEnd" index="0"]
+material_override = ExtResource("2")
+
+[editable path="WallLeft/Bay1/Span"]
+[editable path="WallLeft/Bay1/Pillar"]
+[editable path="Gate/TowerLeft"]
+[editable path="Gate/TowerRight"]
+[editable path="WallRight/Bay1/Span"]
+[editable path="WallRight/Bay1/Pillar"]
+[editable path="MagicCircle"]
+[editable path="Corridor/Left/Bay1/Span"]
+[editable path="Corridor/Left/Bay1/Pillar"]
+[editable path="Corridor/Right/Bay1/Span"]
+[editable path="Corridor/Right/Bay1/Pillar"]
+[editable path="Corridor/Left/Bay2/Span"]
+[editable path="Corridor/Left/Bay2/Pillar"]
+[editable path="Corridor/Right/Bay2/Span"]
+[editable path="Corridor/Right/Bay2/Pillar"]
+[editable path="Corridor/Left/Bay3/Span"]
+[editable path="Corridor/Left/Bay3/Pillar"]
+[editable path="Corridor/Right/Bay3/Span"]
+[editable path="Corridor/Right/Bay3/Pillar"]
+[editable path="Corridor/Left/Bay4/Span"]
+[editable path="Corridor/Left/Bay4/Pillar"]
+[editable path="Corridor/Right/Bay4/Span"]
+[editable path="Corridor/Right/Bay4/Pillar"]
+[editable path="Corridor/FarEnd"]
