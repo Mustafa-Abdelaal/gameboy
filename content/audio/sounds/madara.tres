@@ -279,6 +279,13 @@ path = "res://assets/audio/madara/sfx/light_hit.ogg"
 volume_db = 2.0
 duck_seconds = 1.0
 
+[sub_resource type="Resource" id="madara_light_rumble"]
+script = ExtResource("2_ent")
+key = &"madara_light_rumble"
+path = "res://assets/audio/madara/sfx/light_rumble.ogg"
+volume_db = 2.0
+duck_seconds = 1.0
+
 [sub_resource type="Resource" id="madara_light_last"]
 script = ExtResource("2_ent")
 key = &"madara_light_last"
@@ -294,4 +301,4 @@ volume_db = -7.0
 [resource]
 script = ExtResource("1_map")
 id = &"madara"
-sounds = Array[ExtResource("2_ent")]([SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die"), SubResource("madara_susanoo_rise"), SubResource("madara_layer_rise_stone"), SubResource("madara_blade_flare"), SubResource("madara_blade_1"), SubResource("madara_layer_boom_1"), SubResource("madara_blade_2"), SubResource("madara_layer_boom_2"), SubResource("madara_blade_3"), SubResource("madara_layer_boom_3"), SubResource("moment_madara_battle_start"), SubResource("moment_madara_turn_start"), SubResource("moment_madara_ultimate_ready"), SubResource("moment_madara_battle_won"), SubResource("madara_layer_deep_1"), SubResource("madara_layer_deep_2"), SubResource("madara_rocks_fall"), SubResource("madara_ult_dark"), SubResource("madara_ult_sink"), SubResource("madara_ult_close"), SubResource("madara_ult_land"), SubResource("madara_ult_touch"), SubResource("madara_ult_crash"), SubResource("madara_ult_crumbs"), SubResource("madara_light_stream"), SubResource("madara_light_run"), SubResource("madara_light_hit"), SubResource("madara_light_last"), SubResource("madara_light_out")])
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die"), SubResource("madara_susanoo_rise"), SubResource("madara_layer_rise_stone"), SubResource("madara_blade_flare"), SubResource("madara_blade_1"), SubResource("madara_layer_boom_1"), SubResource("madara_blade_2"), SubResource("madara_layer_boom_2"), SubResource("madara_blade_3"), SubResource("madara_layer_boom_3"), SubResource("moment_madara_battle_start"), SubResource("moment_madara_turn_start"), SubResource("moment_madara_ultimate_ready"), SubResource("moment_madara_battle_won"), SubResource("madara_layer_deep_1"), SubResource("madara_layer_deep_2"), SubResource("madara_rocks_fall"), SubResource("madara_ult_dark"), SubResource("madara_ult_sink"), SubResource("madara_ult_close"), SubResource("madara_ult_land"), SubResource("madara_ult_touch"), SubResource("madara_ult_crash"), SubResource("madara_ult_crumbs"), SubResource("madara_light_stream"), SubResource("madara_light_run"), SubResource("madara_light_hit"), SubResource("madara_light_rumble"), SubResource("madara_light_last"), SubResource("madara_light_out")])

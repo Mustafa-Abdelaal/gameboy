@@ -3,7 +3,7 @@ extends Node
 ## party places and enemies, with the hero in the last party place. No move is played; the effects start on a still battle.
 ## One picture per moment. Invisible capture only:
 ## tools/screenshot.sh <folder>/last.png res://game/dev/fire_bench.tscn 100000 --out=<folder>
-##     [--plan=breath,wall,move] [--views=battle,front,close] [--at=0.1,0.3] [--hero=madara] [--nohud]
+##     [--plan=breath,wall,move] [--views=battle,front,close,move] [--at=0.1,0.3] [--hero=madara] [--nohud]
 ## --stage=<name in content/stages> = another arena. --cost prints the draw calls and the render time of each view with
 ## and without the effect (on the software renderer: only good for comparing).
 ## `side` and `wide` are far enough for a wall of fire. `battle` is the camera of a turn, `front` one from the side that shows the hero and the whole enemy line, `close` one at
@@ -64,7 +64,7 @@ func _run(hero_id: StringName) -> void:
 	if _args.has("nohud"):
 		_battle.get_node("HUD").visible = false
 	var cameras := {"battle": _battle._camera, "front": _front_camera(actor, foes), "close": _close_camera(actor, foes), "side": _side_camera(actor, foes),
-			"wide": _wide_camera(actor, foes)}
+			"wide": _wide_camera(actor, foes), "move": _move_camera()}
 	var views: PackedStringArray = String(_args.get("views", "battle,front")).split(",")
 	var out: String = _args.get("out", "user://fire_bench")
 	DirAccess.make_dir_recursive_absolute(out)
@@ -86,6 +86,8 @@ func _run(hero_id: StringName) -> void:
 					break
 				await get_tree().process_frame
 				t += get_process_delta_time()
+			if "move" in views:
+				_pose_move(moment, actor, foes, cameras["move"])
 			for view: String in views:
 				(cameras[view] as Camera3D).make_current()
 				_draw(true)
@@ -164,6 +166,39 @@ func _play(item: Array, actor: CombatantView, foes: Array[Node3D], camera: Camer
 	_battle.add_child(player)
 	player.play(schedule, actor, foes[0], foes, camera, [] as Array[Node], 0.0)
 	return player
+
+
+func _move_camera() -> Camera3D:
+	var before := get_viewport().get_camera_3d()
+	var camera := Camera3D.new()
+	add_child(camera)
+	before.make_current()
+	return camera
+
+
+## The view `move`: the hero in his clip and the camera of the light, `t` seconds after its effect started. The stop on the hit is added.
+func _pose_move(t: float, actor: CombatantView, foes: Array[Node3D], camera: Camera3D) -> void:
+	var look := load("res://content/presentation/madara_fire_tsunami.tres") as MadaraFireLook
+	var held := look.hold_seconds if t > look.arrive else 0.0
+	var start := (load("res://content/presentation/fx_schedules/madara_light.tres") as FxSchedule).entries[0].start
+	actor._anim.play(&"custom/Madara_Light_GreatFire")
+	actor._anim.seek(start + t, true)
+	actor._anim.pause()
+	var path := load("res://content/presentation/camera/moves/madara_light.tres") as CameraMove
+	var middle := Vector3.ZERO
+	for foe in foes:
+		middle += foe.global_position / foes.size()
+	var points := {CameraKey.Anchor.ACTOR: actor.global_position, CameraKey.Anchor.TARGET: foes[0].global_position,
+			CameraKey.Anchor.ENEMIES_CENTRE: middle, CameraKey.Anchor.TARGETS_CENTRE: middle, CameraKey.Anchor.PARTY_CENTRE: actor.global_position}
+	var poses: Array[CameraPose] = []
+	var pivots: Array[Vector3] = []
+	for key in path.keys:
+		poses.append(key.pose_for(points[key.anchor], points[key.look_at], (middle - actor.global_position).normalized()))
+		pivots.append(points[key.anchor])
+	var pose := CameraMove.sample(path.keys, poses, pivots, poses[0], start + t + held, path.fps)
+	camera.global_position = pose.position
+	camera.look_at(pose.look)
+	camera.fov = pose.fov
 
 
 ## From in front of the fighters and to the side, the hero and the whole enemy line in one picture.

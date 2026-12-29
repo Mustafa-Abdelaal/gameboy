@@ -50,6 +50,18 @@ Everything up to the fire filling his face shot (move frames 0 to 102) stays. Ne
 | Dying down, 238 to 292 (0.9 s), same shot | none in the anime | no cut | the wall sinks to low flames, then smoke and embers; the enemies fold and catch themselves; the camera slows and stays | the fire's light goes out slowly, the enemies stay sooty and get their colours back |
 | Home, 292 to 312 | none | no cut | the camera eases back to its place for a turn | normal arena |
 
+### Shot table of the light, round 2 (29 December): only what changes
+
+**The one line now:** he fills his chest and steps wide → his head snaps down and the flame fills the picture → that same flame leaves as a thin, hot jet, and the jet throws his upper body back → he leans into it, hands on his knees → where it lands the fire runs over the ground, faster and faster, and throws up a row of black rocks → the wave hits, the picture jolts and stops with the enemies already bent → they fly back, the wall burns over them under a dark orange sky → it sinks, the sky clears → home.
+
+| Shot, frames | Reference | What changes against round 1 |
+|---|---|---|
+| Breath, 48 to 74 | chest wide, shoulders up, head far back | chest and shoulders rise twice as much, the hips rise a little |
+| Stream, 102 to 132 (0.5 s, was 0.37) | 5.8 to 6.4: wide crouch, hands on his knees, thin yellow-white jet, ground nearly white | wide stance taken while only his face is seen; at 103 to 110 the burst throws chest and head back, by 124 he leans into it lower than before; the jet is half as thick and pale yellow; a light from the fire on his front; camera more in front of him |
+| Travel, 132 to 170 | 7.7 to 8.9: a heap of black rocks along the foot, the fire fills three quarters, dusky sky | the camera runs beside and a little behind the front, so the fire's side fills the picture; one round bow of fire without a fold; a heap of black rocks pushed along the foot and more flying; own dark orange sky |
+| Hit, 182 (held 8 frames, was 6) | black and white drawing | the enemies' heavy flinch starts 4 frames earlier, so the stopped picture shows them bent; the camera jolt starts on the hit; a deep rumble under the hit and the wall |
+| Wall and sinking, 197 to 292 | 8.6: oranges, darker at the top | darker crest behind the damage numbers; the pale card behind a boss is off while the fire burns; the sky clears as the wall sinks; the camera looks higher so a tall boss fits |
+
 ## Heavy: the half-body Susanoo (4.0 s, one enemy)
 
 Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers at 0, 32, and two at 84; each beat is worth more than the last, total damage as today.

@@ -19,10 +19,17 @@ const CARD_SHADER := preload("res://game/battle/madara_fire_card.gdshader")
 const BANK_SHADER := preload("res://game/battle/madara_fire_bank.gdshader")
 const FLOOR_SHADER := preload("res://game/battle/madara_fire_floor.gdshader")
 const STREAK_SHADER := preload("res://game/battle/madara_fire_streak.gdshader")
+const SKY_SHADER := preload("res://game/battle/madara_fire_sky.gdshader")
 const SILHOUETTE_SHADER := preload("res://game/battle/madara_fire_silhouette.gdshader")
 ## The sheets of fire, nearest to Madara first: [metres behind the wall's front, width share, height share, how much of
 ## the darker fire behind it is (0 or 1), how far its lower half rolls out]. The first is the low rolling front. Art.
 const SHEETS := [[-0.8, 0.8, 0.45, 0.0, 2.2], [1.2, 1.0, 1.0, 0.0, 1.2], [3.6, 1.06, 1.35, 1.0, 0.4]]  # tune-ok
+## The same while the fire runs over the ground: the low front rolls ahead of the others.
+const RUN_SHEETS := [[1.0, 1.0, 0.42, 0.0, 1.5], [0.0, 0.96, 1.0, 0.0, 0.8], [-1.6, 0.85, 1.4, 1.0, 0.3]]  # tune-ok
+## A running sheet goes on this far past the fire on it.
+const RUN_ROOM := 1.25  # tune-ok
+## Which side of the running fire the camera is on (x of `_aim`): most rocks and streaks fly there.
+const CAMERA_SIDE := -1.0
 ## A sheet is this much larger than the fire on it, for the points of the outer petals.
 const SHEET_ROOM := Vector2(1.6, 1.6)  # tune-ok
 ## The smoke bank: metres behind the wall's front, width share, height share.
@@ -41,7 +48,9 @@ var _look: MadaraFireLook
 var _aim: Node3D  # set on the first frame: the mouth, +Z to the enemies, stays
 var _mats: Array[ShaderMaterial] = []
 var _sheets: Array[MeshInstance3D] = []
-var _flanks: Array[MeshInstance3D] = []  # the two sides of the fire while it runs over the ground
+var _run: Array[MeshInstance3D] = []  # the fire while it runs over the ground, each bent into one round bow
+var _sky: MeshInstance3D
+var _glows: Array = []  # [material, its colour]: the soft light the arena shows behind a dark enemy; no such light in a fire
 var _jet: MeshInstance3D
 var _breath: MeshInstance3D
 var _bank: MeshInstance3D
@@ -81,6 +90,7 @@ func _exit_tree() -> void:
 	_dressed.clear()
 	for shade: Array in _shades:  # where another overlay lies over ours and puts it back later, it shows nothing
 		(shade[0] as ShaderMaterial).set_shader_parameter(&"amount", 0.0)
+	_show_glows(1.0)
 	_tone(Tone.NONE, 0.0)
 
 
@@ -109,11 +119,22 @@ func _build() -> void:
 		m.set_shader_parameter(&"seed", 0.31 * i + 0.07)  # tune-ok
 		m.set_shader_parameter(&"cool", row[3])  # tune-ok
 		m.set_shader_parameter(&"depth", _look.burst_depth)
+		m.set_shader_parameter(&"dark_top", _look.wall_dark_top)
 		_sheets.append(sheet)
-	for i in 2:  # tune-ok
-		var flank := _mesh(_aim, grid, _fire(WALL_SHADER))
-		(flank.material_override as ShaderMaterial).set_shader_parameter(&"seed", 0.43 * i + 0.21)  # tune-ok
-		_flanks.append(flank)
+	for i in RUN_SHEETS.size():
+		var sheet := _mesh(_aim, grid, _fire(WALL_SHADER))
+		var m := sheet.material_override as ShaderMaterial
+		m.set_shader_parameter(&"seed", 0.43 * i + 0.21)  # tune-ok
+		m.set_shader_parameter(&"cool", RUN_SHEETS[i][3])  # tune-ok
+		m.set_shader_parameter(&"swell", 1.0)
+		_run.append(sheet)
+	var ball := SphereMesh.new()
+	ball.radius = _look.sky_radius
+	ball.height = _look.sky_radius * 2.0
+	_sky = _mesh(_aim, ball, _fire(SKY_SHADER))
+	_sky.material_override.render_priority = -100  # behind everything else that is see-through  # tune-ok
+	for key: StringName in [&"colour_sky_low", &"colour_sky_high"]:
+		(_sky.material_override as ShaderMaterial).set_shader_parameter(key, _look.get(key))
 	_jet = _mesh(self, _grid(16, 32), _fire(JET_SHADER))  # tune-ok
 	_jet.top_level = true
 	_breath = _mesh(self, _grid(1, 1), _fire(BREATH_SHADER))
@@ -166,6 +187,10 @@ func _find_fighters() -> void:
 		elif at.z > 3.0:  # tune-ok
 			ahead.append(at.z)
 			_dress(view, _look.enemy_silhouette, false)
+			for glow in view.find_children("BackGlow", "MeshInstance3D", true, false):
+				var m := (glow as MeshInstance3D).material_override as ShaderMaterial
+				if m != null:
+					_glows.append([m, m.get_shader_parameter(&"glow_color")])
 	if not ahead.is_empty():
 		_distance = ahead.reduce(func(a: float, b: float) -> float: return a + b, 0.0) / ahead.size()
 	if breather == null:
@@ -242,11 +267,15 @@ func _show() -> void:
 	for i in _sheets.size():
 		var row: Array = SHEETS[i]
 		var sheet := _sheets[i]
-		sheet.visible = there
 		sheet.position = Vector3(0, _floor_y, front + float(row[0]) * grown)
 		_shape(sheet, Vector2(width * 0.5 * float(row[1]), height * float(row[2])), grown, float(row[2]), float(row[4]), erode)  # tune-ok
 		(sheet.material_override as ShaderMaterial).set_shader_parameter(&"heart", 4.5 * (1.0 - gone) * grown if i == 1 else 0.0)  # tune-ok
-	_show_flanks(front, width, height, grown, there and not standing)
+		sheet.visible = there and standing
+	_show_run(front, width, height, there and not standing)
+	var dusk := smoothstep(l.breath_seconds, l.jet_start, time) * (1.0 - smoothstep(l.break_start, l.break_start + l.tone_out_seconds, time))
+	_sky.visible = dusk > 0.0
+	(_sky.material_override as ShaderMaterial).set_shader_parameter(&"share", dusk * l.sky_share)
+	_show_glows(1.0 - dusk)
 	_show_breath()
 	_show_jet(front, gone)
 	_show_bank(front)
@@ -261,13 +290,18 @@ func _show() -> void:
 	var fm := _floor.material_override as ShaderMaterial
 	fm.set_shader_parameter(&"size", lit)
 	fm.set_shader_parameter(&"hit", Vector2(0, (l.wall_start_ahead if night else front) - _floor.position.z))
-	fm.set_shader_parameter(&"hit_metres", 5.5 if night else lerpf(1.2, 2.6, grown))  # tune-ok
+	fm.set_shader_parameter(&"white", l.stream_white if night else 0.0)
+	fm.set_shader_parameter(&"hit_metres", l.stream_floor if night else lerpf(1.2, 2.6, grown))  # tune-ok
 	fm.set_shader_parameter(&"hit_strength", clampf((time - l.jet_start) / l.jet_seconds - 0.5, 0.0, 1.0) * (1.0 - gone))  # tune-ok
-	fm.set_shader_parameter(&"strength", 0.85 * warm * burning)  # tune-ok
+	fm.set_shader_parameter(&"strength", lerpf(l.travel_floor, 0.85, open) * warm * burning)  # tune-ok
 	for i in _lights.size():
 		_lights[i].position = Vector3((i * 2 - 1) * minf(width, l.debris_width) * 0.22, _floor_y + lerpf(1.6, 3.0, open), front + (1.6 if not standing else 3.0 if time < l.roll_start else -3.5))  # tune-ok
 		_lights[i].light_energy = l.light_energy * hot * (l.night_fire_light if night else 1.0)
 		_lights[i].omni_range = lerpf(l.reach_metres * 0.5, l.debris_width * 0.75, open)  # tune-ok
+	if night:  # the breath lights the one who breathes it, from in front and the camera's side
+		_lights[0].position = Vector3(CAMERA_SIDE * 1.3, 0.3, 1.5)  # tune-ok
+		_lights[0].light_energy = l.stream_light * hot
+		_lights[0].omni_range = 3.5  # tune-ok
 	if time >= l.break_start - 0.25 and not _embers.emitting and time < l.break_start + 0.4:  # tune-ok
 		_embers.emitting = true
 	var him := 1.0 - clampf((time - l.break_start) / l.silhouette_fade, 0.0, 1.0)
@@ -297,10 +331,10 @@ func _front() -> float:
 
 
 ## Gives one sheet of fire its size and its bulge. `grown` = how much of the full wall it is.
-func _shape(sheet: MeshInstance3D, reach: Vector2, grown: float, lean: float, belly: float, erode: float, room_aside := 3.0) -> void:  # tune-ok
+func _shape(sheet: MeshInstance3D, reach: Vector2, grown: float, lean: float, belly: float, erode: float) -> void:
 	var m := sheet.material_override as ShaderMaterial
 	var depth := _look.burst_depth * clampf(grown * 1.6, 0.22, 1.0)  # tune-ok
-	var room := Vector2(room_aside, 4.0) * depth * (1.0 - smoothstep(0.4, 0.9, grown))  # a low fire has lobes larger than itself: without it they end in a straight cut  # tune-ok
+	var room := Vector2(3.0, 4.0) * depth * (1.0 - smoothstep(0.4, 0.9, grown))  # a low fire has lobes larger than itself: without it they end in a straight cut  # tune-ok
 	m.set_shader_parameter(&"reach", reach)
 	m.set_shader_parameter(&"sheet", Vector2(reach.x * 2.0 * SHEET_ROOM.x, reach.y * SHEET_ROOM.y) + Vector2(4, 4) * minf(grown * 2.0, 1.0) + room)  # tune-ok
 	m.set_shader_parameter(&"depth", depth)
@@ -310,19 +344,37 @@ func _shape(sheet: MeshInstance3D, reach: Vector2, grown: float, lean: float, be
 	m.set_shader_parameter(&"erode", erode)
 
 
-## While it runs over the ground the fire is a wedge: seen from the side a flat wall would be a line.
-func _show_flanks(front: float, width: float, height: float, grown: float, there: bool) -> void:
-	for i in _flanks.size():
-		var flank := _flanks[i]
-		flank.visible = there
+## While it runs over the ground the fire is one round bow: its nose ahead, its sides trailing back past the camera, with no fold anywhere.
+func _show_run(front: float, width: float, height: float, there: bool) -> void:
+	for i in _run.size():
+		var sheet := _run[i]
+		sheet.visible = there
 		if not there:
 			continue
-		var side := i * 2.0 - 1.0  # tune-ok
-		var tip := Vector3(side * width * 0.12, _floor_y, front + 0.2)  # tune-ok
-		var back := Vector3(side * width * 0.5, _floor_y, maxf(front - _look.travel_trail, 0.4))  # tune-ok
-		var along := (tip - back).normalized()
-		flank.transform = Transform3D(Basis(along, Vector3.UP, along.cross(Vector3.UP)), (tip + back) * 0.5)  # tune-ok
-		_shape(flank, Vector2(tip.distance_to(back) * 0.6, height * 0.9), grown, 0.0, 0.0, 0.0, 1.0)  # tune-ok
+		var row: Array = RUN_SHEETS[i]
+		var big := height / _look.travel_height_to
+		var bow := Vector2(width * 0.5 * float(row[1]), _trail())  # tune-ok
+		var reach := Vector2(bow.length() * 1.05, height * float(row[2]))  # tune-ok
+		sheet.position = Vector3(0, _floor_y, front + float(row[0]) * big)
+		var m := sheet.material_override as ShaderMaterial
+		m.set_shader_parameter(&"reach", reach)
+		m.set_shader_parameter(&"sheet", Vector2(reach.x * 2.0 * RUN_ROOM, reach.y * SHEET_ROOM.y + 2.0 * big))  # tune-ok
+		m.set_shader_parameter(&"bow_round", Vector3(bow.x, bow.y, RUN_ROOM))
+		m.set_shader_parameter(&"depth", _look.run_depth * big)
+		m.set_shader_parameter(&"lean", _look.run_lean * big)
+		m.set_shader_parameter(&"belly", float(row[4]) * big)
+
+
+## How far the sides of the running fire reach back.
+func _trail() -> float:
+	return _look.travel_trail * lerpf(0.35, 1.0, _ran())  # tune-ok
+
+
+## `share` 1 = as the arena shows it.
+func _show_glows(share: float) -> void:
+	for glow: Array in _glows:
+		var colour: Color = glow[1]
+		(glow[0] as ShaderMaterial).set_shader_parameter(&"glow_color", Color(colour, colour.a * share))
 
 
 ## The battle's look while the fire burns, nearly black around the jet, and back.
@@ -407,10 +459,11 @@ func _build_debris(rng: RandomNumberGenerator) -> void:
 	rock.cull_mode = BaseMaterial3D.CULL_DISABLED
 	rock.albedo_color = ROCK_COLOUR
 	var shapes: Array[ArrayMesh] = []
-	for k in 5:  # tune-ok
+	for k in 7:  # tune-ok
 		var outline := PackedVector2Array()
-		for i in 9:  # tune-ok
-			outline.append(Vector2.from_angle(TAU * i / 9.0) * rng.randf_range(0.12, 0.65))  # tune-ok
+		var corners := 5 + k % 3  # tune-ok
+		for i in corners:
+			outline.append(Vector2.from_angle(TAU * (i + rng.randf_range(-0.25, 0.25)) / corners) * rng.randf_range(0.36, 0.62))  # tune-ok
 		shapes.append(_flat(outline))
 	for i in _look.rock_count:
 		var node := _mesh(_aim, shapes[i % shapes.size()], rock)
@@ -431,9 +484,12 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 	var before := time < l.roll_start  # seen from ahead of the fire: they fly before it, later on the breather's side
 	for r in _rocks:
 		var node: MeshInstance3D = r["node"]
+		if time >= l.travel_start and time < l.open_start:
+			_run_rock(r, front, width)
+			continue
 		var since := time - l.travel_start - float(r["born"]) * l.rock_seconds
 		var age := fposmod(since, l.rock_seconds)  # each one is torn up again and again until the wall breaks
-		var y: float = (float(r["up"]) * age - 6.0 * age * age) * (0.6 if time < l.open_start else 1.0)  # tune-ok
+		var y: float = (float(r["up"]) * age - 6.0 * age * age) * 1.0
 		node.visible = since > 0.0 and time - age < l.break_start and y > -0.1 and (before or (float(r["born"]) < 0.5 and absf(float(r["x"])) > 0.25))  # not in front of the enemies  # tune-ok
 		if not node.visible:
 			continue
@@ -441,18 +497,12 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 		# Torn up where the foot of the fire is at that moment.
 		var z := l.wall_bow * minf(grown * 1.5, 1.0) * (1.0 - x * x)  # tune-ok
 		z += lerpf(-0.8, 1.0, r["born"]) + age * 1.5 if before else -float(r["back"])  # tune-ok
-		if time < l.open_start and float(r["born"]) < 0.75:  # most of them roll along both sides of its foot  # tune-ok
-			var side := -1.0 if x < 0.5 else 1.0  # more of them on the side the camera runs on  # tune-ok
-			var along := absf(x)
-			node.position = Vector3(side * width * lerpf(0.15, 0.56, along) + side * age, _floor_y + 0.1 + maxf(y, 0.0) * 0.4, front - along * l.travel_trail * 0.8 + age * 3.0)  # tune-ok
-			node.rotation = Vector3(0, side * 1.1, float(r["spin"]) * age)  # tune-ok
-			node.scale = Vector3.ONE * float(r["size"]) * lerpf(0.35, 0.9, _ran())  # tune-ok
-			continue
 		node.position = Vector3(x * width * 0.5 + float(r["out"]) * age * minf(grown * 2.0, 1.0), _floor_y + 0.1 + y, front + z)  # tune-ok
 		node.rotation = Vector3(float(r["spin"]) * age * 0.6, 0 if not before else float(r["spin"]) * 0.2, float(r["spin"]) * age)  # tune-ok
-		var size: float = float(r["size"]) * (lerpf(0.3, 0.8, _ran()) if time < l.open_start else 1.0)  # tune-ok
+		var size: float = r["size"]
 		node.scale = Vector3(size, size * 0.7, 1)  # tune-ok
 	var runs := time >= l.travel_start and time < l.open_start
+	var seen := _seen_from()
 	var shoots := runs or (time > l.open_start + 0.1 and time < l.break_start + 0.1)  # tune-ok
 	for i in _streaks.size():
 		var s := _streaks[i]
@@ -464,18 +514,49 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 		var angle: float = s["angle"]
 		var thin := sin(p / 0.75 * PI)  # tune-ok
 		node.set_instance_shader_parameter(&"bend", 1.0 if runs else 0.0)
-		if runs:  # out of the front of the fire, up and ahead, on both sides of it
-			var side := i % 2 * 2.0 - 1.0  # tune-ok
-			var ahead := Vector3(side * 0.25, cos(angle * 0.5 + 0.8), sin(angle * 0.5 + 0.8)).normalized()  # tune-ok
-			var across := ahead.cross(Vector3(side, 0, 0)).normalized()
-			node.transform = Transform3D(Basis(across * float(s["wide"]) * thin * 0.7, ahead * float(s["long"]) * (0.2 + thin) * 0.5, across.cross(ahead)),  # tune-ok
-					Vector3(side * width * 0.35, _floor_y + 0.3, front - 1.5) + ahead * p * (2.0 + height))  # tune-ok
+		if runs:  # out of the side the camera runs on: ahead, up and past the camera
+			var from := absf(angle) / 1.35 * 0.75  # tune-ok
+			var ahead := Vector3(CAMERA_SIDE * (0.25 + 0.5 * float(s["phase"])), 0.1 + 0.9 * absf(sin(angle * 5.0)), 0.9).normalized()  # tune-ok
+			var at := Vector3(CAMERA_SIDE * width * 0.5 * from, _floor_y + 0.4 + height * 0.45 * absf(cos(angle * 7.0)), front - _trail() * from * from) + ahead * p * (3.0 + height)  # tune-ok
+			var across := ahead.cross(seen - at).normalized()
+			var big := l.streak_size * height / l.travel_height_to * (0.45 if i % 3 > 0 else 1.0)  # one in three is large  # tune-ok
+			node.transform = Transform3D(Basis(across * float(s["wide"]) * thin * big, ahead * float(s["long"]) * (0.2 + thin) * big * 0.6, across.cross(ahead)), at)  # tune-ok
 			continue
 		var way := Vector3(sin(angle), cos(angle), 0)
 		var far := height * (0.2 + p * 1.3)  # tune-ok
 		node.position = Vector3(0, _floor_y + 0.6, front - 2.9) + way * far  # tune-ok
 		node.rotation = Vector3(0, 0, -angle)
 		node.scale = Vector3(float(s["wide"]) * thin, float(s["long"]) * (0.4 + thin), 1)  # tune-ok
+
+
+## The row of rocks along the foot of the running fire, on the camera's side and around its nose: most of them lie in it as one dark heap
+## that is pushed along, the others are torn out and fly. All are turned to the camera.
+func _run_rock(r: Dictionary, front: float, width: float) -> void:
+	var l := _look
+	var node: MeshInstance3D = r["node"]
+	var along: float = (float(r["x"]) + 1.0) * 0.5 * 1.15 - 0.15  # a few past the nose  # tune-ok
+	var foot := Vector3(CAMERA_SIDE * width * 0.5 * along, _floor_y, front + 0.9 - _trail() * along * along)  # tune-ok
+	var size: float = float(r["size"]) * l.run_rock_size * lerpf(0.45, 1.0, _ran())  # tune-ok
+	var turn: float = r["spin"]
+	var out := Vector3(CAMERA_SIDE, 0, 0.4)  # tune-ok
+	if float(r["born"]) < l.run_rock_heap:
+		foot += out * (float(r["back"]) - 2.0) * 0.18 + Vector3.UP * size * (0.1 + 0.12 * sin(time * 22.0 + turn * 3.0))  # tune-ok
+	else:
+		var age := fposmod(time + float(r["born"]) * 7.0, l.run_rock_seconds)  # tune-ok
+		var up: float = 1.5 + float(r["up"]) * 0.75  # tune-ok
+		foot += out * age * float(r["back"]) + Vector3(0, up * age - 6.0 * age * age, 0)  # tune-ok
+		size *= 0.55  # tune-ok
+		turn *= 1.0 + age
+	node.visible = time > l.travel_start and foot.y > _floor_y - 0.2  # tune-ok
+	var camera := get_viewport().get_camera_3d()
+	var facing := _aim.global_basis.inverse() * camera.global_basis if camera != null else Basis.IDENTITY
+	node.transform = Transform3D(facing.orthonormalized() * Basis(Vector3.BACK, turn) * Basis.from_scale(Vector3(size, size * 0.85, 1)), foot)  # tune-ok
+
+
+## Where the camera is, seen from the fire.
+func _seen_from() -> Vector3:
+	var camera := get_viewport().get_camera_3d()
+	return _aim.to_local(camera.global_position) if camera != null else Vector3.UP
 
 
 ## A flat shape in the XY plane from its outline, which every point must see from the middle.

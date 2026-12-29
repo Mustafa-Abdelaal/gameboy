@@ -10,7 +10,9 @@ RATE = 44100
 SOUNDS = {
     "light_stream": (1.0, 0.03, 0.5, [("nuns1_battle_12", 0.0, 0.9, 1.0), ("nuns1_battle_63", 0.0, 0.8, 0.6), ("nuns1_hugebtl_31", 0.12, 1.0, 0.8)]),
     "light_run": (1.2, 0.9, 0.04, [("nuns1_hugebtl", 0.0, 0.8, 1.0), ("nuns1_hugebtl_27", 0.1, 0.8, 0.8), ("nuns1_battle_63", 0.0, 0.6, 0.8)]),
-    "light_hit": (2.4, 0.0, 1.3, [("nuns1_hugebtl_21", 0.0, 0.6, 1.0), ("nuns1_hugebtl_31", 0.0, 0.8, 0.7), ("nuns1_battle_125", 0.03, 0.6, 0.8)]),
+    "light_hit": (2.4, 0.0, 1.3, [("nuns1_hugebtl_21", 0.0, 0.6, 1.0), ("nuns1_hugebtl_31", 0.0, 0.8, 0.7), ("nuns1_battle_125", 0.03, 0.6, 0.8), ("nuns1_hugebtl_21", 0.0, 0.35, 1.0)]),
+    # Deep and long, under the hit and the burning wall.
+    "light_rumble": (3.0, 0.02, 1.6, [("nuns1_hugebtl", 0.0, 0.42, 1.0), ("nuns1_hugebtl_27", 0.2, 0.4, 0.8), ("nuns1_battle_63", 0.0, 0.4, 0.9), ("nuns1_battle_12", 0.9, 0.45, 0.6)]),
     "light_last": (1.8, 0.0, 1.0, [("nuns1_battle_125", 0.0, 0.75, 1.0), ("nuns1_hugebtl_3", 0.0, 0.8, 0.6)]),
     "light_out": (1.6, 0.1, 1.1, [("nuns1_hugebtl_32", 0.0, 0.75, 0.6), ("nuns1_hugebtl_5", 0.1, 0.7, 1.0), ("nuns1_battle_63", 0.0, 0.5, 0.35)]),
 }

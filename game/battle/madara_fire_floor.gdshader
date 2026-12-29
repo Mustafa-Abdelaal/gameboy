@@ -13,6 +13,8 @@ uniform vec2 hit = vec2(0.0);
 uniform float hit_metres = 1.0;
 uniform float hit_strength = 0.0;
 uniform float strength = 0.0;
+// How white it burns where the stream lands (0 = the fire's own pale yellow).
+uniform float white = 0.0;
 
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
@@ -23,6 +25,6 @@ void fragment() {
 	float hot = (1.0 - smoothstep(0.15, 1.0, length(from) / hit_metres + (n - 0.5) * 0.35)) * hit_strength;
 	vec3 c = mix(colour_deep, colour_orange, smoothstep(0.4, 0.8, n));
 	c = mix(c, colour_gold, smoothstep(0.1, 0.4, hot));
-	ALBEDO = mix(c, colour_core * 1.4, smoothstep(0.3, 0.65, hot));
+	ALBEDO = mix(c, mix(colour_core * 1.4, vec3(1.9, 1.75, 1.45), white), smoothstep(0.3, 0.65, hot));
 	ALPHA = clamp(max(lit, hot * 1.6), 0.0, 1.0);
 }
