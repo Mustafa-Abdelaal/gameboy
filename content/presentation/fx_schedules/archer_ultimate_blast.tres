@@ -25,7 +25,7 @@ attach = 6
 script = ExtResource("entry")
 scene = ExtResource("blink_scene")
 start = 1.180
-seconds = 0.420
+seconds = 0.340
 attach = 5
 
 [sub_resource type="Resource" id="after"]

@@ -65,6 +65,8 @@ ENEMY_SHOT = [  # second, x, y, z from the enemy, his place in the picture, roll
     (7.00, -0.32, 0.29, -12.84, 0.615, 0.690, 3.96, 46.1), (HIT1 + 0.06, -0.33, 0.26, -12.0, 0.560, 0.735, 3.8, 46.1), (WAVE2 - 0.08, -0.34, 0.24, -11.7, 0.550, 0.745, 3.7, 46.1),
     (WAVE2 + 0.06, -0.35, 0.24, -10.7, 0.545, 0.755, 3.6, 46.1), (WAVE3 - 0.10, -0.35, 0.24, -10.4, 0.545, 0.755, 3.6, 46.1), (WAVE3 + 0.08, -0.36, 0.25, -7.9, 0.540, 0.730, 3.6, 46.1),
     (HUSH, -0.36, 0.25, -7.7, 0.540, 0.735, 3.6, 46.1), (HUSH + 0.15, -0.37, 0.22, -13.2, 0.530, 0.800, 3.8, 47.0), (HIT2, -0.37, 0.20, -13.6, 0.530, 0.805, 3.9, 47.0)]
+OPENS = FULL + 0.25           # his eyes start shut and open here
+QUAKE = [(HIT2, 0.050, 0.30), (FIRE + 0.10, 0.035, 0.45)]   # the far picture jumps up and down: second, share of the look, how fast it dies
 KICKS = [(HIT1, 0.020), (WAVE2, 0.035), (WAVE3, 0.055)]  # the picture jumps up by this share, and is back in a few pictures
 FAR = frame(HIT2) + 1        # under the first drawing the camera stands far back, where Star Rail films the fire from
 HSR_FAR, LAST = 398, frame(HOME) + 6
@@ -98,7 +100,9 @@ def camera():
         elif i >= FAR:
             j = min(HSR_FAR + i - FAR, len(fov) - 1)
             x, y, z = pos[j]
-            out.append(([x, y + FAR_UP, z], look[j], roll[j], fov[j], body[HSR_FAR]))
+            a, b, c = look[j]
+            b += sum(k * math.exp(-(t - at) / fade) * math.cos((t - at) * 62) for at, k, fade in QUAKE if t >= at)
+            out.append(([x, y + FAR_UP, z], [a, b, c], roll[j], fov[j], body[HSR_FAR]))
         elif t >= 7.0:
             x, y, z, sx, sy, r, v = along(ENEMY_SHOT, t)
             sy += sum(k * math.exp(-(t - at) / 0.06) for at, k in KICKS if t >= at)
@@ -122,7 +126,7 @@ SCHEDULES = {
     "": [("splash", 0.0, 0.8, 3), ("flames", 0.6, 1.53, 0), ("lights", FULL, SKY_CUT - FULL, 0), ("sky_swords", 3.27, 2.75, 5), ("streaks", 3.27, 2.75, 3), ("sweep", 6.03, 0.8, 5),
          ("rain_first", ENEMY - 0.06, HIT2 - ENEMY + 0.3, 6)],
     "_rain": [("rain", 0.0, HIT2 - HIT1 + 0.3, 6), ("blade", HUSH - HIT1 - 0.05, HOME - HUSH + 0.07, 6)],
-    "_blast": [("flare", 0.0, 0.5, 5), ("blast", FIRE - HIT2, HOME - FIRE + 0.02, 6), ("blink", HOME - HIT2 - 0.14, 0.42, 5), ("after", HOME - HIT2, 1.1, 6)],
+    "_blast": [("flare", 0.0, 0.5, 5), ("blast", FIRE - HIT2, HOME - FIRE + 0.02, 6), ("blink", HOME - HIT2 - 0.14, 0.34, 5), ("after", HOME - HIT2, 1.1, 6)],
 }
 
 
@@ -151,6 +155,7 @@ CUES = [
     (0.0, "charge", 0, ""), (0.0, "takeover", 0, ""), (0.0, "camera_move", 0, named("archer_ult_face")), (0.0, "clip", 0, named("imported/Ani_Skill03_Ready")),
     (0.0, "fx_schedule", 0, named("archer_ultimate")), (0.0, "sfx", 0, named("archer_ult_mark")),
     (FULL, "clip", 0, named("imported/Ani_Skill03_Full")), (FULL, "sfx", 0, named("archer_ult_cast")),
+    (FULL, "face", 0, named("blink") + "\ncut = true"), (OPENS, "face", 0, named("determined")),
     (FACE_ENDS, "set", 0, 'name = &"unlimited_blade_works"\npath = PackedStringArray("%d open", "%d idle", "%d sky", "%d>%d field")' % tuple(f(s) - f(HIT1) for s in (FACE_ENDS, 2.833, SKY_CUT + 0.017, ARM + 0.017, HOME + 0.1))),
     (FACE_ENDS, "hide", 0, ""), (BEHIND, "gust", 0, 'name = &"away"\namount = 1.0\nframes = 36\nwho = 1'),
     (ARM, "show", 0, ""),
@@ -166,7 +171,7 @@ CUES = [
     (HIT2, "fx_schedule", 2, named("archer_ultimate_blast")), (HIT2, "hitstop", 2, "frames = 4"), (HIT2, "sfx", 2, named("archer_ult_pierce")), jolt(HIT2, 2, 1.5, 60),
     (HIT2, "react", 2, named("launch")), (HIT2, "path", 2, way(HIT2, [(HIT2 + 0.03, "away 0.8"), (FIRE, "up 1.0 away 0.6 out"), (FIRE + 0.3, "up 3.0 toward 0.6 spin 0.7 out"), (FIRE + 0.75, "toward 1.6 spin 1 fall"), (HOME + 0.45, "toward 1.7 spin 1"), (HOME + 1.0, "home in_out")])),
     light(FIRE, 2, "fire", 2.0, 0, ["in 2", "hold 20", "out 38"]), (HIT2 + 0.08, "hide", 2, "who = 1"),
-    (HOME, "camera_shot", 2, named("cut_home")), (HOME, "show", 2, "who = 1"), (HOME + 0.034, "return", 2, ""), (HOME + 0.45, "react", 2, named("get_up")),
+    (HOME, "camera_shot", 2, named("cut_home")), (HOME, "show", 2, "who = 1"), (HOME + 0.034, "return", 2, ""), (HOME + 0.3, "react", 2, named("get_up")),
 ]
 BEATS = [("windup", 0, FULL), ("face", FULL, FACE_ENDS), ("world", FACE_ENDS, SKY_CUT), ("swords", SKY_CUT, ARM), ("sweep", ARM, HIT1 - 0.3), ("rain", HIT1 - 0.3, HUSH), ("hush", HUSH, HIT2), ("fireball", HIT2, HOME), ("return", HOME, HOME + 0.25)]
 

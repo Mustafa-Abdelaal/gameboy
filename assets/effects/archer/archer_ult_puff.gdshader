@@ -45,7 +45,7 @@ void fragment() {
 	float body = puff * round_edge;
 	float eaten = smoothstep(0.35, 1.0, age) * 0.75;
 	float shape = smoothstep(eaten, eaten + soft, body * (0.6 + grain * 0.8));
-	float fire = heat * (1.0 - age * cooling) + (body - 0.5) * 1.1 + (grain - 0.5) * 0.5;
+	float fire = min(heat, heat * (1.0 - age * cooling)) + (body - 0.5) * 1.1 + (grain - 0.5) * 0.5;
 	vec3 color = mix(smoke * (0.5 + body), warm, smoothstep(0.12, 0.32, fire));
 	color = mix(color, hot * strength, smoothstep(0.32, 0.55, fire));
 	color = mix(color, white_hot * strength * 1.25, smoothstep(white_from, white_from + 0.3, fire));

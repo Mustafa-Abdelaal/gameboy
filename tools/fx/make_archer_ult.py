@@ -326,8 +326,8 @@ def sweep():
         s.track(name + ":visible", [0.0, 0.7], ["true", "false"], 1)
         s.node("Trail", ["transform = " + basis_text([0, 0, 0.38], [0, 3.6, 0], [-1, 0, 0], [0.05, -0.2, 0]), "material_override = " + trail,
                          "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.8", "mesh = " + q], parent=name)
-    lamp(s, "Sunset", (1.6, 1.3, -3.6), (1.0, 0.42, 0.08), 16.0, [(0.0, 0.7), (0.3, 1.0), (0.7, 1.0)])
-    lamp(s, "Swords", (-1.5, 0.6, -0.9), (0.1, 0.5, 1.0), 9.0, [(0.0, 0.3), (0.35, 1.0), (0.7, 1.0)])
+    lamp(s, "Sunset", (-1.7, 1.0, -3.4), (1.0, 0.42, 0.08), 16.0, [(0.0, 0.7), (0.3, 1.0), (0.7, 1.0)])
+    lamp(s, "Swords", (1.9, 0.0, -2.9), (0.1, 0.5, 1.0), 7.0, [(0.0, 0.3), (0.35, 1.0), (0.7, 1.0)])
     wipe = screen(s, "Wipe", "archer_ult_wipe.gdshader", share="0.0")
     s.track(wipe + ":material:shader_parameter/share", [0.0, 0.57, 0.8], ["0.0", "0.0", "1.0"])
     s.track(wipe + ":visible", [0.0, 0.57], ["false", "true"], 1)
@@ -382,8 +382,8 @@ def lights():
     """Orange from the burning sky on one side of him, blue from his own magic on the other, until the camera leaves him."""
     s = Scene("archer_ult_lights", SKY_CUT - FULL, "ArcherUltLights")
     dome, end = FACE_ENDS - FULL, SKY_CUT - FULL
-    lamp(s, "Orange", (1.5, 1.9, -0.5), (1.0, 0.42, 0.1), 9.0, [(0.0, 0.0), (0.35, 0.6), (dome, 1.0), (end, 1.0)])
-    lamp(s, "Blue", (-1.4, 1.2, 0.8), (0.1, 0.45, 1.0), 7.0, [(0.0, 0.5), (0.35, 0.8), (dome, 1.3), (end, 0.9)])
+    lamp(s, "Orange", (1.3, 2.0, -1.3), (1.0, 0.42, 0.1), 5.0, [(0.0, 0.0), (0.35, 0.15), (dome - 0.02, 0.25), (dome, 1.0), (end, 1.0)])
+    lamp(s, "Blue", (-1.3, 1.6, -1.0), (0.1, 0.45, 1.0), 5.0, [(0.0, 0.3), (0.35, 0.3), (dome - 0.02, 0.4), (dome, 1.3), (end, 0.9)])
     s.write()
 
 
@@ -403,7 +403,7 @@ def fall(name, begin, length, beams, seed):
     s = Scene("archer_ult_" + name, length, "ArcherUltRain")
     rnd = random.Random(seed)
     q, noise = quad(s), tex(s, "Eff_Noise_106")
-    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="2.0", core=col(0.7, 0.98, 1.0), sheath=col(0.0, 0.82, 1.25), haze=col(0.01, 0.3, 1.05)),
+    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="1.6", core=col(0.45, 0.96, 1.0), sheath=col(0.0, 0.8, 1.15), haze=col(0.0, 0.3, 0.9)),
            [rows([b["wide"], 0, 0], b["up"], [0, 0, 1], b["foot"]) + [b["at"] - begin, b["stay"], b["seed"], 0] for b in beams])
     mat = steel(s, False)
     eye = [0.35, 0.25, 11.0]
@@ -453,13 +453,13 @@ def rain():
     """Wave two is dense, wave three comes from every side and all of it runs into the enemy."""
     rnd = random.Random(12)
     beams = []
-    for i in range(18):
+    for i in range(24):
         foot = ring(rnd, 0.5, 3.4)
-        beams.append(beam(rnd, WAVE2 - 0.08 + 0.16 * i / 17, foot, foot[0] * 0.22 + rnd.uniform(-0.3, 0.3), rnd.uniform(0.1, 0.5), 22, rnd.uniform(1.2, 2.1), rnd.uniform(0.13, 0.2)))
-    for i in range(34):   # the lean goes from flat on the left to flat on the right, so they close on him like a fan
-        side = math.tan(math.radians(-68 + 136 * ((i * 13) % 34) / 33))
+        beams.append(beam(rnd, WAVE2 - 0.08 + 0.16 * i / 23, foot, foot[0] * 0.22 + rnd.uniform(-0.3, 0.3), rnd.uniform(0.1, 0.5), 22, rnd.uniform(0.5, 2.2), rnd.uniform(0.13, 0.2)))
+    for i in range(45):   # the lean goes from flat on the left to flat on the right, so they close on him like a fan
+        side = math.tan(math.radians(-68 + 136 * ((i * 13) % 45) / 44))
         foot = ring(rnd, 0.25, 0.8) if i % 4 else ring(rnd, 1.0, 2.4)
-        beams.append(beam(rnd, WAVE3 - 0.10 + 0.19 * i / 33, foot, side, rnd.uniform(0.05, 0.5), 22, rnd.uniform(1.3, 2.4), rnd.uniform(0.12, 0.19)))
+        beams.append(beam(rnd, WAVE3 - 0.10 + 0.19 * i / 44, foot, side, rnd.uniform(0.05, 0.5), 22, 2.6 if i % 6 == 0 else rnd.uniform(0.5, 1.6), rnd.uniform(0.12, 0.19)))
     s = fall("rain", HIT1, HIT2 - HIT1 + 0.3, beams, 6)
     pool = s.material("pool", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.2, 0.75, 1.0), halo=col(0.03, 0.22, 1.0))
     s.node("Pool", ["transform = " + basis_text([24, 0, 0], [0, 0, -18], [0, 1, 0], [0, 0.03, 0]), "material_override = " + pool, "cast_shadow = 0",
@@ -526,10 +526,10 @@ def flare():
 
 def blink():
     """A blink of black that hides the way back to the arena."""
-    s = Scene("archer_ult_blink", 0.42, "ArcherUltBlink")
+    s = Scene("archer_ult_blink", 0.34, "ArcherUltBlink")
     dark = screen(s, "Dark", "archer_ult_blink.gdshader", share="0.0")
-    s.track(dark + ":visible", [0.0, 0.42], ["true", "false"], 1)
-    s.track(dark + ":material:shader_parameter/share", [0.0, 0.12, 0.18, 0.42], ["0.0", "1.0", "1.0", "0.0"])
+    s.track(dark + ":visible", [0.0, 0.34], ["true", "false"], 1)
+    s.track(dark + ":material:shader_parameter/share", [0.0, 0.12, 0.17, 0.34], ["0.0", "1.0", "1.0", "0.0"])
     s.write()
 
 
