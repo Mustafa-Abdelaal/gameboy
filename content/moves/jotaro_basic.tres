@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"jotaro_basic"
-display_name = "Star Platinum"
-description = "His stand lands one straight punch on one enemy."
+display_name = "Jotaro's Punch"
+description = "Jotaro himself lands one straight punch on one enemy."
 kind = 0
 skill_point_change = 1
 energy_gain = 24

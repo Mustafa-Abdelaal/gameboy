@@ -71,6 +71,13 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A fire drawn on a flat sheet shows the sheet's straight edges when it sinks.** Leave room above and beside the flames and fray the edge in the shader (`madara_fire_wall.gdshader`).
 - **To see a move's real length, film it against `flame_reaver` alone:** he neither breaks nor blocks. Each weakness break adds about 0.5 s of slow motion.
 
+**Jotaro's basic, run 1 (29 December): one plain punch.** Join file: `pipeline/jotaro/recipes/Jotaro_Basic_Punch.move.json`.
+- **Take the wind-up of one clip and the blow of another,** and put the change on the held pose, where nobody sees it. `blend` counts AFTER its own part.
+- **Stock punches bring a boxer's guard:** both fists at the face, also on landing. An `arms` recipe with the left arm alone, or both hanging, takes it away (`Arms_LeftAtChest`, `Arms_HangLoose`).
+- **An `over` recipe gives a stock blow its weight:** hips 10 cm down and spine 8 degrees forward on the hit. Twice that much brought the fist down to hip height.
+- **The heavy hit's white enemy swallows a white burst.** `amount` 0.3 on the `flash` cue leaves him grey and the star readable; the dark outline is the same star, bigger, behind it (`ink_burst`).
+- **Film the burst's height against a crouched enemy.** On the chest point it sat half a metre under the fist, on the fist (`on = &"hand"`) it hit the air above him; the chest point with `offset` 0.22 m up touches both.
+
 **Madara's ultimate, rebuilt (29 December).** Film: `reports/morning/2026-12-29/madara_ultimate.mp4`; table and scripts: `pipeline/madara/ultimate/`.
 - **Keep one list of shots (name, start, end) and derive everything from it:** scenery, cameras, cues, sounds (`SHOTS` in `make_set.py`). Making one shot 0.6 s longer was then one edit. The second a number was typed twice, a shot showed bare rock or an empty arena for a few pictures.
 - **Huge = it never fits the picture, and something small stands under it.** A ball seen whole looks like a ball, however many metres it is. Let the camera tilt up slower than the eye wants, and keep columns or people at the bottom edge as long as possible.

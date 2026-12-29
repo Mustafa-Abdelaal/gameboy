@@ -211,10 +211,12 @@ func test_one_that_only_comes_in_moves_is_gone_after_a_broken_off_move(timeout :
 	assert_bool(await _is_gone(_hero(battle).companion())).is_true()
 
 
-func test_every_move_of_jotaro_brings_in_the_stand() -> void:
+func test_the_stand_comes_in_every_move_of_jotaro_but_his_own_punch() -> void:
 	var skin: SkinData = Content.registry.character(&"jotaro").default_skin
 	assert_bool(skin.companion.only_in_moves).is_true()
-	for move: StringName in [&"jotaro_basic", &"jotaro_light", &"jotaro_heavy", &"jotaro_ultimate"]:
+	var own_punch: Array = skin.timelines[&"jotaro_basic"].cues.filter(func(c: TimelineCue) -> bool: return c.kind == &"companion")
+	assert_array(own_punch).is_empty()
+	for move: StringName in [&"jotaro_light", &"jotaro_heavy", &"jotaro_ultimate"]:
 		var cues: Array = skin.timelines[move].cues.filter(func(c: TimelineCue) -> bool: return c.kind == &"companion")
 		assert_int(cues.size()).is_equal(1)
 		assert_array(CompanionPath.parse(cues[0].path).problems).is_empty()
