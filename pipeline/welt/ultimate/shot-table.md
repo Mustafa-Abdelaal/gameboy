@@ -13,7 +13,7 @@ times and writes the timeline, the effect schedules and the cameras from them: c
 |---|---|---|---|---|---|
 | 1 Splash | 0.10-1.28 | drawn picture | creeps closer | lightning runs over the card | pink light |
 | 2 Gather (side) | 1.18-2.45 | `Skill03_Ready`: hands on the planted cane | slides in along his side | one thin pink ribbon sweeps past twice, violet lightning at the cane, pink light on his coat | pink light |
-| 3 Thrust (low, tilted) | 2.45-3.43 | `Skill03`: hand shoots out at 2.95-3.05 (release) | from below, sinks and rolls on | bolts from the hand, real colours, pink light grows | cut on the brightest picture: the flare |
+| 3 Thrust (low, tilted) | 2.45-3.43 | `Skill03`: hand shoots out at 2.95-3.05 (release) | from below, sinks and rolls on | bolts from the hand, his real colours kept dark, the cane glows pink along its whole length (`cane_pink`, made by `build.py` from the red one) | cut on the brightest picture: the flare |
 | 4 Hole | 3.43-4.85 | the enemy is dragged in | falls in, rolls | flare becomes the ring; rocks spiral in | the ring's middle |
 | 5 Fall | 4.85-5.98 | none (us) | races down the tunnel | streaks, flame, white at most 0.15 s, black 3 pictures | white, black, first sliver of the cut |
 | 6 Slash | 5.98-6.90 | none | small tremble | ragged cut, rock inside, sparks | the pink-white line |
@@ -34,8 +34,9 @@ Times: ours / reference, in film seconds.
 
 | Shot | Time (ours / ref) | What is still different | What it would take |
 |---|---|---|---|
-| 7 Cane before the snap | 8.6-8.85 / 9.37-9.5 | He holds the glowing cane level at shoulder height; in the reference it stands upright beside him | the original moves the cane on its own there: a separate cane track, which our clips don't have |
+| 7 Cane before the snap | 8.5-8.85 / 9.37-9.5 | He holds the glowing cane level at shoulder height; in the reference it stands upright beside him | the original moves the cane on its own there: a separate cane track, which our clips don't have |
 | 7 Coat | 7.1-7.5 / 7.6-7.9 | The coat's tail hardly flies up behind the dark figure | cloth movement in the clip or a wind kick on his coat bones |
-| 3 Thrust | 2.5-3.1 / 2.6-3.1 | At first the cane is tucked behind his arm; the reference shows it big from the lower left corner the whole time | another camera angle for `low`, or another start pose |
-| 7 Red line | 7.4-8.9 / 8.06-9.45 | One straight glowing line; the reference has two or three strands, darker | more layers in `welt_ult_scar_look.tres` |
+| 3 Thrust, end | 3.2-3.42 / 3.2-3.4 | His head is out of the picture and the arm hides the hand; the reference keeps face, hand and cane in view | another end for the `low` camera in `build.py` |
+| 3 Thrust, start | 2.45-2.75 / 2.5-2.7 | The cane is still half behind his arm; from 2.8 s it comes big from the lower left corner, as in the reference | another start pose |
+| 8 Blast | 8.98-9.1 / 9.7-9.8 | Clean white spikes on black, then shards; the reference is one blurred magenta-white smear | blur in `welt_blast_plate.gdshader` |
 | Arena | 1.3-2.4, 7.4-9.7 | Lighter and browner than the reference's night | the arena's own light; not changed for one move |
