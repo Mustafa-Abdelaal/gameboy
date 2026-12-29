@@ -71,6 +71,14 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A light trail needs its own small shape.** The ready-made blade trail became a huge blue wave on a shield; a thin crescent 0.3 s long (`assets/effects/mash/sweep_arc.tscn`) shows the swing and leaves nothing behind.
 - **Pick the film's enemy by weakness.** A two-hit move on an enemy weak to it breaks its guard, and the shared "Weakness Break" shot covers the second hit.
 
+**Flame Reaver's drop, round two (29 December): how a landing gets heavy.** Same script; the shaders are `assets/effects/flame_reaver/drop_*.gdshader`.
+- **Nobody sees a small fast shake under a white glow.** Let the camera jump once on the picture of the blow (0.5 m of look height, 7 degrees of roll), stop the whole world there for 0.2 s (`speed` cue 0.15, 1 frame), then three slow swings, each smaller. All of it as camera rows, not as a `shake`.
+- **Put the burst BEHIND the fighters.** A sheet turned to the camera and pushed 2 m away from it (`behind` in `drop_burst.gdshader`) can fill the picture and hides nobody. Streaks of noise along the ray look like Star Rail; even spikes look like a comic.
+- **Big arcs are bands drawn for one camera.** Give the middle line in metres right, up and near as that camera sees it (`picture()` and `ribbon()`), with 8 rows across, or the lines inside come out as saw teeth.
+- **An area move: `marked_only` on a cue** throws only the hero the move was aimed at; the others get a short push with a stop in it.
+- **Noise that tears along straight lines on a big sheet** is the shared `gfx_noise`; `drop_noise.gdshaderinc` counts in whole numbers and does not.
+- **Stones: small, many, fast.** Big ones (0.7 m) with little speed lie in a heap of flat pyramids round his feet and hide the bent knees. At most 0.34 m, thrown at 17 m/s.
+
 **Madara's heavy, run 2 (29 December): the weight.** Same plan file, "Shot table of run 2".
 - **Throw the enemy TOWARD the camera.** Thrown 4 m he stayed tiny among the stones; 6 m with a 2.4 m arc makes him clearly bigger in the picture (last `path` cue in `madara_heavy.tres`). Heavy bosses get a smaller push by themselves.
 - **When the shake is already at its limit, kick by hand:** camera keys 2 to 4 frames apart, 5 to 7 degrees of roll one way, then less the other way, with the look point thrown down and up (`susanoo_fall.tres`).

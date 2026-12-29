@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sink.tscn" id="fr_sink"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_mark.tscn" id="fr_mark"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_omen.tscn" id="fr_omen"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_drop_sky.tscn" id="fr_drop_sky"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_halo.tscn" id="fr_halo"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_fall.tscn" id="fr_fall"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_drop_edge.tscn" id="fr_drop_edge"]
@@ -21,15 +22,15 @@ offset = Vector3(0, 0, -2.175)
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("fr_mark")
-start = 1.8
-seconds = 1.88
+start = 1.44
+seconds = 1.77
 attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("fr_omen")
-start = 2.4
+start = 2.05
 seconds = 0.75
 attach = 1
 upright = true
@@ -38,31 +39,40 @@ scale = 1.9
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
-scene = ExtResource("fr_halo")
-start = 2.5
-seconds = 1.08
+scene = ExtResource("fr_drop_sky")
+start = 2.05
+seconds = 1.043
 attach = 1
 upright = true
 offset = Vector3(0, 15.2, -8.1)
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
+scene = ExtResource("fr_halo")
+start = 2.15
+seconds = 0.96
+attach = 1
+upright = true
+offset = Vector3(0, 15.2, -8.1)
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
 scene = ExtResource("fr_fall")
-start = 3.25
-seconds = 0.46
+start = 2.83
+seconds = 0.41
 attach = 4
 upright = true
 bone = &"Hips"
 
-[sub_resource type="Resource" id="e5"]
+[sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
 scene = ExtResource("fr_drop_edge")
-start = 2.63
-seconds = 2.0
+start = 2.26
+seconds = 1.9
 attach = 4
 upright = false
 bone = &"WeaponA_01_JNT"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])

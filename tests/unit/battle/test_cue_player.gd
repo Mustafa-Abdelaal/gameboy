@@ -294,3 +294,22 @@ func test_editing_a_cue_frame_in_the_shipped_timeline_moves_its_time() -> void:
 			cue.frame = 2  # tune-ok
 	var after: float = stop_at.call(tl)
 	assert_float(after - before).is_equal_approx(CuePlayer.seconds(2, tl.fps), 0.0001)  # tune-ok
+
+
+## A blast that throws the marked hero and only pushes the others: the cue skips every blow on somebody else.
+func test_a_marked_only_cue_acts_on_the_one_the_move_was_aimed_at() -> void:
+	var player: CuePlayer = auto_free(CuePlayer.new())
+	var marked := Combatant.new()
+	var other := Combatant.new()
+	var view: CombatantView = auto_free(CombatantView.new())
+	player._action = BattleEvent.new(BattleEvent.Type.ACTION_USED)
+	player._action.targets.assign([marked, other])
+	var cue := TimelineCue.new()
+	cue.kind = &"path"
+	cue.scope = TimelineCue.Scope.FIRST_HIT
+	for only in [false, true]:
+		cue.marked_only = only
+		for unit: Combatant in [marked, other]:
+			var blow := BattleEvent.new(BattleEvent.Type.DAMAGE_DEALT)
+			blow.target = unit
+			assert_int(player._bodies(cue, blow, 0, null, view).size()).is_equal(0 if only and unit == other else 1)

@@ -119,6 +119,9 @@ enum Place { TARGET, ACTOR, ENEMY_CENTRE, EACH_ENEMY }
 @export var own_shake: bool
 ## Path, hide, show, gust, look, wear, blade, steer: whose body.
 @export var who: Who = Who.TARGET
+## Path, hide, show, gust, look, wear, blade, react on a TARGET: only when this blow hits the one the move was aimed at.
+## For a blast that throws the marked hero and only pushes the others.
+@export var marked_only: bool
 ## Path: the points, one line each, see BodyPath, e.g. "6 up 1.1 away 0.4 rise" and last "40 home". An attacker's path may
 ## begin with "for 11.5", the distance it was planned for; the battle then fits it to the real distance.
 ## Prop: what the thing does, one line each, see PropPath, e.g. "-11.5 appear R_hand 0.03 0.12". Its frames count from the hit.

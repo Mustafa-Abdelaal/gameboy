@@ -72,11 +72,12 @@ not the recorded one: that one was made for a scene of another size and lost him
 The move is `flame_reaver_drop`, shown to the player as "Sunken Star". One script writes its timing, camera and effects:
 `pipeline/flame_reaver/skill05/build.py`; the moments with their times are in `shot-table.md` beside it.
 
-- **What happens:** the floor opens and takes him, a ring marks one hero, a star opens in the sky, he hangs in it and falls onto that hero. The blow comes 3.6 s after the start, and the next turn begins at about 6 s.
+- **What happens:** the floor opens and takes him, a ring marks one hero, a star opens in the sky, he hangs in it and falls onto that hero. The blow comes 3.16 s after the start, everything stands still for 0.2 s, he holds his bent knees, the marked hero is thrown off her feet and the others are pushed back. The next turn begins at about 5.7 s.
 - **Numbers:** 2 times his attack on the marked hero, 1 time on each hero as well. That sits between his light and his special. In phase 2 it is picked about 2 times in 11. In phase 1 never. His other moves kept their numbers.
 - **Which files belong to it:** the clips `Ani_Skill05_Pre` (sink) and `Ani_Skill05_Attack` (drop) and film `05_attack_leap_and_slam`, which shows this very drop, slowed about 5 times. The clip named only `Ani_Skill05` is another attack, and so are films 02, 07 and 13.
-- **Still different:** no film shows the sink or the warning, so those two are our own work around his clip. Star Rail's arcs and burst are bigger and closer to the camera, and its floor breaks open where ours only cracks. The marked hero is lost in the burst for about 0.3 s.
-- **Shared change:** an enemy's `path` with a `for` line is now fitted to the real distance to his target, as a hero's always was (`game/battle/cue_player.gd`). No other enemy move has such a line.
+- **Round two (29 December):** the landing got weight (standstill, one jump of the camera with a few slow swings, bent knees held, a second deep bass, a broken floor with slabs and stones), arcs that fill the picture, a burst that stands behind the fighters, and depth in the sky.
+- **Still different:** no film shows the sink or the warning, so those two are our own work around his clip.
+- **Shared change:** an enemy's `path` with a `for` line is now fitted to the real distance to his target, as a hero's always was (`game/battle/cue_player.gd`). No other enemy move has such a line. And a cue can say `marked_only`: it then acts only on the hero the move was aimed at (off for every other move).
 
 ## What Star Rail's version looks like (from the footage, 27 December)
 

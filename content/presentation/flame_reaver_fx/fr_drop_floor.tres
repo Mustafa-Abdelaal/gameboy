@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
+[ext_resource type="Shader" path="res://assets/effects/flame_reaver/drop_floor.gdshader" id="drop_floor"]
+[ext_resource type="Shader" path="res://assets/effects/flame_reaver/drop_slab.gdshader" id="drop_slab"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/drop_slabs.obj" id="o_drop_slabs"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -4
+shader = ExtResource("drop_floor")
+shader_parameter/metres = 15.0
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"plates"
+material = SubResource("m0")
+shape = 1
+delay = 0
+life = 1.75
+size_start = 15
+size_end = 15
+fade_in = 0
+fade_out = 0.2
+offset = Vector3(0, 0.03, 0)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 0
+shader = ExtResource("drop_slab")
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"slabs"
+material = SubResource("m1")
+shape = 10
+size_start = 1
+size_end = 1
+fade_in = 0
+fade_out = 0
+delay = 0
+life = 1.75
+mesh = ExtResource("o_drop_slabs")
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 0
+shader = ExtResource("chunks")
+shader_parameter/motion = 2
+shader_parameter/burst_speed = 17.0
+shader_parameter/burst_drag = 1.0
+shader_parameter/fall = 19.0
+shader_parameter/floor_y = 0.05
+shader_parameter/upward_bias = 1.0
+shader_parameter/size_min = 0.06
+shader_parameter/size_max = 0.34
+shader_parameter/tumble = 7.0
+shader_parameter/color_dark = Color(0.03, 0.025, 0.05, 1)
+shader_parameter/color_lit = Color(0.46, 0.38, 0.6, 1)
+shader_parameter/color_edge = Color(0.54, 0.06, 1, 1)
+shader_parameter/edge_intensity = 1.1
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"stones"
+material = SubResource("m2")
+shape = 4
+size_start = 1
+size_end = 1
+fade_in = 0
+fade_out = 0
+delay = 0
+life = 1.5
+count = 90
+seed_value = 12
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 0
+shader = ExtResource("streaks")
+shader_parameter/motion = 2
+shader_parameter/burst_speed = 17.0
+shader_parameter/burst_drag = 2.0
+shader_parameter/fall = 7.0
+shader_parameter/floor_y = 0.05
+shader_parameter/upward_bias = 0.9
+shader_parameter/size_min = 0.02
+shader_parameter/size_max = 0.07
+shader_parameter/color_a = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_b = Color(0.54, 0.06, 1, 1)
+shader_parameter/intensity = 3.5
+shader_parameter/stretch = 1.2
+shader_parameter/max_length = 1.3
+shader_parameter/near_fade = 1.5
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"sparks"
+material = SubResource("m3")
+shape = 5
+size_start = 1
+size_end = 1
+fade_in = 0
+fade_out = 0.3
+delay = 0
+life = 1.2
+count = 110
+seed_value = 3
+offset = Vector3(0, 0.2, 0)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

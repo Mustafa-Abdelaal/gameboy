@@ -3,52 +3,60 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_burst.tscn" id="fr_burst"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_slam.tscn" id="fr_slam"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_drop_floor.tscn" id="fr_drop_floor"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_pillar.tscn" id="fr_pillar"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_arcs.tscn" id="fr_arcs"]
-[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_hit_dark.tscn" id="fr_hit_dark"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_drop_hit.tscn" id="fr_drop_hit"]
 [ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_ash.tscn" id="fr_ash"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("fr_burst")
 start = 0
-seconds = 0.42
+seconds = 0.55
 attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-scene = ExtResource("fr_slam")
+scene = ExtResource("fr_drop_floor")
 start = 0
 seconds = 1.75
 attach = 1
 upright = true
-scale = 1.15
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-scene = ExtResource("fr_arcs")
+scene = ExtResource("fr_pillar")
 start = 0
-seconds = 1.05
+seconds = 1.2
 attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
-scene = ExtResource("fr_hit_dark")
-start = 0.12
-seconds = 0.92
-attach = 2
+scene = ExtResource("fr_arcs")
+start = 0.02
+seconds = 1.25
+attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
+scene = ExtResource("fr_drop_hit")
+start = 0.05
+seconds = 0.9
+attach = 2
+upright = true
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
 scene = ExtResource("fr_ash")
-start = 0.55
+start = 0.6
 seconds = 1.4
 attach = 1
 upright = true
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
