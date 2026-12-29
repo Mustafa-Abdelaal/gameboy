@@ -191,7 +191,7 @@ scope = 0
 name = &"up"
 amount = 1.0
 who = 1
-frames = 84
+frames = 60
 
 [sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
@@ -201,7 +201,7 @@ scope = 0
 name = &"away"
 amount = 0.55
 who = 1
-frames = 84
+frames = 60
 
 [sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")

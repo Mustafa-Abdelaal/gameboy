@@ -112,7 +112,7 @@ CUES = [
     (at("sign"), "set", quoted("tengai") + f"\npath = PackedStringArray({SET_LINES})"),
     (at("sign") - 0.02, "camera_move", quoted("madara_ult_sign")), (at("sign") - 0.02, "face", face("focused", "target", CUT)),
     (1.12, "sfx", quoted("madara_ult_dark")), (1.42, "sfx", quoted("madara_vo_ult_fall")),
-    (1.12, "gust", gust("up", 1.0, 1.4)), (1.12, "gust", gust("away", 0.55, 1.4)),
+    (1.12, "gust", gust("up", 1.0, 1.0)), (1.12, "gust", gust("away", 0.55, 1.0)),
     # 2. the long tilt
     (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (at("tilt") + 2.6, "sfx", quoted("madara_ult_crumbs")),
     (at("tilt") + 0.1, "look", quoted("First") + f"\nwho = 0\nframes = {f(4.6)}"),
