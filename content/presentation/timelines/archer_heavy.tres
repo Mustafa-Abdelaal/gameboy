@@ -167,7 +167,7 @@ who = 1
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
-frame = 29
+frame = 23
 kind = &"gust"
 scope = 0
 name = &"away"
@@ -177,7 +177,7 @@ who = 1
 
 [sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
-frame = 50
+frame = 44
 kind = &"gust"
 scope = 0
 name = &"away"
