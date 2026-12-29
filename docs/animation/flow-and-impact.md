@@ -72,6 +72,13 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Noise that tears along straight lines on a big sheet** is the shared `gfx_noise`; `drop_noise.gdshaderinc` counts in whole numbers and does not.
 - **Stones: small, many, fast.** Big ones (0.7 m) with little speed lie in a heap of flat pyramids round his feet and hide the bent knees. At most 0.34 m, thrown at 17 m/s.
 
+**Madara's heavy, run 2 (29 December): the weight.** Same plan file, "Shot table of run 2".
+- **Throw the enemy TOWARD the camera.** Thrown 4 m he stayed tiny among the stones; 6 m with a 2.4 m arc makes him clearly bigger in the picture (last `path` cue in `madara_heavy.tres`). Heavy bosses get a smaller push by themselves.
+- **When the shake is already at its limit, kick by hand:** camera keys 2 to 4 frames apart, 5 to 7 degrees of roll one way, then less the other way, with the look point thrown down and up (`susanoo_fall.tres`).
+- **Big stones hide the hit.** Give the stones the camera's place: they stay small near the lens and between it and the enemy (`lens`, `lane` and `short` in `make_blow_scenes.py`). Light dust BEHIND the enemy makes him stand out.
+- **Cut in while the blade already falls, from 8 m instead of 15.** Then blade, enemy and hit fit in one picture and the hero's short pictures do not stop the swing.
+- **Measure bass before you believe a remark about it.** Gemini heard none while the film had more below 120 Hz than the anime.
+
 **Flame Reaver's sink and drop (29 December): gone, then on top of you.** One script writes it all: `pipeline/flame_reaver/skill05/build.py`.
 - **A dive that lasts two frames in the clip can be made to last 0.7 s:** repeat the `clip` cue with a small `amount` for just that stretch. A calm boss keeps his calm in slow motion.
 - **The coloured glow behind a boss is a sheet 2 m behind him** (`back_glow_depth` in his skin). A clip that leans him back goes through it and he looks see-through. Film such a moment from his side.

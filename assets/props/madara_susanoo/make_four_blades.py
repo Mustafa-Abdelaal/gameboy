@@ -13,12 +13,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 60
-START, END = -72, 172
+START, END = -72, 202
 # three camera cuts hide a jump of the pose: at CUT_X the blades are crossed before the chest, at CUT_FALL the front pair is already
 # up over the head, and the last (on Madara, the giant upright behind him) at CUT_END
-CUT_X, CUT_FALL, CUT_END = 42, 66, 114
+CUT_X, CUT_FALL, CUT_END = 54, 74, 144
 # plan frame of a blow: how many frames the blade is held in it
-FREEZES = {0: 4, 32: 6, 84: 16}
+FREEZES = {0: 4, 40: 6, 92: 16}
 KEEPS = 0.4             # the share of its own pace it goes on at in a freeze (about the `amount` of the hitstop cues)
 CATCH_UP = 4            # plan frames after a freeze in which the blade drives on through
 # where the enemy stands: straight ahead, this far from the giant's waist; the floor is LIFT below its zero
@@ -144,21 +144,21 @@ KEYS = {
         (0, "fall", *lands(0.0, 0.25, 6.6, (-0.10, -0.12, 0.98), (0.9, 0.3, 0.0))),
         # through him and into the ground
         (9, "stop", *lands(-0.25, -1.0, 6.6, (-0.10, -0.24, 0.96), (0.9, 0.3, 0.0))),
-        (20, "line", *lands(-0.3, -1.2, 6.6, (-0.10, -0.27, 0.95), (0.9, 0.3, 0.0))),
+        (28, "line", *lands(-0.3, -1.2, 6.6, (-0.10, -0.27, 0.95), (0.9, 0.3, 0.0))),
         (CUT_X - 1, "line", *lands(-0.3, -1.2, 6.6, (-0.10, -0.27, 0.95), (0.9, 0.3, 0.0))),
         (CUT_X, "line", *CROSSED_LOW),
         (CUT_FALL - 1, "line", *CROSSED_LOW),
         (CUT_FALL, "line", (0.88, 0.40, -0.10), 0.88, (0.62, 0.74, 0.10), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
-        (74, "slow", (0.88, 0.40, -0.10), 0.88, (0.62, 0.74, 0.10), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
+        (82, "slow", (0.88, 0.40, -0.10), 0.88, (0.62, 0.74, 0.10), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
         (END, "slow", (0.88, 0.34, 0.04), 0.88, (0.66, 0.70, 0.22), (-0.7, 0.4, 0.0), (0.4, -1.0, -0.3)),
     ],
     "BackR": [
         (-72, "line", *mirrored(AIMED_UP)),
         (4, "slow", *mirrored(AIMED_UP)),
         # lifted out to his right, so that it comes down slanting
-        (23, "slow", (-0.62, 0.72, -0.34), 0.92, (-0.55, 0.56, -0.62), (0.50, -0.70, -0.70), (-0.9, -0.2, -0.4)),
-        (26, "line", (-0.58, 0.74, -0.40), 0.93, (-0.52, 0.46, -0.72), (0.46, -0.74, -0.66), (-0.9, -0.2, -0.4)),
-        (32, "fall", *lands(0.0, 0.0, 6.4, (0.02, -0.10, 0.98), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
+        (31, "slow", (-0.62, 0.72, -0.34), 0.92, (-0.55, 0.56, -0.62), (0.50, -0.70, -0.70), (-0.9, -0.2, -0.4)),
+        (34, "line", (-0.58, 0.74, -0.40), 0.93, (-0.52, 0.46, -0.72), (0.46, -0.74, -0.66), (-0.9, -0.2, -0.4)),
+        (40, "fall", *lands(0.0, 0.0, 6.4, (0.02, -0.10, 0.98), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
         (CUT_X - 1, "stop", *lands(0.9, -0.95, 6.4, (0.16, -0.22, 0.95), (-0.8, 0.5, 0.0), (-0.75, 0.75, 0.1))),
         (CUT_X, "line", *mirrored(CROSSED_LOW)),
         (CUT_FALL - 1, "line", *mirrored(CROSSED_LOW)),
@@ -170,18 +170,18 @@ KEYS = {
         (-16, "slow", *AIMED_LOW),
         # drawn back past the hip, out of the picture of the first two blades
         (-3, "slow", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
-        (36, "slow", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
+        (44, "slow", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
         (CUT_X - 1, "line", (0.70, -0.34, -0.50), 0.72, (0.46, 0.08, -0.88), (0.0, -0.9, 0.2), (0.7, -0.5, -0.6)),
         # the X before the chest, as wide as the picture, slammed shut and held
         (CUT_X, "line", (0.62, -0.02, 0.78), 0.84, (-0.70, 0.62, 0.30), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
-        (50, "stop", (0.18, -0.10, 0.98), 0.75, (-0.94, 0.33, 0.04), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
+        (62, "stop", (0.18, -0.10, 0.98), 0.75, (-0.94, 0.33, 0.04), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
         (CUT_FALL - 1, "line", (0.14, -0.10, 0.98), 0.74, (-0.945, 0.32, 0.04), (0.35, 0.85, 0.0), (0.95, -0.35, 0.0)),
         # up over the head, with one last pull back
         (CUT_FALL, "line", (0.10, 0.90, 0.42), 0.91, (-0.77, 0.49, 0.40), (0.40, 0.75, 0.0), (0.9, 0.0, 0.3)),
-        (74, "line", (0.10, 0.92, 0.38), 0.92, (-0.76, 0.52, 0.38), (0.40, 0.75, 0.0), (0.9, 0.0, 0.3)),
-        (78, "slow", (-0.08, 0.97, 0.20), 0.92, (-0.52, 0.70, -0.46), (0.25, -0.4, -0.8), (0.9, 0.0, 0.4)),
-        (84, "fall", *lands(0.0, 0.1, 6.0, (0.20, -0.20, 0.96), (0.9, 0.3, 0.0))),
-        (99, "stop", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
+        (82, "line", (0.10, 0.92, 0.38), 0.92, (-0.76, 0.52, 0.38), (0.40, 0.75, 0.0), (0.9, 0.0, 0.3)),
+        (86, "slow", (-0.08, 0.97, 0.20), 0.92, (-0.52, 0.70, -0.46), (0.25, -0.4, -0.8), (0.9, 0.0, 0.4)),
+        (92, "fall", *lands(0.0, 0.1, 6.0, (0.20, -0.20, 0.96), (0.9, 0.3, 0.0))),
+        (107, "stop", *lands(-0.2, -1.05, 6.0, (0.20, -0.32, 0.93), (0.9, 0.3, 0.0))),
         (CUT_END - 1, "line", *lands(-0.25, -1.3, 6.0, (0.20, -0.36, 0.91), (0.9, 0.3, 0.0))),
         # lowered and out to the sides while it burns away
         (CUT_END, "line", (0.80, -0.42, 0.32), 0.90, (0.82, -0.28, 0.36), (-0.3, 0.8, 0.2), (0.7, -0.3, -0.6)),
@@ -205,16 +205,16 @@ BODY = [
     (0, "fall", 31, -24, 4, 12, 1.5),
     (9, "stop", 35, -27, 5, 10, 1.8),
     (15, "line", 33, -24, 4, 12, 1.7),
-    (23, "slow", -5, -20, 3, 14, 0.5),
-    (26, "line", -9, -22, 4, 14, 0.3),
-    (32, "fall", 34, 25, -4, 12, 1.8),
+    (31, "slow", -5, -20, 3, 14, 0.5),
+    (34, "line", -9, -22, 4, 14, 0.3),
+    (40, "fall", 34, 25, -4, 12, 1.8),
     (CUT_X - 1, "stop", 39, 29, -6, 9, 2.1),
     (CUT_X, "line", 10, 0, 0, 12, 0.8),
-    (52, "stop", -3, 0, 0, 13, 0.6),
-    (74, "line", -8, 0, 0, 14, 0.4),
-    (79, "slow", -14, 0, 0, 17, 0.0),
-    (84, "fall", 40, 0, 0, 8, 2.4),
-    (103, "stop", 46, 0, 0, 3, 2.8),
+    (64, "stop", -3, 0, 0, 13, 0.6),
+    (82, "line", -8, 0, 0, 14, 0.4),
+    (87, "slow", -14, 0, 0, 17, 0.0),
+    (92, "fall", 40, 0, 0, 8, 2.4),
+    (111, "stop", 46, 0, 0, 3, 2.8),
     (CUT_END - 1, "line", 48, 0, 0, 1, 2.9),
     (CUT_END, "line", 1, 0, 0, 12, -2.5),
     (END, "slow", -3, 0, 0, 8, -2.5),
@@ -229,12 +229,12 @@ FLOAT_OUT, FLOAT_BACK, STUCK = 12, 22, 0.3
 # the sliders of susanoo_prop.gd: plan frame and value
 KNOBS = {
     "build": [(-72, 0.0), (-52, 0.84), (-36, 1.0), (END, 1.0)],
-    "dissolve": [(START, 0.0), (CUT_END + 10, 0.0), (CUT_END + 34, 0.68), (CUT_END + 42, 1.0), (END, 1.0)],  # it is as tall as 0.68 of the slider: 0.4 seconds
+    "dissolve": [(START, 0.0), (CUT_END + 4, 0.0), (CUT_END + 28, 0.68), (CUT_END + 35, 1.0), (END, 1.0)],  # it is as tall as 0.68 of the slider: 0.4 seconds
     "blades": [(START, 1.0), (END, 1.0)],
     "flames": [(START, 0.50), (END, 0.40)],
 }
 # the light trails: arm, plan frames the blade is followed, from here to the tip (metres along the blade)
-TRAILS = [("BackL", -7, 9, 2.6), ("BackR", 25, 41, 2.6), ("FrontL", 77, 104, 2.6), ("FrontR", 77, 104, 2.6)]
+TRAILS = [("BackL", -7, 9, 2.6), ("BackR", 33, 49, 2.6), ("FrontL", 85, 112, 2.6), ("FrontR", 85, 112, 2.6)]
 TRAIL_STEPS = 16        # points of a trail per frame of the clip
 TRAIL_ACROSS = 10
 # points before and after over which a trail is rounded: the clip has 30 poses a second, and a fast cut would show corners
@@ -398,7 +398,7 @@ def pose_at(f, seconds, before=None):
 
 def floating(arm, f, seconds, late):
     """The turn, in the giant's own axes, that keeps a waiting arm moving."""
-    blow, cut = {"BackL": (0, CUT_X), "BackR": (32, CUT_X)}.get(arm, (84, CUT_END))
+    blow, cut = {"BackL": (0, CUT_X), "BackR": (40, CUT_X)}.get(arm, (92, CUT_END))
     share = 1.0
     if blow - FLOAT_OUT < f < cut:
         share = 1 - EASE["slow"](min(1.0, (f - blow + FLOAT_OUT) / (FLOAT_OUT - 4))) if f < blow else \

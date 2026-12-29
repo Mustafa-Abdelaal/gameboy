@@ -27,6 +27,8 @@
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_2.tscn" id="s21"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_3.tscn" id="s22"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blast_dust.tscn" id="s23"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_pebbles.tscn" id="s24"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_settle.tscn" id="s25"]
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
@@ -54,7 +56,7 @@ preset = &"hit_burst"
 palette = &"susanoo"
 size = &"XL"
 direction = &"auto"
-at = "contact+32"
+at = "contact+40"
 weight = &"light"
 
 [sub_resource type="Resource" id="e6"]
@@ -63,7 +65,7 @@ preset = &"shock_floor"
 palette = &"susanoo"
 size = &"XL"
 direction = &"auto"
-at = "contact+32"
+at = "contact+40"
 weight = &"heavy"
 
 [sub_resource type="Resource" id="e8"]
@@ -72,7 +74,7 @@ preset = &"hit_burst"
 palette = &"susanoo"
 size = &"XL"
 direction = &"auto"
-at = "contact+84"
+at = "contact+92"
 weight = &"heavy"
 
 [sub_resource type="Resource" id="e10"]
@@ -81,7 +83,7 @@ preset = &"shock_floor"
 palette = &"susanoo"
 size = &"XXL"
 direction = &"auto"
-at = "contact+84"
+at = "contact+92"
 weight = &"heavy"
 
 [sub_resource type="Resource" id="e12"]
@@ -90,7 +92,7 @@ preset = &"ember_drift"
 palette = &"susanoo"
 size = &"XL"
 direction = &"auto"
-at = "contact+88"
+at = "contact+96"
 weight = &"light"
 most_frames = 60
 
@@ -105,7 +107,7 @@ upright = true
 [sub_resource type="Resource" id="e14"]
 script = ExtResource("entry")
 scene = ExtResource("s1")
-start = 2.13333
+start = 2.2667
 seconds = 0.36
 attach = 1
 upright = true
@@ -113,7 +115,7 @@ upright = true
 [sub_resource type="Resource" id="e15"]
 script = ExtResource("entry")
 scene = ExtResource("s2")
-start = 3
+start = 3.1333
 seconds = 0.4
 attach = 1
 upright = true
@@ -121,7 +123,7 @@ upright = true
 [sub_resource type="Resource" id="e16"]
 script = ExtResource("entry")
 scene = ExtResource("s3")
-start = 3
+start = 3.1333
 seconds = 0.4
 attach = 1
 upright = true
@@ -129,7 +131,7 @@ upright = true
 [sub_resource type="Resource" id="e17"]
 script = ExtResource("entry")
 scene = ExtResource("s4")
-start = 3
+start = 3.1333
 seconds = 0.3
 attach = 1
 upright = true
@@ -138,7 +140,7 @@ offset = Vector3(0, 1.5, 0)
 [sub_resource type="Resource" id="e18"]
 script = ExtResource("entry")
 scene = ExtResource("s5")
-start = 3.04
+start = 3.1733
 seconds = 0.88
 attach = 1
 upright = true
@@ -146,8 +148,8 @@ upright = true
 [sub_resource type="Resource" id="e19"]
 script = ExtResource("entry")
 scene = ExtResource("s6")
-start = 3.03
-seconds = 1.98
+start = 3.1633
+seconds = 2.3
 attach = 1
 upright = true
 
@@ -162,7 +164,7 @@ upright = true
 [sub_resource type="Resource" id="e25"]
 script = ExtResource("entry")
 scene = ExtResource("s8")
-start = 2.15
+start = 2.2833
 seconds = 1.48
 attach = 1
 upright = true
@@ -178,7 +180,7 @@ upright = true
 script = ExtResource("entry")
 scene = ExtResource("s10")
 start = 0
-seconds = 4.25
+seconds = 4.7
 attach = 0
 upright = true
 
@@ -201,7 +203,7 @@ upright = true
 [sub_resource type="Resource" id="e36"]
 script = ExtResource("entry")
 scene = ExtResource("s13")
-start = 2.145
+start = 2.2783
 seconds = 1.6
 attach = 1
 upright = true
@@ -209,15 +211,15 @@ upright = true
 [sub_resource type="Resource" id="e37"]
 script = ExtResource("entry")
 scene = ExtResource("s14")
-start = 3.01
-seconds = 1.7
+start = 3.1433
+seconds = 1.8
 attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e38"]
 script = ExtResource("entry")
 scene = ExtResource("s15")
-start = 2.145
+start = 2.2783
 seconds = 1.2
 attach = 1
 upright = true
@@ -225,7 +227,7 @@ upright = true
 [sub_resource type="Resource" id="e39"]
 script = ExtResource("entry")
 scene = ExtResource("s16")
-start = 3.01
+start = 3.1433
 seconds = 1.7
 attach = 1
 upright = true
@@ -241,7 +243,7 @@ offset = Vector3(0, 0, -1)
 [sub_resource type="Resource" id="e41"]
 script = ExtResource("entry")
 scene = ExtResource("s18")
-start = 2.06
+start = 2.1933
 seconds = 0.11
 attach = 5
 offset = Vector3(0, 0, -1)
@@ -249,7 +251,7 @@ offset = Vector3(0, 0, -1)
 [sub_resource type="Resource" id="e42"]
 script = ExtResource("entry")
 scene = ExtResource("s19")
-start = 2.92
+start = 3.0533
 seconds = 0.12
 attach = 5
 offset = Vector3(0, 0, -1)
@@ -265,7 +267,7 @@ upright = true
 [sub_resource type="Resource" id="e44"]
 script = ExtResource("entry")
 scene = ExtResource("s21")
-start = 2.145
+start = 2.2783
 seconds = 1.6
 attach = 1
 upright = true
@@ -273,7 +275,7 @@ upright = true
 [sub_resource type="Resource" id="e45"]
 script = ExtResource("entry")
 scene = ExtResource("s22")
-start = 3.01
+start = 3.1433
 seconds = 1.9
 attach = 1
 upright = true
@@ -281,11 +283,27 @@ upright = true
 [sub_resource type="Resource" id="e46"]
 script = ExtResource("entry")
 scene = ExtResource("s23")
-start = 3.2
+start = 3.3333
 seconds = 1.6
 attach = 0
 upright = true
 
+[sub_resource type="Resource" id="e47"]
+script = ExtResource("entry")
+scene = ExtResource("s24")
+start = 3.15
+seconds = 2.9
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e48"]
+script = ExtResource("entry")
+scene = ExtResource("s25")
+start = 3.9
+seconds = 2.1
+attach = 1
+upright = true
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e2"), SubResource("e3"), SubResource("e5"), SubResource("e6"), SubResource("e8"), SubResource("e10"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46")])
+entries = Array[ExtResource("entry")]([SubResource("e2"), SubResource("e3"), SubResource("e5"), SubResource("e6"), SubResource("e8"), SubResource("e10"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48")])

@@ -13,9 +13,9 @@ const HEAVY_FPS := 60.0  # its blows are over in a few frames: at 30 poses a sec
 ## His heavy: seconds from its start to the first blade, and how long each blow stops him (hit-stop, frames of 60).
 ## The clip nearly stands still for that long, so most of those frames are not in it.
 const LEAD := 1.6
-const STOPS := {0: 4, 32: 8, 84: 16}
+const STOPS := {0: 4, 40: 8, 92: 16}
 const KEEPS := 0.4  # the share of his pace he goes on at in a stop: the `amount` of the hitstop cues
-const HEAVY_END := 144
+const HEAVY_END := 168
 const STAND := 6.9  # his waiting loop: three rounds of Mydei's idle
 const UPPER := ["Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "Arm", "Hand", "Thumb", "Index", "Middle", "Ring", "Little"]
 
@@ -185,10 +185,10 @@ func _blows(at: float) -> Array[Vector3]:
 	return [
 		Vector3((0.35 * _rise(at, -62.0, -42.0) + 0.65 * _rise(at, -42.0, -24.0)) * (1.0 - _rise(at, -20.0, -7.0)),
 				_rise(at, -19.0, -7.0) * (1.0 - _rise(at, 0.0, 12.0)), _rise(at, -10.0, 5.0) * (1.0 - _rise(at, 3.0, 16.0))),
-		Vector3(_rise(at, 2.0, 15.0) * (1.0 - _rise(at, 17.0, 27.0)),
-				_rise(at, 18.0, 27.0) * (1.0 - _rise(at, 32.0, 56.0)), _rise(at, 25.0, 40.0) * (1.0 - _rise(at, 40.0, 60.0))),
-		Vector3((0.4 * _rise(at, 38.0, 58.0) + 0.6 * _rise(at, 52.0, 69.0)) * (1.0 - _rise(at, 73.0, 82.0)),
-				_rise(at, 74.0, 82.0) * (1.0 - _rise(at, 96.0, 140.0)), _rise(at, 80.0, 104.0) * (1.0 - _rise(at, 104.0, 142.0))),
+		Vector3(_rise(at, 4.0, 21.0) * (1.0 - _rise(at, 24.0, 35.0)),
+				_rise(at, 25.0, 35.0) * (1.0 - _rise(at, 40.0, 64.0)), _rise(at, 33.0, 48.0) * (1.0 - _rise(at, 48.0, 68.0))),
+		Vector3((0.4 * _rise(at, 46.0, 66.0) + 0.6 * _rise(at, 60.0, 77.0)) * (1.0 - _rise(at, 81.0, 90.0)),
+				_rise(at, 82.0, 90.0) * (1.0 - _rise(at, 116.0, 164.0)), _rise(at, 88.0, 112.0) * (1.0 - _rise(at, 116.0, 166.0))),
 	]
 
 
@@ -203,9 +203,9 @@ func _command(at: float) -> void:
 	# his free hand leads the giant: it lifts before each blow and falls just before the blade does, each time a little further. The trunk goes
 	# first, then the upper arm, the forearm, the hand and the head, each a few hundredths of a second after the one before
 	var share := func(b: Array[Vector3]) -> Vector2: return Vector2(0.8 * b[0].x + 0.9 * b[1].x + b[2].x, 0.65 * b[0].y + 0.8 * b[1].y + b[2].y)
-	var gone := _rise(at, 98.0, 142.0)
+	var gone := _rise(at, 122.0, 166.0)
 	var hand := _rise(at, -94.0, -58.0) * (1.0 - gone)
-	var here := _rise(at, -96.0, -66.0) * (1.0 - _rise(at, 112.0, 144.0))
+	var here := _rise(at, -96.0, -66.0) * (1.0 - _rise(at, 136.0, 168.0))
 	var arm: Vector2 = share.call(_blows(at))
 	var elbow: Vector2 = share.call(_blows(at - 0.025))
 	var wrist: Vector2 = share.call(_blows(at - 0.055))
@@ -241,8 +241,8 @@ func _command(at: float) -> void:
 	# the arm with the fan hangs: it comes after the trunk
 	_turn("RightUpperArm", Vector3.RIGHT, -0.35 * _trunk(at - 0.05).x + 1.5 * late * here)
 	# head: tilted and a little away while it towers, to the enemy before the second blade, chin up under the X
-	var away := _rise(at, -76.0, -30.0) * (1.0 - _rise(at, 8.0, 30.0))
-	var chin := _rise(at, 38.0, 62.0) * (1.0 - _rise(at, 98.0, 140.0))
+	var away := _rise(at, -76.0, -30.0) * (1.0 - _rise(at, 8.0, 36.0))
+	var chin := _rise(at, 46.0, 70.0) * (1.0 - _rise(at, 122.0, 164.0))
 	var nod := _trunk(at - 0.03)
 	_turn("Head", Vector3.UP, 13.0 * away - 0.7 * nod.y - 2.5 * late * here)
 	_turn("Head", Vector3.BACK, 6.0 * away - 3.0 * late * here)
