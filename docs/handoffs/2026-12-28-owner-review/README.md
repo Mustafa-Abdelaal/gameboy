@@ -71,6 +71,12 @@ The collision is stone and dust; fire at most as a short glow inside the dust.
 
 ## Archer's heavy (`archer-heavy.md`)
 
+> **Owner's correction, 29 December, after watching the first films. It goes before everything below about his body:** "Archer heavy now looks
+> like he's exerting himself way too much! this should feel like a routine for a guardian such as himself, again use HSR as reference for how he
+> SHOULD look and feel!" So: no shaking arms, no body thrown back, no sliding foot, no long brace. His body does what Star Rail's does: a calm draw,
+> still while he aims, only the bow hand moves at the release, then the arms drop and he stands relaxed while it blows up behind the enemy.
+> The impact the owner missed on 28 December comes from the arrow, the pierce, the blast, the enemy, the camera, the light and the sound.
+
 Reference: `inbox/archer/references/archer_skill.mp4`, normal-speed takes only. Ours: `archer_heavy_after.avi`.
 The owner: "I feel no sense of impact or weight from it at all", "a silent model holding another model and some VFX are happening".
 
