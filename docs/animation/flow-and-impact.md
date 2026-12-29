@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Madara's heavy, run 2 (29 December): the weight.** Same plan file, "Shot table of run 2".
+- **Throw the enemy TOWARD the camera.** Thrown 4 m he stayed tiny among the stones; 6 m with a 2.4 m arc makes him clearly bigger in the picture (last `path` cue in `madara_heavy.tres`). Heavy bosses get a smaller push by themselves.
+- **When the shake is already at its limit, kick by hand:** camera keys 2 to 4 frames apart, 5 to 7 degrees of roll one way, then less the other way, with the look point thrown down and up (`susanoo_fall.tres`).
+- **Big stones hide the hit.** Give the stones the camera's place: they stay small near the lens and between it and the enemy (`lens`, `lane` and `short` in `make_blow_scenes.py`). Light dust BEHIND the enemy makes him stand out.
+- **Cut in while the blade already falls, from 8 m instead of 15.** Then blade, enemy and hit fit in one picture and the hero's short pictures do not stop the swing.
+- **Measure bass before you believe a remark about it.** Gemini heard none while the film had more below 120 Hz than the anime.
+
 **Madara's heavy, run 1 (29 December): a master and his giant.** Plan: `docs/plans/madara-moves.md`, "Shot table of the rework".
 - **A small gesture needs its own near picture.** Cut to him while the hand is up, let it fall, cut to the blade already falling. Lift the hand to the SIDE of the shoulder: an arm that points at the camera does not seem to rise (`_blows` and `_command` in `pipeline/madara/make_idles.gd`).
 - **A `prop` clip does not wait for a slowed hit-stop.** The giant ran ahead of the film; draw the hold into its own clip (`FREEZES` in `assets/props/madara_susanoo/make_four_blades.py`).

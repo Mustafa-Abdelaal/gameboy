@@ -161,7 +161,7 @@ in the picture of the first blade.
 **The chain, one link more:** the blade makes the ground burst, **the ground throws the enemy**, and he comes down again before our eyes; the dust then
 rolls over everything, and out of it Madara steps back into the picture as calm as he began. **Carried over each cut:** the blade already hangs at the
 top of its swing or falls when the picture comes back from his hand. One more link of 8 frames is put in after the first blade, so all frames from 20 on
-are 8 later than in run 1 (second blade 40, last blow 92), and the burning is 24 later (it was 114, now 138).
+are 8 later than in run 1 (second blade 40, last blow 92), and the burning is 30 later (it was 114, now 144).
 
 | Moment (our frames) | What the reference shows | What ours will show | What changes |
 |---|---|---|---|
@@ -170,9 +170,15 @@ are 8 later than in run 1 (second blade 40, last blow 92), and the burning is 24
 | Command 2, 18 to 32 | | The hand falls, the cut comes in the middle of the fall | |
 | Blade 2, 32 to 52 | 6.6 to 7.2: rocks close to the lens | Same distance from the other side; he is thrown 2.6 m | as blade 1, more |
 | Crossed, eyes, command 3, 52 to 86 | 18.0, 19.2 | as run 1 | |
-| Blades 3 and 4, 86 to 136 | 20.7 to 22.5: pillars stand in the dust, dust two thirds of the picture, scraps everywhere | Pressed into the ground, then thrown up and toward the camera, lands 4 m nearer; the camera is kicked down and up; dust from all sides after 0.25 s, big stones near the lens | Camera nearer, 0.3 s longer, dust and stones doubled, a hit with real low bass |
-| It leaves, 136 to 172 | | He, large; the giant burns behind him at once | 0.15 s shorter |
-| Home, from 172 | 23.4: scraps still falling | The enemy already stands again; pebbles still drop, thin dust sinks | No more waiting for the enemy to get up |
+| Blades 3 and 4, 86 to 142 | 20.7 to 22.5: pillars stand in the dust, dust two thirds of the picture, scraps everywhere | Pressed into the ground, then thrown up and toward the camera, lands 6 m nearer; the camera is kicked down and up; dust from all sides after 0.25 s, big stones near the lens | Camera nearer, 0.3 s longer, dust and stones doubled, a hit with real low bass |
+| It leaves, 142 to 178 | | He, large; the giant burns behind him at once | 0.15 s shorter |
+| Home, from 178 | 23.4: scraps still falling | The enemy already stands again; pebbles still drop, thin dust sinks | No more waiting for the enemy to get up |
+
+**After run 2 (29 December).** Every row above is built and filmed with the training dummy and with the Flame Reaver. The move runs to about 4.65 s, then the
+home picture is back with the enemy standing in thinning dust; whatever stands still after that is only the film running on. On the last blow the low bass is
+4 to 9 dB louder than in run 1. **Still different from the anime:** our dust is darker and more spotted than its flat cream; the first two blows cover half
+the picture with dust, not all of it; a bright spark hides the enemy for about 0.1 s on each hit; an enemy whose shield breaks in the middle of the move gets
+the "Weakness Break" banner and slow motion over blow 2 (shared code, not changed).
 
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 
