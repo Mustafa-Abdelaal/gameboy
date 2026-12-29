@@ -32,7 +32,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A17 Welt's ultimate: one flowing event, not a slideshow | FOR OWNER (both runs joined 29 December) | helper-2 | Opus | goes first |
 | A18 Madara's ultimate: the anime scene, both meteors | FOR OWNER (both runs joined) | joined | Opus | after A17 run 1, and M8 |
 | A19 Archer's heavy: weight and impact, from the shot and not from his body (owner, 29 December: he strains too much, it must look like routine, as in Star Rail) | FOR OWNER (run 1 joined 29 December; run 2 is kept for your comments) | helper-4 | Opus | after A17 run 1. Starts first if M8 isn't done |
-| A20 Madara's light: the fire travels, hits, dies down | RUNNING (run 1 of 2) | helper-2 | Opus | after A18 (same hero) |
+| A20 Madara's light: the fire travels, hits, dies down | RUNNING (run 2 of 2, run 1 joined) | helper-2 | Opus | after A18 (same hero) |
 | A21 Archer's ultimate: rain, impact, speed lines | FOR OWNER (both runs joined) | joined | Opus | after A19 (same hero) |
 | A22 Madara's heavy: he commands, light, dust, the giant's exit | READY | any | Opus | after A20 (same hero) |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | any | Opus | after T1, so it can be filmed |
