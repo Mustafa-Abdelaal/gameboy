@@ -33,7 +33,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A18 Madara's ultimate: the anime scene, both meteors | RUNNING (run 1 saved, run 2 of 2) | helper-2 | Opus | after A17 run 1, and M8 |
 | A19 Archer's heavy: weight and impact, from the shot and not from his body (owner, 29 December: he strains too much, it must look like routine, as in Star Rail) | FOR OWNER (run 1 joined 29 December; run 2 is kept for your comments) | helper-4 | Opus | after A17 run 1. Starts first if M8 isn't done |
 | A20 Madara's light: the fire travels, hits, dies down | READY | any | Opus | after A18 (same hero) |
-| A21 Archer's ultimate: rain, impact, speed lines | RUNNING (run 1 of 2) | helper-3 | Opus | after A19 (same hero) |
+| A21 Archer's ultimate: rain, impact, speed lines | RUNNING (run 1 joined, run 2 of 2) | helper-3 | Opus | after A19 (same hero) |
 | A22 Madara's heavy: he commands, light, dust, the giant's exit | READY | any | Opus | after A20 (same hero) |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | any | Opus | after T1, so it can be filmed |
 | A7 Madara's basic, smirk and idles | READY | any | Opus | after A22 (same hero) |
@@ -47,7 +47,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 |---|---|---|---|---|
 | M8 The two meteors: real rock, clouds round them, pieces that break off | DONE (joined 29 December) | helper-1 | Opus | goes first, A18 waits for it |
 | M9 Shirou's flower shield (Rho Aias) | FOR OWNER (both runs joined) | joined | Opus | after M8 |
-| M10 Mash's Camelot wall and gate | RUNNING (run 1 joined, run 2 of 2) | helper-1 | Opus | after M9 |
+| M10 Mash's Camelot wall and gate | FOR OWNER (both runs joined) | joined | Opus | after M9 |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
