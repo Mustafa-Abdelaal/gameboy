@@ -121,12 +121,12 @@ func test_another_voice_leaves_her_mouth_shut() -> void:
 
 
 func test_a_face_without_a_mouth_is_never_asked() -> void:
-	var welt: FaceSet = FaceExpressions.load_all().set_for(&"welt_default")
-	assert_object(welt.mouth).is_null()
+	var gintoki: FaceSet = FaceExpressions.load_all().set_for(&"gintoki_default")
+	assert_object(gintoki.mouth).is_null()
 	var view: CombatantView = VIEW_SCENE.instantiate()
 	add_child(view)
 	auto_free(view)
-	view.setup(Combatant.from_character(load("res://content/characters/welt.tres"), 0), load(CONFIG_PATH))
+	view.setup(Combatant.from_character(load("res://content/characters/gintoki.tres"), 0), load(CONFIG_PATH))
 	assert_bool(view._face.is_processing()).is_false()
 
 
