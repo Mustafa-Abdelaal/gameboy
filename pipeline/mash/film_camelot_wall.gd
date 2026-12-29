@@ -7,10 +7,11 @@ const DIR := "res://assets/effects/mash/camelot/"
 ## view: reference file, camera from, looks at, up-and-down angle of the lens (degrees), sky
 const VIEWS := {
 	front = ["wall_front_flat.jpg", Vector3(1.76, 6.31, 20.1), Vector3(1.76, 6.31, 0.0), 12.0, Color(0.27, 0.47, 0.53)],
-	below = ["wall_from_below_depth.jpg", Vector3(-3.6, 1.0, 5.6), Vector3(3.6, 6.1, 0.0), 55.0, Color(0.45, 0.62, 0.72)],
+	below = ["wall_from_below_depth.jpg", Vector3(-2.8, 0.9, 8.6), Vector3(3.8, 6.2, 0.0), 44.0, Color(0.45, 0.62, 0.72)],
 	long = ["wall_long_side_view.jpg", Vector3(-9.0, 9.0, 27.0), Vector3(5.5, 10.4, 0.0), 34.0, Color(0.06, 0.06, 0.07)],
-	gate = ["gate_and_magic_circle.jpg", Vector3(0.0, 2.6, 11.6), Vector3(0.0, 4.9, 0.0), 45.0, Color(0.012, 0.012, 0.018)],
-	corridor = ["game_gate_corridor.jpg", Vector3(0.0, 2.7, 8.2), Vector3(0.0, 4.2, 0.0), 50.0, Color(0.02, 0.022, 0.07)],
+	gate = ["gate_and_magic_circle.jpg", Vector3(0.0, 3.0, 9.2), Vector3(0.0, 5.15, 0.0), 45.0, Color(0.012, 0.012, 0.018)],
+	corridor = ["game_gate_corridor.jpg", Vector3(0.0, 3.2, 8.0), Vector3(0.0, 4.25, 0.0), 50.0, Color(0.02, 0.022, 0.07)],
+	close = ["", Vector3(1.3, 6.2, 3.4), Vector3(0.45, 6.35, 0.0), 32.0, Color(0.27, 0.47, 0.53)],  # no reference: is the paint sharp
 }
 const CELL := Vector2i(854, 480)
 const BAY := 3.2
@@ -45,7 +46,7 @@ func _alone(only: PackedStringArray) -> void:
 	environment.background_mode = Environment.BG_COLOR
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(0.55, 0.65, 0.85)
-	environment.ambient_light_energy = 0.55
+	environment.ambient_light_energy = 0.45
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
 	environment.tonemap_agx_white = look.get("agx_white")
 	environment.tonemap_agx_contrast = look.get("agx_contrast")
@@ -56,9 +57,9 @@ func _alone(only: PackedStringArray) -> void:
 	world.environment = environment
 	stage.add_child(world)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38, -35, 0)
+	sun.rotation_degrees = Vector3(-48, -52, 0)
 	sun.light_color = Color(0.93, 0.97, 1.0)
-	sun.light_energy = 1.9
+	sun.light_energy = 1.35
 	sun.shadow_enabled = true
 	stage.add_child(sun)
 	var camera := Camera3D.new()
@@ -107,10 +108,12 @@ func _save(view: String, frames: int) -> void:
 
 
 func _compare() -> void:
-	var sheet := Image.create(CELL.x * 2 + 8, (CELL.y + 8) * VIEWS.size() - 8, false, Image.FORMAT_RGB8)
+	var sheet := Image.create(CELL.x * 2 + 8, (CELL.y + 8) * (VIEWS.size() - 1) - 8, false, Image.FORMAT_RGB8)
 	sheet.fill(Color.WHITE)
 	var row := 0
 	for view: String in VIEWS:
+		if VIEWS[view][0] == "":
+			continue
 		var pictures := [Image.load_from_file(String(_args["refs"]).path_join(VIEWS[view][0])),
 				Image.load_from_file(_out.path_join(view + ".png"))]
 		for side in 2:
@@ -167,7 +170,7 @@ func _arena() -> void:
 	wall.global_transform = Transform3D(Basis(Vector3.UP, atan2(way.x, way.z)), party - way * 3.0)
 	(wall.get_node("Corridor") as Node3D).visible = false
 	# Mash stands at the foot of the tower, for scale
-	mash.global_position = wall.to_global(Vector3(2.0, 0.0, 1.6))
+	mash.global_position = wall.to_global(Vector3(3.0, 0.0, 0.95))
 	print("film_camelot_wall: party ", party, " foes ", foes, " heroes ", count.x)
 	var camera := Camera3D.new()
 	camera.fov = 50.0

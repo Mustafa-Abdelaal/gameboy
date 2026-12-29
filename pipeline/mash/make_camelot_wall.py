@@ -12,11 +12,12 @@ RES = "res://assets/effects/mash/camelot/"
 # ---- colours (sRGB, as painted) ----
 WHITE = (0.90, 0.94, 0.965)
 TRIM = (0.95, 0.975, 0.99)
-WALL = (0.74, 0.80, 0.855)
-JOINT = (0.62, 0.69, 0.77)
-UNDER = (0.27, 0.32, 0.46)  # behind the brackets
-BLUE = (0.196, 0.29, 0.62)
-DEEP = (0.13, 0.19, 0.46)
+WALL = (0.66, 0.735, 0.80)
+JOINT = (0.55, 0.62, 0.71)
+UNDER = (0.44, 0.49, 0.58)  # behind the brackets
+BLUE = (0.16, 0.21, 0.52)
+DEEP = (0.10, 0.13, 0.36)
+CHALK = (0.78, 0.82, 0.93)  # the thin crosses between the teeth
 GOLD = (0.88, 0.74, 0.38)
 ORANGE = (0.95, 0.53, 0.25)
 GREEN = (0.55, 0.78, 0.42)
@@ -210,29 +211,28 @@ def span(start, end):
         c = start + (i + 0.5) * p
         y = lambda v: H + v
         # one tooth: pointed top, a narrow waist where the blue shows, a six-sided frame round the diamond
-        half = [(0.20, 0.47), (0.5, 0.60), (0.5, 0.72), (0.27, 0.84), (0.27, 0.95), (0.42, 1.04), (0.42, 1.19)]
+        half = [(0.20, 0.47), (0.5, 0.60), (0.5, 0.72), (0.22, 0.83), (0.22, 0.99), (0.36, 1.07), (0.36, 1.20)]
         shape = mirrored([(x * p, y(v)) for x, v in half] + [(0.0, y(1.33))])
         solid(m, [(c + x, v) for x, v in shape], 0.1, 0.41, TRIM, 0.022)
         line(m, (c, y(0.87)), (c, y(1.19)), 0.014, 0.41, JOINT, lift=0.004)
         diamond = [(c, y(0.50)), (c + 0.36 * p, y(0.66)), (c, y(0.82)), (c - 0.36 * p, y(0.66))]
         solid(m, diamond, 0.4, 0.44, BLUE, 0.012, back=False)
-        outline(m, inset(diamond, 0.022), 0.012, 0.44, GOLD)
-        for dx, top in ((-0.05, 0.69), (0.0, 0.74), (0.05, 0.69)):  # the gold mark
-            line(m, (c + dx * 0.3, y(0.59)), (c + dx, y(top)), 0.016, 0.44, GOLD, lift=0.012)
-        line(m, (c - 0.045, y(0.60)), (c + 0.045, y(0.60)), 0.014, 0.44, GOLD, lift=0.014)
+        for dx, top in ((-0.032, 0.69), (0.0, 0.725), (0.032, 0.69)):  # the gold mark
+            line(m, (c + dx * 0.3, y(0.61)), (c + dx, y(top)), 0.011, 0.44, GOLD, lift=0.012)
+        line(m, (c - 0.028, y(0.615)), (c + 0.028, y(0.615)), 0.01, 0.44, GOLD, lift=0.014)
         solid(m, [(c - 0.4 * p, y(1.16)), (c + 0.4 * p, y(1.16)), (c, y(1.30))], -0.46, -0.34, TRIM, 0.012)  # teeth seen from behind
         solid(m, rect(c - 0.4 * p, y(0.95), c + 0.4 * p, y(1.16)), -0.46, -0.34, TRIM, 0.012)
     for i in range(count + 1):  # under each gap: the cross panel, and the curved bracket below it
         g = start + i * p
-        half_w = 0.30 * p
+        half_w = 0.36 * p
         panel = [(g, H + 0.70), (g + half_w, H + 0.82), (g + half_w, H + 1.08), (g - half_w, H + 1.08), (g - half_w, H + 0.82)]
         if lo <= g - half_w and g + half_w <= hi:
             paint(m, panel, 0.25, DEEP, lift=0.012)
-            line(m, (g, H + 0.77), (g, H + 1.07), 0.022, 0.25, GOLD, lift=0.018)
-            line(m, (g - 0.55 * half_w, H + 0.99), (g + 0.55 * half_w, H + 0.99), 0.022, 0.25, GOLD, lift=0.02)
-        profile = [(0.0, H - 0.04), (0.045, H - 0.02), (0.085, H + 0.12), (0.15, H + 0.27), (0.25, H + 0.36), (0.36, H + 0.40),
-                   (0.36, H + 0.50), (0.0, H + 0.50)]  # (depth, height)
-        x0, x1 = max(g - 0.052, 0.0), min(g + 0.052, BAY)
+            line(m, (g, H + 0.76), (g, H + 1.07), 0.03, 0.25, CHALK, lift=0.018)
+            line(m, (g - 0.62 * half_w, H + 0.96), (g + 0.62 * half_w, H + 0.96), 0.028, 0.25, CHALK, lift=0.02)
+        profile = [(0.0, H - 0.34), (0.05, H - 0.30), (0.075, H - 0.08), (0.11, H + 0.10), (0.19, H + 0.26), (0.30, H + 0.35), (0.40, H + 0.39),
+                   (0.40, H + 0.50), (0.0, H + 0.50)]  # (depth, height)
+        x0, x1 = max(g - 0.058, 0.0), min(g + 0.058, BAY)
         solid(m, profile, x0, x1, WHITE, place=lambda d, v, w: (w, v, d))
     return m
 
@@ -253,12 +253,12 @@ def pillar(accent, long_banner=False):
     cross(m, 0.0, H + 1.18, 0.40, 0.47)
     tab = [(-0.11, H + 0.93), (0.11, H + 0.93), (0.11, H + 0.99), (0.0, H + 1.08), (-0.11, H + 0.99)]
     solid(m, tab, 0.44, 0.49, BLUE, back=False)
-    frame = mirrored([(0.10, H - 0.12), (0.26, H + 0.05), (0.26, H + 0.78), (0.0, H + 0.95)])
+    frame = mirrored([(0.11, H - 0.14), (0.28, H + 0.04), (0.28, H + 0.79), (0.0, H + 0.96)])
     solid(m, frame, 0.44, 0.55, TRIM, 0.03, back=False)
-    banner = mirrored([(0.0, H + 0.02), (0.15, H + 0.17), (0.15, H + 0.73), (0.0, H + 0.85)])
+    banner = mirrored([(0.0, H - 0.02), (0.18, H + 0.16), (0.18, H + 0.74), (0.0, H + 0.87)])
     paint(m, banner, 0.55, BLUE)
     outline(m, inset(banner, 0.022), 0.012, 0.55, GOLD, lift=0.012)
-    sunburst(m, 0.0, H + 0.30, 0.19, 0.55, accent)
+    sunburst(m, 0.0, H + 0.28, 0.23, 0.55, accent)
     wedge = mirrored([(0.0, H - 0.55), (0.14, H - 0.36), (0.14, H - 0.12), (0.0, H - 0.12)])
     solid(m, wedge, 0.44, 0.53, TRIM, 0.025, back=False)
     bottom = H - 3.6 if long_banner else H - 1.22
@@ -278,10 +278,10 @@ def pillar(accent, long_banner=False):
 def tower():
     m = Mesh()
     w = TOWER / 2
-    shaft = mirrored([(w + 0.09, 0.0), (w, H - 1.0), (w, H + 2.55), (w * 0.62, H + 2.75), (0.0, H + 2.15)])
+    shaft = mirrored([(w + 0.32, 0.0), (w + 0.1, 0.9), (w + 0.04, 2.0), (w, H - 1.0), (w, H + 2.55), (w * 0.62, H + 2.75), (0.0, H + 2.15)])
     solid(m, shaft, -0.9, 0.62, WHITE, 0.06)
-    solid(m, rect(-w - 0.2, 0, w + 0.2, 0.45), -0.96, 0.82, WHITE, 0.07)
-    solid(m, rect(-w - 0.13, 0.45, w + 0.13, 0.62), -0.93, 0.72, TRIM, 0.04)
+    solid(m, rect(-w - 0.42, 0, w + 0.42, 0.45), -0.96, 0.82, WHITE, 0.07)
+    solid(m, rect(-w - 0.32, 0.45, w + 0.32, 0.62), -0.93, 0.72, TRIM, 0.04)
     cross(m, 0.0, H + 1.98, 0.62, 0.635)
     for y, wide in ((H + 1.45, w + 0.05), (H + 1.22, w)):  # chevrons
         v = [(-wide, y + 0.16), (0.0, y - 0.08), (wide, y + 0.16), (wide, y + 0.3), (0.0, y + 0.06), (-wide, y + 0.3)]
@@ -315,11 +315,11 @@ def tower():
 def far_end():
     m = Mesh()
     solid(m, rect(-CORRIDOR_HALF - 0.6, 0, CORRIDOR_HALF + 0.6, H - 0.4), -0.8, -0.3, WALL)
-    for x, high in ((-0.82, H + 1.9), (-0.33, H + 1.35), (0.33, H + 1.35), (0.82, H + 1.9)):
+    for x, high in ((-0.82, H + 3.4), (-0.33, H + 2.7), (0.33, H + 2.7), (0.82, H + 3.4)):
         blade = mirrored([(0.27, 0.0), (0.2, high - 0.45), (0.2, high - 0.1), (0.0, high)])
         solid(m, [(x + a, b) for a, b in blade], -0.35, 0.12 + abs(x) * 0.1, TRIM, 0.05)
-    solid(m, rect(-0.2, 0, 0.2, H + 0.2), -0.3, 0.25, WHITE, 0.04)
-    cross(m, 0.0, H + 0.2, 0.9, 0.3)
+    solid(m, rect(-0.2, 0, 0.2, H + 1.5), -0.3, 0.25, WHITE, 0.04)
+    cross(m, 0.0, H + 1.4, 1.1, 0.3)
     ring = [(0.55 * math.cos(k / 8 * math.tau), 4.35 + 0.55 * math.sin(k / 8 * math.tau)) for k in range(8)]
     solid(m, ring, 0.1, 0.34, TRIM, 0.05)
     paint(m, inset(ring, 0.1), 0.34, BLUE)
@@ -342,7 +342,7 @@ def far_end():
 def circle():
     """Flat, drawn in light; its middle is the origin. Colour strength and alpha say how strong each stroke glows."""
     m = Mesh()
-    cyan, pale, blue = (0.25, 0.85, 1.0), (0.75, 0.97, 1.0), (0.08, 0.35, 0.95)
+    cyan, pale, blue = (0.04, 0.62, 1.0), (0.42, 0.86, 1.0), (0.02, 0.22, 0.95)
     polar = lambda r, a, z=0.0: (r * math.cos(a), r * math.sin(a), z)
     def band(r0, r1, colour, alpha, z, a0=0.0, a1=math.tau, steps=96):
         for k in range(steps):
@@ -353,7 +353,7 @@ def circle():
         long = math.hypot(dx, dy)
         nx, ny = -dy / long * wide / 2, dx / long * wide / 2
         m.quad((p[0] - nx, p[1] - ny, z), (q[0] - nx, q[1] - ny, z), (q[0] + nx, q[1] + ny, z), (p[0] + nx, p[1] + ny, z), colour, alpha)
-    band(0.0, 2.0, blue, 0.16, -0.02)
+    band(0.0, 2.0, blue, 0.3, -0.02)
     for r, wide, alpha in ((2.0, 0.07, 0.9), (1.84, 0.025, 0.7), (1.42, 0.035, 0.7), (1.33, 0.012, 0.6), (0.62, 0.09, 0.95), (0.34, 0.05, 0.95)):
         band(r - wide / 2, r + wide / 2, cyan, alpha, 0.0)
     band(0.0, 0.3, pale, 0.55, 0.005)
@@ -385,7 +385,7 @@ def circle():
             m.tri((*knob, 0.01), (knob[0] + 0.11 * math.cos(b), knob[1] + 0.11 * math.sin(b), 0.01),
                   (knob[0] + 0.11 * math.cos(c), knob[1] + 0.11 * math.sin(c), 0.01), blue, 0.95)
         for j in (1, 2, 3):
-            stroke(polar(0.66, a), polar(1.38, a + j * math.tau / 8), 0.012, cyan, 0.55, -0.004)
+            stroke(polar(0.66, a), polar(1.38, a + j * math.tau / 8), 0.022, cyan, 0.85, -0.004)
     return m
 
 
@@ -470,7 +470,7 @@ def scenes():
     s.part("TowerRight", "tower", "Gate", (GATE_HALF + TOWER / 2, 0, 0))
     s.group("WallRight")
     bay(s, "Bay1", "WallRight", edge, "span_right", BAY, "pillar_green")
-    s.part("MagicCircle", "circle", ".", (0, 2.3, -0.25), material="circle", shadow=False)
+    s.part("MagicCircle", "circle", ".", (0, 3.5, -0.25), material="circle", shadow=False)
     s.group("Corridor")
     s.group("Left", "Corridor")
     s.group("Right", "Corridor")
@@ -504,7 +504,7 @@ blend_mode = 1
 cull_mode = 2
 shading_mode = 0
 vertex_color_use_as_albedo = true
-albedo_color = Color(1.7, 1.7, 1.7, 1)
+albedo_color = Color(1.35, 1.35, 1.35, 1)
 """
 
 
