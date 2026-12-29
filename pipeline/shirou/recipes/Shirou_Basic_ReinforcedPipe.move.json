@@ -1,0 +1,11 @@
+{"parts": [
+  {"clip": "custom/Shirou_Idle_Traced", "to": 0.1, "blend": 0.2},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.625, "speed": 1.17, "arms": "Shirou_Arms_PipeRun", "blend": 0},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.606, "speed": 1.17, "arms": "Shirou_Arms_PipeRun", "blend": 0.167},
+  {"clip": "imported/Shared_stock_Stock_Standing_Melee_Attack_Horizontal", "from": 0.3, "to": 0.6, "speed": 0.8, "arms": "Shirou_Arms_PipeBack", "blend": 0},
+  {"clip": "imported/Shared_stock_Stock_Standing_Melee_Attack_Horizontal", "from": 0.605, "to": 0.69, "speed": 0.263, "planned_speed": 0.263, "arms": "Shirou_Arms_PipeBack", "blend": 0.067},
+  {"clip": "imported/Shared_stock_Stock_Standing_Melee_Attack_Horizontal", "from": 0.76, "to": 0.96, "speed": 2.4, "arms": "Shirou_Arms_PipeGrip", "blend": 0},
+  {"clip": "imported/Shared_stock_Stock_Standing_Melee_Attack_Horizontal", "from": 0.975, "to": 1.08, "speed": 1.0, "arms": "Shirou_Arms_PipeGrip", "blend": 0},
+  {"clip": "imported/Shared_stock_Stock_Standing_Melee_Attack_Horizontal", "from": 1.085, "to": 1.165, "speed": 0.4, "planned_speed": 0.4, "arms": "Shirou_Arms_PipeGrip", "blend": 0.067},
+  {"clip": "custom/Shirou_Idle_Traced", "to": 0.23}
+], "over": "Shirou_Basic_PipeStrike_weight"}

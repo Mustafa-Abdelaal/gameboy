@@ -192,6 +192,20 @@
       "source_animation": "Ani_Skill03",
       "source_file": "pipeline/shirou/work/shared/saber__Ani_Skill03.glb"
     },
+    "Shared_stock_Stock_Standing_Melee_Attack_Horizontal": {
+      "imported": "2026-12-29",
+      "library": "imported",
+      "options": {
+        "anim": "mixamo_com",
+        "fingers": "1",
+        "fit-body": "1",
+        "library": "imported",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh shirou \"assets/animations/stock/Standing Melee Attack Horizontal.fbx\" --name Shared_stock_Stock_Standing_Melee_Attack_Horizontal --library imported --no-root-motion --anim mixamo_com --fingers --fit-body",
+      "source_animation": "mixamo_com",
+      "source_file": "assets/animations/stock/Standing Melee Attack Horizontal.fbx"
+    },
     "Shared_ual1_Sword_Attack": {
       "imported": "2026-12-26",
       "library": "imported",

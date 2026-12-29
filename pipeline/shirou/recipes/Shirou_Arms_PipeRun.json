@@ -1,0 +1,9 @@
+{"name": "Shirou_Arms_PipeRun",
+ "about": "The right arm carries the pipe close to his side while he runs, tip up behind him; the left arm keeps the swing of the clip. Only for \"arms\" in a join file.",
+ "length": 0.5, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, 22, -12, 58], [0.5, 22, -12, 58, "inout"]],
+  "R_LowerArm": [[0, -78, 0, 0], [0.5, -78, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "grip"], [0.5, "grip"]]
+ }}
