@@ -25,7 +25,7 @@ shader_parameter/cracks = ExtResource("13")
 shader_parameter/cracks_normal = ExtResource("14")
 
 [sub_resource type="ShaderMaterial" id="dust"]
-render_priority = 2
+render_priority = -1
 shader = ExtResource("7")
 
 [sub_resource type="ShaderMaterial" id="crumbs"]

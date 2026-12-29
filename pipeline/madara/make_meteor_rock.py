@@ -25,6 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "assets", "effects", "madara", "meteor")
 PAD = 40                    # texels computed past the edge of each cube face, so that slopes and hollows fit across the seams
 CORE = "Core"
+REACH = 0.12                # how far from a break the corner colour still knows it (CRACK_REACH in rock.gdshader)
 
 # grid: how fine the ball is (20 * grid^2 triangles). bites: (where, how wide, how deep): pieces that are missing from the outline
 ROCKS = {
@@ -157,8 +158,8 @@ def surface(d, spec, fine):
         tone += (0.10 + 0.22 * dry) * top - 0.24 * under
     # large craters: a flat torn floor, a raised rim
     deep, rim = bowls(d, rng, 15, 0.10, 0.30, 1.6, 0.05, n)
-    r += -0.28 * deep + 0.08 * rim
-    tone += -0.55 * deep + 0.5 * rim
+    r += -0.36 * deep + 0.12 * rim
+    tone += -1.10 * deep + 1.0 * rim
 
     # MIDDLE. Craters, long cracks, ribs of harder stone
     deep, rim = bowls(d, rng, 190, 0.022, 0.085, 2.2, 0.02, n)
@@ -337,7 +338,7 @@ def blocks(d, faces, spec):
     near = np.zeros(count, np.float32)
     for i in range(0, count, 4000):
         near[i:i + 4000] = np.sqrt(np.maximum(2 - 2 * np.max(ways[i:i + 4000] @ border.T, 1), 0))
-    near = np.clip(1 - near / 0.05, 0, 1)
+    near = np.clip(1 - near / REACH, 0, 1)
 
     out = []
     skins = [np.array([[fix(i) for i in t] for t in own[k]]) for k in range(12)]

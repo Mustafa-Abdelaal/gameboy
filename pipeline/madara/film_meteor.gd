@@ -7,7 +7,7 @@ const PLACE := "res://assets/effects/madara/meteor/"
 const UP := Vector3(0.0, 0.25, 0.0)
 ## view: rock name -> [middle, then the values that are not the usual ones], camera [from, to, opening angle]
 const VIEWS := {
-	anime_1353 = {second = [Vector3(0, 68, 0), {stream = UP, haze = 0.5}], clouds = [Vector3.ZERO, {open = 1.0, radius = 85.0}], first = [Vector3(-19, -150, 45), {trail = 0.0, day = 0.7}],
+	anime_1353 = {second = [Vector3(0, 68, 0), {stream = UP, haze = 0.42}], clouds = [Vector3.ZERO, {open = 1.0, radius = 85.0}], first = [Vector3(-19, -150, 45), {trail = 0.0, day = 0.7}],
 		cam = [Vector3(0, -150, 180), Vector3(0, -17, 0), 36.0]},
 	far = {first = [Vector3(0, 150, 0), {stream = UP}], cam = [Vector3(0, 0, 230), Vector3(0, 120, 0), 45.0]},
 	below = {first = [Vector3(0, 80, 0), {stream = UP}], cam = [Vector3(6, 0, 14), Vector3(0, 60, 0), 70.0]},
