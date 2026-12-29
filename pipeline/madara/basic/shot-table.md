@@ -36,3 +36,9 @@ A boss is too heavy to skid: he only rocks.
 - The smirk is a hard cut to his face at 2.1 s, not a drift: from the side the fan and his hair hid it.
 - The enemy goes home at the camera's cut (2.6 s); his walk back crossed the close-up.
 - The anime footage we have shows no smirk of his, so its size is a choice: one corner up, joined to the line of the mouth.
+
+## Round two
+
+- The smirk could not be seen: his shut mouth had no line of its own. It has one now (`mouth_line` in `pipeline/madara/make_face.py`).
+- The pale patch on his nose was 68 triangles painted with the armour's metal colour; they are skin now (`plain_skin`, same file).
+- The close-up follows his head, a little to his left, twice as close as before. His subtitle leaves at 1.9 s, before the cut.
