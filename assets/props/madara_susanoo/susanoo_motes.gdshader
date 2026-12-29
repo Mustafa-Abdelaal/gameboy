@@ -6,8 +6,8 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, ambient
 #include "susanoo_common.gdshaderinc"
 
 uniform vec3 mote_color = vec3(0.05, 0.60, 4.0);
-uniform float size = 0.16;
-uniform float rise = 4.5;
+uniform float size = 0.26;
+uniform float rise = 6.5;
 
 varying vec2 corner;
 varying float shown;

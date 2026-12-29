@@ -221,9 +221,12 @@ func _command(at: float) -> void:
 	# before the second blow his trunk is turned away: the arm opens further, so that the hand is not in front of him
 	var open: float = _blows(at - 0.025)[1].x
 	fore = fore.slerp(Vector3(0.78, 0.50, 0.38), 0.8 * open)
+	# before the first blow he lifts the open hand beside his shoulder: seen from in front of him, an arm that points forward does not rise
+	fore = fore.slerp(Vector3(0.66, 0.74, 0.14), 0.8 * _blows(at - 0.025)[0].x)
 	fore = (fore + Vector3(0.09 * late, 0.10 * breath, 0.0)).normalized()
 	var upper := Vector3(0.30, -0.93, 0.10).lerp(Vector3(0.44, -0.78, 0.36), arm.x).lerp(Vector3(0.28, -0.90, 0.32), arm.y)
 	upper = upper.lerp(Vector3(0.72, -0.62, 0.32), 0.8 * _blows(at)[1].x)
+	upper = upper.lerp(Vector3(0.66, -0.56, 0.30), 0.8 * _blows(at)[0].x)
 	upper += Vector3(0.05 * sway, 0.0, 0.05 * breath)
 	_aim("LeftUpperArm", "LeftLowerArm", Vector3(0.28, -0.95, 0.02).lerp(upper, hand), held)
 	_aim("LeftLowerArm", "LeftHand", Vector3(0.16, -0.97, 0.20).lerp(fore, hand), held)

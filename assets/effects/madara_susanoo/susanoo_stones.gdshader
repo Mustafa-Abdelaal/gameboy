@@ -49,7 +49,8 @@ void vertex() {
 		stone = turned(vec3(a - 0.5, b - 0.5, c - 0.5) + vec3(0.01), c * 6.0 + (6.0 + 9.0 * b) * fly / (0.6 + r)) * stone;
 	}
 	at.y -= sunk * r * 2.4;
-	VERTEX = (stone * r * step(0.0, age)) + at;
+	// one that is still in the air shrinks to nothing, it can't sink
+	VERTEX = (stone * r * (1.0 - sunk) * step(0.0, age)) + at;
 	place = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	shade = a;
 }

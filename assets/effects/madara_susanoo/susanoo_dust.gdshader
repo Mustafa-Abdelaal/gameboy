@@ -19,6 +19,7 @@ uniform float peaks = 0.42;  // points in a metre; 0 = one round heap
 uniform float lump = 1.6;  // metres from one billow to the next
 uniform float climb = 1.2;  // metres a second the billows roll upward
 uniform float edge = 1.3;  // metres over which its edge goes from nothing to full
+uniform float bend = 1.1;  // how far the billows are pulled out of round, in lumps
 uniform float thick = 0.94;  // how much of what stands behind it the full dust hides
 uniform vec3 light_color : source_color = vec3(0.86, 0.78, 0.63);
 uniform vec3 mid_color : source_color = vec3(0.62, 0.52, 0.40);
@@ -76,7 +77,7 @@ void fragment() {
 		discard;
 	}
 	vec2 warp = vec2(noise3(vec3(p * 0.7, own + t * 0.8)), noise3(vec3(p * 0.7 + 9.0, own - t * 0.8))) - 0.5;
-	vec2 rolled = p + warp * lump * 1.1 - vec2(0.0, t * climb);
+	vec2 rolled = p + warp * lump * bend - vec2(0.0, t * climb);
 	float here = billows(rolled);
 	// thickness in metres: how far inside the heap, pushed out by the billows
 	float inside = (crest(p.x + warp.x * 1.6, wide) * tall - p.y) + (here - 0.62) * lump * 1.7;

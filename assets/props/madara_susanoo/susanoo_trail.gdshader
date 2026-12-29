@@ -27,6 +27,9 @@ void fragment() {
 	float gone = age / life;
 	// spots drawn out along the way of the cut
 	vec2 at = vec2(UV.x * 95.0, UV.y * 13.0);
+	// bent, or the cells of the noise lie square to the blade and the trail falls apart in blocks
+	vec2 bent = vec2(noise3(vec3(at * 0.45, 31.0)), noise3(vec3(at * 0.45, 37.0))) - 0.5;
+	at += bent * vec2(5.0, 3.6) + vec2(at.y * 0.7, 0.0);
 	float big = noise3(vec3(at.x, at.y * 0.55, 1.0));
 	float small = noise3(vec3(at.x * 2.6, at.y * 2.2, 5.0));
 	float torn = big * 0.6 + small * 0.4;
@@ -37,10 +40,10 @@ void fragment() {
 	float inside = min(UV.y - inner - inner_torn * edge_in - 0.30 * late, 0.995 - outer_torn * edge_out - 0.10 * late - UV.y);
 	inside = min(inside, (torn - late * 0.95 + 0.12) * 0.5);
 	inside -= 0.4 * (1.0 - smoothstep(0.0, starts, UV2.x));
-	float cover = smoothstep(0.0, 0.02, inside);
+	float cover = smoothstep(0.0, mix(0.02, 0.16, late), inside);
 	// blue rags hang on the band
-	float rags = smoothstep(0.0, 0.03, inside + 0.13 * small) * (1.0 - 0.6 * gone);
+	float rags = smoothstep(0.0, mix(0.03, 0.22, late), inside + 0.13 * small) * (1.0 - 0.6 * gone);
 	vec3 band = mix(mid_color, pale_color, smoothstep(0.36, 0.50, torn + 0.08 * (1.0 - gone)));
 	ALBEDO = mix(rag_color, band, cover);
-	ALPHA = max(cover * 0.94, rags * 0.62) * (1.0 - smoothstep(0.75, 1.0, gone)) * smoothstep(lens_free.x, lens_free.y, length(VERTEX));
+	ALPHA = max(cover * 0.94, rags * 0.62) * (1.0 - smoothstep(0.55, 1.0, gone)) * smoothstep(lens_free.x, lens_free.y, length(VERTEX));
 }

@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_1.tscn" id="s20"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_2.tscn" id="s21"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_3.tscn" id="s22"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blast_dust.tscn" id="s23"]
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
@@ -277,6 +278,14 @@ seconds = 1.9
 attach = 1
 upright = true
 
+[sub_resource type="Resource" id="e46"]
+script = ExtResource("entry")
+scene = ExtResource("s23")
+start = 3.2
+seconds = 1.6
+attach = 0
+upright = true
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e2"), SubResource("e3"), SubResource("e5"), SubResource("e6"), SubResource("e8"), SubResource("e10"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45")])
+entries = Array[ExtResource("entry")]([SubResource("e2"), SubResource("e3"), SubResource("e5"), SubResource("e6"), SubResource("e8"), SubResource("e10"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46")])
