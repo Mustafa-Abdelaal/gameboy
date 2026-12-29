@@ -1158,6 +1158,9 @@ func _start_wave() -> void:
 	_spawn_side(sim.enemies, config.enemy_center, config.enemy_slot_spacing, config.party_center)
 	_setup_boss()
 	_refresh_pair_idles()
+	for unit in sim.party + sim.back_row:  # a changed hero may have been revived or left behind between waves
+		_hub.warm([(unit.data as CharacterData).changed_theme])
+		_theme_on_field(unit, unit.is_alive() and not unit.in_back_row)
 	hud.set_points(sim.skill_points, sim.balance.skill_point_max, false)
 	hud.build_cards(sim.party, sim.back_row)
 	_build_support_zone()
@@ -1988,6 +1991,7 @@ func _present(ev: BattleEvent) -> void:
 		BattleEvent.Type.TRANSFORMED:
 			# Placeholder until the change has its own effect and clip. The buttons read the new moves next turn.
 			hud.refresh_card(ev.source)
+			_theme_on_field(ev.source, true)
 			if views.has(ev.source.key):
 				views[ev.source.key].set_changed(true)
 				fx.ultimate(_style_for(ev.source, ev.move), views[ev.source.key].global_position, views[ev.source.key].chest_position())
@@ -2002,6 +2006,8 @@ func _present(ev: BattleEvent) -> void:
 				_show_banner("%s swaps with %s" % [ev.source.display_name, ev.target.display_name])
 			_stage_reveal(ev.source)
 			_stage_reveal(ev.target)
+			_theme_on_field(ev.source, false)
+			_theme_on_field(ev.target, true)
 			views[ev.source.key].end_ready()  # a hero that swaps out on its turn drops the ready pose
 			views[ev.source.key].relocate(_home_for(ev.source), config.back_row_scale, config.swap_duration)
 			var came_forward: Tween = views[ev.target.key].relocate(_home_for(ev.target), 1.0, config.swap_duration)
@@ -2047,6 +2053,7 @@ func _present_fall(ev: BattleEvent) -> void:
 		_sfx(ev.target.skin.defeat_sound)
 	else:
 		_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
+	_theme_on_field(ev.target, false)
 	fx.clear_auras(ev.target.key)
 	fx.defeat(views[ev.target.key].global_position, views[ev.target.key].chest_position(), _style_for(ev.target, null).color if _style_for(ev.target, null) != null else config.crit_color)
 	if _is_boss(ev.target):
@@ -3519,6 +3526,16 @@ func _line_up_for_victory() -> void:
 		var at := config.party_center + right * off * rig.victory_spacing - ahead * absf(off) * rig.victory_step_back
 		views[living[i].key].place(at, at + ahead)
 		views[living[i].key].set_ring(Color.TRANSPARENT)
+
+
+## A changed hero's own music (CharacterData.changed_theme): it starts with the change, goes quiet while the hero is
+## down or in the back row and carries on from there. The hub ends it with the battle.
+func _theme_on_field(unit: Combatant, on_field: bool) -> void:
+	var hero := unit.data as CharacterData
+	if hero == null or not unit.transformed or hero.changed_theme.is_empty():
+		return
+	_hub.start_hero_theme(hero.changed_theme)  # does nothing when it is already there
+	_hub.set_hero_theme_audible(on_field, hero.changed_theme)
 
 
 ## The start of an action: shows its targets and aims the camera (a hero's move keeps the target
