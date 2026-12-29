@@ -78,4 +78,5 @@ The tables above give the plan; where they differ, `build.py` is right. In a fre
 | Basic: dull sound | two long metal rings from Saber's sword clashes over the thud; soft footsteps in the run |
 | Light: first hit too short, sweep without a kick | freeze 0.17 s; at the sweep the view jumps up, down and settles, with a small tilt |
 | Light: slow dash, little turn in the second wind-up | the first hit lands at 1.43 s; hips and shoulders turn back 78 degrees together (was 54) |
+| Light: the second number, flash and freeze came before the shield did | the gap between the hits is 15 film frames (10 of her own and 5 of the first freeze): second hit at 1.93 s, cut home at 2.3 s, end at 2.47 s |
 | Both: she stood still at home | she lands at home in a low crouch behind the shield and rises into her stance |
