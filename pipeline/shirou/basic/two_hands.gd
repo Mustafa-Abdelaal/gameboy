@@ -24,9 +24,9 @@ const TRUNK: Array = [
 	[38, 0.0, -0.08, -0.03, -8, 6, 0, -8, 12, 0, 0, 6],
 	[42, 0.0, -0.13, -0.12, -15, -3, 0, -18, 0, 0, 0, 4],
 	[46, 0.0, -0.18, -0.13, -30, -5, 0, -45, -2, 2, -5, 4],
-	[52, 0.0, -0.13, -0.13, -46, -3, 0, -72, 0, 3, -6, 3],
-	[57, 0.0, -0.17, -0.17, -55, -4, 0, -84, -4, 4, -8, 4],
-	[61, 0.0, -0.13, -0.19, -60, -6, 0, -92, -8, 5, -10, 2],
+	[52, 0.0, -0.13, -0.12, -46, -2, 0, -70, 2, 2, -6, 3],
+	[57, 0.0, -0.25, -0.20, -56, -3, 0, -86, -3, 4, -8, 6],
+	[61.5, 0.0, -0.12, -0.19, -62, -8, 0, -97, -11, 5, -10, 1],
 	[64, 0.0, -0.13, -0.06, -40, 0, 0, -90, -3, 4, -8, 5],
 	[66, 0.0, -0.18, 0.05, -4, 5, 0, -60, 5, 2, -4, 7],
 	[68, 0.0, -0.21, 0.12, 20, 8, 0, -8, 12, 0, 0, 9],
@@ -40,15 +40,15 @@ const TRUNK: Array = [
 const PIPE: Array = [
 	[38, -0.17, -0.16, 0.30, 0.1, 0.85, 0.5],
 	[43, -0.18, -0.12, 0.30, 0.0, 0.95, 0.3],
-	[47, -0.21, -0.02, 0.27, -0.15, 0.95, 0.05],
-	[52, -0.24, 0.06, 0.22, -0.25, 0.9, -0.25],
-	[57, -0.25, 0.10, 0.18, -0.2, 0.72, -0.65],
-	[61, -0.26, 0.14, 0.15, -0.1, 0.5, -0.86],
-	[64, -0.27, 0.13, 0.15, -0.25, 0.38, -0.9],
-	[66, -0.25, 0.07, 0.24, -0.65, 0.3, -0.7],
-	[68, -0.14, -0.02, 0.36, -0.95, 0.12, 0.1],
-	[70, -0.03, -0.06, 0.42, -0.47, 0.0, 0.88],
-	[72, 0.0, -0.08, 0.43, -0.33, -0.05, 0.94],
+	[47, -0.20, 0.02, 0.28, 0.1, 0.98, 0.1],
+	[52, -0.22, 0.10, 0.24, -0.35, 0.9, -0.15],
+	[57, -0.23, 0.08, 0.21, -0.78, 0.6, -0.25],
+	[61.5, -0.24, 0.12, 0.18, -0.95, 0.12, -0.35],
+	[64, -0.25, 0.11, 0.18, -0.88, 0.14, -0.5],
+	[66, -0.24, 0.07, 0.24, -0.86, 0.26, -0.42],
+	[68, -0.14, 0.01, 0.36, -0.93, 0.26, 0.15],
+	[70, -0.03, 0.0, 0.42, -0.45, 0.25, 0.86],
+	[72, 0.0, -0.02, 0.43, -0.31, 0.23, 0.92],
 	[74, -0.08, 0.03, 0.35, -0.75, 0.45, 0.5],
 	[76, -0.13, 0.08, 0.31, -0.68, 0.72, 0.15],
 	[78, -0.11, -0.10, 0.32, -0.5, 0.45, 0.7],
@@ -105,13 +105,14 @@ func _made(from: Animation) -> Animation:
 		_pose(from, k / FPS)
 		_trunk(k / FPS * 30.0, 1.0)
 		for side: String in turns:
-			var before: float = turns[side][-1] if not turns[side].is_empty() else INF
+			var before: Vector2 = turns[side][-1] if not turns[side].is_empty() else Vector2(INF, 0)
 			turns[side].append(_best_turn(side, k / FPS * 30.0, before))
 	for side: String in turns:
 		turns[side] = _smooth(turns[side])
 	for k in count:
 		var f := k / FPS * 30.0
-		_pose(from, k / FPS)
+		# home again: the last of the waiting pose, not the way back into it
+		_pose(from, k / FPS if f <= GONE else remap(f, GONE, from.length * 30.0, from.length - 0.15, from.length))
 		var plain_rot := loc_rot.duplicate()
 		var plain_hip := loc_pos[_b("Hips")]
 		var w := smoothstep(COME.x, COME.y, f) if f <= GONE else 0.0
@@ -307,34 +308,41 @@ func _shoulder(side: String, to: Vector3) -> void:
 	_set_turn(side + "Shoulder", high)
 	var from := _at(b).origin
 	var was := (high * (rest[_b(side + "UpperArm")].origin - rest[b].origin)).normalized()
-	var way := was.slerp((to - from).normalized(), 0.22)
+	var way := was.slerp((to - from).normalized(), 0.22 if side == "Right" else 0.38)
 	_set_turn(side + "Shoulder", Basis(Quaternion(was, way)) * high)
 
 
-func _best_turn(side: String, f: float, before: float) -> float:
-	var best := 0.0
+## The roll of the hand round the pipe (x) and how far the elbow swings out from its usual place (y) that bend the wrist least.
+func _best_turn(side: String, f: float, before: Vector2) -> Vector2:
+	var best := Vector2.ZERO
 	var least := INF
-	for i in 120:
-		var roll := i * TAU / 120.0 - PI
-		if is_finite(before):
-			roll = before + wrapf(roll - before, -PI, PI)
+	for i in 90:
+		var roll := i * TAU / 90.0 - PI
+		if is_finite(before.x):
+			roll = before.x + wrapf(roll - before.x, -PI, PI)
 		var hand := _hand_on(side, f, roll)
 		_shoulder(side, hand.origin)
-		var two := _two(side + "UpperArm", side + "LowerArm", side + "Hand", hand.origin, _elbow(side), Vector3.FORWARD)
-		var bent := _wrist(two[1], hand, side)
-		var cost := bent.x * bent.x + 0.35 * bent.y * bent.y
-		if is_finite(before):
-			cost += 0.6 * (roll - before) ** 2
-		if cost < least:
-			least = cost
-			best = roll
+		for swing: float in [-0.9, -0.6, -0.3, 0.0, 0.3, 0.6, 0.9]:
+			var bent := _wrist(_reach(side, hand.origin, swing)[1], hand, side)
+			var cost := bent.x * bent.x + 0.35 * bent.y * bent.y + 0.15 * swing * swing
+			if is_finite(before.x):
+				cost += 0.25 * (roll - before.x) ** 2 + 0.5 * (swing - before.y) ** 2
+			if cost < least:
+				least = cost
+				best = Vector2(roll, swing)
 	return best
+
+
+## The arm's two turns for a hand at a point, the elbow swung round the line from shoulder to hand.
+func _reach(side: String, to: Vector3, swing: float) -> Array:
+	var line := (to - _at(_b(side + "UpperArm")).origin).normalized()
+	return _two(side + "UpperArm", side + "LowerArm", side + "Hand", to, _elbow(side).rotated(line, swing), Vector3.FORWARD)
 
 
 func _smooth(list: Array) -> Array:
 	var out := []
 	for i in list.size():
-		var sum := 0.0
+		var sum := Vector2.ZERO
 		var share := 0.0
 		for j in range(-4, 5):
 			var g := exp(-j * j / 6.0)
@@ -344,14 +352,16 @@ func _smooth(list: Array) -> Array:
 	return out
 
 
-func _arm(side: String, f: float, roll: float) -> void:
-	var hand := _hand_on(side, f, roll)
+func _arm(side: String, f: float, turn: Vector2) -> void:
+	var hand := _hand_on(side, f, turn.x)
 	_shoulder(side, hand.origin)
-	var two := _two(side + "UpperArm", side + "LowerArm", side + "Hand", hand.origin, _elbow(side), Vector3.FORWARD)
+	var two := _reach(side, hand.origin, turn.y)
 	_set_turn(side + "UpperArm", two[0])
 	var bent := _wrist(two[1], hand, side)
 	worst[side + " wrist"] = maxf(worst.get(side + " wrist", 0.0), rad_to_deg(bent.x))
 	worst[side + " twist"] = maxf(worst.get(side + " twist", 0.0), rad_to_deg(absf(bent.y)))
+	if OS.get_cmdline_user_args().has("wrists") and is_zero_approx(fposmod(f, 2.0)):
+		print("%s frame %d: wrist bent %d, twisted %d" % [side, f, rad_to_deg(bent.x), rad_to_deg(bent.y)])
 	var way := (rest[_b(side + "Hand")].origin - rest[_b(side + "LowerArm")].origin).normalized()
 	_set_turn(side + "LowerArm", two[1] * Basis(way, bent.y * 0.6))
 	_set_turn(side + "Hand", hand.basis * rest[_b(side + "Hand")].basis.inverse())

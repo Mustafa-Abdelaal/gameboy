@@ -58,15 +58,14 @@ ease = 5
 even_turn = true
 look_ahead = -0.7
 size_from = 1
-follow = &"body"
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
 frame = 62
 anchor = 1
 look_at = 1
-back = 1.05
-side = 3.75
+back = 1.15
+side = 3.9
 height = 1.0
 look_height = 0.95
 look_share = 0.0
@@ -75,17 +74,16 @@ fov = 36.0
 path = 0
 ease = 5
 even_turn = true
-look_ahead = -0.65
+look_ahead = -0.75
 size_from = 1
-follow = &"body"
 
 [sub_resource type="Resource" id="key_4"]
 script = ExtResource("2")
 frame = 67
 anchor = 1
 look_at = 1
-back = 1.0
-side = 3.65
+back = 1.15
+side = 3.8
 height = 0.95
 look_height = 0.95
 look_share = 0.0
@@ -94,17 +92,16 @@ fov = 36.0
 path = 0
 ease = 0
 even_turn = true
-look_ahead = -0.6
+look_ahead = -0.75
 size_from = 1
-follow = &"body"
 
 [sub_resource type="Resource" id="key_5"]
 script = ExtResource("2")
 frame = 68
 anchor = 1
 look_at = 1
-back = 0.95
-side = 3.3
+back = 1.1
+side = 3.4
 height = 0.9
 look_height = 0.8
 look_share = 0.0
@@ -113,17 +110,16 @@ fov = 35.0
 path = 0
 ease = 3
 even_turn = true
-look_ahead = -0.35
+look_ahead = -0.5
 size_from = 1
-follow = &"body"
 
 [sub_resource type="Resource" id="key_6"]
 script = ExtResource("2")
 frame = 71
 anchor = 1
 look_at = 1
-back = 1.0
-side = 3.45
+back = 1.15
+side = 3.6
 height = 0.98
 look_height = 1.03
 look_share = 0.0
@@ -132,17 +128,16 @@ fov = 35.5
 path = 0
 ease = 5
 even_turn = true
-look_ahead = -0.5
+look_ahead = -0.65
 size_from = 1
-follow = &"body"
 
 [sub_resource type="Resource" id="key_7"]
 script = ExtResource("2")
 frame = 75
 anchor = 1
 look_at = 1
-back = 1.05
-side = 3.55
+back = 1.15
+side = 3.85
 height = 0.95
 look_height = 0.93
 look_share = 0.0
@@ -151,17 +146,16 @@ fov = 36.0
 path = 0
 ease = 5
 even_turn = true
-look_ahead = -0.55
+look_ahead = -0.75
 size_from = 1
-follow = &"body"
 
 [sub_resource type="Resource" id="key_8"]
 script = ExtResource("2")
 frame = 84
 anchor = 1
 look_at = 1
-back = 1.1
-side = 3.7
+back = 1.15
+side = 4.0
 height = 1.0
 look_height = 0.95
 look_share = 0.0
@@ -170,9 +164,8 @@ fov = 36.0
 path = 0
 ease = 5
 even_turn = true
-look_ahead = -0.6
+look_ahead = -0.8
 size_from = 1
-follow = &"body"
 
 [resource]
 script = ExtResource("1")
