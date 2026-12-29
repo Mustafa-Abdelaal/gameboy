@@ -3,6 +3,7 @@ shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, skip_vertex_transform, shadows_disabled, fog_disabled;
 
 #include "res://game/battle/gravity_fx_common.gdshaderinc"
+#include "res://assets/effects/flame_reaver/drop_noise.gdshaderinc"
 
 uniform vec4 color_hot : source_color = vec4(0.95, 0.88, 1.0, 1.0);
 uniform vec4 color_mid : source_color = vec4(0.5, 0.1, 1.0, 1.0);
@@ -26,9 +27,11 @@ void fragment() {
 	float empty = smoothstep(0.10, 0.5, fx_age);
 	// violet light around the blow, white only low at the floor, so a pale hero stands out against it
 	float going = 1.0 - smoothstep(0.08, 0.4, fx_age);
-	float core = pow(clamp(1.0 - length(p * vec2(0.75, 1.0)) / 0.62, 0.0, 1.0), 1.5) * going;
+	float rush = drop_ring_noise(vec2(ang * 90.0, r * 1.6 - fx_age * 5.0), 90.0) * 0.6 + drop_ring_noise(vec2(ang * 230.0, r * 2.5 - fx_age * 9.0), 230.0) * 0.4;
+	float ragged = mix(0.4, 1.05, drop_ring_noise(vec2(ang * 26.0, 2.5), 26.0)) * mix(0.8, 1.15, rush);
+	float core = pow(clamp(1.0 - length(p * vec2(0.75, 1.0)) / ragged, 0.0, 1.0), 1.1) * going;
 	float low = exp(-dot((p + vec2(0.0, 0.05)) * vec2(3.2, 12.0), (p + vec2(0.0, 0.05)) * vec2(3.2, 12.0))) * going;
-	vec3 col = color_mid.rgb * 0.75 * intensity * core + color_hot.rgb * intensity * low;
+	vec3 col = mix(color_dark.rgb, mix(color_mid.rgb, color_hot.rgb, smoothstep(0.62, 0.85, rush) * 0.6), smoothstep(0.28, 0.72, rush)) * intensity * core + color_hot.rgb * intensity * low;
 	float cover = clamp(core + low, 0.0, 1.0);
 	for (int i = 0; i < 4; i++) {
 		float n = 13.0 + float(i) * 11.0;

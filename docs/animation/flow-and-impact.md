@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Flame Reaver's drop, round two (29 December): how a landing gets heavy.** Same script; the shaders are `assets/effects/flame_reaver/drop_*.gdshader`.
+- **Nobody sees a small fast shake under a white glow.** Let the camera jump once on the picture of the blow (0.5 m of look height, 7 degrees of roll), stop the whole world there for 0.2 s (`speed` cue 0.15, 1 frame), then three slow swings, each smaller. All of it as camera rows, not as a `shake`.
+- **Put the burst BEHIND the fighters.** A sheet turned to the camera and pushed 2 m away from it (`behind` in `drop_burst.gdshader`) can fill the picture and hides nobody. Streaks of noise along the ray look like Star Rail; even spikes look like a comic.
+- **Big arcs are bands drawn for one camera.** Give the middle line in metres right, up and near as that camera sees it (`picture()` and `ribbon()`), with 8 rows across, or the lines inside come out as saw teeth.
+- **An area move: `marked_only` on a cue** throws only the hero the move was aimed at; the others get a short push with a stop in it.
+- **Noise that tears along straight lines on a big sheet** is the shared `gfx_noise`; `drop_noise.gdshaderinc` counts in whole numbers and does not.
+
 **Flame Reaver's sink and drop (29 December): gone, then on top of you.** One script writes it all: `pipeline/flame_reaver/skill05/build.py`.
 - **A dive that lasts two frames in the clip can be made to last 0.7 s:** repeat the `clip` cue with a small `amount` for just that stretch. A calm boss keeps his calm in slow motion.
 - **The coloured glow behind a boss is a sheet 2 m behind him** (`back_glow_depth` in his skin). A clip that leans him back goes through it and he looks see-through. Film such a moment from his side.

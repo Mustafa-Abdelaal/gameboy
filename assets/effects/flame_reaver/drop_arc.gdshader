@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
 #include "res://game/battle/gravity_fx_common.gdshaderinc"
+#include "res://assets/effects/flame_reaver/drop_noise.gdshaderinc"
 
 uniform vec4 color_hot : source_color = vec4(0.97, 0.91, 1.0, 1.0);
 uniform vec4 color_mid : source_color = vec4(0.5, 0.12, 1.0, 1.0);
@@ -23,9 +24,9 @@ void fragment() {
 		ALBEDO = color_dark.rgb * soft * on * fx_fade;
 		ALPHA = soft * on * fx_fade * 0.85;
 	} else {
-		float lines = gfx_noise(vec2(u * 4.0 - fx_age * 2.5, v * 15.0)) * 0.6 + gfx_noise(vec2(u * 9.0 - fx_age * 4.0, v * 38.0)) * 0.4;
+		float lines = drop_noise(vec2(u * 4.0 - fx_age * 2.5, v * 15.0)) * 0.6 + drop_noise(vec2(u * 9.0 - fx_age * 4.0, v * 38.0)) * 0.4;
 		float melt = smoothstep(melt_from, 0.9, fx_progress) * 1.25 - 0.12;
-		float holes = gfx_noise(vec2(u * 7.0, v * 3.0 + 4.0)) * 0.45 + (1.0 - v) * 0.3 + lines * 0.25;
+		float holes = drop_noise(vec2(u * 7.0, v * 3.0 + 4.0)) * 0.45 + (1.0 - v) * 0.3 + lines * 0.25;
 		float body = smoothstep(melt - 0.10, melt + 0.10, holes) * smoothstep(1.0, 0.62, v);
 		float edge = smoothstep(0.0, 0.025, v) * (1.0 - smoothstep(0.05, 0.13, v));
 		float glow = 1.0 - smoothstep(0.0, 0.4, v);

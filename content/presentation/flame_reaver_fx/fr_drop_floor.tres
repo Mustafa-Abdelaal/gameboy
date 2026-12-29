@@ -54,10 +54,10 @@ shader_parameter/fall = 17.0
 shader_parameter/floor_y = 0.05
 shader_parameter/upward_bias = 1.0
 shader_parameter/size_min = 0.08
-shader_parameter/size_max = 0.6
+shader_parameter/size_max = 0.7
 shader_parameter/tumble = 7.0
 shader_parameter/color_dark = Color(0.03, 0.025, 0.05, 1)
-shader_parameter/color_lit = Color(0.34, 0.28, 0.46, 1)
+shader_parameter/color_lit = Color(0.46, 0.38, 0.6, 1)
 shader_parameter/color_edge = Color(0.54, 0.06, 1, 1)
 shader_parameter/edge_intensity = 1.1
 
@@ -72,7 +72,7 @@ fade_in = 0
 fade_out = 0
 delay = 0
 life = 1.5
-count = 64
+count = 110
 seed_value = 12
 offset = Vector3(0, 0, 0)
 

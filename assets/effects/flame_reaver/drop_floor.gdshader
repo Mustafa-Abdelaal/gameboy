@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 
 #include "res://game/battle/gravity_fx_common.gdshaderinc"
+#include "res://assets/effects/flame_reaver/drop_noise.gdshaderinc"
 
 uniform vec4 color_plate : source_color = vec4(0.035, 0.03, 0.05, 1.0);
 uniform vec4 color_hot : source_color = vec4(0.95, 0.88, 1.0, 1.0);
@@ -57,7 +58,7 @@ void fragment() {
 	float crack = 1.0 - smoothstep(wide * 0.6, wide, gap);
 	float halo = exp(-gap * 16.0) * 0.16;
 	float heat = exp(-fx_age * 0.8) * clamp(1.25 - r / (reach + 1.5), 0.0, 1.0);
-	float shade = 0.45 + gfx_hash(id + 2.2) * 0.9 + (gfx_noise(m * 5.0) - 0.5) * 0.5;
+	float shade = 0.45 + gfx_hash(id + 2.2) * 0.9 + (drop_noise(m * 5.0) - 0.5) * 0.5;
 	float bevel = smoothstep(wide, wide + 0.03, gap) * (1.0 - smoothstep(wide + 0.03, wide + 0.10, gap));
 	vec3 lit = mix(color_mid.rgb, color_hot.rgb, smoothstep(0.55, 1.0, heat * 1.1));
 	vec3 col = color_plate.rgb * shade + color_plate.rgb * bevel * 2.0;

@@ -2,8 +2,8 @@
 
     python3 pipeline/flame_reaver/skill05/build.py      (from the repo's root)
 
-Writes the timeline, the two effect schedules, the camera move, the effect looks with their scenes, three shapes
-(drop_arc_left, drop_arc_right, drop_slabs) and the hit mark of the drop clip. Change a number here, never in those files.
+Writes the timeline, the two effect schedules, the camera move, the effect looks with their scenes, four shapes
+(drop_arc_left, drop_arc_right, drop_spire, drop_slabs) and the hit mark of the drop clip. Change a number here, never in those files.
 """
 import math
 import os
@@ -207,7 +207,7 @@ SKY_LONG = CUT - STAR
 SKY = [
     ("depth", QUAD, "drop_sky", dict(prio=-6), dict(delay=0, life=SKY_LONG, size_start=46, size_end=52, grow_power=1, fade_in=0.12, fade_out=0)),
     ("bolts", QUAD, "drop_flare", dict(intensity=3.0, upright=0.34, prio=5), dict(delay=0, life=0.62, size_start=17, size_end=22, grow_power=3, fade_in=0, fade_out=0.6)),
-    ("glint", QUAD, "sprite", dict(line(0.0, 1.6), prio=7), dict(delay=0.45, life=SKY_LONG - 0.45, size_start=9, size_end=11, grow_power=2, fade_in=0.15, fade_out=0.1)),
+    ("glint", QUAD, "sprite", dict(line(0.0, 1.6), prio=7), dict(delay=0.45, life=FALL - STAR - 0.55, size_start=9, size_end=11, grow_power=2, fade_in=0.15, fade_out=0.1)),
     ("sparks", STREAKS, "streaks", dict(motion=2, burst_speed=16.0, burst_drag=1.6, fall=0.6, stagger=0.1, size_min=0.03, size_max=0.1, color_a=HOT, color_b=MID, intensity=3.0,
                                         stretch=1.0, max_length=1.4), dict(delay=0, life=SKY_LONG, size_start=1, size_end=1, fade_in=0, fade_out=0.3, count=70, seed_value=9)),
 ]
@@ -217,9 +217,9 @@ SOLID = dict(size_start=1, size_end=1, fade_in=0, fade_out=0)
 BROKEN = [
     ("plates", FLAT, "drop_floor", dict(metres=15.0, prio=-4), dict(delay=0, life=1.75, size_start=15, size_end=15, fade_in=0, fade_out=0.2, y=0.03)),
     ("slabs", MESH, "drop_slab", {}, dict(SOLID, delay=0, life=1.75, mesh="drop_slabs")),
-    ("stones", CHUNKS, "chunks", dict(motion=2, burst_speed=11.0, burst_drag=1.1, fall=17.0, floor_y=0.05, upward_bias=1.0, size_min=0.08, size_max=0.6, tumble=7.0,
-                                      color_dark="Color(0.03, 0.025, 0.05, 1)", color_lit="Color(0.34, 0.28, 0.46, 1)", color_edge=MID, edge_intensity=1.1),
-     dict(SOLID, delay=0, life=1.5, count=64, seed_value=12)),
+    ("stones", CHUNKS, "chunks", dict(motion=2, burst_speed=11.0, burst_drag=1.1, fall=17.0, floor_y=0.05, upward_bias=1.0, size_min=0.08, size_max=0.7, tumble=7.0,
+                                      color_dark="Color(0.03, 0.025, 0.05, 1)", color_lit="Color(0.46, 0.38, 0.6, 1)", color_edge=MID, edge_intensity=1.1),
+     dict(SOLID, delay=0, life=1.5, count=110, seed_value=12)),
     ("sparks", STREAKS, "streaks", dict(motion=2, burst_speed=17.0, burst_drag=2.0, fall=7.0, floor_y=0.05, upward_bias=0.9, size_min=0.02, size_max=0.07, color_a=HOT, color_b=MID,
                                         intensity=3.5, stretch=1.2, max_length=1.3, near_fade=1.5), dict(SOLID, delay=0, life=1.2, count=110, seed_value=3, fade_out=0.3, y=0.2)),
 ]
@@ -242,8 +242,7 @@ def shaft(name, squash, size, colours, delay, life, prio, x=0.0, lean=0.0, **mor
 
 PILLAR = [
     shaft("shroud", 0.4, 13.0, (BLACK, "Color(0.13, 0.012, 0.3, 1)", "Color(0.18, 0.016, 0.38, 1)"), 0, 1.2, -1, lean=-4, opacity=0.85, additive=0.0),
-    shaft("fire", 0.2, 13.0, (MID, MID, HOT), 0, 1.05, 0, lean=-6, intensity=1.3, additive=0.35, hot_at=0.9),
-    shaft("white", 0.07, 11.0, (HOT, WHITE, WHITE), 0, 0.75, 1, x=-0.3, lean=-7, intensity=2.6, additive=0.8, taper=0.92, side_fade=0.3, noise_bite=0.2),
+    ("spire", MESH, "drop_arc", dict(sweep=0.05, melt_from=0.3, intensity=1.7, prio=0), dict(delay=0, life=1.15, size_start=1, size_end=1, fade_in=0, fade_out=0.3, mesh="drop_spire")),
 ]
 
 
@@ -276,8 +275,9 @@ def write_mesh(name, rows):
         out.write("# written by pipeline/flame_reaver/skill05/build.py\n" + "\n".join(rows) + "\n")
 
 
-def ribbon(name, middle, widths, steps=72):
-    """A band along a line in the picture of the landing camera. U runs along it, V from the outer edge (0) to the inner one (1)."""
+def ribbon(name, middle, widths, steps=150, across=8):
+    """A band along a line in the picture of the landing camera. U runs along it, V from the outer edge (0) to the inner one (1).
+    Fine rows across: with only two edges the lines inside the band come out as saw teeth."""
     rows = []
     for i in range(steps + 1):
         s = i / steps
@@ -286,13 +286,16 @@ def ribbon(name, middle, widths, steps=72):
         far = math.hypot(*way) or 1
         out_ = (way[1] / far, -way[0] / far)  # to the right of the way, turned outward by the sign of the width
         at, wide = spline(middle, s), spline(widths, s)[0]
-        for k, v in ((0.5, 0), (-0.5, 1)):
-            rows.append("v %.4f %.4f %.4f" % picture(at[0] + out_[0] * wide * k, max(at[1] + out_[1] * wide * k, 0.06), at[2] + (0.12 if v else 0)))
-            rows.append(f"vt {s:.4f} {1 - v}")
+        for c in range(across + 1):
+            v = c / across
+            rows.append("v %.4f %.4f %.4f" % picture(at[0] + out_[0] * wide * (0.5 - v), max(at[1] + out_[1] * wide * (0.5 - v), 0.06), at[2] + 0.12 * v))
+            rows.append(f"vt {s:.4f} {1 - v:.4f}")
+    n = across + 1
     for i in range(steps):
-        a = 2 * i + 1
-        rows.append(f"f {a}/{a} {a + 1}/{a + 1} {a + 3}/{a + 3}")
-        rows.append(f"f {a}/{a} {a + 3}/{a + 3} {a + 2}/{a + 2}")
+        for c in range(across):
+            a = i * n + c + 1
+            rows.append(f"f {a}/{a} {a + 1}/{a + 1} {a + n + 1}/{a + n + 1}")
+            rows.append(f"f {a}/{a} {a + n + 1}/{a + n + 1} {a + n}/{a + n}")
     write_mesh(name, rows)
 
 
@@ -301,6 +304,9 @@ LEFT_ARC = [(0.5, 0.25, 0.3), (-1.2, 0.3, 0.5), (-2.9, 0.8, 0.6), (-3.8, 1.9, 0.
 RIGHT_ARC = [(-0.5, 0.25, 0.3), (1.2, 0.3, 0.6), (2.9, 0.85, 0.9), (4.4, 1.9, 1.0), (5.6, 3.3, 0.9), (6.4, 5.0, 0.6)]
 LEFT_WIDE = [(-0.1,), (-0.45,), (-0.95,), (-1.3,), (-1.15,), (-0.7,), (-0.02,)]
 RIGHT_WIDE = [(0.1,), (0.5,), (1.05,), (1.3,), (1.0,), (0.05,)]
+# the pillar: a bent blade of light that leaves the picture at the top, its white edge on the left, violet to the right
+SPIRE = [(-0.75, 0.05, -1.1), (-0.95, 1.6, -1.1), (-0.85, 3.4, -1.1), (-0.35, 5.4, -1.1), (0.5, 7.6, -1.1), (1.7, 10.0, -1.1)]
+SPIRE_WIDE = [(-1.9,), (-1.25,), (-1.15,), (-1.2,), (-1.1,), (-0.5,)]
 
 
 def slabs(name):
@@ -319,6 +325,8 @@ def slabs(name):
             corners = [(0, -wide * rng.uniform(0.3, 0.5)), (length * rng.uniform(0.7, 1), -wide * rng.uniform(0.25, 0.5)), (length * 1.1, wide * rng.uniform(-0.15, 0.2)),
                        (length * rng.uniform(0.6, 0.95), wide * rng.uniform(0.3, 0.5)), (-0.1, wide * rng.uniform(0.3, 0.5))]
             twist = rng.uniform(-0.35, 0.35)
+            if look < 40 and ring > 0:
+                continue  # right in front of the camera it would only be a big dark box
 
             def place(along, across, high):
                 along, across = along * math.cos(twist) - across * math.sin(twist), along * math.sin(twist) + across * math.cos(twist)
@@ -469,6 +477,7 @@ def hit_mark(path):
 assert os.path.isdir("content/moves"), "run this from the repo's root"
 ribbon("drop_arc_left", LEFT_ARC, LEFT_WIDE)
 ribbon("drop_arc_right", RIGHT_ARC, RIGHT_WIDE)
+ribbon("drop_spire", SPIRE, SPIRE_WIDE)
 slabs("drop_slabs")
 timeline(f"content/presentation/timelines/{MOVE}.tres")
 schedule(f"content/presentation/fx_schedules/{MOVE}_sink.tres", SINK_FX)

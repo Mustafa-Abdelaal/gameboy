@@ -31,9 +31,9 @@ All times and settings stand in `build.py` beside this file. Change them there a
 | 2.15 to 3.05 | cut: on the floor, up into the sky. He hangs in the upper part, clear of the subtitle | a swirling star, a jagged flare across the whole picture, then he hangs there from 2.36 | teal depth with golden ribbons of light and sparks behind him | film 05, 0 to 4 s |
 | 3.05 to 3.19 | sinks after him | falls, faster than in round one | violet flame above him | film 05, 4.6 s |
 | 3.19 to 3.26 | **cut: low and close, from the hero's back right corner.** Hero left, landing place in the middle | comes in from the top edge | the ring under the hero | film 05, 5.25 s: the same cut |
-| 3.26 to 3.33 | the picture jumps by a tenth of its height and tips 7 degrees | touches down, knees bend | spikes of light and black fan out BEHIND hero and boss, so both stand dark in front of it | film 05, 5.25 to 6.0 s |
+| 3.26 to 3.33 | the picture jumps by a tenth of its height and tips 7 degrees | touches down, knees bend | rays of white, violet and black fan out BEHIND hero and boss, so both stay readable in front of it | film 05, 5.25 to 6.0 s |
 | 3.33 to 3.36 | **everything stands still for 0.2 s** (the world runs at 15 percent) | deep in the knees | floor broken open, slabs half out of the ground | film 05, 6.0 s |
-| 3.36 to 3.80 | three slow, large swings, each smaller | holds the pose about 0.35 s | slabs stand up, stones fly, two thick arcs sweep out of the picture, violet pillar. The marked hero is thrown off her feet, the others are pushed back and stay standing | film 05, 6.75 to 9 s |
+| 3.36 to 3.80 | three slow, large swings, each smaller | holds the pose about 0.35 s | slabs stand up, stones fly, two thick arcs sweep out of the picture, a bent white and violet blade of light as the pillar. The marked hero is thrown off her feet, the others are pushed back and stay standing | film 05, 6.75 to 9 s |
 | 3.80 to 4.70 | drifts back and up | rises | arcs melt to thin violet edges, stones fall back | film 05, 10 to 13 s |
 | 4.20 to 5.00 | home | floats back to his place | slabs sink, the floor is whole again, the marked hero stands up | film 05, 13 to 16.5 s |
 
