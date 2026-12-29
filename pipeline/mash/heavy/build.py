@@ -43,9 +43,10 @@ PARTS = [{"clip": IDLE, "to": 0.05, "blend": IN_BLEND},
          {"clip": STANCE, "legs": IDLE, "from": 0.118, "to": round(0.118 + (HOME - 0.05 - IN_BLEND) * SLOW, 4), "speed": SLOW, "planned_speed": SLOW, "blend": OUT_BLEND},
          {"clip": IDLE, "to": 0.3}]
 # place (x right, y up, z ahead), yaw (0 = at the enemy, 90 = to her right), tilt, roll, extra lines
-HOLDS = {"ward_up": ((0.32, 0.02, 0.5), 80, 0, 0, ""), "ward_high": ((0.32, 0.14, 0.48), 80, 6, 0, ""),
+HOLDS = {"ward_up": ((0.32, 0.08, 0.5), 80, 0, 0, ""), "ward_high": ((0.32, 0.28, 0.46), 80, 6, 0, ""),
          "ward_set": ((0.34, 0.0, 0.54), 80, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.25)\n")}
-STEER = ["carry in_out 0.2", "ward_up out %s" % UP, "ward_up linear 0.84", "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "carry in_out 2.22", "free in_out 2.4"]
+# straight from her idle and straight back: her `carry` hold is the shield on its head behind her, going through it makes it tumble
+STEER = ["ward_up out %s" % UP, "ward_up linear 0.84", "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "free in_out 2.4"]
 
 
 def body():

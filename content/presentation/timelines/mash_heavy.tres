@@ -59,7 +59,7 @@ frame = -105
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("12 carry in_out", "35 ward_up out", "50 ward_up linear", "62 ward_high in_out", "72 ward_set in", "114 ward_set linear", "133 carry in_out", "144 free in_out")
+path = PackedStringArray("35 ward_up out", "50 ward_up linear", "62 ward_high in_out", "72 ward_set in", "114 ward_set linear", "144 free in_out")
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
