@@ -50,8 +50,8 @@ Judged on `reports/morning/2026-12-29/mash_camelot_wall_compare.png`:
 - **Gate with the circle:** the anime circle is stronger cyan with a finer triangle lattice and a white blaze at its foot; its walls
   inside the gate curve back in blue light. Ours are plain stone.
 - **Look down the gate:** the game's end piece is richer and glows; the game's floor is dark and its foot fades into black.
-- The pillar sunbursts are one orange on each side of the gate in the front view bay (`camelot_bay.tscn`); in the whole scene the
-  right pillar's is green, as in the anime's two.
+- Pillar sunbursts: the left pillar's is orange and the right one's green, as in the anime's two. A long run made of
+  `camelot_bay.tscn` has orange only.
 
 ## For the next round
 
