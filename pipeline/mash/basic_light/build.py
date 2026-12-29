@@ -1,6 +1,7 @@
 """Writes the data of Mash's basic and light from ONE list of moments: join files, body weight, timelines, cameras, effects, shield holds.
-Frames count from the start of the move, 30 a second. The freeze on a hit is not in them (it stops the clip too).
-Only the `fx` starts run on through a freeze: after the light's first hit (2 frames) they are written 2 later.
+Frames count from the start of the move, 30 a second. Two clocks: the BODY's (parts, weight, steer, path, contact) stops in a freeze; the
+FILM's (camera, fx starts, cues after a hit) runs on, so those are written later by every freeze before them: basic 7, light 5 and then 4.
+`at` of a ready-made effect counts 60 a second.
   python3 pipeline/mash/basic_light/build.py
   then per clip: tools/anim/move.sh mash try <Name> --moment basic|light && tools/anim/move.sh mash keep <Name>
 Shot table: shot-table.md beside this file. Animation and look, not gameplay."""
@@ -27,6 +28,7 @@ SWEEP = "imported/Shared_ual2_Sword_Dash"
 HOLDS = {
     "drawn": ((0.34, -0.26, -0.36), 100, 0, 112),
     "drawn_deep": ((0.3, -0.34, -0.5), 116, 6, 122),
+    "drawn_far": ((0.3, -0.22, -0.6), 126, 8, 140),
     "through": ((0.46, -0.2, 0.12), 58, 0, 84),
     "slam": ((0.08, -0.1, 0.42), 16, -4, 40),
     "slam_press": ((0.06, -0.08, 0.5), 8, -10, 34),
@@ -41,69 +43,74 @@ HOLDS = {
     "guard": ((0.1, -0.16, 0.4), 12, 0, 8),
 }
 
-BASIC_END = 69
+BASIC_END = 71
 BASIC = {
     "id": "mash_basic", "contact": 52, "gap": 9, "clip": "Mash_Basic_ShieldStrike",
-    "beats": [("ready", 0, 4), ("run", 4, 15), ("pounce", 15, 28), ("gather", 28, 36), ("wait", 36, 47), ("strike", 47, 53), ("hold", 53, 62), ("vanish", 62, 64), ("ready", 64, BASIC_END)],
+    "beats": [("ready", 0, 4), ("run", 4, 15), ("pounce", 15, 28), ("gather", 28, 36), ("wait", 36, 48), ("strike", 48, 53), ("hold", 53, 60), ("vanish", 60, 62), ("ready", 62, BASIC_END)],
     "parts": [
         {"clip": IDLE, "to": 0.05, "blend": 0.083},
         {"clip": RUN, "from": 0.021, "to": 0.42, "speed": 1.28, "blend": 0.1},
         {"clip": RUN, "from": 0.444, "to": 0.6, "speed": 0.52, "at_home": True, "blend": 0.117},
         {"clip": LOW, "from": 0.45, "to": 0.575, "speed": 0.5, "blend": 0},
-        {"clip": LOW, "from": 0.56, "to": 0.65, "speed": 0.3, "planned_speed": 0.3, "blend": 0.05},
-        {"clip": DASH, "from": 0.02, "to": 0.15, "speed": 0.8, "planned_speed": 0.8, "blend": 0},
-        {"clip": DASH, "from": 0.155, "to": 0.32, "speed": 0.5, "planned_speed": 0.5, "blend": 0.067},
-        {"clip": IDLE, "to": 0.18},
+        {"clip": LOW, "from": 0.56, "to": 0.66, "speed": 0.3, "planned_speed": 0.3, "blend": 0.05},
+        {"clip": DASH, "from": 0.03, "to": 0.15, "speed": 1.0, "blend": 0},
+        {"clip": DASH, "from": 0.155, "to": 0.26, "speed": 0.5, "planned_speed": 0.5, "blend": 0.1},
+        {"clip": IDLE, "to": 0.3},
     ],
     # seconds: hips (x, y, z in metres), then turns in degrees (x forward, y to her left) of hips, spine, chest, head
     "weight": [
         (0.0, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear"),
-        (0.5, (0, -0.02, 0), (0, 0), (6, 0), (4, 0), (-8, 0), "inout"),
-        (0.88, (0, 0, 0), (0, 0), (2, 0), (2, 0), (-4, 0), "inout"),
-        (1.02, (0, -0.1, 0.05), (4, -6), (8, -4), (4, -4), (-10, 10), "out"),
-        (1.22, (0, -0.06, -0.03), (0, -16), (4, -10), (2, -10), (-6, 30), "inout"),
-        (1.55, (0, -0.13, -0.1), (0, -24), (6, -13), (4, -13), (-8, 42), "inout"),
-        (1.65, (0, -0.12, 0.02), (0, 4), (8, -10), (4, -14), (-10, 16), "in"),
-        (1.733, (0, -0.05, 0.1), (0, 16), (2, 8), (1, 10), (-4, -26), "in"),
-        (1.85, (0, -0.09, 0.13), (0, 20), (5, 10), (2, 12), (-7, -32), "out"),
-        (2.05, (0, -0.08, 0.12), (0, 18), (4, 9), (2, 11), (-6, -30), "inout"),
-        (2.12, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
+        (0.42, (0, -0.07, 0), (0, 0), (12, 0), (6, 0), (-15, 0), "inout"),
+        (0.66, (0, 0.05, 0), (0, 0), (-10, -8), (-6, -8), (12, 14), "inout"),
+        (0.88, (0, 0, 0), (0, 0), (9, 0), (6, 0), (-12, 0), "inout"),
+        (1.0, (0, -0.17, 0.06), (6, -6), (12, -4), (6, -4), (-16, 10), "out"),
+        (1.22, (0, -0.07, -0.05), (0, -18), (4, -12), (2, -12), (-6, 34), "inout"),
+        (1.52, (0, -0.16, -0.16), (0, -30), (8, -17), (5, -17), (-11, 54), "inout"),
+        (1.6, (0, -0.17, -0.17), (0, -31), (9, -18), (5, -18), (-12, 56), "linear"),
+        (1.733, (0, -0.05, 0.14), (0, 18), (3, 10), (2, 12), (-5, -30), "in"),
+        (1.82, (0, -0.1, 0.18), (0, 24), (7, 12), (4, 14), (-11, -38), "out"),
+        (2.0, (0, -0.03, 0.0), (0, 4), (1, 2), (0, 2), (-1, -6), "inout"),
+        (2.03, (0, -0.13, 0.05), (0, 6), (12, 3), (6, 3), (-14, -8), "inout"),
+        (2.3, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
     ],
-    "steer": (1, ["4 carry", "22 carry linear", "33 drawn out", "45 drawn_deep linear", "48 through in", "51 slam linear", "54 slam_press out", "60 slam_press linear", "61 free cut"]),
-    "path": (4, ["for 11.5", "11 toward 4.4", "17 toward 7.4 up 0.65 rise", "24 toward 9.75 fall", "30 toward 9.95 out", "43 toward 9.9", "48 toward 10.65 in", "50 toward 10.8 out", "55 toward 10.8", "56 home cut"]),
-    # frame, back, side, height, look_height, look_ahead, fov, ease (all from her body, wherever it is)
+    "steer": (1, ["4 carry", "22 carry linear", "32 drawn out", "45 drawn_far in_out", "47 drawn_far linear", "49 through in", "51 slam linear", "53 slam_press out", "55 slam_press linear", "59 guard in_out", "61 guard linear", "69 free in_out"]),
+    "path": (4, ["for 11.5", "10 toward 4.4", "16 toward 7.4 up 0.9 rise", "24 toward 9.75 fall", "30 toward 9.95 out", "42 toward 9.76 in_out", "45 toward 9.78 linear", "48 toward 10.72 in", "50 toward 10.85 out", "53 toward 10.85", "56 toward 10.6 in_out", "57 home cut"]),
+    # frame, back, side, height, look_height, look_ahead, fov, ease, roll in degrees (all from her body, wherever it is)
     "camera": [
-        (10, -0.3, 3.5, 1.25, 0.95, 0.6, 44, IN_OUT), (26, -1.2, 3.7, 1.2, 0.95, 0.75, 42, LINEAR), (36, -2.1, 3.4, 1.15, 0.95, 0.75, 41, OUT),
-        (47, -2.3, 3.15, 1.12, 0.95, 0.75, 41, LINEAR), (52, -2.45, 3.0, 1.1, 1.0, 0.85, 41, LINEAR), (53, -2.4, 2.92, 1.1, 1.04, 0.85, 40, LINEAR),
-        (57, -2.5, 3.2, 1.15, 1.0, 1.05, 41, OUT), (62, -2.5, 3.3, 1.15, 1.0, 1.1, 41, LINEAR)],
+        (10, -0.3, 3.5, 1.25, 0.95, 0.6, 44, IN_OUT), (20, -0.9, 3.75, 0.8, 0.55, 0.7, 45, OUT), (28, -1.3, 3.7, 1.2, 0.95, 0.75, 42, IN_OUT), (36, -2.1, 3.4, 1.15, 0.95, 0.75, 41, OUT),
+        (48, -2.3, 3.05, 1.12, 0.95, 0.75, 40, LINEAR), (52, -2.45, 3.1, 1.1, 1.0, 0.85, 41, LINEAR), (53, -2.4, 2.5, 1.02, 1.24, 0.9, 40, LINEAR, 3.5),
+        (55, -2.42, 2.85, 1.08, 0.88, 0.9, 40, LINEAR, -1.8), (58, -2.42, 2.8, 1.1, 1.05, 0.9, 40, OUT, 0.6), (61, -2.42, 2.76, 1.1, 1.0, 0.92, 40, LINEAR),
+        (67, -2.5, 3.35, 1.15, 1.0, 1.1, 41, OUT)],
     "cues": [
         (0, "face", MOVE, {"name": "focused", "look": "target"}),
         (31, "look", MOVE, {"name": "", "frames": 11}),
+        (7, "sfx", MOVE, {"name": "mash_step"}), (12, "sfx", MOVE, {"name": "mash_step"}), (17, "sfx", MOVE, {"name": "mash_step"}),
         (28, "sfx", MOVE, {"name": "mash_plant"}),
+        (28, "shake", MOVE, {"tier": "light", "amount": 0.6}),
         (28, "gust", MOVE, {"name": "toward", "amount": 0.35, "who": SHE, "frames": 8}),
         (-10, "react", FIRST, {"name": "brace"}),
         (48, "sfx", MOVE, {"name": "swing_heavy"}), (50, "sfx", MOVE, {"name": "mash_vo_basic"}),
         (0, "number", EACH, {}), (0, "sfx", EACH, {}), (0, "flash", EACH, {"amount": 0.3}),
-        (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "heavy", "frames": 4}), (0, "shake", FIRST, {"tier": "light", "amount": 1.8}),
-        (0, "path", FIRST, {"path": ["1 away 0.15", "5 away 0.38 out", "9 away 0.4 out", "16 home in_out"]}),
+        (0, "react", FIRST, {"name": "heavy"}), (1, "hitstop", FIRST, {"tier": "heavy", "frames": 7}), (0, "shake", FIRST, {"tier": "heavy", "amount": 1.4}),
+        (0, "path", FIRST, {"path": ["1 away 0.14 spin 0.055", "5 away 0.26 spin 0.075 out", "10 away 0.4 spin 0.04 out", "14 away 0.4 spin 0 in_out", "22 home in_out"]}),
         (0, "gust", FIRST, {"name": "toward", "amount": 0.45, "who": SHE, "frames": 8}),
-        (62, "hide", LAST, {"who": SHE}), (62, "camera_shot", FIRST, {"name": "idle"}), (66, "show", LAST, {"who": SHE}),
+        (67, "hide", LAST, {"who": SHE}), (67, "camera_shot", FIRST, {"name": "idle"}), (69, "show", LAST, {"who": SHE}),
     ],
     "fx": [
-        {"preset": "dust_puff", "size": "S", "at": "contact-23", "on": "hero"},
+        {"preset": "dust_puff", "size": "S", "at": "contact-48", "on": "hero"},
         {"preset": "spark_shower", "size": "S", "at": "contact", "most_frames": 20, "move": (0, -0.6, 0)},
-        {"preset": "dust_puff", "size": "M", "at": "contact+3"},
+        {"preset": "dust_puff", "size": "M", "at": "contact+16"},
         {"scene": "shield_ring", "start": 52, "frames": 8, "attach": 7, "offset": (0, 0.09, 0), "scale": 1.0},
     ],
 }
 
-FLURRY_END = 71
+FLURRY_END = 74  # the gap counts film frames: 10 of her own and the 5 of the first freeze
 LIGHT = {
-    "id": "mash_light", "contact": 45, "gap": 10, "clip": "Mash_Light_CombatTechnique",
-    "beats": [("ready", 0, 4), ("run", 4, 14), ("pounce", 14, 24), ("gather", 24, 31), ("wait", 31, 41), ("strike", 41, 46), ("gather", 46, 52), ("strike", 52, 56), ("follow", 56, 60), ("hold", 60, 66), ("vanish", 66, 68), ("ready", 68, FLURRY_END)],
+    "id": "mash_light", "contact": 43, "gap": 15, "clip": "Mash_Light_CombatTechnique",
+    "beats": [("ready", 0, 4), ("run", 4, 12), ("pounce", 12, 22), ("gather", 22, 29), ("wait", 29, 39), ("strike", 39, 44), ("gather", 44, 55), ("strike", 55, 59), ("follow", 59, 64), ("hold", 64, 67), ("vanish", 67, 71), ("ready", 71, FLURRY_END)],
     "parts": [
         {"clip": IDLE, "to": 0.05, "blend": 0.083},
-        {"clip": RUN, "from": 0.021, "to": 0.43, "speed": 1.28, "blend": 0},
+        {"clip": RUN, "from": 0.021, "to": 0.29, "speed": 1.3, "blend": 0.05},
         {"clip": RUN, "from": 0.444, "to": 0.6, "speed": 0.6, "at_home": True, "blend": 0.117},
         {"clip": LOW, "from": 0.45, "to": 0.575, "speed": 0.6, "blend": 0},
         {"clip": LOW, "from": 0.56, "to": 0.65, "speed": 0.3, "planned_speed": 0.3, "blend": 0.05},
@@ -117,48 +124,53 @@ LIGHT = {
     ],
     "weight": [
         (0.0, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear"),
-        (0.8, (0, 0, 0), (0, 0), (4, 0), (3, 0), (-6, 0), "inout"),
-        (0.95, (0, -0.09, 0.05), (4, -6), (8, -4), (4, -4), (-10, 10), "out"),
-        (1.36, (0, -0.12, -0.1), (0, -20), (4, -12), (2, -12), (-4, 38), "inout"),
-        (1.5, (0, 0.05, 0.14), (0, 6), (-10, 6), (-8, 6), (10, -14), "in"),
-        (1.56, (0, 0.03, 0.16), (0, 8), (-9, 7), (-7, 7), (9, -16), "out"),
-        (1.7, (0, 0.03, -0.06), (0, -26), (-4, -14), (-3, -14), (4, 42), "inout"),
-        (1.8, (0, -0.06, 0.12), (0, 6), (6, 2), (3, 0), (-8, 0), "in"),
-        (1.92, (0, -0.09, 0.16), (0, 14), (8, 6), (4, 6), (-10, -10), "out"),
-        (2.1, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
+        (0.4, (0, -0.05, 0), (0, 0), (10, 0), (5, 0), (-12, 0), "inout"),
+        (0.72, (0, 0, 0), (0, 0), (4, 0), (3, 0), (-6, 0), "inout"),
+        (0.88, (0, -0.12, 0.05), (4, -6), (9, -4), (5, -4), (-13, 10), "out"),
+        (1.29, (0, -0.13, -0.12), (0, -24), (5, -14), (3, -14), (-6, 46), "inout"),
+        (1.433, (0, 0.05, 0.14), (0, 6), (-10, 6), (-8, 6), (10, -14), "in"),
+        (1.49, (0, 0.03, 0.16), (0, 8), (-9, 7), (-7, 7), (9, -16), "out"),
+        (1.64, (0, 0.02, -0.12), (0, -36), (-7, -21), (-5, -21), (8, 62), "inout"),
+        (1.733, (0, -0.07, 0.12), (0, 8), (6, 3), (3, 1), (-8, -4), "in"),
+        (1.85, (0, -0.11, 0.19), (0, 22), (9, 10), (5, 10), (-12, -24), "out"),
+        (2.0, (0, -0.03, 0.02), (0, 4), (2, 2), (1, 2), (-2, -5), "inout"),
+        (2.03, (0, -0.13, 0.05), (0, 6), (12, 3), (6, 3), (-14, -8), "inout"),
+        (2.27, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
     ],
-    "steer": (1, ["4 carry", "17 carry linear", "28 ram_back in_out", "40 ram_deep linear", "44 ram in", "46 ram linear", "48 over in_out", "50 far_back out", "52 side_on in", "53 swept linear", "57 swept_far out", "61 guard in_out", "62 guard linear", "63 free cut"]),
-    "path": (4, ["for 11.5", "10 toward 5.0", "15 toward 7.4 up 0.42 rise", "20 toward 9.1 fall", "26 toward 9.35 out", "37 toward 9.3", "41 toward 9.85 in", "43 toward 9.9 out", "47 toward 9.95", "51 toward 10.35 in", "53 toward 10.5 out", "59 toward 10.5", "60 home cut"]),
+    "steer": (1, ["4 carry", "15 carry linear", "26 ram_back in_out", "38 ram_deep linear", "42 ram in", "44 ram linear", "46 over in_out", "48 far_back out", "50 side_on in", "51 swept linear", "54 swept_far out", "58 guard in_out", "61 guard linear", "67 free in_out"]),
+    "path": (4, ["for 11.5", "8 toward 5.2", "13 toward 7.6 up 0.45 rise", "18 toward 9.1 fall", "24 toward 9.35 out", "35 toward 9.25", "39 toward 9.85 in", "41 toward 9.9 out", "45 toward 9.95", "49 toward 10.35 in", "51 toward 10.5 out", "56 toward 10.5", "57 home cut"]),
     "camera": [
-        (10, -0.3, 3.5, 1.3, 0.95, 0.6, 44, IN_OUT), (24, -1.2, 3.9, 1.25, 0.95, 0.95, 43, LINEAR), (34, -1.6, 3.7, 1.2, 0.95, 0.95, 43, OUT),
-        (45, -1.7, 3.5, 1.55, 1.0, 0.95, 43, LINEAR), (46, -1.68, 3.42, 1.55, 1.02, 0.95, 42, LINEAR), (50, -1.5, 4.3, 1.35, 1.05, 0.9, 44, IN_OUT),
-        (55, -1.75, 3.5, 1.15, 1.0, 0.95, 43, LINEAR), (56, -1.7, 3.35, 1.15, 1.06, 0.95, 42, LINEAR), (60, -1.7, 3.7, 1.2, 1.0, 0.9, 43, OUT), (66, -1.7, 3.75, 1.2, 1.0, 0.9, 43, LINEAR)],
+        (9, -0.3, 3.5, 1.3, 0.95, 0.6, 44, IN_OUT), (22, -1.2, 3.9, 1.25, 0.95, 0.95, 43, LINEAR), (32, -1.6, 3.7, 1.2, 0.95, 0.95, 43, OUT),
+        (43, -1.7, 3.5, 1.55, 1.0, 0.95, 43, LINEAR), (44, -1.68, 3.36, 1.55, 1.04, 0.95, 42, LINEAR), (47, -1.68, 3.4, 1.55, 0.98, 0.95, 42, LINEAR), (53, -1.5, 4.3, 1.35, 1.05, 0.9, 44, IN_OUT),
+        (58, -1.75, 3.5, 1.15, 1.0, 0.95, 43, LINEAR), (59, -1.7, 3.25, 1.08, 1.22, 0.95, 42, LINEAR, 2.5), (61, -1.7, 3.35, 1.12, 0.9, 0.95, 42, LINEAR, -1.2),
+        (64, -1.7, 3.5, 1.16, 1.05, 0.93, 42, OUT, 0.3), (69, -1.7, 3.75, 1.2, 1.0, 0.9, 43, OUT)],
     "cues": [
         (0, "face", MOVE, {"name": "focused", "look": "target"}),
-        (26, "look", MOVE, {"name": "", "frames": 11}),
-        (24, "sfx", MOVE, {"name": "mash_plant"}),
-        (24, "gust", MOVE, {"name": "toward", "amount": 0.35, "who": SHE, "frames": 8}),
+        (24, "look", MOVE, {"name": "", "frames": 11}),
+        (6, "sfx", MOVE, {"name": "mash_step"}), (10, "sfx", MOVE, {"name": "mash_step"}), (14, "sfx", MOVE, {"name": "mash_step"}),
+        (22, "sfx", MOVE, {"name": "mash_plant"}),
+        (22, "gust", MOVE, {"name": "toward", "amount": 0.35, "who": SHE, "frames": 8}),
         (-10, "react", FIRST, {"name": "brace"}),
-        (42, "sfx", MOVE, {"name": "swing"}), (44, "sfx", MOVE, {"name": "mash_vo_light"}),
+        (40, "sfx", MOVE, {"name": "swing"}), (42, "sfx", MOVE, {"name": "mash_vo_light"}),
         (0, "number", EACH, {}), (0, "flash", EACH, {"amount": 0.3}),
-        (45, "sfx", MOVE, {"name": "mash_shield_first"}), (0, "sfx", LAST, {}),
-        (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "light", "frames": 2}), (0, "shake", FIRST, {"tier": "light", "amount": 1.0}),
-        (51, "sfx", MOVE, {"name": "swing_heavy"}), (53, "sfx", MOVE, {"name": "mash_vo_light_2"}),
-        (0, "react", LAST, {"name": "heavy"}), (1, "hitstop", LAST, {"tier": "heavy", "frames": 3}), (0, "shake", LAST, {"tier": "heavy", "amount": 1.3}),
-        (0, "path", FIRST, {"path": ["1 away 0.08", "4 away 0.12 out", "10 away 0.12", "11 away 0.3", "15 away 0.54 out", "19 away 0.57 out", "26 home in_out"]}),
+        (43, "sfx", MOVE, {"name": "mash_shield_first"}), (0, "sfx", LAST, {}),
+        (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "light", "frames": 5}), (0, "shake", FIRST, {"tier": "light", "amount": 1.0}),
+        (52, "sfx", MOVE, {"name": "swing_heavy"}), (54, "sfx", MOVE, {"name": "mash_vo_light_2"}), (49, "sfx", MOVE, {"name": "mash_step"}),
+        (0, "react", LAST, {"name": "heavy"}), (1, "hitstop", LAST, {"tier": "heavy", "frames": 4}), (0, "shake", LAST, {"tier": "heavy", "amount": 1.3}),
+        (0, "path", FIRST, {"path": ["1 away 0.08 spin 0.015", "4 away 0.12 spin 0.03 out", "10 away 0.12 spin 0.01", "11 away 0.3 spin 0.04", "15 away 0.54 spin 0.03 out", "19 away 0.57 spin 0 out", "26 home in_out"]}),
         (0, "gust", LAST, {"name": "toward", "amount": 0.5, "who": SHE, "frames": 8}),
-        (58, "sfx", MOVE, {"name": "mash_guard_up"}),
-        (66, "hide", LAST, {"who": SHE}), (66, "camera_shot", LAST, {"name": "idle"}), (70, "show", LAST, {"who": SHE}),
+        (61, "sfx", MOVE, {"name": "mash_guard_up"}),
+        (69, "hide", LAST, {"who": SHE}), (69, "camera_shot", LAST, {"name": "idle"}), (71, "show", LAST, {"who": SHE}),
     ],
     "fx": [
-        {"preset": "dust_puff", "size": "S", "at": "contact-20", "on": "hero"},
+        {"preset": "dust_puff", "size": "S", "at": "contact-42", "on": "hero"},
         {"preset": "spark_shower", "size": "S", "at": "contact", "most_frames": 14, "move": (0, -0.75, 0)},
-        {"scene": "shield_ring_end", "start": 45, "frames": 7, "attach": 7, "offset": (-0.95, 0, 0), "scale": 0.6},
-        {"scene": "sweep_arc", "start": 52.5, "frames": 9, "attach": 4, "bone": "Hips", "offset": (0, 0.4, 0), "scale": 0.9},
-        {"preset": "spark_shower", "size": "M", "at": "contact+20", "most_frames": 20, "move": (0, -0.55, 0)},
-        {"preset": "dust_puff", "size": "M", "at": "contact+23"},
-        {"scene": "shield_ring", "start": 57, "frames": 8, "attach": 7, "offset": (0, 0.09, 0), "scale": 1.2},
-        {"scene": "guard_pattern", "start": 58.5, "frames": 7.5, "attach": 4, "bone": "Chest", "offset": (0, -0.3, 0), "scale": 1.0},
+        {"scene": "shield_ring_end", "start": 43, "frames": 7, "attach": 7, "offset": (-0.95, 0, 0), "scale": 0.6},
+        {"scene": "sweep_arc", "start": 53.5, "frames": 10, "attach": 4, "bone": "Hips", "offset": (0, 0.4, 0), "scale": 0.9},
+        {"preset": "spark_shower", "size": "M", "at": "contact+30", "most_frames": 20, "move": (0, -0.55, 0)},
+        {"preset": "dust_puff", "size": "M", "at": "contact+40"},
+        {"scene": "shield_ring", "start": 58, "frames": 8, "attach": 7, "offset": (0, 0.09, 0), "scale": 1.2},
+        {"scene": "guard_pattern", "start": 61, "frames": 7.5, "attach": 4, "bone": "Chest", "offset": (0, -0.3, 0), "scale": 1.0},
     ],
 }
 
@@ -228,9 +240,9 @@ def timeline(m):
 def camera(m):
     out = ['[gd_resource type="Resource" script_class="CameraMove" format=3]\n', '[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]',
            '[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]\n']
-    for i, (frame, back, side, height, look_height, ahead, fov, ease) in enumerate(m["camera"]):
-        out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = 1\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nroll_degrees = 0.0\nfov = %s\npath = %d\nease = %d\neven_turn = true\nlook_ahead = %s\nsize_from = 1\nfollow = &"body"\n'
-                   % (i, frame, back, side, height, look_height, float(fov), 1 if i == 0 else 0, ease, ahead))
+    for i, (frame, back, side, height, look_height, ahead, fov, ease, *roll) in enumerate(m["camera"]):
+        out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = 1\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nroll_degrees = %s\nfov = %s\npath = %d\nease = %d\neven_turn = true\nlook_ahead = %s\nsize_from = 1\nfollow = &"body"\n'
+                   % (i, frame, back, side, height, look_height, roll[0] if roll else 0.0, float(fov), 1 if i == 0 else 0, ease, ahead))
     keys = ", ".join('SubResource("key_%d")' % i for i in range(len(m["camera"])))
     out.append('[resource]\nscript = ExtResource("1")\nid = &"%s"\nfps = %d\nfits_tall_targets = true\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &""\nheroes_only = true\n' % (m["id"], FPS, keys))
     write(SHOW / "camera/moves" / (m["id"] + ".tres"), "\n".join(out))

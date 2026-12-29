@@ -1,0 +1,275 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/weapons/mash_weapon/toon/shield_shieldA.png" id="shieldA"]
+[ext_resource type="Texture2D" path="res://assets/weapons/mash_weapon/toon/shield_shieldB.png" id="shieldB"]
+[ext_resource type="Texture2D" path="res://assets/weapons/mash_weapon/toon/shield_decoration.png" id="decoration"]
+[ext_resource type="Texture2D" path="res://assets/weapons/mash_weapon/toon/shield_jewelry.png" id="jewelry"]
+[ext_resource type="Texture2D" path="res://assets/weapons/mash_weapon/toon/shield_light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/weapons/mash_weapon/toon/shield_ramp.png" id="ramp"]
+
+[sub_resource type="Resource" id="m00"]
+script = ExtResource("s_surface")
+mesh_name = "00_mt_shield_indigo"
+base = ExtResource("shieldA")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5)
+rim_strength = 0.2
+outline_width = 0.8
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m01"]
+script = ExtResource("s_surface")
+mesh_name = "01_mt_shield_gray"
+base = ExtResource("shieldB")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6)
+rim_strength = 0.0
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m02"]
+script = ExtResource("s_surface")
+mesh_name = "02_mt_shield_indigo"
+base = ExtResource("shieldA")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6)
+rim_strength = 0.1
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m03"]
+script = ExtResource("s_surface")
+mesh_name = "03_mt_shield_gray"
+base = ExtResource("shieldB")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+rim_strength = 0.1
+outline_width = 0.6
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m04"]
+script = ExtResource("s_surface")
+mesh_name = "04_mt_shield_Brown"
+base = ExtResource("shieldB")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+rim_strength = 0.1
+outline_width = 0.6
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m05"]
+script = ExtResource("s_surface")
+mesh_name = "05_mt_shield_indigo"
+base = ExtResource("shieldA")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5)
+rim_strength = 0.2
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m06"]
+script = ExtResource("s_surface")
+mesh_name = "06_mt_shield_gray"
+base = ExtResource("shieldB")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.2
+outline_width = 0.8
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m07"]
+script = ExtResource("s_surface")
+mesh_name = "07_mt_shield_indigo"
+base = ExtResource("shieldA")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6)
+rim_strength = 0.0
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m08"]
+script = ExtResource("s_surface")
+mesh_name = "08_mt_shield_silver"
+base = ExtResource("decoration")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m09"]
+script = ExtResource("s_surface")
+mesh_name = "09_mt_shield_silver"
+base = ExtResource("decoration")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m10"]
+script = ExtResource("s_surface")
+mesh_name = "10_mt_shield_silver"
+base = ExtResource("decoration")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m11"]
+script = ExtResource("s_surface")
+mesh_name = "11_mt_shield_silver"
+base = ExtResource("decoration")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m12"]
+script = ExtResource("s_surface")
+mesh_name = "12_mt_shield_silver"
+base = ExtResource("decoration")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m13"]
+script = ExtResource("s_surface")
+mesh_name = "13_mt_shield_silver"
+base = ExtResource("decoration")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.5
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+rim_strength = 0.3
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m14"]
+script = ExtResource("s_surface")
+mesh_name = "14_mt_shield_gray"
+base = ExtResource("shieldB")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+rim_strength = 0.0
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m15"]
+script = ExtResource("s_surface")
+mesh_name = "15_mt_sword_blue"
+base = ExtResource("jewelry")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0)
+rim_strength = 0.0
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[sub_resource type="Resource" id="m16"]
+script = ExtResource("s_surface")
+mesh_name = "16_mt_sword_blue"
+base = ExtResource("jewelry")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("ramp")
+ramp_cool = ExtResource("ramp")
+alpha_cut = 0.0
+spec_shininess = PackedFloat32Array(14, 14, 14, 14, 14, 14, 14, 14)
+spec_roughness = PackedFloat32Array(0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35)
+spec_strength = PackedFloat32Array(2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0)
+rim_strength = 0.0
+outline_width = 0
+outline_color = Color(0.07, 0.06, 0.09, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = &"mash_shield_toon"
+outline_enabled = true
+outline_width_px = 2.0
+outline_z_push = 0.004
+rim_width = 0.25
+shadow_receive = 0.5
+surfaces = Array[ExtResource("s_surface")]([SubResource("m00"), SubResource("m01"), SubResource("m02"), SubResource("m03"), SubResource("m04"), SubResource("m05"), SubResource("m06"), SubResource("m07"), SubResource("m08"), SubResource("m09"), SubResource("m10"), SubResource("m11"), SubResource("m12"), SubResource("m13"), SubResource("m14"), SubResource("m15"), SubResource("m16")])

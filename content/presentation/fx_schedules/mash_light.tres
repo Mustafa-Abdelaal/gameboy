@@ -13,7 +13,7 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
-at = "contact-20"
+at = "contact-42"
 weight = &"light"
 on = &"hero"
 
@@ -31,7 +31,7 @@ most_frames = 14
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("shield_ring_end")
-start = 1.5000
+start = 1.4333
 seconds = 0.2333
 attach = 7
 offset = Vector3(-0.95, 0, 0)
@@ -40,8 +40,8 @@ scale = 0.6
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
 scene = ExtResource("sweep_arc")
-start = 1.7500
-seconds = 0.3000
+start = 1.7833
+seconds = 0.3333
 attach = 4
 offset = Vector3(0, 0.4, 0)
 scale = 0.9
@@ -54,7 +54,7 @@ preset = &"spark_shower"
 palette = &"steel"
 size = &"M"
 direction = &"auto"
-at = "contact+20"
+at = "contact+30"
 weight = &"light"
 offset = Vector3(0, -0.55, 0)
 most_frames = 20
@@ -65,13 +65,13 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"M"
 direction = &"auto"
-at = "contact+23"
+at = "contact+40"
 weight = &"light"
 
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
 scene = ExtResource("shield_ring")
-start = 1.9000
+start = 1.9333
 seconds = 0.2667
 attach = 7
 offset = Vector3(0, 0.09, 0)
@@ -80,7 +80,7 @@ scale = 1.2
 [sub_resource type="Resource" id="e7"]
 script = ExtResource("entry")
 scene = ExtResource("guard_pattern")
-start = 1.9500
+start = 2.0333
 seconds = 0.2500
 attach = 4
 offset = Vector3(0, -0.3, 0)
