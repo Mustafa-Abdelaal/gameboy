@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/effects/madara/meteor/meteor_rock.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/second.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/second_blocks.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/trail_dust.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/trail_crumbs.glb" id="5"]
+[ext_resource type="Shader" path="res://assets/effects/madara/meteor/rock.gdshader" id="6"]
+[ext_resource type="Shader" path="res://assets/effects/madara/meteor/trail_dust.gdshader" id="7"]
+[ext_resource type="Shader" path="res://assets/effects/madara/meteor/trail_crumbs.gdshader" id="8"]
+[ext_resource type="Cubemap" path="res://assets/effects/madara/meteor/second_bumps.jpg" id="9"]
+[ext_resource type="Cubemap" path="res://assets/effects/madara/meteor/second_tone.jpg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/props/madara/meteor_pits.jpg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/props/madara/meteor_pits_nor.jpg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/props/madara/meteor_cracks.jpg" id="13"]
+[ext_resource type="Texture2D" path="res://assets/props/madara/meteor_cracks_nor.jpg" id="14"]
+
+[sub_resource type="ShaderMaterial" id="stone"]
+shader = ExtResource("6")
+shader_parameter/bumps = ExtResource("9")
+shader_parameter/tones = ExtResource("10")
+shader_parameter/pits = ExtResource("11")
+shader_parameter/pits_normal = ExtResource("12")
+shader_parameter/cracks = ExtResource("13")
+shader_parameter/cracks_normal = ExtResource("14")
+
+[sub_resource type="ShaderMaterial" id="dust"]
+render_priority = -1
+shader = ExtResource("7")
+
+[sub_resource type="ShaderMaterial" id="crumbs"]
+shader = ExtResource("8")
+
+[node name="MeteorSecond" type="Node3D"]
+script = ExtResource("1")
+radius = 85.0
+stream = Vector3(0, 0.2, 0)
+material = SubResource("stone")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Whole" parent="Body" instance=ExtResource("2")]
+
+[node name="Blocks" parent="Body" instance=ExtResource("3")]
+visible = false
+
+[node name="Trail" type="Node3D" parent="Body"]
+
+[node name="Dust" parent="Body/Trail" instance=ExtResource("4")]
+
+[node name="Mesh" parent="Body/Trail/Dust" index="0"]
+material_override = SubResource("dust")
+custom_aabb = AABB(-5, -5, -5, 10, 10, 10)
+
+[node name="Crumbs" parent="Body/Trail" instance=ExtResource("5")]
+
+[node name="Mesh" parent="Body/Trail/Crumbs" index="0"]
+material_override = SubResource("crumbs")
+custom_aabb = AABB(-5, -5, -5, 10, 10, 10)
+
+[editable path="Body/Trail/Dust"]
+[editable path="Body/Trail/Crumbs"]

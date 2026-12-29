@@ -1,0 +1,29 @@
+[remap]
+
+importer="cubemap_texture"
+type="CompressedCubemap"
+uid="uid://dsea5f2gqyroy"
+path.bptc="res://.godot/imported/first_bumps.jpg-c1d6b5488971d9300b8446a747c7b918.bptc.ccube"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/effects/madara/meteor/first_bumps.jpg"
+dest_files=["res://.godot/imported/first_bumps.jpg-c1d6b5488971d9300b8446a747c7b918.bptc.ccube"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=true
+compress/high_quality_mode=0
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/arrangement=3

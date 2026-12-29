@@ -33,6 +33,7 @@ changed_basic = ExtResource("basic_after")
 changed_light = ExtResource("light")
 changed_heavy = ExtResource("heavy_after")
 changed_ultimate = ExtResource("ultimate")
+changed_theme = &"theme_emiya"
 assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")

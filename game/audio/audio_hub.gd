@@ -654,6 +654,7 @@ func _stream_for_path(path: String, loop := false, loop_from := 0.0) -> AudioStr
 	if stream is AudioStreamOggVorbis and loop:
 		var ogg := (stream as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
 		ogg.loop = true
+		ogg.loop_offset = loop_from
 		stream = ogg
 	if stream is AudioStreamWAV and loop:
 		var wav := (stream as AudioStreamWAV).duplicate() as AudioStreamWAV

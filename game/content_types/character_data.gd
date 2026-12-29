@@ -52,6 +52,9 @@ extends Resource
 @export var changed_light: MoveData
 @export var changed_heavy: MoveData
 @export var changed_ultimate: MoveData
+## The hero's own music (an AudioMap key, empty = none): starts with the change, over the battle music, and is
+## heard while the hero stands in the front row.
+@export var changed_theme: StringName
 
 @export_group("Looks")
 @export var default_skin: SkinData
