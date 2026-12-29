@@ -74,7 +74,7 @@ CUES = [
     (88, "sfx", MOVE, {"name": "madara_light_stream"}), (HIT - 72, "sfx", MOVE, {"name": "madara_light_run"}), (SINK, "sfx", MOVE, {"name": "madara_light_out"}),
     (-12, "react", FIRST, {"name": "brace"}),
     (0, "impact", FIRST, {"frames": 3}), (0, "hitstop", FIRST, {"tier": "heavy", "frames": HOLD}), (-4, "react", FIRST, {"name": "heavy"}),
-    (0, "sfx", FIRST, {"name": "madara_light_hit"}), (2, "sfx", FIRST, {"name": "madara_light_rumble"}), (0, "jolt", MOVE, {"at": STREAM + 1, "amount": 0.7, "frames": 16}), (0, "jolt", MOVE, {"at": HIT - 1, "amount": 2.0, "frames": 30}),
+    (0, "sfx", FIRST, {"name": "madara_light_hit"}), (2, "sfx", FIRST, {"name": "madara_light_rumble"}), (0, "jolt", MOVE, {"at": STREAM + 1, "amount": 0.7, "frames": 16}), (0, "jolt", MOVE, {"at": HIT - 1, "amount": 1.5, "frames": 30}),
     # He is bent back 4 frames before the hit, hangs there while the picture stands still, and is then thrown.
     (-4, "path", FIRST, {"path": ["4 away 0.5 down 0.15 spin 0.11 out", "10 up 0.8 away 2.0 spin 0.15 rise", "20 away 2.9 spin 0.06 fall", "34 away 3.0 spin 0 out", "52 away 3.0 spin 0", "116 home in_out"]}),
     (GAP, "react", FIRST, {"name": "light"}), (2 * GAP, "react", FIRST, {"name": "light"}),

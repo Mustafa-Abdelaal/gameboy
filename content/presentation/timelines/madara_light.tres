@@ -307,7 +307,7 @@ script = ExtResource("3")
 frame = -1
 kind = &"jolt"
 scope = 0
-amount = 2.0
+amount = 1.5
 frames = 30
 
 [sub_resource type="Resource" id="cue_32"]

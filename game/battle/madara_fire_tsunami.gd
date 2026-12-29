@@ -130,7 +130,7 @@ func _build() -> void:
 		_run.append(sheet)
 	var ball := SphereMesh.new()
 	ball.radius = _look.sky_radius
-	ball.height = _look.sky_radius * 2.0
+	ball.height = _look.sky_radius * 2.0  # tune-ok
 	_sky = _mesh(_aim, ball, _fire(SKY_SHADER))
 	_sky.material_override.render_priority = -100  # behind everything else that is see-through  # tune-ok
 	for key: StringName in [&"colour_sky_low", &"colour_sky_high"]:
@@ -363,7 +363,7 @@ func _show_run(front: float, width: float, height: float, there: bool) -> void:
 		m.set_shader_parameter(&"bow_round", Vector3(bow.x, bow.y, RUN_ROOM))
 		m.set_shader_parameter(&"depth", _look.run_depth * big)
 		m.set_shader_parameter(&"lean", _look.run_lean * big)
-		m.set_shader_parameter(&"belly", float(row[4]) * big)
+		m.set_shader_parameter(&"belly", float(row[4]) * big)  # tune-ok
 
 
 ## How far the sides of the running fire reach back.
@@ -490,7 +490,7 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 			continue
 		var since := time - l.travel_start - float(r["born"]) * l.rock_seconds
 		var age := fposmod(since, l.rock_seconds)  # each one is torn up again and again until the wall breaks
-		var y: float = (float(r["up"]) * age - 6.0 * age * age) * 1.0
+		var y: float = (float(r["up"]) * age - 6.0 * age * age) * 1.0  # tune-ok
 		node.visible = since > 0.0 and time - age < l.break_start and y > -0.1 and (before or (float(r["born"]) < 0.5 and absf(float(r["x"])) > 0.25))  # not in front of the enemies  # tune-ok
 		if not node.visible:
 			continue

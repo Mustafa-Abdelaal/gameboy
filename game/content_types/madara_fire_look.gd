@@ -125,7 +125,7 @@ extends Resource
 @export var colour_sky_high: Color = Color(0.1, 0.04, 0.05)  # tune-ok
 @export_range(0.0, 1.0) var sky_share: float = 1.0  # tune-ok
 ## Seconds the dark sky stays after the wall starts to sink.
-@export var sky_waits := 0.2
+@export var sky_waits := 0.2  # tune-ok
 @export var sky_radius: float = 45.0  # tune-ok
 @export var tone_in_seconds: float = 0.2  # tune-ok
 @export var tone_out_seconds: float = 0.6  # tune-ok
