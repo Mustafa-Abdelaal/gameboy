@@ -58,6 +58,18 @@ lines = {
 "Ev_vo_monster_skill07_w4_fireprowler_00_02": "In darkness like blood... I will swallow them."
 }
 
+[sub_resource type="Resource" id="fr2b"]
+script = ExtResource("2_ent")
+key = &"fr_vo_drop"
+speaker = "Flame Reaver"
+color = Color(0.72, 0.56, 1, 1)
+lines = {
+; Japanese, transcribed: Ev_vo_monster_skill05_w4_fireprowler_00_01
+"Ev_vo_monster_skill05_w4_fireprowler_00_01": "Rebel! Break the chains!",
+; Japanese, NOT SURE (large Whisper on a shout): Ev_vo_monster_skill05_w4_fireprowler_00_02
+"Ev_vo_monster_skill05_w4_fireprowler_00_02": "Vengeance! Shatter the heart!"
+}
+
 [sub_resource type="Resource" id="fr3"]
 script = ExtResource("2_ent")
 key = &"fr_vo_special"
@@ -167,4 +179,4 @@ lines = {
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10")])
+entries = Array[ExtResource("2_ent")]([SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr2b"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10")])

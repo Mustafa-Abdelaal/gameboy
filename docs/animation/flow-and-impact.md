@@ -71,6 +71,13 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Cut in while the blade already falls, from 8 m instead of 15.** Then blade, enemy and hit fit in one picture and the hero's short pictures do not stop the swing.
 - **Measure bass before you believe a remark about it.** Gemini heard none while the film had more below 120 Hz than the anime.
 
+**Flame Reaver's sink and drop (29 December): gone, then on top of you.** One script writes it all: `pipeline/flame_reaver/skill05/build.py`.
+- **A dive that lasts two frames in the clip can be made to last 0.7 s:** repeat the `clip` cue with a small `amount` for just that stretch. A calm boss keeps his calm in slow motion.
+- **The coloured glow behind a boss is a sheet 2 m behind him** (`back_glow_depth` in his skin). A clip that leans him back goes through it and he looks see-through. Film such a moment from his side.
+- **A hidden body still blends.** Start the new clip about 0.4 s before the `show` cue, or he is seen sliding from the old pose to the new one.
+- **A clip that lands "in front of him" lands beside most heroes.** Give the attacker a `path` with a `for <metres>` line while he is hidden: he turns to the marked hero and the way is stretched to fit.
+- **Dark man, dark sky: put the light behind him,** as seen from the camera: it draws his outline instead of hiding him. For the same reason no fully white picture on the landing.
+
 **Madara's heavy, run 1 (29 December): a master and his giant.** Plan: `docs/plans/madara-moves.md`, "Shot table of the rework".
 - **A small gesture needs its own near picture.** Cut to him while the hand is up, let it fall, cut to the blade already falling. Lift the hand to the SIDE of the shoulder: an arm that points at the camera does not seem to rise (`_blows` and `_command` in `pipeline/madara/make_idles.gd`).
 - **A `prop` clip does not wait for a slowed hit-stop.** The giant ran ahead of the film; draw the hold into its own clip (`FREEZES` in `assets/props/madara_susanoo/make_four_blades.py`).

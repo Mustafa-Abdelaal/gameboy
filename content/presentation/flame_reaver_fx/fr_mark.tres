@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_disk.gdshader" id="disk"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/disc_full.obj" id="o_disc_full"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_shade.gdshader" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = -1
+shader = ExtResource("shade")
+shader_parameter/kind = 0
+shader_parameter/billboard = false
+shader_parameter/color_a = Color(0.005, 0, 0.015, 1)
+shader_parameter/color_b = Color(0.06, 0.01, 0.13, 1)
+shader_parameter/falloff = 0.9
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"shadow"
+material = SubResource("m0")
+shape = 1
+delay = 0
+life = 1.83
+size_start = 1.2
+size_end = 6.4
+grow_power = 0.8
+fade_in = 0.12
+fade_out = 0.02
+offset = Vector3(0, 0.03, 0)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 2
+shader = ExtResource("tex")
+shader_parameter/from_centre = true
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/opacity = 0.0
+shader_parameter/rim_color = Color(0.88, 0.68, 1, 1)
+shader_parameter/rim_width = 0.035
+shader_parameter/rim_at = 0.95
+shader_parameter/rim_intensity = 1.8
+shader_parameter/noise_st = Vector4(9, 1, 0, 0)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"ring_still"
+material = SubResource("m1")
+shape = 10
+delay = 0
+life = 1.83
+size_start = 1.35
+size_end = 1.35
+fade_in = 0.1
+fade_out = 0.02
+mesh = ExtResource("o_disc_full")
+offset = Vector3(0, 0.05, 0)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/from_centre = true
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 6
+shader_parameter/opacity = 0.0
+shader_parameter/rim_color = Color(0.88, 0.68, 1, 1)
+shader_parameter/rim_width = 0.03
+shader_parameter/rim_at = 0.95
+shader_parameter/rim_intensity = 2.6
+shader_parameter/noise_st = Vector4(7, 1, 0.3, 0)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"ring_closing"
+material = SubResource("m2")
+shape = 10
+delay = 0
+life = 1.83
+size_start = 4.2
+size_end = 1.38
+grow_power = 1.3
+fade_in = 0.15
+fade_out = 0.02
+mesh = ExtResource("o_disc_full")
+offset = Vector3(0, 0.06, 0)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 1
+shader = ExtResource("disk")
+shader_parameter/color_hot = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_edge = Color(0.22, 0.02, 0.44, 1)
+shader_parameter/intensity = 0.9
+shader_parameter/inner_radius = 0.5
+shader_parameter/outer_radius = 0.95
+shader_parameter/arms = 4.0
+shader_parameter/twist = 2.6
+shader_parameter/speed = -1.2
+shader_parameter/streak_sharpness = 2.4
+shader_parameter/orbit_lines = 0.0
+shader_parameter/orbit_strength = 0.0
+shader_parameter/uneven = 0.4
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"swirl"
+material = SubResource("m3")
+shape = 1
+delay = 0.1
+life = 1.73
+size_start = 3.2
+size_end = 2.8
+fade_in = 0.25
+fade_out = 0.02
+offset = Vector3(0, 0.045, 0)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

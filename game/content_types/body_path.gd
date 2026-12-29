@@ -10,7 +10,7 @@ extends RefCounted
 ## A point may lie below the floor only as far as the tumble brings the body's middle down: `down 0.7 spin 0.25` lays it
 ## on its back. A body that cannot lie like that gets the path without its tumble (CuePlayer).
 ## The first line may be `for <metres>`, e.g. "for 11.5": the distance between the two fighters' places the path was
-## planned for. A hero's path is then fitted to the real distance (`fitted`), and he turns to the other fighter on it.
+## planned for. The attacker's path (hero or enemy) is then fitted to the real distance (`fitted`), and he turns to the other fighter on it.
 
 ## Direction words -> x = to the right of the way to the other fighter, y = up, z = toward the other fighter.
 const DIRECTIONS := {

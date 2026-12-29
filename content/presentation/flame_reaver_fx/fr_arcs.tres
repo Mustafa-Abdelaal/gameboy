@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="GravityFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/battle/gravity_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx_layer.gd" id="layer"]
+[ext_resource type="Mesh" path="res://assets/effects/flame_reaver/horn.obj" id="o_horn"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/streaks_fine.png" id="t_streaks_fine"]
+[ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
+
+[sub_resource type="ShaderMaterial" id="m0"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_streaks_fine")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 1
+shader_parameter/noise_st = Vector4(2, 1, 0, 0)
+shader_parameter/color_dark = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(0.88, 0.68, 1, 1)
+shader_parameter/hot_at = 0.6
+shader_parameter/intensity = 2.6
+shader_parameter/additive = 0.5
+shader_parameter/gain = 2.2
+shader_parameter/side_fade = 0.06
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.45
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"arc_fire"
+material = SubResource("m0")
+shape = 10
+delay = 0.03
+life = 0.95
+grow_power = 4
+fade_in = 0.03
+fade_out = 0.45
+rotation_degrees = Vector3(0, 180, -90)
+mesh = ExtResource("o_horn")
+size_start = 1.755
+size_end = 3.9
+offset = Vector3(0, 0.702, 0.35)
+
+[sub_resource type="ShaderMaterial" id="m1"]
+render_priority = 4
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_streaks_fine")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 1
+shader_parameter/noise_st = Vector4(2, 1, 0, 0)
+shader_parameter/color_dark = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_mid = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/hot_at = 0.5
+shader_parameter/intensity = 2.2
+shader_parameter/additive = 1.0
+shader_parameter/gain = 1.6
+shader_parameter/side_fade = 0.3
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.25
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"arc_light"
+material = SubResource("m1")
+shape = 10
+delay = 0.03
+life = 0.6
+grow_power = 4
+fade_in = 0.03
+fade_out = 0.45
+rotation_degrees = Vector3(0, 180, -90)
+mesh = ExtResource("o_horn")
+size_start = 1.677
+size_end = 3.744
+offset = Vector3(0, 0.702, 0.35)
+
+[sub_resource type="ShaderMaterial" id="m2"]
+render_priority = 3
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_streaks_fine")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 1
+shader_parameter/noise_st = Vector4(2, 1, 0, 0)
+shader_parameter/color_dark = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_mid = Color(0.54, 0.06, 1, 1)
+shader_parameter/color_hot = Color(0.88, 0.68, 1, 1)
+shader_parameter/hot_at = 0.6
+shader_parameter/intensity = 2.6
+shader_parameter/additive = 0.5
+shader_parameter/gain = 2.2
+shader_parameter/side_fade = 0.06
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.45
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"arc_fire"
+material = SubResource("m2")
+shape = 10
+delay = 0.05
+life = 0.95
+grow_power = 4
+fade_in = 0.03
+fade_out = 0.45
+rotation_degrees = Vector3(0, 0, -90)
+mesh = ExtResource("o_horn")
+size_start = 2.025
+size_end = 4.5
+offset = Vector3(0, 0.81, 0.35)
+
+[sub_resource type="ShaderMaterial" id="m3"]
+render_priority = 4
+shader = ExtResource("tex")
+shader_parameter/main_tex = ExtResource("t_streaks_fine")
+shader_parameter/noise_tex = ExtResource("t_cloud_noise")
+shader_parameter/main_channel = 1
+shader_parameter/noise_st = Vector4(2, 1, 0, 0)
+shader_parameter/color_dark = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_mid = Color(0.88, 0.68, 1, 1)
+shader_parameter/color_hot = Color(1, 1, 1, 1)
+shader_parameter/hot_at = 0.5
+shader_parameter/intensity = 2.2
+shader_parameter/additive = 1.0
+shader_parameter/gain = 1.6
+shader_parameter/side_fade = 0.3
+shader_parameter/dissolve_to = 1.0
+shader_parameter/dissolve_start = 0.25
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"arc_light"
+material = SubResource("m3")
+shape = 10
+delay = 0.05
+life = 0.6
+grow_power = 4
+fade_in = 0.03
+fade_out = 0.45
+rotation_degrees = Vector3(0, 0, -90)
+mesh = ExtResource("o_horn")
+size_start = 1.935
+size_end = 4.32
+offset = Vector3(0, 0.81, 0.35)
+
+[resource]
+script = ExtResource("look")
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3")])

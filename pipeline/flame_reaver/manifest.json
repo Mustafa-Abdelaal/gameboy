@@ -77,7 +77,7 @@
       "Ani_Die"
     ],
     "left_out": {
-      "Skill05_Pre/Skill05_Attack": "one move in two parts: Pre sinks the hips 5 m below the floor (hide), Attack starts 8.7 m above and drops in. Needs a hide-and-drop effect the game does not have.",
+      "Ani_Skill05": "a third skill05 clip with another move in it (a turn, a small leap, a low slash). Its quality check failed and nothing uses it. Skill05_Pre and Skill05_Attack are the sink and drop: move flame_reaver_drop, built by pipeline/flame_reaver/skill05/build.py",
       "Skill06A/B": "the same 8 s move as Skill06C, drawn beside it: one camera films all three, and only C is in the middle of the picture",
       "Skill01_StandBy/StandStill/StandBy_Die, Skill02_*, Skill04_Loop/StandStill": "stance and hold pieces of the skills, no move plays them",
       "*_Charge, ChangePhase, *_2 (second form), Adv_*": "other forms or story clips, not used"
