@@ -70,6 +70,11 @@ func _weapon_material(mesh: MeshInstance3D) -> ShaderMaterial:
 	out.set_shader_parameter(&"glow_color", look.weapon_color)
 	out.set_shader_parameter(&"rim_power", look.weapon_rim_power)
 	out.set_shader_parameter(&"body_share", look.weapon_body_share)
+	if look.weapon_lines > 0.0:
+		out.set_shader_parameter(&"lines", look.weapon_lines)
+		out.set_shader_parameter(&"line_color", look.weapon_line_color)
+		out.set_shader_parameter(&"line_half", look.weapon_line_half)
+		out.set_shader_parameter(&"line_step", look.weapon_line_step)
 	out.set_shader_parameter(&"bottom", box.position.y)
 	out.set_shader_parameter(&"length_up", box.size.y)
 	return out

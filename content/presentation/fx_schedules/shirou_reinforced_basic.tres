@@ -29,7 +29,7 @@ preset = &"dust_puff"
 palette = &"light"
 size = &"S"
 direction = &"auto"
-at = "contact-3"
+at = "contact-4"
 weight = &"light"
 on = &"hero"
 
@@ -44,7 +44,7 @@ weight = &"light"
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
-preset = &"hit_blunt"
+preset = &"hit_blunt_unlit"
 palette = &"teal"
 size = &"S"
 direction = &"auto"
@@ -62,6 +62,16 @@ weight = &"light"
 on = &"floor"
 offset = Vector3(0, 1.1, 0)
 
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"light"
+size = &"S"
+direction = &"auto"
+at = "contact+14"
+weight = &"light"
+on = &"hero"
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
