@@ -16,6 +16,7 @@ func before_test() -> void:
 func after_test() -> void:
 	DirAccess.remove_absolute(SAVE)
 	SaveStore.path_override = ""
+	get_tree().root.scaling_3d_scale = 1.0
 	RunSetup.fixed_encounter = &""
 	RunSetup.picked_squad = false
 	RunSetup.squad = [] as Array[CharacterData]
@@ -222,3 +223,33 @@ func test_options_list_the_controls_show_numbers_and_reset() -> void:
 	(options.get_node("%ResetButton") as Button).pressed.emit()
 	assert_float(slider.value).is_equal_approx(defaults.default_music_volume, slider.step)
 	assert_bool(SaveStore.flashes_on()).is_true()
+
+
+func test_sharper_picture_switch_works_at_once_and_is_remembered() -> void:
+	var sharp := Content.registry.options().sharp_picture_scale
+	assert_float(sharp).is_greater(1.0)
+	var options := _add(OPTIONS_SCENE)
+	var box: CheckBox = options.get_node("%SharpCheck")
+	assert_bool(box.button_pressed).is_true()
+	box.button_pressed = false
+	assert_float(get_tree().root.scaling_3d_scale).is_equal(1.0)
+	box.button_pressed = true
+	assert_float(get_tree().root.scaling_3d_scale).is_equal_approx(sharp, 0.001)
+	box.button_pressed = false
+	options.close()
+
+	assert_bool((_add(OPTIONS_SCENE).get_node("%SharpCheck") as CheckBox).button_pressed).is_false()
+	get_tree().root.scaling_3d_scale = sharp
+	WindowFit.apply_sharp_at_start(get_tree().root, [])  # the next start of the game
+	assert_float(get_tree().root.scaling_3d_scale).is_equal(1.0)
+
+
+func test_an_older_save_file_gets_the_sharper_picture_and_films_do_not() -> void:
+	var old := ConfigFile.new()
+	old.set_value("settings", "flashes", false)
+	old.save(SAVE)
+	WindowFit.apply_sharp_at_start(get_tree().root, ["--capture"])
+	assert_float(get_tree().root.scaling_3d_scale).is_equal(1.0)
+	WindowFit.apply_sharp_at_start(get_tree().root, [])
+	assert_float(get_tree().root.scaling_3d_scale) \
+			.is_equal_approx(Content.registry.options().sharp_picture_scale, 0.001)

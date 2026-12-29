@@ -88,7 +88,7 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
 | `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | One 1920x1080 PNG. Same command twice gives a byte-identical file (fixed 30 fps, `--seed=1`, nothing drawn until the last 3 frames; add `--skipdraw=0` to draw every frame) | about 11 s with `CAPTURE_MIRROR=keep`, 15 s with the refresh (first run ever 1 min: it builds the copy) |
 | `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 30 s |
 | `tools/move_strip.sh <out.png> [hero] [move] [game_frames]` | One move (rehearsal: a hero against the training dummy) as ONE PNG of 12 numbered frames spread over `game_frames` (default 180), 4 wide; prints the game frame and second of each number. Example `tools/move_strip.sh /tmp/s.png ashbrand heavy 120` | about 20 s |
-| `tools/move_video.sh <out.avi> [hero] [move] [slow=0.25] [seconds=12]` | One move as a slowed-down video with Godot's own movie writer (`--write-movie`; no ffmpeg needed, nothing from Blender). AVI, MJPEG, 30 fps; plays in VLC and Windows Media Player. Every frame is drawn, so it is slow: about 10 s of computing per video second | minutes |
+| `tools/move_video.sh <out.avi> [hero] [move] [slow=0.25] [seconds=12]` | One move filmed with Godot's own movie writer: an AVI (MJPEG, 30 pictures a second) and a small MP4 beside it. `--enemy=<id>` puts a real enemy there instead of the training dummy, `--boss=<move>` films a boss's move; both film 60 pictures a second (`--fps=30` for 30). See "Films of a move" below | minutes |
 | `tools/capture_clip_script.sh <script.gd> [args]` | Runs your own film script (extends SceneTree) on the graphics card; start it through `tools/heavy.sh`. Never wrap `capture_run` yourself: that films on the processor and took over 18 minutes once | 1 to 2 min |
 | `tools/capture_clip_script.sh tools/capture/menu_film.gd --scene=<res://menu.tscn> --out=<abs folder> --keys=40:right,70:tab --shots=60:hero --frames=120` | Films a menu while it presses the keys for you (frame:key), and saves single pictures. `--film=1` keeps every frame, `CAPTURE_RES=1280x720` in front of the command sets the window. Start it through `tools/heavy.sh` | about 65 s |
 | `tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]` | Same move as full-size numbered PNGs (`frame_0000.png` ...) plus `sheet.png`; use if the video does not suit | about 30 s |
@@ -111,6 +111,20 @@ window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa'
 - Differences from windowed: none seen in the picture. Timings are slow because everything is
   computed on the CPU. Run captures in parallel only if you have cores to spare.
 - `verify.sh` stays headless with the Windows binary; captures are not part of it.
+
+### Films of a move (`tools/move_video.sh`)
+
+Start it through `tools/heavy.sh`, so it uses the graphics card. Give the full path of the AVI; the MP4 lands beside it.
+
+- Hero against a real enemy that reacts:
+  `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <path>.avi archer heavy 1.0 8 --enemy=aml_minion02`
+- A boss's move:
+  `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <path>.avi --boss=flame_reaver_heavy` (normal speed, 16 s; change with two more
+  words, `<speed> <seconds>`)
+
+Enemy ids are the file names in `content/enemies/`; `--enemy=a,b` puts two there. The enemy keeps its real HP and shield layers and never
+acts. `--enemyhp=1` makes the next hit defeat it, `--enemylayers=1` makes the next hit break it. `--fps=30` halves the filming work.
+Any other `--x=y` is passed on to the game. `tools/capture_clip.sh` (a sheet of pictures) takes `--rehearse=<hero> --enemy=<id>` too.
 
 ### Filming with the graphics card (`CAPTURE_GPU=1`)
 

@@ -17,6 +17,7 @@ var _frozen := false  # a hit-stop is holding the body
 var _freeze_left := 0.0  # game seconds of hit-stop still to hold
 var _freeze_pace := 0.0  # the share of its own pace the body keeps meanwhile: 0 = it stands still
 var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0 stopped
+var _stopped := false  # the whole world stands still for this fighter (WorldStop), whatever its factor is
 var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
 var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
 var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
@@ -1022,17 +1023,32 @@ func play_callback(clip: StringName) -> Tween:
 ## Plays `clip` (`library/clip`) once right away, then back to idle: a timeline `clip` cue (an
 ## ultimate's wind-up, then its body clip). During an ultimate the new clip counts as the ultimate's (no
 ## head turn, the weapons stay out). False when the model lacks the clip.
-func play_now(clip: StringName) -> bool:
+## `pace` above 0 = how fast it runs (1 = its own speed); for the clip that is already playing only the pace changes.
+func play_now(clip: StringName, pace: float = 0.0) -> bool:
 	if _existing_clip(clip) == &"":
 		return false
+	if pace > 0.0 and _anim.current_animation == String(clip):
+		_set_pace(pace)
+		return true
 	_anim.get_animation(clip).loop_mode = Animation.LOOP_NONE
 	if not _weapon_clip.is_empty():
 		_weapon_clip = String(clip)
 	if not _ultimate_clip.is_empty():
 		_ultimate_clip = String(clip)
 	_play_clip(clip)
+	if pace > 0.0:
+		_set_pace(pace)
 	_update_weapon_visibility()
 	return true
+
+
+## The playing clip goes on from where it is at `pace` times its own speed; what is queued behind it stays.
+func _set_pace(pace: float) -> void:
+	var rest := _anim.get_queue()
+	_anim.play(_anim.current_animation, 0.0, pace)
+	_anim.clear_queue()
+	for next in rest:
+		_anim.queue(next)
 
 
 ## The model's transform in the world: the space a recorded camera (CameraTrack) is in. The view's own
@@ -1447,7 +1463,7 @@ func _update_face_shadow() -> void:
 ## at all (any advance, even by 0 s, would move the cloth springs). Otherwise both advance by
 ## `dt * time factor`, the clip first so the springs follow the new pose.
 func tick(dt: float) -> void:
-	if dt <= 0.0:
+	if dt <= 0.0 or _stopped:
 		return
 	if _frozen:
 		var keeps := _freeze_pace
@@ -1551,7 +1567,23 @@ func set_time_factor(factor: float) -> void:
 
 ## The factor the body moves at right now: 0 while a hit-stop holds it, else the set factor.
 func time_factor() -> float:
+	if _stopped:
+		return 0.0
 	return _time_factor * _freeze_pace if _frozen else _time_factor
+
+
+## Stops this fighter completely, with everything that hangs on it (auras, tweens, sounds), or lets it go on where it
+## stood. Its own time factor and a running hit-stop are kept and count again afterwards. See WorldStop.
+func set_stopped(on: bool) -> void:
+	if on == _stopped:
+		return
+	_stopped = on
+	process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+	_apply_clock_to_tweens()
+
+
+func is_stopped() -> bool:
+	return _stopped
 
 
 ## Hit-stop: holds the body (the clip, the cloth and the movement tweens) for `seconds` of game

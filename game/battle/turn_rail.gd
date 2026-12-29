@@ -5,6 +5,8 @@ extends Control
 ## to their new places (the unit that just acted glides to the back); portraits that fall out of
 ## the list fade away and new ones fade in at the bottom. Entries are matched by unit and by how
 ## many times that unit appeared above (a fast unit can show twice). Each entry shows its action value.
+## A waiting or playing ultimate has an extra entry of its own on top (`ult:<hero>`), marked, and the
+## turns move down under it.
 
 var _hud: HudConfig
 var _config: BattlePresentationConfig
@@ -23,10 +25,12 @@ func set_letters(letters: Dictionary) -> void:
 	_letters = letters
 
 
-## `waits[i]` is the action value of `order[i]` (TurnTimes.of).
-func refresh(order: Array[Combatant], waits: PackedFloat32Array) -> void:
+## `waits[i]` is the action value of `order[i]` (TurnTimes.of); `ults` are the ultimates, in the order they fire.
+func refresh(order: Array[Combatant], waits: PackedFloat32Array, ults: Array[Combatant] = []) -> void:
 	var seen: Dictionary = {}
 	var wanted: Array[String] = []
+	for unit in ults:
+		wanted.append("ult:%s" % unit.key)
 	for unit in order:
 		var count: int = seen.get(unit.key, 0)
 		seen[unit.key] = count + 1
@@ -41,7 +45,10 @@ func refresh(order: Array[Combatant], waits: PackedFloat32Array) -> void:
 			out.tween_property(gone, "position:y", gone.position.y - _hud.rail_chip_size.y, _hud.rail_slide_time)
 			out.chain().tween_callback(gone.queue_free)
 	var y := 0.0
-	for i in order.size():
+	var units := ults + order
+	for i in units.size():
+		var unit: Combatant = units[i]
+		var is_ult := i < ults.size()
 		var token := wanted[i]
 		var current := i == 0
 		var target_size := _hud.rail_current_size if current else _hud.rail_chip_size
@@ -51,15 +58,19 @@ func refresh(order: Array[Combatant], waits: PackedFloat32Array) -> void:
 		if fresh:
 			entry = TurnEntry.new()
 			add_child(entry)
-			entry.setup(order[i], _hud, _config)
+			entry.setup(unit, _hud, _config)
+			if is_ult:
+				entry.mark_ultimate()
 			entry.box_size = target_size
-			entry.position = target + Vector2(0, _hud.rail_chip_size.y)
+			# A turn comes up from below, an ultimate drops in on top.
+			entry.position = target + Vector2(0, -_hud.rail_chip_size.y if is_ult else _hud.rail_chip_size.y)
 			entry.modulate.a = 0.0
 			_entries[token] = entry
 		entry.set_current(current)
-		entry.set_wait(waits[i])
-		entry.set_letter(_letters.get(order[i].key, ""))
-		var alpha := _hud.rail_back_alpha if order[i].in_back_row else 1.0
+		if not is_ult:
+			entry.set_wait(waits[i - ults.size()])
+		entry.set_letter(_letters.get(unit.key, ""))
+		var alpha := _hud.rail_back_alpha if unit.in_back_row and not is_ult else 1.0
 		if entry.has_meta(&"move_tween"):
 			(entry.get_meta(&"move_tween") as Tween).kill()  # one slide at a time, or two tweens fight and tiles overlap
 		var tween := entry.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

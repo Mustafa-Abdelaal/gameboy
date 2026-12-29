@@ -14,14 +14,14 @@ duck_seconds = 3.0
 [sub_resource type="Resource" id="mydei_light_hit"]
 script = ExtResource("2_ent")
 key = &"mydei_light_hit"
-path = "res://assets/audio/sfx/kenney/impactPunch_medium_000.ogg"
-volume_db = -3.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill01_Hit_01.ogg"
+volume_db = -9.0
 cooldown = 0.08
 
 [sub_resource type="Resource" id="mydei_heavy_hit"]
 script = ExtResource("2_ent")
 key = &"mydei_heavy_hit"
-path = "res://assets/audio/sfx/kenney/impactPunch_heavy_001.ogg"
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill02_Hit_01.ogg"
 volume_db = -4.0
 cooldown = 0.1
 layers = Array[StringName]([&"mydei_layer_heavy_stone"])
@@ -29,78 +29,78 @@ layers = Array[StringName]([&"mydei_layer_heavy_stone"])
 [sub_resource type="Resource" id="mydei_layer_heavy_stone"]
 script = ExtResource("2_ent")
 key = &"mydei_layer_heavy_stone"
-path = "res://assets/audio/sfx/kenney/impactMining_001.ogg"
-volume_db = -7.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_skill_cast_hit_clara_01.ogg"
+volume_db = -10.0
 cooldown = 0.1
 
 [sub_resource type="Resource" id="mydei_ult_hit"]
 script = ExtResource("2_ent")
 key = &"mydei_ult_hit"
-path = "res://assets/audio/sfx/kenney/impactPunch_medium_000.ogg"
-volume_db = -10.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill01_Hit_02.ogg"
+volume_db = -12.0
 cooldown = 0.1
 
 [sub_resource type="Resource" id="mydei_ult_heat"]
 script = ExtResource("2_ent")
 key = &"mydei_ult_heat"
-path = "res://assets/audio/sfx/kenney/lowDown.ogg"
-volume_db = -6.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill02_01.ogg"
+volume_db = -2.5
 cooldown = 0.2
 layers = Array[StringName]([&"mydei_layer_heat_rise"])
 
 [sub_resource type="Resource" id="mydei_layer_heat_rise"]
 script = ExtResource("2_ent")
 key = &"mydei_layer_heat_rise"
-path = "res://assets/audio/sfx/kenney/powerUp3.ogg"
-volume_db = -10.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill02_02.ogg"
+volume_db = -8.5
 cooldown = 0.2
-delay = 0.55
+delay = 0.45
 
 [sub_resource type="Resource" id="mydei_ult_plates"]
 script = ExtResource("2_ent")
 key = &"mydei_ult_plates"
-path = "res://assets/audio/sfx/kenney/impactPlate_heavy_000.ogg"
-volume_db = -5.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill01_01.ogg"
+volume_db = -9.0
 cooldown = 0.2
 layers = Array[StringName]([&"mydei_layer_plate_b", &"mydei_layer_plate_c"])
 
 [sub_resource type="Resource" id="mydei_layer_plate_b"]
 script = ExtResource("2_ent")
 key = &"mydei_layer_plate_b"
-path = "res://assets/audio/sfx/kenney/impactPlate_heavy_001.ogg"
-volume_db = -4.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_mydeimos_Skill01_02.ogg"
+volume_db = -9.5
 cooldown = 0.2
-delay = 0.2
+delay = 0.05
 
 [sub_resource type="Resource" id="mydei_layer_plate_c"]
 script = ExtResource("2_ent")
 key = &"mydei_layer_plate_c"
-path = "res://assets/audio/sfx/kenney/impactPlate_heavy_002.ogg"
-volume_db = -3.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_boss_hit_w2_xuanlu_01_common_02.ogg"
+volume_db = -5.5
 cooldown = 0.2
-delay = 0.4
+delay = 0.36
 
 [sub_resource type="Resource" id="mydei_ult_press"]
 script = ExtResource("2_ent")
 key = &"mydei_ult_press"
-path = "res://assets/audio/sfx/kenney/phaserDown2.ogg"
-volume_db = -6.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_skill_cast_clara_01.ogg"
+volume_db = -7.5
 cooldown = 0.2
 
 [sub_resource type="Resource" id="mydei_ult_quake"]
 script = ExtResource("2_ent")
 key = &"mydei_ult_quake"
-path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
-volume_db = -2.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_boss_hit_w2_xuanlu_01_common_01.ogg"
+volume_db = 0.0
 cooldown = 0.2
-layers = Array[StringName]([&"enemy_stomp", &"mydei_layer_quake_blast"])
+layers = Array[StringName]([&"mydei_layer_quake_blast"])
 duck_seconds = 1.6
 
 [sub_resource type="Resource" id="mydei_layer_quake_blast"]
 script = ExtResource("2_ent")
 key = &"mydei_layer_quake_blast"
-path = "res://assets/audio/sfx/ultimate_blast.wav"
-volume_db = -5.0
+path = "res://assets/audio/mydei/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_08.ogg"
+volume_db = -2.5
 cooldown = 0.2
 
 [sub_resource type="Resource" id="vo_mydei_attack"]

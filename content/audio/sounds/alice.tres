@@ -127,24 +127,24 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="alice_boop"]
 script = ExtResource("2_ent")
 key = &"alice_boop"
-path = "res://assets/audio/sfx/kenney/drop_002.ogg"
-volume_db = -3.0
+path = "res://assets/audio/alice/sfx/Ev_sfx_ui_feedback_phoneMessage_receiveMessage_01.ogg"
+volume_db = -7.0
 pitch_random = 0.03
 cooldown = 0.1
 
 [sub_resource type="Resource" id="alice_lockon"]
 script = ExtResource("2_ent")
 key = &"alice_lockon"
-path = "res://assets/audio/sfx/kenney/glass_001.ogg"
-volume_db = -5.0
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_click_battlePass_lightCone_select_01.ogg"
+volume_db = -8.0
 pitch_random = 0.03
 cooldown = 0.1
 
 [sub_resource type="Resource" id="alice_stamp"]
 script = ExtResource("2_ent")
 key = &"alice_stamp"
-path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
-volume_db = 1.0
+path = "res://assets/audio/alice/sfx/Ev_sfx_avatar_skill_cast_hit_clara_03.ogg"
+volume_db = -2.0
 pitch_random = 0.03
 layers = Array[StringName]([&"hit_heavy_body", &"layer_hit_heavy"])
 duck_seconds = 1.0

@@ -295,3 +295,20 @@ func test_a_hit_stop_holds_the_gust() -> void:
 	_view.freeze_body(10.0)
 	_tick(20)
 	assert_vector(_view._cloth_sim.external_force).is_equal(there)
+
+
+func test_a_clip_cue_can_change_the_pace_without_a_restart() -> void:
+	var clip := &"imported/Ani_Skill03"
+	assert_bool(_view.play_now(clip)).is_true()
+	assert_float(_view._anim.get_playing_speed()).is_equal_approx(1.0, NEAR)  # no pace asked: its own
+	_tick(12)
+	var at := _view._anim.current_animation_position
+	var queued := _view._anim.get_queue()
+	assert_bool(_view.play_now(clip, 0.5)).is_true()
+	assert_str(_view._anim.current_animation).is_equal(String(clip))
+	assert_float(_view._anim.current_animation_position).is_equal_approx(at, NEAR)
+	assert_array(Array(_view._anim.get_queue())).is_equal(Array(queued))
+	_tick(12)
+	assert_float(_view._anim.current_animation_position - at).is_equal_approx(12 * STEP * 0.5, 0.01)
+	assert_bool(_view.play_now(clip)).is_true()  # without a pace it starts again, as ever
+	assert_float(_view._anim.current_animation_position).is_less(NEAR)

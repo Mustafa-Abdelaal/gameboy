@@ -56,6 +56,17 @@ static func save_flashes(on: bool) -> void:
 	cfg.save(_path())
 
 
+## The player's switch for the sharper 3D picture (WindowFit.apply_sharp). On unless switched off.
+static func sharp_picture_on() -> bool:
+	return bool(_open().get_value("settings", "sharp_picture", true))
+
+
+static func save_sharp_picture(on: bool) -> void:
+	var cfg := _open()
+	cfg.set_value("settings", "sharp_picture", on)
+	cfg.save(_path())
+
+
 ## The player's switch for battle subtitles. On unless switched off.
 static func subtitles_on() -> bool:
 	return bool(_open().get_value("settings", "subtitles", true))

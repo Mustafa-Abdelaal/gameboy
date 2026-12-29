@@ -125,7 +125,9 @@ func validate() -> PackedStringArray:
 		if cue.place != TimelineCue.Place.TARGET and cue.kind != &"light" and (cue.kind != &"vfx" or cue.name.is_empty()):
 			out.append("cue %s: a place belongs to light cues and vfx cues with a named effect" % cue.kind)
 		# The battle display may also hide during any move told in close-ups; everything else belongs to an opening.
-		if cue.is_opening_kind() and not (cue.scope == TimelineCue.Scope.MOVE and (hits_in_turn or cue.kind == &"hud")):
+		# A clip may also start after the first or the last blow: an ultimate whose body acts between its hits.
+		var between_hits := hits_in_turn and cue.kind == &"clip" and cue.scope in [TimelineCue.Scope.FIRST_HIT, TimelineCue.Scope.LAST_HIT]
+		if cue.is_opening_kind() and not between_hits and not (cue.scope == TimelineCue.Scope.MOVE and (hits_in_turn or cue.kind == &"hud")):
 			out.append("cue %s is part of an opening: it needs scope MOVE and a timeline with hits_in_turn" % cue.kind)
 	if not has_number:
 		out.append("has no number cue: the damage number and HP bars would never update")
@@ -141,6 +143,8 @@ func validate() -> PackedStringArray:
 func _validate_bodies(out: PackedStringArray) -> void:
 	var finishers := 0
 	var drawings := 0
+	var stops := 0
+	var runs := 0
 	for cue in cues:
 		if cue == null:
 			continue
@@ -155,6 +159,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 			out.append("%s: 'frames' must not be negative" % where)
 		if cue.muffled and cue.kind != &"sfx":
 			out.append("%s: 'muffled' belongs to sfx cues" % where)
+		if cue.holds_hits and not (cue.kind == &"world_stop" and cue.name == TimelineCue.TIME_STOPS):
+			out.append("%s: 'holds_hits' belongs to the world_stop cue named %s" % [where, TimelineCue.TIME_STOPS])
 		match cue.kind:
 			&"music":
 				var problems := PackedStringArray()
@@ -246,6 +252,14 @@ func _validate_bodies(out: PackedStringArray) -> void:
 			&"jolt":
 				if cue.amount <= 0.0 or cue.frames <= 0:
 					out.append("%s needs 'amount' and 'frames' above 0: how hard and how long the arena shakes" % where)
+			&"world_stop":
+				var starts := cue.name == TimelineCue.TIME_STOPS
+				stops += int(starts)
+				runs += int(cue.name == TimelineCue.TIME_RUNS)
+				if not starts and cue.name != TimelineCue.TIME_RUNS:
+					out.append("%s needs the name %s or %s, not '%s'" % [where, TimelineCue.TIME_STOPS, TimelineCue.TIME_RUNS, cue.name])
+				elif not hits_in_turn or cue.scope != (TimelineCue.Scope.MOVE if starts else TimelineCue.Scope.LAST_HIT):
+					out.append("%s: time stops in the opening (scope MOVE) and runs on after the last hit (scope LAST_HIT), in a timeline with hits_in_turn" % where)
 			&"finisher":
 				finishers += 1
 				if not TimelineCue.FINISHERS.has(cue.name):
@@ -254,6 +268,8 @@ func _validate_bodies(out: PackedStringArray) -> void:
 					out.append("%s: a finisher is the last hit of a hero's ultimate: frame 0, scope LAST_HIT, in a timeline with hits_in_turn" % where)
 	if no_impact_drawing and (drawings > 0 or cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"finisher" and c.name == &"impact")):
 		out.append("no_impact_drawing is on, but a cue asks for the drawing (impact, or finisher impact): keep one of the two")
+	if stops != runs or stops > 1:
+		out.append("time stops %d times and runs on %d times: a move has one world_stop cue named start and one named end, or none" % [stops, runs])
 	if drawings > 1:
 		out.append("has %d impact cues: a move shows one drawing" % drawings)
 	if finishers > 1:

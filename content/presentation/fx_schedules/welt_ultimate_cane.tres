@@ -3,30 +3,39 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_gather.tscn" id="gather"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_night.tscn" id="glass_night"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_smear.tscn" id="smear"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_hand.tscn" id="plate_hand"]
-[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_night.tscn" id="welt_ult_glass_night"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("gather")
-start = 1.95
-seconds = 1.4
+start = 1.280
+seconds = 1.210
 attach = 7
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-scene = ExtResource("plate_hand")
-start = 4.05
-seconds = 0.2
+scene = ExtResource("glass_night")
+start = 1.260
+seconds = 1.230
 attach = 5
 
-[sub_resource type="Resource" id="welt_ult_glass_night_entry"]
+[sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-scene = ExtResource("welt_ult_glass_night")
-start = 1.95
-seconds = 1.38
+scene = ExtResource("smear")
+start = 1.360
+seconds = 1.050
+attach = 5
+offset = Vector3(-0.67, -0.2, -2.6)
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("plate_hand")
+start = 3.190
+seconds = 0.250
 attach = 5
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("welt_ult_glass_night_entry")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])
