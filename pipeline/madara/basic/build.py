@@ -1,4 +1,4 @@
-"""Writes the look of Madara's basic from ONE list of moments: timeline, two camera moves, effects, and how he holds the war fan.
+"""Writes the look of Madara's basic from ONE list of moments: timeline, three camera moves, effects, and how he holds the war fan.
 Frames count from the start of the move, 30 a second. Two clocks: the BODY's (path, steer, his clip) stops in the freeze, the FILM's
 (camera, faces, hide, show) runs on, so those stand FREEZE frames later after the hit. `at` of a ready-made effect counts 60 a second.
   python3 pipeline/madara/basic/build.py     the body itself: pipeline/madara/make_basic.gd (its frame 0 = CONTACT here, 60 a second)
@@ -44,7 +44,9 @@ SIDE_CAM = [
     (28, -1.7, 2.95, 1.0, 1.16, 1.3, 41, LINEAR, 3.5), (30, -1.7, 3.2, 1.06, 0.92, 1.3, 42, LINEAR, -1.8), (33, -1.7, 3.12, 1.08, 1.02, 1.3, 42, OUT, 0.4),
     (35, -1.72, 3.1, 1.1, 1.0, 1.3, 42, LINEAR), (CLOSE - THERE, -1.95, 3.45, 1.15, 1.0, 1.95, 44, IN_OUT)]
 # the cut to his face is its own move: a move that fits tall enemies would step back from his face too
-SMIRK_CAM = [(0, -2.6, -0.42, 1.3, 1.24, 0.9, 22, LINEAR), (HOME - CLOSE, -2.42, -0.34, 1.32, 1.26, 0.9, 19, OUT)]
+# Counted from his head, on his left: the side of his face the fringe leaves free. One slow push, nothing else moves.
+SMIRK_CAM = [(0, -1.18, -0.2, 0.06, 0.02, 0.0, 15.5, LINEAR), (HOME - CLOSE, -1.15, -0.2, 0.06, 0.018, 0.0, 13.5, OUT)]
+SMIRK_PLACE = (0.2, 0.0)  # where the look point (his head bone) stands on the screen: his face is left of it
 
 CUES = [
     (0, "face", MOVE, {"name": "cold", "cut": True, "look": "down"}),
@@ -108,12 +110,12 @@ def timeline():
     write(SHOW / "timelines/madara_basic.tres", "\n".join(out))
 
 
-def camera(name, rows, more):
+def camera(name, rows, more, head=False):
     out = ['[gd_resource type="Resource" script_class="CameraMove" format=3]\n', '[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]',
            '[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]\n']
     for i, (frame, back, side, height, look_height, ahead, fov, ease, *roll) in enumerate(rows):
-        out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = %d\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nroll_degrees = %s\nfov = %s\npath = %d\nease = %d\neven_turn = true\nlook_ahead = %s\nsize_from = 1\nfollow = &"body"\n'
-                   % (i, frame, 0 if name == "madara_basic_face" else 1, back, side, height, look_height, roll[0] if roll else 0.0, float(fov), 1 if i == 0 else 0, ease, ahead))
+        out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = %d\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nroll_degrees = %s\nfov = %s\npath = %d\nease = %d\neven_turn = true\nlook_ahead = %s\nsize_from = 1\n%s'
+                   % (i, frame, 0 if head or name == "madara_basic_face" else 1, back, side, height, look_height, roll[0] if roll else 0.0, float(fov), 1 if i == 0 else 0, ease, ahead, "from_head = true\nscreen_place = Vector2(%s, %s)\n" % SMIRK_PLACE if head else 'follow = &"body"\n'))
     keys = ", ".join('SubResource("key_%d")' % i for i in range(len(rows)))
     out.append('[resource]\nscript = ExtResource("1")\nid = &"%s"\nfps = %d\n%skeys = Array[ExtResource("2")]([%s])\nreturn_shot = &""\nheroes_only = true\nhides_tags = %s\n'
                % (name, FPS, "fits_tall_targets = true\n" if more else "", keys, value(not more)))
@@ -157,6 +159,6 @@ def holds():
 timeline()
 camera("madara_basic_face", FACE_CAM, False)
 camera("madara_basic_walk", SIDE_CAM, True)
-camera("madara_basic_smirk", SMIRK_CAM, False)
+camera("madara_basic_smirk", SMIRK_CAM, False, head=True)
 effects()
 holds()

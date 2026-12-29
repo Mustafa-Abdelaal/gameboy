@@ -63,6 +63,14 @@ func show_line(key: StringName, path: String) -> bool:
 	return true
 
 
+## True once a line with a breath or silence after its words has been up long enough. Only an entry that says so, in its
+## metadata `shown_seconds` (file name -> seconds of the sound), ends early; every other line stays as long as its sound.
+func _is_over(path: String) -> bool:
+	var entry := _map.entry(_hub.voice_key())
+	var shown: Dictionary = entry.get_meta(&"shown_seconds", {}) if entry != null else {}
+	return _hub.voice_seconds() >= float(shown.get(path.get_file().get_basename(), INF))
+
+
 func _process(delta: float) -> void:
 	var path := _hub.voice_path() if _hub != null else ""
 	if path != _path:
@@ -70,7 +78,7 @@ func _process(delta: float) -> void:
 		if not path.is_empty() and not show_line(_hub.voice_key(), path):
 			_box.modulate.a = 0.0  # a wordless sound cut the line off
 			_line.text = ""
-	var wanted := 1.0 if not path.is_empty() and not _line.text.is_empty() else 0.0
+	var wanted := 1.0 if not path.is_empty() and not _line.text.is_empty() and not _is_over(path) else 0.0
 	var time := _config.subtitle_fade_in if wanted > 0.0 else _config.subtitle_fade_out
 	_box.modulate.a = move_toward(_box.modulate.a, wanted, delta / maxf(time, 0.001))  # tune-ok
 	var bar := _hud != null and _hud.is_visible_in_tree()
