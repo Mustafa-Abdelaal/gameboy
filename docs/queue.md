@@ -39,6 +39,8 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A7 Madara's basic, smirk and idles | RUNNING (run 1 of 2) | helper-1 | Opus | after A22 (same hero) |
 | A8 Jotaro's basic, with his move numbers (L9) | FOR OWNER (both runs joined) | | Opus | |
 | A9 Mash's basic, then light | FOR OWNER (both runs joined) | joined | Opus | |
+| A23 Mash's ultimate, Lord Camelot: your design in the FGO order, with the new wall and gate (today's has a fault, see the details) | READY | any | Opus | after A9, and M10; starts when an animation place is free |
+| A24 Mash's heavy, Guardian's Protection: your design (a wave of shields over the party, no dome, no damage) | READY | any | Opus | after A23 run 1 is joined (same hero, same files) |
 | A10 Shirou's pipe and reinforced pipe basics | RUNNING (run 2 of 2; run 1 is joined) | helper-3 | Opus | |
 
 ## Models and Blender lane (1 helper)
@@ -143,6 +145,15 @@ crossed arms must look right up close.
 **A8, L7, L8, L9 (Jotaro).** Spec `docs/plans/jotaro-moves.md` (slices 9 basic, 8, 1, 5; your answers are at the top),
 `docs/handoffs/2026-12-26-owner-review/jotaro-output.md`, forms in `pipeline/jotaro/forms/`. Reference `inbox/jotaro/references/`.
 Done when the plan's "Done when" for that slice. The splash picture (slice 10) needs your approval.
+
+**A23, A24 (Mash's ultimate and heavy).** Added 29 December by the night shift, from what you had already written: your design
+`docs/handoffs/2026-12-26-owner-review/mash-output.md` (part 2) and your answers at the top of `docs/plans/mash-moves.md`, which win: FGO order
+(shield over her head, planted, round blue circle, walls form, the look down the gate, white-out), castle only in the ultimate's own shots, shield on
+the right arm, no clutter. Plan: that page's "Ultimate" and "Heavy" tables and slices 9 and 11. Reference `inbox/mash/references/` (`b1`, `a2`,
+`clips/`, `stills/`). CHECK FIRST: slice 1 (sounds and camera play when she stands alone) and what `content/moves/mash_*.tres` already does.
+Fault in today's ultimate (film `mash_ultimate_check.mp4`, 29 December): she floats above the floor at 6.0 s, is out of the picture at 6.7 s and still hangs
+in the air when the battle view is back. Its body clip is borrowed from Mydei. Done when the film beside the FGO reference shows the same order, her feet
+stay on the floor, both lines are heard, and it works with four heroes and with her alone.
 
 **A9, M3, L10 (Mash).** Spec `docs/plans/mash-moves.md` (your answers at the top win: shield right arm, no separate sword, castle only in
 the ultimate), `mash-output.md`, forms `Mash_Basic_ShieldStrike`, `Mash_Light_CombatTechnique` (the other shield forms are old).
