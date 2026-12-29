@@ -271,7 +271,7 @@ frame = 0
 kind = &"hitstop"
 scope = 3
 tier = &"heavy"
-frames = 5
+frames = 6
 
 [sub_resource type="Resource" id="cue_27"]
 script = ExtResource("3")
@@ -303,10 +303,10 @@ frames = 26
 
 [sub_resource type="Resource" id="cue_31"]
 script = ExtResource("3")
-frame = 5
+frame = 6
 kind = &"path"
 scope = 3
-path = PackedStringArray("7 up 0.55 away 1.0 rise", "14 away 1.7 fall", "46 away 2.0", "110 home in_out")
+path = PackedStringArray("7 up 0.9 away 1.5 rise", "15 away 2.4 fall", "46 away 2.6", "110 home in_out")
 
 [sub_resource type="Resource" id="cue_32"]
 script = ExtResource("3")

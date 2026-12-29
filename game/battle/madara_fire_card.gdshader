@@ -19,6 +19,8 @@ void fragment() {
 	vec4 c = fire(m, 2.0, vec2(0.95, 1.5) * (1.0 - erode * 0.6), seed, 0.0, 0.5, erode);
 	// A rounded foot instead of the card's straight one.
 	c.a = min(c.a, 0.5 + (m.y - 0.4 * m.x * m.x) * 2.0);
+	// Nor a straight side or top where a lobe is wider than the card.
+	c.a = min(c.a, 0.5 + (1.0 - length(vec2(m.x / 1.95, m.y / 3.9))) * 6.0);
 	ALBEDO = c.rgb;
 	// Smooth edges: the slope in `a` becomes coverage of the screen's extra samples, still without any see-through layer.
 	ALPHA = c.a;

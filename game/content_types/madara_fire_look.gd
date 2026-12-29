@@ -43,6 +43,8 @@ extends Resource
 ## for how long nothing moves on the hit, and how many metres a second it comes on after that.
 @export var contact_width: float = 24.0  # tune-ok
 @export var contact_height: float = 9.0  # tune-ok
+## Metres before the enemies where the wave stands when the camera cuts to their side.
+@export var contact_from: float = 11.0  # tune-ok
 @export var contact_before: float = 3.0  # tune-ok
 @export var hold_seconds: float = 0.083  # tune-ok
 @export var contact_push: float = 5.0  # tune-ok
@@ -150,6 +152,8 @@ func validate() -> Array[String]:
 	if minf(minf(travel_width_from, travel_width_to), minf(travel_height_from, travel_height_to)) <= 0.0 or minf(contact_width, contact_height) <= 0.0 \
 			or travel_curve <= 0.0 or travel_trail <= 0.0 or rock_seconds <= 0.0 or smoke_height <= 0.0:
 		out.append("madara fire %s: the running fire, the smoke and rock_seconds need sizes above 0" % id)
+	if contact_from < contact_before:
+		out.append("madara fire %s: contact_from has to be at least contact_before" % id)
 	if hold_seconds < 0.0 or hold_seconds > 0.2 or contact_push < 0.0:  # tune-ok
 		out.append("madara fire %s: the stop on the hit is 0 to 0.2 seconds, contact_push not below 0" % id)
 	if burnt_until < break_start or burnt_until >= total_seconds:

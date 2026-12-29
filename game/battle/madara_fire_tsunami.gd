@@ -223,7 +223,7 @@ func _show() -> void:
 		m.set_shader_parameter(&"flow", flow)
 	var l := _look
 	var ran := _ran()
-	var open := ease(clampf((time - l.open_start) / l.open_seconds, 0.0, 1.0), 0.45)  # tune-ok
+	var open := ease(clampf((time - l.open_start) / l.open_seconds, 0.0, 1.0), 1.5)  # tune-ok
 	var front := _front()
 	var gone := clampf((time - l.break_start) / l.break_seconds, 0.0, 1.0)
 	var standing := time >= l.open_start  # the shot of the hit begins: from here on it is a wall
@@ -238,7 +238,7 @@ func _show() -> void:
 		_tone(Tone.NIGHT, 0.0)
 	else:
 		_tone(Tone.FIRE if time > l.breath_seconds * 0.7 and gone <= 0.35 else Tone.NONE, 0.0 if _toned == Tone.NIGHT else -1.0)  # tune-ok
-	var erode := clampf((gone - 0.55) / 0.45, 0.0, 1.0)  # first it sinks, then it goes out  # tune-ok
+	var erode := clampf((gone - 0.6) / 0.4, 0.0, 1.0)  # first it sinks, then it goes out  # tune-ok
 	for i in _sheets.size():
 		var row: Array = SHEETS[i]
 		var sheet := _sheets[i]
@@ -290,7 +290,7 @@ func _front() -> float:
 	if time < l.open_start:
 		return lerpf(l.travel_from, ran_to, _ran())
 	if time < l.arrive:
-		return lerpf(ran_to, there, ease(clampf((time - l.open_start) / (l.arrive - l.open_start), 0.0, 1.0), 1.6))  # tune-ok
+		return lerpf(_distance - l.contact_from, there, clampf((time - l.open_start) / (l.arrive - l.open_start), 0.0, 1.0))  # tune-ok
 	if time < l.roll_start:
 		return there + (time - l.arrive) * l.contact_push
 	return _distance + l.wall_end_beyond * ease(clampf((time - l.roll_start) / (l.break_start - l.roll_start), 0.0, 1.0) * 0.6 + 0.4, 0.5)  # tune-ok
@@ -299,9 +299,11 @@ func _front() -> float:
 ## Gives one sheet of fire its size and its bulge. `grown` = how much of the full wall it is.
 func _shape(sheet: MeshInstance3D, reach: Vector2, grown: float, lean: float, belly: float, erode: float) -> void:
 	var m := sheet.material_override as ShaderMaterial
+	var depth := _look.burst_depth * clampf(grown * 1.6, 0.22, 1.0)  # tune-ok
+	var room := Vector2(3.0, 1.8) * depth * (1.0 - smoothstep(0.4, 0.9, grown))  # a low fire has lobes larger than itself: without it they end in a straight cut  # tune-ok
 	m.set_shader_parameter(&"reach", reach)
-	m.set_shader_parameter(&"sheet", Vector2(reach.x * 2.0 * SHEET_ROOM.x, reach.y * SHEET_ROOM.y) + Vector2(4, 4) * minf(grown * 2.0, 1.0))  # tune-ok
-	m.set_shader_parameter(&"depth", _look.burst_depth * clampf(grown * 1.6, 0.22, 1.0))  # tune-ok
+	m.set_shader_parameter(&"sheet", Vector2(reach.x * 2.0 * SHEET_ROOM.x, reach.y * SHEET_ROOM.y) + Vector2(4, 4) * minf(grown * 2.0, 1.0) + room)  # tune-ok
+	m.set_shader_parameter(&"depth", depth)
 	m.set_shader_parameter(&"bow", _look.wall_bow * minf(grown * 1.5, 1.0))  # tune-ok
 	m.set_shader_parameter(&"lean", _look.wall_lean * grown * lean)
 	m.set_shader_parameter(&"belly", belly * grown)
@@ -432,7 +434,7 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 		var since := time - l.travel_start - float(r["born"]) * l.rock_seconds
 		var age := fposmod(since, l.rock_seconds)  # each one is torn up again and again until the wall breaks
 		var y: float = (float(r["up"]) * age - 6.0 * age * age) * (0.6 if time < l.open_start else 1.0)  # tune-ok
-		node.visible = since > 0.0 and time - age < l.break_start and y > -0.1  # tune-ok
+		node.visible = since > 0.0 and time - age < l.break_start and y > -0.1 and (before or (float(r["born"]) < 0.5 and absf(float(r["x"])) > 0.25))  # not in front of the enemies  # tune-ok
 		if not node.visible:
 			continue
 		var x: float = r["x"]
@@ -506,7 +508,7 @@ func _show_patches() -> void:
 		var size: float = p["size"]
 		node.position = Vector3(float(p["x"]) * l.debris_width, _floor_y - 0.1, _distance + float(p["z"]))  # tune-ok
 		node.scale = Vector3(size * 1.1, size * (1.4 - 0.6 * age / life), 1)  # tune-ok
-		(node.material_override as ShaderMaterial).set_shader_parameter(&"erode", clampf((age / life - 0.6) / 0.4, 0.0, 1.0))  # tune-ok
+		(node.material_override as ShaderMaterial).set_shader_parameter(&"erode", clampf((age / life - 0.78) / 0.22, 0.0, 1.0))  # tune-ok
 
 
 func _fire(shader: Shader) -> ShaderMaterial:
