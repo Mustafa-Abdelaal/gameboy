@@ -272,10 +272,11 @@ func _show() -> void:
 		(sheet.material_override as ShaderMaterial).set_shader_parameter(&"heart", 4.5 * (1.0 - gone) * grown if i == 1 else 0.0)  # tune-ok
 		sheet.visible = there and standing
 	_show_run(front, width, height, there and not standing)
-	var dusk := smoothstep(l.breath_seconds, l.jet_start, time) * (1.0 - smoothstep(l.break_start, l.break_start + l.tone_out_seconds, time))
+	var dusk := smoothstep(l.breath_seconds, l.jet_start, time) * (1.0 - smoothstep(l.break_start + l.sky_waits, l.break_start + l.sky_waits + l.tone_out_seconds, time))
 	_sky.visible = dusk > 0.0
 	(_sky.material_override as ShaderMaterial).set_shader_parameter(&"share", dusk * l.sky_share)
-	_show_glows(1.0 - dusk)
+	# the enemies' cards come back when the fire no longer stands behind them
+	_show_glows(1.0 - smoothstep(l.breath_seconds, l.jet_start, time) * (1.0 - smoothstep(l.break_start + l.break_seconds * 0.8, l.total_seconds, time)))  # tune-ok
 	_show_breath()
 	_show_jet(front, gone)
 	_show_bank(front)
@@ -540,7 +541,9 @@ func _run_rock(r: Dictionary, front: float, width: float) -> void:
 	var turn: float = r["spin"]
 	var out := Vector3(CAMERA_SIDE, 0, 0.4)  # tune-ok
 	if float(r["born"]) < l.run_rock_heap:
-		foot += out * (float(r["back"]) - 2.0) * 0.18 + Vector3.UP * size * (0.1 + 0.12 * sin(time * 22.0 + turn * 3.0))  # tune-ok
+		foot += out * (float(r["back"]) - 2.0) * 0.18  # tune-ok
+		# High enough that the floor doesn't cut its corners off: a row of flat bottoms looks like boxes.
+		foot += Vector3.UP * size * (0.36 + 0.1 * sin(turn * 5.0) + 0.1 * sin(time * 22.0 + turn * 3.0))  # tune-ok
 	else:
 		var age := fposmod(time + float(r["born"]) * 7.0, l.run_rock_seconds)  # tune-ok
 		var up: float = 1.5 + float(r["up"]) * 0.75  # tune-ok

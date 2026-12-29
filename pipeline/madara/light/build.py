@@ -28,12 +28,12 @@ LOOK = {
     "night_start": fire(STREAM), "night_end": fire(TRAVEL), "travel_start": fire(TRAVEL), "open_start": fire(CONTACT), "open_seconds": 0.35,
     "arrive": fire(HIT), "hold_seconds": round(HOLD / FPS, 3), "roll_start": fire(WALL), "break_start": fire(SINK), "break_seconds": round((HOME - SINK) / FPS, 3),
     "burn_start": fire(SINK - 14), "burn_seconds": round((END - 4 - SINK + 14) / FPS, 3), "burnt_until": fire(HOME - 6), "total_seconds": fire(END),
-    "wall_end_beyond": 4.5, "stream_root": 0.055, "stream_from": 0.2, "stream_to": 0.55, "travel_from": 1.6, "travel_reach": 0.75, "travel_curve": 1.25,
+    "wall_end_beyond": 4.5, "stream_root": 0.055, "stream_from": 0.2, "stream_to": 0.27, "travel_from": 1.6, "travel_reach": 0.75, "travel_curve": 1.25,
     "travel_width_from": 2.4, "travel_width_to": 10.0, "travel_height_from": 2.4, "travel_height_to": 7.5, "travel_trail": 8.0, "travel_glow": 0.8,
     "contact_width": 22.0, "contact_height": 2.0, "contact_from": 13.0, "contact_before": 6.0, "contact_push": 5.0, "sink_height": 0.07, "smoke_height": 6.0, "smoke_amount": 0.7,
     "burnt": 0.5, "dusk_light": 0.4, "tone_out_seconds": 0.8, "rock_seconds": 0.7, "rock_count": 120, "patch_count": 26, "ember_count": 110,
-    "wall_dark_top": 1.0, "stream_floor": 5.5, "stream_white": 0.8, "stream_light": 2.0, "travel_floor": 0.6, "run_depth": 4.5, "run_lean": 1.5,
-    "run_rock_size": 1.2, "run_rock_heap": 0.6, "run_rock_seconds": 0.45, "streak_size": 1.6, "sky_share": 1.0, "sky_radius": 45.0,
+    "wall_dark_top": 1.6, "stream_floor": 5.5, "stream_white": 0.8, "stream_light": 4.0, "travel_floor": 0.6, "run_depth": 2.8, "run_lean": 1.5,
+    "run_rock_size": 1.2, "run_rock_heap": 0.6, "run_rock_seconds": 0.45, "streak_size": 1.6, "sky_share": 1.0, "sky_waits": 0.2, "sky_radius": 45.0,
     "colour_sky_low": "Color(0.5, 0.2, 0.08, 1)", "colour_sky_high": "Color(0.1, 0.04, 0.05, 1)",
 }
 
@@ -41,13 +41,13 @@ ACTOR, FOES = 0, 3
 LINEAR, IN_OUT, OUT = 0, 5, 2
 # frame, from, looks at, back, side, height, look_height, look_share, look_ahead, fov, ease. Two rows on one frame = a cut.
 CAMERA = [
-    (STREAM, ACTOR, ACTOR, -2.4, 2.3, 1.6, 0.85, 0, 0.7, 46, LINEAR),
-    (TRAVEL, ACTOR, ACTOR, -2.7, 2.7, 1.2, 0.8, 0, 1.0, 48, LINEAR),
+    (STREAM, ACTOR, ACTOR, -2.8, 1.7, 1.7, 0.85, 0, 0.6, 44, LINEAR),
+    (TRAVEL, ACTOR, ACTOR, -3.1, 2.0, 1.3, 0.8, 0, 0.9, 46, LINEAR),
     (TRAVEL, ACTOR, ACTOR, 0.0, 5.0, 0.7, 1.4, 0, 1.8, 60, LINEAR),
-    (CONTACT, ACTOR, ACTOR, -3.4, 7.0, 0.6, 2.4, 0, 6.0, 60, LINEAR),
-    (CONTACT, FOES, ACTOR, 9.4, 0.4, 0.5, 2.0, 0, 2.0, 46, LINEAR),
-    (HIT, FOES, ACTOR, 8.8, 0.4, 0.5, 2.1, 0, 2.0, 46, LINEAR),
-    (WALL, FOES, ACTOR, 9.4, 0.4, 0.55, 2.0, 0, 2.0, 48, LINEAR),
+    (CONTACT, ACTOR, ACTOR, -3.4, 6.6, 0.6, 2.4, 0, 5.2, 62, LINEAR),
+    (CONTACT, FOES, ACTOR, 9.4, -3.6, 0.5, 2.1, 0, 2.0, 46, LINEAR),
+    (HIT, FOES, ACTOR, 8.8, -3.6, 0.5, 2.2, 0, 2.0, 46, LINEAR),
+    (WALL, FOES, ACTOR, 10.4, -3.6, 0.55, 2.5, 0, 2.0, 50, LINEAR),
     (WALL, ACTOR, FOES, 4.5, 2.4, 0.7, 2.5, 0.6, 0, 42, LINEAR),
     (SINK, ACTOR, FOES, -1.0, 2.2, 0.7, 2.3, 1, 0, 48, LINEAR),
     (HOME, ACTOR, FOES, -1.3, 1.9, 1.0, 2.1, 1, 0, 47, OUT),
@@ -74,8 +74,9 @@ CUES = [
     (88, "sfx", MOVE, {"name": "madara_light_stream"}), (HIT - 72, "sfx", MOVE, {"name": "madara_light_run"}), (SINK, "sfx", MOVE, {"name": "madara_light_out"}),
     (-12, "react", FIRST, {"name": "brace"}),
     (0, "impact", FIRST, {"frames": 3}), (0, "hitstop", FIRST, {"tier": "heavy", "frames": HOLD}), (-4, "react", FIRST, {"name": "heavy"}),
-    (0, "flash", FIRST, {}), (0, "sfx", FIRST, {"name": "madara_light_hit"}), (2, "sfx", FIRST, {"name": "madara_light_rumble"}), (0, "jolt", MOVE, {"at": HIT - 1, "amount": 1.5, "frames": 30}),
-    (HOLD, "path", FIRST, {"path": ["5 up 1.0 away 1.9 rise", "15 away 2.8 fall", "46 away 3.0", "110 home in_out"]}),
+    (0, "sfx", FIRST, {"name": "madara_light_hit"}), (2, "sfx", FIRST, {"name": "madara_light_rumble"}), (0, "jolt", MOVE, {"at": HIT - 1, "amount": 1.5, "frames": 30}),
+    # He is bent back 4 frames before the hit, hangs there while the picture stands still, and is then thrown.
+    (-4, "path", FIRST, {"path": ["4 away 0.5 down 0.15 spin 0.11 out", "10 up 0.8 away 2.0 spin 0.15 rise", "20 away 2.9 spin 0.06 fall", "34 away 3.0 spin 0 out", "52 away 3.0 spin 0", "116 home in_out"]}),
     (GAP, "react", FIRST, {"name": "light"}), (2 * GAP, "react", FIRST, {"name": "light"}),
     (GAP, "sfx", FIRST, {"name": "hit_light"}), (2 * GAP, "sfx", FIRST, {"name": "hit_light"}),
     (0, "number", EACH, {}), (0, "shake", EACH, {"tier": "light"}), (0, "shake", FIRST, {"tier": "heavy"}),

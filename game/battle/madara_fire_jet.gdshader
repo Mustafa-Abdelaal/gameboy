@@ -34,7 +34,7 @@ void fragment() {
 	float middle = abs(dot(normalize(outward), VIEW));  // 0 at its outline, 1 down its middle
 	float ends = 1.6 * smoothstep(0.7, 1.0, UV.y + detail * 0.35);  // it frays into the floor
 	// A pale yellow core with a thin golden skin: against the white floor only the skin shows its outline.
-	vec3 c = heat_colour(mix(0.12, 0.3, dark_shot) + middle * 0.62 + detail * mix(0.65, 0.5, dark_shot) - UV.y * 0.05, 0.0);
+	vec3 c = heat_colour(mix(0.12, 0.2, dark_shot) + middle * 0.62 + detail * mix(0.65, 0.5, dark_shot) - UV.y * 0.05, 0.0);
 	ALBEDO = max(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, mix(1.0, dark_colour, dark_shot)), vec3(0.0));
 	ALPHA = clamp(0.5 + (middle + detail * 1.5 - 0.3 - erode * 1.3 - ends) * 1.5, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = 0.3;

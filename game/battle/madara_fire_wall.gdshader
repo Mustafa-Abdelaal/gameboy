@@ -19,6 +19,8 @@ uniform float erode = 0.0;
 // Above 0 the sheet is bent into one round bow with a lumpy skin, so its outline is never a straight line.
 uniform vec3 bow_round = vec3(0.0);
 uniform float swell = 0.0;
+// How much colder the licks inside the running fire are.
+uniform float lick_share = 1.3;
 // How much deeper the colours get towards the crest.
 uniform float dark_top = 0.0;
 
@@ -37,7 +39,13 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 c = fire(vec2((UV.x - 0.5) * sheet.x, UV.y * sheet.y), depth, reach, seed, cool + dark_top * smoothstep(0.25, 0.8, UV.y * sheet.y / reach.y), heart, erode);
+	float cooler = cool + dark_top * smoothstep(0.12, 0.5, UV.y * sheet.y / reach.y);
+	if (swell > 0.0) {
+		// Close to the camera one lobe fills half the picture: orange licks race up through it, so it is never one flat yellow.
+		vec2 lick = texture(petals, UV * sheet * vec2(0.42, 0.26) + vec2(seed * 3.0 + time_s * 0.5, time_s * 3.0)).rg;
+		cooler += lick_share * smoothstep(0.42, 0.62, lick.x * 0.6 + lick.y * 0.4);
+	}
+	vec4 c = fire(vec2((UV.x - 0.5) * sheet.x, UV.y * sheet.y), depth, reach, seed, cooler, heart, erode);
 	// Where a lobe is wider than the sheet it ends in a frayed round edge, not in a straight cut.
 	vec2 out_there = pow(abs(vec2(UV.x * 2.0 - 1.0, UV.y)), vec2(4.0));
 	float fray = texture(petals, UV * sheet * 0.12 + vec2(seed, -flow * 0.45)).g - 0.5;
