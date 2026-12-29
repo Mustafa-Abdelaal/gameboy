@@ -1,7 +1,8 @@
-# Lord Camelot wall: notes (model only, 29 December 2026)
+# Lord Camelot wall: notes (model only, 29 December 2026, second and last round)
 
-Built by `pipeline/mash/make_camelot_wall.py` (plain Python 3, no Blender, about a second). Change the numbers there, run it, then
+Built by `pipeline/mash/make_camelot_wall.py` (plain Python 3, no Blender, a few seconds). Change the numbers there, run it, then
 `tools/godot.sh headless --import`. Pictures: `pipeline/mash/film_camelot_wall.gd` (command at its top).
+The materials are edited by hand: `stone.gdshader` + `stone.tres`, `light.gdshader` + `circle.tres`.
 
 ## Parts (`assets/effects/mash/camelot/camelot_wall.tscn`)
 
@@ -9,12 +10,15 @@ Metres, y up, the front faces +Z, the origin is on the floor in the middle of th
 
 | Node | What |
 |---|---|
-| `WallLeft/Bay1`, `WallRight/Bay1` | one bay each: `Span` (plain wall, teeth, crosses, diamonds, brackets) and `Pillar` |
+| `WallLeft/Bay1`, `WallRight/Bay1` | one bay each: `Span` (plain wall, teeth, crosses, diamonds, claws) and `Pillar` |
 | `Gate/TowerLeft`, `Gate/TowerRight` | the two gate towers |
-| `MagicCircle` | the round blue circle in the opening; hide it with `visible` |
-| `Corridor/Left/Bay1..4`, `Corridor/Right/Bay1..4`, `Corridor/FarEnd` | the walls running away behind the gate and the tall end piece; hide `Corridor` when only the front is wanted |
+| `MagicCircle` | the round blue circle, standing just behind the towers; hide it with `visible` |
+| `Blaze` | the white light at the circle's foot, with a pool of it on the floor; hide it with `visible` |
+| `Corridor/Left/Bay1..4`, `Corridor/Right/Bay1..4` | the walls running away behind the gate |
+| `Corridor/Floor` | dark floor between them, so their feet end in one clean line |
+| `Corridor/FarEnd`, `Corridor/FarGlow` | the tall end piece, and its violet glow with stars (hide it with `visible`) |
 
-`camelot_bay.tscn` is one bay alone, to repeat every 3.2 m along X for a longer wall.
+`camelot_bay.tscn` is one bay alone, to repeat every 3.2 m along X for a longer wall. Hide `Corridor` when only the front is wanted.
 Every bay's origin is on the floor, so a later ultimate can raise them one after another by moving each node in y.
 
 ## Sizes
