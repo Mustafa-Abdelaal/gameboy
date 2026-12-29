@@ -11,6 +11,7 @@ SHOW = ROOT / "content/presentation"
 FPS = 30
 MOVE, EACH, LAST, FIRST = 0, 1, 2, 3
 HE = 1
+TARGET_BODY = 0
 LINEAR, OUT, IN_OUT = 0, 2, 5
 ACTOR, TARGET = 0, 1
 
@@ -41,9 +42,9 @@ FACE_CAM = [(0, -1.5, -0.12, 1.47, 1.45, 0.0, 24, LINEAR), (17, -1.3, -0.16, 1.4
 SIDE_CAM = [
     (0, -1.1, 3.75, 1.25, 1.0, 1.0, 42, LINEAR), (23, -1.5, 3.35, 1.12, 1.0, 0.8, 42, IN_OUT), (27, -1.65, 3.3, 1.08, 1.0, 1.2, 42, LINEAR),
     (28, -1.7, 2.95, 1.0, 1.16, 1.3, 41, LINEAR, 3.5), (30, -1.7, 3.2, 1.06, 0.92, 1.3, 42, LINEAR, -1.8), (33, -1.7, 3.12, 1.08, 1.02, 1.3, 42, OUT, 0.4),
-    (35, -1.72, 3.1, 1.1, 1.0, 1.3, 42, LINEAR), (CLOSE - THERE, -1.95, 3.45, 1.15, 1.0, 1.95, 44, IN_OUT),
-    # two keys on one frame are a cut: his face
-    (CLOSE - THERE, -2.6, -0.42, 1.3, 1.24, 0.9, 22, LINEAR), (HOME - THERE, -2.42, -0.34, 1.32, 1.26, 0.9, 19, OUT)]
+    (35, -1.72, 3.1, 1.1, 1.0, 1.3, 42, LINEAR), (CLOSE - THERE, -1.95, 3.45, 1.15, 1.0, 1.95, 44, IN_OUT)]
+# the cut to his face is its own move: a move that fits tall enemies would step back from his face too
+SMIRK_CAM = [(0, -2.6, -0.42, 1.3, 1.24, 0.9, 22, LINEAR), (HOME - CLOSE, -2.42, -0.34, 1.32, 1.26, 0.9, 19, OUT)]
 
 CUES = [
     (0, "face", MOVE, {"name": "cold", "cut": True, "look": "down"}),
@@ -58,9 +59,10 @@ CUES = [
     (0, "react", FIRST, {"name": "heavy"}), (1, "hitstop", FIRST, {"tier": "heavy", "frames": FREEZE}), (0, "shake", FIRST, {"tier": "heavy", "amount": 1.4}),
     (0, "path", FIRST, {"path": ["1 away 0.15 spin 0.055", "5 away 0.36 spin 0.08 out", "11 away 0.6 spin 0.04 out", "16 away 0.6 spin 0 in_out", "24 away 0.6 spin 0 linear", "25 home cut"]}),
     (0, "gust", FIRST, {"name": "toward", "amount": 0.6, "who": HE, "frames": 10}),
+    (CLOSE - CONTACT, "camera_move", FIRST, {"name": "madara_basic_smirk", "path": ["there 0"]}),
     (CLOSE - CONTACT, "face", FIRST, {"name": "cold", "cut": True, "look": "target"}),
     (CLOSE + 2 - CONTACT, "face", FIRST, {"name": "half_smile", "look": "camera"}),
-    (CLOSE + 12 - CONTACT, "face", FIRST, {"name": "cold", "look": "away"}),
+    (CLOSE, "hide", FIRST, {"who": TARGET_BODY}), (HOME, "show", FIRST, {"who": TARGET_BODY}),  # a boss is so big that the close-up would look through him
     (HOME, "hide", LAST, {"who": HE}), (HOME, "camera_shot", FIRST, {"name": "idle"}), (HOME - CONTACT, "face", FIRST, {"name": "neutral", "cut": True}), (BACK, "show", LAST, {"who": HE}),
 ]
 FX = [
@@ -111,7 +113,7 @@ def camera(name, rows, more):
            '[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]\n']
     for i, (frame, back, side, height, look_height, ahead, fov, ease, *roll) in enumerate(rows):
         out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = %d\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nroll_degrees = %s\nfov = %s\npath = %d\nease = %d\neven_turn = true\nlook_ahead = %s\nsize_from = 1\nfollow = &"body"\n'
-                   % (i, frame, 1 if more else 0, back, side, height, look_height, roll[0] if roll else 0.0, float(fov), 1 if i == 0 else 0, ease, ahead))
+                   % (i, frame, 0 if name == "madara_basic_face" else 1, back, side, height, look_height, roll[0] if roll else 0.0, float(fov), 1 if i == 0 else 0, ease, ahead))
     keys = ", ".join('SubResource("key_%d")' % i for i in range(len(rows)))
     out.append('[resource]\nscript = ExtResource("1")\nid = &"%s"\nfps = %d\n%skeys = Array[ExtResource("2")]([%s])\nreturn_shot = &""\nheroes_only = true\nhides_tags = %s\n'
                % (name, FPS, "fits_tall_targets = true\n" if more else "", keys, value(not more)))
@@ -155,5 +157,6 @@ def holds():
 timeline()
 camera("madara_basic_face", FACE_CAM, False)
 camera("madara_basic_walk", SIDE_CAM, True)
+camera("madara_basic_smirk", SMIRK_CAM, False)
 effects()
 holds()

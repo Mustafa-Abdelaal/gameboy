@@ -67,7 +67,7 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 **Madara's basic (29 December): one blow with a flat fan as big as he is.** One script writes it: `pipeline/madara/basic/build.py`.
 - **Feet slide although the clip's own feet stand still? Look at `motion_scale`.** The game shrinks every hip movement by that skeleton setting (0.87 on Madara), the legs then pull the feet along: up to 8 cm. In a self-made clip divide the hips' way from the idle by it (`_build_strike` in `pipeline/madara/make_basic.gd`); the slide fell under 1 cm.
 - **A flat weapon swung edge first is a stick on screen.** Lead with its broad side and it reads in every picture: `steer` it through holds in `content/presentation/weapon_holds/madara.tres` (`sweep_far`, `sweep_side`, `sweep_hit`).
-- **A smile needs a silent mouth.** While a voice line plays, the mouth talks over the smirk. Say the line in the opening close-up and smile after it; a breath at the end of a file still moves the lips, so cut it from the list in `content/audio/mouth/`.
+- **A smile needs a silent mouth.** While a voice line plays, the mouth talks over the smirk. Say the line in the opening close-up and smile after it; a breath at the end of a file still moves the lips, so set it to 0 in the list in `content/audio/mouth/` (the list must keep the length of the sound, or the content check fails).
 - **Two camera keys on the same frame are a hard cut** inside one camera move. Face and camera cues after the hit need the scope "first enemy", counted from the hit, or they never play.
 - **Send the enemy home (`home cut`) on the frame of the camera cut.** Walking back, he passed right in front of the close-up.
 
