@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/mash_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Resource" path="res://content/presentation/styles/mash_snow.tres" id="style_snow"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mash_shield.tres" id="style_shield"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/mash_default.png" id="look_icon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mash_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/mash_light.tres" id="tl_light"]
@@ -23,12 +24,12 @@ display_name = "Mash (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_mydei_idle"
-anim_attack = &"custom/Mash_Basic_ShieldBash"
+anim_attack = &"custom/Mash_Basic_ShieldStrike"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
-&"mash_basic": [&"custom/Mash_Basic_ShieldBash"],
-&"mash_light": [&"custom/Mash_Light_ShieldFlurry"],
+&"mash_basic": [&"custom/Mash_Basic_ShieldStrike"],
+&"mash_light": [&"custom/Mash_Light_CombatTechnique"],
 &"mash_heavy": [&"custom/Mash_Heavy_ShieldSlam"],
 &"mash_ultimate": [&"imported/Shared_mydei_ultimate"]
 }
@@ -50,8 +51,6 @@ hurt_sound = &"mash_vo_hurt"
 hurt_heavy_sound = &"mash_vo_hurt_heavy"
 defeat_sound = &"mash_vo_die"
 move_voice_sounds = {
-&"mash_basic": &"mash_vo_basic",
-&"mash_light": &"mash_vo_light",
 &"mash_heavy": &"mash_vo_heavy",
 &"mash_assist": &"mash_vo_assist"
 }
@@ -62,15 +61,16 @@ weapon_holds = ExtResource("weapon_holds")
 toon_preset = ExtResource("style_toon")
 ultimate_takeover = ExtResource("ult_takeover")
 move_effect_styles = {
+&"mash_basic": ExtResource("style_shield"),
+&"mash_light": ExtResource("style_shield"),
 &"mash_ultimate": ExtResource("style_snow")
 }
 move_hit_sounds = {
-&"mash_basic": &"hit_heavy",
-&"mash_light": &"hit_heavy",
+&"mash_basic": &"mash_shield_heavy",
+&"mash_light": &"mash_shield_heavy",
 &"mash_heavy": &"hit_heavy"
 }
 move_swing_sounds = {
-&"mash_light": &"swing",
 &"mash_heavy": &"swing_heavy"
 }
 moment_voice_sounds = {

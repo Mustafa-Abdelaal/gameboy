@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/shield_ring.tscn" id="shield_ring"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -9,28 +10,39 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
-at = "contact-50"
+at = "contact-48"
 weight = &"light"
 on = &"hero"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-preset = &"dash_lines"
+preset = &"spark_shower"
 palette = &"steel"
-size = &"M"
-direction = &"auto"
-at = "contact-6"
-weight = &"light"
-
-[sub_resource type="Resource" id="e2"]
-script = ExtResource("entry")
-preset = &"hit_blunt"
-palette = &"steel"
-size = &"M"
+size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
+offset = Vector3(0, -0.6, 0)
+most_frames = 20
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"steel"
+size = &"S"
+direction = &"auto"
+at = "contact+3"
+weight = &"light"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("shield_ring")
+start = 1.7333
+seconds = 0.2667
+attach = 7
+offset = Vector3(0, 0.09, 0)
+scale = 1.0
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

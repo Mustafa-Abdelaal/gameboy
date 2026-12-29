@@ -100,6 +100,104 @@ place = Vector3(0.62, 0.0, 0.2)
 yaw = 75.0
 stands = true
 
+[sub_resource type="Resource" id="drawn"]
+script = ExtResource("hold")
+place = Vector3(0.34, -0.26, -0.36)
+yaw = 100.0
+tilt = 0.0
+roll = 112.0
+
+[sub_resource type="Resource" id="drawn_deep"]
+script = ExtResource("hold")
+place = Vector3(0.3, -0.34, -0.5)
+yaw = 116.0
+tilt = 6.0
+roll = 122.0
+
+[sub_resource type="Resource" id="through"]
+script = ExtResource("hold")
+place = Vector3(0.46, -0.2, 0.12)
+yaw = 58.0
+tilt = 0.0
+roll = 84.0
+
+[sub_resource type="Resource" id="slam"]
+script = ExtResource("hold")
+place = Vector3(0.08, -0.1, 0.42)
+yaw = 16.0
+tilt = -4.0
+roll = 40.0
+
+[sub_resource type="Resource" id="slam_press"]
+script = ExtResource("hold")
+place = Vector3(0.06, -0.08, 0.5)
+yaw = 8.0
+tilt = -10.0
+roll = 34.0
+
+[sub_resource type="Resource" id="ram_back"]
+script = ExtResource("hold")
+place = Vector3(0.34, -0.3, -0.3)
+yaw = 92.0
+tilt = 4.0
+roll = 262.0
+
+[sub_resource type="Resource" id="ram_deep"]
+script = ExtResource("hold")
+place = Vector3(0.32, -0.36, -0.46)
+yaw = 96.0
+tilt = 6.0
+roll = 256.0
+
+[sub_resource type="Resource" id="ram"]
+script = ExtResource("hold")
+place = Vector3(0.24, -0.38, 0.42)
+yaw = 82.0
+tilt = 0.0
+roll = 272.0
+
+[sub_resource type="Resource" id="over"]
+script = ExtResource("hold")
+place = Vector3(0.36, 0.12, 0.0)
+yaw = 92.0
+tilt = 0.0
+roll = 180.0
+
+[sub_resource type="Resource" id="far_back"]
+script = ExtResource("hold")
+place = Vector3(0.42, -0.06, -0.34)
+yaw = 112.0
+tilt = 0.0
+roll = 100.0
+
+[sub_resource type="Resource" id="side_on"]
+script = ExtResource("hold")
+place = Vector3(0.52, -0.08, 0.16)
+yaw = 30.0
+tilt = 0.0
+roll = 92.0
+
+[sub_resource type="Resource" id="swept"]
+script = ExtResource("hold")
+place = Vector3(0.0, -0.04, 0.5)
+yaw = -52.0
+tilt = 0.0
+roll = 96.0
+
+[sub_resource type="Resource" id="swept_far"]
+script = ExtResource("hold")
+place = Vector3(-0.12, 0.02, 0.44)
+yaw = -74.0
+tilt = 0.0
+roll = 106.0
+
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("hold")
+place = Vector3(0.1, -0.16, 0.4)
+yaw = 12.0
+tilt = 0.0
+roll = 8.0
+
 [resource]
 script = ExtResource("script")
 holds = Dictionary[StringName, ExtResource("hold")]({
@@ -117,7 +215,21 @@ holds = Dictionary[StringName, ExtResource("hold")]({
 &"lift": SubResource("lift"),
 &"high": SubResource("high"),
 &"chop": SubResource("chop"),
-&"peek": SubResource("peek")
+&"peek": SubResource("peek"),
+&"drawn": SubResource("drawn"),
+&"drawn_deep": SubResource("drawn_deep"),
+&"through": SubResource("through"),
+&"slam": SubResource("slam"),
+&"slam_press": SubResource("slam_press"),
+&"ram_back": SubResource("ram_back"),
+&"ram_deep": SubResource("ram_deep"),
+&"ram": SubResource("ram"),
+&"over": SubResource("over"),
+&"far_back": SubResource("far_back"),
+&"side_on": SubResource("side_on"),
+&"swept": SubResource("swept"),
+&"swept_far": SubResource("swept_far"),
+&"guard": SubResource("guard")
 })
 face = Vector3(0, 1, 0)
 long_end = Vector3(-1, 0, 0)

@@ -8,7 +8,6 @@ script = ExtResource("2_ent")
 key = &"mash_vo_basic"
 path = "res://assets/audio/mash/voice/mash_hah.wav"
 volume_db = -2.0
-variants = Array[String](["res://assets/audio/mash/voice/mash_hrmph.wav"])
 chance = 1.0
 priority = 2
 cooldown = 0.0
@@ -18,27 +17,60 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="vo_mash_vo_light"]
 script = ExtResource("2_ent")
 key = &"mash_vo_light"
-layers = Array[StringName]([&"mash_vo_taunt"])
-path = "res://assets/audio/mash/voice/mash_yaa.wav"
+path = "res://assets/audio/mash/voice/mash_hrmph.wav"
 volume_db = -2.0
-variants = Array[String](["res://assets/audio/mash/voice/mash_not_yet.wav"])
 chance = 1.0
 priority = 2
 cooldown = 0.0
 bus = &"Voice"
 pitch_random = 0.0
 
-[sub_resource type="Resource" id="vo_mash_vo_taunt"]
+[sub_resource type="Resource" id="vo_mash_vo_light_2"]
 script = ExtResource("2_ent")
-key = &"mash_vo_taunt"
-delay = 0.75
-path = "res://assets/audio/mash/voice/mash_shield_effect.wav"
+key = &"mash_vo_light_2"
+path = "res://assets/audio/mash/voice/mash_yaa.wav"
 volume_db = -1.0
 chance = 1.0
 priority = 2
 cooldown = 0.0
 bus = &"Voice"
 pitch_random = 0.0
+
+[sub_resource type="Resource" id="sfx_mash_shield_heavy"]
+script = ExtResource("2_ent")
+key = &"mash_shield_heavy"
+path = "res://assets/audio/saber/sfx/Ev_sfx_avatar_saber_Skill02_Hit_02.ogg"
+volume_db = -3.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/saber/sfx/Ev_sfx_avatar_saber_Skill02_Hit_03.ogg"])
+layers = Array[StringName]([&"mash_shield_thud", &"hit_heavy_body"])
+
+[sub_resource type="Resource" id="sfx_mash_shield_first"]
+script = ExtResource("2_ent")
+key = &"mash_shield_first"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_Hit_01.ogg"
+volume_db = -6.0
+pitch_random = 0.04
+layers = Array[StringName]([&"layer_hit_heavy"])
+
+[sub_resource type="Resource" id="sfx_mash_shield_thud"]
+script = ExtResource("2_ent")
+key = &"mash_shield_thud"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_luka_01.ogg"
+volume_db = -3.0
+
+[sub_resource type="Resource" id="sfx_mash_plant"]
+script = ExtResource("2_ent")
+key = &"mash_plant"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_clara_02.ogg"
+volume_db = -13.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="sfx_mash_guard_up"]
+script = ExtResource("2_ent")
+key = &"mash_guard_up"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_tingyun_02_short20.ogg"
+volume_db = -9.0
 
 [sub_resource type="Resource" id="vo_mash_vo_heavy"]
 script = ExtResource("2_ent")
@@ -163,4 +195,4 @@ bus = &"Voice"
 [resource]
 script = ExtResource("1_map")
 id = &"mash"
-sounds = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("sfx_mash_shield_heavy"), SubResource("sfx_mash_shield_first"), SubResource("sfx_mash_shield_thud"), SubResource("sfx_mash_plant"), SubResource("sfx_mash_guard_up"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won")])

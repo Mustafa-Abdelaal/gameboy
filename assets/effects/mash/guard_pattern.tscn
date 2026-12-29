@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/mash/guard_pattern.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/progress = 0.0
+
+[sub_resource type="CylinderMesh" id="mesh"]
+top_radius = 0.7
+bottom_radius = 0.78
+height = 1.35
+radial_segments = 48
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 0.3333
+step = 0.0166667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape:material_override:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="Root" type="Node3D"]
+
+[node name="Shape" type="MeshInstance3D" parent="."]
+material_override = SubResource("look")
+cast_shadow = 0
+mesh = SubResource("mesh")
+
+[node name="Clock" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = "play"

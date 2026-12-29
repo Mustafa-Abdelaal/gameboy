@@ -9,8 +9,7 @@ key = &"mash_vo_basic"
 speaker = "Mash"
 color = Color(0.72, 0.62, 0.92, 1)
 lines = {
-"mash_hah": "Hah!",
-"mash_hrmph": "Hrmph!"
+"mash_hah": "Hah!"
 }
 
 [sub_resource type="Resource" id="vo_mash_vo_light"]
@@ -19,17 +18,16 @@ key = &"mash_vo_light"
 speaker = "Mash"
 color = Color(0.72, 0.62, 0.92, 1)
 lines = {
-"mash_yaa": "Yaaaaaa!",
-"mash_not_yet": "Not yet...!"
+"mash_hrmph": "Hmph!"
 }
 
-[sub_resource type="Resource" id="vo_mash_vo_taunt"]
+[sub_resource type="Resource" id="vo_mash_vo_light_2"]
 script = ExtResource("2_ent")
-key = &"mash_vo_taunt"
+key = &"mash_vo_light_2"
 speaker = "Mash"
 color = Color(0.72, 0.62, 0.92, 1)
 lines = {
-"mash_shield_effect": "Shield effect initiated."
+"mash_yaa": "Yaaah!"
 }
 
 [sub_resource type="Resource" id="vo_mash_vo_heavy"]
@@ -145,4 +143,4 @@ lines = {
 [resource]
 script = ExtResource("1_map")
 id = &"mash"
-entries = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_taunt"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won")])
+entries = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won")])
