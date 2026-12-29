@@ -284,22 +284,46 @@ tracks/19/keys = {
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("WipeLayer/Wipe:material:shader_parameter/share")
+tracks/20/path = NodePath("Sunset:light_energy")
 tracks/20/interp = 1
 tracks/20/loop_wrap = false
 tracks/20/keys = {
+"times": PackedFloat32Array(0.0, 0.3, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [11.2, 16, 16]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Swords:light_energy")
+tracks/21/interp = 1
+tracks/21/loop_wrap = false
+tracks/21/keys = {
+"times": PackedFloat32Array(0.0, 0.35, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [2.7, 9, 9]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("WipeLayer/Wipe:material:shader_parameter/share")
+tracks/22/interp = 1
+tracks/22/loop_wrap = false
+tracks/22/keys = {
 "times": PackedFloat32Array(0.0, 0.57, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, 1.0]
 }
-tracks/21/type = "value"
-tracks/21/imported = false
-tracks/21/enabled = true
-tracks/21/path = NodePath("WipeLayer/Wipe:visible")
-tracks/21/interp = 1
-tracks/21/loop_wrap = false
-tracks/21/keys = {
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("WipeLayer/Wipe:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = false
+tracks/23/keys = {
 "times": PackedFloat32Array(0.0, 0.57),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -453,6 +477,18 @@ cast_shadow = 0
 extra_cull_margin = 50.0
 instance_shader_parameters/strength = 0.8
 mesh = SubResource("quad")
+
+[node name="Sunset" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.3, -3.6)
+light_color = Color(1, 0.42, 0.08, 1)
+light_energy = 0.0
+omni_range = 9
+
+[node name="Swords" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.6, -0.9)
+light_color = Color(0.1, 0.5, 1, 1)
+light_energy = 0.0
+omni_range = 9
 
 [node name="WipeLayer" type="CanvasLayer" parent="."]
 layer = -1

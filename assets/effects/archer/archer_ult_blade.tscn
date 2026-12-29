@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/weapons/archer_field_swords/archer_field_swords_color.png" id="e0"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_sword.gdshader" id="e1"]
+[ext_resource type="ArrayMesh" path="res://assets/props/blade_works/sword_field5.res" id="e2"]
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_bolt.gdshader" id="e3"]
+
+[sub_resource type="ShaderMaterial" id="steel"]
+render_priority = 0
+shader = ExtResource("e1")
+shader_parameter/paint = ExtResource("e0")
+shader_parameter/blue_light = 0.6
+shader_parameter/outline = 3.0
+
+[sub_resource type="ShaderMaterial" id="trail"]
+render_priority = 1
+shader = ExtResource("e3")
+shader_parameter/bolt_share = 0.0
+shader_parameter/halo = Color(0.05, 0.5, 1, 1)
+
+[sub_resource type="QuadMesh" id="quad"]
+
+
+[sub_resource type="Animation" id="play"]
+length = 1.9033
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade:transform")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.08, 0.11333, 0.14667, 0.18, 0.21333, 0.24667, 0.283, 0.333, 0.38333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 7.2492, 22.031, -6.4327), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.5182, 19.594, -5.8966), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.4913, 19.546, -5.8786), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.4926, 19.472, -5.8668), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.4752, 19.431, -5.8841), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.444, 19.359, -5.8257), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.4932, 19.367, -5.8295), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 6.4619, 19.406, -5.8554), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 5.5903, 16.501, -5.2162), Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 4.0157, 11.252, -4.0615)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blade/Trail:instance_shader_parameters/strength")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.233, 0.303, 0.38333, 0.58333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.12, 0.35, 1.6, 1.6, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gleam:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.283, 0.38333, 0.58333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 3, 4.8, 8.4, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherUltBlade" type="Node3D"]
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.72935, -2.5105, 17.979, 3.8166, -8.3682, -5.3079, 18.343, 1.841, 0.38956, 7.2492, 22.031, -6.4327)
+material_override = SubResource("steel")
+cast_shadow = 0
+extra_cull_margin = 60.0
+mesh = ExtResource("e2")
+
+[node name="Trail" type="MeshInstance3D" parent="Blade"]
+transform = Transform3D(0.0, 0.0, -1, 0.0, 3.4, 0.0, 0.7, 0.0, 0.0, 0.05, 0.4, 0.0)
+material_override = SubResource("trail")
+cast_shadow = 0
+extra_cull_margin = 60.0
+instance_shader_parameters/strength = 0.0
+mesh = SubResource("quad")
+
+[node name="Gleam" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 5, 2)
+light_color = Color(0.35, 0.7, 1, 1)
+light_energy = 0.0
+omni_range = 12
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("clips")
+}
+autoplay = "play"

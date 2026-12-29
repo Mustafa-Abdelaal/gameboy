@@ -5,7 +5,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 
 uniform float t = 0.0;
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
-uniform vec2 middle = vec2(0.56, 0.64);
+uniform vec2 middle = vec2(0.5, 0.68);
 uniform vec3 smoke : source_color = vec3(0.3, 0.2, 0.165);
 uniform vec3 dark : source_color = vec3(0.07, 0.045, 0.05);
 uniform vec3 fire : source_color = vec3(1.0, 0.48, 0.08);
@@ -15,7 +15,6 @@ varying vec2 at;
 
 void vertex() {
 	at = VERTEX.xy + 0.5;
-	at.y = 1.0 - at.y;
 	float away = -(VIEW_MATRIX * MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).z + 9.0;
 	vec4 there = PROJECTION_MATRIX * vec4(0.0, 0.0, -away, 1.0);
 	POSITION = vec4(VERTEX.xy * 2.0 * there.w, there.z, there.w);

@@ -1,7 +1,8 @@
 shader_type spatial;
 // The splash of light where a falling sword strikes the ground: a jagged crown standing on its foot, white, then cyan, then
 // blue. INSTANCE_CUSTOM: when, how long, random, unused. The quad stands on the instance's place and always faces the lens.
-render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, depth_test_disabled, skip_vertex_transform, shadows_disabled, fog_disabled;
+// It hides behind what stands in front of it, so the enemy is seen being hit.
+render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, skip_vertex_transform, shadows_disabled, fog_disabled;
 
 #include "archer_ult_jagged.gdshaderinc"
 
