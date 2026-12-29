@@ -47,7 +47,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 |---|---|---|---|---|
 | M8 The two meteors: real rock, clouds round them, pieces that break off | DONE (joined 29 December) | helper-1 | Opus | goes first, A18 waits for it |
 | M9 Shirou's flower shield (Rho Aias) | FOR OWNER (both runs joined) | joined | Opus | after M8 |
-| M10 Mash's Camelot wall and gate | RUNNING (run 1 of 2) | helper-1 | Sonnet | after M9 |
+| M10 Mash's Camelot wall and gate | RUNNING (run 1 joined, run 2 of 2) | helper-1 | Opus | after M9 |
 | M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
