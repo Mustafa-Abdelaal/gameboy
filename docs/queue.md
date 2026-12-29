@@ -36,9 +36,9 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A21 Archer's ultimate: rain, impact, speed lines | FOR OWNER (both runs joined) | joined | Opus | after A19 (same hero) |
 | A22 Madara's heavy: he commands, light, dust, the giant's exit | FOR OWNER (both runs joined) | helper-2 | Opus | after A20 (same hero) |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | FOR OWNER (both runs joined) | helper-3 | Opus | after T1, so it can be filmed |
-| A7 Madara's basic, smirk and idles | READY | any | Opus | after A22 (same hero) |
+| A7 Madara's basic, smirk and idles | RUNNING (run 1 of 2) | helper-1 | Opus | after A22 (same hero) |
 | A8 Jotaro's basic, with his move numbers (L9) | FOR OWNER (both runs joined) | | Opus | |
-| A9 Mash's basic, then light | RUNNING (run 2 of 2; run 1 is joined) | helper-2 | Opus | |
+| A9 Mash's basic, then light | FOR OWNER (both runs joined) | joined | Opus | |
 | A10 Shirou's pipe and reinforced pipe basics | RUNNING (run 2 of 2; run 1 is joined) | helper-3 | Opus | |
 
 ## Models and Blender lane (1 helper)
