@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_gather.tscn" id="gather"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_glass_night.tscn" id="glass_night"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_ribbon.tscn" id="ribbon"]
+[ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_cane_pink.tscn" id="cane_pink"]
 [ext_resource type="PackedScene" path="res://assets/effects/welt/welt_ult_plate_hand.tscn" id="plate_hand"]
 
 [sub_resource type="Resource" id="e0"]
@@ -30,6 +31,13 @@ attach = 5
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
+scene = ExtResource("cane_pink")
+start = 2.430
+seconds = 0.740
+attach = 7
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
 scene = ExtResource("plate_hand")
 start = 3.190
 seconds = 0.250
@@ -37,4 +45,4 @@ attach = 5
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])

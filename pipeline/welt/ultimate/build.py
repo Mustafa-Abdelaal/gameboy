@@ -74,7 +74,7 @@ V = CUT["low"]
 SCHEDULES = {
     "": [("splash", 0.0, CUT["side"] + 0.02, 3, "")],
     "_cane": [("gather", 1.28, 1.21, 7, ""), ("glass_night", 1.26, 1.23, 5, ""), ("ribbon", 1.36, 1.1, 5, ""),
-              ("plate_hand", CUT["hole"] - 0.24, 0.25, 5, "")],
+              ("cane_pink", CUT["low"] - 0.02, CUT["hole"] - 0.24 - CUT["low"], 7, ""), ("plate_hand", CUT["hole"] - 0.24, 0.25, 5, "")],
     "_hole": [("plate_hole", CUT["hole"], 1.42, 5, "")],
     "_dive": [("plate_dive", CUT["fall"] - 0.02, 1.10, 5, ""), ("blackbar", 5.93, 0.06, 5, "")],
     "_slash": [("slash_plate", CUT["slash"], 0.92, 5, ""), ("space", 6.90, 0.30, 5, "offset = Vector3(0.0, 0.0, -7.0)"), ("embers", 6.90, 0.55, 5, ""),
@@ -84,6 +84,15 @@ SCHEDULES = {
     "_blast": [("blast_plate", 0.0, 1.45, 5, "")],  # starts with hit 2 itself (scope 2), not with the opening
     "_void": [("void", 0.0, CUT["arena"] - V, 5, ""), ("plate_cast", 0.0, 0.98, 5, ""), ("tendrils", 0.05, 0.9, 5, "offset = Vector3(0.1, 0, -1.5)"), ("embers", 0.0, 0.98, 5, "")],
 }
+
+
+def cane_pink():
+    """The pink light along the cane in the thrust shot: the red one of the end, thinner, magenta and at full strength at once."""
+    t = (P / "welt_ult_cane_red_look.tres").read_text().replace("red_", "pink_").replace("cane_red", "cane_pink").replace("brightness = 0.6\n", "brightness = 0.4\n")
+    t = re.sub(r"(size_(?:start|end)) = 0\.36", r"\1 = 0.2", re.sub(r"(size_(?:start|end)) = 0\.13", r"\1 = 0.08", t))
+    t = re.sub(r"color = Color\(1\.0, 0\.0, [\d.]+, 1\.0\)", "color = Color(1.0, 0.0, 0.62, 1.0)", t)
+    t = re.sub(r"color = Color\(1\.0, 0\.12, [\d.]+, 1\.0\)", "color = Color(1.0, 0.2, 0.75, 1.0)", t)
+    (P / "welt_ult_cane_pink_look.tres").write_text(re.sub(r"\nlife = [\d.]+", "\nlife = 0.9", re.sub(r"\npeak = [\d.]+", "\npeak = 0.03", t)))
 
 
 def schedules():
@@ -174,6 +183,7 @@ SOUNDS = [(at, "sfx", scope, f'name = &"{name}"') for at, scope, name in [(0.05,
 
 if __name__ == "__main__":
     cameras()
+    cane_pink()
     schedules()
     backdrop()
     timeline(SOUNDS)
