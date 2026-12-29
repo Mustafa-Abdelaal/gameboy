@@ -659,7 +659,7 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			if not world_stop.hold(&"flash", target, flash):
 				await (flash.call() as Tween).finished
 		&"number":
-			_show_damage(ev)
+			_show_damage(ev, cue.name == &"one")
 		&"camera_shot":
 			_b._director.show_actor(ev.source, cue.name if not cue.name.is_empty() else &"attack_track", true, _action, ev.target if ev.target != ev.source else null)
 		&"camera_move":
@@ -768,9 +768,9 @@ func _present_late(ev: BattleEvent) -> void:
 		_b._pending_hits -= 1
 
 
-func _show_damage(ev: BattleEvent) -> void:
-	if not hold(&"number", ev.target, _b._show_damage.bind(ev)):
-		_b._show_damage(ev)
+func _show_damage(ev: BattleEvent, as_one := false) -> void:
+	if not hold(&"number", ev.target, _b._show_damage.bind(ev, as_one)):
+		_b._show_damage(ev, as_one)
 
 
 ## Time runs on and what was held shows. Harmless when it was not stopped.

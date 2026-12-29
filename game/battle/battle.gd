@@ -88,6 +88,7 @@ var _warmup: ShaderWarmup  # one per battle scene: compiled pipelines outlive a 
 var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _move_total := 0
+var _blow_total := BlowTotal.new()
 ## Unit key to its damage numbers still in the air (see _cap_numbers).
 var _unit_numbers: Dictionary = {}
 ## The banner's plate as _notice_style made it.
@@ -1158,6 +1159,9 @@ func _start_wave() -> void:
 	_spawn_side(sim.enemies, config.enemy_center, config.enemy_slot_spacing, config.party_center)
 	_setup_boss()
 	_refresh_pair_idles()
+	for unit in sim.party + sim.back_row:  # a changed hero may have been revived or left behind between waves
+		_hub.warm([(unit.data as CharacterData).changed_theme])
+		_theme_on_field(unit, unit.is_alive() and not unit.in_back_row)
 	hud.set_points(sim.skill_points, sim.balance.skill_point_max, false)
 	hud.build_cards(sim.party, sim.back_row)
 	_build_support_zone()
@@ -1779,6 +1783,7 @@ func _present(ev: BattleEvent) -> void:
 				return
 			end_takeover()
 			_move_total = 0
+			_blow_total.clear()
 			_move_total_label.visible = false
 			if _is_boss(ev.source) and _tele_active:
 				_clear_telegraph()  # the charged attack fires
@@ -1988,6 +1993,7 @@ func _present(ev: BattleEvent) -> void:
 		BattleEvent.Type.TRANSFORMED:
 			# Placeholder until the change has its own effect and clip. The buttons read the new moves next turn.
 			hud.refresh_card(ev.source)
+			_theme_on_field(ev.source, true)
 			if views.has(ev.source.key):
 				views[ev.source.key].set_changed(true)
 				fx.ultimate(_style_for(ev.source, ev.move), views[ev.source.key].global_position, views[ev.source.key].chest_position())
@@ -2002,6 +2008,8 @@ func _present(ev: BattleEvent) -> void:
 				_show_banner("%s swaps with %s" % [ev.source.display_name, ev.target.display_name])
 			_stage_reveal(ev.source)
 			_stage_reveal(ev.target)
+			_theme_on_field(ev.source, false)
+			_theme_on_field(ev.target, true)
 			views[ev.source.key].end_ready()  # a hero that swaps out on its turn drops the ready pose
 			views[ev.source.key].relocate(_home_for(ev.source), config.back_row_scale, config.swap_duration)
 			var came_forward: Tween = views[ev.target.key].relocate(_home_for(ev.target), 1.0, config.swap_duration)
@@ -2047,6 +2055,7 @@ func _present_fall(ev: BattleEvent) -> void:
 		_sfx(ev.target.skin.defeat_sound)
 	else:
 		_sfx(&"hero_defeat" if ev.target.is_party() else &"enemy_defeat")
+	_theme_on_field(ev.target, false)
 	fx.clear_auras(ev.target.key)
 	fx.defeat(views[ev.target.key].global_position, views[ev.target.key].chest_position(), _style_for(ev.target, null).color if _style_for(ev.target, null) != null else config.crit_color)
 	if _is_boss(ev.target):
@@ -2322,22 +2331,26 @@ func _keep_finisher_room(ev: BattleEvent) -> void:
 
 ## The number part of a landed hit: damage number, HP bars (tag and card), boss bar, move total.
 ## A move timeline's `number` cue calls it on its own.
-func _show_damage(ev: BattleEvent) -> void:
+## `as_one`: the hits of this move read as one blow, so one number shows their sum (BlowTotal).
+func _show_damage(ev: BattleEvent, as_one := false) -> void:
 	_stage_reveal(ev.target)
-	var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
-	var text := ("%d!" if ev.is_crit else "%d") % ev.amount
+	var shown := _blow_total.add(ev) if as_one else [ev.amount, ev.is_crit]
 	var element := _element_palette(ev.source)
-	var color := config.crit_color if ev.is_crit else config.damage_color
-	if element != null:
-		color = element.pick(&"element", color)
 	_element_spark(ev, element)
-	_spawn_number(ev.target, text, color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
+	if not shown.is_empty():
+		var crit: bool = shown[1]
+		var color := config.crit_color if crit else config.damage_color
+		if element != null:
+			color = element.pick(&"element", color)
+		_spawn_number(ev.target, ("%d!" if crit else "%d") % shown[0], color, config.crit_font_size if crit else config.number_font_size,
+				config.vfx.crit_number_pop if crit else config.vfx.number_pop)
 	statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 	_card_hp(ev.target, ev.value)
 	if ev.target.is_party():
 		hud.shake_card(ev.target, config.feedback != null and _hit_tier(ev, ev.move) != FeedbackLibrary.Tier.LIGHT)
 	_boss_hit(ev)
-	_add_move_total(ev.amount)
+	if not shown.is_empty():
+		_add_move_total(shown[0])
 	_kill_slow(ev)
 	_sfx_hurt(ev)
 
@@ -3519,6 +3532,16 @@ func _line_up_for_victory() -> void:
 		var at := config.party_center + right * off * rig.victory_spacing - ahead * absf(off) * rig.victory_step_back
 		views[living[i].key].place(at, at + ahead)
 		views[living[i].key].set_ring(Color.TRANSPARENT)
+
+
+## A changed hero's own music (CharacterData.changed_theme): it starts with the change, goes quiet while the hero is
+## down or in the back row and carries on from there. The hub ends it with the battle.
+func _theme_on_field(unit: Combatant, on_field: bool) -> void:
+	var hero := unit.data as CharacterData
+	if hero == null or not unit.transformed or hero.changed_theme.is_empty():
+		return
+	_hub.start_hero_theme(hero.changed_theme)  # does nothing when it is already there
+	_hub.set_hero_theme_audible(on_field, hero.changed_theme)
 
 
 ## The start of an action: shows its targets and aims the camera (a hero's move keeps the target
