@@ -9,7 +9,8 @@ extends Resource
 ## (offset in world axes). WEAPON is the weapon the attacker holds in the right hand: offset and turn are
 ## the weapon's own, so effects lie along the blade whatever the hand bone or skin offset. MOUTH is the attacker's mouth
 ## (FxPicks.mouth_spots): its axes turn with the head, +Z out of the face, so `offset` is measured from the lips.
-enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTRE, WEAPON, MOUTH }
+## EACH_ALLY is the feet of every fighter on the attacker's own side that the move reaches, the attacker too if it does.
+enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTRE, WEAPON, MOUTH, EACH_ALLY }
 
 @export var scene: PackedScene
 ## Seconds after the schedule starts (game time).
@@ -20,6 +21,9 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 ## Attach BONE: the bone's name in the attacker's skeleton.
 @export var bone: StringName
 @export var offset: Vector3
+## Attach EACH_ALLY: seconds later for every metre between that fighter and the attacker, so a wave that runs over the
+## floor reaches them one after another. 0 = all at the same moment.
+@export var delay_per_metre: float
 @export var scale: float = 1.0  # tune-ok
 ## BONE and ACTOR: follow the point only, standing upright and turned the way the attacker faces
 ## (+Z ahead), so the bone's own tilt does not tip the scene over.
@@ -55,3 +59,5 @@ enum Attach { ACTOR, TARGET, EACH_ENEMY, STAGE_CENTRE, BONE, CAMERA, ENEMY_CENTR
 
 ## Set by FxSchedulePlayer on its own copy of a preset entry (never saved): the effect to build.
 var made: Dictionary = {}
+## Set by FxSchedulePlayer on its own copy of an EACH_ALLY entry (never saved): the fighter this copy stands at.
+var ally: Node3D

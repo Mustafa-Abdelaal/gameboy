@@ -109,3 +109,23 @@ func test_a_shield_with_a_mark_shows_flares_and_leaves() -> void:
 	fx.status_removed("hero", effect)
 	await get_tree().create_timer(0.3).timeout
 	assert_bool(is_instance_valid(mark)).is_false()
+
+
+## Mash's two shields look the same: a hero who has both shows one mark, and it stays until the last of them is gone.
+func test_two_shields_with_the_same_mark_share_it() -> void:
+	var fx := _player()
+	var first := load("res://content/statuses/mash_shield.tres") as ShieldEffect
+	var second := load("res://content/statuses/mash_guard_shield.tres") as ShieldEffect
+	assert_object(second.mark).is_same(first.mark)
+	var mark := _shielded(fx, first)
+	var holder := mark.get_parent() as Node3D
+	fx.status_applied(holder, "hero", second)
+	assert_int(holder.get_child_count()).is_equal(1)
+	assert_float((mark.material_override as ShaderMaterial).get_shader_parameter("flash")).is_equal(first.mark.flash)
+	assert_object(_shielded(fx, second)).is_null()
+	fx.status_removed("hero", first)
+	await get_tree().create_timer(0.3).timeout
+	assert_bool(is_instance_valid(mark)).is_true()
+	fx.status_removed("hero", second)
+	await get_tree().create_timer(0.3).timeout
+	assert_bool(is_instance_valid(mark)).is_false()

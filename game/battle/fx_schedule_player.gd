@@ -65,7 +65,8 @@ func is_playing() -> bool:
 ## Starts `schedule` (a running one stops first). `arena` holds the nodes whose meshes and particles
 ## hide with `hide_arena`; its lights stay. A missing fighter or camera skips the entries on it.
 ## `contact_in`: seconds from now to the blow, for the entries that are timed by it (ready-made effects).
-func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[Node3D], camera: Camera3D, arena: Array[Node], contact_in := 0.0) -> void:
+## `allies`: whom EACH_ALLY entries stand at.
+func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[Node3D], camera: Camera3D, arena: Array[Node], contact_in := 0.0, allies: Array[Node3D] = []) -> void:
 	stop()
 	_schedule = schedule
 	_t = 0.0
@@ -81,7 +82,9 @@ func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[No
 		elif e != null and e.scene == null:
 			_length = maxf(_length, e.start + e.seconds)
 			continue
-		if e != null:
+		if e != null and e.attach == FxScheduleEntry.Attach.EACH_ALLY:
+			_wait_for_each(e, allies)
+		elif e != null:
 			_waiting.append(e)
 			_length = maxf(_length, e.start + e.seconds)
 	if schedule.hide_arena:
@@ -97,6 +100,17 @@ func play(schedule: FxSchedule, actor: Node3D, target: Node3D, enemies: Array[No
 		_backdrop.camera = camera
 		add_child(_backdrop)
 	_advance()
+
+
+## One copy of an EACH_ALLY entry per fighter, later the farther he stands from the attacker.
+func _wait_for_each(e: FxScheduleEntry, allies: Array[Node3D]) -> void:
+	for ally in allies:
+		var own := e.duplicate() as FxScheduleEntry
+		own.ally = ally
+		if is_instance_valid(_actor):
+			own.start += _actor.global_position.distance_to(ally.global_position) * e.delay_per_metre
+		_waiting.append(own)
+		_length = maxf(_length, own.start + own.seconds)
 
 
 ## What the move before left on the floor stays (it fades by itself); `sweep` takes that away.
@@ -473,6 +487,9 @@ func _anchors(e: FxScheduleEntry) -> Array[Callable]:
 			for enemy in _enemies:
 				if is_instance_valid(enemy):
 					out.append(_standing(e, enemy))
+		FxScheduleEntry.Attach.EACH_ALLY:
+			if is_instance_valid(e.ally):
+				out.append(_standing(e, e.ally))
 		FxScheduleEntry.Attach.ENEMY_CENTRE:
 			if _enemies.any(is_instance_valid):
 				out.append(_middle.bind(_enemies))

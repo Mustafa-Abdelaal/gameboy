@@ -1285,7 +1285,7 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		_extra_schedule_players.append(player)
 	player.thing_config = _b.config.prop_cues if _b.get("config") != null else null
 	player.lighting = _b.get("lighting")
-	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena, _contact_in(cue, ev))
+	player.play(schedule, actor, target, _enemy_views(ev), _b._camera, arena, _contact_in(cue, ev), _ally_views(ev))
 	if not player.is_playing():
 		return
 	_b._pending_hits += 1
@@ -1321,6 +1321,16 @@ func _enemy_views(ev: BattleEvent) -> Array[Node3D]:
 	for unit: Combatant in (_action if _action != null else ev).targets:
 		var view = _b.views.get(unit.key)
 		if unit.is_party() != ev.source.is_party() and view != null and is_instance_valid(view):
+			out.append(view)
+	return out
+
+
+## The fighters on the attacker's own side that the move reaches (himself too, if it does).
+func _ally_views(ev: BattleEvent) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for unit: Combatant in (_action if _action != null else ev).targets:
+		var view = _b.views.get(unit.key)
+		if unit.is_party() == ev.source.is_party() and view != null and is_instance_valid(view):
 			out.append(view)
 	return out
 

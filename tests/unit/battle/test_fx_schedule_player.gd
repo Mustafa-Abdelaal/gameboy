@@ -239,6 +239,27 @@ func test_restart_stops_it_and_shows_the_arena() -> void:
 	assert_int(_battle._pending_hits).is_equal(0)
 
 
+## A wave along the own party: a copy stands at every hero the move reaches, the farther ones later.
+func test_each_ally_gets_a_copy_when_the_wave_reaches_him() -> void:
+	var friend := _view("d", _actor.position + Vector3(2, 0, 0))
+	_ev.targets = [_ev.source, _combatant("d", Combatant.Team.PARTY), _ev.target]
+	var entry := _entry(FxScheduleEntry.Attach.EACH_ALLY, 0.0, 1.0)
+	entry.delay_per_metre = STEP  # tune-ok
+	_fire([entry])
+	assert_array(_spawned()).contains_exactly([_actor.global_position])
+	_fx._process(STEP)
+	assert_int(_fx.get_child_count()).is_equal(1)
+	_fx._process(STEP)
+	assert_array(_spawned()).contains_exactly([_actor.global_position, friend.global_position])
+	for i in 6:  # the last copy still gets its full time
+		_fx._process(STEP)
+	assert_bool(_fx.is_playing()).is_false()
+	entry.delay_per_metre = -STEP  # tune-ok
+	var schedule := FxSchedule.new()
+	schedule.entries = [entry]
+	assert_str("\n".join(schedule.validate())).contains("delay_per_metre")
+
+
 func test_validator_rejects_bad_schedules_and_cues() -> void:
 	var schedule := FxSchedule.new()
 	schedule.entries = [FxScheduleEntry.new()]

@@ -1364,7 +1364,9 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 	var mark := (effect as ShieldEffect).mark if effect is ShieldEffect else null
 	if mark != null:
 		color = mark.color
-		if had:
+		var same := _same_mark(unit_key, mark)
+		if same != null:  # two shields with the same look share one mark, so they never lie on top of each other
+			_auras[key] = same
 			shield_hit(unit_key)
 		else:
 			aura = _make_shield_mark(mark, local_chest)
@@ -1428,8 +1430,18 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 func status_removed(unit_key: String, effect: StatusEffect) -> void:
 	var key := "%s/%s" % [unit_key, effect.id]
 	if _auras.has(key):
-		_drop_aura(_auras[key])
+		var aura: Variant = _auras[key]
 		_auras.erase(key)
+		if is_instance_valid(aura) and not _auras.values().has(aura):  # another shield may still show this mark
+			_drop_aura(aura)
+
+
+## The mark with this look that the unit already wears, for whichever shield. Null when there is none.
+func _same_mark(unit_key: String, look: ShieldMarkLook) -> Node3D:
+	for key: String in _auras:
+		if key.begins_with(unit_key + "/") and is_instance_valid(_auras[key]) and _auras[key].has_meta(&"mark") and _auras[key].get_meta(&"mark") == look:
+			return _auras[key]
+	return null
 
 
 ## The unit is gone: all its auras go.
