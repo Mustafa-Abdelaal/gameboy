@@ -90,13 +90,13 @@ path = 0
 size_from = 0
 anchor = 1
 look_at = 0
-back = 5.8
-side = 2.5
-height = 4.4
-look_height = 0.5
-look_share = 0.06
-fov = 39
-roll_degrees = 0
+back = 4.9
+side = 1.2
+height = 3.7
+look_height = 0.7
+look_share = 0.04
+fov = 36
+roll_degrees = 2
 ease = 0
 
 [sub_resource type="Resource" id="key_6"]
@@ -106,13 +106,13 @@ path = 0
 size_from = 0
 anchor = 1
 look_at = 0
-back = 5.6
-side = 1.6
+back = 6.4
+side = 2.6
 height = 0.55
-look_height = 12.6
+look_height = 12.2
 look_share = 0.5
-fov = 40
-roll_degrees = 0
+fov = 48
+roll_degrees = 3
 ease = 0
 
 [sub_resource type="Resource" id="key_7"]
@@ -123,13 +123,13 @@ size_from = 0
 anchor = 1
 look_at = 0
 back = 5.4
-side = 1.6
+side = 1.2
 height = 0.55
 look_height = 12.4
 look_share = 0.5
-fov = 35
+fov = 33
 roll_degrees = 0
-ease = 0
+ease = 2
 
 [sub_resource type="Resource" id="key_8"]
 script = ExtResource("2")
@@ -154,16 +154,32 @@ path = 0
 size_from = 0
 anchor = 1
 look_at = 0
-back = 6.5
+back = 6.0
 side = 2.6
-height = 1.1
-look_height = 1.9
+height = 0.9
+look_height = 2.1
 look_share = 0.12
-fov = 47
-roll_degrees = -3
+fov = 43
+roll_degrees = -5
 ease = 2
 
 [sub_resource type="Resource" id="key_10"]
+script = ExtResource("2")
+frame = 115
+path = 0
+size_from = 0
+anchor = 1
+look_at = 0
+back = 6.5
+side = 2.6
+height = 1.1
+look_height = 1.8
+look_share = 0.12
+fov = 47
+roll_degrees = 2
+ease = 2
+
+[sub_resource type="Resource" id="key_11"]
 script = ExtResource("2")
 frame = 127
 path = 0
@@ -179,7 +195,7 @@ fov = 50
 roll_degrees = 0
 ease = 5
 
-[sub_resource type="Resource" id="key_11"]
+[sub_resource type="Resource" id="key_12"]
 script = ExtResource("2")
 frame = 152
 path = 0
@@ -201,4 +217,4 @@ fps = 30
 holds_camera = true
 hides_tags = true
 numbers_follow = true
-keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9"), SubResource("key_10"), SubResource("key_11")])
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9"), SubResource("key_10"), SubResource("key_11"), SubResource("key_12")])

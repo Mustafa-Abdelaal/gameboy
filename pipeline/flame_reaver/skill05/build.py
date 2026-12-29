@@ -25,10 +25,11 @@ MARK = 1.80        # the ring appears under the hero
 AIM = 1.70         # hidden: he turns to the marked hero
 LOOK_DOWN = 1.90   # cut to the hero
 STAR = 2.40        # the star opens in the sky, cut to it
-SHOW = 2.63        # he stands in the star: clip Attack starts
+RISE = 2.20        # hidden: clip Attack starts, so the blend from under the floor up to the sky is never seen
+SHOW = 2.63        # he hangs in the star
 FALL = 3.37        # clip second 0.63: he starts to fall
 HIT = 3.63         # clip second 0.89: he lands
-HANG_PACE = 0.633 / (FALL - SHOW)
+HANG_PACE = 0.633 / (FALL - RISE)
 TURN_PACE = 0.138 / (DIVE - TURN)
 DIVE_PACE = 0.023 / (GONE - DIVE)
 STAY = 1.75        # after the blow: he has floated home (clip second 2.6)
@@ -61,19 +62,20 @@ CUES = [
     # Under the floor he turns to the marked hero, so the clip's own flight ends in front of that hero, near or far.
     (AIM, "path", OPENING, {"who": ACTOR, "path": ["for 11.5", "1 toward 0.3 cut", f"{f(HIT + 0.8 - AIM)} toward 0.3", f"{f(HIT + STAY - 0.05 - AIM)} home in_out"]}),
     (1.75, "dim", OPENING, {"amount": 0.6, "path": ["in 8", "hold 42", "out 9"]}),
+    (RISE, "clip", OPENING, {"name": ATTACK, "amount": round(HANG_PACE, 3)}),
     (STAR, "sfx", OPENING, {"name": "fr_drop_fall"}),
-    (SHOW, "clip", OPENING, {"name": ATTACK, "amount": round(HANG_PACE, 3)}),
     (SHOW, "show", OPENING, {"who": ACTOR}),
     (FALL, "clip", OPENING, {"name": ATTACK, "amount": 1.0}),
+    (HIT - 0.2, "sfx", OPENING, {"name": "fr_hit_hour"}),  # his own deep boom: loudest 0.29 s after its start
     (HIT, "fx_schedule", OPENING, {"name": MOVE}),
     (HIT, "light", OPENING, {"name": "violet", "amount": 1.8, "place": 0, "path": ["in 2", "hold 9", "out 34"]}),
-    (HIT, "jolt", OPENING, {"amount": 1.0, "frames": 20}),
+    (HIT, "jolt", OPENING, {"amount": 1.5, "frames": 27}),
     (0, "number", EACH_HIT, {}),
     (0, "sfx", EACH_HIT, {}),
     (0, "flash", EACH_HIT, {}),
     (0, "react", EACH_HIT, {"name": "heavy"}),
     (0, "gust", EACH_HIT, {"name": "away", "amount": 1.6, "frames": 16}),
-    (0, "shake", EACH_HIT, {}),
+    (0, "shake", EACH_HIT, {"tier": "heavy"}),
     (1 / FPS, "hitstop", LAST_HIT, {"tier": "heavy"}),
     (4 / FPS, "dim", LAST_HIT, {"amount": 0.45, "path": ["in 3", "hold 16", "out 30"]}),
     (STAY, "return", LAST_HIT, {}),
@@ -81,16 +83,19 @@ CUES = [
 ]
 
 # (scene, start, seconds, attach, fields). Attach: 0 him, 1 the marked hero, 2 each hero, 4 a bone, 5 the camera.
+EDGE = HIT - SHOW + 1.0  # his blade burns from the moment he hangs until he rises again
 SINK_FX = [
     ("fr_sink", 0.05, 2.0, 0, {"upright": True, "offset": (0, 0, SANK)}),
     ("fr_mark", MARK, HIT - MARK + 0.05, 1, {"upright": True}),
     ("fr_omen", STAR, 0.75, 1, {"upright": True, "offset": STAR_AT, "scale": 1.9}),
     ("fr_halo", STAR + 0.1, HIT - STAR - 0.15, 1, {"upright": True, "offset": STAR_AT}),
     ("fr_fall", FALL - 0.12, HIT - FALL + 0.2, 4, {"upright": True, "bone": "Hips"}),
+    ("fr_drop_edge", SHOW, EDGE, 4, {"upright": False, "bone": "WeaponA_01_JNT"}),
 ]
 HIT_FX = [
     ("fr_burst", 0, 0.42, 1, {"upright": True}),
     ("fr_slam", 0, 1.75, 1, {"upright": True, "scale": 1.15}),
+    ("fr_arcs", 0, 1.05, 1, {"upright": True}),
     ("fr_hit_dark", 0.12, 0.92, 2, {"upright": True}),
     ("fr_ash", 0.55, 1.4, 1, {"upright": True}),
 ]
@@ -104,11 +109,12 @@ CAMERA = [
     (GONE, 0, 1, -0.6, -7.8, 2.2, 0.9, 0, 42, 0, 5),
     (LOOK_DOWN, 0, 1, -0.4, -7.6, 2.3, 0.6, 0, 42, 0, 0),
     (LOOK_DOWN, 1, 0, 6.4, 2.8, 4.8, 0.5, 0.06, 40, 0, 0),
-    (STAR, 1, 0, 5.8, 2.5, 4.4, 0.5, 0.06, 39, 0, 0),
-    (STAR, 1, 0, 5.6, 1.6, 0.55, 12.6, 0.5, 40, 0, 0),
-    (FALL, 1, 0, 5.4, 1.6, 0.55, 12.4, 0.5, 35, 0, 0),
+    (STAR, 1, 0, 4.9, 1.2, 3.7, 0.7, 0.04, 36, 2, 0),
+    (STAR, 1, 0, 6.4, 2.6, 0.55, 12.2, 0.5, 48, 3, 0),
+    (FALL, 1, 0, 5.4, 1.2, 0.55, 12.4, 0.5, 33, 0, 2),
     (HIT, 1, 0, 6.8, 2.6, 1.1, 1.8, 0.12, 52, 0, 7),
-    (HIT + 0.07, 1, 0, 6.5, 2.6, 1.1, 1.9, 0.12, 47, -3, 2),
+    (HIT + 0.07, 1, 0, 6.0, 2.6, 0.9, 2.1, 0.12, 43, -5, 2),
+    (HIT + 0.2, 1, 0, 6.5, 2.6, 1.1, 1.8, 0.12, 47, 2, 2),
     (HIT + 0.6, 1, 0, 8.4, 3.6, 2.2, 2.6, 0.12, 50, 0, 5),
     (HIT + 1.45, 1, 0, 9.4, 4.0, 2.9, 2.4, 0.3, 50, 0, 5),
 ]
@@ -172,6 +178,32 @@ BURST = [
     ("line", QUAD, "sprite", dict(line(0.0, 2.6, 0.03), prio=7), dict(delay=0, life=0.42, size_start=12, size_end=20, grow_power=3, fade_in=0, fade_out=0.7, y=0.8)),
     ("line_up", QUAD, "sprite", dict(line(82.0, 2.0), prio=7), dict(delay=0, life=0.36, size_start=9, size_end=14, grow_power=3, fade_in=0, fade_out=0.7, y=1.2)),
 ]
+
+
+def beam(name, squash, intensity, size, colour, prio):
+    """Violet light along his blade: the bone lies at the grip and the blade runs along its z."""
+    return (name, QUAD, "tex", dict(main_tex="t:cloud_noise", noise_tex="t:cloud_noise", face_camera=2, squash=squash, main_channel=6, color_dark=colour, color_mid=colour,
+                                    color_hot=colour, additive=1.0, intensity=intensity, view_push=0.25, side_fade=0.5, inner_fade=0.4, outer_fade=0.4, prio=prio),
+            dict(delay=0, life=EDGE, size_start=size, size_end=size, grow_power=1, fade_in=0.08, fade_out=0.3, rotation_degrees=(90, 0, 0), z=1.5))
+
+
+BLADE = [beam("haze", 0.22, 0.6, 5.0, MID, 1), beam("flame", 0.07, 1.8, 4.9, HOT, 2)]
+
+
+def arc(side, size, delay):
+    """One broad burning crescent standing on the floor, open to the outside (Star Rail's two arcs around the pillar)."""
+    turn = (0, 180, -90) if side < 0 else (0, 0, -90)
+    when = dict(delay=delay, life=0.95, grow_power=4, fade_in=0.03, fade_out=0.45, rotation_degrees=turn, z=0.35, y=0.18 * size, mesh="horn")
+    fire = dict(main_tex="t:streaks_fine", noise_tex="t:cloud_noise", main_channel=1, noise_st="Vector4(2, 1, 0, 0)")
+    return [
+        ("arc_fire", MESH, "tex", dict(fire, color_dark=MID, color_mid=MID, color_hot=HOT, hot_at=0.6, intensity=2.6, additive=0.5, gain=2.2, side_fade=0.06,
+                                       dissolve_to=1.0, dissolve_start=0.45, prio=3), dict(when, size_start=size * 0.45, size_end=size)),
+        ("arc_light", MESH, "tex", dict(fire, color_dark=HOT, color_mid=HOT, color_hot=WHITE, hot_at=0.5, intensity=2.2, additive=1.0, gain=1.6, side_fade=0.3,
+                                        dissolve_to=1.0, dissolve_start=0.25, prio=4), dict(when, life=0.6, size_start=size * 0.43, size_end=size * 0.96)),
+    ]
+
+
+ARCS = arc(-1, 3.9, 0.03) + arc(1, 4.5, 0.05)
 THROUGH = HIT - FALL + 0.2
 FALLING = [
     ("flame", QUAD, "tex", dict(main_tex="t:flame_wave", noise_tex="t:cloud_noise", face_camera=2, squash=0.5, main_channel=6, color_dark=BLACK, color_mid=MID, color_hot=MID,
@@ -258,7 +290,7 @@ def look(name, layers):
         if "mesh" in lay:
             used.add(("o_" + lay["mesh"], "Mesh", f"assets/effects/flame_reaver/{lay['mesh']}.obj"))
             lay["mesh"] = f'ExtResource("o_{lay["mesh"]}")'
-        lay["offset"] = (0, lay.pop("y", 0), 0)
+        lay["offset"] = (0, lay.pop("y", 0), lay.pop("z", 0))
         out += [body, f'[sub_resource type="Resource" id="l{i}"]\nscript = ExtResource("layer")\nname = &"{label}"\nmaterial = SubResource("m{i}")\nshape = {shape}\n'
                 + "".join(f"{k} = {val(k, v)}\n" for k, v in lay.items())]
     head = ['[gd_resource type="Resource" script_class="GravityFxLook" format=3]\n',
@@ -290,4 +322,6 @@ look("fr_mark", MARKED)
 look("fr_fall", FALLING)
 look("fr_halo", HALO)
 look("fr_burst", BURST)
+look("fr_arcs", ARCS)
+look("fr_drop_edge", BLADE)
 hit_mark("content/clip_marks/flame_reaver.tres")
