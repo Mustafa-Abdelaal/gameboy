@@ -1,0 +1,14 @@
+{"parts": [
+  {"clip": "imported/Shared_mydei_idle", "to": 0.05, "blend": 0.083},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.021, "to": 0.43, "speed": 1.28, "blend": 0},
+  {"clip": "imported/Shared_hsr_maid_FastRun", "from": 0.444, "to": 0.6, "speed": 0.6, "at_home": true, "blend": 0.117},
+  {"clip": "custom/HeavySlash", "from": 0.45, "to": 0.575, "speed": 0.6, "blend": 0},
+  {"clip": "custom/HeavySlash", "from": 0.56, "to": 0.65, "speed": 0.3, "planned_speed": 0.3, "blend": 0.05},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.02, "to": 0.15, "speed": 1.0, "blend": 0},
+  {"clip": "imported/Shared_ual2_Shield_Dash", "from": 0.155, "to": 0.18, "speed": 0.5, "planned_speed": 0.5, "blend": 0.067},
+  {"clip": "imported/Shared_ual2_Sword_Dash", "from": 0.0, "to": 0.03, "speed": 0.5, "planned_speed": 0.5, "blend": 0},
+  {"clip": "imported/Shared_ual2_Sword_Dash", "from": 0.036, "to": 0.15, "speed": 1.0, "blend": 0},
+  {"clip": "imported/Shared_ual2_Sword_Dash", "from": 0.155, "to": 0.2, "speed": 0.35, "planned_speed": 0.35, "blend": 0.167},
+  {"clip": "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle", "from": 0.118, "to": 0.2, "speed": 1.0, "blend": 0.067},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.1}
+], "over": "Mash_Light_CombatTechnique_weight"}

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/guard_pattern.tscn" id="guard_pattern"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/shield_ring.tscn" id="shield_ring"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/shield_ring_end.tscn" id="shield_ring_end"]
+[ext_resource type="PackedScene" path="res://assets/effects/mash/sweep_arc.tscn" id="sweep_arc"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
@@ -9,45 +13,51 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
-at = "contact-50"
+at = "contact-20"
 weight = &"light"
 on = &"hero"
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
-preset = &"hit_blunt"
+preset = &"spark_shower"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
+offset = Vector3(0, -0.75, 0)
+most_frames = 14
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
-preset = &"slash_arc"
-palette = &"steel"
-size = &"M"
-direction = &"across_rl"
-at = "contact+24"
-weight = &"light"
+scene = ExtResource("shield_ring_end")
+start = 1.5000
+seconds = 0.2333
+attach = 7
+offset = Vector3(-0.95, 0, 0)
+scale = 0.6
 
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
-preset = &"slash_arc"
-palette = &"steel"
-size = &"M"
-direction = &"up"
-at = "contact+52"
-weight = &"light"
+scene = ExtResource("sweep_arc")
+start = 1.7500
+seconds = 0.3000
+attach = 4
+offset = Vector3(0, 0.4, 0)
+scale = 0.9
+bone = &"Hips"
+upright = true
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
-preset = &"hit_blunt"
+preset = &"spark_shower"
 palette = &"steel"
-size = &"L"
-direction = &"down"
-at = "contact+84"
+size = &"M"
+direction = &"auto"
+at = "contact+20"
 weight = &"light"
+offset = Vector3(0, -0.55, 0)
+most_frames = 20
 
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
@@ -55,20 +65,29 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"M"
 direction = &"auto"
-at = "contact+84"
+at = "contact+23"
 weight = &"light"
-on = &"hero"
 
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
-preset = &"aura"
-palette = &"steel"
-size = &"M"
-direction = &"auto"
-at = "contact+88"
-weight = &"light"
-on = &"hero"
+scene = ExtResource("shield_ring")
+start = 1.9000
+seconds = 0.2667
+attach = 7
+offset = Vector3(0, 0.09, 0)
+scale = 1.2
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+scene = ExtResource("guard_pattern")
+start = 1.9500
+seconds = 0.2500
+attach = 4
+offset = Vector3(0, -0.3, 0)
+scale = 1.0
+bone = &"Chest"
+upright = true
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7")])

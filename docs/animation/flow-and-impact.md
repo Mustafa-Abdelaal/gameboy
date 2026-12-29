@@ -72,6 +72,13 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A slowed stock wind-up reads as standing still.** Keep turning through the whole wait: hips to 30 degrees and chest to 20 more, body 17 cm down and 20 cm back, head turned against it. The weight layer does it without touching the times.
 - **The same trail in another colour is another weapon.** The `steel` colours are bright blue and look like a sword; grey `iron` looks like plain metal.
 
+**Mash's basic and light (29 December): a shield bigger than its hero.** One script writes both: `pipeline/mash/basic_light/build.py`.
+- **A big weapon hides its hero from the side.** Wind up with it BEHIND her (long end to the rear), and she is in full view until the blow; the hit then turns its broad face to the enemy. Where it must point at the enemy, hold it lower and raise the camera to 1.55 m.
+- **Planted feet and a slow sink before the blow** (hips 0.13 m down over 0.5 s, shoulders turned 40 degrees away, then all of it through in 0.18 s) gave more weight than any effect. The turns are laid over the clip as a `_weight` recipe.
+- **Effects and `hide`/`show` do not wait for a hit's freeze; body, path and `steer` do.** After a freeze of n frames write the first group n later, or rings and trails run ahead of the weapon.
+- **A light trail needs its own small shape.** The ready-made blade trail became a huge blue wave on a shield; a thin crescent 0.3 s long (`assets/effects/mash/sweep_arc.tscn`) shows the swing and leaves nothing behind.
+- **Pick the film's enemy by weakness.** A two-hit move on an enemy weak to it breaks its guard, and the shared "Weakness Break" shot covers the second hit.
+
 **Flame Reaver's drop, round two (29 December): how a landing gets heavy.** Same script; the shaders are `assets/effects/flame_reaver/drop_*.gdshader`.
 - **Nobody sees a small fast shake under a white glow.** Let the camera jump once on the picture of the blow (0.5 m of look height, 7 degrees of roll), stop the whole world there for 0.2 s (`speed` cue 0.15, 1 frame), then three slow swings, each smaller. All of it as camera rows, not as a `shake`.
 - **Put the burst BEHIND the fighters.** A sheet turned to the camera and pushed 2 m away from it (`behind` in `drop_burst.gdshader`) can fill the picture and hides nobody. Streaks of noise along the ray look like Star Rail; even spikes look like a comic.
