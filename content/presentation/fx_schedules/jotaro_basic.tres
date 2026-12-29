@@ -5,23 +5,13 @@
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
-preset = &"dust_puff"
-palette = &"light"
+preset = &"ink_burst"
+palette = &"ink"
 size = &"S"
-direction = &"auto"
-at = "contact-44"
-weight = &"light"
-on = &"hero"
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("entry")
-preset = &"spark_shower_snap"
-palette = &"light"
-size = &"M"
 direction = &"auto"
 at = "contact"
 weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1")])
+entries = Array[ExtResource("entry")]([SubResource("e0")])

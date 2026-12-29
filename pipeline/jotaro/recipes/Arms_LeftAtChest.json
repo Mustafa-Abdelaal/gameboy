@@ -1,0 +1,13 @@
+{"name": "Arms_LeftAtChest",
+ "about": "The left fist waits in front of the chest, not up at the face like a boxer; the right arm keeps the clip's own movement. Only for \"arms\" in a join file.",
+ "length": 0.5,
+ "loop": false,
+ "hold_end": true,
+ "interp": "eased",
+ "base": "stance_relaxed",
+ "keys": {
+  "L_UpperArm": [[0, 8, -5, -8], [0.5, 8, -5, -8, "inout"]],
+  "L_LowerArm": [[0, -98, -24, -55], [0.5, -98, -24, -55, "inout"]],
+  "L_Hand": [[0, -10, -8, 0], [0.5, -10, -8, 0, "inout"]],
+  "L_hand_shape": [[0, "fist"], [0.5, "fist"]]
+ }}

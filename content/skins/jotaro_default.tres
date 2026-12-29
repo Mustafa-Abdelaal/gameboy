@@ -20,14 +20,14 @@ portrait_face = Rect2(0.36, 0.44, 0.28, 0.3)
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle_Calm"
-anim_attack = &"custom/Jotaro_Basic_StarPlatinum"
+anim_attack = &"custom/Jotaro_Basic_Punch"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 toon_preset = ExtResource("style_toon")
 skirt_physics = ExtResource("cloth")
 companion = ExtResource("stand")
 move_anims = {
-&"jotaro_basic": [&"custom/Jotaro_Basic_StarPlatinum"],
+&"jotaro_basic": [&"custom/Jotaro_Basic_Punch"],
 &"jotaro_light": [&"custom/Jotaro_Light_Ora"],
 &"jotaro_heavy": [&"custom/Jotaro_Heavy_OraUppercut"],
 &"jotaro_ultimate": [&"imported/Shared_mydei_ultimate"]
@@ -54,6 +54,6 @@ moment_voice_sounds = {
 }
 move_hit_sounds = {
 &"jotaro_heavy": &"hit_heavy",
-&"jotaro_basic": &"hit_heavy",
+&"jotaro_basic": &"jotaro_punch_1",
 &"jotaro_light": &"hit_heavy"
 }

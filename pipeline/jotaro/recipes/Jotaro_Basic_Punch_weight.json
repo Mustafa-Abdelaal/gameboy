@@ -1,0 +1,9 @@
+{"name": "Jotaro_Basic_Punch_weight",
+ "about": "Laid over the finished punch (times are the clip's own; the hit is at 2.33 s): he sinks and leans back a little while the fist waits, then the hips drop and the chest leans into the blow, so the fist lands at chest height.",
+ "length": 2.93, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed",
+ "keys": {
+  "Hips_pos": [[0, 0, 0, 0], [1.55, 0, 0, 0, "linear"], [1.85, 0, -0.02, -0.01, "inout"], [2.2, 0, -0.05, -0.04, "inout"], [2.33, 0, -0.1, 0.08, "in"], [2.42, 0, -0.12, 0.1, "out"], [2.58, 0, -0.1, 0.09, "inout"], [2.68, 0, 0, 0, "inout"], [2.93, 0, 0, 0, "linear"]],
+  "Spine": [[0, 0, 0, 0], [1.55, 0, 0, 0, "linear"], [2.2, -5, 0, 0, "inout"], [2.33, 8, 0, 2, "in"], [2.42, 9, 0, 2, "out"], [2.58, 8, 0, 2, "inout"], [2.68, 0, 0, 0, "inout"], [2.93, 0, 0, 0, "linear"]],
+  "Chest": [[0, 0, 0, 0], [1.55, 0, 0, 0, "linear"], [2.2, -3, 0, 0, "inout"], [2.33, 3, 0, 1, "in"], [2.42, 4, 0, 1, "out"], [2.58, 3, 0, 1, "inout"], [2.68, 0, 0, 0, "inout"], [2.93, 0, 0, 0, "linear"]],
+  "Head": [[0, 0, 0, 0], [2.2, 0, 0, 0, "linear"], [2.33, -6, 0, 0, "inout"], [2.58, -6, 0, 0, "linear"], [2.68, 0, 0, 0, "inout"], [2.93, 0, 0, 0, "linear"]]
+ }}
