@@ -66,7 +66,7 @@ from_head = true
 screen_place = Vector2({x}, {y})''' for s, back, side, height, roll, fov, x, y in keys])
     for name in SET_SHOTS:
         a, b = SHOTS[name]
-        move_file(name, [f'frame = {n}\nanchor = 0\nlook_at = 0\nset_view = &"{name}_to"' for n in (0, round((b - a) * 30))])
+        move_file(name, [f'frame = {n}\nanchor = 0\nlook_at = 0\nfov = 60.0\nset_view = &"{name}_to"' for n in (0, round((b - a) * 30))])
     rig = P / "camera/camera_rig.tres"
     text = rig.read_text()
     text = re.sub(r'\[ext_resource [^\n]*id="madara_ult[^\n]*\n', "", text)
@@ -104,7 +104,7 @@ CUT = "cut = true\n"
 SET_LINES = ", ".join(f'"{f(a) - f(HIT1)}>{f(b) - f(HIT1)} {name}"' for name, (a, b) in SHOTS.items())
 
 CUES = [
-    (0.0, "charge", ""), (0.0, "takeover", ""), (0.0, "hud", quoted("hide")), (0.0, "music", quoted("out") + f'\nframes = {f(OVER)}\npath = PackedStringArray("fade 0.4", "back 0.15")'),
+    (0.0, "charge", ""), (0.0, "takeover", ""), (0.0, "music", quoted("out") + f'\nframes = {f(OVER)}\npath = PackedStringArray("fade 0.4", "back 0.15")'),
     (0.0, "fx_schedule", quoted("madara_ult_splash")), (0.08, "banner", quoted("in")), (at("sign") - 0.15, "banner", quoted("out")),
     (0.0, "steer", f'who = 1\npath = PackedStringArray("6 rest", "{f(OVER)} rest", "{f(OVER) + 20} free")'),
     (at("sign") - 0.02, "clip", quoted("custom/Madara_Ultimate_TengaiShinsei")),
@@ -121,7 +121,7 @@ CUES = [
     (HIT1, "number*", ""), (HIT1, "hitstop", "frames = 3"), (HIT1, "react", quoted("knockdown")), (HIT1, "sfx", quoted("madara_ult_land")),
     # 4. the question
     (at("face") - 0.02, "camera_move", quoted("madara_ult_face")), (at("face") - 0.02, "face", face("neutral", "target", CUT)),
-    (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (at("face") + 0.3, "sfx", quoted("madara_vo_ult_second")), (at("face") + 0.85, "face", face("half_smile", "target")), (at("second") - 0.18, "face", face("half_smile", "up")),
+    (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (at("face") + 0.3, "sfx", quoted("madara_vo_ult_second")), (at("face") + 0.85, "face", face("half_smile", "target")), (at("second") - 0.18, "face", face("half_smile", "away")),
     (at("face") + 1.1, "react", quoted("get_up")),
     # 5 and 6. the second rock, the gap closes
     (at("second") - 0.02, "camera_move", quoted("madara_ult_second")), (at("crack") - 3.05, "sfx", quoted("madara_ult_close")),
@@ -133,7 +133,7 @@ CUES = [
     # 8. him, the late wind, home
     (at("dust") - 0.02, "camera_move", quoted("madara_ult_dust")), (at("dust") - 0.02, "face", face("neutral", "target", CUT)), (at("dust") + 0.1, "gust", gust("toward", 0.7, 0.9)),
     (at("dust"), "sfx", quoted("madara_ult_crumbs")), (at("dust"), "react", quoted("get_up")),
-    (OVER - 0.03, "lights_up", ""), (OVER - 0.03, "hud", quoted("show")), (OVER - 0.03, "return", ""), (OVER - 0.03, "camera_shot", quoted("idle")),
+    (OVER - 0.03, "lights_up", ""), (OVER - 0.03, "return", ""), (OVER - 0.03, "camera_shot", quoted("idle")),
 ]
 BEATS = [("card", 0, at("sign"))] + [(n, a, b) for n, (a, b) in SHOTS.items()] + [("return", OVER, OVER + 0.5)]
 COLORS = ["0.35, 0.5, 0.9", "0.2, 0.75, 0.85", "0.6, 0.6, 0.65", "0.95, 0.6, 0.2", "0.85, 0.3, 0.3", "0.35, 0.75, 0.4"]
@@ -149,6 +149,8 @@ def timeline():
     for i, (s, kind, extra) in enumerate(CUES):
         # before hit 1: the move's clock. From hit 1 on: its own clock. From hit 2 on: that one's. A star: on every hit.
         scope = 1 if kind.endswith("*") else 2 if s >= HIT2 else 3 if s >= HIT1 else 0
+        if kind == "lights_up":  # it comes once, so it counts from the first hit
+            scope = 3
         base = f(HIT2) if scope == 2 else f(HIT1)
         out += f'[sub_resource type="Resource" id="cue_{i}"]\nscript = ExtResource("3")\nframe = {f(s) - base}\nkind = &"{kind.strip("*")}"\nscope = {scope}\n{extra}\n\n'.replace("\n\n\n", "\n\n")
     ref = lambda n, c: ", ".join(f'SubResource("{n}_{i}")' for i in range(c))

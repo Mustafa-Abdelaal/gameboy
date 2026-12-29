@@ -8,6 +8,7 @@ script = ExtResource("2")
 frame = 0
 anchor = 0
 look_at = 0
+fov = 60.0
 set_view = &"crack_to"
 
 [sub_resource type="Resource" id="key_1"]
@@ -15,6 +16,7 @@ script = ExtResource("2")
 frame = 8
 anchor = 0
 look_at = 0
+fov = 60.0
 set_view = &"crack_to"
 
 [resource]
