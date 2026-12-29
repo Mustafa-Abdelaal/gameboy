@@ -735,7 +735,7 @@ func play_move(move: CameraMove, actor: Combatant, action: BattleEvent = null, f
 	if move.fits_tall_targets:
 		var framed := focus_unit if focus_unit != null or action == null or action.targets.is_empty() else action.targets[0]
 		_move_pull = rig.tall_pull(body_heights.get(framed.key, 0.0)) if framed != null else 1.0
-	_move_facing = _facing(actor)
+	_move_facing = _body_facing(actor) if move.along_body else _facing(actor)
 	var poses: Array[CameraPose] = []
 	var pivots: Array[Vector3] = []
 	for key in move.keys:
@@ -890,6 +890,13 @@ func _facing(actor: Combatant) -> Vector3:
 			to = BattleCamera.centroid(_homes(sim.party))
 		# else: a hero looks at the enemies
 	return _flat_direction(from, to, Vector3.RIGHT)
+
+
+## Where the actor's own body looks (Godot's forward is -Z).
+func _body_facing(actor: Combatant) -> Vector3:
+	if actor == null or not views.has(actor.key):
+		return _facing(actor)
+	return _flat_direction(Vector3.ZERO, -(views[actor.key] as Node3D).global_basis.z, _facing(actor))
 
 
 ## The level direction from `from` to `to`; `fallback` when they stand on the same spot.

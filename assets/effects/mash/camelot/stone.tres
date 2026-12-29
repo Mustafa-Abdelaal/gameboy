@@ -7,3 +7,4 @@
 shader = ExtResource("1")
 shader_parameter/stone_map = ExtResource("2")
 shader_parameter/foot_fade = 0.9
+shader_parameter/tint = Color(0.8, 0.74, 0.75, 1)

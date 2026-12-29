@@ -41,6 +41,7 @@ func _run() -> void:
 	var frames := int(_args.get("frames", "390"))
 	for frame in frames:
 		await process_frame
+		_print_feet(battle, mash, frame)
 		if frame % SKIP == 0:
 			RenderingServer.render_loop_enabled = true
 			await RenderingServer.frame_post_draw
@@ -48,3 +49,14 @@ func _run() -> void:
 			RenderingServer.render_loop_enabled = false
 	print("film_party: done")
 	quit()
+
+
+## One line a picture: where both feet and the toes are, in metres, for the check that they stand still on the floor.
+func _print_feet(battle: Node, mash: Object, frame: int) -> void:
+	var view: Node3D = battle.get("views")[mash.get("key")]
+	var bones := view.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var line := "feet %d" % frame
+	for bone: String in ["LeftFoot", "RightFoot", "LeftToes", "RightToes"]:
+		var at := view.global_transform.affine_inverse() * (bones.global_transform * bones.get_bone_global_pose(bones.find_bone(bone)).origin)
+		line += " %.4f %.4f %.4f" % [at.x, at.y, at.z]
+	print(line, " scale ", bones.motion_scale)

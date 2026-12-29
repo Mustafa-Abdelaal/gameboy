@@ -16,6 +16,10 @@ class FakeView extends RefCounted:
 	var home_position := Vector3.ZERO
 
 
+class StandingView extends Node3D:
+	var home_position := Vector3.ZERO
+
+
 func _key(frame: int, back: float, side: float, fov := 40.0, path := CameraKey.Path.LINE) -> CameraKey:
 	var k := CameraKey.new()
 	k.frame = frame
@@ -185,6 +189,27 @@ func _director() -> Array:
 	dir.views = {sim.party[0].key: actor_view, sim.enemies[0].key: foe_view, sim.enemies[1].key: other_view}
 	dir.show_actor(sim.party[0], &"actor_idle", false, null, sim.enemies[0])
 	return [dir, cam, sim.party[0], sim.enemies[0]]
+
+
+## `along_body`: the camera keeps to where the hero's own body looks, not to the middle of the enemies.
+func test_a_move_along_the_body_goes_where_the_body_looks() -> void:
+	var made := _director()
+	var dir: CameraDirector = made[0]
+	var view := StandingView.new()
+	add_child(view)
+	auto_free(view)
+	view.home_position = HERO_AT
+	view.look_at_from_position(HERO_AT, HERO_AT + Vector3(0.0, 0.0, 1.0), Vector3.UP)
+	dir.views[(made[2] as Combatant).key] = view
+	var m := CameraMove.new()
+	m.fps = FPS
+	var key := _key(0, -2.0, 0.0)
+	key.look_at = CameraKey.Anchor.ACTOR
+	m.keys.assign([key])
+	m.along_body = true
+	dir.play_move(m, made[2], null, made[3])
+	assert_float(dir.base_pose().position.z - HERO_AT.z).is_equal_approx(2.0, 0.001)
+	assert_float(dir.base_pose().position.x - HERO_AT.x).is_equal_approx(0.0, 0.001)
 
 
 func test_a_move_is_aimed_from_the_actor_and_the_target_not_the_enemy_centre() -> void:

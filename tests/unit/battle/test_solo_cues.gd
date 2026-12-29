@@ -60,3 +60,20 @@ func test_every_kind_of_cue_is_safe_with_nobody_to_aim_at() -> void:
 			cue.place = place
 			cue.name = &"mash_vo_ult" if kind == &"sfx" else &""
 			battle._cues._fire(cue, action, 0)  # a script error here fails the test
+
+
+## A hide cue with `allies`: her own side without her. Alone there is nobody, and she herself stays.
+func test_hiding_the_allies_never_hides_the_hero_herself() -> void:
+	var battle := await _mash_ultimate()
+	for i in GIVE_UP:
+		await get_tree().process_frame
+		if battle._cues.action() != null:
+			break
+	var action: BattleEvent = battle._cues.action()
+	var cue := TimelineCue.new()
+	cue.kind = &"hide"
+	cue.allies = true
+	var actor: CombatantView = battle.views[action.source.key]
+	var bodies: Array[CombatantView] = battle._cues._bodies(cue, action, 0, actor, null)
+	assert_int(bodies.size()).is_equal(battle.sim.party.size() - 1)
+	assert_array(bodies).not_contains([actor])

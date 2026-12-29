@@ -820,6 +820,12 @@ func _bodies(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, 
 	if cue.who == TimelineCue.Who.ACTOR:
 		if _first_time(cue, idx):
 			out.append(actor)
+	elif cue.allies:
+		if cue.scope == TimelineCue.Scope.MOVE and _first_time(cue, idx):
+			for unit: Combatant in _b.sim.party if ev.source.is_party() else _b.sim.enemies:
+				var view := _b.views.get(unit.key) as CombatantView
+				if view != null and is_instance_valid(view) and view != actor:
+					out.append(view)
 	elif cue.scope == TimelineCue.Scope.MOVE:
 		for view in _enemy_views(ev):
 			if not (view as CombatantView).is_defeated():  # one of them may have fallen in the middle of the move

@@ -26,17 +26,17 @@ STANCE = "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle"
 IDLE = "imported/Shared_mydei_idle"
 # hips (x, y, z in metres), then turns in degrees (x forward, y to her left) of hips, spine, chest, head
 WEIGHT = [
-    (0.0, (0, -0.13, 0.05), (0, 0), (12, 10), (5, 14), (-9, 54), "linear"),
-    (1.1, (0, -0.15, 0.06), (0, 0), (14, 10), (6, 14), (-12, 54), "inout"),
-    (2.05, (0, -0.13, 0.05), (0, 0), (12, 10), (5, 14), (-9, 54), "inout"),
-    (2.3, (0, -0.16, 0.11), (0, 0), (17, 10), (7, 14), (-19, 62), "out"),
-    (2.9, (0, -0.15, 0.10), (0, 0), (16, 10), (7, 14), (-17, 62), "inout"),
-    (3.2, (0, -0.24, -0.06), (4, -16), (16, -14), (8, -12), (-14, 70), "inout"),
-    (3.28, (0, -0.25, -0.06), (4, -17), (17, -15), (8, -12), (-15, 72), "linear"),
-    (3.56, (0, 0.02, 0.0), (0, 0), (-5, 6), (-5, 8), (-6, 54), "in"),
-    (3.72, (0, -0.02, 0.0), (0, 0), (-2, 6), (-2, 8), (-4, 54), "out"),
-    (4.2, (0, 0.0, -0.03), (0, 0), (-7, 6), (-6, 8), (2, 54), "inout"),
-    (4.32, (0, 0.02, -0.03), (0, 0), (-8, 6), (-7, 8), (4, 54), "out"),
+    (0.0, (0, -0.13, 0.05), (0, 0), (12, 0), (5, 0), (-9, -56), "linear"),
+    (1.1, (0, -0.15, 0.06), (0, 0), (14, 0), (6, 0), (-12, -54), "inout"),
+    (2.05, (0, -0.13, 0.05), (0, 0), (12, 0), (5, 0), (-9, -56), "inout"),
+    (2.3, (0, -0.16, 0.11), (0, 0), (17, -4), (7, -4), (-30, -66), "out"),
+    (2.9, (0, -0.15, 0.10), (0, 0), (16, -4), (7, -4), (-28, -66), "inout"),
+    (3.2, (0, -0.24, -0.06), (4, -16), (16, -14), (8, -12), (-14, -10), "inout"),
+    (3.28, (0, -0.25, -0.06), (4, -17), (17, -15), (8, -12), (-15, -10), "linear"),
+    (3.56, (0, 0.02, 0.0), (0, 0), (-5, 0), (-5, 0), (-6, -44), "in"),
+    (3.72, (0, -0.02, 0.0), (0, 0), (-2, 0), (-2, 0), (-4, -44), "out"),
+    (4.2, (0, 0.0, -0.03), (0, 0), (-7, 0), (-6, 0), (2, -44), "inout"),
+    (4.32, (0, 0.02, -0.03), (0, 0), (-8, 0), (-7, 0), (4, -44), "out"),
     (4.45, (0, -0.24, 0.08), (2, 0), (18, 6), (8, 8), (-14, 14), "in"),
     (4.55, (0, -0.28, 0.08), (2, 0), (21, 6), (9, 8), (-15, 14), "out"),
     (5.05, (0, -0.2, 0.05), (0, 0), (14, 6), (6, 8), (-14, 14), "inout"),
@@ -73,9 +73,9 @@ def body():
 # second, back, side (plus = her right), height, height of the look point, look point ahead of her, fov, ease, roll
 LINEAR, IN, OUT, IN_OUT = 0, 1, 2, 5
 CAMERA = [
-    (START, -2.1, -3.6, 0.95, 0.86, 0.3, 40, LINEAR), (SHOUT, -1.8, -3.0, 0.9, 0.88, 0.3, 39, OUT),
-    (SHOUT, -1.3, -1.2, 1.1, 1.06, 0.16, 40, LINEAR), (RAISE, -1.18, -1.02, 1.08, 1.08, 0.14, 39, OUT),
-    (RAISE, -2.6, -2.7, 0.95, 0.95, 0.0, 42, LINEAR), (3.25, -2.6, -2.6, 0.9, 0.9, 0.0, 42, IN_OUT), (3.6, -2.2, -2.1, 0.75, 1.35, 0.1, 43, OUT), (PLANT, -1.75, -1.6, 0.85, 1.62, 0.1, 42, OUT),
+    (START, -1.5, 3.9, 0.95, 0.86, 0.3, 40, LINEAR), (SHOUT, -1.2, 3.3, 0.9, 0.88, 0.3, 39, OUT),
+    (SHOUT, -0.98, 1.72, 0.86, 1.02, 0.24, 40, LINEAR), (RAISE, -0.88, 1.5, 0.84, 1.03, 0.22, 39, OUT),
+    (RAISE, -2.0, 3.2, 0.95, 0.95, 0.0, 42, LINEAR), (3.25, -2.0, 3.1, 0.9, 0.9, 0.0, 42, IN_OUT), (3.6, -1.7, 2.5, 0.75, 1.35, 0.1, 43, OUT), (PLANT, -1.35, 1.95, 0.85, 1.62, 0.1, 42, OUT),
     (PLANT, -2.5, -0.8, 0.28, 0.42, 0.62, 40, LINEAR), (STRIKE, -2.45, -0.78, 0.26, 0.4, 0.62, 40, LINEAR), (STRIKE + 0.04, -2.2, -0.7, 0.2, 0.27, 0.62, 38, LINEAR, 2.5),
     (STRIKE + 0.1, -2.5, -0.8, 0.27, 0.42, 0.62, 40, LINEAR, -1.2), (STRIKE + 0.2, -2.45, -0.8, 0.27, 0.4, 0.62, 40, OUT, 0.0), (CIRCLE, -2.65, -0.85, 0.3, 0.45, 0.62, 40, LINEAR),
     (CIRCLE, -3.3, -0.12, 1.05, 1.15, 0.0, 46, LINEAR), (5.2, -3.75, -0.1, 1.05, 1.18, 0.0, 48, OUT), (WALLS, -4.5, 0.0, 1.1, 1.35, 0.0, 50, LINEAR),
@@ -90,7 +90,7 @@ def camera():
     for i, (t, back, side, height, look, ahead, fov, ease, *roll) in enumerate(CAMERA):
         out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = 0\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nlook_ahead = %s\nroll_degrees = %s\nfov = %s\npath = 0\nease = %d\n'
                    % (i, f(t) - f(START), float(back), float(side), height, look, ahead, roll[0] if roll else 0.0, float(fov), ease))
-    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_ult_camelot"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &""\nheroes_only = true\nhides_tags = true\n'
+    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_ult_camelot"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &""\nheroes_only = true\nhides_tags = true\nalong_body = true\n'
                % (FPS, ", ".join('SubResource("key_%d")' % i for i in range(len(CAMERA)))))
     write(SHOW / "camera/moves/mash_ult_camelot.tres", "\n".join(out))
     rig = SHOW / "camera/camera_rig.tres"
@@ -328,13 +328,14 @@ ENTRY = "2_ent"
 name = lambda n: 'name = &"%s"' % n
 face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
 gust = lambda way, amount, seconds: 'name = &"%s"\namount = %s\nwho = 1\nframes = %d' % (way, amount, f(seconds))
+ALLIES = "who = 0\nallies = true"  # she is alone in her own pictures
 CUES = [
     (0.0, "takeover", ""), (0.0, "music", name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.4", "back 0.3")' % f(HOME)),
     (0.0, "steer", "who = 1\npath = PackedStringArray(%s)" % ", ".join('"%d %s %s"' % (f(float(s.split()[2])), s.split()[0], s.split()[1]) for s in STEER)),
     (START - 0.02, "clip", name("custom/" + CLIP)),
-    (START, "fx_schedule", name("mash_ultimate_camelot")), (START, "fx_schedule", name("mash_ultimate_white")), (START, "camera_move", name("mash_ult_camelot")),
-    (START, "face", face("focused", "target")), (START + 0.1, "banner", name("in")), (SHOUT - 0.35, "banner", name("out")),
-    (0.15, "sfx", name("mash_ult_glow")), (0.5, "gust", gust("up", 0.4, 1.4)), (0.9, "sfx", name("mash_vo_ult")),
+    (START, "fx_schedule", name("mash_ultimate_camelot")), (START, "fx_schedule", name("mash_ultimate_white")), (START, "camera_move", name("mash_ult_camelot")), (START, "hide", ALLIES),
+    (START, "face", face("focused", "target")), (START + 0.1, "banner", name("in")), (1.0, "banner", name("out")),
+    (0.15, "sfx", name("mash_ult_glow")), (0.5, "gust", gust("up", 0.4, 1.4)), (1.3, "sfx", name("mash_vo_ult")),
     (SHOUT, "face", face("shout", "target")), (SHOUT, "gust", gust("away", 0.8, 0.8)),
     (RAISE, "face", face("focused", "target")), (3.3, "sfx", name("swing_heavy")), (3.4, "gust", gust("up", 0.6, 0.6)),
     (3.95, "sfx", name("mash_vo_ult_name")), (3.95, "face", face("shout", "target")),
@@ -343,7 +344,7 @@ CUES = [
     (CIRCLE, "sfx", name("mash_ult_circle")), (CIRCLE, "gust", gust("away", 0.9, 0.9)),
     (WALLS - 0.5, "sfx", name("mash_ult_rise")), (TOWERS_STAND, "sfx", name("mash_ult_stand")), (WALLS_STAND + 0.2, "sfx", name("mash_ult_stones")),
     (8.9, "sfx", name("mash_ult_light")),
-    (HOME, "lights_up", ""), (HOME, "return", ""), (HOME, "camera_shot", name("idle")),
+    (HOME, "show", ALLIES), (HOME, "lights_up", ""), (HOME, "return", ""), (HOME, "camera_shot", name("idle")),
 ]
 BEATS = [("brace", 0, SHOUT), ("shout", SHOUT, RAISE), ("raise", RAISE, PLANT), ("plant", PLANT, CIRCLE), ("circle", CIRCLE, WALLS), ("walls", WALLS, GATE), ("gate", GATE, HOME), ("contact", HOME, HOME), ("return", HOME, HOME + 0.7)]
 COLORS = ["0.35, 0.5, 0.9", "0.9, 0.55, 0.2", "0.2, 0.75, 0.85", "0.9, 0.25, 0.25", "0.6, 0.35, 0.8", "0.35, 0.75, 0.4"]

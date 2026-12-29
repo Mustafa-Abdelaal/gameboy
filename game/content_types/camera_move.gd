@@ -20,6 +20,9 @@ const MARKS: Array[StringName] = [&"there", &"release", &"hit", &"home"]
 ## On: the name tags and health bars over the fighters are hidden while this move has the camera (a close-up
 ## of a face, where the enemy's tag would float beside the head). They come back with the next view.
 @export var hides_tags := false
+## On: "in front of the actor" is where the body itself looks. Off: toward the middle of the enemies, which can be a few
+## degrees beside it. For a move that films scenery standing on the actor (an fx_schedule with `upright`).
+@export var along_body := false
 ## On: damage numbers that appear during this move stay with the fighter they belong to when the picture changes. Off:
 ## they stay where they appeared on the screen, which is fine while the camera stands still, but not over a cut.
 @export var numbers_follow := false

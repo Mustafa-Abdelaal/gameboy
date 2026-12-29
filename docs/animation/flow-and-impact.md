@@ -64,6 +64,12 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Mash's ultimate, Lord Camelot (29 December): a hero alone in scenery of its own.** Shot table: `pipeline/mash/ultimate/shot-table.md`; one script writes everything: `pipeline/mash/ultimate/build.py`.
+- **Film it with four heroes before you polish.** Alone it looked right; with four, the others stood in her pictures and the camera looked at the gate from the side. `pipeline/mash/film_party.gd` films the real battle; a `hide` cue with `allies = true` empties the picture, `along_body = true` on the camera move keeps it on the hero's own line.
+- **Look at the stance from both sides before choosing the camera side.** A fighting stance turns the chest away from one side: from there you see a back, and no head turn saves it. Film from the open side, even if the reference is the other way round.
+- **Big scenery goes up in the hero's own place and the camera flies out through it backward:** no floor to match, nobody in the way, gone behind the white. An `fx_schedule` with `hide_arena = true` frees it by itself.
+- **White stone turns orange in the desert light and burns out under bloom:** give the ultimate its own light (`content/lighting/mash_ultimate.tres`) and keep the stone's colour a middle grey.
+
 **Mash's basic and light, round two (29 December): the same blows, heavier.** Same script, `pipeline/mash/basic_light/build.py`.
 - **A dark weapon in its plain material turns flat blue outdoors: it only mirrors the sky.** Give the weapon scene its own toon preset (`toon_weapon.gd` with `content/presentation/toon/mash_shield_toon.tres`; pictures made by `pipeline/mash/shield_look.py`). No shared shader or light changes.
 - **Tip the enemy, then freeze.** `spin 0.055` in the first row of his `path`, then a freeze of 7 frames: the freeze shows him bent, not standing. Small numbers do it; 0.1 would be 36 degrees.

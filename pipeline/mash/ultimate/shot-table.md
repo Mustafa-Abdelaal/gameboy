@@ -10,7 +10,7 @@ and out of the white comes the battle.
 
 | Shot | Ours | FGO clip | Camera | Body | Effect and light | Sound | Copied from the reference |
 |---|---|---|---|---|---|---|---|
-| 1 brace | 0.2-2.1 | 0-7.2 | from her front left, slow push in | leaning into the planted shield, breathing | black field, blue pool at her feet, blue sparks rising | soft glow; "Unleash the Noble Phantasm!" starts at 0.9 | the black, the blue ground light, she faces left behind the shield, her name band |
+| 1 brace | 0.2-2.1 | 0-7.2 | from her front right (the open side of her stance; the clip shows the other side), slow push in | leaning into the planted shield, breathing | black field, blue pool at her feet, blue sparks rising | soft glow; "Unleash the Noble Phantasm!" starts at 0.9 | the black, the blue ground light, she faces left behind the shield, her name band |
 | 2 shout | 2.1-2.9 | 7.2-9 | close on her face, shield big at the left edge | leans in, mouth open | speed lines run behind her | the line's loud end | big portrait beside the shield, dark violet speed lines |
 | 3 raise | 2.9-4.3 | 9-11.6 | pushes in and sinks, so the shield fills the top | dips, shield low behind her, then up flat over her head; short hold | black to dark blue sky | heavy swing; "Lord Camelot!" starts at 3.95 | crouch, shield low behind, flat over her head |
 | 4 plant | 4.3-5.05 | 11.6-12 | on the floor, kicks when the shield lands | drops her weight with it | white pool bursts from the long end, blue floor, dust | heavy hit with a metal ring | the low picture of the shield's foot in a white pool |
