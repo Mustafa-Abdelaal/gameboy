@@ -152,7 +152,7 @@ Done when the plan's "Done when" for that slice. The splash picture (slice 10) n
 the right arm, no clutter. Plan: that page's "Ultimate" and "Heavy" tables and slices 9 and 11. Reference `inbox/mash/references/` (`b1`, `a2`,
 `clips/`, `stills/`). CHECK FIRST: slice 1 (sounds and camera play when she stands alone) and what `content/moves/mash_*.tres` already does.
 Fault in today's ultimate (film `mash_ultimate_check.mp4`, 29 December): she floats above the floor at 6.0 s, is out of the picture at 6.7 s and still hangs
-in the air when the battle view is back. Its body clip is borrowed from Mydei. Done when the film beside the FGO reference shows the same order, her feet
+in the air when the battle view is back. A film of the version from before that night shows the same, so the fault is old. Its body clip is borrowed from Mydei. Done when the film beside the FGO reference shows the same order, her feet
 stay on the floor, both lines are heard, and it works with four heroes and with her alone.
 
 **A9, M3, L10 (Mash).** Spec `docs/plans/mash-moves.md` (your answers at the top win: shield right arm, no separate sword, castle only in
