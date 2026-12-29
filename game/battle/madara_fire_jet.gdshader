@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled, alpha_to_coverage;
-// The narrow jet from the mouth to the floor: a yellow core in a ragged orange skin, flaring at its end.
+// The stream from the mouth to the floor: a yellow core in a ragged orange skin, wider all the way to its end.
 // UV: x around, y from the mouth (0) on.
 #include "res://game/battle/madara_fire_common.gdshaderinc"
 
@@ -19,7 +19,7 @@ void vertex() {
 	float a = UV.x * TAU;
 	float wave = 1.0 + sin(UV.y * len * 4.0 - time_s * 45.0 + a * 2.0) * 0.18 * smoothstep(0.0, 0.3, UV.y);
 	float flare = mix(root_radius, end_radius, clamp(len / 3.0, 0.0, 1.0));  // just born it is as narrow as his mouth
-	float r = mix(root_radius, flare, UV.y * 0.35 + 0.65 * pow(UV.y, 3.0)) * wave;
+	float r = mix(root_radius, flare, UV.y * 0.6 + 0.4 * UV.y * UV.y) * wave;
 	VERTEX = vec3(cos(a) * r, sin(a) * r, UV.y * len);
 	outward = (MODELVIEW_MATRIX * vec4(cos(a), sin(a), 0.0, 0.0)).xyz;
 }
