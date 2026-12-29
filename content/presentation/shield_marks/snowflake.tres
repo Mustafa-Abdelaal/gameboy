@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShieldMarkLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/shield_mark_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+color = Color(0.72, 0.76, 1, 1)
+width = 0.46
+line = 0.013
+strength = 0.55
+crest_share = 0.65
+shine = 0.22
+lift = 0.05
+toward_camera = 0.95
+pop_scale = 1.5
+pop_time = 0.35
+breath = 0.3
+breath_time = 2.6
+flash = 2.5
+flash_scale = 1.25
+flash_time = 0.4

@@ -48,6 +48,7 @@ const WARM_SCALE := SceneFx.WARM_SCALE
 const WARM_FRAMES := 4  # tune-ok
 const OVERLAY_SHADER := preload("res://game/battle/vfx_overlay.gdshader")
 const BUBBLE_SHADER := preload("res://game/battle/vfx_bubble.gdshader")
+const SHIELD_MARK_SHADER := preload("res://game/battle/vfx_shield_mark.gdshader")
 const TRAIL_SHADER := preload("res://game/battle/vfx_trail.gdshader")
 
 
@@ -1360,7 +1361,14 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 	var had := _auras.has(key) and is_instance_valid(_auras[key])
 	var color := _vfx.attack_up_color if effect.good else _vfx.down_color
 	var aura: Node3D = null
-	if effect is ShieldEffect:
+	var mark := (effect as ShieldEffect).mark if effect is ShieldEffect else null
+	if mark != null:
+		color = mark.color
+		if had:
+			shield_hit(unit_key)
+		else:
+			aura = _make_shield_mark(mark, local_chest)
+	elif effect is ShieldEffect:
 		color = _vfx.shield_color
 		_ring(feet, color, _vfx.shield_radius * 2.0, _vfx.shield_pop_time * 2.0)  # tune-ok
 		if had:
@@ -1407,7 +1415,8 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 		_pop_flat(feet, color, _vfx.taunt_ring_radius * 2.5, _vfx.taunt_pulse_time * 0.6)  # tune-ok
 		if not had:
 			aura = _make_taunt_ring()
-	_flash(chest, Color.WHITE, _config.chest_height, 0.2, 0.0, color)  # tune-ok
+	if mark == null:  # a thin mark comes quietly
+		_flash(chest, Color.WHITE, _config.chest_height, 0.2, 0.0, color)  # tune-ok
 	if aura != null:
 		view.add_child(aura)
 		_auras[key] = aura
@@ -1439,13 +1448,15 @@ func _drop_aura(aura: Node3D) -> void:
 	t.tween_callback(aura.queue_free)
 
 
-## A shield soaked a hit: the bubble flashes bright and jolts.
+## A shield soaked a hit: the bubble (or the thin mark) flashes bright and jolts.
 func shield_hit(unit_key: String) -> void:
 	if _vfx == null:
 		return
 	for key: String in _auras:
 		var aura: Node3D = _auras[key]
-		if key.begins_with(unit_key + "/") and is_instance_valid(aura) and aura.has_meta(&"bubble"):
+		if key.begins_with(unit_key + "/") and is_instance_valid(aura) and aura.has_meta(&"mark"):
+			_flash_shield_mark(aura as MeshInstance3D, aura.get_meta(&"mark") as ShieldMarkLook)
+		elif key.begins_with(unit_key + "/") and is_instance_valid(aura) and aura.has_meta(&"bubble"):
 			var mat := (aura as MeshInstance3D).material_override as ShaderMaterial
 			mat.set_shader_parameter("flash", _vfx.shield_flash_alpha)
 			aura.scale = Vector3.ONE * 1.1  # tune-ok
@@ -1536,6 +1547,40 @@ func _make_bubble(local_chest: Vector3) -> Node3D:
 	pulse.tween_property(mat, "shader_parameter/base_alpha", _vfx.shield_alpha + _vfx.shield_pulse, _vfx.shield_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
 	pulse.tween_property(mat, "shader_parameter/base_alpha", _vfx.shield_alpha, _vfx.shield_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
 	return bubble
+
+
+## The thin mark of a shield that has one (ShieldEffect.mark), in place of the bubble.
+func _make_shield_mark(look: ShieldMarkLook, local_chest: Vector3) -> Node3D:
+	const ROOM := 1.6  # tune-ok: how much larger the quad is than the hexagon, for the shine
+	var mark := MeshInstance3D.new()
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2.ONE * look.width * ROOM
+	mark.mesh = mesh
+	mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := ShaderMaterial.new()
+	mat.shader = SHIELD_MARK_SHADER
+	for field in ["color", "line", "strength", "crest_share", "shine", "toward_camera"]:
+		mat.set_shader_parameter(field, look.get(field))
+	mat.set_shader_parameter("room", ROOM)
+	mat.set_shader_parameter("flash", 0.0)
+	mark.material_override = mat
+	mark.position = local_chest + Vector3.UP * look.lift
+	mark.set_meta(&"mark", look)
+	mark.scale = Vector3.ONE * look.pop_scale
+	mark.create_tween().tween_property(mark, "scale", Vector3.ONE, look.pop_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	var breath := mark.create_tween().set_loops()
+	for share: float in [1.0 - look.breath, 1.0]:  # tune-ok
+		breath.tween_property(mat, "shader_parameter/strength", look.strength * share, look.breath_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+	return mark
+
+
+func _flash_shield_mark(mark: MeshInstance3D, look: ShieldMarkLook) -> void:
+	var mat := mark.material_override as ShaderMaterial
+	mat.set_shader_parameter("flash", look.flash)
+	mark.scale = Vector3.ONE * look.flash_scale
+	var t := mark.create_tween().set_parallel()
+	t.tween_property(mat, "shader_parameter/flash", 0.0, look.flash_time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	t.tween_property(mark, "scale", Vector3.ONE, look.flash_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## Taunt: a ring on the floor that keeps pulsing outward.

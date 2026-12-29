@@ -40,6 +40,7 @@ More statuses: `StunEffect` (the holder loses its turns, `TURN_SKIPPED` amount 1
 status: removes bad statuses, `count` 0 = all). Their `.tres` files in `content/statuses/` are named
 `placeholder_*` and used by placeholder moves (Liora light/heavy, Mire Gnawer gnaw, Hollow Sentinel
 slam, Kiana heavy).
+A `ShieldEffect` can carry a thin mark (`mark`, a `ShieldMarkLook` from `content/presentation/shield_marks/`); without one it shows the shared ball.
 
 **Shield layers**: `EnemyData.shield_layers` (0 = none). Each hit removes one layer (`LAYER_LOST`) and
 deals `BalanceConfig.layer_damage_multiplier` of its damage. Losing the last layer breaks the enemy

@@ -11,6 +11,8 @@ extends StatusEffect
 ## While this shield lasts, damage taken is lowered by this share (0.2 = 20% less), just before the shields
 ## soak it. Several do not add up: the largest counts.
 @export var damage_reduction: float = 0.0
+## Look only: the thin mark its holder shows while it lasts. Empty = the shared bubble.
+@export var mark: ShieldMarkLook
 
 
 func amount_for(ctx: EffectContext, target: Combatant) -> float:
@@ -47,4 +49,6 @@ func validate() -> PackedStringArray:
 		problems.append("shield multiplier must be above 0")
 	if damage_reduction < 0 or damage_reduction >= 1:
 		problems.append("shield damage_reduction must be from 0 to below 1")
+	if mark != null:
+		problems.append_array(mark.validate())
 	return problems

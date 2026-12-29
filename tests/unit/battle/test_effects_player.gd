@@ -73,3 +73,39 @@ func test_nothing_the_warm_up_draws_is_big_enough_to_see() -> void:
 		assert_float(size).override_failure_message("%s is %.3f m big during the warm-up" % [node, size]).is_less(0.02)
 	assert_int(checked).is_greater(0)
 	await get_tree().create_timer(0.3).timeout
+
+
+func _shielded(fx: EffectsPlayer, effect: ShieldEffect) -> MeshInstance3D:
+	var holder := Node3D.new()
+	add_child(holder)
+	auto_free(holder)
+	fx.status_applied(holder, "hero", effect)
+	return holder.get_child(0) as MeshInstance3D if holder.get_child_count() > 0 else null
+
+
+func test_a_shield_without_a_mark_keeps_the_shared_bubble() -> void:
+	var fx := _player()
+	var bubble := _shielded(fx, load("res://content/statuses/placeholder_shield.tres") as ShieldEffect)
+	assert_object(bubble.mesh).is_instanceof(SphereMesh)
+	assert_object((bubble.material_override as ShaderMaterial).shader).is_same(EffectsPlayer.BUBBLE_SHADER)
+
+
+## Mash's shield shows a thin mark: no ball, it flares when it soaks a hit and goes with the shield.
+func test_a_shield_with_a_mark_shows_flares_and_leaves() -> void:
+	var fx := _player()
+	var effect := load("res://content/statuses/mash_shield.tres") as ShieldEffect
+	assert_object(effect.mark).is_not_null()
+	var mark := _shielded(fx, effect)
+	var mat := mark.material_override as ShaderMaterial
+	assert_object(mark.mesh).is_instanceof(QuadMesh)
+	assert_object(mat.shader).is_same(EffectsPlayer.SHIELD_MARK_SHADER)
+	assert_vector(mark.position).is_equal(Vector3.UP * (fx._config.chest_height + effect.mark.lift))
+	fx.shield_hit("somebody else")
+	assert_float(float(mat.get_shader_parameter("flash"))).is_equal(0.0)
+	fx.shield_hit("hero")
+	assert_float(mat.get_shader_parameter("flash")).is_equal(effect.mark.flash)
+	await get_tree().create_timer(effect.mark.flash_time + 0.1).timeout
+	assert_float(mat.get_shader_parameter("flash")).is_equal_approx(0.0, 0.01)
+	fx.status_removed("hero", effect)
+	await get_tree().create_timer(0.3).timeout
+	assert_bool(is_instance_valid(mark)).is_false()
