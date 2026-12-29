@@ -1,0 +1,391 @@
+"""Writes Mash's ultimate (Lord Camelot) from ONE list of shot times: body recipe, timeline, camera, effect scenes, schedules, holds, sounds.
+Run from anywhere: python3 pipeline/mash/ultimate/build.py , then for the body:
+  tools/anim/move.sh mash try Mash_Ultimate_Camelot --moment ultimate && tools/anim/move.sh mash keep Mash_Ultimate_Camelot
+All times are game seconds from the start of the move. Shots: shot-table.md beside this file. Look and timing, not gameplay."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+SHOW = ROOT / "content/presentation"
+RECIPES = ROOT / "pipeline/mash/recipes"
+FX = ROOT / "assets/effects/mash"
+FPS = 60
+
+START = 0.2  # the picture turns black under the wipe
+SHOUT, RAISE, PLANT, CIRCLE, WALLS, GATE, HOME = 2.1, 2.9, 4.3, 5.05, 6.1, 7.9, 9.7
+STRIKE = 4.45  # the shield's long end hits the floor
+WHITE_GONE = 10.35
+GATE_Z = 4.2  # metres in front of her: the front of the gate
+TOWERS_STAND, WALLS_STAND, FAR_STANDS = 7.05, 7.5, 8.7
+f = lambda s: round(s * FPS)
+
+# ------------------------------------------------------------------ the body: one stance, both feet stay where they are
+CLIP = "Mash_Ultimate_Camelot"
+STANCE = "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle"
+IDLE = "imported/Shared_mydei_idle"
+# hips (x, y, z in metres), then turns in degrees (x forward, y to her left) of hips, spine, chest, head
+WEIGHT = [
+    (0.0, (0, -0.13, 0.05), (0, 0), (12, 0), (5, 0), (-12, 0), "linear"),
+    (1.1, (0, -0.15, 0.06), (0, 0), (14, 0), (6, 0), (-15, 0), "inout"),
+    (2.05, (0, -0.13, 0.05), (0, 0), (12, 0), (5, 0), (-12, 0), "inout"),
+    (2.3, (0, -0.16, 0.11), (0, 0), (17, 0), (7, 0), (-22, 0), "out"),
+    (2.9, (0, -0.15, 0.10), (0, 0), (16, 0), (7, 0), (-20, 0), "inout"),
+    (3.2, (0, -0.24, -0.06), (4, -16), (16, -14), (8, -12), (-14, 24), "inout"),
+    (3.28, (0, -0.25, -0.06), (4, -17), (17, -15), (8, -12), (-15, 26), "linear"),
+    (3.56, (0, 0.02, 0.0), (0, 0), (-5, 0), (-5, 0), (-6, 0), "in"),
+    (3.72, (0, -0.02, 0.0), (0, 0), (-2, 0), (-2, 0), (-4, 0), "out"),
+    (4.2, (0, 0.0, -0.03), (0, 0), (-7, 0), (-6, 0), (2, 0), "inout"),
+    (4.32, (0, 0.02, -0.03), (0, 0), (-8, 0), (-7, 0), (4, 0), "out"),
+    (4.45, (0, -0.24, 0.08), (2, 0), (18, 0), (8, 0), (-14, 0), "in"),
+    (4.55, (0, -0.28, 0.08), (2, 0), (21, 0), (9, 0), (-15, 0), "out"),
+    (5.05, (0, -0.2, 0.05), (0, 0), (14, 0), (6, 0), (-14, 0), "inout"),
+    (5.18, (0, -0.22, -0.08), (0, 0), (4, 0), (2, 0), (-2, 0), "out"),
+    (5.7, (0, -0.16, 0.04), (0, 0), (12, 0), (6, 0), (-16, 0), "inout"),
+    (7.05, (0, -0.15, 0.05), (0, 0), (12, 0), (6, 0), (-16, 0), "inout"),
+    (7.12, (0, -0.19, 0.04), (0, 0), (15, 0), (7, 0), (-18, 0), "out"),
+    (8.4, (0, -0.12, 0.05), (0, 0), (10, 0), (5, 0), (-18, 0), "inout"),
+    (9.7, (0, -0.12, 0.05), (0, 0), (10, 0), (5, 0), (-18, 0), "linear"),
+    (9.71, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear"),
+]
+SLOW = 0.02  # the stance all but stands still: the weight list moves her
+PARTS = [{"clip": STANCE, "from": 0.118, "to": round(0.118 + HOME * SLOW, 4), "speed": SLOW, "planned_speed": SLOW, "blend": 0}, {"clip": IDLE, "to": 0.8}]
+HOLDS = {"drop": ((0.08, 0.52, 0.56), 0, 0, 0), "low_back": ((0.36, -0.36, -0.3), 104, 0, 120)}
+STEER = ["planted cut 0.05", "planted linear 2.95", "low_back in_out 3.2", "low_back linear 3.3", "lift in 3.46", "high out 3.6", "high linear 4.28", "drop cut 4.3", "drop linear 4.33",
+         "planted in %s" % STRIKE, "planted linear %s" % HOME, "free cut %s" % (HOME + 0.02)]
+
+
+def body():
+    lines = ",\n".join("  " + json.dumps(p) for p in PARTS)
+    write(RECIPES / (CLIP + ".move.json"), '{"parts": [\n%s\n], "over": "%s_weight"}\n' % (lines, CLIP))
+    length = round(HOME + 0.8, 3)
+    keys = {"Hips_pos": []} | {n: [] for n in ("Hips", "Spine", "Chest", "Head")}
+    for t, pos, *turns, ease in WEIGHT + [(length, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear")]:
+        keys["Hips_pos"].append([t, *pos, ease])
+        for name, (x, y) in zip(("Hips", "Spine", "Chest", "Head"), turns):
+            keys[name].append([t, x, y, 0, ease])
+    data = {"name": CLIP + "_weight", "about": "Laid over the braced stance (written by pipeline/mash/ultimate/build.py): brace, shout, dip and raise, the drop with the shield, holding against the light.",
+            "length": length, "loop": False, "hold_end": True, "interp": "eased", "base": "stance_relaxed", "keys": keys}
+    write(RECIPES / (CLIP + "_weight.json"), json.dumps(data, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("[ ", "[") + "\n")
+
+
+# ------------------------------------------------------------------ the camera, all from her feet; minus back = in front of her
+# second, back, side (plus = her right), height, height of the look point, look point ahead of her, fov, ease, roll
+LINEAR, IN, OUT, IN_OUT = 0, 1, 2, 5
+CAMERA = [
+    (START, -2.9, -2.9, 0.95, 0.88, 0.25, 40, LINEAR), (SHOUT, -2.45, -2.45, 0.9, 0.92, 0.25, 39, OUT),
+    (SHOUT, -0.75, -1.45, 1.35, 1.3, 0.32, 38, LINEAR), (RAISE, -0.72, -1.2, 1.32, 1.32, 0.28, 37, OUT),
+    (RAISE, -2.6, -2.7, 0.95, 0.95, 0.0, 42, LINEAR), (3.25, -2.6, -2.6, 0.9, 0.9, 0.0, 42, IN_OUT), (3.6, -2.2, -2.1, 0.75, 1.35, 0.1, 43, OUT), (PLANT, -1.75, -1.6, 0.85, 1.62, 0.1, 42, OUT),
+    (PLANT, -2.5, -0.8, 0.28, 0.42, 0.62, 40, LINEAR), (STRIKE, -2.45, -0.78, 0.26, 0.4, 0.62, 40, LINEAR), (STRIKE + 0.04, -2.2, -0.7, 0.2, 0.27, 0.62, 38, LINEAR, 2.5),
+    (STRIKE + 0.1, -2.5, -0.8, 0.27, 0.42, 0.62, 40, LINEAR, -1.2), (STRIKE + 0.2, -2.45, -0.8, 0.27, 0.4, 0.62, 40, OUT, 0.0), (CIRCLE, -2.65, -0.85, 0.3, 0.45, 0.62, 40, LINEAR),
+    (CIRCLE, -3.3, -0.12, 1.05, 1.15, 0.0, 46, LINEAR), (5.2, -3.75, -0.1, 1.05, 1.18, 0.0, 48, OUT), (WALLS, -4.5, 0.0, 1.1, 1.35, 0.0, 50, LINEAR),
+    (TOWERS_STAND, -9.4, 0.0, 1.45, 3.1, 0.0, 61, IN_OUT), (TOWERS_STAND + 0.05, -9.5, 0.0, 1.38, 2.95, 0.0, 61, LINEAR), (TOWERS_STAND + 0.14, -9.6, 0.0, 1.47, 3.2, 0.0, 61, OUT),
+    (GATE, -10.3, 0.0, 1.55, 3.3, 0.0, 62, OUT), (HOME, -9.3, 0.0, 1.5, 3.0, 0.0, 60, IN_OUT),
+]
+
+
+def camera():
+    out = ['[gd_resource type="Resource" script_class="CameraMove" format=3]\n', '[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]',
+           '[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]\n']
+    for i, (t, back, side, height, look, ahead, fov, ease, *roll) in enumerate(CAMERA):
+        out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = 0\nlook_at = 0\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nlook_ahead = %s\nroll_degrees = %s\nfov = %s\npath = 0\nease = %d\n'
+                   % (i, f(t) - f(START), float(back), float(side), height, look, ahead, roll[0] if roll else 0.0, float(fov), ease))
+    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_ult_camelot"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &""\nheroes_only = true\nhides_tags = true\n'
+               % (FPS, ", ".join('SubResource("key_%d")' % i for i in range(len(CAMERA)))))
+    write(SHOW / "camera/moves/mash_ult_camelot.tres", "\n".join(out))
+    rig = SHOW / "camera/camera_rig.tres"
+    text = rig.read_text().replace("mash_ult_wall", "mash_ult_camelot")
+    rig.write_text(text)
+
+
+# ------------------------------------------------------------------ the scenery: one scene, gone at HOME
+FILES, SUBS, NODES, TRACKS = [], [], [], []
+
+
+def file(kind, path, ident):
+    FILES.append('[ext_resource type="%s" path="res://%s" id="%s"]' % (kind, path, ident))
+    return 'ExtResource("%s")' % ident
+
+
+def sub(kind, ident, **props):
+    SUBS.append('[sub_resource type="%s" id="%s"]\n%s\n' % (kind, ident, "\n".join("%s = %s" % p for p in props.items())))
+    return 'SubResource("%s")' % ident
+
+
+def node(name, kind, parent=".", **props):
+    head = '[node name="%s" parent="%s" instance=%s]' % (name, parent, kind) if kind.startswith("Ext") else '[node name="%s" type="%s" parent="%s"]' % (name, kind, parent)
+    NODES.append("\n".join([head] + ["%s = %s" % p for p in props.items()]) + "\n")
+
+
+def at(x, y, z, scale=1.0):
+    return "Transform3D(%s, 0, 0, 0, %s, 0, 0, 0, %s, %s, %s, %s)" % (scale, scale, scale, x, y, z)
+
+
+SMOOTH = lambda t: t * t * (3 - 2 * t)
+SPRING = lambda t: 1 - (1 - t) ** 3 * (1 - 3.2 * t)
+HEAVY = lambda t: t ** 1.7  # stone: starts slowly, still moving when it stops
+
+
+def track(path, *points, ease=None, jump=False):
+    """points: (game second, value). Values are numbers, words or tuples of three."""
+    times, values = [], []
+    for i, (t, v) in enumerate(points):
+        if ease and i and v != points[i - 1][1]:
+            t0, v0 = points[i - 1]
+            for k in range(1, 12):
+                share = ease(k / 12)
+                times.append(t0 + (t - t0) * k / 12)
+                values.append(tuple(a + (b - a) * share for a, b in zip(v0, v)) if isinstance(v, tuple) else v0 + (v - v0) * share)
+        times.append(t)
+        values.append(v)
+    show = lambda v: v if isinstance(v, str) else "Vector3(%.4f, %.4f, %.4f)" % v if isinstance(v, tuple) else repr(round(float(v), 4))
+    TRACKS.append((path, ["%.4f" % max(t - START, 0.0) for t in times], [show(v) for v in values], jump))
+
+
+def particles(name, material, at_, size, amount, life, box, up, speed, gravity, spread=20, one_shot=False, scale=(0.5, 1.0), curve=None, damping=0):
+    quad = sub("QuadMesh", "mesh_" + name, material=material, size="Vector2(%s, %s)" % (size, size))
+    props = {"transform": at(*at_), "cast_shadow": "0", "emitting": "false", "amount": amount, "lifetime": life, "mesh": quad, "emission_shape": 3, "emission_box_extents": "Vector3(%s, %s, %s)" % box,
+             "direction": "Vector3(%s, %s, %s)" % up, "spread": spread, "gravity": "Vector3(0, %s, 0)" % gravity, "initial_velocity_min": speed[0], "initial_velocity_max": speed[1],
+             "scale_amount_min": scale[0], "scale_amount_max": scale[1], "damping_min": damping, "damping_max": damping, "color_ramp": 'SubResource("fade")'}
+    if curve:
+        props["scale_amount_curve"] = curve
+    if one_shot:
+        props |= {"one_shot": "true", "explosiveness": 0.92}
+    node(name, "CPUParticles3D", **props)
+
+
+def scenery():
+    wall = file("PackedScene", "assets/effects/mash/camelot/camelot_wall.tscn", "wall")
+    bay = file("PackedScene", "assets/effects/mash/camelot/camelot_bay.tscn", "bay")
+    ring = file("PackedScene", "assets/effects/mash/camelot/camelot_circle.glb", "ring")
+    night = file("Shader", "assets/effects/mash/camelot/night.gdshader", "night")
+    pool = file("Shader", "assets/effects/mash/camelot/pool.gdshader", "pool")
+    light = file("Shader", "assets/effects/mash/camelot/light.gdshader", "light")
+    soft = file("Shader", "assets/effects/mash/camelot/soft.gdshader", "soft")
+    glow = lambda ident, colour, power=2.0: sub("ShaderMaterial", ident, shader=soft, **{"shader_parameter/colour": colour, "shader_parameter/power": power, "shader_parameter/strength": "0.0"})
+    sub("Gradient", "fade", offsets="PackedFloat32Array(0, 0.15, 0.6, 1)", colors="PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)")
+    # sky and floor
+    sky = sub("ShaderMaterial", "m_night", shader=night, render_priority=-100, **{"shader_parameter/lift": "0.0", "shader_parameter/streaks": "0.0", "shader_parameter/violet": "0.0"})
+    node("Night", "MeshInstance3D", mesh=sub("SphereMesh", "ball", radius=70.0, height=140.0, radial_segments=32, rings=16), material_override=sky, cast_shadow=0, extra_cull_margin=200.0)
+    ground = sub("ShaderMaterial", "m_pool", shader=pool, **{"shader_parameter/blue": "0.0", "shader_parameter/white": "0.0", "shader_parameter/wave": "0.0", "shader_parameter/reach": "2.2"})
+    node("Ground", "MeshInstance3D", mesh=sub("PlaneMesh", "plane", size="Vector2(140, 140)"), material_override=ground, cast_shadow=0, transform=at(0, 0.0, 0))
+    night_, ground_ = "Night:material_override:shader_parameter/", "Ground:material_override:shader_parameter/"
+    track(night_ + "streaks", (START, 0), (SHOUT - 0.01, 0), (SHOUT, 1), (RAISE - 0.01, 1), (RAISE, 0))
+    track(night_ + "lift", (START, 0.0), (RAISE - 0.01, 0), (RAISE, 0.5), (STRIKE, 0.6), (CIRCLE, 0.9), (WALLS, 0.55), (HOME, 0.75))
+    track(night_ + "violet", (START, 0), (FAR_STANDS, 0), (9.1, 1), (HOME, 1), ease=SMOOTH)
+    track(ground_ + "blue", (START, 0.2), (0.9, 1), (SHOUT - 0.01, 0.9), (SHOUT, 0.4), (RAISE, 0.35), (PLANT, 0.35), (STRIKE, 0.35), (STRIKE + 0.05, 1.7), (CIRCLE, 1.4), (HOME, 1.5))
+    track(ground_ + "reach", (START, 1.5), (0.9, 2.2), (STRIKE, 2.2), (CIRCLE, 3.6), (WALLS, 3.4), (HOME, 4.0))
+    track(ground_ + "white", (START, 0), (STRIKE, 0), (STRIKE + 0.04, 1.5), (4.8, 1.0), (CIRCLE + 0.4, 0.5), (WALLS, 0.12), (HOME, 0.12))
+    track(ground_ + "wave", (START, 0), (STRIKE, 0), (5.2, 9), (5.21, 0))
+    # lamps: hers from below, the sun of the stone, the far end
+    node("FootLamp", "OmniLight3D", transform=at(0.2, 0.35, 1.0), light_color="Color(0.3, 0.62, 1, 1)", light_energy=0.0, omni_range=3.5, light_specular=0.2)
+    track("FootLamp:light_energy", (START, 0.2), (0.9, 1.2), (STRIKE, 0.7), (STRIKE + 0.05, 4.5), (CIRCLE, 2.2), (CIRCLE + 0.06, 5.0), (WALLS, 2.0), (HOME, 2.0))
+    node("StoneLamp", "OmniLight3D", transform=at(0, 5.0, GATE_Z + 9.0), light_color="Color(1, 0.96, 0.98, 1)", light_energy=0.0, omni_range=22.0, omni_attenuation=0.5, light_specular=0.0)
+    track("StoneLamp:light_energy", (START, 0), (WALLS, 0), (TOWERS_STAND, 2.2), (GATE, 3.0), (HOME, 3.2))
+    node("GateLamp", "OmniLight3D", transform=at(0, 2.2, 0.8), light_color="Color(0.3, 0.7, 1, 1)", light_energy=0.0, omni_range=9.0, light_specular=0.0)
+    track("GateLamp:light_energy", (START, 0), (WALLS, 0), (TOWERS_STAND, 5), (FAR_STANDS, 5), (HOME, 3))
+    node("FarLamp", "OmniLight3D", transform=at(0, 2.4, GATE_Z - 10.6), light_color="Color(0.35, 0.75, 1, 1)", light_energy=0.0, omni_range=13.0, light_specular=0.0)
+    track("FarLamp:light_energy", (START, 0), (GATE - 0.3, 0), (FAR_STANDS, 9), (9.1, 11), (HOME, 26))
+    track("FarLamp:light_color", (START, "Color(0.35, 0.75, 1, 1)"), (FAR_STANDS, "Color(0.35, 0.75, 1, 1)"), (9.1, "Color(0.85, 0.4, 1, 1)"), (HOME, "Color(1, 0.7, 0.95, 1)"))
+    # sparks round her, dust and splinters of light where the shield strikes
+    spark, dust = glow("m_spark", "Color(0.25, 0.65, 1, 1)", 3.0), glow("m_dust", "Color(0.42, 0.6, 0.95, 1)", 1.4)
+    for m, v in (("m_spark", 2.5), ("m_dust", 0.32)):
+        i = next(i for i, s in enumerate(SUBS) if 'id="%s"' % m in s)
+        SUBS[i] = SUBS[i].replace("shader_parameter/strength = 0.0", "shader_parameter/strength = %s" % v)
+    grow = sub("Curve", "grow", _data="[Vector2(0, 0.4), 0.0, 2.0, 0, 0, Vector2(1, 1), 0.3, 0.0, 0, 0]", point_count=2)
+    particles("Sparks", spark, (0, 0.5, 0.2), 0.07, 40, 2.2, (1.6, 0.4, 1.4), (0, 1, 0), (0.15, 0.6), 0.1)
+    particles("Splinters", spark, (0, 0.1, 0.65), 0.06, 40, 0.7, (0.3, 0.05, 0.2), (0, 1, 0.2), (1.5, 4.5), -5, 70, True)
+    particles("StrikeDust", dust, (0, 0.12, 0.65), 0.9, 26, 0.9, (0.35, 0.05, 0.25), (0, 0.25, 0), (0.8, 2.6), 0.2, 180, True, curve=grow, damping=2.5)
+    particles("Snow", spark, (0, 3.0, 5.0), 0.08, 70, 3.0, (6.5, 3.0, 4.0), (0, 1, 0), (0.1, 0.5), 0.05)
+    track("Sparks:emitting", (START, "true"), (HOME, "true"), jump=True)
+    for name, t in (("Splinters", STRIKE), ("StrikeDust", STRIKE), ("Snow", WALLS + 0.4)):
+        track(name + ":emitting", (START, "false"), (t, "true"), jump=True)
+    # the white where the shield stands, and the circle that springs out of it
+    square = sub("QuadMesh", "square", size="Vector2(1, 1)")
+    glow("m_strike", "Color(0.75, 0.9, 1, 1)", 2.2)
+    node("Strike", "MeshInstance3D", mesh=square, material_override='SubResource("m_strike")', cast_shadow=0, transform=at(0, 0.12, 0.8, 3.0))
+    track("Strike:material_override:shader_parameter/strength", (START, 0), (STRIKE, 0), (STRIKE + 0.04, 2.4), (4.7, 1.1), (CIRCLE - 0.01, 1.3), (CIRCLE, 3.2), (CIRCLE + 0.35, 0.8), (WALLS, 0.35), (HOME, 0.4))
+    track("Strike:position:y", (START, 0.12), (CIRCLE - 0.01, 0.12), (CIRCLE, 1.1))
+    round_ = sub("ShaderMaterial", "m_round", shader=light, **{"shader_parameter/strength": "0.0", "shader_parameter/boost": 0.9, "shader_parameter/cover": 0.7})
+    node("Round", ring, transform=at(0, 1.3, 0.95, 0.3), visible="false")
+    NODES.append('[node name="Mesh" parent="Round" index="0"]\nmaterial_override = %s\ncast_shadow = 0\n' % round_)
+    track("Round:visible", (START, "false"), (CIRCLE + 0.02, "true"), jump=True)
+    track("Round/Mesh:material_override:shader_parameter/strength", (START, 0), (CIRCLE + 0.02, 0), (CIRCLE + 0.08, 2.6), (CIRCLE + 0.4, 1.1), (HOME, 1.2))
+    track("Round:scale", (CIRCLE, (0.08,) * 3), (CIRCLE + 0.42, (0.46,) * 3), ease=SPRING)
+    track("Round:rotation", (CIRCLE, (0, 0, -0.9)), (CIRCLE + 0.42, (0, 0, 0)), (HOME, (0, 0, 0.8)), ease=None)
+    # the castle
+    node("Castle", wall, transform=at(0, 0, GATE_Z), visible="false")
+    track("Castle:visible", (START, "false"), (WALLS, "true"), jump=True)
+    for hidden in ("MagicCircle", "Blaze"):
+        track("Castle/%s:visible" % hidden, (START, "false"), jump=True)
+    for name, x in (("LeftFar", -9.75), ("RightFar", 6.55), ("LeftEnd", -12.95), ("RightEnd", 9.75)):
+        node(name, bay, transform=at(x, 0, GATE_Z), visible="false")
+        track(name + ":visible", (START, "false"), (WALLS, "true"), jump=True)
+
+    def rise(part, a, b, meshes, high=9.0, low=-3.0):
+        track(part + ":position:y", (START, low), (a, low), (b, 0.0), ease=HEAVY)
+        for mesh in meshes:
+            track("%s/%s:instance_shader_parameters/formed" % (part, mesh) if mesh else part + ":instance_shader_parameters/formed", (START, 0.0), (a, 0.0), (b + 0.25, high + 3.0))
+
+    both = ("Span/Mesh", "Pillar/Mesh")
+    for side in ("Left", "Right"):
+        rise("Castle/Gate/Tower" + side, WALLS, TOWERS_STAND, ["Mesh"])
+        rise("Castle/Wall%s/Bay1" % side, WALLS + 0.2, TOWERS_STAND + 0.2, both)
+        rise(side + "Far", WALLS + 0.35, TOWERS_STAND + 0.35, both)
+        rise(side + "End", WALLS + 0.45, WALLS_STAND, both)
+        for i in range(4):
+            rise("Castle/Corridor/%s/Bay%d" % (side, i + 1), 6.9 + 0.22 * i, 7.5 + 0.22 * i, both)
+    rise("Castle/Corridor/FarEnd", GATE, FAR_STANDS, ["Mesh"], low=0.0)
+    track("Castle/Corridor/FarGlow/Mesh:material_override:shader_parameter/strength", (START, 0), (FAR_STANDS, 0), (9.1, 1.2), (HOME, 3.5))
+    for name, x in (("FootLeft", 2.9), ("FootRight", -2.9)):
+        particles(name, dust, (x, 0.2, GATE_Z + 0.7), 1.5, 22, 1.3, (1.9, 0.1, 0.4), (0, 0.4, 0.6), (0.5, 1.8), 0.15, 70, True, curve=grow, damping=1.5)
+        track(name + ":emitting", (START, "false"), (TOWERS_STAND, "true"), jump=True)
+    glow("m_far", "Color(0.3, 0.7, 1, 1)", 1.8)
+    node("FarHaze", "MeshInstance3D", mesh=square, material_override='SubResource("m_far")', cast_shadow=0, transform=at(0, 2.6, GATE_Z - 12.2, 11.0))
+    track("FarHaze:material_override:shader_parameter/strength", (START, 0), (WALLS + 0.6, 0), (GATE, 0.8), (FAR_STANDS, 1.5), (9.1, 1.3), (HOME, 5.0))
+    track("FarHaze:material_override:shader_parameter/colour", (START, "Color(0.12, 0.6, 1, 1)"), (FAR_STANDS, "Color(0.12, 0.6, 1, 1)"), (9.1, "Color(0.75, 0.3, 1, 1)"), (HOME, "Color(1, 0.75, 0.95, 1)"))
+    track("FarHaze:scale", (START, (11.0,) * 3), (9.0, (11.0,) * 3), (HOME, (26.0,) * 3), ease=SMOOTH)
+    scene(FX / "camelot/lord_camelot.tscn", "LordCamelot", HOME - START, ["Round"])
+
+
+def white():
+    soft = file("Shader", "assets/effects/mash/camelot/white.gdshader", "white")
+    m = sub("ShaderMaterial", "m_white", shader=soft, render_priority=127, **{"shader_parameter/share": "0.0", "shader_parameter/colour": "Color(1, 0.86, 0.97, 1)"})
+    node("Sheet", "MeshInstance3D", mesh=sub("QuadMesh", "sheet", size="Vector2(2, 2)"), material_override=m, cast_shadow=0, extra_cull_margin=16000.0)
+    track("Sheet:material_override:shader_parameter/share", (START, 0), (8.95, 0), (HOME - 0.05, 1), (HOME + 0.08, 1), (WHITE_GONE, 0), ease=SMOOTH)
+    track("Sheet:material_override:shader_parameter/colour", (START, "Color(1, 0.8, 0.97, 1)"), (9.3, "Color(1, 0.8, 0.97, 1)"), (HOME - 0.05, "Color(1, 1, 1, 1)"))
+    scene(FX / "camelot/lord_camelot_white.tscn", "LordCamelotWhite", WHITE_GONE - START, [])
+
+
+def scene(path, name, length, editable):
+    rows = ["length = %.3f" % length]
+    for i, (where, times, values, jump) in enumerate(TRACKS):
+        rows.append('tracks/%d/type = "value"\ntracks/%d/imported = false\ntracks/%d/enabled = true\ntracks/%d/path = NodePath("%s")\ntracks/%d/interp = 1\ntracks/%d/loop_wrap = false\ntracks/%d/keys = {\n"times": PackedFloat32Array(%s),\n"transitions": PackedFloat32Array(%s),\n"update": %d,\n"values": [%s]\n}'
+                    % (i, i, i, i, where, i, i, i, ", ".join(times), ", ".join(["1"] * len(times)), 1 if jump else 0, ", ".join(values)))
+    SUBS.append('[sub_resource type="Animation" id="play"]\n%s\n' % "\n".join(rows))
+    SUBS.append('[sub_resource type="AnimationLibrary" id="library"]\n_data = {\n&"play": SubResource("play")\n}\n')
+    NODES.append('[node name="Clock" type="AnimationPlayer" parent="."]\nlibraries = {\n&"": SubResource("library")\n}\nautoplay = &"play"\n')
+    text = "[gd_scene format=3]\n\n" + "\n".join(FILES) + "\n\n" + "\n".join(SUBS) + '\n[node name="%s" type="Node3D"]\n\n' % name + "\n".join(NODES)
+    text += "".join('\n[editable path="%s"]' % e for e in editable) + "\n"
+    write(path, text)
+    for each in (FILES, SUBS, NODES, TRACKS):
+        each.clear()
+
+
+def schedule(name, scene_path, seconds, attach, hide_arena, offset):
+    write(SHOW / "fx_schedules" / (name + ".tres"), '''[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://%s" id="scene"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("scene")
+start = 0.0
+seconds = %.4f
+attach = %d
+offset = Vector3(%s, %s, %s)
+upright = %s
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0")])
+hide_arena = %s
+''' % (scene_path, seconds, attach, *offset, "true" if attach == 0 else "false", "true" if hide_arena else "false"))
+
+
+# ------------------------------------------------------------------ sounds: real game files only. key: (file, dB, extra lines)
+SFX = "res://assets/audio/"
+SOUNDS = {
+    "mash_ult_glow": ("sfx/shared/Ev_sfx_avatar_skill_cast_fuxuan_01.ogg", -8.0, ""),
+    "mash_ult_plant": ("madara/sfx/ult_touch.ogg", 0.0, ""),
+    "mash_ult_circle": ("sfx/shared/Ev_sfx_avatar_skill_cast_fuxuan_02.ogg", -3.0, ""),
+    "mash_ult_rise": ("madara/sfx/ult_sink.ogg", -5.0, ""),
+    "mash_ult_stand": ("madara/sfx/ult_land.ogg", -5.0, ""),
+    "mash_ult_stones": ("madara/sfx/ult_crumbs.ogg", -13.0, ""),
+    "mash_ult_light": ("sfx/shared/Ev_sfx_avatar_ultra_skill_cast_natasha_01.ogg", -5.0, ""),
+}
+
+
+def sounds():
+    path = ROOT / "content/audio/sounds/mash.tres"
+    text = path.read_text()
+    text = re.sub(r'\[sub_resource type="Resource" id="mash_ult_[a-z_]+"\]\n(?:[^\n]+\n)+\n', "", text)
+    text = re.sub(r', SubResource\("mash_ult_[a-z_]+"\)', "", text)
+    entry = re.search(r'entry\.gd" id="([^"]+)"', text) or re.search(r'sound[a-z_]*\.gd" id="([^"]+)"', text)
+    new = "".join('[sub_resource type="Resource" id="%s"]\nscript = ExtResource("%s")\nkey = &"%s"\npath = "%s%s"\nvolume_db = %s\n%s\n' % (n, ENTRY or entry[1], n, SFX, p, db, more) for n, (p, db, more) in SOUNDS.items())
+    head, tail = text.split("[resource]\n")
+    tail = re.sub(r"(\nsounds = [^\n]*)\]\)", lambda m: m[1] + "".join(', SubResource("%s")' % n for n in SOUNDS) + "])", tail)
+    path.write_text(head + new + "[resource]\n" + tail)
+
+
+ENTRY = "2_ent"
+
+# ------------------------------------------------------------------ the timeline
+name = lambda n: 'name = &"%s"' % n
+face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
+gust = lambda way, amount, seconds: 'name = &"%s"\namount = %s\nwho = 1\nframes = %d' % (way, amount, f(seconds))
+CUES = [
+    (0.0, "charge", ""), (0.0, "takeover", ""), (0.0, "music", name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.4", "back 0.3")' % f(HOME)),
+    (0.0, "steer", "who = 1\npath = PackedStringArray(%s)" % ", ".join('"%d %s %s"' % (f(float(s.split()[2])), s.split()[0], s.split()[1]) for s in STEER)),
+    (START - 0.02, "clip", name("custom/" + CLIP)),
+    (START, "fx_schedule", name("mash_ultimate_camelot")), (START, "fx_schedule", name("mash_ultimate_white")), (START, "camera_move", name("mash_ult_camelot")),
+    (START, "face", face("focused", "target")), (START + 0.1, "banner", name("in")), (SHOUT - 0.35, "banner", name("out")),
+    (0.15, "sfx", name("mash_ult_glow")), (0.5, "gust", gust("up", 0.4, 1.4)), (0.9, "sfx", name("mash_vo_ult")),
+    (SHOUT, "face", face("shout", "target")), (SHOUT, "gust", gust("away", 0.8, 0.8)),
+    (RAISE, "face", face("focused", "target")), (3.3, "sfx", name("swing_heavy")), (3.4, "gust", gust("up", 0.6, 0.6)),
+    (3.95, "sfx", name("mash_vo_ult_name")), (3.95, "face", face("shout", "target")),
+    (STRIKE, "sfx", name("mash_ult_plant")), (STRIKE, "sfx", name("mash_shield_ring")), (STRIKE, "gust", gust("up", 1.0, 0.7)),
+    (4.9, "face", face("focused", "target")),
+    (CIRCLE, "sfx", name("mash_ult_circle")), (CIRCLE, "gust", gust("away", 0.9, 0.9)),
+    (WALLS - 0.5, "sfx", name("mash_ult_rise")), (TOWERS_STAND, "sfx", name("mash_ult_stand")), (WALLS_STAND + 0.2, "sfx", name("mash_ult_stones")),
+    (8.9, "sfx", name("mash_ult_light")),
+    (HOME, "lights_up", ""), (HOME, "return", ""), (HOME, "camera_shot", name("idle")),
+]
+BEATS = [("brace", 0, SHOUT), ("shout", SHOUT, RAISE), ("raise", RAISE, PLANT), ("plant", PLANT, CIRCLE), ("circle", CIRCLE, WALLS), ("walls", WALLS, GATE), ("gate", GATE, HOME), ("contact", HOME, HOME), ("return", HOME, HOME + 0.7)]
+COLORS = ["0.35, 0.5, 0.9", "0.9, 0.55, 0.2", "0.2, 0.75, 0.85", "0.9, 0.25, 0.25", "0.6, 0.35, 0.8", "0.35, 0.75, 0.4"]
+
+
+def timeline():
+    out = ['[gd_resource type="Resource" script_class="MoveTimeline" format=3]\n']
+    out += ['[ext_resource type="Script" path="res://game/content_types/%s.gd" id="%d"]' % (s, i) for i, s in enumerate(["move_timeline", "timeline_beat", "timeline_cue"], 1)] + [""]
+    for i, (n, a, b) in enumerate(BEATS):
+        out.append('[sub_resource type="Resource" id="beat_%d"]\nscript = ExtResource("2")\nname = &"%s"\nstart_frame = %d\nend_frame = %d\ncolor = Color(%s, 1)\n' % (i, n, f(a), f(b), COLORS[i % 6]))
+    cues = sorted(CUES, key=lambda c: c[0])
+    for i, (t, kind, extra) in enumerate(cues):
+        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = 0\n%s' % (i, f(t) - f(HOME), kind, extra + "\n" if extra else ""))
+    refs = lambda word, n: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(n))
+    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_ultimate"\nfps = %d\ncontact_frame = %d\nhits_in_turn = true\nbeats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])\n'
+               % (FPS, f(HOME), refs("beat", len(BEATS)), refs("cue", len(cues))))
+    write(SHOW / "timelines/mash_ultimate.tres", "\n".join(out))
+
+
+def holds():
+    path = SHOW / "weapon_holds/mash.tres"
+    text = path.read_text()
+    for n, (place, yaw, tilt, roll) in HOLDS.items():
+        block = '[sub_resource type="Resource" id="%s"]\nscript = ExtResource("hold")\nplace = Vector3(%s, %s, %s)\nyaw = %s\ntilt = %s\nroll = %s\n\n' % (n, *place, float(yaw), float(tilt), float(roll))
+        old = re.compile(r'\[sub_resource type="Resource" id="%s"\]\n.*?\n\n' % n, re.S)
+        if old.search(text):
+            text = old.sub(lambda _: block, text)
+        else:
+            text = text.replace("[resource]\n", block + "[resource]\n", 1)
+            text = re.sub(r'(: SubResource\("\w+"\))\n\}\)', lambda m: '%s,\n&"%s": SubResource("%s")\n})' % (m[1], n, n), text, count=1)
+    path.write_text(text)
+
+
+def write(path, text):
+    path.write_text(text)
+    print("wrote", path.relative_to(ROOT))
+
+
+body()
+camera()
+scenery()
+white()
+schedule("mash_ultimate_camelot", "assets/effects/mash/camelot/lord_camelot.tscn", HOME - START, 0, True, (0, 0, 0))
+schedule("mash_ultimate_white", "assets/effects/mash/camelot/lord_camelot_white.tscn", WHITE_GONE - START, 5, False, (0, 0, -0.5))
+sounds()
+timeline()
+holds()

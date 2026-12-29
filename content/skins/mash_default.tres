@@ -31,7 +31,7 @@ move_anims = {
 &"mash_basic": [&"custom/Mash_Basic_ShieldStrike"],
 &"mash_light": [&"custom/Mash_Light_CombatTechnique"],
 &"mash_heavy": [&"custom/Mash_Heavy_ShieldSlam"],
-&"mash_ultimate": [&"imported/Shared_mydei_ultimate"]
+&"mash_ultimate": [&"custom/Mash_Ultimate_Camelot"]
 }
 timelines = {
 &"mash_ultimate": ExtResource("tl_ult"),

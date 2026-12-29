@@ -6,3 +6,4 @@
 [resource]
 shader = ExtResource("1")
 shader_parameter/stone_map = ExtResource("2")
+shader_parameter/foot_fade = 0.9

@@ -72,7 +72,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/past_foe.tres" id="past_foe"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/walk_side.tres" id="walk_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/gintoki_ult.tres" id="gintoki_ult"]
-[ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_ult_wall.tres" id="mash_ult_wall"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_ult_camelot.tres" id="mash_ult_camelot"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_light.tres" id="mash_light"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_basic.tres" id="mash_basic"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_sign.tres" id="madara_ult_sign"]
@@ -109,7 +109,7 @@ shots = Dictionary[StringName, ExtResource("8")]({
 &"cut_home": ExtResource("cut_home")
 })
 moves = Dictionary[StringName, ExtResource("9")]({
-&"mash_ult_wall": ExtResource("mash_ult_wall"),
+&"mash_ult_camelot": ExtResource("mash_ult_camelot"),
 &"mash_light": ExtResource("mash_light"),
 &"mash_basic": ExtResource("mash_basic"),
 &"mash_slam_leap": ExtResource("mash_slam_leap"),

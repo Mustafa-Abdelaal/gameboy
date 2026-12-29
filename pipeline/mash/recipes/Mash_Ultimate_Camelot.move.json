@@ -1,0 +1,4 @@
+{"parts": [
+  {"clip": "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle", "from": 0.118, "to": 0.312, "speed": 0.02, "planned_speed": 0.02, "blend": 0},
+  {"clip": "imported/Shared_mydei_idle", "to": 0.8}
+], "over": "Mash_Ultimate_Camelot_weight"}

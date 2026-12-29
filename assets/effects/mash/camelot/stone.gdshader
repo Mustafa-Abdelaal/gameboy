@@ -16,6 +16,7 @@ uniform float cast_shadow = 0.35; // how strong the sun's thrown shadows are (1 
 uniform float joint_strength = 0.16; // the thin lines between the blocks
 uniform float joint_top = 5.6;
 uniform vec3 cloth_glow : source_color = vec3(0.23, 0.26, 0.64); // the cloudy pattern in the violet cloth
+instance uniform float formed = 1000.0; // up to this height (metres) the part is built, out of blocks of light; 1000 = finished stone
 uniform float foot_fade = 0.0;    // metres over which the wall's foot sinks into black (0 = off)
 
 varying vec3 at;
@@ -75,6 +76,12 @@ void fragment() {
 	if (foot_fade > 0.0) {
 		colour *= smoothstep(0.0, foot_fade, at.y);
 	}
+	vec3 block = floor(at / 0.42 + 0.01);
+	float turn_of_block = at.y + 2.2 * hash(vec2(block.x + 7.0 * block.z, block.y));
+	if (turn_of_block > formed) {
+		discard;
+	}
+	EMISSION = mix(vec3(0.05, 0.45, 1.0), vec3(1.3, 1.5, 1.6), smoothstep(2.2, 0.4, formed - turn_of_block)) * smoothstep(3.0, 0.3, formed - turn_of_block);
 	ALBEDO = colour * tint;
 	ROUGHNESS = 1.0;
 }
