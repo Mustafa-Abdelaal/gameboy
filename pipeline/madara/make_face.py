@@ -1,7 +1,8 @@
 """Gives Madara a face that moves. His model has a real mouth (teeth, tongue, a dark inside) and real eyelids, but nothing that
 moves them; this script makes the face shapes (a face shape is a saved second position of the face, mixed in from 0 to 1).
 Run it with pipeline/madara/make_face.sh. It reads pipeline/madara/work/madara_before_face.glb (the model without
-shapes) and writes assets/characters/madara/madara.glb. The skeleton, the weights, the pictures and the look at rest stay the same.
+shapes) and writes assets/characters/madara/madara.glb. The skeleton, the weights and the pictures stay the same;
+new at rest are a drawn mouth line (`mouth_line`) and plain skin over his nose (`plain_skin`).
 Which shapes make which expression: pipeline/madara/face_shapes.json.
 
 How: a few points are told where to go (the rim of the eyelid, the brow, the lips, the chin), some are told to stay (hairline,
@@ -18,6 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../
 from glb import G  # noqa: E402
 from shapes_core import normals, smooth  # noqa: E402
 
+LINE_THICK = 2.0                     # the drawn line of his shut mouth, in the middle; it gets thinner to the corners
 SKIN, HAIR, BLACK, GUMS = (231, 186, 165), (63, 76, 93), (0, 0, 0), (132, 60, 77)
 MOUTH_X = 21.6                       # half the width of his mouth
 SLIT_Y = 1573.9                      # height of the line between his lips
@@ -226,13 +228,12 @@ class Face:
         a = np.radians(degrees); y, z = p[:, 1] - JAW_HINGE[0], p[:, 2] - JAW_HINGE[1]
         return np.stack([np.zeros(len(p)), y * np.cos(a) - z * np.sin(a) - y, y * np.sin(a) + z * np.cos(a) - z], 1)
 
-    def mouth(self, open=0.0, up=0.0, down=0.0, corner=(0, 0), corner_r=None, chin=0.85, teeth_up=0.0, teeth_low=0.0, tongue=0.0, back=0.0, round=0.0, press=0.0, pout=0.0, squeeze=0.0, hide=0.0, full=0.55, bend=2.2, line=0.0):
+    def mouth(self, open=0.0, up=0.0, down=0.0, corner=(0, 0), corner_r=None, chin=0.85, teeth_up=0.0, teeth_low=0.0, tongue=0.0, back=0.0, round=0.0, press=0.0, pout=0.0, squeeze=0.0, hide=0.0, full=0.55, bend=2.2):
         """open: degrees the jaw turns. up / down: mm the lips part on top of that. corner: (out, up) mm of the corners, corner_r: the
         same for his right one. teeth_up / teeth_low: mm the rows rise. back: mm they sink. round: share the mouth gets narrower.
         press: share of the slit that closes. squeeze: share the teeth
         get narrower, so none shows at the corners of a shut mouth. full: how boxy the opening is (small = boxy).
-        bend: how late along the lip the corner's pull starts (small = one long curve from the middle). line: mm the lips part along his
-        left half only: a raised corner presses them shut there, and its dark end then floats loose from the rest of the mouth line.
+        bend: how late along the lip the corner's pull starts (small = one long curve from the middle).
         hide: share the lower teeth shrink into a small lump behind the lip; standing tall they show as one loose fang from above."""
         m, X = self.m, self.m.X; x, y, z = X.T
         value = np.zeros((len(X), 3)); fixed = self.still.copy()
@@ -249,7 +250,6 @@ class Face:
             v[:, 0] += side[k] * out[k] * t[k] - round * x[k]
             v[:, 1] += lift[k] * e
             v[:, 2] += pout * bow[k] - 0.35 * np.maximum(out[k], 0) * e
-            v[:, 1] += np.where(x[k] > 0, line, 0) * smooth(t[k] / 0.25) * (1 - smooth((t[k] - 0.7) / 0.3)) * (w_up - 0.5)
             if press:
                 gap = np.interp(np.abs(x[k]), self.slit[0], self.slit[1]); low_y = np.interp(np.abs(x[k]), self.slit[0], self.slit[2])
                 near = smooth(1 - np.abs(y[k] - SLIT_Y) / 8.0)
@@ -280,6 +280,61 @@ class Face:
         return self.slit
 
 
+def plain_skin(m):
+    """68 triangles over the bridge of his nose point at the METAL cell of the colour sheet (same colour, other shine): a grey patch
+    with a hard edge and a gleam in it. They get the cell of the rest of his skin."""
+    from PIL import Image
+    light = np.array(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/characters/madara/toon/T_CHR_Madara_BC_light.png")).convert("RGBA"))
+    uv = m.b["TEXCOORD_0"]; h, w = light.shape[:2]; mid = uv[m.f].mean(1) % 1
+    metal = light[(mid[:, 1] * h).astype(int), (mid[:, 0] * w).astype(int)][:, 0] == 0; skin = m.faces(SKIN)
+    points = np.unique(m.f[skin & metal]); good = mid[skin & ~metal]
+    uv[points] = good[((good - np.median(good, 0)) ** 2).sum(1).argmin()]
+    print("plain skin: %d triangles" % (skin & metal).sum())
+
+
+def mouth_line(face, shapes):
+    """The line of his shut mouth as a strip of black skin on the edge of the upper lip. Without it a shut mouth is only a fold, and the
+    ink outline draws a fold as a few loose specks. It follows the upper lip in every shape; the smirk also gets a small hook at its end."""
+    m = face.m; X = m.X; k = np.flatnonzero(face.lips & (X[:, 2] > 80) & (face.isup > 0.6)); edge = []
+    for a in np.arange(-MOUTH_X, MOUTH_X + 0.1, MOUTH_X / 6):
+        near = k[np.abs(X[k, 0] - a) < 1.9]
+        if len(near): edge.append(near[X[near, 1].argmin()])
+    edge = np.array(sorted(set(edge), key=lambda i: X[i, 0])); ex = X[edge, 0]
+    wide = MOUTH_X + 1.4; x = np.linspace(-wide, wide, 27); t = np.abs(x) / wide          # just past the corners: the red inside shows there
+    y = np.interp(x, ex, X[edge, 1]); y = np.polyval(np.polyfit(x, y, 4), x) - 0.4 - 0.4 * t ** 4
+    half = LINE_THICK / 2 * (1 - 0.6 * t ** 3)
+    follow = lambda d: np.stack([np.interp(x, ex, d[edge, a]) for a in range(3)], 1)
+    # in front of the skin as it stands with the lips shut
+    shut = shapes["Lips_Shut"][0]; Y = X + shut; tri = Y[m.T[face.skin[m.T[:, 0]]]]
+    tri = tri[(tri[:, :, 2].min(1) > 60) & (np.abs(tri[:, :, 1] - SLIT_Y).min(1) < 12)]
+    def front(px, py):
+        a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+        n = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (b[:, 1] - a[:, 1]); n = np.where(np.abs(n) < 1e-9, 1e-9, n)
+        u = ((px - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (py - a[:, 1])) / n
+        v = ((b[:, 0] - a[:, 0]) * (py - a[:, 1]) - (px - a[:, 0]) * (b[:, 1] - a[:, 1])) / n
+        hit = (u >= 0) & (v >= 0) & (u + v <= 1)
+        return (a[hit, 2] + u[hit] * (b - a)[hit, 2] + v[hit] * (c - a)[hit, 2]).max() if hit.any() else 0.0        # 0: exactly between the lips
+    move = follow(shut); rows = [np.stack([x, y + up * half, np.zeros(len(x))], 1) for up in (1, -1)]
+    z = np.max([[front(p[0] + q[0], p[1] + q[1] + e) for p, q in zip(r, move)] for r in rows for e in (-0.8, 0, 0.8)], 0)
+    z = np.convolve(np.pad(z, 1, "edge"), [0.25, 0.5, 0.25], "valid"); z = np.maximum(z, 0) + 0.5 - move[:, 2]
+    for r in rows: r[:, 2] = z
+    new = np.vstack(rows); n = len(x); old, points = len(X), len(m.b["POSITION"])
+    a = np.arange(n - 1); f = np.vstack([np.stack([a, a + n, a + n + 1], 1), np.stack([a, a + n + 1, a + 1], 1)])
+    seen = [np.flatnonzero(m.at == edge[np.abs(ex - q).argmin()])[0] for q in x] * 2      # the point whose bones it follows
+    black = m.b["TEXCOORD_0"][m.f[m.faces(BLACK) & face.skin[m.T[:, 0]]][0, 0]]
+    add = {"POSITION": new / 1000, "NORMAL": m.b["NORMAL"][seen] * 0 + [0, 0, 1], "TEXCOORD_0": np.tile(black, (2 * n, 1))}
+    for key, v in m.b.items():
+        m.b[key] = np.concatenate([v, (add[key] if key in add else v[seen]).astype(v.dtype)])
+    m.f = np.vstack([m.f, f + points]); m.at = np.concatenate([m.at, old + np.arange(2 * n)]); m.X = np.vstack([X, new])
+    out = {}
+    for name, (d, e) in shapes.items():
+        g = follow(d)
+        if name == "Mouth_Smirk":
+            hook = smooth((x / wide - 0.72) / 0.28); g[:, 0] += 1.6 * hook; g[:, 1] += 0.5 * hook
+        out[name] = (np.vstack([d, g, g]), e)
+    return out
+
+
 def one_eye(face, side, shapes):
     """The moves of one eye only (side: 1 his left, -1 his right), for an eye that shuts while the other stays open."""
     d, eyes = shapes
@@ -305,7 +360,7 @@ def build(face):
         "Mouth_O": mouth(open=7.5, up=1.4, round=0.34, pout=1.2, teeth_up=-2.0, tongue=2.0),
         "Mouth_Shout": mouth(open=13.0, up=2.6, corner=(0.6, -0.8), teeth_up=-5.0, tongue=2.5, full=0.42),
         "Mouth_Grit": mouth(open=1.0, up=2.6, down=2.2, corner=(2.6, -1.0), teeth_up=-8.0, tongue=3.0, back=-4.0, squeeze=-0.14, full=0.3),
-        "Mouth_Smirk": mouth(corner=(1.6, 4.2), corner_r=(0.0, 0.0), bend=1.7, line=0.75),   # one side only (owner's spec: asymmetrical)
+        "Mouth_Smirk": mouth(corner=(2.0, 6.4), corner_r=(0.0, -0.8), bend=2.0),   # one side only (owner's spec: asymmetrical)
         "Mouth_Frown": mouth(corner=(0.4, -2.6), up=0.3),
     }
 
@@ -374,7 +429,8 @@ SHADE = {"Lid": 0.0, "Brow": 0.3, "Lips": 0.5, "Mouth": 0.6}
 if __name__ == "__main__":
     src, dst = sys.argv[1:3]
     model = Model(src); assert not model.g.j.get("animations"), "the model file has clips of its own now; this script would drop them"
-    face = Face(model); shapes = build(face)
+    face = Face(model); shapes = build(face); plain_skin(model)
     inside = face.bag | face.teeth_up | face.teeth_low | face.tongue
     print("slit", np.round(face.slit[1], 2)); print("points", len(model.b["POSITION"]), "lash", [len(face.lash[s]) for s in (1, -1)], "brow", [len(face.brow[s]) for s in (1, -1)], "lips", face.lips.sum(), "bag", face.bag.sum())
+    shapes = mouth_line(face, shapes); inside = np.append(inside, np.ones(len(model.X) - len(inside), bool))   # no ink outline round the line
     write(model, shapes, np.where(inside[model.at], 0.0, 1.0), dst)
