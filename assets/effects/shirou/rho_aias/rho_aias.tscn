@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/effects/shirou/rho_aias/rho_aias.gd" id="script"]
+[ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/petals.gdshader" id="petals"]
+[ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/dome.gdshader" id="dome"]
+[ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/core.gdshader" id="core"]
+[ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/halo.gdshader" id="halo"]
+[ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/specks.gdshader" id="specks"]
+[ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/petals.glb" id="m_petals"]
+[ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/dome.glb" id="m_dome"]
+[ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/specks.glb" id="m_specks"]
+
+[sub_resource type="ShaderMaterial" id="halo"]
+render_priority = -1
+shader = ExtResource("halo")
+shader_parameter/colour = Color(0.8392, 0.4745, 0.9333, 1)
+shader_parameter/strength = 0.13
+
+[sub_resource type="ShaderMaterial" id="petals"]
+render_priority = 0
+shader = ExtResource("petals")
+shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
+shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/shadow_colour = Color(0.5216, 0.2980, 0.6745, 1)
+shader_parameter/heart_colour = Color(1.0000, 0.9529, 0.7686, 1)
+shader_parameter/body_alpha = 0.82
+shader_parameter/edge_width = 0.022
+shader_parameter/cup = 0.16
+shader_parameter/twist = 2.6
+shader_parameter/turn = 1.1
+shader_parameter/brightness = 0.95
+
+[sub_resource type="ShaderMaterial" id="dome0"]
+render_priority = 1
+shader = ExtResource("dome")
+shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
+shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/face_alpha = 0.03
+shader_parameter/side_alpha = 0.36
+shader_parameter/order = 0.0
+shader_parameter/brightness = 1.1
+
+[sub_resource type="ShaderMaterial" id="dome1"]
+render_priority = 2
+shader = ExtResource("dome")
+shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
+shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/face_alpha = 0.03
+shader_parameter/side_alpha = 0.36
+shader_parameter/order = 0.33
+shader_parameter/brightness = 1.1
+
+[sub_resource type="ShaderMaterial" id="dome2"]
+render_priority = 3
+shader = ExtResource("dome")
+shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
+shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/face_alpha = 0.03
+shader_parameter/side_alpha = 0.36
+shader_parameter/order = 0.67
+shader_parameter/brightness = 1.1
+
+[sub_resource type="ShaderMaterial" id="dome3"]
+render_priority = 4
+shader = ExtResource("dome")
+shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
+shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/face_alpha = 0.03
+shader_parameter/side_alpha = 0.36
+shader_parameter/order = 1.0
+shader_parameter/brightness = 1.1
+
+[sub_resource type="ShaderMaterial" id="core"]
+render_priority = 6
+shader = ExtResource("core")
+shader_parameter/gold = Color(1.0000, 0.8431, 0.3529, 1)
+shader_parameter/white = Color(1.0000, 0.9843, 0.9020, 1)
+shader_parameter/ring_colour = Color(0.7098, 0.4000, 0.9020, 1)
+shader_parameter/bud_colour = Color(0.9412, 0.2510, 0.6118, 1)
+shader_parameter/brightness = 1.1
+
+[sub_resource type="ShaderMaterial" id="specks"]
+render_priority = 7
+shader = ExtResource("specks")
+shader_parameter/colour = Color(1.0000, 0.8784, 1.0000, 1)
+shader_parameter/brightness = 1.4
+
+[sub_resource type="QuadMesh" id="quad"]
+size = Vector2(1, 1)
+
+[node name="RhoAias" type="Node3D"]
+script = ExtResource("script")
+diameter = 4.0
+open_seconds = 1.95
+hold_seconds = 0.27
+close_seconds = 0.35
+spark_end = 0.07
+bud_start = 0.2
+unwind_start = 0.29
+unwind_end = 0.72
+light_energy = 2.2
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Halo" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(3.0, 0, 0, 0, 3.0, 0, 0, 0, 3.0, 0, 0, -0.1)
+material_override = SubResource("halo")
+mesh = SubResource("quad")
+
+[node name="Petals" parent="Body" instance=ExtResource("m_petals")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0.0)
+
+[node name="petals" parent="Body/Petals" index="0"]
+material_override = SubResource("petals")
+
+[node name="Dome0" parent="Body" instance=ExtResource("m_dome")]
+transform = Transform3D(0.93, 0, 0, 0, 0.93, 0, 0, 0, 0.93, 0, 0, 0.09)
+
+[node name="dome" parent="Body/Dome0" index="0"]
+material_override = SubResource("dome0")
+
+[node name="Dome1" parent="Body" instance=ExtResource("m_dome")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, 0, 0, 0.22)
+
+[node name="dome" parent="Body/Dome1" index="0"]
+material_override = SubResource("dome1")
+
+[node name="Dome2" parent="Body" instance=ExtResource("m_dome")]
+transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 0, 0, 0.36)
+
+[node name="dome" parent="Body/Dome2" index="0"]
+material_override = SubResource("dome2")
+
+[node name="Dome3" parent="Body" instance=ExtResource("m_dome")]
+transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0.48)
+
+[node name="dome" parent="Body/Dome3" index="0"]
+material_override = SubResource("dome3")
+
+[node name="Core" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0.2)
+material_override = SubResource("core")
+mesh = SubResource("quad")
+
+[node name="Specks" parent="Body" instance=ExtResource("m_specks")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0.0)
+
+[node name="specks" parent="Body/Specks" index="0"]
+material_override = SubResource("specks")
+
+[node name="Light" type="OmniLight3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+light_color = Color(0.8392, 0.4745, 0.9333, 1)
+omni_range = 6.0
