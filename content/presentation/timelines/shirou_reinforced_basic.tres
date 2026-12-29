@@ -205,14 +205,14 @@ frames = 8
 
 [sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
-frame = 17
+frame = 16
 kind = &"camera_shot"
 scope = 3
 name = &"idle"
 
 [sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")
-frame = 17
+frame = 16
 kind = &"face"
 scope = 0
 name = &"neutral"

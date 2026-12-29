@@ -64,13 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
-**Shirou's pipe (29 December): a blunt hit, not a cut.** Shot table: `pipeline/shirou/basic/shot-table.md`.
-- **A blunt weapon must stop ON the body.** With the full swing at full speed the pipe was through the enemy and on his other side in one picture: a sword cut. End the fast part a little before the arm points straight at him, then play the next 0.025 s of the clip at a quarter of the speed (0.1 s of pressing), then let go (parts 6 to 8 of `Shirou_Basic_PipeStrike.move.json`).
-- **Numbers in a `path` line count from the path's own start, not from the hit,** and the freeze holds the path up too. Put "home cut" about 4 frames before the `show` cue, or he is seen standing at the enemy in the battle view.
-- **Effects aim at 72% of the enemy's full height,** so on a boss the sparks fly far above the weapon. `on` "floor" with an `offset` of 1.1 m up puts them where a pipe lands on every enemy; `hit_blunt` follows the body by itself and needs no offset.
-- **`glint` and `glint_snap` sit in the hero's hand, before the hit.** For the enemy's body use `hit_blunt`; `hit_burst` is a big magic burst and its lamp colours the hero too.
-- **A slowed stock wind-up reads as standing still.** Keep turning through the whole wait: hips to 30 degrees and chest to 20 more, body 17 cm down and 20 cm back, head turned against it. The weight layer does it without touching the times.
-- **The same trail in another colour is another weapon.** The `steel` colours are bright blue and look like a sword; grey `iron` looks like plain metal.
+**Shirou's pipe (29 December, two rounds): a blunt hit with both hands.** Shot table: `pipeline/shirou/basic/shot-table.md`; the poses: `pipeline/shirou/basic/two_hands.gd`.
+- **A blunt weapon must stop ON the body.** With the full swing at full speed the pipe was through the enemy and on his other side in one picture: a sword cut. Freeze 7 frames on the touch, then let the weapon spring back off him instead of passing through.
+- **For two hands on one weapon, key the weapon first** (its place and direction seen from the chest), then put both hands on it. Search the roll of each hand and the swing of each elbow that bend the wrist least, smooth over 9 pictures, or a hand flips.
+- **Whole-body order:** sink, front knee up, front foot lands 4 frames before the hit, then hips, shoulders and arms, each 1 to 2 frames after the last. After the hit: thrown back, one step of the rear foot to catch it. Lay the weapon back AWAY from the enemy in the wait; held upright it looks like standing still.
+- **Camera after the hit: stay with the hero.** A target that follows the thrown enemy's body pulls the hero out of the picture (`run_side_kick.tres` aims at the place between them).
+- **No `hide` and `show` for the way home.** Put "home cut" and the camera's `idle` on the same picture (the freeze holds the path, not the camera, so write the camera cue that many frames later). Between `hide` and `show` the battle view showed his place empty.
+- **A strong hit colour paints the hero too:** use an effect without a lamp (`hit_blunt_unlit`). Effects aim at 72% of the enemy's height, so on a boss use `on` "floor" with an `offset` of 1.1 m up.
 
 **Mash's basic and light (29 December): a shield bigger than its hero.** One script writes both: `pipeline/mash/basic_light/build.py`.
 - **A big weapon hides its hero from the side.** Wind up with it BEHIND her (long end to the rear), and she is in full view until the blow; the hit then turns its broad face to the enemy. Where it must point at the enemy, hold it lower and raise the camera to 1.55 m.
