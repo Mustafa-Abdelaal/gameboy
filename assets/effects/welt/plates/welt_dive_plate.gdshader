@@ -27,10 +27,10 @@ float streaks(float a, float r, float cells, float share, float seed, float spee
 }
 
 float ring_piece(vec2 rel, float at, float w) {
-	float a = atan(rel.y, rel.x);
+	vec2 way = normalize(rel + 0.0001); // the direction itself, not its angle: an angle jumps at the left and leaves a hard edge
 	float r = length(rel * vec2(1.0, 0.72));
-	float wob = (noise2(vec2(a * 4.0, 2.0)) - 0.5) * 0.06;
-	return line(r - at - wob, w) * smoothstep(0.42, 0.55, noise2(vec2(a * 4.0 + 1.0, 3.0))) * smoothstep(0.02, 0.32, -rel.x);
+	float wob = (noise2(way * 4.0 + 2.0) - 0.5) * 0.06;
+	return line(r - at - wob, w) * smoothstep(0.42, 0.55, noise2(way * 4.0 + 13.0)) * smoothstep(0.02, 0.32, -rel.x);
 }
 
 void fragment() {
@@ -45,7 +45,7 @@ void fragment() {
 	vec3 col = vec3(0.0);
 
 	// Dim blue and grey veils, stretched out of the point.
-	float veil = fbm(vec2(a * 7.0, log(r + 0.05) * 0.9 - age * 3.0));
+	float veil = fbm(rel / max(r, 0.001) * 5.0 + log(r + 0.05) * 0.9 - age * 3.0);
 	col += vec3(0.05, 0.06, 0.13) * smoothstep(0.45, 0.85, veil) * smoothstep(0.08, 0.5, r);
 	float up_right = smoothstep(1.15, 0.1, abs(a + 0.5));
 	float strand = fbm(vec2(a * 16.0 + sin(r * 5.0) * 0.8, r * 1.2 - age * 1.5));

@@ -3,35 +3,47 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="Resource" path="res://content/presentation/backdrops/archer_heavy.tres" id="backdrop"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_great_bow.tscn" id="bow"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_charge.tscn" id="charge"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_beam.tscn" id="beam"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_burst.tscn" id="burst"]
-[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_dome.tscn" id="dome"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_great_bow.tscn" id="s0"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_charge.tscn" id="s1"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/heavy/archer_heavy_kick.tscn" id="s2"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_beam.tscn" id="s3"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/heavy/archer_heavy_arrow_flight.tscn" id="s4"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_burst.tscn" id="s5"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/original/archer_bow_dome.tscn" id="s6"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/heavy/archer_heavy_dust.tscn" id="s7"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/heavy/archer_heavy_frame.tscn" id="s8"]
 
-[sub_resource type="Resource" id="e0"]
+[sub_resource type="Resource" id="e_0"]
 script = ExtResource("entry")
-scene = ExtResource("bow")
-start = 0
-seconds = 4.6
+scene = ExtResource("s0")
+start = 0.000
+seconds = 4.450
 attach = 0
 
-[sub_resource type="Resource" id="e1"]
+[sub_resource type="Resource" id="e_1"]
 script = ExtResource("entry")
-scene = ExtResource("charge")
-start = 0.75
-seconds = 1.65
+scene = ExtResource("s1")
+start = 0.630
+seconds = 1.340
 attach = 4
 bone = &"LeftHand"
 offset = Vector3(0, 0, 0.75)
 upright = true
 face_enemies = true
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e_2"]
 script = ExtResource("entry")
-scene = ExtResource("beam")
-start = 2.15
-seconds = 0.75
+scene = ExtResource("s2")
+start = 1.950
+seconds = 0.900
+attach = 0
+offset = Vector3(0, 0, 0)
+
+[sub_resource type="Resource" id="e_3"]
+script = ExtResource("entry")
+scene = ExtResource("s3")
+start = 1.970
+seconds = 0.720
 attach = 4
 bone = &"LeftHand"
 offset = Vector3(0, 0, 0.6)
@@ -40,22 +52,52 @@ face_enemies = true
 stretch_to_target = true
 fly_to = Vector3(0, 1.1, 0)
 
-[sub_resource type="Resource" id="e3"]
+[sub_resource type="Resource" id="e_4"]
 script = ExtResource("entry")
-scene = ExtResource("burst")
-start = 2.45
-seconds = 1.1
+scene = ExtResource("s4")
+start = 2.375
+seconds = 0.440
+attach = 4
+bone = &"LeftHand"
+offset = Vector3(0, 0, 0.6)
+upright = true
+face_enemies = true
+fly_seconds = 0.408
+fly_to = Vector3(0, 1.1, 0)
+
+[sub_resource type="Resource" id="e_5"]
+script = ExtResource("entry")
+scene = ExtResource("s5")
+start = 2.413
+seconds = 1.100
 attach = 1
 offset = Vector3(0, 1.1, 0)
 
-[sub_resource type="Resource" id="e4"]
+[sub_resource type="Resource" id="e_6"]
 script = ExtResource("entry")
-scene = ExtResource("dome")
-start = 3.3
-seconds = 0.85
+scene = ExtResource("s6")
+start = 3.123
+seconds = 1.450
+attach = 1
+upright = true
+scale = 1.35
+offset = Vector3(0, 0, 2.4)
+
+[sub_resource type="Resource" id="e_7"]
+script = ExtResource("entry")
+scene = ExtResource("s7")
+start = 3.083
+seconds = 1.650
+attach = 1
+
+[sub_resource type="Resource" id="e_8"]
+script = ExtResource("entry")
+scene = ExtResource("s8")
+start = 0.000
+seconds = 4.800
 attach = 1
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4")])
+entries = Array[ExtResource("entry")]([SubResource("e_0"), SubResource("e_1"), SubResource("e_2"), SubResource("e_3"), SubResource("e_4"), SubResource("e_5"), SubResource("e_6"), SubResource("e_7"), SubResource("e_8")])
 backdrop = ExtResource("backdrop")

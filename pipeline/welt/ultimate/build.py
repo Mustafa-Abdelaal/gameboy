@@ -5,20 +5,21 @@ from pathlib import Path
 
 P = Path("content/presentation")
 HIT1, HIT2 = 3.60, 9.15
+LANDS = 8.98  # when hit 2 really lands in the film: the opening's own effects run on this clock, hits come 0.15 s early
 CUT = {"side": 1.28, "low": 2.45, "hole": 3.43, "fall": 4.85, "slash": 5.98, "face": 6.90, "arena": 7.17}
-END_HOME = 1.25  # seconds after the blast that he goes home
+END_HOME = 0.98  # seconds after the blast that he goes home; the blast plate is black then
 
 # --- cameras: (frame at 30 a second, back, side, height, roll, fov, place x, place y) -------------------------------
 CAMERAS = {
     "wide": dict(anchor=0, look=0, head=True, keys=[
-        (0, 2.25, 2.05, -0.10, 0, 34, -0.58, 0.60), (18, 1.95, 1.80, -0.16, -2, 33, -0.56, 0.62), (36, 1.55, 1.50, -0.25, -5, 32, -0.54, 0.66)]),
+        (0, 1.60, 2.35, -0.22, 0, 34, -0.50, 0.62), (18, 1.50, 2.20, -0.25, -1, 34, -0.51, 0.63), (36, 1.36, 2.02, -0.30, -3, 33, -0.52, 0.66)]),
     "low": dict(anchor=0, look=0, head=True, keys=[
         (0, -1.02, 0.86, -0.80, -27, 41, 0.26, 0.72), (15, -0.84, 0.75, -0.88, -31, 42, 0.26, 0.78), (30, -0.62, 0.62, -0.98, -38, 44, 0.22, 0.80)]),
     "hole": dict(anchor=3, look=0, head=False, look_height=1.0, keys=[
         (0, 0, -11.5, 1.2, 0, 36, 0.74, -0.34), (20, 0, -9.0, 1.2, 5, 34, 0.76, -0.38), (44, 0, -6.0, 1.2, 14, 30, 0.86, -0.46), (76, 0, -4.0, 1.2, 30, 24, 0.95, -0.58)]),
     "face": dict(anchor=0, look=3, head=True, size_from=1, numbers_follow=True, keys=[
-        (0, 0.70, 0.25, 0.05, 3, 34, -0.56, 0.44), (14, 0.82, 0.30, 0.04, 2, 34, -0.55, 0.46), (36, 1.45, 0.58, 0.00, 0, 35, -0.48, 0.52),
-        (62, 2.20, 0.95, -0.05, -2, 36, -0.46, 0.56), (70, 2.45, 1.10, -0.02, -1, 37, -0.46, 0.56), (88, 3.10, 1.45, 0.15, 0, 39, -0.44, 0.52), (118, 3.60, 1.70, 0.35, 0, 40, -0.38, 0.46)]),
+        (0, 0.70, 0.25, 0.05, 3, 34, -0.56, 0.44), (14, 0.82, 0.30, 0.04, 2, 34, -0.55, 0.46), (36, 1.40, 0.56, 0.00, 0, 35, -0.40, 0.54),
+        (54, 1.92, 0.84, -0.03, -1, 36, -0.28, 0.62), (62, 1.98, 0.87, -0.03, -1, 36, -0.27, 0.62), (118, 1.86, 0.82, -0.02, 0, 36, -0.27, 0.62)]),
 }
 
 
@@ -72,23 +73,31 @@ FX = "res://assets/effects/welt/welt_ult_%s.tscn"
 V = CUT["low"]
 SCHEDULES = {
     "": [("splash", 0.0, CUT["side"] + 0.02, 3, "")],
-    "_cane": [("gather", 1.28, 1.21, 7, ""), ("glass_night", 1.26, 1.23, 5, ""), ("smear", 1.36, 1.05, 5, "offset = Vector3(-0.67, -0.2, -2.6)"),
-              ("plate_hand", CUT["hole"] - 0.24, 0.25, 5, "")],
+    "_cane": [("gather", 1.28, 1.21, 7, ""), ("glass_night", 1.26, 1.23, 5, ""), ("ribbon", 1.36, 1.1, 5, ""),
+              ("cane_pink", CUT["low"] - 0.02, CUT["hole"] - 0.24 - CUT["low"], 7, ""), ("plate_hand", CUT["hole"] - 0.24, 0.25, 5, "")],
     "_hole": [("plate_hole", CUT["hole"], 1.42, 5, "")],
     "_dive": [("plate_dive", CUT["fall"] - 0.02, 1.10, 5, ""), ("blackbar", 5.93, 0.06, 5, "")],
     "_slash": [("slash_plate", CUT["slash"], 0.92, 5, ""), ("space", 6.90, 0.30, 5, "offset = Vector3(0.0, 0.0, -7.0)"), ("embers", 6.90, 0.55, 5, ""),
                ("lens", 6.92, 0.50, 4, 'bone = &"Head"'), ("plate_torn", 7.08, 0.24, 5, ""),
-               ("scar", CUT["arena"] - 0.05, HIT2 - CUT["arena"] + 0.09, 6, "offset = Vector3(-1.7, 1.7, 1.0)"),
-               ("silhouette", 7.12, 2.9, 5, ""), ("gather", 8.25, 0.85, 7, ""), ("blast_plate", HIT2 - 0.07, 1.07, 5, ""), ("strike", HIT2, 1.0, 5, "offset = Vector3(-0.6, -0.16, 0.0)"), ("glass_face", 6.90, 0.27, 5, "")],
+               ("scar", CUT["arena"] - 0.05, 3.2, 6, "offset = Vector3(-1.7, 1.7, 1.0)"),
+               ("silhouette", 7.12, LANDS + 0.2 - 7.12, 5, ""), ("cane_red", 7.78, LANDS + 0.1 - 7.78, 7, ""), ("glass_face", 6.90, 0.27, 5, "")],
+    "_blast": [("blast_plate", 0.0, 1.45, 5, "")],  # starts with hit 2 itself (scope 2), not with the opening
     "_void": [("void", 0.0, CUT["arena"] - V, 5, ""), ("plate_cast", 0.0, 0.98, 5, ""), ("tendrils", 0.05, 0.9, 5, "offset = Vector3(0.1, 0, -1.5)"), ("embers", 0.0, 0.98, 5, "")],
 }
+
+
+def cane_pink():
+    """The pink light along the cane in the thrust shot: the red one of the end, thinner, magenta and at full strength at once."""
+    t = (P / "welt_ult_cane_red_look.tres").read_text().replace("red_", "pink_").replace("cane_red", "cane_pink").replace("brightness = 0.6\n", "brightness = 0.4\n")
+    t = re.sub(r"(size_(?:start|end)) = 0\.36", r"\1 = 0.2", re.sub(r"(size_(?:start|end)) = 0\.13", r"\1 = 0.08", t))
+    t = re.sub(r"color = Color\(1\.0, 0\.0, [\d.]+, 1\.0\)", "color = Color(1.0, 0.0, 0.62, 1.0)", t)
+    t = re.sub(r"color = Color\(1\.0, 0\.12, [\d.]+, 1\.0\)", "color = Color(1.0, 0.2, 0.75, 1.0)", t)
+    (P / "welt_ult_cane_pink_look.tres").write_text(re.sub(r"\nlife = [\d.]+", "\nlife = 0.9", re.sub(r"\npeak = [\d.]+", "\npeak = 0.03", t)))
 
 
 def schedules():
     for name, entries in SCHEDULES.items():
         path = P / f"fx_schedules/welt_ultimate{name}.tres"
-        old = path.read_text()
-        lens = re.search(r'scene = ExtResource\("welt_ult_lens"\)\n(.*?)\n\n', old, re.S)
         scenes = list(dict.fromkeys(e[0] for e in entries))
         out = '[gd_resource type="Resource" script_class="FxSchedule" format=3]\n\n[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]\n[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]\n'
         out += "".join(f'[ext_resource type="PackedScene" path="{FX % s}" id="{s}"]\n' for s in scenes)
@@ -132,19 +141,19 @@ CUES = [
     (0.0, "fx_schedule", 0, 'name = &"welt_ultimate_slash"'),
     (0.08, "banner", 0, 'name = &"in"'),
     (CUT["side"], "banner", 0, 'name = &"out"'),
-    (1.0, "path", 0, "who = 1\n" + path_lines(1.0, [(1.05, NEAR + " cut"), (3.38, NEAR), (3.40, "home cut")])),
-    (6.85, "path", 3, "who = 1\n" + path_lines(6.85, [(6.88, NEAR + " cut"), (HIT2, NEAR), (HIT2 + 0.32, "up 1.5 toward 4.4 out"), (HIT2 + 0.8, "toward 2.4 fall"),
-        (HIT2 + 1.1, "toward 2.0 out"), (HIT2 + 1.6, "home in_out")])),
-    (1.18, "clip", 0, 'name = &"imported/Ani_Skill02"'),
+    (1.0, "path", 0, "who = 1\n" + path_lines(1.0, [(1.05, "toward 8.8 cut"), (3.38, "toward 8.8"), (3.40, "home cut")])),
+    (6.85, "path", 3, "who = 1\n" + path_lines(6.85, [(6.88, NEAR + " cut"), (HIT2, NEAR), (HIT2 + 0.3, "up 0.5 toward 5.8 out"), (HIT2 + 0.8, "toward 5.7 fall"),
+        (HIT2 + 1.0, "toward 5.7"), (HIT2 + 1.02, "home cut")])),
+    (1.18, "clip", 0, 'name = &"imported/Ani_Skill03_Ready"'),
     (CUT["side"] - 0.05, "camera_move", 0, 'name = &"welt_ult_wide"'),
-    (2.30, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.5'), (2.60, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 0.2'),
+    (2.30, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.5'), (2.69, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 0.12'),
     (3.22, "clip", 0, 'name = &"imported/Ani_Skill03"\namount = 1.4'),
     (2.35, "swing", 0, ""), (V - 0.02, "camera_move", 0, 'name = &"welt_ult_low"'), (V, "fx_schedule", 0, 'name = &"welt_ultimate_void"'),
     (CUT["hole"] - 0.02, "camera_move", 0, 'name = &"welt_ult_hole"'),
     (CUT["slash"] - 0.02, "camera_move", 3, 'name = &"welt_ult_slash"'),
     (6.70, "clip", 3, 'name = &"imported/Ani_Skill03_End"'), (CUT["face"], "camera_move", 3, 'name = &"welt_ult_face"'),
     (HIT1, "number", 1, ""), (HIT1, "hitstop", 3, "frames = 3"), (HIT1, "flash", 1, "amount = 0.6"),
-    (HIT2, "hitstop", 2, "frames = 9"), (HIT2, "react", 2, 'name = &"launch"'), (HIT2 + 1.0, "react", 2, 'name = &"get_up"'), (HIT2, "jolt", 2, "amount = 1.5\nframes = 16"),
+    (HIT2, "fx_schedule", 2, 'name = &"welt_ultimate_blast"'), (HIT2, "hitstop", 2, "frames = 6"), (HIT2, "react", 2, 'name = &"launch"'), (HIT2 + 1.0, "react", 2, 'name = &"get_up"'), (HIT2, "jolt", 2, "amount = 1.5\nframes = 16"),
     (HIT2 + END_HOME, "return", 2, ""), (HIT2 + END_HOME, "camera_shot", 2, 'name = &"idle"'),
 ]
 BEATS = [("card", 0, CUT["side"]), ("gather", CUT["side"], V), ("surge", V, CUT["hole"]), ("hole", CUT["hole"], CUT["slash"]), ("slash", CUT["slash"], CUT["face"]),
@@ -174,6 +183,7 @@ SOUNDS = [(at, "sfx", scope, f'name = &"{name}"') for at, scope, name in [(0.05,
 
 if __name__ == "__main__":
     cameras()
+    cane_pink()
     schedules()
     backdrop()
     timeline(SOUNDS)

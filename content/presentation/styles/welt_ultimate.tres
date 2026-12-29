@@ -26,3 +26,4 @@ banner_caption_bar_height = 8.0
 banner_caption_bar_color = Color(1, 1, 1, 0.9)
 banner_caption_fill_color = Color(1, 0.6, 0.12, 1)
 banner_caption_fill_share = 0.5
+element_spark = false

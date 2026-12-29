@@ -47,12 +47,13 @@ moments = {
 &"victory": &"imported/Ani_TeamStandBy"
 }
 recover_clips = {
+&"custom/Archer_Heavy_Shot": &"imported/Ani_Skill02toStandby",
 &"imported/Ani_Skill02": &"imported/Ani_Skill02toStandby"
 }
 move_anims = {
 &"archer_basic": [&"imported/Ani_Skill01"],
 &"archer_light": [&"imported/Ani_Skill01"],
-&"archer_heavy": [&"imported/Ani_Skill02"],
+&"archer_heavy": [&"custom/Archer_Heavy_Shot"],
 &"archer_ultimate": [&"imported/Ani_Skill03_Full"],
 &"archer_assist": [&"imported/Ani_MazeSkill01"],
 &"archer_signature": [&"imported/Ani_Skill02"],

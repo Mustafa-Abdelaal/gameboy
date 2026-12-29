@@ -88,6 +88,7 @@ var _warmup: ShaderWarmup  # one per battle scene: compiled pipelines outlive a 
 var _clock_label: Label
 ## Combatant.key -> HeroCard
 var _move_total := 0
+var _blow_total := BlowTotal.new()
 ## Unit key to its damage numbers still in the air (see _cap_numbers).
 var _unit_numbers: Dictionary = {}
 ## The banner's plate as _notice_style made it.
@@ -1782,6 +1783,7 @@ func _present(ev: BattleEvent) -> void:
 				return
 			end_takeover()
 			_move_total = 0
+			_blow_total.clear()
 			_move_total_label.visible = false
 			if _is_boss(ev.source) and _tele_active:
 				_clear_telegraph()  # the charged attack fires
@@ -2329,22 +2331,26 @@ func _keep_finisher_room(ev: BattleEvent) -> void:
 
 ## The number part of a landed hit: damage number, HP bars (tag and card), boss bar, move total.
 ## A move timeline's `number` cue calls it on its own.
-func _show_damage(ev: BattleEvent) -> void:
+## `as_one`: the hits of this move read as one blow, so one number shows their sum (BlowTotal).
+func _show_damage(ev: BattleEvent, as_one := false) -> void:
 	_stage_reveal(ev.target)
-	var font_size := config.crit_font_size if ev.is_crit else config.number_font_size
-	var text := ("%d!" if ev.is_crit else "%d") % ev.amount
+	var shown := _blow_total.add(ev) if as_one else [ev.amount, ev.is_crit]
 	var element := _element_palette(ev.source)
-	var color := config.crit_color if ev.is_crit else config.damage_color
-	if element != null:
-		color = element.pick(&"element", color)
 	_element_spark(ev, element)
-	_spawn_number(ev.target, text, color, font_size, config.vfx.crit_number_pop if ev.is_crit else config.vfx.number_pop)
+	if not shown.is_empty():
+		var crit: bool = shown[1]
+		var color := config.crit_color if crit else config.damage_color
+		if element != null:
+			color = element.pick(&"element", color)
+		_spawn_number(ev.target, ("%d!" if crit else "%d") % shown[0], color, config.crit_font_size if crit else config.number_font_size,
+				config.vfx.crit_number_pop if crit else config.vfx.number_pop)
 	statuses[ev.target.key].set_hp(ev.value, ev.target.max_hp)
 	_card_hp(ev.target, ev.value)
 	if ev.target.is_party():
 		hud.shake_card(ev.target, config.feedback != null and _hit_tier(ev, ev.move) != FeedbackLibrary.Tier.LIGHT)
 	_boss_hit(ev)
-	_add_move_total(ev.amount)
+	if not shown.is_empty():
+		_add_move_total(shown[0])
 	_kill_slow(ev)
 	_sfx_hurt(ev)
 

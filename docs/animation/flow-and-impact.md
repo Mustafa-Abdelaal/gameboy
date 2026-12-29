@@ -11,7 +11,8 @@ The helpers measured how long a body stood still and brought that number down (M
 and the scene still felt dead. A body that sways a few degrees is not an action. So:
 
 - **The probe (`tools/anim/fluid_probe.py`) finds faults. It never proves that a move is good.**
-- "It is Star Rail's own clip" is no excuse. Star Rail covers a held pose with the camera, wind, light and cuts. Ours did not.
+- "It is Star Rail's own clip" is no excuse. Star Rail covers a held pose with the camera, wind, light and cuts. Ours did not. Fix those, and
+  leave the clip alone.
 - Two stills side by side hide this fault. Only a film at normal speed next to the reference film shows it.
 
 ## The six rules
@@ -23,9 +24,13 @@ and the scene still felt dead. A body that sways a few degrees is not an action.
    unless the reference holds it longer.
 3. **In every shot at least two of three do real work:** the body acts, the camera travels, the effect changes its shape. "Real" means you see
    it at normal speed without looking for it. A slow drift alone does not count. A held picture needs a reason, written in the table.
-4. **The weight chain, complete.** Coil (the body loads, the other way) → release (fast) → **recoil in the hero** → travel you can follow →
-   contact (a short freeze, the camera kicks) → **the enemy reacts at once** and in the right direction → light and dust on the
-   surroundings → an aftermath that fades. For each link write the time. A missing link is the first thing to fix.
+4. **The weight chain, complete.** Load (the body, or only the energy, gathers) → release (fast) → **something answers the release at once** →
+   travel you can follow → contact (a short freeze, the camera kicks) → **the enemy reacts at once** and in the right direction → light and
+   dust on the surroundings → an aftermath that fades. For each link write the time. A missing link is the first thing to fix.
+   **What answers the release depends on who he is.** Write one line about it before the shot table: is this move hard for him? A brawler or
+   a beginner may be thrown back by his own blow. A calm master (Archer, Welt, Madara) is not: no shaking arms, no body thrown back, no
+   sliding foot, no brace. His power shows in the camera, the light, the coat, the ground and the enemy. When Star Rail or the source
+   anime shows the move, its body wins over this page and over any advice to "add recoil".
 5. **The light belongs to the scene.** The effect's colour falls on the hero, the ground and the enemy, and the arena gets darker while a big
    effect burns. An effect with no light on anything looks pasted on.
 6. **The end is the loudest moment.** The last hit is bigger than everything before it, in picture and in sound. Then it settles; it never
@@ -58,6 +63,26 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
+
+**Welt's ultimate, run 2 (29 December).** Film and sheet: `reports/morning/2026-12-29/welt_ultimate_final*`.
+- **Give the blow its own effect schedule with scope LAST_HIT, and draw its strongest picture at age 0.** Number, white enemy, freeze and blast then fall on the same picture, and the freeze holds the drawing instead of an empty arena. Such a schedule can't start before the hit: the dark moment before the blow stays in the opening's schedule.
+- **A blast is several drawings, not one shape that grows:** black with a white burst (2 pictures), torn shards on flat magenta, lightning, then only black ribbons and crystals. Switch between them hard; a soft mix gave see-through grey spikes (`welt_blast_plate.gdshader`).
+- **End close, then a blink of black (about 0.4 s) hides the way home:** hero, enemy and camera jump back under it (`out_at` and `back_at` in the same file). Before that the shot fell apart into him turning round and a wide view.
+- **Try full-screen drawings outside the game first:** a tiny Godot project with a still from the film behind the shader gives a sheet in a minute instead of a film in 4 or more. Shader colours are linear, so a dark background is about a fifth of the number you expect.
+- **Search the film's log for `SHADER ERROR` and `Cannot open file` too.** In run 1 the blast's shader had a typo and never drew at all, and nobody noticed. After joining main run `tools/godot.sh import` once, or new sounds are silent.
+- **Never leave a last tuning unseen.** The one made before the PC went down had turned him flat red. Dim the shot's lights and keep them nearly neutral; let the coloured edge light and the effect bring the colour. A weapon that must glow needs a thin additive tube around it (`shell` in `welt_ult_cane_red_look.tres`): a row of glow pictures alone is cut into pieces by the weapon itself.
+
+**Archer's heavy, run 2 (29 December).** Film: `reports/morning/2026-12-29/archer_heavy_calm.mp4`; table: `pipeline/archer/heavy/shot-table.md`.
+- **Weight must fit the character.** We gave him shaking arms, a thrown-back trunk and a sliding foot. The owner: "looks like he's exerting
+  himself way too much! this should feel like a routine for a guardian such as himself". The calm body makes the blast look bigger: he
+  doesn't even blink at it.
+- **Write down what the body does in the reference, picture by picture, before you touch a clip.** He stands completely still for 1.15 s in Star
+  Rail too. A still body is no fault when the light, the lens and the coat work; the fault was our dead camera.
+- **Look through all clips of the hero for the missing piece before posing it.** The hands overhead were in his technique's clip
+  (`Ani_MazeSkill01`), not in the skill's. Join two clips on a camera cut (`pipeline/archer/heavy/overlay_clip.gd`, `PARTS` in `build.py`).
+- **A new clip needs its camera checked again.** He turns 37 degrees to the side in the technique's clip, so the old camera in front of him
+  filmed the back of the bow. Measure where the head points, then stand where the reference's camera stands.
+- After the release let the real clip run at its own speed. Slowing it down to "hold" a pose is what makes a body look strained or frozen.
 
 **Welt's ultimate, run 1 (29 December).** Film and sheets: `reports/morning/2026-12-29/welt_ultimate_run1_*`; what is still wrong: `pipeline/welt/ultimate/shot-table.md`.
 - **Measure when the body moves, per clip, before the shot table.** His one long clip stood still from 1.4 to 3.8 s and did its thrust just after the cut, so nobody ever saw it. One short clip per shot, started on the beat, fixed that. A second `clip` cue for the same clip with another `amount` changes only its pace: slow on the best pose, fast on the release.
