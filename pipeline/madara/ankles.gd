@@ -20,7 +20,7 @@ func _initialize() -> void:
 			elif anim.track_get_type(i) == Animation.TYPE_POSITION_3D:
 				sk.set_bone_pose_position(bone, anim.position_track_interpolate(i, at))
 		var line := "%.3f" % at
-		for word: String in ["Hips", "LeftFoot", "LeftToes", "RightFoot", "RightToes", "Head"]:
+		for word: String in ["Hips", "LeftFoot", "LeftToes", "RightFoot", "RightToes", "Head", "LeftHand", "RightHand"]:
 			line += "  %s %.3v" % [word, _at(sk, sk.find_bone(word)).origin]
 		print(line)
 		at += step

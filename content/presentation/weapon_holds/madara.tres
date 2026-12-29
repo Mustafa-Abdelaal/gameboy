@@ -12,10 +12,74 @@ roll = -8.0
 stands = true
 let_go = true
 
+[sub_resource type="Resource" id="sweep_low"]
+script = ExtResource("hold")
+place = Vector3(0.42, -0.5, -0.05)
+yaw = 70.0
+tilt = 0.0
+roll = 42.0
+
+[sub_resource type="Resource" id="sweep_back"]
+script = ExtResource("hold")
+place = Vector3(0.42, -0.36, -0.3)
+yaw = 88.0
+tilt = 4.0
+roll = 78.0
+
+[sub_resource type="Resource" id="sweep_far"]
+script = ExtResource("hold")
+place = Vector3(0.36, -0.26, -0.44)
+yaw = 104.0
+tilt = 6.0
+roll = 94.0
+
+[sub_resource type="Resource" id="sweep_side"]
+script = ExtResource("hold")
+place = Vector3(0.6, -0.22, 0.2)
+yaw = 20.0
+tilt = 0.0
+roll = 92.0
+
+[sub_resource type="Resource" id="sweep_hit"]
+script = ExtResource("hold")
+place = Vector3(0.2, -0.2, 0.5)
+yaw = -68.0
+tilt = 0.0
+roll = 90.0
+
+[sub_resource type="Resource" id="sweep_press"]
+script = ExtResource("hold")
+place = Vector3(0.12, -0.2, 0.52)
+yaw = -80.0
+tilt = 0.0
+roll = 90.0
+
+[sub_resource type="Resource" id="sweep_through"]
+script = ExtResource("hold")
+place = Vector3(-0.14, -0.3, 0.4)
+yaw = -132.0
+tilt = 0.0
+roll = 78.0
+
+[sub_resource type="Resource" id="sweep_sink"]
+script = ExtResource("hold")
+place = Vector3(0.02, -0.52, 0.32)
+yaw = -140.0
+tilt = 0.0
+roll = 62.0
+
 [resource]
 script = ExtResource("script")
 holds = Dictionary[StringName, ExtResource("hold")]({
-&"rest": SubResource("rest")
+&"rest": SubResource("rest"),
+&"sweep_low": SubResource("sweep_low"),
+&"sweep_back": SubResource("sweep_back"),
+&"sweep_far": SubResource("sweep_far"),
+&"sweep_side": SubResource("sweep_side"),
+&"sweep_hit": SubResource("sweep_hit"),
+&"sweep_press": SubResource("sweep_press"),
+&"sweep_through": SubResource("sweep_through"),
+&"sweep_sink": SubResource("sweep_sink")
 })
 face = Vector3(0, 0, 1)
 long_end = Vector3(0, 1, 0)
