@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Flame Reaver's sink and drop (29 December): gone, then on top of you.** One script writes it all: `pipeline/flame_reaver/skill05/build.py`.
+- **A dive that lasts two frames in the clip can be made to last 0.7 s:** repeat the `clip` cue with a small `amount` for just that stretch. A calm boss keeps his calm in slow motion.
+- **The coloured glow behind a boss is a sheet 2 m behind him** (`back_glow_depth` in his skin). A clip that leans him back goes through it and he looks see-through. Film such a moment from his side.
+- **A clip that lands "in front of him" lands beside most heroes.** Give the attacker a `path` with a `for <metres>` line while he is hidden: he turns to the marked hero and the way is stretched to fit.
+- **Dark man, dark sky: put the light behind him,** as seen from the camera, not on him. The star hid him; moved behind him it draws his outline.
+- **A fully white picture hides the landing.** A burst that is white in the middle and violet at the sides, for 0.4 s, keeps his body and the falling heroes readable.
+
 **Jotaro's basic, run 2 (29 December): the same punch, with weight.** Timeline: `content/presentation/timelines/jotaro_basic.tres`.
 - **Let the enemy give first, then freeze.** A `react` cue and the first 0.18 m of his path on the hit, the `hitstop` cue one frame later: the freeze holds a man who has been hit. Freezing on the hit itself holds him in his old pose, and he seems to drift off afterwards.
 - **A clip's arm misses a crouched enemy: aim the arm, not the back.** An `arms` recipe for the strike and hold parts only (`Arms_StraightRight`) also cures an elbow that bends the wrong way. It hangs on the chest, so set it after the chest's turn is final.
