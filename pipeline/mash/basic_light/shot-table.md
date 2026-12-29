@@ -62,4 +62,20 @@ All numbers now live in `build.py` beside this file; run it to write the timelin
 - Basic: the freeze is 4 frames (0.13 s), the leap is 0.65 m high, no speed lines (the run read without them).
 - Light: the ram's trail was dropped, the shield hid it. The sweep has its own thin crescent (`sweep_arc`) in place of the ready-made blade trail.
 - Light: the pattern is a band of thin hexagons round her, 1.35 m high, 0.25 s long; it ends exactly at the cut home.
-- Film the light against `aml_minion03`. `aml_minion02` is weak to her element: the second hit breaks its guard and the game's shared break shot covers it.
+- Film both against `aml_minion02` with `--enemyhp=900`: it stands on the ground, and that option takes its guard layers away, so the
+  second hit cannot break its guard (the shared break shot would cover it). `aml_minion03` hangs in the air.
+
+## Round 2 (29 December), after watching round 1 with Gemini
+
+The tables above give the plan; where they differ, `build.py` is right. In a freeze her body stops while camera and effects run on.
+
+| What was weak | Now |
+|---|---|
+| The shield was a flat blue shape | it wears the game's drawn shading (`pipeline/mash/shield_look.py`): grey-violet metal, pale toothed disc, silver edges and ornaments, blue gems |
+| Basic: short freeze, soft release | 0.23 s freeze. She coils back 0.2 m until 1.60 s, then covers 0.95 m in 0.1 s |
+| Basic: the enemy only slid | he is tipped back and pushed first, frozen in that bent pose, then thrown and skids to 0.4 m |
+| Basic: flat leap, cut home out of the pose | the leap is 0.9 m high and the camera stays lower. After the blow she pulls herself up behind the shield, then the cut |
+| Basic: dull sound | two long metal rings from Saber's sword clashes over the thud; soft footsteps in the run |
+| Light: first hit too short, sweep without a kick | freeze 0.17 s; at the sweep the view jumps up, down and settles, with a small tilt |
+| Light: slow dash, little turn in the second wind-up | the first hit lands at 1.43 s; hips and shoulders turn back 78 degrees together (was 54) |
+| Both: she stood still at home | she lands at home in a low crouch behind the shield and rises into her stance |

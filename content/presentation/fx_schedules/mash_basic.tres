@@ -10,7 +10,7 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
-at = "contact-23"
+at = "contact-48"
 weight = &"light"
 on = &"hero"
 
@@ -31,7 +31,7 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"M"
 direction = &"auto"
-at = "contact+3"
+at = "contact+16"
 weight = &"light"
 
 [sub_resource type="Resource" id="e3"]

@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Mash's basic and light, round two (29 December): the same blows, heavier.** Same script, `pipeline/mash/basic_light/build.py`.
+- **A dark weapon in its plain material turns flat blue outdoors: it only mirrors the sky.** Give the weapon scene its own toon preset (`toon_weapon.gd` with `content/presentation/toon/mash_shield_toon.tres`; pictures made by `pipeline/mash/shield_look.py`). No shared shader or light changes.
+- **Tip the enemy, then freeze.** `spin 0.055` in the first row of his `path`, then a freeze of 7 frames: the freeze shows him bent, not standing. Small numbers do it; 0.1 would be 36 degrees.
+- **When a freeze gets longer, the gap to the next hit must too.** Numbers, flashes and freezes count film frames, her body does not: a freeze of 5 frames put the second hit 5 frames before the shield arrived. Gap = her own frames + the freeze; move `hide`, `show` and the cut home along with it.
+- **A following camera hides a leap.** Drop the camera to 0.8 m at the top of the arc and lift it again at the landing; then the ground and her shadow fall away.
+- **No standing around at home:** let her arrive in a crouch and rise into the idle (a last row of the `_weight` recipe and `free in_out` on the weapon). For a film without the guard-break shot, use `--enemyhp=900`.
+
 **Mash's basic and light (29 December): a shield bigger than its hero.** One script writes both: `pipeline/mash/basic_light/build.py`.
 - **A big weapon hides its hero from the side.** Wind up with it BEHIND her (long end to the rear), and she is in full view until the blow; the hit then turns its broad face to the enemy. Where it must point at the enemy, hold it lower and raise the camera to 1.55 m.
 - **Planted feet and a slow sink before the blow** (hips 0.13 m down over 0.5 s, shoulders turned 40 degrees away, then all of it through in 0.18 s) gave more weight than any effect. The turns are laid over the clip as a `_weight` recipe.
