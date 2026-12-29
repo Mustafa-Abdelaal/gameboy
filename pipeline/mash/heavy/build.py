@@ -1,6 +1,8 @@
 """Writes Mash's heavy (Guardian's Protection) from ONE list of times: body recipe, timeline, camera, effect scenes, schedule, holds, sounds.
 Run from anywhere: python3 pipeline/mash/heavy/build.py , then for the body:
   tools/anim/move.sh mash try Mash_Heavy_GuardiansProtection --moment heavy && tools/anim/move.sh mash keep Mash_Heavy_GuardiansProtection
+  tools/godot.sh headless --script res://pipeline/mash/heavy/step.gd -- fresh     (her step: `keep` makes feet that never move), then import
+After a change of the feet or the path only: step.gd again, without `fresh`.
 All times are game seconds from the start of the move. Shots: shot-table.md beside this file. Look and timing, not gameplay."""
 import json
 import re
@@ -12,54 +14,60 @@ RECIPES = ROOT / "pipeline/mash/recipes"
 FX = ROOT / "assets/effects/mash"
 FPS = 60
 
-UP, DIP, SET = 0.58, 1.04, 1.2  # the shield is up, gathers, stands on the floor: the pulse
-MARKS = 1.75  # the first mark and the word "Shield"; the battle shows the others 0.18 s apart by itself
-HOME = 1.9  # the shield leaves the floor again
-WAVE_SPEED = 12.0  # metres a second over the floor
+STEP = (0.26, 0.58)  # her foot leaves the floor and lands
+UP, DIP, SET = 0.76, 0.94, 1.08  # the shield is up, gathers, stands on the floor: the pulse
+MARKS = 1.32  # the first word "Shield"; the battle shows the others 0.18 s apart by itself, about as fast as the wave runs
+HOME = 2.65  # the shield leaves the floor again, when the camera goes
+END = 3.2  # she stands in her idle again; the next turn waits for it
+AHEAD = 0.36  # metres her step carries her
+WAVE_SPEED = 9.0  # metres a second over the floor
 WAVE_REACH = 8.5  # the farthest hero of four stands 6.4 m away
 f = lambda s: round(s * FPS)
 
 # ------------------------------------------------------------------ the body: on the feet of her own idle, so they never move
 CLIP = "Mash_Heavy_GuardiansProtection"
-STANCE = "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle"
-IDLE = "imported/Shared_mydei_idle"
+IDLE = "imported/Shared_mydei_idle"  # upright and calm. Do not use a stock block stance: it is a deep crouch
 # hips (x, y, z in metres), then turns in degrees (x forward, y to her left) of hips, spine, chest, head
-WEIGHT = [  # the stance itself crouches low and leans; she is confident, so the list stands her up in it
+WEIGHT = [
     (0.0, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear"),
-    (0.24, (0, -0.07, 0.0), (0, 0), (5, 5), (3, 4), (-3, 0), "inout"),  # the knees give
-    (UP, (0, 0.19, -0.02), (0, 0), (-8, -5), (-5, -4), (5, -4), "out"),  # up with the shield
-    (0.84, (0, 0.175, -0.01), (0, 0), (-6, -5), (-3, -4), (3, -5), "inout"),
-    (DIP, (0, 0.215, -0.03), (0, 0), (-10, -6), (-6, -4), (6, -5), "inout"),  # a breath in
-    (SET, (0, 0.0, 0.03), (0, 0), (5, -4), (3, -3), (-5, -4), "in"),  # her weight goes down with it
-    (SET + 0.09, (0, -0.025, 0.03), (0, 0), (7, -4), (4, -3), (-6, -6), "out"),
-    (1.48, (0, 0.11, 0.02), (0, 0), (-4, -8), (-3, -6), (1, -22), "inout"),  # she looks along her party
-    (1.72, (0, 0.125, 0.015), (0, 0), (-6, -9), (-4, -7), (2, -26), "inout"),
-    (HOME, (0, 0.115, 0.015), (0, 0), (-5, -7), (-3, -5), (1, -18), "inout"),
-    (2.35, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
+    (0.34, (0, -0.045, 0.02), (0, 0), (4, 0), (2, 0), (-3, 0), "inout"),  # into the step
+    (STEP[1], (0, -0.05, 0.03), (0, 0), (3, -3), (2, -2), (-3, -2), "inout"),
+    (UP, (0, 0.035, 0.0), (0, 0), (-5, -4), (-4, -3), (-2, -4), "out"),  # tall, the shield comes up
+    (DIP, (0, 0.045, -0.015), (0, 0), (-7, -4), (-5, -3), (0, -4), "inout"),  # a breath in
+    (SET, (0, -0.05, 0.03), (0, 0), (5, -4), (3, -3), (-7, -4), "in"),  # her weight goes down with it
+    (SET + 0.1, (0, -0.065, 0.035), (0, 0), (6, -4), (3, -3), (-8, -6), "out"),
+    (1.55, (0, 0.04, 0.0), (0, 0), (-6, -5), (-5, -5), (-4, -20), "inout"),  # tall behind it, she looks along her party
+    (2.0, (0, 0.05, 0.0), (0, 0), (-7, -6), (-6, -6), (-4, -26), "inout"),
+    (HOME, (0, 0.035, 0.0), (0, 0), (-5, -5), (-4, -4), (-3, -18), "inout"),
+    (2.93, (0, -0.04, -0.01), (0, 0), (2, -2), (1, -1), (-1, -6), "inout"),
+    (END, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
 ]
-SLOW = 0.02  # the stance all but stands still: the weight list moves her
-IN_BLEND, OUT_BLEND = 0.25, 0.4
-PARTS = [{"clip": IDLE, "to": 0.05, "blend": IN_BLEND},
-         {"clip": STANCE, "legs": IDLE, "from": 0.118, "to": round(0.118 + (HOME - 0.05 - IN_BLEND) * SLOW, 4), "speed": SLOW, "planned_speed": SLOW, "blend": OUT_BLEND},
-         {"clip": IDLE, "to": 0.3}]
+PARTS = [{"clip": IDLE, "to": 2.33, "speed": round(2.33 / END, 4), "planned_speed": round(2.33 / END, 4)}]  # once through her idle, a little slower: it goes on breathing; the weight list and step.gd do the rest
+# her way over the floor (frames of the move, metres ahead) and what each foot does: second, metres ahead, up, heel lifted (degrees)
+PATH = ["%d toward 0" % f(STEP[0]), "%d toward %s in_out" % (f(STEP[1] + 0.12), AHEAD), "%d toward %s" % (f(HOME + 0.06), AHEAD), "%d home in_out" % f(END - 0.05)]
+FEET = {
+    "Right": [(STEP[0], 0, 0, 0), (0.42, 0.28, 0.1, 16), (STEP[1], 0.58, 0, 0), (2.87, 0.58, 0, 0), (2.99, 0.26, 0.05, 8), (END - 0.03, 0, 0, 0)],
+    "Left": [(0.48, 0, 0, 0), (0.62, 0.03, 0, 24), (0.75, 0.2, 0.04, 12), (0.88, 0.34, 0, 0), (HOME, 0.34, 0, 0), (2.77, 0.16, 0.05, 8), (2.89, 0, 0, 0)],
+}
 # place (x right, y up, z ahead), yaw (0 = at the enemy, 90 = to her right), tilt, roll, extra lines
-HOLDS = {"ward_up": ((0.32, 0.08, 0.5), 80, 0, 0, ""), "ward_high": ((0.32, 0.28, 0.46), 80, 6, 0, ""),
-         "ward_set": ((0.34, 0.0, 0.54), 80, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.25)\n")}
+HOLDS = {"ward_up": ((0.3, -0.04, 0.58), 95, 0, 0, "left_hand = true\nleft_at = Vector2(-0.2, 0.05)\n"), "ward_high": ((0.3, 0.08, 0.58), 95, 5, 0, "left_hand = true\nleft_at = Vector2(-0.2, 0.05)\n"),
+         "ward_set": ((0.3, 0.0, 0.62), 95, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.05)\n")}
 # straight from her idle and straight back: her `carry` hold is the shield on its head behind her, going through it makes it tumble
-STEER = ["ward_up out %s" % UP, "ward_up linear 0.84", "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "free in_out 2.4"]
+STEER = ["free linear 0.2", "ward_up in_out %s" % UP, "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "free in_out %s" % (END - 0.05)]
 
 
 def body():
     lines = ",\n".join("  " + json.dumps(p) for p in PARTS)
     write(RECIPES / (CLIP + ".move.json"), '{"parts": [\n%s\n], "over": "%s_weight"}\n' % (lines, CLIP))
-    length = round(HOME + OUT_BLEND + 0.3, 3)
+    length = END
     keys = {"Hips_pos": []} | {n: [] for n in ("Hips", "Spine", "Chest", "Head")}
-    for t, pos, *turns, ease in WEIGHT + [(length, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear")]:
+    for t, pos, *turns, ease in WEIGHT:
         keys["Hips_pos"].append([t, *pos, ease])
         for name_, (x, y) in zip(("Hips", "Spine", "Chest", "Head"), turns):
             keys[name_].append([t, x, y, 0, ease])
-    data = {"name": CLIP + "_weight", "about": "Laid over the braced stance (written by pipeline/mash/heavy/build.py): knees give, up with the shield, down with it, a look along the party, home.",
+    data = {"name": CLIP + "_weight", "about": "Laid over her idle (written by pipeline/mash/heavy/build.py): into the step, tall, down with the shield, tall behind it with a look along the party, home.",
             "length": length, "loop": False, "hold_end": True, "interp": "eased", "base": "stance_relaxed", "keys": keys}
+    write(ROOT / "pipeline/mash/heavy/feet.json", json.dumps(FEET).replace('], "Left"', '],\n "Left"') + "\n")
     write(RECIPES / (CLIP + "_weight.json"), json.dumps(data, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("[ ", "[") + "\n")
 
 
@@ -67,11 +75,12 @@ def body():
 LINEAR, IN, OUT, IN_OUT = 0, 1, 2, 5
 ACTOR, PARTY = 0, 4
 # second, from, back, side (plus = right), height, height of the look point, look point ahead, fov, ease
+# The first key is not at 0, so the camera flies there from wherever it was. Near her the camera looks between the heroes: no enemy
+# behind another hero. It leaves when the last word "Shield" is nearly gone.
 CAMERA = [
-    (0.0, ACTOR, 3.2, 6.4, 2.1, 0.8, 2.9, 40, LINEAR), (0.45, ACTOR, 3.1, 6.2, 2.05, 0.8, 2.8, 39, IN_OUT), (SET, ACTOR, 3.0, 6.0, 1.95, 0.8, 2.8, 38, IN_OUT),
-    (1.75, PARTY, 4.1, 6.0, 2.3, 0.95, 2.3, 44, IN_OUT), (2.35, PARTY, 4.2, 6.1, 2.35, 0.95, 2.3, 44.5, OUT),
+    (0.48, ACTOR, 1.5, 3.8, 1.9, 0.72, 2.7, 44, IN_OUT), (SET, ACTOR, 1.4, 3.9, 1.85, 0.75, 2.7, 43, IN_OUT),
+    (1.56, PARTY, 3.4, 6.6, 2.3, 0.95, 2.8, 44, IN_OUT), (2.92, PARTY, 3.5, 6.7, 2.35, 0.95, 2.8, 44, OUT),
 ]
-
 
 def camera():
     out = ['[gd_resource type="Resource" script_class="CameraMove" format=3]\n', '[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]',
@@ -79,7 +88,7 @@ def camera():
     for i, (t, anchor, back, side, height, look, ahead, fov, ease) in enumerate(CAMERA):
         out.append('[sub_resource type="Resource" id="key_%d"]\nscript = ExtResource("2")\nframe = %d\nanchor = %d\nlook_at = 3\nback = %s\nside = %s\nheight = %s\nlook_height = %s\nlook_share = 0.0\nlook_ahead = %s\nroll_degrees = 0.0\nfov = %s\npath = 0\nease = %d\n'
                    % (i, f(t), anchor, float(back), float(side), height, look, ahead, float(fov), ease))
-    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_heavy"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &"idle"\nheroes_only = true\nnumbers_follow = true\n'
+    out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_heavy"\nfps = %d\nkeys = Array[ExtResource("2")]([%s])\nreturn_shot = &"idle"\nheroes_only = true\nnumbers_follow = true\nholds_camera = true\n'
                % (FPS, ", ".join('SubResource("key_%d")' % i for i in range(len(CAMERA)))))
     write(SHOW / "camera/moves/mash_heavy.tres", "\n".join(out))
     rig = SHOW / "camera/camera_rig.tres"
@@ -146,16 +155,57 @@ autoplay = &"play"
 %s''' % (shader, res, more, mesh, *size, seconds, seconds, "".join(w.title() for w in name_.split("_")), place, node))
 
 
-PATTERN = (0.5, SET + 0.5)  # from, to
+PATTERN = (0.62, SET + 0.5)  # from, to
 WAVE_SECONDS = WAVE_REACH / WAVE_SPEED
-OUTLINE_SECONDS = 0.66
+DRAWS, STANDS, SETTLES = 0.2, 0.2, 0.26  # seconds: the outline is drawn, stands, closes into the mark
 TONE = ("assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_mar7th_02.ogg", -9.0)
 # scene, start, seconds, attach, offset, more lines
 ENTRIES = [
     ("ward_pattern", PATTERN[0], PATTERN[1] - PATTERN[0], 7, (0, 0.09, 0), ""),
     ("ward_wave", SET, WAVE_SECONDS, 0, (0, 0.03, 0), "upright = true\n"),
-    ("ward_outline", SET + 0.02, OUTLINE_SECONDS, 9, (0, 0, 0), "delay_per_metre = %.4f\n" % (1 / WAVE_SPEED)),
+    ("ward_outline", SET, WAVE_SECONDS + 1.0, 9, (0, 0, 0), ""),  # MarkArrival waits for the wave by itself
 ]
+
+
+def outline():
+    """The one shape a hero gets: large round his upper body, then his lasting mark (game/battle/mark_arrival.gd)."""
+    write(FX / "heavy/ward_outline.tscn", '''[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/mash/heavy/ward_outline.gdshader" id="shader"]
+[ext_resource type="Script" path="res://game/battle/mark_arrival.gd" id="arrival"]
+[ext_resource type="Resource" path="res://content/presentation/shield_marks/snowflake.tres" id="mark"]
+[ext_resource type="AudioStream" path="res://%s" id="tone"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+shader_parameter/large = Vector2(0.33, 0.48)
+shader_parameter/large_line = 0.0045
+shader_parameter/room = 1.5
+
+[sub_resource type="QuadMesh" id="shape"]
+size = Vector2(1.5, 1.5)
+
+[node name="WardOutline" type="MeshInstance3D"]
+material_override = SubResource("look")
+cast_shadow = 0
+extra_cull_margin = 2.0
+mesh = SubResource("shape")
+script = ExtResource("arrival")
+look = ExtResource("mark")
+wave_speed = %s
+middle = 1.2
+rest = 1.15
+draws = %s
+stands = %s
+settles = %s
+strength = 0.85
+
+[node name="Tone" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("tone")
+volume_db = %s
+bus = &"SFX"
+''' % (TONE[0], WAVE_SPEED, DRAWS, STANDS, SETTLES, TONE[1]))
 
 
 def effects():
@@ -163,7 +213,7 @@ def effects():
     span = PATTERN[1] - PATTERN[0]
     effect("ward_pattern", "ward_pattern", "PlaneMesh", (0.66, 0.66), span, more="shader_parameter/pulse_at = %.4f\n" % ((SET - PATTERN[0]) / span))
     effect("ward_wave", "ward_wave", "PlaneMesh", (WAVE_REACH * 2,) * 2, WAVE_SECONDS, more="shader_parameter/reach = %s\n" % WAVE_REACH)
-    effect("ward_outline", "ward_outline", "QuadMesh", (2.4, 2.4), OUTLINE_SECONDS, place="transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)\n", sound=TONE)
+    outline()
     out = ['[gd_resource type="Resource" script_class="FxSchedule" format=3]\n', '[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]',
            '[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]']
     out += ['[ext_resource type="PackedScene" path="res://assets/effects/mash/heavy/%s.tscn" id="%s"]' % (e[0], e[0]) for e in ENTRIES] + [""]
@@ -222,14 +272,14 @@ gust = lambda way, amount, seconds: 'name = &"%s"\namount = %s\nwho = 1\nframes 
 CUES = [
     (0.0, "steer", "who = 1\npath = PackedStringArray(%s)" % ", ".join('"%d %s %s"' % (f(float(s.split()[2])), s.split()[0], s.split()[1]) for s in STEER)),
     (0.0, "clip", name("custom/" + CLIP)), (0.0, "fx_schedule", name("mash_heavy")), (0.0, "camera_move", name("mash_heavy")), (0.0, "face", face("focused", "target")),
-    (0.0, "sfx", name("mash_vo_guard")), (0.14, "sfx", name("mash_step")), (0.3, "sfx", name("mash_ward_lift")), (0.35, "sfx", name("mash_ward_hum")), (0.2, "sfx", name("mash_ward_rise")),
+    (0.0, "path", "who = 1\npath = PackedStringArray(%s)" % ", ".join('"%s"' % p for p in PATH)),
+    (0.0, "sfx", name("mash_vo_guard")), (STEP[1], "sfx", name("mash_step")), (0.5, "sfx", name("mash_ward_lift")), (0.52, "sfx", name("mash_ward_hum")), (0.44, "sfx", name("mash_ward_rise")),
     (0.55, "gust", gust("up", 0.25, 0.5)),
     (SET, "sfx", name("mash_ward_set")), (SET, "sfx", name("mash_ward_pulse")), (SET + 0.05, "sfx", name("mash_ward_wave")), (SET, "shake", 'tier = &"light"\namount = 0.35'),
     (SET, "gust", gust("up", 0.7, 0.5)),
-    (MARKS, "gust", gust("up", 0.25, 0.4)),  # the last cue of the move: the shields come right after it
-    (MARKS, "number", ""),  # every timeline must have one; it belongs to a hit, and this move has none, so it never plays
+    (MARKS, "number", ""),  # the last cue of the move: the shields come right after it. every timeline must have one; it belongs to a hit, and this move has none, so it never plays
 ]
-BEATS = [("knees", 0, 0.26), ("up", 0.26, UP), ("held", UP, DIP), ("set", DIP, SET), ("wave", SET, MARKS), ("contact", MARKS, MARKS), ("return", MARKS, 2.6)]
+BEATS = [("step", 0, STEP[1]), ("up", STEP[1], UP), ("held", UP, DIP), ("set", DIP, SET), ("wave", SET, MARKS), ("contact", MARKS, MARKS), ("marks", MARKS, HOME), ("return", HOME, END)]
 COLORS = ["0.35, 0.5, 0.9", "0.9, 0.55, 0.2", "0.2, 0.75, 0.85", "0.9, 0.25, 0.25", "0.6, 0.35, 0.8", "0.35, 0.75, 0.4"]
 
 

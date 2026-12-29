@@ -1,5 +1,3 @@
 {"parts": [
-  {"clip": "imported/Shared_mydei_idle", "to": 0.05, "blend": 0.25},
-  {"clip": "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle", "legs": "imported/Shared_mydei_idle", "from": 0.118, "to": 0.15, "speed": 0.02, "planned_speed": 0.02, "blend": 0.4},
-  {"clip": "imported/Shared_mydei_idle", "to": 0.3}
+  {"clip": "imported/Shared_mydei_idle", "to": 2.33, "speed": 0.7281, "planned_speed": 0.7281}
 ], "over": "Mash_Heavy_GuardiansProtection_weight"}

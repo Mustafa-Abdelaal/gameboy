@@ -1803,6 +1803,9 @@ func _set_path_offset(offset: Vector3) -> void:
 	for part: Node3D in [_ring, shadow, _floor_mark]:  # they go along, but stay on the floor
 		if part != null:
 			part.position = Vector3(local.x, part.position.y, local.z)
+	for child in get_children():  # a shield's thin mark (EffectsPlayer) stays round the body
+		if child.has_meta(&"mark"):
+			(child as Node3D).position = Vector3(local.x, (child as Node3D).position.y, local.z)
 	var limits: BodyCueConfig = _config.body_cues
 	if shadow != null and limits != null:
 		shadow.scale = Vector3.ONE * lerpf(1.0, limits.shadow_smallest, clampf(offset.y / limits.shadow_shrink_height, 0.0, 1.0))

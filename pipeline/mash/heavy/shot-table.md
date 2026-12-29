@@ -1,21 +1,20 @@
-# Mash's heavy, Guardian's Protection: shot table (written before building, 29 December 2026)
+# Mash's heavy, Guardian's Protection: shot table (round two, written before building, 29 December 2026)
 
-One line: shield up -> a held breath with a thin pattern on its round middle -> set down, a pulse in the floor -> a thin wave runs along her own row -> each hero gets a tall thin outline -> a small mark stays on each.
+One line: a step forward -> the shield comes up in front of her -> a breath -> set down, a pulse in the floor -> a thin ring runs along her own row -> as it reaches a hero ONE thin six-sided line stands round his upper body and settles into the small mark on his chest -> she steps back.
 
 A calm master at work, not a struggle: no slam, no white flash, no freeze, one tiny shake. The opposite of her ultimate.
 
-References: FGO, the end of her Noble Phantasm (`inbox/mash/references/clips/game_lord_camelot.mp4`, 20.4 to 21.4 s): a tall standing hexagon over each ally, a few small ones beside it, a thin ring on the floor, all heroes side by side in one picture. We take the tall hexagon and the row, and leave out the pillars of light, the sparks and the colour that covers the heroes (the owner wants no clutter). The order of beats is the owner's design, part 6. No Star Rail film of a team shield is on disk.
+References: FGO, the end of her Noble Phantasm (`inbox/mash/references/clips/game_lord_camelot.mp4`, 20.4 to 21.4 s): a standing hexagon over each ally, a thin ring on the floor, all heroes side by side in one picture. We leave out the pillars of light, the sparks and the colour that covers the heroes (the owner wants no clutter). No Star Rail film of a team shield is on disk.
 
-Seconds are game time from the start. One take, no cuts. Camera places are metres from the middle of the party, or from her at the start: right of the row, behind it, up.
+Seconds are game time from the start. One take, no cut, also not at the start. Camera places are metres behind and to the right of her, or of the middle of the party.
 
 | Time | Body | Shield | Camera | Light | Sound |
 |---|---|---|---|---|---|
-| 0.00-0.30 | from her exact idle the feet go wider, one after the other; knees give and take the weight | leaves her side | from her right and behind, a little nearer: she left, enemies far right | none | voice starts: "Shield effect, activating!" |
-| 0.30-0.60 | back upright, chin a little down | up in front of her on the right arm | drifts 0.3 m toward her | none | soft metal, low hum begins |
-| 0.60-1.05 | held read: breath in, hair and skirt move | held high, rises a hand's width more | very slow drift | thin white-violet pattern, 0.6 m, draws itself on the round middle | hum rises |
-| 1.05-1.20 | knees give, weight goes into the shield | set down on its long end, calmly | starts to pull back | pattern brightest | |
-| **1.20** | the weight arrives | **stands** | tiny shake | a small ring of light round the foot of the shield | low resonant pulse, no bang |
-| 1.20-1.75 | holds, breath out | stands | widens: all four heroes, enemies on the right | thin clear ring runs along the row; nothing toward the enemies | the wave passes |
-| 1.25-2.20 | holds | stands | wide, nearly still | as the ring reaches a hero: a tall thin hexagon, up to 1.8 m, 0.7 s, one after another | one crystal tone each |
-| 1.75-2.30 | holds, then shoulders relax | stands, then is lifted | wide | outlines go, the faint chest mark comes, with the word "Shield" | tone of the shield mark |
-| 2.15-2.60 | feet back, exact idle, no jump | back to her side | back to the battle view | only the marks | hum fades; the voice ends by itself at 2.3 s |
+| 0.00-0.44 | the right foot lifts and lands 0.5 m ahead, her weight rolls onto it | still at her side until 0.2 | flies from the battle view to her right side, near (3.7 m) | none | voice: "Shield effect, activating!"; the step at 0.44, when the foot lands |
+| 0.44-0.76 | the left heel lifts, the foot closes up; upright | comes up IN FRONT of her on the right arm, her face free beside it | arrives at 0.6; both enemies seen between the heroes | none | soft metal, low hum |
+| 0.76-0.90 | a breath in, tall | rises a hand's width more | all but still | thin pattern on its round middle | hum rises |
+| 0.90-1.05 | weight goes into the shield | set down on its long end | all but still | pattern brightest | |
+| **1.05** | knees give 9 cm | **stands** | tiny shake | ring starts at its foot | low resonant pulse, no bang |
+| 1.05-1.65 | rises tall, left hand on the shield, looks along her party | stands | pulls back until all four are seen | ring runs along the row, 12 m/s; at each hero: 0.2 s drawn from below, 0.2 s standing (0.7 to 1.75 m), 0.26 s closing into the mark | the wave; one crystal tone each |
+| 1.10-2.70 | tall, a short hold | stands | wide, all but still | words "Shield" over their own hero, one with each tone | tone of the shield mark |
+| 2.50-3.05 | both feet back, exact idle | back to her side | leaves at 2.62, when the last word is nearly gone | only the marks | hum fades |

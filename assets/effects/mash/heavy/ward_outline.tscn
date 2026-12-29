@@ -1,53 +1,36 @@
 [gd_scene format=3]
 
 [ext_resource type="Shader" path="res://assets/effects/mash/heavy/ward_outline.gdshader" id="shader"]
+[ext_resource type="Script" path="res://game/battle/mark_arrival.gd" id="arrival"]
+[ext_resource type="Resource" path="res://content/presentation/shield_marks/snowflake.tres" id="mark"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_mar7th_02.ogg" id="tone"]
 
 [sub_resource type="ShaderMaterial" id="look"]
 resource_local_to_scene = true
 shader = ExtResource("shader")
-shader_parameter/progress = 0.0
+shader_parameter/large = Vector2(0.33, 0.48)
+shader_parameter/large_line = 0.0045
+shader_parameter/room = 1.5
 
 [sub_resource type="QuadMesh" id="shape"]
-size = Vector2(2.4, 2.4)
+size = Vector2(1.5, 1.5)
 
-[sub_resource type="Animation" id="play"]
-length = 0.6600
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Shape:material_override:shader_parameter/progress")
-tracks/0/interp = 1
-tracks/0/loop_wrap = false
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6600),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.0]
-}
-
-[sub_resource type="AnimationLibrary" id="library"]
-_data = {
-&"play": SubResource("play")
-}
-
-[node name="WardOutline" type="Node3D"]
-
-[node name="Shape" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+[node name="WardOutline" type="MeshInstance3D"]
 material_override = SubResource("look")
 cast_shadow = 0
 extra_cull_margin = 2.0
 mesh = SubResource("shape")
-
-[node name="Clock" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("library")
-}
-autoplay = &"play"
+script = ExtResource("arrival")
+look = ExtResource("mark")
+wave_speed = 9.0
+middle = 1.2
+rest = 1.15
+draws = 0.2
+stands = 0.2
+settles = 0.26
+strength = 0.85
 
 [node name="Tone" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("tone")
 volume_db = -9.0
-autoplay = true
 bus = &"SFX"

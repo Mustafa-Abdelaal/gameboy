@@ -6,85 +6,92 @@
 
 [sub_resource type="Resource" id="beat_0"]
 script = ExtResource("2")
-name = &"knees"
+name = &"step"
 start_frame = 0
-end_frame = 16
+end_frame = 35
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
 name = &"up"
-start_frame = 16
-end_frame = 35
+start_frame = 35
+end_frame = 46
 color = Color(0.9, 0.55, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
 name = &"held"
-start_frame = 35
-end_frame = 62
+start_frame = 46
+end_frame = 56
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
 name = &"set"
-start_frame = 62
-end_frame = 72
+start_frame = 56
+end_frame = 65
 color = Color(0.9, 0.25, 0.25, 1)
 
 [sub_resource type="Resource" id="beat_4"]
 script = ExtResource("2")
 name = &"wave"
-start_frame = 72
-end_frame = 105
+start_frame = 65
+end_frame = 79
 color = Color(0.6, 0.35, 0.8, 1)
 
 [sub_resource type="Resource" id="beat_5"]
 script = ExtResource("2")
 name = &"contact"
-start_frame = 105
-end_frame = 105
+start_frame = 79
+end_frame = 79
 color = Color(0.35, 0.75, 0.4, 1)
 
 [sub_resource type="Resource" id="beat_6"]
 script = ExtResource("2")
-name = &"return"
-start_frame = 105
-end_frame = 156
+name = &"marks"
+start_frame = 79
+end_frame = 159
 color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_7"]
+script = ExtResource("2")
+name = &"return"
+start_frame = 159
+end_frame = 192
+color = Color(0.9, 0.55, 0.2, 1)
 
 [sub_resource type="Resource" id="cue_0"]
 script = ExtResource("3")
-frame = -105
+frame = -79
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("35 ward_up out", "50 ward_up linear", "62 ward_high in_out", "72 ward_set in", "114 ward_set linear", "144 free in_out")
+path = PackedStringArray("12 free linear", "46 ward_up in_out", "56 ward_high in_out", "65 ward_set in", "159 ward_set linear", "189 free in_out")
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -105
+frame = -79
 kind = &"clip"
 scope = 0
 name = &"custom/Mash_Heavy_GuardiansProtection"
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -105
+frame = -79
 kind = &"fx_schedule"
 scope = 0
 name = &"mash_heavy"
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
-frame = -105
+frame = -79
 kind = &"camera_move"
 scope = 0
 name = &"mash_heavy"
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
-frame = -105
+frame = -79
 kind = &"face"
 scope = 0
 name = &"focused"
@@ -93,42 +100,43 @@ look = &"target"
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
-frame = -105
+frame = -79
+kind = &"path"
+scope = 0
+who = 1
+path = PackedStringArray("16 toward 0", "42 toward 0.36 in_out", "163 toward 0.36", "189 home in_out")
+
+[sub_resource type="Resource" id="cue_6"]
+script = ExtResource("3")
+frame = -79
 kind = &"sfx"
 scope = 0
 name = &"mash_vo_guard"
 
-[sub_resource type="Resource" id="cue_6"]
-script = ExtResource("3")
-frame = -97
-kind = &"sfx"
-scope = 0
-name = &"mash_step"
-
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -93
+frame = -53
 kind = &"sfx"
 scope = 0
 name = &"mash_ward_rise"
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = -87
+frame = -49
 kind = &"sfx"
 scope = 0
 name = &"mash_ward_lift"
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
-frame = -84
+frame = -48
 kind = &"sfx"
 scope = 0
 name = &"mash_ward_hum"
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -72
+frame = -46
 kind = &"gust"
 scope = 0
 name = &"up"
@@ -138,29 +146,36 @@ frames = 30
 
 [sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")
-frame = -33
+frame = -44
+kind = &"sfx"
+scope = 0
+name = &"mash_step"
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = -14
 kind = &"sfx"
 scope = 0
 name = &"mash_ward_set"
 
-[sub_resource type="Resource" id="cue_12"]
+[sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
-frame = -33
+frame = -14
 kind = &"sfx"
 scope = 0
 name = &"mash_ward_pulse"
 
-[sub_resource type="Resource" id="cue_13"]
+[sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
-frame = -33
+frame = -14
 kind = &"shake"
 scope = 0
 tier = &"light"
 amount = 0.35
 
-[sub_resource type="Resource" id="cue_14"]
+[sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
-frame = -33
+frame = -14
 kind = &"gust"
 scope = 0
 name = &"up"
@@ -168,22 +183,12 @@ amount = 0.7
 who = 1
 frames = 30
 
-[sub_resource type="Resource" id="cue_15"]
+[sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
-frame = -30
+frame = -11
 kind = &"sfx"
 scope = 0
 name = &"mash_ward_wave"
-
-[sub_resource type="Resource" id="cue_16"]
-script = ExtResource("3")
-frame = 0
-kind = &"gust"
-scope = 0
-name = &"up"
-amount = 0.25
-who = 1
-frames = 24
 
 [sub_resource type="Resource" id="cue_17"]
 script = ExtResource("3")
@@ -195,7 +200,7 @@ scope = 1
 script = ExtResource("1")
 id = &"mash_heavy"
 fps = 60
-contact_frame = 105
+contact_frame = 79
 hits_in_turn = true
-beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6")])
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7")])
 cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17")])

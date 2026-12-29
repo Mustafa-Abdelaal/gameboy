@@ -250,6 +250,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 			shown.call(&"set_fighter", _actor)  # a scene that works on the attacker's own body (ArcherBowFx)
 		if shown.has_method(&"set_target") and is_instance_valid(_target):
 			shown.call(&"set_target", _target)  # a scene that goes from the attacker to the enemy (ThrownBlades)
+		if shown.has_method(&"set_ally") and is_instance_valid(e.ally):
+			shown.call(&"set_ally", e.ally)  # a scene that works on the hero its copy stands at (MarkArrival)
 		holder.add_child(shown)
 		_live.append(item)
 

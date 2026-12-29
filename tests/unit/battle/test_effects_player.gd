@@ -129,3 +129,19 @@ func test_two_shields_with_the_same_mark_share_it() -> void:
 	fx.status_removed("hero", second)
 	await get_tree().create_timer(0.3).timeout
 	assert_bool(is_instance_valid(mark)).is_false()
+
+
+## The hero falls with both shields on: their one mark is dropped once, not once per shield.
+func test_a_shared_mark_is_dropped_once_when_all_auras_go() -> void:
+	var fx := _player()
+	var first := load("res://content/statuses/mash_shield.tres") as ShieldEffect
+	var mark := _shielded(fx, first)
+	fx.status_applied(mark.get_parent() as Node3D, "hero", load("res://content/statuses/mash_guard_shield.tres") as ShieldEffect)
+	assert_int(fx._auras.size()).is_equal(2)
+	assert_array(fx._auras_of("hero")).contains_exactly([mark])
+	fx.clear_auras("hero")
+	assert_int(fx._auras.size()).is_equal(0)
+	await get_tree().create_timer(0.3).timeout
+	assert_bool(is_instance_valid(mark)).is_false()
+	fx.clear_auras("hero")  # nothing left: harmless
+	fx.shield_hit("hero")

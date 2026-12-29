@@ -9,16 +9,16 @@
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 scene = ExtResource("ward_pattern")
-start = 0.5000
-seconds = 1.2000
+start = 0.6200
+seconds = 0.9600
 attach = 7
 offset = Vector3(0, 0.09, 0)
 
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("ward_wave")
-start = 1.2000
-seconds = 0.7083
+start = 1.0800
+seconds = 0.9444
 attach = 0
 offset = Vector3(0, 0.03, 0)
 upright = true
@@ -26,11 +26,10 @@ upright = true
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("ward_outline")
-start = 1.2200
-seconds = 0.6600
+start = 1.0800
+seconds = 1.9444
 attach = 9
 offset = Vector3(0, 0, 0)
-delay_per_metre = 0.0833
 
 [resource]
 script = ExtResource("schedule")

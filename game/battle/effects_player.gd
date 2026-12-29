@@ -1446,10 +1446,20 @@ func _same_mark(unit_key: String, look: ShieldMarkLook) -> Node3D:
 
 ## The unit is gone: all its auras go.
 func clear_auras(unit_key: String) -> void:
+	for aura: Node3D in _auras_of(unit_key):
+		_drop_aura(aura)
 	for key: String in _auras.keys():
 		if key.begins_with(unit_key + "/"):
-			_drop_aura(_auras[key])
 			_auras.erase(key)
+
+
+## The auras a unit wears, each one once: two shields with the same look share one mark.
+func _auras_of(unit_key: String) -> Array[Node3D]:
+	var worn: Array[Node3D] = []
+	for key: String in _auras:
+		if key.begins_with(unit_key + "/") and is_instance_valid(_auras[key]) and not worn.has(_auras[key]):
+			worn.append(_auras[key])
+	return worn
 
 
 func _drop_aura(aura: Node3D) -> void:
@@ -1464,11 +1474,10 @@ func _drop_aura(aura: Node3D) -> void:
 func shield_hit(unit_key: String) -> void:
 	if _vfx == null:
 		return
-	for key: String in _auras:
-		var aura: Node3D = _auras[key]
-		if key.begins_with(unit_key + "/") and is_instance_valid(aura) and aura.has_meta(&"mark"):
+	for aura in _auras_of(unit_key):
+		if aura.has_meta(&"mark"):
 			_flash_shield_mark(aura as MeshInstance3D, aura.get_meta(&"mark") as ShieldMarkLook)
-		elif key.begins_with(unit_key + "/") and is_instance_valid(aura) and aura.has_meta(&"bubble"):
+		elif aura.has_meta(&"bubble"):
 			var mat := (aura as MeshInstance3D).material_override as ShaderMaterial
 			mat.set_shader_parameter("flash", _vfx.shield_flash_alpha)
 			aura.scale = Vector3.ONE * 1.1  # tune-ok
