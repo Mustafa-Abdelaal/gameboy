@@ -41,3 +41,14 @@ All three show the stand punching, because no still of Jotaro's own fist was col
 - The body is two clips joined on the held pose, with three small recipes on top: `Arms_HangLoose` (landing), `Arms_LeftAtChest` (the rest) and
   `Jotaro_Basic_Punch_weight` (hips and trunk).
 - The burst sits on the enemy's chest point, 0.22 m higher, so it touches both the fist and a crouched enemy.
+
+## What changed in run 2 (29 December)
+
+- **The hit:** the enemy's body gives first (0.03 s: he drops out of his lean and is 0.2 m back), then the picture freezes on that for 0.1 s, then he slides on and
+  stops. In run 1 the freeze came first and held an enemy who had not been hit yet. He slides about as far as in run 1 (0.9 m).
+- **The blow:** hips and shoulders wind back about 15 degrees further, slowly, so the wait is not a still picture, and turn about 30 degrees further through (`Jotaro_Basic_Punch_weight`). His hips also drop 3 cm more.
+- **The arm:** straight, 25 to 35 degrees downward (`Arms_StraightRight`). It meets a crouched enemy (`aml_minion02`) at the head and chest and a tall one (`hollow_sentinel`) at the chest.
+- **The distance:** he waits 0.3 m further away (1.5 m) and his last step is 0.38 m instead of 0.3 m, so no sword crosses his hip while he waits.
+- **The run:** the same clip, but his trunk leans about 20 degrees instead of 40 and his arms hang low instead of pumping. His hips catch the stop.
+- The camera's knock on the hit is 1.6 times as strong and gone in 0.1 s (`amount` on the `shake` cue). In run 1 nobody could see it: 3 pixels.
+- The burst sits 0.1 m above the enemy's chest point (0.22 m in run 1), because the fist is lower.

@@ -168,13 +168,14 @@ frame = 0
 kind = &"shake"
 scope = 3
 tier = &"light"
+amount = 1.6
 
 [sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
 frame = 0
 kind = &"path"
 scope = 3
-path = PackedStringArray("1 away 0.18", "4 away 0.5 out", "9 away 0.55 out", "18 home in_out")
+path = PackedStringArray("1 away 0.18", "4 away 0.35 out", "9 away 0.38 out", "18 home in_out")
 
 [sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")

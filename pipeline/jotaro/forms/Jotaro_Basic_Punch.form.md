@@ -33,7 +33,7 @@ A | -134>-60  | run    | body   | forward | upright | slight | run     | even  |
 A | -60>-48   | step   | L_foot | forward | bent    | slight | step_L  | ease  | the last stride stops him before the enemy, left foot in front; both hands hang loose | stock/Stock_Hook_Punch 0.25-0.45
 A | -48>-33   | gather | R_hand | back    | bent    | slight | planted | build | weight goes to the rear foot, right shoulder and elbow go back, fist beside his ribs; left hand stays close in front of his chest | stock/Stock_Hook_Punch 0.45-0.70
 A | -33>-7    | wait   | R_hand | none    | bent    | slight | planted | drift | holds the drawn-back right fist, head low, eyes locked on the enemy; left hand stays close in front of his chest | stock/Stock_Hook_Punch 0.70-0.77
-A | -7>1      | strike | R_hand | forward | bent    | lean   | step_L  | burst | pushes off the rear foot, left foot a short step forward, hips then shoulder, the right arm goes straight out at chest height; left hand stays close to his chest | ual1/Punch_Cross 0.10-0.27
+A | -7>1      | strike | R_hand | forward | bent    | lean   | step_L  | burst | pushes off the rear foot, left foot a short step forward, hips then shoulder, the right arm goes straight out and a little down, at a crouched enemy's head and a tall one's chest; left hand stays close to his chest | ual1/Punch_Cross 0.10-0.27
 A | 1>16      | hold   | R_hand | none    | bent    | lean   | planted | drift | the arm stays straight for a moment, body quite still; left hand loose by his side | ual1/Punch_Cross 0.27-0.50
 A | 16>20     | vanish | body   | back    | upright | none   | hidden  | even  | not seen |
 A | 20>36     | ready  | none   | none    | upright | none   | planted | ease  | stands in his place, coat settles, both hands hang loose; no gesture |
@@ -42,14 +42,14 @@ E | -78>-48  | notice  | sees him come, weight goes back
 E | -48>0    | brace   | sees the fist go back, guard comes up, leans away
 E | 0>16     | skid    | a small stagger: the chest gives, pushed back a little on both feet, not thrown
 E | 16>36    | recover | straightens, back in its place
-C | 0 | R_hand | chest | hit | 0.00 | L2 | 4 | white burst with a dark outline, 0.6 m, a brief white light | jotaro_punch_1, one deep dry punch, no swing sound
+C | 0 | R_hand | chest | hit | 0.00 | L2 | 6 | white burst with a dark outline, 0.6 m, a brief white light | jotaro_punch_1, one deep dry punch, no swing sound
 G | -140 | 0.0  | 11.5 | 0.0 | 0.0
 G | -134 | 0.0  | 11.5 | 0.0 | 0.0
-G | -60  | 9.6  | 11.5 | 0.0 | 0.0
-G | -48  | 10.3 | 11.5 | 0.0 | 0.0
-G | -7   | 10.3 | 11.5 | 0.0 | 0.0
-G | 1    | 10.6 | 11.5 | 0.0 | 0.0
-G | 16   | 10.6 | 11.8 | 0.0 | 0.0
+G | -60  | 9.3  | 11.5 | 0.0 | 0.0
+G | -48  | 10.0 | 11.5 | 0.0 | 0.0
+G | -7   | 10.0 | 11.5 | 0.0 | 0.0
+G | 1    | 10.38 | 11.5 | 0.0 | 0.0
+G | 16   | 10.38 | 11.88 | 0.0 | 0.0
 G | 20   | 0.0  | 11.75 | 0.0 | 0.0
 G | 36   | 0.0  | 11.5 | 0.0 | 0.0
 F | -140>-48 | neutral | target | slightly lowered

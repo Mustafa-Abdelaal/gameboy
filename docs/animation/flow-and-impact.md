@@ -64,6 +64,12 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Jotaro's basic, run 2 (29 December): the same punch, with weight.** Timeline: `content/presentation/timelines/jotaro_basic.tres`.
+- **Let the enemy give first, then freeze.** A `react` cue and the first 0.18 m of his path on the hit, the `hitstop` cue one frame later: the freeze holds a man who has been hit. Freezing on the hit itself holds him in his old pose, and he seems to drift off afterwards.
+- **A clip's arm misses a crouched enemy: aim the arm, not the back.** An `arms` recipe for the strike and hold parts only (`Arms_StraightRight`) also cures an elbow that bends the wrong way. It hangs on the chest, so set it after the chest's turn is final.
+- **More turn = Y on Hips, Spine and Chest in the `over` recipe,** a little back in the wait and further through on the hit, with the opposite Y on Head so he keeps looking at the enemy.
+- **A sprint becomes a calm run** with -8, -10 and -8 degrees on Hips, Spine and Chest, +18 on Head, and the arms hanging low (`Arms_HangLoose`). The legs stay as they were.
+
 **Jotaro's basic, run 1 (29 December): one plain punch.** Join file: `pipeline/jotaro/recipes/Jotaro_Basic_Punch.move.json`.
 - **Take the wind-up of one clip and the blow of another,** and put the change on the held pose, where nobody sees it. `blend` counts AFTER its own part.
 - **Stock punches bring a boxer's guard:** both fists at the face, also on landing. An `arms` recipe with the left arm alone, or both hanging, takes it away (`Arms_LeftAtChest`, `Arms_HangLoose`).
