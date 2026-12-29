@@ -5,21 +5,24 @@
 [sub_resource type="ShaderMaterial" id="look"]
 render_priority = 1
 shader = ExtResource("shader")
-shader_parameter/size = Vector2(12, 11)
-shader_parameter/torn_from = 0.65
-shader_parameter/torn_to = 1.5
-shader_parameter/lump = 1.8
-shader_parameter/peaks = 0.55
-shader_parameter/sink = 0.4
+shader_parameter/size = Vector2(20, 17)
+shader_parameter/shoot = 11.0
+shader_parameter/bend = 0.6
+shader_parameter/torn_from = 0.5
+shader_parameter/torn_to = 1.4
+shader_parameter/lump = 1.6
+shader_parameter/peaks = 0.42
+shader_parameter/sink = 0.25
+shader_parameter/climb = 1.3
 
 [sub_resource type="QuadMesh" id="sheet"]
 material = SubResource("look")
-size = Vector2(12, 11)
-center_offset = Vector3(0, 5.5, 0)
+size = Vector2(20, 17)
+center_offset = Vector3(0, 8.5, 0)
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
-length = 1.5
+length = 1.48
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -27,10 +30,10 @@ tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
+"times": PackedFloat32Array(0, 1.48),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.5]
+"values": [0.0, 1.48]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -39,10 +42,10 @@ tracks/1/path = NodePath("Sheet1:instance_shader_parameters/age")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.5),
+"times": PackedFloat32Array(0, 1.48),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.5]
+"values": [0.0, 1.48]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -51,10 +54,10 @@ tracks/2/path = NodePath("Sheet2:instance_shader_parameters/age")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.5),
+"times": PackedFloat32Array(0, 1.48),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.5]
+"values": [0.0, 1.48]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -63,22 +66,10 @@ tracks/3/path = NodePath("Sheet3:instance_shader_parameters/age")
 tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.5),
+"times": PackedFloat32Array(0, 1.48),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.5]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sheet4:instance_shader_parameters/age")
-tracks/4/interp = 1
-tracks/4/loop_wrap = false
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.5]
+"values": [0.0, 1.48]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]
@@ -90,53 +81,49 @@ _data = {
 metadata/warm_up = true
 
 [node name="Sheet0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.3, 1.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.3, 1.8)
 cast_shadow = 0
-custom_aabb = AABB(-6, -6, -6, 12, 18, 12)
+custom_aabb = AABB(-10, -10, -10, 20, 30, 20)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 1.6
-instance_shader_parameters/heap = Vector2(3, 5.4)
+instance_shader_parameters/heap = Vector2(4, 6.7)
+instance_shader_parameters/slant = 0.2
 
 [node name="Sheet1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -0.3, 1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.3, 5.4)
 cast_shadow = 0
-custom_aabb = AABB(-6, -6, -6, 12, 18, 12)
-mesh = SubResource("sheet")
-instance_shader_parameters/age = 0.0
-instance_shader_parameters/own = 3.3
-instance_shader_parameters/late = 0.03
-instance_shader_parameters/heap = Vector2(3, 5)
-
-[node name="Sheet2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.3, 4.2)
-cast_shadow = 0
-custom_aabb = AABB(-6, -6, -6, 12, 18, 12)
+custom_aabb = AABB(-10, -10, -10, 20, 30, 20)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 5.8
-instance_shader_parameters/late = 0.05
-instance_shader_parameters/heap = Vector2(4, 3.4)
+instance_shader_parameters/late = 0.04
+instance_shader_parameters/heap = Vector2(5.5, 9.9)
+instance_shader_parameters/slant = 0.3
 
-[node name="Sheet3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, -0.3, -6)
+[node name="Sheet2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, -0.3, -4.4)
 cast_shadow = 0
-custom_aabb = AABB(-6, -6, -6, 12, 18, 12)
+custom_aabb = AABB(-10, -10, -10, 20, 30, 20)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
-instance_shader_parameters/own = 6.4
-instance_shader_parameters/late = 0.08
-instance_shader_parameters/heap = Vector2(2.8, 3.2)
+instance_shader_parameters/own = 3.3
+instance_shader_parameters/late = 0.1
+instance_shader_parameters/heap = Vector2(4.5, 3.8)
+instance_shader_parameters/slant = -0.4
+instance_shader_parameters/pace = 1.15
 
-[node name="Sheet4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, -0.3, -6.2)
+[node name="Sheet3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -0.3, 4)
 cast_shadow = 0
-custom_aabb = AABB(-6, -6, -6, 12, 18, 12)
+custom_aabb = AABB(-10, -10, -10, 20, 30, 20)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 7.7
-instance_shader_parameters/late = 0.09
-instance_shader_parameters/heap = Vector2(3, 3.6)
+instance_shader_parameters/late = 0.02
+instance_shader_parameters/heap = Vector2(2.8, 3.8)
+instance_shader_parameters/slant = -0.4
+instance_shader_parameters/pace = 1.3
 
 [node name="Player" type="AnimationPlayer" parent="."]
 libraries = {

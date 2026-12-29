@@ -5,17 +5,17 @@
 [sub_resource type="ShaderMaterial" id="look"]
 render_priority = 1
 shader = ExtResource("shader")
-shader_parameter/size = Vector2(16, 12)
-shader_parameter/torn_from = 0.6
-shader_parameter/torn_to = 1.3
-shader_parameter/lump = 1.7
-shader_parameter/peaks = 0.55
-shader_parameter/sink = 0.45
+shader_parameter/size = Vector2(14, 11)
+shader_parameter/torn_from = 0.5
+shader_parameter/torn_to = 1.2
+shader_parameter/lump = 1.5
+shader_parameter/peaks = 0.4
+shader_parameter/sink = 0.3
 
 [sub_resource type="QuadMesh" id="sheet"]
 material = SubResource("look")
-size = Vector2(16, 12)
-center_offset = Vector3(0, 6, 0)
+size = Vector2(14, 11)
+center_offset = Vector3(0, 5.5, 0)
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
@@ -56,6 +56,30 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0, 1.3]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sheet3:instance_shader_parameters/age")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sheet4:instance_shader_parameters/age")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.3]
+}
 
 [sub_resource type="AnimationLibrary" id="library"]
 _data = {
@@ -66,33 +90,58 @@ _data = {
 metadata/warm_up = true
 
 [node name="Sheet0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, -0.3, -4.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, -0.3, -4.6)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 0.9
-instance_shader_parameters/heap = Vector2(2.8, 3.6)
+instance_shader_parameters/heap = Vector2(3.4, 4)
+instance_shader_parameters/slant = -0.25
 
 [node name="Sheet1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -0.3, -4.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.3, -5.2)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 2.7
-instance_shader_parameters/late = 0.04
-instance_shader_parameters/heap = Vector2(3, 4.2)
+instance_shader_parameters/late = 0.08
+instance_shader_parameters/heap = Vector2(2.6, 5.6)
+instance_shader_parameters/slant = 0.12
+instance_shader_parameters/pace = 1.15
 
 [node name="Sheet2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.3, -8.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -8.4)
 cast_shadow = 0
-custom_aabb = AABB(-8, -8, -8, 16, 24, 16)
+custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
 mesh = SubResource("sheet")
 instance_shader_parameters/age = 0.0
 instance_shader_parameters/own = 5.1
-instance_shader_parameters/late = 0.07
-instance_shader_parameters/heap = Vector2(4.6, 5)
+instance_shader_parameters/late = 0.05
+instance_shader_parameters/heap = Vector2(4.6, 4.6)
+
+[node name="Sheet3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, -0.3, -4)
+cast_shadow = 0
+custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
+mesh = SubResource("sheet")
+instance_shader_parameters/age = 0.0
+instance_shader_parameters/own = 6.6
+instance_shader_parameters/late = 0.12
+instance_shader_parameters/heap = Vector2(2.6, 2.4)
+instance_shader_parameters/pace = 1.25
+
+[node name="Sheet4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, -0.3, -3.6)
+cast_shadow = 0
+custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
+mesh = SubResource("sheet")
+instance_shader_parameters/age = 0.0
+instance_shader_parameters/own = 8.8
+instance_shader_parameters/late = 0.16
+instance_shader_parameters/heap = Vector2(3.6, 3)
+instance_shader_parameters/slant = 0.4
 
 [node name="Player" type="AnimationPlayer" parent="."]
 libraries = {

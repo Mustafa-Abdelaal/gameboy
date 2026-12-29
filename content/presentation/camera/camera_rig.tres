@@ -59,6 +59,9 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_blade_left.tres" id="susanoo_blade_left"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_blade_right.tres" id="susanoo_blade_right"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_cross.tres" id="susanoo_cross"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_command_1.tres" id="susanoo_command_1"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_command_2.tres" id="susanoo_command_2"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_command_3.tres" id="susanoo_command_3"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_fall.tres" id="susanoo_fall"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/susanoo_smile.tres" id="susanoo_smile"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/flight_follow.tres" id="flight_follow"]
@@ -133,6 +136,9 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"susanoo_blade_left": ExtResource("susanoo_blade_left"),
 &"susanoo_blade_right": ExtResource("susanoo_blade_right"),
 &"susanoo_cross": ExtResource("susanoo_cross"),
+&"susanoo_command_1": ExtResource("susanoo_command_1"),
+&"susanoo_command_2": ExtResource("susanoo_command_2"),
+&"susanoo_command_3": ExtResource("susanoo_command_3"),
 &"susanoo_fall": ExtResource("susanoo_fall"),
 &"susanoo_smile": ExtResource("susanoo_smile"),
 &"flight_follow": ExtResource("flight_follow"),

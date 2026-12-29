@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://game/battle/madara_fire_sky.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/effects/madara/fire_petals.png" id="petals"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+render_priority = -100
+shader = ExtResource("shader")
+shader_parameter/petals = ExtResource("petals")
+shader_parameter/colour_sky_low = Color(0.2, 0.25, 0.36, 1)
+shader_parameter/colour_sky_high = Color(0.03, 0.045, 0.09, 1)
+shader_parameter/share = 0.0
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("look")
+radius = 45.0
+height = 90.0
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 4.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sky:mesh:material:shader_parameter/share")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45, 3.72, 4.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.78, 0.78, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lamp:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.85, 1.58, 1.62, 1.85, 2.11, 2.15, 2.4, 2.98, 3.02, 3.35, 3.72, 4.12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 5.0, 4.0, 9.0, 4.0, 4.0, 11.0, 4.5, 4.5, 17.0, 6.0, 5.5, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="GiantAir" type="Node3D"]
+metadata/warm_up = true
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ball")
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -5.5)
+light_color = Color(0.25, 0.6, 1, 1)
+light_energy = 0.0
+light_specular = 0.2
+omni_range = 26
+omni_attenuation = 0.7
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"

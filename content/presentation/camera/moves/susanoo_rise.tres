@@ -53,7 +53,7 @@ even_turn = false
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 30
+frame = 28
 anchor = 0
 look_at = 1
 back = -8.8
@@ -67,43 +67,11 @@ path = 0
 ease = 5
 even_turn = false
 
-[sub_resource type="Resource" id="key_4"]
-script = ExtResource("2")
-frame = 30
-anchor = 0
-look_at = 1
-back = -18.0
-side = 3.2
-height = 1.1
-look_height = 5.6
-look_share = 0.0
-roll_degrees = 0.0
-fov = 58.0
-path = 0
-ease = 5
-even_turn = false
-
-[sub_resource type="Resource" id="key_5"]
-script = ExtResource("2")
-frame = 54
-anchor = 0
-look_at = 1
-back = -19.0
-side = 3.7
-height = 1.1
-look_height = 5.95
-look_share = 0.0
-roll_degrees = 0.0
-fov = 58.0
-path = 0
-ease = 5
-even_turn = false
-
 [resource]
 script = ExtResource("1")
 fps = 30
 flows = true
-keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5")])
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3")])
 return_shot = &""
 heroes_only = true
 hides_tags = true

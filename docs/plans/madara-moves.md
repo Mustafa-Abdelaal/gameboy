@@ -50,6 +50,18 @@ Everything up to the fire filling his face shot (move frames 0 to 102) stays. Ne
 | Dying down, 238 to 292 (0.9 s), same shot | none in the anime | no cut | the wall sinks to low flames, then smoke and embers; the enemies fold and catch themselves; the camera slows and stays | the fire's light goes out slowly, the enemies stay sooty and get their colours back |
 | Home, 292 to 312 | none | no cut | the camera eases back to its place for a turn | normal arena |
 
+### Shot table of the light, round 2 (29 December): only what changes
+
+**The one line now:** he fills his chest and steps wide → his head snaps down and the flame fills the picture → that same flame leaves as a thin, hot jet, and the jet throws his upper body back → he leans into it, hands on his knees → where it lands the fire runs over the ground, faster and faster, and throws up a row of black rocks → the wave hits, the picture jolts and stops with the enemies already bent → they fly back, the wall burns over them under a dark orange sky → it sinks, the sky clears → home.
+
+| Shot, frames | Reference | What changes against round 1 |
+|---|---|---|
+| Breath, 48 to 74 | chest wide, shoulders up, head far back | chest and shoulders rise twice as much, the hips rise a little |
+| Stream, 102 to 132 (0.5 s, was 0.37) | 5.8 to 6.4: wide crouch, hands on his knees, thin yellow-white jet, ground nearly white | wide stance taken while only his face is seen; at 103 to 117 the burst throws hips, chest and head back (32 cm) and the camera jolts, by 129 he leans into it lower than before; the jet is a fifth as thick at its end as in round 1 and golden yellow; a light from the fire on his front; camera half to his side (48 degrees from the front; further round, his own fan stands before him), because from the front the jolt can't be seen |
+| Travel, 132 to 170 | 7.7 to 8.9: a heap of black rocks along the foot, the fire fills three quarters, dusky sky | the camera runs beside and a little behind the front, so the fire's side fills the picture; one round bow of fire without a fold, orange licks racing up through it; a heap of black rocks pushed along the foot and more flying; own dark orange sky |
+| Hit, 182 (held 8 frames, was 6) | black and white drawing | the enemies' heavy flinch and a backward tilt start 4 frames earlier, so the stopped picture shows them bent; seen from behind and 20 degrees to the side; the camera jolt starts on the hit; no pale flash on the enemy after the drawing, he stays black; a deep rumble under the hit and the wall |
+| Wall and sinking, 197 to 292 | 8.6: oranges, darker at the top | darker crest behind the damage numbers; the pale card behind a boss is off while the fire burns; the sky clears as the wall sinks; the camera looks higher so a tall boss fits |
+
 ## Heavy: the half-body Susanoo (4.0 s, one enemy)
 
 Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers at 0, 32, and two at 84; each beat is worth more than the last, total damage as today.
@@ -114,6 +126,35 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 **After the second run (28 December):** every fist holds a ragged ball of fire in two pale tones, wrapped round the hand and running into the blade. The crossed blades are now in front of the chest and fill the picture (film pictures 72 to 78). Blows 1 and 2 throw round cream dust and large dark rocks across the picture, more on blow 2, and leave the enemy and the numbers clear between them. The band behind a swing is broad, pale and torn, and starts as a point. The giant rises out of round dust heaps. The shoulders have curled hooks and loose outlined scraps, and the glow is narrower with a ragged edge.
 
 **Still different:** the swing band stands steep at the side of the picture, where the anime's lies across all of it, and its edges are less rough. The dust of blows 1 and 2 covers the lower half and the sides and never the whole picture, so the enemy stays readable. In the crossed picture the face is mostly behind the blades, and the lower two fires touch the bottom edge. The loose scraps are plain diamond shapes. The rise shows the heaps lower than the anime's, which reach the chest.
+
+### Shot table of the rework (29 December, run 1): the master and his giant
+
+**The chain:** he lifts a hand, which makes the giant lift its arm; he lets the hand fall, which makes the blade fall; the blade makes the ground
+burst and the enemy fold; he lets go of it, and the giant burns away. **Is this move hard for him?** No. He never strains: the giant does the work.
+**Carried over each cut:** his hand is falling when the picture changes, the blade is falling when it comes back. **Light on him:** blue from
+behind and above (the giant's chest), so only the edges of his hair and shoulders catch it. **What does the work (two of three):** on the blows
+the giant's body and the effects, the camera stays quiet; on Madara his hand and the camera, with hardly an effect.
+
+Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/footage/clips/susanoo_swings_cut.mp4`, its own seconds.
+
+| Moment (our frames) | What the reference shows | What ours will show | What changes |
+|---|---|---|---|
+| His face, -96 to -72 | 0:00: grey, cloudy sky, only the giant is bright | He looks up, hand rising, hair black with a thin blue rim; the light round him goes down | The blue lamp that stood inside his head goes; a lamp where the giant's chest is comes in; no strips or rocks before his face |
+| Rise, -72 to -40 | 4.4: it stands in soft round dust | The same as now, before a dark blue-grey sky | Own sky that eases in, soft dust, shaded rocks |
+| **He commands 1**, -40 to -8 | (nothing: in the anime he sits inside the giant) | He stands large in front, the giant over him; his hand lifts, a moment later its arm lifts; his hand starts to fall | New picture, replaces the wide held one |
+| Blade 1, -8 to 12 | 2.4: the band fills the picture for 2 or 3 pictures, 2.8: dust and rocks | Side view, the band lies across the whole picture for 3 pictures, then freeze, dust left and right | New band sheet on the camera; the enemy starts to bend before the stop |
+| **He commands 2**, 12 to 25 | 5.2 to 6.0: the giant winds up | Same idea from his other side, nearer: the hand sweeps down across him | New short picture |
+| Blade 2, 25 to 42 | 6.4: wider band, 6.8 to 7.2: more rocks | Band wider and the other way round; more dust, bigger rocks | As blade 1, half as strong again |
+| Crossed blades, 42 to 60 | 18.0 | As now | |
+| Eyes, 60 to 69 | 19.2: only eyes and brow | 0.15 s, quick push in | Was 0.4 s |
+| **He commands 3**, 69 to 77 | | His face and hand: the hand closes and drops | New short picture |
+| Blades 3 and 4, 77 to 114 | 19.6 to 20.4: whole picture pale blue, then two pillars; 21.2: tall dust walls | Whole picture pale blue for 3 pictures, longest freeze, pillars, two uneven dust walls, slabs pushed up that sink back | Glowing orange slabs and flat boulders go |
+| It leaves, 114 to 150 | | He is large in front, hand open and sinking, the giant whole behind him burns from the bottom up in 0.4 s in clear air; the sky clears with it | Camera further back, dust thinner behind him |
+
+**After run 1 (29 December).** Every row above is built. Added on the way: the last blow's dust also rolls past Madara (`blast_dust`), the first two
+blows push the enemy 0.6 m and 1.1 m back, and the shared crack preset is replaced by the move's own cracks, which close again. Still open for run 2: the
+end after the giant is gone (4.3 s) is a plain standing picture; the line "Shatter." lies over his chest in the first command; the enemy is small
+in the picture of the first blade.
 
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 

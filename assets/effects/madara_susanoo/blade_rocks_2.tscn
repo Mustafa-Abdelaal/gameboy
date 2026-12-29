@@ -1,58 +1,41 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://assets/effects/madara_susanoo/susanoo_rocks.gdshader" id="shader"]
+[ext_resource type="Shader" path="res://assets/effects/madara_susanoo/susanoo_stones.gdshader" id="shader"]
 
 [sub_resource type="ShaderMaterial" id="look"]
-render_priority = 1
+render_priority = 0
 shader = ExtResource("shader")
-shader_parameter/size = Vector2(14, 13)
-shader_parameter/smallest = 0.2
-shader_parameter/largest = 1.0
-shader_parameter/rocks = 9.0
+shader_parameter/sink_from = 1.05
+shader_parameter/sink_to = 1.35
 
-[sub_resource type="QuadMesh" id="sheet"]
+[sub_resource type="SphereMesh" id="stone"]
 material = SubResource("look")
-size = Vector2(14, 13)
-center_offset = Vector3(0, 6.5, 0)
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="MultiMesh" id="stones0"]
+transform_format = 1
+use_custom_data = true
+instance_count = 34
+mesh = SubResource("stone")
+buffer = PackedFloat32Array(1, 0, 0, 2.853, 0, 1, 0, 0, 0, 0, 1, -0.6598, 5.096, 6.266, -1.179, 0.09644, 1, 0, 0, 2.266, 0, 1, 0, 0, 0, 0, 1, 1.963, 3.749, 8.557, 3.248, 0.1096, 1, 0, 0, -0.4815, 0, 1, 0, 0, 0, 0, 1, 1.983, -1.362, 6.258, 5.608, 0.1062, 1, 0, 0, -0.9452, 0, 1, 0, 0, 0, 0, 1, 0.6337, -3.283, 11.24, 2.201, 0.1233, 1, 0, 0, -1.183, 0, 1, 0, 0, 0, 0, 1, -0.577, -5.81, 6.04, -2.834, 0.1211, 1, 0, 0, 0.01368, 0, 1, 0, 0, 0, 0, 1, -1.817, 0.02753, 8.707, -3.655, 0.3352, 1, 0, 0, 1.722, 0, 1, 0, 0, 0, 0, 1, -1.576, 3.467, 4.809, -3.174, 0.5754, 1, 0, 0, 2.852, 0, 1, 0, 0, 0, 0, 1, -0.5115, 2.986, 10.89, -0.5355, 0.2162, 1, 0, 0, 0.9593, 0, 1, 0, 0, 0, 0, 1, 2.292, 1.323, 5.899, 3.163, 0.5516, 1, 0, 0, -0.9505, 0, 1, 0, 0, 0, 0, 1, 0.9677, -1.836, 8.168, 1.869, 0.4277, 1, 0, 0, -2.905, 0, 1, 0, 0, 0, 0, 1, 0.0485, -4.365, 5.326, 0.07288, 0.5095, 1, 0, 0, -1.897, 0, 1, 0, 0, 0, 0, 1, -0.9121, -2.259, 10.56, -1.087, 0.2285, 1, 0, 0, 0.2394, 0, 1, 0, 0, 0, 0, 1, -2.421, 0.3197, 5.753, -3.233, 0.1118, 1, 0, 0, 1.245, 0, 1, 0, 0, 0, 0, 1, -1.016, 2.959, 10.45, -2.417, 0.1821, 1, 0, 0, 1.1, 0, 1, 0, 0, 0, 0, 1, 0.9178, 2.238, 9.493, 1.867, 0.1696, 1, 0, 0, -0.1742, 0, 1, 0, 0, 0, 0, 1, 1.473, -0.4098, 4.703, 3.466, 0.4298, 1, 0, 0, -1.333, 0, 1, 0, 0, 0, 0, 1, 1.133, -3.104, 7.165, 2.637, 0.1024, 1, 0, 0, -1.942, 0, 1, 0, 0, 0, 0, 1, 0.1455, -4.717, 7.19, 0.3533, 0.1795, 1, 0, 0, -1.051, 0, 1, 0, 0, 0, 0, 1, -0.6993, -3.696, 8.008, -2.46, 0.09442, 1, 0, 0, 1.047, 0, 1, 0, 0, 0, 0, 1, -1.774, 3.26, 5.147, -5.524, 0.3755, 1, 0, 0, 0.98, 0, 1, 0, 0, 0, 0, 1, -0.9527, 3.346, 10.01, -3.253, 0.1653, 1, 0, 0, 2.665, 0, 1, 0, 0, 0, 0, 1, 1.225, 5.264, 7.079, 2.42, 0.09, 1, 0, 0, -0.2533, 0, 1, 0, 0, 0, 0, 1, 1.135, -1.191, 8.149, 5.334, 0.6542, 1, 0, 0, -1.125, 0, 1, 0, 0, 0, 0, 1, 0.8959, -3.206, 4.236, 2.554, 0.6603, 1, 0, 0, -1.969, 0, 1, 0, 0, 0, 0, 1, -0.5502, -2.759, 6.084, -0.7708, 0.2076, 1, 0, 0, -0.754, 0, 1, 0, 0, 0, 0, 1, -1.809, -1.573, 10.3, -3.775, 0.09645, 1, 0, 0, 1.194, 0, 1, 0, 0, 0, 0, 1, -1.599, 2.244, 6.855, -3.006, 0.1685, 1, 0, 0, 1.765, 0, 1, 0, 0, 0, 0, 1, -0.8232, 4.82, 10.2, -2.248, 0.09458, 1, 0, 0, 0.7697, 0, 1, 0, 0, 0, 0, 1, 0.8449, 2.734, 6.101, 3.001, 0.1561, 1, 0, 0, -1.174, 0, 1, 0, 0, 0, 0, 1, 2.247, -2.423, 6.482, 4.638, 0.2243, 1, 0, 0, -1.493, 0, 1, 0, 0, 0, 0, 1, 1.475, -3.545, 4.741, 3.503, 0.4082, 1, 0, 0, -2.528, 0, 1, 0, 0, 0, 0, 1, -1.264, -5.535, 9.794, -2.768, 0.4076, 1, 0, 0, -0.8076, 0, 1, 0, 0, 0, 0, 1, -1.454, -3.108, 7.339, -5.595, 0.252, 1, 0, 0, 2.306, 0, 1, 0, 0, 0, 0, 1, -1.436, 4.149, 10.84, -2.584, 0.2325)
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
-length = 0.78
+length = 1.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
+tracks/0/path = NodePath("Stones0:instance_shader_parameters/age")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.78),
+"times": PackedFloat32Array(0, 1.7),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 0.78]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sheet1:instance_shader_parameters/age")
-tracks/1/interp = 1
-tracks/1/loop_wrap = false
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.78),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 0.78]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sheet2:instance_shader_parameters/age")
-tracks/2/interp = 1
-tracks/2/loop_wrap = false
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.78),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 0.78]
+"values": [0.0, 1.7]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]
@@ -63,32 +46,11 @@ _data = {
 [node name="BladeRocks2" type="Node3D"]
 metadata/warm_up = true
 
-[node name="Sheet0" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, -0.3, -7.8)
-cast_shadow = 0
-custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
-mesh = SubResource("sheet")
+[node name="Stones0" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+custom_aabb = AABB(-20, -3, -20, 40, 20, 40)
+multimesh = SubResource("stones0")
 instance_shader_parameters/age = 0.0
-instance_shader_parameters/own = 2.9
-instance_shader_parameters/heap = Vector2(3.4, 13)
-
-[node name="Sheet1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.3, 2.4)
-cast_shadow = 0
-custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
-mesh = SubResource("sheet")
-instance_shader_parameters/age = 0.0
-instance_shader_parameters/own = 5.3
-instance_shader_parameters/heap = Vector2(2.6, 11.5)
-
-[node name="Sheet2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.3, 2.6)
-cast_shadow = 0
-custom_aabb = AABB(-7, -7, -7, 14, 21, 14)
-mesh = SubResource("sheet")
-instance_shader_parameters/age = 0.0
-instance_shader_parameters/own = 6.1
-instance_shader_parameters/heap = Vector2(3, 13)
 
 [node name="Player" type="AnimationPlayer" parent="."]
 libraries = {

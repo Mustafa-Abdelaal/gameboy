@@ -21,10 +21,16 @@ extends Resource
 ## How far the middle of the wall runs ahead of its edges, and how far its crest hangs over.
 @export var wall_bow: float = 3.0  # tune-ok
 @export var wall_lean: float = 2.0  # tune-ok
+## How much deeper the colours of the wall get towards its crest (1 = like the darker fire behind it).
+@export var wall_dark_top: float = 1.0  # tune-ok
 ## The stream from his mouth to the floor: how thick it is at his mouth, and at its end when it leaves and when it is widest (radius, metres).
 @export var stream_root: float = 0.09  # tune-ok
 @export var stream_from: float = 0.4  # tune-ok
 @export var stream_to: float = 1.3  # tune-ok
+## In that shot: how many metres the floor burns around the place it lands, how white (0 to 1), and how strongly the breath lights his body.
+@export var stream_floor: float = 5.5  # tune-ok
+@export_range(0.0, 1.0) var stream_white: float = 0.8  # tune-ok
+@export var stream_light: float = 2.0  # tune-ok
 @export_group("Over the ground")
 ## The fire runs from `travel_from` metres ahead of him to `travel_reach` of the way to the enemies, from `travel_start` to `open_start`,
 ## and grows on the way. `travel_curve` above 1 = it picks up speed. `travel_trail`: how far its sides reach back, in metres.
@@ -39,6 +45,17 @@ extends Resource
 @export var travel_trail: float = 6.0  # tune-ok
 ## How strongly the fire lights the arena while it runs, against the full wall (1).
 @export_range(0.0, 1.0) var travel_glow: float = 0.6  # tune-ok
+## How bright the floor itself glows then (the wall has 0.85).
+@export_range(0.0, 1.0) var travel_floor: float = 0.6  # tune-ok
+## The running fire: how far under the floor its lobes burst from (more = more upright ones) and how far its crest hangs ahead, in metres.
+@export var run_depth: float = 6.0  # tune-ok
+@export var run_lean: float = 1.5  # tune-ok
+## The rocks along its foot: how large, which share lies in the heap that is pushed along, and how long the others fly (seconds).
+@export var run_rock_size: float = 1.2  # tune-ok
+@export_range(0.0, 1.0) var run_rock_heap: float = 0.6  # tune-ok
+@export var run_rock_seconds: float = 0.45  # tune-ok
+## How large the pale streaks are that fly past the camera.
+@export var streak_size: float = 1.6  # tune-ok
 ## Then it stands over the enemies, seen from their side: how large it is as that picture begins, how many metres before them it stops,
 ## for how long nothing moves on the hit, and how many metres a second it comes on after that.
 @export var contact_width: float = 24.0  # tune-ok
@@ -103,6 +120,13 @@ extends Resource
 @export_range(0.0, 4.0) var tone_glow_threshold: float = 2.2  # tune-ok
 ## The share of the arena's light that is left while the fire burns.
 @export_range(0.0, 1.0) var dusk_light: float = 0.6  # tune-ok
+## The sky while the fire burns, over the ground and high up; how much it covers the arena's own (0 to 1), and how many metres away it is.
+@export var colour_sky_low: Color = Color(0.5, 0.2, 0.08)  # tune-ok
+@export var colour_sky_high: Color = Color(0.1, 0.04, 0.05)  # tune-ok
+@export_range(0.0, 1.0) var sky_share: float = 1.0  # tune-ok
+## Seconds the dark sky stays after the wall starts to sink.
+@export var sky_waits := 0.2  # tune-ok
+@export var sky_radius: float = 45.0  # tune-ok
 @export var tone_in_seconds: float = 0.2  # tune-ok
 @export var tone_out_seconds: float = 0.6  # tune-ok
 @export_group("Around the wall")
@@ -152,6 +176,8 @@ func validate() -> Array[String]:
 	if minf(minf(travel_width_from, travel_width_to), minf(travel_height_from, travel_height_to)) <= 0.0 or minf(contact_width, contact_height) <= 0.0 \
 			or travel_curve <= 0.0 or travel_trail <= 0.0 or rock_seconds <= 0.0 or smoke_height <= 0.0:
 		out.append("madara fire %s: the running fire, the smoke and rock_seconds need sizes above 0" % id)
+	if run_depth <= 0.0 or run_rock_size <= 0.0 or run_rock_seconds <= 0.0 or streak_size <= 0.0 or stream_floor <= 0.0 or stream_light < 0.0 or sky_radius <= 0.0:
+		out.append("madara fire %s: the running fire, its rocks and streaks, the stream's floor and the sky need sizes above 0" % id)
 	if contact_from < contact_before:
 		out.append("madara fire %s: contact_from has to be at least contact_before" % id)
 	if hold_seconds < 0.0 or hold_seconds > 0.2 or contact_push < 0.0:  # tune-ok

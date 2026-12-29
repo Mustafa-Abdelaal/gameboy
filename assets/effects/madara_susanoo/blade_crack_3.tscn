@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/madara_susanoo/susanoo_crack.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/floor_crack.png" id="picture"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/seconds = 1.9
+shader_parameter/glow = 3.4
+shader_parameter/picture = ExtResource("picture")
+
+[sub_resource type="QuadMesh" id="sheet"]
+material = SubResource("look")
+size = Vector2(13, 13)
+orientation = 1
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 1.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.9]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="BladeCrack3" type="Node3D"]
+metadata/warm_up = true
+
+[node name="Sheet0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.3)
+cast_shadow = 0
+custom_aabb = AABB(-6.5, -6.5, -6.5, 13, 19.5, 13)
+mesh = SubResource("sheet")
+instance_shader_parameters/age = 0.0
+instance_shader_parameters/own = 4.4
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"

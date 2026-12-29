@@ -24,14 +24,17 @@ const HANDS := [
 	{"from": -117, "to": -101, "by": "chest", "at": Vector3(0.035, -0.09, 0.25), "fingers": Vector3(-0.08, 1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.1, 0.0, 0.0, 0.95, 0.95]},
 	{"from": -104, "to": -88, "by": "mouth", "tip": Vector3(0.006, 0.07, 0.07), "fingers": Vector3(-0.62, 0.76, -0.12), "palm": Vector3(-0.15, -0.15, -1.0), "curl": [0.6, 0.0, 0.32, 0.5, 0.58]},
 	{"from": -83, "to": -62, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
-	{"from": -63, "to": -39, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
+	# On his knees, the elbows out: he braces his weight on them against the force of the breath.
+	{"from": -58, "to": -36, "by": "knee", "at": Vector3(0.0, 0.11, 0.0), "fingers": Vector3(-0.35, -0.35, 0.85), "palm": Vector3(0.0, -1.0, -0.3), "curl": [0.2, 0.35, 0.38, 0.42, 0.45], "elbow": Vector3(1.0, 0.15, -0.35)},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
 	{"from": 100, "to": 132, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
 	{"from": 128, "to": 168, "free": true},
 ]
+## Where the elbow points unless a row says so: out and down.
+const ELBOW := Vector3(0.75, -0.62, -0.25)
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
-const BACK := [[-130, 0], [-114, 4], [-98, 1], [-82, 9], [-66, -25], [-57, -30], [-48, 17], [-28, 34], [-16, 24], [-4, 32], [12, 18], [28, 28], [46, 18], [62, 31], [80, 20], [98, 29], [118, 14], [138, -4], [160, 2], [182, 0]]
-const HEAD := [[-130, 0], [-116, 6], [-100, 2], [-88, 12], [-81, 9], [-67, -38], [-57, -45], [-49, 8], [-41, -8], [-28, -19], [-14, -8], [2, -21], [18, -8], [34, -18], [50, -7], [66, -19], [82, -8], [98, -18], [116, -5], [138, 4], [160, -3], [182, 0]]
+const BACK := [[-130, 0], [-114, 4], [-98, 1], [-82, 11], [-66, -29], [-57, -34], [-46, 24], [-27, 42], [-20, -12], [-13, -6], [-1, 50], [11, 38], [22, 46], [35, 37], [52, 48], [66, 36], [82, 42], [98, 29], [118, 14], [138, -4], [160, 2], [182, 0]]
+const HEAD := [[-130, 0], [-116, 6], [-100, 2], [-88, 12], [-81, 9], [-67, -38], [-57, -46], [-49, 8], [-40, -12], [-27, -26], [-19, 10], [-13, 4], [0, -29], [12, -18], [22, -27], [37, -17], [53, -28], [68, -16], [84, -24], [98, -18], [116, -5], [138, 4], [160, -3], [182, 0]]
 ## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
 const LOOK := [[-130, 0], [-122, -9], [-108, 2], [-92, -2], [-70, 0], [-40, 0], [-24, 5], [-6, -5], [12, 5], [30, -5], [48, 4], [66, -5], [84, 4], [104, 0], [132, -9], [158, 4], [182, 0]]
 ## The chest turned to his left (+) or right (-): he rocks in the blow, and is never quite still between two signs.
@@ -39,8 +42,11 @@ const TWIST := [[-130, 0], [-118, -5], [-101, 5], [-82, -4], [-62, 3], [-46, -3]
 ## How far the hands float (metres), and how many times a second: a hand held out is never still.
 const FLOAT := [0.009, 0.75]
 ## How far the hips sink (metres) and how far they go back, while the feet stay: he braces himself behind the blow.
-const SINK := [[-130, 0.0], [-114, 0.012], [-98, 0.0], [-82, 0.02], [-68, -0.004], [-58, 0.01], [-28, 0.26], [-14, 0.2], [0, 0.24], [16, 0.17], [32, 0.22], [50, 0.17], [66, 0.24], [82, 0.18], [98, 0.22], [142, 0.0], [182, 0.0]]
-const SHIFT := [[-130, 0.0], [-112, 0.012], [-92, -0.006], [-78, 0.012], [-57, -0.05], [-34, -0.08], [-14, -0.02], [2, -0.1], [18, -0.03], [36, -0.08], [52, -0.03], [66, -0.1], [84, -0.03], [100, -0.07], [142, 0.0], [182, 0.0]]
+const SINK := [[-130, 0.0], [-114, 0.012], [-98, 0.0], [-82, 0.025], [-68, -0.012], [-57, -0.018], [-46, 0.14], [-27, 0.25], [-20, 0.2], [-13, 0.23], [-1, 0.36], [10, 0.26], [20, 0.31], [35, 0.25], [52, 0.33], [66, 0.24], [82, 0.28], [98, 0.22], [142, 0.0], [182, 0.0]]
+const SHIFT := [[-130, 0.0], [-112, 0.012], [-92, -0.006], [-78, 0.012], [-57, -0.06], [-46, 0.0], [-27, 0.04], [-20, -0.32], [-13, -0.3], [-1, 0.12], [10, -0.02], [20, 0.05], [35, -0.03], [52, 0.07], [66, -0.05], [82, 0.03], [98, -0.03], [142, 0.0], [182, 0.0]]
+## His stance for the breath: how far each foot goes to its side and ahead (metres). He steps into it and out of it while the picture shows only his face or the enemies.
+const STANCE := {"Left": Vector3(0.2, 0.0, 0.24), "Right": Vector3(-0.2, 0.0, -0.26)}
+const STANCE_AT := [-52, -34, 112, 144]
 ## Frames each part comes after the one below it: the move runs up through him like a wave instead of all at once.
 const LATE := {"Spine": -2.0, "Chest": 0.0, "UpperChest": 1.5, "Neck": 1.0, "Head": 3.0}
 
@@ -117,8 +123,8 @@ func _act(frame: float) -> void:
 	_turn("Head", Vector3.UP, _row(LOOK, frame))
 	# the shoulders rise with the breath
 	var breath := smoothstep(-80.0, -60.0, frame) * (1.0 - smoothstep(-55.0, -44.0, frame))
-	_turn("LeftShoulder", Vector3.BACK, 9.0 * breath)
-	_turn("RightShoulder", Vector3.BACK, -9.0 * breath)
+	_turn("LeftShoulder", Vector3.BACK, 16.0 * breath)
+	_turn("RightShoulder", Vector3.BACK, -16.0 * breath)
 	for side: float in [1.0, -1.0]:
 		_hand(side, frame)
 
@@ -162,11 +168,13 @@ func _sunk(frame: float) -> Vector3:
 ## Lowers the hips and bends the knees so that both feet stay where the idle has them.
 func _legs(frame: float) -> void:
 	var moved := _sunk(frame)
-	if moved.is_zero_approx():
+	var wide := smoothstep(float(STANCE_AT[0]), float(STANCE_AT[1]), frame) * (1.0 - smoothstep(float(STANCE_AT[2]), float(STANCE_AT[3]), frame))
+	if moved.is_zero_approx() and wide <= 0.0:
 		return
 	var feet := {}
 	for word: String in ["Left", "Right"]:
 		feet[word] = _at(_skeleton.find_bone(word + "Foot"))
+		feet[word].origin += (STANCE[word] as Vector3) * wide * _size
 	var hips := _skeleton.find_bone("Hips")
 	_skeleton.set_bone_pose_position(hips, _skeleton.get_bone_pose_position(hips) + moved)
 	for word: String in feet:
@@ -179,7 +187,7 @@ func _legs(frame: float) -> void:
 		var way := (foot.origin - top).limit_length((a + b) * 0.998)
 		var line := way.normalized()
 		var along := (way.length_squared() + a * a - b * b) / (2.0 * way.length())
-		var out := (knee - top) * 0.5 + Vector3(0.0, 0.0, 0.3) * _size  # the way the knee already points, and ahead
+		var out := (knee - top) * 0.5 + Vector3(signf((STANCE[word] as Vector3).x) * 0.3 * wide, 0.0, 0.3) * _size  # the way the knee already points, ahead, and out in the wide stance
 		out = (out - line * out.dot(line)).normalized()
 		_aim(bones[0], bones[1], top + line * along + out * sqrt(maxf(a * a - along * along, 0.0)))
 		_aim(bones[1], bones[2], top + way)
@@ -212,6 +220,7 @@ func _hand(side: float, frame: float) -> void:
 		var part := sin(k * PI) * (0.06 if i < 3 else 0.13 if i == 3 else 0.0) * side * _size
 		now.at = (now.at as Vector3).lerp(there.at, k) + Vector3(part, 0.0, 0.0)
 		now.turn = (now.turn as Quaternion).slerp(there.turn, k)
+		now.elbow = (now.elbow as Vector3).lerp(there.elbow, k)
 		var curl := []
 		for f in FINGERS.size():
 			curl.append(lerpf(now.curl[f], there.curl[f], k))
@@ -221,7 +230,7 @@ func _hand(side: float, frame: float) -> void:
 		var turn := frame / 60.0 * TAU * FLOAT[1]
 		now.at += Vector3(sin(turn) * 0.6, cos(turn * 1.3), sin(turn * 0.8 + 1.0)) * FLOAT[0] * _size  # both alike, so a sign stays closed
 	if ours > 0.0:
-		_reach(bones, now.at, now.turn, side)
+		_reach(bones, now.at, now.turn, side, now.elbow)
 		for i in bones.size():
 			_skeleton.set_bone_pose_rotation(bones[i], idle[i].slerp(_skeleton.get_bone_pose_rotation(bones[i]), ours))
 		curls = []
@@ -244,6 +253,8 @@ func _place(row: Dictionary, side: float) -> Dictionary:
 		var pose := _at(head)
 		turned = pose.basis.orthonormalized() * _skeleton.get_bone_global_rest(head).basis.orthonormalized().transposed()
 		from = pose.origin + turned * Vector3(0.0, 0.03, 0.1) * _size
+	elif row.by == "knee":
+		from = _at(_skeleton.find_bone(word + "LowerLeg")).origin
 	else:
 		from = _at(_skeleton.find_bone("LeftUpperArm")).origin \
 				.lerp(_at(_skeleton.find_bone("RightUpperArm")).origin, 0.5)
@@ -258,7 +269,7 @@ func _place(row: Dictionary, side: float) -> Dictionary:
 		var last := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "IndexDistal")).origin
 		var before := _skeleton.get_bone_global_rest(_skeleton.find_bone(word + "IndexIntermediate")).origin
 		at -= want * rest.transposed() * (last + (last - before) * 0.8 - hand.origin)
-	return {"at": at, "curl": row.curl, "turn": (want * rest.transposed() * hand.basis.orthonormalized()).get_rotation_quaternion()}
+	return {"at": at, "curl": row.curl, "elbow": row.get("elbow", ELBOW) as Vector3, "turn": (want * rest.transposed() * hand.basis.orthonormalized()).get_rotation_quaternion()}
 
 
 static func _frame(along: Vector3, palm: Vector3) -> Basis:
@@ -267,7 +278,7 @@ static func _frame(along: Vector3, palm: Vector3) -> Basis:
 
 
 ## Bends the arm so that the wrist is at `at`, the elbow out to the side and down; the forearm takes half of the hand's twist.
-func _reach(bones: Array, at: Vector3, turn: Quaternion, side: float) -> void:
+func _reach(bones: Array, at: Vector3, turn: Quaternion, side: float, elbow_out: Vector3) -> void:
 	var shoulder := _at(bones[0]).origin
 	var a := _skeleton.get_bone_global_rest(bones[0]).origin.distance_to(_skeleton.get_bone_global_rest(bones[1]).origin)
 	var b := _skeleton.get_bone_global_rest(bones[1]).origin.distance_to(_skeleton.get_bone_global_rest(bones[2]).origin)
@@ -275,7 +286,7 @@ func _reach(bones: Array, at: Vector3, turn: Quaternion, side: float) -> void:
 	var far := maxf(way.length(), absf(a - b) * 1.05)
 	var line := way.normalized()
 	var along := (far * far + a * a - b * b) / (2.0 * far)
-	var out := Vector3(0.75 * side, -0.62, -0.25)
+	var out := elbow_out * Vector3(side, 1.0, 1.0)
 	out = (out - line * out.dot(line)).normalized()
 	var elbow := shoulder + line * along + out * sqrt(maxf(a * a - along * along, 0.0))
 	_aim(bones[0], bones[1], elbow)
