@@ -39,8 +39,8 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A7 Madara's basic, smirk and idles | FOR OWNER (joined, 2 runs) | - | Opus | after A22 (same hero) |
 | A8 Jotaro's basic, with his move numbers (L9) | FOR OWNER (both runs joined) | | Opus | |
 | A9 Mash's basic, then light | FOR OWNER (both runs joined) | joined | Opus | |
-| A23 Mash's ultimate, Lord Camelot: your design in the FGO order, with the new wall and gate (today's has a fault, see the details) | RUNNING (run 2 of 2; run 1 joined) | helper-2 | Opus | after A9, and M10; starts when an animation place is free |
-| A24 Mash's heavy, Guardian's Protection: your design (a wave of shields over the party, no dome, no damage) | READY | any | Opus | after A23 run 2 is joined (same hero, same files) |
+| A23 Mash's ultimate, Lord Camelot: your design in the FGO order, with the new wall and gate (today's has a fault, see the details) | FOR OWNER (joined, 2 runs) | - | Opus | after A9, and M10; starts when an animation place is free |
+| A24 Mash's heavy, Guardian's Protection: your design (a wave of shields over the party, no dome, no damage) | RUNNING (run 1 of 2) | helper-2 | Opus | after A23 run 2 is joined (same hero, same files) |
 | A10 Shirou's pipe and reinforced pipe basics | FOR OWNER (both runs joined) | any | Opus | |
 
 ## Models and Blender lane (1 helper)
