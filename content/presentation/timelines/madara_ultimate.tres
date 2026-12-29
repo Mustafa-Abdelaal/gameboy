@@ -226,7 +226,7 @@ name = &"madara_ult_sink"
 
 [sub_resource type="Resource" id="cue_18"]
 script = ExtResource("3")
-frame = -144
+frame = -120
 kind = &"sfx"
 scope = 0
 name = &"madara_ult_crumbs"
@@ -346,10 +346,10 @@ name = &"madara_ult_second"
 
 [sub_resource type="Resource" id="cue_34"]
 script = ExtResource("3")
-frame = 177
+frame = 153
 kind = &"sfx"
 scope = 3
-name = &"madara_ult_sink"
+name = &"madara_ult_close"
 
 [sub_resource type="Resource" id="cue_35"]
 script = ExtResource("3")

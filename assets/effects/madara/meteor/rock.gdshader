@@ -23,7 +23,7 @@ uniform vec3 sky_light : source_color = vec3(0.60, 0.61, 0.64);
 uniform vec3 under_light : source_color = vec3(0.47, 0.45, 0.43);
 uniform vec3 edge_light : source_color = vec3(0.84, 0.83, 0.81);
 uniform vec3 air : source_color = vec3(0.62, 0.62, 0.63);
-uniform float bright = 1.45;
+uniform float bright = 1.7;
 uniform float relief_strength = 2.2;      // how strongly large craters and cliffs stand out
 instance uniform float haze : hint_range(0.0, 1.0) = 0.0;       // 1 = lost in the air between it and the camera
 instance uniform float day : hint_range(0.0, 1.0) = 1.0;        // 0 = in the full shade of the other rock

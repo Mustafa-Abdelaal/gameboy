@@ -17,7 +17,7 @@ the installed game, and no other real reload sound was collected.
 | Alice | 3 | 3 | 0 |
 | Archer | 10 | 10 | 0 |
 | Jotaro | 10 | 10 | 0 |
-| Madara | 20 | 20 | 0 |
+| Madara | 21 | 21 | 0 |
 | Mydei | 16 | 16 | 0 |
 | Saber | 13 | 13 | 0 |
 | Welt | 4 | 4 | 0 |
@@ -92,7 +92,8 @@ the installed game, and no other real reload sound was collected.
 | Entry | Where it plays | Real sound (under `assets/audio/`) | From |
 |---|---|---|---|
 | `madara_ult_dark` | ultimate: the light goes, the rock's shadow | `madara/sfx/ult_dark.ogg` | Naruto Storm 1 `hugebtl` 21, battle 63, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |
-| `madara_ult_sink` | ultimate: a rock sinks out of the clouds (both rocks) | `madara/sfx/ult_sink.ogg` | Naruto Storm 1 `hugebtl` 5, battle 63, battle 12, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |
+| `madara_ult_sink` | ultimate: a rock sinks out of the clouds (rock 1) | `madara/sfx/ult_sink.ogg` | Naruto Storm 1 `hugebtl` 5, battle 63, battle 12, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |
+| `madara_ult_close` | ultimate: rock 2 comes, stops dead just before the two touch | `madara/sfx/ult_close.ogg` | Naruto Storm 1 `battle` 63, 12, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |
 | `madara_ult_land` | ultimate: rock 1 grinds into the field; again when the two rocks touch | `madara/sfx/ult_land.ogg` | Naruto Storm 1 `hugebtl` 5, battle 125, 127, 63, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |
 | `madara_ult_touch` | ultimate: the last gap closes | `madara/sfx/ult_touch.ogg` | Naruto Storm 1 `hugebtl` 31, battle 127, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |
 | `madara_ult_crash` | ultimate: rock 2 breaks rock 1 (the loudest) | `madara/sfx/ult_crash.ogg` | Naruto Storm 1 `hugebtl` 17, 21, 3, 5, battle 125, 127, 63, slowed down and mixed (`pipeline/madara/ultimate/make_sounds.py`) |

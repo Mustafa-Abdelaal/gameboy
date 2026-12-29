@@ -80,7 +80,7 @@ screen_place = Vector2({x}, {y})''' for s, back, side, height, roll, fov, x, y i
 
 # --- sounds: key -> (file, dB, extra lines). Real files only, cut by make_sounds.py. ---------------------------------
 S1 = "res://assets/audio/madara/sfx/%s.ogg"
-SOUNDS = {"madara_" + n: (n, db, extra) for n, db, extra in [("ult_dark", -5.0, ""), ("ult_sink", -2.0, ""), ("ult_land", 0.0, "duck_seconds = 1.0\n"),
+SOUNDS = {"madara_" + n: (n, db, extra) for n, db, extra in [("ult_dark", -5.0, ""), ("ult_sink", -2.0, ""), ("ult_close", -3.0, ""), ("ult_land", 0.0, "duck_seconds = 1.0\n"),
     ("ult_touch", -2.0, ""), ("ult_crash", 2.0, "duck_seconds = 2.0\n"), ("ult_crumbs", -10.0, "")]}
 
 
@@ -114,7 +114,7 @@ CUES = [
     (1.12, "sfx", quoted("madara_ult_dark")), (1.42, "sfx", quoted("madara_vo_ult_fall")),
     (1.25, "gust", gust("away", 0.6, 0.3)), (1.45, "gust", gust("up", 0.7, 1.0)),
     # 2. the long tilt
-    (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (5.0, "sfx", quoted("madara_ult_crumbs")),
+    (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (5.4, "sfx", quoted("madara_ult_crumbs")),
     (2.8, "look", quoted("First") + f"\nwho = 0\nframes = {f(4.6)}"),
     # 3. it lands on them and hangs
     (at("land") - 0.02, "camera_move", quoted("madara_ult_land")), (HIT1 - 0.22, "react", quoted("brace")),
@@ -124,7 +124,7 @@ CUES = [
     (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (at("face") + 0.3, "sfx", quoted("madara_vo_ult_second")), (at("face") + 0.85, "face", face("half_smile", "target")), (at("second") - 0.18, "face", face("half_smile", "up")),
     (at("face") + 1.1, "react", quoted("get_up")),
     # 5 and 6. the second rock, the gap closes
-    (at("second") - 0.02, "camera_move", quoted("madara_ult_second")), (at("second") - 0.15, "sfx", quoted("madara_ult_sink")),
+    (at("second") - 0.02, "camera_move", quoted("madara_ult_second")), (at("crack") - 3.05, "sfx", quoted("madara_ult_close")),
     (at("gap") - 0.02, "camera_move", quoted("madara_ult_gap")), (at("crack") - 0.02, "camera_move", quoted("madara_ult_crack")), (at("crack"), "sfx", quoted("madara_ult_touch")),
     # 7. they touch, then the blow goes through
     (LANDS - 0.02, "camera_move", quoted("madara_ult_seam")), (LANDS, "jolt", "amount = 1.0\nframes = 24"), (LANDS, "sfx", quoted("madara_ult_land")),

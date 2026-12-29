@@ -64,6 +64,14 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Madara's ultimate, rebuilt (29 December).** Film: `reports/morning/2026-12-29/madara_ultimate.mp4`; table and scripts: `pipeline/madara/ultimate/`.
+- **Keep one list of shots (name, start, end) and derive everything from it:** scenery, cameras, cues, sounds (`SHOTS` in `make_set.py`). Making one shot 0.6 s longer was then one edit. The second a number was typed twice, a shot showed bare rock or an empty arena for a few pictures.
+- **Huge = it never fits the picture, and something small stands under it.** A ball seen whole looks like a ball, however many metres it is. Let the camera tilt up slower than the eye wants, and keep columns or people at the bottom edge as long as possible.
+- **Heavy = slow, then stopped.** The rock sinks at an even pace, hardly slows down when it touches, sinks on for half a second and hangs while dust pours off. A fast fall made it look like a football.
+- **Look from both sides of a blow:** close on the seam where the two things touch (dust squeezed out, cracks), then cut far away for the break. One far shot alone read as smoke.
+- **A calm hero makes the blow bigger.** He folds his arms and never reacts; wind in his hair and coat, dust behind him and the light do the work.
+- **Try scenery and cameras in a bench scene** (`game/dev/tengai_bench.tscn`: 12 moments in one sheet, 1 minute), and only then film. After replacing a picture or sound run `tools/godot.sh import`, or the film still shows the old one.
+
 **Welt's ultimate, run 2 (29 December).** Film and sheet: `reports/morning/2026-12-29/welt_ultimate_final*`.
 - **Give the blow its own effect schedule with scope LAST_HIT, and draw its strongest picture at age 0.** Number, white enemy, freeze and blast then fall on the same picture, and the freeze holds the drawing instead of an empty arena. Such a schedule can't start before the hit: the dark moment before the blow stays in the opening's schedule.
 - **A blast is several drawings, not one shape that grows:** black with a white burst (2 pictures), torn shards on flat magenta, lightning, then only black ribbons and crystals. Switch between them hard; a soft mix gave see-through grey spikes (`welt_blast_plate.gdshader`).

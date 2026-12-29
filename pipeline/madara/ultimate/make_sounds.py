@@ -9,7 +9,8 @@ RATE = 44100
 # name: (seconds, fade in, fade out, [(source file, starts at second, pace: 0.5 = half as fast and an octave lower, loudness)])
 SOUNDS = {
     "ult_dark": (3.6, 0.35, 1.6, [("nuns1_hugebtl_21", 0.0, 0.6, 1.0), ("nuns1_battle_63", 0.4, 0.7, 0.5)]),
-    "ult_sink": (3.3, 1.6, 0.25, [("nuns1_battle_63", 0.0, 0.62, 1.0), ("nuns1_battle_12", 0.6, 0.45, 0.16), ("nuns1_hugebtl_5", 1.5, 0.6, 0.25)]),
+    "ult_sink": (4.6, 2.0, 0.2, [("nuns1_battle_63", 0.0, 0.62, 1.0), ("nuns1_battle_12", 0.6, 0.45, 0.16), ("nuns1_hugebtl_5", 1.5, 0.6, 0.25), ("nuns1_battle_63", 2.2, 0.5, 1.0)]),
+    "ult_close": (3.0, 1.8, 0.12, [("nuns1_battle_63", 0.0, 0.55, 1.0), ("nuns1_battle_12", 0.3, 0.45, 0.2)]),
     "ult_land": (3.6, 0.0, 1.8, [("nuns1_battle_125", 0.0, 0.72, 1.0), ("nuns1_battle_127", 0.0, 0.62, 0.7), ("nuns1_battle_63", 0.5, 0.6, 0.55), ("nuns1_hugebtl_5", 1.1, 0.6, 0.3)]),
     "ult_touch": (0.45, 0.0, 0.2, [("nuns1_hugebtl_31", 0.0, 0.9, 1.0), ("nuns1_battle_127", 0.0, 0.8, 0.5)]),
     "ult_crash": (5.2, 0.0, 2.6, [("nuns1_hugebtl_17", 0.0, 0.7, 1.0), ("nuns1_hugebtl_21", 0.0, 0.55, 0.9), ("nuns1_hugebtl_3", 0.05, 0.7, 0.6),
