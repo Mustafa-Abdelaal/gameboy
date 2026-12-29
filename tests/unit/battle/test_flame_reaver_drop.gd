@@ -95,3 +95,17 @@ func test_he_lands_in_the_same_moment_as_the_blow() -> void:
 	at += pace * -last / _timeline().fps
 	var marks := load("res://content/clip_marks/flame_reaver.tres") as ClipMarks
 	assert_float((marks.marks[DROP_CLIP] as PackedFloat32Array)[0]).is_equal_approx(at, 0.03)
+
+
+## The four heroes stand at different places, so without a `for` line he lands beside three of them.
+func test_he_comes_down_on_the_marked_hero_wherever_that_hero_stands() -> void:
+	var ways := 0
+	for cue in _timeline().cues:
+		if cue.kind != &"path" or cue.path.is_empty():
+			continue
+		ways += 1
+		var way := BodyPath.parse(cue.path)
+		assert_array(way.problems).is_empty()
+		assert_float(way.planned_gap).is_greater(0.0)
+		assert_bool(way.fitted(way.planned_gap + 1.0).faces_other).is_true()
+	assert_int(ways).is_equal(1)
