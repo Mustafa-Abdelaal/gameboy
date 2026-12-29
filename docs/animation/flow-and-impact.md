@@ -64,6 +64,14 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Madara's light, round 2 (29 December): his body and the hit.** Same table and script as round 1.
+- **A body thrown back is only seen from the side.** Filmed from the front, a 30 cm jolt of the hips was invisible; with the camera about 50 degrees round to his side the same jolt reads. The enemy's bend on the hit had the same fault (camera straight behind him).
+- **Brace = wide feet, hands on the knees, back first thrown up, then pressed down.** The feet step into the stance while the picture shows only his face (`STANCE_AT` in `pipeline/madara/make_light.gd`), so nobody sees them slide.
+- **Bend the enemy 4 frames BEFORE the hit** (`path` cue with `spin`, and `react`). The freeze then holds a bent body, not a standing one.
+- **A pale box behind a boss is his own `BackGlow` card.** Fade it out while a big effect stands behind him (`madara_fire_tsunami.gd`).
+- **A row of flat rocks must stand clear of the floor.** Where the floor cuts them, all get the same flat bottom and look like boxes.
+- **Madara's heavy can reuse:** his own dark sky that eases in and out (`madara_fire_sky.gdshader`), the row of thrown rocks (`_run_rock`), the rumble `madara_light_rumble`, and the bench view that shows hero, clip and camera in a minute (`game/dev/fire_bench.gd`, `--views=move`).
+
 **Madara's light, round 1 (29 December): the fire's missing middle.** Table: `docs/plans/madara-moves.md`; one script writes fire, camera, sounds and hits: `pipeline/madara/light/build.py`.
 - **The hits landed 0.87 s before the fire did:** `content/clip_marks/<hero>.tres` overrides the timeline's `contact_frame`. Move the marks whenever you move the blow.
 - **Seen from the enemies' side, the wave must stay behind them** (it stops 6 m short until the hit) and they fly toward the camera. Any closer and the fire covers the very people it hits.
