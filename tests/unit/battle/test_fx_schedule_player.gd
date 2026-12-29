@@ -260,6 +260,17 @@ func test_each_ally_gets_a_copy_when_the_wave_reaches_him() -> void:
 	assert_str("\n".join(schedule.validate())).contains("delay_per_metre")
 
 
+## A scene that wants to know its hero (`set_ally`) is told: each copy gets its own.
+func test_each_copy_is_told_whose_it_is() -> void:
+	var friend := _view("d", _actor.position + Vector3(2, 0, 0))
+	_ev.targets = [_ev.source, _combatant("d", Combatant.Team.PARTY)]
+	var entry := _entry(FxScheduleEntry.Attach.EACH_ALLY)
+	entry.scene = load("res://assets/effects/mash/heavy/ward_outline.tscn")
+	_fire([entry])
+	var told: Array = _fx.get_children().map(func(copy: Node) -> Node: return copy.get_child(0).get("_ally"))
+	assert_array(told).contains_exactly([_actor, friend])
+
+
 func test_validator_rejects_bad_schedules_and_cues() -> void:
 	var schedule := FxSchedule.new()
 	schedule.entries = [FxScheduleEntry.new()]

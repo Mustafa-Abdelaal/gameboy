@@ -8,7 +8,7 @@
 [sub_resource type="ShaderMaterial" id="look"]
 resource_local_to_scene = true
 shader = ExtResource("shader")
-shader_parameter/large = Vector2(0.33, 0.48)
+shader_parameter/large = Vector2(0.3, 0.42)
 shader_parameter/large_line = 0.0045
 shader_parameter/room = 1.5
 
@@ -23,7 +23,7 @@ mesh = SubResource("shape")
 script = ExtResource("arrival")
 look = ExtResource("mark")
 wave_speed = 9.0
-middle = 1.2
+middle = 1.25
 rest = 1.15
 draws = 0.2
 stands = 0.2

@@ -16,7 +16,7 @@ FPS = 60
 
 STEP = (0.26, 0.58)  # her foot leaves the floor and lands
 UP, DIP, SET = 0.76, 0.94, 1.08  # the shield is up, gathers, stands on the floor: the pulse
-MARKS = 1.32  # the first word "Shield"; the battle shows the others 0.18 s apart by itself, about as fast as the wave runs
+MARKS = 1.3  # the first word "Shield"; the battle shows the others 0.18 s apart by itself, about as fast as the wave runs
 HOME = 2.65  # the shield leaves the floor again, when the camera goes
 END = 3.2  # she stands in her idle again; the next turn waits for it
 AHEAD = 0.36  # metres her step carries her
@@ -32,13 +32,13 @@ WEIGHT = [
     (0.0, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear"),
     (0.34, (0, -0.045, 0.02), (0, 0), (4, 0), (2, 0), (-3, 0), "inout"),  # into the step
     (STEP[1], (0, -0.05, 0.03), (0, 0), (3, -3), (2, -2), (-3, -2), "inout"),
-    (UP, (0, 0.035, 0.0), (0, 0), (-5, -4), (-4, -3), (-2, -4), "out"),  # tall, the shield comes up
-    (DIP, (0, 0.045, -0.015), (0, 0), (-7, -4), (-5, -3), (0, -4), "inout"),  # a breath in
-    (SET, (0, -0.05, 0.03), (0, 0), (5, -4), (3, -3), (-7, -4), "in"),  # her weight goes down with it
-    (SET + 0.1, (0, -0.065, 0.035), (0, 0), (6, -4), (3, -3), (-8, -6), "out"),
-    (1.55, (0, 0.04, 0.0), (0, 0), (-6, -5), (-5, -5), (-4, -20), "inout"),  # tall behind it, she looks along her party
-    (2.0, (0, 0.05, 0.0), (0, 0), (-7, -6), (-6, -6), (-4, -26), "inout"),
-    (HOME, (0, 0.035, 0.0), (0, 0), (-5, -5), (-4, -4), (-3, -18), "inout"),
+    (UP, (0, 0.035, 0.0), (0, 0), (-5, -4), (-4, -3), (-3, -24), "out"),  # tall, the shield comes up
+    (DIP, (0, 0.045, -0.015), (0, 0), (-7, -4), (-5, -3), (-2, -26), "inout"),  # a breath in
+    (SET, (0, -0.05, 0.03), (0, 0), (5, -4), (3, -3), (-8, -20), "in"),  # her weight goes down with it
+    (SET + 0.1, (0, -0.065, 0.035), (0, 0), (6, -4), (3, -3), (-9, -20), "out"),
+    (1.55, (0, 0.04, 0.0), (0, 0), (-6, -5), (-5, -5), (-8, -28), "inout"),  # tall behind it, she looks along her party
+    (2.0, (0, 0.05, 0.0), (0, 0), (-7, -6), (-6, -6), (-8, -32), "inout"),
+    (HOME, (0, 0.035, 0.0), (0, 0), (-5, -5), (-4, -4), (-5, -22), "inout"),
     (2.93, (0, -0.04, -0.01), (0, 0), (2, -2), (1, -1), (-1, -6), "inout"),
     (END, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
 ]
@@ -50,8 +50,8 @@ FEET = {
     "Left": [(0.48, 0, 0, 0), (0.62, 0.03, 0, 24), (0.75, 0.2, 0.04, 12), (0.88, 0.34, 0, 0), (HOME, 0.34, 0, 0), (2.77, 0.16, 0.05, 8), (2.89, 0, 0, 0)],
 }
 # place (x right, y up, z ahead), yaw (0 = at the enemy, 90 = to her right), tilt, roll, extra lines
-HOLDS = {"ward_up": ((0.3, -0.04, 0.58), 95, 0, 0, "left_hand = true\nleft_at = Vector2(-0.2, 0.05)\n"), "ward_high": ((0.3, 0.08, 0.58), 95, 5, 0, "left_hand = true\nleft_at = Vector2(-0.2, 0.05)\n"),
-         "ward_set": ((0.3, 0.0, 0.62), 95, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.05)\n")}
+HOLDS = {"ward_up": ((0.3, -0.04, 0.62), 86, 0, 0, "left_hand = true\nleft_at = Vector2(-0.2, 0.05)\n"), "ward_high": ((0.3, 0.08, 0.62), 86, 5, 0, "left_hand = true\nleft_at = Vector2(-0.2, 0.05)\n"),
+         "ward_set": ((0.3, 0.0, 0.66), 86, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.05)\n")}
 # straight from her idle and straight back: her `carry` hold is the shield on its head behind her, going through it makes it tumble
 STEER = ["free linear 0.2", "ward_up in_out %s" % UP, "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "free in_out %s" % (END - 0.05)]
 
@@ -78,8 +78,8 @@ ACTOR, PARTY = 0, 4
 # The first key is not at 0, so the camera flies there from wherever it was. Near her the camera looks between the heroes: no enemy
 # behind another hero. It leaves when the last word "Shield" is nearly gone.
 CAMERA = [
-    (0.48, ACTOR, 1.5, 3.8, 1.9, 0.72, 2.7, 44, IN_OUT), (SET, ACTOR, 1.4, 3.9, 1.85, 0.75, 2.7, 43, IN_OUT),
-    (1.56, PARTY, 3.4, 6.6, 2.3, 0.95, 2.8, 44, IN_OUT), (2.92, PARTY, 3.5, 6.7, 2.35, 0.95, 2.8, 44, OUT),
+    (0.48, ACTOR, 1.5, 3.8, 1.9, 0.72, 2.95, 44, IN_OUT), (SET, ACTOR, 1.4, 3.9, 1.85, 0.75, 2.95, 43, IN_OUT),
+    (1.52, PARTY, 3.5, 6.6, 2.35, 1.2, 2.5, 44, IN_OUT), (2.92, PARTY, 3.6, 6.7, 2.4, 1.2, 2.5, 44, OUT),
 ]
 
 def camera():
@@ -179,7 +179,7 @@ def outline():
 [sub_resource type="ShaderMaterial" id="look"]
 resource_local_to_scene = true
 shader = ExtResource("shader")
-shader_parameter/large = Vector2(0.33, 0.48)
+shader_parameter/large = Vector2(0.3, 0.42)
 shader_parameter/large_line = 0.0045
 shader_parameter/room = 1.5
 
@@ -194,7 +194,7 @@ mesh = SubResource("shape")
 script = ExtResource("arrival")
 look = ExtResource("mark")
 wave_speed = %s
-middle = 1.2
+middle = 1.25
 rest = 1.15
 draws = %s
 stands = %s
@@ -277,6 +277,7 @@ CUES = [
     (0.55, "gust", gust("up", 0.25, 0.5)),
     (SET, "sfx", name("mash_ward_set")), (SET, "sfx", name("mash_ward_pulse")), (SET + 0.05, "sfx", name("mash_ward_wave")), (SET, "shake", 'tier = &"light"\namount = 0.35'),
     (SET, "gust", gust("up", 0.7, 0.5)),
+    (MARKS, "face", face("determined", "ahead")),  # the words "Shield" start after the last cue BEFORE the number, so something real has to sit here
     (MARKS, "number", ""),  # the last cue of the move: the shields come right after it. every timeline must have one; it belongs to a hit, and this move has none, so it never plays
 ]
 BEATS = [("step", 0, STEP[1]), ("up", STEP[1], UP), ("held", UP, DIP), ("set", DIP, SET), ("wave", SET, MARKS), ("contact", MARKS, MARKS), ("marks", MARKS, HOME), ("return", HOME, END)]

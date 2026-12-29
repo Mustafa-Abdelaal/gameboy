@@ -65,10 +65,10 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
-- **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally) and `delay_per_metre` (1 / speed of the wave). One line works for one to four heroes. Put the sound in that scene, then there are as many tones as heroes.
-- **A big weapon tumbles when the steering goes through a hold with another `roll`.** Mash's `carry` holds the shield upside down behind her: right for a run, wrong for a move on the spot. Leave it out and go straight from her idle to the first hold.
-- **From the side you see a shield's edge.** Turn the hold (`yaw` 80, not 0) toward the camera, or nothing on its face can be read.
-- **Feet that never move:** in the move recipe give the stance `"legs"` of the idle, and let a weight list lift or lower the hips. A stock block stance is a deep crouch; lifted about 0.2 m she looks sure of herself and not in trouble.
+- **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally); its sound sits in the same scene. If it ends in a lasting shield mark, use `game/battle/mark_arrival.gd`: it hides the mark until the big line has shrunk onto it, so nobody ever wears two shapes.
+- **Tall and calm comes from the idle, not from a block stance.** Every stock block stance is a crouch, also when it is lifted. Take the idle, let a weight list raise the hips 4 cm, and lay the feet of one step on it with `pipeline/mash/heavy/step.gd` (the timeline's `path` cue carries the body).
+- **A big weapon:** never steer it through a hold with another `roll` (it tumbles). Stand it 0.65 m ahead of her and turn it (`yaw` 86) so the camera sees its face and still sees her beside it; turn her head 20 to 30 degrees to the camera.
+- **The words of a status start after the last cue BEFORE the `number` cue,** not at the number cue. Put a real cue (a `face`) where the first word must come, and let the camera be far out by then: a word born in a close picture is pushed down and later hangs in front of the face.
 
 **Mash's ultimate, Lord Camelot (29 December): a hero alone in scenery of its own.** Shot table: `pipeline/mash/ultimate/shot-table.md`; one script writes everything: `pipeline/mash/ultimate/build.py`.
 - **Film it with four heroes before you polish.** Alone it looked right; with four, the others stood in her pictures and the camera looked at the gate from the side. `pipeline/mash/film_party.gd` films the real battle; a `hide` cue with `allies = true` empties the picture, `along_body = true` on the camera move keeps it on the hero's own line.

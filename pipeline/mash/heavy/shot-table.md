@@ -10,11 +10,11 @@ Seconds are game time from the start. One take, no cut, also not at the start. C
 
 | Time | Body | Shield | Camera | Light | Sound |
 |---|---|---|---|---|---|
-| 0.00-0.44 | the right foot lifts and lands 0.5 m ahead, her weight rolls onto it | still at her side until 0.2 | flies from the battle view to her right side, near (3.7 m) | none | voice: "Shield effect, activating!"; the step at 0.44, when the foot lands |
-| 0.44-0.76 | the left heel lifts, the foot closes up; upright | comes up IN FRONT of her on the right arm, her face free beside it | arrives at 0.6; both enemies seen between the heroes | none | soft metal, low hum |
-| 0.76-0.90 | a breath in, tall | rises a hand's width more | all but still | thin pattern on its round middle | hum rises |
-| 0.90-1.05 | weight goes into the shield | set down on its long end | all but still | pattern brightest | |
-| **1.05** | knees give 9 cm | **stands** | tiny shake | ring starts at its foot | low resonant pulse, no bang |
-| 1.05-1.65 | rises tall, left hand on the shield, looks along her party | stands | pulls back until all four are seen | ring runs along the row, 12 m/s; at each hero: 0.2 s drawn from below, 0.2 s standing (0.7 to 1.75 m), 0.26 s closing into the mark | the wave; one crystal tone each |
-| 1.10-2.70 | tall, a short hold | stands | wide, all but still | words "Shield" over their own hero, one with each tone | tone of the shield mark |
-| 2.50-3.05 | both feet back, exact idle | back to her side | leaves at 2.62, when the last word is nearly gone | only the marks | hum fades |
+| 0.00-0.26 | idle, she takes up the shield | still at her side until 0.2 | flies from the battle view to her right side, near (3.8 m) | none | voice: "Shield effect, activating!" |
+| 0.26-0.58 | the right foot lifts and lands 0.58 m ahead, her weight rolls onto it | comes along | arrives at 0.48; both enemies seen beside the heroes | none | the step at 0.58, when the foot lands |
+| 0.58-0.94 | the left foot closes up at 0.88; a breath in, tall, her head turned to the camera side | comes up in front of her on the right arm, her face free beside it | all but still | thin pattern on its round middle | soft metal, low hum that rises |
+| 0.94-1.08 | weight goes into the shield | set down on its long end | all but still | pattern brightest | |
+| **1.08** | hips give 6 cm | **stands** | tiny shake, starts to pull back | ring starts at its foot; the line round herself | low resonant pulse, no bang |
+| 1.08-1.95 | rises tall, looks along her party | stands | wide at 1.52, all four seen | ring runs along the row, 9 m/s; at each hero: 0.2 s drawn from below, 0.2 s standing (0.83 to 1.67 m), 0.26 s closing into the mark | the wave; one crystal tone each |
+| 1.30-2.95 | tall, a short hold | stands | wide, all but still | words "Shield" over their own hero, 0.18 s apart | tone of the shield mark |
+| 2.65-3.20 | both feet back, exact idle | back to her side | leaves at 2.92, when the last word is gone | only the marks | hum fades |

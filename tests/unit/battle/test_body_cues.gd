@@ -33,6 +33,20 @@ func _is_home() -> bool:
 	return _view.path_offset() == Vector3.ZERO and _view._reaction.position.length() < NEAR
 
 
+## A shield's thin mark (EffectsPlayer gives it the meta "mark") stays round the body on its way, at its own height.
+func test_a_shield_mark_goes_along_with_the_body() -> void:
+	var mark: Node3D = auto_free(Node3D.new())
+	mark.set_meta(&"mark", true)
+	mark.position = Vector3.UP
+	_view.add_child(mark)
+	_fly()
+	_tick(20)
+	assert_vector(mark.position).is_equal_approx(Vector3(_view.path_offset_local().x, 1, _view.path_offset_local().z), Vector3.ONE * NEAR)
+	assert_float(mark.position.length()).is_greater(1.5)
+	_tick(41)
+	assert_vector(mark.position).is_equal_approx(Vector3.UP, Vector3.ONE * NEAR)
+
+
 func test_the_body_flies_away_from_the_other_fighter_and_comes_home() -> void:
 	var home := _view.position
 	var chest := _view.chest_position()
