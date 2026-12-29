@@ -37,7 +37,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A22 Madara's heavy: he commands, light, dust, the giant's exit | READY | any | Opus | after A20 (same hero) |
 | A6 Flame Reaver's new attack (sinks into the floor, drops from above) | READY | any | Opus | after T1, so it can be filmed |
 | A7 Madara's basic, smirk and idles | READY | any | Opus | after A22 (same hero) |
-| A8 Jotaro's basic, with his move numbers (L9) | RUNNING (run 1 of 2) | helper-3 | Opus | |
+| A8 Jotaro's basic, with his move numbers (L9) | RUNNING (run 2 of 2, run 1 joined) | helper-3 | Opus | |
 | A9 Mash's basic, then light | READY | any | Opus | |
 | A10 Shirou's pipe and reinforced pipe basics | READY | any | Opus | |
 
