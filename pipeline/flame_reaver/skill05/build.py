@@ -22,24 +22,24 @@ def f(seconds):
 # --- The times, in seconds of the move -----------------------------------------------------------------------
 TURN = 0.40        # clip Pre reaches its turn (clip second 0.40)
 DIVE = 0.83        # clip second 0.538: from here the floor takes him
-GONE = 1.45        # clip second 0.561: his horns are under the floor
-MARK = 1.48        # the ring appears under the hero
-AIM = 1.50         # hidden: he turns to the marked hero
-LOOK_DOWN = 1.55   # cut to the hero
-STAR = 2.15        # the star opens in the sky, cut to it
-RISE = 1.95        # hidden: clip Attack starts, so the blend from under the floor up to the sky is never seen
-SHOW = 2.36        # he hangs in the star
-FALL = 3.05        # clip second 0.63: he starts to fall
-HIT = 3.26         # clip second 0.89: he lands
+GONE = 1.42        # clip second 0.561: his horns are under the floor
+MARK = 1.44        # the ring appears under the hero
+AIM = 1.46         # hidden: he turns to the marked hero
+LOOK_DOWN = 1.47   # cut to the hero
+STAR = 2.05        # the star opens in the sky, cut to it
+RISE = 1.85        # hidden: clip Attack starts, so the blend from under the floor up to the sky is never seen
+SHOW = 2.26        # he hangs in the star
+FALL = 2.95        # clip second 0.63: he starts to fall
+HIT = 3.16         # clip second 0.89: he lands
 CUT = HIT - 2 / FPS  # the low, close camera of the landing
 CROUCH = 0.13      # after the blow: he is deep in his knees and holds that pose
-HOLD = 0.40        # so long
+HOLD = 0.50        # so long
 HOLD_PACE = 0.1
 HANG_PACE = 0.633 / (FALL - RISE)
 FALL_PACE = 0.257 / (HIT - FALL)
 TURN_PACE = 0.138 / (DIVE - TURN)
 DIVE_PACE = 0.023 / (GONE - DIVE)
-STAY = 1.75        # after the blow: he has floated home (clip second 2.6)
+STAY = 1.85        # after the blow: he has floated home (clip second 2.6)
 LANDS_AT = 0.89    # second of the drop clip
 RISE_PACE = (2.6 - LANDS_AT - CROUCH - HOLD * HOLD_PACE) / (STAY - CROUCH - HOLD)
 
@@ -69,7 +69,7 @@ CUES = [
     (GONE, "hide", OPENING, {"who": ACTOR}),
     # Under the floor he turns to the marked hero, so the clip's own flight ends in front of that hero, near or far.
     (AIM, "path", OPENING, {"who": ACTOR, "path": ["for 11.5", "1 away 0.45 cut", f"{f(HIT + 0.8 - AIM)} away 0.45", f"{f(HIT + STAY - 0.05 - AIM)} home in_out"]}),
-    (1.55, "dim", OPENING, {"amount": 0.6, "path": ["in 8", "hold 34", "out 9"]}),
+    (1.47, "dim", OPENING, {"amount": 0.6, "path": ["in 8", "hold 34", "out 9"]}),
     (RISE, "clip", OPENING, {"name": ATTACK, "amount": round(HANG_PACE, 3)}),
     (STAR, "sfx", OPENING, {"name": "fr_drop_fall"}),
     (SHOW, "show", OPENING, {"who": ACTOR}),
@@ -142,9 +142,9 @@ CAMERA = [
     # The blow: one step of the whole picture, held through the standstill, then a few slow swings, each smaller.
     (HIT, 1, 0, 3.5, 3.4, 0.35, 2.3, 0, 49, -7, 0),
     (HIT + 3 / FPS, 1, 0, 3.5, 3.4, 0.35, 2.3, 0, 49, -7, 0),
-    (HIT + 6 / FPS, 1, 0, 3.8, 3.7, 0.6, 1.4, 0, 54, 4.5, 5),
-    (HIT + 10 / FPS, 1, 0, 3.9, 3.8, 0.5, 2.05, 0, 53, -2.5, 5),
-    (HIT + 14 / FPS, 1, 0, 4.0, 3.9, 0.6, 1.7, 0, 54, 1.0, 5),
+    (HIT + 6 / FPS, 1, 0, 3.8, 3.7, 0.6, 1.2, 0, 55, 6, 5),
+    (HIT + 10 / FPS, 1, 0, 3.9, 3.8, 0.5, 2.15, 0, 53, -3.5, 5),
+    (HIT + 14 / FPS, 1, 0, 4.0, 3.9, 0.6, 1.65, 0, 54, 1.5, 5),
     (HIT + 0.95, 1, 0, 4.8, 4.4, 0.9, 1.9, 0.02, 54, 0, 5),
     (HIT + 1.45, 1, 0, 8.0, 4.4, 2.6, 2.2, 0.2, 51, 0, 5),
 ]
@@ -217,9 +217,9 @@ SOLID = dict(size_start=1, size_end=1, fade_in=0, fade_out=0)
 BROKEN = [
     ("plates", FLAT, "drop_floor", dict(metres=15.0, prio=-4), dict(delay=0, life=1.75, size_start=15, size_end=15, fade_in=0, fade_out=0.2, y=0.03)),
     ("slabs", MESH, "drop_slab", {}, dict(SOLID, delay=0, life=1.75, mesh="drop_slabs")),
-    ("stones", CHUNKS, "chunks", dict(motion=2, burst_speed=11.0, burst_drag=1.1, fall=17.0, floor_y=0.05, upward_bias=1.0, size_min=0.08, size_max=0.7, tumble=7.0,
+    ("stones", CHUNKS, "chunks", dict(motion=2, burst_speed=17.0, burst_drag=1.0, fall=19.0, floor_y=0.05, upward_bias=1.0, size_min=0.06, size_max=0.34, tumble=7.0,
                                       color_dark="Color(0.03, 0.025, 0.05, 1)", color_lit="Color(0.46, 0.38, 0.6, 1)", color_edge=MID, edge_intensity=1.1),
-     dict(SOLID, delay=0, life=1.5, count=110, seed_value=12)),
+     dict(SOLID, delay=0, life=1.5, count=90, seed_value=12)),
     ("sparks", STREAKS, "streaks", dict(motion=2, burst_speed=17.0, burst_drag=2.0, fall=7.0, floor_y=0.05, upward_bias=0.9, size_min=0.02, size_max=0.07, color_a=HOT, color_b=MID,
                                         intensity=3.5, stretch=1.2, max_length=1.3, near_fade=1.5), dict(SOLID, delay=0, life=1.2, count=110, seed_value=3, fade_out=0.3, y=0.2)),
 ]

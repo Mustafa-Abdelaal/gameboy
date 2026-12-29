@@ -70,6 +70,7 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Big arcs are bands drawn for one camera.** Give the middle line in metres right, up and near as that camera sees it (`picture()` and `ribbon()`), with 8 rows across, or the lines inside come out as saw teeth.
 - **An area move: `marked_only` on a cue** throws only the hero the move was aimed at; the others get a short push with a stop in it.
 - **Noise that tears along straight lines on a big sheet** is the shared `gfx_noise`; `drop_noise.gdshaderinc` counts in whole numbers and does not.
+- **Stones: small, many, fast.** Big ones (0.7 m) with little speed lie in a heap of flat pyramids round his feet and hide the bent knees. At most 0.34 m, thrown at 17 m/s.
 
 **Flame Reaver's sink and drop (29 December): gone, then on top of you.** One script writes it all: `pipeline/flame_reaver/skill05/build.py`.
 - **A dive that lasts two frames in the clip can be made to last 0.7 s:** repeat the `clip` cue with a small `amount` for just that stretch. A calm boss keeps his calm in slow motion.

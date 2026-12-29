@@ -39,7 +39,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 44
+frame = 43
 path = 0
 size_from = 0
 anchor = 0
@@ -56,7 +56,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 46
+frame = 44
 path = 0
 size_from = 0
 anchor = 0
@@ -73,7 +73,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_4"]
 script = ExtResource("2")
-frame = 46
+frame = 44
 path = 0
 size_from = 0
 anchor = 1
@@ -90,7 +90,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_5"]
 script = ExtResource("2")
-frame = 64
+frame = 61
 path = 0
 size_from = 0
 anchor = 1
@@ -107,7 +107,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_6"]
 script = ExtResource("2")
-frame = 64
+frame = 61
 path = 0
 size_from = 0
 anchor = 1
@@ -124,7 +124,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_7"]
 script = ExtResource("2")
-frame = 92
+frame = 88
 path = 0
 size_from = 0
 anchor = 1
@@ -141,7 +141,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_8"]
 script = ExtResource("2")
-frame = 96
+frame = 93
 path = 0
 size_from = 0
 anchor = 1
@@ -158,7 +158,7 @@ screen_place = Vector2(0, 0.22)
 
 [sub_resource type="Resource" id="key_9"]
 script = ExtResource("2")
-frame = 96
+frame = 93
 path = 0
 size_from = 0
 anchor = 1
@@ -174,7 +174,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_10"]
 script = ExtResource("2")
-frame = 98
+frame = 95
 path = 0
 size_from = 0
 anchor = 1
@@ -190,7 +190,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_11"]
 script = ExtResource("2")
-frame = 98
+frame = 95
 path = 0
 size_from = 0
 anchor = 1
@@ -206,7 +206,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_12"]
 script = ExtResource("2")
-frame = 101
+frame = 98
 path = 0
 size_from = 0
 anchor = 1
@@ -222,7 +222,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_13"]
 script = ExtResource("2")
-frame = 104
+frame = 101
 path = 0
 size_from = 0
 anchor = 1
@@ -230,15 +230,15 @@ look_at = 0
 back = 3.8
 side = 3.7
 height = 0.6
-look_height = 1.4
+look_height = 1.2
 look_share = 0
-fov = 54
-roll_degrees = 4.5
+fov = 55
+roll_degrees = 6
 ease = 5
 
 [sub_resource type="Resource" id="key_14"]
 script = ExtResource("2")
-frame = 108
+frame = 105
 path = 0
 size_from = 0
 anchor = 1
@@ -246,15 +246,15 @@ look_at = 0
 back = 3.9
 side = 3.8
 height = 0.5
-look_height = 2.05
+look_height = 2.15
 look_share = 0
 fov = 53
-roll_degrees = -2.5
+roll_degrees = -3.5
 ease = 5
 
 [sub_resource type="Resource" id="key_15"]
 script = ExtResource("2")
-frame = 112
+frame = 109
 path = 0
 size_from = 0
 anchor = 1
@@ -262,15 +262,15 @@ look_at = 0
 back = 4.0
 side = 3.9
 height = 0.6
-look_height = 1.7
+look_height = 1.65
 look_share = 0
 fov = 54
-roll_degrees = 1.0
+roll_degrees = 1.5
 ease = 5
 
 [sub_resource type="Resource" id="key_16"]
 script = ExtResource("2")
-frame = 126
+frame = 123
 path = 0
 size_from = 0
 anchor = 1
@@ -286,7 +286,7 @@ ease = 5
 
 [sub_resource type="Resource" id="key_17"]
 script = ExtResource("2")
-frame = 141
+frame = 138
 path = 0
 size_from = 0
 anchor = 1

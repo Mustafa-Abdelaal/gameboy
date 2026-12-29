@@ -8,68 +8,68 @@
 script = ExtResource("2")
 name = &"sink"
 start_frame = 0
-end_frame = 44
+end_frame = 43
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
 name = &"mark"
-start_frame = 44
-end_frame = 64
+start_frame = 43
+end_frame = 61
 color = Color(0.6, 0.35, 0.8, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
 name = &"hang"
-start_frame = 64
-end_frame = 92
+start_frame = 61
+end_frame = 88
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
 name = &"fall"
-start_frame = 92
-end_frame = 98
+start_frame = 88
+end_frame = 95
 color = Color(1, 0.95, 0.5, 1)
 
 [sub_resource type="Resource" id="beat_4"]
 script = ExtResource("2")
 name = &"reaction"
-start_frame = 98
-end_frame = 128
+start_frame = 95
+end_frame = 125
 color = Color(0.85, 0.3, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_5"]
 script = ExtResource("2")
 name = &"return"
-start_frame = 128
+start_frame = 125
 end_frame = 150
 color = Color(0.35, 0.75, 0.4, 1)
 
 [sub_resource type="Resource" id="cue_0"]
 script = ExtResource("3")
-frame = -98
+frame = -95
 kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill05_Pre"
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -98
+frame = -95
 kind = &"fx_schedule"
 scope = 0
 name = &"flame_reaver_drop_sink"
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -98
+frame = -95
 kind = &"camera_move"
 scope = 0
 name = &"flame_reaver_drop"
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
-frame = -98
+frame = -95
 kind = &"dim"
 scope = 0
 amount = 0.45
@@ -77,13 +77,13 @@ path = PackedStringArray("in 14", "hold 30", "out 10")
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
-frame = -98
+frame = -95
 kind = &"swing"
 scope = 0
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
-frame = -89
+frame = -86
 kind = &"light"
 scope = 0
 name = &"violet"
@@ -93,7 +93,7 @@ path = PackedStringArray("in 12", "hold 18", "out 12")
 
 [sub_resource type="Resource" id="cue_6"]
 script = ExtResource("3")
-frame = -86
+frame = -83
 kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill05_Pre"
@@ -101,30 +101,30 @@ amount = 0.321
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -73
+frame = -70
 kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill05_Pre"
-amount = 0.0371
+amount = 0.039
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = -54
+frame = -52
 kind = &"hide"
 scope = 0
 who = 1
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
-frame = -53
+frame = -51
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("for 11.5", "1 away 0.45 cut", "77 away 0.45", "104 home in_out")
+path = PackedStringArray("for 11.5", "1 away 0.45 cut", "75 away 0.45", "105 home in_out")
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -52
+frame = -51
 kind = &"dim"
 scope = 0
 amount = 0.6
@@ -132,7 +132,7 @@ path = PackedStringArray("in 8", "hold 34", "out 9")
 
 [sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")
-frame = -40
+frame = -39
 kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill05_Attack"
@@ -154,7 +154,7 @@ who = 1
 
 [sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
-frame = -6
+frame = -7
 kind = &"clip"
 scope = 0
 name = &"imported/Ani_Skill05_Attack"
@@ -225,11 +225,11 @@ amount = 0.1
 
 [sub_resource type="Resource" id="cue_23"]
 script = ExtResource("3")
-frame = 16
+frame = 19
 kind = &"clip"
 scope = 3
 name = &"imported/Ani_Skill05_Attack"
-amount = 1.262
+amount = 1.254
 
 [sub_resource type="Resource" id="cue_24"]
 script = ExtResource("3")
@@ -323,7 +323,7 @@ path = PackedStringArray("in 3", "hold 16", "out 30")
 
 [sub_resource type="Resource" id="cue_36"]
 script = ExtResource("3")
-frame = 52
+frame = 56
 kind = &"return"
 scope = 2
 
@@ -338,7 +338,7 @@ name = &"idle"
 script = ExtResource("1")
 id = &"flame_reaver_drop"
 fps = 30
-contact_frame = 98
+contact_frame = 95
 fallback_hit_gap_frames = 1
 one_clip = true
 hits_in_turn = true

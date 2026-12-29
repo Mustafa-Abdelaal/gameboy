@@ -22,15 +22,15 @@ offset = Vector3(0, 0, -2.175)
 [sub_resource type="Resource" id="e1"]
 script = ExtResource("entry")
 scene = ExtResource("fr_mark")
-start = 1.48
-seconds = 1.83
+start = 1.44
+seconds = 1.77
 attach = 1
 upright = true
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 scene = ExtResource("fr_omen")
-start = 2.15
+start = 2.05
 seconds = 0.75
 attach = 1
 upright = true
@@ -40,7 +40,7 @@ scale = 1.9
 [sub_resource type="Resource" id="e3"]
 script = ExtResource("entry")
 scene = ExtResource("fr_drop_sky")
-start = 2.15
+start = 2.05
 seconds = 1.043
 attach = 1
 upright = true
@@ -49,7 +49,7 @@ offset = Vector3(0, 15.2, -8.1)
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
 scene = ExtResource("fr_halo")
-start = 2.25
+start = 2.15
 seconds = 0.96
 attach = 1
 upright = true
@@ -58,7 +58,7 @@ offset = Vector3(0, 15.2, -8.1)
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
 scene = ExtResource("fr_fall")
-start = 2.93
+start = 2.83
 seconds = 0.41
 attach = 4
 upright = true
@@ -67,7 +67,7 @@ bone = &"Hips"
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
 scene = ExtResource("fr_drop_edge")
-start = 2.36
+start = 2.26
 seconds = 1.9
 attach = 4
 upright = false
