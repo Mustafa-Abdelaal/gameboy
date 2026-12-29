@@ -31,12 +31,21 @@ the ultimate don't change it. Use `day` for that. It throws no shadow: the shado
 
 `open` 0 = closed, 1 = a ring 1.6 radii wide with sky showing round the rock. For a rock whose middle is `h` radii above the cloud,
 `open` = the square root of (1 - h * h) fits, and 1 from h = 0 on. `wall` 1 = comes down all round like a bowl (camera under the hole), 0 = a flat ceiling.
+At `open` 0.12 the rock's lowest point shows in a small torn hole (the first picture of the shot, 13:53).
 `gloom` 1 = the light is taken away. `fade` = how much of it is there.
+
+The rock's own dust is drawn before the clouds, so a cloud always covers it, also where the dust is really in front.
+
+## Not in here, to build in the move
+
+The grey dust crown of the collision, the cloud of small chips between the flying blocks, the white crack on black, the shadow on the
+ground, the bright patch where the blow lands (14:05).
 
 ## What it costs
 
 Triangles: first rock 82,000 whole and 128,000 broken, second 128,000 and 185,000, clouds 15,000, dust and crumbs of a rock 3,300. Only one
-of whole and broken is ever drawn. The surface pictures of a rock are six squares of 1024 px each.
+of whole and broken is ever drawn. The surface pictures of a rock are six squares of 1024 px each. The sides
+of the blocks look up 54 noise points per pixel; nothing was timed inside a battle, so look at the frame time in the shot where the blocks fill the picture.
 
 ## Stills and rebuilding
 

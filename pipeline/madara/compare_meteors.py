@@ -12,6 +12,7 @@ CLIPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "in
 # what, clip, second in it, our still
 PAIRS = [
     ("From far: the second one through the clouds", "meteor_second_anime", 42.4, "anime_1353"),
+    ("The first hole in the clouds", "meteor_second_anime", 40.67, "clouds_b"),
     ("The clouds give way", "meteor_second_anime", 41.0, "clouds_c"),
     ("From near: both", "meteor_second_anime", 46.0, "both"),
     ("From below, filling the picture", "meteor_first_anime", 12.0, "below"),

@@ -31,7 +31,7 @@ void vertex() {
 	float r = from + rest * (reach - from) / reach;
 	float off = r - from;
 	// before it opens the rock presses the cloud down; once open the edge stands up like the wall of a bowl
-	float dent = -0.55 * exp(-rest * rest * 1.1) * smoothstep(0.0, 0.12, open) * (1.0 - smoothstep(0.12, 0.5, open));
+	float dent = -0.09 * exp(-rest * rest * 1.1) * smoothstep(0.0, 0.12, open) * (1.0 - smoothstep(0.12, 0.5, open));
 	float edge = 0.20 * exp(-off * 1.5) * smoothstep(0.1, 0.7, open);
 	VERTEX = vec3(side.x * r, dent + edge - 0.10 * wall * off * off - 0.16 * sheet, side.y * r);
 }

@@ -74,6 +74,12 @@ void fragment() {
 	float torn = tri(cracks, p, w).r;
 	float grain = tri(pits, q, w).r;
 	vec3 bend = tri_bend(cracks_normal, p, w) * 0.45 + tri_bend(pits_normal, q, w) * 0.40;
+	// only seen from very close: the same breaks and pits again, much smaller. Farther away than that they would only shimmer
+	vec3 z = other * at * 31.0;
+	float near = 1.0 - smoothstep(0.0012, 0.0040, length(fwidth(at)));
+	torn = mix(torn, torn * (0.45 + 1.35 * tri(cracks, z, w).r), near);
+	grain = mix(grain, grain * (0.55 + 0.95 * tri(pits, z * 2.3, w).r), near);
+	bend += (tri_bend(cracks_normal, z, w) * 0.65 + tri_bend(pits_normal, z * 2.3, w) * 0.35) * near;
 	vec3 world = normalize(turn * normalize(n + bend * mix(1.0, 0.35, cut)));
 	vec3 ball = normalize(turn * way);
 
@@ -98,7 +104,7 @@ void fragment() {
 
 	// fresh stone, drawn as in the anime: chipped into flat pieces that each lean another way, in plain light and shade, thin dark lines between
 	if (cut > 0.5) {
-		vec3 grid = at * 4.2 + (vec3(noise(at * 7.0), noise(at * 7.0 + 31.0), noise(at * 7.0 + 67.0)) - 0.5) * 0.35;
+		vec3 grid = at * 3.1 + (vec3(noise(at * 7.0), noise(at * 7.0 + 31.0), noise(at * 7.0 + 67.0)) - 0.5) * 0.14;
 		vec3 home = floor(grid);
 		vec3 own = vec3(0.0);
 		vec3 own_at = vec3(0.0);
@@ -123,8 +129,8 @@ void fragment() {
 		vec3 leaning = normalize(flat_world + (vec3(hash(own + 11.0), hash(own + 23.0), hash(own + 59.0)) - 0.5) * 1.1);
 		float lit = smoothstep(0.05, 0.12, dot(leaning, from) + (torn - 0.4) * 0.15);
 		float half_lit = smoothstep(0.50, 0.56, dot(leaning, from) + (torn - 0.4) * 0.15);
-		float drawn = smoothstep(0.40, 0.55, noise(at * 5.0 + 3.0));                   // the lines run only part of the way
-		float line_ = (1.0 - smoothstep(0.012, 0.012 + max(fwidth(border), 0.004) * 1.5, border)) * drawn;
+		float drawn = smoothstep(0.50, 0.68, noise(at * 5.0 + 3.0));                   // the lines run only part of the way
+		float line_ = (1.0 - smoothstep(0.003 * drawn, 0.003 * drawn + max(fwidth(border), 0.003) * 1.3, border)) * drawn;
 		vec3 fresh = mix(broken_dark, broken_light * (0.62 + 0.38 * half_lit), lit) * (0.70 + 0.34 * grain + 0.45 * min(torn, 0.5)) * mix(1.0, 0.28, line_);
 		colour = fresh * mix(0.75, 1.0, smoothstep(-0.7, 0.6, flat_world.y));
 	}
@@ -142,7 +148,7 @@ void fragment() {
 	vec3 round_ = normalize(way - blow * along + 0.0001);
 	float points = 1.0 - abs(noise(round_ * 17.0 + blow * gone * 15.0) * 2.0 - 1.0);
 	points = 0.65 * points * points + 0.35 * noise(round_ * 48.0 + blow * gone * 34.0);
-	float width = (0.006 + 0.050 * smoothstep(0.0, 0.55, ahead)) * (0.25 + 1.9 * points);
+	float width = (0.003 + 0.017 * smoothstep(0.0, 0.60, ahead)) * (0.15 + 2.6 * points * points);
 	float off = (1.0 - COLOR.r) * CRACK_REACH;
 	float dust = (1.0 - smoothstep(width, width + max(fwidth(off), 0.0006), off)) * step(0.0, ahead - 0.10 * points) * (1.0 - cut) * step(0.001, crack);
 	float shade = smoothstep(0.47, 0.51, noise(round_ * 11.0 + blow * gone * 9.0 + 5.0));      // two plain greys, as drawn in the anime
