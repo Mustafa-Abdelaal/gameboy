@@ -27,17 +27,18 @@ shader_parameter/kinds = PackedVector3Array(1, 0.5, 0.85, 0, 0.85, 0.9, 1, 1.35,
 render_priority = 0
 shader = ExtResource("e3")
 shader_parameter/paint = ExtResource("e2")
-shader_parameter/contrast = 0.8
-shader_parameter/shine = 1.2
-shader_parameter/blue_light = 0.45
+shader_parameter/contrast = 0.9
+shader_parameter/shine = 1.6
+shader_parameter/blue_light = 0.4
 shader_parameter/outline = 3.0
+shader_parameter/edge_light = 1.6
 
 [sub_resource type="ShaderMaterial" id="trail"]
 render_priority = 1
 shader = ExtResource("e4")
 shader_parameter/bolt_share = 0.0
-shader_parameter/core = Color(0.2, 0.9, 1, 1)
-shader_parameter/halo = Color(0, 0.5, 1, 1)
+shader_parameter/core = Color(0.1, 0.9, 1, 1)
+shader_parameter/halo = Color(0, 0.66, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="wipe"]
 shader = ExtResource("e11")
@@ -295,7 +296,7 @@ tracks/20/keys = {
 "times": PackedFloat32Array(0.0, 0.3, 0.7),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [7.7, 11, 11]
+"values": [6.3, 9, 9]
 }
 tracks/21/type = "value"
 tracks/21/imported = false
@@ -359,7 +360,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="B" type="MeshInstance3D" parent="."]
@@ -374,7 +375,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="C" type="MeshInstance3D" parent="."]
@@ -389,7 +390,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="D" type="MeshInstance3D" parent="."]
@@ -404,7 +405,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="E" type="MeshInstance3D" parent="."]
@@ -419,7 +420,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="F" type="MeshInstance3D" parent="."]
@@ -434,7 +435,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="G" type="MeshInstance3D" parent="."]
@@ -449,7 +450,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="H" type="MeshInstance3D" parent="."]
@@ -464,7 +465,7 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="I" type="MeshInstance3D" parent="."]
@@ -479,11 +480,11 @@ transform = Transform3D(0.0, 0.0, -1, 0.0, 2.8, 0.0, 0.34, 0.0, 0.0, 0.05, -0.1,
 material_override = SubResource("trail")
 cast_shadow = 0
 extra_cull_margin = 50.0
-instance_shader_parameters/strength = 0.5
+instance_shader_parameters/strength = 0.75
 mesh = SubResource("quad")
 
 [node name="Sunset" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.6, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.5, -3.9)
 light_color = Color(1, 0.3, 0, 1)
 light_energy = 0.0
 omni_range = 9

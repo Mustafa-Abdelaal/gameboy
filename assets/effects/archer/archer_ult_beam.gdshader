@@ -49,7 +49,7 @@ void fragment() {
 		float body = (1.0 - smoothstep(0.15, 1.0, x + (grain - 0.5) * 0.7)) * mix(0.12, 1.4, smoothstep(0.3, 0.68, grain)) * smoothstep(0.0, 0.05, up);
 		float hot = (1.0 - smoothstep(0.1, 0.55, x)) * smoothstep(0.55, 1.0, fan) + (1.0 - smoothstep(0.0, 0.3, up)) * 0.5;
 		float share = body * fan * smoothstep(0.0, 0.06, age) * left * (1.0 - smoothstep(0.35, 1.0, up));
-		ALBEDO = (shaft * 1.0 + core * hot * 0.9) * share;
+		ALBEDO = (shaft * 1.7 + core * hot * 0.9) * share;
 		ALPHA = clamp(share * 0.8, 0.0, 1.0);
 	} else {
 		float wide = mix(0.12, 1.0, smoothstep(max(front, 0.0), max(front, 0.0) + 0.42, up)) * mix(0.3, 1.0, left);

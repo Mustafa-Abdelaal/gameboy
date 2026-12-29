@@ -6,7 +6,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 uniform float t = 0.0;
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform vec2 middle = vec2(0.5, 0.68);
-uniform vec3 smoke : source_color = vec3(0.58, 0.48, 0.4);
+uniform vec3 smoke : source_color = vec3(0.5, 0.4, 0.33);
 uniform vec3 dark : source_color = vec3(0.13, 0.08, 0.06);
 uniform vec3 fire : source_color = vec3(1.0, 0.48, 0.08);
 uniform vec3 blue : source_color = vec3(0.02, 0.62, 1.0);

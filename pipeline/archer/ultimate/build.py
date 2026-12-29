@@ -177,13 +177,13 @@ CUES = [
     (FULL, "face", 0, named("blink") + "\ncut = true"), (OPENS, "face", 0, named("determined")),
     (FACE_ENDS, "set", 0, 'name = &"unlimited_blade_works"\npath = PackedStringArray("%d open", "%d idle", "%d sky", "%d>%d field")' % tuple(f(s) - f(HIT1) for s in (FACE_ENDS, 2.833, SKY_CUT + 0.017, ARM + 0.017, HOME + 0.1))),
     (FACE_ENDS, "hide", 0, ""), (BEHIND, "gust", 0, 'name = &"away"\namount = 1.0\nframes = 36\nwho = 1'),
-    (ARM, "show", 0, ""), (ARM, "dim", 0, 'amount = 0.7\npath = PackedStringArray("in 1", "hold 38", "out 3")'),  # the burning sky is behind him
+    (ARM, "show", 0, ""), (ARM, "dim", 0, 'amount = 0.7\npath = PackedStringArray("in 2", "hold 37", "out 3")'),  # the burning sky is behind him
     # round one: the single blades
     (HIT1, "fx_schedule", 3, named("archer_ultimate_rain")), (HIT1, "number", 1, ""), (HIT1, "sfx", 1, ""), (HIT1, "flash", 1, "amount = 0.6"), (HIT1, "react", 3, named("heavy")),
-    jolt(HIT1, 3, 0.5, 4), light(HIT1, 3, "azure", 1.0, 0, ["in 1", "hold 2", "out 8"]), (HIT1, "hitstop", 3, "frames = 3\namount = 1.0"),
+    jolt(HIT1, 3, 0.5, 4), light(HIT1, 3, "azure", 1.0, 0, ["in 2", "hold 2", "out 8"]), (HIT1, "hitstop", 3, "frames = 3\namount = 1.0"),
     # the dense wave, then everything at once: he is knocked again each time, further each time
-    (WAVE2, "react", 3, named("heavy")), (WAVE2, "flash", 3, "amount = 0.6"), (WAVE2, "sfx", 3, named("archer_ult_wave")), jolt(WAVE2, 3, 0.8, 6), light(WAVE2, 3, "azure", 1.7, 0, ["in 1", "hold 4", "out 8"]), (WAVE2, "hitstop", 3, "frames = 5\namount = 1.0"),
-    (WAVE3, "react", 3, named("heavy")), (WAVE3, "flash", 3, "amount = 0.9"), (WAVE3, "sfx", 3, named("archer_ult_converge")), jolt(WAVE3, 3, 1.3, 8), light(WAVE3, 3, "azure", 2.6, 0, ["in 1", "hold 6", "out 10"]), (WAVE3, "hitstop", 3, "frames = 7\namount = 1.0"),
+    (WAVE2, "react", 3, named("heavy")), (WAVE2, "flash", 3, "amount = 0.6"), (WAVE2, "sfx", 3, named("archer_ult_wave")), jolt(WAVE2, 3, 0.8, 6), light(WAVE2 - 1 / FPS, 3, "azure", 1.4, 0, ["in 2", "hold 4", "out 8"]), (WAVE2, "hitstop", 3, "frames = 5\namount = 1.0"),
+    (WAVE3, "react", 3, named("heavy")), (WAVE3, "flash", 3, "amount = 0.9"), (WAVE3, "sfx", 3, named("archer_ult_converge")), jolt(WAVE3, 3, 1.3, 8), light(WAVE3 - 1 / FPS, 3, "azure", 2.0, 0, ["in 2", "hold 6", "out 10"]), (WAVE3, "hitstop", 3, "frames = 7\namount = 1.0"),
     (HIT1, "path", 3, way(HIT1, [(HIT1 + 0.02, "away 0.25 out"), (HIT1 + 0.06, "away 0.25"), (WAVE2 - 0.04, "away 0.12"), (WAVE2 + 0.02, "away 0.6 out"), (WAVE2 + 0.09, "away 0.6"), (WAVE3 - 0.05, "away 0.45"), (WAVE3 + 0.02, "up 0.55 away 0.85 out"), (WAVE3 + 0.115, "up 0.55 away 0.85"), (HUSH + 0.04, "up 1.35 away 0.9 out"), (HUSH + 0.2, "away 0.9 fall"), (HIT2, "away 0.9"), (HIT2 + 0.1, "home")])),
     (HUSH, "music", 3, 'name = &"out"\nframes = 50'),
     # the huge blade

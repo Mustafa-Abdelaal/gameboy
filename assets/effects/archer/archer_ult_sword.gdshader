@@ -18,6 +18,7 @@ uniform float contrast = 1.5;
 uniform float shine = 2.6;     // the bright ridge
 uniform float outline = 2.2;   // the cyan light along the edges
 uniform float engraving = 0.7;
+uniform float edge_light = 0.0;  // the glow that runs along both cutting edges of the blade
 
 varying vec3 at;
 
@@ -52,6 +53,7 @@ void fragment() {
 	float engraved = thin_line(at.y * 2.3 + abs(at.z) * 5.0, 0.012) * smoothstep(0.02, 0.05, abs(at.z)) * step(0.0, at.y);
 	float rim = pow(1.0 - abs(dot(n, VIEW)), 3.0);
 	steel += seam * (rim * outline + blue_light * from_tip * 0.6 + engraved * engraving);
+	steel += seam * edge_light * smoothstep(0.03, 0.065, abs(at.z)) * step(0.0, at.y);
 	float over = from_tip - edge;
 	float glow = exp(-abs(over) / 0.04) * step(made, 0.99);
 	float mesh_lines = max(thin_line(at.y * 9.0, 0.015), thin_line(at.z * 14.0, 0.015));

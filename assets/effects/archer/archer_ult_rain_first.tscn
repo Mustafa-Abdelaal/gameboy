@@ -23,8 +23,8 @@
 render_priority = 4
 shader = ExtResource("e1")
 shader_parameter/noise = ExtResource("e0")
-shader_parameter/brightness = 2.3
-shader_parameter/core = Color(0.62, 1, 1, 1)
+shader_parameter/brightness = 3.2
+shader_parameter/core = Color(0.72, 1, 1, 1)
 shader_parameter/sheath = Color(0, 0.86, 1, 1)
 shader_parameter/haze = Color(0, 0.62, 1, 1)
 

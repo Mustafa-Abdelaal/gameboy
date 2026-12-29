@@ -64,6 +64,15 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Archer's ultimate, run 2 (29 December): three waves that weigh something.** Numbers: `KICKS` and `HOLDS` in `pipeline/archer/ultimate/`.
+- **A wave is a knock and a hold, not a shake:** the camera jumps on the picture of the hit (2, 4, 6.5 % of the picture, tilted to another side each time),
+  everything stands still for 2, 4, 6 pictures, then it slides back. Still between waves. One long shake made them float.
+- **Pale beams were see-through beams:** over an orange sky a half-solid cyan turns grey-white. Raise how solid it is, not how bright, then compare
+  the middle blue pixel with the reference's by number.
+- **Rocks in front of a fire hide it.** Throw most of them to the sides, most of them small. In a MultiMesh, `NODE_POSITION_WORLD` is the single
+  stone, not the scene, so give each stone its own direction.
+- **A light cue needs 2 pictures to come in,** and on hit 1 it can't start before the hit; the content check says so, so run it before filming.
+
 **Archer's ultimate, run 1 (29 December).** Film: `reports/morning/2026-12-29/archer_ultimate.mp4`; table: `pipeline/archer/ultimate/shot-table.md`.
 - **An effect in the enemies' middle keeps the stage's directions, not the camera's.** Ours stood 59 degrees turned away, so half the fireball was missing and the rain leaned to one side. Turn the whole scene towards the heroes once (`turned()` in `tools/fx/make_archer_ult.py`).
 - **Growing waves need gaps.** Five single blades, a dense wave, one from every side, then a quarter of a second of nothing with only the huge blade's tip in the picture. The nothing makes the last blade big.

@@ -354,8 +354,8 @@ def sweep():
     s.node("Clouds", ["material_override = " + clouds, "cast_shadow = 0", "extra_cull_margin = 16384.0", "mesh = " + q])
     s.clock("Clouds")
     s.track("Clouds:visible", [0.0, 0.7], ["true", "false"], 1)
-    mat = steel(s, False, contrast="0.8", shine="1.2", blue_light="0.45", outline="3.0")
-    trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.2, 0.9, 1.0), halo=col(0.0, 0.5, 1.0))
+    mat = steel(s, False, contrast="0.9", shine="1.6", blue_light="0.4", outline="3.0", edge_light="1.6")
+    trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.1, 0.9, 1.0), halo=col(0.0, 0.66, 1.0))
     for name, (kind, deep, keys) in SWEEP.items():
         times, places = [], []
         for v in sorted(keys):
@@ -367,8 +367,8 @@ def sweep():
         s.track(name + ":transform", times, places)
         s.track(name + ":visible", [0.0, 0.7], ["true", "false"], 1)
         s.node("Trail", ["transform = " + basis_text([0, 0, 0.34], [0, 2.8, 0], [-1, 0, 0], [0.05, -0.1, 0]), "material_override = " + trail,
-                         "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.5", "mesh = " + q], parent=name)
-    lamp(s, "Sunset", (-1.5, -0.6, -3.5), (1.0, 0.3, 0.0), 11.0, [(0.0, 0.7), (0.3, 1.0), (0.7, 1.0)])
+                         "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.75", "mesh = " + q], parent=name)
+    lamp(s, "Sunset", (-1.5, -0.5, -3.9), (1.0, 0.3, 0.0), 9.0, [(0.0, 0.7), (0.3, 1.0), (0.7, 1.0)])
     lamp(s, "Swords", (2.4, 0.4, -5.8), (0.05, 0.55, 1.0), 5.0, [(0.0, 0.3), (0.35, 1.0), (0.7, 1.0)])
     wipe = screen(s, "Wipe", "archer_ult_wipe.gdshader", share="0.0")
     s.track(wipe + ":material:shader_parameter/share", [0.0, 0.57, 0.8], ["0.0", "0.0", "1.0"])
@@ -451,7 +451,7 @@ def fall(name, begin, length, beams, seed):
     s.begin = begin
     rnd = random.Random(seed)
     q, noise = quad(s), tex(s, "Eff_Noise_106")
-    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="2.3", core=col(0.62, 1.0, 1.0), sheath=col(0.0, 0.86, 1.0), haze=col(0.0, 0.62, 1.0)),
+    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="3.2", core=col(0.72, 1.0, 1.0), sheath=col(0.0, 0.86, 1.0), haze=col(0.0, 0.62, 1.0)),
            [rows([b["wide"], 0, 0], b["up"], [0, 0, 1], b["foot"]) + [b["at"] - begin, b["stay"], b["seed"], b.get("fan", 0)] for b in beams])
     mat = steel(s, False, contrast="0.9", shine="1.0", blue_light="0.4", outline="1.6")
     dim = steel(s, False, "dim", contrast="0.42", shine="0.4", blue_light="0.1", outline="0.7", engraving="0.0")

@@ -172,7 +172,7 @@ frame = -61
 kind = &"dim"
 scope = 0
 amount = 0.7
-path = PackedStringArray("in 1", "hold 38", "out 3")
+path = PackedStringArray("in 2", "hold 37", "out 3")
 
 [sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
@@ -223,7 +223,7 @@ scope = 3
 name = &"azure"
 amount = 1.0
 place = 0
-path = PackedStringArray("in 1", "hold 2", "out 8")
+path = PackedStringArray("in 2", "hold 2", "out 8")
 
 [sub_resource type="Resource" id="cue_22"]
 script = ExtResource("3")
@@ -264,13 +264,13 @@ frames = 6
 
 [sub_resource type="Resource" id="cue_27"]
 script = ExtResource("3")
-frame = 15
+frame = 14
 kind = &"light"
 scope = 3
 name = &"azure"
-amount = 1.7
+amount = 1.4
 place = 0
-path = PackedStringArray("in 1", "hold 4", "out 8")
+path = PackedStringArray("in 2", "hold 4", "out 8")
 
 [sub_resource type="Resource" id="cue_28"]
 script = ExtResource("3")
@@ -311,13 +311,13 @@ frames = 8
 
 [sub_resource type="Resource" id="cue_33"]
 script = ExtResource("3")
-frame = 36
+frame = 35
 kind = &"light"
 scope = 3
 name = &"azure"
-amount = 2.6
+amount = 2.0
 place = 0
-path = PackedStringArray("in 1", "hold 6", "out 10")
+path = PackedStringArray("in 2", "hold 6", "out 10")
 
 [sub_resource type="Resource" id="cue_34"]
 script = ExtResource("3")
