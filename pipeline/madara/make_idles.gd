@@ -183,12 +183,12 @@ func _rise(at: float, from: float, to: float) -> float:
 ## the next one, so nothing in him ever arrives and waits.
 func _blows(at: float) -> Array[Vector3]:
 	return [
-		Vector3((0.35 * _rise(at, -62.0, -26.0) + 0.65 * _rise(at, -30.0, -8.0)) * (1.0 - _rise(at, -9.0, 3.0)),
-				_rise(at, -8.0, 3.0) * (1.0 - _rise(at, 4.0, 27.0)), _rise(at, -2.0, 13.0) * (1.0 - _rise(at, 11.0, 28.0))),
-		Vector3(_rise(at, 5.0, 25.0) * (1.0 - _rise(at, 23.0, 35.0)),
-				_rise(at, 24.0, 35.0) * (1.0 - _rise(at, 39.0, 66.0)), _rise(at, 30.0, 46.0) * (1.0 - _rise(at, 44.0, 68.0))),
-		Vector3((0.4 * _rise(at, 38.0, 64.0) + 0.6 * _rise(at, 56.0, 77.0)) * (1.0 - _rise(at, 75.0, 87.0)),
-				_rise(at, 76.0, 87.0) * (1.0 - _rise(at, 96.0, 140.0)), _rise(at, 82.0, 108.0) * (1.0 - _rise(at, 104.0, 142.0))),
+		Vector3((0.35 * _rise(at, -62.0, -42.0) + 0.65 * _rise(at, -42.0, -24.0)) * (1.0 - _rise(at, -20.0, -7.0)),
+				_rise(at, -19.0, -7.0) * (1.0 - _rise(at, 0.0, 12.0)), _rise(at, -10.0, 5.0) * (1.0 - _rise(at, 3.0, 16.0))),
+		Vector3(_rise(at, 2.0, 15.0) * (1.0 - _rise(at, 17.0, 27.0)),
+				_rise(at, 18.0, 27.0) * (1.0 - _rise(at, 32.0, 56.0)), _rise(at, 25.0, 40.0) * (1.0 - _rise(at, 40.0, 60.0))),
+		Vector3((0.4 * _rise(at, 38.0, 58.0) + 0.6 * _rise(at, 52.0, 69.0)) * (1.0 - _rise(at, 73.0, 82.0)),
+				_rise(at, 74.0, 82.0) * (1.0 - _rise(at, 96.0, 140.0)), _rise(at, 80.0, 104.0) * (1.0 - _rise(at, 104.0, 142.0))),
 	]
 
 
@@ -200,9 +200,9 @@ func _trunk(at: float) -> Vector2:
 
 
 func _command(at: float) -> void:
-	# his free hand leads the giant: it lifts before each blow and falls with it, each time a little further. The trunk goes
+	# his free hand leads the giant: it lifts before each blow and falls just before the blade does, each time a little further. The trunk goes
 	# first, then the upper arm, the forearm, the hand and the head, each a few hundredths of a second after the one before
-	var share := func(b: Array[Vector3]) -> Vector2: return Vector2(0.45 * b[0].x + 0.6 * b[1].x + b[2].x, 0.55 * b[0].y + 0.75 * b[1].y + b[2].y)
+	var share := func(b: Array[Vector3]) -> Vector2: return Vector2(0.8 * b[0].x + 0.9 * b[1].x + b[2].x, 0.65 * b[0].y + 0.8 * b[1].y + b[2].y)
 	var gone := _rise(at, 98.0, 142.0)
 	var hand := _rise(at, -94.0, -58.0) * (1.0 - gone)
 	var here := _rise(at, -96.0, -66.0) * (1.0 - _rise(at, 112.0, 144.0))
@@ -217,7 +217,7 @@ func _command(at: float) -> void:
 	_settle(Vector3(0.022 * sway * here, -(0.012 + 0.008 * breath + 0.0022 * absf(lean.x)) * here, 0.0022 * lean.x * here))
 	# his idle holds this arm out to the side, which reads as a wave: in the heavy it hangs, and only the forearm lifts
 	var held := _rise(at, -96.0, -72.0)
-	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.22, 0.72, 0.66), elbow.x).slerp(Vector3(0.25, -0.60, 0.76), elbow.y)
+	var fore := Vector3(0.30, 0.15, 0.94).slerp(Vector3(0.40, 0.56, 0.73), elbow.x).slerp(Vector3(0.25, -0.60, 0.76), elbow.y)
 	fore = (fore + Vector3(0.09 * late, 0.10 * breath, 0.0)).normalized()
 	var upper := Vector3(0.30, -0.93, 0.10).lerp(Vector3(0.44, -0.78, 0.36), arm.x).lerp(Vector3(0.28, -0.90, 0.32), arm.y)
 	upper += Vector3(0.05 * sway, 0.0, 0.05 * breath)

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/madara_susanoo/susanoo_sweep.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="look"]
+render_priority = 20
+shader = ExtResource("shader")
+shader_parameter/seconds = 0.12
+shader_parameter/roll = 12.0
+shader_parameter/from = 1.0
+shader_parameter/to = -0.55
+shader_parameter/wide = 0.72
+shader_parameter/bow = 0.22
+shader_parameter/torn = 0.24
+shader_parameter/own = 3.0
+
+[sub_resource type="QuadMesh" id="sheet"]
+material = SubResource("look")
+size = Vector2(5, 3)
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.12]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="Sweep3" type="Node3D"]
+metadata/warm_up = true
+
+[node name="Sheet0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+custom_aabb = AABB(-2.5, -2.5, -2.5, 5, 7.5, 5)
+mesh = SubResource("sheet")
+instance_shader_parameters/age = 0.0
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"

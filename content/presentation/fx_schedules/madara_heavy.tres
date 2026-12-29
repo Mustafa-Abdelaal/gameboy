@@ -13,31 +13,19 @@
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_dust_2.tscn" id="s8"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/rise_dust.tscn" id="s9"]
 
-[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_near_1.tscn" id="s10"]
-[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_near_2.tscn" id="s11"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/giant_air.tscn" id="s10"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/rise_rocks.tscn" id="s11"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_rocks_1.tscn" id="s12"]
 [ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_rocks_2.tscn" id="s13"]
-[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/rise_puffs.tscn" id="s14"]
-
-[sub_resource type="Resource" id="e0"]
-script = ExtResource("entry")
-preset = &"aura"
-palette = &"susanoo"
-size = &"L"
-direction = &"auto"
-at = "contact-94"
-weight = &"light"
-on = &"hero"
-
-[sub_resource type="Resource" id="e1"]
-script = ExtResource("entry")
-preset = &"debris_rocks"
-palette = &"susanoo"
-size = &"M"
-direction = &"auto"
-at = "contact-90"
-weight = &"light"
-on = &"hero"
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_rocks_3.tscn" id="s14"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_slabs_2.tscn" id="s15"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_slabs_3.tscn" id="s16"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/sweep_1.tscn" id="s17"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/sweep_2.tscn" id="s18"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/sweep_3.tscn" id="s19"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_1.tscn" id="s20"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_2.tscn" id="s21"]
+[ext_resource type="PackedScene" path="res://assets/effects/madara_susanoo/blade_crack_3.tscn" id="s22"]
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
@@ -59,15 +47,6 @@ direction = &"auto"
 at = "contact"
 weight = &"light"
 
-[sub_resource type="Resource" id="e4"]
-script = ExtResource("entry")
-preset = &"ground_press"
-palette = &"susanoo"
-size = &"S"
-direction = &"auto"
-at = "contact+1"
-weight = &"light"
-
 [sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
 preset = &"hit_burst"
@@ -86,15 +65,6 @@ direction = &"auto"
 at = "contact+32"
 weight = &"heavy"
 
-[sub_resource type="Resource" id="e7"]
-script = ExtResource("entry")
-preset = &"debris_rocks"
-palette = &"susanoo"
-size = &"L"
-direction = &"auto"
-at = "contact+32"
-weight = &"light"
-
 [sub_resource type="Resource" id="e8"]
 script = ExtResource("entry")
 preset = &"hit_burst"
@@ -104,29 +74,11 @@ direction = &"auto"
 at = "contact+84"
 weight = &"heavy"
 
-[sub_resource type="Resource" id="e9"]
-script = ExtResource("entry")
-preset = &"ground_press"
-palette = &"susanoo"
-size = &"M"
-direction = &"auto"
-at = "contact+84"
-weight = &"heavy"
-
 [sub_resource type="Resource" id="e10"]
 script = ExtResource("entry")
 preset = &"shock_floor"
 palette = &"susanoo"
 size = &"XXL"
-direction = &"auto"
-at = "contact+84"
-weight = &"heavy"
-
-[sub_resource type="Resource" id="e11"]
-script = ExtResource("entry")
-preset = &"debris_rocks"
-palette = &"susanoo"
-size = &"XL"
 direction = &"auto"
 at = "contact+84"
 weight = &"heavy"
@@ -198,42 +150,6 @@ seconds = 1.98
 attach = 1
 upright = true
 
-[sub_resource type="Resource" id="e20"]
-script = ExtResource("entry")
-preset = &"debris_rocks"
-palette = &"susanoo"
-size = &"M"
-direction = &"auto"
-at = "contact"
-weight = &"light"
-
-[sub_resource type="Resource" id="e21"]
-script = ExtResource("entry")
-preset = &"ground_crack"
-palette = &"susanoo"
-size = &"M"
-direction = &"auto"
-at = "contact+1"
-weight = &"light"
-
-[sub_resource type="Resource" id="e22"]
-script = ExtResource("entry")
-preset = &"ground_crack"
-palette = &"susanoo"
-size = &"L"
-direction = &"auto"
-at = "contact+33"
-weight = &"light"
-
-[sub_resource type="Resource" id="e23"]
-script = ExtResource("entry")
-preset = &"ground_crack"
-palette = &"susanoo"
-size = &"XL"
-direction = &"auto"
-at = "contact+85"
-weight = &"heavy"
-
 [sub_resource type="Resource" id="e24"]
 script = ExtResource("entry")
 scene = ExtResource("s7")
@@ -257,55 +173,110 @@ start = 0.42
 seconds = 1.28
 upright = true
 
-[sub_resource type="Resource" id="e27"]
-script = ExtResource("entry")
-preset = &"debris_rocks"
-palette = &"susanoo"
-size = &"L"
-direction = &"auto"
-at = "contact-70"
-weight = &"light"
-on = &"hero"
-
-[sub_resource type="Resource" id="e28"]
+[sub_resource type="Resource" id="e33"]
 script = ExtResource("entry")
 scene = ExtResource("s10")
-start = 1.61
-seconds = 0.8
-attach = 1
+start = 0
+seconds = 4.25
+attach = 0
 upright = true
 
-[sub_resource type="Resource" id="e29"]
+[sub_resource type="Resource" id="e34"]
 script = ExtResource("entry")
 scene = ExtResource("s11")
-start = 2.13
-seconds = 0.72
-attach = 1
+start = 0.42
+seconds = 1.3
+attach = 0
 upright = true
 
-[sub_resource type="Resource" id="e30"]
+[sub_resource type="Resource" id="e35"]
 script = ExtResource("entry")
 scene = ExtResource("s12")
 start = 1.61
-seconds = 1.2
+seconds = 1.38
 attach = 1
 upright = true
 
-[sub_resource type="Resource" id="e31"]
+[sub_resource type="Resource" id="e36"]
 script = ExtResource("entry")
 scene = ExtResource("s13")
-start = 2.13
-seconds = 0.78
+start = 2.145
+seconds = 1.6
 attach = 1
 upright = true
 
-[sub_resource type="Resource" id="e32"]
+[sub_resource type="Resource" id="e37"]
 script = ExtResource("entry")
 scene = ExtResource("s14")
-start = 0.42
+start = 3.01
+seconds = 1.7
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e38"]
+script = ExtResource("entry")
+scene = ExtResource("s15")
+start = 2.145
 seconds = 1.2
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e39"]
+script = ExtResource("entry")
+scene = ExtResource("s16")
+start = 3.01
+seconds = 1.7
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e40"]
+script = ExtResource("entry")
+scene = ExtResource("s17")
+start = 1.53
+seconds = 0.1
+attach = 5
+offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="e41"]
+script = ExtResource("entry")
+scene = ExtResource("s18")
+start = 2.06
+seconds = 0.11
+attach = 5
+offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="e42"]
+script = ExtResource("entry")
+scene = ExtResource("s19")
+start = 2.92
+seconds = 0.12
+attach = 5
+offset = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="e43"]
+script = ExtResource("entry")
+scene = ExtResource("s20")
+start = 1.61
+seconds = 1.3
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e44"]
+script = ExtResource("entry")
+scene = ExtResource("s21")
+start = 2.145
+seconds = 1.6
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e45"]
+script = ExtResource("entry")
+scene = ExtResource("s22")
+start = 3.01
+seconds = 1.9
+attach = 1
 upright = true
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32")])
+entries = Array[ExtResource("entry")]([SubResource("e2"), SubResource("e3"), SubResource("e5"), SubResource("e6"), SubResource("e8"), SubResource("e10"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e24"), SubResource("e25"), SubResource("e26"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45")])

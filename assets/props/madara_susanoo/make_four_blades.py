@@ -2,7 +2,7 @@
     python3 assets/props/madara_susanoo/make_four_blades.py [--preview <folder>]
 make_susanoo_props.gd then turns that file into the clip "four_blades" and the light trails behind the blades.
 Plain Python, no Blender. The table to change is KEYS: frames are the ones of docs/plans/madara-moves.md (60 a second, 0 = the
-first blade lands). While a blow freezes the fight the clip stands still too, so those frames are taken out (FREEZES).
+first blade lands). The game holds the fighters at a blow but not this clip, so its own hold is drawn into it (FREEZES).
 Axes: x to his left, y up, z towards the enemy, metres, zero at the giant's waist on the ground line of its skeleton.
 Look numbers only."""
 import json
@@ -13,13 +13,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 60
-START, END = -72, 160
+START, END = -72, 172
 # three camera cuts hide a jump of the pose: at CUT_X the blades are crossed before the chest, at CUT_FALL the front pair is already
 # up over the head, and the last (on Madara, the giant upright behind him) at CUT_END
-CUT_X, CUT_FALL, CUT_END = 44, 70, 121
-# plan frame of a blow: how many frames everything stands still
-FREEZES = {0: 4, 32: 8, 84: 16}
-KEEPS = 0.4             # the share of its own pace it goes on at in a freeze (the `amount` of the hitstop cues)
+CUT_X, CUT_FALL, CUT_END = 42, 66, 114
+# plan frame of a blow: how many frames the blade is held in it
+FREEZES = {0: 4, 32: 6, 84: 16}
+KEEPS = 0.4             # the share of its own pace it goes on at in a freeze (about the `amount` of the hitstop cues)
 CATCH_UP = 4            # plan frames after a freeze in which the blade drives on through
 # where the enemy stands: straight ahead, this far from the giant's waist; the floor is LIFT below its zero
 ENEMY = 16.1
@@ -208,7 +208,7 @@ BODY = [
     (23, "slow", -5, -20, 3, 14, 0.5),
     (26, "line", -9, -22, 4, 14, 0.3),
     (32, "fall", 34, 25, -4, 12, 1.8),
-    (43, "stop", 39, 29, -6, 9, 2.1),
+    (CUT_X - 1, "stop", 39, 29, -6, 9, 2.1),
     (CUT_X, "line", 10, 0, 0, 12, 0.8),
     (52, "stop", -3, 0, 0, 13, 0.6),
     (74, "line", -8, 0, 0, 14, 0.4),
@@ -229,12 +229,12 @@ FLOAT_OUT, FLOAT_BACK, STUCK = 12, 22, 0.3
 # the sliders of susanoo_prop.gd: plan frame and value
 KNOBS = {
     "build": [(-72, 0.0), (-52, 0.84), (-36, 1.0), (END, 1.0)],
-    "dissolve": [(START, 0.0), (CUT_END + 4, 0.0), (END - 4, 0.84), (END, 1.0)],
+    "dissolve": [(START, 0.0), (CUT_END + 10, 0.0), (CUT_END + 34, 0.68), (CUT_END + 42, 1.0), (END, 1.0)],  # it is as tall as 0.68 of the slider: 0.4 seconds
     "blades": [(START, 1.0), (END, 1.0)],
     "flames": [(START, 0.50), (END, 0.40)],
 }
 # the light trails: arm, plan frames the blade is followed, from here to the tip (metres along the blade)
-TRAILS = [("BackL", -7, 9, 2.6), ("BackR", 25, 43, 2.6), ("FrontL", 77, 104, 2.6), ("FrontR", 77, 104, 2.6)]
+TRAILS = [("BackL", -7, 9, 2.6), ("BackR", 25, 41, 2.6), ("FrontL", 77, 104, 2.6), ("FrontR", 77, 104, 2.6)]
 TRAIL_STEPS = 16        # points of a trail per frame of the clip
 TRAIL_ACROSS = 10
 # points before and after over which a trail is rounded: the clip has 30 poses a second, and a fast cut would show corners
@@ -242,8 +242,7 @@ TRAIL_ROUND = 10
 
 
 def clip_seconds(plan_frame):
-    lost = sum(min(max(plan_frame - at, 0), frames) for at, frames in FREEZES.items()) * (1 - KEEPS)
-    return (plan_frame - START - lost) / FPS
+    return (plan_frame - START) / FPS
 
 
 def plan_frame(seconds):
@@ -253,10 +252,9 @@ def plan_frame(seconds):
         if left <= at:
             break
         crept = FREEZES[at] * KEEPS
-        if left <= at + crept:
-            return left
-        left += FREEZES[at] - crept
         since = left - at - FREEZES[at]
+        if since <= 0:
+            return at + (left - at) * KEEPS
         if since < CATCH_UP:
             return at + crept + (FREEZES[at] - crept + CATCH_UP) * since / CATCH_UP
     return left
