@@ -20,8 +20,8 @@ const GIVE_UP := 3000  # frames
 ## Ultimates that open without the dim and the name band, because the film they are rebuilt from has none
 ## (docs/plans/archer-ultimate.md, "Ours before this work", shot A). Every other hero must show both.
 const NO_BANNER: Array[StringName] = [&"archer"]
-## Their ultimates bring their own darkness (a backdrop), so the general screen dim stays off.
-const NO_DIM: Array[StringName] = [&"archer", &"welt"]
+## Their ultimates bring their own darkness (a backdrop, or Madara's grey sky), so the general screen dim stays off.
+const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara"]
 const SPEED := 2.0
 const SAVE_FILE := "user://test_ultimate_tmp.cfg"
 

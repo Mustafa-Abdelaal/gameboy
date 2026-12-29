@@ -6,596 +6,498 @@
 
 [sub_resource type="Resource" id="beat_0"]
 script = ExtResource("2")
-name = &"ready"
+name = &"card"
 start_frame = 0
-end_frame = 12
+end_frame = 66
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
-name = &"hold"
-start_frame = 12
-end_frame = 24
+name = &"sign"
+start_frame = 66
+end_frame = 156
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
-name = &"cast"
-start_frame = 24
-end_frame = 48
-color = Color(1, 0.95, 0.5, 1)
+name = &"tilt"
+start_frame = 156
+end_frame = 396
+color = Color(0.6, 0.6, 0.65, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
-name = &"hold"
-start_frame = 48
-end_frame = 93
+name = &"land"
+start_frame = 396
+end_frame = 486
 color = Color(0.95, 0.6, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_4"]
 script = ExtResource("2")
-name = &"hold"
-start_frame = 93
-end_frame = 138
+name = &"face"
+start_frame = 486
+end_frame = 594
 color = Color(0.85, 0.3, 0.3, 1)
 
 [sub_resource type="Resource" id="beat_5"]
 script = ExtResource("2")
-name = &"hold"
-start_frame = 138
-end_frame = 183
+name = &"second"
+start_frame = 594
+end_frame = 702
 color = Color(0.35, 0.75, 0.4, 1)
 
 [sub_resource type="Resource" id="beat_6"]
 script = ExtResource("2")
-name = &"hold"
-start_frame = 183
-end_frame = 207
+name = &"gap"
+start_frame = 702
+end_frame = 735
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_7"]
 script = ExtResource("2")
-name = &"gesture"
-start_frame = 207
-end_frame = 222
+name = &"crack"
+start_frame = 735
+end_frame = 747
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_8"]
 script = ExtResource("2")
-name = &"settle"
-start_frame = 222
-end_frame = 240
-color = Color(1, 0.95, 0.5, 1)
+name = &"seam"
+start_frame = 747
+end_frame = 807
+color = Color(0.6, 0.6, 0.65, 1)
+
+[sub_resource type="Resource" id="beat_9"]
+script = ExtResource("2")
+name = &"crash"
+start_frame = 807
+end_frame = 891
+color = Color(0.95, 0.6, 0.2, 1)
+
+[sub_resource type="Resource" id="beat_10"]
+script = ExtResource("2")
+name = &"dust"
+start_frame = 891
+end_frame = 960
+color = Color(0.85, 0.3, 0.3, 1)
+
+[sub_resource type="Resource" id="beat_11"]
+script = ExtResource("2")
+name = &"return"
+start_frame = 960
+end_frame = 990
+color = Color(0.35, 0.75, 0.4, 1)
 
 [sub_resource type="Resource" id="cue_0"]
 script = ExtResource("3")
-frame = -108
-kind = &"hud"
+frame = -429
+kind = &"charge"
 scope = 0
-name = &"hide"
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -108
-kind = &"camera_move"
+frame = -429
+kind = &"takeover"
 scope = 0
-name = &"madara_ult"
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -108
-kind = &"overlay"
+frame = -429
+kind = &"music"
 scope = 0
-name = &"in"
+name = &"out"
+frames = 960
+path = PackedStringArray("fade 0.4", "back 0.15")
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
-frame = -108
-kind = &"banner"
-scope = 0
-name = &"in"
-
-[sub_resource type="Resource" id="cue_4"]
-script = ExtResource("3")
-frame = -108
-kind = &"clip"
-scope = 0
-name = &"custom/Madara_Ultimate_TengaiShinsei"
-
-[sub_resource type="Resource" id="cue_5"]
-script = ExtResource("3")
-frame = -108
-kind = &"hide"
-scope = 0
-who = 0
-
-[sub_resource type="Resource" id="cue_6"]
-script = ExtResource("3")
-frame = -108
-kind = &"sfx"
-scope = 0
-name = &"welt_lattice_rise"
-
-[sub_resource type="Resource" id="cue_7"]
-script = ExtResource("3")
-frame = -108
-kind = &"face"
-scope = 0
-name = &"neutral"
-cut = true
-look = &"target"
-
-[sub_resource type="Resource" id="cue_8"]
-script = ExtResource("3")
-frame = -108
+frame = -429
 kind = &"fx_schedule"
 scope = 0
 name = &"madara_ult_splash"
 
-[sub_resource type="Resource" id="cue_9"]
+[sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
-frame = -108
-kind = &"fx_schedule"
+frame = -424
+kind = &"banner"
 scope = 0
-name = &"madara_ultimate"
+name = &"in"
 
-[sub_resource type="Resource" id="cue_10"]
+[sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
-frame = -96
-kind = &"face"
-scope = 0
-name = &"neutral"
-
-[sub_resource type="Resource" id="cue_11"]
-script = ExtResource("3")
-frame = -96
-kind = &"gust"
-scope = 0
-name = &"up"
-amount = 0.48
-who = 1
-frames = 14
-
-[sub_resource type="Resource" id="cue_12"]
-script = ExtResource("3")
-frame = -93
-kind = &"hud"
-scope = 0
-name = &"show"
-
-[sub_resource type="Resource" id="cue_13"]
-script = ExtResource("3")
-frame = -93
-kind = &"takeover"
-scope = 0
-
-[sub_resource type="Resource" id="cue_14"]
-script = ExtResource("3")
-frame = -90
-kind = &"overlay"
-scope = 0
-name = &"out"
-
-[sub_resource type="Resource" id="cue_15"]
-script = ExtResource("3")
-frame = -90
+frame = -372
 kind = &"banner"
 scope = 0
 name = &"out"
 
-[sub_resource type="Resource" id="cue_16"]
+[sub_resource type="Resource" id="cue_6"]
 script = ExtResource("3")
-frame = -86
-kind = &"sfx"
+frame = -429
+kind = &"steer"
 scope = 0
-name = &"mydei_layer_heat_rise"
+who = 1
+path = PackedStringArray("6 rest", "960 rest", "980 free")
 
-[sub_resource type="Resource" id="cue_17"]
+[sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -84
-kind = &"face"
+frame = -364
+kind = &"clip"
 scope = 0
-name = &"half_smile"
+name = &"custom/Madara_Ultimate_TengaiShinsei"
 
-[sub_resource type="Resource" id="cue_18"]
+[sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = -80
+frame = -363
 kind = &"set"
 scope = 0
 name = &"tengai"
-path = PackedStringArray("-80 appear", "-48 descend", "-9 first", "26 second", "57 fall", "72>126 blast")
+path = PackedStringArray("-363>-273 sign", "-273>-33 tilt", "-33>57 land", "57>165 face", "165>273 second", "273>306 gap", "306>318 crack", "318>378 seam", "378>462 crash", "462>531 dust")
 
-[sub_resource type="Resource" id="cue_19"]
+[sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
-frame = -78
-kind = &"look"
+frame = -364
+kind = &"camera_move"
 scope = 0
-name = &"MeteorOne"
-who = 0
-frames = 78
+name = &"madara_ult_sign"
 
-[sub_resource type="Resource" id="cue_20"]
+[sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -63
-kind = &"show"
+frame = -364
+kind = &"face"
 scope = 0
-who = 0
+name = &"focused"
+cut = true
+look = &"target"
 
-[sub_resource type="Resource" id="cue_21"]
+[sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")
-frame = -79
+frame = -362
+kind = &"sfx"
+scope = 0
+name = &"madara_ult_dark"
+
+[sub_resource type="Resource" id="cue_12"]
+script = ExtResource("3")
+frame = -344
 kind = &"sfx"
 scope = 0
 name = &"madara_vo_ult_fall"
 
-[sub_resource type="Resource" id="cue_22"]
+[sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
-frame = -48
-kind = &"face"
+frame = -362
+kind = &"gust"
 scope = 0
-name = &"half_smile"
+name = &"up"
+amount = 1.0
+who = 1
+frames = 60
 
-[sub_resource type="Resource" id="cue_23"]
+[sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
-frame = 100
-kind = &"light"
-scope = 3
-name = &"fire"
-amount = 0.1
-place = 1
-path = PackedStringArray("in 2", "hold 18", "out 6")
-
-[sub_resource type="Resource" id="cue_24"]
-script = ExtResource("3")
-frame = -33
-kind = &"hide"
+frame = -362
+kind = &"gust"
 scope = 0
+name = &"away"
+amount = 0.55
+who = 1
+frames = 60
+
+[sub_resource type="Resource" id="cue_15"]
+script = ExtResource("3")
+frame = -274
+kind = &"camera_move"
+scope = 0
+name = &"madara_ult_tilt"
+
+[sub_resource type="Resource" id="cue_16"]
+script = ExtResource("3")
+frame = -273
+kind = &"sfx"
+scope = 0
+name = &"madara_ult_sink"
+
+[sub_resource type="Resource" id="cue_17"]
+script = ExtResource("3")
+frame = -117
+kind = &"sfx"
+scope = 0
+name = &"madara_ult_crumbs"
+
+[sub_resource type="Resource" id="cue_18"]
+script = ExtResource("3")
+frame = -267
+kind = &"look"
+scope = 0
+name = &"First"
 who = 0
+frames = 276
 
-[sub_resource type="Resource" id="cue_25"]
+[sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
-frame = -33
-kind = &"face"
+frame = -34
+kind = &"camera_move"
 scope = 0
-name = &"smug"
-cut = true
-look = &"target"
+name = &"madara_ult_land"
 
-[sub_resource type="Resource" id="cue_26"]
+[sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")
-frame = -9
-kind = &"show"
+frame = -13
+kind = &"react"
 scope = 0
-who = 0
+name = &"brace"
 
-[sub_resource type="Resource" id="cue_27"]
-script = ExtResource("3")
-frame = -9
-kind = &"face"
-scope = 0
-name = &"calm_menace"
-cut = true
-look = &"target"
-
-[sub_resource type="Resource" id="cue_28"]
+[sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
 frame = 0
 kind = &"number"
 scope = 1
 
-[sub_resource type="Resource" id="cue_29"]
+[sub_resource type="Resource" id="cue_22"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 3
+frames = 3
+
+[sub_resource type="Resource" id="cue_23"]
+script = ExtResource("3")
+frame = 0
+kind = &"react"
+scope = 3
+name = &"knockdown"
+
+[sub_resource type="Resource" id="cue_24"]
+script = ExtResource("3")
+frame = 0
+kind = &"jolt"
+scope = 3
+amount = 1.2
+frames = 36
+
+[sub_resource type="Resource" id="cue_25"]
 script = ExtResource("3")
 frame = 0
 kind = &"sfx"
-scope = 2
+scope = 3
+name = &"madara_ult_land"
+
+[sub_resource type="Resource" id="cue_26"]
+script = ExtResource("3")
+frame = 56
+kind = &"camera_move"
+scope = 3
+name = &"madara_ult_face"
+
+[sub_resource type="Resource" id="cue_27"]
+script = ExtResource("3")
+frame = 56
+kind = &"face"
+scope = 3
+name = &"neutral"
+cut = true
+look = &"target"
+
+[sub_resource type="Resource" id="cue_28"]
+script = ExtResource("3")
+frame = 63
+kind = &"gust"
+scope = 3
+name = &"away"
+amount = 0.4
+who = 1
+frames = 60
+
+[sub_resource type="Resource" id="cue_29"]
+script = ExtResource("3")
+frame = 75
+kind = &"sfx"
+scope = 3
+name = &"madara_vo_ult_second"
 
 [sub_resource type="Resource" id="cue_30"]
 script = ExtResource("3")
-frame = 0
-kind = &"finisher"
-scope = 2
-name = &"white_gold"
+frame = 108
+kind = &"face"
+scope = 3
+name = &"half_smile"
+look = &"target"
 
 [sub_resource type="Resource" id="cue_31"]
 script = ExtResource("3")
-frame = 0
-kind = &"sfx"
-scope = 0
-name = &"layer_ultimate_blast"
+frame = 154
+kind = &"face"
+scope = 3
+name = &"half_smile"
+look = &"away"
 
 [sub_resource type="Resource" id="cue_32"]
 script = ExtResource("3")
-frame = 0
-kind = &"path"
-scope = 0
-who = 0
-path = PackedStringArray("15 away 0.8", "24 away 0.8", "42 home in_out", "72 home", "81 up 2.6 away 2.3 spin 0.5 rise", "90 up 1.2 away 3.5 spin 1 fall", "99 away 4 spin 1 fall", "108 away 4 spin 1", "132 home in_out")
-
-[sub_resource type="Resource" id="cue_33"]
-script = ExtResource("3")
-frame = 0
-kind = &"react"
-scope = 0
-name = &"brace"
-
-[sub_resource type="Resource" id="cue_34"]
-script = ExtResource("3")
-frame = 1
-kind = &"gust"
-scope = 3
-name = &"away"
-amount = 1
-who = 1
-frames = 12
-
-[sub_resource type="Resource" id="cue_35"]
-script = ExtResource("3")
-frame = 26
-kind = &"hide"
-scope = 3
-who = 1
-
-[sub_resource type="Resource" id="cue_36"]
-script = ExtResource("3")
-frame = 26
-kind = &"look"
-scope = 3
-name = &"MeteorTwo"
-who = 0
-frames = 31
-
-[sub_resource type="Resource" id="cue_37"]
-script = ExtResource("3")
-frame = 27
-kind = &"sfx"
-scope = 3
-name = &"layer_lattice_suck"
-
-[sub_resource type="Resource" id="cue_38"]
-script = ExtResource("3")
-frame = -29
-kind = &"sfx"
-scope = 0
-name = &"madara_vo_ult_second"
-
-[sub_resource type="Resource" id="cue_39"]
-script = ExtResource("3")
-frame = 43
-kind = &"show"
-scope = 3
-who = 1
-
-[sub_resource type="Resource" id="cue_40"]
-script = ExtResource("3")
-frame = 43
-kind = &"hide"
-scope = 3
-who = 0
-
-[sub_resource type="Resource" id="cue_41"]
-script = ExtResource("3")
-frame = 55
-kind = &"sfx"
-scope = 3
-name = &"ultimate_charge"
-
-[sub_resource type="Resource" id="cue_42"]
-script = ExtResource("3")
-frame = 57
-kind = &"show"
-scope = 3
-who = 0
-
-[sub_resource type="Resource" id="cue_43"]
-script = ExtResource("3")
-frame = 57
-kind = &"react"
-scope = 3
-name = &"brace"
-
-[sub_resource type="Resource" id="cue_44"]
-script = ExtResource("3")
-frame = 57
-kind = &"face"
-scope = 3
-name = &"calm_menace"
-cut = true
-look = &"target"
-
-[sub_resource type="Resource" id="cue_45"]
-script = ExtResource("3")
-frame = 72
-kind = &"shake"
-scope = 3
-tier = &"kill"
-
-[sub_resource type="Resource" id="cue_46"]
-script = ExtResource("3")
-frame = 72
-kind = &"react"
-scope = 3
-name = &"launch"
-
-[sub_resource type="Resource" id="cue_47"]
-script = ExtResource("3")
-frame = 72
-kind = &"jolt"
-scope = 3
-amount = 1.4
-frames = 12
-
-[sub_resource type="Resource" id="cue_48"]
-script = ExtResource("3")
-frame = 75
-kind = &"gust"
-scope = 3
-name = &"away"
-amount = 1.4
-who = 1
-frames = 12
-
-[sub_resource type="Resource" id="cue_49"]
-script = ExtResource("3")
-frame = 76
-kind = &"sfx"
-scope = 3
-name = &"mydei_ult_quake"
-
-[sub_resource type="Resource" id="cue_50"]
-script = ExtResource("3")
-frame = 84
-kind = &"jolt"
-scope = 3
-amount = 1.4
-frames = 24
-
-[sub_resource type="Resource" id="cue_51"]
-script = ExtResource("3")
-frame = 87
-kind = &"sfx"
-scope = 3
-name = &"mydei_layer_quake_blast"
-
-[sub_resource type="Resource" id="cue_52"]
-script = ExtResource("3")
-frame = 100
-kind = &"hide"
-scope = 3
-who = 0
-
-[sub_resource type="Resource" id="cue_53"]
-script = ExtResource("3")
-frame = 100
-kind = &"face"
-scope = 3
-name = &"smug"
-cut = true
-look = &"ahead"
-
-[sub_resource type="Resource" id="cue_54"]
-script = ExtResource("3")
-frame = 114
-kind = &"face"
-scope = 3
-name = &"smug"
-look = &"target"
-
-[sub_resource type="Resource" id="cue_55"]
-script = ExtResource("3")
-frame = 108
+frame = 123
 kind = &"react"
 scope = 3
 name = &"get_up"
 
-[sub_resource type="Resource" id="cue_56"]
+[sub_resource type="Resource" id="cue_33"]
 script = ExtResource("3")
-frame = 114
-kind = &"gust"
+frame = 164
+kind = &"camera_move"
 scope = 3
-name = &"toward"
-amount = 0.35
-who = 1
-frames = 8
+name = &"madara_ult_second"
 
-[sub_resource type="Resource" id="cue_57"]
+[sub_resource type="Resource" id="cue_34"]
 script = ExtResource("3")
-frame = 126
+frame = 123
+kind = &"sfx"
+scope = 3
+name = &"madara_ult_close"
+
+[sub_resource type="Resource" id="cue_35"]
+script = ExtResource("3")
+frame = 272
+kind = &"camera_move"
+scope = 3
+name = &"madara_ult_gap"
+
+[sub_resource type="Resource" id="cue_36"]
+script = ExtResource("3")
+frame = 305
+kind = &"camera_move"
+scope = 3
+name = &"madara_ult_crack"
+
+[sub_resource type="Resource" id="cue_37"]
+script = ExtResource("3")
+frame = 306
+kind = &"sfx"
+scope = 3
+name = &"madara_ult_touch"
+
+[sub_resource type="Resource" id="cue_38"]
+script = ExtResource("3")
+frame = 317
+kind = &"camera_move"
+scope = 3
+name = &"madara_ult_seam"
+
+[sub_resource type="Resource" id="cue_39"]
+script = ExtResource("3")
+frame = 318
+kind = &"jolt"
+scope = 3
+amount = 1.0
+frames = 24
+
+[sub_resource type="Resource" id="cue_40"]
+script = ExtResource("3")
+frame = 318
+kind = &"sfx"
+scope = 3
+name = &"madara_ult_land"
+
+[sub_resource type="Resource" id="cue_41"]
+script = ExtResource("3")
+frame = 377
+kind = &"camera_move"
+scope = 3
+name = &"madara_ult_crash"
+
+[sub_resource type="Resource" id="cue_42"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 2
+frames = 6
+
+[sub_resource type="Resource" id="cue_43"]
+script = ExtResource("3")
+frame = 0
+kind = &"react"
+scope = 2
+name = &"launch"
+
+[sub_resource type="Resource" id="cue_44"]
+script = ExtResource("3")
+frame = 0
+kind = &"jolt"
+scope = 2
+amount = 1.5
+frames = 40
+
+[sub_resource type="Resource" id="cue_45"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 2
+name = &"madara_ult_crash"
+
+[sub_resource type="Resource" id="cue_46"]
+script = ExtResource("3")
+frame = 83
+kind = &"camera_move"
+scope = 2
+name = &"madara_ult_dust"
+
+[sub_resource type="Resource" id="cue_47"]
+script = ExtResource("3")
+frame = 83
+kind = &"face"
+scope = 2
+name = &"neutral"
+cut = true
+look = &"target"
+
+[sub_resource type="Resource" id="cue_48"]
+script = ExtResource("3")
+frame = 90
+kind = &"gust"
+scope = 2
+name = &"toward"
+amount = 0.7
+who = 1
+frames = 54
+
+[sub_resource type="Resource" id="cue_49"]
+script = ExtResource("3")
+frame = 84
+kind = &"sfx"
+scope = 2
+name = &"madara_ult_crumbs"
+
+[sub_resource type="Resource" id="cue_50"]
+script = ExtResource("3")
+frame = 84
+kind = &"react"
+scope = 2
+name = &"get_up"
+
+[sub_resource type="Resource" id="cue_51"]
+script = ExtResource("3")
+frame = 529
 kind = &"lights_up"
 scope = 3
 
-[sub_resource type="Resource" id="cue_58"]
+[sub_resource type="Resource" id="cue_52"]
 script = ExtResource("3")
-frame = 126
-kind = &"show"
-scope = 3
-who = 0
+frame = 151
+kind = &"return"
+scope = 2
 
-[sub_resource type="Resource" id="cue_59"]
+[sub_resource type="Resource" id="cue_53"]
 script = ExtResource("3")
-frame = 126
+frame = 151
 kind = &"camera_shot"
-scope = 3
+scope = 2
 name = &"idle"
-
-[sub_resource type="Resource" id="cue_60"]
-script = ExtResource("3")
-frame = -82
-kind = &"gust"
-scope = 0
-name = &"away"
-amount = 0.3
-who = 1
-frames = 16
-
-[sub_resource type="Resource" id="cue_61"]
-script = ExtResource("3")
-frame = -36
-kind = &"gust"
-scope = 0
-name = &"up"
-amount = 0.4
-who = 1
-frames = 18
-
-[sub_resource type="Resource" id="cue_62"]
-script = ExtResource("3")
-frame = -20
-kind = &"gust"
-scope = 0
-name = &"away"
-amount = 0.35
-who = 1
-frames = 16
-
-[sub_resource type="Resource" id="cue_63"]
-script = ExtResource("3")
-frame = 43
-kind = &"gust"
-scope = 3
-name = &"up"
-amount = 0.45
-who = 1
-frames = 14
-
-[sub_resource type="Resource" id="cue_64"]
-script = ExtResource("3")
-frame = 50
-kind = &"gust"
-scope = 3
-name = &"away"
-amount = 0.35
-who = 1
-frames = 14
-
-[sub_resource type="Resource" id="cue_65"]
-script = ExtResource("3")
-frame = 98
-kind = &"gust"
-scope = 3
-name = &"up"
-amount = 0.4
-who = 1
-frames = 18
-
-[sub_resource type="Resource" id="cue_66"]
-script = ExtResource("3")
-frame = 112
-kind = &"gust"
-scope = 3
-name = &"away"
-amount = 0.3
-who = 1
-frames = 14
 
 [resource]
 script = ExtResource("1")
 id = &"madara_ultimate"
-fps = 30
-contact_frame = 108
-fallback_hit_gap_frames = 72
-one_clip = true
+fps = 60
+contact_frame = 429
+fallback_hit_gap_frames = 378
 hits_in_turn = true
 hits_in_rounds = true
 no_impact_drawing = true
-beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7"), SubResource("beat_8")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31"), SubResource("cue_32"), SubResource("cue_33"), SubResource("cue_34"), SubResource("cue_35"), SubResource("cue_36"), SubResource("cue_37"), SubResource("cue_38"), SubResource("cue_39"), SubResource("cue_40"), SubResource("cue_41"), SubResource("cue_42"), SubResource("cue_43"), SubResource("cue_44"), SubResource("cue_45"), SubResource("cue_46"), SubResource("cue_47"), SubResource("cue_48"), SubResource("cue_49"), SubResource("cue_50"), SubResource("cue_51"), SubResource("cue_52"), SubResource("cue_53"), SubResource("cue_54"), SubResource("cue_55"), SubResource("cue_56"), SubResource("cue_57"), SubResource("cue_58"), SubResource("cue_59"), SubResource("cue_60"), SubResource("cue_61"), SubResource("cue_62"), SubResource("cue_63"), SubResource("cue_64"), SubResource("cue_65"), SubResource("cue_66")])
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7"), SubResource("beat_8"), SubResource("beat_9"), SubResource("beat_10"), SubResource("beat_11")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31"), SubResource("cue_32"), SubResource("cue_33"), SubResource("cue_34"), SubResource("cue_35"), SubResource("cue_36"), SubResource("cue_37"), SubResource("cue_38"), SubResource("cue_39"), SubResource("cue_40"), SubResource("cue_41"), SubResource("cue_42"), SubResource("cue_43"), SubResource("cue_44"), SubResource("cue_45"), SubResource("cue_46"), SubResource("cue_47"), SubResource("cue_48"), SubResource("cue_49"), SubResource("cue_50"), SubResource("cue_51"), SubResource("cue_52"), SubResource("cue_53")])

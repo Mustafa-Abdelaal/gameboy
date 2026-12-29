@@ -1,5 +1,7 @@
 # Madara, ultimate: Tengai Shinsei
 
+**Replaced on 29 December 2026.** The move was rebuilt from the anime scene; its table is `pipeline/madara/ultimate/shot-table.md`. This form describes the old version.
+
 From the owner's design (`pipeline/madara/briefs/Madara_design.md`, "Ultimate", sounds, faces and director's notes).
 8 seconds, one big hit. Frames are 60 a second, 0 = the second meteor lands.
 

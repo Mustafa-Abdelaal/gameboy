@@ -13,17 +13,17 @@ uniform sampler2D pits_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D cracks : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D cracks_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 
-uniform vec3 stone : source_color = vec3(0.45, 0.47, 0.43);
-uniform vec3 earth : source_color = vec3(0.45, 0.44, 0.385);
-uniform vec3 broken_light : source_color = vec3(0.455, 0.455, 0.42);     // a broken side in the light
-uniform vec3 broken_dark : source_color = vec3(0.235, 0.235, 0.265);    // and one in the shade
+uniform vec3 stone : source_color = vec3(0.495, 0.48, 0.46);
+uniform vec3 earth : source_color = vec3(0.45, 0.425, 0.39);
+uniform vec3 broken_light : source_color = vec3(0.35, 0.35, 0.36);     // a broken side in the light
+uniform vec3 broken_dark : source_color = vec3(0.15, 0.15, 0.165);    // and one in the shade
 uniform vec3 key_from = vec3(-0.55, 0.35, 0.60);      // where the light comes from, in the world
-uniform vec3 key_light : source_color = vec3(0.98, 0.99, 0.94);
-uniform vec3 sky_light : source_color = vec3(0.56, 0.62, 0.68);
-uniform vec3 under_light : source_color = vec3(0.42, 0.44, 0.43);
-uniform vec3 edge_light : source_color = vec3(0.80, 0.84, 0.82);
-uniform vec3 air : source_color = vec3(0.60, 0.63, 0.63);
-uniform float bright = 1.0;
+uniform vec3 key_light : source_color = vec3(1.0, 0.97, 0.93);
+uniform vec3 sky_light : source_color = vec3(0.60, 0.61, 0.64);
+uniform vec3 under_light : source_color = vec3(0.47, 0.45, 0.43);
+uniform vec3 edge_light : source_color = vec3(0.84, 0.83, 0.81);
+uniform vec3 air : source_color = vec3(0.62, 0.62, 0.63);
+uniform float bright = 1.7;
 uniform float relief_strength = 2.2;      // how strongly large craters and cliffs stand out
 instance uniform float haze : hint_range(0.0, 1.0) = 0.0;       // 1 = lost in the air between it and the camera
 instance uniform float day : hint_range(0.0, 1.0) = 1.0;        // 0 = in the full shade of the other rock
@@ -73,7 +73,7 @@ void fragment() {
 	vec3 q = other * at * 17.0;
 	float torn = tri(cracks, p, w).r;
 	float grain = tri(pits, q, w).r;
-	vec3 bend = tri_bend(cracks_normal, p, w) * 0.45 + tri_bend(pits_normal, q, w) * 0.40;
+	vec3 bend = tri_bend(cracks_normal, p, w) * 0.32 + tri_bend(pits_normal, q, w) * 0.40;
 	// only seen from very close: the same breaks and pits again, much smaller. Farther away than that they would only shimmer
 	vec3 z = other * at * 31.0;
 	float near = 1.0 - smoothstep(0.0012, 0.0040, length(fwidth(at)));
@@ -85,7 +85,7 @@ void fragment() {
 
 	float light_stone = tone.r;
 	vec3 colour = mix(stone, earth, smoothstep(0.35, 0.8, tone.b)) * (0.12 + 1.35 * light_stone * light_stone + 0.25 * light_stone);
-	colour *= (0.62 + 0.95 * min(torn, 0.55)) * (0.62 + 0.85 * grain);
+	colour *= (0.76 + 0.65 * min(torn, 0.55)) * (0.72 + 0.62 * grain);
 	float open = smoothstep(0.12, 0.85, tone.g);
 
 	vec3 from = normalize(key_from);

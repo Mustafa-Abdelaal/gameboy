@@ -71,6 +71,14 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **The heavy hit's white enemy swallows a white burst.** `amount` 0.3 on the `flash` cue leaves him grey and the star readable; the dark outline is the same star, bigger, behind it (`ink_burst`).
 - **Film the burst's height against a crouched enemy.** On the chest point it sat half a metre under the fist, on the fist (`on = &"hand"`) it hit the air above him; the chest point with `offset` 0.22 m up touches both.
 
+**Madara's ultimate, rebuilt (29 December).** Film: `reports/morning/2026-12-29/madara_ultimate.mp4`; table and scripts: `pipeline/madara/ultimate/`.
+- **Keep one list of shots (name, start, end) and derive everything from it:** scenery, cameras, cues, sounds (`SHOTS` in `make_set.py`). Making one shot 0.6 s longer was then one edit. The second a number was typed twice, a shot showed bare rock or an empty arena for a few pictures.
+- **Huge = it never fits the picture, and something small stands under it.** A ball seen whole looks like a ball, however many metres it is. Let the camera tilt up slower than the eye wants, and keep columns or people at the bottom edge as long as possible.
+- **Heavy = slow, then stopped.** The rock sinks at an even pace, hardly slows down when it touches, sinks on for half a second and hangs while dust pours off. A fast fall made it look like a football.
+- **Look from both sides of a blow:** close on the seam where the two things touch (dust squeezed out, cracks), then cut far away for the break. In the far shot dark blocks need pale dust standing *between* the two rocks, or they are grey on grey (`CrownSeam` in `make_set.py`).
+- **Anime dust is a flat drawing:** two greys, torn tongues, dark crumbs, hard edges (`drawn_crown.gdshader`). Several plates about as high as they are wide look drawn; one very wide plate, or a heap of round puffs, looks like camouflage cloth.
+- **Try scenery and cameras in a bench scene** (`game/dev/tengai_bench.tscn`: 12 moments in one sheet, 1 minute), and only then film. A shader value animated with whole numbers (`0` instead of `0.0`) is ignored without any error: dust that never grows, cracks that never come.
+
 **Archer's ultimate, run 2 (29 December): three waves that weigh something.** Numbers: `KICKS` and `HOLDS` in `pipeline/archer/ultimate/`.
 - **A wave is a knock and a hold, not a shake:** the camera jumps on the picture of the hit (2, 4, 6.5 % of the picture, tilted to another side each time),
   everything stands still for 2, 4, 6 pictures, then it slides back. Still between waves. One long shake made them float.
