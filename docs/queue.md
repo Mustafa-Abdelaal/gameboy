@@ -39,7 +39,7 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | A7 Madara's basic, smirk and idles | READY | any | Opus | after A22 (same hero) |
 | A8 Jotaro's basic, with his move numbers (L9) | FOR OWNER (both runs joined) | | Opus | |
 | A9 Mash's basic, then light | RUNNING (run 2 of 2; run 1 is joined) | helper-2 | Opus | |
-| A10 Shirou's pipe and reinforced pipe basics | RUNNING (run 1 of 2) | helper-3 | Opus | |
+| A10 Shirou's pipe and reinforced pipe basics | RUNNING (run 2 of 2; run 1 is joined) | helper-3 | Opus | |
 
 ## Models and Blender lane (1 helper)
 
