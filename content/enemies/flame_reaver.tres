@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_light.tres" id="mv_1"]
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_heavy.tres" id="mv_2"]
 [ext_resource type="Resource" path="res://content/moves/flame_reaver_special.tres" id="mv_3"]
+[ext_resource type="Resource" path="res://content/moves/flame_reaver_drop.tres" id="mv_4"]
 
 [sub_resource type="Resource" id="row_0"]
 script = ExtResource("er")
@@ -57,11 +58,17 @@ telegraphed = true
 break_threshold = 0.2
 delay_turns = 1
 
+[sub_resource type="Resource" id="p2_drop"]
+script = ExtResource("er")
+move = ExtResource("mv_4")
+weight = 2.0
+target_rule = 0
+
 [sub_resource type="Resource" id="phase_2"]
 script = ExtResource("ph")
 display_name = "Veil Ablaze"
 hp_threshold = 50.0
-moves = Array[ExtResource("er")]([SubResource("p2_basic"), SubResource("p2_light"), SubResource("p2_special"), SubResource("p2_heavy")])
+moves = Array[ExtResource("er")]([SubResource("p2_basic"), SubResource("p2_light"), SubResource("p2_special"), SubResource("p2_heavy"), SubResource("p2_drop")])
 attack_mult = 1.2
 speed_mult = 1.15
 

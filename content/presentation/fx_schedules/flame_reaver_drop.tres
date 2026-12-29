@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_white_out.tscn" id="fr_white_out"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_slam.tscn" id="fr_slam"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_hit_dark.tscn" id="fr_hit_dark"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_ash.tscn" id="fr_ash"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("fr_white_out")
+start = 0
+seconds = 0.3
+attach = 5
+offset = Vector3(0, 0, -0.4)
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("fr_slam")
+start = 0
+seconds = 1.75
+attach = 1
+upright = true
+scale = 1.15
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("fr_hit_dark")
+start = 0.12
+seconds = 0.92
+attach = 2
+upright = true
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("fr_ash")
+start = 0.55
+seconds = 1.4
+attach = 1
+upright = true
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

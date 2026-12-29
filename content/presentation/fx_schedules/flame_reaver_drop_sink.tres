@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_sink.tscn" id="fr_sink"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_mark.tscn" id="fr_mark"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_omen.tscn" id="fr_omen"]
+[ext_resource type="PackedScene" path="res://assets/effects/flame_reaver/fr_fall.tscn" id="fr_fall"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("fr_sink")
+start = 0.05
+seconds = 2.0
+attach = 0
+upright = true
+offset = Vector3(0, 0, -2.175)
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("fr_mark")
+start = 1.8
+seconds = 1.88
+attach = 1
+upright = true
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+scene = ExtResource("fr_omen")
+start = 2.5
+seconds = 0.75
+attach = 0
+upright = true
+offset = Vector3(0, 12.75, 5.85)
+scale = 1.7
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+scene = ExtResource("fr_fall")
+start = 3.25
+seconds = 0.46
+attach = 4
+upright = true
+bone = &"Hips"
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

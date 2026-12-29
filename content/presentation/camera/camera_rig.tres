@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/light_shot.tres" id="23"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/heavy_shot.tres" id="24"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/enemy_strike.tres" id="25"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/flame_reaver_drop.tres" id="flame_reaver_drop"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/stagger_hit.tres" id="30"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/kill_finish.tres" id="31"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/wave_arrival.tres" id="32"]
@@ -144,6 +145,7 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"strike_side_heavy": ExtResource("55"),
 &"welt_heavy_shot": ExtResource("45"),
 &"enemy_strike": ExtResource("25"),
+&"flame_reaver_drop": ExtResource("flame_reaver_drop"),
 &"stagger_hit": ExtResource("30"),
 &"kill_finish": ExtResource("31"),
 &"wave_arrival": ExtResource("32"),

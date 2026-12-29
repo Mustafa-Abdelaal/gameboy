@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_special.tres" id="tl_special"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/flame_reaver_drop.tres" id="tl_drop"]
 [ext_resource type="Resource" path="res://content/presentation/flame_reaver_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/flame_reaver_heavy.tres" id="cam_heavy"]
 [ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
@@ -98,6 +99,7 @@ move_anims = {
 &"flame_reaver_light": [&"imported/Ani_Skill02"],
 &"flame_reaver_heavy": [&"imported/Ani_Skill06C"],
 &"flame_reaver_special": [&"imported/Ani_Skill03"],
+&"flame_reaver_drop": [&"imported/Ani_Skill05_Attack"],
 &"flame_reaver_ultimate": [&"imported/Ani_Skill04"]
 }
 timelines = {
@@ -105,6 +107,7 @@ timelines = {
 &"flame_reaver_light": ExtResource("tl_light"),
 &"flame_reaver_heavy": ExtResource("tl_heavy"),
 &"flame_reaver_special": ExtResource("tl_special"),
+&"flame_reaver_drop": ExtResource("tl_drop"),
 &"flame_reaver_ultimate": ExtResource("tl_ultimate")
 }
 mesh_shown_in = {
@@ -120,6 +123,7 @@ move_swing_sounds = {
 &"flame_reaver_light": &"fr_cast_wheel",
 &"flame_reaver_heavy": &"fr_cast_fall",
 &"flame_reaver_special": &"fr_cast_dirge",
+&"flame_reaver_drop": &"fr_cast_fall",
 &"flame_reaver_ultimate": &"fr_cast_hour"
 }
 move_hit_sounds = {
@@ -127,6 +131,7 @@ move_hit_sounds = {
 &"flame_reaver_light": &"fr_hit_sweep",
 &"flame_reaver_heavy": &"fr_hit_slam",
 &"flame_reaver_special": &"fr_hit_dirge",
+&"flame_reaver_drop": &"fr_hit_slam",
 &"flame_reaver_ultimate": &"fr_hit_hour"
 }
 move_voice_sounds = {
@@ -134,6 +139,7 @@ move_voice_sounds = {
 &"flame_reaver_light": &"fr_vo_light",
 &"flame_reaver_heavy": &"fr_vo_heavy",
 &"flame_reaver_special": &"fr_vo_special",
+&"flame_reaver_drop": &"fr_vo_drop",
 &"flame_reaver_ultimate": &"fr_vo_ult"
 }
 moment_voice_sounds = {
