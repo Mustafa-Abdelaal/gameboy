@@ -15,9 +15,9 @@ const RIGHT := {"by": "chest", "at": Vector3(0.02, -0.13, 0.20), "fingers": Vect
 const FOLD_CURL := {"Left": [0.2, 0.25, 0.3, 0.35, 0.4], "Right": [0.2, 0.25, 0.3, 0.35, 0.4]}
 const TRUNK := ["Spine", "Chest", "UpperChest", "Neck", "Head"]
 ## Hair and coat are blown up while he makes the sign: seconds of the clip, and how much of the way up each bone is turned.
-const BLOWN := [[0.0, 0.55], [0.30, 1.0], [0.55, 0.84], [0.90, 1.0], [1.25, 0.88], [1.75, 0.0]]
+const BLOWN := [[0.0, 1.0], [0.30, 1.0], [0.55, 0.84], [0.90, 1.0], [1.25, 0.88], [1.75, 0.0]]
 const HAIR := "hair_"
-const HAIR_UP := 0.62
+const HAIR_UP := 0.72
 const HAIR_WAVE := [13.0, 0.16]  # how fast it flutters, how far
 const ARMS := ["Shoulder", "UpperArm", "LowerArm", "Hand"]
 
@@ -123,7 +123,7 @@ func _blow(at: float) -> void:
 		var along := here.basis.y.normalized() if children.is_empty() else (_at(children[0]).origin - here.origin).normalized()
 		var out := Vector3(here.origin.x - head.x, 0.0, here.origin.z - head.z)
 		var side := HAIR_WAVE[1] * sin(at * HAIR_WAVE[0] - here.origin.y * 9.0 + bone * 0.7) as float
-		var goal := (Vector3.UP + out.normalized() * 0.30 + Vector3(side, 0.0, side * 0.5)).normalized()
+		var goal := (Vector3.UP + out.normalized() * 0.14 + Vector3(side, 0.0, side * 0.5)).normalized()
 		var turn := Quaternion(along, goal) if along.dot(goal) > -0.999 else Quaternion.IDENTITY
 		var much := _row(BLOWN, at - 0.02 * (bone % 4)) * HAIR_UP
 		_set_global(bone, Quaternion.IDENTITY.slerp(turn, much) * here.basis.get_rotation_quaternion())

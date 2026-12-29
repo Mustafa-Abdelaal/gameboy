@@ -312,13 +312,18 @@ def dust_ring(rng, at, n, near, far, size, seconds, high=0.4, paints=("dust", "p
     return out
 
 
+def crush_y(t):
+    """How far the place where the rocks meet has been driven down, in the far shot."""
+    return keys(max(t - HIT2, 0.0), [(0.0, 0.0), (0.45, -16.0), (1.6, -34.0)])
+
+
 def crowns(shot, start, eye, rows):
     """Drawn crowns of dust that stand on the field, turned to the camera at `eye`. rows: [(name, foot, half width from, to, height from, to, late, seed)]"""
     for name, at, w0, w1, h0, h1, late, seed in rows:
-        crown = node(name, "MeshInstance3D", ".", cast_shadow="0", gi_mode="0", mesh=CROWN, material_override=mat["crown"],
+        crown = node(name, "MeshInstance3D", ".", cast_shadow="0", gi_mode="0", mesh=CROWN, material_override=mat["crown_dark" if "Back" in name else "crown"],
                      rotation=vec((0.0, math.atan2(eye[0] - at[0], eye[2] - at[2]), 0.0)), **{"instance_shader_parameters/seed": num(seed)})
         shown(crown, max(SHOTS[shot][0], start + late), SHOTS[shot][1])
-        track(crown, "position", lambda t, p=at: p)
+        track(crown, "position", (lambda t, p=at: add(p, (0.0, crush_y(t), 0.0))) if "Seam" in name else (lambda t, p=at: p))
         track(crown, "scale", lambda t, a=start + late, w0=w0, w1=w1, h0=h0, h1=h1: (lerp(w0, w1, 1 - math.exp(-2.4 * max(t - a, 0.0))), lerp(h0, h1, 1 - math.exp(-1.9 * max(t - a, 0.0))), 1.0))
         track(crown, "instance_shader_parameters/age", lambda t, a=start + late: max(t - a, 0.0))
 
@@ -357,6 +362,7 @@ def build():
     mat["pale"] = shader("m_pale", "drawn_dust", light_tone="Color(0.74, 0.74, 0.73, 1)", mid_tone="Color(0.66, 0.66, 0.66, 1)", shade_tone="Color(0.52, 0.52, 0.52, 1)")
     mat["smoke"] = shader("m_smoke", "drawn_dust", light_tone="Color(0.52, 0.52, 0.52, 1)", mid_tone="Color(0.42, 0.42, 0.41, 1)", shade_tone="Color(0.33, 0.33, 0.33, 1)")
     mat["crown"] = shader("m_crown", "drawn_crown")
+    mat["crown_dark"] = shader("m_crown_dark", "drawn_crown", light_tone="Color(0.5, 0.5, 0.5, 1)", shade_tone="Color(0.35, 0.35, 0.355, 1)")
     mat["burst"] = shader("m_burst", "seam_burst", priority=60)
     mat["sky"] = shader("m_sky", "sky", priority=-20)
     mat["ring"] = shader("m_ring", "ring", priority=1)
@@ -472,24 +478,18 @@ def build():
 
     # the blow: the dust goes up behind the rocks, then in front of them, and runs out over the field
     touch = (LAND[0] + 2, REST + 50.0, LAND[2])
-    crowns("crash", HIT2 - 0.1, SEE["crash"], [("CrownBack", (-40.0, -3.0, -90.0), 90, 210, 40, 150, 0.0, 0.05), ("CrownMid", (31.0, -3.0, -2.0), 40, 96, 9, 66, 0.05, 0.31),
-                                               ("CrownFront", (44.0, -2.0, 13.0), 16, 50, 3, 19, 0.22, 0.72)])
+    crowns("crash", HIT2 - 0.1, SEE["crash"], [("CrownBack", (-40.0, -3.0, -90.0), 90, 210, 40, 150, 0.0, 0.05), ("CrownSeam", (23.0, 84.0, -12.0), 34, 92, 16, 66, 0.0, 0.47),
+                                               ("CrownSeamLow", (23.5, 85.0, -11.5), 32, 84, -5, -26, 0.03, 0.83), ("CrownMid", (38.0, -3.0, 6.0), 36, 88, 8, 46, 0.05, 0.31),
+                                               ("CrownFront", (49.0, -2.0, 19.0), 16, 60, 2, 22, 0.15, 0.72)])
     dust("DustCrash", "crash", HIT2 - 0.1, dust_ring(rng, foot, 30, 46.0, 78.0, 6.5, 1.4, high=0.2) + dust_ring(rng, foot, 16, 42.0, 60.0, 9.0, 1.2, high=0.2)
          + dust_ring(rng, touch, 18, 44.0, 110.0, 13.0, 1.2, high=0.0))
-    bank = []
-    for i in range(84):
-        x, z = rng.uniform(-62, 62), rng.uniform(24, 60)
-        k = rng.uniform(4.0, 8.5) * (0.6 + z / 60.0)
-        y = k * 0.35 + rng.uniform(0, 0.9) * (z - 14) * 0.75
-        bank.append((("dust", "pale", "smoke")[i % 3], rng.random(), lambda s, p=(x, y, z), v=rng.uniform(1.0, 3.0): add(p, (-v * s * 1.6, v * 0.35 * s, -v * s)),
-                     lambda s, k=k: k * (1 + 0.12 * s), lambda s: 0.0))
-    dust("DustWall", "dust", SHOTS["dust"][0], bank)
-    veil = []
-    for i in range(34):
-        x, z = rng.uniform(-16, 16), rng.uniform(20, 34)
-        veil.append((("dust", "smoke")[i % 2], rng.random(), lambda s, p=(x, rng.uniform(-0.5, 5.0), z), v=rng.uniform(0.5, 1.4): add(p, (v * s, 0.1 * s, 0)),
-                     lambda s, k=rng.uniform(1.3, 2.8): k, lambda s: 0.35))
-    dust("DustVeil", "face", SHOTS["face"][0], veil)
+    # behind him: walls of the same dust, already high when the picture opens and still rising
+    him = (0.0, 1.0, -4.0)
+    crowns("dust", SHOTS["dust"][0] - 0.55, him, [("WallBackLeft", (-34.0, -2.0, 60.0), 34, 52, 22, 46, 0.0, 0.15), ("WallBackRight", (30.0, -2.0, 58.0), 30, 50, 16, 38, 0.05, 0.62),
+                                                  ("WallLeft", (-26.0, -2.0, 44.0), 18, 34, 9, 24, 0.1, 0.41), ("WallRight", (22.0, -2.0, 42.0), 18, 34, 7, 19, 0.15, 0.88),
+                                                  ("WallFront", (-3.0, -2.0, 34.0), 22, 36, 2, 7, 0.2, 0.27)])
+    crowns("face", SHOTS["face"][0] - 0.9, him, [("VeilBack", (-4.0, -1.0, 40.0), 26, 44, 5, 13, 0.0, 0.55), ("VeilLeft", (-14.0, -1.0, 30.0), 9, 18, 2, 7, 0.1, 0.09),
+                                                 ("VeilRight", (14.0, -1.0, 28.0), 9, 17, 1.5, 5.5, 0.2, 0.77)])
 
     for tag, shot, hit, at, a, b in (("RingCrash", "crash", HIT2, touch, 40.0, 150.0),):
         ring = node(tag, "MeshInstance3D", ".", cast_shadow="0", mesh=resource("PlaneMesh", "mesh_" + tag, material=mat["ring"], size="Vector2(2, 2)"))
