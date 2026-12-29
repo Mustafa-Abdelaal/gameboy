@@ -158,7 +158,7 @@ ENTRIES = [
     (OLD % "archer_great_bow", 0, 4.45, 0, ""), (OLD % "archer_bow_charge", CHARGE, R + 0.02 - CHARGE, 4, HAND % 0.75),
     (NEW % "archer_heavy_kick", R, 0.9, 0, "offset = Vector3(0, 0, 0)"),
     (OLD % "archer_bow_beam", R + 0.02, 0.72, 4, HAND % 0.6 + "\nstretch_to_target = true\nfly_to = Vector3(0, 1.1, 0)"),
-    (NEW % "archer_heavy_arrow_flight", RIDE - 0.06, 0.50, 4, HAND % 0.6 + f"\nfly_seconds = {C - RIDE + 0.06:.3f}\nfly_to = Vector3(0, 1.1, 0)"),
+    (NEW % "archer_heavy_arrow_flight", RIDE + 0.005, 0.44, 4, HAND % 0.6 + f"\nfly_seconds = {C - RIDE - 0.005:.3f}\nfly_to = Vector3(0, 1.1, 0)"),
     (OLD % "archer_bow_burst", B - 0.67, 1.1, 1, "offset = Vector3(0, 1.1, 0)"), (OLD % "archer_bow_dome", B + 0.04, 1.45, 1, "upright = true\nscale = 1.35\noffset = Vector3(0, 0, 2.4)"),
     (NEW % "archer_heavy_dust", B, 1.65, 1, ""), (NEW % "archer_heavy_frame", 0, 4.80, 1, ""),
 ]
@@ -233,7 +233,7 @@ CUES = [
     (2.62, "music", 0, 'name = &"out"\nframes = 40'),
     gust(0.10, "up", 0.35, 0.8), gust(0.85, "away", 0.5, 0.6), gust(1.2, "away", 0.9, 0.5), gust(1.55, "away", 1.2, 0.4),
     gust(R, "away", 2.0, 0.45), gust(W, "away", 2.6, 0.5), gust(W + 0.35, "away", 1.5, 0.5), gust(3.65, "away", 0.6, 0.6),
-    (R, "light", 0, 'name = &"azure"\namount = 1.6\nplace = 1\npath = PackedStringArray("in 2", "hold 5", "out 20")'),
+    (R, "light", 0, 'name = &"azure"\namount = 0.35\nplace = 1\npath = PackedStringArray("in 2", "hold 5", "out 20")'),
     (R, "jolt", 0, "amount = 0.7\nframes = 14"), (C, "jolt", 3, "amount = 0.5\nframes = 5"), (B, "jolt", 2, "amount = 1.5\nframes = 66"),
     (C, "hitstop", 3, "amount = 0.35\nframes = 8"), (C, "flash", 3, "amount = 0.5"), (C, "react", 3, 'name = &"heavy"'),
     (B, "react", 2, 'name = &"launch"'), (3.98, "react", 2, 'name = &"get_up"'),

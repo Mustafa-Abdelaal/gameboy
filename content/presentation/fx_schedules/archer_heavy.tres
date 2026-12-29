@@ -55,14 +55,14 @@ fly_to = Vector3(0, 1.1, 0)
 [sub_resource type="Resource" id="e_4"]
 script = ExtResource("entry")
 scene = ExtResource("s4")
-start = 2.310
-seconds = 0.500
+start = 2.375
+seconds = 0.440
 attach = 4
 bone = &"LeftHand"
 offset = Vector3(0, 0, 0.6)
 upright = true
 face_enemies = true
-fly_seconds = 0.473
+fly_seconds = 0.408
 fly_to = Vector3(0, 1.1, 0)
 
 [sub_resource type="Resource" id="e_5"]

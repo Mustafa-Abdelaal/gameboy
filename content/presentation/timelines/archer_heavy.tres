@@ -201,7 +201,7 @@ frame = -50
 kind = &"light"
 scope = 0
 name = &"azure"
-amount = 1.6
+amount = 0.35
 place = 1
 path = PackedStringArray("in 2", "hold 5", "out 20")
 
