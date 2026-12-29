@@ -8,9 +8,9 @@ script = ExtResource("2")
 frame = 0
 anchor = 0
 look_at = 0
-back = -0.8
-side = 0.3
-height = -0.16
+back = -0.94
+side = 0.34
+height = -0.18
 look_share = 0.0
 roll_degrees = 0.0
 fov = 36.0
@@ -18,15 +18,15 @@ path = 0
 ease = 0
 size_from = 1
 from_head = true
-screen_place = Vector2(0.06, 0.1)
+screen_place = Vector2(0.06, 0.05)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
 frame = 14
 anchor = 0
 look_at = 0
-back = -0.86
-side = 0.34
+back = -0.98
+side = 0.37
 height = -0.22
 look_share = 0.0
 roll_degrees = 0.0
@@ -35,7 +35,7 @@ path = 0
 ease = 0
 size_from = 1
 from_head = true
-screen_place = Vector2(0.06, 0.12)
+screen_place = Vector2(0.06, 0.07)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")

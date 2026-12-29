@@ -17,12 +17,12 @@ at = lambda shot: SHOTS[shot][0]
 
 # --- cameras on him: (seconds into the shot, back, side, height from his head, roll, fov, place x, place y). Minus back = in front.
 CAMERAS = {
-    "sign": [(0, -0.80, 0.30, -0.16, 0, 36, 0.06, 0.10), (0.45, -0.86, 0.34, -0.22, 0, 36, 0.06, 0.12), (1.15, -1.85, 0.74, -0.62, -2, 38, 0.0, 0.34),
+    "sign": [(0, -0.94, 0.34, -0.18, 0, 36, 0.06, 0.05), (0.45, -0.98, 0.37, -0.22, 0, 36, 0.06, 0.07), (1.15, -1.85, 0.74, -0.62, -2, 38, 0.0, 0.34),
              (1.60, -2.15, 0.86, -0.72, -2, 38, 0.0, 0.38)],
-    "face": [(0, -1.02, 0.34, -0.12, 0, 33, 0.14, 0.06), (2.1, -0.78, 0.26, -0.10, 0, 33, 0.12, 0.05)],
-    "dust": [(0, -2.05, -0.70, -0.62, 0, 40, 0.0, 0.30), (1.4, -2.18, -0.74, -0.62, 0, 40, 0.0, 0.30)],
+    "face": [(0, -1.02, 0.34, -0.12, 0, 33, 0.14, 0.06), (1.9, -0.78, 0.26, -0.10, 0, 33, 0.12, 0.05)],
+    "dust": [(0, -2.05, -0.70, -0.62, 0, 40, 0.0, 0.30), (1.3, -2.18, -0.74, -0.62, 0, 40, 0.0, 0.30)],
 }
-SET_SHOTS = ["tilt", "land", "second", "gap", "crack", "crash"]  # seen by a marker of the scenery, <shot>_to
+SET_SHOTS = ["tilt", "land", "second", "gap", "crack", "seam", "crash"]  # seen by a marker of the scenery, <shot>_to
 
 
 def move_file(name, keys):
@@ -105,34 +105,35 @@ SET_LINES = ", ".join(f'"{f(a) - f(HIT1)}>{f(b) - f(HIT1)} {name}"' for name, (a
 
 CUES = [
     (0.0, "charge", ""), (0.0, "takeover", ""), (0.0, "hud", quoted("hide")), (0.0, "music", quoted("out") + f'\nframes = {f(OVER)}\npath = PackedStringArray("fade 0.4", "back 0.15")'),
-    (0.0, "fx_schedule", quoted("madara_ult_splash")), (0.08, "banner", quoted("in")), (at("sign"), "banner", quoted("out")),
+    (0.0, "fx_schedule", quoted("madara_ult_splash")), (0.08, "banner", quoted("in")), (at("sign") - 0.15, "banner", quoted("out")),
     (0.0, "steer", f'who = 1\npath = PackedStringArray("6 rest", "{f(OVER)} rest", "{f(OVER) + 20} free")'),
     (at("sign") - 0.02, "clip", quoted("custom/Madara_Ultimate_TengaiShinsei")),
     # 1. the sign, the light goes, his arms fold
     (at("sign"), "set", quoted("tengai") + f"\npath = PackedStringArray({SET_LINES})"),
     (at("sign") - 0.02, "camera_move", quoted("madara_ult_sign")), (at("sign") - 0.02, "face", face("focused", "target", CUT)),
     (1.12, "sfx", quoted("madara_ult_dark")), (1.42, "sfx", quoted("madara_vo_ult_fall")),
-    (1.25, "gust", gust("away", 0.6, 0.3)), (1.45, "gust", gust("up", 1.5, 1.0)),
+    (1.25, "gust", gust("away", 0.6, 0.3)), (1.45, "gust", gust("up", 0.7, 1.0)),
     # 2. the long tilt
-    (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (4.6, "sfx", quoted("madara_ult_crumbs")),
-    (2.8, "look", quoted("First") + f"\nwho = 0\nframes = {f(3.6)}"),
+    (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (5.0, "sfx", quoted("madara_ult_crumbs")),
+    (2.8, "look", quoted("First") + f"\nwho = 0\nframes = {f(4.6)}"),
     # 3. it lands on them and hangs
-    (at("land") - 0.02, "camera_move", quoted("madara_ult_land")), (6.28, "react", quoted("brace")),
+    (at("land") - 0.02, "camera_move", quoted("madara_ult_land")), (HIT1 - 0.22, "react", quoted("brace")),
     (HIT1, "number*", ""), (HIT1, "hitstop", "frames = 3"), (HIT1, "react", quoted("knockdown")), (HIT1, "sfx", quoted("madara_ult_land")),
     # 4. the question
     (at("face") - 0.02, "camera_move", quoted("madara_ult_face")), (at("face") - 0.02, "face", face("neutral", "target", CUT)),
-    (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (8.20, "sfx", quoted("madara_vo_ult_second")), (8.75, "face", face("half_smile", "target")), (9.72, "face", face("half_smile", "up")),
-    (9.0, "react", quoted("get_up")),
+    (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (at("face") + 0.3, "sfx", quoted("madara_vo_ult_second")), (at("face") + 0.85, "face", face("half_smile", "target")), (at("second") - 0.18, "face", face("half_smile", "up")),
+    (at("face") + 1.1, "react", quoted("get_up")),
     # 5 and 6. the second rock, the gap closes
-    (at("second") - 0.02, "camera_move", quoted("madara_ult_second")), (9.75, "sfx", quoted("madara_ult_sink")),
+    (at("second") - 0.02, "camera_move", quoted("madara_ult_second")), (at("second") - 0.15, "sfx", quoted("madara_ult_sink")),
     (at("gap") - 0.02, "camera_move", quoted("madara_ult_gap")), (at("crack") - 0.02, "camera_move", quoted("madara_ult_crack")), (at("crack"), "sfx", quoted("madara_ult_touch")),
-    # 7. contact
-    (HIT2, "camera_move", quoted("madara_ult_crash")), (HIT2, "hitstop", "frames = 6"), (HIT2, "react", quoted("launch")), (HIT2, "jolt", "amount = 1.5\nframes = 40"),
+    # 7. they touch, then the blow goes through
+    (LANDS - 0.02, "camera_move", quoted("madara_ult_seam")), (LANDS, "jolt", "amount = 1.0\nframes = 24"), (LANDS, "sfx", quoted("madara_ult_land")),
+    (HIT2 - 0.02, "camera_move", quoted("madara_ult_crash")), (HIT2, "hitstop", "frames = 6"), (HIT2, "react", quoted("launch")), (HIT2, "jolt", "amount = 1.5\nframes = 40"),
     (HIT2, "sfx", quoted("madara_ult_crash")),
     # 8. him, the late wind, home
-    (at("dust") + 0.15, "camera_move", quoted("madara_ult_dust")), (at("dust") + 0.15, "face", face("neutral", "target", CUT)), (at("dust") + 0.25, "gust", gust("toward", 1.3, 0.9)),
-    (at("dust") + 0.2, "sfx", quoted("madara_ult_crumbs")), (at("dust"), "react", quoted("get_up")),
-    (OVER + 0.15, "lights_up", ""), (OVER + 0.15, "hud", quoted("show")), (OVER + 0.15, "return", ""), (OVER + 0.15, "camera_shot", quoted("idle")),
+    (at("dust") - 0.02, "camera_move", quoted("madara_ult_dust")), (at("dust") - 0.02, "face", face("neutral", "target", CUT)), (at("dust") + 0.1, "gust", gust("toward", 0.7, 0.9)),
+    (at("dust"), "sfx", quoted("madara_ult_crumbs")), (at("dust"), "react", quoted("get_up")),
+    (OVER - 0.03, "lights_up", ""), (OVER - 0.03, "hud", quoted("show")), (OVER - 0.03, "return", ""), (OVER - 0.03, "camera_shot", quoted("idle")),
 ]
 BEATS = [("card", 0, at("sign"))] + [(n, a, b) for n, (a, b) in SHOTS.items()] + [("return", OVER, OVER + 0.5)]
 COLORS = ["0.35, 0.5, 0.9", "0.2, 0.75, 0.85", "0.6, 0.6, 0.65", "0.95, 0.6, 0.2", "0.85, 0.3, 0.3", "0.35, 0.75, 0.4"]

@@ -76,6 +76,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_second.tres" id="madara_ult_second"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_gap.tres" id="madara_ult_gap"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_crack.tres" id="madara_ult_crack"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_seam.tres" id="madara_ult_seam"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_crash.tres" id="madara_ult_crash"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_basic_face.tres" id="madara_basic_face"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_basic_walk.tres" id="madara_basic_walk"]
@@ -165,6 +166,7 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"madara_ult_second": ExtResource("madara_ult_second"),
 &"madara_ult_gap": ExtResource("madara_ult_gap"),
 &"madara_ult_crack": ExtResource("madara_ult_crack"),
+&"madara_ult_seam": ExtResource("madara_ult_seam"),
 &"madara_ult_crash": ExtResource("madara_ult_crash"),
 &"madara_basic_face": ExtResource("madara_basic_face"),
 &"madara_basic_walk": ExtResource("madara_basic_walk"),

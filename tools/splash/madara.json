@@ -28,7 +28,10 @@
    ],
    "t": 4.0,
    "out": "/tmp/claude-1000/s/009623959496/scratchpad/mad/splash.png",
-   "bones": {}
+   "bones": {},
+   "hide": [
+    "MadaraGunbai"
+   ]
   }
  ]
 }

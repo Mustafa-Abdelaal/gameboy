@@ -14,12 +14,14 @@ const vec2 WIDE[11] = vec2[11](vec2(0.055, 0.030), vec2(0.030, 0.014), vec2(0.01
 	vec2(0.009, 0.004), vec2(0.010, 0.006), vec2(0.006, 0.001), vec2(0.010, 0.006), vec2(0.006, 0.001), vec2(0.020, 0.0));
 
 float rnd(vec2 p) {
-	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+	uvec2 k = uvec2(ivec2(floor(p + 0.5)) + 1000) * uvec2(1597334673u, 3812015801u);  // whole numbers: a sine breaks into squares here
+	uint n = (k.x ^ k.y) * 1597334673u;
+	return float(n >> 8u) / 16777216.0;
 }
 
 float soft(vec2 p) {
 	vec2 i = floor(p);
-	vec2 f = fract(p);
+	vec2 f = smoothstep(vec2(0.0), vec2(1.0), fract(p));
 	return mix(mix(rnd(i), rnd(i + vec2(1.0, 0.0)), f.x), mix(rnd(i + vec2(0.0, 1.0)), rnd(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 

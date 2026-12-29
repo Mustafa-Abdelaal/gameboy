@@ -5,7 +5,7 @@ extends "res://pipeline/madara/make_light.gd"
 ##   tools/godot.sh headless --script res://pipeline/madara/make_ultimate.gd
 
 const NAME := &"Madara_Ultimate_TengaiShinsei"
-const SECONDS := 16.0  # longer than the scene, so it never ends in the picture
+const SECONDS := 17.0  # longer than the scene, so it never ends in the picture
 const SIGN_THERE := 0.28  # the sign is closed
 const SIGN_OVER := 0.80  # the hands leave it
 const FOLDED := 1.42

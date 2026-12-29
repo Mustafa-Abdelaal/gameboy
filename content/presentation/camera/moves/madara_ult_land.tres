@@ -12,7 +12,7 @@ set_view = &"land_to"
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 66
+frame = 57
 anchor = 0
 look_at = 0
 set_view = &"land_to"
