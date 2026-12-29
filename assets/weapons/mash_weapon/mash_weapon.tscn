@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://assets/weapons/mash_weapon/mash_weapon.glb" id="1_weapon"]
+[ext_resource type="Script" path="res://game/battle/toon_weapon.gd" id="2_toon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/mash_shield_toon.tres" id="3_preset"]
 
 [sub_resource type="StandardMaterial3D" id="grip_mat"]
 albedo_color = Color(0.16, 0.14, 0.18, 1)
@@ -20,6 +22,8 @@ bottom_radius = 0.02
 height = 0.07
 
 [node name="MashWeapon" type="Node3D"]
+script = ExtResource("2_toon")
+preset = ExtResource("3_preset")
 
 [node name="Weapon" parent="." instance=ExtResource("1_weapon")]
 
