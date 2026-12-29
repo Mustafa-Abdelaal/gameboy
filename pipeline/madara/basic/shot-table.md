@@ -29,3 +29,10 @@ A boss is too heavy to skid: he only rocks.
 - The fan was swung edge first, so at the hit and after it the biggest thing on the screen was a thin stick, and a blue needle lay over it.
 - 1.45 s from standing beside the enemy to the hit, with a stiff walk. No wait in the hit, the enemy moved only later.
 - No smirk at all. The feet took their tilt from a borrowed sword swing: they slid and sank into the floor.
+
+## What changed while building
+
+- The voice line starts at 0.07 s, in the opening close-up: beside the enemy it ran into the smirk and the mouth kept talking.
+- The smirk is a hard cut to his face at 2.1 s, not a drift: from the side the fan and his hair hid it.
+- The enemy goes home at the camera's cut (2.6 s); his walk back crossed the close-up.
+- The anime footage we have shows no smirk of his, so its size is a choice: one corner up, joined to the line of the mouth.

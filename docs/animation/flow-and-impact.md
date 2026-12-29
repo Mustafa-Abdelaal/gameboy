@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Madara's basic (29 December): one blow with a flat fan as big as he is.** One script writes it: `pipeline/madara/basic/build.py`.
+- **Feet slide although the clip's own feet stand still? Look at `motion_scale`.** The game shrinks every hip movement by that skeleton setting (0.87 on Madara), the legs then pull the feet along: up to 8 cm. In a self-made clip divide the hips' way from the idle by it (`_build_strike` in `pipeline/madara/make_basic.gd`); the slide fell under 1 cm.
+- **A flat weapon swung edge first is a stick on screen.** Lead with its broad side and it reads in every picture: `steer` it through holds in `content/presentation/weapon_holds/madara.tres` (`sweep_far`, `sweep_side`, `sweep_hit`).
+- **A smile needs a silent mouth.** While a voice line plays, the mouth talks over the smirk. Say the line in the opening close-up and smile after it; a breath at the end of a file still moves the lips, so cut it from the list in `content/audio/mouth/`.
+- **Two camera keys on the same frame are a hard cut** inside one camera move. Face and camera cues after the hit need the scope "first enemy", counted from the hit, or they never play.
+- **Send the enemy home (`home cut`) on the frame of the camera cut.** Walking back, he passed right in front of the close-up.
+
 **Mash's basic and light, round two (29 December): the same blows, heavier.** Same script, `pipeline/mash/basic_light/build.py`.
 - **A dark weapon in its plain material turns flat blue outdoors: it only mirrors the sky.** Give the weapon scene its own toon preset (`toon_weapon.gd` with `content/presentation/toon/mash_shield_toon.tres`; pictures made by `pipeline/mash/shield_look.py`). No shared shader or light changes.
 - **Tip the enemy, then freeze.** `spin 0.055` in the first row of his `path`, then a freeze of 7 frames: the freeze shows him bent, not standing. Small numbers do it; 0.1 would be 36 degrees.
