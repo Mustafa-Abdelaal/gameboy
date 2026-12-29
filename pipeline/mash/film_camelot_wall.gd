@@ -17,9 +17,9 @@ const VIEWS := {
 ## The light of each view, set close to its reference: sun turn (degrees), sun colour, sun strength, light from all sides (colour,
 ## strength), then lamps [place, colour, strength, reach]. Views that are not named use "front".
 const LIGHTS := {
-	front = [Vector2(-42, -28), Color(0.80, 0.94, 1.0), 1.25, Color(0.50, 0.68, 0.76), 0.55, []],
-	below = [Vector2(-50, 40), Color(0.72, 0.93, 1.0), 1.2, Color(0.40, 0.58, 0.74), 0.5, []],
-	long = [Vector2(-40, -40), Color(0.80, 0.95, 0.84), 0.75, Color(0.48, 0.56, 0.50), 0.4, []],
+	front = [Vector2(-42, -28), Color(0.80, 0.94, 1.0), 1.35, Color(0.42, 0.62, 0.70), 0.35, []],
+	below = [Vector2(-50, 40), Color(0.72, 0.93, 1.0), 1.2, Color(0.34, 0.54, 0.72), 0.32, []],
+	long = [Vector2(-40, -40), Color(0.80, 0.95, 0.84), 0.7, Color(0.48, 0.56, 0.50), 0.2, []],
 	gate = [Vector2(-35, 0), Color(0.86, 0.84, 1.0), 0.5, Color(0.48, 0.45, 0.62), 0.35, [
 			[Vector3(0, 2.4, 0.2), Color(0.45, 0.85, 1.0), 5.0, 9.0], [Vector3(-5.5, 0.4, 3.0), Color(1.0, 0.55, 0.85), 3.0, 6.0],
 			[Vector3(5.5, 0.4, 3.0), Color(1.0, 0.55, 0.85), 3.0, 6.0], [Vector3(0, 3.0, -6.0), Color(0.30, 0.75, 1.0), 6.0, 9.0]]],
@@ -83,6 +83,8 @@ func _alone(only: PackedStringArray) -> void:
 		sun.rotation_degrees = Vector3(light[0].x, light[0].y, 0)
 		sun.light_color = light[1]
 		sun.light_energy = light[2]
+		# the look down the gate: the wall's foot sinks into black, as in the game's picture
+		_stone().set_shader_parameter("foot_fade", 1.6 if view == "corridor" else 0.0)
 		environment.ambient_light_color = light[3]
 		environment.ambient_light_energy = light[4]
 		for lamp: Array in light[5]:
@@ -97,8 +99,13 @@ func _alone(only: PackedStringArray) -> void:
 		await _save(view, 8)
 		model.queue_free()
 		await process_frame
+	_stone().set_shader_parameter("foot_fade", 0.0)
 	stage.queue_free()
 	await process_frame
+
+
+func _stone() -> ShaderMaterial:
+	return load(DIR + "stone.tres") as ShaderMaterial
 
 
 ## The whole scene for the two gate views; a plain run of bays for the other three.

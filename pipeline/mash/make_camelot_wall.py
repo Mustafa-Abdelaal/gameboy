@@ -13,8 +13,8 @@ RES = "res://assets/effects/mash/camelot/"
 # ---- colours (sRGB, as painted) ----
 WHITE = (0.95, 0.962, 0.975)
 TRIM = (0.975, 0.985, 0.995)
-WALL = (0.90, 0.915, 0.935)
-BLUE = (0.155, 0.135, 0.43)  # cloth and panels: dark violet-blue; the shader draws a faint cloudy pattern into it
+WALL = (0.83, 0.85, 0.88)
+BLUE = (0.165, 0.125, 0.40)  # cloth and panels: dark violet-blue; the shader draws a faint cloudy pattern into it
 PALE = (0.86, 0.84, 0.80)  # the thin light lines on it
 GOLD = (0.86, 0.75, 0.43)
 ORANGE = (0.96, 0.52, 0.27)
@@ -230,7 +230,8 @@ def bars(mesh, x0, x1, y0, y1, z, xs, ys, colour):
 # ---- the run of wall between two pillars ----------------------------------------------------------------------------------
 # heights of the top trim above H, measured on wall_front_flat.jpg
 TIP, SHOULDER, ARMS, HIP, FOOT = 1.33, 1.24, (1.05, 1.12), 0.92, 0.83
-PEAK, VALLEY, HEX_LOW, HEX_POINT, CLAW = 0.82, 0.73, 0.56, 0.47, 0.08
+PEAK, VALLEY, HEX_LOW, HEX_POINT, CLAW = 0.82, 0.73, 0.56, 0.47, -0.04
+ELBOW = 0.43  # where a claw starts to curve back
 PANEL_Z, HEX_Z, TOOTH_Z = 0.36, 0.50, 0.47
 
 
@@ -241,9 +242,9 @@ def span(start, end):
     p = (end - start) / count
     near = [0.0, 0.05, 0.12, 0.22, 0.36, 0.56, 0.85]
     xs = [start + v for v in near] + [(start + end) / 2] + [end - v for v in reversed(near)]
-    bars(m, start, end, 0, H, FACE, xs, [0.3, 0.42, 0.7, 1.4, 2.4, 3.4, 4.2, 4.75, 5.15, 5.45, H - 0.08], WALL)
+    bars(m, start, end, 0, H, FACE, xs, [0.3, 0.42, 0.7, 1.4, 2.4, 3.4, 4.2, 4.75, 5.15, 5.4, H - 0.16], WALL)
     fine = [start + i * p / 4 for i in range(count * 4 + 1)]
-    bars(m, start, end, H, H, FACE, fine, [H - 0.08, H + 0.02, H + 0.10, H + 0.18, H + 0.27, H + 0.37, H + 0.52], WALL)
+    bars(m, start, end, H, H, FACE, fine, [H - 0.16, H - 0.04, H + 0.06, H + 0.16, H + 0.26, H + 0.37, H + 0.52], WALL)
     m.quad((BAY, 0, BACK), (0, 0, BACK), (0, H + 0.5, BACK), (BAY, H + 0.5, BACK), WALL)
     solid(m, rect(0, 0, BAY, 0.26), FACE - 0.02, 0.17, WHITE, 0.03, back=False)          # plinth, two steps
     solid(m, rect(0, 0.26, BAY, 0.36), FACE - 0.02, 0.09, WHITE, 0.03, back=False)
@@ -286,10 +287,10 @@ def span(start, end):
 
 def claw(m, g, first, last):
     """A curved bracket like a claw: thick and square under the diamonds, sweeping back into the wall and ending in a point."""
-    steps = [(HEX_Z + 0.03, HEX_LOW + 0.09, 0.044), (HEX_Z + 0.03, HEX_POINT + 0.0, 0.044)]
+    steps = [(HEX_Z + 0.03, HEX_LOW + 0.09, 0.044), (HEX_Z + 0.03, ELBOW, 0.044)]
     for k in range(1, 7):
         t = 1 - k / 6
-        steps.append((0.012 + (HEX_Z + 0.018) * t ** 2.1, CLAW + (HEX_POINT - CLAW) * t, 0.004 + 0.040 * t ** 0.7))
+        steps.append((0.012 + (HEX_Z + 0.018) * t ** 1.9, CLAW + (ELBOW - CLAW) * t, 0.005 + 0.039 * t ** 0.55))
     cut = 0.35  # how much of the half width is cut off along the front edges
     for (d0, v0, w0), (d1, v1, w1) in zip(steps, steps[1:]):
         a, b = H + v0, H + v1  # a is the upper one
@@ -322,7 +323,9 @@ def pillar(accent, long_banner=False):
     w = PILLAR / 2
     rail, floor = 0.66, 0.56  # front of the pillar, and of the channel cut into it
     low = 1.35 if long_banner else 4.58   # the point of the lower strip
-    solid(m, rect(-w, 0.3, w, H + 1.05), -0.66, floor, WHITE)
+    for z0, z1 in ((-0.66, 0.0), (0.0, 0.2), (0.2, floor)):
+        solid(m, rect(-w, 0.3, w, H + 1.05), z0, z1, WHITE, back=z0 < 0)
+    bars(m, 0, 0, 0, 0, floor + 0.003, [-0.135, -0.118, 0.118, 0.135], [low - 0.02] + [low + 0.13 + (5.9 - low - 0.13) * k / 4 for k in range(5)], WHITE)
     channel = [(w, low - 0.12), (w, H + 0.4), (0.135, H + 0.4), (0.135, low + 0.13), (0.0, low - 0.03)]
     solid(m, mirrored(channel) + [], floor - 0.02, rail, WHITE, 0.022, back=False)
     solid(m, rect(-w, 0.3, w, low - 0.12), floor - 0.02, rail, WHITE, 0.022, back=False)
@@ -343,7 +346,7 @@ def pillar(accent, long_banner=False):
     sunburst(m, 0.0, 6.06, 0.125, rail + 0.12, accent)
     curls(m, 0.13, 6.70, 5.955, rail + 0.12)
     # the hood over the banner, then the head with its two prongs
-    solid(m, [(-0.21, 6.83), (-0.21, 6.72), (0.0, 6.57), (0.21, 6.72), (0.21, 6.83), (0.0, 6.68)], rail, rail + 0.20, TRIM, 0.022, back=False)
+    solid(m, [(-0.21, 6.83), (-0.21, 6.72), (0.0, 6.57), (0.21, 6.72), (0.21, 6.83), (0.0, 6.88)], rail, rail + 0.20, TRIM, 0.022, back=False)
     head = mirrored([(0.0, 6.80), (w + 0.03, 6.66), (w + 0.03, 7.72), (0.062, 7.47), (0.062, 7.28)])
     solid(m, head, -0.66, rail + 0.11, TRIM, 0.028)
     solid(m, rect(-0.08, 6.8, 0.08, 7.3), -0.5, rail + 0.05, BLUE)
@@ -361,11 +364,13 @@ def tower():
     m = Mesh()
     w = TOWER / 2
     rail, floor = 0.80, 0.70
-    solid(m, rect(-w, 0.5, w, 7.7), -0.9, floor, WHITE)
+    for z0, z1 in ((-0.9, 0.0), (0.0, 0.3), (0.3, floor)):
+        solid(m, rect(-w, 0.5, w, 7.7), z0, z1, WHITE, back=z0 < 0)
+    bars(m, 0, 0, 0, 0, floor + 0.003, [-0.3, -0.2, -0.15, 0.15, 0.2, 0.3], [1.35, 1.7, 1.95, 2.8, 3.8, 4.6, 5.0, 5.9], WHITE)
     # the shaft's front with a long empty channel in it, opening like an arrowhead at its foot
     solid(m, mirrored([(w, 1.0), (w, 6.6), (0.2, 6.6), (0.2, 1.95), (0.3, 1.7), (0.3, 1.35), (0.0, 1.35)][:-1] + [(0.0, 1.35)]), floor - 0.02, rail,
           WHITE, 0.03, back=False)
-    solid(m, mirrored([(0.0, 1.42), (0.235, 1.42), (0.235, 1.68), (0.135, 1.93), (0.135, 6.0), (0.0, 6.0)]), floor - 0.01, floor + 0.035, TRIM, 0.02, back=False)
+    solid(m, mirrored([(0.0, 1.42), (0.265, 1.42), (0.265, 1.69), (0.165, 1.95), (0.165, 4.95), (0.0, 4.95)]), floor - 0.01, floor + 0.035, TRIM, 0.02, back=False)
     # the foot spreads in steps
     foot = mirrored([(w + 0.30, 0.42), (w + 0.12, 0.82), (w + 0.03, 1.0)])
     solid(m, foot, -0.92, rail + 0.04, WHITE, 0.03, back=False)
@@ -453,6 +458,10 @@ def floor_slab():
     m = Mesh()
     solid(m, rect(-CORRIDOR_HALF - 0.1, 0.0, CORRIDOR_HALF + 0.1, BAY * CORRIDOR_BAYS + 0.4), -0.3, 0.004, FLOOR, back=False,
           place=lambda x, y, z: (x, z, -y))
+    for side in (-1, 1):  # a kerb along both walls, as deep as the pillars' feet: one straight line where wall meets floor
+        a, b = side * (CORRIDOR_HALF + 0.05), side * (CORRIDOR_HALF - 0.42)
+        for k in range(CORRIDOR_BAYS * 2):
+            solid(m, rect(min(a, b), k * BAY / 2, max(a, b), (k + 1) * BAY / 2), -0.1, 0.29, WHITE, back=False, place=lambda x, y, z: (x, z, -y))
     return m
 
 
@@ -486,8 +495,8 @@ def soft(colours, power=2.0, strength=1.0, count=9):
     return out
 
 
-CYAN, ICE, DEEP_LIGHT = (0.0, 0.70, 1.0), (0.62, 0.95, 1.0), (0.0, 0.26, 0.85)
-RIM = 2.5
+CYAN, ICE, DEEP_LIGHT = (0.0, 0.66, 1.0), (0.30, 0.88, 1.0), (0.0, 0.17, 0.62)
+RIM, FAR = 2.7, 1.165  # radius in metres; how far the spokes reach, in radii
 
 
 def circle():
@@ -505,8 +514,8 @@ def circle():
         long = math.hypot(dx, dy)
         nx, ny = -dy / long * wide / 2, dx / long * wide / 2
         m.quad((p[0] - nx, p[1] - ny, 0), (q[0] - nx, q[1] - ny, 0), (q[0] + nx, q[1] + ny, 0), (p[0] + nx, p[1] + ny, 0), colour, alpha)
-    band(0.0, 0.70, DEEP_LIGHT, 0.45, 0.30)          # the disc
-    band(0.70, 1.0, DEEP_LIGHT, 0.30, 0.55)
+    band(0.0, 0.70, DEEP_LIGHT, 0.75, 0.62)          # the disc
+    band(0.70, 1.0, DEEP_LIGHT, 0.62, 0.8)
     band(1.0, 1.05, CYAN, 0.55, 0.22)                # halo outside the rim
     band(1.05, 1.22, CYAN, 0.22, 0.0)
     band(0.83, 0.90, CYAN, 0.34)
@@ -531,14 +540,14 @@ def circle():
         u, v = (math.cos(a) * RIM, math.sin(a) * RIM), (-math.sin(a) * RIM, math.cos(a) * RIM)
         at = lambda r, side: (u[0] * r + v[0] * side, u[1] * r + v[1] * side)
         flat = lambda r, side: (*at(r, side), 0.0)
-        far = 1.18 if k in (0, 1, 7) else 1.09
+        far = 1.2 if k in (0, 1, 7) else FAR
         glow_quad(m, [flat(0.32, -0.055), flat(0.72, -0.125), flat(0.72, 0.125), flat(0.32, 0.055)],
-                  [(*CYAN, 0.85), (*CYAN, 0.42), (*CYAN, 0.42), (*CYAN, 0.85)])
-        glow_quad(m, [flat(0.72, -0.115), flat(far - 0.02, -0.125), flat(far - 0.02, 0.125), flat(0.72, 0.115)],
-                  [(*CYAN, 0.5), (*CYAN, 0.16), (*CYAN, 0.16), (*CYAN, 0.5)])
+                  [(*CYAN, 0.9), (*CYAN, 0.62), (*CYAN, 0.62), (*CYAN, 0.9)])
+        glow_quad(m, [flat(0.72, -0.125), flat(far - 0.02, -0.125), flat(far - 0.02, 0.125), flat(0.72, 0.125)],
+                  [(*CYAN, 0.62), (*CYAN, 0.25), (*CYAN, 0.25), (*CYAN, 0.62)])
         for s in (-1, 1):
             stroke(at(0.32, 0.055 * s), at(0.72, 0.125 * s), 0.022, ICE, 0.9)
-            stroke(at(0.72, 0.115 * s), at(far, 0.13 * s), 0.024, ICE, 0.9)
+            stroke(at(0.72, 0.125 * s), at(far, 0.13 * s), 0.024, ICE, 0.9)
             stroke(at(0.76, 0.07 * s), at(far - 0.05, 0.075 * s), 0.011, CYAN, 0.85)
             stroke(at(0.80, 0.022 * s), at(far - 0.09, 0.022 * s), 0.014, ICE, 0.85)
             stroke(at(far, 0.13 * s), at(far, 0.07 * s), 0.024, ICE, 0.9)         # the notched top
@@ -562,8 +571,8 @@ def blaze():
     """The white blaze at the circle's foot: standing light, and a pool of it on the floor in front."""
     m = Mesh()
     white = (1.0, 1.0, 1.0)
-    burst(m, 0, 0.15, 3.1, 3.0, soft([white, ICE, CYAN, DEEP_LIGHT], 2.4, 0.75))
-    burst(m, 0, 0.0, 1.9, 1.7, soft([white, white, ICE], 1.8, 1.0))
+    burst(m, 0, 0.15, 3.6, 3.4, soft([white, ICE, CYAN, DEEP_LIGHT], 2.4, 0.8))
+    burst(m, 0, 0.0, 2.3, 2.3, soft([white, white, ICE], 1.8, 1.0))
     burst(m, 0, 0.2, 3.4, 2.4, soft([white, ICE, CYAN, DEEP_LIGHT], 2.4, 0.6), z=0.03, place=lambda x, y, z: (x, z, y))
     return m
 
@@ -571,12 +580,12 @@ def blaze():
 def far_glow():
     m = Mesh()
     white, pink, blue = (1.0, 0.97, 1.0), (0.85, 0.42, 1.0), (0.18, 0.30, 1.0)
-    burst(m, 0, 1.0, 2.0, 2.7, soft([pink, pink, blue], 2.4, 0.6))
+    burst(m, 0, 1.0, 2.0, 2.7, soft([pink, pink, blue], 2.0, 0.8))
     burst(m, 0, 0.9, 0.42, 1.25, soft([white, white, pink], 1.6, 1.0), z=0.02)
     burst(m, 0, 0.6, 1.5, 1.7, soft([white, pink, blue], 2.2, 0.55), z=0.03, place=lambda x, y, z: (x, z, y))
     for k in range(46):  # small four-pointed stars over the towers; the numbers only scatter them
         x, y = math.sin(k * 2.4) * (0.5 + 1.9 * ((k * 37) % 46) / 46), 4.4 + 4.0 * ((k * 17) % 46) / 46
-        r = 0.06 + 0.13 * ((k * 29) % 11) / 11
+        r = 0.10 + 0.20 * ((k * 29) % 11) / 11
         for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
             m.tri((x - dy * r * .09, y + dx * r * .09, 0.0), (x + dy * r * .09, y - dx * r * .09, 0.0), (x + dx * r, y + dy * r, 0.0), (0.35, 0.72, 1.0), 0.95)
     return m
@@ -647,6 +656,17 @@ def bake(mesh, field, dx=0.0, dz=0.0):
                         break
             seen[key] = 1.0 - dark / total
         mesh.c[i] = (*mesh.c[i][:3], seen[key])
+
+
+def deepen(mesh, start, end):
+    """Darkens the plain wall softly in the hollow behind the claws and towards the pillars, as the anime paints it."""
+    ease = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(min(max((v - a) / (b - a), 0.0), 1.0))
+    for i, (x, y, z) in enumerate(mesh.p):
+        if FACE - 0.001 <= z <= FACE + 0.02 and mesh.n[i][2] > 0.9:
+            hollow = 1 - 0.80 * ease(H - 0.12, H + 0.34, y)
+            beside = 1 - 0.42 * (1 - ease(0.0, 0.5, min(x - start, end - x)))
+            *colour, open_ = mesh.c[i]
+            mesh.c[i] = (*colour, open_ * hollow * beside)
 
 
 def cut_long(mesh, longest):
@@ -754,7 +774,7 @@ def scenes():
     s.part("TowerRight", "tower", "Gate", (GATE_HALF + TOWER / 2, 0, 0))
     s.group("WallRight")
     bay(s, "Bay1", "WallRight", edge, "span_right", BAY, "pillar_green")
-    s.part("MagicCircle", "circle", ".", (0, RIM * 1.09, -1.0), material="circle", shadow=False)
+    s.part("MagicCircle", "circle", ".", (0, RIM * FAR, -1.0), material="circle", shadow=False)
     s.part("Blaze", "blaze", ".", (0, 0, 0.35), material="circle", shadow=False)
     s.group("Corridor")
     s.group("Left", "Corridor")
@@ -787,6 +807,10 @@ def main():
                                 ("tower", Field([(stone["tower"], 0, 0)], -1.2, 1.2), 0, 0),
                                 ("far_end", Field([(stone["far_end"], 0, 0)], -3.2, 3.2), 0, 0)):
         bake(stone[name], field, dx, dz)
+    for name, a, b in (("span", w, BAY - w), ("span_left", w, BAY), ("span_right", 0.0, BAY - w)):
+        deepen(stone[name], a, b)
+    for i, c in enumerate(stone["floor"].c):  # the kerb: a little darker at its foot
+        stone["floor"].c[i] = (*c[:3], 0.9 if stone["floor"].p[i][1] > 0.1 else 0.4)
     light = {"circle": circle(), "blaze": blaze(), "far_glow": far_glow()}
     counts = {name: write_glb(name, mesh) for name, mesh in {**stone, **light}.items()}
     scenes()

@@ -8,14 +8,14 @@ uniform sampler2D stone_map : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float stone_metres = 3.0;
 uniform float stone_strength = 0.12;
 uniform vec3 tint : source_color = vec3(1.0);
-uniform vec3 crevice_color : source_color = vec3(0.36, 0.42, 0.56); // what the stone is multiplied with where the baked shading is darkest
-uniform float open_low = 0.12;    // baked value that counts as fully dark
-uniform float open_high = 0.86;   // baked value that counts as fully open
+uniform vec3 crevice_color : source_color = vec3(0.33, 0.37, 0.47); // what the stone is multiplied with where the baked shading is darkest
+uniform float open_low = 0.1;    // baked value that counts as fully dark
+uniform float open_high = 0.95;   // baked value that counts as fully open
 uniform vec3 shade_color : source_color = vec3(0.70, 0.73, 0.80); // the side turned from the light
 uniform float cast_shadow = 0.35; // how strong the sun's thrown shadows are (1 = as thrown)
 uniform float joint_strength = 0.16; // the thin lines between the blocks
 uniform float joint_top = 5.6;
-uniform vec3 cloth_glow : source_color = vec3(0.24, 0.30, 0.74); // the cloudy pattern in the violet cloth
+uniform vec3 cloth_glow : source_color = vec3(0.23, 0.26, 0.64); // the cloudy pattern in the violet cloth
 uniform float foot_fade = 0.0;    // metres over which the wall's foot sinks into black (0 = off)
 
 varying vec3 at;
@@ -63,12 +63,13 @@ void fragment() {
 	float joint = max(seam(level, 0.014, fwidth(at.y)) * mix(1.0, 0.45, wall), seam(upright, 0.010, fwidth(at.x)) * wall * 0.45);
 	joint *= stone * step(abs(facing.y), 0.5) * step(0.5, at.y) * step(at.y, joint_top);
 
-	vec2 q = vec2(at.x + at.z, at.y);
-	float haze = cloud(q * 7.0) * 0.6 + cloud(q * 17.0 + 9.0) * 0.4;
-	colour = mix(colour, cloth_glow, cloth * smoothstep(0.42, 0.85, haze) * 0.75);
+	vec2 q = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * vec2(at.x + at.z, at.y);
+	q += 0.10 * vec2(cloud(q * 5.0 + 3.0), cloud(q * 5.0 + 31.0));
+	float haze = cloud(q * 9.0) * 0.55 + cloud(q.yx * 19.0 + 9.0) * 0.3 + cloud(q * 41.0) * 0.15;
+	colour = mix(colour, cloth_glow, cloth * smoothstep(0.38, 0.8, haze) * 0.6);
 	colour *= max(1.0 + (grain - 0.5) * 2.0 * stone_strength, 0.0) * (1.0 - joint * joint_strength * 2.0);
 
-	float open = smoothstep(open_low, open_high, paint.a);
+	float open = clamp((paint.a - open_low) / (open_high - open_low), 0.0, 1.0);
 	open *= mix(0.72, 1.0, smoothstep(-1.0, 0.3, facing.y));
 	colour *= mix(crevice_color, vec3(1.0), open);
 	if (foot_fade > 0.0) {

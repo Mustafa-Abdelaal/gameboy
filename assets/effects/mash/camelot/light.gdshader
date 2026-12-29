@@ -5,7 +5,7 @@ render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shado
 
 uniform float strength = 1.0;  // turn down to 0 to fade it out
 uniform float boost = 1.6;     // extra light for the strongest strokes, so that they glow
-uniform float cover = 0.75;    // how much a full stroke hides what is behind it
+uniform float cover = 0.92;    // how much a full stroke hides what is behind it
 
 varying vec4 paint;
 
