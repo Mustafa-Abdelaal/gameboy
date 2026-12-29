@@ -10,7 +10,7 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
-at = "contact-48"
+at = "contact-23"
 weight = &"light"
 on = &"hero"
 
@@ -29,7 +29,7 @@ most_frames = 20
 script = ExtResource("entry")
 preset = &"dust_puff"
 palette = &"steel"
-size = &"S"
+size = &"M"
 direction = &"auto"
 at = "contact+3"
 weight = &"light"

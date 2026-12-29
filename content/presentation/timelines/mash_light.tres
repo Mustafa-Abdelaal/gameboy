@@ -108,7 +108,7 @@ frame = -44
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("4 carry", "17 carry linear", "28 ram_back in_out", "40 ram_deep linear", "44 ram in", "46 ram linear", "48 over in_out", "50 far_back out", "52 side_on in", "53 swept linear", "57 swept_far out", "61 guard in_out", "65 guard linear", "66 free cut")
+path = PackedStringArray("4 carry", "17 carry linear", "28 ram_back in_out", "40 ram_deep linear", "44 ram in", "46 ram linear", "48 over in_out", "50 far_back out", "52 side_on in", "53 swept linear", "57 swept_far out", "61 guard in_out", "62 guard linear", "63 free cut")
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
@@ -298,7 +298,7 @@ name = &"idle"
 
 [sub_resource type="Resource" id="cue_28"]
 script = ExtResource("3")
-frame = 14
+frame = 15
 kind = &"show"
 scope = 2
 who = 1

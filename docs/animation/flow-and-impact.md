@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Mash's basic and light (29 December): a shield bigger than its hero.** One script writes both: `pipeline/mash/basic_light/build.py`.
+- **A big weapon hides its hero from the side.** Wind up with it BEHIND her (long end to the rear), and she is in full view until the blow; the hit then turns its broad face to the enemy. Where it must point at the enemy, hold it lower and raise the camera to 1.55 m.
+- **Planted feet and a slow sink before the blow** (hips 0.13 m down over 0.5 s, shoulders turned 40 degrees away, then all of it through in 0.18 s) gave more weight than any effect. The turns are laid over the clip as a `_weight` recipe.
+- **Effects and `hide`/`show` do not wait for a hit's freeze; body, path and `steer` do.** After a freeze of n frames write the first group n later, or rings and trails run ahead of the weapon.
+- **A light trail needs its own small shape.** The ready-made blade trail became a huge blue wave on a shield; a thin crescent 0.3 s long (`assets/effects/mash/sweep_arc.tscn`) shows the swing and leaves nothing behind.
+- **Pick the film's enemy by weakness.** A two-hit move on an enemy weak to it breaks its guard, and the shared "Weakness Break" shot covers the second hit.
+
 **Madara's heavy, run 2 (29 December): the weight.** Same plan file, "Shot table of run 2".
 - **Throw the enemy TOWARD the camera.** Thrown 4 m he stayed tiny among the stones; 6 m with a 2.4 m arc makes him clearly bigger in the picture (last `path` cue in `madara_heavy.tres`). Heavy bosses get a smaller push by themselves.
 - **When the shake is already at its limit, kick by hand:** camera keys 2 to 4 frames apart, 5 to 7 degrees of roll one way, then less the other way, with the look point thrown down and up (`susanoo_fall.tres`).

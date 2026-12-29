@@ -87,7 +87,7 @@ frame = -51
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("4 carry", "22 carry linear", "33 drawn out", "45 drawn_deep linear", "48 through in", "51 slam linear", "54 slam_press out", "61 slam_press linear", "62 free cut")
+path = PackedStringArray("4 carry", "22 carry linear", "33 drawn out", "45 drawn_deep linear", "48 through in", "51 slam linear", "54 slam_press out", "60 slam_press linear", "61 free cut")
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
@@ -95,7 +95,7 @@ frame = -48
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("for 11.5", "11 toward 4.4", "17 toward 7.4 up 0.5 rise", "24 toward 9.75 fall", "30 toward 9.95 out", "43 toward 9.9", "48 toward 10.65 in", "50 toward 10.8 out", "57 toward 10.8", "58 home cut")
+path = PackedStringArray("for 11.5", "11 toward 4.4", "17 toward 7.4 up 0.65 rise", "24 toward 9.75 fall", "30 toward 9.95 out", "43 toward 9.9", "48 toward 10.65 in", "50 toward 10.8 out", "55 toward 10.8", "56 home cut")
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
@@ -183,7 +183,7 @@ frame = 1
 kind = &"hitstop"
 scope = 3
 tier = &"heavy"
-frames = 3
+frames = 4
 
 [sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
@@ -226,7 +226,7 @@ name = &"idle"
 
 [sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
-frame = 13
+frame = 14
 kind = &"show"
 scope = 2
 who = 1

@@ -13,7 +13,7 @@ preset = &"dust_puff"
 palette = &"steel"
 size = &"S"
 direction = &"auto"
-at = "contact-42"
+at = "contact-20"
 weight = &"light"
 on = &"hero"
 
@@ -80,8 +80,8 @@ scale = 1.2
 [sub_resource type="Resource" id="e7"]
 script = ExtResource("entry")
 scene = ExtResource("guard_pattern")
-start = 1.9833
-seconds = 0.3333
+start = 1.9500
+seconds = 0.2500
 attach = 4
 offset = Vector3(0, -0.3, 0)
 scale = 1.0

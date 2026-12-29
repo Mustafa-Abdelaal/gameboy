@@ -54,3 +54,12 @@ in front of her, a thin light pattern closes round her: her own defence is up.
 
 What was wrong with the old basic (film of 29 December): a stiff wait of 0.55 s with the shield standing upright in front of her body, and at the hit
 the camera looked at the shield's narrow edge, so the big thing that hits was a thin line. The enemy moved only after the freeze.
+
+## What changed while building
+
+All numbers now live in `build.py` beside this file; run it to write the timelines, camera moves, effects and shield holds.
+
+- Basic: the freeze is 4 frames (0.13 s), the leap is 0.65 m high, no speed lines (the run read without them).
+- Light: the ram's trail was dropped, the shield hid it. The sweep has its own thin crescent (`sweep_arc`) in place of the ready-made blade trail.
+- Light: the pattern is a band of thin hexagons round her, 1.35 m high, 0.25 s long; it ends exactly at the cut home.
+- Film the light against `aml_minion03`. `aml_minion02` is weak to her element: the second hit breaks its guard and the game's shared break shot covers it.

@@ -69,8 +69,8 @@ BASIC = {
         (2.05, (0, -0.08, 0.12), (0, 18), (4, 9), (2, 11), (-6, -30), "inout"),
         (2.12, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
     ],
-    "steer": (1, ["4 carry", "22 carry linear", "33 drawn out", "45 drawn_deep linear", "48 through in", "51 slam linear", "54 slam_press out", "61 slam_press linear", "62 free cut"]),
-    "path": (4, ["for 11.5", "11 toward 4.4", "17 toward 7.4 up 0.5 rise", "24 toward 9.75 fall", "30 toward 9.95 out", "43 toward 9.9", "48 toward 10.65 in", "50 toward 10.8 out", "57 toward 10.8", "58 home cut"]),
+    "steer": (1, ["4 carry", "22 carry linear", "33 drawn out", "45 drawn_deep linear", "48 through in", "51 slam linear", "54 slam_press out", "60 slam_press linear", "61 free cut"]),
+    "path": (4, ["for 11.5", "11 toward 4.4", "17 toward 7.4 up 0.65 rise", "24 toward 9.75 fall", "30 toward 9.95 out", "43 toward 9.9", "48 toward 10.65 in", "50 toward 10.8 out", "55 toward 10.8", "56 home cut"]),
     # frame, back, side, height, look_height, look_ahead, fov, ease (all from her body, wherever it is)
     "camera": [
         (10, -0.3, 3.5, 1.25, 0.95, 0.6, 44, IN_OUT), (26, -1.2, 3.7, 1.2, 0.95, 0.75, 42, LINEAR), (36, -2.1, 3.4, 1.15, 0.95, 0.75, 41, OUT),
@@ -84,15 +84,15 @@ BASIC = {
         (-10, "react", FIRST, {"name": "brace"}),
         (48, "sfx", MOVE, {"name": "swing_heavy"}), (50, "sfx", MOVE, {"name": "mash_vo_basic"}),
         (0, "number", EACH, {}), (0, "sfx", EACH, {}), (0, "flash", EACH, {"amount": 0.3}),
-        (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "heavy", "frames": 3}), (0, "shake", FIRST, {"tier": "light", "amount": 1.8}),
+        (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "heavy", "frames": 4}), (0, "shake", FIRST, {"tier": "light", "amount": 1.8}),
         (0, "path", FIRST, {"path": ["1 away 0.15", "5 away 0.38 out", "9 away 0.4 out", "16 home in_out"]}),
         (0, "gust", FIRST, {"name": "toward", "amount": 0.45, "who": SHE, "frames": 8}),
-        (62, "hide", LAST, {"who": SHE}), (62, "camera_shot", FIRST, {"name": "idle"}), (65, "show", LAST, {"who": SHE}),
+        (62, "hide", LAST, {"who": SHE}), (62, "camera_shot", FIRST, {"name": "idle"}), (66, "show", LAST, {"who": SHE}),
     ],
     "fx": [
-        {"preset": "dust_puff", "size": "S", "at": "contact-48", "on": "hero"},
+        {"preset": "dust_puff", "size": "S", "at": "contact-23", "on": "hero"},
         {"preset": "spark_shower", "size": "S", "at": "contact", "most_frames": 20, "move": (0, -0.6, 0)},
-        {"preset": "dust_puff", "size": "S", "at": "contact+3"},
+        {"preset": "dust_puff", "size": "M", "at": "contact+3"},
         {"scene": "shield_ring", "start": 52, "frames": 8, "attach": 7, "offset": (0, 0.09, 0), "scale": 1.0},
     ],
 }
@@ -127,7 +127,7 @@ LIGHT = {
         (1.92, (0, -0.09, 0.16), (0, 14), (8, 6), (4, 6), (-10, -10), "out"),
         (2.1, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
     ],
-    "steer": (1, ["4 carry", "17 carry linear", "28 ram_back in_out", "40 ram_deep linear", "44 ram in", "46 ram linear", "48 over in_out", "50 far_back out", "52 side_on in", "53 swept linear", "57 swept_far out", "61 guard in_out", "65 guard linear", "66 free cut"]),
+    "steer": (1, ["4 carry", "17 carry linear", "28 ram_back in_out", "40 ram_deep linear", "44 ram in", "46 ram linear", "48 over in_out", "50 far_back out", "52 side_on in", "53 swept linear", "57 swept_far out", "61 guard in_out", "62 guard linear", "63 free cut"]),
     "path": (4, ["for 11.5", "10 toward 5.0", "15 toward 7.4 up 0.42 rise", "20 toward 9.1 fall", "26 toward 9.35 out", "37 toward 9.3", "41 toward 9.85 in", "43 toward 9.9 out", "47 toward 9.95", "51 toward 10.35 in", "53 toward 10.5 out", "59 toward 10.5", "60 home cut"]),
     "camera": [
         (10, -0.3, 3.5, 1.3, 0.95, 0.6, 44, IN_OUT), (24, -1.2, 3.9, 1.25, 0.95, 0.95, 43, LINEAR), (34, -1.6, 3.7, 1.2, 0.95, 0.95, 43, OUT),
@@ -148,17 +148,17 @@ LIGHT = {
         (0, "path", FIRST, {"path": ["1 away 0.08", "4 away 0.12 out", "10 away 0.12", "11 away 0.3", "15 away 0.54 out", "19 away 0.57 out", "26 home in_out"]}),
         (0, "gust", LAST, {"name": "toward", "amount": 0.5, "who": SHE, "frames": 8}),
         (58, "sfx", MOVE, {"name": "mash_guard_up"}),
-        (66, "hide", LAST, {"who": SHE}), (66, "camera_shot", LAST, {"name": "idle"}), (69, "show", LAST, {"who": SHE}),
+        (66, "hide", LAST, {"who": SHE}), (66, "camera_shot", LAST, {"name": "idle"}), (70, "show", LAST, {"who": SHE}),
     ],
     "fx": [
-        {"preset": "dust_puff", "size": "S", "at": "contact-42", "on": "hero"},
+        {"preset": "dust_puff", "size": "S", "at": "contact-20", "on": "hero"},
         {"preset": "spark_shower", "size": "S", "at": "contact", "most_frames": 14, "move": (0, -0.75, 0)},
         {"scene": "shield_ring_end", "start": 45, "frames": 7, "attach": 7, "offset": (-0.95, 0, 0), "scale": 0.6},
         {"scene": "sweep_arc", "start": 52.5, "frames": 9, "attach": 4, "bone": "Hips", "offset": (0, 0.4, 0), "scale": 0.9},
         {"preset": "spark_shower", "size": "M", "at": "contact+20", "most_frames": 20, "move": (0, -0.55, 0)},
         {"preset": "dust_puff", "size": "M", "at": "contact+23"},
         {"scene": "shield_ring", "start": 57, "frames": 8, "attach": 7, "offset": (0, 0.09, 0), "scale": 1.2},
-        {"scene": "guard_pattern", "start": 59.5, "frames": 10, "attach": 4, "bone": "Chest", "offset": (0, -0.3, 0), "scale": 1.0},
+        {"scene": "guard_pattern", "start": 58.5, "frames": 7.5, "attach": 4, "bone": "Chest", "offset": (0, -0.3, 0), "scale": 1.0},
     ],
 }
 
