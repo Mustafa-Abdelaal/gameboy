@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WorldStopConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/world_stop_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+grey_share = 0.94
+grey_seconds = 0.25
+colour_back_seconds = 0.3
+hang_share = 0.35
+hang_after_seconds = 0.12

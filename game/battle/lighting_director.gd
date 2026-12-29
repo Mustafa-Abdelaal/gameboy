@@ -28,6 +28,7 @@ var _dim_arena := 0.0  # the share of the arena's light a dim cue takes away rig
 var _dim_bodies := 0.0  # the same for the lights that shape the fighters
 var _over: LightingPreset  # the light of a move's backdrop, laid over whatever look is on
 var _over_share := 0.0
+var _grey := 0.0  # the share of the picture's colour that stopped time takes away right now
 var _special: LightingPreset  # the last look blended to, whose blend_out_seconds the way back uses
 
 
@@ -61,6 +62,7 @@ func set_base(preset: LightingPreset) -> void:
 	_dim_bodies = 0.0
 	_over = null
 	_over_share = 0.0
+	_grey = 0.0
 	_show(preset)
 
 
@@ -119,6 +121,15 @@ func set_overlay(preset: LightingPreset, share: float) -> void:
 	_write()
 
 
+## Takes the share `share` of the colour out of the whole 3D picture, whatever look is on (WorldStop). 0 = as the
+## look says. The battle display is not part of the picture and keeps its colour.
+func set_grey(share: float) -> void:
+	if share == _grey:
+		return
+	_grey = share
+	_write()
+
+
 func _start(target: LightingPreset, seconds: float) -> void:
 	if seconds <= 0.0:
 		_blending = false
@@ -160,6 +171,10 @@ func _write() -> void:
 		p.floor_glow *= 1.0 - _dim_arena
 		p.key_energy *= 1.0 - _dim_bodies
 		p.rim_energy *= 1.0 - _dim_bodies
+	if _grey > 0.0:
+		if p == _live:
+			p = current()
+		p.saturation *= 1.0 - _grey
 	if _env != null:
 		_env.ambient_light_color = p.ambient_color
 		_env.ambient_light_energy = p.ambient_energy

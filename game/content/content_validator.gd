@@ -118,6 +118,8 @@ static func validate(resources: Array) -> PackedStringArray:
 			problems.append_array(res.validate())
 		elif res is FeedbackLibrary:
 			problems.append_array(res.validate())
+		elif res is WorldStopConfig:
+			problems.append_array(res.validate())
 		elif res is PropCueConfig:
 			problems.append_array(res.validate())
 		elif res is BodyCueConfig:

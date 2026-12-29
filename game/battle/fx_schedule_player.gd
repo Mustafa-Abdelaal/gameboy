@@ -5,6 +5,9 @@ extends Node3D
 ## `stop` removes everything and shows the arena again at once (skip, restart, next move).
 ## Presentation only.
 
+## What hangs on the attacker or the camera: it goes on while time stands still.
+const OWN: Array[FxScheduleEntry.Attach] = [FxScheduleEntry.Attach.ACTOR, FxScheduleEntry.Attach.BONE, FxScheduleEntry.Attach.WEAPON, FxScheduleEntry.Attach.MOUTH, FxScheduleEntry.Attach.CAMERA]
+
 ## The schedule is over, or was stopped.
 signal finished
 
@@ -25,6 +28,8 @@ var thing_held := Callable()
 ## True while the ready-made effects of the blow have to wait (the impact drawing shows): `func() -> bool`. They then come
 ## as much later. What starts before the blow, or flies to it, never waits. Unset = never.
 var held := Callable()
+## Stopped time: what stands at the enemies or on the stage hangs still in it. null = time always runs.
+var world_stop: WorldStop
 ## How a projectile rides on a thing.
 var thing_config: PropCueConfig
 ## The owner of the battle's light, for a schedule with a `backdrop`. Null = that backdrop leaves the light alone.
@@ -135,7 +140,10 @@ func _leave_lying() -> void:
 
 
 func _process(delta: float) -> void:
+	var stopped := world_stop != null and world_stop.is_on()
 	for i in range(_lying.size() - 1, -1, -1):
+		if stopped:
+			break
 		_lying[i]["left"] -= delta
 		if _lying[i]["left"] <= 0.0:
 			_remove(_lying[i]["holder"])
@@ -152,7 +160,26 @@ func _process(delta: float) -> void:
 			if e.made.has("on_blow"):
 				e.start += waited
 		_length += waited
+	_hang(delta if stopped else 0.0)
 	_advance()
+
+
+## While time stands still (`delta` above 0) what is not the attacker's own opens and then hangs: it stays that much
+## longer. With 0 everything goes on.
+func _hang(delta: float) -> void:
+	var hung := false
+	for item in _live:
+		if item["own"]:
+			continue
+		var hangs: bool = delta > 0.0 and _t - item["start"] >= world_stop.opens_for(item["end"] - item["start"])
+		item["holder"].process_mode = PROCESS_MODE_DISABLED if hangs else PROCESS_MODE_INHERIT
+		if hangs:
+			hung = true
+			for time in ["start", "end", "lies"]:
+				if item.has(time):
+					item[time] += delta
+	if hung:
+		_length += delta
 
 
 func _is_held() -> bool:
@@ -184,6 +211,8 @@ func _spawn(e: FxScheduleEntry) -> void:
 		if e.upright or e.face_enemies:
 			anchor = _turned.bind(anchor, e.face_enemies)
 		var item := {"holder": holder, "anchor": anchor, "local": Transform3D(Basis.from_scale(Vector3.ONE * e.scale), e.offset), "end": e.start + e.seconds, "on_skeleton": e.attach == FxScheduleEntry.Attach.BONE or e.attach == FxScheduleEntry.Attach.WEAPON or e.attach == FxScheduleEntry.Attach.MOUTH}
+		item["start"] = e.start
+		item["own"] = e.attach in OWN
 		if not e.made.is_empty() and e.attach != FxScheduleEntry.Attach.CAMERA:
 			item["in_hand"] = e.made.get("in_hand", false)
 			item["anchor"] = _toward_target.bind(_around_thing.bind(anchor, {}) if e.made.get("in_hand", false) else anchor)

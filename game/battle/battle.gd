@@ -1044,6 +1044,7 @@ func play_again() -> void:
 ## fire, so whatever an ultimate's opening switched on is put back here: the dim, the zoom and the name
 ## banner ease out, the HUD shows again and the music returns to its volume.
 func _stop_move() -> void:
+	_cues.cut_world_stop()  # first: held hits still count and find everything in its place
 	_generation += 1  # stops every animation still playing
 	_opening_on = false
 	if _opening != null:
@@ -1746,6 +1747,8 @@ func _next_turn() -> void:
 ## starts a new one meanwhile), so after each await it returns if the
 ## generation changed, instead of touching the new battle's screen.
 func _present(ev: BattleEvent) -> void:
+	if _cues.hold_event(ev):
+		return  # time stands still for its target: it shows with the held hits
 	var gen := _generation
 	match ev.type:
 		BattleEvent.Type.TURN_STARTED:
@@ -2428,6 +2431,7 @@ func _marked_hit(ev: BattleEvent) -> void:
 
 ## Waits for the feedback of marked hits that is still playing.
 func _drain_hits() -> void:
+	_cues.end_world_stop()  # a body that stands still would never be done
 	var gen := _generation
 	while _pending_hits > 0 and gen == _generation:
 		await get_tree().process_frame
@@ -2475,8 +2479,12 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_second
 	var seconds := forced_seconds if forced_seconds > 0.0 else lib.hitstop_seconds(tier)
 	views[ev.source.key].freeze_body(seconds, attacker_keeps)
 	var target_view: CombatantView = views[ev.target.key]
-	target_view.freeze_body(seconds)
-	target_view.react(lib, tier, target_view.global_position - views[ev.source.key].global_position, seconds)
+	var blow_dir: Vector3 = target_view.global_position - views[ev.source.key].global_position
+	var stagger := func() -> void:
+		target_view.freeze_body(seconds)
+		target_view.react(lib, tier, blow_dir, seconds)
+	if not _cues.hold(&"hitstop", ev.target, stagger):
+		stagger.call()
 
 
 ## The feedback tier of one landed hit (kill, ultimate, crit, heavy or light).

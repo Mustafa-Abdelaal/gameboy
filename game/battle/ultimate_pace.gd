@@ -97,7 +97,7 @@ func begin(key: String, timeline: MoveTimeline, data: UltimateTakeover) -> void:
 
 ## A blow of the ultimate lands on `target`.
 func hit(source_key: String, target: CombatantView) -> void:
-	if source_key != _source or _skipped or target == null or _slowed.has(target):
+	if source_key != _source or _skipped or target == null or target.is_stopped() or _slowed.has(target):
 		return
 	target.set_time_factor(_data.target_slow_factor)
 	_slowed.append(target)

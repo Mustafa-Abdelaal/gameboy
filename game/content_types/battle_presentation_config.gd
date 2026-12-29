@@ -244,6 +244,9 @@ extends Resource
 ## Limits and looks of the timeline cues impact, light, dim and gust: content/presentation/stage_cues.tres.
 @export var stage_cues: StageCueConfig
 
+## The look of stopped time (the world_stop cue): content/presentation/world_stop.tres.
+@export var world_stop: WorldStopConfig
+
 ## The 2D HUD look (turn rail, cards, action bar, pips, target marks, banners): content/presentation/battle_hud.tres.
 @export var hud: HudConfig
 
