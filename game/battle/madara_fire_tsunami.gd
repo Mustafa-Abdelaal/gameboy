@@ -229,7 +229,7 @@ func _show() -> void:
 	var standing := time >= l.open_start  # the shot of the hit begins: from here on it is a wall
 	var width := lerpf(l.contact_width, l.wall_width, open) if standing else lerpf(l.travel_width_from, l.travel_width_to, ran)
 	var height := lerpf(l.contact_height, l.wall_height, open) if standing else lerpf(l.travel_height_from, l.travel_height_to, ran)
-	height *= lerpf(1.0, l.sink_height, smoothstep(0.0, 0.8, gone))  # tune-ok
+	height *= lerpf(1.0, l.sink_height, smoothstep(0.0, 0.5, gone))  # tune-ok
 	var grown := height / l.wall_height
 	var there := time >= l.travel_start and gone < 1.0
 	# The camera may cut a picture before our own clock says so.
@@ -237,8 +237,8 @@ func _show() -> void:
 	if night:
 		_tone(Tone.NIGHT, 0.0)
 	else:
-		_tone(Tone.FIRE if time > l.breath_seconds * 0.7 and gone <= 0.0 else Tone.NONE, 0.0 if _toned == Tone.NIGHT else -1.0)  # tune-ok
-	var erode := clampf((gone - 0.3) / 0.7, 0.0, 1.0)  # first it sinks, then it goes out  # tune-ok
+		_tone(Tone.FIRE if time > l.breath_seconds * 0.7 and gone <= 0.35 else Tone.NONE, 0.0 if _toned == Tone.NIGHT else -1.0)  # tune-ok
+	var erode := clampf((gone - 0.55) / 0.45, 0.0, 1.0)  # first it sinks, then it goes out  # tune-ok
 	for i in _sheets.size():
 		var row: Array = SHEETS[i]
 		var sheet := _sheets[i]
@@ -439,6 +439,13 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 		# Torn up where the foot of the fire is at that moment.
 		var z := l.wall_bow * minf(grown * 1.5, 1.0) * (1.0 - x * x)  # tune-ok
 		z += lerpf(-0.8, 1.0, r["born"]) + age * 1.5 if before else -float(r["back"])  # tune-ok
+		if time < l.open_start and float(r["born"]) < 0.75:  # most of them roll along both sides of its foot  # tune-ok
+			var side := signf(x)
+			var along := absf(x)
+			node.position = Vector3(side * width * lerpf(0.15, 0.56, along) + side * age, _floor_y + 0.1 + maxf(y, 0.0) * 0.4, front - along * l.travel_trail * 0.8 + age * 3.0)  # tune-ok
+			node.rotation = Vector3(0, side * 1.1, float(r["spin"]) * age)  # tune-ok
+			node.scale = Vector3.ONE * float(r["size"]) * lerpf(0.35, 0.9, _ran())  # tune-ok
+			continue
 		node.position = Vector3(x * width * 0.5 + float(r["out"]) * age * minf(grown * 2.0, 1.0), _floor_y + 0.1 + y, front + z)  # tune-ok
 		node.rotation = Vector3(float(r["spin"]) * age * 0.6, 0 if not before else float(r["spin"]) * 0.2, float(r["spin"]) * age)  # tune-ok
 		var size: float = float(r["size"]) * (lerpf(0.3, 0.8, _ran()) if time < l.open_start else 1.0)  # tune-ok
@@ -454,11 +461,12 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 			continue
 		var angle: float = s["angle"]
 		var thin := sin(p / 0.75 * PI)  # tune-ok
+		node.set_instance_shader_parameter(&"bend", 1.0 if runs else 0.0)
 		if runs:  # out of the front of the fire, up and ahead, on both sides of it
 			var side := i % 2 * 2.0 - 1.0  # tune-ok
 			var ahead := Vector3(side * 0.25, cos(angle * 0.5 + 0.8), sin(angle * 0.5 + 0.8)).normalized()  # tune-ok
 			var across := ahead.cross(Vector3(side, 0, 0)).normalized()
-			node.transform = Transform3D(Basis(across * float(s["wide"]) * thin * 0.5, ahead * float(s["long"]) * (0.2 + thin) * 0.5, across.cross(ahead)),  # tune-ok
+			node.transform = Transform3D(Basis(across * float(s["wide"]) * thin * 0.7, ahead * float(s["long"]) * (0.2 + thin) * 0.5, across.cross(ahead)),  # tune-ok
 					Vector3(side * width * 0.35, _floor_y + 0.3, front - 1.5) + ahead * p * (2.0 + height))  # tune-ok
 			continue
 		var way := Vector3(sin(angle), cos(angle), 0)

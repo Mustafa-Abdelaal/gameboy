@@ -29,23 +29,23 @@ LOOK = {
     "arrive": fire(HIT), "hold_seconds": round(HOLD / FPS, 3), "roll_start": fire(WALL), "break_start": fire(SINK), "break_seconds": round((HOME - SINK) / FPS, 3),
     "burn_start": fire(SINK - 14), "burn_seconds": round((END - 4 - SINK + 14) / FPS, 3), "burnt_until": fire(HOME - 6), "total_seconds": fire(END),
     "wall_end_beyond": 1.0, "stream_root": 0.09, "stream_from": 0.4, "stream_to": 1.3, "travel_from": 1.6, "travel_reach": 0.72, "travel_curve": 1.25,
-    "travel_width_from": 1.2, "travel_width_to": 9.0, "travel_height_from": 1.2, "travel_height_to": 5.0, "travel_trail": 6.0, "travel_glow": 0.6,
-    "contact_width": 24.0, "contact_height": 9.0, "contact_before": 3.0, "contact_push": 5.0, "sink_height": 0.12, "smoke_height": 6.0, "smoke_amount": 0.7,
-    "burnt": 0.5, "dusk_light": 0.6, "tone_out_seconds": 0.8, "rock_seconds": 0.9, "ember_count": 110,
+    "travel_width_from": 1.2, "travel_width_to": 6.5, "travel_height_from": 1.2, "travel_height_to": 5.0, "travel_trail": 6.0, "travel_glow": 0.6,
+    "contact_width": 24.0, "contact_height": 9.0, "contact_before": 3.0, "contact_push": 5.0, "sink_height": 0.07, "smoke_height": 6.0, "smoke_amount": 0.7,
+    "burnt": 0.5, "dusk_light": 0.4, "tone_out_seconds": 0.8, "rock_seconds": 0.7, "rock_count": 90, "ember_count": 110,
 }
 
 ACTOR, FOES = 0, 3
 LINEAR, IN_OUT, OUT = 0, 5, 2
 # frame, from, looks at, back, side, height, look_height, look_share, look_ahead, fov, ease. Two rows on one frame = a cut.
 CAMERA = [
-    (STREAM, ACTOR, ACTOR, -2.3, 2.3, 2.4, 0.6, 0, 1.5, 42, LINEAR),
-    (TRAVEL, ACTOR, ACTOR, -3.2, 2.7, 1.5, 0.5, 0, 2.6, 44, LINEAR),
-    (TRAVEL, ACTOR, ACTOR, -4.2, 3.6, 0.4, 0.75, 0, 1.9, 60, LINEAR),
-    (148, ACTOR, ACTOR, -6.1, 4.3, 0.4, 1.0, 0, 4.6, 60, LINEAR),
-    (CONTACT, ACTOR, ACTOR, -8.6, 5.0, 0.45, 1.6, 0, 9.2, 60, LINEAR),
-    (CONTACT, FOES, ACTOR, 6.8, 1.2, 0.5, 2.2, 0, 2.0, 50, LINEAR),
-    (HIT, FOES, ACTOR, 6.3, 1.1, 0.5, 2.3, 0, 2.0, 50, LINEAR),
-    (WALL, FOES, ACTOR, 7.0, 1.1, 0.55, 2.2, 0, 2.0, 52, LINEAR),
+    (STREAM, ACTOR, ACTOR, -2.3, 2.3, 2.4, 0.6, 0, 1.3, 44, LINEAR),
+    (TRAVEL, ACTOR, ACTOR, -2.8, 3.0, 1.5, 0.6, 0, 1.9, 46, LINEAR),
+    (TRAVEL, ACTOR, ACTOR, -3.4, 4.0, 0.35, 0.9, 0, 3.4, 60, LINEAR),
+    (148, ACTOR, ACTOR, -5.9, 4.8, 0.35, 1.2, 0, 6.2, 60, LINEAR),
+    (CONTACT, ACTOR, ACTOR, -9.6, 5.8, 0.4, 1.7, 0, 10.4, 60, LINEAR),
+    (CONTACT, FOES, ACTOR, 9.4, 0.4, 0.5, 2.0, 0, 2.0, 46, LINEAR),
+    (HIT, FOES, ACTOR, 8.8, 0.4, 0.5, 2.1, 0, 2.0, 46, LINEAR),
+    (WALL, FOES, ACTOR, 9.4, 0.4, 0.55, 2.0, 0, 2.0, 48, LINEAR),
     (WALL, ACTOR, FOES, 4.5, 2.4, 0.7, 2.5, 0.6, 0, 42, LINEAR),
     (SINK, ACTOR, FOES, -3.0, 1.9, 0.7, 1.9, 1, 0, 46, LINEAR),
     (HOME, ACTOR, FOES, -4.6, 1.5, 1.0, 1.2, 1, 0, 42, OUT),
@@ -132,5 +132,9 @@ def numbers(path, new):
 timeline("content/presentation/timelines/madara_light.tres")
 camera("content/presentation/camera/moves/madara_light.tres")
 numbers("content/presentation/madara_fire_tsunami.tres", LOOK)
+marks = "content/clip_marks/madara.tres"  # these, not the timeline's contact frame, decide when a hit lands
+text = open(marks).read()
+line = '"custom/Madara_Light_GreatFire": PackedFloat32Array(%s)' % ", ".join(str(round((HIT + GAP * i) / FPS, 3)) for i in range(4))
+open(marks, "w").write(re.sub(r'"custom/Madara_Light_GreatFire": PackedFloat32Array\(.*?\)', line, text))
 numbers("content/presentation/fx_schedules/madara_light.tres", {"seconds": round((END - FIRE) / FPS, 3)})
 print("light: %.2f s, hits at %s" % (END / FPS, [HIT + GAP * i for i in range(4)]))

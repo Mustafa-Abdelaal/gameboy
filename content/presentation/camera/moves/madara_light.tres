@@ -133,8 +133,8 @@ side = 2.3
 height = 2.4
 look_height = 0.6
 look_share = 0
-look_ahead = 1.5
-fov = 42
+look_ahead = 1.3
+fov = 44
 ease = 0
 
 [sub_resource type="Resource" id="key_8"]
@@ -144,13 +144,13 @@ size_from = 0
 frame = 124
 anchor = 0
 look_at = 0
-back = -3.2
-side = 2.7
+back = -2.8
+side = 3.0
 height = 1.5
-look_height = 0.5
+look_height = 0.6
 look_share = 0
-look_ahead = 2.6
-fov = 44
+look_ahead = 1.9
+fov = 46
 ease = 0
 
 [sub_resource type="Resource" id="key_9"]
@@ -160,12 +160,12 @@ size_from = 0
 frame = 124
 anchor = 0
 look_at = 0
-back = -4.2
-side = 3.6
-height = 0.4
-look_height = 0.75
+back = -3.4
+side = 4.0
+height = 0.35
+look_height = 0.9
 look_share = 0
-look_ahead = 1.9
+look_ahead = 3.4
 fov = 60
 ease = 0
 
@@ -176,12 +176,12 @@ size_from = 0
 frame = 148
 anchor = 0
 look_at = 0
-back = -6.1
-side = 4.3
-height = 0.4
-look_height = 1.0
+back = -5.9
+side = 4.8
+height = 0.35
+look_height = 1.2
 look_share = 0
-look_ahead = 4.6
+look_ahead = 6.2
 fov = 60
 ease = 0
 
@@ -192,12 +192,12 @@ size_from = 0
 frame = 172
 anchor = 0
 look_at = 0
-back = -8.6
-side = 5.0
-height = 0.45
-look_height = 1.6
+back = -9.6
+side = 5.8
+height = 0.4
+look_height = 1.7
 look_share = 0
-look_ahead = 9.2
+look_ahead = 10.4
 fov = 60
 ease = 0
 
@@ -208,13 +208,13 @@ size_from = 0
 frame = 172
 anchor = 3
 look_at = 0
-back = 6.8
-side = 1.2
+back = 9.4
+side = 0.4
 height = 0.5
-look_height = 2.2
+look_height = 2.0
 look_share = 0
 look_ahead = 2.0
-fov = 50
+fov = 46
 ease = 0
 
 [sub_resource type="Resource" id="key_13"]
@@ -224,13 +224,13 @@ size_from = 0
 frame = 182
 anchor = 3
 look_at = 0
-back = 6.3
-side = 1.1
+back = 8.8
+side = 0.4
 height = 0.5
-look_height = 2.3
+look_height = 2.1
 look_share = 0
 look_ahead = 2.0
-fov = 50
+fov = 46
 ease = 0
 
 [sub_resource type="Resource" id="key_14"]
@@ -240,13 +240,13 @@ size_from = 0
 frame = 197
 anchor = 3
 look_at = 0
-back = 7.0
-side = 1.1
+back = 9.4
+side = 0.4
 height = 0.55
-look_height = 2.2
+look_height = 2.0
 look_share = 0
 look_ahead = 2.0
-fov = 52
+fov = 48
 ease = 0
 
 [sub_resource type="Resource" id="key_15"]
