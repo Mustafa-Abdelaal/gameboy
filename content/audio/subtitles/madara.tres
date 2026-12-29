@@ -13,6 +13,9 @@ lines = {
 "madara_dull": "A dull opponent.",
 "madara_your_limit": "So that is your limit."
 }
+metadata/shown_seconds = {
+"madara_your_limit": 1.55
+}
 
 [sub_resource type="Resource" id="vo_madara_vo_light"]
 script = ExtResource("2_ent")

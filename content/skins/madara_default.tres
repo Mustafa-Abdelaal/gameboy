@@ -12,6 +12,23 @@
 [ext_resource type="Resource" path="res://content/presentation/madara_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Texture2D" path="res://assets/icons/madara.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/weapon_holds/madara.tres" id="weapon_holds"]
+[ext_resource type="Script" path="res://game/content_types/idle_variation.gd" id="idle_var"]
+
+[sub_resource type="Resource" id="idle_crossed"]
+script = ExtResource("idle_var")
+clip = &"custom/Madara_Idle_ArmsCrossed"
+faces = PackedStringArray("0.9 eyes_shut", "3.6 one_eye target", "4.6 one_eye_smirk target", "6.0 faint_smirk away", "8.2 neutral")
+weapon_bone = &"Chest"
+weapon_offset = Vector3(0.16, -0.46, -0.13)
+weapon_rotation_degrees = Vector3(0, 0, 35)
+weapon_from = 0.15
+weapon_until = 9.0
+weapon_move_seconds = 0.07
+
+[sub_resource type="Resource" id="idle_shift"]
+script = ExtResource("idle_var")
+clip = &"custom/Madara_Idle_GunbaiShift"
+faces = PackedStringArray("0.5 neutral down", "2.4 neutral target", "2.9 faint_smirk target", "4.3 neutral away")
 
 [resource]
 script = ExtResource("script")
@@ -25,6 +42,8 @@ weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.02, 0.005, 0.09)
 weapon_rotation_degrees = Vector3(-63.6, -168.0, 50.3)
 anim_idle = &"custom/Madara_Idle_Stand"
+idle_variations = Array[ExtResource("idle_var")]([SubResource("idle_crossed"), SubResource("idle_shift")])
+idle_variation_every = Vector2(8, 16)
 anim_attack = &"custom/Madara_Basic_GunbaiStrike"
 anim_hit = &"custom/Madara_Hit_Light"
 anim_defeat = &"custom/Madara_Defeat"
