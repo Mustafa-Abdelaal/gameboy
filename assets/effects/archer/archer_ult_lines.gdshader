@@ -8,9 +8,9 @@ uniform float strength = 0.0;
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform vec2 middle = vec2(0.54, 0.74);
 uniform float open = 0.3;    // the clear middle, in picture heights
-uniform float air = 0.0;     // blue light hanging low over the ground while the swords come down
-uniform vec3 air_color : source_color = vec3(0.05, 0.32, 0.8);
-uniform vec3 white : source_color = vec3(0.85, 0.97, 1.0);
+uniform float air = 0.0;     // blue-grey light in the whole picture, strongest over the ground: every blow makes it jump
+uniform vec3 air_color : source_color = vec3(0.07, 0.34, 0.58);
+uniform vec3 white : source_color = vec3(0.5, 0.9, 1.0);
 uniform vec3 blue : source_color = vec3(0.05, 0.45, 1.0);
 
 float hash(float n) {
@@ -35,7 +35,7 @@ void fragment() {
 	float broad = ring_of_lines(turn, far, 60.0, step_, 9.0);
 	float share = strength * smoothstep(open, open + 0.35, far);
 	vec3 color = (white * fine * 0.8 + blue * broad * 0.6) * share;
-	float low = air * exp(-pow(max(-at.y, 0.0) / 0.42, 2.0)) * mix(1.0, 0.45, smoothstep(0.2, 1.0, far));
+	float low = air * mix(0.5, 1.0, exp(-pow(max(-at.y, 0.0) / 0.42, 2.0))) * mix(1.0, 0.6, smoothstep(0.2, 1.0, far));
 	color += air_color * low;
-	COLOR = vec4(color, clamp((fine * 0.6 + broad * 0.3) * share + low * 0.35, 0.0, 1.0));
+	COLOR = vec4(color, clamp((fine * 0.6 + broad * 0.3) * share + low * 0.3, 0.0, 1.0));
 }

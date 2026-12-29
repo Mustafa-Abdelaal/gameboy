@@ -63,6 +63,7 @@ class Scene:
     def __init__(self, name, length, comment_root):
         self.name, self.length, self.root = name, length, comment_root
         self.ext, self.subs, self.nodes, self.tracks = {}, [], [], []
+        self.begin = None
 
     def res(self, kind, path):
         if path not in self.ext:
@@ -86,10 +87,17 @@ class Scene:
         self.tracks.append((path, [t for t, _ in keep], [v for _, v in keep], update))
 
     def clock(self, name):
-        self.track(name + ":material_override:shader_parameter/t", [0, self.length], ["0.0", num(self.length)])
+        self.clock_of(name + ":material_override:shader_parameter/t")
 
     def clock_of(self, path):
-        self.track(path, [0, self.length], ["0.0", num(self.length)])
+        """The effect's own time. With `begin` set it stands still while a wave holds the picture (HOLDS in times.py)."""
+        times = [0.0, self.length]
+        if self.begin is not None:
+            for at, pictures in HOLDS:
+                a = at + 1 / FPS - self.begin
+                times += [v for v in (a, a + pictures / FPS, a + pictures / FPS + CATCH_UP) if 0 < v < self.length]
+        times.sort()
+        self.track(path, times, [num(v if self.begin is None else held(self.begin + v) - self.begin) for v in times])
 
     def many(self, name, mesh, material, items, clock=True):
         data = ", ".join(num(v) for item in items for v in item)
@@ -139,13 +147,13 @@ def quad(s): return s.sub("QuadMesh", "quad", [])
 def field(s, kind): return s.res("ArrayMesh", "res://assets/props/blade_works/sword_field%d.res" % kind)
 
 
-def steel(s, shell=True, **more):
+def steel(s, shell=True, ident="steel", **more):
     nxt = {}
     if shell:
         s.material("glass", "archer_ult_shell.gdshader", 1)
         nxt["next"] = 1
     lines = dict(paint=s.res("Texture2D", "res://assets/weapons/archer_field_swords/archer_field_swords_color.png"), **more)
-    m = s.material("steel", "archer_ult_sword.gdshader", 0, **lines)
+    m = s.material(ident, "archer_ult_sword.gdshader", 0, **lines)
     if shell:
         s.subs[-1] = s.subs[-1].replace("render_priority = 0", 'render_priority = 0\nnext_pass = SubResource("glass")')
     return m
@@ -274,11 +282,45 @@ def sky_swords():
     s.write()
 
 
+BELOW = [(60, 80), (250, 45), (335, 45), (425, 75), (445, 90), (470, 85), (620, 45), (715, 45), (570, 150), (450, 180), (95, 250), (205, 240), (175, 305), (405, 300), (612, 290), (40, 300),
+         (230, 460), (340, 450), (425, 455), (45, 500), (-120, 160), (-230, 60), (-330, 240), (-180, 380), (-400, 90), (820, 130), (960, 220), (1100, 90), (860, 360), (1240, 300), (-60, 640), (560, 620), (300, 640), (1010, 560)]
+NEARER = 0.65   # 1 - SMALL of pipeline/archer/ultimate/build.py: he and the ground round him are drawn this much nearer
+
+
+def below():
+    """The wasteland under the hanging swords: dark blades standing in the ground round him, where Star Rail's film shows them at 7.00 s."""
+    begin, end = SKY_CUT, ARM
+    s = Scene("archer_ult_below", end - begin, "ArcherUltBelow")
+    dark = s.sub("StandardMaterial3D", "iron", ["shading_mode = 0", "disable_fog = true", "disable_receive_shadows = true", "cull_mode = 2", "albedo_color = " + col(0.075, 0.05, 0.05)])
+    rnd = random.Random(9)
+    ground = 0.0
+    soft = s.material("soil", "archer_ult_bolt.gdshader", -1, bolt_share="0.0", core=col(0.0, 0.0, 0.0), halo=col(0.2, 0.125, 0.07))
+    s.node("Soil", ["material_override = " + soft, "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 1.0", "mesh = " + quad(s)])
+    soil = []
+    times = [k * 0.05 for k in range(int((end - begin) / 0.05) + 1)] + [end - begin]
+    views = [pose(begin + v + 1.4) for v in times]
+    for eye, right, up, ahead, _ in views:   # the light patch of earth he stands on
+        soil.append(basis_text([64, 0, 0], [0, 40, 0], [0, 0, 1], [dot(sub([0, 0, 0], eye), right) * 1.3, dot(sub([0, 0, 0], eye), up) * 1.3, -dot(sub([0, 0, 0], eye), ahead) * 1.3]))
+    s.track("Soil:transform", times, soil)
+    for i, (x, y) in enumerate(BELOW):
+        eye, way = into(7.0, ((500 + x) * W / 1920, (480 + y) * H / 1080))
+        foot = add(eye, mul(way, (ground - eye[1]) / way[1]))
+        long = rnd.uniform(2.1, 3.4)
+        top = add(foot, mul(norm([rnd.uniform(-0.3, 0.3), 1.0, rnd.uniform(-0.3, 0.3)]), long))
+        places = []
+        for eye, right, up, ahead, _ in views:
+            seen = lambda p: [dot(sub(p, eye), right) * NEARER, dot(sub(p, eye), up) * NEARER, -dot(sub(p, eye), ahead) * NEARER]
+            places.append(basis_text(*sword(seen(foot), seen(top))))
+        s.node("Down%d" % i, ["transform = " + places[0], "material_override = " + dark, "cast_shadow = 0", "extra_cull_margin = 50.0", "mesh = " + field(s, i % 6 + 1)])
+        s.track("Down%d:transform" % i, times, places)
+    s.write()
+
+
 def streaks():
     s = Scene("archer_ult_streaks", 2.75, "ArcherUltStreaks")
     rnd = random.Random(11)
     items = []
-    for i in range(900):
+    for i in range(560):
         a, far = rnd.random() * math.tau, 3 + 25 * math.sqrt(rnd.random())
         blue = 1.0 if rnd.random() < 0.38 else 0.0
         items.append(rows([1, 0, 0], [0, 1, 0], [0, 0, 1], [math.sin(a) * far, 0, 11.5 + math.cos(a) * far]) +
@@ -312,8 +354,8 @@ def sweep():
     s.node("Clouds", ["material_override = " + clouds, "cast_shadow = 0", "extra_cull_margin = 16384.0", "mesh = " + q])
     s.clock("Clouds")
     s.track("Clouds:visible", [0.0, 0.7], ["true", "false"], 1)
-    mat = steel(s, False, blue_light="0.5")
-    trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", halo=col(0.05, 0.45, 1.0))
+    mat = steel(s, False, contrast="0.8", shine="1.2", blue_light="0.45", outline="3.0")
+    trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.2, 0.9, 1.0), halo=col(0.0, 0.5, 1.0))
     for name, (kind, deep, keys) in SWEEP.items():
         times, places = [], []
         for v in sorted(keys):
@@ -324,10 +366,10 @@ def sweep():
                       "mesh = " + field(s, kind)])
         s.track(name + ":transform", times, places)
         s.track(name + ":visible", [0.0, 0.7], ["true", "false"], 1)
-        s.node("Trail", ["transform = " + basis_text([0, 0, 0.38], [0, 3.6, 0], [-1, 0, 0], [0.05, -0.2, 0]), "material_override = " + trail,
-                         "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.8", "mesh = " + q], parent=name)
-    lamp(s, "Sunset", (-1.7, 1.0, -3.4), (1.0, 0.42, 0.08), 16.0, [(0.0, 0.7), (0.3, 1.0), (0.7, 1.0)])
-    lamp(s, "Swords", (1.9, 0.0, -2.9), (0.1, 0.5, 1.0), 7.0, [(0.0, 0.3), (0.35, 1.0), (0.7, 1.0)])
+        s.node("Trail", ["transform = " + basis_text([0, 0, 0.34], [0, 2.8, 0], [-1, 0, 0], [0.05, -0.1, 0]), "material_override = " + trail,
+                         "cast_shadow = 0", "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.5", "mesh = " + q], parent=name)
+    lamp(s, "Sunset", (-1.5, -0.6, -3.5), (1.0, 0.3, 0.0), 11.0, [(0.0, 0.7), (0.3, 1.0), (0.7, 1.0)])
+    lamp(s, "Swords", (2.4, 0.4, -5.8), (0.05, 0.55, 1.0), 5.0, [(0.0, 0.3), (0.35, 1.0), (0.7, 1.0)])
     wipe = screen(s, "Wipe", "archer_ult_wipe.gdshader", share="0.0")
     s.track(wipe + ":material:shader_parameter/share", [0.0, 0.57, 0.8], ["0.0", "0.0", "1.0"])
     s.track(wipe + ":visible", [0.0, 0.57], ["false", "true"], 1)
@@ -372,6 +414,11 @@ def on_floor(second, px, near=0.5, far=15.0):
     return [at[0], 0.02, at[2]], deep
 
 
+def rock(size, tall, a, at):
+    """A stone that flies the way `a` says (0 = right, half a turn = left, a quarter = towards the lens)."""
+    return rows([math.cos(a) * size, 0, math.sin(a) * size], [0, tall, 0], [-math.sin(a) * size, 0, math.cos(a) * size], at)
+
+
 def lamp(s, name, at, color, energy, keys, reach=9.0):
     s.node(name, ["transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %s)" % ", ".join(num(v) for v in at), "light_color = " + col(*color),
                   "light_energy = 0.0", "omni_range = %s" % num(reach)], "OmniLight3D")
@@ -401,12 +448,19 @@ def ring(rnd, near, far):
 
 def fall(name, begin, length, beams, seed):
     s = Scene("archer_ult_" + name, length, "ArcherUltRain")
+    s.begin = begin
     rnd = random.Random(seed)
     q, noise = quad(s), tex(s, "Eff_Noise_106")
-    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="1.6", core=col(0.45, 0.96, 1.0), sheath=col(0.0, 0.8, 1.15), haze=col(0.0, 0.3, 0.9)),
-           [rows([b["wide"], 0, 0], b["up"], [0, 0, 1], b["foot"]) + [b["at"] - begin, b["stay"], b["seed"], 0] for b in beams])
-    mat = steel(s, False)
+    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="2.3", core=col(0.62, 1.0, 1.0), sheath=col(0.0, 0.86, 1.0), haze=col(0.0, 0.62, 1.0)),
+           [rows([b["wide"], 0, 0], b["up"], [0, 0, 1], b["foot"]) + [b["at"] - begin, b["stay"], b["seed"], b.get("fan", 0)] for b in beams])
+    mat = steel(s, False, contrast="0.9", shine="1.0", blue_light="0.4", outline="1.6")
+    dim = steel(s, False, "dim", contrast="0.42", shine="0.4", blue_light="0.1", outline="0.7", engraving="0.0")
     eye = [0.35, 0.25, 11.0]
+    for i, (x, z, long, lean) in enumerate(PLANTED):   # big blades already standing in the ground near the lens: they give the picture its depth
+        tip = [x, -0.35, z]
+        s.node("Planted%d" % i, ["transform = " + basis_text(*sword(tip, add(tip, mul(norm([lean, 1.0, -0.12]), long)), eye)), "material_override = " + dim,
+                                 "cast_shadow = 0", "extra_cull_margin = 50.0", "mesh = " + field(s, (i * 2) % 6 + 1)])
+    beams = [b for b in beams if "fan" not in b]
     for i, b in enumerate(beams):   # the sword at the head of each beam; those round the enemy stay in the ground
         far = math.hypot(b["foot"][0], b["foot"][2])
         way, long = norm(b["up"]), rnd.uniform(1.7, 2.5)
@@ -420,13 +474,16 @@ def fall(name, begin, length, beams, seed):
     crowns, mist, stones = [], [], []
     for b in beams:
         lands, foot = b["at"] - begin, b["foot"]
-        size = b["wide"] * rnd.uniform(1.3, 1.9)
-        crowns.append(rows([size, 0, 0], [0, size * rnd.uniform(0.7, 1.0), 0], [0, 0, 1], foot) + [lands + 0.02, rnd.uniform(0.16, 0.28), rnd.random(), 0])
-        cloud = rnd.uniform(3.5, 6.5)
-        mist.append(rows([cloud, 0, 0], [0, cloud * 0.4, 0], [0, 0, 1], add(foot, [0, cloud * 0.08, -0.6])) + [lands, rnd.uniform(0.6, 1.0), rnd.random(), rnd.uniform(0.2, 0.75)])
-        for _ in range(4):
-            size = rnd.uniform(0.07, 0.3)
-            stones.append(rows([size, 0, 0], [0, size, 0], [0, 0, size], add(foot, [rnd.uniform(-0.5, 0.5), 0.1, rnd.uniform(-0.5, 0.5)])) + [lands + 0.01, rnd.uniform(1.5, 5), rnd.uniform(1.0, 3.0), rnd.uniform(-8, 8)])
+        size = min(b["wide"] * rnd.uniform(1.5, 2.1), 7.0)
+        crowns.append(rows([size, 0, 0], [0, size * rnd.uniform(0.4, 0.7), 0], [0, 0, 1], foot) + [lands, rnd.uniform(0.18, 0.28), rnd.random(), 0])
+        cloud = rnd.uniform(5.0, 9.0)
+        mist.append(rows([cloud, 0, 0], [0, cloud * 0.4, 0], [0, 0, 1], add(foot, [0, cloud * 0.08, -0.6])) + [lands, rnd.uniform(0.6, 1.0), rnd.random(), rnd.uniform(0.6, 1.0)])
+        for _ in range(2):   # the glaring splash of dust
+            cloud = b["wide"] * rnd.uniform(0.5, 0.8)
+            mist.append(rows([cloud, 0, 0], [0, cloud * rnd.uniform(0.45, 0.75), 0], [0, 0, 1], add(foot, [rnd.uniform(-0.7, 0.7), cloud * 0.12, 0.1])) + [lands, rnd.uniform(0.2, 0.4), rnd.random(), 2.0])
+        for _ in range(5):
+            size = rnd.uniform(0.1, 0.45)
+            stones.append(rock(size, size, rnd.random() * math.tau, add(foot, [rnd.uniform(-0.5, 0.5), 0.1, rnd.uniform(-0.5, 0.5)])) + [lands + 0.01, rnd.uniform(1.5, 5), rnd.uniform(1.0, 3.0), rnd.uniform(-8, 8)])
     s.many("Mist", q, s.material("mist", "archer_ult_mist.gdshader", 2, noise=noise), mist)
     s.many("Crowns", q, s.material("crown", "archer_ult_crown.gdshader", 5), crowns)
     s.many("Rocks", s.res("ArrayMesh", RES + "heavy_rock.obj"), s.material("stone", "archer_ult_rock.gdshader", 0, glow=col(0.02, 0.3, 1.0)), stones)
@@ -440,38 +497,76 @@ def fall(name, begin, length, beams, seed):
     return s
 
 
+PLANTED = [(2.9, 5.0, 3.2, -0.42), (-3.3, 3.8, 2.8, 0.14), (4.8, 0.8, 3.0, 0.3), (-5.4, -0.6, 2.8, -0.35)]   # x, z, length, lean
+FULL_WIDE = 3.2     # metres: the blades of a wave; the one that lands on the beat is wider
+SINGLES = [(HIT1 - 0.215, -44, 2.6, (-0.6, -1.4)), (HIT1 - 0.15, 24, 2.6, (2.6, -2.2)), (HIT1 - 0.095, -72, 2.8, (-1.8, 1.6)), (HIT1 - 0.045, 52, 2.8, (-3.2, -1.2)), (HIT1, 16, 4.0, (0.1, -0.4))]
+BETWEEN = [(HIT1 + 0.10, -58, 2.6, (3.0, -1.2)), (HIT1 + 0.165, 62, 2.6, (-2.6, 0.6)), (WAVE2 + 0.13, -76, 3.0, (-1.0, 2.2)), (WAVE2 + 0.20, 60, 3.0, (-3.4, -0.8)), (WAVE2 + 0.27, -33, 2.8, (2.6, -1.6))]
+TAIL = [(WAVE3 + 0.115, 42, 3.2, (0.5, -0.5))]
+
+
+def single(rnd, at, degrees, wide, foot, stay=0.17):
+    """A blade that comes down `degrees` from upright, from the right when positive."""
+    return beam(rnd, at, [foot[0], 0.02, foot[1]], math.tan(math.radians(degrees)), rnd.uniform(0.05, 0.3), 24, wide, stay)
+
+
+def bursts():
+    """How bright each blow lights the air: (when, how much)."""
+    small = [(at, 0.34 + 0.02 * i) for i, (at, *_) in enumerate(SINGLES[:-1])] + [(at, 0.42) for at, *_ in BETWEEN]
+    return small + [(HIT1, 0.55), (WAVE2, 0.8), (WAVE3, 1.15), (TAIL[0][0], 0.95)]
+
+
+def lit_air(s, begin, end):
+    """Every blow lights the whole picture for a few pictures; between them it stays blue-grey, never black."""
+    lines = screen(s, "Lines", "archer_ult_lines.gdshader", noise=tex(s, "Eff_Noise_106"), strength="0.0")
+    s.clock_of(lines + ":material:shader_parameter/t")
+    s.track(lines + ":visible", [0.0, end - begin], ["true", "false"], 1)
+    times = [k / FPS for k in range(int((end - begin) * FPS) + 1)]
+
+    def air(v):
+        base = 0.26 if v < HUSH else max(0.26 - (v - HUSH) * 0.9, 0.08)
+        blow = max([p * math.exp(-max(held(v) - at, 0.0) / (0.05 if at < WAVE3 else 0.09)) for at, p in bursts() if v >= at - 0.002] or [0.0])
+        return max(base * min((v - ENEMY + 0.06) / 0.05, 1.0), blow)
+    s.track(lines + ":material:shader_parameter/air", times, [num(air(begin + v)) for v in times])
+
+    def drawn(v):
+        blow = max([p * math.exp(-max(held(v) - at, 0.0) / 0.04) for at, p in ((HIT1, 0.12), (WAVE2, 0.25), (WAVE3, 0.45)) if v >= at - 0.002] or [0.0])
+        return blow if v < FALL - 0.01 else 1.3
+    s.track(lines + ":material:shader_parameter/strength", times, [num(drawn(begin + v)) for v in times])
+
+
 def rain_first():
     """Wave one: five fast single blades, a beat apart; the last one is hit one."""
     rnd = random.Random(3)
     begin = ENEMY - 0.06
-    places = [((-2.6, 0.02, -1.2), -0.75, 0.3), ((2.2, 0.02, -2.0), 0.6, 0.35), ((-0.9, 0.02, -1.5), -0.25, 0.4), ((1.5, 0.02, -0.7), 0.9, 0.2), ((0.1, 0.02, -0.45), 0.35, 0.3)]
-    beams = [beam(rnd, HIT1 - 0.055 * (4 - i) * 1.2, list(foot), side, back, 22, 1.5 + 0.25 * i, 0.2) for i, (foot, side, back) in enumerate(places)]
-    fall("rain_first", begin, HIT2 - ENEMY + 0.3, beams, 5).turned().write()
+    s = fall("rain_first", begin, HIT2 - ENEMY + 0.3, [single(rnd, *blade_) for blade_ in SINGLES], 5)
+    lit_air(s, begin, HIT1)
+    s.turned().write()
 
 
 def rain():
-    """Wave two is dense, wave three comes from every side and all of it runs into the enemy."""
+    """Wave two is a volley from both sides, wave three comes from everywhere at once. Few thick blades that cross, each volley landing in
+    two or three pictures, and single ones between so that the picture never goes empty. Pale shafts open out of him at the end."""
     rnd = random.Random(12)
-    beams = []
-    for i in range(24):
-        foot = ring(rnd, 0.5, 3.4)
-        beams.append(beam(rnd, WAVE2 - 0.08 + 0.16 * i / 23, foot, foot[0] * 0.22 + rnd.uniform(-0.3, 0.3), rnd.uniform(0.1, 0.5), 22, rnd.uniform(0.5, 2.2), rnd.uniform(0.13, 0.2)))
-    for i in range(45):   # the lean goes from flat on the left to flat on the right, so they close on him like a fan
-        side = math.tan(math.radians(-68 + 136 * ((i * 13) % 45) / 44))
-        foot = ring(rnd, 0.25, 0.8) if i % 4 else ring(rnd, 1.0, 2.4)
-        beams.append(beam(rnd, WAVE3 - 0.10 + 0.19 * i / 44, foot, side, rnd.uniform(0.05, 0.5), 22, 2.6 if i % 6 == 0 else rnd.uniform(0.5, 1.6), rnd.uniform(0.12, 0.19)))
+    beams = [single(rnd, *blade_) for blade_ in BETWEEN + TAIL]
+    beams.append(single(rnd, WAVE2, -24, 4.8, (0.0, -0.4), 0.2))
+    for i, degrees in enumerate((50, -56, 18, 70, -72, -4)):
+        beams.append(single(rnd, WAVE2 - 0.025 + 0.05 * i / 5, degrees, FULL_WIDE * rnd.uniform(0.65, 0.95), ((-3.4, 2.9, 1.5, -1.4, 0.4, -2.3)[i] + rnd.uniform(-0.3, 0.3), (-1.4, -0.6, -2.2, 1.4, 2.0, -1.8)[i]), rnd.uniform(0.15, 0.2)))
+    beams.append(single(rnd, WAVE3, 24, 6.2, (0.0, -0.4), 0.24))
+    for i in range(11):   # the lean goes from flat on the left to flat on the right; a third hits him, the others cross over the middle
+        degrees = -78 + 156 * ((i * 4) % 11) / 10
+        beams.append(single(rnd, WAVE3 - 0.035 + 0.07 * i / 10, degrees, FULL_WIDE * rnd.uniform(0.7, 1.15), ((rnd.uniform(-0.5, 0.5) if i % 3 == 0 else -4.2 * degrees / 78 + rnd.uniform(-0.8, 0.8)), rnd.uniform(-1.8, 1.2)), rnd.uniform(0.15, 0.2)))
+    for degrees, wide, bright in ((-66, 3.4, 0.7), (-31, 3.0, 0.9), (8, 5.0, 1.0), (35, 3.0, 0.9), (64, 3.4, 0.7)):
+        b = single(rnd, WAVE3 + 0.10, degrees, wide, (0.0, -0.9), 0.36)
+        b["up"] = mul(b["up"], 0.6)
+        b["fan"] = bright
+        beams.append(b)
     s = fall("rain", HIT1, HIT2 - HIT1 + 0.3, beams, 6)
-    pool = s.material("pool", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.2, 0.75, 1.0), halo=col(0.03, 0.22, 1.0))
+    pool = s.material("pool", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(0.2, 0.75, 1.0), halo=col(0.0, 0.42, 1.0))
     s.node("Pool", ["transform = " + basis_text([24, 0, 0], [0, 0, -18], [0, 1, 0], [0, 0.03, 0]), "material_override = " + pool, "cast_shadow = 0",
                     "instance_shader_parameters/strength = 0.0", "mesh = " + "SubResource(\"quad\")"])
-    s.track("Pool:instance_shader_parameters/strength", [0.0, WAVE2 - HIT1, WAVE2 - HIT1 + 0.15, WAVE3 - HIT1, HUSH - HIT1, HUSH - HIT1 + 0.2], ["0.04", "0.1", "0.05", "0.2", "0.12", "0.02"])
-    lines = screen(s, "Lines", "archer_ult_lines.gdshader", noise=tex(s, "Eff_Noise_106"), strength="0.0")
-    s.clock_of(lines + ":material:shader_parameter/t")
-    keys = [(HIT1, .4), (HIT1 + .1, .1), (WAVE2 - .1, .15), (WAVE2 - .02, .65), (WAVE2 + .12, .15), (WAVE3 - .12, .2), (WAVE3 - .04, 1.0), (WAVE3 + .08, .9), (HUSH + .04, 0), (FALL - .02, 0), (FALL + .03, 1.2), (HIT2 - .02, 1.4), (HIT2, 0)]
-    s.track(lines + ":material:shader_parameter/strength", [v - HIT1 for v, _ in keys], [num(k) for _, k in keys])
-    keys = [(HIT1, .1), (WAVE2 - .1, .15), (WAVE2, .3), (WAVE3 - .12, .2), (WAVE3, .5), (HUSH, .4), (HUSH + .15, .08), (FALL, .08), (HIT2 - .02, .5), (HIT2, 0)]
-    s.track(lines + ":material:shader_parameter/air", [v - HIT1 for v, _ in keys], [num(k) for _, k in keys])
-    s.track(lines + ":visible", [0.0], ["true"], 1)
+    keys = [(HIT1, 0.35), (HIT1 + 0.1, 0.1), (WAVE2 - 0.017, 0.1), (WAVE2, 0.6), (WAVE2 + 0.08, 0.5), (WAVE2 + 0.2, 0.12), (WAVE3 - 0.017, 0.12), (WAVE3, 1.0), (WAVE3 + 0.12, 0.8), (HUSH + 0.2, 0.05)]
+    s.track("Pool:instance_shader_parameters/strength", [v - HIT1 for v, _ in keys], [num(k) for _, k in keys])
+    lit_air(s, HIT1, HIT2)
     s.turned().write()
 
 
@@ -496,6 +591,7 @@ def blade():
     places += [basis_text(x, y, z, add(o, mul(way, k))) for k in (8.7, 5.6, 0.0)]
     s.node("Blade", ["transform = " + places[0], "material_override = " + mat, "cast_shadow = 0", "extra_cull_margin = 60.0", "mesh = " + field(s, 2)])
     s.track("Blade:transform", times, places)
+    s.track("Blade:visible", [0.0, FIRE + 0.05 - begin], ["true", "false"], 1)   # the glare takes it; Star Rail's fire stands alone
     trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", halo=col(0.05, 0.5, 1.0))
     s.node("Trail", ["transform = " + basis_text([0, 0, 0.7], [0, 3.4, 0], [-1, 0, 0], [0.05, 0.4, 0]), "material_override = " + trail, "cast_shadow = 0",
                      "extra_cull_margin = 60.0", "instance_shader_parameters/strength = 0.0", "mesh = " + quad(s)], parent="Blade")
@@ -520,7 +616,7 @@ def flare():
     glare = screen(s, "Glare", "archer_ult_flare.gdshader", noise=tex(s, "Eff_Noise_106"), stage="1.0")
     s.track(glare + ":visible", [0.0, 0.42], ["true", "false"], 1)
     s.track(glare + ":material:shader_parameter/stage", [0.0, 0.034, 0.05, 0.084], ["1.0", "2.0", "3.0", "4.0"], 1)
-    s.track(glare + ":material:shader_parameter/left", [0.0, 0.12, 0.27], ["1.0", "1.0", "0.0"])
+    s.track(glare + ":material:shader_parameter/left", [0.0, 0.16, 0.3], ["1.0", "1.0", "0.0"])
     s.write()
 
 
@@ -562,12 +658,13 @@ def blast():
         items.append(puff(rnd, side * rnd.uniform(6, 15), rnd.uniform(0, 3), rnd.uniform(-2, 1), rnd.uniform(2.6, 4.6), rnd.uniform(0.0, 0.06), rnd.uniform(0.35, 0.55), rnd.uniform(0.75, 1.1)))
     s.many("Fire", q, s.material("fire", "archer_ult_puff.gdshader", 1, puffs=tex(s, "Eff_Smoke_10"), noise=noise, strength="1.25", white_from="0.85", cooling="1.1"), items)
     stones = []
-    for k in range(120):
-        a = rnd.random() * math.tau
-        size = rnd.uniform(0.2, 0.7) if k % 9 else rnd.uniform(0.8, 1.3)
-        far = rnd.uniform(1.0, 5.0)
-        stones.append(rows([size, 0, 0], [0, size * 0.7, 0], [0, 0, size], [math.cos(a) * far, rnd.uniform(0.3, 1.5), math.sin(a) * far]) + [0.0, rnd.uniform(4, 13), rnd.uniform(0.3, 1.6), rnd.uniform(-7, 7)])
-    s.many("Rocks", s.res("ArrayMesh", RES + "heavy_rock.obj"), s.material("stone", "archer_ult_rock.gdshader", 0), stones)
+    for k in range(190):   # in front of the fire, or it swallows them
+        a = rnd.uniform(-0.15, 0.36) * math.pi   # to the sides: the heart of the fire stays free
+        a = rnd.uniform(0.3, 0.7) * math.pi if k % 7 == 0 else a if k % 2 else math.pi - a
+        size = rnd.uniform(0.25, 0.85) if k % 9 else rnd.uniform(1.1, 1.7)
+        far = rnd.uniform(2.0, 8.0)
+        stones.append(rock(size, size * 0.7, a, [math.cos(a) * far, rnd.uniform(0.3, 1.5), math.sin(a) * far]) + [0.0, rnd.uniform(4, 20), rnd.uniform(0.3, 1.2), rnd.uniform(-7, 7)])
+    s.many("Rocks", s.res("ArrayMesh", RES + "heavy_rock.obj"), s.material("stone", "archer_ult_rock.gdshader", 0, stone=col(0.16, 0.035, 0.02)), stones)
     sparks = []
     for k in range(260):
         a = rnd.random() * math.tau
@@ -586,5 +683,5 @@ def after():
     s.write()
 
 
-for build in (sky_swords, streaks, sweep, lights, rain_first, rain, blade, flare, blink, blast, after):
+for build in (sky_swords, below, streaks, sweep, lights, rain_first, rain, blade, flare, blink, blast, after):
     build()

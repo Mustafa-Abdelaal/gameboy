@@ -12,7 +12,9 @@ uniform float brightness = 2.8;
 uniform vec3 core : source_color = vec3(0.86, 0.99, 1.0);
 uniform vec3 sheath : source_color = vec3(0.0, 0.82, 1.0);
 uniform vec3 haze : source_color = vec3(0.02, 0.16, 0.95);
-uniform vec3 shaft : source_color = vec3(0.05, 0.42, 1.0);
+uniform float lingers = 0.16;            // seconds a thin violet line stays where the light was
+uniform vec3 line : source_color = vec3(0.3, 0.45, 0.95);
+uniform vec3 shaft : source_color = vec3(0.0, 0.7, 1.0);
 
 varying float age;
 varying float stay;
@@ -33,7 +35,7 @@ void vertex() {
 }
 
 void fragment() {
-	if (age < 0.0 || age > stay) {
+	if (age < 0.0 || age > stay + (fan > 0.0 ? 0.0 : lingers)) {
 		discard;
 	}
 	float up = 1.0 - UV.y;
@@ -44,20 +46,25 @@ void fragment() {
 		float wide = mix(0.06, 1.0, up);
 		float x = abs(UV.x * 2.0 - 1.0) / wide;
 		float grain = texture(noise, vec2((UV.x - 0.5) / wide * 0.35 + seed * 7.0, up * 0.06 + seed)).r;
-		float body = (1.0 - smoothstep(0.62, 1.0, x)) * mix(0.55, 1.15, grain) * smoothstep(0.0, 0.05, up);
+		float body = (1.0 - smoothstep(0.15, 1.0, x + (grain - 0.5) * 0.7)) * mix(0.12, 1.4, smoothstep(0.3, 0.68, grain)) * smoothstep(0.0, 0.05, up);
 		float hot = (1.0 - smoothstep(0.1, 0.55, x)) * smoothstep(0.55, 1.0, fan) + (1.0 - smoothstep(0.0, 0.3, up)) * 0.5;
-		float share = body * fan * smoothstep(0.0, 0.06, age) * left * (1.0 - up * 0.35);
-		ALBEDO = (shaft * 0.9 + core * hot * 1.7) * share;
-		ALPHA = clamp(share * 0.55, 0.0, 1.0);
+		float share = body * fan * smoothstep(0.0, 0.06, age) * left * (1.0 - smoothstep(0.35, 1.0, up));
+		ALBEDO = (shaft * 1.0 + core * hot * 0.9) * share;
+		ALPHA = clamp(share * 0.8, 0.0, 1.0);
 	} else {
 		float wide = mix(0.12, 1.0, smoothstep(max(front, 0.0), max(front, 0.0) + 0.42, up)) * mix(0.3, 1.0, left);
 		float x = abs(UV.x * 2.0 - 1.0) / wide;
 		float thread = texture(noise, vec2(UV.x * 0.55 + seed * 5.0, up * 0.05 - t * 0.9 + seed * 3.0)).r;
-		float middle = 1.0 - smoothstep(0.03, 0.17, x + (thread - 0.5) * 0.3);
-		float sides = 1.0 - smoothstep(0.32, 0.62, x + (thread - 0.5) * 0.45);
+		float middle = 1.0 - smoothstep(0.03, 0.13, x + (thread - 0.5) * 0.2);
+		float close = 1.0 - smoothstep(0.1, 0.3, x + (thread - 0.5) * 0.3);
+		float sides = (1.0 - smoothstep(0.34, 0.6, x + (thread - 0.5) * 0.9)) * mix(0.25, 1.0, smoothstep(0.4, 0.6, thread));
 		float around = pow(1.0 - clamp(x, 0.0, 1.0), 2.0);
 		float share = reached * mix(0.5, 1.0, left) * (1.0 - smoothstep(0.6, 0.98, up));
-		ALBEDO = (haze * around * 0.6 + sheath * sides * 1.15 + core * middle * brightness) * share;
-		ALPHA = clamp(sides * 0.75 + middle + around * 0.25, 0.0, 1.0) * share;
+		ALBEDO = (haze * (around * 0.22 + sides * 0.75) + sheath * close * 1.1 + core * middle * brightness) * share;
+		ALPHA = clamp(sides * 0.85 + close * 0.6 + middle + around * 0.12, 0.0, 1.0) * share;
+		float after = smoothstep(stay * 0.6, stay, age) * (1.0 - smoothstep(stay, stay + lingers, age));
+		float thin = (1.0 - smoothstep(0.02, 0.07, abs(UV.x * 2.0 - 1.0))) * after * (1.0 - smoothstep(0.6, 0.98, up));
+		ALBEDO = ALBEDO * step(age, stay) + line * thin * 0.9;
+		ALPHA = ALPHA * step(age, stay) + thin * 0.3;
 	}
 }

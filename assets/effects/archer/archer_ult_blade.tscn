@@ -38,22 +38,34 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Turn/Blade/Trail:instance_shader_parameters/strength")
+tracks/1/path = NodePath("Turn/Blade:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.58333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Turn/Blade/Trail:instance_shader_parameters/strength")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
 "times": PackedFloat32Array(0.0, 0.233, 0.303, 0.38333, 0.58333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.12, 0.35, 1.6, 1.6, 0.0]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Turn/Gleam:light_energy")
-tracks/2/interp = 1
-tracks/2/loop_wrap = false
-tracks/2/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Turn/Gleam:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
 "times": PackedFloat32Array(0.0, 0.1, 0.283, 0.38333, 0.58333),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,

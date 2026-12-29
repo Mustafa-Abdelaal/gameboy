@@ -15,3 +15,20 @@ FALL = 8.033           # it lets go
 HIT2 = 488 / FPS       # 8.133: it lands, damage of round two
 FIRE = HIT2 + 0.15     # the fire starts, under the glare
 HOME = HIT2 + 1.32     # back to the arena, under a blink of black
+
+# Each wave stops the picture for a moment, longer from wave to wave: (when, pictures it stands still). The camera and the falling
+# blades both follow held(), so nothing moves while it holds, and it catches up right after.
+HOLDS = [(HIT1, 2), (WAVE2, 4), (WAVE3, 6)]
+CATCH_UP = 0.08
+
+
+def held(second):
+    """The moment the picture shows at `second`."""
+    for at, pictures in HOLDS:
+        a = at + 1 / FPS
+        b = a + pictures / FPS
+        if a <= second < b:
+            return a
+        if b <= second < b + CATCH_UP:
+            return a + (second - b) / CATCH_UP * (b + CATCH_UP - a)
+    return second

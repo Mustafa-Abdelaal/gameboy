@@ -67,7 +67,10 @@ ENEMY_SHOT = [  # second, x, y, z from the enemy, his place in the picture, roll
     (HUSH, -0.36, 0.25, -7.7, 0.540, 0.735, 3.6, 46.1), (HUSH + 0.15, -0.37, 0.22, -13.2, 0.530, 0.800, 3.8, 47.0), (HIT2, -0.37, 0.20, -13.6, 0.530, 0.805, 3.9, 47.0)]
 OPENS = FULL + 0.25           # his eyes start shut and open here
 QUAKE = [(HIT2, 0.050, 0.30), (FIRE + 0.10, 0.035, 0.45)]   # the far picture jumps up and down: second, share of the look, how fast it dies
-KICKS = [(HIT1, 0.020), (WAVE2, 0.035), (WAVE3, 0.055)]  # the picture jumps up by this share, and is back in a few pictures
+# every wave knocks the picture: up by this share and tilted by these degrees at once, it stands there while the wave holds (HOLDS in
+# times.py), swings half as far back the other way and is still again
+KICKS = [(HIT1, 0.022, 0.6), (WAVE2, 0.038, -1.1), (WAVE3, 0.065, 1.8)]
+SMALL = 0.35                 # seen from the sky he is moved this share of the way up to the lens, so he is as big as in Star Rail's film
 FAR = frame(HIT2) + 1        # under the first drawing the camera stands far back, where Star Rail films the fire from
 HSR_FAR, LAST = 398, frame(HOME) + 6
 FAR_UP = 0.5                 # metres above Star Rail's: our ground is flat, and at grazing height it can't be seen
@@ -84,6 +87,20 @@ def tension(t, look, fov):
     u = min((t - TREMBLE) / (DROP - TREMBLE), 1.0)
     d = [math.sin(t * w) * SHAKE * u * u for w in (97.0, 131.0, 113.0)]
     return [a + b for a, b in zip(look, d)], fov - CLOSER * u * u
+
+
+def mul3(v, k):
+    return [x * k for x in v]
+
+
+def knocked(t):
+    """How far the waves have knocked the picture: share of its height, degrees of tilt."""
+    up, tilt = 0.0, 0.0
+    for (at, share, roll), (_, pictures) in zip(KICKS, HOLDS):
+        since = t - at - (pictures + 1) / FPS
+        now = 0.0 if t < at else 1.0 if since <= 0 else math.exp(-since / 0.045) * math.cos(since * 42)
+        up, tilt = up + share * now, tilt + roll * now
+    return up, tilt
 
 
 def camera():
@@ -104,12 +121,14 @@ def camera():
             b += sum(k * math.exp(-(t - at) / fade) * math.cos((t - at) * 62) for at, k, fade in QUAKE if t >= at)
             out.append(([x, y + FAR_UP, z], [a, b, c], roll[j], fov[j], body[HSR_FAR]))
         elif t >= 7.0:
-            x, y, z, sx, sy, r, v = along(ENEMY_SHOT, t)
-            sy += sum(k * math.exp(-(t - at) / 0.06) for at, k in KICKS if t >= at)
+            x, y, z, sx, sy, r, v = along(ENEMY_SHOT, held(t))
+            up, tilt = knocked(t)
+            sy, r = sy + up, r + tilt
             out.append(([x, y, z], aim([x, y, z], [0, 1.0, 0], (sx, sy), r, v), r, v, body[340]))
         else:
             seen, wide = tension(t, look[j], fov[j])
-            out.append((pos[j], seen, roll[j], wide, body[j]))
+            there = mul3(pos[j], SMALL) if SKY_CUT <= t < ARM else body[j]
+            out.append((pos[j], seen, roll[j], wide, there))
     path = P / "camera/tracks/archer_ultimate.tres"
     text = path.read_text()
     flat = lambda k: ", ".join("%.5g" % v for o in out for v in o[k])
@@ -123,7 +142,7 @@ def camera():
 
 # --- effect schedules: file -> [(scene, start, seconds, attach)]. "" starts with the move, _rain with hit 1, _blast with hit 2 ---
 SCHEDULES = {
-    "": [("splash", 0.0, 0.8, 3), ("flames", 0.6, 1.53, 0), ("lights", FULL, SKY_CUT - FULL, 0), ("sky_swords", 3.27, 2.75, 5), ("streaks", 3.27, 2.75, 3), ("sweep", 6.03, 0.8, 5),
+    "": [("splash", 0.0, 0.8, 3), ("flames", 0.6, 1.53, 0), ("lights", FULL, SKY_CUT - FULL, 0), ("sky_swords", 3.27, 2.75, 5), ("below", SKY_CUT, ARM - SKY_CUT, 5), ("streaks", 3.27, 2.75, 3), ("sweep", 6.03, 0.8, 5),
          ("rain_first", ENEMY - 0.06, HIT2 - ENEMY + 0.3, 6)],
     "_rain": [("rain", 0.0, HIT2 - HIT1 + 0.3, 6), ("blade", HUSH - HIT1 - 0.05, HOME - HUSH + 0.07, 6)],
     "_blast": [("flare", 0.0, 0.5, 5), ("blast", FIRE - HIT2, HOME - FIRE + 0.02, 6), ("blink", HOME - HIT2 - 0.14, 0.34, 5), ("after", HOME - HIT2, 1.1, 6)],
@@ -158,14 +177,14 @@ CUES = [
     (FULL, "face", 0, named("blink") + "\ncut = true"), (OPENS, "face", 0, named("determined")),
     (FACE_ENDS, "set", 0, 'name = &"unlimited_blade_works"\npath = PackedStringArray("%d open", "%d idle", "%d sky", "%d>%d field")' % tuple(f(s) - f(HIT1) for s in (FACE_ENDS, 2.833, SKY_CUT + 0.017, ARM + 0.017, HOME + 0.1))),
     (FACE_ENDS, "hide", 0, ""), (BEHIND, "gust", 0, 'name = &"away"\namount = 1.0\nframes = 36\nwho = 1'),
-    (ARM, "show", 0, ""),
+    (ARM, "show", 0, ""), (ARM, "dim", 0, 'amount = 0.7\npath = PackedStringArray("in 1", "hold 38", "out 3")'),  # the burning sky is behind him
     # round one: the single blades
     (HIT1, "fx_schedule", 3, named("archer_ultimate_rain")), (HIT1, "number", 1, ""), (HIT1, "sfx", 1, ""), (HIT1, "flash", 1, "amount = 0.6"), (HIT1, "react", 3, named("heavy")),
-    jolt(HIT1, 3, 0.45, 5), light(HIT1, 3, "azure", 0.8, 0, ["in 2", "hold 2", "out 10"]),
+    jolt(HIT1, 3, 0.5, 4), light(HIT1, 3, "azure", 1.0, 0, ["in 1", "hold 2", "out 8"]), (HIT1, "hitstop", 3, "frames = 3\namount = 1.0"),
     # the dense wave, then everything at once: he is knocked again each time, further each time
-    (WAVE2, "react", 3, named("heavy")), (WAVE2, "flash", 3, "amount = 0.6"), (WAVE2, "sfx", 3, named("archer_ult_wave")), jolt(WAVE2 - 0.04, 3, 0.7, 9), light(WAVE2 - 0.05, 3, "azure", 1.3, 0, ["in 2", "hold 5", "out 8"]),
-    (WAVE3, "react", 3, named("heavy")), (WAVE3, "flash", 3, "amount = 0.9"), (WAVE3, "sfx", 3, named("archer_ult_converge")), jolt(WAVE3 - 0.06, 3, 1.0, 11), light(WAVE3 - 0.06, 3, "azure", 2.0, 0, ["in 2", "hold 7", "out 10"]),
-    (HIT1, "path", 3, way(HIT1, [(HIT1 + 0.05, "away 0.2 out"), (WAVE2 - 0.05, "away 0.12"), (WAVE2 + 0.04, "away 0.5 out"), (WAVE3 - 0.07, "away 0.4"), (WAVE3 + 0.08, "up 1.3 away 0.7 out"), (HUSH - 0.02, "up 1.45 away 0.8"), (HUSH + 0.2, "away 0.8 fall"), (HIT2, "away 0.8"), (HIT2 + 0.1, "home")])),
+    (WAVE2, "react", 3, named("heavy")), (WAVE2, "flash", 3, "amount = 0.6"), (WAVE2, "sfx", 3, named("archer_ult_wave")), jolt(WAVE2, 3, 0.8, 6), light(WAVE2, 3, "azure", 1.7, 0, ["in 1", "hold 4", "out 8"]), (WAVE2, "hitstop", 3, "frames = 5\namount = 1.0"),
+    (WAVE3, "react", 3, named("heavy")), (WAVE3, "flash", 3, "amount = 0.9"), (WAVE3, "sfx", 3, named("archer_ult_converge")), jolt(WAVE3, 3, 1.3, 8), light(WAVE3, 3, "azure", 2.6, 0, ["in 1", "hold 6", "out 10"]), (WAVE3, "hitstop", 3, "frames = 7\namount = 1.0"),
+    (HIT1, "path", 3, way(HIT1, [(HIT1 + 0.02, "away 0.25 out"), (HIT1 + 0.06, "away 0.25"), (WAVE2 - 0.04, "away 0.12"), (WAVE2 + 0.02, "away 0.6 out"), (WAVE2 + 0.09, "away 0.6"), (WAVE3 - 0.05, "away 0.45"), (WAVE3 + 0.02, "up 0.55 away 0.85 out"), (WAVE3 + 0.115, "up 0.55 away 0.85"), (HUSH + 0.04, "up 1.35 away 0.9 out"), (HUSH + 0.2, "away 0.9 fall"), (HIT2, "away 0.9"), (HIT2 + 0.1, "home")])),
     (HUSH, "music", 3, 'name = &"out"\nframes = 50'),
     # the huge blade
     (HIT2, "fx_schedule", 2, named("archer_ultimate_blast")), (HIT2, "hitstop", 2, "frames = 4"), (HIT2, "sfx", 2, named("archer_ult_pierce")), jolt(HIT2, 2, 1.5, 60),

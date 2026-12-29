@@ -1,6 +1,6 @@
 shader_type canvas_item;
 // The last blow, drawn over the whole picture as Star Rail does: black with a white crown, white with a black burst, black with
-// a white fan, then a great white light on teal that the fire grows out of. It lies under the battle display and is not
+// a white fan, then a great white light, warm along the ground and cyan above, that the fire grows out of. It lies under the battle display and is not
 // changed by the scene's own light, so white is white and black is black.
 #include "archer_ult_jagged.gdshaderinc"
 
@@ -8,7 +8,8 @@ uniform float t;
 uniform float stage;     // 0 nothing, 1 to 4 the drawings
 uniform float left = 1.0;
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
-uniform vec3 teal : source_color = vec3(0.02, 0.2, 0.27);
+uniform vec3 teal : source_color = vec3(0.05, 0.08, 0.11);
+uniform vec3 warm : source_color = vec3(1.0, 0.62, 0.16);
 uniform vec3 cyan : source_color = vec3(0.1, 0.78, 0.95);
 
 float rays(vec2 way, float wide, float seed) {
@@ -41,11 +42,12 @@ void fragment() {
 		float flecks = smoothstep(0.7, 0.76, fine) * step(0.12, far) * step(far, 0.34);
 		color = vec3(max(burst - flecks * 0.8, grey));
 	} else {
-		float heart = 1.0 - smoothstep(0.5, 1.0, length(at / vec2(0.78, 0.44)) - (fine - 0.5) * 0.5);
+		float heart = 1.0 - smoothstep(0.5, 1.0, length(at / vec2(0.78, 0.44)) - (fine - 0.5) * 1.1 - (spoke - 0.5) * 0.7);
 		float glow = exp(-max(length(at / vec2(1.3, 0.9)) - 0.35, 0.0) * 3.2);
 		float beam = smoothstep(0.45, 0.72, spoke * 0.6 + fine * 0.4) * (1.0 - smoothstep(0.7, 2.0, far) * 0.5);
-		color = teal * (1.0 - far * 0.35) + cyan * beam * 0.9;
-		color = mix(color, vec3(0.93, 0.97, 1.0), clamp(glow, 0.0, 1.0));
+		color = teal * (1.0 - far * 0.35) + cyan * beam * 0.75 * smoothstep(-0.05, 0.35, at.y);
+		float low = 1.0 - smoothstep(0.1, 0.55, at.y);
+		color = mix(color, mix(vec3(0.7, 0.93, 1.0), warm, low), clamp(glow * glow * 1.1, 0.0, 1.0));
 		color = mix(color, vec3(1.0), heart);
 		// it burns out from the edge, the heart last
 		cover = clamp(left * 1.6 - (1.0 - max(heart, glow)) * (1.0 - left) * 1.6, 0.0, 1.0);
