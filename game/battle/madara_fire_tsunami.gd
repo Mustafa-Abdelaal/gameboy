@@ -274,7 +274,7 @@ func _show() -> void:
 	var them := lerpf(1.0, l.burnt, smoothstep(0.0, 0.45, gone)) * (1.0 - smoothstep(l.burnt_until, l.total_seconds, time))  # tune-ok
 	for i in _shades.size():
 		var shade: Array = _shades[i]
-		(shade[0] as ShaderMaterial).set_shader_parameter(&"amount", float(shade[1]) * (him if shade[2] else them) if standing else 0.0)
+		(shade[0] as ShaderMaterial).set_shader_parameter(&"amount", float(shade[1]) * (him if shade[2] else them) if standing else 0.0)  # tune-ok
 
 
 ## How far the fire has run over the ground: 0 at his feet, 1 when the picture changes to the enemies. It picks up speed.
@@ -293,7 +293,7 @@ func _front() -> float:
 		return lerpf(_distance - l.contact_from, there, clampf((time - l.open_start) / (l.arrive - l.open_start), 0.0, 1.0))  # tune-ok
 	if time < l.roll_start:
 		return there + (time - l.arrive) * l.contact_push
-	return _distance + l.wall_end_beyond * ease(clampf((time - l.roll_start) / (l.break_start - l.roll_start), 0.0, 1.0) * 0.6 + 0.4, 0.5)  # tune-ok
+	return _distance + l.wall_end_beyond * ease(clampf((time - l.roll_start) / (l.break_start - l.roll_start), 0.0, 1.0) * 0.2 + 0.8, 0.5)  # tune-ok
 
 
 ## Gives one sheet of fire its size and its bulge. `grown` = how much of the full wall it is.
@@ -442,7 +442,7 @@ func _show_debris(front: float, width: float, height: float, grown: float) -> vo
 		var z := l.wall_bow * minf(grown * 1.5, 1.0) * (1.0 - x * x)  # tune-ok
 		z += lerpf(-0.8, 1.0, r["born"]) + age * 1.5 if before else -float(r["back"])  # tune-ok
 		if time < l.open_start and float(r["born"]) < 0.75:  # most of them roll along both sides of its foot  # tune-ok
-			var side := signf(x)
+			var side := -1.0 if x < 0.5 else 1.0  # more of them on the side the camera runs on  # tune-ok
 			var along := absf(x)
 			node.position = Vector3(side * width * lerpf(0.15, 0.56, along) + side * age, _floor_y + 0.1 + maxf(y, 0.0) * 0.4, front - along * l.travel_trail * 0.8 + age * 3.0)  # tune-ok
 			node.rotation = Vector3(0, side * 1.1, float(r["spin"]) * age)  # tune-ok

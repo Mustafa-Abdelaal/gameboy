@@ -28,10 +28,10 @@ LOOK = {
     "night_start": fire(STREAM), "night_end": fire(TRAVEL), "travel_start": fire(TRAVEL), "open_start": fire(CONTACT), "open_seconds": 0.35,
     "arrive": fire(HIT), "hold_seconds": round(HOLD / FPS, 3), "roll_start": fire(WALL), "break_start": fire(SINK), "break_seconds": round((HOME - SINK) / FPS, 3),
     "burn_start": fire(SINK - 14), "burn_seconds": round((END - 4 - SINK + 14) / FPS, 3), "burnt_until": fire(HOME - 6), "total_seconds": fire(END),
-    "wall_end_beyond": 4.5, "stream_root": 0.09, "stream_from": 0.4, "stream_to": 1.3, "travel_from": 1.6, "travel_reach": 0.72, "travel_curve": 1.25,
+    "wall_end_beyond": 4.5, "stream_root": 0.09, "stream_from": 0.4, "stream_to": 1.3, "travel_from": 1.6, "travel_reach": 0.5, "travel_curve": 1.25,
     "travel_width_from": 1.2, "travel_width_to": 6.5, "travel_height_from": 1.2, "travel_height_to": 5.0, "travel_trail": 6.0, "travel_glow": 0.6,
     "contact_width": 22.0, "contact_height": 2.0, "contact_from": 13.0, "contact_before": 6.0, "contact_push": 5.0, "sink_height": 0.07, "smoke_height": 6.0, "smoke_amount": 0.7,
-    "burnt": 0.5, "dusk_light": 0.4, "tone_out_seconds": 0.8, "rock_seconds": 0.7, "rock_count": 90, "patch_count": 26, "ember_count": 110,
+    "burnt": 0.5, "dusk_light": 0.4, "tone_out_seconds": 0.8, "rock_seconds": 0.7, "rock_count": 120, "patch_count": 26, "ember_count": 110,
 }
 
 ACTOR, FOES = 0, 3
@@ -41,8 +41,8 @@ CAMERA = [
     (STREAM, ACTOR, ACTOR, -2.3, 2.3, 2.4, 0.6, 0, 1.3, 44, LINEAR),
     (TRAVEL, ACTOR, ACTOR, -2.8, 3.0, 1.5, 0.6, 0, 1.9, 46, LINEAR),
     (TRAVEL, ACTOR, ACTOR, -3.4, 4.0, 0.35, 0.9, 0, 3.4, 60, LINEAR),
-    (148, ACTOR, ACTOR, -5.9, 4.8, 0.35, 1.2, 0, 6.2, 60, LINEAR),
-    (CONTACT, ACTOR, ACTOR, -9.6, 5.8, 0.4, 1.7, 0, 10.4, 60, LINEAR),
+    (146, ACTOR, ACTOR, -4.9, 4.6, 0.35, 1.2, 0, 5.2, 60, LINEAR),
+    (CONTACT, ACTOR, ACTOR, -7.4, 5.6, 0.4, 1.7, 0, 8.2, 60, LINEAR),
     (CONTACT, FOES, ACTOR, 9.4, 0.4, 0.5, 2.0, 0, 2.0, 46, LINEAR),
     (HIT, FOES, ACTOR, 8.8, 0.4, 0.5, 2.1, 0, 2.0, 46, LINEAR),
     (WALL, FOES, ACTOR, 9.4, 0.4, 0.55, 2.0, 0, 2.0, 48, LINEAR),
@@ -72,7 +72,7 @@ CUES = [
     (88, "sfx", MOVE, {"name": "madara_light_stream"}), (HIT - 72, "sfx", MOVE, {"name": "madara_light_run"}), (SINK, "sfx", MOVE, {"name": "madara_light_out"}),
     (-10, "react", FIRST, {"name": "brace"}),
     (0, "impact", FIRST, {"frames": 3}), (0, "hitstop", FIRST, {"tier": "heavy", "frames": HOLD}), (0, "react", FIRST, {"name": "heavy"}),
-    (0, "flash", FIRST, {}), (0, "sfx", FIRST, {"name": "madara_light_hit"}), (0, "jolt", MOVE, {"at": HIT, "amount": 1.0, "frames": 26}),
+    (0, "flash", FIRST, {}), (0, "sfx", FIRST, {"name": "madara_light_hit"}), (0, "jolt", MOVE, {"at": HIT, "amount": 1.4, "frames": 26}),
     (HOLD, "path", FIRST, {"path": ["7 up 0.9 away 1.5 rise", "15 away 2.4 fall", "46 away 2.6", "110 home in_out"]}),
     (GAP, "react", FIRST, {"name": "light"}), (2 * GAP, "react", FIRST, {"name": "light"}),
     (GAP, "sfx", FIRST, {"name": "hit_light"}), (2 * GAP, "sfx", FIRST, {"name": "hit_light"}),
