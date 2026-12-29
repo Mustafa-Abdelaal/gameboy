@@ -227,6 +227,7 @@ CUES = [
     (SET, "sfx", name("mash_ward_set")), (SET, "sfx", name("mash_ward_pulse")), (SET + 0.05, "sfx", name("mash_ward_wave")), (SET, "shake", 'tier = &"light"\namount = 0.35'),
     (SET, "gust", gust("up", 0.7, 0.5)),
     (MARKS, "gust", gust("up", 0.25, 0.4)),  # the last cue of the move: the shields come right after it
+    (MARKS, "number", ""),  # every timeline must have one; it belongs to a hit, and this move has none, so it never plays
 ]
 BEATS = [("knees", 0, 0.26), ("up", 0.26, UP), ("held", UP, DIP), ("set", DIP, SET), ("wave", SET, MARKS), ("contact", MARKS, MARKS), ("return", MARKS, 2.6)]
 COLORS = ["0.35, 0.5, 0.9", "0.9, 0.55, 0.2", "0.2, 0.75, 0.85", "0.9, 0.25, 0.25", "0.6, 0.35, 0.8", "0.35, 0.75, 0.4"]
@@ -239,7 +240,7 @@ def timeline():
         out.append('[sub_resource type="Resource" id="beat_%d"]\nscript = ExtResource("2")\nname = &"%s"\nstart_frame = %d\nend_frame = %d\ncolor = Color(%s, 1)\n' % (i, n, f(a), f(b), COLORS[i % 6]))
     cues = sorted(CUES, key=lambda c: c[0])
     for i, (t, kind, extra) in enumerate(cues):
-        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = 0\n%s' % (i, f(t) - f(MARKS), kind, extra + "\n" if extra else ""))
+        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = %d\n%s' % (i, f(t) - f(MARKS), kind, kind == "number", extra + "\n" if extra else ""))
     refs = lambda word, n: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(n))
     out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_heavy"\nfps = %d\ncontact_frame = %d\nhits_in_turn = true\nbeats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])\n'
                % (FPS, f(MARKS), refs("beat", len(BEATS)), refs("cue", len(cues))))
