@@ -27,21 +27,21 @@ SCENES = {
         ((8.6, -0.3, -3.6), {"own": 8.8, "late": 0.16, "heap": (3.6, 3.0), "slant": 0.4}),
     ]],
     # the first two blows: low clouds beside and behind the enemy, never before it; the second half as big again and leaning the other way
-    "blade_dust_1": ["dust", (11, 8), {"torn_from": 0.5, "torn_to": 1.3, "lump": 1.2, "peaks": 0.5, "sink": 0.25, "climb": 1.0}, 1.38, [
-        ((-3.2, -0.3, 1.6), {"own": 0.7, "heap": (2.2, 3.0), "slant": -0.2}),
-        ((-1.2, -0.3, 4.6), {"own": 4.1, "late": 0.05, "heap": (3.2, 4.4), "slant": 0.25}),
-        ((-2.6, -0.3, -3.6), {"own": 2.2, "late": 0.09, "heap": (2.6, 1.9), "pace": 1.2}),
-        ((3.0, -0.3, 3.4), {"own": 5.3, "late": 0.03, "heap": (1.8, 2.0), "slant": 0.4, "pace": 1.3}),
+    "blade_dust_1": ["dust", (14, 12), {"shoot": 11.0, "bend": 0.6, "torn_from": 0.5, "torn_to": 1.3, "lump": 1.2, "peaks": 0.5, "sink": 0.25, "climb": 1.0}, 1.38, [
+        ((-3.2, -0.3, 1.6), {"own": 0.7, "heap": (2.9, 4.5), "slant": -0.2}),
+        ((-1.2, -0.3, 4.6), {"own": 4.1, "late": 0.05, "heap": (4.2, 6.6), "slant": 0.25}),
+        ((-2.6, -0.3, -3.6), {"own": 2.2, "late": 0.09, "heap": (3.4, 2.8), "pace": 1.2}),
+        ((3.0, -0.3, 3.4), {"own": 5.3, "late": 0.03, "heap": (2.3, 3.0), "slant": 0.4, "pace": 1.3}),
     ]],
-    "blade_dust_2": ["dust", (15, 12), {"torn_from": 0.5, "torn_to": 1.4, "lump": 1.6, "peaks": 0.42, "sink": 0.25, "climb": 1.3}, 1.48, [
-        ((3.8, -0.3, 1.8), {"own": 1.6, "heap": (3.2, 4.6), "slant": 0.2}),
-        ((1.6, -0.3, 5.4), {"own": 5.8, "late": 0.04, "heap": (4.4, 6.8), "slant": 0.3}),
-        ((3.4, -0.3, -4.4), {"own": 3.3, "late": 0.10, "heap": (3.6, 2.6), "slant": -0.4, "pace": 1.15}),
-        ((-3.4, -0.3, 4.0), {"own": 7.7, "late": 0.02, "heap": (2.2, 2.6), "slant": -0.4, "pace": 1.3}),
+    "blade_dust_2": ["dust", (20, 17), {"shoot": 11.0, "bend": 0.6, "torn_from": 0.5, "torn_to": 1.4, "lump": 1.6, "peaks": 0.42, "sink": 0.25, "climb": 1.3}, 1.48, [
+        ((3.8, -0.3, 1.8), {"own": 1.6, "heap": (4.0, 6.7), "slant": 0.2}),
+        ((1.6, -0.3, 5.4), {"own": 5.8, "late": 0.04, "heap": (5.5, 9.9), "slant": 0.3}),
+        ((3.4, -0.3, -4.4), {"own": 3.3, "late": 0.10, "heap": (4.5, 3.8), "slant": -0.4, "pace": 1.15}),
+        ((-3.4, -0.3, 4.0), {"own": 7.7, "late": 0.02, "heap": (2.8, 3.8), "slant": -0.4, "pace": 1.3}),
     ]],
     # walls to the left and the right, open in the middle: the giant and the enemy stay in the picture. The left one is broad and
     # leans out, the right one is a tall narrow one with a low one before it that is gone first
-    "blade_dust": ["dust", (30, 28), {"torn_from": 0.6, "torn_to": 1.6, "sink": 0.2, "lump": 2.6, "peaks": 0.2, "climb": 2.2, "edge": 1.9, "shoot": 10.0}, 1.98, [
+    "blade_dust": ["dust", (30, 28), {"torn_from": 0.6, "torn_to": 1.6, "sink": 0.2, "lump": 1.9, "bend": 0.45, "peaks": 0.2, "climb": 2.2, "edge": 1.9, "shoot": 10.0}, 1.98, [
         ((-16.0, -0.3, -3.5), {"own": 0.3, "late": 0.08, "heap": (9.5, 19.0), "slant": -0.25}),
         ((-9.6, -0.3, -1.8), {"own": 1.1, "late": 0.01, "heap": (5.2, 13.0), "slant": -0.35, "pace": 1.1}),
         ((-6.2, -0.3, 1.6), {"own": 2.7, "late": 0.05, "heap": (3.2, 4.4), "slant": -0.5, "pace": 1.35}),
@@ -62,9 +62,9 @@ SCENES = {
     "rise_rocks": ["stones", None, {"clear": 1, "sink_from": 0.75, "sink_to": 1.05}, 1.3, [
         ((0, 0, -4.8), [3, 16, (1.6, 4.4), (0.10, 0.50), (3.5, 8.0), (1.0, 4.0)])]],
     "blade_rocks_1": ["stones", None, {"sink_from": 0.85, "sink_to": 1.1}, 1.38, [
-        ((0, 0, 0.4), [5, 16, (0.9, 2.2), (0.07, 0.34), (3.5, 7.0), (1.5, 4.5)])]],
+        ((0, 0, 0.4), [5, 22, (0.9, 2.2), (0.08, 0.46), (5.0, 9.0), (2.0, 5.5)])]],
     "blade_rocks_2": ["stones", None, {"sink_from": 1.05, "sink_to": 1.35}, 1.7, [
-        ((0, 0, 0.4), [8, 26, (1.1, 3.0), (0.09, 0.55), (4.5, 9.5), (2.0, 6.0)])]],
+        ((0, 0, 0.4), [8, 34, (1.1, 3.0), (0.09, 0.70), (5.0, 10.5), (2.2, 6.5)])]],
     "blade_rocks_3": ["stones", None, {"clear": 1, "sink_from": 0.5, "sink_to": 0.74}, 1.7, [
         ((0, 0, 0.4), [13, 58, (1.8, 5.4), (0.09, 1.05), (5.0, 11.5), (2.5, 7.0)])]],
     # the ground breaks open in a ring round the enemy and closes again
