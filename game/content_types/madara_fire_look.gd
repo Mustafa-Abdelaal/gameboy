@@ -21,6 +21,43 @@ extends Resource
 ## How far the middle of the wall runs ahead of its edges, and how far its crest hangs over.
 @export var wall_bow: float = 3.0  # tune-ok
 @export var wall_lean: float = 2.0  # tune-ok
+## The stream from his mouth to the floor: how thick it is at his mouth, and at its end when it leaves and when it is widest (radius, metres).
+@export var stream_root: float = 0.09  # tune-ok
+@export var stream_from: float = 0.4  # tune-ok
+@export var stream_to: float = 1.3  # tune-ok
+@export_group("Over the ground")
+## The fire runs from `travel_from` metres ahead of him to `travel_reach` of the way to the enemies, from `travel_start` to `open_start`,
+## and grows on the way. `travel_curve` above 1 = it picks up speed. `travel_trail`: how far its sides reach back, in metres.
+@export var travel_start: float = 0.8  # tune-ok
+@export var travel_from: float = 1.6  # tune-ok
+@export_range(0.1, 1.0) var travel_reach: float = 0.72  # tune-ok
+@export var travel_curve: float = 1.25  # tune-ok
+@export var travel_width_from: float = 1.2  # tune-ok
+@export var travel_width_to: float = 9.0  # tune-ok
+@export var travel_height_from: float = 1.2  # tune-ok
+@export var travel_height_to: float = 5.0  # tune-ok
+@export var travel_trail: float = 6.0  # tune-ok
+## How strongly the fire lights the arena while it runs, against the full wall (1).
+@export_range(0.0, 1.0) var travel_glow: float = 0.6  # tune-ok
+## Then it stands over the enemies, seen from their side: how large it is as that picture begins, how many metres before them it stops,
+## for how long nothing moves on the hit, and how many metres a second it comes on after that.
+@export var contact_width: float = 24.0  # tune-ok
+@export var contact_height: float = 9.0  # tune-ok
+## Metres before the enemies where the wave stands when the camera cuts to their side.
+@export var contact_from: float = 11.0  # tune-ok
+@export var contact_before: float = 3.0  # tune-ok
+@export var hold_seconds: float = 0.083  # tune-ok
+@export var contact_push: float = 5.0  # tune-ok
+## From here (the next cut) the wall burns over the enemies. Like all times after `arrive` it does not count `hold_seconds`.
+@export var roll_start: float = 1.9  # tune-ok
+@export_group("Going out")
+## The share of its height that is left when the wall has sunk.
+@export_range(0.01, 1.0) var sink_height: float = 0.12  # tune-ok
+@export var smoke_height: float = 6.0  # tune-ok
+@export_range(0.0, 1.0) var smoke_amount: float = 0.7  # tune-ok
+## How dark the burnt enemies stay, and until when.
+@export_range(0.0, 1.0) var burnt: float = 0.5  # tune-ok
+@export var burnt_until: float = 3.4  # tune-ok
 @export_group("Timing")
 ## First a small flame at the lips, which grows to `breath_radius` metres, then bursts to `burst_radius`: enough to fill
 ## the close-up. `breath_speed`: how fast its tongues run outward.
@@ -64,11 +101,15 @@ extends Resource
 @export_range(0.0, 2.0) var tone_saturation: float = 1.5  # tune-ok
 ## Only colours brighter than this glow.
 @export_range(0.0, 4.0) var tone_glow_threshold: float = 2.2  # tune-ok
+## The share of the arena's light that is left while the fire burns.
+@export_range(0.0, 1.0) var dusk_light: float = 0.6  # tune-ok
 @export var tone_in_seconds: float = 0.2  # tune-ok
 @export var tone_out_seconds: float = 0.6  # tune-ok
 @export_group("Around the wall")
 ## Flat rock scraps thrown along the foot of the wall, and long pale streaks that shoot outward.
 @export var rock_count: int = 40  # tune-ok
+## How often each scrap is torn up again, in seconds.
+@export var rock_seconds: float = 0.9  # tune-ok
 @export var streak_count: int = 12  # tune-ok
 @export var patch_count: int = 14  # tune-ok
 @export var ember_count: int = 70  # tune-ok
@@ -104,6 +145,19 @@ func validate() -> Array[String]:
 		out.append("madara fire %s: the breath needs lengths above 0 and a burst larger than the small flame" % id)
 	if breath_seconds + burst_seconds > jet_start or jet_start > open_start:
 		out.append("madara fire %s: the breath bursts before the jet starts, and the jet starts before the wall opens" % id)
+	if stream_root <= 0.0 or stream_from <= 0.0 or stream_to < stream_from:
+		out.append("madara fire %s: the stream must be thicker than 0 and must not get narrower" % id)
+	if travel_start < jet_start or travel_start >= open_start or roll_start < arrive or roll_start >= break_start:
+		out.append("madara fire %s: the fire runs after the jet leaves and before the wall opens, and rolls over the enemies between arrive and break_start" % id)
+	if minf(minf(travel_width_from, travel_width_to), minf(travel_height_from, travel_height_to)) <= 0.0 or minf(contact_width, contact_height) <= 0.0 \
+			or travel_curve <= 0.0 or travel_trail <= 0.0 or rock_seconds <= 0.0 or smoke_height <= 0.0:
+		out.append("madara fire %s: the running fire, the smoke and rock_seconds need sizes above 0" % id)
+	if contact_from < contact_before:
+		out.append("madara fire %s: contact_from has to be at least contact_before" % id)
+	if hold_seconds < 0.0 or hold_seconds > 0.2 or contact_push < 0.0:  # tune-ok
+		out.append("madara fire %s: the stop on the hit is 0 to 0.2 seconds, contact_push not below 0" % id)
+	if burnt_until < break_start or burnt_until >= total_seconds:
+		out.append("madara fire %s: burnt_until lies between break_start and total_seconds" % id)
 	if arrive <= open_start or arrive >= break_start:
 		out.append("madara fire %s: the wall must reach the enemies after it opens and before it breaks" % id)
 	if open_start > break_start or break_start + break_seconds > total_seconds or burn_start + burn_seconds > total_seconds:

@@ -70,6 +70,13 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **More turn = Y on Hips, Spine and Chest in the `over` recipe,** a little back in the wait and further through on the hit, with the opposite Y on Head so he keeps looking at the enemy.
 - **A sprint becomes a calm run** with -8, -10 and -8 degrees on Hips, Spine and Chest, +18 on Head, and the arms hanging low (`Arms_HangLoose`). The legs stay as they were.
 
+**Madara's light, round 1 (29 December): the fire's missing middle.** Table: `docs/plans/madara-moves.md`; one script writes fire, camera, sounds and hits: `pipeline/madara/light/build.py`.
+- **The hits landed 0.87 s before the fire did:** `content/clip_marks/<hero>.tres` overrides the timeline's `contact_frame`. Move the marks whenever you move the blow.
+- **Seen from the enemies' side, the wave must stay behind them** (it stops 6 m short until the hit) and they fly toward the camera. Any closer and the fire covers the very people it hits.
+- **Racing beside a fire: put the camera ahead of its front and make the fire narrow** (6.5 m). Beside or behind it the picture is only orange. Keep the front clear of a big boss until the hit, or the hit seems to come early.
+- **A fire drawn on a flat sheet shows the sheet's straight edges when it sinks.** Leave room above and beside the flames and fray the edge in the shader (`madara_fire_wall.gdshader`).
+- **To see a move's real length, film it against `flame_reaver` alone:** he neither breaks nor blocks. Each weakness break adds about 0.5 s of slow motion.
+
 **Jotaro's basic, run 1 (29 December): one plain punch.** Join file: `pipeline/jotaro/recipes/Jotaro_Basic_Punch.move.json`.
 - **Take the wind-up of one clip and the blow of another,** and put the change on the held pose, where nobody sees it. `blend` counts AFTER its own part.
 - **Stock punches bring a boxer's guard:** both fists at the face, also on landing. An `arms` recipe with the left arm alone, or both hanging, takes it away (`Arms_LeftAtChest`, `Arms_HangLoose`).

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds Madara_Light_GreatFire into madara_anims.res: his light "Great Fire Annihilation", exactly to the frames of the
-## table in docs/plans/madara-moves.md (60 a second, 0 = the fire reaches the enemies). It starts and ends in his idle, so
+## table in docs/plans/madara-moves.md (60 a second; its frame 0 is frame 130 of the move, where the fire reached the enemies before 29 December). It starts and ends in his idle, so
 ## nothing pops; for the blow he sinks into his knees with his feet where they stood. Three signs with both hands (the fan stands beside him by itself, a `steer` cue), the last one before
 ## his mouth; the head goes far back for the breath, snaps forward, he blows, straightens and takes the fan again.
 ## Animation, not gameplay. It writes the finger bones itself; grip_fingers.gd leaves this clip alone.
@@ -11,7 +11,7 @@ const DIR := "res://assets/characters/madara/"
 const CLIP := &"Madara_Light_GreatFire"
 const FPS := 60.0
 const START := -130.0
-const END := 98.0
+const END := 182.0
 const FINGERS := ["Thumb", "Index", "Middle", "Ring", "Little"]
 ## The right hand round the fan, as grip_fingers.gd closes it.
 const GRIP := [0.7, 0.85, 0.85, 0.85, 0.85]
@@ -26,21 +26,21 @@ const HANDS := [
 	{"from": -83, "to": -62, "by": "chest", "at": Vector3(0.08, -0.24, 0.2), "fingers": Vector3(-0.6, 0.62, 0.5), "palm": Vector3(-0.7, -0.3, -0.6), "curl": [0.0, 0.05, 0.15, 0.3, 0.35]},
 	{"from": -63, "to": -39, "by": "chest", "at": Vector3(0.27, -0.4, 0.06), "fingers": Vector3(0.1, -0.75, 0.65), "palm": Vector3(-0.95, 0.0, 0.1), "curl": [0.7, 0.9, 0.92, 0.95, 0.95]},
 	# Hands hang low while he shows his smirk (the idle holds one up in front of the mouth); the idle takes over last.
-	{"from": 46, "to": 76, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
-	{"from": 70, "to": 98, "free": true},
+	{"from": 100, "to": 132, "by": "chest", "at": Vector3(0.25, -0.5, 0.02), "fingers": Vector3(0.05, -1.0, 0.1), "palm": Vector3(-1.0, 0.0, 0.0), "curl": [0.2, 0.3, 0.35, 0.4, 0.45]},
+	{"from": 128, "to": 168, "free": true},
 ]
 ## Degrees forward (+) or back (-) of the back and of neck and head together, at frames; the way between two rows is eased.
-const BACK := [[-130, 0], [-114, 4], [-98, 1], [-82, 9], [-66, -25], [-57, -30], [-48, 17], [-34, 29], [-20, 17], [-4, 30], [12, 18], [28, 28], [50, 14], [72, -4], [88, 2], [98, 0]]
-const HEAD := [[-130, 0], [-116, 6], [-100, 2], [-88, 12], [-81, 9], [-67, -38], [-57, -45], [-49, 8], [-41, -8], [-28, -19], [-14, -8], [2, -21], [18, -8], [34, -18], [50, -7], [66, 4], [82, -5], [98, 0]]
+const BACK := [[-130, 0], [-114, 4], [-98, 1], [-82, 9], [-66, -25], [-57, -30], [-48, 17], [-28, 34], [-16, 24], [-4, 32], [12, 18], [28, 28], [46, 18], [62, 31], [80, 20], [98, 29], [118, 14], [138, -4], [160, 2], [182, 0]]
+const HEAD := [[-130, 0], [-116, 6], [-100, 2], [-88, 12], [-81, 9], [-67, -38], [-57, -45], [-49, 8], [-41, -8], [-28, -19], [-14, -8], [2, -21], [18, -8], [34, -18], [50, -7], [66, -19], [82, -8], [98, -18], [116, -5], [138, 4], [160, -3], [182, 0]]
 ## The head turned to his left (+) or right (-): it looks at the fan as he takes it, then back at the enemies.
-const LOOK := [[-130, 0], [-122, -9], [-108, 2], [-92, -2], [-70, 0], [-40, 0], [-24, 5], [-6, -5], [12, 5], [30, -5], [48, 0], [64, -10], [82, 5], [98, 0]]
+const LOOK := [[-130, 0], [-122, -9], [-108, 2], [-92, -2], [-70, 0], [-40, 0], [-24, 5], [-6, -5], [12, 5], [30, -5], [48, 4], [66, -5], [84, 4], [104, 0], [132, -9], [158, 4], [182, 0]]
 ## The chest turned to his left (+) or right (-): he rocks in the blow, and is never quite still between two signs.
-const TWIST := [[-130, 0], [-118, -5], [-101, 5], [-82, -4], [-62, 3], [-46, -3], [-28, 6], [-10, -6], [8, 6], [26, -5], [46, 3], [66, -5], [84, 3], [98, 0]]
+const TWIST := [[-130, 0], [-118, -5], [-101, 5], [-82, -4], [-62, 3], [-46, -3], [-28, 6], [-10, -6], [8, 6], [26, -5], [46, 5], [64, -6], [82, 6], [100, -5], [120, 3], [142, -4], [164, 3], [182, 0]]
 ## How far the hands float (metres), and how many times a second: a hand held out is never still.
 const FLOAT := [0.009, 0.75]
 ## How far the hips sink (metres) and how far they go back, while the feet stay: he braces himself behind the blow.
-const SINK := [[-130, 0.0], [-114, 0.012], [-98, 0.0], [-82, 0.02], [-68, -0.004], [-58, 0.01], [-34, 0.2], [-16, 0.15], [0, 0.22], [16, 0.15], [32, 0.2], [80, 0.0], [98, 0.0]]
-const SHIFT := [[-130, 0.0], [-112, 0.012], [-92, -0.006], [-78, 0.012], [-57, -0.05], [-34, -0.08], [-14, -0.02], [2, -0.1], [18, -0.03], [36, -0.08], [80, 0.0], [98, 0.0]]
+const SINK := [[-130, 0.0], [-114, 0.012], [-98, 0.0], [-82, 0.02], [-68, -0.004], [-58, 0.01], [-28, 0.26], [-14, 0.2], [0, 0.24], [16, 0.17], [32, 0.22], [50, 0.17], [66, 0.24], [82, 0.18], [98, 0.22], [142, 0.0], [182, 0.0]]
+const SHIFT := [[-130, 0.0], [-112, 0.012], [-92, -0.006], [-78, 0.012], [-57, -0.05], [-34, -0.08], [-14, -0.02], [2, -0.1], [18, -0.03], [36, -0.08], [52, -0.03], [66, -0.1], [84, -0.03], [100, -0.07], [142, 0.0], [182, 0.0]]
 ## Frames each part comes after the one below it: the move runs up through him like a wave instead of all at once.
 const LATE := {"Spine": -2.0, "Chest": 0.0, "UpperChest": 1.5, "Neck": 1.0, "Head": 3.0}
 
@@ -125,7 +125,7 @@ func _act(frame: float) -> void:
 
 ## The frame a part is at: a little behind the others, and together again at the end of the clip.
 static func _late(part: String, frame: float) -> float:
-	return frame - LATE[part] * (1.0 - smoothstep(80.0, END, frame))
+	return frame - LATE[part] * (1.0 - smoothstep(150.0, END, frame))
 
 
 ## A smooth curve through the rows: it slows only where the move turns round, and never swings past a row.

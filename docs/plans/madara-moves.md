@@ -35,6 +35,21 @@ The owner asked for the anime's order: the camera goes to his face for the signs
 | Full frame of fire (26 to 60) | 4:58.62: only fire, many small lobes bursting from the middle of the floor, pale streaks, fine texture | Closer view with the enemies black inside the same big lobes, streaks and rock scraps |
 | After (60 to 86, then back to the battle) | cut to the victims | Smirk, the wall breaks up, the battle display comes back |
 
+### Shot table of the light with its middle and its ending (29 December, round 1)
+
+Everything up to the fire filling his face shot (move frames 0 to 102) stays. New after that; at most 5.2 s in all. Frames here count from the start of the move, 60 a second. Reference: `inbox/madara/footage/clips/fire_anime.mp4`, times are seconds in that clip.
+
+**The one line:** he breathes in (body goes back) → his head snaps down and the flame fills the picture → that same flame leaves as a stream that keeps getting wider → where it lands it runs over the ground as wide as he is, and grows → the wave stands over the enemies and hits: the picture stops → they fly back, the wall burns over them → the wall sinks to low flames and leaves them burnt and staggering → home.
+
+| Shot, frames | Reference | What carries over the cut | Which two of three do the work | Light on him and on them |
+|---|---|---|---|---|
+| Stream, 102 to 124 (0.37 s) | 5.8 to 6.4: from above, crouched, white-hot jet, ground blown out | the yellow that filled the picture | the stream grows from a hand wide to wider than he is; the camera sinks along it toward the ground | he is lit from the front, the ground white-hot, the rest near-black |
+| Travel, 124 to 168 (0.73 s) | 7.7 to 8.9: camera races along the foot of the fire, dark rocks and pale streaks fly past | the way the stream runs across the picture | the camera races low beside the front; the fire grows from as wide as he is to a wave | arena in dusk, the ground ahead of the fire lit orange |
+| Contact, 168 to 197 (0.48 s) | none in the anime (it cuts to a drawing in black and white at 10.2); the drawing is on our hit | the front keeps coming, now at us | the wave fills the horizon; the enemies are thrown toward the camera; the picture stops 6 frames on the hit at 182 | enemies are black against it, burning rim |
+| Wall, 197 to 238 (0.68 s) | 6.5 to 7.5 and 8.9 to 10.1: small black shape before a wall | the enemies still flying back | the camera moves past him toward them; the wall billows; hits 2, 3, 4 at 198, 214, 230 knock them | he is black against the wall, then leaves the picture |
+| Dying down, 238 to 292 (0.9 s), same shot | none in the anime | no cut | the wall sinks to low flames, then smoke and embers; the enemies fold and catch themselves; the camera slows and stays | the fire's light goes out slowly, the enemies stay sooty and get their colours back |
+| Home, 292 to 312 | none | no cut | the camera eases back to its place for a turn | normal arena |
+
 ## Heavy: the half-body Susanoo (4.0 s, one enemy)
 
 Frame 0 is the first blade. Rhythm: **one, one, two together.** Damage numbers at 0, 32, and two at 84; each beat is worth more than the last, total damage as today.
