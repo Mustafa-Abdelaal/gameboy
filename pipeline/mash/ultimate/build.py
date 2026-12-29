@@ -335,7 +335,7 @@ CUES = [
     (START - 0.02, "clip", name("custom/" + CLIP)),
     (START, "fx_schedule", name("mash_ultimate_camelot")), (START, "fx_schedule", name("mash_ultimate_white")), (START, "camera_move", name("mash_ult_camelot")), (START, "hide", ALLIES),
     (START, "face", face("focused", "target")), (START + 0.1, "banner", name("in")), (1.0, "banner", name("out")),
-    (0.15, "sfx", name("mash_ult_glow")), (0.5, "gust", gust("up", 0.4, 1.4)), (1.3, "sfx", name("mash_vo_ult")),
+    (0.15, "sfx", name("mash_ult_glow")), (0.5, "gust", gust("up", 0.4, 1.0)), (1.3, "sfx", name("mash_vo_ult")),
     (SHOUT, "face", face("shout", "target")), (SHOUT, "gust", gust("away", 0.8, 0.8)),
     (RAISE, "face", face("focused", "target")), (3.3, "sfx", name("swing_heavy")), (3.4, "gust", gust("up", 0.6, 0.6)),
     (3.95, "sfx", name("mash_vo_ult_name")), (3.95, "face", face("shout", "target")),
@@ -344,7 +344,7 @@ CUES = [
     (CIRCLE, "sfx", name("mash_ult_circle")), (CIRCLE, "gust", gust("away", 0.9, 0.9)),
     (WALLS - 0.5, "sfx", name("mash_ult_rise")), (TOWERS_STAND, "sfx", name("mash_ult_stand")), (WALLS_STAND + 0.2, "sfx", name("mash_ult_stones")),
     (8.9, "sfx", name("mash_ult_light")),
-    (HOME, "show", ALLIES), (HOME, "lights_up", ""), (HOME, "return", ""), (HOME, "camera_shot", name("idle")),
+    (HOME, "number", ""), (HOME, "show", ALLIES), (HOME, "lights_up", ""), (HOME, "return", ""), (HOME, "camera_shot", name("idle")),
 ]
 BEATS = [("brace", 0, SHOUT), ("shout", SHOUT, RAISE), ("raise", RAISE, PLANT), ("plant", PLANT, CIRCLE), ("circle", CIRCLE, WALLS), ("walls", WALLS, GATE), ("gate", GATE, HOME), ("contact", HOME, HOME), ("return", HOME, HOME + 0.7)]
 COLORS = ["0.35, 0.5, 0.9", "0.9, 0.55, 0.2", "0.2, 0.75, 0.85", "0.9, 0.25, 0.25", "0.6, 0.35, 0.8", "0.35, 0.75, 0.4"]
@@ -357,7 +357,7 @@ def timeline():
         out.append('[sub_resource type="Resource" id="beat_%d"]\nscript = ExtResource("2")\nname = &"%s"\nstart_frame = %d\nend_frame = %d\ncolor = Color(%s, 1)\n' % (i, n, f(a), f(b), COLORS[i % 6]))
     cues = sorted(CUES, key=lambda c: c[0])
     for i, (t, kind, extra) in enumerate(cues):
-        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = 0\n%s' % (i, f(t) - f(HOME), kind, extra + "\n" if extra else ""))
+        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = %d\n%s' % (i, f(t) - f(HOME), kind, kind == "number", extra + "\n" if extra else ""))
     refs = lambda word, n: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(n))
     out.append('[resource]\nscript = ExtResource("1")\nid = &"mash_ultimate"\nfps = %d\ncontact_frame = %d\nhits_in_turn = true\nbeats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])\n'
                % (FPS, f(HOME), refs("beat", len(BEATS)), refs("cue", len(cues))))
