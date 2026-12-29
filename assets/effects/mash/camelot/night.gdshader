@@ -1,5 +1,5 @@
 shader_type spatial;
-// The dark round Mash while Lord Camelot is called: black, with a blue lift over the horizon, a few stars and, for the shout, speed lines.
+// The dark round Mash while Lord Camelot is called: black, with a blue lift over the horizon and, for the shout, speed lines.
 render_mode unshaded, cull_front, shadows_disabled, fog_disabled, depth_draw_opaque;
 
 uniform float lift = 0.0;     // how much dark blue stands in the sky
@@ -18,10 +18,8 @@ float hash(vec2 p) {
 
 void fragment() {
 	vec3 d = normalize(way);
-	float up = smoothstep(-0.05, 0.75, d.y);
-	vec3 colour = mix(vec3(0.004, 0.022, 0.085), vec3(0.035, 0.012, 0.09), violet) * lift * mix(0.45, 1.0, up) * 2.0;
-	vec2 cell = floor(d.xy * 90.0 + d.zz * 37.0);
-	colour += vec3(0.4, 0.6, 1.0) * step(0.996, hash(cell)) * lift * 0.25 * up;
+	float up = smoothstep(0.0, 0.7, d.y);
+	vec3 colour = mix(vec3(0.004, 0.022, 0.085), vec3(0.035, 0.012, 0.09), violet) * lift * up * 2.4;
 	if (streaks > 0.0) {
 		float turn = atan(d.x, d.z);
 		float row = floor(d.y * 150.0);

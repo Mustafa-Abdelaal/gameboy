@@ -81,7 +81,7 @@ void fragment() {
 	if (turn_of_block > formed) {
 		discard;
 	}
-	EMISSION = mix(vec3(0.05, 0.45, 1.0), vec3(1.3, 1.5, 1.6), smoothstep(2.2, 0.4, formed - turn_of_block)) * smoothstep(3.0, 0.3, formed - turn_of_block);
+	EMISSION = mix(vec3(0.02, 0.3, 0.9), vec3(0.75, 1.05, 1.3), smoothstep(1.4, 0.2, formed - turn_of_block)) * smoothstep(3.0, 0.2, formed - turn_of_block);
 	ALBEDO = colour * tint;
 	ROUGHNESS = 1.0;
 }
