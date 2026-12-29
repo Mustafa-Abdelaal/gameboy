@@ -1,11 +1,11 @@
 {"parts": [
   {"clip": "imported/Idle_Calm", "to": 0.1, "blend": 0.2},
-  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.625, "speed": 1.17, "blend": 0},
-  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.606, "speed": 1.17, "blend": 0.167},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.625, "speed": 1.17, "arms": "Arms_HangLoose", "blend": 0},
+  {"clip": "imported/Shared_hsr_male_FastRun", "from": 0.02, "to": 0.606, "speed": 1.17, "arms": "Arms_HangLoose", "blend": 0.167},
   {"clip": "imported/Shared_stock_Stock_Hook_Punch", "from": 0.417, "to": 0.45, "floor": true, "arms": "Arms_HangLoose", "blend": 0.15},
   {"clip": "imported/Shared_stock_Stock_Hook_Punch", "from": 0.6, "to": 0.7, "arms": "Arms_LeftAtChest", "blend": 0},
   {"clip": "imported/Shared_stock_Stock_Hook_Punch", "from": 0.703, "to": 0.768, "speed": 0.16, "planned_speed": 0.16, "arms": "Arms_LeftAtChest", "blend": 0.15},
-  {"clip": "imported/Shared_ual1_Punch_Cross", "from": 0.235, "to": 0.27, "arms": "Arms_LeftAtChest", "blend": 0},
-  {"clip": "imported/Shared_ual1_Punch_Cross", "from": 0.285, "to": 0.455, "speed": 0.92, "arms": "Arms_LeftAtChest", "blend": 0.067},
+  {"clip": "imported/Shared_ual1_Punch_Cross", "from": 0.235, "to": 0.27, "arms": "Arms_StraightRight", "blend": 0},
+  {"clip": "imported/Shared_ual1_Punch_Cross", "from": 0.285, "to": 0.455, "speed": 0.92, "arms": "Arms_StraightRight", "blend": 0.067},
   {"clip": "imported/Idle_Calm", "to": 0.27}
 ], "over": "Jotaro_Basic_Punch_weight"}
