@@ -26,25 +26,9 @@
     -12,
     148
    ],
-   "t": 3.0,
-   "out": "/tmp/claude-1000/s/898378251367/scratchpad/madara_splash/full.png",
-   "bones": {
-    "Head": [
-     -6,
-     0,
-     0
-    ],
-    "RightUpperArm": [
-     -30,
-     0,
-     -20
-    ],
-    "RightLowerArm": [
-     -45,
-     0,
-     0
-    ]
-   }
+   "t": 4.0,
+   "out": "/tmp/claude-1000/s/009623959496/scratchpad/mad/splash.png",
+   "bones": {}
   }
  ]
 }

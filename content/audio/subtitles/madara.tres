@@ -49,7 +49,7 @@ key = &"madara_vo_ult_second"
 speaker = "Madara"
 color = Color(0.92, 0.36, 0.3, 1)
 lines = {
-"madara_second_one": "Now, what will you do about the second one?"
+"madara_second_one_anime": "And what will you do about the second one?"
 }
 
 [sub_resource type="Resource" id="vo_madara_vo_hurt"]

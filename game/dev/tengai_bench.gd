@@ -7,6 +7,7 @@ extends Node3D
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const HERO := "res://content/characters/madara.tres"
 const ENEMY := "res://content/enemies/%s.tres"
+const LIGHT := "res://content/lighting/madara_ultimate.tres"
 const SET := "res://content/presentation/stage_sets/madara_tengai.tscn"
 
 @export var stage: StageData
@@ -34,7 +35,7 @@ func _ready() -> void:
 	var light := LightingDirector.new()
 	add_child(light)
 	light.bind(env, sun, root)
-	light.set_base(stage.lighting)
+	light.set_base(load(LIGHT))
 	var camera := Camera3D.new()
 	add_child(camera)
 	camera.make_current()

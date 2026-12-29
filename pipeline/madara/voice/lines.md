@@ -3,7 +3,8 @@
 Read by `tools/voice/voice.sh madara ...` (how: `.claude/skills/voice-lines/SKILL.md`). **He speaks Japanese** (voice actor
 Naoya Uchida); the subtitles are English and say what the Japanese says. He is calm, deep, bored and superior; he never
 shouts and never sounds tired (`pipeline/madara/briefs/Madara_design.md`). Most lines are **real recordings**
-(`real:<clip>[words]`); only the two that have no real line are spoken by the voice model. Only rows that start with
+(`real:<clip>[words]`); only the one that has no real line is spoken by the voice model. The ultimate's
+second line is cut from the anime scene itself (`inbox/madara/footage/voice/1_second_meteor_voice_only.wav`, 2.05 to 3.80 s). Only rows that start with
 `V |`, `R |`, `K |` or `L |` count.
 
 V: the hero. Folder with his real clips (`<n>_audio.wav` + `<n>_metadata.json` with the words), skin, colour of the subtitle,
@@ -47,7 +48,7 @@ L | madara_end_it | madara_vo_heavy | amused | Let me put an end to it. | 0.7-2.
 L | madara_blow_away | madara_vo_heavy | amused | I will blow you away. | 0.9-2.0 | real:106[消し飛ばしてやる]
 L | madara_shatter | madara_vo_heavy | amused | Shatter. | 0.5-1.5 | real:107[砕け散れ]
 L | madara_fall | madara_vo_ult_fall | amused | Tengai Shinsei. | 0.8-1.8 | real:102[天碍震星]
-L | madara_second_one | madara_vo_ult_second | amused | Now, what will you do about the second one? | 1.0-2.6 | さて、二つ目はどうする？ / さあ、二発目はどうする？ / 二つ目は、どうする？
+L | madara_second_one_anime | madara_vo_ult_second | amused | And what will you do about the second one? | 1.0-2.6 | real:1_second_meteor_voice_only
 L | madara_oh | madara_vo_hurt | amused | Oh? | 0.3-1.4 | real:202[ほう]
 L | madara_not_bad | madara_vo_hurt | amused | Oh, not bad. | 1.0-2.4 | real:103[なかなかやるな]
 L | madara_you_wretch | madara_vo_hurt_heavy | amused | Why, you... | 0.8-2.2 | real:108[こやつめ]

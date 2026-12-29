@@ -68,7 +68,15 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/walk_side.tres" id="walk_side"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/gintoki_ult.tres" id="gintoki_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/mash_ult_wall.tres" id="mash_ult_wall"]
-[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult.tres" id="madara_ult"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_sign.tres" id="madara_ult_sign"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_face.tres" id="madara_ult_face"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_dust.tres" id="madara_ult_dust"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_tilt.tres" id="madara_ult_tilt"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_land.tres" id="madara_ult_land"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_second.tres" id="madara_ult_second"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_gap.tres" id="madara_ult_gap"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_crack.tres" id="madara_ult_crack"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_ult_crash.tres" id="madara_ult_crash"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_basic_face.tres" id="madara_basic_face"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_basic_walk.tres" id="madara_basic_walk"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/madara_light.tres" id="madara_light"]
@@ -149,7 +157,15 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"opening": ExtResource("38"),
 &"alice_ult": ExtResource("alice_ult"),
 &"gintoki_ult": ExtResource("gintoki_ult"),
-&"madara_ult": ExtResource("madara_ult"),
+&"madara_ult_sign": ExtResource("madara_ult_sign"),
+&"madara_ult_face": ExtResource("madara_ult_face"),
+&"madara_ult_dust": ExtResource("madara_ult_dust"),
+&"madara_ult_tilt": ExtResource("madara_ult_tilt"),
+&"madara_ult_land": ExtResource("madara_ult_land"),
+&"madara_ult_second": ExtResource("madara_ult_second"),
+&"madara_ult_gap": ExtResource("madara_ult_gap"),
+&"madara_ult_crack": ExtResource("madara_ult_crack"),
+&"madara_ult_crash": ExtResource("madara_ult_crash"),
 &"madara_basic_face": ExtResource("madara_basic_face"),
 &"madara_basic_walk": ExtResource("madara_basic_walk"),
 &"madara_light": ExtResource("madara_light"),
