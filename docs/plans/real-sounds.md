@@ -69,6 +69,7 @@ the installed game, and no other real reload sound was collected.
 | `archer_layer_pierce` | crack on the pierce | `archer/sfx/Ev_sfx_avatar_archer_Skill01_Hit_05.ogg` | Star Rail `Ev_sfx_avatar_archer_Skill01_Hit_05` |
 | `archer_ult_hit` | ultimate: final hit | `archer/sfx/Ev_sfx_avatar_archer_Skill01_Hit_06.ogg` | Star Rail `Ev_sfx_avatar_archer_Skill01_Hit_06` |
 | `archer_ult_converge` | ultimate: blades close in | `archer/sfx/Ev_sfx_avatar_archer_Skill02_02.ogg` | Star Rail `Ev_sfx_avatar_archer_Skill02_02` |
+| `archer_layer_ult_deep` | ultimate: deep layer under the third wave | `saber/sfx/Ev_sfx_avatar_ultra_skill_hit_seele_02.ogg` | Star Rail `Ev_sfx_avatar_ultra_skill_hit_seele_02` |
 | `archer_ult_mark` | ultimate: target marked | `sfx/ui/Ev_sfx_ui_click_battlePass_lightCone_select_01.ogg` | Star Rail `Ev_sfx_ui_click_battlePass_lightCone_select_01` |
 | `archer_layer_mark_glass` | glassy tick on the mark | `archer/sfx/Ev_sfx_avatar_skill_cast_hit_yanqing_01.ogg` | Star Rail `Ev_sfx_avatar_skill_cast_hit_yanqing_01` |
 
