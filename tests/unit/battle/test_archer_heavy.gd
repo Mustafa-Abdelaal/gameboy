@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
-## Archer's heavy: one big shot. Its data holds together, his own clip has the recoil Star Rail's lacks, and its three
-## hits read as one blow.
+## Archer's heavy: one big shot. Its data holds together, he stays as calm as in Star Rail when he lets go (the weight
+## is in the shot and the world, never in his body), and its three hits read as one blow.
 
 const CLIP := &"Archer_Heavy_Shot"
 
@@ -13,16 +13,18 @@ func test_the_timeline_is_valid_and_uses_his_own_clip() -> void:
 	assert_bool((load("res://assets/characters/archer/archer_anims.res") as AnimationLibrary).has_animation(CLIP)).is_true()
 
 
-func test_the_shot_throws_his_body_back() -> void:
+## Star Rail's own hips move 1 cm in this stretch; the thrown-back body the owner turned down moved more than 12.
+func test_he_stands_steady_when_he_lets_go() -> void:
 	var clip := (load("res://assets/characters/archer/archer_anims.res") as AnimationLibrary).get_animation(CLIP)
 	var hips := -1
 	for i in clip.get_track_count():
 		if clip.track_get_type(i) == Animation.TYPE_POSITION_3D and String(clip.track_get_path(i)).ends_with("Hips"):
 			hips = i
 	assert_int(hips).is_greater_equal(0)
-	var before := clip.position_track_interpolate(hips, 1.94)
-	var after := clip.position_track_interpolate(hips, 2.12)
-	assert_float(before.distance_to(after)).is_greater(0.12)
+	var aiming := clip.position_track_interpolate(hips, 1.0)
+	for picture in range(60, 129):  # from the held aim to just after the release at 1.95
+		var now := clip.position_track_interpolate(hips, picture / 60.0)
+		assert_float(aiming.distance_to(now)).is_less(0.03)
 
 
 func _hit(index: int, amount: int, left: int, crit: bool, move: MoveData) -> BattleEvent:

@@ -1,5 +1,5 @@
-"""Writes every time of Archer's heavy attack into its game files: body keys, cameras, effects, sky, bow and timeline.
-Run from the repo's top folder: python3 pipeline/archer/heavy/build.py , then overlay_clip.gd if BODY changed.
+"""Writes every time of Archer's heavy attack into its game files: body timing, cameras, effects, sky, bow and timeline.
+Run from the repo's top folder: python3 pipeline/archer/heavy/build.py , then overlay_clip.gd if PARTS or BREATH changed.
 All times are game seconds since the move began; see shot-table.md."""
 import json
 import re
@@ -19,32 +19,17 @@ CALM, NIGHT_ENDS, SKY_BACK = 4.05, 4.15, 0.75
 HOME = 4.50                        # camera starts home
 END = 5.0
 
-# --- body: what is laid over Star Rail's clip (see overlay_clip.gd) ------------------------------------------------
-BODY = {
-    "time": [(0, 0.0, ""), (0.42, 0.86, ""), (0.80, 1.03, "in_out"), (R, 1.235, ""), (R + 0.05, 1.30, ""), (3.85, 1.345, ""), (4.35, 1.70, "in_out"), (END, 2.0, "")],
-    "Hips_pos": [(0, 0, 0, 0, ""), (0.38, 0, 0.02, 0.05, "out"), (0.80, 0, -0.06, -0.10, "in_out"), (R - 0.10, 0.0, -0.10, -0.14, "in_out"), (R, 0, -0.13, -0.16, "in"),
-                 (R + 0.07, 0, -0.05, -0.30, "out"), (R + 0.16, 0, -0.07, -0.33, "out"), (2.50, 0, -0.15, -0.25, "in_out"), (C, 0, -0.20, -0.22, ""), (W, 0, -0.23, -0.18, ""),
-                 (W + 0.09, 0, -0.14, -0.38, "out"), (3.75, 0, -0.24, -0.28, "in_out"), (4.05, 0, -0.20, -0.27, ""), (4.50, 0, 0, 0, "in_out")],
-    "Hips_turn": [(0, 0, 0, 0, ""), (0.80, 0, -5, 0, "in_out"), (R, -2, -9, 0, ""), (R + 0.08, -9, 12, 0, "out"), (2.50, 2, 6, 0, "in_out"), (W, 2, 6, 0, ""), (W + 0.1, -7, 12, 0, "out"),
-                  (3.75, 4, 8, 0, "in_out"), (4.05, 3, 6, 0, ""), (4.50, 0, 0, 0, "in_out")],
-    "Trunk": [(0, 0, 0, 0, ""), (0.38, -9, 0, 0, "out"), (0.80, -4, -6, 0, "in_out"), (R - 0.10, -11, -10, 0, "in_out"), (R, -14, -12, 0, "in"), (R + 0.07, -34, 14, 0, "out"),
-              (R + 0.18, -31, 16, 0, "out"), (2.50, 14, 8, 0, "in_out"), (C, 20, 8, 0, ""), (W, 24, 8, 0, ""), (W + 0.09, -20, 14, 0, "out"), (3.72, 22, 6, 0, "in_out"),
-              (4.05, 17, 4, 0, ""), (4.50, 0, 0, 0, "in_out")],
-    "Head": [(0, 0, 0, 0, ""), (0.38, -8, 0, 0, "out"), (0.80, 0, 0, 0, "in_out"), (R, 4, 0, 0, ""), (R + 0.08, -10, 0, 0, "out"), (2.5, 2, 0, 0, "in_out"), (W + 0.09, -8, 8, 0, "out"),
-             (3.72, 6, 0, 0, "in_out"), (4.5, 0, 0, 0, "in_out")],
-    "LeftHand": [(0, 0.05, 0.10, -0.25, ""), (0.34, 0.30, 0.40, -0.40, "out"), (0.46, 0.31, 0.41, -0.41, ""), (0.80, 0, -0.02, 0.03, "in_out"), (R, 0, -0.02, 0.05, ""),
-                 (R + 0.07, 0.0, 0.42, -0.16, "out"), (R + 0.18, 0.02, 0.38, -0.12, "out"), (2.55, -0.26, 0.12, 0.22, "in_out"), (W, -0.28, 0.12, 0.22, ""), (W + 0.10, -0.26, 0.24, 0.08, "out"),
-                 (3.80, -0.32, 0.04, 0.28, "in_out"), (4.10, -0.16, 0, 0.10, ""), (4.50, 0, 0, 0, "in_out")],
-    "RightHand": [(0, 0.12, 0.15, 0.20, ""), (0.34, -0.08, 0.46, 0.16, "out"), (0.46, -0.08, 0.47, 0.15, ""), (0.80, 0, -0.02, -0.10, "in_out"), (R - 0.10, 0, -0.02, -0.18, ""), (R, 0, -0.02, -0.22, "in"),
-                  (R + 0.06, -0.38, 0.10, -0.28, "out"), (R + 0.18, -0.42, -0.02, -0.30, "out"), (2.55, -0.26, -0.30, -0.18, "in_out"), (W, -0.26, -0.32, -0.16, ""),
-                  (W + 0.10, -0.40, 0.05, -0.26, "out"), (3.80, -0.22, -0.36, -0.08, "in_out"), (4.10, -0.18, -0.34, -0.05, ""), (4.50, 0, 0, 0, "in_out")],
-    "LeftFoot": [(0, 0, 0, 0, ""), (R, 0, 0, 0, ""), (R + 0.05, 0, 0.03, 0, "out"), (R + 0.30, 0, 0, -0.05, "in"), (4.10, 0, 0, -0.05, ""), (4.45, 0, 0, 0, "in_out")],
-    "RightFoot": [(0, 0, 0, 0, ""), (0.55, 0, 0, 0, ""), (0.68, 0, 0.05, -0.05, "out"), (0.80, 0, 0, -0.08, "in"), (R, 0, 0, -0.08, ""), (R + 0.32, -0.20, 0, -0.32, "out"), (W, -0.20, 0, -0.32, ""),
-                  (W + 0.26, -0.22, 0, -0.44, "out"), (4.10, -0.22, 0, -0.44, ""), (4.28, -0.10, 0.06, -0.24, "in_out"), (4.46, 0, 0, 0, "in_out")],
-    "Tremble": [(0, 0, ""), (0.82, 0, ""), (WIDE, 0.003, ""), (R - 0.05, 0.012, "in"), (R, 0.014, ""), (R + 0.02, 0, ""), (W, 0, ""), (W + 0.1, 0.007, ""), (3.9, 0.002, ""), (4.1, 0, "")],
-}
-CLIP = {"model": "res://assets/characters/archer/archer_model.tscn", "from": "res://assets/characters/archer/archer_imported.res", "clip": "Ani_Skill02",
-        "into": "res://assets/characters/archer/archer_anims.res", "name": "Archer_Heavy_Shot", "seconds": 4.75, "keys": BODY}
+# --- body: Star Rail's own clips, only re-timed (see overlay_clip.gd). Nothing is laid on top but a breath. ------------
+# The technique's clip has the hands overhead and the calm pull down, as in the face shot of the reference; the skill's
+# clip has the aim, the release and the rest. The camera cut at SIDE hides the change. After the release he plays at
+# Star Rail's own speed.
+PARTS = [
+    {"clip": "Ani_MazeSkill01", "at": 0, "time": [(0, 0.04, ""), (0.40, 0.20, ""), (0.60, 0.36, ""), (SIDE, 0.42, "")]},
+    {"clip": "Ani_Skill02", "at": SIDE, "time": [(SIDE, 1.06, ""), (R, 1.235, ""), (R + 0.05, 1.30, ""), (RIDE, 1.60, ""), (B, 2.30, ""), (END, 4.22, "")]},
+]
+BREATH = [(0, 0, ""), (0.45, 1.0, "in_out"), (1.10, 0.2, "in_out"), (R, 0.0, "in_out"), (B, 0, ""), (B + 0.75, 1.2, "in_out"), (B + 1.55, 0, "in_out")]
+CLIP = {"model": "res://assets/characters/archer/archer_model.tscn", "from": "res://assets/characters/archer/archer_imported.res",
+        "into": "res://assets/characters/archer/archer_anims.res", "name": "Archer_Heavy_Shot", "seconds": 4.75, "parts": PARTS, "breath": BREATH}
 
 # --- camera: (second, back, side, height, look height, share, fov, roll, place x, place y); a cut = the same second twice ---
 FACE, BODY_, FAR = dict(from_head=True), {}, {}
@@ -209,8 +194,8 @@ def layers(file, times):
 
 # --- sky, ground and light: key -> second ----------------------------------------------------------------------------
 SKY = {"k0": 0.0, "k1": SIDE, "k2": SIDE, "k3": WIDE + 0.06, "k4": WIDE + 0.26, "k5": RIDE, "k6": RIDE, "k7": B, "k8": B, "k8b": B + 0.35, "k9": NIGHT_ENDS}
-BOW = {"bow_at": 0.04, "arrow_at": 0.62, "draw_from": 0.44, "draw_seconds": 0.36, "release_at": R, "break_at": 4.45, "heat_from": 0.64, "heat_full": 0.78, "cool_from": WIDE, "cool_full": WIDE + 0.2,
-       "arrow_fx_at": 0.76}
+BOW = {"bow_at": 0.04, "arrow_at": 0.46, "draw_from": 0.42, "draw_seconds": 0.18, "release_at": R, "break_at": 4.45, "heat_from": 0.54, "heat_full": 0.74, "cool_from": WIDE, "cool_full": WIDE + 0.2,
+       "arrow_fx_at": 0.60}
 
 
 def sky_and_bow():
@@ -245,7 +230,7 @@ CUES = [
     (0.0, "camera_move", 0, 'name = &"archer_heavy"'), (0.0, "fx_schedule", 0, 'name = &"archer_heavy"'), (C - 0.2, "travel", 0, ""),
     (0.0, "sfx", 0, 'name = &"archer_heavy_draw"'), (C, "sfx", 3, 'name = &"archer_heavy_pierce"'), (B, "sfx", 2, ""),
     (2.62, "music", 0, 'name = &"out"\nframes = 40'),
-    gust(0.10, "up", 0.35, 0.8), gust(0.85, "toward", 0.5, 0.6), gust(1.2, "toward", 0.9, 0.5), gust(1.55, "toward", 1.3, 0.4),
+    gust(0.10, "up", 0.35, 0.8), gust(0.85, "away", 0.5, 0.6), gust(1.2, "away", 0.9, 0.5), gust(1.55, "away", 1.2, 0.4),
     gust(R, "away", 2.0, 0.45), gust(W, "away", 2.6, 0.5), gust(W + 0.35, "away", 1.5, 0.5), gust(4.0, "away", 0.6, 0.6),
     (R, "light", 0, 'name = &"azure"\namount = 1.6\nplace = 1\npath = PackedStringArray("in 2", "hold 5", "out 20")'),
     (R, "jolt", 0, "amount = 0.7\nframes = 14"), (C, "jolt", 3, "amount = 0.5\nframes = 5"), (B, "jolt", 2, "amount = 1.5\nframes = 66"),
