@@ -38,5 +38,6 @@ Times: ours / reference, in film seconds.
 | 7 Coat | 7.1-7.5 / 7.6-7.9 | The coat's tail hardly flies up behind the dark figure | cloth movement in the clip or a wind kick on his coat bones |
 | 3 Thrust, end | 3.2-3.42 / 3.2-3.4 | His head is out of the picture and the arm hides the hand; the reference keeps face, hand and cane in view | another end for the `low` camera in `build.py` |
 | 3 Thrust, start | 2.45-2.75 / 2.5-2.7 | The cane is still half behind his arm; from 2.8 s it comes big from the lower left corner, as in the reference | another start pose |
+| 5 Fall, end | 5.85-6.05 / 5.93-6.3 | The white lasts about 0.1 s, then black about 0.1 s; the reference stays white about 0.3 s and is black for one picture | longer white in `plate_dive`, `blackbar` 0.06 s shorter |
 | 8 Blast | 8.98-9.1 / 9.7-9.8 | Clean white spikes on black, then shards; the reference is one blurred magenta-white smear | blur in `welt_blast_plate.gdshader` |
 | Arena | 1.3-2.4, 7.4-9.7 | Lighter and browner than the reference's night | the arena's own light; not changed for one move |
