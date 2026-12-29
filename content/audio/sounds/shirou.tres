@@ -18,14 +18,28 @@ volume_db = -5.0
 pitch_random = 0.03
 bus = &"Voice"
 
+[sub_resource type="Resource" id="shirou_pipe_ring"]
+script = ExtResource("2_ent")
+key = &"shirou_pipe_ring"
+path = "res://assets/audio/shirou/sfx/Ev_sfx_avatar_atk_cast_hit_luka_02.wav"
+volume_db = -3.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_maze_hit_welt_01.wav"])
+
+[sub_resource type="Resource" id="shirou_pipe_thud"]
+script = ExtResource("2_ent")
+key = &"shirou_pipe_thud"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_clara_02.ogg"
+volume_db = -4.0
+pitch_random = 0.03
+
 [sub_resource type="Resource" id="shirou_pipe_hit"]
 script = ExtResource("2_ent")
 key = &"shirou_pipe_hit"
 path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_luka_01.ogg"
 volume_db = -2.5
 pitch_random = 0.04
-variants = Array[String](["res://assets/audio/shirou/sfx/Ev_sfx_avatar_atk_cast_hit_luka_02.wav"])
-layers = Array[StringName]([&"hit_heavy_body"])
+layers = Array[StringName]([&"shirou_pipe_ring", &"shirou_pipe_thud", &"hit_heavy_body"])
 
 [sub_resource type="Resource" id="shirou_magic_low"]
 script = ExtResource("2_ent")
@@ -39,10 +53,9 @@ key = &"shirou_reinforced_hit"
 path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_luka_01.ogg"
 volume_db = -2.5
 pitch_random = 0.04
-variants = Array[String](["res://assets/audio/shirou/sfx/Ev_sfx_avatar_atk_cast_hit_luka_02.wav"])
-layers = Array[StringName]([&"hit_heavy_body", &"shirou_magic_low"])
+layers = Array[StringName]([&"shirou_pipe_ring", &"shirou_pipe_thud", &"hit_heavy_body", &"shirou_magic_low"])
 
 [resource]
 script = ExtResource("1_map")
 id = &"shirou"
-sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit")])
+sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit")])

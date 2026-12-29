@@ -44,7 +44,7 @@ weight = &"light"
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
-preset = &"hit_blunt"
+preset = &"hit_blunt_unlit"
 palette = &"teal"
 size = &"S"
 direction = &"auto"

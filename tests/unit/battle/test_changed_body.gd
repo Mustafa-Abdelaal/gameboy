@@ -161,3 +161,14 @@ func test_a_wrong_look_is_named() -> void:
 	assert_array(Array(look.validate(PackedStringArray([look.idle_clip]), PackedStringArray(["Skin", "Shirt"])))).is_empty()
 	assert_array(Array(look.validate(PackedStringArray(), PackedStringArray(["Skin", "Shirt"])))).is_not_empty()
 	assert_array(Array(look.validate(PackedStringArray([look.idle_clip]), PackedStringArray(["Skin"])))).is_not_empty()
+
+
+func test_the_lines_on_the_weapon_need_a_width_and_a_step() -> void:
+	var look: ChangedLook = (load("res://content/presentation/changed/shirou_trace.tres") as ChangedLook).duplicate()
+	var clips := PackedStringArray([String(look.idle_clip)])
+	var meshes := PackedStringArray(look.circuits.keys().map(func(mesh: StringName) -> String: return String(mesh)))
+	assert_array(look.validate(clips, meshes)).is_empty()
+	look.weapon_line_half = 0.0
+	assert_array(look.validate(clips, meshes)).is_not_empty()
+	look.weapon_lines = 0.0
+	assert_array(look.validate(clips, meshes)).is_empty()

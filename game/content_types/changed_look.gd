@@ -31,6 +31,12 @@ extends Resource
 @export var weapon_body_share: float
 @export var weapon_settled: float
 @export var weapon_flare: float
+## Bright lines that climb the weapon like a circuit: how strong (0 = none), their colour, half their width, and the metres
+## of weapon from one step aside to the next.
+@export var weapon_lines := 0.0
+@export var weapon_line_color := Color.WHITE
+@export var weapon_line_half: float
+@export var weapon_line_step: float
 @export_group("Time")
 ## The brightness while nothing asks for more, and at a full flare (a `circuits` cue with amount 1).
 @export var settled: float
@@ -63,9 +69,11 @@ func validate(clips: PackedStringArray, meshes: PackedStringArray) -> PackedStri
 			&"spread_seconds", &"flare_in_seconds", &"flare_out_seconds", &"fade_seconds"]:
 		if get(field) <= 0.0:
 			out.append("changed look: %s must be above 0" % field)
-	for field: StringName in [&"halo", &"wash", &"pulse", &"weapon_body_share", &"weapon_settled", &"weapon_flare"]:
+	for field: StringName in [&"halo", &"wash", &"pulse", &"weapon_body_share", &"weapon_settled", &"weapon_flare", &"weapon_lines"]:
 		if get(field) < 0.0:
 			out.append("changed look: %s must not be negative" % field)
+	if weapon_lines > 0.0 and (weapon_line_half <= 0.0 or weapon_line_step <= 0.0):
+		out.append("changed look: lines on the weapon need a width and a step above 0")
 	if flare < settled or weapon_flare < weapon_settled:
 		out.append("changed look: a flare must be at least as bright as the settled light")
 	return out
