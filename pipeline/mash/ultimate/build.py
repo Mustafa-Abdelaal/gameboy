@@ -26,17 +26,17 @@ STANCE = "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle"
 IDLE = "imported/Shared_mydei_idle"
 # hips (x, y, z in metres), then turns in degrees (x forward, y to her left) of hips, spine, chest, head
 WEIGHT = [
-    (0.0, (0, -0.13, 0.05), (0, 0), (12, 10), (5, 14), (-12, 34), "linear"),
-    (1.1, (0, -0.15, 0.06), (0, 0), (14, 10), (6, 14), (-15, 34), "inout"),
-    (2.05, (0, -0.13, 0.05), (0, 0), (12, 10), (5, 14), (-12, 34), "inout"),
-    (2.3, (0, -0.16, 0.11), (0, 0), (17, 10), (7, 14), (-22, 42), "out"),
-    (2.9, (0, -0.15, 0.10), (0, 0), (16, 10), (7, 14), (-20, 42), "inout"),
-    (3.2, (0, -0.24, -0.06), (4, -16), (16, -14), (8, -12), (-14, 50), "inout"),
-    (3.28, (0, -0.25, -0.06), (4, -17), (17, -15), (8, -12), (-15, 52), "linear"),
-    (3.56, (0, 0.02, 0.0), (0, 0), (-5, 6), (-5, 8), (-6, 34), "in"),
-    (3.72, (0, -0.02, 0.0), (0, 0), (-2, 6), (-2, 8), (-4, 34), "out"),
-    (4.2, (0, 0.0, -0.03), (0, 0), (-7, 6), (-6, 8), (2, 34), "inout"),
-    (4.32, (0, 0.02, -0.03), (0, 0), (-8, 6), (-7, 8), (4, 34), "out"),
+    (0.0, (0, -0.13, 0.05), (0, 0), (12, 10), (5, 14), (-9, 54), "linear"),
+    (1.1, (0, -0.15, 0.06), (0, 0), (14, 10), (6, 14), (-12, 54), "inout"),
+    (2.05, (0, -0.13, 0.05), (0, 0), (12, 10), (5, 14), (-9, 54), "inout"),
+    (2.3, (0, -0.16, 0.11), (0, 0), (17, 10), (7, 14), (-19, 62), "out"),
+    (2.9, (0, -0.15, 0.10), (0, 0), (16, 10), (7, 14), (-17, 62), "inout"),
+    (3.2, (0, -0.24, -0.06), (4, -16), (16, -14), (8, -12), (-14, 70), "inout"),
+    (3.28, (0, -0.25, -0.06), (4, -17), (17, -15), (8, -12), (-15, 72), "linear"),
+    (3.56, (0, 0.02, 0.0), (0, 0), (-5, 6), (-5, 8), (-6, 54), "in"),
+    (3.72, (0, -0.02, 0.0), (0, 0), (-2, 6), (-2, 8), (-4, 54), "out"),
+    (4.2, (0, 0.0, -0.03), (0, 0), (-7, 6), (-6, 8), (2, 54), "inout"),
+    (4.32, (0, 0.02, -0.03), (0, 0), (-8, 6), (-7, 8), (4, 54), "out"),
     (4.45, (0, -0.24, 0.08), (2, 0), (18, 6), (8, 8), (-14, 14), "in"),
     (4.55, (0, -0.28, 0.08), (2, 0), (21, 6), (9, 8), (-15, 14), "out"),
     (5.05, (0, -0.2, 0.05), (0, 0), (14, 6), (6, 8), (-14, 14), "inout"),
@@ -74,7 +74,7 @@ def body():
 LINEAR, IN, OUT, IN_OUT = 0, 1, 2, 5
 CAMERA = [
     (START, -2.1, -3.6, 0.95, 0.86, 0.3, 40, LINEAR), (SHOUT, -1.8, -3.0, 0.9, 0.88, 0.3, 39, OUT),
-    (SHOUT, -1.0, -1.35, 1.12, 1.06, 0.2, 40, LINEAR), (RAISE, -0.92, -1.15, 1.1, 1.08, 0.18, 39, OUT),
+    (SHOUT, -1.3, -1.2, 1.1, 1.06, 0.16, 40, LINEAR), (RAISE, -1.18, -1.02, 1.08, 1.08, 0.14, 39, OUT),
     (RAISE, -2.6, -2.7, 0.95, 0.95, 0.0, 42, LINEAR), (3.25, -2.6, -2.6, 0.9, 0.9, 0.0, 42, IN_OUT), (3.6, -2.2, -2.1, 0.75, 1.35, 0.1, 43, OUT), (PLANT, -1.75, -1.6, 0.85, 1.62, 0.1, 42, OUT),
     (PLANT, -2.5, -0.8, 0.28, 0.42, 0.62, 40, LINEAR), (STRIKE, -2.45, -0.78, 0.26, 0.4, 0.62, 40, LINEAR), (STRIKE + 0.04, -2.2, -0.7, 0.2, 0.27, 0.62, 38, LINEAR, 2.5),
     (STRIKE + 0.1, -2.5, -0.8, 0.27, 0.42, 0.62, 40, LINEAR, -1.2), (STRIKE + 0.2, -2.45, -0.8, 0.27, 0.4, 0.62, 40, OUT, 0.0), (CIRCLE, -2.65, -0.85, 0.3, 0.45, 0.62, 40, LINEAR),
@@ -171,7 +171,7 @@ def scenery():
     node("Ground", "MeshInstance3D", mesh=sub("PlaneMesh", "plane", size="Vector2(140, 140)"), material_override=ground, cast_shadow=0, transform=at(0, 0.0, 0))
     night_, ground_ = "Night:material_override:shader_parameter/", "Ground:material_override:shader_parameter/"
     track(night_ + "streaks", (START, 0), (SHOUT - 0.01, 0), (SHOUT, 1), (RAISE - 0.01, 1), (RAISE, 0))
-    track(night_ + "lift", (START, 0.0), (RAISE - 0.01, 0), (RAISE, 0.5), (STRIKE, 0.6), (CIRCLE, 0.9), (WALLS, 0.55), (HOME, 0.75))
+    track(night_ + "lift", (START, 0.0), (RAISE - 0.01, 0), (RAISE, 1.1), (STRIKE, 1.0), (CIRCLE, 0.9), (WALLS, 0.55), (HOME, 0.75))
     track("Ground:visible", (START, "true"), (SHOUT, "false"), (RAISE, "true"), jump=True)
     track(ground_ + "circuit", (START, 0), (STRIKE, 0), (CIRCLE, 0.9), (WALLS, 0.8), (GATE, 0.0), (HOME, 0.0))
     track(night_ + "violet", (START, 0), (FAR_STANDS, 0), (8.85, 1), (HOME, 1), ease=SMOOTH)
@@ -182,10 +182,10 @@ def scenery():
     # lamps: hers from below, the sun of the stone, the far end
     node("FootLamp", "OmniLight3D", transform=at(0.2, 0.35, 1.0), light_color="Color(0.3, 0.62, 1, 1)", light_energy=0.0, omni_range=3.5, light_specular=0.2)
     track("FootLamp:light_energy", (START, 0.2), (0.9, 1.2), (STRIKE, 0.7), (STRIKE + 0.05, 3.0), (CIRCLE, 2.2), (CIRCLE + 0.06, 5.0), (WALLS, 2.0), (HOME, 2.0))
-    node("StoneLamp", "OmniLight3D", transform=at(0, 5.0, GATE_Z + 9.0), light_color="Color(0.84, 0.85, 1, 1)", light_energy=0.0, omni_range=22.0, omni_attenuation=0.5, light_specular=0.0)
+    node("StoneLamp", "OmniLight3D", transform=at(0, 5.0, GATE_Z + 9.0), light_color="Color(1, 0.93, 0.95, 1)", light_energy=0.0, omni_range=22.0, omni_attenuation=0.5, light_specular=0.0)
     track("StoneLamp:light_energy", (START, 0), (WALLS, 0), (TOWERS_STAND, 0.9), (GATE, 1.1), (HOME, 1.1))
     node("GateLamp", "OmniLight3D", transform=at(0, 2.2, 0.8), light_color="Color(0.3, 0.7, 1, 1)", light_energy=0.0, omni_range=9.0, light_specular=0.0)
-    track("GateLamp:light_energy", (START, 0), (WALLS, 0), (TOWERS_STAND, 5), (FAR_STANDS, 5), (HOME, 3))
+    track("GateLamp:light_energy", (START, 0), (WALLS, 0), (TOWERS_STAND, 1.8), (FAR_STANDS, 1.8), (HOME, 1.0))
     node("FarLamp", "OmniLight3D", transform=at(0, 2.4, GATE_Z - 10.6), light_color="Color(0.35, 0.75, 1, 1)", light_energy=0.0, omni_range=13.0, light_specular=0.0)
     track("FarLamp:light_energy", (START, 0), (GATE - 0.3, 0), (FAR_STANDS, 9), (8.85, 11), (HOME, 26))
     track("FarLamp:light_color", (START, "Color(0.35, 0.75, 1, 1)"), (FAR_STANDS, "Color(0.35, 0.75, 1, 1)"), (8.85, "Color(0.85, 0.4, 1, 1)"), (HOME, "Color(1, 0.7, 0.95, 1)"))
