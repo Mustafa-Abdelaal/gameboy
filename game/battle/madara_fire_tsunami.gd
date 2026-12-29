@@ -297,10 +297,10 @@ func _front() -> float:
 
 
 ## Gives one sheet of fire its size and its bulge. `grown` = how much of the full wall it is.
-func _shape(sheet: MeshInstance3D, reach: Vector2, grown: float, lean: float, belly: float, erode: float) -> void:
+func _shape(sheet: MeshInstance3D, reach: Vector2, grown: float, lean: float, belly: float, erode: float, room_aside := 3.0) -> void:  # tune-ok
 	var m := sheet.material_override as ShaderMaterial
 	var depth := _look.burst_depth * clampf(grown * 1.6, 0.22, 1.0)  # tune-ok
-	var room := Vector2(3.0, 1.8) * depth * (1.0 - smoothstep(0.4, 0.9, grown))  # a low fire has lobes larger than itself: without it they end in a straight cut  # tune-ok
+	var room := Vector2(room_aside, 4.0) * depth * (1.0 - smoothstep(0.4, 0.9, grown))  # a low fire has lobes larger than itself: without it they end in a straight cut  # tune-ok
 	m.set_shader_parameter(&"reach", reach)
 	m.set_shader_parameter(&"sheet", Vector2(reach.x * 2.0 * SHEET_ROOM.x, reach.y * SHEET_ROOM.y) + Vector2(4, 4) * minf(grown * 2.0, 1.0) + room)  # tune-ok
 	m.set_shader_parameter(&"depth", depth)
@@ -322,7 +322,7 @@ func _show_flanks(front: float, width: float, height: float, grown: float, there
 		var back := Vector3(side * width * 0.5, _floor_y, maxf(front - _look.travel_trail, 0.4))  # tune-ok
 		var along := (tip - back).normalized()
 		flank.transform = Transform3D(Basis(along, Vector3.UP, along.cross(Vector3.UP)), (tip + back) * 0.5)  # tune-ok
-		_shape(flank, Vector2(tip.distance_to(back) * 0.6, height * 0.9), grown, 0.0, 0.0, 0.0)  # tune-ok
+		_shape(flank, Vector2(tip.distance_to(back) * 0.6, height * 0.9), grown, 0.0, 0.0, 0.0, 1.0)  # tune-ok
 
 
 ## The battle's look while the fire burns, nearly black around the jet, and back.

@@ -47,8 +47,8 @@ CAMERA = [
     (HIT, FOES, ACTOR, 8.8, 0.4, 0.5, 2.1, 0, 2.0, 46, LINEAR),
     (WALL, FOES, ACTOR, 9.4, 0.4, 0.55, 2.0, 0, 2.0, 48, LINEAR),
     (WALL, ACTOR, FOES, 4.5, 2.4, 0.7, 2.5, 0.6, 0, 42, LINEAR),
-    (SINK, ACTOR, FOES, -3.0, 1.9, 0.7, 1.9, 1, 0, 46, LINEAR),
-    (HOME, ACTOR, FOES, -4.6, 1.5, 1.0, 1.2, 1, 0, 42, OUT),
+    (SINK, ACTOR, FOES, -1.4, 2.2, 0.7, 2.1, 1, 0, 46, LINEAR),
+    (HOME, ACTOR, FOES, -2.4, 1.9, 1.0, 1.5, 1, 0, 42, OUT),
 ]
 
 MOVE, EACH, LAST_HIT, FIRST = 0, 1, 2, 3
