@@ -226,11 +226,13 @@ class Face:
         a = np.radians(degrees); y, z = p[:, 1] - JAW_HINGE[0], p[:, 2] - JAW_HINGE[1]
         return np.stack([np.zeros(len(p)), y * np.cos(a) - z * np.sin(a) - y, y * np.sin(a) + z * np.cos(a) - z], 1)
 
-    def mouth(self, open=0.0, up=0.0, down=0.0, corner=(0, 0), corner_r=None, chin=0.85, teeth_up=0.0, teeth_low=0.0, tongue=0.0, back=0.0, round=0.0, press=0.0, pout=0.0, squeeze=0.0, hide=0.0, full=0.55):
+    def mouth(self, open=0.0, up=0.0, down=0.0, corner=(0, 0), corner_r=None, chin=0.85, teeth_up=0.0, teeth_low=0.0, tongue=0.0, back=0.0, round=0.0, press=0.0, pout=0.0, squeeze=0.0, hide=0.0, full=0.55, bend=2.2, line=0.0):
         """open: degrees the jaw turns. up / down: mm the lips part on top of that. corner: (out, up) mm of the corners, corner_r: the
         same for his right one. teeth_up / teeth_low: mm the rows rise. back: mm they sink. round: share the mouth gets narrower.
         press: share of the slit that closes. squeeze: share the teeth
         get narrower, so none shows at the corners of a shut mouth. full: how boxy the opening is (small = boxy).
+        bend: how late along the lip the corner's pull starts (small = one long curve from the middle). line: mm the lips part along his
+        left half only: a raised corner presses them shut there, and its dark end then floats loose from the rest of the mouth line.
         hide: share the lower teeth shrink into a small lump behind the lip; standing tall they show as one loose fang from above."""
         m, X = self.m, self.m.X; x, y, z = X.T
         value = np.zeros((len(X), 3)); fixed = self.still.copy()
@@ -243,10 +245,11 @@ class Face:
             v = np.zeros((len(k), 3)); b = bow[k][:, None]
             v += ((1 - w_up)[:, None] * b + 0.33 * (1 - b)) * self.jaw(X[k], open)      # the corners sink a third of the way
             v[:, 1] += bow[k] * (w_up * up - (1 - w_up) * down)
-            e = t[k] ** 2.2                                               # corners pull along the outer part of the lips
+            e = t[k] ** bend                                              # corners pull along the outer part of the lips
             v[:, 0] += side[k] * out[k] * t[k] - round * x[k]
             v[:, 1] += lift[k] * e
             v[:, 2] += pout * bow[k] - 0.35 * np.maximum(out[k], 0) * e
+            v[:, 1] += np.where(x[k] > 0, line, 0) * smooth(t[k] / 0.25) * (1 - smooth((t[k] - 0.7) / 0.3)) * (w_up - 0.5)
             if press:
                 gap = np.interp(np.abs(x[k]), self.slit[0], self.slit[1]); low_y = np.interp(np.abs(x[k]), self.slit[0], self.slit[2])
                 near = smooth(1 - np.abs(y[k] - SLIT_Y) / 8.0)
@@ -302,7 +305,7 @@ def build(face):
         "Mouth_O": mouth(open=7.5, up=1.4, round=0.34, pout=1.2, teeth_up=-2.0, tongue=2.0),
         "Mouth_Shout": mouth(open=13.0, up=2.6, corner=(0.6, -0.8), teeth_up=-5.0, tongue=2.5, full=0.42),
         "Mouth_Grit": mouth(open=1.0, up=2.6, down=2.2, corner=(2.6, -1.0), teeth_up=-8.0, tongue=3.0, back=-4.0, squeeze=-0.14, full=0.3),
-        "Mouth_Smirk": mouth(corner=(1.6, 3.6), corner_r=(0.0, 0.0)),   # one side only (owner's spec: asymmetrical)
+        "Mouth_Smirk": mouth(corner=(1.6, 4.2), corner_r=(0.0, 0.0), bend=1.7, line=0.75),   # one side only (owner's spec: asymmetrical)
         "Mouth_Frown": mouth(corner=(0.4, -2.6), up=0.3),
     }
 
