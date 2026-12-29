@@ -13,7 +13,7 @@ set_view = &"second_to"
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 57
+frame = 54
 anchor = 0
 look_at = 0
 fov = 60.0

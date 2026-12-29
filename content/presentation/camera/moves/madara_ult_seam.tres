@@ -13,7 +13,7 @@ set_view = &"seam_to"
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 36
+frame = 30
 anchor = 0
 look_at = 0
 fov = 60.0

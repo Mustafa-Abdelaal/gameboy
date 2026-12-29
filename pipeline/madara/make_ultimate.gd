@@ -14,6 +14,11 @@ const LEFT := {"by": "mouth", "tip": Vector3(0.0, 0.055, 0.085), "fingers": Vect
 const RIGHT := {"by": "chest", "at": Vector3(0.02, -0.13, 0.20), "fingers": Vector3(-1.0, 0.12, 0.10), "palm": Vector3(0.0, -0.35, -1.0), "curl": [0.3, 0.12, 0.12, 0.15, 0.2]}
 const FOLD_CURL := {"Left": [0.2, 0.25, 0.3, 0.35, 0.4], "Right": [0.2, 0.25, 0.3, 0.35, 0.4]}
 const TRUNK := ["Spine", "Chest", "UpperChest", "Neck", "Head"]
+## Hair and coat are blown up while he makes the sign: seconds of the clip, and how much of the way up each bone is turned.
+const BLOWN := [[0.0, 0.55], [0.30, 1.0], [0.55, 0.84], [0.90, 1.0], [1.25, 0.88], [1.75, 0.0]]
+const HAIR := "hair_"
+const HAIR_UP := 0.62
+const HAIR_WAVE := [13.0, 0.16]  # how fast it flutters, how far
 const ARMS := ["Shoulder", "UpperArm", "LowerArm", "Hand"]
 
 var _folded: Animation
@@ -60,6 +65,11 @@ func _clip(idle: Animation) -> Animation:
 			var track := anim.add_track(Animation.TYPE_ROTATION_3D)
 			anim.track_set_path(track, NodePath("%s:%s" % [base, _skeleton.get_bone_name(bone)]))
 			tracks[bone] = [track, -1]
+	for bone in _hair():
+		if not tracks.has(bone):
+			var track := anim.add_track(Animation.TYPE_ROTATION_3D)
+			anim.track_set_path(track, NodePath("%s:%s" % [base, _skeleton.get_bone_name(bone)]))
+			tracks[bone] = [track, -1]
 	for frame in int(SECONDS * FPS) + 1:
 		var at := frame / FPS
 		_skeleton.reset_bone_poses()
@@ -69,6 +79,7 @@ func _clip(idle: Animation) -> Animation:
 			if tracks[bone][1] >= 0:
 				_skeleton.set_bone_pose_rotation(bone, idle.rotation_track_interpolate(tracks[bone][1], fmod(at * 0.6, idle.length)))
 		_stand(at)
+		_blow(at)
 		for bone: int in places:
 			anim.position_track_insert_key(places[bone][0], at, _skeleton.get_bone_pose_position(bone))
 		for bone: int in tracks:
@@ -92,6 +103,30 @@ func _stand(at: float) -> void:
 	_turn("Head", Vector3.BACK, 1.2 * sin(at * TAU * 0.13 + 1.0))
 	for side: float in [1.0, -1.0]:
 		_arm(side, at, fold, breath)
+
+
+## The bones of his hair, the ones nearest the head first.
+func _hair() -> Array[int]:
+	var found: Array[int] = []
+	for bone in _skeleton.get_bone_count():
+		if _skeleton.get_bone_name(bone).begins_with(HAIR):
+			found.append(bone)
+	return found
+
+
+## Wind from below: every lock turns up and a little away from the head, the tips last.
+func _blow(at: float) -> void:
+	var head := _at(_skeleton.find_bone("Head")).origin
+	for bone in _hair():
+		var here := _at(bone)
+		var children := _skeleton.get_bone_children(bone)
+		var along := here.basis.y.normalized() if children.is_empty() else (_at(children[0]).origin - here.origin).normalized()
+		var out := Vector3(here.origin.x - head.x, 0.0, here.origin.z - head.z)
+		var side := HAIR_WAVE[1] * sin(at * HAIR_WAVE[0] - here.origin.y * 9.0 + bone * 0.7) as float
+		var goal := (Vector3.UP + out.normalized() * 0.30 + Vector3(side, 0.0, side * 0.5)).normalized()
+		var turn := Quaternion(along, goal) if along.dot(goal) > -0.999 else Quaternion.IDENTITY
+		var much := _row(BLOWN, at - 0.02 * (bone % 4)) * HAIR_UP
+		_set_global(bone, Quaternion.IDENTITY.slerp(turn, much) * here.basis.get_rotation_quaternion())
 
 
 ## Turns a bone to where the folded clip has it.

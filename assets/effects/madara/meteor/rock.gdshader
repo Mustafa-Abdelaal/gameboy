@@ -15,8 +15,8 @@ uniform sampler2D cracks_normal : filter_linear_mipmap_anisotropic, repeat_enabl
 
 uniform vec3 stone : source_color = vec3(0.495, 0.48, 0.46);
 uniform vec3 earth : source_color = vec3(0.45, 0.425, 0.39);
-uniform vec3 broken_light : source_color = vec3(0.50, 0.475, 0.44);     // a broken side in the light
-uniform vec3 broken_dark : source_color = vec3(0.26, 0.245, 0.24);    // and one in the shade
+uniform vec3 broken_light : source_color = vec3(0.35, 0.35, 0.36);     // a broken side in the light
+uniform vec3 broken_dark : source_color = vec3(0.15, 0.15, 0.165);    // and one in the shade
 uniform vec3 key_from = vec3(-0.55, 0.35, 0.60);      // where the light comes from, in the world
 uniform vec3 key_light : source_color = vec3(1.0, 0.97, 0.93);
 uniform vec3 sky_light : source_color = vec3(0.60, 0.61, 0.64);

@@ -18,9 +18,9 @@ at = lambda shot: SHOTS[shot][0]
 # --- cameras on him: (seconds into the shot, back, side, height from his head, roll, fov, place x, place y). Minus back = in front.
 CAMERAS = {
     "sign": [(0, -0.94, 0.34, -0.18, 0, 36, 0.06, 0.05), (0.45, -0.98, 0.37, -0.22, 0, 36, 0.06, 0.07), (1.15, -1.85, 0.74, -0.62, -2, 38, 0.0, 0.34),
-             (1.60, -2.15, 0.86, -0.72, -2, 38, 0.0, 0.38)],
-    "face": [(0, -1.02, 0.34, -0.12, 0, 33, 0.14, 0.06), (1.9, -0.78, 0.26, -0.10, 0, 33, 0.12, 0.05)],
-    "dust": [(0, -2.05, -0.70, -0.62, 0, 40, 0.0, 0.30), (1.3, -2.18, -0.74, -0.62, 0, 40, 0.0, 0.30)],
+             (1.50, -2.15, 0.86, -0.72, -2, 38, 0.0, 0.38)],
+    "face": [(0, -1.02, 0.34, -0.12, 0, 33, 0.14, 0.06), (1.8, -0.78, 0.26, -0.10, 0, 33, 0.12, 0.05)],
+    "dust": [(0, -2.05, -0.70, -0.62, 0, 40, 0.0, 0.30), (1.15, -2.18, -0.74, -0.62, 0, 40, 0.0, 0.30)],
 }
 SET_SHOTS = ["tilt", "land", "second", "gap", "crack", "seam", "crash"]  # seen by a marker of the scenery, <shot>_to
 
@@ -112,13 +112,13 @@ CUES = [
     (at("sign"), "set", quoted("tengai") + f"\npath = PackedStringArray({SET_LINES})"),
     (at("sign") - 0.02, "camera_move", quoted("madara_ult_sign")), (at("sign") - 0.02, "face", face("focused", "target", CUT)),
     (1.12, "sfx", quoted("madara_ult_dark")), (1.42, "sfx", quoted("madara_vo_ult_fall")),
-    (1.25, "gust", gust("away", 0.6, 0.3)), (1.45, "gust", gust("up", 0.7, 1.0)),
+    (1.12, "gust", gust("up", 1.0, 1.4)), (1.12, "gust", gust("away", 0.55, 1.4)),
     # 2. the long tilt
-    (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (5.4, "sfx", quoted("madara_ult_crumbs")),
-    (2.8, "look", quoted("First") + f"\nwho = 0\nframes = {f(4.6)}"),
+    (at("tilt") - 0.02, "camera_move", quoted("madara_ult_tilt")), (at("tilt"), "sfx", quoted("madara_ult_sink")), (at("tilt") + 2.6, "sfx", quoted("madara_ult_crumbs")),
+    (at("tilt") + 0.1, "look", quoted("First") + f"\nwho = 0\nframes = {f(4.6)}"),
     # 3. it lands on them and hangs
     (at("land") - 0.02, "camera_move", quoted("madara_ult_land")), (HIT1 - 0.22, "react", quoted("brace")),
-    (HIT1, "number*", ""), (HIT1, "hitstop", "frames = 3"), (HIT1, "react", quoted("knockdown")), (HIT1, "sfx", quoted("madara_ult_land")),
+    (HIT1, "number*", ""), (HIT1, "hitstop", "frames = 3"), (HIT1, "react", quoted("knockdown")), (HIT1, "jolt", "amount = 1.2\nframes = 36"), (HIT1, "sfx", quoted("madara_ult_land")),
     # 4. the question
     (at("face") - 0.02, "camera_move", quoted("madara_ult_face")), (at("face") - 0.02, "face", face("neutral", "target", CUT)),
     (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (at("face") + 0.3, "sfx", quoted("madara_vo_ult_second")), (at("face") + 0.85, "face", face("half_smile", "target")), (at("second") - 0.18, "face", face("half_smile", "away")),

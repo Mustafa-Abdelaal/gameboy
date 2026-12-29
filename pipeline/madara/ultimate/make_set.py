@@ -16,10 +16,10 @@ import random
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT = os.path.join(ROOT, "content", "presentation", "stage_sets", "madara_tengai.tscn")
 
-HIT1, HIT2 = 7.40, 14.45  # the first rock lands; the second drives it into them
-LANDS = 13.25        # the two rocks touch
-SHOTS = {"sign": (1.10, 2.70), "tilt": (2.70, 6.70), "land": (6.70, 8.60), "face": (8.60, 10.50), "second": (10.50, 12.40),
-         "gap": (12.40, 13.00), "crack": (13.00, LANDS), "seam": (LANDS, HIT2), "crash": (HIT2, 16.15), "dust": (16.15, 17.45)}
+HIT1, HIT2 = 7.15, 13.45  # the first rock lands; the second drives it into them
+LANDS = 12.45        # the two rocks touch
+SHOTS = {"sign": (1.10, 2.60), "tilt": (2.60, 6.60), "land": (6.60, 8.10), "face": (8.10, 9.90), "second": (9.90, 11.70),
+         "gap": (11.70, 12.25), "crack": (12.25, LANDS), "seam": (LANDS, HIT2), "crash": (HIT2, 14.85), "dust": (14.85, 16.00)}
 STEP = 0.05         # seconds between two looks at a track; straight stretches are dropped again
 
 
@@ -110,6 +110,7 @@ def up_along(way, at=(0, 0, 0)):
 
 FILES, SUBS, NODES, TRACKS = [], [], [], []
 MADARA = "res://assets/props/madara/"
+METEOR = "res://assets/effects/madara/meteor/"
 SKY_RADIUS = 520.0      # beyond the arena's backdrop and both meteors
 
 
@@ -146,9 +147,10 @@ def texture(name):
 
 
 def shader(ident, name, priority=0, **params):
-    """A material with one of meteor_<name>.gdshader. params: the uniforms that differ from the shader's own."""
+    """A material with the shader METEOR/<name>.gdshader, or MADARA/meteor_<name>. params: the uniforms that differ from the shader's own."""
     code = "shader_" + name
-    line = '[ext_resource type="Shader" path="%smeteor_%s.gdshader" id="%s"]\n' % (MADARA, name, code)
+    path = METEOR + name if os.path.exists(os.path.join(ROOT, METEOR[6:], name + ".gdshader")) else MADARA + "meteor_" + name
+    line = '[ext_resource type="Shader" path="%s.gdshader" id="%s"]\n' % (path, code)
     if line not in FILES:
         FILES.append(line)
     props = {"shader": 'ExtResource("%s")' % code}
@@ -193,7 +195,7 @@ def text_of(v):
         return "true" if v else "false"
     if isinstance(v, tuple):
         return vec(v)
-    return num(v)
+    return num(v) if "." in num(v) else num(v) + ".0"      # a shader refuses a whole number where it wants a share
 
 
 def thinned(samples, near):
@@ -259,7 +261,9 @@ def in_shots(path, *shots):
 
 
 def scene(name, file, **props):
-    FILES.append('[ext_resource type="PackedScene" path="res://assets/effects/madara/meteor/%s.tscn" id="%s"]\n' % (file, file))
+    line = '[ext_resource type="PackedScene" path="%s%s.tscn" id="%s"]\n' % (METEOR, file, file)
+    if line not in FILES:
+        FILES.append(line)
     NODES.append("\n".join(['[node name="%s" parent="." instance=ExtResource("%s")]' % (name, file)] + ["%s = %s" % p for p in props.items()]) + "\n")
     return name
 
@@ -308,18 +312,15 @@ def dust_ring(rng, at, n, near, far, size, seconds, high=0.4, paints=("dust", "p
     return out
 
 
-def crown(rng, at, n, wide, high, size, seconds, paints=("dust", "pale", "smoke")):
-    """Dust thrown outward and up from a touch in the air: jagged, in tongues, it hangs and rolls."""
-    out = []
-    for i in range(n):
-        turn = 2 * math.pi * i / n * 3 + rng.uniform(-0.2, 0.2)
-        w, h = wide * rng.uniform(0.45, 1.1), high * rng.choice((-0.35, -0.1, 0.3, 0.65, 1.0)) * rng.uniform(0.7, 1.1)
-        k, late = size * rng.uniform(0.6, 1.25), rng.uniform(0.0, 0.1)
-        out.append((paints[i % len(paints)], rng.random(),
-                    lambda s, t=turn, w=w, h=h, l=late: (at[0] + math.cos(t) * (wide * 0.25 + w * out_((s - l) / seconds)), at[1] + h * out_((s - l) / seconds), at[2] + math.sin(t) * (wide * 0.25 + w * out_((s - l) / seconds))),
-                    lambda s, k=k, l=late: k * keys(s - l, [(-0.02, 0.1), (0.1, 0.6), (0.6, 1.0), (2.5, 1.4)]),
-                    lambda s: keys(s, [(0.0, 0.0), (1.4, 0.0), (2.6, 0.35)])))
-    return out
+def crowns(shot, start, eye, rows):
+    """Drawn crowns of dust that stand on the field, turned to the camera at `eye`. rows: [(name, foot, half width from, to, height from, to, late, seed)]"""
+    for name, at, w0, w1, h0, h1, late, seed in rows:
+        crown = node(name, "MeshInstance3D", ".", cast_shadow="0", gi_mode="0", mesh=CROWN, material_override=mat["crown"],
+                     rotation=vec((0.0, math.atan2(eye[0] - at[0], eye[2] - at[2]), 0.0)), **{"instance_shader_parameters/seed": num(seed)})
+        shown(crown, max(SHOTS[shot][0], start + late), SHOTS[shot][1])
+        track(crown, "position", lambda t, p=at: p)
+        track(crown, "scale", lambda t, a=start + late, w0=w0, w1=w1, h0=h0, h1=h1: (lerp(w0, w1, 1 - math.exp(-2.4 * max(t - a, 0.0))), lerp(h0, h1, 1 - math.exp(-1.9 * max(t - a, 0.0))), 1.0))
+        track(crown, "instance_shader_parameters/age", lambda t, a=start + late: max(t - a, 0.0))
 
 
 def camera(shot, place, look, fov, kicks=()):
@@ -345,15 +346,18 @@ def camera(shot, place, look, fov, kicks=()):
 
 
 mat = {}
-SQUARE = ""
+SQUARE = CROWN = ""
 
 
 def build():
-    global SQUARE
+    global SQUARE, CROWN
     SQUARE = resource("QuadMesh", "square", size="Vector2(2, 2)")
-    mat["dust"] = shader("m_dust", "dust", light_tone="Color(0.6, 0.585, 0.56, 1)", shade_tone="Color(0.33, 0.325, 0.33, 1)", soft="0.3")
-    mat["pale"] = shader("m_pale", "dust", light_tone="Color(0.76, 0.745, 0.71, 1)", shade_tone="Color(0.45, 0.445, 0.45, 1)", soft="0.3")
-    mat["smoke"] = shader("m_smoke", "dust", light_tone="Color(0.42, 0.41, 0.4, 1)", shade_tone="Color(0.21, 0.21, 0.225, 1)", soft="0.3")
+    CROWN = resource("QuadMesh", "crown", size="Vector2(2, 1)", center_offset="Vector3(0, 0.5, 0)")
+    mat["dust"] = shader("m_dust", "drawn_dust", light_tone="Color(0.66, 0.66, 0.66, 1)", mid_tone="Color(0.52, 0.52, 0.52, 1)", shade_tone="Color(0.42, 0.42, 0.41, 1)")
+    mat["pale"] = shader("m_pale", "drawn_dust", light_tone="Color(0.74, 0.74, 0.73, 1)", mid_tone="Color(0.66, 0.66, 0.66, 1)", shade_tone="Color(0.52, 0.52, 0.52, 1)")
+    mat["smoke"] = shader("m_smoke", "drawn_dust", light_tone="Color(0.52, 0.52, 0.52, 1)", mid_tone="Color(0.42, 0.42, 0.41, 1)", shade_tone="Color(0.33, 0.33, 0.33, 1)")
+    mat["crown"] = shader("m_crown", "drawn_crown")
+    mat["burst"] = shader("m_burst", "seam_burst", priority=60)
     mat["sky"] = shader("m_sky", "sky", priority=-20)
     mat["ring"] = shader("m_ring", "ring", priority=1)
     mat["shadow"] = paint("m_shadow", (1.0, 1.0, 1.0), see=True, verts=False,
@@ -365,47 +369,66 @@ def build():
     share = lambda shot, t: (t - SHOTS[shot][0]) / (SHOTS[shot][1] - SHOTS[shot][0])
 
     TILT = (-6.0, 0.0, -72.0)           # under it: a ceiling that no picture can hold
-    tilt_y = lambda t: lerp(262.0, 170.0, share("tilt", t))
+    tilt_y = lambda t: lerp(238.0, 186.0, share("tilt", t))
     LAND = (-4.0, 0.0, -44.0)           # from the side: it stands on the ruins and its flank hangs over the enemies
-    land_y = lambda t: keys(t, [(SHOTS["land"][0], 90.0), (HIT1, 56.0), (HIT1 + 0.5, 51.0), (SHOTS["land"][1], 49.0)])
-    second_y = lambda t: UP + keys(share("second", t), [(0.0, 158.0), (0.3, 130.0), (1.0, 84.0)])
+    land_y = lambda t: keys(t, [(SHOTS["land"][0], 90.0), (HIT1, 56.0), (HIT1 + 0.4, 51.0), (SHOTS["land"][1], 49.0)])
+    second_y = lambda t: UP + keys(share("second", t), [(0.0, 198.0), (0.3, 170.0), (1.0, 122.0)])
+    SEE = {"land": (-58.0, 6.0, 21.0), "crash": (70.0, 9.0, 46.0)}     # where the two far cameras stand
     UP = 200.0                          # the shots in the sky play this high
     REST, BIG = 48.0, 48.0 + 143.0      # the far shot: rock 1 on the field, rock 2 on top of it
     since = lambda t: max(t - HIT2 + 0.15, 0.0)    # the far shot starts with the blow already under way
     crush = lambda t: max(t - LANDS, 0.0)
 
+    seam_low = lambda t: keys(crush(t), [(0.0, 61.0), (0.12, 63.5), (1.0, 69.0)])
+    seam_high = lambda t: keys(crush(t), [(0.0, 75.0), (0.12, 72.0), (1.0, 62.0)])
+
     in_shots(first, "tilt", "land", "second", "gap", "seam", "crash")
     told(first, "position", {
         "tilt": lambda t: (TILT[0], tilt_y(t), TILT[2]), "land": lambda t: (LAND[0], land_y(t), LAND[2]),
-        "second": (-19.0, UP - 141.0, 45.0), "gap": (-6.0, UP - 61.0, 0.0),
-        "seam": lambda t: (-6.0, UP - keys(crush(t), [(0.0, 61.0), (0.12, 63.5), (1.2, 69.0)]), 0.0),
-        "crash": lambda t: (LAND[0], keys(since(t), [(0.0, REST), (0.25, REST - 14), (2.2, REST - 34)]), LAND[2])}, (0.0, -300.0, 0.0))
-    told(first, "radius", {"tilt": 150.0, "second": 50.0}, 60.0)
+        "second": (-30.0, UP - 181.0, 45.0), "gap": (-6.0, UP - 61.0, 0.0),
+        "seam": lambda t: (-6.0, UP - seam_low(t), 0.0),
+        "crash": lambda t: (LAND[0], keys(since(t), [(0.0, REST), (0.22, REST - 17), (0.6, REST - 30), (1.7, REST - 44)]), LAND[2])}, (0.0, -300.0, 0.0))
+    told(first, "radius", {"tilt": 150.0, "second": 90.0}, 60.0)
     told(first, "stream", {"tilt": fall, "land": lambda t: fall if t < HIT1 else keys(t, [(HIT1, fall), (HIT1 + 0.3, hang)])}, hang)
     told(first, "trail", {"second": 0.0, "crash": lambda t: keys(since(t), [(0.0, 1.0), (0.3, 0.0)])}, 1.0)
-    told(first, "day", {"second": 0.7, "gap": lambda t: lerp(0.6, 0.25, share("gap", t)), "seam": 0.45, "crash": 0.55}, 1.0)
-    told(first, "crack", {"seam": lambda t: keys(crush(t), [(0.0, 0.0), (0.15, 0.25), (1.2, 1.0)]), "crash": lambda t: keys(since(t), [(0.0, 1.0), (0.2, 1.0)])}, 0.0)
-    told(first, "broken", {"seam": lambda t: keys(crush(t), [(0.4, 0.0), (1.2, 0.03)]), "crash": lambda t: keys(since(t), [(0.0, 0.03), (0.3, 0.25), (0.8, 0.6), (1.9, 1.0)])}, 0.0)
+    told(first, "day", {"second": 0.7, "gap": lambda t: lerp(0.38, 0.22, share("gap", t)), "seam": 0.45, "crash": 0.55}, 1.0)
+    told(first, "crack", {"crash": lambda t: keys(since(t), [(0.0, 1.0), (0.2, 1.0)])}, 0.0)
+    told(first, "broken", {"crash": lambda t: keys(since(t), [(0.0, 0.02), (0.16, 0.05), (0.4, 0.13), (0.9, 0.22), (1.6, 0.30)])}, 0.0)
     told(first, "haze", {"tilt": 0.1, "land": 0.14, "crash": 0.1}, 0.0)
 
     in_shots(second, "second", "gap", "seam", "crash")
     told(second, "position", {
         "second": lambda t: (0.0, second_y(t), 0.0),
-        "gap": lambda t: (6.0, UP + lerp(104.0, 75.0, share("gap", t)), 0.0),
-        "seam": lambda t: (6.0, UP + keys(crush(t), [(0.0, 75.0), (0.12, 72.0), (1.2, 62.0)]), 0.0),
-        "crash": lambda t: (LAND[0] + 6.0, keys(since(t), [(0.0, BIG), (0.25, BIG - 15), (2.2, BIG - 58)]), LAND[2])}, (0.0, -400.0, 0.0))
-    told(second, "radius", {"second": 125.0}, 85.0)
+        "gap": lambda t: (6.0, UP + lerp(83.5, 75.0, share("gap", t)), 0.0),
+        "seam": lambda t: (6.0, UP + seam_high(t), 0.0),
+        "crash": lambda t: (LAND[0] + 6.0, keys(since(t), [(0.0, BIG), (0.22, BIG - 18), (0.6, BIG - 40), (1.7, BIG - 78)]), LAND[2])}, (0.0, -400.0, 0.0))
+    told(second, "radius", {"second": 165.0}, 85.0)
     told(second, "stream", {"second": fall, "gap": fall, "crash": lambda t: keys(since(t), [(0.0, fall), (0.4, hang)])}, fall)
     told(second, "haze", {"second": lambda t: lerp(0.6, 0.38, share("second", t)), "crash": 0.12}, 0.0)
-    told(second, "crack", {"crash": lambda t: keys(since(t), [(0.1, 0.0), (0.7, 1.0)])}, 0.0)
-    told(second, "broken", {"crash": lambda t: keys(since(t), [(0.25, 0.0), (0.8, 0.3), (1.9, 0.75)])}, 0.0)
+    told(second, "crack", {"crash": lambda t: keys(since(t), [(0.1, 0.0), (0.5, 1.0)])}, 0.0)
+    told(second, "broken", {"crash": lambda t: keys(since(t), [(0.3, 0.0), (0.6, 0.16), (1.6, 0.6)])}, 0.0)
+
+    # what bursts off the two: more loose blocks of the same stone, smaller, each bunch thrown its own way
+    rng = random.Random(7)
+    for i, (turn, away, up, size, late) in enumerate(((98, 62, 42, 26, 0.0), (5, 78, 30, 20, 0.05), (135, 70, 50, 22, 0.02), (22, 88, 58, 13, 0.0),
+                                                       (100, 100, 34, 12, 0.08), (-25, 85, 55, 17, 0.1), (165, 90, 44, 18, 0.0), (50, 34, 62, 9, 0.03))):
+        a, start = math.radians(turn), HIT2 - 0.05 + late        # turn: 0 = to the right (+X), 90 = towards him (+Z)
+        bunch = scene("Fly%d" % i, "meteor_second" if i % 3 == 1 else "meteor_first")
+        shown(bunch, max(start, HIT2), SHOTS["crash"][1])
+        gone = lambda t, s=start: max(t - s, 0.0)
+        track(bunch, "position", lambda t, a=a, w=away, u=up, g=gone: (LAND[0] + math.cos(a) * (44.0 + w * g(t)), 62.0 + u * g(t) - 34.0 * g(t) ** 2, LAND[2] + math.sin(a) * (44.0 + w * g(t))))
+        track(bunch, "rotation", lambda t, g=gone, x=rng.uniform(0, 6), v=rng.uniform(-1.6, 1.6): (x + v * g(t), x * 1.7, v * 0.6 * g(t)))
+        track(bunch, "radius", lambda t, k=size: k)
+        track(bunch, "trail", lambda t: 0.0)
+        track(bunch, "day", lambda t: 0.8)
+        track(bunch, "broken", lambda t, g=gone: 0.25 + 1.5 * g(t))
 
     CLOUD = 92.0                        # the deck over the field in the tilt shot
     parted = lambda y, deck, r: math.sqrt(max(0.0, 1 - max(0.0, (y - deck) / r) ** 2)) if (y - deck) < r else 0.0
     in_shots(clouds, "tilt", "second")
     told(clouds, "position", {"tilt": (TILT[0], CLOUD, TILT[2]), "second": (0.0, UP, 0.0)}, (0.0, 900.0, 0.0))
-    told(clouds, "radius", {"tilt": 150.0}, 125.0)
-    told(clouds, "open", {"tilt": lambda t: 1.3 * parted(tilt_y(t) - 34.0, CLOUD, 150.0), "second": lambda t: 1.35 * parted(second_y(t), UP, 125.0)}, 0.0)
+    told(clouds, "radius", {"tilt": 150.0}, 165.0)
+    told(clouds, "open", {"tilt": lambda t: 1.3 * parted(tilt_y(t) - 34.0, CLOUD, 150.0), "second": lambda t: 1.35 * parted(second_y(t), UP, 165.0)}, 0.0)
     told(clouds, "gloom", {"tilt": lambda t: lerp(0.15, 0.5, share("tilt", t)), "second": 0.35}, 0.2)
 
     # --- the sky far behind everything: blue, then the light is taken away ---
@@ -420,42 +443,52 @@ def build():
     # --- the shadow of the first rock runs over the field, towards the camera ---
     shade = node("Shadow", "MeshInstance3D", ".", cast_shadow="0", mesh=resource("PlaneMesh", "shadow_plane", material=mat["shadow"], size="Vector2(2, 2)"))
     in_shots(shade, "tilt", "land")
-    told(shade, "position", {"tilt": lambda t: keys(t, [(2.70, (-4.0, 0.07, -92.0)), (4.10, (-2.0, 0.07, -26.0)), (SHOTS["tilt"][1], (-2.0, 0.07, -24.0))], smooth)}, (LAND[0], 0.07, LAND[2]))
+    told(shade, "position", {"tilt": lambda t: keys(t, [(SHOTS["tilt"][0], (-4.0, 0.07, -92.0)), (SHOTS["tilt"][0] + 1.4, (-2.0, 0.07, -26.0)), (SHOTS["tilt"][1], (-2.0, 0.07, -24.0))], smooth)}, (LAND[0], 0.07, LAND[2]))
     track(shade, "scale", lambda t: (62.0, 1.0, 62.0))
 
     # --- the dust ---
     rng = random.Random(31)
     foot = (LAND[0], 0.0, LAND[2])
-    dust("DustLand", "land", HIT1, dust_ring(rng, foot, 64, 28.0, 43.0, 4.6, 1.3, high=0.2) + dust_ring(rng, foot, 40, 30.0, 36.0, 6.5, 1.0))
+    dust("DustLand", "land", HIT1, dust_ring(rng, foot, 46, 30.0, 45.0, 5.5, 1.1, high=0.2) + dust_ring(rng, foot, 26, 32.0, 38.0, 8.0, 0.9))
+    crowns("land", HIT1, SEE["land"], [("CrownLand0", (-27.0, -1.0, -16.0), 34, 70, 6, 30, 0.0, 0.11), ("CrownLand1", (-8.0, -1.0, -6.0), 10, 26, 2, 9, 0.04, 0.43)])
 
-    touch = (LAND[0] + 2, REST + 60.0, LAND[2])
-    burst = []
-    upper, lower = lambda d: 72.0 - math.sqrt(85.0 ** 2 - min(d, 84.0) ** 2), lambda d: -66.0 + math.sqrt(60.0 ** 2 - min(d, 56.0) ** 2)
-    for i in range(150):                 # the dust squeezed out of the closed gap: it fills the wedge between the two and shoots out of it
-        way, high, k = rng.uniform(-0.1, math.pi + 0.1), rng.uniform(0.3, 1.25), rng.uniform(5.0, 9.5)
-        late, far = rng.uniform(0.0, 0.15), rng.uniform(26.0, 74.0)
-        out = lambda s, l=late: 1 - math.exp(-3.2 * max(s - l, 0.0))
-        run = lambda s, f=far, w=way, o=out: 14.0 + f * o(s) * (1.0 - 0.38 * math.sin(w))
-        burst.append((("dust", "pale", "smoke")[i % 3], rng.random(),
-                      lambda s, w=way, h=high, d=run: (math.cos(w) * d(s), UP + lerp(lower(d(s)), upper(d(s)), h), math.sin(w) * d(s)),
-                      lambda s, k=k, o=out: k * (0.2 + 1.3 * o(s)) * (1 + 0.15 * s), lambda s: 0.0))
-    dust("DustSeam", "seam", LANDS, burst)
-    dust("DustCrash", "crash", HIT2 - 0.15, crown(rng, touch, 24, 120.0, 60.0, 20.0, 1.2)
-         + dust_ring(rng, touch, 40, 34.0, 150.0, 22.0, 1.5, high=0.0, thin=((0.0, 0.0), (0.7, 0.1), (1.7, 0.75)))
-         + dust_ring(rng, foot, 40, 45.0, 190.0, 24.0, 1.7) + dust_ring(rng, foot, 26, 30.0, 105.0, 26.0, 1.5))
+    # the touch in the air: one drawn plate over the whole picture, it reads where the rocks are
+    burst = node("SeamBurst", "MeshInstance3D", ".", cast_shadow="0", gi_mode="0", mesh=SQUARE, material_override=mat["burst"], extra_cull_margin="16384.0")
+    in_shots(burst, "seam")
+    track(burst, "instance_shader_parameters/rock_at", lambda t: (-6.0, UP - seam_low(t), 0.0))
+    track(burst, "instance_shader_parameters/upper_at", lambda t: (6.0, UP + seam_high(t), 0.0))
+    track(burst, "instance_shader_parameters/age", crush)
+    track(burst, "instance_shader_parameters/cracks", lambda t: keys(crush(t), [(0.06, 0.0), (0.35, 0.35), (1.0, 0.85)]))
+
+    # the ground gives way: slabs are pushed up round the rock as it goes down
+    for i, (x, z, size, turn) in enumerate(((33.0, 4.0, 17.0, 0.6), (18.0, 18.0, 13.0, 2.3), (42.0, -16.0, 15.0, 4.0))):
+        rim = scene("Rim%d" % i, "meteor_first")
+        shown(rim, HIT2, SHOTS["crash"][1])
+        track(rim, "position", lambda t, x=x, z=z, k=size: (x, k * keys(since(t), [(0.0, -1.5), (0.3, -0.95), (1.5, -0.80)], smooth), z))
+        track(rim, "rotation", lambda t, a=turn: (0.0, a, 0.0))
+        track(rim, "radius", lambda t, k=size: k)
+        track(rim, "trail", lambda t: 0.0)
+        track(rim, "broken", lambda t: keys(since(t), [(0.0, 0.05), (0.4, 0.14), (1.6, 0.18)]))
+
+    # the blow: the dust goes up behind the rocks, then in front of them, and runs out over the field
+    touch = (LAND[0] + 2, REST + 50.0, LAND[2])
+    crowns("crash", HIT2 - 0.1, SEE["crash"], [("CrownBack", (-40.0, -3.0, -90.0), 90, 210, 40, 150, 0.0, 0.05), ("CrownMid", (31.0, -3.0, -2.0), 40, 96, 9, 66, 0.05, 0.31),
+                                               ("CrownFront", (44.0, -2.0, 13.0), 16, 50, 3, 19, 0.22, 0.72)])
+    dust("DustCrash", "crash", HIT2 - 0.1, dust_ring(rng, foot, 30, 46.0, 78.0, 6.5, 1.4, high=0.2) + dust_ring(rng, foot, 16, 42.0, 60.0, 9.0, 1.2, high=0.2)
+         + dust_ring(rng, touch, 18, 44.0, 110.0, 13.0, 1.2, high=0.0))
     bank = []
-    for i in range(44):
+    for i in range(84):
         x, z = rng.uniform(-62, 62), rng.uniform(24, 60)
-        k = rng.uniform(7, 14) * (0.6 + z / 60.0)
+        k = rng.uniform(4.0, 8.5) * (0.6 + z / 60.0)
         y = k * 0.35 + rng.uniform(0, 0.9) * (z - 14) * 0.75
         bank.append((("dust", "pale", "smoke")[i % 3], rng.random(), lambda s, p=(x, y, z), v=rng.uniform(1.0, 3.0): add(p, (-v * s * 1.6, v * 0.35 * s, -v * s)),
                      lambda s, k=k: k * (1 + 0.12 * s), lambda s: 0.0))
     dust("DustWall", "dust", SHOTS["dust"][0], bank)
     veil = []
-    for i in range(16):
+    for i in range(34):
         x, z = rng.uniform(-16, 16), rng.uniform(20, 34)
         veil.append((("dust", "smoke")[i % 2], rng.random(), lambda s, p=(x, rng.uniform(-0.5, 5.0), z), v=rng.uniform(0.5, 1.4): add(p, (v * s, 0.1 * s, 0)),
-                     lambda s, k=rng.uniform(2.5, 5.0): k, lambda s: 0.35))
+                     lambda s, k=rng.uniform(1.3, 2.8): k, lambda s: 0.35))
     dust("DustVeil", "face", SHOTS["face"][0], veil)
 
     for tag, shot, hit, at, a, b in (("RingCrash", "crash", HIT2, touch, 40.0, 150.0),):
@@ -476,12 +509,12 @@ def build():
 
     # --- the cameras ---
     camera("tilt", lambda t: (3.4, 0.55, 9.2), lambda t: add((3.4, 0.55, 9.2), aim(-8.0 + 5.0 * share("tilt", t), keys(share("tilt", t), [(0.0, 5.0), (0.15, 6.5), (0.92, 54.0), (1.0, 56.0)], None))), 60)
-    camera("land", lambda t: (-58.0, 6.0, 21.0), lambda t: (0.0, 25.0, -33.0), 60, [(HIT1, 1.1, 1.0)])
+    camera("land", lambda t: SEE["land"], lambda t: (0.0, 25.0, -33.0), 60, [(HIT1, 1.8, 1.4)])
     camera("second", lambda t: (0.0, UP - 150.0, 180.0), lambda t: add((0.0, UP - 150.0, 180.0), aim(keys(share("second", t), [(0, -5.0), (1, 0.0)], smooth), keys(share("second", t), [(0.0, 4.0), (0.72, 33.0), (1.0, 35.0)], smooth))), 46)
-    camera("gap", lambda t: (0.0, UP - 4.0, 78.0), lambda t: (0.0, UP, 0.0), 42)
+    camera("gap", lambda t: (0.0, UP - 4.0, 78.0), lambda t: (0.0, UP - 0.5, 0.0), 30)
     camera("crack", lambda t: (0.0, UP - 4.0, 78.0), lambda t: (0.0, UP - 4.0, 0.0), 42)
     camera("seam", lambda t: (0.0, UP - 4.0 + 2.0 * share("seam", t), 104.0 + 8.0 * share("seam", t)), lambda t: (0.0, UP - 18.0, 0.0), 48, [(LANDS, 2.6, 1.0)])
-    camera("crash", lambda t: (lerp(136.0, 148.0, share("crash", t)), 74.0, lerp(112.0, 124.0, share("crash", t))), lambda t: (0.0, 80.0, -46.0), 62, [(HIT2, 5.0, 1.8)])
+    camera("crash", lambda t: add(SEE["crash"], mul((0.8, 0.05, 0.6), 7.0 * share("crash", t))), lambda t: (-2.0, 40.0, -42.0), 62, [(HIT2, 3.2, 1.4)])
 
 
 def aim(yaw, pitch):
