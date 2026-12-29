@@ -29,9 +29,9 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 | Item | State | Folder | Model | Needs |
 |---|---|---|---|---|
-| A17 Welt's ultimate: one flowing event, not a slideshow | RUNNING | helper-2 | Opus | goes first |
+| A17 Welt's ultimate: one flowing event, not a slideshow | RUNNING (run 1 joined, run 2 of 2) | helper-2 | Opus | goes first |
 | A18 Madara's ultimate: the anime scene, both meteors | READY | any | Opus | after A17 run 1, and M8 |
-| A19 Archer's heavy: weight and impact | READY | any | Opus | after A17 run 1. Starts first if M8 isn't done |
+| A19 Archer's heavy: weight and impact | RUNNING (run 1 of 2) | helper-4 | Opus | after A17 run 1. Starts first if M8 isn't done |
 | A20 Madara's light: the fire travels, hits, dies down | READY | any | Opus | after A18 (same hero) |
 | A21 Archer's ultimate: rain, impact, speed lines | READY | any | Opus | after A19 (same hero) |
 | A22 Madara's heavy: he commands, light, dust, the giant's exit | READY | any | Opus | after A20 (same hero) |
@@ -63,8 +63,8 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | S3 Heroes and enemies: put the real sounds in | DONE | helper-3 | Sonnet | Joined `7e0c6521`. Madara, Archer and Welt go with their animation items; Jotaro's effect sounds wait for his moves |
 | L16 Options: 3D picture at 150%, a switch, on by default | DONE | helper-6 | Sonnet | Joined `d9c0b62a`. Speed not measured in a battle |
 | L17 Welt's mouth moves when he speaks | READY | any | Sonnet | after A17's last run (his lines change there) |
-| L18 Jotaro's time stop (the code) | RUNNING | helper-3 | Opus | after L15, S2 and S3 are joined |
-| L19 Shirou's own music in battle | READY | any | Sonnet | after L18 |
+| L18 Jotaro's time stop (the code) | DONE | helper-3 | Opus | after L15, S2 and S3 are joined |
+| L19 Shirou's own music in battle | RUNNING | helper-5 | Sonnet | started beside L18, no shared files |
 | Kenshiro's kit and moves, Gintoki's kit | LOCKED | | | You write the kit (`pipeline/<hero>/briefs/`) |
 | Sonic, Kurama | LOCKED | | | You write their kits |
 | Element effects and team tag bonuses | LOCKED | | | You ask for it |

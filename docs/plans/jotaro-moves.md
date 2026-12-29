@@ -140,9 +140,9 @@ Hit counts and weights are `hits` and `hit_weights` (`game/content_types/damage_
 | Needed | What the code does now | Smallest way to add it |
 |---|---|---|
 | Companion hidden until a move uses it | It comes when its hero first appears and stays all fight (`game/battle/companion_view.gd:2-5`) | A yes/no on the look (`game/content_types/companion_look.gd`): "only during moves". The `companion` cue then brings and removes it, using the existing appear and leave times |
-| Everything freezes except hero and companion | A fighter can be stopped alone (`combatant_view.gd:1443`), used only to slow an ultimate's target (`ultimate_pace.gd:102`). Ambience (`stage_ambience_view.gd:57`), effects (`effects_player.gd:759`), scene effects (`scene_fx.gd:445`) and stage lights (`stage_cue_player.gd:78`) keep running | A new `world_stop` cue with a length: time factor 0 on every other fighter, pause those four, restore on end or when the move is broken off (`battle.gd:927`) |
-| Hits land, but reactions and damage show together later | Each hit shows as it happens (`cue_player.gd:371-396`); no cue kind holds one back (`timeline_cue.gd:19-22`) | A "hold" mark on the world freeze: queue each hit's flinch, number and health bar change, play them when it ends. The rules (`BattleSim`) need no change |
-| Grey world | Colour strength exists for the whole 3D picture (`lighting_director.gd:157-158`), so it greys the hero too | First version: ease that value down. If hero and companion must keep colour, a screen shader with a mask (more work) |
+| Everything freezes except hero and companion | **Built**, 28 December: the `world_stop` cue, see "Stopped time: how to use it" below | Nothing to add |
+| Hits land, but reactions and damage show together later | **Built**, 28 December: `holds_hits` on the cue that stops time | Nothing to add |
+| Grey world | **Built**, 28 December, plain version: the whole 3D picture turns grey, hero too; the screen texts and bars keep their colour | If hero and companion must keep colour (question 3), a screen shader with a mask (more work) |
 | Inverted picture | None found. There is a black and white impact drawing (`impact_frame.gd`) | The design does not ask for it. Skip |
 | Music stops | Exists: the `music` cue and `music out` rows (`game/audio/audio_hub.gd:190-198`) | Nothing to add |
 | Time-stop sound, punch voice lines | The rows exist (slice 8, table below), no move plays them yet | Sound cues in the new move timelines (slice 9) |
@@ -150,8 +150,27 @@ Hit counts and weights are `hits` and `hit_weights` (`game/content_types/damage_
 | Splash picture with title | The splash card exists (`game/battle/splash_card.gd`, `splash_card_look.gd`); Jotaro has no picture or look file | Owner supplies or approves a picture, then a `jotaro_ult_splash_look.tres`. Check how the title text is drawn before adding any |
 | Star Platinum in an ultimate | The tool that builds ultimates (`tools/ult/ult.py`) doesn't read the stand's lines (`K` rows) | Let it read them and write the same `companion` cue the other moves use (`tools/anim/wire_move.py:696`) |
 | A quick flurry, then one late big hit (heavy and ultimate) | Without hit marks on the hero's clip, a move has one single gap between its hits (`fallback_hit_gap_frames`); with marks each hit has its own time (`cue_player.gd:126-137`). The form check wants 10 frames for each hit | Write the hits as marks for Jotaro's own clip (`content/clip_marks/jotaro.tres`), and one word in the form that says "these hits are one flurry" |
-| Bursts that hang still in the air | An effect plays through and ends | Part of the world freeze: effects started during it stop on their widest picture and run on at its end |
+| Bursts that hang still in the air | **Built**, 28 December, part of the world freeze | Nothing to add |
 | White burst with a dark outline, purple-blue edge, ring of bent air | The shelf has white-gold, cold white, fire and crimson; no dark outline, no violet | One new colour set and one new burst in `content/presentation/fx_palettes` and `fx_presets` |
+
+## Stopped time: how to use it (for whoever builds the new ultimate)
+
+Two `world_stop` cues in the timeline: `start` (scope MOVE, on the frame time stops, with `holds_hits` on) and `end` (scope
+LAST_HIT, on the frame it runs on). Both or neither, and only in a move with `hits_in_turn`. The old ultimate has them as an
+example (`content/presentation/timelines/jotaro_ultimate.tres`). How grey, how fast and when bursts hang:
+`content/presentation/world_stop.tres`.
+
+- **Bursts that must hang** attach to TARGET, EACH_ENEMY, ENEMY_CENTRE or STAGE_CENTRE. What hangs on the hero, his bones,
+  his weapon or the camera runs on.
+- **Flinch, flash and the target's hit-stop always wait**, and only the last one shows. Without `holds_hits` the numbers and
+  bars show at each blow.
+- **All held numbers come in one frame.** With nine hits, look in the film whether they cover each other.
+- **What still runs in stopped time:** the companion, stage lights and dimming, the jolt of the arena, props in flight, stage
+  sets, the backdrop, sounds, and shaders that scroll by themselves. Keep those out of the frozen shots, or give the freeze
+  a call for them.
+- The black and white drawing of the last blow shows at the blow, not at the release. Move or drop that cue if it spoils the
+  silence.
+- A skip, fast autoplay, a break-off or a restart lets time run at once. Nothing to do for it in the timeline.
 
 ## Files on disk
 
@@ -196,9 +215,9 @@ Left to do with slice 9: put these keys into the new moves' timelines, and give 
 | Slice | Files | Done when |
 |---|---|---|
 | 1. Companion only during moves (**built**, 28 December; the four old moves bring the stand in, the old ultimate through `jotaro_ultimate.tres`) | `companion_look.gd`, `companion_view.gd`, `content/presentation/companions/star_platinum.tres` | `tests/test_companion_battle.gd` shows it absent at idle and in the basic, present in a move, gone after, and gone after a broken-off move |
-| 2. World freeze, with hanging bursts | `timeline_cue.gd`, `cue_player.gd`, `battle.gd`, and the four players named above | New test: other fighters' time factor is 0 during the cue and 1 after, also when broken off; an effect started during it is still there at its end |
-| 3. Held hits | `cue_player.gd`, `battle.gd` | New test: health bars and numbers change only at release; totals equal the sim's |
-| 4. Grey world | `cue_player.gd`, `lighting_director.gd` | A still during the freeze is grey, one after is normal |
+| 2. World freeze, with hanging bursts (**built**, 28 December) | `game/battle/world_stop.gd`, `content/presentation/world_stop.tres`, small calls in the battle players | `tests/integration/test_world_stop_battle.gd`: other fighters' time factor is 0 in stopped time and 1 after, also when broken off; an effect started in it is still there at its end and then runs on |
+| 3. Held hits (**built**, 28 December) | the same | The same test: health bars and numbers change only at release; totals equal the sim's |
+| 4. Grey world (**built**, 28 December, whole picture, no mask) | `lighting_director.gd`, `world_stop.gd` | Tests show the grey coming and going. **Still open:** the two stills, `pipeline/jotaro_time_stop/stills.gd` (its steps run without drawing; no picture was made yet) |
 | 5. Kit data | `content/moves/jotaro_*.tres` | `tools/validate_content.gd` passes with 1, 3, 11 and 9 hits, the heavy at 1 skill point and the ultimate on one enemy. Together with slice 9: the old scripts have other hit counts |
 | 6. Flurry | `tools/anim/reading.py`, `check_form.py`, `wire_move.py`, `tools/ult/ult.py`, `content/clip_marks/jotaro.tres` | The heavy form passes the check, a form without the flurry word is as strict as before, and the heavy's hits land at -48 to -12 and 0, the ultimate's at -76, -56 to -32 and 0 |
 | 7. Stand in the ultimate tool | `tools/ult/ult.py` | `tools/ult/ult.sh jotaro card` has no FAIL line, and `wire` writes the stand's lines |

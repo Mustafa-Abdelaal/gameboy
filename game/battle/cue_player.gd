@@ -51,6 +51,8 @@ var schedule_player: FxSchedulePlayer
 ## Lights and dims the stage for `light` and `dim` cues.
 var stage_player: StageCuePlayer
 var arena_jolt: ArenaJolt
+## Stopped time (the `world_stop` cue).
+var world_stop: WorldStop
 var _music_ask := 0  # raised by every music cue and by the end of a move: the newest one brings the music back
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
 ## (one player holds one schedule), and each plays beside the others.
@@ -90,6 +92,11 @@ var _warned := {}
 
 func setup(battle) -> void:
 	_b = battle
+	world_stop = WorldStop.new()
+	world_stop.name = "WorldStop"
+	world_stop.setup(battle)
+	world_stop.hurried = _hurried
+	add_child(world_stop)
 	schedule_player = _new_schedule_player()
 	schedule_player.name = "FxSchedule"
 	prop_player = PropPlayer.new()
@@ -347,6 +354,7 @@ func sweep_floor() -> void:
 
 ## Forgets the move (a restart, or a move without a timeline): the strip hides.
 func clear() -> void:
+	cut_world_stop()
 	if schedule_player != null:
 		schedule_player.stop()
 	for extra in _extra_schedule_players:
@@ -472,7 +480,7 @@ func hit(ev: BattleEvent) -> void:
 		var actor: CombatantView = _b.views[ev.source.key]
 		actor.play_attack(false, ev.move.id, idx, ev.move)  # the next shot of a multi-hit move without marks
 	if not has_number:
-		_b._show_damage(ev)  # a timeline without a number cue must still update the HP bars
+		_show_damage(ev)  # a timeline without a number cue must still update the HP bars
 
 
 ## One blow of a `hits_in_turn` move, from its contact (now) until its last cue is over. A cue whose
@@ -523,7 +531,7 @@ func _blow(ev: BattleEvent) -> void:
 	if not landed:
 		_b._impact_frame(ev)
 	if not has_number:
-		_b._show_damage(ev)  # a timeline without a number cue must still update the HP bars
+		_show_damage(ev)  # a timeline without a number cue must still update the HP bars
 
 
 ## A cue after the contact of a blow that lands with others: fires by itself, and `_drain_hits` waits for it.
@@ -646,10 +654,12 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			else:
 				_b._sfx(cue.name, cue.muffled)
 		&"flash":
-			await target.flash(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move),
-					_b._flash_share(ev.target) * (cue.amount if cue.amount > 0.0 else 1.0), _b._blow_dir(ev)).finished
+			var flash: Callable = target.flash.bind(AnimationResolver.event_context(ev), _b._hit_tier(ev, ev.move),
+					_b._flash_share(ev.target) * (cue.amount if cue.amount > 0.0 else 1.0), _b._blow_dir(ev))
+			if not world_stop.hold(&"flash", target, flash):
+				await (flash.call() as Tween).finished
 		&"number":
-			_b._show_damage(ev, cue.name == &"one")
+			_show_damage(ev, cue.name == &"one")
 		&"camera_shot":
 			_b._director.show_actor(ev.source, cue.name if not cue.name.is_empty() else &"attack_track", true, _action, ev.target if ev.target != ev.source else null)
 		&"camera_move":
@@ -676,7 +686,9 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 				_speed_punch = _b._clock.punch(cue.amount, _speed_left)
 		&"react":
 			for body in _bodies(cue, ev, idx, actor, target):
-				_react(cue, body, _way_to_other(body, ev, actor, target))
+				var react := _react.bind(cue, body, _way_to_other(body, ev, actor, target))
+				if not world_stop.hold(&"react", body, react):
+					react.call()
 		&"light", &"dim":
 			_light_stage(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"gust":
@@ -717,6 +729,12 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			_show_set(cue, ev, idx, actor, target)  # not awaited: the timeline goes on beside it
 		&"companion":
 			_send_companion(cue, ev, idx, actor, target)  # not awaited either
+		&"world_stop":
+			if cue.name == TimelineCue.TIME_STOPS:
+				if not _hurried():
+					world_stop.start(actor, cue.holds_hits)
+			elif not _more_blows_after(ev):
+				world_stop.release()
 		&"lights_up":
 			if _first_time(cue, 0):
 				_b.end_takeover_dark()
@@ -726,6 +744,56 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 			if not _warned.has(cue.kind):
 				_warned[cue.kind] = true
 				push_warning("move timeline: unknown cue kind '%s', skipped" % cue.kind)
+
+
+# --- Stopped time ---------------------------------------------------------------
+
+## Keeps `show`, what a blow does to `unit`, until time runs on. False = time is not stopped for it: show it now.
+func hold(kind: StringName, unit: Combatant, show: Callable) -> bool:
+	return world_stop != null and world_stop.hold(kind, _b.views.get(unit.key), show)
+
+
+## The same for a whole event that changes a number or a bar and that no blow of the playing move shows.
+func hold_event(ev: BattleEvent) -> bool:
+	if ev.target == null or not WorldStop.BAR_EVENTS.has(ev.type) or (ev.type == BattleEvent.Type.DAMAGE_DEALT and handles(ev)):
+		return false
+	return hold(&"event", ev.target, _present_late.bind(ev))
+
+
+func _present_late(ev: BattleEvent) -> void:
+	var gen: int = _b._generation
+	_b._pending_hits += 1
+	await _b._present(ev)
+	if gen == _b._generation:
+		_b._pending_hits -= 1
+
+
+func _show_damage(ev: BattleEvent, as_one := false) -> void:
+	if not hold(&"number", ev.target, _b._show_damage.bind(ev, as_one)):
+		_b._show_damage(ev, as_one)
+
+
+## Time runs on and what was held shows. Harmless when it was not stopped.
+func end_world_stop() -> void:
+	if world_stop != null:
+		world_stop.release()
+
+
+## The same for a move that is broken off: only numbers and bars show, and the colour is back at once.
+func cut_world_stop() -> void:
+	if world_stop != null:
+		world_stop.cut()
+
+
+## True when the playing move still hits someone after `ev`. With several enemies each has its own last hit.
+func _more_blows_after(ev: BattleEvent) -> bool:
+	var at := _expected.find(ev)
+	for next in _expected.slice(at + 1) if at >= 0 else []:
+		if next.type == BattleEvent.Type.ACTION_USED:
+			return false
+		if next.type == BattleEvent.Type.DAMAGE_DEALT and next.source == ev.source and next.move == ev.move:
+			return true
+	return false
 
 
 # --- Cues on a whole body -------------------------------------------------------
@@ -1073,6 +1141,7 @@ func _end_speed() -> void:
 ## The move is over or broken off: every body at its place, visible, out of a held reaction and with its own face,
 ## the things gone, the world at its own speed.
 func settle_bodies() -> void:
+	end_world_stop()
 	_end_speed()
 	_return_music()
 	_face_held_by = null  # end_body_cues lets go of the face
@@ -1142,6 +1211,7 @@ func _new_schedule_player() -> FxSchedulePlayer:
 	player.thing_spot = func(from: Node3D, to: Node3D) -> Variant: return prop_player.flying(from, to)
 	player.thing_held = _held_thing
 	player.held = _drawing_holds
+	player.world_stop = world_stop
 	add_child(player)
 	return player
 

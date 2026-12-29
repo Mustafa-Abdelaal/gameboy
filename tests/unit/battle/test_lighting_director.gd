@@ -92,6 +92,20 @@ func test_mix_gives_exact_ends_and_the_middle_between() -> void:
 	assert_float(middle.ambient_color.r).is_equal_approx((a.ambient_color.r + b.ambient_color.r) / 2.0, EPS)
 
 
+func test_grey_takes_colour_from_any_look_and_gives_it_back() -> void:
+	var rig := _rig()
+	var director: LightingDirector = rig.values().filter(func(v: Variant) -> bool: return v is LightingDirector)[0]
+	var colour := director.current().saturation
+	director.set_grey(0.75)
+	assert_float(director._env.adjustment_saturation).is_equal_approx(colour * 0.25, EPS)
+	assert_float(director.current().saturation).is_equal_approx(colour, EPS)  # the look itself is not changed
+	director.set_grey(0.0)
+	assert_float(director._env.adjustment_saturation).is_equal_approx(colour, EPS)
+	director.set_grey(1.0)
+	director.set_base(director.base())
+	assert_float(director._env.adjustment_saturation).is_equal_approx(colour, EPS)
+
+
 func test_a_blend_reaches_the_target_and_comes_back_exactly() -> void:
 	var rig := _rig()
 	var director: LightingDirector = rig["director"]
