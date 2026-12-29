@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Madara's light, round 1 (29 December): the fire's missing middle.** Table: `docs/plans/madara-moves.md`; one script writes fire, camera, sounds and hits: `pipeline/madara/light/build.py`.
+- **The hits landed 0.87 s before the fire did:** `content/clip_marks/<hero>.tres` overrides the timeline's `contact_frame`. Move the marks whenever you move the blow.
+- **Seen from the enemies' side, the wave must stay behind them** (it stops 6 m short until the hit) and they fly toward the camera. Any closer and the fire covers the very people it hits.
+- **Racing beside a fire: put the camera ahead of its front and make the fire narrow** (6.5 m). Beside or behind it the picture is only orange. Keep the front clear of a big boss until the hit, or the hit seems to come early.
+- **A fire drawn on a flat sheet shows the sheet's straight edges when it sinks.** Leave room above and beside the flames and fray the edge in the shader (`madara_fire_wall.gdshader`).
+- **To see a move's real length, film it against `flame_reaver` alone:** he neither breaks nor blocks. Each weakness break adds about 0.5 s of slow motion.
+
 **Madara's ultimate, rebuilt (29 December).** Film: `reports/morning/2026-12-29/madara_ultimate.mp4`; table and scripts: `pipeline/madara/ultimate/`.
 - **Keep one list of shots (name, start, end) and derive everything from it:** scenery, cameras, cues, sounds (`SHOTS` in `make_set.py`). Making one shot 0.6 s longer was then one edit. The second a number was typed twice, a shot showed bare rock or an empty arena for a few pictures.
 - **Huge = it never fits the picture, and something small stands under it.** A ball seen whole looks like a ball, however many metres it is. Let the camera tilt up slower than the eye wants, and keep columns or people at the bottom edge as long as possible.
