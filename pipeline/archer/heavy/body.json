@@ -3,7 +3,7 @@
  "from": "res://assets/characters/archer/archer_imported.res",
  "into": "res://assets/characters/archer/archer_anims.res",
  "name": "Archer_Heavy_Shot",
- "seconds": 4.75,
+ "seconds": 4.3,
  "parts": [
   {
    "clip": "Ani_MazeSkill01",
@@ -61,8 +61,8 @@
      ""
     ],
     [
-     5.0,
-     4.22,
+     4.55,
+     3.77,
      ""
     ]
    ]

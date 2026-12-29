@@ -15,9 +15,9 @@ C = round(2.78 * FPS) / FPS        # it goes into the enemy
 INK = 3.00                         # the white and black picture
 B = round(3.08 * FPS) / FPS        # the world behind him goes up
 W = 3.17                           # the wind reaches Archer
-CALM, NIGHT_ENDS, SKY_BACK = 4.05, 4.15, 0.75
-HOME = 4.50                        # camera starts home
-END = 5.0
+CALM, NIGHT_ENDS, SKY_BACK = 3.70, 3.78, 0.70
+HOME = 4.05                        # camera starts home
+END = 4.55                         # the freeze and slow time add about 0.5 s on the clock: 5 s in all
 
 # --- body: Star Rail's own clips, only re-timed (see overlay_clip.gd). Nothing is laid on top but a breath. ------------
 # The technique's clip has the hands overhead and the calm pull down, as in the face shot of the reference; the skill's
@@ -25,16 +25,17 @@ END = 5.0
 # Star Rail's own speed.
 PARTS = [
     {"clip": "Ani_MazeSkill01", "at": 0, "time": [(0, 0.04, ""), (0.40, 0.20, ""), (0.60, 0.36, ""), (SIDE, 0.42, "")]},
-    {"clip": "Ani_Skill02", "at": SIDE, "time": [(SIDE, 1.06, ""), (R, 1.235, ""), (R + 0.05, 1.30, ""), (RIDE, 1.60, ""), (B, 2.30, ""), (END, 4.22, "")]},
+    {"clip": "Ani_Skill02", "at": SIDE, "time": [(SIDE, 1.06, ""), (R, 1.235, ""), (R + 0.05, 1.30, ""), (RIDE, 1.60, ""), (B, 2.30, ""), (END, 3.77, "")]},
 ]
 BREATH = [(0, 0, ""), (0.45, 1.0, "in_out"), (1.10, 0.2, "in_out"), (R, 0.0, "in_out"), (B, 0, ""), (B + 0.75, 1.2, "in_out"), (B + 1.55, 0, "in_out")]
 CLIP = {"model": "res://assets/characters/archer/archer_model.tscn", "from": "res://assets/characters/archer/archer_imported.res",
-        "into": "res://assets/characters/archer/archer_anims.res", "name": "Archer_Heavy_Shot", "seconds": 4.75, "parts": PARTS, "breath": BREATH}
+        "into": "res://assets/characters/archer/archer_anims.res", "name": "Archer_Heavy_Shot", "seconds": 4.30, "parts": PARTS, "breath": BREATH}
 
 # --- camera: (second, back, side, height, look height, share, fov, roll, place x, place y); a cut = the same second twice ---
 FACE, BODY_, FAR = dict(from_head=True), {}, {}
 CAMERA = [
-    (0.00, -1.42, 0.20, -0.16, 0.0, 0, 33, -5, -0.10, 0.06, FACE), (0.44, -1.10, 0.14, -0.12, 0.0, 0, 31, -4, -0.10, 0.08, FACE), (SIDE, -0.96, 0.20, -0.10, -0.04, 0, 30, -1, -0.14, 0.12, FACE),
+    # face shot: from the side his chest faces, a little below, as in Star Rail; the bow arm leaves the picture on the right
+    (0.00, -0.68, 0.92, -0.28, 0.06, 0, 33, -5, -0.24, 0.08, FACE), (0.44, -0.66, 0.98, -0.26, 0.05, 0, 33, -4, -0.26, 0.10, FACE), (SIDE, -0.60, 1.10, -0.20, 0.02, 0, 34, -2, -0.30, 0.14, FACE),
     (SIDE, -1.42, 1.27, 0.02, -0.16, 0, 36, -3, -0.40, 0.20, FACE), (WIDE, -1.15, 1.00, 0.00, -0.14, 0, 30, -4, -0.40, 0.20, FACE),
     (WIDE, -2.35, 3.50, 1.05, 1.35, 0, 38, -3, -0.45, 0.30, BODY_), (R - 0.12, -1.80, 2.60, 1.05, 1.38, 0, 29, -5, -0.42, 0.24, BODY_), (R, -1.75, 2.52, 1.05, 1.38, 0, 27, -5, -0.42, 0.24, BODY_),
     (R, -2.05, 1.95, 0.75, 1.10, 0, 58, 4, -0.36, 0.06, BODY_), (R + 0.06, -2.45, 2.25, 0.62, 1.15, 0, 66, 9, -0.38, 0.02, BODY_), (R + 0.18, -2.35, 2.20, 0.70, 1.10, 0, 60, 4, -0.36, 0.06, BODY_),
@@ -42,7 +43,7 @@ CAMERA = [
     (RIDE, -0.60, 1.55, 0.95, 1.10, 1, 58, 12, 0.34, -0.05, FAR), (C - 0.14, -3.90, 1.95, 0.85, 1.10, 1, 47, 10, 0.32, -0.05, FAR), (C, -4.80, 2.20, 0.75, 1.10, 1, 33, 8, 0.24, -0.05, FAR),
     (C + 0.10, -4.95, 2.25, 0.75, 1.10, 1, 36, 8, 0.24, -0.05, FAR), (B, -5.05, 2.30, 0.75, 1.10, 1, 40, 7, 0.22, -0.05, FAR),
     (B, 4.20, 3.75, 0.85, 0.70, 1, 30, 10, 0.40, 0.00, FAR), (W, 5.10, 4.25, 1.05, 0.62, 1, 31, 5, 0.40, 0.02, FAR), (3.52, 4.85, 4.10, 0.85, 0.60, 1, 29, 9, 0.40, -0.01, FAR),
-    (3.86, 5.00, 4.15, 1.00, 0.60, 1, 28.5, 6, 0.40, 0.01, FAR), (4.20, 4.80, 4.00, 0.92, 0.62, 1, 28, 7, 0.40, 0.00, FAR), (HOME, 4.80, 3.60, 1.00, 0.75, 0.9, 29.5, 5, 0.34, 0.00, FAR),
+    (3.74, 5.00, 4.15, 1.00, 0.60, 1, 28.5, 6, 0.40, 0.01, FAR), (3.92, 4.80, 4.00, 0.92, 0.62, 1, 28, 7, 0.40, 0.00, FAR), (HOME, 4.80, 3.60, 1.00, 0.75, 0.9, 29.5, 5, 0.34, 0.00, FAR),
     (END, 4.60, 1.90, 1.50, 1.30, 0.55, 38, 1, 0.0, 0.0, dict(look_at=3)),
 ]
 
@@ -132,8 +133,8 @@ tracks/{i}/keys = {{
 
 def scenes():
     quad = ("QuadMesh", "size = Vector2(1, 1)")
-    scene("archer_heavy_frame", 5.3, [
-        ("light", -4, quad, "MeshInstance3D", dict(pierce_at=C, blast_at=B, calm_at=CALM, gone_at=NIGHT_ENDS + SKY_BACK, scar_gone_at=5.2), {}),
+    scene("archer_heavy_frame", 4.85, [
+        ("light", -4, quad, "MeshInstance3D", dict(pierce_at=C, blast_at=B, calm_at=CALM, gone_at=NIGHT_ENDS + SKY_BACK, scar_gone_at=4.75), {}),
         ("front", 110, quad, "MeshInstance3D", dict(release_at=R, ride_at=RIDE, pierce_at=C, ink_at=INK, blast_at=B), {})])
     tail = "MeshInstance3D"
     lying = "Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -3.4)"      # the quad's top points forward, seen from above
@@ -145,7 +146,7 @@ def scenes():
           [("ring", 21, ring, tail, dict(speed=22.0), {"instance_shader_parameters/turn": round(i / 4, 3)}) for i in range(4)])
     del standing
     many = "MultiMeshInstance3D"
-    scene("archer_heavy_dust", 1.9, [("dust", 6, quad, many, dict(reach=9.0, seconds=1.8), {"count": 54}), ("dust", 30, quad, many, dict(ember=1.0, reach=8.0, seconds=1.8), {"count": 90})])
+    scene("archer_heavy_dust", 1.65, [("dust", 6, quad, many, dict(reach=9.0, seconds=1.55), {"count": 54}), ("dust", 30, quad, many, dict(ember=1.0, reach=8.0, seconds=1.55), {"count": 90})])
     scene("archer_heavy_kick", 0.9, [("dust", 6, quad, many, dict(reach=2.6, seconds=0.85, strength=0.42, dust="Color(0.24, 0.36, 0.55, 1)", lit="Color(0.35, 0.7, 1, 1)"), {"count": 20})])
 
 
@@ -154,14 +155,14 @@ OLD, NEW = "res://assets/effects/archer/original/%s.tscn", f"res://{FX}/%s.tscn"
 HAND = 'bone = &"LeftHand"\noffset = Vector3(0, 0, %s)\nupright = true\nface_enemies = true'
 CHARGE = R - 1.32
 ENTRIES = [
-    (OLD % "archer_great_bow", 0, 4.9, 0, ""), (OLD % "archer_bow_charge", CHARGE, R + 0.02 - CHARGE, 4, HAND % 0.75),
+    (OLD % "archer_great_bow", 0, 4.45, 0, ""), (OLD % "archer_bow_charge", CHARGE, R + 0.02 - CHARGE, 4, HAND % 0.75),
     (NEW % "archer_heavy_kick", R, 0.9, 0, "offset = Vector3(0, 0, 0)"),
     (OLD % "archer_bow_beam", R + 0.02, 0.72, 4, HAND % 0.6 + "\nstretch_to_target = true\nfly_to = Vector3(0, 1.1, 0)"),
     (NEW % "archer_heavy_arrow_flight", RIDE - 0.06, 0.50, 4, HAND % 0.6 + f"\nfly_seconds = {C - RIDE + 0.06:.3f}\nfly_to = Vector3(0, 1.1, 0)"),
-    (OLD % "archer_bow_burst", B - 0.67, 1.1, 1, "offset = Vector3(0, 1.1, 0)"), (OLD % "archer_bow_dome", B + 0.04, 1.65, 1, "upright = true\nscale = 1.35\noffset = Vector3(0, 0, 2.4)"),
-    (NEW % "archer_heavy_dust", B, 1.9, 1, ""), (NEW % "archer_heavy_frame", 0, 5.25, 1, ""),
+    (OLD % "archer_bow_burst", B - 0.67, 1.1, 1, "offset = Vector3(0, 1.1, 0)"), (OLD % "archer_bow_dome", B + 0.04, 1.45, 1, "upright = true\nscale = 1.35\noffset = Vector3(0, 0, 2.4)"),
+    (NEW % "archer_heavy_dust", B, 1.65, 1, ""), (NEW % "archer_heavy_frame", 0, 4.80, 1, ""),
 ]
-DOME_STRETCH = 1.9
+DOME_STRETCH = 1.65
 DOME = {"sky_glow": (0, 0.8), "low_cloud_a": (0, 0.8), "low_cloud_b": (0, 0.8), "dome": (0, 0.8), "disc_low": (0.03, 0.77), "disc_high": (0.05, 0.75), "band_high": (0.04, 0.76),
         "rocks": (0, 0.8), "embers": (0, 0.8), "rocks_hanging": (0.05, 0.8), "band_low": (0.04, 0.76)}
 
@@ -194,7 +195,7 @@ def layers(file, times):
 
 # --- sky, ground and light: key -> second ----------------------------------------------------------------------------
 SKY = {"k0": 0.0, "k1": SIDE, "k2": SIDE, "k3": WIDE + 0.06, "k4": WIDE + 0.26, "k5": RIDE, "k6": RIDE, "k7": B, "k8": B, "k8b": B + 0.35, "k9": NIGHT_ENDS}
-BOW = {"bow_at": 0.04, "arrow_at": 0.46, "draw_from": 0.42, "draw_seconds": 0.18, "release_at": R, "break_at": 4.45, "heat_from": 0.54, "heat_full": 0.74, "cool_from": WIDE, "cool_full": WIDE + 0.2,
+BOW = {"bow_at": 0.04, "arrow_at": 0.46, "draw_from": 0.42, "draw_seconds": 0.18, "release_at": R, "break_at": 4.00, "heat_from": 0.54, "heat_full": 0.74, "cool_from": WIDE, "cool_full": WIDE + 0.2,
        "arrow_fx_at": 0.60}
 
 
@@ -231,12 +232,12 @@ CUES = [
     (0.0, "sfx", 0, 'name = &"archer_heavy_draw"'), (C, "sfx", 3, 'name = &"archer_heavy_pierce"'), (B, "sfx", 2, ""),
     (2.62, "music", 0, 'name = &"out"\nframes = 40'),
     gust(0.10, "up", 0.35, 0.8), gust(0.85, "away", 0.5, 0.6), gust(1.2, "away", 0.9, 0.5), gust(1.55, "away", 1.2, 0.4),
-    gust(R, "away", 2.0, 0.45), gust(W, "away", 2.6, 0.5), gust(W + 0.35, "away", 1.5, 0.5), gust(4.0, "away", 0.6, 0.6),
+    gust(R, "away", 2.0, 0.45), gust(W, "away", 2.6, 0.5), gust(W + 0.35, "away", 1.5, 0.5), gust(3.65, "away", 0.6, 0.6),
     (R, "light", 0, 'name = &"azure"\namount = 1.6\nplace = 1\npath = PackedStringArray("in 2", "hold 5", "out 20")'),
     (R, "jolt", 0, "amount = 0.7\nframes = 14"), (C, "jolt", 3, "amount = 0.5\nframes = 5"), (B, "jolt", 2, "amount = 1.5\nframes = 66"),
     (C, "hitstop", 3, "amount = 0.35\nframes = 8"), (C, "flash", 3, "amount = 0.5"), (C, "react", 3, 'name = &"heavy"'),
-    (B, "react", 2, 'name = &"launch"'), (4.25, "react", 2, 'name = &"get_up"'),
-    (C, "path", 3, way(C, [(C + 0.05, "away 0.35 out"), (B, "away 0.4"), (B + 0.36, "up 2.3 toward 1.3 spin 0.6 rise"), (B + 0.76, "toward 2.7 spin 1 fall"), (4.25, "toward 2.9 spin 1 out"), (4.95, "home in_out")])),
+    (B, "react", 2, 'name = &"launch"'), (3.98, "react", 2, 'name = &"get_up"'),
+    (C, "path", 3, way(C, [(C + 0.05, "away 0.35 out"), (B, "away 0.4"), (B + 0.36, "up 2.3 toward 1.3 spin 0.6 rise"), (B + 0.76, "toward 2.7 spin 1 fall"), (3.98, "toward 2.9 spin 1 out"), (4.50, "home in_out")])),
     (B + 0.05, "number", 1, 'name = &"one"'),  # the three hits read as one blow: one number, their sum
     (HOME + 0.1, "return", 2, ""), (END - 0.05, "camera_shot", 2, 'name = &"idle"'),
 ]

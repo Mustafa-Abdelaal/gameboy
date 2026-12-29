@@ -13,17 +13,18 @@ All times are game seconds since the move began. They live in one place, `build.
 
 | Time | Shot | Body | Camera | Effect | Two of three that work | Carries over the cut | Light on him |
 |---|---|---|---|---|---|---|---|
-| 0-0.80 | Face, from the front | hands already overhead with bow and string; at 0.40-0.60 he draws them down and apart to his eye | sinks and closes in | bow appears, first red heat | body + camera | the arrow points to the right side | cool, red from the arrow |
+| 0-0.80 | Face, from the side his chest faces | hands already overhead with bow and string; at 0.40-0.60 he draws them down and apart to his eye | a little below him, drifts round with the pull; the bow arm leaves the picture on the right | bow appears, first red heat | body + camera | the arrow points to the right side | cool, red from the arrow |
 | 0.80-1.20 | Tight side | drawn, still | slow push in | red star, red lines | camera + effect | arrow stays on the same line | red |
 | 1.20-1.95 | Wide, low | still; the coat streams back (Star Rail holds this pose 1.15 s too) | lens narrows 38 to 27 degrees | red turns blue, lightning | camera + effect | arrow points to the right side | blue, growing |
 | 1.95-2.37 | Release | only the bow hand swings aside, then he is already straightening up | jumps to a 66 degree lens, kicks | beam, white pop, dust at his feet | camera + effect | beam leads right | blue-white from the beam |
 | 2.37-2.78 | Ride | (out of picture) | flies beside the arrow, horizon tilted | arrow, rings left behind | camera + effect | arrow flies right | not in picture |
 | 2.78-3.08 | Pierce | enemy bends and stands still | almost stops | near silence, dark; white and black picture 3.00-3.08 | body + effect | enemy in the centre | the enemy: white rim |
-| 3.08-4.50 | Blast, from behind Archer | stands relaxed, both arms low; the coat flies, he does not move | slow heavy sway and shake | dome, rocks, dust, embers, scar | camera + effect | blast stays centre right | orange on the coat's front edge |
-| 4.50-5.00 | Home | goes on standing, into his idle | one move home, no cut | dust and scar fade, sky returns | camera + effect | no cut | back to the arena's |
+| 3.08-4.05 | Blast, from behind Archer | stands relaxed, both arms low; the coat flies, he does not move | slow heavy sway and shake | dome, rocks, dust, embers, scar | camera + effect | blast stays centre right | orange on the coat's front edge |
+| 4.05-4.55 | Home | goes on standing, into his idle | one move home, no cut | dust and scar fade, sky returns | camera + effect | no cut | back to the arena's |
 
 **Weight chain, all outside his body:** the arrow charges 0.80-1.95, release 1.95 (beam, light, camera kick), travel 2.37-2.78, pierce and
-freeze 2.78 (the enemy bends), silence to 3.08, blast 3.08 (the enemy is thrown), wind in his coat 3.17, dust and scar gone by 5.0.
+freeze 2.78 (the enemy bends), silence to 3.08, blast 3.08 (the enemy is thrown), wind in his coat 3.17, dust and scar gone by 4.75.
+The freeze and the slow time add about 0.5 s, so on the clock the move takes about 5 s.
 
 ## What he does in the reference (`archer_skill.mp4`, normal speed, read picture by picture)
 
@@ -47,6 +48,8 @@ freeze 2.78 (the enemy bends), silence to 3.08, blast 3.08 (the enemy is thrown)
 - On top lies nothing but a breath of about one degree in the trunk.
 
 ## Tried and turned down
+
+The face shot from straight in front: in the technique's clip his face turns 37 degrees to the side, so the bow stood before it.
 
 Films `archer_heavy_run1_film1` to `film3`: shaking arms, trunk and hips thrown back, a sliding back foot, a long brace against the wind. The
 owner: "looks like he's exerting himself way too much!" It is in git (`b0a56861`), don't bring it back.

@@ -8,10 +8,10 @@ script = ExtResource("2")
 frame = 0
 anchor = 0
 look_at = 1
-back = -1.42
-side = 0.2
-height = -0.16
-look_height = 0.0
+back = -0.68
+side = 0.92
+height = -0.28
+look_height = 0.06
 look_share = 0.0
 roll_degrees = -5.0
 fov = 33.0
@@ -19,43 +19,43 @@ path = 0
 ease = 5
 size_from = 1
 from_head = true
-screen_place = Vector2(-0.1, 0.06)
+screen_place = Vector2(-0.24, 0.08)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
 frame = 26
 anchor = 0
 look_at = 1
-back = -1.1
-side = 0.14
-height = -0.12
-look_height = 0.0
+back = -0.66
+side = 0.98
+height = -0.26
+look_height = 0.05
 look_share = 0.0
 roll_degrees = -4.0
-fov = 31.0
+fov = 33.0
 path = 0
 ease = 5
 size_from = 1
 from_head = true
-screen_place = Vector2(-0.1, 0.08)
+screen_place = Vector2(-0.26, 0.1)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
 frame = 48
 anchor = 0
 look_at = 1
-back = -0.96
-side = 0.2
-height = -0.1
-look_height = -0.04
+back = -0.6
+side = 1.1
+height = -0.2
+look_height = 0.02
 look_share = 0.0
-roll_degrees = -1.0
-fov = 30.0
+roll_degrees = -2.0
+fov = 34.0
 path = 0
 ease = 5
 size_from = 1
 from_head = true
-screen_place = Vector2(-0.14, 0.12)
+screen_place = Vector2(-0.3, 0.14)
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
@@ -365,7 +365,7 @@ screen_place = Vector2(0.4, -0.01)
 
 [sub_resource type="Resource" id="key_20"]
 script = ExtResource("2")
-frame = 232
+frame = 224
 anchor = 0
 look_at = 1
 back = 5.0
@@ -383,7 +383,7 @@ screen_place = Vector2(0.4, 0.01)
 
 [sub_resource type="Resource" id="key_21"]
 script = ExtResource("2")
-frame = 252
+frame = 235
 anchor = 0
 look_at = 1
 back = 4.8
@@ -401,7 +401,7 @@ screen_place = Vector2(0.4, 0.0)
 
 [sub_resource type="Resource" id="key_22"]
 script = ExtResource("2")
-frame = 270
+frame = 243
 anchor = 0
 look_at = 1
 back = 4.8
@@ -419,7 +419,7 @@ screen_place = Vector2(0.34, 0.0)
 
 [sub_resource type="Resource" id="key_23"]
 script = ExtResource("2")
-frame = 300
+frame = 273
 anchor = 0
 look_at = 3
 back = 4.6

@@ -72,6 +72,8 @@ Write only what the next hero can use: what was tried, what it did to the pictur
   Rail too. A still body is no fault when the light, the lens and the coat work; the fault was our dead camera.
 - **Look through all clips of the hero for the missing piece before posing it.** The hands overhead were in his technique's clip
   (`Ani_MazeSkill01`), not in the skill's. Join two clips on a camera cut (`pipeline/archer/heavy/overlay_clip.gd`, `PARTS` in `build.py`).
+- **A new clip needs its camera checked again.** He turns 37 degrees to the side in the technique's clip, so the old camera in front of him
+  filmed the back of the bow. Measure where the head points, then stand where the reference's camera stands.
 - After the release let the real clip run at its own speed. Slowing it down to "hold" a pose is what makes a body look strained or frozen.
 
 **Welt's ultimate, run 1 (29 December).** Film and sheets: `reports/morning/2026-12-29/welt_ultimate_run1_*`; what is still wrong: `pipeline/welt/ultimate/shot-table.md`.

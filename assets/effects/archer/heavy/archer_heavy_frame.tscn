@@ -8,9 +8,9 @@ render_priority = -4
 shader = ExtResource("light")
 shader_parameter/pierce_at = 2.783333333333333
 shader_parameter/blast_at = 3.0833333333333335
-shader_parameter/calm_at = 4.05
-shader_parameter/gone_at = 4.9
-shader_parameter/scar_gone_at = 5.2
+shader_parameter/calm_at = 3.7
+shader_parameter/gone_at = 4.4799999999999995
+shader_parameter/scar_gone_at = 4.75
 
 [sub_resource type="QuadMesh" id="mesh_0"]
 material = SubResource("look_0")
@@ -31,7 +31,7 @@ size = Vector2(1, 1)
 
 [sub_resource type="Animation" id="play"]
 resource_name = "play"
-length = 5.3
+length = 4.85
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -39,10 +39,10 @@ tracks/0/path = NodePath("Sheet0:instance_shader_parameters/age")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 5.3),
+"times": PackedFloat32Array(0, 4.85),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 5.3]
+"values": [0.0, 4.85]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -51,10 +51,10 @@ tracks/1/path = NodePath("Sheet1:instance_shader_parameters/age")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 5.3),
+"times": PackedFloat32Array(0, 4.85),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 5.3]
+"values": [0.0, 4.85]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]
