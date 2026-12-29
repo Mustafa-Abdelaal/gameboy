@@ -315,7 +315,7 @@ path = PackedStringArray("2 away 0.3 down 0.17 spin 0.1 out", "10 away 0.42 down
 
 [sub_resource type="Resource" id="cue_39"]
 script = ExtResource("3")
-frame = 21
+frame = 20
 kind = &"camera_move"
 scope = 0
 name = &"susanoo_cross"
@@ -363,7 +363,7 @@ frames = 14
 
 [sub_resource type="Resource" id="cue_45"]
 script = ExtResource("3")
-frame = 57
+frame = 56
 kind = &"camera_move"
 scope = 0
 name = &"susanoo_smile"

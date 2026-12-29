@@ -59,6 +59,7 @@ void fragment() {
 	float heart = smoothstep(0.30, 0.70, field + (small - 0.5) * 0.6) * (1.0 - 0.6 * ending);
 	vec3 color = mix(mix(edge_color, body_color, body), heart_color, heart);
 	float cover = smoothstep(0.0, 0.10, field) * mix(0.92, 0.6, ending);
+	cover *= smoothstep(0.0, 0.7, p.y - ragged * 0.8);  // no straight foot where it meets the ground
 	ALBEDO = color * cover;
 	ALPHA = cover;
 }
