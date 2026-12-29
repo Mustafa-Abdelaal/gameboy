@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://content/presentation/changed/shirou_trace.tres" id="changed"]
 [ext_resource type="PackedScene" path="res://assets/weapons/shirou_pipe/shirou_pipe.tscn" id="pipe"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shirou_reinforced_basic.tres" id="tl_reinforced"]
+[ext_resource type="Resource" path="res://content/presentation/styles/shirou_basic.tres" id="st_basic"]
+[ext_resource type="Resource" path="res://content/presentation/styles/shirou_reinforced_basic.tres" id="st_reinforced"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_ultimate.tres" id="tl_ultimate"]
@@ -22,14 +25,14 @@ display_name = "Shirou (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_mydei_idle"
-anim_attack = &"custom/Shirou_Basic_TraceOn"
+anim_attack = &"custom/Shirou_Basic_PipeStrike"
 anim_hit = &"imported/Shared_mydei_light_hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
 move_anims = {
-&"shirou_basic": [&"custom/Shirou_Basic_TraceOn"],
+&"shirou_basic": [&"custom/Shirou_Basic_PipeStrike"],
 &"shirou_light": [&"custom/Shirou_Light_TraceAgain"],
 &"shirou_heavy": [&"custom/Shirou_Heavy_UnbendingStrike"],
-&"shirou_reinforced_basic": [&"custom/Shirou_Basic_TraceOn"],
+&"shirou_reinforced_basic": [&"custom/Shirou_Basic_ReinforcedPipe"],
 &"shirou_trace_on": [&"custom/Shirou_Basic_TraceOn"],
 &"shirou_rho_aias": [&"custom/Shirou_Basic_TraceOn"],
 &"shirou_ultimate": [&"custom/Shirou_Ultimate_UnlimitedBladeWorks"]
@@ -49,14 +52,18 @@ weapon_rotation_degrees = Vector3(-31.2, -8, -86)
 changed_look = ExtResource("changed")
 timelines = {
 &"shirou_basic": ExtResource("tl_basic"),
-&"shirou_reinforced_basic": ExtResource("tl_basic"),
+&"shirou_reinforced_basic": ExtResource("tl_reinforced"),
 &"shirou_light": ExtResource("tl_light"),
 &"shirou_heavy": ExtResource("tl_heavy"),
 &"shirou_ultimate": ExtResource("tl_ultimate")
 }
+move_effect_styles = {
+&"shirou_basic": ExtResource("st_basic"),
+&"shirou_reinforced_basic": ExtResource("st_reinforced")
+}
 move_hit_sounds = {
-&"shirou_basic": &"hit_heavy",
-&"shirou_reinforced_basic": &"hit_heavy",
+&"shirou_basic": &"shirou_pipe_hit",
+&"shirou_reinforced_basic": &"shirou_reinforced_hit",
 &"shirou_light": &"hit_heavy",
 &"shirou_heavy": &"hit_heavy",
 &"shirou_ultimate": &"ultimate_blast"

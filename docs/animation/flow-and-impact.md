@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Shirou's pipe (29 December): a blunt hit, not a cut.** Shot table: `pipeline/shirou/basic/shot-table.md`.
+- **A blunt weapon must stop ON the body.** With the full swing at full speed the pipe was through the enemy and on his other side in one picture: a sword cut. End the fast part a little before the arm points straight at him, then play the next 0.025 s of the clip at a quarter of the speed (0.1 s of pressing), then let go (parts 6 to 8 of `Shirou_Basic_PipeStrike.move.json`).
+- **Numbers in a `path` line count from the path's own start, not from the hit,** and the freeze holds the path up too. Put "home cut" about 4 frames before the `show` cue, or he is seen standing at the enemy in the battle view.
+- **Effects aim at 72% of the enemy's full height, horns included.** Sparks flew above his head; `offset` y -0.5 in the effect list brings them to where a pipe lands.
+- **`glint` and `glint_snap` sit in the hero's hand, before the hit.** For the enemy's body use `hit_blunt`; `hit_burst` is a big magic burst and its lamp colours the hero too.
+- **The same trail in another colour is another weapon.** The `steel` colours are bright blue and look like a sword; grey `iron` looks like plain metal.
+
 **Flame Reaver's drop, round two (29 December): how a landing gets heavy.** Same script; the shaders are `assets/effects/flame_reaver/drop_*.gdshader`.
 - **Nobody sees a small fast shake under a white glow.** Let the camera jump once on the picture of the blow (0.5 m of look height, 7 degrees of roll), stop the whole world there for 0.2 s (`speed` cue 0.15, 1 frame), then three slow swings, each smaller. All of it as camera rows, not as a `shake`.
 - **Put the burst BEHIND the fighters.** A sheet turned to the camera and pushed 2 m away from it (`behind` in `drop_burst.gdshader`) can fill the picture and hides nobody. Streaks of noise along the ray look like Star Rail; even spikes look like a comic.

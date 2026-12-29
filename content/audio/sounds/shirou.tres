@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="shirou_pipe_swing"]
+script = ExtResource("2_ent")
+key = &"shirou_pipe_swing"
+path = "res://assets/audio/shirou/sfx/Ev_sfx_avatar_atk_cast_luka_01.wav"
+volume_db = -8.0
+pitch_random = 0.05
+
+[sub_resource type="Resource" id="shirou_effort"]
+script = ExtResource("2_ent")
+key = &"shirou_effort"
+path = "res://assets/audio/shirou/sfx/shirou_effort.wav"
+volume_db = -5.0
+pitch_random = 0.03
+bus = &"Voice"
+
+[sub_resource type="Resource" id="shirou_pipe_hit"]
+script = ExtResource("2_ent")
+key = &"shirou_pipe_hit"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_luka_01.ogg"
+volume_db = -2.5
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/shirou/sfx/Ev_sfx_avatar_atk_cast_hit_luka_02.wav"])
+layers = Array[StringName]([&"hit_heavy_body"])
+
+[sub_resource type="Resource" id="shirou_magic_low"]
+script = ExtResource("2_ent")
+key = &"shirou_magic_low"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_silverwolf_02.ogg"
+volume_db = -9.0
+
+[sub_resource type="Resource" id="shirou_reinforced_hit"]
+script = ExtResource("2_ent")
+key = &"shirou_reinforced_hit"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_hit_luka_01.ogg"
+volume_db = -2.5
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/shirou/sfx/Ev_sfx_avatar_atk_cast_hit_luka_02.wav"])
+layers = Array[StringName]([&"hit_heavy_body", &"shirou_magic_low"])
+
+[resource]
+script = ExtResource("1_map")
+id = &"shirou"
+sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit")])
