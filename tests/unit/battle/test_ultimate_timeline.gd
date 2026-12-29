@@ -20,6 +20,8 @@ const GIVE_UP := 3000  # frames
 ## Ultimates that open without the dim and the name band, because the film they are rebuilt from has none
 ## (docs/plans/archer-ultimate.md, "Ours before this work", shot A). Every other hero must show both.
 const NO_BANNER: Array[StringName] = [&"archer"]
+## Their ultimates bring their own darkness (a backdrop), so the general screen dim stays off.
+const NO_DIM: Array[StringName] = [&"archer", &"welt"]
 const SPEED := 2.0
 const SAVE_FILE := "user://test_ultimate_tmp.cfg"
 
@@ -205,19 +207,21 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
 			await battle._play(events)
 			done[0] = true
 		play.call()
-		var opened := false
+		var dimmed := false
+		var bannered := false
 		var taken_over := false
 		for i in GIVE_UP:
 			await get_tree().process_frame
-			opened = opened or (battle.fx._cine_rect.visible and battle.fx._banner_bar.visible)
+			dimmed = dimmed or battle.fx._cine_rect.visible
+			bannered = bannered or battle.fx._banner_bar.visible
 			taken_over = taken_over or (battle._takeover.is_on() and not battle.hud.visible)
 			if battle._impact.is_showing():
 				assert_int(cues.hitting).override_failure_message("%s: an impact frame before the last hit" % hero).is_equal(ult.hit_count() - 1)
 			if done[0] and not battle.fx._cine_rect.visible and not battle.fx._banner_bar.visible:
 				break
 		assert_bool(done[0]).override_failure_message("%s: the ultimate never ended" % hero).is_true()
-		var plain: bool = hero in NO_BANNER
-		assert_bool(opened).override_failure_message("%s: %s" % [hero, "a dim and banner" if plain else "no dim and banner"]).is_equal(not plain)
+		assert_bool(dimmed).override_failure_message("%s: the dim shows: %s" % [hero, dimmed]).is_equal(not hero in NO_DIM)
+		assert_bool(bannered).override_failure_message("%s: the banner shows: %s" % [hero, bannered]).is_equal(not hero in NO_BANNER)
 		assert_array(cues.log_lines).override_failure_message("%s: %s, not %s" % [hero, cues.log_lines, want]).is_equal(want)
 		assert_bool(battle.fx._cine_rect.visible).override_failure_message("%s: the dim stays" % hero).is_false()
 		assert_bool(battle.fx._banner_bar.visible).override_failure_message("%s: the banner stays" % hero).is_false()
