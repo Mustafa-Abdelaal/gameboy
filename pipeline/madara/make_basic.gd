@@ -64,6 +64,7 @@ func _initialize() -> void:
 		for i in clip.get_track_count():
 			if clip.track_get_type(i) == Animation.TYPE_ROTATION_3D:
 				_tracks[clip][_skeleton.find_bone(clip.track_get_path(i).get_concatenated_subnames())] = i
+	print("make_basic: motion scale ", _skeleton.motion_scale)
 	_measure_feet()
 	if made.has_animation(MOVE):
 		made.remove_animation(MOVE)
@@ -93,7 +94,9 @@ func _build_strike() -> Animation:
 			_skeleton.set_bone_pose_rotation(bone, _turned(bone, frame))
 		_stand(frame)
 		_live(frame)
-		out.position_track_insert_key(place, at, _skeleton.get_bone_pose_position(hips))
+		# The game shrinks the way of the hips by the skeleton's motion_scale; written that much longer, the feet stay where they stand.
+		var idle_hips := _idle_hips(frame)
+		out.position_track_insert_key(place, at, idle_hips + (_skeleton.get_bone_pose_position(hips) - idle_hips) / _skeleton.motion_scale)
 		for bone: int in turns:
 			out.rotation_track_insert_key(turns[bone], at, _skeleton.get_bone_pose_rotation(bone))
 	return out
@@ -126,7 +129,7 @@ func _behind(bone: int) -> float:
 
 func _stand(frame: float) -> void:
 	var hips := _skeleton.find_bone("Hips")
-	var idle_at := _idle.position_track_interpolate(_idle.find_track(NodePath("%GeneralSkeleton:Hips"), Animation.TYPE_POSITION_3D), fposmod((frame - FIRST) / RATE, _idle.length))
+	var idle_at := _idle_hips(frame)
 	_skeleton.set_bone_pose_position(hips, idle_at + Vector3(_column(HIPS, 1, frame), -_column(HIPS, 2, frame), _column(HIPS, 3, frame)))
 	for word: String in ["Left", "Right"]:
 		var rows: Array = LEFT_FOOT if word == "Left" else RIGHT_FOOT
@@ -137,6 +140,10 @@ func _stand(frame: float) -> void:
 		_skeleton.set_bone_pose_rotation(toes, _idle.rotation_track_interpolate(_tracks[_idle][toes], 0.0))
 		var goal := Vector3(_column(rows, 1, frame), _floor[word] - _lowest(word, turn) + _column(rows, 2, frame), _column(rows, 3, frame))
 		_step(bones, goal, turn)
+
+
+func _idle_hips(frame: float) -> Vector3:
+	return _idle.position_track_interpolate(_idle.find_track(NodePath("%GeneralSkeleton:Hips"), Animation.TYPE_POSITION_3D), fposmod((frame - FIRST) / RATE, _idle.length))
 
 
 ## Bends the leg so that the ankle is at `goal`, the knee the way it already points and ahead.
