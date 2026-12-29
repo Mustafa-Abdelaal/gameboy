@@ -18,7 +18,7 @@ fov = 64.0
 path = 0
 ease = 5
 even_turn = false
-screen_place = Vector2(0.13, 0)
+screen_place = Vector2(0.5, 0)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
@@ -35,7 +35,7 @@ fov = 63.0
 path = 0
 ease = 5
 even_turn = false
-screen_place = Vector2(0.13, 0)
+screen_place = Vector2(0.5, 0)
 
 [resource]
 script = ExtResource("1")

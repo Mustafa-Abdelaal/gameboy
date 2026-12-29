@@ -10,7 +10,7 @@ shader_parameter/roll = 58.0
 shader_parameter/reach = 7.0
 shader_parameter/thick = 0.17
 shader_parameter/glow_wide = 2.6
-shader_parameter/line_life = 0.36
+shader_parameter/line_life = 0.2
 
 [sub_resource type="QuadMesh" id="sheet"]
 material = SubResource("look")
