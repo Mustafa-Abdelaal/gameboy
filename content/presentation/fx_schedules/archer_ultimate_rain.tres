@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_rain.tscn" id="rain_scene"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_blade.tscn" id="blade_scene"]
+
+[sub_resource type="Resource" id="rain"]
+script = ExtResource("entry")
+scene = ExtResource("rain_scene")
+start = 0.000
+seconds = 1.367
+attach = 6
+
+[sub_resource type="Resource" id="blade"]
+script = ExtResource("entry")
+scene = ExtResource("blade_scene")
+start = 0.683
+seconds = 1.723
+attach = 6
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("rain"), SubResource("blade")])

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_flare.tscn" id="flare_scene"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_blast.tscn" id="blast_scene"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_blink.tscn" id="blink_scene"]
+[ext_resource type="PackedScene" path="res://assets/effects/archer/archer_ult_after.tscn" id="after_scene"]
+
+[sub_resource type="Resource" id="flare"]
+script = ExtResource("entry")
+scene = ExtResource("flare_scene")
+start = 0.000
+seconds = 0.500
+attach = 5
+
+[sub_resource type="Resource" id="blast"]
+script = ExtResource("entry")
+scene = ExtResource("blast_scene")
+start = 0.150
+seconds = 1.190
+attach = 6
+
+[sub_resource type="Resource" id="blink"]
+script = ExtResource("entry")
+scene = ExtResource("blink_scene")
+start = 1.180
+seconds = 0.340
+attach = 5
+
+[sub_resource type="Resource" id="after"]
+script = ExtResource("entry")
+scene = ExtResource("after_scene")
+start = 1.320
+seconds = 1.100
+attach = 6
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("flare"), SubResource("blast"), SubResource("blink"), SubResource("after")])

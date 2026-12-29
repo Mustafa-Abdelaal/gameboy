@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/archer/archer_ult_blink.gdshader" id="e0"]
+
+[sub_resource type="ShaderMaterial" id="dark"]
+shader = ExtResource("e0")
+shader_parameter/share = 0.0
+
+[sub_resource type="Animation" id="play"]
+length = 0.34
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DarkLayer/Dark:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DarkLayer/Dark:material:shader_parameter/share")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.12, 0.17, 0.34),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherUltBlink" type="Node3D"]
+
+[node name="DarkLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Dark" type="ColorRect" parent="DarkLayer"]
+material = SubResource("dark")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("clips")
+}
+autoplay = "play"
