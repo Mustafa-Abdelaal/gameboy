@@ -6,84 +6,152 @@
 [ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/core.gdshader" id="core"]
 [ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/halo.gdshader" id="halo"]
 [ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/specks.gdshader" id="specks"]
+[ext_resource type="Shader" path="res://assets/effects/shirou/rho_aias/streaks.gdshader" id="streaks"]
+[ext_resource type="Texture2D" path="res://assets/effects/shirou/rho_aias/flower.png" id="t_flower"]
+[ext_resource type="Texture2D" path="res://assets/effects/shirou/rho_aias/paint.png" id="t_paint"]
 [ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/petals.glb" id="m_petals"]
 [ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/dome.glb" id="m_dome"]
 [ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/specks.glb" id="m_specks"]
+[ext_resource type="PackedScene" path="res://assets/effects/shirou/rho_aias/streaks.glb" id="m_streaks"]
 
 [sub_resource type="ShaderMaterial" id="halo"]
 render_priority = -1
 shader = ExtResource("halo")
-shader_parameter/colour = Color(0.8392, 0.4745, 0.9333, 1)
-shader_parameter/strength = 0.13
+shader_parameter/colour = Color(0.8784, 0.0627, 0.7843, 1)
+shader_parameter/cover = 0.3
+shader_parameter/strength = 0.12
+shader_parameter/half_size = 1.6
 
 [sub_resource type="ShaderMaterial" id="petals"]
 render_priority = 0
 shader = ExtResource("petals")
-shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
-shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
-shader_parameter/shadow_colour = Color(0.5216, 0.2980, 0.6745, 1)
-shader_parameter/heart_colour = Color(1.0000, 0.9529, 0.7686, 1)
-shader_parameter/body_alpha = 0.82
-shader_parameter/edge_width = 0.022
-shader_parameter/cup = 0.16
-shader_parameter/twist = 2.6
-shader_parameter/turn = 1.1
-shader_parameter/brightness = 0.95
+shader_parameter/flower = ExtResource("t_flower")
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/heart_colour = Color(1.0000, 0.9137, 0.6275, 1)
+shader_parameter/hot_colour = Color(1.0000, 0.3137, 0.6588, 1)
+shader_parameter/body_colour = Color(0.9804, 0.1098, 0.8157, 1)
+shader_parameter/far_colour = Color(0.6588, 0.1098, 0.9412, 1)
+shader_parameter/pale_colour = Color(1.0000, 0.5961, 0.9569, 1)
+shader_parameter/shadow_colour = Color(0.4784, 0.0627, 0.7529, 1)
+shader_parameter/behind_colour = Color(0.5412, 0.1569, 0.9098, 1)
+shader_parameter/gap_colour = Color(0.6275, 0.0000, 0.2824, 1)
+shader_parameter/cloud_colour = Color(0.5412, 0.0000, 0.6588, 1)
+shader_parameter/body_alpha = 0.93
+shader_parameter/gap_alpha = 0.75
+shader_parameter/heart_size = 0.32
+shader_parameter/brightness = 1.5
+shader_parameter/heart_brightness = 2.2
+shader_parameter/outer_glow = 0.4
+shader_parameter/cup = 0.08
+shader_parameter/twist = 1.7
+shader_parameter/turn = 0.9
+shader_parameter/reach = 0.13
 
 [sub_resource type="ShaderMaterial" id="dome0"]
 render_priority = 1
 shader = ExtResource("dome")
-shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
-shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/body_colour = Color(0.8471, 0.0941, 0.9412, 1)
+shader_parameter/edge_colour = Color(1.0000, 0.7059, 0.9569, 1)
 shader_parameter/face_alpha = 0.03
-shader_parameter/side_alpha = 0.36
+shader_parameter/side_alpha = 0.32
+shader_parameter/rim_width = 0.03
+shader_parameter/froth = 0.0
 shader_parameter/order = 0.0
-shader_parameter/brightness = 1.1
+shader_parameter/brightness = 1.3
 
 [sub_resource type="ShaderMaterial" id="dome1"]
 render_priority = 2
 shader = ExtResource("dome")
-shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
-shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/body_colour = Color(0.8941, 0.0941, 0.9255, 1)
+shader_parameter/edge_colour = Color(1.0000, 0.7059, 0.9569, 1)
 shader_parameter/face_alpha = 0.03
-shader_parameter/side_alpha = 0.36
-shader_parameter/order = 0.33
-shader_parameter/brightness = 1.1
+shader_parameter/side_alpha = 0.34
+shader_parameter/rim_width = 0.045
+shader_parameter/froth = 0.0
+shader_parameter/order = 0.2
+shader_parameter/brightness = 1.3
 
 [sub_resource type="ShaderMaterial" id="dome2"]
 render_priority = 3
 shader = ExtResource("dome")
-shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
-shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/body_colour = Color(0.9412, 0.1098, 0.8471, 1)
+shader_parameter/edge_colour = Color(1.0000, 0.7059, 0.9569, 1)
 shader_parameter/face_alpha = 0.03
 shader_parameter/side_alpha = 0.36
-shader_parameter/order = 0.67
-shader_parameter/brightness = 1.1
+shader_parameter/rim_width = 0.05
+shader_parameter/froth = 1.0
+shader_parameter/order = 0.4
+shader_parameter/brightness = 1.3
 
 [sub_resource type="ShaderMaterial" id="dome3"]
 render_priority = 4
 shader = ExtResource("dome")
-shader_parameter/body_colour = Color(0.8392, 0.4745, 0.9333, 1)
-shader_parameter/edge_colour = Color(0.9882, 0.6510, 0.9922, 1)
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/body_colour = Color(0.9725, 0.1255, 0.7216, 1)
+shader_parameter/edge_colour = Color(1.0000, 0.7059, 0.9569, 1)
 shader_parameter/face_alpha = 0.03
-shader_parameter/side_alpha = 0.36
+shader_parameter/side_alpha = 0.38
+shader_parameter/rim_width = 0.06
+shader_parameter/froth = 0.0
+shader_parameter/order = 0.6
+shader_parameter/brightness = 1.3
+
+[sub_resource type="ShaderMaterial" id="dome4"]
+render_priority = 5
+shader = ExtResource("dome")
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/body_colour = Color(0.9882, 0.1569, 0.5647, 1)
+shader_parameter/edge_colour = Color(1.0000, 0.7059, 0.9569, 1)
+shader_parameter/face_alpha = 0.03
+shader_parameter/side_alpha = 0.4
+shader_parameter/rim_width = 0.075
+shader_parameter/froth = 0.0
+shader_parameter/order = 0.8
+shader_parameter/brightness = 1.3
+
+[sub_resource type="ShaderMaterial" id="dome5"]
+render_priority = 6
+shader = ExtResource("dome")
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/body_colour = Color(1.0000, 0.2510, 0.3765, 1)
+shader_parameter/edge_colour = Color(1.0000, 0.7059, 0.9569, 1)
+shader_parameter/face_alpha = 0.03
+shader_parameter/side_alpha = 0.45
+shader_parameter/rim_width = 0.1
+shader_parameter/froth = 0.0
 shader_parameter/order = 1.0
-shader_parameter/brightness = 1.1
+shader_parameter/brightness = 1.3
 
 [sub_resource type="ShaderMaterial" id="core"]
-render_priority = 6
+render_priority = 8
 shader = ExtResource("core")
-shader_parameter/gold = Color(1.0000, 0.8431, 0.3529, 1)
-shader_parameter/white = Color(1.0000, 0.9843, 0.9020, 1)
-shader_parameter/ring_colour = Color(0.7098, 0.4000, 0.9020, 1)
-shader_parameter/bud_colour = Color(0.9412, 0.2510, 0.6118, 1)
-shader_parameter/brightness = 1.1
+shader_parameter/gold = Color(1.0000, 0.7529, 0.1569, 1)
+shader_parameter/white = Color(1.0000, 0.9647, 0.8471, 1)
+shader_parameter/ring_colour = Color(0.6275, 0.1882, 0.9412, 1)
+shader_parameter/bud_colour = Color(0.9412, 0.0627, 0.4235, 1)
+shader_parameter/side_colour = Color(1.0000, 0.2196, 0.0941, 1)
+shader_parameter/half_size = 1.3
+shader_parameter/side_shift = 0.5
+shader_parameter/brightness = 1.4
+
+[sub_resource type="ShaderMaterial" id="streaks"]
+render_priority = 9
+shader = ExtResource("streaks")
+shader_parameter/paint = ExtResource("t_paint")
+shader_parameter/colour = Color(1.0000, 0.8471, 0.9804, 1)
+shader_parameter/far_colour = Color(0.4784, 0.3137, 1.0000, 1)
+shader_parameter/brightness = 2.0
+shader_parameter/front_share = 0.1
+shader_parameter/speed = 0.12
 
 [sub_resource type="ShaderMaterial" id="specks"]
-render_priority = 7
+render_priority = 10
 shader = ExtResource("specks")
-shader_parameter/colour = Color(1.0000, 0.8784, 1.0000, 1)
-shader_parameter/brightness = 1.4
+shader_parameter/colour = Color(1.0000, 0.7843, 1.0000, 1)
+shader_parameter/brightness = 2.5
 
 [sub_resource type="QuadMesh" id="quad"]
 size = Vector2(1, 1)
@@ -103,7 +171,7 @@ light_energy = 2.2
 [node name="Body" type="Node3D" parent="."]
 
 [node name="Halo" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(3.0, 0, 0, 0, 3.0, 0, 0, 0, 3.0, 0, 0, -0.1)
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 0, 0, -0.1)
 material_override = SubResource("halo")
 mesh = SubResource("quad")
 
@@ -114,33 +182,51 @@ transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0.0)
 material_override = SubResource("petals")
 
 [node name="Dome0" parent="Body" instance=ExtResource("m_dome")]
-transform = Transform3D(0.93, 0, 0, 0, 0.93, 0, 0, 0, 0.93, 0, 0, 0.09)
+transform = Transform3D(1.06, 0, 0, 0, 1.06, 0, 0, 0, 1.06, 0, 0, 0.03)
 
 [node name="dome" parent="Body/Dome0" index="0"]
 material_override = SubResource("dome0")
 
 [node name="Dome1" parent="Body" instance=ExtResource("m_dome")]
-transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, 0, 0, 0.22)
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0.17)
 
 [node name="dome" parent="Body/Dome1" index="0"]
 material_override = SubResource("dome1")
 
 [node name="Dome2" parent="Body" instance=ExtResource("m_dome")]
-transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 0, 0, 0.36)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0.3)
 
 [node name="dome" parent="Body/Dome2" index="0"]
 material_override = SubResource("dome2")
 
 [node name="Dome3" parent="Body" instance=ExtResource("m_dome")]
-transform = Transform3D(0.43, 0, 0, 0, 0.43, 0, 0, 0, 0.43, 0, 0, 0.48)
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, 0, 0, 0.42)
 
 [node name="dome" parent="Body/Dome3" index="0"]
 material_override = SubResource("dome3")
 
+[node name="Dome4" parent="Body" instance=ExtResource("m_dome")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0.52)
+
+[node name="dome" parent="Body/Dome4" index="0"]
+material_override = SubResource("dome4")
+
+[node name="Dome5" parent="Body" instance=ExtResource("m_dome")]
+transform = Transform3D(0.29, 0, 0, 0, 0.29, 0, 0, 0, 0.29, 0, 0, 0.6)
+
+[node name="dome" parent="Body/Dome5" index="0"]
+material_override = SubResource("dome5")
+
 [node name="Core" type="MeshInstance3D" parent="Body"]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0.2)
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 0, 0, 0.12)
 material_override = SubResource("core")
 mesh = SubResource("quad")
+
+[node name="Streaks" parent="Body" instance=ExtResource("m_streaks")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0.0)
+
+[node name="streaks" parent="Body/Streaks" index="0"]
+material_override = SubResource("streaks")
 
 [node name="Specks" parent="Body" instance=ExtResource("m_specks")]
 transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0.0)
@@ -150,5 +236,5 @@ material_override = SubResource("specks")
 
 [node name="Light" type="OmniLight3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
-light_color = Color(0.8392, 0.4745, 0.9333, 1)
+light_color = Color(1.0000, 0.3137, 0.8471, 1)
 omni_range = 6.0

@@ -1,25 +1,22 @@
 extends SceneTree
 ## Stills of Shirou's Rho Aias, beside the anime's own pictures. Start it like this:
 ##   CAPTURE_RES=1280x720 tools/heavy.sh tools/capture_clip_script.sh pipeline/shirou/film_rho_aias.gd --name=/abs/folder [--refs=/abs/references] [--only=front,battle]
-## Saves <view>.png in that folder (and stages.png, in_battle.png); with --refs also compare.png (anime on the left, ours on the right).
+## Saves <view>.png in that folder (and strip.png, in_battle.png); with --refs also compare.png (anime on the left, ours on the right).
 ## `battle` stands it in front of four heroes in the dirt arena (battle.png from the battle's camera, battle_side.png).
 
 const SCENE := "res://assets/effects/shirou/rho_aias/rho_aias.tscn"
 const DARK := Color(0.045, 0.012, 0.07)
 const BRIGHT := Color(0.72, 0.82, 0.95)
-## view: how far open, how far broken, camera from, background
+## view: how far open, how far broken, camera from, background, how far the camera leans (degrees). The cameras stand as in the anime's shots.
 const VIEWS := {
-	front = [1.0, 0.0, Vector3(0, 0, 7.4), DARK],
-	side = [1.0, 0.0, Vector3(7.0, 0.5, 2.6), DARK],
-	behind = [1.0, 0.0, Vector3(0.0, -0.6, -7.6), DARK],
-	half = [0.5, 0.0, Vector3(0, 0, 7.4), DARK],
-	spark = [0.07, 0.0, Vector3(0, 0, 7.4), DARK],
-	core = [0.17, 0.0, Vector3(0, 0, 7.4), DARK],
-	bud = [0.29, 0.0, Vector3(0, 0, 7.4), DARK],
-	unwind = [0.39, 0.0, Vector3(0, 0, 7.4), DARK],
-	breaking = [1.0, 0.3, Vector3(0, 0, 7.4), DARK],
-	bright = [1.0, 0.0, Vector3(0, 0, 7.4), BRIGHT],
+	front = [1.0, 0.0, Vector3(0, 0, 5.2), DARK, 0.0],
+	side = [1.0, 0.0, Vector3(5.6, -1.0, 3.5), DARK, 24.0],
+	behind = [1.0, 0.0, Vector3(0.0, -0.6, -6.0), DARK, 0.0],
+	half = [0.5, 0.0, Vector3(0, 0, 6.0), DARK, 0.0],
+	bright = [1.0, 0.0, Vector3(0, 0, 7.4), BRIGHT, 0.0],
 }
+## strip.png: these moments, in seconds after the start (`show_at`), five to a row
+const MOMENTS: Array[float] = [0.1, 0.24, 0.42, 0.6, 0.9, 1.1, 1.35, 1.7, 2.1, 2.34]
 ## compare.png, a row each: reference file, the cut out of it, our view
 const ROWS := [
 	["d2_rho_aias_full_flower_large.jpg", Rect2i(0, 44, 854, 480), "front"],
@@ -45,7 +42,7 @@ func _run() -> void:
 	var only: PackedStringArray = _args.get("only", "").split(",", false)
 	await _alone(only)
 	if only.is_empty():
-		_sheet("stages", ["spark", "core", "bud", "unwind", "breaking", "bright"], 3)
+		_sheet("strip", MOMENTS.map(func(at: float) -> String: return "at_%.2f" % at), 5)
 	if _args.has("refs"):
 		_compare()
 	if only.is_empty() or "battle" in only:
@@ -59,7 +56,7 @@ func _alone(only: PackedStringArray) -> void:
 	var environment := WorldEnvironment.new()
 	environment.environment = Environment.new()
 	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.glow_enabled = true
+	_light_like_battle(environment.environment)
 	stage.add_child(environment)
 	var camera := Camera3D.new()
 	camera.fov = 36.0
@@ -74,9 +71,29 @@ func _alone(only: PackedStringArray) -> void:
 		shield.set("broken", seen[1])
 		environment.environment.background_color = seen[3]
 		camera.look_at_from_position(seen[2], Vector3.ZERO)
+		camera.rotate_object_local(Vector3.BACK, deg_to_rad(seen[4]))
 		await _save(view, 20)
+	if only.is_empty() or "strip" in only:
+		environment.environment.background_color = DARK
+		camera.look_at_from_position(Vector3(2.6, 0.4, 6.6), Vector3.ZERO)
+		for at in MOMENTS:
+			shield.call("show_at", at)
+			await _save("at_%.2f" % at, 4)
 	stage.queue_free()
 	await process_frame
+
+
+## The battle's own colours (AgX tone mapping) and glow, so a colour that is right here is right there.
+func _light_like_battle(environment: Environment) -> void:
+	var look: Resource = load("res://content/lighting/dirt_duel.tres")
+	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
+	environment.tonemap_agx_white = look.get("agx_white")
+	environment.tonemap_agx_contrast = look.get("agx_contrast")
+	environment.adjustment_enabled = true
+	environment.adjustment_saturation = look.get("saturation")
+	environment.glow_enabled = true
+	for value: String in ["intensity", "strength", "bloom", "hdr_threshold"]:
+		environment.set("glow_" + value, look.get("glow_" + value))
 
 
 func _save(view: String, frames: int) -> void:
@@ -95,7 +112,7 @@ func _save(view: String, frames: int) -> void:
 func _sheet(sheet_name: String, names: Array, across: int) -> void:
 	var first := Image.load_from_file(_out.path_join(names[0] + ".png"))
 	var size := first.get_size() / across
-	var sheet := Image.create(size.x * across, size.y * (names.size() / across), false, Image.FORMAT_RGB8)
+	var sheet := Image.create(size.x * across, size.y * ceili(float(names.size()) / across), false, Image.FORMAT_RGB8)
 	for i in names.size():
 		var picture := Image.load_from_file(_out.path_join(names[i] + ".png"))
 		picture.convert(Image.FORMAT_RGB8)
