@@ -207,15 +207,15 @@ roll = 140.0
 
 [sub_resource type="Resource" id="drop"]
 script = ExtResource("hold")
-place = Vector3(0.08, 0.52, 0.56)
+place = Vector3(0.08, 0.6, 0.56)
 yaw = 0.0
 tilt = 0.0
 roll = 0.0
 
 [sub_resource type="Resource" id="low_back"]
 script = ExtResource("hold")
-place = Vector3(0.36, -0.36, -0.3)
-yaw = 104.0
+place = Vector3(0.24, -0.42, -0.44)
+yaw = 150.0
 tilt = 0.0
 roll = 120.0
 

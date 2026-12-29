@@ -33,8 +33,9 @@ void fragment() {
 	float foot = length((at - stands) * vec2(1.0, 1.3));
 	colour += vec3(0.85, 0.95, 1.0) * white * (exp(-foot * foot * 3.2) * 1.6 + exp(-foot * foot * 0.6) * 0.25);
 	if (wave > 0.0) {
-		float ring = exp(-pow((far - wave) * 2.2, 2.0)) * exp(-wave * 0.35);
-		colour += vec3(0.15, 0.5, 1.0) * ring;
+		float out_ = length(at - stands) - wave;
+		float ring = exp(-pow(out_ * (out_ > 0.0 ? 9.0 : 2.4), 2.0)) * exp(-wave * 0.28) * 2.6;  // a sharp front, a soft tail
+		colour += vec3(0.28, 0.62, 1.0) * ring;
 	}
 	if (circuit > 0.0) {
 		vec2 cell = floor(at / 1.1);

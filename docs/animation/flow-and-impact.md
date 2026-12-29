@@ -69,6 +69,11 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Look at the stance from both sides before choosing the camera side.** A fighting stance turns the chest away from one side: from there you see a back, and no head turn saves it. Film from the open side, even if the reference is the other way round.
 - **Big scenery goes up in the hero's own place and the camera flies out through it backward:** no floor to match, nobody in the way, gone behind the white. An `fx_schedule` with `hide_arena = true` frees it by itself.
 - **White stone turns orange in the desert light and burns out under bloom:** give the ultimate its own light (`content/lighting/mash_ultimate.tres`) and keep the stone's colour a middle grey.
+- **A heavy landing is five things in order:** hang, a fall of about 5 frames, a dead stop with the picture frozen for 0.14 s and one kick, dust and chips, and only then her body dropping. Let the dust jump out for 2 frames before the freeze; frozen dust that has not left yet shows nothing.
+- **White in the freeze hides the hit.** A flash of 2 frames, then almost none: the dark shield and dark chips on the white pool are what reads.
+- **The body and the weapon run up to two film frames behind the camera at a cut.** Change pose and `steer` 0.034 s before the camera key, or the old pose flashes up in the new picture.
+- **Statuses and their words wait for the last cue of the move.** Put one harmless cue (a small `gust`) at the moment the battle can be seen, or the green word shows over the white.
+- **Noise in a shader without `sin()`:** the usual `fract(sin(dot))` cut straight lines into the dust; the version in `assets/effects/mash/camelot/dust.gdshader` does not.
 
 **Madara's basic (29 December): one blow with a flat fan as big as he is.** One script writes it: `pipeline/madara/basic/build.py`.
 - **Feet slide although the clip's own feet stand still? Look at `motion_scale`.** The game shrinks every hip movement by that skeleton setting (0.87 on Madara), the legs then pull the feet along: up to 8 cm. In a self-made clip divide the hips' way from the idle by it (`_build_strike` in `pipeline/madara/make_basic.gd`); the slide fell under 1 cm.

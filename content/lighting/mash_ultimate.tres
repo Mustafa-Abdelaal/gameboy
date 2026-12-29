@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_lp")
 id = &"mash_ultimate"
-ambient_color = Color(0.5, 0.47, 0.58, 1)
+ambient_color = Color(0.5, 0.5, 0.55, 1)
 ambient_energy = 0.3
 sky_energy = 0.18
-key_color = Color(1, 0.94, 0.95, 1)
+key_color = Color(1, 0.97, 0.94, 1)
 key_energy = 0.6
 key_angle_degrees = Vector2(-38, -15)
 rim_color = Color(0.3, 0.55, 1, 1)

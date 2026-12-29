@@ -221,7 +221,14 @@ volume_db = -8.0
 script = ExtResource("2_ent")
 key = &"mash_ult_plant"
 path = "res://assets/audio/madara/sfx/ult_touch.ogg"
-volume_db = 0.0
+volume_db = 2.0
+layers = Array[StringName]([&"mash_ult_deep", &"mash_shield_thud", &"mash_shield_clang", &"mash_shield_ring", &"hit_heavy_body"])
+
+[sub_resource type="Resource" id="mash_ult_deep"]
+script = ExtResource("2_ent")
+key = &"mash_ult_deep"
+path = "res://assets/audio/madara/sfx/ult_land.ogg"
+volume_db = -1.0
 
 [sub_resource type="Resource" id="mash_ult_circle"]
 script = ExtResource("2_ent")
@@ -256,4 +263,4 @@ volume_db = -5.0
 [resource]
 script = ExtResource("1_map")
 id = &"mash"
-sounds = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("sfx_mash_shield_heavy"), SubResource("sfx_mash_shield_first"), SubResource("sfx_mash_shield_thud"), SubResource("sfx_mash_shield_clang"), SubResource("sfx_mash_shield_ring"), SubResource("sfx_mash_step"), SubResource("sfx_mash_plant"), SubResource("sfx_mash_guard_up"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("mash_ult_glow"), SubResource("mash_ult_plant"), SubResource("mash_ult_circle"), SubResource("mash_ult_rise"), SubResource("mash_ult_stand"), SubResource("mash_ult_stones"), SubResource("mash_ult_light")])
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_mash_vo_basic"), SubResource("vo_mash_vo_light"), SubResource("vo_mash_vo_light_2"), SubResource("sfx_mash_shield_heavy"), SubResource("sfx_mash_shield_first"), SubResource("sfx_mash_shield_thud"), SubResource("sfx_mash_shield_clang"), SubResource("sfx_mash_shield_ring"), SubResource("sfx_mash_step"), SubResource("sfx_mash_plant"), SubResource("sfx_mash_guard_up"), SubResource("vo_mash_vo_heavy"), SubResource("vo_mash_vo_assist"), SubResource("vo_mash_vo_ult"), SubResource("vo_mash_vo_ult_name"), SubResource("vo_mash_vo_hurt"), SubResource("vo_mash_vo_hurt_heavy"), SubResource("vo_mash_vo_die"), SubResource("moment_mash_battle_start"), SubResource("moment_mash_turn_start"), SubResource("moment_mash_ultimate_ready"), SubResource("moment_mash_healed"), SubResource("moment_mash_battle_won"), SubResource("mash_ult_glow"), SubResource("mash_ult_plant"), SubResource("mash_ult_deep"), SubResource("mash_ult_circle"), SubResource("mash_ult_rise"), SubResource("mash_ult_stand"), SubResource("mash_ult_stones"), SubResource("mash_ult_light")])

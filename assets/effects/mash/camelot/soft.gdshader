@@ -8,7 +8,8 @@ uniform float power = 2.0;  // higher = smaller bright middle
 
 void vertex() {
 	float size = length(MODEL_MATRIX[0].xyz);
-	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0] * size, INV_VIEW_MATRIX[1] * size, INV_VIEW_MATRIX[2] * size, MODEL_MATRIX[3]);
+	float tall = length(MODEL_MATRIX[1].xyz);  // another height = a streak
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0] * size, INV_VIEW_MATRIX[1] * tall, INV_VIEW_MATRIX[2] * size, MODEL_MATRIX[3]);
 }
 
 void fragment() {
