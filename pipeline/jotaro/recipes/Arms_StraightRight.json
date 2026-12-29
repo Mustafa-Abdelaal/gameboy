@@ -1,0 +1,9 @@
+{"name": "Arms_StraightRight", "about": "The end of a plain straight punch: the right arm is out straight and points a little down, the fist level with a crouched enemy's head; the left fist stays in front of the chest. Only for \"arms\" in a join file, on a body that has turned its right shoulder forward.", "length": 0.5, "loop": false, "hold_end": true, "interp": "eased", "base": "stance_relaxed", "keys": {
+  "R_UpperArm": [[0, -83, 0, 25], [0.5, -83, 0, 25, "inout"]],
+  "R_LowerArm": [[0, -5, 0, 0], [0.5, -5, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "fist"], [0.5, "fist"]],
+  "L_UpperArm": [[0, 8, -5, -8], [0.5, 8, -5, -8, "inout"]],
+  "L_LowerArm": [[0, -98, -24, -55], [0.5, -98, -24, -55, "inout"]],
+  "L_Hand": [[0, -10, -8, 0], [0.5, -10, -8, 0, "inout"]],
+  "L_hand_shape": [[0, "fist"], [0.5, "fist"]]}}

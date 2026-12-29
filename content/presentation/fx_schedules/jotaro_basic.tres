@@ -11,7 +11,7 @@ size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
-offset = Vector3(0, 0.22, 0)
+offset = Vector3(0, 0.1, 0)
 
 [resource]
 script = ExtResource("schedule")

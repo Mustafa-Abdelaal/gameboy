@@ -72,6 +72,12 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A row of flat rocks must stand clear of the floor.** Where the floor cuts them, all get the same flat bottom and look like boxes.
 - **Madara's heavy can reuse:** his own dark sky that eases in and out (`madara_fire_sky.gdshader`), the row of thrown rocks (`_run_rock`), the rumble `madara_light_rumble`, and the bench view that shows hero, clip and camera in a minute (`game/dev/fire_bench.gd`, `--views=move`).
 
+**Jotaro's basic, run 2 (29 December): the same punch, with weight.** Timeline: `content/presentation/timelines/jotaro_basic.tres`.
+- **Let the enemy give first, then freeze.** A `react` cue and the first 0.18 m of his path on the hit, the `hitstop` cue one frame later: the freeze holds a man who has been hit. Freezing on the hit itself holds him in his old pose, and he seems to drift off afterwards.
+- **A clip's arm misses a crouched enemy: aim the arm, not the back.** An `arms` recipe for the strike and hold parts only (`Arms_StraightRight`) also cures an elbow that bends the wrong way. It hangs on the chest, so set it after the chest's turn is final.
+- **More turn = Y on Hips, Spine and Chest in the `over` recipe,** a little back in the wait and further through on the hit, with the opposite Y on Head so he keeps looking at the enemy.
+- **A sprint becomes a calm run** with -8, -10 and -8 degrees on Hips, Spine and Chest, +18 on Head, and the arms hanging low (`Arms_HangLoose`). The legs stay as they were.
+
 **Madara's light, round 1 (29 December): the fire's missing middle.** Table: `docs/plans/madara-moves.md`; one script writes fire, camera, sounds and hits: `pipeline/madara/light/build.py`.
 - **The hits landed 0.87 s before the fire did:** `content/clip_marks/<hero>.tres` overrides the timeline's `contact_frame`. Move the marks whenever you move the blow.
 - **Seen from the enemies' side, the wave must stay behind them** (it stops 6 m short until the hit) and they fly toward the camera. Any closer and the fire covers the very people it hits.
