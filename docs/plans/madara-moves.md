@@ -127,6 +127,30 @@ Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/f
 
 **Still different:** the swing band stands steep at the side of the picture, where the anime's lies across all of it, and its edges are less rough. The dust of blows 1 and 2 covers the lower half and the sides and never the whole picture, so the enemy stays readable. In the crossed picture the face is mostly behind the blades, and the lower two fires touch the bottom edge. The loose scraps are plain diamond shapes. The rise shows the heaps lower than the anime's, which reach the chest.
 
+### Shot table of the rework (29 December, run 1): the master and his giant
+
+**The chain:** he lifts a hand, which makes the giant lift its arm; he lets the hand fall, which makes the blade fall; the blade makes the ground
+burst and the enemy fold; he lets go of it, and the giant burns away. **Is this move hard for him?** No. He never strains: the giant does the work.
+**Carried over each cut:** his hand is falling when the picture changes, the blade is falling when it comes back. **Light on him:** blue from
+behind and above (the giant's chest), so only the edges of his hair and shoulders catch it. **What does the work (two of three):** on the blows
+the giant's body and the effects, the camera stays quiet; on Madara his hand and the camera, with hardly an effect.
+
+Frames are the plan's (60 a second, 0 = first blade). Reference: `inbox/madara/footage/clips/susanoo_swings_cut.mp4`, its own seconds.
+
+| Moment (our frames) | What the reference shows | What ours will show | What changes |
+|---|---|---|---|
+| His face, -96 to -72 | 0:00: grey, cloudy sky, only the giant is bright | He looks up, hand rising, hair black with a thin blue rim; the light round him goes down | The blue lamp that stood inside his head goes; a lamp where the giant's chest is comes in; no strips or rocks before his face |
+| Rise, -72 to -40 | 4.4: it stands in soft round dust | The same as now, before a dark blue-grey sky | Own sky that eases in, soft dust, shaded rocks |
+| **He commands 1**, -40 to -8 | (nothing: in the anime he sits inside the giant) | He stands large in front, the giant over him; his hand lifts, a moment later its arm lifts; his hand starts to fall | New picture, replaces the wide held one |
+| Blade 1, -8 to 12 | 2.4: the band fills the picture for 2 or 3 pictures, 2.8: dust and rocks | Side view, the band lies across the whole picture for 3 pictures, then freeze, dust left and right | New band sheet on the camera; the enemy starts to bend before the stop |
+| **He commands 2**, 12 to 25 | 5.2 to 6.0: the giant winds up | Same idea from his other side, nearer: the hand sweeps down across him | New short picture |
+| Blade 2, 25 to 42 | 6.4: wider band, 6.8 to 7.2: more rocks | Band wider and the other way round; more dust, bigger rocks | As blade 1, half as strong again |
+| Crossed blades, 42 to 60 | 18.0 | As now | |
+| Eyes, 60 to 69 | 19.2: only eyes and brow | 0.15 s, quick push in | Was 0.4 s |
+| **He commands 3**, 69 to 77 | | His face and hand: the hand closes and drops | New short picture |
+| Blades 3 and 4, 77 to 114 | 19.6 to 20.4: whole picture pale blue, then two pillars; 21.2: tall dust walls | Whole picture pale blue for 3 pictures, longest freeze, pillars, two uneven dust walls, slabs pushed up that sink back | Glowing orange slabs and flat boulders go |
+| It leaves, 114 to 150 | | He is large in front, hand open and sinking, the giant whole behind him burns from the bottom up in 0.4 s in clear air; the sky clears with it | Camera further back, dust thinner behind him |
+
 The Ashen Warden, its name, its four one-by-one blows and its voice cues go. The move's new name is "Susanoo: Four-Armed Blade Sweep".
 
 ## Ultimate: Tengai Shinsei (7.8 s, all enemies)
