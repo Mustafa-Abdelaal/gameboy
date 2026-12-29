@@ -19,12 +19,15 @@ Times are game seconds; they live in `build.py` (Star Rail's film second = ours 
 | 6.05-6.68 | Arm | sweeps down, once | Star Rail's, tilted 16 degrees | swords shoot past the lens | body + effect | a blade wipes the picture | orange behind, blue in front |
 | 6.76-7.06 | Wave 1, five fast single blades | enemy bends (hit 1 at 7.06) | small kick | speed lines with an open middle | camera + effect | the lead blade flies into the shot | enemy: blue |
 | 7.24-7.40 | Wave 2, dense | enemy bends again, slides back | bigger kick, closer | beams, dust | all three | same shot | blue |
-| 7.56-7.76 | Wave 3, from every side, all into the enemy | enemy lifted a little | biggest kick | beams meet at him | all three | same shot | blue, bright |
+| 7.56-7.76 | Wave 3, from every side, all into the enemy | enemy lifted 1.3 m, then drops back | biggest kick | beams meet at him | all three | same shot | blue, bright |
 | 7.78-8.02 | Silence | enemy sways | races back | dark, dust sinks, the huge tip shows at the top | camera + effect | - | dim |
-| 8.02-8.12 | The huge blade | struck (hit 2 at 8.12) | hard kick down, 6 pictures frozen | 13 m of steel in six pictures | all three | - | white |
+| 8.02-8.12 | The huge blade | struck (hit 2 at 8.12) | hard kick down, 4 pictures frozen | 13 m of steel in six pictures | all three | - | white |
 | 8.12-8.40 | Black, white, black, then blue-white glare | thrown | cut hidden under the drawings | Star Rail's drawings | effect | the white heart becomes the fire | - |
-| 8.40-9.40 | Fire | in the air, lands | far, low, shakes, sinks | ONE ball of fire, rocks, dark ring, smoke; the blade stands in it | camera + effect | fire dims into a blink | orange |
-| 9.40- | Home | enemy lies, gets up | normal shot under the blink | smoke still hangs over the enemy | body + effect | smoke | arena's |
+| 8.40-9.40 | Fire | in the air, lands | far, low (0.5 m higher than Star Rail's: our ground is flat), shakes, sinks | ONE ball of fire, rocks, dark ring, smoke; the blade stands in it | camera + effect | fire dims into a blink | orange |
+| 9.40- | Home | enemy lies, gets up | normal shot under the blink | dark smoke thins out over the enemy | body + effect | smoke | arena's |
 
 **Sound:** Star Rail's own ultimate sound (`Skill03_02`) starts with the body clip, as in the game. It has its own hole of 0.1 s right before
 the final blow; it is cut in two there, so the hole is as long as our silence and the second half starts exactly on hit 2.
+
+**Direction:** effects in the enemies' middle (`place` 2, `attach` 6) lie along the stage's axes, not towards the camera. The camera stands on the
+line from the enemies to the heroes, 59 degrees round from the stage's +Z. `turned()` in `tools/fx/make_archer_ult.py` turns the scenes to it.

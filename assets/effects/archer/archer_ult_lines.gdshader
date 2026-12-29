@@ -9,7 +9,7 @@ uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
 uniform vec2 middle = vec2(0.54, 0.74);
 uniform float open = 0.3;    // the clear middle, in picture heights
 uniform float air = 0.0;     // blue light hanging low over the ground while the swords come down
-uniform vec3 air_color : source_color = vec3(0.1, 0.22, 0.85);
+uniform vec3 air_color : source_color = vec3(0.05, 0.32, 0.8);
 uniform vec3 white : source_color = vec3(0.85, 0.97, 1.0);
 uniform vec3 blue : source_color = vec3(0.05, 0.45, 1.0);
 

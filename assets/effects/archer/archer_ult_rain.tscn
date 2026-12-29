@@ -25,10 +25,10 @@
 render_priority = 4
 shader = ExtResource("e1")
 shader_parameter/noise = ExtResource("e0")
-shader_parameter/brightness = 1.9
-shader_parameter/core = Color(0.7, 0.97, 1, 1)
-shader_parameter/sheath = Color(0, 0.68, 1.35, 1)
-shader_parameter/haze = Color(0.02, 0.14, 1.3, 1)
+shader_parameter/brightness = 2.0
+shader_parameter/core = Color(0.7, 0.98, 1, 1)
+shader_parameter/sheath = Color(0, 0.82, 1.25, 1)
+shader_parameter/haze = Color(0.01, 0.3, 1.05, 1)
 
 [sub_resource type="MultiMesh" id="mm_Beams"]
 transform_format = 1
@@ -107,7 +107,7 @@ length = 1.3667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Beams:material_override:shader_parameter/t")
+tracks/0/path = NodePath("Turn/Beams:material_override:shader_parameter/t")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
@@ -119,7 +119,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("H0:transform")
+tracks/1/path = NodePath("Turn/H0:transform")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
@@ -131,7 +131,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("H0:visible")
+tracks/2/path = NodePath("Turn/H0:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
@@ -143,7 +143,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("H1:transform")
+tracks/3/path = NodePath("Turn/H1:transform")
 tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
@@ -155,7 +155,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("H1:visible")
+tracks/4/path = NodePath("Turn/H1:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = false
 tracks/4/keys = {
@@ -167,7 +167,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("H2:transform")
+tracks/5/path = NodePath("Turn/H2:transform")
 tracks/5/interp = 1
 tracks/5/loop_wrap = false
 tracks/5/keys = {
@@ -179,7 +179,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("H2:visible")
+tracks/6/path = NodePath("Turn/H2:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = false
 tracks/6/keys = {
@@ -191,7 +191,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("H3:transform")
+tracks/7/path = NodePath("Turn/H3:transform")
 tracks/7/interp = 1
 tracks/7/loop_wrap = false
 tracks/7/keys = {
@@ -203,7 +203,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("H3:visible")
+tracks/8/path = NodePath("Turn/H3:visible")
 tracks/8/interp = 1
 tracks/8/loop_wrap = false
 tracks/8/keys = {
@@ -215,7 +215,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("H4:transform")
+tracks/9/path = NodePath("Turn/H4:transform")
 tracks/9/interp = 1
 tracks/9/loop_wrap = false
 tracks/9/keys = {
@@ -227,7 +227,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("H4:visible")
+tracks/10/path = NodePath("Turn/H4:visible")
 tracks/10/interp = 1
 tracks/10/loop_wrap = false
 tracks/10/keys = {
@@ -239,7 +239,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("H5:transform")
+tracks/11/path = NodePath("Turn/H5:transform")
 tracks/11/interp = 1
 tracks/11/loop_wrap = false
 tracks/11/keys = {
@@ -251,7 +251,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("H5:visible")
+tracks/12/path = NodePath("Turn/H5:visible")
 tracks/12/interp = 1
 tracks/12/loop_wrap = false
 tracks/12/keys = {
@@ -263,7 +263,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("H6:transform")
+tracks/13/path = NodePath("Turn/H6:transform")
 tracks/13/interp = 1
 tracks/13/loop_wrap = false
 tracks/13/keys = {
@@ -275,7 +275,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("H6:visible")
+tracks/14/path = NodePath("Turn/H6:visible")
 tracks/14/interp = 1
 tracks/14/loop_wrap = false
 tracks/14/keys = {
@@ -287,7 +287,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("H7:transform")
+tracks/15/path = NodePath("Turn/H7:transform")
 tracks/15/interp = 1
 tracks/15/loop_wrap = false
 tracks/15/keys = {
@@ -299,7 +299,7 @@ tracks/15/keys = {
 tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("H7:visible")
+tracks/16/path = NodePath("Turn/H7:visible")
 tracks/16/interp = 1
 tracks/16/loop_wrap = false
 tracks/16/keys = {
@@ -311,7 +311,7 @@ tracks/16/keys = {
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("H8:transform")
+tracks/17/path = NodePath("Turn/H8:transform")
 tracks/17/interp = 1
 tracks/17/loop_wrap = false
 tracks/17/keys = {
@@ -323,7 +323,7 @@ tracks/17/keys = {
 tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
-tracks/18/path = NodePath("H8:visible")
+tracks/18/path = NodePath("Turn/H8:visible")
 tracks/18/interp = 1
 tracks/18/loop_wrap = false
 tracks/18/keys = {
@@ -335,7 +335,7 @@ tracks/18/keys = {
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("H9:transform")
+tracks/19/path = NodePath("Turn/H9:transform")
 tracks/19/interp = 1
 tracks/19/loop_wrap = false
 tracks/19/keys = {
@@ -347,7 +347,7 @@ tracks/19/keys = {
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("H9:visible")
+tracks/20/path = NodePath("Turn/H9:visible")
 tracks/20/interp = 1
 tracks/20/loop_wrap = false
 tracks/20/keys = {
@@ -359,7 +359,7 @@ tracks/20/keys = {
 tracks/21/type = "value"
 tracks/21/imported = false
 tracks/21/enabled = true
-tracks/21/path = NodePath("H10:transform")
+tracks/21/path = NodePath("Turn/H10:transform")
 tracks/21/interp = 1
 tracks/21/loop_wrap = false
 tracks/21/keys = {
@@ -371,7 +371,7 @@ tracks/21/keys = {
 tracks/22/type = "value"
 tracks/22/imported = false
 tracks/22/enabled = true
-tracks/22/path = NodePath("H10:visible")
+tracks/22/path = NodePath("Turn/H10:visible")
 tracks/22/interp = 1
 tracks/22/loop_wrap = false
 tracks/22/keys = {
@@ -383,7 +383,7 @@ tracks/22/keys = {
 tracks/23/type = "value"
 tracks/23/imported = false
 tracks/23/enabled = true
-tracks/23/path = NodePath("H11:transform")
+tracks/23/path = NodePath("Turn/H11:transform")
 tracks/23/interp = 1
 tracks/23/loop_wrap = false
 tracks/23/keys = {
@@ -395,7 +395,7 @@ tracks/23/keys = {
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("H11:visible")
+tracks/24/path = NodePath("Turn/H11:visible")
 tracks/24/interp = 1
 tracks/24/loop_wrap = false
 tracks/24/keys = {
@@ -407,7 +407,7 @@ tracks/24/keys = {
 tracks/25/type = "value"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("H12:transform")
+tracks/25/path = NodePath("Turn/H12:transform")
 tracks/25/interp = 1
 tracks/25/loop_wrap = false
 tracks/25/keys = {
@@ -419,7 +419,7 @@ tracks/25/keys = {
 tracks/26/type = "value"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("H12:visible")
+tracks/26/path = NodePath("Turn/H12:visible")
 tracks/26/interp = 1
 tracks/26/loop_wrap = false
 tracks/26/keys = {
@@ -431,7 +431,7 @@ tracks/26/keys = {
 tracks/27/type = "value"
 tracks/27/imported = false
 tracks/27/enabled = true
-tracks/27/path = NodePath("H13:transform")
+tracks/27/path = NodePath("Turn/H13:transform")
 tracks/27/interp = 1
 tracks/27/loop_wrap = false
 tracks/27/keys = {
@@ -443,7 +443,7 @@ tracks/27/keys = {
 tracks/28/type = "value"
 tracks/28/imported = false
 tracks/28/enabled = true
-tracks/28/path = NodePath("H13:visible")
+tracks/28/path = NodePath("Turn/H13:visible")
 tracks/28/interp = 1
 tracks/28/loop_wrap = false
 tracks/28/keys = {
@@ -455,7 +455,7 @@ tracks/28/keys = {
 tracks/29/type = "value"
 tracks/29/imported = false
 tracks/29/enabled = true
-tracks/29/path = NodePath("H14:transform")
+tracks/29/path = NodePath("Turn/H14:transform")
 tracks/29/interp = 1
 tracks/29/loop_wrap = false
 tracks/29/keys = {
@@ -467,7 +467,7 @@ tracks/29/keys = {
 tracks/30/type = "value"
 tracks/30/imported = false
 tracks/30/enabled = true
-tracks/30/path = NodePath("H14:visible")
+tracks/30/path = NodePath("Turn/H14:visible")
 tracks/30/interp = 1
 tracks/30/loop_wrap = false
 tracks/30/keys = {
@@ -479,7 +479,7 @@ tracks/30/keys = {
 tracks/31/type = "value"
 tracks/31/imported = false
 tracks/31/enabled = true
-tracks/31/path = NodePath("H15:transform")
+tracks/31/path = NodePath("Turn/H15:transform")
 tracks/31/interp = 1
 tracks/31/loop_wrap = false
 tracks/31/keys = {
@@ -491,7 +491,7 @@ tracks/31/keys = {
 tracks/32/type = "value"
 tracks/32/imported = false
 tracks/32/enabled = true
-tracks/32/path = NodePath("H15:visible")
+tracks/32/path = NodePath("Turn/H15:visible")
 tracks/32/interp = 1
 tracks/32/loop_wrap = false
 tracks/32/keys = {
@@ -503,7 +503,7 @@ tracks/32/keys = {
 tracks/33/type = "value"
 tracks/33/imported = false
 tracks/33/enabled = true
-tracks/33/path = NodePath("H16:transform")
+tracks/33/path = NodePath("Turn/H16:transform")
 tracks/33/interp = 1
 tracks/33/loop_wrap = false
 tracks/33/keys = {
@@ -515,7 +515,7 @@ tracks/33/keys = {
 tracks/34/type = "value"
 tracks/34/imported = false
 tracks/34/enabled = true
-tracks/34/path = NodePath("H16:visible")
+tracks/34/path = NodePath("Turn/H16:visible")
 tracks/34/interp = 1
 tracks/34/loop_wrap = false
 tracks/34/keys = {
@@ -527,7 +527,7 @@ tracks/34/keys = {
 tracks/35/type = "value"
 tracks/35/imported = false
 tracks/35/enabled = true
-tracks/35/path = NodePath("H17:transform")
+tracks/35/path = NodePath("Turn/H17:transform")
 tracks/35/interp = 1
 tracks/35/loop_wrap = false
 tracks/35/keys = {
@@ -539,7 +539,7 @@ tracks/35/keys = {
 tracks/36/type = "value"
 tracks/36/imported = false
 tracks/36/enabled = true
-tracks/36/path = NodePath("H17:visible")
+tracks/36/path = NodePath("Turn/H17:visible")
 tracks/36/interp = 1
 tracks/36/loop_wrap = false
 tracks/36/keys = {
@@ -551,7 +551,7 @@ tracks/36/keys = {
 tracks/37/type = "value"
 tracks/37/imported = false
 tracks/37/enabled = true
-tracks/37/path = NodePath("H18:transform")
+tracks/37/path = NodePath("Turn/H18:transform")
 tracks/37/interp = 1
 tracks/37/loop_wrap = false
 tracks/37/keys = {
@@ -563,7 +563,7 @@ tracks/37/keys = {
 tracks/38/type = "value"
 tracks/38/imported = false
 tracks/38/enabled = true
-tracks/38/path = NodePath("H18:visible")
+tracks/38/path = NodePath("Turn/H18:visible")
 tracks/38/interp = 1
 tracks/38/loop_wrap = false
 tracks/38/keys = {
@@ -575,7 +575,7 @@ tracks/38/keys = {
 tracks/39/type = "value"
 tracks/39/imported = false
 tracks/39/enabled = true
-tracks/39/path = NodePath("H19:transform")
+tracks/39/path = NodePath("Turn/H19:transform")
 tracks/39/interp = 1
 tracks/39/loop_wrap = false
 tracks/39/keys = {
@@ -587,7 +587,7 @@ tracks/39/keys = {
 tracks/40/type = "value"
 tracks/40/imported = false
 tracks/40/enabled = true
-tracks/40/path = NodePath("H19:visible")
+tracks/40/path = NodePath("Turn/H19:visible")
 tracks/40/interp = 1
 tracks/40/loop_wrap = false
 tracks/40/keys = {
@@ -599,7 +599,7 @@ tracks/40/keys = {
 tracks/41/type = "value"
 tracks/41/imported = false
 tracks/41/enabled = true
-tracks/41/path = NodePath("H20:transform")
+tracks/41/path = NodePath("Turn/H20:transform")
 tracks/41/interp = 1
 tracks/41/loop_wrap = false
 tracks/41/keys = {
@@ -611,7 +611,7 @@ tracks/41/keys = {
 tracks/42/type = "value"
 tracks/42/imported = false
 tracks/42/enabled = true
-tracks/42/path = NodePath("H20:visible")
+tracks/42/path = NodePath("Turn/H20:visible")
 tracks/42/interp = 1
 tracks/42/loop_wrap = false
 tracks/42/keys = {
@@ -623,7 +623,7 @@ tracks/42/keys = {
 tracks/43/type = "value"
 tracks/43/imported = false
 tracks/43/enabled = true
-tracks/43/path = NodePath("H21:transform")
+tracks/43/path = NodePath("Turn/H21:transform")
 tracks/43/interp = 1
 tracks/43/loop_wrap = false
 tracks/43/keys = {
@@ -635,7 +635,7 @@ tracks/43/keys = {
 tracks/44/type = "value"
 tracks/44/imported = false
 tracks/44/enabled = true
-tracks/44/path = NodePath("H21:visible")
+tracks/44/path = NodePath("Turn/H21:visible")
 tracks/44/interp = 1
 tracks/44/loop_wrap = false
 tracks/44/keys = {
@@ -647,7 +647,7 @@ tracks/44/keys = {
 tracks/45/type = "value"
 tracks/45/imported = false
 tracks/45/enabled = true
-tracks/45/path = NodePath("H22:transform")
+tracks/45/path = NodePath("Turn/H22:transform")
 tracks/45/interp = 1
 tracks/45/loop_wrap = false
 tracks/45/keys = {
@@ -659,7 +659,7 @@ tracks/45/keys = {
 tracks/46/type = "value"
 tracks/46/imported = false
 tracks/46/enabled = true
-tracks/46/path = NodePath("H22:visible")
+tracks/46/path = NodePath("Turn/H22:visible")
 tracks/46/interp = 1
 tracks/46/loop_wrap = false
 tracks/46/keys = {
@@ -671,7 +671,7 @@ tracks/46/keys = {
 tracks/47/type = "value"
 tracks/47/imported = false
 tracks/47/enabled = true
-tracks/47/path = NodePath("H23:transform")
+tracks/47/path = NodePath("Turn/H23:transform")
 tracks/47/interp = 1
 tracks/47/loop_wrap = false
 tracks/47/keys = {
@@ -683,7 +683,7 @@ tracks/47/keys = {
 tracks/48/type = "value"
 tracks/48/imported = false
 tracks/48/enabled = true
-tracks/48/path = NodePath("H23:visible")
+tracks/48/path = NodePath("Turn/H23:visible")
 tracks/48/interp = 1
 tracks/48/loop_wrap = false
 tracks/48/keys = {
@@ -695,7 +695,7 @@ tracks/48/keys = {
 tracks/49/type = "value"
 tracks/49/imported = false
 tracks/49/enabled = true
-tracks/49/path = NodePath("H24:transform")
+tracks/49/path = NodePath("Turn/H24:transform")
 tracks/49/interp = 1
 tracks/49/loop_wrap = false
 tracks/49/keys = {
@@ -707,7 +707,7 @@ tracks/49/keys = {
 tracks/50/type = "value"
 tracks/50/imported = false
 tracks/50/enabled = true
-tracks/50/path = NodePath("H24:visible")
+tracks/50/path = NodePath("Turn/H24:visible")
 tracks/50/interp = 1
 tracks/50/loop_wrap = false
 tracks/50/keys = {
@@ -719,7 +719,7 @@ tracks/50/keys = {
 tracks/51/type = "value"
 tracks/51/imported = false
 tracks/51/enabled = true
-tracks/51/path = NodePath("H25:transform")
+tracks/51/path = NodePath("Turn/H25:transform")
 tracks/51/interp = 1
 tracks/51/loop_wrap = false
 tracks/51/keys = {
@@ -731,7 +731,7 @@ tracks/51/keys = {
 tracks/52/type = "value"
 tracks/52/imported = false
 tracks/52/enabled = true
-tracks/52/path = NodePath("H25:visible")
+tracks/52/path = NodePath("Turn/H25:visible")
 tracks/52/interp = 1
 tracks/52/loop_wrap = false
 tracks/52/keys = {
@@ -743,7 +743,7 @@ tracks/52/keys = {
 tracks/53/type = "value"
 tracks/53/imported = false
 tracks/53/enabled = true
-tracks/53/path = NodePath("H26:transform")
+tracks/53/path = NodePath("Turn/H26:transform")
 tracks/53/interp = 1
 tracks/53/loop_wrap = false
 tracks/53/keys = {
@@ -755,7 +755,7 @@ tracks/53/keys = {
 tracks/54/type = "value"
 tracks/54/imported = false
 tracks/54/enabled = true
-tracks/54/path = NodePath("H26:visible")
+tracks/54/path = NodePath("Turn/H26:visible")
 tracks/54/interp = 1
 tracks/54/loop_wrap = false
 tracks/54/keys = {
@@ -767,7 +767,7 @@ tracks/54/keys = {
 tracks/55/type = "value"
 tracks/55/imported = false
 tracks/55/enabled = true
-tracks/55/path = NodePath("H27:transform")
+tracks/55/path = NodePath("Turn/H27:transform")
 tracks/55/interp = 1
 tracks/55/loop_wrap = false
 tracks/55/keys = {
@@ -779,7 +779,7 @@ tracks/55/keys = {
 tracks/56/type = "value"
 tracks/56/imported = false
 tracks/56/enabled = true
-tracks/56/path = NodePath("H27:visible")
+tracks/56/path = NodePath("Turn/H27:visible")
 tracks/56/interp = 1
 tracks/56/loop_wrap = false
 tracks/56/keys = {
@@ -791,7 +791,7 @@ tracks/56/keys = {
 tracks/57/type = "value"
 tracks/57/imported = false
 tracks/57/enabled = true
-tracks/57/path = NodePath("H28:transform")
+tracks/57/path = NodePath("Turn/H28:transform")
 tracks/57/interp = 1
 tracks/57/loop_wrap = false
 tracks/57/keys = {
@@ -803,7 +803,7 @@ tracks/57/keys = {
 tracks/58/type = "value"
 tracks/58/imported = false
 tracks/58/enabled = true
-tracks/58/path = NodePath("H28:visible")
+tracks/58/path = NodePath("Turn/H28:visible")
 tracks/58/interp = 1
 tracks/58/loop_wrap = false
 tracks/58/keys = {
@@ -815,7 +815,7 @@ tracks/58/keys = {
 tracks/59/type = "value"
 tracks/59/imported = false
 tracks/59/enabled = true
-tracks/59/path = NodePath("H29:transform")
+tracks/59/path = NodePath("Turn/H29:transform")
 tracks/59/interp = 1
 tracks/59/loop_wrap = false
 tracks/59/keys = {
@@ -827,7 +827,7 @@ tracks/59/keys = {
 tracks/60/type = "value"
 tracks/60/imported = false
 tracks/60/enabled = true
-tracks/60/path = NodePath("H29:visible")
+tracks/60/path = NodePath("Turn/H29:visible")
 tracks/60/interp = 1
 tracks/60/loop_wrap = false
 tracks/60/keys = {
@@ -839,7 +839,7 @@ tracks/60/keys = {
 tracks/61/type = "value"
 tracks/61/imported = false
 tracks/61/enabled = true
-tracks/61/path = NodePath("H30:transform")
+tracks/61/path = NodePath("Turn/H30:transform")
 tracks/61/interp = 1
 tracks/61/loop_wrap = false
 tracks/61/keys = {
@@ -851,7 +851,7 @@ tracks/61/keys = {
 tracks/62/type = "value"
 tracks/62/imported = false
 tracks/62/enabled = true
-tracks/62/path = NodePath("H30:visible")
+tracks/62/path = NodePath("Turn/H30:visible")
 tracks/62/interp = 1
 tracks/62/loop_wrap = false
 tracks/62/keys = {
@@ -863,7 +863,7 @@ tracks/62/keys = {
 tracks/63/type = "value"
 tracks/63/imported = false
 tracks/63/enabled = true
-tracks/63/path = NodePath("H31:transform")
+tracks/63/path = NodePath("Turn/H31:transform")
 tracks/63/interp = 1
 tracks/63/loop_wrap = false
 tracks/63/keys = {
@@ -875,7 +875,7 @@ tracks/63/keys = {
 tracks/64/type = "value"
 tracks/64/imported = false
 tracks/64/enabled = true
-tracks/64/path = NodePath("H31:visible")
+tracks/64/path = NodePath("Turn/H31:visible")
 tracks/64/interp = 1
 tracks/64/loop_wrap = false
 tracks/64/keys = {
@@ -887,7 +887,7 @@ tracks/64/keys = {
 tracks/65/type = "value"
 tracks/65/imported = false
 tracks/65/enabled = true
-tracks/65/path = NodePath("H32:transform")
+tracks/65/path = NodePath("Turn/H32:transform")
 tracks/65/interp = 1
 tracks/65/loop_wrap = false
 tracks/65/keys = {
@@ -899,7 +899,7 @@ tracks/65/keys = {
 tracks/66/type = "value"
 tracks/66/imported = false
 tracks/66/enabled = true
-tracks/66/path = NodePath("H32:visible")
+tracks/66/path = NodePath("Turn/H32:visible")
 tracks/66/interp = 1
 tracks/66/loop_wrap = false
 tracks/66/keys = {
@@ -911,7 +911,7 @@ tracks/66/keys = {
 tracks/67/type = "value"
 tracks/67/imported = false
 tracks/67/enabled = true
-tracks/67/path = NodePath("H33:transform")
+tracks/67/path = NodePath("Turn/H33:transform")
 tracks/67/interp = 1
 tracks/67/loop_wrap = false
 tracks/67/keys = {
@@ -923,7 +923,7 @@ tracks/67/keys = {
 tracks/68/type = "value"
 tracks/68/imported = false
 tracks/68/enabled = true
-tracks/68/path = NodePath("H33:visible")
+tracks/68/path = NodePath("Turn/H33:visible")
 tracks/68/interp = 1
 tracks/68/loop_wrap = false
 tracks/68/keys = {
@@ -935,7 +935,7 @@ tracks/68/keys = {
 tracks/69/type = "value"
 tracks/69/imported = false
 tracks/69/enabled = true
-tracks/69/path = NodePath("H34:transform")
+tracks/69/path = NodePath("Turn/H34:transform")
 tracks/69/interp = 1
 tracks/69/loop_wrap = false
 tracks/69/keys = {
@@ -947,7 +947,7 @@ tracks/69/keys = {
 tracks/70/type = "value"
 tracks/70/imported = false
 tracks/70/enabled = true
-tracks/70/path = NodePath("H34:visible")
+tracks/70/path = NodePath("Turn/H34:visible")
 tracks/70/interp = 1
 tracks/70/loop_wrap = false
 tracks/70/keys = {
@@ -959,7 +959,7 @@ tracks/70/keys = {
 tracks/71/type = "value"
 tracks/71/imported = false
 tracks/71/enabled = true
-tracks/71/path = NodePath("H35:transform")
+tracks/71/path = NodePath("Turn/H35:transform")
 tracks/71/interp = 1
 tracks/71/loop_wrap = false
 tracks/71/keys = {
@@ -971,7 +971,7 @@ tracks/71/keys = {
 tracks/72/type = "value"
 tracks/72/imported = false
 tracks/72/enabled = true
-tracks/72/path = NodePath("H35:visible")
+tracks/72/path = NodePath("Turn/H35:visible")
 tracks/72/interp = 1
 tracks/72/loop_wrap = false
 tracks/72/keys = {
@@ -983,7 +983,7 @@ tracks/72/keys = {
 tracks/73/type = "value"
 tracks/73/imported = false
 tracks/73/enabled = true
-tracks/73/path = NodePath("H36:transform")
+tracks/73/path = NodePath("Turn/H36:transform")
 tracks/73/interp = 1
 tracks/73/loop_wrap = false
 tracks/73/keys = {
@@ -995,7 +995,7 @@ tracks/73/keys = {
 tracks/74/type = "value"
 tracks/74/imported = false
 tracks/74/enabled = true
-tracks/74/path = NodePath("H36:visible")
+tracks/74/path = NodePath("Turn/H36:visible")
 tracks/74/interp = 1
 tracks/74/loop_wrap = false
 tracks/74/keys = {
@@ -1007,7 +1007,7 @@ tracks/74/keys = {
 tracks/75/type = "value"
 tracks/75/imported = false
 tracks/75/enabled = true
-tracks/75/path = NodePath("H37:transform")
+tracks/75/path = NodePath("Turn/H37:transform")
 tracks/75/interp = 1
 tracks/75/loop_wrap = false
 tracks/75/keys = {
@@ -1019,7 +1019,7 @@ tracks/75/keys = {
 tracks/76/type = "value"
 tracks/76/imported = false
 tracks/76/enabled = true
-tracks/76/path = NodePath("H37:visible")
+tracks/76/path = NodePath("Turn/H37:visible")
 tracks/76/interp = 1
 tracks/76/loop_wrap = false
 tracks/76/keys = {
@@ -1031,7 +1031,7 @@ tracks/76/keys = {
 tracks/77/type = "value"
 tracks/77/imported = false
 tracks/77/enabled = true
-tracks/77/path = NodePath("H38:transform")
+tracks/77/path = NodePath("Turn/H38:transform")
 tracks/77/interp = 1
 tracks/77/loop_wrap = false
 tracks/77/keys = {
@@ -1043,7 +1043,7 @@ tracks/77/keys = {
 tracks/78/type = "value"
 tracks/78/imported = false
 tracks/78/enabled = true
-tracks/78/path = NodePath("H38:visible")
+tracks/78/path = NodePath("Turn/H38:visible")
 tracks/78/interp = 1
 tracks/78/loop_wrap = false
 tracks/78/keys = {
@@ -1055,7 +1055,7 @@ tracks/78/keys = {
 tracks/79/type = "value"
 tracks/79/imported = false
 tracks/79/enabled = true
-tracks/79/path = NodePath("H39:transform")
+tracks/79/path = NodePath("Turn/H39:transform")
 tracks/79/interp = 1
 tracks/79/loop_wrap = false
 tracks/79/keys = {
@@ -1067,7 +1067,7 @@ tracks/79/keys = {
 tracks/80/type = "value"
 tracks/80/imported = false
 tracks/80/enabled = true
-tracks/80/path = NodePath("H39:visible")
+tracks/80/path = NodePath("Turn/H39:visible")
 tracks/80/interp = 1
 tracks/80/loop_wrap = false
 tracks/80/keys = {
@@ -1079,7 +1079,7 @@ tracks/80/keys = {
 tracks/81/type = "value"
 tracks/81/imported = false
 tracks/81/enabled = true
-tracks/81/path = NodePath("H40:transform")
+tracks/81/path = NodePath("Turn/H40:transform")
 tracks/81/interp = 1
 tracks/81/loop_wrap = false
 tracks/81/keys = {
@@ -1091,7 +1091,7 @@ tracks/81/keys = {
 tracks/82/type = "value"
 tracks/82/imported = false
 tracks/82/enabled = true
-tracks/82/path = NodePath("H40:visible")
+tracks/82/path = NodePath("Turn/H40:visible")
 tracks/82/interp = 1
 tracks/82/loop_wrap = false
 tracks/82/keys = {
@@ -1103,7 +1103,7 @@ tracks/82/keys = {
 tracks/83/type = "value"
 tracks/83/imported = false
 tracks/83/enabled = true
-tracks/83/path = NodePath("H41:transform")
+tracks/83/path = NodePath("Turn/H41:transform")
 tracks/83/interp = 1
 tracks/83/loop_wrap = false
 tracks/83/keys = {
@@ -1115,7 +1115,7 @@ tracks/83/keys = {
 tracks/84/type = "value"
 tracks/84/imported = false
 tracks/84/enabled = true
-tracks/84/path = NodePath("H41:visible")
+tracks/84/path = NodePath("Turn/H41:visible")
 tracks/84/interp = 1
 tracks/84/loop_wrap = false
 tracks/84/keys = {
@@ -1127,7 +1127,7 @@ tracks/84/keys = {
 tracks/85/type = "value"
 tracks/85/imported = false
 tracks/85/enabled = true
-tracks/85/path = NodePath("H42:transform")
+tracks/85/path = NodePath("Turn/H42:transform")
 tracks/85/interp = 1
 tracks/85/loop_wrap = false
 tracks/85/keys = {
@@ -1139,7 +1139,7 @@ tracks/85/keys = {
 tracks/86/type = "value"
 tracks/86/imported = false
 tracks/86/enabled = true
-tracks/86/path = NodePath("H42:visible")
+tracks/86/path = NodePath("Turn/H42:visible")
 tracks/86/interp = 1
 tracks/86/loop_wrap = false
 tracks/86/keys = {
@@ -1151,7 +1151,7 @@ tracks/86/keys = {
 tracks/87/type = "value"
 tracks/87/imported = false
 tracks/87/enabled = true
-tracks/87/path = NodePath("H43:transform")
+tracks/87/path = NodePath("Turn/H43:transform")
 tracks/87/interp = 1
 tracks/87/loop_wrap = false
 tracks/87/keys = {
@@ -1163,7 +1163,7 @@ tracks/87/keys = {
 tracks/88/type = "value"
 tracks/88/imported = false
 tracks/88/enabled = true
-tracks/88/path = NodePath("H43:visible")
+tracks/88/path = NodePath("Turn/H43:visible")
 tracks/88/interp = 1
 tracks/88/loop_wrap = false
 tracks/88/keys = {
@@ -1175,7 +1175,7 @@ tracks/88/keys = {
 tracks/89/type = "value"
 tracks/89/imported = false
 tracks/89/enabled = true
-tracks/89/path = NodePath("H44:transform")
+tracks/89/path = NodePath("Turn/H44:transform")
 tracks/89/interp = 1
 tracks/89/loop_wrap = false
 tracks/89/keys = {
@@ -1187,7 +1187,7 @@ tracks/89/keys = {
 tracks/90/type = "value"
 tracks/90/imported = false
 tracks/90/enabled = true
-tracks/90/path = NodePath("H44:visible")
+tracks/90/path = NodePath("Turn/H44:visible")
 tracks/90/interp = 1
 tracks/90/loop_wrap = false
 tracks/90/keys = {
@@ -1199,7 +1199,7 @@ tracks/90/keys = {
 tracks/91/type = "value"
 tracks/91/imported = false
 tracks/91/enabled = true
-tracks/91/path = NodePath("H45:transform")
+tracks/91/path = NodePath("Turn/H45:transform")
 tracks/91/interp = 1
 tracks/91/loop_wrap = false
 tracks/91/keys = {
@@ -1211,7 +1211,7 @@ tracks/91/keys = {
 tracks/92/type = "value"
 tracks/92/imported = false
 tracks/92/enabled = true
-tracks/92/path = NodePath("H45:visible")
+tracks/92/path = NodePath("Turn/H45:visible")
 tracks/92/interp = 1
 tracks/92/loop_wrap = false
 tracks/92/keys = {
@@ -1223,7 +1223,7 @@ tracks/92/keys = {
 tracks/93/type = "value"
 tracks/93/imported = false
 tracks/93/enabled = true
-tracks/93/path = NodePath("H46:transform")
+tracks/93/path = NodePath("Turn/H46:transform")
 tracks/93/interp = 1
 tracks/93/loop_wrap = false
 tracks/93/keys = {
@@ -1235,7 +1235,7 @@ tracks/93/keys = {
 tracks/94/type = "value"
 tracks/94/imported = false
 tracks/94/enabled = true
-tracks/94/path = NodePath("H46:visible")
+tracks/94/path = NodePath("Turn/H46:visible")
 tracks/94/interp = 1
 tracks/94/loop_wrap = false
 tracks/94/keys = {
@@ -1247,7 +1247,7 @@ tracks/94/keys = {
 tracks/95/type = "value"
 tracks/95/imported = false
 tracks/95/enabled = true
-tracks/95/path = NodePath("H47:transform")
+tracks/95/path = NodePath("Turn/H47:transform")
 tracks/95/interp = 1
 tracks/95/loop_wrap = false
 tracks/95/keys = {
@@ -1259,7 +1259,7 @@ tracks/95/keys = {
 tracks/96/type = "value"
 tracks/96/imported = false
 tracks/96/enabled = true
-tracks/96/path = NodePath("H47:visible")
+tracks/96/path = NodePath("Turn/H47:visible")
 tracks/96/interp = 1
 tracks/96/loop_wrap = false
 tracks/96/keys = {
@@ -1271,7 +1271,7 @@ tracks/96/keys = {
 tracks/97/type = "value"
 tracks/97/imported = false
 tracks/97/enabled = true
-tracks/97/path = NodePath("H48:transform")
+tracks/97/path = NodePath("Turn/H48:transform")
 tracks/97/interp = 1
 tracks/97/loop_wrap = false
 tracks/97/keys = {
@@ -1283,7 +1283,7 @@ tracks/97/keys = {
 tracks/98/type = "value"
 tracks/98/imported = false
 tracks/98/enabled = true
-tracks/98/path = NodePath("H48:visible")
+tracks/98/path = NodePath("Turn/H48:visible")
 tracks/98/interp = 1
 tracks/98/loop_wrap = false
 tracks/98/keys = {
@@ -1295,7 +1295,7 @@ tracks/98/keys = {
 tracks/99/type = "value"
 tracks/99/imported = false
 tracks/99/enabled = true
-tracks/99/path = NodePath("H49:transform")
+tracks/99/path = NodePath("Turn/H49:transform")
 tracks/99/interp = 1
 tracks/99/loop_wrap = false
 tracks/99/keys = {
@@ -1307,7 +1307,7 @@ tracks/99/keys = {
 tracks/100/type = "value"
 tracks/100/imported = false
 tracks/100/enabled = true
-tracks/100/path = NodePath("H49:visible")
+tracks/100/path = NodePath("Turn/H49:visible")
 tracks/100/interp = 1
 tracks/100/loop_wrap = false
 tracks/100/keys = {
@@ -1319,7 +1319,7 @@ tracks/100/keys = {
 tracks/101/type = "value"
 tracks/101/imported = false
 tracks/101/enabled = true
-tracks/101/path = NodePath("H50:transform")
+tracks/101/path = NodePath("Turn/H50:transform")
 tracks/101/interp = 1
 tracks/101/loop_wrap = false
 tracks/101/keys = {
@@ -1331,7 +1331,7 @@ tracks/101/keys = {
 tracks/102/type = "value"
 tracks/102/imported = false
 tracks/102/enabled = true
-tracks/102/path = NodePath("H50:visible")
+tracks/102/path = NodePath("Turn/H50:visible")
 tracks/102/interp = 1
 tracks/102/loop_wrap = false
 tracks/102/keys = {
@@ -1343,7 +1343,7 @@ tracks/102/keys = {
 tracks/103/type = "value"
 tracks/103/imported = false
 tracks/103/enabled = true
-tracks/103/path = NodePath("H51:transform")
+tracks/103/path = NodePath("Turn/H51:transform")
 tracks/103/interp = 1
 tracks/103/loop_wrap = false
 tracks/103/keys = {
@@ -1355,7 +1355,7 @@ tracks/103/keys = {
 tracks/104/type = "value"
 tracks/104/imported = false
 tracks/104/enabled = true
-tracks/104/path = NodePath("H51:visible")
+tracks/104/path = NodePath("Turn/H51:visible")
 tracks/104/interp = 1
 tracks/104/loop_wrap = false
 tracks/104/keys = {
@@ -1367,7 +1367,7 @@ tracks/104/keys = {
 tracks/105/type = "value"
 tracks/105/imported = false
 tracks/105/enabled = true
-tracks/105/path = NodePath("Mist:material_override:shader_parameter/t")
+tracks/105/path = NodePath("Turn/Mist:material_override:shader_parameter/t")
 tracks/105/interp = 1
 tracks/105/loop_wrap = false
 tracks/105/keys = {
@@ -1379,7 +1379,7 @@ tracks/105/keys = {
 tracks/106/type = "value"
 tracks/106/imported = false
 tracks/106/enabled = true
-tracks/106/path = NodePath("Crowns:material_override:shader_parameter/t")
+tracks/106/path = NodePath("Turn/Crowns:material_override:shader_parameter/t")
 tracks/106/interp = 1
 tracks/106/loop_wrap = false
 tracks/106/keys = {
@@ -1391,7 +1391,7 @@ tracks/106/keys = {
 tracks/107/type = "value"
 tracks/107/imported = false
 tracks/107/enabled = true
-tracks/107/path = NodePath("Rocks:material_override:shader_parameter/t")
+tracks/107/path = NodePath("Turn/Rocks:material_override:shader_parameter/t")
 tracks/107/interp = 1
 tracks/107/loop_wrap = false
 tracks/107/keys = {
@@ -1403,7 +1403,7 @@ tracks/107/keys = {
 tracks/108/type = "value"
 tracks/108/imported = false
 tracks/108/enabled = true
-tracks/108/path = NodePath("Sparks:material_override:shader_parameter/t")
+tracks/108/path = NodePath("Turn/Sparks:material_override:shader_parameter/t")
 tracks/108/interp = 1
 tracks/108/loop_wrap = false
 tracks/108/keys = {
@@ -1415,7 +1415,7 @@ tracks/108/keys = {
 tracks/109/type = "value"
 tracks/109/imported = false
 tracks/109/enabled = true
-tracks/109/path = NodePath("Pool:instance_shader_parameters/strength")
+tracks/109/path = NodePath("Turn/Pool:instance_shader_parameters/strength")
 tracks/109/interp = 1
 tracks/109/loop_wrap = false
 tracks/109/keys = {
@@ -1443,10 +1443,10 @@ tracks/111/path = NodePath("LinesLayer/Lines:material:shader_parameter/strength"
 tracks/111/interp = 1
 tracks/111/loop_wrap = false
 tracks/111/keys = {
-"times": PackedFloat32Array(0.0, 0.1, 0.15333, 0.23333, 0.37333, 0.47333, 0.55333, 0.67333, 0.77333, 0.94633, 0.99633, 1.0667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0.0, 0.1, 0.15333, 0.23333, 0.37333, 0.47333, 0.55333, 0.67333, 0.77333, 0.94633, 0.99633, 1.0467, 1.0667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.4, 0.1, 0.15, 0.65, 0.15, 0.2, 1, 0.9, 0.0, 0.0, 1.2, 1.4]
+"values": [0.4, 0.1, 0.15, 0.65, 0.15, 0.2, 1, 0.9, 0.0, 0.0, 1.2, 1.4, 0.0]
 }
 tracks/112/type = "value"
 tracks/112/imported = false
@@ -1455,10 +1455,10 @@ tracks/112/path = NodePath("LinesLayer/Lines:material:shader_parameter/air")
 tracks/112/interp = 1
 tracks/112/loop_wrap = false
 tracks/112/keys = {
-"times": PackedFloat32Array(0.0, 0.15333, 0.25333, 0.47333, 0.59333, 0.73333, 0.88333, 0.96633, 1.0667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0.0, 0.15333, 0.25333, 0.47333, 0.59333, 0.73333, 0.88333, 0.96633, 1.0467, 1.0667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.1, 0.15, 0.4, 0.3, 0.75, 0.6, 0.12, 0.12, 0.8]
+"values": [0.1, 0.15, 0.3, 0.2, 0.5, 0.4, 0.08, 0.08, 0.5, 0.0]
 }
 tracks/113/type = "value"
 tracks/113/imported = false
@@ -1480,13 +1480,16 @@ _data = {
 
 [node name="ArcherUltRain" type="Node3D"]
 
-[node name="Beams" type="MultiMeshInstance3D" parent="."]
+[node name="Turn" type="Node3D" parent="."]
+transform = Transform3D(0.51194, 0.0, -0.85902, 0.0, 1, 0.0, 0.85902, 0.0, 0.51194, 0.0, 0.0, 0.0)
+
+[node name="Beams" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("beam")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Beams")
 
-[node name="H0" type="MeshInstance3D" parent="."]
+[node name="H0" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.039957, -0.20664, 1.3737, 0.20957, -1.3576, -0.21032, 1.3732, 0.2132, -0.0078723, 0.47161, 1.5546, -2.6359)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1494,7 +1497,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H1" type="MeshInstance3D" parent="."]
+[node name="H1" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.12469, 0.55659, 1.2822, 0.48089, -1.2258, 0.48533, 1.3124, 0.39626, -0.29964, -2.9699, 1.4056, -1.3338)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1502,7 +1505,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H2" type="MeshInstance3D" parent="."]
+[node name="H2" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.10419, -0.43, 1.1615, 0.52196, -1.0722, -0.35015, 1.1231, 0.45841, 0.27047, 3.5122, 1.2321, -1.3074)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1510,7 +1513,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H3" type="MeshInstance3D" parent="."]
+[node name="H3" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.065967, 0.060537, 1.133, 0.13647, -1.1262, 0.068123, 1.1263, 0.14, 0.058101, 1.0001, 1.2931, -2.9004)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1518,7 +1521,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H4" type="MeshInstance3D" parent="."]
+[node name="H4" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.07916, 0.66753, 0.75665, 0.32881, -0.73461, 0.61369, 0.95394, 0.19782, -0.27432, -3.8282, 0.85041, 0.81844)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1526,7 +1529,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H5" type="MeshInstance3D" parent="."]
+[node name="H5" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.17469, -0.33771, 1.2719, 0.26382, -1.266, -0.29991, 1.2893, 0.21331, 0.23371, 2.8178, 1.4511, -0.88925)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1534,7 +1537,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H6" type="MeshInstance3D" parent="."]
+[node name="H6" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.071937, 0.26454, 1.205, 0.15321, -1.1997, 0.25422, 1.2242, 0.1346, -0.10263, -0.9866, 1.3761, -1.9047)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1542,7 +1545,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H7" type="MeshInstance3D" parent="."]
+[node name="H7" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.019981, 0.35157, 1.3278, 0.48841, -1.243, 0.32176, 1.2838, 0.46741, -0.14308, -1.3098, 1.425, -1.7608)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1550,7 +1553,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H8" type="MeshInstance3D" parent="."]
+[node name="H8" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.057518, -0.43255, 1.1067, 0.31987, -1.0614, -0.43149, 1.1443, 0.31844, 0.064987, 1.4956, 1.2198, -2.0684)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1558,7 +1561,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H9" type="MeshInstance3D" parent="."]
+[node name="H9" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.031002, 0.083026, 1.3758, 0.34275, -1.3334, 0.072742, 1.335, 0.34041, -0.050626, -0.17846, 1.5272, -1.526)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1566,7 +1569,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H10" type="MeshInstance3D" parent="."]
+[node name="H10" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.1392, -0.26983, 1.1007, 0.26658, -1.0856, -0.23243, 1.1014, 0.22865, 0.19535, 2.698, 1.2472, -1.0425)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1574,7 +1577,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H11" type="MeshInstance3D" parent="."]
+[node name="H11" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.012377, 0.12322, 1.3883, 0.38775, -1.3332, 0.12179, 1.3387, 0.3873, -0.022443, 0.035413, 1.527, -1.5294)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1582,7 +1585,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H12" type="MeshInstance3D" parent="."]
+[node name="H12" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.14135, -0.68454, 1.166, 0.31467, -1.1568, -0.641, 1.3149, 0.20324, 0.27873, 3.834, 1.3276, -1.0957)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1590,7 +1593,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H13" type="MeshInstance3D" parent="."]
+[node name="H13" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.082595, -0.41989, 1.1308, 0.26267, -1.1125, -0.39391, 1.1773, 0.21875, 0.16722, 2.6217, 1.2776, -1.9414)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1598,7 +1601,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H14" type="MeshInstance3D" parent="."]
+[node name="H14" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.24721, 0.73018, 1.0071, 0.30718, -1.0308, 0.67197, 1.2054, 0.11294, -0.37778, -4.0551, 1.1852, 0.92094)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1606,7 +1609,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H15" type="MeshInstance3D" parent="."]
+[node name="H15" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.068642, 0.14819, 1.3267, 0.38029, -1.2756, 0.1228, 1.2796, 0.37113, -0.10766, -0.76987, 1.4619, -1.4174)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1614,7 +1617,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H16" type="MeshInstance3D" parent="."]
+[node name="H16" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.0011758, 0.32568, 1.0547, 0.45202, -0.96203, 0.29758, 1.007, 0.43221, -0.13234, -1.3378, 1.1075, -0.52223)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1622,7 +1625,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H17" type="MeshInstance3D" parent="."]
+[node name="H17" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.059512, 0.61134, 1.1179, 0.29833, -1.0947, 0.58277, 1.2387, 0.23427, -0.19406, -2.4497, 1.2574, -2.1025)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1630,7 +1633,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H18" type="MeshInstance3D" parent="."]
+[node name="H18" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.13761, 1.2885, 0.51729, -0.0085562, -0.5206, 1.2945, 1.3885, 0.1245, 0.059246, 0.7637, 0.60849, -0.44497)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1638,7 +1641,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H19" type="MeshInstance3D" parent="."]
+[node name="H19" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.06111, 0.25865, 1.1069, 0.46544, -1.0056, 0.26068, 1.037, 0.46657, -0.051771, -0.42971, 1.1567, -1.1049)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1646,7 +1649,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H20" type="MeshInstance3D" parent="."]
+[node name="H20" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.29446, -0.83994, 1.0735, 0.29904, -1.0317, -0.88926, 1.3298, 0.41798, -0.037726, 0.69768, 1.1862, -1.1742)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1654,7 +1657,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H21" type="MeshInstance3D" parent="."]
+[node name="H21" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.018167, 0.98436, 0.90668, 0.09677, -0.90536, 0.98099, 1.3348, 0.05224, -0.08346, -1.5577, 1.0434, -0.39878)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1662,7 +1665,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H22" type="MeshInstance3D" parent="."]
+[node name="H22" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.36942, -0.14627, 1.357, 0.34396, -1.3504, -0.23921, 1.3208, 0.3926, -0.31725, -2.1088, 1.5465, -0.49474)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1670,7 +1673,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H23" type="MeshInstance3D" parent="."]
+[node name="H23" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.226, -0.98498, 0.59298, 0.14854, -0.57425, -1.0105, 1.1401, 0.27008, 0.01411, 1.3417, 0.66913, -0.65984)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1678,7 +1681,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H24" type="MeshInstance3D" parent="."]
+[node name="H24" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.15349, 0.45259, 0.94195, 0.28932, -0.89644, 0.47787, 1.0042, 0.32745, 0.0062977, 0.029014, 1.0333, -0.42924)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1686,7 +1689,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H25" type="MeshInstance3D" parent="."]
+[node name="H25" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.047565, -0.62459, 1.2442, 0.1337, -1.2371, -0.62615, 1.3857, 0.1408, 0.017707, 1.1037, 1.4185, -0.64377)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1694,7 +1697,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H26" type="MeshInstance3D" parent="."]
+[node name="H26" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.20268, 1.1728, 0.72797, 0.2877, -0.68373, 1.1816, 1.35, 0.32177, -0.14252, -2.9557, 0.79289, -1.3843)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1702,7 +1705,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H27" type="MeshInstance3D" parent="."]
+[node name="H27" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.0097712, 0.12446, 1.2175, 0.4037, -1.1491, 0.12071, 1.1554, 0.40256, -0.03188, -0.064822, 1.3189, -0.79535)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1710,7 +1713,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H28" type="MeshInstance3D" parent="."]
+[node name="H28" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.12606, -0.76976, 0.71267, 0.084752, -0.70798, -0.77968, 1.0456, 0.15019, -0.022723, 0.61906, 0.8203, -0.12976)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1718,7 +1721,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H29" type="MeshInstance3D" parent="."]
+[node name="H29" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.15371, 0.68276, 0.85614, 0.17273, -0.8386, 0.69978, 1.0813, 0.231, 0.0099186, -0.10231, 0.96795, -0.61096)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1726,7 +1729,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H30" type="MeshInstance3D" parent="."]
+[node name="H30" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.16187, -0.3234, 1.2635, 0.16846, -1.2574, -0.34341, 1.2933, 0.20425, -0.11341, -0.51339, 1.4413, -2.2259)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1734,7 +1737,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H31" type="MeshInstance3D" parent="."]
+[node name="H31" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.14509, -1.0554, 0.43452, 0.087647, -0.42642, -1.065, 1.138, 0.16741, 0.026626, 1.6697, 0.50203, -0.45538)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1742,7 +1745,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H32" type="MeshInstance3D" parent="."]
+[node name="H32" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.025616, 0.44142, 1.3966, 0.48404, -1.3158, 0.42476, 1.3824, 0.46889, -0.12284, -1.0336, 1.5074, -0.3823)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1750,7 +1753,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H33" type="MeshInstance3D" parent="."]
+[node name="H33" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.12735, -0.73306, 1.0565, 0.15111, -1.0457, -0.74384, 1.277, 0.19685, -0.017338, 0.82883, 1.2021, -0.67098)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1758,7 +1761,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H34" type="MeshInstance3D" parent="."]
+[node name="H34" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.22403, 0.83985, 0.6864, 0.1598, -0.66769, 0.86911, 1.0728, 0.27483, 0.013881, -0.073461, 0.77475, -0.91521)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1766,7 +1769,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H35" type="MeshInstance3D" parent="."]
+[node name="H35" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.024093, -0.043357, 1.3231, 0.54627, -1.205, -0.049437, 1.2058, 0.54679, -0.0040394, 0.35481, 1.3822, -1.2812)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1774,7 +1777,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H36" type="MeshInstance3D" parent="."]
+[node name="H36" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.23642, -0.95263, 0.6613, 0.11907, -0.65139, -0.98093, 1.1535, 0.26248, -0.034282, 0.50836, 0.75633, -0.43332)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1782,7 +1785,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H37" type="MeshInstance3D" parent="."]
+[node name="H37" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.1096, 0.73461, 1.2524, 0.25333, -1.227, 0.7419, 1.4297, 0.27374, -0.035446, -0.66763, 1.407, -0.73841)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1790,7 +1793,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H38" type="MeshInstance3D" parent="."]
+[node name="H38" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.11242, -0.50794, 1.3481, 0.59251, -1.2162, -0.50766, 1.3131, 0.59227, 0.11365, 1.8117, 1.3948, -1.2251)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1798,7 +1801,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H39" type="MeshInstance3D" parent="."]
+[node name="H39" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.070771, 1.1237, 0.55875, 0.11984, -0.55103, 1.1234, 1.2492, 0.11652, -0.076109, -1.9672, 0.64288, -0.21269)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1806,7 +1809,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H40" type="MeshInstance3D" parent="."]
+[node name="H40" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.093019, 0.23352, 1.2947, 0.20538, -1.2846, 0.21694, 1.2994, 0.18632, -0.12697, -0.96441, 1.4721, -0.31491)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1814,7 +1817,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H41" type="MeshInstance3D" parent="."]
+[node name="H41" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.069871, -0.91774, 0.97972, 0.099508, -0.97481, -0.92023, 1.3387, 0.12036, 0.017267, 1.3633, 1.1219, -0.025689)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1822,7 +1825,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H42" type="MeshInstance3D" parent="."]
+[node name="H42" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.34223, 0.91135, 0.99984, 0.25934, -0.96802, 0.9711, 1.3278, 0.42397, 0.068034, 0.3243, 1.1142, -0.95843)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1830,7 +1833,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H43" type="MeshInstance3D" parent="."]
+[node name="H43" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.12033, -0.25417, 1.4498, 0.38634, -1.3982, -0.27719, 1.4203, 0.40185, -0.047427, 0.21742, 1.6005, -0.94596)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1838,7 +1841,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H44" type="MeshInstance3D" parent="."]
+[node name="H44" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.13685, -0.91083, 0.45076, 0.061092, -0.44663, -0.92104, 1.0144, 0.14977, -0.0053396, 0.77415, 0.52487, -0.60725)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1846,7 +1849,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H45" type="MeshInstance3D" parent="."]
+[node name="H45" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.10735, 0.41914, 1.1021, 0.46109, -1.0036, 0.42659, 1.0852, 0.46787, -0.07223, -0.77337, 1.1545, -0.79871)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1854,7 +1857,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H46" type="MeshInstance3D" parent="."]
+[node name="H46" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.3217, -0.65305, 1.0752, 0.11074, -1.0908, -0.69565, 1.2531, 0.26405, -0.21455, -1.1755, 1.253, 0.10315)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1862,7 +1865,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="H47" type="MeshInstance3D" parent="."]
+[node name="H47" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.0087604, 0.954, 0.65425, 0.077301, -0.65233, 0.95222, 1.1542, 0.05093, -0.058808, -1.3895, 0.75739, -0.13702)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1870,7 +1873,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e9")
 
-[node name="H48" type="MeshInstance3D" parent="."]
+[node name="H48" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.0054071, 0.046238, 1.2916, 0.12959, -1.2851, 0.046547, 1.2859, 0.1297, 0.00074019, 0.31225, 1.4727, -0.015924)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1878,7 +1881,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H49" type="MeshInstance3D" parent="."]
+[node name="H49" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.26184, -0.79135, 0.64608, 0.15279, -0.62912, -0.8325, 1.0101, 0.3003, -0.041546, 0.25023, 0.73116, -0.19322)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1886,7 +1889,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H50" type="MeshInstance3D" parent="."]
+[node name="H50" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(-0.21835, 0.78237, 1.1781, 0.37908, -1.1161, 0.81142, 1.3625, 0.4359, -0.036957, -0.7613, 1.2816, -1.7761)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1894,7 +1897,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H51" type="MeshInstance3D" parent="."]
+[node name="H51" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.11979, -0.3838, 1.1963, 0.34967, -1.144, -0.40205, 1.2067, 0.36962, -0.0022514, 0.68554, 1.3132, -0.57725)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -1902,31 +1905,31 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="Mist" type="MultiMeshInstance3D" parent="."]
+[node name="Mist" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("mist")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Mist")
 
-[node name="Crowns" type="MultiMeshInstance3D" parent="."]
+[node name="Crowns" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("crown")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Crowns")
 
-[node name="Rocks" type="MultiMeshInstance3D" parent="."]
+[node name="Rocks" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("stone")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Rocks")
 
-[node name="Sparks" type="MultiMeshInstance3D" parent="."]
+[node name="Sparks" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("spark")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Sparks")
 
-[node name="Pool" type="MeshInstance3D" parent="."]
+[node name="Pool" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(24, 0.0, 0.0, 0.0, 0.0, 1, 0.0, -18, 0.0, 0.0, 0.03, 0.0)
 material_override = SubResource("pool")
 cast_shadow = 0

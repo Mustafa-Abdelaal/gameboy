@@ -22,10 +22,10 @@
 render_priority = 4
 shader = ExtResource("e1")
 shader_parameter/noise = ExtResource("e0")
-shader_parameter/brightness = 1.9
-shader_parameter/core = Color(0.7, 0.97, 1, 1)
-shader_parameter/sheath = Color(0, 0.68, 1.35, 1)
-shader_parameter/haze = Color(0.02, 0.14, 1.3, 1)
+shader_parameter/brightness = 2.0
+shader_parameter/core = Color(0.7, 0.98, 1, 1)
+shader_parameter/sheath = Color(0, 0.82, 1.25, 1)
+shader_parameter/haze = Color(0.01, 0.3, 1.05, 1)
 
 [sub_resource type="MultiMesh" id="mm_Beams"]
 transform_format = 1
@@ -92,7 +92,7 @@ length = 1.6333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Beams:material_override:shader_parameter/t")
+tracks/0/path = NodePath("Turn/Beams:material_override:shader_parameter/t")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
 tracks/0/keys = {
@@ -104,7 +104,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("H0:transform")
+tracks/1/path = NodePath("Turn/H0:transform")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
 tracks/1/keys = {
@@ -116,7 +116,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("H0:visible")
+tracks/2/path = NodePath("Turn/H0:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
 tracks/2/keys = {
@@ -128,7 +128,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("H1:transform")
+tracks/3/path = NodePath("Turn/H1:transform")
 tracks/3/interp = 1
 tracks/3/loop_wrap = false
 tracks/3/keys = {
@@ -140,7 +140,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("H1:visible")
+tracks/4/path = NodePath("Turn/H1:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = false
 tracks/4/keys = {
@@ -152,7 +152,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("H2:transform")
+tracks/5/path = NodePath("Turn/H2:transform")
 tracks/5/interp = 1
 tracks/5/loop_wrap = false
 tracks/5/keys = {
@@ -164,7 +164,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("H2:visible")
+tracks/6/path = NodePath("Turn/H2:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = false
 tracks/6/keys = {
@@ -176,7 +176,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("H3:transform")
+tracks/7/path = NodePath("Turn/H3:transform")
 tracks/7/interp = 1
 tracks/7/loop_wrap = false
 tracks/7/keys = {
@@ -188,7 +188,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("H3:visible")
+tracks/8/path = NodePath("Turn/H3:visible")
 tracks/8/interp = 1
 tracks/8/loop_wrap = false
 tracks/8/keys = {
@@ -200,7 +200,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("H4:transform")
+tracks/9/path = NodePath("Turn/H4:transform")
 tracks/9/interp = 1
 tracks/9/loop_wrap = false
 tracks/9/keys = {
@@ -212,7 +212,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("H4:visible")
+tracks/10/path = NodePath("Turn/H4:visible")
 tracks/10/interp = 1
 tracks/10/loop_wrap = false
 tracks/10/keys = {
@@ -224,7 +224,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Mist:material_override:shader_parameter/t")
+tracks/11/path = NodePath("Turn/Mist:material_override:shader_parameter/t")
 tracks/11/interp = 1
 tracks/11/loop_wrap = false
 tracks/11/keys = {
@@ -236,7 +236,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Crowns:material_override:shader_parameter/t")
+tracks/12/path = NodePath("Turn/Crowns:material_override:shader_parameter/t")
 tracks/12/interp = 1
 tracks/12/loop_wrap = false
 tracks/12/keys = {
@@ -248,7 +248,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Rocks:material_override:shader_parameter/t")
+tracks/13/path = NodePath("Turn/Rocks:material_override:shader_parameter/t")
 tracks/13/interp = 1
 tracks/13/loop_wrap = false
 tracks/13/keys = {
@@ -260,7 +260,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Sparks:material_override:shader_parameter/t")
+tracks/14/path = NodePath("Turn/Sparks:material_override:shader_parameter/t")
 tracks/14/interp = 1
 tracks/14/loop_wrap = false
 tracks/14/keys = {
@@ -277,13 +277,16 @@ _data = {
 
 [node name="ArcherUltRain" type="Node3D"]
 
-[node name="Beams" type="MultiMeshInstance3D" parent="."]
+[node name="Turn" type="Node3D" parent="."]
+transform = Transform3D(0.51194, 0.0, -0.85902, 0.0, 1, 0.0, 0.85902, 0.0, 0.51194, 0.0, 0.0, 0.0)
+
+[node name="Beams" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("beam")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Beams")
 
-[node name="H0" type="MeshInstance3D" parent="."]
+[node name="H0" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.043291, 0.76344, 1.0619, 0.40548, -1.0179, 0.71532, 1.2434, 0.30537, -0.27024, -3.463, 1.1707, -1.5452)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -291,7 +294,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e4")
 
-[node name="H1" type="MeshInstance3D" parent="."]
+[node name="H1" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.038419, -0.67271, 1.1873, 0.4302, -1.1212, -0.6492, 1.295, 0.39242, 0.18044, 2.9604, 1.2874, -2.4436)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -299,7 +302,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e5")
 
-[node name="H2" type="MeshInstance3D" parent="."]
+[node name="H2" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.025048, 0.31442, 1.3543, 0.52175, -1.2577, 0.28233, 1.2887, 0.50307, -0.14063, -1.2554, 1.4417, -2.0687)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -307,7 +310,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e6")
 
-[node name="H3" type="MeshInstance3D" parent="."]
+[node name="H3" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.048145, -0.96653, 1.0941, 0.24452, -1.0739, -0.95944, 1.4393, 0.21478, 0.1264, 2.5926, 1.234, -0.94279)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -315,7 +318,7 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e7")
 
-[node name="H4" type="MeshInstance3D" parent="."]
+[node name="H4" type="MeshInstance3D" parent="Turn"]
 transform = Transform3D(0.14133, -0.43363, 1.2857, 0.34428, -1.2389, -0.45569, 1.3125, 0.37168, -0.018919, 0.59017, 1.4205, -0.87015)
 material_override = SubResource("steel")
 cast_shadow = 0
@@ -323,25 +326,25 @@ visible = false
 extra_cull_margin = 50.0
 mesh = ExtResource("e8")
 
-[node name="Mist" type="MultiMeshInstance3D" parent="."]
+[node name="Mist" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("mist")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Mist")
 
-[node name="Crowns" type="MultiMeshInstance3D" parent="."]
+[node name="Crowns" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("crown")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Crowns")
 
-[node name="Rocks" type="MultiMeshInstance3D" parent="."]
+[node name="Rocks" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("stone")
 cast_shadow = 0
 extra_cull_margin = 400.0
 multimesh = SubResource("mm_Rocks")
 
-[node name="Sparks" type="MultiMeshInstance3D" parent="."]
+[node name="Sparks" type="MultiMeshInstance3D" parent="Turn"]
 material_override = SubResource("spark")
 cast_shadow = 0
 extra_cull_margin = 400.0

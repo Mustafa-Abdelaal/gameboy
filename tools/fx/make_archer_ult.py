@@ -19,6 +19,7 @@ RES = "res://assets/effects/archer/"
 W, H = 465.0, 261.5
 SWORD_LONG = 1.68   # hilt end to tip of the models
 GRIP = 0.18
+HEROES_FROM_ENEMIES = (-9.9, 5.9)   # x and z: party_center less enemy_center of content/presentation/battle_presentation.tres
 
 
 def add(a, b): return [x + y for x, y in zip(a, b)]
@@ -98,6 +99,22 @@ class Scene:
                   "MultiMeshInstance3D")
         if clock:
             self.clock(name)
+
+    def turned(self):
+        """An effect in the enemies' middle lies along the stage. This turns it so that +Z points to the heroes, where the camera is."""
+        turn = math.atan2(HEROES_FROM_ENEMIES[0], HEROES_FROM_ENEMIES[1])
+        inside = lambda n: not n.split(":")[0].split("/")[0].endswith("Layer")
+        fixed = []
+        for text in self.nodes:
+            name, parent = re.search(r'name="(.*?)" type=".*?" parent="(.*?)"', text).groups()
+            if inside(name if parent == "." else parent):
+                text = text.replace('parent="%s"' % parent, 'parent="%s"' % ("Turn" if parent == "." else "Turn/" + parent), 1)
+            fixed.append(text)
+        self.nodes = []
+        self.node("Turn", ["transform = " + basis_text([math.cos(turn), 0, -math.sin(turn)], [0, 1, 0], [math.sin(turn), 0, math.cos(turn)], [0, 0, 0])], "Node3D")
+        self.nodes += fixed
+        self.tracks = [(("Turn/" + p) if inside(p) else p, t, v, u) for p, t, v, u in self.tracks]
+        return self
 
     def write(self):
         lines = ["length = %s" % num(self.length)]
@@ -386,7 +403,7 @@ def fall(name, begin, length, beams, seed):
     s = Scene("archer_ult_" + name, length, "ArcherUltRain")
     rnd = random.Random(seed)
     q, noise = quad(s), tex(s, "Eff_Noise_106")
-    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="1.9", core=col(0.7, 0.97, 1.0), sheath=col(0.0, 0.68, 1.35), haze=col(0.02, 0.14, 1.3)),
+    s.many("Beams", q, s.material("beam", "archer_ult_beam.gdshader", 4, noise=noise, brightness="2.0", core=col(0.7, 0.98, 1.0), sheath=col(0.0, 0.82, 1.25), haze=col(0.01, 0.3, 1.05)),
            [rows([b["wide"], 0, 0], b["up"], [0, 0, 1], b["foot"]) + [b["at"] - begin, b["stay"], b["seed"], 0] for b in beams])
     mat = steel(s, False)
     eye = [0.35, 0.25, 11.0]
@@ -429,7 +446,7 @@ def rain_first():
     begin = ENEMY - 0.06
     places = [((-2.6, 0.02, -1.2), -0.75, 0.3), ((2.2, 0.02, -2.0), 0.6, 0.35), ((-0.9, 0.02, -1.5), -0.25, 0.4), ((1.5, 0.02, -0.7), 0.9, 0.2), ((0.1, 0.02, -0.45), 0.35, 0.3)]
     beams = [beam(rnd, HIT1 - 0.055 * (4 - i) * 1.2, list(foot), side, back, 22, 1.5 + 0.25 * i, 0.2) for i, (foot, side, back) in enumerate(places)]
-    fall("rain_first", begin, HIT2 - ENEMY + 0.3, beams, 5).write()
+    fall("rain_first", begin, HIT2 - ENEMY + 0.3, beams, 5).turned().write()
 
 
 def rain():
@@ -450,12 +467,12 @@ def rain():
     s.track("Pool:instance_shader_parameters/strength", [0.0, WAVE2 - HIT1, WAVE2 - HIT1 + 0.15, WAVE3 - HIT1, HUSH - HIT1, HUSH - HIT1 + 0.2], ["0.04", "0.1", "0.05", "0.2", "0.12", "0.02"])
     lines = screen(s, "Lines", "archer_ult_lines.gdshader", noise=tex(s, "Eff_Noise_106"), strength="0.0")
     s.clock_of(lines + ":material:shader_parameter/t")
-    keys = [(HIT1, .4), (HIT1 + .1, .1), (WAVE2 - .1, .15), (WAVE2 - .02, .65), (WAVE2 + .12, .15), (WAVE3 - .12, .2), (WAVE3 - .04, 1.0), (WAVE3 + .08, .9), (HUSH + .04, 0), (FALL - .02, 0), (FALL + .03, 1.2), (HIT2, 1.4)]
+    keys = [(HIT1, .4), (HIT1 + .1, .1), (WAVE2 - .1, .15), (WAVE2 - .02, .65), (WAVE2 + .12, .15), (WAVE3 - .12, .2), (WAVE3 - .04, 1.0), (WAVE3 + .08, .9), (HUSH + .04, 0), (FALL - .02, 0), (FALL + .03, 1.2), (HIT2 - .02, 1.4), (HIT2, 0)]
     s.track(lines + ":material:shader_parameter/strength", [v - HIT1 for v, _ in keys], [num(k) for _, k in keys])
-    keys = [(HIT1, .1), (WAVE2 - .1, .15), (WAVE2, .4), (WAVE3 - .12, .3), (WAVE3, .75), (HUSH, .6), (HUSH + .15, .12), (FALL, .12), (HIT2, .8)]
+    keys = [(HIT1, .1), (WAVE2 - .1, .15), (WAVE2, .3), (WAVE3 - .12, .2), (WAVE3, .5), (HUSH, .4), (HUSH + .15, .08), (FALL, .08), (HIT2 - .02, .5), (HIT2, 0)]
     s.track(lines + ":material:shader_parameter/air", [v - HIT1 for v, _ in keys], [num(k) for _, k in keys])
     s.track(lines + ":visible", [0.0], ["true"], 1)
-    s.write()
+    s.turned().write()
 
 
 # ---------------------------------------------------------------- the huge last blade
@@ -477,14 +494,14 @@ def blade():
             places.append(basis_text(x, y, z, add(add(o, mul(way, 8.9 - 0.06 * k)), [rnd.uniform(-1, 1) * 0.012 * k for _ in range(3)])))
     times += [FALL - begin, FALL - begin + 0.05, HIT2 - begin]
     places += [basis_text(x, y, z, add(o, mul(way, k))) for k in (8.7, 5.6, 0.0)]
-    s.node("Blade", ["transform = " + places[0], "material_override = " + mat, "cast_shadow = 0", "extra_cull_margin = 60.0", "mesh = " + field(s, 5)])
+    s.node("Blade", ["transform = " + places[0], "material_override = " + mat, "cast_shadow = 0", "extra_cull_margin = 60.0", "mesh = " + field(s, 2)])
     s.track("Blade:transform", times, places)
     trail = s.material("trail", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", halo=col(0.05, 0.5, 1.0))
     s.node("Trail", ["transform = " + basis_text([0, 0, 0.7], [0, 3.4, 0], [-1, 0, 0], [0.05, 0.4, 0]), "material_override = " + trail, "cast_shadow = 0",
                      "extra_cull_margin = 60.0", "instance_shader_parameters/strength = 0.0", "mesh = " + quad(s)], parent="Blade")
     s.track("Blade/Trail:instance_shader_parameters/strength", [0.0, FALL - begin - 0.05, FALL - begin + 0.02, HIT2 - begin, HIT2 - begin + 0.2], ["0.12", "0.35", "1.6", "1.6", "0.0"])
     lamp(s, "Gleam", (0.6, 5.0, 2.0), (0.35, 0.7, 1.0), 6.0, [(0.0, 0.0), (0.1, 0.5), (FALL - begin, 0.8), (HIT2 - begin, 1.4), (HIT2 - begin + 0.2, 0.0)], 12.0)
-    s.write()
+    s.turned().write()
 
 
 def screen(s, name, shader, **values):
@@ -503,7 +520,7 @@ def flare():
     glare = screen(s, "Glare", "archer_ult_flare.gdshader", noise=tex(s, "Eff_Noise_106"), stage="1.0")
     s.track(glare + ":visible", [0.0, 0.42], ["true", "false"], 1)
     s.track(glare + ":material:shader_parameter/stage", [0.0, 0.034, 0.05, 0.084], ["1.0", "2.0", "3.0", "4.0"], 1)
-    s.track(glare + ":material:shader_parameter/left", [0.0, 0.16, 0.36], ["1.0", "1.0", "0.0"])
+    s.track(glare + ":material:shader_parameter/left", [0.0, 0.12, 0.27], ["1.0", "1.0", "0.0"])
     s.write()
 
 
@@ -535,10 +552,10 @@ def blast():
     s.node("Column", ["transform = " + basis_text([6, 0, 0], [0, 44, 0], [0, 0, 1], [0, 5, -4]), "material_override = " + column, "cast_shadow = 0",
                       "extra_cull_margin = 50.0", "instance_shader_parameters/strength = 0.0", "mesh = " + q])
     s.track("Column:instance_shader_parameters/strength", [0.0, 0.06, 0.14, 0.32], ["0.3", "1.2", "1.0", "0.0"])
-    glow = s.material("glow", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(1.0, 0.55, 0.12), halo=col(0.9, 0.2, 0.02))
+    glow = s.material("glow", "archer_ult_bolt.gdshader", 1, bolt_share="0.0", core=col(1.0, 0.6, 0.2), halo=col(0.8, 0.34, 0.06))
     s.node("Glow", ["transform = " + basis_text([60, 0, 0], [0, 0, -44], [0, 1, 0], [0, 0.04, 0]), "material_override = " + glow, "cast_shadow = 0",
                     "instance_shader_parameters/strength = 0.0", "mesh = " + q])
-    s.track("Glow:instance_shader_parameters/strength", [0.0, 0.1, 0.5, length], ["0.0", "0.9", "0.6", "0.25"])
+    s.track("Glow:instance_shader_parameters/strength", [0.0, 0.1, 0.5, length], ["0.0", "0.7", "0.45", "0.2"])
     items = []
     for k in range(16):   # fire bursts out to both sides first
         side = -1 if k % 2 else 1
@@ -557,14 +574,14 @@ def blast():
         way = norm([math.cos(a), rnd.uniform(0.0, 1.6), math.sin(a) * 0.6])
         sparks.append(rows([1, 0, 0], [0, 1, 0], [0, 0, 1], mul(way, rnd.uniform(14, 46))) + [rnd.uniform(0, 0.3), rnd.uniform(0.4, 0.95), rnd.uniform(0.05, 0.14), 1.0 if k % 8 == 0 else rnd.uniform(0, 0.15)])
     s.many("Sparks", q, s.material("spark", "archer_ult_spark.gdshader", 5), sparks)
-    s.write()
+    s.turned().write()
 
 
 def after():
     """Smoke that still hangs over the enemy in the arena, and thins out."""
     s = Scene("archer_ult_after", 1.1, "ArcherUltAfter")
     rnd = random.Random(8)
-    items = [puff(rnd, rnd.uniform(-2.6, 2.6), rnd.uniform(0.3, 2.6), rnd.uniform(-1.5, 0.5), rnd.uniform(1.8, 3.2), rnd.uniform(-0.45, -0.25), rnd.uniform(0.8, 1.4), 0.0) for _ in range(12)]
+    items = [puff(rnd, rnd.uniform(-2.6, 2.6), rnd.uniform(0.3, 2.6), rnd.uniform(-1.5, 0.5), rnd.uniform(1.8, 3.2), rnd.uniform(-0.45, -0.25), rnd.uniform(0.8, 1.4), -0.7) for _ in range(12)]
     s.many("Smoke", quad(s), s.material("fire", "archer_ult_puff.gdshader", 1, puffs=tex(s, "Eff_Smoke_10"), noise=tex(s, "Eff_Noise_106")), items)
     s.write()
 

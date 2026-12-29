@@ -68,6 +68,7 @@ ENEMY_SHOT = [  # second, x, y, z from the enemy, his place in the picture, roll
 KICKS = [(HIT1, 0.020), (WAVE2, 0.035), (WAVE3, 0.055)]  # the picture jumps up by this share, and is back in a few pictures
 FAR = frame(HIT2) + 1        # under the first drawing the camera stands far back, where Star Rail films the fire from
 HSR_FAR, LAST = 398, frame(HOME) + 6
+FAR_UP = 0.5                 # metres above Star Rail's: our ground is flat, and at grazing height it can't be seen
 
 
 SHAKE = 0.0045   # how much the look shivers when the hanging swords are about to fall
@@ -96,7 +97,8 @@ def camera():
             out.append(([x, y, z], turned(math.radians(yaw), math.radians(pitch)), 0.0, 51.282, [0, 0, 0]))
         elif i >= FAR:
             j = min(HSR_FAR + i - FAR, len(fov) - 1)
-            out.append((pos[j], look[j], roll[j], fov[j], body[HSR_FAR]))
+            x, y, z = pos[j]
+            out.append(([x, y + FAR_UP, z], look[j], roll[j], fov[j], body[HSR_FAR]))
         elif t >= 7.0:
             x, y, z, sx, sy, r, v = along(ENEMY_SHOT, t)
             sy += sum(k * math.exp(-(t - at) / 0.06) for at, k in KICKS if t >= at)
@@ -156,8 +158,8 @@ CUES = [
     (HIT1, "fx_schedule", 3, named("archer_ultimate_rain")), (HIT1, "number", 1, ""), (HIT1, "sfx", 1, ""), (HIT1, "flash", 1, "amount = 0.6"), (HIT1, "react", 3, named("heavy")),
     jolt(HIT1, 3, 0.45, 5), light(HIT1, 3, "azure", 0.8, 0, ["in 2", "hold 2", "out 10"]),
     # the dense wave, then everything at once: he is knocked again each time, further each time
-    (WAVE2, "react", 3, named("heavy")), (WAVE2, "sfx", 3, named("archer_ult_wave")), jolt(WAVE2 - 0.04, 3, 0.7, 9), light(WAVE2 - 0.05, 3, "azure", 1.3, 0, ["in 2", "hold 5", "out 8"]),
-    (WAVE3, "react", 3, named("heavy")), (WAVE3, "sfx", 3, named("archer_ult_converge")), jolt(WAVE3 - 0.06, 3, 1.0, 11), light(WAVE3 - 0.06, 3, "azure", 2.0, 0, ["in 2", "hold 7", "out 10"]),
+    (WAVE2, "react", 3, named("heavy")), (WAVE2, "flash", 3, "amount = 0.6"), (WAVE2, "sfx", 3, named("archer_ult_wave")), jolt(WAVE2 - 0.04, 3, 0.7, 9), light(WAVE2 - 0.05, 3, "azure", 1.3, 0, ["in 2", "hold 5", "out 8"]),
+    (WAVE3, "react", 3, named("heavy")), (WAVE3, "flash", 3, "amount = 0.9"), (WAVE3, "sfx", 3, named("archer_ult_converge")), jolt(WAVE3 - 0.06, 3, 1.0, 11), light(WAVE3 - 0.06, 3, "azure", 2.0, 0, ["in 2", "hold 7", "out 10"]),
     (HIT1, "path", 3, way(HIT1, [(HIT1 + 0.05, "away 0.2 out"), (WAVE2 - 0.05, "away 0.12"), (WAVE2 + 0.04, "away 0.5 out"), (WAVE3 - 0.07, "away 0.4"), (WAVE3 + 0.08, "up 1.3 away 0.7 out"), (HUSH - 0.02, "up 1.45 away 0.8"), (HUSH + 0.2, "away 0.8 fall"), (HIT2, "away 0.8"), (HIT2 + 0.1, "home")])),
     (HUSH, "music", 3, 'name = &"out"\nframes = 50'),
     # the huge blade
