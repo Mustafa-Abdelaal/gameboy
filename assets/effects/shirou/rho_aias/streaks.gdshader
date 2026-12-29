@@ -33,6 +33,7 @@ void fragment() {
 	float line = smoothstep(0.42, 0.62, hair * (0.55 + 0.6 * across) * (0.5 + 0.6 * ends));
 	float core = 1.0 - smoothstep(0.08, 0.2, abs(UV.x - 0.5 - 0.12 * sin(UV.y * 9.0)));
 	float alpha = max(line * 0.8, core) * ends * mix(front_share, 1.0, side);
+	alpha *= 1.0 - smoothstep(0.35, 0.9, fwidth(UV.x));  // seen edge-on it would break into dots
 	alpha *= smoothstep(0.75, 1.0, unwind) * (1.0 - smoothstep(0.0, 0.4, broken));
 	ALBEDO = mix(far_colour, colour, ends * ends) * brightness * alpha;
 	ALPHA = alpha;

@@ -15,8 +15,8 @@ const VIEWS := {
 	half = [0.5, 0.0, Vector3(0, 0, 6.0), DARK, 0.0],
 	bright = [1.0, 0.0, Vector3(0, 0, 7.4), BRIGHT, 0.0],
 }
-## strip.png: these moments, in seconds after the start (`show_at`), five to a row
-const MOMENTS: Array[float] = [0.1, 0.24, 0.42, 0.6, 0.9, 1.1, 1.35, 1.7, 2.1, 2.34]
+## strip.png: these moments, in seconds after the start (`show_at`), six to a row
+const MOMENTS: Array[float] = [0.1, 0.24, 0.42, 0.51, 0.6, 0.9, 1.1, 1.35, 1.7, 2.1, 2.27, 2.34]
 ## compare.png, a row each: reference file, the cut out of it, our view
 const ROWS := [
 	["d2_rho_aias_full_flower_large.jpg", Rect2i(0, 44, 854, 480), "front"],
@@ -42,7 +42,7 @@ func _run() -> void:
 	var only: PackedStringArray = _args.get("only", "").split(",", false)
 	await _alone(only)
 	if only.is_empty():
-		_sheet("strip", MOMENTS.map(func(at: float) -> String: return "at_%.2f" % at), 5)
+		_sheet("strip", MOMENTS.map(func(at: float) -> String: return "at_%.2f" % at), 6, 380)
 	if _args.has("refs"):
 		_compare()
 	if only.is_empty() or "battle" in only:
@@ -75,7 +75,7 @@ func _alone(only: PackedStringArray) -> void:
 		await _save(view, 20)
 	if only.is_empty() or "strip" in only:
 		environment.environment.background_color = DARK
-		camera.look_at_from_position(Vector3(2.6, 0.4, 6.6), Vector3.ZERO)
+		camera.look_at_from_position(Vector3(2.2, 0.3, 5.6), Vector3.ZERO)
 		for at in MOMENTS:
 			shield.call("show_at", at)
 			await _save("at_%.2f" % at, 4)
@@ -109,9 +109,9 @@ func _save(view: String, frames: int) -> void:
 
 
 ## Puts views together into one picture, `across` to a row.
-func _sheet(sheet_name: String, names: Array, across: int) -> void:
+func _sheet(sheet_name: String, names: Array, across: int, wide := 0) -> void:
 	var first := Image.load_from_file(_out.path_join(names[0] + ".png"))
-	var size := first.get_size() / across
+	var size := first.get_size() / across if wide == 0 else Vector2i(wide, wide * first.get_height() / first.get_width())
 	var sheet := Image.create(size.x * across, size.y * ceili(float(names.size()) / across), false, Image.FORMAT_RGB8)
 	for i in names.size():
 		var picture := Image.load_from_file(_out.path_join(names[i] + ".png"))
@@ -179,11 +179,12 @@ func _battle() -> void:
 	way = way.normalized()
 	var shield: Node3D = (load(SCENE) as PackedScene).instantiate()
 	battle.add_child(shield)
-	shield.global_position = party + way * 1.8 + Vector3.UP * 1.95
+	shield.global_position = party + way * 1.8 + Vector3.UP * 2.1
 	shield.look_at(shield.global_position + way, Vector3.UP, true)
 	shield.set("open", 1.0)
 	print("film_rho_aias: party ", party, " foes ", foes, " heroes ", count.x)
 	await _save("battle", 20)
+	await _measure(shield)
 	var camera := Camera3D.new()
 	camera.fov = 45.0
 	battle.add_child(camera)
@@ -192,3 +193,18 @@ func _battle() -> void:
 	camera.make_current()
 	await _save("battle_side", 10)
 	_sheet("in_battle", ["battle", "battle_side"], 1)
+
+
+## Prints how long the graphics card needs for a picture (milliseconds, middle of 60) with and without the shield.
+func _measure(shield: Node3D) -> void:
+	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
+	for shown: bool in [true, false, true, false]:
+		shield.visible = shown
+		var times: Array[float] = []
+		for i in 70:
+			await RenderingServer.frame_post_draw
+			if i >= 10:
+				times.append(RenderingServer.viewport_get_measured_render_time_gpu(root.get_viewport_rid()))
+		times.sort()
+		print("film_rho_aias: shield ", "shown" if shown else "hidden", " %.2f ms at " % times[times.size() / 2], root.size)
+	shield.visible = true

@@ -78,27 +78,28 @@ void fragment() {
 	colour = mix(colour, far_colour, smoothstep(0.55, 1.05, k) * 0.85);
 	colour = mix(colour, behind_colour, back * inside * smoothstep(0.25, 0.6, r) * 0.8);
 	colour = mix(colour, shadow_colour, smoothstep(0.5, 0.1, clouds) * smoothstep(0.2, 0.5, r) * 0.55);
-	colour = mix(colour, pale_colour, smoothstep(0.55, 1.0, clouds) * mix(0.4, 0.55, back));
-	colour = mix(colour, pale_colour, drawn.a * smoothstep(0.02, 0.05, d) * mix(0.16, 0.6, back));
-	colour = mix(colour, pale_colour, exp(-max(d, 0.0) / mix(0.014, 0.034, back)) * mix(0.55, 0.9, back));
+	colour = mix(colour, pale_colour, smoothstep(0.55, 1.0, clouds) * mix(0.28, 0.4, back));
+	colour = mix(colour, pale_colour, drawn.a * smoothstep(0.02, 0.05, d) * mix(0.07, 0.42, back));
+	colour = mix(colour, pale_colour, exp(-max(d, 0.0) / mix(0.014, 0.034, back)) * mix(0.4, 0.85, back));
 	float petal = smoothstep(-soft, soft, d);
 	float near = exp(-pow(r / 0.5, 2.0));
 	float gap = (1.0 - petal) * gap_alpha * near;
 	float alpha = petal * body_alpha + gap;
 	vec3 lit = (colour * petal * body_alpha + gap_colour * gap) * brightness;
-	lit += body_colour * outer_glow * (1.0 - petal) * exp(d / 0.045) * smoothstep(0.35, 0.8, r) * brightness;
+	lit += body_colour * outer_glow * (1.0 - petal) * exp(d / 0.045) * smoothstep(0.35, 0.8, r) * smoothstep(-reach, -0.4 * reach, d)
+			* (1.0 - smoothstep(1.02, 1.1, r)) * brightness;  // gone before the disc ends
 
 	// half open: curls in a cloud that has a lump for every petal
 	float young = 1.0 - smoothstep(0.45, 0.8, unwind);
 	if (young > 0.0) {
 		float a = atan(flat_at.y, flat_at.x) + 0.5 * PI;
-		float lump = 0.9 + 0.1 * cos(a * 7.0) + (drift - 0.5) * 0.12;
-		float cloud = 1.0 - smoothstep(0.78, 1.04, r / lump);
+		float lump = 0.94 + 0.06 * cos(a * 7.0) + (drift - 0.5) * 0.14;
+		float cloud = 1.0 - smoothstep(0.88, 1.03, r / lump);
 		float hot = smoothstep(-soft, soft, curl + (grain - 0.5) * 0.012);
-		vec3 c = mix(cloud_colour, far_colour, smoothstep(0.35, 0.8, drift) * 0.5);
-		c = mix(c, body_colour, clamp(exp(min(curl, 0.0) / 0.07) * 0.9 + near, 0.0, 1.0));
-		c = mix(c, heart_colour * heart_brightness, hot);
-		float ca = max(cloud * 0.94, hot);
+		vec3 c = mix(cloud_colour, far_colour, smoothstep(0.4, 0.95, drift) * 0.12);
+		c = mix(c, body_colour, clamp(exp(min(curl, 0.0) / 0.05) + near, 0.0, 1.0));
+		c = mix(c, mix(heart_colour, vec3(1.0), 0.75) * 2.5, hot);
+		float ca = max(cloud * 0.97, hot);
 		alpha = mix(alpha, ca, young);
 		lit = mix(lit, c * ca * brightness, young);
 	}
@@ -106,7 +107,7 @@ void fragment() {
 	// the heart eats into the petals
 	float heart = exp(-pow(r / (heart_size * (0.85 + 0.3 * clouds)), 2.0));
 	lit = mix(lit, heart_colour * heart_brightness * brightness, heart * 0.92);
-	lit += hot_colour * exp(-r / heart_size) * 0.35 * petal * brightness;
+	lit += hot_colour * exp(-r / heart_size) * 0.5 * petal * brightness;
 	alpha = mix(alpha, 1.0, heart);
 
 	// breaking: bright borders on the shards

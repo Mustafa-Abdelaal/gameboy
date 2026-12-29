@@ -54,14 +54,14 @@ void fragment() {
 	// the aiming ring: two strokes and a cross, then it widens and breaks into dashes
 	if (aim > 0.0 && aim_gone < 1.0) {
 		float at = mix(0.42, 0.56, aim) + 0.55 * aim_gone;
-		float dashes = mix(1.0, step(0.55, fract(a * 3.0 + 0.4 * sin(a * 5.0))), smoothstep(0.0, 0.3, aim_gone));
+		float dashes = mix(1.0, step(0.55, fract(a * 11.0 / TAU + 0.45 * sin(a * 3.0) + 0.3 * sin(a * 7.0))), smoothstep(0.0, 0.3, aim_gone));
 		float drawn = step(fract(a / TAU + 0.1), aim * 1.05);
-		float circle = (ring(r, at, 0.016) + 0.55 * ring(r, at * 0.93, 0.012)) * drawn * dashes;
+		float circle = (ring(r, at, 0.013) + 0.55 * ring(r, at * 0.93, 0.009)) * drawn * dashes;
 		vec2 q = vec2(p.x * 0.819 - p.y * 0.574, p.x * 0.574 + p.y * 0.819);
 		float cross_line = max(exp(-pow(q.x / 0.009, 2.0)), exp(-pow(q.y / 0.009, 2.0)));
 		cross_line *= (1.0 - smoothstep(at * 1.1, at * 1.4, r)) * smoothstep(at * 1.2 * aim_gone, at * 1.2 * aim_gone + 0.1, r + 0.1 * (1.0 - aim_gone));
 		float there = smoothstep(0.0, 0.3, aim) * (1.0 - aim_gone);
-		over(lit, alpha, gold, (exp(-abs(r - at) / 0.05) * 0.4 * dashes + exp(-min(abs(q.x), abs(q.y)) / 0.03) * 0.25 * (1.0 - smoothstep(at, at * 1.3, r))) * there);
+		over(lit, alpha, gold, (exp(-abs(r - at) / 0.05) * 0.4 * dashes * (1.0 - 0.7 * aim_gone) + exp(-min(abs(q.x), abs(q.y)) / 0.03) * 0.25 * (1.0 - smoothstep(at, at * 1.3, r))) * there);
 		over(lit, alpha, mix(gold, white, 0.5) * 1.6, max(circle, cross_line) * there);
 	}
 
@@ -92,17 +92,17 @@ void fragment() {
 	// the heart of the open flower: from the front a wide soft glow, from the side a hot red-gold star
 	if (heart > 0.0) {
 		float rays = pow(0.5 + 0.5 * sin(a * 14.0 + sin(a * 5.0 + age) * 2.0), 6.0) * exp(-r * 5.0);
-		float needles = pow(0.5 + 0.5 * sin(a * 9.0 + sin(a * 4.0) * 3.0 + age * 0.7), 24.0) * exp(-r * 3.2);
+		float needles = pow(0.5 + 0.5 * sin(a * 9.0 + sin(a * 4.0) * 3.0 + age * 0.7), 24.0) * exp(-r * 4.0);
 		float flare = exp(-abs(p.y) * 110.0) * exp(-r * 2.4);
-		over(lit, alpha, side_colour, (exp(-pow(r / 0.3, 2.0)) * 0.75 + needles) * heart * side);
-		over(lit, alpha, mix(gold, white, 0.6) * 1.5, (rays * 0.6 + flare * 0.7) * heart * (1.0 - 0.5 * side));
-		over(lit, alpha, mix(gold, white, 0.45) * 1.8, exp(-pow(r / mix(0.26, 0.14, side), 2.0)) * heart * 0.9);
-		over(lit, alpha, white * 2.4, exp(-pow(r / mix(0.15, 0.08, side), 2.0)) * heart);
+		over(lit, alpha, side_colour, (exp(-pow(r / 0.3, 2.0)) * 0.75 + needles * 0.6) * heart * side);
+		over(lit, alpha, mix(gold, white, 0.6) * 1.5, (rays * 0.5 + flare * 0.35) * heart * heart * (1.0 - 0.85 * side));
+		over(lit, alpha, mix(gold, white, 0.3) * 1.5, exp(-pow(r / mix(0.23, 0.14, side), 2.0)) * heart * 0.85);
+		over(lit, alpha, white * 2.4, exp(-pow(r / mix(0.115, 0.08, side), 2.0)) * heart);
 	}
 
 	// the pulse that says the shield is up
 	float wave = ring(r, mix(0.12, 1.1, pulse), 0.04) * sin(pulse * PI);
-	over(lit, alpha, mix(ring_colour, white, 0.7) * 1.5, wave * 0.7);
+	over(lit, alpha, mix(bud_colour, white, 0.35) * 2.0, wave * 0.45);
 	float cut = 1.0 - smoothstep(half_size * 0.85, half_size, r);
 	ALBEDO = lit * brightness * cut;
 	ALPHA = alpha * cut;

@@ -30,18 +30,21 @@ void vertex() {
 
 void fragment() {
 	float r = UV.x;
+	float shape = 1.0 - smoothstep(0.985, 1.0, r);
 	float stroke = texture(paint, vec2(UV.y * 2.0 + order * 0.37 + age * 0.02, r * 0.8 + order * 0.6)).g;
 	float cloud = texture(paint, vec2(UV.y * 2.0 - age * 0.03, r * 0.5 + order)).r;
 	float wide = rim_width * (0.55 + 0.9 * stroke);
 	float line = smoothstep(1.0 - wide, 1.0 - wide * 0.55, r) * (1.0 - smoothstep(0.985, 1.0, r));
-	float torn = smoothstep(0.0, 0.25, stroke * 1.1 - (0.97 - r) / 0.17) * (1.0 - smoothstep(0.95, 1.0, r - 0.03 * cloud)) * froth;
+	// the broad band: dense in its middle, eaten into specks on both sides
+	float grain = texture(paint, vec2(UV.y * 5.0 + order, r * 1.6)).b * 0.6 + stroke * 0.4;
+	float torn = smoothstep(0.0, 0.14, grain - abs(r - 0.94) / 0.075 * 0.9) * shape * froth;
 	float rim = max(line, torn);
 	float fill = 0.5 + 0.5 * cloud + 0.7 * smoothstep(0.55, 1.0, r);  // fuller towards the rim
-	float shape = 1.0 - smoothstep(0.985, 1.0, r);
 	float alpha = clamp(mix(face_alpha, side_alpha, side) * fill, 0.0, 0.9) * shape;
-	float rim_alpha = rim * mix(face_alpha * 1.5, 0.95, side);
-	vec3 colour = mix(body_colour, edge_colour, smoothstep(0.75, 1.0, r) * 0.25 + 0.2 * smoothstep(0.6, 1.0, cloud));
-	vec3 lit = mix(colour * alpha, edge_colour * 1.5, rim_alpha);
+	float rim_alpha = rim * (0.45 + 0.55 * stroke) * side;
+	vec3 colour = mix(body_colour * (0.5 + 0.6 * smoothstep(0.25, 0.7, cloud)), edge_colour, smoothstep(0.8, 1.0, r) * 0.15);
+	alpha = max(alpha, smoothstep(1.0 - wide * 3.0, 1.0, r) * 0.6 * side * shape);  // the rim glows inwards
+	vec3 lit = mix(colour * alpha, mix(edge_colour, vec3(1.0), 0.4 * rim * stroke) * 2.0, rim_alpha);
 	alpha = mix(alpha, 1.0, rim_alpha);
 	float there = smoothstep(0.3 + 0.3 * order, 0.6 + 0.3 * order, unwind) * (1.0 - smoothstep(0.0, 0.6, broken));
 	ALBEDO = lit * brightness * (1.0 + 0.4 * sin(pulse * PI)) * there;

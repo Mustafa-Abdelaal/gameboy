@@ -24,8 +24,8 @@ void vertex() {
 
 void fragment() {
 	float r = length(UV * 2.0 - 1.0) * half_size;
-	float glow = smoothstep(0.35, 0.9, r) * exp(-pow(max(r - 0.8, 0.0) / 0.3, 2.0)) * (1.0 - smoothstep(half_size * 0.8, half_size, r));
-	glow *= smoothstep(0.1, 0.9, unwind) * (1.0 - broken);
+	float glow = smoothstep(0.6, 1.0, r) * exp(-pow(max(r - 0.8, 0.0) / 0.3, 2.0)) * (1.0 - smoothstep(half_size * 0.8, half_size, r));
+	glow *= smoothstep(0.4, 1.0, unwind) * (1.0 - broken);
 	ALBEDO = colour * glow * (cover + strength);
 	ALPHA = glow * cover;
 	PREMUL_ALPHA_FACTOR = 1.0;

@@ -16,7 +16,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/eff
 PETALS, SHARDS, DISC, REACH, SIZE = 7, 130, 1.12, 0.13, 1024
 # (distance from the middle, half angle of a petal there in degrees; a seventh of the circle is 25.7): full and nearly touching, dark gaps
 # that start as a point and open where the tips round off
-WIDTH = [(0.0, 25.7), (0.22, 25.5), (0.32, 24.4), (0.5, 23.4), (0.64, 22.6), (0.76, 20.6), (0.86, 16.5), (0.94, 10.5), (0.985, 5.0), (1.0, 0.0)]
+WIDTH = [(0.0, 25.7), (0.22, 25.5), (0.32, 24.4), (0.5, 23.4), (0.64, 22.6), (0.76, 21.4), (0.86, 17.4), (0.94, 10.6), (0.985, 4.2), (1.0, 0.0)]
 rng = random.Random(11)
 nrng = np.random.default_rng(11)
 
@@ -55,7 +55,7 @@ def torn(points, strength):
     drift = [rng.uniform(-1, 1) for _ in range(n // 14 + 3)]
     for i, p in enumerate(points):
         if at >= tooth:
-            tooth, height, at = rng.randint(4, 17), rng.uniform(0.15, 1.0) ** 1.6, 0
+            tooth, height, at = rng.randint(3, 12), rng.uniform(0.15, 1.0) ** 1.4, 0
         a, b = points[max(i - 1, 0)], points[min(i + 1, n - 1)]
         dx, dy = b[0] - a[0], b[1] - a[1]
         long = math.hypot(dx, dy) or 1.0
@@ -127,7 +127,7 @@ def petal_outline(middle, reach, lean, rough_side):
     def strength(p):
         r = math.hypot(*p) / reach
         turn = (math.degrees(math.atan2(p[1], p[0])) - middle + 180) % 360 - 180
-        deep = 0.004 + 0.065 * float(step(0.62, 0.92, r)) * (1.0 if turn * rough_side > -3 else 0.4)
+        deep = 0.004 + 0.042 * float(step(0.62, 0.92, r)) * (1.0 if turn * rough_side > -3 else 0.4)
         for at, which, depth in bites:
             if turn * which > 0:
                 deep += depth * max(0.0, 1 - abs(r - at) / 0.045)
@@ -142,10 +142,10 @@ def curl_outline(middle, reach, wide, bend):
         rows = [n / 50 for n in range(51)]
         for v in (rows if side == 1 else reversed(rows)):
             r = 0.1 + v * (reach - 0.1)
-            w = wide * (0.8 + 0.45 * math.sin(v * 2.6)) * (1.0 - 0.35 * v)
+            w = wide * (0.45 + 0.75 * math.sin(v * 2.6)) * (1.0 - 0.3 * v)
             a = math.radians(middle + bend * v * v) + side * w / max(r, 0.12) * 0.8
             ring.append((r * math.cos(a), r * math.sin(a)))
-    return torn(even(ring, 0.009), lambda p: 0.012 + 0.035 * float(step(0.55, 0.95, math.hypot(*p) / reach)))
+    return torn(even(ring, 0.009), lambda p: 0.014 + 0.05 * float(step(0.5, 0.95, math.hypot(*p) / reach)))
 
 
 def write_png(name, channels):
@@ -172,7 +172,7 @@ def flower():
     for k in range(PETALS):
         middle = 270.0 + k * 360.0 / PETALS  # one petal points straight down, a gap straight up
         rough = rng.choice((-1, 1))
-        d = distance_inside(petal_outline(middle + rng.uniform(-1.1, 1.1), rng.uniform(0.94, 1.03), rng.uniform(-16, 16), rough))
+        d = distance_inside(petal_outline(middle + rng.uniform(-1.1, 1.1), rng.uniform(0.97, 1.05), rng.uniform(-16, 16), rough))
         turn = (angle - middle + 180) % 360 - 180
         mine = d > petal
         paint = np.where(mine, base + rng.uniform(-0.09, 0.09) + 0.1 * rough * np.clip(turn / 25, -1, 1), paint)
@@ -180,7 +180,7 @@ def flower():
         line = r - (rng.uniform(0.7, 0.78) + rough * turn * -0.008 + warp * 0.22)
         fold = np.where(mine, step(0.0, 0.014, line) * (1 - 0.65 * step(0.02, 0.2, line)), fold)
         petal = np.maximum(petal, d)
-        c = distance_inside(curl_outline(middle, rng.uniform(0.78, 1.0), rng.choice((0.1, 0.115, 0.13, 0.075)), rng.uniform(4, 26)))
+        c = distance_inside(curl_outline(middle, rng.uniform(0.74, 0.96), rng.choice((0.1, 0.12, 0.14, 0.065)), rng.uniform(10, 34)))
         for _ in range(3):  # burnt holes
             hr, ha, hs = rng.uniform(0.5, 0.85), math.radians(middle + rng.uniform(0, 14)), rng.uniform(0.008, 0.02)
             c = np.minimum(c, np.hypot(GX - hr * math.cos(ha), (GY - hr * math.sin(ha)) * 0.7) - hs + warp * 0.02)
