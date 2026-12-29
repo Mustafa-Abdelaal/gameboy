@@ -1,9 +1,9 @@
 extends SceneTree
 ## Mash's heavy on her own turn in a real battle, as numbered pictures (every second of 30 a second). Start it like this:
-##   tools/heavy.sh tools/capture_clip_script.sh pipeline/mash/heavy/film_party.gd --out=/abs/empty/folder [--squad=mash,saber,archer,mydei] [--frames=120] [--shielded]
+##   tools/heavy.sh tools/capture_clip_script.sh pipeline/mash/heavy/film_party.gd --out=/abs/empty/folder [--squad=mash,saber,archer,mydei] [--frames=120] [--every=1] [--shielded]
 ## --shielded: everyone already wears the shield of her ultimate, to see that two marks do not pile up.
 
-const SKIP := 2  # tune-ok: one of this many pictures is saved
+var _skip := 2
 
 var _args := {}
 
@@ -42,13 +42,14 @@ func _run() -> void:
 	var events := sim.perform(load("res://content/moves/mash_heavy.tres") as MoveData)
 	print("film_party: events ", events.size())
 	battle.call("_play", events)
+	_skip = int(_args.get("every", "2"))
 	for frame in int(_args.get("frames", "120")):
 		await process_frame
 		_print_feet(battle, mash, frame)
-		if frame % SKIP == 0:
+		if frame % _skip == 0:
 			RenderingServer.render_loop_enabled = true
 			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png(out.path_join("p_%04d.png" % (frame / SKIP)))
+			root.get_texture().get_image().save_png(out.path_join("p_%04d.png" % (frame / _skip)))
 			RenderingServer.render_loop_enabled = false
 	print("film_party: done")
 	quit()

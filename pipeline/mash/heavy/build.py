@@ -12,9 +12,9 @@ RECIPES = ROOT / "pipeline/mash/recipes"
 FX = ROOT / "assets/effects/mash"
 FPS = 60
 
-UP, DIP, SET = 0.58, 1.0, 1.2  # the shield is up, gathers, stands on the floor: the pulse
+UP, DIP, SET = 0.58, 1.04, 1.2  # the shield is up, gathers, stands on the floor: the pulse
 MARKS = 1.75  # the first mark and the word "Shield"; the battle shows the others 0.18 s apart by itself
-HOME = 2.1  # the shield leaves the floor again
+HOME = 1.9  # the shield leaves the floor again
 WAVE_SPEED = 12.0  # metres a second over the floor
 WAVE_REACH = 8.5  # the farthest hero of four stands 6.4 m away
 f = lambda s: round(s * FPS)
@@ -24,18 +24,18 @@ CLIP = "Mash_Heavy_GuardiansProtection"
 STANCE = "imported/Shared_stock_Stock_Sword_And_Shield_Block_Idle"
 IDLE = "imported/Shared_mydei_idle"
 # hips (x, y, z in metres), then turns in degrees (x forward, y to her left) of hips, spine, chest, head
-WEIGHT = [
+WEIGHT = [  # the stance itself crouches low and leans; she is confident, so the list stands her up in it
     (0.0, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "linear"),
-    (0.26, (0, -0.12, 0.0), (0, 0), (9, 5), (4, 4), (-5, 0), "inout"),  # the knees give
-    (UP, (0, -0.03, -0.02), (0, 0), (-4, -5), (-4, -4), (3, -4), "out"),  # up with the shield
-    (0.84, (0, -0.045, -0.01), (0, 0), (-1, -5), (-1, -4), (0, -5), "inout"),
-    (DIP, (0, -0.015, -0.03), (0, 0), (-6, -6), (-5, -4), (4, -5), "inout"),  # a breath in
-    (SET, (0, -0.17, 0.05), (0, 0), (13, -4), (6, -3), (-10, -4), "in"),  # her weight goes down with it
-    (SET + 0.09, (0, -0.195, 0.05), (0, 0), (15, -4), (7, -3), (-10, -6), "out"),
-    (1.5, (0, -0.14, 0.04), (0, 0), (9, -8), (4, -6), (-6, -22), "inout"),  # she looks along her party
-    (1.8, (0, -0.125, 0.035), (0, 0), (7, -9), (3, -7), (-4, -26), "inout"),
-    (HOME, (0, -0.135, 0.035), (0, 0), (9, -7), (4, -5), (-6, -18), "inout"),
-    (2.55, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
+    (0.24, (0, -0.07, 0.0), (0, 0), (5, 5), (3, 4), (-3, 0), "inout"),  # the knees give
+    (UP, (0, 0.19, -0.02), (0, 0), (-8, -5), (-5, -4), (5, -4), "out"),  # up with the shield
+    (0.84, (0, 0.175, -0.01), (0, 0), (-6, -5), (-3, -4), (3, -5), "inout"),
+    (DIP, (0, 0.215, -0.03), (0, 0), (-10, -6), (-6, -4), (6, -5), "inout"),  # a breath in
+    (SET, (0, 0.0, 0.03), (0, 0), (5, -4), (3, -3), (-5, -4), "in"),  # her weight goes down with it
+    (SET + 0.09, (0, -0.025, 0.03), (0, 0), (7, -4), (4, -3), (-6, -6), "out"),
+    (1.48, (0, 0.11, 0.02), (0, 0), (-4, -8), (-3, -6), (1, -22), "inout"),  # she looks along her party
+    (1.72, (0, 0.125, 0.015), (0, 0), (-6, -9), (-4, -7), (2, -26), "inout"),
+    (HOME, (0, 0.115, 0.015), (0, 0), (-5, -7), (-3, -5), (1, -18), "inout"),
+    (2.35, (0, 0, 0), (0, 0), (0, 0), (0, 0), (0, 0), "inout"),
 ]
 SLOW = 0.02  # the stance all but stands still: the weight list moves her
 IN_BLEND, OUT_BLEND = 0.25, 0.4
@@ -43,9 +43,9 @@ PARTS = [{"clip": IDLE, "to": 0.05, "blend": IN_BLEND},
          {"clip": STANCE, "legs": IDLE, "from": 0.118, "to": round(0.118 + (HOME - 0.05 - IN_BLEND) * SLOW, 4), "speed": SLOW, "planned_speed": SLOW, "blend": OUT_BLEND},
          {"clip": IDLE, "to": 0.3}]
 # place (x right, y up, z ahead), yaw (0 = at the enemy, 90 = to her right), tilt, roll, extra lines
-HOLDS = {"ward_up": ((0.3, 0.02, 0.42), 52, 0, 0, ""), "ward_high": ((0.3, 0.14, 0.4), 52, 6, 0, ""),
-         "ward_set": ((0.34, 0.0, 0.5), 52, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.25)\n")}
-STEER = ["carry in_out 0.2", "ward_up out %s" % UP, "ward_up linear 0.84", "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "carry in_out 2.42", "free in_out 2.6"]
+HOLDS = {"ward_up": ((0.32, 0.02, 0.5), 80, 0, 0, ""), "ward_high": ((0.32, 0.14, 0.48), 80, 6, 0, ""),
+         "ward_set": ((0.34, 0.0, 0.54), 80, 0, 0, "stands = true\nleft_hand = true\nleft_at = Vector2(-0.2, 0.25)\n")}
+STEER = ["carry in_out 0.2", "ward_up out %s" % UP, "ward_up linear 0.84", "ward_high in_out %s" % DIP, "ward_set in %s" % SET, "ward_set linear %s" % HOME, "carry in_out 2.22", "free in_out 2.4"]
 
 
 def body():
@@ -67,8 +67,8 @@ LINEAR, IN, OUT, IN_OUT = 0, 1, 2, 5
 ACTOR, PARTY = 0, 4
 # second, from, back, side (plus = right), height, height of the look point, look point ahead, fov, ease
 CAMERA = [
-    (0.0, ACTOR, 3.2, 6.4, 2.1, 1.1, 4.5, 40, LINEAR), (0.45, ACTOR, 3.1, 6.2, 2.05, 1.1, 4.4, 39, IN_OUT), (SET, ACTOR, 3.0, 6.0, 1.95, 1.1, 4.2, 38, IN_OUT),
-    (1.75, PARTY, 4.1, 6.0, 2.3, 1.05, 2.7, 44, IN_OUT), (2.35, PARTY, 4.2, 6.1, 2.35, 1.05, 2.7, 44.5, OUT),
+    (0.0, ACTOR, 3.2, 6.4, 2.1, 0.8, 2.9, 40, LINEAR), (0.45, ACTOR, 3.1, 6.2, 2.05, 0.8, 2.8, 39, IN_OUT), (SET, ACTOR, 3.0, 6.0, 1.95, 0.8, 2.8, 38, IN_OUT),
+    (1.75, PARTY, 4.1, 6.0, 2.3, 0.95, 2.3, 44, IN_OUT), (2.35, PARTY, 4.2, 6.1, 2.35, 0.95, 2.3, 44.5, OUT),
 ]
 
 
@@ -162,7 +162,7 @@ def effects():
     span = PATTERN[1] - PATTERN[0]
     effect("ward_pattern", "ward_pattern", "PlaneMesh", (0.66, 0.66), span, more="shader_parameter/pulse_at = %.4f\n" % ((SET - PATTERN[0]) / span))
     effect("ward_wave", "ward_wave", "PlaneMesh", (WAVE_REACH * 2,) * 2, WAVE_SECONDS, more="shader_parameter/reach = %s\n" % WAVE_REACH)
-    effect("ward_outline", "ward_outline", "QuadMesh", (2.4, 2.4), OUTLINE_SECONDS, place="transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)\n", sound=TONE)
+    effect("ward_outline", "ward_outline", "QuadMesh", (2.4, 2.4), OUTLINE_SECONDS, place="transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)\n", sound=TONE)
     out = ['[gd_resource type="Resource" script_class="FxSchedule" format=3]\n', '[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]',
            '[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]']
     out += ['[ext_resource type="PackedScene" path="res://assets/effects/mash/heavy/%s.tscn" id="%s"]' % (e[0], e[0]) for e in ENTRIES] + [""]

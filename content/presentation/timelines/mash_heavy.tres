@@ -22,13 +22,13 @@ color = Color(0.9, 0.55, 0.2, 1)
 script = ExtResource("2")
 name = &"held"
 start_frame = 35
-end_frame = 60
+end_frame = 62
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
 name = &"set"
-start_frame = 60
+start_frame = 62
 end_frame = 72
 color = Color(0.9, 0.25, 0.25, 1)
 
@@ -59,7 +59,7 @@ frame = -105
 kind = &"steer"
 scope = 0
 who = 1
-path = PackedStringArray("12 carry in_out", "35 ward_up out", "50 ward_up linear", "60 ward_high in_out", "72 ward_set in", "126 ward_set linear", "145 carry in_out", "156 free in_out")
+path = PackedStringArray("12 carry in_out", "35 ward_up out", "50 ward_up linear", "62 ward_high in_out", "72 ward_set in", "114 ward_set linear", "133 carry in_out", "144 free in_out")
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")

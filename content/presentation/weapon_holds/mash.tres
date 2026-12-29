@@ -221,22 +221,22 @@ roll = 120.0
 
 [sub_resource type="Resource" id="ward_up"]
 script = ExtResource("hold")
-place = Vector3(0.3, 0.02, 0.42)
-yaw = 52.0
+place = Vector3(0.32, 0.02, 0.5)
+yaw = 80.0
 tilt = 0.0
 roll = 0.0
 
 [sub_resource type="Resource" id="ward_high"]
 script = ExtResource("hold")
-place = Vector3(0.3, 0.14, 0.4)
-yaw = 52.0
+place = Vector3(0.32, 0.14, 0.48)
+yaw = 80.0
 tilt = 6.0
 roll = 0.0
 
 [sub_resource type="Resource" id="ward_set"]
 script = ExtResource("hold")
-place = Vector3(0.34, 0.0, 0.5)
-yaw = 52.0
+place = Vector3(0.34, 0.0, 0.54)
+yaw = 80.0
 tilt = 0.0
 roll = 0.0
 stands = true
