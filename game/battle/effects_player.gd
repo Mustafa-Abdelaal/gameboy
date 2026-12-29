@@ -1551,7 +1551,8 @@ func _make_bubble(local_chest: Vector3) -> Node3D:
 
 ## The thin mark of a shield that has one (ShieldEffect.mark), in place of the bubble.
 func _make_shield_mark(look: ShieldMarkLook, local_chest: Vector3) -> Node3D:
-	const ROOM := 1.6  # tune-ok: how much larger the quad is than the hexagon, for the shine
+	# The quad is this much larger than the hexagon, for the shine.
+	const ROOM := 1.6  # tune-ok
 	var mark := MeshInstance3D.new()
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2.ONE * look.width * ROOM

@@ -228,13 +228,13 @@ layers = Array[StringName]([&"mash_ult_deep", &"mash_shield_thud", &"mash_shield
 script = ExtResource("2_ent")
 key = &"mash_ult_deep"
 path = "res://assets/audio/madara/sfx/ult_land.ogg"
-volume_db = -1.0
+volume_db = 3.0
 
 [sub_resource type="Resource" id="mash_ult_circle"]
 script = ExtResource("2_ent")
 key = &"mash_ult_circle"
 path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_fuxuan_02.ogg"
-volume_db = -3.0
+volume_db = -6.5
 
 [sub_resource type="Resource" id="mash_ult_rise"]
 script = ExtResource("2_ent")
