@@ -1,0 +1,17 @@
+{"name": "Arms_HangLoose",
+ "about": "Both hands hang loose by the coat, elbows a little bent, for a calm stop out of a run. Only for \"arms\" in a join file.",
+ "length": 0.5,
+ "loop": false,
+ "hold_end": true,
+ "interp": "eased",
+ "base": "stance_relaxed",
+ "keys": {
+  "R_UpperArm": [[0, 8, 0, 43], [0.5, 8, 0, 43, "inout"]],
+  "R_LowerArm": [[0, -28, 0, 0], [0.5, -28, 0, 0, "inout"]],
+  "R_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "R_hand_shape": [[0, "fist"], [0.5, "fist"]],
+  "L_UpperArm": [[0, 0, 0, -44], [0.5, 0, 0, -44, "inout"]],
+  "L_LowerArm": [[0, -34, 0, 0], [0.5, -34, 0, 0, "inout"]],
+  "L_Hand": [[0, 0, 0, 0], [0.5, 0, 0, 0, "inout"]],
+  "L_hand_shape": [[0, "fist"], [0.5, "fist"]]
+ }}

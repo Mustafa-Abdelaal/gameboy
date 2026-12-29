@@ -33,3 +33,11 @@ light on both 0 to 0.08, aftermath: the slide until 0.27. No dust, no ring, no c
 | `b3` game All-Star, single punch (0:48.75 to 0:51) | the burst is a hard-edged star with spikes and one thin ring, gone in half a second; the picture freezes on it. Jotaro himself stands upright before and after |
 
 All three show the stand punching, because no still of Jotaro's own fist was collected. The timing, the level arm and the calm afterwards are what counts.
+
+## What was built in run 1 (29 December)
+
+- In the film the hit shows at 2.35 s; he is back in his place at 2.7 s and in his idle at 2.93 s. The arm stays straight about 0.3 s after the hit.
+- The freeze is 2 timeline frames (0.07 s). The shake is only the camera's knock. There are no step sounds: he has none.
+- The body is two clips joined on the held pose, with three small recipes on top: `Arms_HangLoose` (landing), `Arms_LeftAtChest` (the rest) and
+  `Jotaro_Basic_Punch_weight` (hips and trunk).
+- The burst sits on the enemy's chest point, 0.22 m higher, so it touches both the fist and a crouched enemy.

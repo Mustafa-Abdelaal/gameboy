@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Jotaro's basic, run 1 (29 December): one plain punch.** Join file: `pipeline/jotaro/recipes/Jotaro_Basic_Punch.move.json`.
+- **Take the wind-up of one clip and the blow of another,** and put the change on the held pose, where nobody sees it. `blend` counts AFTER its own part.
+- **Stock punches bring a boxer's guard:** both fists at the face, also on landing. An `arms` recipe with the left arm alone, or both hanging, takes it away (`Arms_LeftAtChest`, `Arms_HangLoose`).
+- **An `over` recipe gives a stock blow its weight:** hips 10 cm down and spine 8 degrees forward on the hit. Twice that much brought the fist down to hip height.
+- **The heavy hit's white enemy swallows a white burst.** `amount` 0.3 on the `flash` cue leaves him grey and the star readable; the dark outline is the same star, bigger, behind it (`ink_burst`).
+- **Film the burst's height against a crouched enemy.** On the chest point it sat half a metre under the fist, on the fist (`on = &"hand"`) it hit the air above him; the chest point with `offset` 0.22 m up touches both.
+
 **Archer's ultimate, run 2 (29 December): three waves that weigh something.** Numbers: `KICKS` and `HOLDS` in `pipeline/archer/ultimate/`.
 - **A wave is a knock and a hold, not a shake:** the camera jumps on the picture of the hit (2, 4, 6.5 % of the picture, tilted to another side each time),
   everything stands still for 2, 4, 6 pictures, then it slides back. Still between waves. One long shake made them float.
