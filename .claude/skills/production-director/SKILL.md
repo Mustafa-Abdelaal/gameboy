@@ -124,7 +124,7 @@ gameplay systems or modes. If a task drifts into one, park it as a line in `docs
 
 Big design questions are decided on a map before any code is written. The map lives in
 `docs/wayfinder/` (how it works: `docs/wayfinder/README.md`; closed tickets are archived in
-`docs/archive/wayfinder/tickets/`). Chart it with `/wayfinder`, work its tickets one per
+`docs/wayfinder/tickets/`). Chart it with `/wayfinder`, work its tickets one per
 session, then turn a cleared phase into a spec with `to-spec`. Never invent design the owner
 hasn't decided (run structure, original characters, the meaning of a skill or effect); raise it
 as a ticket instead. The planning skills (`wayfinder`, `grilling`, `domain-modeling`, `research`,

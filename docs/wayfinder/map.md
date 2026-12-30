@@ -4,7 +4,7 @@ label: wayfinder:map
 
 # Map: the plan for the whole game, phase by phase
 
-> **Read this first.** This is the index of the planning effort. Each decision is a ticket file in `docs/archive/wayfinder/tickets/` (archived, frozen).
+> **Read this first.** This is the index of the planning effort. Each decision is a ticket file in `docs/wayfinder/tickets/` (archived, frozen).
 > Where we are: all 12 charted tickets are closed. The last one, the support zone rules, was decided on 2026-12-11.
 > Next step: the frontier is empty. The demo spec is written (`docs/specs/01-demo.md`). Specs for phase 2 (back row) and phase 3 (support zone) come next with `to-spec`, or chart new tickets for the fog below when a later phase comes close.
 
@@ -74,7 +74,7 @@ Nothing is open. All charted tickets are closed.
 - Balance of uncapped charge carry-over: how much one big move may fire a skill. Tuning work, with the content check warning.
 - More statuses beyond the first five: stun (and enemies that cannot be stunned), speed up/down, crit up/down, heal over time, cleanse and dispel. Each is one new class; add them when a character or enemy needs one.
 - The run: shop economy and currency, how characters are upgraded or merged, node types, random starters, how slots grow during a run, saving.
-- Account progression: what unlocks, in what order, how slot limits grow. (A first lean version is built, see `docs/archive/specs/03-meta.md`; numbers are placeholders.)
+- Account progression: what unlocks, in what order, how slot limits grow. (A first lean version is built, see `docs/specs/03-meta.md`; numbers are placeholders.)
 - Gear and weapons for characters: item slots per character? what effects? where are they bought (the hub, a run shop, drops)? The hub has a greyed "Coming soon" tab for it.
 - The character creation pipeline and stock moves: how a character is described, how random multipliers are chosen, tooling.
 - Skins, audio, original art, the look of 16 squad members on screen.

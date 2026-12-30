@@ -33,7 +33,7 @@ The owner's full plan (2026-12-19), in `docs/plans/golden-stage.md`, worked one 
 - Welt's light and heavy moves use copies of the basic attack's timing.
 
 ## Freeze
-Owner, 2026-12-30: the freeze on the run and shop is lifted (four lines of work run side by side, see `CLAUDE.md`). The back row, support zone and endless stay frozen. The golden battle itself has two waves and one Star Rail boss.
+Owner, 2026-12-31: nothing is frozen any more. Four lines of work run side by side (see `CLAUDE.md`), and the run's design docs are back in `docs/specs/` (02 to 05). The golden battle itself has two waves and one Star Rail boss.
 
 ## Waiting for the owner
 - Owner, 2026-12-18: the camera moves, Welt's light and heavy moves and Mydei's signature strike look good.

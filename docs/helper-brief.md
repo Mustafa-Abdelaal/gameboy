@@ -27,7 +27,7 @@ your shot table, your notes) goes in your work folder and is committed, never on
 **Never edit a file that holds the owner's unsaved edits** (your job lists them; on 27 December: `docs/STATE.md`,
 `docs/plans/golden-stage.md`, `docs/handoffs/2026-12-26-mega/START.md`, `.claude/skills/hsr-character-import/SKILL.md`,
 `pipeline/board.json`): a job that touches one can't be joined. If a tool rewrites `pipeline/board.json` in your
-folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/board.json`) before you finish, and say which row is missing. Never read `docs/archive/`. `inbox/` is shared: read it, and write only into a new folder your job names.
+folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/board.json`) before you finish, and say which row is missing. `inbox/` is shared: read it, and write only into a new folder your job names.
 
 **Heavy programs** (Godot, Blender, the voice model, films, tests):
 - First: `export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 HEAVY_WAIT=3000 HEAVY_SINCE=$(date +%s)

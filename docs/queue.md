@@ -54,7 +54,10 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 - Tests: several files in one call (`tools/test.sh res://a.gd res://b.gd`). Films for review rounds: `FILM_SIZE=small` in front.
   Only the film for the morning page is full size.
 - Nothing is deleted. Files that go are moved with `tools/cleanup.sh` into `trash/`, which only the owner empties.
-- `docs/archive/` stays unreadable. If a row seems to need it, say so on the morning page and build from what can be read.
+- The old design docs are back (owner, 31 December): the run's specs are `docs/specs/02-run.md` to `05-weapons.md`, the build notes of
+  12 December are in `docs/handoffs/`, the 12 decision tickets in `docs/wayfinder/tickets/`. They are older than the code: where a
+  returned doc and a newer one disagree, the newer wins, and `docs/roadmap.md` still describes the dropped golden-battle plan.
+- Nothing is frozen any more (owner, 31 December: the golden-run rule is gone). What gets built is what this queue lists.
 - Mod sites: see H30. No helper pretends to be a person to get past a site's block, and no helper uses the owner's logged-in browser.
 
 ### Fixes and setup (these go first)
@@ -78,11 +81,11 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R1 Real heroes in the run | READY | Sonnet | first run row. Details below |
 | R2 Real enemies for the run, from Star Rail | READY | Sonnet | takes a models place; can start at once. Details below |
 | R5 Run screens: film them all, compare, write the plan | READY | Sonnet | can start at once; writes `docs/plans/ui-run.md` and the jobs for R6 to R9. Details below |
-| R3 Node map: shop stops, a rest stop, a real choice at rewards | READY | Sonnet | after R1. Details below |
-| R4 Store: buy, build and upgrade units | READY | Sonnet | after R3 (same files). Details below |
+| R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | READY | Sonnet | can start at once with the list; building after R1. Details below |
+| R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | READY | Sonnet | after R1 and F1. Details below |
 | R6 Picking the squad and the difficulty for a run | READY | Sonnet | after R5 |
-| R7 Team hub: the map, the board and the bench | READY | Sonnet | after R5 and R3 |
-| R8 Shop and weapon boxes | READY | Sonnet | after R5 and R4 |
+| R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | READY | Sonnet | after R5 and R3 |
+| R8 The character shop, the item shop and the weapons screen | READY | Sonnet | after R5 and R4 |
 | R9 Reward, run over, and the way back to the main menu | READY | Sonnet | after R5 |
 | R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
 | R11 Remove every mannequin and placeholder hero and enemy | READY | Sonnet | after R1, R2, P1 and P2; one helper, it touches many tests. Details below |
@@ -183,34 +186,49 @@ Done when the page opens from Windows and five tried searches answer.
 hero adds lines to them. Let a hero's camera moves and sounds live in the hero's own file, read in beside the shared one. Done when a
 new hero adds no line to either shared file, with a test.
 
-**The run: what the design is.** Helpers may read `CONTEXT.md` lines 145 to 179 (wave reward, run, node map, shop, weapons, three
-copies merge), `docs/product/vision.md` lines 15 to 22 ("shop like Teamfight Tactics", buy and upgrade characters), and the READMEs of
-`game/run/` and `game/run_ui/`. The fuller specs are in `docs/archive/`, which nobody may read. Build from the readable ones; every
-choice you had to make yourself goes on the morning page as one line. The rules of the back row, the support zone and endless stay
-frozen: the board keeps its 4, 4 and 1 places.
+**The run: what the design is.** The owner's design is `docs/specs/04-hub-and-shops.md` (the newest of the four; it wins) with
+`docs/specs/05-weapons.md`, `docs/specs/02-run.md` (its first note says which of its parts are out of date) and the kept parts of
+`docs/specs/03-meta.md`. The build notes are `docs/handoffs/2026-12-12-run-build.md`, `-hub-weapons-animation.md` and
+`-collection-itemshop-assign.md`; the words are in `CONTEXT.md` lines 145 to 179. In short: between fights the player stands in a hub
+with the node map on top, the team on its board in the middle (4 front, 4 back, 1 support) and a bench of 10 below; a character shop
+with 5 offers is always open; three copies of a hero merge into the next rank, up to rank 4; a hero is 1-star or 3-star, which sets
+price and strength; nodes are easy fight, hard fight, reward and boss; there is no shop node and no heal item (full heal after every
+fight); every won fight drops a weapon; some reward nodes hold an item shop. Upgrading a unit means merging, nothing else.
+`docs/product/vision.md` speaks of up to 5, 8 and 3 places; the spec and the code say 4, 4 and 1: keep 4, 4 and 1 and put the question
+on the morning page.
 
-**R1.** `content/run/run.tres:9-60` lists 15 heroes and only 5 are real; `content/meta/meta.tres:13` starts every run with four fixed
-placeholders. Every real hero with a body joins the run's pool, with a weapon and numbers copied from a similar hero; a run starts
-with random real heroes (`CONTEXT.md:155`). The same for `content/run/endless.tres` and the sandbox data. Done when
-`tools/check_run.gd` and `tests/unit/run/` pass and none of those files names a placeholder.
+**R1.** `content/run/run.tres:9-60` lists 15 heroes and only 5 are real; `content/meta/meta.tres:13` offers four placeholders for the
+squad pick. Every real hero with a body gets a row in the run's data as spec 04 says: rarity (1-star or 3-star), shop price, run base
+stats copied from a similar hero. The squad pick before a run (spec 03, kept part) offers real heroes and keeps its Random button.
+The same for `content/run/endless.tres` and the sandbox data. Done when `tools/check_run.gd` and `tests/unit/run/` pass and none of
+those files names a placeholder.
 
 **R2.** `python3 -I tools/pipeline/hsr_enemy_export.py <FOLDER> --out <dir>` (two enemies came out in 12 seconds; the steps are at the
 end of the `hsr-character-import` skill, the test note is `docs/research/results/16b-monster-export-test.md`). At least 8 normal
 enemies, 3 hard ones and 2 more bosses from Star Rail, different in size and look, each with waiting, attack, hurt and defeat clips,
 data, and a row in `docs/assets/shared-enemies.md`. They take the place of mire_gnawer, hollow_sentinel, bog_spitter, marsh_brute and
-hollow_tyrant in `content/run/run.tres:250-268`, in `endless.tres` and in the encounters `bog_ambush` and `five_enemies`. Done when a
+hollow_tyrant in `content/run/run.tres:250-268`, in `endless.tres` and in the encounters `bog_ambush` and `five_enemies`. The boss
+pool of spec 04 (Hollow Tyrant, Time Eater) becomes real bosses: Flame Reaver, Time Eater once it has clips, and the new ones. Done when a
 strip per enemy shows the four clips and a run fight plays against them.
 
-**R3.** `game/run/run_node.gd:5` knows only easy, hard, reward and boss, and a reward gives gold with nothing to choose. Add a shop
-stop, a rest stop (heal, or upgrade one hero), a reward that offers three cards to pick from, and routes the player chooses between.
-Rules in `game/run/` (plain classes, no nodes), numbers in `content/run/run.tres`, tests in `tests/unit/run/`.
+**R3.** First a list, `docs/plans/run-gaps.md`: every line of specs 04, 05 and 02 (and the kept parts of 03) marked built, differs or
+missing, with the file that shows it; `tools/check_run.gd` and `tests/unit/run/` say what is covered. Known suspects: no drag and drop
+between bench and board, and a bench hero can't swap into a full board place by mouse or keys (spec 04, "The hub screen" and
+"Decided" 4); the reward node shows nothing of what it gave; the squad starts from a fixed list. Then build the missing lines,
+smallest first. Rules in `game/run/` (plain classes, no nodes), numbers in `content/run/run.tres`, tests in `tests/unit/run/`. Never
+add a shop node, a rest node or a heal item: the owner took them out on purpose. Done when the list has no "missing" line left and
+`tools/smoke_run.sh` plays a whole run.
 
-**R4.** CHECK FIRST what `character_shop`, `weapon_shop`, `weapon_merge`, `bench` and `board` in `game/run/` already do. Add what is
-missing: a hero's level on show, an upgrade bought with gold besides merging three copies, moving heroes between shop, bench and board
-by mouse drag and by keys, selling. Done when tests cover buy, merge, upgrade and sell, and `tools/smoke_run.sh` plays a whole run.
+**R4.** Spec 05: every hero has a weapon class (sword, gun, catalyst, shield and spear), each weapon is the signature weapon of one
+hero and gives that hero a fifth move with its own animation. The 11 signature weapons and the class table are written for the
+placeholder heroes, and the weapon in the hand is a stick or a box (`assets/weapons/blade.tscn`, `pistol.tscn`). For every real hero
+in the run: a class, a signature weapon that is the hero's own real weapon model, and a signature move played by one of the hero's
+real clips that no move uses yet (F1's list names them). A hero with no spare clip gets the weapon without the move, and a line on
+the morning page. Numbers copied from the placeholder weapons. Done when no placeholder weapon or shape is left in a run.
 
 **R5 to R9.** R5 films every run screen (`game/run_ui/`: difficulty, squad pick, the team hub with map, board and bench, the shop, the
-weapon box, reward, run over) the way U1 did the menus, compares them with Star Rail's Simulated Universe and with Teamfight Tactics
+weapon box, reward, run over) the way U1 did the menus, compares them with Star Rail's Currency Wars mode and with Teamfight Tactics
+(the two the owner named in spec 04)
 (feeling, never a copy of their layout), and writes `docs/plans/ui-run.md`: jobs for R6 to R9 with files and a "done when", sorted by
 gain. Known today: sizes typed in code; `hub_card.gd:20,50`, `team_hub`, `shop_modal`, `weapon_modal` and `hub_board_view` take no
 keyboard or gamepad focus; three faults in `docs/plans/ui-menus.md:126-130`. R6 to R9 use the shared look (`game/ui/ui_theme.gd`),
@@ -281,9 +299,9 @@ a skin. Kits by helpers as the K rows say; clips picked from each hero's own com
 (`4jsk01mot1.xfbin`): prove the route on him and Crazy Diamond. Then `inbox/Jotaro Pack-1071-1-1-1720293566` (six costumes and Star
 Platinum, models only): his real model and costumes as skins on one skeleton, his present clips kept. Then Jolyne
 (`inbox/Jolyne Definitive Pack-1241-1-0-1743019704`, with Stone Free, models only) as a new hero with moves by H40. Kenshiro: the
-owner wants the model of Nexus mod 1389 ("Kenshiro Port" by Kinblaidd, one file of about 105 MB) in place of ours. It needs the
-owner's click to download; when a folder for it appears in `inbox/`, port it, keep his clips and faces working, and show old and new
-side by side. Until then leave Kenshiro as he is.
+owner wants the model of Nexus mod 1389 ("Kenshiro Port" by Kinblaidd, one file of about 105 MB) in place of ours. The owner
+downloaded it: `inbox/Kenshiro-1389-1-0-1772824984/data_win32` (16 `.xfbin` files, 525 MB; it replaces Jonathan's second costumes in
+that game, so the files carry Jonathan's names). Port it, keep his clips and faces working, and show old and new side by side.
 
 **H23.** `inbox/Manga Outfit Gojo-36-1-0-1758132799` and `inbox/CC77 Four Fighters Mods Only V2 ...` are files of Jujutsu Kaisen
 Cursed Clash, an Unreal Engine game (`.pak`, `.ucas`, `.utoc`). Nothing in the repo reads them. Find a free tool that does, get
@@ -653,7 +671,7 @@ Change something only where a battle drops under 60.
 | Element effects and team tag bonuses | LOCKED | | | You ask for it |
 | Balance | LOCKED | | | You say what to change, or "balance it" |
 | Run and shop | see the R rows at the top (31 December: the owner lifted the freeze) | | | |
-| Back row, support, endless | LOCKED | | | You lift the freeze |
+| Back row, support, endless | no rows yet (31 December: nothing is frozen any more) | | | You ask for it |
 
 ## Waiting for your look (built on the night of 27 December, no complaint so far)
 

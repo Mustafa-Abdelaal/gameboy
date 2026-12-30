@@ -38,7 +38,8 @@ Four lines run at the same time:
    goes into a skill or a check, so every new hero starts from it. Older heroes are redone later.
 4. **Game polish**: the on-screen display, menus, easier navigation.
 
-The back row, support zone and endless stay frozen. The queue of all work is `docs/queue.md`; `/night`
+Nothing is frozen any more (owner, 31 December: the golden-run rule is gone, and the run's design docs are back in
+`docs/specs/`). What gets built is what the queue lists. The queue of all work is `docs/queue.md`; `/night`
 works through it. How one slice is built: the `production-director` skill; plans in
 `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md` (`/route golden` or
 `/route pipeline` builds the next slice). Owner step-by-step: `docs/workflows.md`.
@@ -74,7 +75,7 @@ Godot 4.8-stable (standard), GDScript only, Forward+; GdUnit4 in `addons/gdUnit4
 `assets/` models, textures, sounds, `inbox/` raw downloads (git-ignored), `trash/` junk moved
 by `tools/cleanup.sh` (only the owner empties it), `tests/` GdUnit4 `test_*.gd`, `tools/`
 scripts, `addons/` third party (don't edit), `docs/` roadmap, STATE, testing, decisions, art
-target (`docs/archive/` is frozen and unreadable, see its README).
+target.
 
 ## Simulation and presentation stay apart
 
