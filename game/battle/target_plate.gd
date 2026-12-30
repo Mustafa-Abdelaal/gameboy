@@ -5,6 +5,8 @@ extends PanelContainer
 ## Values come from the sim while the player is choosing (nothing is playing then, so they are current).
 
 var _hud: HudConfig
+var _title_row: HBoxContainer
+var _weak_slot: HBoxContainer
 var _name: Label
 var _class_slot: HBoxContainer
 var _type_slot: HBoxContainer
@@ -38,6 +40,8 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.add_theme_constant_override("separation", int(hud.advantage_gap))
 	box.add_child(title)
+	_title_row = title
+	_weak_slot = _slot(box)
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_child(_name)
 	_class_slot = _slot(title)
@@ -63,7 +67,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	_base_x = offset_left
 
 
-## `no_hp` leaves the HP bar out (the boss has the wide one). `matchup` is BattleSim's answer for the
+## `no_hp` is the boss: its name, HP and toughness are on the wide bar, so only weaknesses and statuses show. `matchup` is BattleSim's answer for the
 ## picked move against this unit, empty when there is none: it gives the two advantage arrows.
 func show_unit(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) -> void:
 	if unit == null:
@@ -74,17 +78,31 @@ func show_unit(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) 
 	_set_badge(_type_slot, unit.combat_type)
 	_class_arrow.set_value(matchup.get("class_multiplier", 1.0))
 	_type_arrow.set_value(matchup.get("type_multiplier", 1.0))
+	_title_row.visible = not no_hp
+	_weak_slot.visible = no_hp
 	_bar.visible = not no_hp
-	if no_hp:
-		reset_size()
 	_bar.set_value_now(unit.hp, unit.max_hp)
 	_bar.set_fill_color(hp_color)
-	_toughness.visible = unit.layers_max > 0
+	_toughness.visible = unit.layers_max > 0 and not no_hp
 	_toughness.set_layers(unit.layers, unit.layers_max, unit.is_broken(), false)
 	_toughness.set_preview(matchup.get("layers", 0))
 	var statuses := unit.statuses
 	_statuses.show_list(statuses)
 	_statuses.visible = not statuses.is_empty()
+	var width := 0.0 if no_hp else _hud.plate_width
+	if _shown_key != unit.key or not visible:
+		for child in _weak_slot.get_children():
+			_weak_slot.remove_child(child)
+			child.queue_free()
+		if no_hp:
+			var row := WeaknessRow.new()
+			row.setup(_hud, unit.weaknesses)
+			_weak_slot.add_child(row)
+		custom_minimum_size.x = width
+		_base_x = -_hud.screen_margin - width
+		offset_right = -_hud.screen_margin
+		offset_left = _base_x
+		reset_size()
 	if _shown_key != unit.key or not visible:
 		_shown_key = unit.key
 		visible = true
@@ -92,11 +110,11 @@ func show_unit(unit: Combatant, hp_color: Color, no_hp := false, matchup := {}) 
 			_tween.kill()
 		modulate.a = 0.0
 		offset_left = _base_x + _hud.plate_slide
-		offset_right = _base_x + _hud.plate_width + _hud.plate_slide
+		offset_right = _base_x + width + _hud.plate_slide
 		_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		_tween.tween_property(self, "modulate:a", 1.0, _hud.plate_time)
 		_tween.tween_property(self, "offset_left", _base_x, _hud.plate_time)
-		_tween.tween_property(self, "offset_right", _base_x + _hud.plate_width, _hud.plate_time)
+		_tween.tween_property(self, "offset_right", _base_x + width, _hud.plate_time)
 
 
 func _slot(parent: Control) -> HBoxContainer:

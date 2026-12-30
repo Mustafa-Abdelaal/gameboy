@@ -190,6 +190,35 @@ static func get_style() -> UiStyle:
 @export var blur_spread: float  ## pixels between the nine points that are averaged
 @export var blur_mix: float  ## 0 to 1: how much of bg_top is mixed in
 
+@export_group("Main menu life")
+@export var menu_ghost_alpha: float  ## the big faint word on the main menu
+@export var menu_name_size: int  ## the leader's name, bottom right
+@export var menu_element_side: float
+@export var menu_developer_size: int  ## the developer buttons, bottom left
+@export var menu_developer_alpha: float
+@export var menu_fade_time: float  ## the lists fade while a question is open
+@export var squad_ready_wait: float  ## seconds on Battle before the squad's models are read
+@export var hero_alive_first: float  ## seconds without a press before the leader moves
+@export var hero_alive_every: float  ## and then again every so often
+@export var hero_alive_blend: float
+
+@export_group("Choice cards")
+@export var card_size: Vector2
+@export var card_gap: int
+@export var card_picture_height: float
+@export var card_name_size: int
+@export var card_line_size: int
+@export var card_frame_width: float
+@export var card_bright: float  ## the chosen card's picture
+@export var card_dim: float  ## how much darker the other is
+@export var card_grow: float  ## the chosen card
+@export var card_grow_time: float
+@export var card_in_delay: float
+@export var card_in_step: float
+@export var card_in_slide: float
+@export var card_in_time: float
+@export var card_bottom: float  ## pixels under the cards
+
 @export_group("Start of the game")
 @export var first_fade_time: float  ## the first picture comes up from black
 

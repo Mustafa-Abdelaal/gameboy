@@ -19,6 +19,7 @@ class Stand:
 	var covered: Array = []  # [mesh, its own overlay]
 	var going := false  # the old one is turning to light
 	var share := 0.0  # how much of a figure of light, 1 = all
+	var leaving := 0.0  # seconds until the one who was sent away is gone
 
 
 static var _instance: MenuPlace
@@ -240,6 +241,8 @@ func _wanted_key(stand: Stand) -> String:
 ## frame the new one comes. With flashes off in Options they change places in one frame.
 func put(place: int, model: Node3D, skin: SkinData, key: String) -> void:
 	var stand := _stands[place]
+	if stand.leaving > 0.0:
+		clear(place)
 	if _wanted_key(stand) == key:
 		model.free()
 		return
@@ -270,7 +273,22 @@ func clear(place: int) -> void:
 	stand.key = ""
 	stand.going = false
 	stand.share = 0.0
+	stand.leaving = 0.0
 	stand.shadow.visible = false
+
+
+## The one on `place` turns to light and is gone after `time` seconds. With flashes off, at once.
+func dismiss(place: int, time: float) -> void:
+	var stand := _stands[place]
+	_drop_next(stand)
+	if stand.model == null or time <= 0.0 or not SaveStore.flashes_on():
+		clear(place)
+		return
+	stand.going = false
+	stand.share = 1.0
+	_cover(stand)
+	stand.key = ""
+	stand.leaving = time
 
 
 func turn(place: int, degrees: float) -> void:
@@ -410,7 +428,19 @@ func _process(delta: float) -> void:
 		_dim = move_toward(_dim, _dim_to, delta / UiStyle.get_style().hover_time)
 		_container.modulate = Color(_dim, _dim, _dim)
 	for stand in _stands:
-		_step_figure(stand, delta)
+		if stand.leaving > 0.0:
+			_step_leaving(stand, delta)
+		else:
+			_step_figure(stand, delta)
+
+
+func _step_leaving(stand: Stand, delta: float) -> void:
+	stand.leaving -= delta
+	if stand.leaving <= 0.0:
+		clear(_stands.find(stand))
+		return
+	for pair: Array in stand.covered:
+		(pair[0] as MeshInstance3D).transparency = 1.0 - stand.leaving / _config.leave_time
 
 
 func _step_figure(stand: Stand, delta: float) -> void:
@@ -482,3 +512,62 @@ func _paint() -> void:
 	ground.set_shader_parameter(&"pool_centre", behind)
 	ground.set_shader_parameter(&"grain", _config.floor_grain)
 	ground.set_shader_parameter(&"far_metres", _config.sky_metres)
+
+
+## The camera takes `spot` seen from `point` (the Collection's close look at a hand) instead of from a place.
+func go_to_point(spot: StringName, point: Vector3, time: float) -> void:
+	var seen: Vector4 = _config.spots[spot]
+	_move_time = time
+	_from = _to if _moved >= 1.0 else _camera_now()
+	_to = Vector4(point.x + seen.x, point.y + seen.y, point.z + seen.z, seen.w)
+	_moved = 0.0 if _move_time > 0.0 else 1.0
+	_aim()
+
+
+## Where the first of `bones` that the model on `place` has is now, or `fallback` from the place itself.
+func bone_point(place: int, bones: Array[StringName], fallback: Vector3) -> Vector3:
+	var model := _stands[place].model
+	if model != null and model.is_inside_tree():
+		var skeletons := model.find_children("*", "Skeleton3D", true, false)
+		if not skeletons.is_empty():
+			var skeleton := skeletons[0] as Skeleton3D
+			for bone in bones:
+				var at := skeleton.find_bone(bone)
+				if at >= 0:
+					return skeleton.global_transform * skeleton.get_bone_global_pose(at).origin
+	return _config.places[place] + fallback
+
+
+## Turns the figure on `place` to `degrees` (0 = facing front).
+func face(place: int, degrees: float, time: float) -> void:
+	var pivot := _stands[place].pivot
+	if pivot.has_meta("turn") and pivot.get_meta("turn") != null:
+		(pivot.get_meta("turn") as Tween).kill()
+	if time <= 0.0 or not is_inside_tree():
+		pivot.rotation_degrees.y = degrees
+		return
+	var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	pivot.set_meta("turn", tween)
+	tween.tween_property(pivot, "rotation_degrees:y", degrees, time)
+
+
+## Plays `clip` once on the figure on `place`, then its idle again. False when the model has no such clip.
+func play_once(place: int, skin: SkinData, clip: StringName) -> bool:
+	var model := _stands[place].model
+	if model == null:
+		return false
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player == null or clip == &"" or not player.has_animation(clip):
+		return false
+	player.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	player.stop()
+	player.play(clip)
+	for old in player.animation_finished.get_connections():
+		if old["callable"].get_method() == &"_clip_over":
+			player.animation_finished.disconnect(old["callable"])
+	player.animation_finished.connect(_clip_over.bind(model, skin), CONNECT_ONE_SHOT)
+	return true
+
+
+func _clip_over(_clip: StringName, model: Node3D, skin: SkinData) -> void:
+	PreviewStage.play_idle(model, skin)

@@ -28,6 +28,7 @@ var _cine_tween: Tween
 var _banner_tween: Tween
 var _cine_id := 0
 var _banner_bar: ColorRect
+var _banner_layer: CanvasLayer
 var _banner_label: Label
 var _banner_fill: ColorRect  # the coloured part of a caption card's bar
 var _cine_chest := Vector3.ZERO
@@ -84,6 +85,7 @@ func setup(camera: Camera3D, config: BattlePresentationConfig) -> void:
 		_flash_rect.color = Color.TRANSPARENT
 		layer.add_child(_flash_rect)
 		var banner_layer := CanvasLayer.new()
+		_banner_layer = banner_layer
 		banner_layer.layer = 7  # draw order: the name banner, over the flash  # tune-ok
 		add_child(banner_layer)
 		_banner_bar = ColorRect.new()
@@ -765,6 +767,8 @@ func _pop(at: Vector3, tex: Texture2D, color: Color, size: float, time: float, s
 
 func _process(delta: float) -> void:
 	_game_time += delta
+	if _banner_layer != null:  # a splash card with its own title is not covered by the name bar
+		_banner_layer.visible = get_tree().get_nodes_in_group(SplashCard.TITLED_GROUP).is_empty()
 
 
 func _screen_uv(at: Vector3) -> Vector2:

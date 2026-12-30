@@ -206,3 +206,28 @@ choice_reward_icons = Dictionary[String, Texture2D]({
 "defense": ExtResource("r_defense"),
 "speed": ExtResource("r_speed")
 })
+menu_ghost_alpha = 0.06
+menu_name_size = 40
+menu_element_side = 44.0
+menu_developer_size = 20
+menu_developer_alpha = 0.6
+menu_fade_time = 0.2
+squad_ready_wait = 0.3
+hero_alive_first = 6.0
+hero_alive_every = 14.0
+hero_alive_blend = 0.3
+card_size = Vector2(520, 300)
+card_gap = 40
+card_picture_height = 180.0
+card_name_size = 34
+card_line_size = 22
+card_frame_width = 5.0
+card_bright = 1.15
+card_dim = 0.55
+card_grow = 1.04
+card_grow_time = 0.12
+card_in_delay = 0.05
+card_in_step = 0.05
+card_in_slide = 60.0
+card_in_time = 0.28
+card_bottom = 64.0

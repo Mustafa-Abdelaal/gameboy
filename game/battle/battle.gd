@@ -1642,6 +1642,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	_choosing = false
 	_swap_mode = false
 	_show_buttons_for(null)
+	hud.set_quiet(BattleHud.Quiet.MOVE)
 	# The sim has already moved on to the next actor; rings come back on its TURN_STARTED.
 	_clear_rings()
 	_wave_ender = _wave_ending_defeat(events)
@@ -1690,9 +1691,10 @@ func _play(events: Array[BattleEvent]) -> void:
 		_autoplaying = false
 		_set_fast(false)
 		autoplay_finished.emit()
-	if sim.is_over() or events.is_empty():
+	if sim.is_over():
 		return
-	if _rehearse_id != &"":
+	if events.is_empty() or _rehearse_id != &"":
+		hud.set_quiet(BattleHud.Quiet.NONE)
 		return  # rehearsal: after the move nothing else happens, the hero waits for the next key
 	if _fire_queued():
 		return
@@ -1722,6 +1724,7 @@ func _finish_ultimate() -> void:
 		return
 	var lit := _takeover.is_on()
 	end_takeover()
+	hud.set_quiet(BattleHud.Quiet.MOVE)  # the cards are back for what the ultimate caused
 	if lit:
 		var data := config.ultimate_takeover
 		await _wait(maxf(data.fade_seconds, data.lighting.blend_out_seconds if data.lighting != null else 0.0))
@@ -1874,6 +1877,7 @@ func _present(ev: BattleEvent) -> void:
 				_sfx_swing(ev)
 			if is_ult and ev.source.is_party():
 				_ult = ev
+				hud.set_quiet(BattleHud.Quiet.ULTIMATE)
 			if is_ult and ev.source.is_party() and not fx.fast:
 				_pace.begin(ev.source.key, timeline, takeover_data(ev.source.skin))
 			elif not ev.source.is_party() and not fx.fast and timeline != null and timeline.cues.any(func(c: TimelineCue) -> bool: return c.kind == &"takeover"):
@@ -2833,6 +2837,8 @@ func _build_hud() -> void:
 	hud = HUD_SCENE.instantiate()
 	root.add_child(hud)
 	root.move_child(hud, 0)  # under the banner, toast and menus
+	hud.wave_sign = _wave_label
+	_wave_label.modulate.a = 1.0
 	hud.setup(_hud, config)
 	_build_subtitles()
 	var compact := CompactHud.new()
@@ -2937,6 +2943,7 @@ func _screen_body(unit: Combatant, width_share: float) -> Rect2:
 
 func _begin_player_choice() -> void:
 	_choosing = true
+	hud.set_quiet(BattleHud.Quiet.NONE)
 	_target_mode = false
 	var actor := sim.current_actor()
 	_show_buttons_for(actor)
@@ -3042,6 +3049,9 @@ func _begin_aim(unit: Combatant) -> void:
 	_selected_skill = sim.ultimate_of(unit)
 	_selected_target = _default_target(_selected_skill, _targets_of(_selected_skill))
 	_show_buttons_for(null)
+	hud.set_quiet(BattleHud.Quiet.NONE)
+	_total_token += 1  # an enemy's total from before must not stay up while aiming
+	_move_total_label.visible = false
 	hud.show_aim(_selected_skill, unit)
 	_enter_ult_focus(unit, true)
 	_update_hint()
