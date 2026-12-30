@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.2, "end": &"HairFrontA_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairFrontA_00_JNT", "stiffness": 12
+}, {
+"drag": 0.2, "end": &"HairFrontB_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairFrontB_00_JNT", "stiffness": 12
+}, {
+"drag": 0.2, "end": &"HairNapeA_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairNapeA_00_JNT", "stiffness": 13
+}, {
+"drag": 0.2, "end": &"HairNapeB_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairNapeB_00_JNT", "stiffness": 13
+}, {
+"drag": 0.2, "end": &"HairNapeC_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairNapeC_00_JNT", "stiffness": 13
+}, {
+"drag": 0.2, "end": &"HairNapeD_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairNapeD_00_JNT", "stiffness": 13
+}, {
+"drag": 0.2, "end": &"HairNapeE_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairNapeE_00_JNT", "stiffness": 13
+}, {
+"drag": 0.2, "end": &"HairTopA_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairTopA_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairTopB_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairTopB_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairTopC_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairTopC_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairTopD_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairTopD_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairTopE_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairTopE_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairTopF_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairTopF_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackA_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackA_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackB_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackB_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackC_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackC_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackD_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackD_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackE_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackE_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackF_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackF_00_JNT", "stiffness": 14
+}, {
+"drag": 0.2, "end": &"HairBackG_02_JNT", "gravity": 0.1, "radius": 0.008, "root": &"HairBackG_00_JNT", "stiffness": 14
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0.6, 0, -1)
+wind_sway_hz = 0.35
+colliders = Array[Dictionary]([{
+"bone": &"Head", "height": 0.104, "offset": Vector3(0, 0.03, 0.016), "radius": 0.052
+}])

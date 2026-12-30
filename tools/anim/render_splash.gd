@@ -6,6 +6,9 @@ extends SceneTree
 ##   out (png path), clip ("custom/Name", one of the model's own libraries), t (seconds),
 ##   size (px, default 2048), yaw / pitch / roll (camera, degrees; yaw 0 = in front, pitch < 0 = from below),
 ##   fov, zoom, pan [x, y] (shares of the picture), face (expression id), face_the_camera (turns the head to the lens),
+##   aim {"Name": [x, y, z]} (turns the bone so it points that way; +x = the picture's right seen from the front,
+##   +z = towards the front; parents first), weapon_move [x, y, z] / weapon_turn [x, y, z] (metres and degrees: the
+##   held weapon stays as the clip holds it, then moves by this, whatever the aimed arm does),
 ##   bones {"Name": [x, y, z]} (degrees added to the pose), hide / show ["node name" or "Holder/node" under the skeleton],
 ##   key [colour, energy, pitch, yaw], fill [...], rim [...] (rim yaw 180 = from behind), ambient,
 ##   toon (true: turns the model's plain materials into two-tone ones),
@@ -15,6 +18,9 @@ const PoseLib := preload("res://tools/anim/pose_lib.gd")
 ## The bones the picture is framed by.
 const FRAME_BONES := ["Head", "Hips", "LeftHand", "RightHand", "LeftLowerArm", "RightLowerArm", "LeftFoot", "RightFoot",
 		"LeftToes", "RightToes", "LeftLowerLeg", "RightLowerLeg", "LeftShoulder", "RightShoulder"]
+## For "aim": the joint a bone points at (part of its name -> the same part of the next one's).
+const NEXT_JOINT := [["UpperArm", "LowerArm"], ["LowerArm", "Hand"], ["Hand", "MiddleProximal"], ["UpperLeg", "LowerLeg"],
+		["LowerLeg", "Foot"], ["Proximal", "Intermediate"], ["Intermediate", "Distal"], ["Metacarpal", "Proximal"]]
 
 
 func _initialize() -> void:
@@ -80,11 +86,12 @@ func _shot(skin: SkinData, s: Dictionary) -> bool:
 		printerr("render_splash: no clip '", clip, "'; the model has ", player.get_animation_list() if player else [])
 		vp.queue_free()
 		return false
+	var weapon: Node3D = null
 	if skin.weapon_scene != null:
 		var holder := BoneAttachment3D.new()
 		holder.bone_name = "RightHand"
 		skel.add_child(holder)
-		var weapon := skin.weapon_scene.instantiate() as Node3D
+		weapon = skin.weapon_scene.instantiate() as Node3D
 		weapon.position = skin.weapon_offset
 		weapon.rotation_degrees = skin.weapon_rotation_degrees
 		holder.add_child(weapon)
@@ -100,6 +107,16 @@ func _shot(skin: SkinData, s: Dictionary) -> bool:
 	if face != null and s.has("face"):
 		face.set_expression(StringName(s["face"]), true)
 		face.tick(0.02)
+	await process_frame  # the weapon takes the clip's place before any arm is turned
+	var held := weapon.global_transform if weapon != null else Transform3D.IDENTITY
+	var aim: Dictionary = s.get("aim", {})
+	for bone: String in aim:
+		_aim(skel, bone, _vector(aim[bone]).normalized())
+	if weapon != null and (s.has("weapon_move") or s.has("weapon_turn")):
+		var degrees := _vector(s.get("weapon_turn", [0, 0, 0]))
+		weapon.top_level = true
+		weapon.global_transform = Transform3D(Basis.from_euler(degrees * (PI / 180.0)) * held.basis,
+				held.origin + _vector(s.get("weapon_move", [0, 0, 0])))
 	var bones: Dictionary = s.get("bones", {})
 	for bone: String in bones:
 		var i := skel.find_bone(bone)
@@ -168,6 +185,37 @@ func _shot(skin: SkinData, s: Dictionary) -> bool:
 	vp.queue_free()
 	await process_frame
 	return err == OK
+
+
+func _vector(v: Array) -> Vector3:
+	return Vector3(float(v[0]), float(v[1]), float(v[2]))
+
+
+## The next joint down a limb or finger, else the bone's first child.
+func _next_joint(skel: Skeleton3D, bone: String, i: int) -> int:
+	for pair: Array in NEXT_JOINT:
+		if pair[0] in bone:
+			var next := skel.find_bone(bone.replace(pair[0], pair[1]))
+			if next >= 0:
+				return next
+	var children := skel.get_bone_children(i)
+	return -1 if children.is_empty() else children[0]
+
+
+## Turns `bone` so the line to its next joint points along `way` (the picture's space, not the bone's).
+func _aim(skel: Skeleton3D, bone: String, way: Vector3) -> void:
+	var i := skel.find_bone(bone)
+	var next := _next_joint(skel, bone, i) if i >= 0 else -1
+	if next < 0:
+		printerr("render_splash: cannot aim bone ", bone)
+		return
+	var pose := skel.get_bone_global_pose(i)
+	var now := (skel.get_bone_global_pose(next).origin - pose.origin).normalized()
+	var want := (skel.global_transform.basis.inverse() * way).normalized()
+	var parent := skel.get_bone_parent(i)
+	var above := skel.get_bone_global_pose(parent).basis if parent >= 0 else Basis.IDENTITY
+	var local := above.inverse() * (Basis(Quaternion(now, want)) * pose.basis)
+	skel.set_bone_pose_rotation(i, local.get_rotation_quaternion())
 
 
 ## The traced weapons as the battle fits them (TracedWeapons), with the grip hands' finger shape.

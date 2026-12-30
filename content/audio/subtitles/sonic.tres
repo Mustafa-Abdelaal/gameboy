@@ -1,0 +1,153 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="sonic_vo_basic"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_basic"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_basic": "Too slow!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_light"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_light"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_light": "Dawdle and I'll leave you behind!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_heavy"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_heavy": "All right, let's do this in one go!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_ult_splash"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_ult_splash"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_ult_splash": "I'll finish this!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_ult_gold"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_ult_gold"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_ult_gold": "This time I'm going all out!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_ult_ring"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_ult_ring"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_ult_ring": "I'll play with you again sometime!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_start"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_start"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_start": "Anyway, I just can't sit still!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_turn"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_turn"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_turn": "Come on!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_won"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_won"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_won": "That was easy!"
+}
+
+[sub_resource type="Resource" id="sonic_vo_hit"]
+script = ExtResource("2_ent")
+key = &"sonic_vo_hit"
+speaker = "Sonic"
+color = Color(0.35, 0.6, 1, 1)
+lines = {
+"sonic_vo_hit": "Ouch!"
+}
+
+[sub_resource type="Resource" id="shadow_vo_basic"]
+script = ExtResource("2_ent")
+key = &"shadow_vo_basic"
+speaker = "Shadow"
+color = Color(1, 0.3, 0.3, 1)
+lines = {
+"shadow_vo_basic": "Disappear."
+}
+
+[sub_resource type="Resource" id="shadow_vo_light"]
+script = ExtResource("2_ent")
+key = &"shadow_vo_light"
+speaker = "Shadow"
+color = Color(1, 0.3, 0.3, 1)
+lines = {
+"shadow_vo_light": "Chaos Control!"
+}
+
+[sub_resource type="Resource" id="shadow_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"shadow_vo_heavy"
+speaker = "Shadow"
+color = Color(1, 0.3, 0.3, 1)
+lines = {
+"shadow_vo_heavy": "Playtime is over."
+}
+
+[sub_resource type="Resource" id="shadow_vo_ult_rings"]
+script = ExtResource("2_ent")
+key = &"shadow_vo_ult_rings"
+speaker = "Shadow"
+color = Color(1, 0.3, 0.3, 1)
+lines = {
+"shadow_vo_ult_rings": "It's about time I got serious."
+}
+
+[sub_resource type="Resource" id="shadow_vo_ult_gold"]
+script = ExtResource("2_ent")
+key = &"shadow_vo_ult_gold"
+speaker = "Shadow"
+color = Color(1, 0.3, 0.3, 1)
+lines = {
+"shadow_vo_ult_gold": "This is the ultimate power."
+}
+
+[sub_resource type="Resource" id="shadow_vo_won"]
+script = ExtResource("2_ent")
+key = &"shadow_vo_won"
+speaker = "Shadow"
+color = Color(1, 0.3, 0.3, 1)
+lines = {
+"shadow_vo_won": "All talk."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"sonic"
+entries = Array[ExtResource("2_ent")]([SubResource("sonic_vo_basic"), SubResource("sonic_vo_light"), SubResource("sonic_vo_heavy"), SubResource("sonic_vo_ult_splash"), SubResource("sonic_vo_ult_gold"), SubResource("sonic_vo_ult_ring"), SubResource("sonic_vo_start"), SubResource("sonic_vo_turn"), SubResource("sonic_vo_won"), SubResource("sonic_vo_hit"), SubResource("shadow_vo_basic"), SubResource("shadow_vo_light"), SubResource("shadow_vo_heavy"), SubResource("shadow_vo_ult_rings"), SubResource("shadow_vo_ult_gold"), SubResource("shadow_vo_won")])
