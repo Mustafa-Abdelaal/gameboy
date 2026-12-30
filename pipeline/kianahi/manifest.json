@@ -1,0 +1,39 @@
+{
+  "id": "kianahi",
+  "display_name": "Kiana (Honkai Impact model 1)",
+  "source": "inbox/kiana/kiana_1__honkai_impact.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {}
+}
