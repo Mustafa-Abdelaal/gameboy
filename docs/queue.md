@@ -25,9 +25,9 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| MO1 Audit of every hero's skeleton and of how clips are played | READY | Sonnet | goes first. If `docs/research/results/32-motion-layers-audit.md` exists, only fill its gaps |
-| MO2 Madara test: hair and cloth that lag and settle, in a plain test scene | READY | Opus | after MO1 |
-| MO3 Make it reusable: one settings file per hero, resets, tests, a second hero | READY | Opus | after MO2 |
+| MO1 Audit of every hero's skeleton and of how clips are played | DONE (30 December, by reading files; nothing was run) | Sonnet | `docs/research/results/32-motion-layers-audit.md` |
+| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | READY | Opus | goes first |
+| MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | READY | Opus | after MO2 |
 | MO4 Breathing and posture layer with an off switch per move | READY | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
 | MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY | Sonnet | after MO3 (springs) and MO4 (breathing) |
@@ -50,7 +50,8 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| M11 Hair and cloth bones for heroes whose hair or clothes are rigid | READY | Opus | after MO1 names them. One hero at a time, golden battle heroes first |
+| M11 Hair and cloth bones for the rigid heroes: Shirou, then Jotaro's hair, then Kenshiro | READY | Opus | one hero at a time; not the same hero an animation helper is on |
+| M12 Faces for Mash's three other outfits | READY | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
 
 ### Light work (4 helpers)
 
@@ -66,21 +67,25 @@ is FOR OWNER, DONE or LOCKED.
 | U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2 |
 | MO5 Review tools: plain film, contact sheet, matching before and after films | READY | Sonnet | can start at once |
 | L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | READY | Sonnet | |
-| L21 Splash screens for Madara and Mash (the owner: every hero needs one like Welt's) | READY | Sonnet | |
+| L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | READY | Sonnet | |
 | L22 Sounds nobody has listened to: let Gemini listen, fix late or piling-up ones, find the pistol reload | READY | Sonnet | |
 | L23 Measure the drawing speed in a battle: sharper picture, Madara's meteors, Mash's castle | READY | Sonnet | at night, the graphics card is free |
-| L24 Mouths that move for the heroes still without (living faces, slice 4 and after) | READY | Sonnet | |
-| L25 Second music for the boss's second half | READY | Sonnet | |
+| L24 Mouths that move for Mydei, Gintoki and Jotaro | READY | Sonnet | |
+| L25 Second music for the boss's second half: it looks built already; confirm by ear and close it | READY | Sonnet | with L22 |
+| L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | READY | Sonnet | |
+| L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | READY | Sonnet | |
+| L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | READY | Sonnet | writes a list for the morning page, builds nothing |
 | L26 An ultimate pressed on an enemy's turn: film it and look | READY | Sonnet | |
-| L27 Bring `docs/STATE.md` up to date (it stops at 20 December) | READY | Sonnet | last, when the night's work is joined |
+| L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md` | READY | Sonnet | last, when the night's work is joined |
 
 ### Details for the new rows
 
 **All new rows.** CHECK FIRST what exists: several of these may be partly done since the note they come from. Report what you found
 before building. A row whose spec turns out to be missing goes to LOCKED with one line on what the owner owes; build nothing for it.
 
-**MO1 to MO7.** Spec `docs/plans/motion-layers.md` (its rules win). MO1 changes no game file and writes
-`docs/research/results/32-motion-layers-audit.md`. MO2 to MO4 touch shared battle code (`game/battle/combatant_view.gd`): one helper at a
+**MO1 to MO7.** Spec `docs/plans/motion-layers.md` (its rules and its steps table win) and the audit
+`docs/research/results/32-motion-layers-audit.md`: hair and cloth physics already exist for nine heroes, so this is tuning and completing,
+not building. No AnimationTree. MO2 to MO4 touch shared battle code (`game/battle/combatant_view.gd`): one helper at a
 time, with tests, and every existing move film must still look the same where no layer is switched on. Settings are data under `content/`
 with checks in `tools/validate_content.gd`. Godot's own nodes (`SpringBoneSimulator3D`, `SpringBoneCollision3D`, additive blending) before any
 home-made physics; read the Godot 4.8 pages for them first. MO7: a hero is done when a plain film shows the layers and their four moves
@@ -89,15 +94,18 @@ still pass their tests.
 **A25 to A27 (Jotaro).** Spec `docs/plans/jotaro-moves.md` (the owner's answers at the top win; the sections "Ultimate: THE WORLD!", "Light",
 "Heavy", and "Stopped time: how to use it"), the owner's design `docs/handoffs/2026-12-26-owner-review/jotaro-output.md`, forms
 `Jotaro_Ultimate_TheWorld`, `Jotaro_Light_StarPlatinumStrike`, `Jotaro_Heavy_OraOraOra` in `pipeline/jotaro/forms/`. Reference
-`inbox/jotaro/references/`. The time-stop code is built (L18). CHECK FIRST the two tool limits that plan names: the ultimate tool could not
-move Star Platinum (his fighting spirit, a second body), and the move tool refused hits 4 frames apart; fix the tool small, with a test, if
-still true. Put his real voices and sounds into each move's timeline (the plan's "Voices and sounds" table). The splash picture still
+`inbox/jotaro/references/`. The time-stop code is built (L18). Found on 30 December by reading: the two tool limits that plan names (the ultimate tool could not move Star Platinum, his fighting
+spirit and second body; the move tool refused hits 4 frames apart) look fixed in commit `697dae85`; try them before trusting it. One catch:
+`tools/ult/ult.py` and `tools/anim/wire_move.py` never write the markers that start and end the time stop (`world_stop`), and wiring
+overwrites the timeline, so teach the tool to write them, with a test. Today his light plays `Jotaro_Light_Ora` with 5 hits, his heavy
+`Jotaro_Heavy_OraUppercut` with 1 and his ultimate Mydei's clip with 2; the plan asks for 3, 11 and 9 hits (its "Kit data" row). Put his real voices and sounds into each move's timeline (the plan's "Voices and sounds" table). The splash picture still
 needs the owner's approval: leave it.
 
 **A28 to A30 (Shirou).** Spec `docs/plans/shirou-moves.md` ("Kanshou and Bakuya", "Rho Aias", "Unlimited Blade Works" and its build order),
 the owner's design `shirou-output-2.md` then `shirou-output-1.md` in `docs/handoffs/2026-12-26-owner-review/`, forms
 `Shirou_Light_KanshouBakuya`, `Shirou_Heavy_RhoAias`, card `Shirou_Ultimate_BladeWorks`. Where anime and design disagree, the ufotable
-Unlimited Blade Works anime wins (owner, 26 December). The flower shield model exists (M9). **Never open or use the undressed body in
+Unlimited Blade Works anime wins (owner, 26 December). The flower shield model exists (M9). Trace On (the heavy's first use) still plays an old AI-made clip: build it with A29, before Rho Aias.
+His voice is still missing; if the file isn't in `inbox/shirou/`, build without it and say so. **Never open or use the undressed body in
 `inbox/shirou`.**
 
 **A31, A32.** The owner's words of 24 December: Phainon "still holding his sword backwards in light and in heavy it doesn't look good with
@@ -130,6 +138,7 @@ transition, on the morning page. Known gaps to include. U2: the hard cuts from t
 (`game/battle/battle.gd`, about lines 3420 to 3431). U6: the pause screen shows no squad portraits and no wave number, and the music
 doesn't change. U7: the wave reward and the replacement pick are plain buttons with sizes typed into the code (`game/battle/battle.gd`
 about lines 3150 and 3311, `battle.tscn:193-372`), with no entrance; they need the shared look and their numbers moved into `content/`.
+Also the words and numbers that overlap faces or panels in Mash's and Madara's moves (`docs/morning/2026-12-29.md`).
 
 **MO5.** `tools/move_video.sh` gets a plain mode (fixed camera, no effects, no on-screen display), a contact sheet (one picture with the
 key moments side by side), and before and after films at the same size and pictures per second. Describe it in `docs/testing.md` and in
@@ -142,7 +151,8 @@ a battle, afterwards "she just hits normally her big bomb without the joke".
 **L22.** The doubts are in `docs/morning/2026-12-29.md` ("Real sounds for heroes and enemies", "Real sounds in the menus"). At most 8
 questions to Gemini.
 
-**L23.** Through `tools/heavy.sh`, on the graphics card, one at a time. Report pictures per second and the worst single picture for each.
+**L23.** Also: measure the hitch in Archer's ultimate again in a real window, and check whether the boss's close shot cuts off the
+heads of other heroes. Through `tools/heavy.sh`, on the graphics card, one at a time. Report pictures per second and the worst single picture for each.
 Change something only where a battle drops under 60.
 
 **L24.** `docs/plans/living-faces.md` and `docs/research/faces/hero-face-inventory.md`.

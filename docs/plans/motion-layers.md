@@ -2,7 +2,7 @@
 
 > **Read this first.** The owner's plan of 30 December for the "not quite natural" look of our moves. Instead of asking for each move to be
 > "more natural", we build three reusable layers once and use them on every hero. Madara is the test hero. The queue rows are MO1 to MO7
-> in `docs/queue.md`. Nothing is built yet.
+> in `docs/queue.md`. The audit is done and changed the plan: the hair and cloth layer already exists and needs tuning, not building.
 
 ## The idea in one picture
 
@@ -18,8 +18,8 @@ Camera, effects and sound stay their own work (`docs/animation/flow-and-impact.m
 
 ## Rules for whoever builds it
 
-1. **Look first.** The game already moves the coats and skirts of some heroes (`game/battle/combatant_view.gd`,
-   `game/content_types/skirt_physics_data.gd`). Build on that. Never a second system beside it.
+1. **Build on what exists.** Hair and cloth already move through `game/battle/combatant_view.gd` and the per-hero files
+   `content/presentation/<hero>_cloth.tres`. Never a second system beside it, and no AnimationTree.
 2. **Spring bones do not fix a stiff body.** Stiff shoulders, robot arms and bad weight are layer 1 problems and go to the move's builder.
 3. **No sine waves on the spine.** Breathing is a small hand-made clip in which chest, shoulders and upper back move together. A move
    that has its own breath (Madara inhaling before the fire) switches the breathing layer off for that time.
@@ -42,17 +42,35 @@ For every important move the builder makes four things (the tool work is queue r
 4. A short written check: does the chest lead, do the shoulders join in, does the head move naturally on the spine, do hair and cloth
    lag and settle, is anything passing through the body or snapping.
 
+## What the audit found (30 December), and how it changes the plan
+
+The full page is `docs/research/results/32-motion-layers-audit.md`. In short:
+
+- **Layer 3 is already in the game.** Nine heroes have spring bones today, built by `game/battle/combatant_view.gd` as one
+  `SpringBoneSimulator3D` from a settings file per hero (`content/presentation/<hero>_cloth.tres`, type `skirt_physics_data.gd`). Madara
+  has 22 chains (capes and hair). They freeze during a hit freeze and reset when a hero jumps to a new place. So the job is to **tune and
+  complete** it, not to build it.
+- **What it lacks.** Swings carry over from one move into the next (no reset or settle between moves). Wind is 0 for everyone, so nothing
+  ever gets a push. Many chains are left rigid: Madara's armour plates, seven of Welt's coat chains and his hair, much of Archer's,
+  Saber's and Gilgamesh's hair. An earlier study's advice was never built: a limit on how fast a chain may turn (so short hair can't flip
+  over), and stiffness set by bone length. Nobody has compared the springs at 30 pictures a second, at 60, and in the live game.
+- **Rigid heroes** (no hair or cloth bones at all): Shirou, Kenshiro, and Jotaro's hair. They need bones added in Blender first (row M11).
+  Gintoki, Sonic, Star Platinum and the Raiden Shogun skin have chains that nothing moves yet.
+- **Layer 2 must not use an AnimationTree.** The game plays clips through one `AnimationPlayer` everywhere, and a tree would mean
+  reworking it. The small route: one new "modifier" (code that adjusts bones after the clip) that adds the breathing clip, placed before the
+  cloth step, and moved only by the fighter's own clock. Madara's idle already has breathing baked in, so the layer must not double it.
+
 ## The steps
 
 | Step | What | Done when |
 |---|---|---|
-| MO1 | Audit: every hero's skeleton, which hair and cloth chains exist, what the game already does, how clips are played and reset | The page `docs/research/results/32-motion-layers-audit.md` lists every hero with exact bone names, and the risks |
-| MO2 | Madara test: spring bones on his real chains, in a plain test scene (idle, head turn, sudden stop, body turn; fixed camera, no effects) | A film shows hair and cloth lagging and settling, nothing passes through his body, nothing wobbles on, and two playbacks match |
-| MO3 | Make it reusable: a per-hero settings file, resets, the fighter clock, tests. Prove it on a second hero | The second hero works by adding one data file, with no new code |
-| MO4 | The breathing and posture layer, with an off switch per move | Idle shows a breath that chest and shoulders share; a move can switch it off; a test covers both |
+| MO1 | Audit | Done: `docs/research/results/32-motion-layers-audit.md` |
+| MO2 | Madara: a plain test scene (idle, head turn, sudden stop, body turn; fixed camera, no effects), then tune his 22 chains in it, give his armour plates a small stiff swing, add the turn-speed limit, and compare 30, 60 and live | A film shows hair and capes lagging and settling with one small overshoot, nothing passes through his body, nothing flips, and the three speeds look the same |
+| MO3 | The shared part: what happens between moves (settle, don't carry a wild swing over), a push that a move can give cloth (a blast, a landing), stiffness by bone length, tests. Then Welt as the second hero: his coat and hair, of which only one chain moves today | Welt works by editing his data file alone, and every existing test still passes |
+| MO4 | The breathing and posture layer as one modifier before the cloth step, with an off switch per move and per idle | A held pose in a move shows a breath that chest and shoulders share; Madara's idle doesn't breathe twice; a test covers the switch and the hit freeze |
 | MO5 | Review tools: plain film, contact sheet, matching before and after films | One command makes all of them for any move |
 | MO6 | Madara's light (the great fire) in four films: clip alone, plus springs, plus breathing, the full move | The four films sit side by side on the morning page |
-| MO7 | Every other hero, one row each, golden battle heroes first | Each hero's film shows the layers working, and nothing broke in their moves |
+| MO7 | Every other hero, one row each: chains that are still rigid, then tuning. Golden battle heroes first (Archer, Alice), then Saber, Gilgamesh, Mydei, Phainon, Mash, Jotaro's coat and Star Platinum, Gintoki, Sonic | Each hero's plain film shows the layers working, and nothing broke in their moves |
 
 ## What this will not do
 
