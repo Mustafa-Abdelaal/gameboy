@@ -22,6 +22,11 @@ extends Resource
 @export var wind: Vector3 = Vector3.ZERO
 ## How fast the wind swings in and out, in swings per second (a sine). 0 = a steady wind.
 @export var wind_sway_hz: float = 0.0
+## The pictures a second the chains' stiffness, drag and gravity are meant for. Above 0 the cloth swings the same at any
+## picture rate and in slow motion (ClothPace). 0 = the engine's own way: the same numbers swing more at 30 than at 144.
+@export var reference_rate: float = 0.0
+## The fastest a bone of a chain may turn, in degrees per second, so short hair cannot flip over. 0 = no limit.
+@export var max_turn_speed: float = 0.0
 ## One entry per leg capsule, a Dictionary with keys: bone (bone name), radius, height (meters),
 ## offset (Vector3, from the bone origin; along the bone's own axis for the middle of the limb).
 @export var colliders: Array[Dictionary] = []
@@ -61,6 +66,8 @@ func validate() -> Array[String]:
 		out.append("skirt physics: center '%s' is not one of %s" % [center, CENTERS])
 	if wind_sway_hz < 0.0:
 		out.append("skirt physics: wind_sway_hz must not be negative")
+	if reference_rate < 0.0 or max_turn_speed < 0.0:
+		out.append("skirt physics: reference_rate and max_turn_speed must not be negative")
 	for c in colliders:
 		for key in ["bone", "radius", "height", "offset"]:
 			if not c.has(key):

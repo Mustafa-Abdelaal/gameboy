@@ -19,6 +19,8 @@ var _freeze_pace := 0.0  # the share of its own pace the body keeps meanwhile: 0
 var _time_factor := 1.0  # this fighter's own clock: 1 normal, below 1 slowed, 0 stopped
 var _stopped := false  # the whole world stands still for this fighter (WorldStop), whatever its factor is
 var _cloth_sim: SpringBoneSimulator3D  # the coat/skirt springs, or null
+var _cloth_pace: ClothPace  # keeps the springs the same at any picture rate, or null (SkirtPhysicsData.reference_rate)
+var _cloth_limit: LimitAngularVelocityModifier3D  # how fast a cloth bone may turn, or null (max_turn_speed)
 var _cloth_time := 0.0  # this fighter's own clock for the wind sway, advanced by tick()
 var _skeleton: Skeleton3D  # the model's skeleton (first one), driven by hand with the clip
 var _companion: CompanionView  # the skin's second model, or null
@@ -136,8 +138,9 @@ const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
-## worn things, a steered weapon, closed hands, and the cloth springs last (so cloth reacts to the final body pose).
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth"]
+## worn things, a steered weapon, closed hands, and the cloth springs last (so cloth reacts to the final body pose)
+## with the limit on how fast they turn.
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth", &"cloth_limit"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -346,6 +349,32 @@ func _add_skirt_physics(model: Node3D) -> void:
 		cap.radius = c["radius"]
 		cap.height = c["height"]
 		cap.position_offset = c["offset"]
+	_cloth_pace = ClothPace.create(sim, data) if data.reference_rate > 0.0 else null
+	_cloth_limit = _make_cloth_limit(skeleton, data) if data.max_turn_speed > 0.0 else null
+
+
+## The limit on how fast a bone of the cloth may turn, after the springs.
+func _make_cloth_limit(skeleton: Skeleton3D, data: SkirtPhysicsData) -> LimitAngularVelocityModifier3D:
+	var limit := LimitAngularVelocityModifier3D.new()
+	limit.name = "ClothTurnLimit"
+	limit.max_angular_velocity = deg_to_rad(data.max_turn_speed)
+	_add_bone_helper(skeleton, limit, &"cloth_limit")
+	limit.chain_count = data.chains.size()
+	for i in data.chains.size():
+		if skeleton.find_bone(data.chains[i]["root"]) >= 0 and skeleton.find_bone(data.chains[i]["end"]) >= 0:
+			limit.set_root_bone_name(i, data.chains[i]["root"])
+			limit.set_end_bone_name(i, data.chains[i]["end"])
+	return limit
+
+
+## The cloth starts again from the pose of the clip: a teleport must not fling it.
+func _reset_cloth() -> void:
+	if _cloth_sim != null:
+		_cloth_sim.reset()
+	if _cloth_pace != null:
+		_cloth_pace.reset()
+	if _cloth_limit != null:
+		_cloth_limit.reset()
 
 
 ## Adds a bone helper (a skeleton modifier) of `kind` (one of BONE_HELPER_ORDER) under `skeleton`,
@@ -1504,6 +1533,8 @@ func tick(dt: float) -> void:
 	_advance_wind(step)
 	if _head_look != null:
 		_head_look.living = _face != null and _face.is_held() and not _defeated
+	if _cloth_pace != null:
+		_cloth_pace.prepare(step)
 	if _skeleton != null:
 		_skeleton.advance(step)
 	if _trail != null:
@@ -1791,8 +1822,7 @@ func _turn_at(frame: float) -> float:
 func _forget_motion() -> void:
 	if _trail != null:
 		_trail.clear()
-	if _cloth_sim != null:
-		_cloth_sim.reset()
+	_reset_cloth()
 
 
 func _set_path_offset(offset: Vector3) -> void:
@@ -2101,8 +2131,7 @@ func place(at: Vector3, look_target: Vector3) -> void:
 		_trail.clear()  # a teleport: no ribbon from the old spot
 		_trail.set_emitting(false)
 	look_at(Vector3(look_target.x, at.y, look_target.z), Vector3.UP)
-	if _cloth_sim != null:
-		_cloth_sim.reset()  # a teleport: the cloth must not fly from the old spot
+	_reset_cloth()
 
 
 ## Sets the size of the whole view (back-row heroes are a little smaller).
