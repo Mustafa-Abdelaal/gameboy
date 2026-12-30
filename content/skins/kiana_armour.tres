@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="Resource" path="res://content/skins/kiana_default.tres" id="base"]
+[ext_resource type="PackedScene" path="res://assets/characters/kianahi2/kianahi2_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/kianahi2_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/toon/kianahi2_toon.tres" id="skin_toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"kiana_armour"
+display_name = "Kiana (Armour)"
+base = ExtResource("base")
+model_scene = ExtResource("m")
+skirt_physics = ExtResource("cloth")
+toon_preset = ExtResource("skin_toon")

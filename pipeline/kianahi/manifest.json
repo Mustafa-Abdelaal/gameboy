@@ -35,5 +35,25 @@
   },
   "effect_style": "",
   "clips": {},
-  "overrides": {}
+  "overrides": {},
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "kianahi_ponytail_01_JNT",
+    "kianahi_ponytail_02_JNT",
+    "kianahi_ponytail_03_JNT",
+    "kianahi_ponytail_04_JNT",
+    "kianahi_ponytail_05_JNT",
+    "kianahi_ponytail_06_JNT",
+    "kianahi_ponytail_07_JNT",
+    "kianahi_cloak_l_01_JNT",
+    "kianahi_cloak_l_02_JNT",
+    "kianahi_cloak_l_03_JNT",
+    "kianahi_cloak_l_04_JNT",
+    "kianahi_cloak_r_01_JNT",
+    "kianahi_cloak_r_02_JNT",
+    "kianahi_cloak_r_03_JNT",
+    "kianahi_cloak_r_04_JNT"
+  ]
 }

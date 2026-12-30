@@ -22,6 +22,21 @@
         "pipeline/kianahi/work/kianahi_prep.fbx",
         "pipeline/kianahi/work/kianahi_prep.prep.json"
       ]
+    },
+    "style": {
+      "done_at": "2026-12-30 08:28:54",
+      "seconds": 42.7,
+      "outputs": [
+        "pipeline/kianahi/work/kianahi_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-30 08:31:05",
+      "seconds": 130.5,
+      "outputs": [
+        "assets/characters/kianahi/kianahi.glb",
+        "assets/characters/kianahi/kianahi.glb.import"
+      ]
     }
   }
 }
