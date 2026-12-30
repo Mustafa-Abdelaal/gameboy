@@ -425,3 +425,12 @@ Done when: stills of the same turn after a key press and after a gamepad press.
 - U2 run 1 (30 December): the light pool's radius is 2.5 m (`pool_metres`), for the 5 m width the spec asks for. The change
   between menu screens got its own small times in `content/ui/ui_style.tres` (group "Drift"): 0.12 s out, 0.012 s between
   pieces, 0.30 s for a piece to come in, so all is still by 0.75 s.
+- U2 run 2 (30 December), jobs 4 to 9. The small faults run 1 left are fixed: smaller, calmer stars; the big name is now part of
+  the 3D place, so it stands behind the hero; the horizon fades into the sky; the team select spot moved to (-0.29, 0.5, 5.3) so the
+  whole hero is free of the squad row; heroes with no portrait get their element's colour.
+  Job 4 done (the dim sheet is replaced by blur; blur numbers in `ui_style.tres`, group "Blur").
+  Job 5 partly: two-layer confirm and the music dip are in; the quiet hum under the main menu was not tried, and no film with
+  sound was made or measured (the menu film tool records pictures only).
+  Job 6 partly: panels and buttons have no frames, the information panel fades towards the hero, and only Start battle and Wear
+  are filled. Left out: the 1 px lines between rows, and icons on the plain buttons.
+  Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 done. Job 9 done (the picture fades up from black).
