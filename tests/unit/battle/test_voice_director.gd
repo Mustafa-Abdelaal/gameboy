@@ -141,6 +141,120 @@ func test_a_fallen_hero_says_nothing() -> void:
 	assert_array(_played).is_empty()
 
 
+func _answer_rule(moment: StringName, answers: StringName, line: StringName, pause := 0.5) -> VoiceMomentRule:
+	var row := _rule(moment, 55)
+	row.answers = answers
+	row.line_moment = line
+	row.pause = pause
+	return row
+
+
+func _exchange_director() -> VoiceDirector:
+	var director := _director([_rule(&"battle_start", 60), _answer_rule(&"opening_answer", &"battle_start", &"battle_start"),
+		_answer_rule(&"boss_answer", &"entrance", &"battle_start"), _rule(&"turn_start", 1)])
+	director.stop = func() -> void: _sounding = &""
+	return director
+
+
+## Looks every tenth of a second; a line ends after one second.
+func _run(director: VoiceDirector, seconds: float) -> void:
+	var left := 1.0
+	for i in int(seconds * 10.0):
+		var before := _played.size()
+		director.step()
+		if _played.size() > before:
+			left = 1.0
+		_now += 0.1
+		left -= 0.1
+		if left <= 0.0:
+			_sounding = &""
+
+
+func test_the_second_hero_answers_after_the_first() -> void:
+	var director := _exchange_director()
+	var units: Array[Combatant] = [_hero("a", [&"battle_start"]), _hero("b", [&"battle_start"])]
+	director.offer_exchange(&"battle_start", units)
+	director.step()
+	var first := _sounding
+	assert_bool(director.offer(&"turn_start", _hero("c", [&"turn_start"]))).is_false()
+	director.step()
+	assert_array(_played).contains_exactly([first])  # never on top of the first
+	_sounding = &""
+	director.step()
+	_now += 0.4
+	director.step()
+	assert_int(_played.size()).is_equal(1)  # the pause
+	_now += 0.2
+	director.step()
+	var other := &"b_battle_start" if first == &"a_battle_start" else &"a_battle_start"
+	assert_array(_played).contains_exactly([first, other])
+
+
+func test_nobody_answers_without_a_second_speaker() -> void:
+	var director := _exchange_director()
+	var units: Array[Combatant] = [_hero("a", [&"battle_start"]), _hero("b", [])]
+	director.offer_exchange(&"battle_start", units)
+	_run(director, 5.0)
+	assert_array(_played).contains_exactly([&"a_battle_start"])
+
+
+func test_the_answer_to_the_boss_takes_a_line_not_said_yet_and_waits_for_him() -> void:
+	var director := _exchange_director()
+	var units: Array[Combatant] = [_hero("a", [&"battle_start"]), _hero("b", [&"battle_start"]), _hero("c", [&"battle_start"])]
+	director.offer_exchange(&"battle_start", units)
+	_run(director, 5.0)
+	_sounding = &"boss_in"
+	assert_bool(director.answer(&"entrance", &"boss_in", units)).is_true()
+	director.step()
+	assert_int(_played.size()).is_equal(2)
+	_sounding = &""
+	_run(director, 2.0)
+	assert_int(_played.size()).is_equal(3)
+	assert_bool(_played[2] != _played[0] and _played[2] != _played[1]).is_true()
+
+
+func test_an_ultimate_line_wins_and_a_late_answer_is_dropped() -> void:
+	var director := _exchange_director()
+	var units: Array[Combatant] = [_hero("a", [&"battle_start"])]
+	_sounding = &"boss_in"
+	director.answer(&"entrance", &"boss_in", units)
+	director.step()
+	_sounding = &"a_ult"
+	director.step()
+	assert_bool(director.skip_exchange()).is_true()  # the talk ends, the ultimate's line does not
+	assert_str(String(_sounding)).is_equal("a_ult")
+	director.answer(&"entrance", &"boss_in", units)
+	_sounding = &"boss_in"
+	director.step()
+	_sounding = &"a_ult"
+	_now += 20.0
+	director.step()
+	_sounding = &""
+	_run(director, 3.0)
+	assert_array(_played).is_empty()
+
+
+func test_a_skip_stops_the_line_and_ends_the_exchange() -> void:
+	var units: Array[Combatant] = [_hero("a", [&"battle_start"]), _hero("b", [&"battle_start"])]
+	for during_the_answer in [false, true]:
+		var director := _exchange_director()
+		_sounding = &""
+		_played = []
+		director.offer_exchange(&"battle_start", units)
+		director.step()
+		if during_the_answer:
+			_sounding = &""
+			director.step()
+			_now += 0.6
+			director.step()
+		var said := _played.size()
+		assert_bool(director.skip_exchange()).is_true()
+		assert_str(String(_sounding)).is_equal("")
+		_run(director, 5.0)
+		assert_int(_played.size()).is_equal(said)
+		assert_bool(director.skip_exchange()).is_false()
+
+
 func test_the_games_rules_are_valid() -> void:
 	var rules := Content.registry.voice_rules()
 	assert_array(Array(rules.validate())).is_empty()
