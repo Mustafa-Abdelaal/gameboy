@@ -431,6 +431,8 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 4 done (the dim sheet is replaced by blur; blur numbers in `ui_style.tres`, group "Blur").
   Job 5 partly: two-layer confirm and the music dip are in; the quiet hum under the main menu was not tried, and no film with
   sound was made or measured (the menu film tool records pictures only).
-  Job 6 partly: panels and buttons have no frames, the information panel fades towards the hero, and only Start battle and Wear
+  Job 6 partly: the leaning buttons have no box (plain buttons and panels keep their frames), the information panel fades towards the hero, and only Start battle and Wear
   are filled. Left out: the 1 px lines between rows, and icons on the plain buttons.
-  Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 done. Job 9 done (the picture fades up from black).
+  Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
+  through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
+  and never reached the result screen. Job 9 done (the picture fades up from black).
