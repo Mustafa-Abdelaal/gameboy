@@ -28,6 +28,8 @@ All positions are metres in the prepared model: x = her left, y = behind her, z 
                or none of these: follows the body like the default. Plus "smooth": rounds of evening out.
                A chain may have "hang": a second path, the way it hangs at rest when the model shows it flying in the wind.
   shrink       [{"pieces": [..], "about": [x, y, z], "by": 0.7}]: makes a very big cape smaller (give its chain the same way).
+  hide         [{"pieces": [..], "box": .., "under": [cloth pieces], "within": 0.04, "rings": 1}]: takes out skin that lies less than
+               "within" metres under that cloth, so it can never come through; "rings" rows of faces stay along the cloth's edge.
   colours      piece -> [r, g, b] for a piece without a picture that came out plain white. drop_pieces: left out.
   template     a rigged glb whose T-pose gives the pose at rest of arms, hands and legs (default: Kiana's), because the shared
                clips count from there. The surface itself stays bound in the pose it was modelled in.
@@ -40,9 +42,11 @@ import os
 import struct
 import sys
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -783,6 +787,32 @@ def measure(m, recipe):
         print("SLICE z %.2f  %s" % (z, " | ".join(parts)))
 
 
+def hide(m, rule):
+    """Takes out the faces of skin that cloth covers. The points stay, so every number in the lists stays right."""
+    cover = m.t[np.isin(m.piece[m.t[:, 0]], rule["under"])]
+    tree = BVHTree.FromPolygons(m.v.tolist(), cover.tolist())
+    out = m.outward()
+    under = np.zeros(len(m.v), bool)
+    for i in np.flatnonzero(m.select(rule)):
+        under[i] = tree.ray_cast(Vector(m.v[i] - out[i] * 0.002), Vector(out[i]), rule.get("within", 0.04))[0] is not None
+    a = m.weld[m.t]
+    keep = np.zeros(m.weld.max() + 1, bool)
+    keep[m.weld[~under]] = True
+    for _ in range(rule.get("rings", 1)):
+        keep[a[keep[a].any(1)]] = True
+    gone = 0
+    for i in rule["pieces"]:
+        mesh = m.objs[i].data
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        faces = [f for f in bm.faces if not any(keep[m.weld[m.start[i] + v.index]] for v in f.verts)]
+        gone += len(faces)
+        bmesh.ops.delete(bm, geom=faces, context="FACES_ONLY")
+        bm.to_mesh(mesh)
+        bm.free()
+    print("HIDE %d faces under the cloth" % gone)
+
+
 def main():
     args = pc.script_args(__doc__)
     cid = args[0]
@@ -805,6 +835,8 @@ def main():
             mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb, 1)
             slot.material = mat
     bones, w = build_weights(m, recipe, j, chains)
+    for rule in recipe.get("hide", []):
+        hide(m, rule)
     m.joints = j
     m.lowest = np.isin(m.piece, m.near)
     turns = rest_turns(j, template_joints(recipe.get("template", TEMPLATE)))

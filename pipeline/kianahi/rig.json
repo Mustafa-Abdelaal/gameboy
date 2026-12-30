@@ -208,8 +208,8 @@
  ],
  "spread": 1.0,
  "bone_pull": {
-  "LeftShoulder": 1.7,
-  "RightShoulder": 1.7,
+  "LeftShoulder": 1.5,
+  "RightShoulder": 1.5,
   "Neck": 1.1,
   "LeftArm": 1.15,
   "RightArm": 1.15
@@ -448,5 +448,31 @@
   "24": "kianahi_hair_ponytail",
   "25": "kianahi_boots",
   "26": "kianahi_buckles_b"
- }
+ },
+ "hide": [
+  {
+   "pieces": [
+    6,
+    21,
+    23
+   ],
+   "box": [
+    [
+     null,
+     null,
+     0.8
+    ],
+    [
+     null,
+     null,
+     1.4
+    ]
+   ],
+   "under": [
+    17
+   ],
+   "within": 0.05,
+   "rings": 1
+  }
+ ]
 }
