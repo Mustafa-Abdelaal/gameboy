@@ -29,7 +29,7 @@ is FOR OWNER, DONE or LOCKED.
 | MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | FOR OWNER (joined; watch the before and after films on the morning page) | Opus | goes first |
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | FOR OWNER (joined, watch the cloth films) | Opus | after MO2; leftover for MO7: Welt's coat rises for 0.2 s in his fast spin |
 | MO4 Breathing and posture layer with an off switch per move | FOR OWNER (joined 30 Dec; on for Welt's and Gintoki's light, Kenshiro's idle and victory; the other idles already breathe) | Opus | after MO3 |
-| MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
+| MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Haiku | Only ONE film is missing: his light with the springs off (`madara_cloth_before.mp4` stops before it). Springs on: `madara_cloth_after2.mp4` from about 18 s. Full move: `madara_light_in_battle.mp4`. Breathing: no film, he has no breath row, so it would look the same. All in `reports/morning/2026-12-31/` |
 | MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed` |
 
 ### Animation (two places beside the motion system, different heroes)
