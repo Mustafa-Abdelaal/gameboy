@@ -55,8 +55,8 @@ CAMERA = {
         (RUNS + 20, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
         (RUNS + 38, HIS, dict(back=-1.4, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), IN_OUT),
         (CAP, HIS, dict(back=-1.2, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), LINEAR),
-        (CAP + 1, HIS, dict(back=-2.2, side=1.45, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
-        (ENDS, HIS, dict(back=-2.05, side=1.35, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
+        (CAP + 1, HIS, dict(back=-2.2, side=-1.3, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
+        (ENDS, HIS, dict(back=-2.05, side=-1.2, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
     ],
 }
 
@@ -188,7 +188,7 @@ def smear():
 
 def blow_light():
     node("Lamp", "OmniLight3D", transform="Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.4, 0.7)", light_color="Color(0.8, 0.72, 1, 1)", light_energy=0.0, omni_range=4.0, light_specular=0.4)
-    track("Lamp:light_energy", 0, (0, 6.0), (3, 4.0), (7, 1.6), (40, 0))
+    track("Lamp:light_energy", 0, (0, 5.0), (3, 3.0), (7, 0.9), (40, 0))
     scene("blow_light", 40 / FPS)
 
 
@@ -203,8 +203,13 @@ def shown(card, name, seconds, attach, offset=(0, 0, 0)):
 NEAR = 0.34  # the ready-made burst is drawn for the battle's far camera; these hang for a second, three metres away
 
 
+LASTS = 3.0  # the stopped world catches an effect 0.12 s after its start; the ready-made burst lives 0.15 s, so it would hang there almost gone
+
+
 def near_burst():
     text = (SHOW / "fx_presets/ink_burst.tres").read_text().replace('id = &"ink_burst"', 'id = &"ink_burst_near"')
+    text = re.sub(r"(?m)^life = ([\d.]+)$", lambda m: "life = %.4f" % (float(m[1]) * LASTS), text)
+    text = re.sub(r"(?m)^lamp_energy = .*$", "lamp_energy = 0.5", text)  # nine of these lamps hang at once
     write(SHOW / "fx_presets/ink_burst_near.tres", re.sub(r'(script = ExtResource\("look"\)\nid = [^\n]*\n)', r"\g<1>scale = %s\n" % NEAR, text, count=1))
 
 
@@ -223,10 +228,10 @@ FIST, FRONT = 1.3, -0.3  # metres over the floor, and from the middle of the ene
 SCHEDULES = {
     "jotaro_ultimate_light": (SEEN, [shown(SEEN, "stand_light", (STOP + 8 - SEEN) / FPS, ACTOR)]),
     "jotaro_ultimate_world": (VEIL_FROM, [shown(VEIL_FROM, "world_stands", (VEIL_END - VEIL_FROM) / FPS, CAMERA_AT, (0, 0, -0.5))]),
-    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "S", "ink", "heavy", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
+    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "S", "ink", "light", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.6))]
                               + [e for i, (card, (up, near)) in enumerate(zip(BARRAGE, SPOTS))
-                                 for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.25)))]
-                              + [burst(LAST, "L", "violet", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "XL", "ink", "light", (-0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
+                                 for e in (burst(card, "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.6)))]
+                              + [burst(LAST, "L", "ink", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "M", "violet", "light", (0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
     "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5)), dust(RUNS + 6, "L"), dust(RUNS + 30, "M")]),
 }
 
@@ -322,8 +327,8 @@ face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
 gust = lambda way, amount, frames, who=1: 'name = &"%s"\namount = %s\nwho = %d\nframes = %d' % (way, amount, who, frames // 2)
 half = lambda card: ("%.1f" % ((card - FIRST) / 2)).replace(".0", "")  # companion lines count 30 a second from the first hit
 ALLIES = "who = 0\nallies = true"
-STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 0.9" % half(-130),
-               "%s stay front_of_target 0.9" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
+STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 2.2" % half(-131), "%s go front_of_target 1.25" % half(-130),
+               "%s stay front_of_target 1.25" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
 CUES = [
     (BEGIN, "takeover", MOVE, ""), (BEGIN, "music", MOVE, name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.5", "back 0.3")' % ((RUNS - BEGIN) // 2)),
     (BEGIN, "clip", MOVE, name("custom/Jotaro_Ultimate_TheWorld")),

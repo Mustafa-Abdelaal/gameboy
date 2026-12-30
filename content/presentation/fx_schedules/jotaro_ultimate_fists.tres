@@ -13,7 +13,7 @@ palette = &"ink"
 size = &"S"
 direction = &"auto"
 at = "contact"
-weight = &"heavy"
+weight = &"light"
 on = &"floor"
 offset = Vector3(0, 1.3, -0.3)
 
@@ -23,14 +23,14 @@ start = 0.0000
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0, 1.25, 0.25)
+offset = Vector3(0, 1.25, 0.6)
 
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 start = 0.3333
 preset = &"ink_burst_near"
 palette = &"ink"
-size = &"M"
+size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
@@ -43,7 +43,7 @@ start = 0.3333
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.05, 1.442, 0.25)
+offset = Vector3(0.05, 1.442, 0.6)
 
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
@@ -63,7 +63,7 @@ start = 0.4000
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.1, 1.0899999999999999, 0.25)
+offset = Vector3(0.1, 1.0899999999999999, 0.6)
 
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
@@ -83,14 +83,14 @@ start = 0.4667
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.0, 1.29, 0.25)
+offset = Vector3(0.0, 1.29, 0.6)
 
 [sub_resource type="Resource" id="e8"]
 script = ExtResource("entry")
 start = 0.5333
 preset = &"ink_burst_near"
 palette = &"violet"
-size = &"M"
+size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
@@ -103,7 +103,7 @@ start = 0.5333
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.1, 1.554, 0.25)
+offset = Vector3(0.1, 1.554, 0.6)
 
 [sub_resource type="Resource" id="e10"]
 script = ExtResource("entry")
@@ -123,7 +123,7 @@ start = 0.6000
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.05, 0.962, 0.25)
+offset = Vector3(0.05, 0.962, 0.6)
 
 [sub_resource type="Resource" id="e12"]
 script = ExtResource("entry")
@@ -143,14 +143,14 @@ start = 0.6667
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.13, 1.4100000000000001, 0.25)
+offset = Vector3(0.13, 1.4100000000000001, 0.6)
 
 [sub_resource type="Resource" id="e14"]
 script = ExtResource("entry")
 start = 0.7333
 preset = &"ink_burst_near"
 palette = &"ink"
-size = &"M"
+size = &"S"
 direction = &"auto"
 at = "contact"
 weight = &"light"
@@ -163,13 +163,13 @@ start = 0.7333
 scene = ExtResource("fist_smear")
 seconds = 0.4000
 attach = 1
-offset = Vector3(0.05, 1.21, 0.25)
+offset = Vector3(0.05, 1.21, 0.6)
 
 [sub_resource type="Resource" id="e16"]
 script = ExtResource("entry")
 start = 1.2667
 preset = &"ink_burst_near"
-palette = &"violet"
+palette = &"ink"
 size = &"L"
 direction = &"auto"
 at = "contact"
@@ -181,13 +181,13 @@ offset = Vector3(0, 1.34, -0.3)
 script = ExtResource("entry")
 start = 1.2667
 preset = &"ink_burst_near"
-palette = &"ink"
-size = &"XL"
+palette = &"violet"
+size = &"M"
 direction = &"auto"
 at = "contact"
 weight = &"light"
 on = &"floor"
-offset = Vector3(-0.1, 1.34, -0.3)
+offset = Vector3(0.1, 1.34, -0.3)
 
 [sub_resource type="Resource" id="e18"]
 script = ExtResource("entry")
