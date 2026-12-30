@@ -483,7 +483,7 @@ func _arm(side: String, f: float, pick: Dictionary) -> void:
 	_set_turn(side + "LowerArm", two[1] * Basis(way, bent.y * 0.6))
 	var turned := hand.basis * rest[_b(side + "Hand")].basis.inverse()
 	if bent.x > WRIST_MOST:
-		var straight := two[1] * Basis(way, bent.y)
+		var straight: Basis = two[1] * Basis(way, bent.y)
 		turned = Basis(straight.get_rotation_quaternion().slerp(turned.get_rotation_quaternion(), WRIST_MOST / bent.x))
 	_set_turn(side + "Hand", turned)
 
