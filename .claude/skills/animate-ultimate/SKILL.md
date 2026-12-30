@@ -118,6 +118,11 @@ After all files, write one line for each `MUST_READ_AS` point and each `MUST_NOT
 
 Too small to judge: `tools/ult/ult.sh <id> watch --frames=-142,-30,2` saves those card frames bigger.
 
+**Film sizes.** `watch` already films small; run it as written. Any other film you make for a review round (for the video judge, or to
+check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for example
+`FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <abs>.avi <id> ultimate 1.0 16`. Only the final film for the owner in
+`reports/morning/<date>/` is full size: the same command without `FILM_SIZE=small`, made once, after the last round.
+
 ## Step 5. Fix, then film again (only after a `no`)
 
 Do what its `FIX` line says; no fix there: look in [failures](references/failures.md).

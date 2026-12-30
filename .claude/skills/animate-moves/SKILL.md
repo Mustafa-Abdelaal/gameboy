@@ -63,6 +63,11 @@ foot, camera): the form stays as it is, it costs no fix round, you do nothing. R
 Another clip for a beat (only when symptoms.md or a `Next:` says so): `tools/anim/move.sh <id> find <form>` lists them with
 numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
 
+**Film sizes.** The test film inside `build` is already small; run the command as written. Any other film you make for a review round
+(for the video judge, or to check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for
+example `FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <abs>.avi <id> basic 1.0 8`. Only the final film for the owner
+in `reports/morning/<date>/` is full size: the same command without `FILM_SIZE=small`, made once, at the end.
+
 ## Step 3. Look
 
 Open **every** `PICTURE` it lists with Read. Rows of the try pictures: front, side, what the player sees. The film strip

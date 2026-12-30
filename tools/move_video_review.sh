@@ -3,8 +3,8 @@
 # The name starts with move_video on purpose: tools/heavy.sh counts it as a film.
 #
 # Usage: tools/heavy.sh tools/move_video_review.sh <out_dir> <hero> <move> [<hero> <move> ...] [options]
-#   options are those of tools/move_video.sh: --enemy=<id>, --fps=30 (default 60), --enemyhp=1, --plain-yaw=<deg>,
-#   --plain-zoom=<x> (the last two change only the plain film)
+#   options are those of tools/move_video.sh: --enemy=<id>, --fps=30|60 (default 60), --enemyhp=1, --plain-yaw=<deg>,
+#   --plain-zoom=<x> (the last two change only the plain film). FILM_SIZE=small in front: 960x540, default 30 (review rounds).
 # Writes <out_dir>/<hero>_<move>_{clean,plain}.{mp4,moments.json} and <hero>_<move>_sheet.png.
 # Before and after a change (no Godot, run it directly):
 #   tools/move_sheet.sh compare <before>.mp4 <after>.mp4 <out>.mp4
@@ -12,6 +12,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 usage() { sed -n '2,11p' "${BASH_SOURCE[0]}" >&2; exit 2; }
 POS=(); OPTS=(); FPS="--fps=60"
+[[ "${FILM_SIZE:-}" == small ]] && FPS="--fps=30"
 for arg in "$@"; do
   case "$arg" in
     --fps=*) FPS="$arg" ;;
