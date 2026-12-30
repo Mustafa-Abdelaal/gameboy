@@ -157,3 +157,5 @@ func _follow() -> void:
 		var feet := _place.screen_point(_config.places[i])
 		_spots[i].position = feet + Vector2(-_spots[i].size.x / 2.0,  # tune-ok
 				style.lineup_name_gap + style.lineup_name_size - _spots[i].size.y)
+		# Never off the screen: a small window, or a screen shown beside the camera's own window.
+		_spots[i].position = _spots[i].position.clamp(Vector2.ZERO, (size - _spots[i].size).max(Vector2.ZERO))
