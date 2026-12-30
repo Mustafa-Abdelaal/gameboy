@@ -1,0 +1,78 @@
+{
+ "defaults": {
+  "size": 2048,
+  "yaw": -10,
+  "pitch": -6,
+  "zoom": 0.75,
+  "t": 0.5,
+  "key": [
+   "#fff2ee",
+   0.55,
+   -22,
+   25
+  ],
+  "fill": [
+   "#8f9cff",
+   0.2,
+   -5,
+   -60
+  ],
+  "ambient": 0.25,
+  "rim": [
+   "#9fc4ff",
+   0.8,
+   -12,
+   148
+  ]
+ },
+ "shots": [
+  {
+   "aim": {
+    "LeftUpperArm": [
+     0.75,
+     -0.65,
+     -0.1
+    ],
+    "LeftLowerArm": [
+     -0.8,
+     -0.55,
+     0.15
+    ],
+    "LeftHand": [
+     -0.7,
+     -0.7,
+     0.1
+    ],
+    "RightUpperArm": [
+     -0.5,
+     -0.85,
+     0.1
+    ],
+    "RightLowerArm": [
+     -0.8,
+     -0.25,
+     0.5
+    ],
+    "RightHand": [
+     -0.9,
+     0,
+     0.4
+    ]
+   },
+   "weapon_move": [
+    -0.1,
+    0,
+    -0.1
+   ],
+   "weapon_turn": [
+    0,
+    10,
+    0
+   ],
+   "yaw": -22,
+   "face": "focused",
+   "roll": -4,
+   "out": "/tmp/claude-1000/s/991027893624/scratchpad/h8/mash_render.png"
+  }
+ ]
+}
