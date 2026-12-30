@@ -154,7 +154,18 @@ The stand-in for now is the old `Idle` clip.
 Japanese voices with English subtitles, as for the other heroes. Sonic is Junichi Kanemaru, Shadow is Koji Yusa.
 **Nobody has listened to these.** The words come from speech recognition, the times from it and from the pauses in the sound. "Sure"
 says how certain the words are. The English is our own translation of the Japanese, not the text of the English games.
-All files are in `inbox/Sonic/references/voice/`, times in seconds. Nothing is cut yet and nothing plays today.
+All files are in `inbox/Sonic/references/voice/`, times in seconds.
+
+**Cut on 2026-12-30:** all 16 lines of the two tables below (10 Sonic, 6 Shadow), in `assets/audio/sonic/voice/`, by
+`pipeline/sonic/voice/build.py`. Their data is in `content/audio/sounds/sonic.tres` and `content/audio/subtitles/sonic.tres`.
+Nothing plays them yet: Sonic has no skin, moves or timelines to ask for them.
+The cuts have **not** been checked with speech recognition yet: run `ears.py` on `assets/audio/sonic/voice/*.wav`. The times of the
+basic, light and other Smash lines sit in the pauses; the heavy and all Shadow cuts are rough (there are no clean pauses).
+
+**Effect sounds:** 27 files from Sonic Adventure 2 in `assets/audio/sonic/sfx/` (`pipeline/sonic/sounds.py`). The names were picked
+from the pack's file names, not by ear; lock-on is its "beep ding alert" and the flames are a stand-in of the same kind.
+**Still missing:** rising pitch for the ring chimes, the emerald notes and the repeated cross rushes (one file each; only the rev has
+three speeds), and any sound a person has confirmed.
 
 | When | Line | English subtitle | File and time | Sure |
 |---|---|---|---|---|
