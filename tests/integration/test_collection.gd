@@ -184,6 +184,7 @@ func test_the_weapons_tab_and_back_work_with_a_gamepad() -> void:
 	assert_bool((_screen.get_node("%Roster") as Control).visible).is_false()
 	var first := _focus()
 	assert_bool(_screen._weapon_buttons.values().has(first)).is_true()
+	await get_tree().process_frame  # the grid lays its tiles out
 	_key(KEY_D)
 	assert_object(_focus()).is_not_same(first)
 	_pad(JOY_BUTTON_LEFT_SHOULDER)
