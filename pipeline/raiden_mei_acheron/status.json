@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-30 12:21:48",
+      "seconds": 1.7,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-30 12:22:31",
+      "seconds": 45.0,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/work/inspect.json",
+        "pipeline/raiden_mei_acheron/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-30 12:22:37",
+      "seconds": 50.8,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/work/raiden_mei_acheron_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-30 12:22:38",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-30 12:33:05",
+      "seconds": 130.3,
+      "outputs": [
+        "assets/characters/raiden_mei_acheron/raiden_mei_acheron.glb",
+        "assets/characters/raiden_mei_acheron/raiden_mei_acheron.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-30 12:33:05",
+      "seconds": 130.6,
+      "outputs": [
+        "assets/characters/raiden_mei_acheron/raiden_mei_acheron_model.tscn"
+      ]
+    }
+  }
+}
