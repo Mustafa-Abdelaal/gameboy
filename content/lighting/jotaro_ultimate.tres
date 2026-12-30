@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LightingPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/lighting_preset.gd" id="1_lp"]
+
+[resource]
+script = ExtResource("1_lp")
+id = &"jotaro_ultimate"
+ambient_color = Color(0.5, 0.52, 0.66, 1)
+ambient_energy = 0.42
+sky_energy = 0.5
+key_color = Color(1, 0.96, 0.92, 1)
+key_energy = 1.0
+key_angle_degrees = Vector2(-48, -35)
+rim_color = Color(0.5, 0.42, 1, 1)
+rim_energy = 0.6
+rim_angle_degrees = Vector2(-22, 165)
+rim_specular = 0.0
+exposure = 0.85
+agx_white = 16.29
+agx_contrast = 1.35
+saturation = 1.0
+glow_intensity = 0.6
+glow_strength = 0.9
+glow_bloom = 0.05
+glow_hdr_threshold = 1.0
+blend_in_seconds = 0.25
+blend_out_seconds = 0.3

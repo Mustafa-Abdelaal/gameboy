@@ -26,9 +26,9 @@ BACK_R = (-0.34, -0.12, -0.1)                                    # the fist that
 def body(card, turn, lean, sink, forward, ease):
     """turn: chest to his own left (+) or right (-), in degrees, shared by hips, spine and chest."""
     key("Hips_pos", card, 0, -sink, forward, ease)
-    key("Hips", card, lean * 0.3, turn * 0.3, 0, ease)
-    key("Spine", card, lean * 0.4, turn * 0.3, 0, ease)
-    key("Chest", card, lean * 0.3, turn * 0.4, 0, ease)
+    key("Hips", card, lean * 0.3, turn * 0.45, 0, ease)
+    key("Spine", card, lean * 0.4, turn * 0.25, 0, ease)
+    key("Chest", card, lean * 0.3, turn * 0.3, 0, ease)
     key("Head", card, -lean * 0.6, -turn * 0.8, 0, ease)
 
 
@@ -104,14 +104,13 @@ for side in ("L", "R"):
     if side == "R":
         shapes += [[t(-175), "open"], [t(-134), "open"], [t(-132), "fist"]]
     keys[side + "_hand_shape"] = shapes + [[LENGTH, "fist"]]
-for rows in keys.values():
-    if rows[-1][0] < LENGTH:
-        rows.append([LENGTH, *rows[-1][1:]])
+for side in ("L", "R"):
+    keys[side + "_HandPos"].append([LENGTH, "free", "inout"])       # the builder adds the way back of every other part
 
 recipe = {
     "name": "StarPlatinum_TheWorld",
     "about": "Star Platinum in THE WORLD: one hand up until time stops, then one waiting punch, seven quick ones, a dead stop, and the last blow with the arm left out. Written by make_the_world.py; change that, not this.",
-    "length": LENGTH, "loop": False, "hold_end": True, "interp": "eased", "side": "right", "base": "stance_relaxed", "keys": keys}
+    "length": LENGTH, "loop": False, "hold_end": False, "interp": "eased", "side": "right", "base": "stance_relaxed", "keys": keys}
 out = pathlib.Path(__file__).with_name("StarPlatinum_TheWorld.json")
 out.write_text(json.dumps(recipe, indent=1).replace("\n    ", " ").replace("\n   ]", "]").replace("\n   ", "\n   ") + "\n")
 print(out, len(keys), "channels")

@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/jotaro/blow_light.tscn" id="blow_light"]
+[ext_resource type="PackedScene" path="res://assets/effects/jotaro/fist_smear.tscn" id="fist_smear"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+start = 0.0000
+preset = &"ink_burst"
+palette = &"ink"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"heavy"
+offset = Vector3(0, 0.02, 0)
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+start = 0.0000
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0, 1.25, 0.25)
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+start = 0.3333
+preset = &"ink_burst"
+palette = &"ink"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(0.0, 0.24, 0)
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+start = 0.3333
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.05, 1.442, 0.25)
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+start = 0.4000
+preset = &"ink_burst"
+palette = &"violet"
+size = &"S"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(0.05, -0.2, 0)
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("entry")
+start = 0.4000
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.1, 1.0899999999999999, 0.25)
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("entry")
+start = 0.4667
+preset = &"ink_burst"
+palette = &"ink"
+size = &"S"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(-0.05, 0.05, 0)
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+start = 0.4667
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.0, 1.29, 0.25)
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("entry")
+start = 0.5333
+preset = &"ink_burst"
+palette = &"violet"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(0.05, 0.38, 0)
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+start = 0.5333
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.1, 1.554, 0.25)
+
+[sub_resource type="Resource" id="e10"]
+script = ExtResource("entry")
+start = 0.6000
+preset = &"ink_burst"
+palette = &"ink"
+size = &"S"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(0.0, -0.36, 0)
+
+[sub_resource type="Resource" id="e11"]
+script = ExtResource("entry")
+start = 0.6000
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.05, 0.962, 0.25)
+
+[sub_resource type="Resource" id="e12"]
+script = ExtResource("entry")
+start = 0.6667
+preset = &"ink_burst"
+palette = &"violet"
+size = &"S"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(0.08, 0.2, 0)
+
+[sub_resource type="Resource" id="e13"]
+script = ExtResource("entry")
+start = 0.6667
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.13, 1.4100000000000001, 0.25)
+
+[sub_resource type="Resource" id="e14"]
+script = ExtResource("entry")
+start = 0.7333
+preset = &"ink_burst"
+palette = &"ink"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"light"
+offset = Vector3(0.0, -0.05, 0)
+
+[sub_resource type="Resource" id="e15"]
+script = ExtResource("entry")
+start = 0.7333
+scene = ExtResource("fist_smear")
+seconds = 0.4000
+attach = 1
+offset = Vector3(0.05, 1.21, 0.25)
+
+[sub_resource type="Resource" id="e16"]
+script = ExtResource("entry")
+start = 1.2667
+preset = &"ink_burst"
+palette = &"violet"
+size = &"L"
+direction = &"auto"
+at = "contact"
+weight = &"heavy"
+offset = Vector3(0, 0.04, 0)
+
+[sub_resource type="Resource" id="e17"]
+script = ExtResource("entry")
+start = 1.2667
+preset = &"ink_burst"
+palette = &"ink"
+size = &"XL"
+direction = &"auto"
+at = "contact"
+weight = &"heavy"
+offset = Vector3(-0.1, 0.04, 0)
+
+[sub_resource type="Resource" id="e18"]
+script = ExtResource("entry")
+start = 1.2667
+scene = ExtResource("blow_light")
+seconds = 0.6667
+attach = 1
+offset = Vector3(0, 0, 0)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18")])

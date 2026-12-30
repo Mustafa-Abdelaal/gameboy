@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="Animation" id="play"]
+length = 0.667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lamp:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0000, 0.0500, 0.1167, 0.6667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [9.0, 6.0, 2.6, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="BlowLight" type="Node3D"]
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.4, 0.7)
+light_color = Color(0.8, 0.72, 1, 1)
+light_energy = 0.0
+omni_range = 4.0
+light_specular = 0.4
+
+[node name="Clock" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"
