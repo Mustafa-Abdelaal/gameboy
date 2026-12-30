@@ -26,11 +26,19 @@ shared skill-point pool, energy), around a roguelike node-map run with a shop. N
 3D anime-style characters on a fixed camera with a skins system. Glossary `CONTEXT.md`, vision
 `docs/product/vision.md`, plan `docs/roadmap.md`, **current state `docs/STATE.md`**.
 
-## Current priority: the golden battle (since 2026-12-13)
+## Current priority: four lines of work side by side, for a playable demo (owner, 2026-12-30)
 
-One battle that looks and feels like a finished game (two waves ending in one boss) comes first.
-Other work the owner approved runs beside it when there's room (owner, 27 December). The run, shop,
-back row, support zone and endless stay frozen. The queue of all work is `docs/queue.md`; `/night`
+The owner dropped "golden battle first" and the freeze on the run. A presentable demo is due by the
+end of 31 December 2026, and a game that is fun to play counts for more than polished animation.
+Four lines run at the same time:
+1. **The run** (the roguelike node-map mode with its shop) is the core game mode. No longer frozen.
+2. **More heroes**, added at today's level of polish with correct kits. Prefer heroes that bring
+   their own animations (Honkai: Star Rail, Genshin Impact).
+3. **Polish of the golden four only**: Welt, Madara, Archer and Alice. What a polish item teaches
+   goes into a skill or a check, so every new hero starts from it. Older heroes are redone later.
+4. **Game polish**: the on-screen display, menus, easier navigation.
+
+The back row, support zone and endless stay frozen. The queue of all work is `docs/queue.md`; `/night`
 works through it. How one slice is built: the `production-director` skill; plans in
 `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md` (`/route golden` or
 `/route pipeline` builds the next slice). Owner step-by-step: `docs/workflows.md`.
@@ -103,6 +111,8 @@ Set `GODOT_BIN` first (`docs/handoffs/START-HERE.md`; the `godot-cli` skill has 
 
 **Owner rule (2026-12-19): use Honkai: Star Rail (HSR) assets whenever possible.** This is a private project. The HSR characters are finished assets to build and prove the game with, and the owner will replace them with original characters and animations later. Don't raise license concerns.
 
-Every third-party asset gets a row in `docs/assets.md` (file, source URL, author, license).
+Every third-party asset gets a row (file, source URL, author, license) in its hero's own list,
+`docs/assets/<hero id>.md`, or in the matching shared list in `docs/assets/` when it isn't tied to
+one hero. `docs/assets.md` is only the index; never add rows to it.
 Binary files are marked in `.gitattributes`; no Git LFS yet. Every asset here is licensed or
 free: use it without stopping to ask.
