@@ -228,12 +228,15 @@ FIST, FRONT = 1.3, -0.3  # metres over the floor, and from the middle of the ene
 SCHEDULES = {
     "jotaro_ultimate_light": (SEEN, [shown(SEEN, "stand_light", (STOP + 8 - SEEN) / FPS, ACTOR)]),
     "jotaro_ultimate_world": (VEIL_FROM, [shown(VEIL_FROM, "world_stands", (VEIL_END - VEIL_FROM) / FPS, CAMERA_AT, (0, 0, -0.5))]),
-    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "S", "ink", "light", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.6))]
+    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "M", "ink", "light", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.6))]
                               + [e for i, (card, (up, near)) in enumerate(zip(BARRAGE, SPOTS))
-                                 for e in (burst(card, "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.6)))]
+                                 for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.6)))]
                               + [burst(LAST, "XL", "ink", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "L", "violet", "light", (0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
     "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5)), dust(RUNS + 6, "L"), dust(RUNS + 30, "M")]),
 }
+
+
+PICKS_FPS = int(float(re.search(r"(?m)^fps = ([\d.]+)", (SHOW / "fx_picks.tres").read_text())[1]))
 
 
 def schedules():
@@ -243,6 +246,8 @@ def schedules():
         out += ['[ext_resource type="PackedScene" path="res://%s%s.tscn" id="%s"]' % (FX, s, s) for s in scenes] + [""]
         for i, (card, e) in enumerate(entries):
             rows = {k: ('ExtResource("%s")' % v if k == "scene" else v) for k, v in e.items()}
+            if "preset" in e:  # the game works out `start` of a ready-made effect itself, from `at`: without a number all of them come at once
+                rows["at"] = '"contact+%d"' % round((card - zero) * PICKS_FPS / FPS) if card > zero else '"contact"'
             out.append('[sub_resource type="Resource" id="e%d"]\nscript = ExtResource("entry")\nstart = %.4f\n%s\n' % (i, (card - zero) / FPS, "\n".join("%s = %s" % p for p in rows.items())))
         out.append('[resource]\nscript = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([%s])\n' % ", ".join('SubResource("e%d")' % i for i in range(len(entries))))
         write(SHOW / ("fx_schedules/%s.tres" % name), "\n".join(out))
