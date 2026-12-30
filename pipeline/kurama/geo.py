@@ -194,3 +194,42 @@ def used(v, f):
     """Only the points the faces use."""
     ids, back = np.unique(f, return_inverse=True)
     return v[ids], back.reshape(f.shape)
+
+
+# Paint mistakes of the source: (x from, to, z from, to, only faces in front of this y, flatten the shape too)
+PATCHES = [
+    (-0.06, 0.09, 1.43, 1.70, -0.05, True),  # a spare little fox face in the middle of his chest
+    (0.735, 0.825, 1.65, 1.72, 0.12, False),  # a stray mark on his left forearm
+    (1.035, 1.095, 2.17, 2.27, 0.10, False),  # a stray orange mark on the black ball
+]
+
+
+def repaint(v, f, uv, tex):
+    """Each patch takes the middling colour of the skin round it. Returns new v and uv."""
+    v, uv = v.copy(), uv.copy()
+    mid = v[f].mean(1)
+    normal = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    size = np.array(tex.shape[1::-1]) - 1
+    for x0, x1, z0, z1, front, flatten in PATCHES:
+        def box(grow):
+            return ((mid[:, 0] > x0 - grow) & (mid[:, 0] < x1 + grow) & (mid[:, 2] > z0 - grow) & (mid[:, 2] < z1 + grow)
+                    & (mid[:, 1] < front) & (flatten | (normal[:, 1] < 0)))
+        inside = box(0.0)
+        ring = uv[box(0.04) & ~inside].mean(1)
+        if not inside.any() or not len(ring):
+            continue
+        at = (np.mod(ring, 1) * size).astype(int)
+        colours = tex[at[:, 1], at[:, 0]].astype(float)
+        light = colours @ [0.3, 0.6, 0.1]  # a light one of them: the middle colour takes in the black stripes and looks muddy
+        uv[inside] = ring[np.abs(light - np.percentile(light, 75)).argmin()]
+        if flatten:
+            move = np.unique(f[inside])
+            move = move[~np.isin(move, f[~inside])]
+            e = edges_of(f[inside])
+            for _ in range(300):
+                total, count = np.zeros_like(v), np.zeros(len(v))
+                for a, b in ((e[:, 0], e[:, 1]), (e[:, 1], e[:, 0])):
+                    np.add.at(total, a, v[b])
+                    np.add.at(count, a, 1)
+                v[move] = total[move] / count[move][:, None]
+    return v, uv
