@@ -219,8 +219,35 @@ draw_order = 2
 pull = 0.6
 additive = false
 
+[sub_resource type="Resource" id="embers"]
+script = ExtResource("ramp")
+name = &"embers"
+kind = 3
+texture = ExtResource("streak")
+delay = 0
+life = 0.5
+spark_count = 22
+spark_size = 0.026
+bit_size_min = 0.4
+bit_stretch = 11
+spark_speed = 5.5
+spark_speed_min_share = 0.3
+spark_spread_degrees = 180
+spark_gravity = 0.6
+spark_damping_min_share = 1.2
+spark_damping_max_share = 2.2
+spark_emit_radius = 0.25
+bit_life_spread = 0.5
+size_curve = SubResource("fade")
+tone_low = &"orange_deep"
+tone_mid = &"orange"
+tone_high = &"orange_core"
+draw_order = 2
+pull = 0.6
+additive = false
+
 [resource]
 script = ExtResource("look")
 id = &"shirou_light_cross"
 palette = ExtResource("palette")
-layers = Array[ExtResource("layer")]([SubResource("white_glow"), SubResource("white_body"), SubResource("white_core"), SubResource("black_glow"), SubResource("black_body"), SubResource("black_core"), SubResource("star"), SubResource("dashes")])
+layers = Array[ExtResource("layer")]([SubResource("white_glow"), SubResource("white_body"), SubResource("white_core"), SubResource("black_glow"), SubResource("black_body"), SubResource("black_core"), SubResource("star"), SubResource("dashes"), SubResource("embers")])

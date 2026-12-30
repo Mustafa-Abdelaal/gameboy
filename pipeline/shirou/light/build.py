@@ -42,7 +42,7 @@ def path():
 
 # frame, back, side, height, look_height, look_ahead, fov, ease, roll in degrees (all from his body, wherever it is; back below 0 = ahead of him)
 CAMERA = [
-    (8, -2.7, 2.1, 1.12, 1.02, 0.3, 40, OUT), (20, -2.55, 1.9, 1.02, 0.95, 0.35, 37, LINEAR), (27, -1.7, 3.1, 0.95, 0.85, 0.7, 44, IN_OUT),
+    (4, -2.3, 1.75, 0.95, 1.06, 0.2, 40, OUT), (19, -1.8, 1.3, 0.78, 1.1, 0.15, 39, IN_OUT), (22, -1.85, 1.4, 0.76, 1.0, 0.2, 40, LINEAR), (27, -1.7, 3.1, 0.95, 0.85, 0.7, 44, IN_OUT),
     # past his side during the leap: at the cuts it stands a little behind him, so a big enemy's own weapon hangs beyond him and not before him
     (38, -0.3, 3.6, 0.95, 0.98, 1.0, 44, LINEAR), (46, 0.45, 3.1, 1.08, 1.1, 1.0, 42, OUT), (47, 0.45, 2.9, 1.06, 1.18, 1.02, 42, LINEAR, 2.2), (49, 0.47, 3.05, 1.08, 1.06, 1.0, 42, LINEAR, -0.8),
     (59, 0.62, 2.95, 1.08, 1.12, 1.0, 41, IN_OUT), (61, 0.62, 2.75, 1.08, 1.2, 1.02, 41, LINEAR, -2.2), (63, 0.64, 2.9, 1.08, 1.08, 1.0, 41, LINEAR, 0.8),
@@ -60,16 +60,16 @@ CUES = [
     (43, "sfx", MOVE, {"name": "swing"}), (56, "sfx", MOVE, {"name": "swing"}), (71, "sfx", MOVE, {"name": "swing_heavy"}), (71, "sfx", MOVE, {"name": "shirou_effort"}),
     (0, "number", EACH, {}), (0, "flash", EACH, {"amount": 0.3}),
     (0, "sfx", FIRST, {"name": "shirou_blade_hit"}), (GAP, "sfx", FIRST, {"name": "shirou_blade_hit"}), (0, "sfx", LAST, {}),
-    (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "light", "frames": 3}), (0, "shake", FIRST, {"tier": "light", "amount": 0.7}),
-    (GAP, "react", FIRST, {"name": "light"}), (GAP + 1, "hitstop", FIRST, {"tier": "light", "frames": 3}), (GAP, "shake", FIRST, {"tier": "light", "amount": 0.8}),
+    (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "light", "frames": 3}), (0, "shake", FIRST, {"tier": "light", "amount": 1.1}),
+    (GAP, "react", FIRST, {"name": "light"}), (GAP + 1, "hitstop", FIRST, {"tier": "light", "frames": 3}), (GAP, "shake", FIRST, {"tier": "light", "amount": 1.2}),
     (62, "circuits", MOVE, {"amount": 1.0, "who": HE, "frames": 24}),
-    (0, "react", LAST, {"name": "heavy"}), (1, "hitstop", LAST, {"tier": "heavy", "frames": 7}), (0, "shake", LAST, {"tier": "heavy", "amount": 1.5}),
-    (0, "jolt", LAST, {"amount": 0.35, "frames": 9}),
+    (0, "react", LAST, {"name": "heavy"}), (1, "hitstop", LAST, {"tier": "heavy", "frames": 7}), (0, "shake", LAST, {"tier": "heavy", "amount": 2.0}),
+    (0, "jolt", LAST, {"amount": 0.6, "frames": 9}),
     (0, "gust", LAST, {"name": "toward", "amount": 0.5, "who": HE, "frames": 9}),
     # the enemy on its body clock from the first hit: gives to one side, tips the other way, is thrown back
-    (0, "path", FIRST, {"path": ["1 away 0.1 left 0.06 spin 0.02", "4 away 0.16 left 0.1 spin 0.035 out", "10 away 0.15 left 0.08 spin 0.02", "12 away 0.24 right 0.06 spin 0.035",
-                                 "15 away 0.3 right 0.1 spin 0.045 out", "21 away 0.3 right 0.08 spin 0.025", "23 away 0.55 spin 0.06", "26 away 0.95 spin 0.08 out", "31 away 1.15 spin 0.03 out",
-                                 "34 away 1.15 spin 0", "40 home in_out"]}),
+    (0, "path", FIRST, {"path": ["1 away 0.2 left 0.1 spin 0.045", "4 away 0.42 left 0.16 spin 0.065 out", "10 away 0.2 left 0.06 spin 0.015", "12 away 0.36 up 0.14 right 0.12 spin 0.07",
+                                 "15 away 0.55 up 0.24 right 0.16 spin 0.085 out", "21 away 0.3 right 0.06 spin 0.02", "23 away 0.85 up 0.12 spin 0.09", "26 away 1.6 up 0.22 spin 0.12 out", "31 away 2.0 spin 0.04 out",
+                                 "34 away 2.0 spin 0", "42 home in_out"]}),
     (LAST_HIT + 9, "blade", LAST, {"name": "shatter", "who": HE, "frames": 20}), (LAST_HIT + 9, "sfx", LAST, {"name": "shirou_blade_break"}),
     (HOME + 13, "camera_shot", LAST, {"name": "idle"}), (HOME + 14, "face", LAST, {"name": "neutral", "look": "target"}),
 ]
@@ -78,16 +78,18 @@ LATE = ("blade", "camera_shot", "face")  # written as frames of the move, counte
 FX = [
     {"scene": "trace_arcs", "start": 5, "frames": 16, "attach": 4, "bone": "RightHand", "upright": True, "offset": (0, 0.05, 0), "scale": 1.0},
     {"scene": "trace_arcs", "start": 7, "frames": 16, "attach": 4, "bone": "LeftHand", "upright": True, "offset": (0, 0.05, 0), "scale": 1.0},
+    {"scene": "trace_flash", "start": 16, "frames": 8, "attach": 4, "bone": "RightHand", "upright": True, "offset": (0, 0.05, 0), "scale": 0.8},
+    {"scene": "trace_flash", "start": 18, "frames": 8, "attach": 4, "bone": "LeftHand", "upright": True, "offset": (0, 0.05, 0), "scale": 0.8},
     {"preset": "dust_puff", "palette": "light", "size": "M", "at": "contact-46", "on": "hero"},
     {"preset": "dust_puff", "palette": "light", "size": "S", "at": "contact-12", "on": "hero"},
     {"preset": "blade_trail", "palette": "steel", "size": "M", "at": "contact-5", "bone": "RightHand", "most_frames": 14},
-    {"preset": "spark_shower", "palette": "fire", "size": "S", "at": "contact", "most_frames": 24, "move": (0, -0.1, 0)},
     {"preset": "blade_trail", "palette": "teal", "size": "M", "at": "contact+23", "bone": "LeftHand", "most_frames": 14},
-    {"preset": "spark_shower", "palette": "fire", "size": "S", "at": "contact+28", "most_frames": 24, "move": (0, -0.1, 0)},
     {"preset": "blade_trail", "palette": "steel", "size": "M", "at": "contact+51", "bone": "RightHand", "most_frames": 22},
     {"preset": "blade_trail", "palette": "teal", "size": "M", "at": "contact+51", "bone": "LeftHand", "most_frames": 22},
+    # sparks at the height of the blade, not at the chest: a big enemy's chest is far above the picture
+    {"scene": "cut_spark", "start": CONTACT, "frames": 16, "attach": 1, "offset": (0, 1.3, 0), "scale": 1.0},
+    {"scene": "cut_spark", "start": CONTACT + GAP, "frames": 16, "attach": 1, "offset": (0, 1.45, 0), "scale": 1.0},
     {"scene": "cross_cut", "start": LAST_HIT, "frames": 20, "attach": 1, "offset": (0, 1.45, 0), "scale": 1.1},
-    {"preset": "spark_shower", "palette": "fire", "size": "M", "at": "contact+56", "most_frames": 34, "move": (0, -0.1, 0)},
     {"preset": "dust_puff", "palette": "light", "size": "M", "at": "contact+72"},
 ]
 
@@ -175,10 +177,10 @@ def arcs():
     count = 12
     for i in range(count):
         bright = i % 2 == 0
-        size = round(dice.uniform(0.2, 0.36), 3)
+        size = round(dice.uniform(0.28, 0.48), 3)
         out.append('[sub_resource type="Resource" id="l%d"]\nscript = ExtResource("layer")\nname = &"bolt_%d"\nmesh = ExtResource("m%d")\ntexture = ExtResource("t%d")\nshape = 2\ntexture_channel = 1\nbillboard = false\n'
                    'color = Color(%s, 1)\nbrightness = %s\nsize_start = %s\nsize_end = %s\ndelay = %.4f\nlife = %.4f\npeak = 0.2\nhold_until = 0.6\nrotation_degrees = Vector3(%.1f, %.1f, %.1f)\noffset = Vector3(%.3f, %.3f, %.3f)\n'
-                   % (i, i, dice.randrange(4), 0 if bright else dice.randrange(3), "0.7, 1, 0.93" if bright else "0.12, 0.85, 0.68", 3.2 if bright else 4.0, size, size, i * 0.035, dice.uniform(0.07, 0.11),
+                   % (i, i, dice.randrange(4), 0 if bright else dice.randrange(3), "0.7, 1, 0.93" if bright else "0.12, 0.85, 0.68", 6.5 if bright else 6.0, size, size, i * 0.035, dice.uniform(0.07, 0.11),
                       dice.choice((0, 180)), dice.uniform(0, 360), dice.uniform(-50, 50), dice.uniform(-0.06, 0.06), dice.uniform(-0.05, 0.2), dice.uniform(-0.06, 0.06)))
     out.append('[resource]\nscript = ExtResource("look")\nid = &"shirou_trace_arcs"\nlayers = Array[ExtResource("layer")]([%s])\n' % ", ".join('SubResource("l%d")' % i for i in range(count)))
     write(SHOW / "shirou_light_fx/trace_arcs.tres", "\n".join(out))
@@ -205,16 +207,31 @@ def cross():
             out.append('[sub_resource type="Resource" id="%s"]\nscript = ExtResource("ramp")\nname = &"%s"\nkind = 0\ntexture = ExtResource("needle")\nnoise = ExtResource("noise")\ndelay = %s\nlife = %s\nsize_start = 1\nsize_end = 0.12\n'
                        'tone_low = &"%s"\ntone_mid = &"%s"\ntone_high = &"%s"\nedge_soft = 0.5\nerode_rim = 0\ndraw_order = %d\npull = 0.6\nadditive = %s\nstretch = Vector2(%s, %s)\nwidth_curve = SubResource("long")\nstrength_curve = SubResource("bloom")\n'
                        'turn_degrees = Vector3(0, 0, %s)\nmove_share = 0.01\n%s' % (names[-1], names[-1], delay, life, tone, tone, tone, order, "true" if part == "glow" else "false", round(length * long, 3), thick, degrees, "opacity = 0.6\n" if part == "glow" else ""))
-    names += ["star", "dashes"]
+    names += ["star", "dashes", "embers"]
     out.append('[sub_resource type="Resource" id="star"]\nscript = ExtResource("ramp")\nname = &"star"\nkind = 0\ntexture = ExtResource("star")\nnoise = ExtResource("noise")\nlife = 0.2\nsize_start = 0.75\nsize_end = 1.15\nerode_curve = SubResource("rise")\n'
                'tone_low = &"orange_deep"\ntone_mid = &"orange"\ntone_high = &"orange_core"\ndraw_order = 2\npull = 0.62\nadditive = false\n')
     out.append('[sub_resource type="Resource" id="dashes"]\nscript = ExtResource("ramp")\nname = &"dashes"\nkind = 3\ntexture = ExtResource("streak")\ndelay = 0.034\nlife = 0.5\nspark_count = 16\nspark_size = 0.026\nbit_size_min = 0.4\nbit_stretch = 11\nspark_speed = 5.5\n'
                'spark_speed_min_share = 0.3\nspark_spread_degrees = 180\nspark_gravity = 0.6\nspark_damping_min_share = 1.2\nspark_damping_max_share = 2.2\nspark_emit_radius = 0.25\nbit_life_spread = 0.5\nsize_curve = SubResource("fade")\ntone_low = &"black_body"\ntone_mid = &"white_body"\n'
                'tone_high = &"core"\ndraw_order = 2\npull = 0.6\nadditive = false\n')
+    embers = out[-1].replace('id="dashes"', 'id="embers"').replace('&"dashes"', '&"embers"').replace("spark_count = 16", "spark_count = 22").replace("delay = 0.034", "delay = 0")
+    for tone, new in (("black_body", "orange_deep"), ("white_body", "orange"), ('core"\ndraw', 'orange_core"\ndraw')):
+        embers = embers.replace('&"' + tone, '&"' + new)
+    out.append(embers)
     out.insert(2, '[sub_resource type="Curve" id="rise"]\n_data = [Vector2(0, 0), 0.0, 0.0, 1, 1, Vector2(0.45, 0.05), 0.2, 0.2, 1, 1, Vector2(1, 1), 2.5, 0.0, 1, 1]\npoint_count = 3\n')
     out.append('[resource]\nscript = ExtResource("look")\nid = &"shirou_light_cross"\npalette = ExtResource("palette")\nlayers = Array[ExtResource("layer")]([%s])\n' % ", ".join('SubResource("%s")' % n for n in names))
     write(SHOW / "shirou_light_fx/cross_cut.tres", "\n".join(out))
     scene("cross_cut")
+    small = "\n".join(out[:-1]) + "\n" + '[resource]\nscript = ExtResource("look")\nid = &"shirou_light_spark"\npalette = ExtResource("palette")\nlayers = Array[ExtResource("layer")]([SubResource("star"), SubResource("embers")])\n'
+    small = re.sub(r'(?s)\[sub_resource type="Resource" id="(?!star|embers).*?\n\n?(?=\[)', "", small)
+    write(SHOW / "shirou_light_fx/cut_spark.tres", small)
+    scene("cut_spark")
+    # the swords are whole: one teal star in each hand. No lamp in it: a coloured lamp this near paints his whole suit green
+    flash = small.replace("shirou_light_spark", "shirou_trace_flash").replace(', SubResource("embers")', "")
+    flash = re.sub(r'(?s)\[sub_resource type="Resource" id="embers".*?(?=\[resource\])', "", flash)
+    for tone, new in (("orange_deep", "black_glow"), ("orange_core", "core"), ("orange", "black_body")):
+        flash = flash.replace('&"%s"' % tone, '&"%s"' % new)
+    write(SHOW / "shirou_light_fx/trace_flash.tres", flash)
+    scene("trace_flash")
 
 
 def small_files():
