@@ -151,7 +151,35 @@ The stand-in for now is the old `Idle` clip.
 
 ## Voices
 
-The table of chosen lines is not made yet: the speech recognition of the recordings had not run when this was written.
+Japanese voices with English subtitles, as for the other heroes. Sonic is Junichi Kanemaru, Shadow is Koji Yusa.
+**Nobody has listened to these.** The words come from speech recognition, the times from it and from the pauses in the sound. "Sure"
+says how certain the words are. The English is our own translation of the Japanese, not the text of the English games.
+All files are in `inbox/Sonic/references/voice/`, times in seconds. Nothing is cut yet and nothing plays today.
+
+| When | Line | English subtitle | File and time | Sure |
+|---|---|---|---|---|
+| Basic, as he lands at home | 「遅すぎだぜ」 | Too slow! | `ssbu_sonic_jp.m4a` 3.56 to 4.49 | high |
+| Light, while the lights stream in | 「もたもたしてると置いてくぜ！」 | Dawdle and I'll leave you behind! | `ssbu_sonic_jp.m4a` 7.27 to 8.59 | high |
+| Heavy, before he drops into the ball | 「さぁて、一気に行くぜ！」 | All right, let's do this in one go! | `sa1_sonic_jp.m4a` about 175.5 to 178.3 | good, cut points rough |
+| Ultimate, splash card | 「決めてやる！」 | I'll finish this! | `ssbu_sonic_jp.m4a`, somewhere in 27.0 to 30.1 | medium: the sound there is longer than the words |
+| Ultimate, gold, eyes open | 「今度は本気で行くぜ！」 | This time I'm going all out! | `sa2_sonic_jp.m4a` 658.40 to 659.85 | high |
+| Ultimate, as he flicks the ring | 「また遊んでやるぜ！」 | I'll play with you again sometime! | `ssbu_sonic_jp.m4a` 14.43 to 15.52 | high |
+| Battle starts, or waiting too long | 「とにかくじっとしちゃいられない！」 | Anyway, I just can't sit still! | `sa1_sonic_jp.m4a` 13.15 to 14.76 | high |
+| His turn | 「カモン！」 | Come on! | `ssbu_sonic_jp.m4a` 5.67 to 6.03 | good |
+| Won | 「楽勝だぜ！」 | That was easy! | `ssbu_sonic_jp.m4a` 11.24 to 12.11 | high |
+| Hit | 「アウチ！」 | Ouch! | `ssbu_sonic_jp.m4a` 42.52 to 42.68, or `sa2_sonic_jp.m4a` near 583 | low |
+
+Shadow's lines, for the Shadow skin, all from `shadow_yusa_jp.m4a`. This recording has no quiet pause around any of them, so there may be
+music or noise under the voice: listen first. `sa2_shadow_jp.m4a` is a second recording; it was not transcribed.
+
+| When | Line | English subtitle | Time | Sure |
+|---|---|---|---|---|
+| Basic | 「消えろ」 | Disappear. | about 50.4 to 51.0 | good |
+| Light, at the first blink | 「カオスコントロール！」 | Chaos Control! | about 51.0 to 52.2 | high |
+| Heavy, before the rev | 「遊びは終わりだ」 | Playtime is over. | about 49.1 to 50.0 | high |
+| Ultimate, as the rings come off | 「そろそろ本気を出させてもらうよ」 | It's about time I got serious. | about 61.7 to 64.2 | high |
+| Ultimate, gold | 「これが究極の力だ」 | This is the ultimate power. | about 218.7 to 221.0 | high |
+| Won | 「口ほどにもない」 | All talk. | about 199.6 to 201.8 | good |
 
 ## Build order (one helper each)
 
