@@ -26,8 +26,8 @@ is FOR OWNER, DONE or LOCKED.
 | Item | State | Model | Needs |
 |---|---|---|---|
 | MO1 Audit of every hero's skeleton and of how clips are played | DONE (30 December, by reading files; nothing was run) | Sonnet | `docs/research/results/32-motion-layers-audit.md` |
-| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | RUNNING (helper-1, run 1) | Opus | goes first |
-| MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | READY | Opus | after MO2 |
+| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | FOR OWNER (joined; watch the before and after films on the morning page) | Opus | goes first |
+| MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | RUNNING (helper-1, run 1) | Opus | after MO2 |
 | MO4 Breathing and posture layer with an off switch per move | READY | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
 | MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY | Sonnet | after MO3 (springs) and MO4 (breathing) |
