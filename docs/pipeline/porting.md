@@ -53,3 +53,16 @@ or `_stock.tres`; missing = WARN); a row for the character in `docs/assets.md`. 
 - FAIL on "model scene": run `tools/pipeline.sh model <id>`. FAIL on "skin": `tools/pipeline.sh wire <id>`.
   FAIL on "clip ...": the skin names a clip that is not in the model's libraries; fix the name in the skin or import the clip.
   FAIL on "QA ...": look at that clip in the picture and fix or replace it.
+
+## Bringing in a Blitz3D model (`.b3d`), done for Shadow
+
+Blender cannot open `.b3d`. `pipeline/sonic/shadow_b3d.py` reads it (`b3d_reader.py`) and writes the `.glb` itself.
+- Blitz3D is left-handed. Mirror ONE axis (the one that keeps the face at +Z and his left hand at +X) and swap two corners of
+  every triangle. Its bone rotations are stored the other way round: negate `w`. Check by numbers: every vertex should be close
+  to the bone that moves it most (0.09 m here when right).
+- Rename the main bones to the names of the character you already have, and his bone map and every clip fit: no clips to cut.
+- Parts posed by the other game's code look wrong at rest (eyelids shut) and effect meshes are baked in (jet flame balls): leave them out.
+- Picture paths inside the file are wrong: match by file name. The game's toon shader has no see-through, so a see-through
+  picture (chest fur) has to be laid over the colour behind it.
+- The quick copy that captures read from leaves `pipeline/` out, so a capture script kept there must run on the folder itself
+  (`pipeline/sonic/shadow_shots.sh`).
