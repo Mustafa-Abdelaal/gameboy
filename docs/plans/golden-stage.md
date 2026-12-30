@@ -448,7 +448,7 @@ Checked in the files on 2026-12-19, not by playing. "Unverified" means the file 
 | Area | Today | Star Rail has (in the game files) | Gap, and the slice |
 |---|---|---|---|
 | Hero idle, hits, stun, death, revive | All four heroes play their own Star Rail clips (`Ani_StandBy`, `Ani_Hit_L/H`, `Ani_State_Stun*`, `Ani_Die`, `Ani_Revive`) | Same | None found |
-| Hero entrance | Borrowed: `Ani_Skill01_Ready` | No battle entrance clip. Map clips exist: `Adv_Ani_Run`, `RunStop_L/R` | Run-in from map clips (`G48`, `G50`) |
+| Hero entrance | Borrowed: `Ani_Skill01_Ready` | No battle entrance clip. Map clips exist (`Adv_Ani_Run`, `RunStop_L/R`), but they move only hair and coat, not the body (found 30 December) | Run-in from the stock jog, queue row `L43` |
 | Hero victory | Borrowed: `Ani_TeamStandBy` | No battle victory clip. Every hero has `Adv_Ani_Idle_Show_01/02`, a flourish with a prop (Saber's crepe, Archer's bat, Mydei's cup) and its own effects | Victory from the idle show (`G48`, `G50`) |
 | Hero faces | Welt only (`face_player.gd`) | `EmotionClip` and `GraphEmotion` for all four | Saber, Archer, Mydei faces (`G48`, `G50`) |
 | Hero basic, light, heavy effects | Our own looks (`<hero>_light_hit_look.tres` and the like); basics use the shared `basic_melee` timeline | Prefabs per move: Welt `skill01` 12, `skill02` 23; Saber 13, 44, plus `mazeskill01`; Archer 11, 43, plus `mazeattack`; Mydei 2, 21, plus `mazeattack01`. Hit prefabs for each | Star Rail effects on every move (`G48`, `G54` to `G57`); Archer's heavy is `G47c2` |
