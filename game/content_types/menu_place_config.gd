@@ -72,3 +72,8 @@ static func get_config() -> MenuPlaceConfig:
 @export var floor_fade_from: float  ## shares of sky_metres: from here the floor turns into the horizon
 @export var floor_fade_to: float
 @export var word_metres: float  ## how far from the camera the big faint word stands: behind every hero
+
+@export_group("Empty place")
+@export var ring_metres: float  ## how wide the circle on an empty place is
+@export var ring_line_metres: float
+@export var ring_color: Color

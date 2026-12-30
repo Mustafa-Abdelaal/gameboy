@@ -442,3 +442,8 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   clip. The quiet hum was skipped: there is no real game sound for it in `assets/`. The change from main menu to team
   select took at most 0.108 s on a calm film (0.856 s on one made while the machine was loaded); the limit is 0.10 s.
   Team select shows only the highlighted hero, so the other three squad heroes stay standing behind its panels (U4).
+- U4 run 1 (30 December), jobs 1 to 4 and 6. `hero_place` changed from 1 to 0, so the squad stands 1, 2, 3, 4 from left
+  to right with the main menu's leader first. Heroes without a "ready" clip only flash when picked. The roster comes in
+  with the screen change's own numbers (`enter_slide`, 150 px), not 40 px. The team banner gives up waiting after 8 s
+  (`wait_limit`). Mash's victory clip moves exactly like her idle (same bone positions), so the main menu shows no change;
+  it needs a new movement, which the owner has to approve.

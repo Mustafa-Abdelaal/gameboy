@@ -10,6 +10,7 @@ extends SceneTree
 ## `--squad=archer,saber,welt,mash` saves that squad first (`--back=alice` its back row; the replacement question needs one, and
 ##   only with it does a golden battle take the saved squad).
 ## `--fresh=1` uses an empty save of its own: no "Continue", and the owner's squad and choices stay as they are.
+## `--timing=1` prints every frame whose work took longer than 0.05 s (a freeze); use it without --film.
 ## `--dev=0` films with developer mode off (only with --fresh).
 ## `--do=<frame>:<state>` forces a battle's state: win, lose, reward, replace.
 ## `CAPTURE_RES=1280x720` in front of the command films in that window size. Other `--name=value` words reach the game as usual.
@@ -81,8 +82,12 @@ func _run() -> void:
 		for state: String in states.get(frame, []):
 			_force(state)
 		next = maxi(next + FRAME_USEC, Time.get_ticks_usec())
+		var began := Time.get_ticks_usec()
 		await process_frame
 		await RenderingServer.frame_post_draw
+		var took := (Time.get_ticks_usec() - began) / 1e6
+		if _args.has("timing") and took > 0.05:
+			print("menu_film: frame ", frame, " took ", snappedf(took, 0.001), " s")
 		if film or shots.has(frame):
 			var picture := root.get_texture().get_image()
 			for shot: String in shots.get(frame, []):
