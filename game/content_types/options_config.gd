@@ -26,7 +26,20 @@ extends Resource
 @export var tab_slide: float
 @export var row_width: float
 @export var row_height: float
+## Between two rows, and between the blocks (title, tabs, rows, explaining line, buttons, key hints).
+@export var row_gap: int
+@export var block_gap: int
+## Room inside a row, left of its name and right of its value.
+@export var row_inset: float
 @export var name_size: int
+## Between a slider or a size and what stands right of it.
+@export var value_gap: int
+@export var slider_width: float
+@export var number_width: float
+@export var arrow_size: float
+## The tabs, "Reset to defaults" and "Close".
+@export var button_height: float
+@export var button_text_size: int
 @export var explain_size: int
 @export var line_color: Color
 @export var line_height: float
@@ -36,6 +49,8 @@ extends Resource
 @export var switch_time: float
 @export var controls_text_size: int
 @export var controls_row_gap: int
+@export var controls_column_gap: int
+@export var controls_half_gap: int
 
 @export_group("Pause")
 @export var portrait_size: float

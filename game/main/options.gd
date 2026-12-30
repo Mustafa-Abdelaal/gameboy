@@ -19,6 +19,8 @@ signal closed
 @onready var _explain: Label = %Explain
 
 const TAB_GLYPHS: PackedStringArray = ["picture", "sound", "comfort", "pad"]
+const ARROW := '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#fff" stroke-width="3"><path d="M2 8 L12 18 L22 8"/></svg>'
+const ARROW_BOX := 24.0  # the arrow's own size
 
 ## The tab the screen was left on, for as long as the game runs.
 static var last_tab := 0
@@ -43,8 +45,7 @@ var _change: Tween
 func _ready() -> void:
 	var style := UiStyle.get_style()
 	_config = Content.registry.options()
-	for plain: Control in [_fullscreen, _sharp, _flashes]:
-		plain.set_meta("no_fx", true)  # the travelling bar marks it: no growing as well
+	# The switches carry "no_fx" in the scene file: the pause menu dresses new buttons before this runs.
 	UiTheme.apply(self, false)  # no fade: the band opens instead
 	var panel: MarginContainer = $Center/Panel
 	for side: String in ["left", "right", "top", "bottom"]:
@@ -52,10 +53,11 @@ func _ready() -> void:
 	_sheet = PopSheet.make(panel)
 	add_child(_sheet)
 	move_child(_sheet, 0)
-	_highlight.overhang = style.highlight_shift
-	_highlight.reach = style.highlight_shift
+	_highlight.overhang = 0.0  # the bar is exactly the row, and the words stay on their line
+	_highlight.shift = 0.0
 	panel.add_child(_highlight)
 	panel.move_child(_highlight, 0)
+	panel.get_node("VBox").add_theme_constant_override("separation", _config.block_gap)
 	(panel.get_node("VBox/Title") as Label).add_theme_font_size_override("font_size", _config.title_size)
 	var is_full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen.set_pressed_no_signal(is_full)
@@ -97,10 +99,10 @@ func _ready() -> void:
 	hints.gamepad_text = "LB  RB  tabs      A  choose      B  close"
 	hints.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.get_node("VBox").add_child(hints)
-	var tallest := 0.0
+	var room := Vector2(_config.row_width, 0.0)
 	for page: Control in _pages.get_children():
-		tallest = maxf(tallest, page.get_combined_minimum_size().y)
-	_pages.custom_minimum_size = Vector2(_config.row_width, tallest)
+		room = room.max(page.get_combined_minimum_size())
+	_pages.custom_minimum_size = room
 	_tab = clampi(last_tab, 0, _settings.size() - 1)
 	for i in _pages.get_child_count():
 		(_pages.get_child(i) as Control).visible = i == _tab
@@ -114,24 +116,39 @@ func _add_size(size: Vector2i) -> void:
 	_sizes.set_item_metadata(_sizes.item_count - 1, size)
 
 
-## Every row the same: its height, its name's size, a thin line under it, the gold bar on the chosen one.
+## Every row the same: its width and height, its name's size and place, where its value ends, a thin line
+## under it, the gold bar on the chosen one.
 func _build_rows() -> void:
+	for i in _settings.size():
+		if _settings[i].is_empty():
+			continue
+		var page: VBoxContainer = _pages.get_child(i)
+		page.add_theme_constant_override("separation", _config.row_gap)
+		page.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		page.offset_left = -_config.row_width / 2.0  # tune-ok
+		page.offset_right = _config.row_width / 2.0  # tune-ok
 	var size_row: Control = _sizes.get_parent()
-	for box: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-		_sizes.add_theme_stylebox_override(box, StyleBoxEmpty.new())
+	var size_name: Label = size_row.get_node("SizeLabel")
+	_dress_words(size_name, _config.row_inset, 0.0)
+	_set_boxes(_sizes, 0.0, _config.row_inset)
+	var arrow := Image.new()
+	arrow.load_svg_from_string(ARROW, _config.arrow_size / ARROW_BOX)
+	_sizes.add_theme_icon_override("arrow", ImageTexture.create_from_image(arrow))
+	_sizes.add_theme_constant_override("arrow_margin", int(_config.row_inset))
+	_sizes.add_theme_constant_override("h_separation", _config.value_gap)
 	_sizes.add_theme_constant_override("modulate_arrow", 1)
 	_sizes.add_theme_font_size_override("font_size", _config.name_size)
-	(size_row.get_node("SizeLabel") as Label).add_theme_font_size_override("font_size", _config.name_size)
-	_highlight.add_row(_sizes, size_row, [size_row.get_node("SizeLabel"), _sizes])
+	_highlight.add_row(_sizes, size_row, [size_name, _sizes])
 	size_row.custom_minimum_size.y = _config.row_height
 	MenuGlyph.line_under(size_row)
 	var none := PlaceholderTexture2D.new()  # the switch at the row's right end stands for the box
 	none.size = Vector2.ZERO
 	for button: CheckBox in [_fullscreen, _sharp, _subtitles, _flashes]:
-		for box: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
-			button.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the other rows
+		_set_boxes(button, _config.row_inset, _config.row_inset)
 		for icon: String in ["checked", "unchecked", "checked_disabled", "unchecked_disabled"]:
 			button.add_theme_icon_override(icon, none)
+			button.add_theme_icon_override("radio_" + icon, none)  # never shown, but room is kept for them too
+		button.add_theme_constant_override("h_separation", 0)  # no room kept for the box that isn't there
 		button.add_theme_font_size_override("font_size", _config.name_size)
 		button.custom_minimum_size.y = _config.row_height
 		button.add_child(Switch.new(button, _config))
@@ -139,12 +156,13 @@ func _build_rows() -> void:
 		MenuGlyph.line_under(button)
 	for entry: Array in [[_reset, "again"], [_close, "close"]]:
 		var button: Button = entry[0]
-		for box: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
-			button.add_theme_stylebox_override(box, StyleBoxEmpty.new())
-		button.add_theme_font_size_override("font_size", _config.name_size)
-		button.custom_minimum_size = Vector2(_config.answer_width, _config.row_height)
-		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_set_boxes(button, 0.0, 0.0)
+		button.add_theme_font_size_override("font_size", _config.button_text_size)
 		MenuGlyph.dress(button, entry[1], _config.icon_size)
+		# The same room left and right of picture and word together, so they stay side by side in the middle.
+		var side := maxf(_config.answer_width - button.get_combined_minimum_size().x, 0.0) / 2.0  # tune-ok
+		_set_boxes(button, side, side)
+		button.custom_minimum_size = Vector2(_config.answer_width, _config.button_height)
 		_highlight.add_row(button, button, [button])
 	(_reset.get_parent() as HBoxContainer).add_theme_constant_override("separation", _config.answer_gap)
 	var all: Array = [_reset, _close]
@@ -156,16 +174,48 @@ func _build_rows() -> void:
 			_explain.text = _config.explain.get(String(control.name), ""))
 
 
+## No frame in any state, only this much room beside the words.
+func _set_boxes(button: Button, left: float, right: float) -> void:
+	var empty := StyleBoxEmpty.new()
+	empty.content_margin_left = left
+	empty.content_margin_right = right
+	for box: String in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		button.add_theme_stylebox_override(box, empty)
+
+
+## A row's name or number. In battle a label would get the battle display's black outline, which smears
+## the dark words on the gold bar.
+func _dress_words(label: Label, left: float, right: float) -> void:
+	var empty := StyleBoxEmpty.new()
+	empty.content_margin_left = left
+	empty.content_margin_right = right
+	label.add_theme_stylebox_override("normal", empty)
+	label.add_theme_constant_override("outline_size", 0)
+	label.add_theme_font_size_override("font_size", _config.name_size)
+
+
+## Menus and Battle side by side, each column as wide as its longest words, so no line breaks in two.
 func _build_controls() -> void:
 	var table := ControlsTable.new()
 	table.name = "Table"
 	table.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_pages.get_node("Controls").add_child(table)
+	var halves := HBoxContainer.new()
+	halves.add_theme_constant_override("separation", _config.controls_half_gap)
+	var half: VBoxContainer
 	for part in table.get_children():
+		if part is Label:  # a heading starts the next half
+			half = VBoxContainer.new()
+			halves.add_child(half)
+		part.reparent(half, false)
 		if part is GridContainer:
+			part.add_theme_constant_override("h_separation", _config.controls_column_gap)
 			part.add_theme_constant_override("v_separation", _config.controls_row_gap)
 			for cell: Label in part.get_children():
+				cell.autowrap_mode = TextServer.AUTOWRAP_OFF
+				cell.custom_minimum_size.x = 0.0
 				cell.add_theme_font_size_override("font_size", _config.controls_text_size)
+	table.add_child(halves)
 
 
 func _build_tabs() -> void:
@@ -181,7 +231,7 @@ func _build_tabs() -> void:
 		tab.add_theme_font_size_override("font_size", _config.tab_size)
 		tab.icon = MenuGlyph.texture(TAB_GLYPHS[i], _config.icon_size)
 		tab.add_theme_constant_override("h_separation", _config.icon_size / 2)  # tune-ok
-		tab.custom_minimum_size.y = _config.row_height
+		tab.custom_minimum_size.y = _config.button_height
 		tab.pressed.connect(func() -> void: show_tab(i, signi(i - _tab)))
 		_tabs.add_child(tab)
 		_tab_buttons.append(tab)
@@ -284,23 +334,24 @@ func _add_slider(id: String, title: String, value: float, setter: Callable) -> v
 	var style := UiStyle.get_style()
 	var row := HBoxContainer.new()
 	row.custom_minimum_size.y = _config.row_height
+	row.add_theme_constant_override("separation", _config.value_gap)
 	var label := Label.new()
 	label.text = title
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.add_theme_font_size_override("font_size", _config.name_size)
+	_dress_words(label, _config.row_inset, 0.0)
 	var slider := HSlider.new()
 	slider.name = id
 	slider.min_value = 0.0
 	slider.max_value = 1.0
 	slider.step = style.slider_step
 	slider.value = value
-	slider.custom_minimum_size.x = style.slider_width
+	slider.custom_minimum_size.x = _config.slider_width
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var number := Label.new()
 	number.text = percent(value)
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	number.custom_minimum_size.x = style.slider_value_width
-	number.add_theme_font_size_override("font_size", _config.name_size)
+	_dress_words(number, 0.0, _config.row_inset)
+	number.custom_minimum_size.x = _config.number_width + _config.row_inset
 	slider.value_changed.connect(func(v: float) -> void:
 		number.text = percent(v)
 		setter.call(v)
@@ -410,7 +461,8 @@ class Switch extends Control:
 		_at = 1.0 if box.button_pressed else 0.0
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-		offset_left = -config.switch_size.x
+		offset_right = -config.row_inset
+		offset_left = offset_right - config.switch_size.x
 		offset_top = -config.switch_size.y / 2.0  # tune-ok
 		offset_bottom = config.switch_size.y / 2.0  # tune-ok
 

@@ -25,7 +25,6 @@ layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Center/Panel/VBox"]
 layout_mode = 2
@@ -54,6 +53,7 @@ theme_override_constants/separation = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Fullscreen"
+metadata/no_fx = true
 
 [node name="SizeRow" type="HBoxContainer" parent="Center/Panel/VBox/Pages/Picture"]
 layout_mode = 2
@@ -73,6 +73,7 @@ alignment = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "Sharper picture"
+metadata/no_fx = true
 
 [node name="Sound" type="VBoxContainer" parent="Center/Panel/VBox/Pages"]
 visible = false
@@ -92,6 +93,7 @@ theme_override_constants/separation = 0
 unique_name_in_owner = true
 layout_mode = 2
 text = "Screen flashes and impact frames"
+metadata/no_fx = true
 
 [node name="Controls" type="VBoxContainer" parent="Center/Panel/VBox/Pages"]
 visible = false

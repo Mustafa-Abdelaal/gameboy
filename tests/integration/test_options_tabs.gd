@@ -83,6 +83,30 @@ func test_every_setting_has_its_line() -> void:
 			assert_bool(config.explain.has(String(control.name))).override_failure_message(control.name).is_true()
 
 
+## Opened over a screen that dresses its new buttons, as the pause menu does.
+func test_every_row_has_the_same_edges_and_none_grows_when_chosen() -> void:
+	var screen: Control = auto_free(Control.new())
+	add_child(screen)
+	UiTheme.apply(screen, false)
+	var options: Control = load(OPTIONS_SCENE).instantiate()
+	screen.add_child(options)
+	var config := Content.registry.options()
+	for tab in options._settings.size():
+		options.show_tab(tab, 1)
+		var bottom := -INF
+		for control: Control in options._settings[tab]:
+			control.grab_focus()
+			await get_tree().create_timer(0.4).timeout
+			var row: Rect2 = options._highlight._boxes[control].get_global_transform() * Rect2(Vector2.ZERO, options._highlight._boxes[control].size)
+			assert_float(row.size.x).override_failure_message(control.name).is_equal_approx(config.row_width, 0.5)
+			assert_float(row.get_center().x).is_equal_approx(options.size.x / 2.0, 1.0)
+			assert_float(row.position.y).is_greater_equal(bottom + config.row_gap - 0.5)
+			bottom = row.end.y
+			if control is CheckBox:  # nothing but the name between the two margins: it starts where the others do
+				var words: float = control.get_theme_font("font").get_string_size(control.text, HORIZONTAL_ALIGNMENT_LEFT, -1, config.name_size).x
+				assert_float(control.get_minimum_size().x).is_equal_approx(words + config.row_inset * 2.0, 1.5)
+
+
 func test_the_pause_squad_greys_the_fallen_and_names_the_wave() -> void:
 	var heroes: Array = []
 	for res in Content.registry.all_of(&"CharacterData").slice(0, 4):
