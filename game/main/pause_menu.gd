@@ -87,11 +87,11 @@ func _build_look() -> void:
 	var hints := KeyHints.new()
 	hints.keyboard_text = "Space  choose      Esc  resume"
 	hints.gamepad_text = "A  choose      B  resume"
-	for line: Label in [_explain, hints]:
-		line.add_theme_font_size_override("font_size", style.row_text_size)
-		line.add_theme_color_override("font_color", style.text_main if line == _explain else style.text_dim)
+	_explain.add_theme_font_size_override("font_size", style.row_text_size)
+	_explain.add_theme_color_override("font_color", style.text_main)
+	_explain.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	for line: Control in [_explain, hints]:
 		line.custom_minimum_size.y = style.options_row_height
-		line.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		_rows.add_child(line)
 
 
