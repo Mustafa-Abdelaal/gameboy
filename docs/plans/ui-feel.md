@@ -436,6 +436,9 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U5 run 1 (30 December): the Collection is a shelf (grid, hero, name) and a hero's page with four parts and round portraits.
+  The looks panel is no longer used here: F or Y opens the page's Looks part. New numbers: `content/ui/collection.tres`, two camera
+  spots (`moves`, `weapon`). The weapon view looks a little down at the hand, so no view is from below. The Weapon view stands 3.3 m from the hand, not 1.6 m (closer framed only the hips and chest), and a hero with no signature weapon is not zoomed at all.
 - U7 jobs 4, 5, 6 and 10 (30 December):
   Job 4: `set_quiet` in `battle_hud.gd`. The cards stay at 35% while a move plays even when an ultimate is ready; they
   come back when the next hero can choose or an ultimate is being aimed.
