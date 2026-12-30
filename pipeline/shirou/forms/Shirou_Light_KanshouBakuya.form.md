@@ -70,7 +70,7 @@ N | -72 | shirou_trace_chime | second sword formed
 N | -5 | swing | first cut
 N | 17 | swing | second cut
 N | 39 | swing_heavy | cross cut
-N | 50 | archer_layer_mark_glass | the swords break
+N | 50 | shirou_blade_break | the swords break
 D | -82>-50 | blades | traced
 D | 50>74 | blades | shards
 X | hits | owner's design: three hits, evenly spaced; the finish waits for both arms, not for one

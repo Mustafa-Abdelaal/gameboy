@@ -124,7 +124,7 @@ def timeline():
         lines = "".join("%s = %s\n" % (k, value(v)) for k, v in more.items())
         out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = %d\n%s' % (i, counted, kind, scope, lines))
     subs = lambda word, n: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(n))
-    out.append('[resource]\nscript = ExtResource("1")\nid = &"%s"\nfps = %d\ncontact_frame = %d\nfallback_hit_gap_frames = %d\none_clip = true\nbeats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])\n'
+    out.append('[resource]\nscript = ExtResource("1")\nid = &"%s"\nfps = %d\ncontact_frame = %d\nfallback_hit_gap_frames = %d\none_clip = true\nno_impact_drawing = true\nbeats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])\n'
                % (NAME, FPS, CONTACT, GAP, subs("beat", len(BEATS)), subs("cue", len(cues))))
     write(SHOW / "timelines" / (NAME + ".tres"), "\n".join(out))
 
