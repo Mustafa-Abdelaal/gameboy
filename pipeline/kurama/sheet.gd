@@ -14,16 +14,26 @@ const HANDS := [
 ]
 
 var _out := ""
+var _frames := 0
 
 
-func _init() -> void:
+func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			_out = a.trim_prefix("--out=")
-	_run()
+	_run.call_deferred()
+
+
+## A script error stops _run without ending Godot, so give up after 20 seconds of film time.
+func _process(_delta: float) -> bool:
+	_frames += 1
+	if _frames > 600:
+		quit(1)
+	return false
 
 
 func _run() -> void:
+	await process_frame
 	var body := _stage(Vector2i(1800, 1100), Vector3(0, 0, 0), 6.6)
 	for row in 2:
 		for i in 3:
@@ -51,11 +61,11 @@ func _run() -> void:
 	for i in HANDS.size():
 		for back in 2:
 			var view := _stage(Vector2i(420, 480), Vector3.ZERO, 0.5)
+			var camera: Camera3D = view.get_children().back()
 			view.add_child(load("res://assets/characters/kurama/kurama_model.tscn").instantiate())
-			var camera := view.get_camera_3d()
 			camera.near = 0.01
 			var side: Vector3 = HANDS[i][1].normalized() * (0.45 if back == 0 else -0.45)
-			camera.look_at_from_position(HANDS[i][0] + side, HANDS[i][0], HANDS[i][2])
+			camera.transform = Transform3D(Basis.looking_at(-side, HANDS[i][2]), HANDS[i][0] + side)
 			hands.append(view)
 	for n in 12:
 		await process_frame
