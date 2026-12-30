@@ -1,0 +1,103 @@
+{
+  "about": "First simple cloth setup, read by tools/pipeline/cloth_setup.py. Chains are made by tools/blender/rig_humanoid.py (rig.json, chains).",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.08,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "ponytail",
+      "roots": "^kianahi_ponytail_01_JNT$",
+      "stiffness": 0.7,
+      "drag": 0.4,
+      "gravity": 0.35,
+      "radius": 0.03
+    },
+    {
+      "name": "cloak",
+      "roots": "^kianahi_cloak_[lr]_01_JNT$",
+      "stiffness": 0.8,
+      "drag": 0.4,
+      "gravity": 0.35,
+      "radius": 0.02
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.1,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.03,
+        0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.095,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "bone": "Chest",
+      "radius": 0.1,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.08,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.08,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "bone": "LeftLowerLeg",
+      "radius": 0.055,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "bone": "RightLowerLeg",
+      "radius": 0.055,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    }
+  ]
+}
