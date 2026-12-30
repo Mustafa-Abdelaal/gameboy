@@ -585,6 +585,8 @@ func _push_out(tag: UnitStatus, rect: Rect2) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	if _voices != null and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
+		_voices.skip_exchange()  # the opening's skip key; the press is not used up, so it still does its own job
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
 		reload_content()
 		get_viewport().set_input_as_handled()
@@ -1248,7 +1250,7 @@ func _start_after_arrival() -> void:
 			return
 	_opening_on = false
 	if run.wave == 1:  # a later wave is the same battle
-		_voices.offer_one(&"battle_start", sim.party)
+		_voices.offer_exchange(&"battle_start", sim.party)
 	_play(sim.start())
 
 
@@ -1300,7 +1302,10 @@ func _foe_line(unit: Combatant, moment: StringName) -> void:
 	if unit == null or unit.is_party() or unit.skin == null:
 		return
 	var table := unit.skin.moment_voice_sounds
-	_sfx(StringName(table.get(moment, table.get(String(moment), &""))))
+	var key := StringName(table.get(moment, table.get(String(moment), &"")))
+	_sfx(key)
+	if _voices != null and sim != null:
+		_voices.answer(moment, key, sim.party)
 
 
 func _reveal_hud() -> void:

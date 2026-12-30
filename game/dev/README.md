@@ -19,3 +19,6 @@ Tools that run inside Godot and are not part of the game.
 - `set_bench.tscn`: a set of a `set` cue in the arena with its hero standing in it, from the set's own cameras; prints the draw calls.
   `tools/screenshot.sh <folder>/last.png res://game/dev/set_bench.tscn 100000 --out=<folder> --set=unlimited_blade_works --hero=archer --moments=open_0.4_horizon,idle_1.0_wide`.
   `--cost=200` also times 200 frames with the set closed and then open. An invisible capture draws in software, so the milliseconds only compare one with the other.
+- `cloth_bench.tscn`: a hero's hair and cloth in a plain room, front and back side by side: standing, head turn, sudden stop,
+  body turn, or any of its clips. `tools/cloth_film.sh <out.avi> --hero=madara` films it; with `--table=<csv> --rate=30|60|live|jitter`
+  it writes how far every chain swings instead, and `tools/cloth_table.py` compares such tables. Works for any hero.
