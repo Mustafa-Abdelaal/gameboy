@@ -10,6 +10,8 @@ const BURST_SHADER := preload("res://game/battle/splash_burst.gdshader")
 const STREAK_SHADER := preload("res://game/battle/splash_streaks.gdshader")
 ## Canvas layer number: with the dim (4), under the takeover's wipe (5), the screen flash (6) and the name banner (7).
 const LAYER := 4  # tune-ok
+## Cards whose picture has its own title are in this group while they show.
+const TITLED_GROUP := &"titled_splash"
 
 @export var look: SplashCardLook
 ## Seconds the card has been up. A scene that starts it later (tools) may set it before the node enters the tree.
@@ -25,6 +27,8 @@ func _ready() -> void:
 	if look == null or look.splash == null:
 		queue_free()
 		return
+	if look.has_title:
+		add_to_group(TITLED_GROUP)
 	var layer := CanvasLayer.new()
 	layer.layer = LAYER
 	add_child(layer)

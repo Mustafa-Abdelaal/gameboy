@@ -436,3 +436,11 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U7 jobs 4, 5, 6 and 10 (30 December):
+  Job 4: `set_quiet` in `battle_hud.gd`. The cards stay at 35% while a move plays even when an ultimate is ready; they
+  come back when the next hero can choose or an ultimate is being aimed.
+  Job 5: with the boss as target the right plate shows only weaknesses and statuses and is only as wide as they are. The
+  boss bar is 30 px tall with 24 px numbers.
+  Job 6: the move buttons stand 190 px apart (was 156) so two long names don't run into each other.
+  Job 10: the names follow the last key, mouse button or gamepad press; the strip drops its mouse column on a gamepad.
+  Also: Mash's splash carries `has_title`, and the hero-name bar stays away while such a card shows.
