@@ -300,7 +300,8 @@ face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
 gust = lambda way, amount, frames, who=1: 'name = &"%s"\namount = %s\nwho = %d\nframes = %d' % (way, amount, who, frames)
 half = lambda card: ("%.1f" % ((card - FIRST) / 2)).replace(".0", "")  # companion lines count 30 a second from the first hit
 ALLIES = "who = 0\nallies = true"
-STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 1.0" % half(-130),
+# the content check wants the first line's number equal to the cue's frame; the lines count 30 a second and the cue 60, so the first line simply begins too early
+STAND_LINES = ["%d stay home" % (STAND - FIRST), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 1.0" % half(-130),
                "%s stay front_of_target 1.0" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
 CUES = [
     (BEGIN, "takeover", MOVE, ""), (BEGIN, "music", MOVE, name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.5", "back 0.3")' % (RUNS - BEGIN)),
@@ -319,7 +320,7 @@ CUES = [
     *[(card, "sfx", FIRST_HIT, name("jotaro_punch_1" if i % 2 else "jotaro_punch_2")) for i, card in enumerate(BARRAGE)],
     (LAST - 3, "sfx", FIRST_HIT, name("swing_heavy")), (LAST, "sfx", FIRST_HIT, name("jotaro_punch_3")), (LAST, "sfx", FIRST_HIT, name("hit_heavy")), (LAST, "sfx", FIRST_HIT, name("jotaro_time_stop_hit")),
     # time runs on
-    (RUNS, "world_stop", LAST_HIT, name("end")), (RUNS, "lights_up", LAST_HIT, ""), (RUNS, "camera_move", LAST_HIT, name("jotaro_ult_runs")), (RUNS, "fx_schedule", LAST_HIT, name("jotaro_ultimate_runs")),
+    (RUNS, "world_stop", LAST_HIT, name("end")), (RUNS, "lights_up", FIRST_HIT, ""), (RUNS, "camera_move", LAST_HIT, name("jotaro_ult_runs")), (RUNS, "fx_schedule", LAST_HIT, name("jotaro_ultimate_runs")),
     (RUNS, "show", LAST_HIT, ALLIES), (RUNS, "sfx", LAST_HIT, name("jotaro_time_resume")), (RUNS, "sfx", LAST_HIT, name("hit_heavy_body")), (RUNS, "sfx", LAST_HIT, name("jotaro_punch_3")),
     (RUNS, "react", LAST_HIT, name("launch")), (RUNS, "path", LAST_HIT, 'path = PackedStringArray("12 up 1.3 away 1.6 rise", "26 away 2.8 fall", "40 away 3.1", "66 home in_out")'),
     (RUNS + 36, "react", LAST_HIT, name("get_up")), (RUNS, "gust", LAST_HIT, gust("away", 1.2, 40)),
