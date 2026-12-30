@@ -1809,7 +1809,9 @@ func _present(ev: BattleEvent) -> void:
 			end_takeover()
 			_end_move_banner()
 			_sfx(&"turn_start")
-			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
+			# The skin's own style, not _style_for: its fallback is a gun style and would make every plain hero reload.
+			var own_style: EffectStyle = ev.source.skin.effect_style if ev.source.skin != null else null
+			if ev.source.is_party() and own_style != null and own_style.kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
 			if ev.source.is_party() and views.has(ev.source.key):
 				views[ev.source.key].begin_ready()  # not awaited: the player can act at once
@@ -3476,11 +3478,13 @@ func _set_fast(on: bool) -> void:
 
 func _on_change_squad_pressed() -> void:
 	RunSetup.picked_squad = true  # the same battle, golden or endless, with the new squad
-	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
+	get_tree().paused = false
+	UiNav.go(get_tree(), TEAM_SELECT_SCENE)
 
 
 func _on_menu_pressed() -> void:
-	get_tree().change_scene_to_file(MENU_SCENE)
+	get_tree().paused = false
+	UiNav.go(get_tree(), MENU_SCENE)
 
 
 static func _autoplay_from_args() -> int:

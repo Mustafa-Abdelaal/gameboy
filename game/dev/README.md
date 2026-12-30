@@ -21,4 +21,4 @@ Tools that run inside Godot and are not part of the game.
   `--cost=200` also times 200 frames with the set closed and then open. An invisible capture draws in software, so the milliseconds only compare one with the other.
 - `cloth_bench.tscn`: a hero's hair and cloth in a plain room, front and back side by side: standing, head turn, sudden stop,
   body turn, or any of its clips. `tools/cloth_film.sh <out.avi> --hero=madara` films it; with `--table=<csv> --rate=30|60|live|jitter`
-  it writes how far every chain swings instead, and `tools/cloth_table.py` compares such tables. Works for any hero.
+  it writes how far every chain swings instead, and `tools/cloth_table.py` compares such tables. Works for any hero. `--breath=0` leaves the breathing layer out.

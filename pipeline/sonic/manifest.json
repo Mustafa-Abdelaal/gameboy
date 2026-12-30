@@ -39,6 +39,13 @@
   "effect_style": "",
   "clips": {},
   "overrides": {},
+  "repair": "pipeline/sonic/repair.py",
+  "model_fixes": {
+    "skeleton": "Armature/GeneralSkeleton",
+    "hide": [
+      "MouthR"
+    ]
+  },
   "skins": {
     "supersonic": {
       "source": "inbox/Sonic/SuperSonic.FBX",

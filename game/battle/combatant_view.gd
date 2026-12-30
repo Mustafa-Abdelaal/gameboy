@@ -81,6 +81,7 @@ var _changed: ChangedBody  # the look after a change for good, made by the first
 var _steer: WeaponSteer  # holds a big weapon where the move wants it (bone helper), made by the first steer cue
 var _worn_look: WornLook  # soot, a crooked hat (bone helper), made by the first wear cue
 var _head_look: HeadLook  # turns the head to the other fighter (bone helper), or null without a head bone
+var _breath: BreathLayer  # breath and posture on top of the clip (bone helper), or null without the bones for it
 var _eye_point: Variant = null  # where the last look_toward() pointed, for the eyes
 var _eye_on: CombatantView  # who a `face` cue's look `target` means
 var _ultimate_clip := ""  # the ultimate's clip from play_attack(): no head turn while it plays
@@ -136,11 +137,12 @@ var _cue_clip := ""  # the clip of the last react cue
 ## Clip names tried after the skin's own and the config's, per kind.
 const SMOOTHING_PATH := "res://content/animation_map/motion_smoothing.tres"
 const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
+const BREATH_PATH := "res://content/presentation/breath.tres"
 ## Bone helpers (skeleton modifiers) run in child order under the skeleton. Every helper goes
-## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
+## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), breath, look-at, eyes, squash,
 ## worn things, a steered weapon, closed hands, and the cloth springs last (so cloth reacts to the final body pose)
 ## with the limit on how fast they turn.
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth_pace", &"cloth", &"cloth_limit"]
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"breath", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth_pace", &"cloth", &"cloth_limit"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -271,6 +273,7 @@ func _setup_model(model: Node3D) -> void:
 		_play_idle()
 		_add_head_look()
 		_add_eye_gaze()
+		_add_breath()
 	elif _skin != null and _skin.motion_style != null:
 		_motion = PlaceholderMotion.new()
 		add_child(_motion)
@@ -415,6 +418,26 @@ func _add_head_look() -> void:
 	_head_look.view = self
 	_head_look.bone = bone
 	_add_bone_helper(_skeleton, _head_look, &"look_at")
+
+
+## Adds breath and posture when the skeleton has the bones for it; others are left alone.
+func _add_breath() -> void:
+	var breath := Content.registry.find(&"BreathData", &"breath") as BreathData  # fresh after F9
+	if breath == null:
+		breath = load(BREATH_PATH) as BreathData  # no registry
+	if breath == null or _skeleton == null:
+		return
+	_breath = BreathLayer.create(_skeleton, breath, _skin.lineage_ids() if _skin != null else ([] as Array[StringName]), key)
+	if _breath != null:
+		_add_bone_helper(_skeleton, _breath, &"breath")
+
+
+## Tells the breath which clip the body plays, and whether he waits in it (an idle, a stagger or ready loop).
+func _tell_breath() -> void:
+	var clip := _anim.current_animation
+	_breath.alive = not _defeated
+	_breath.plays(clip, _anim.current_animation_position if not clip.is_empty() else 0.0,
+			_variation != null or (not clip.is_empty() and _anim.get_animation(clip).loop_mode != Animation.LOOP_NONE))
 
 
 ## Adds the close-up look (brows through the fringe, the face's own light) when the model has a face for it.
@@ -1538,6 +1561,8 @@ func tick(dt: float) -> void:
 	_advance_wind(step)
 	if _head_look != null:
 		_head_look.living = _face != null and _face.is_held() and not _defeated
+	if _breath != null:
+		_tell_breath()
 	if _skeleton != null:
 		_skeleton.advance(step)
 	if _trail != null:

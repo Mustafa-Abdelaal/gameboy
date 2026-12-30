@@ -1,6 +1,8 @@
 {
  "_about": "Gintoki's face, posed by hand (he has no face shapes and no face clips). Offsets in millimetres and degrees from the model's rest pose; x to his left, y up, z forward. At rest his eye opening is about 6 mm tall and his mouth is shut. Rebuild: tools/godot.sh headless --script res://tools/anim/face_bones.gd -- --character=gintoki",
  "model": "res://assets/characters/gintoki/gintoki_model.tscn",
+ "_shapes": "Stored shapes this face also has: each expression keys them at 0, so speaking can open them. mouth_talk is what pipeline/gintoki/mouth_shape.py bakes into Mouth_A01.",
+ "shapes": ["Mouth_A01"],
  "groups": {
   "lids_open": {
    "EYE_up_01*": {}, "EYE_up_02*": {}, "EYE_up_03*": {},
@@ -100,6 +102,13 @@
    "MOUTH_up_03*": {"move_mm": [-1.2, -0.6, 0]},
    "MOUTH_up_04*": {"move_mm": [-2.2, -1.8, 0]},
    "MOUTH_down_03*": {"move_mm": [-1.6, 0.4, 0]}
+  },
+  "mouth_talk": {
+   "CHIN": {"turn": [10, 0, 0]},
+   "MOUTH_up_middle": {"move_mm": [0, 0.8, 0]},
+   "MOUTH_up_03*": {"move_mm": [-0.6, -0.5, 0]},
+   "MOUTH_up_04*": {"move_mm": [-1.4, -1.8, 0]},
+   "MOUTH_down_03*": {"move_mm": [-0.9, 0.5, 0]}
   },
   "mouth_clench": {
    "CHIN": {"turn": [3, 0, 0]},

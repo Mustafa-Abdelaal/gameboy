@@ -166,9 +166,21 @@ def set_skin(cid, on):
         print("  no skin uses assets/characters/%s/ yet: the preset is added when the skin is written" % cid)
 
 
+def add_hair_bones(cid):
+    """A hero with pipeline/<id>/hair_bones.json gets his hair's bones again: the fresh model has none (docs/pipeline/hair-bones.md)."""
+    if not os.path.exists(p("pipeline", cid, "hair_bones.json")):
+        return
+    if subprocess.run([p("tools", "blender", "run_blender.sh"), "tools/pipeline/hair_bones.py", cid], cwd=ROOT).returncode:
+        die("the hair bones step failed for %s" % cid)
+    with open(p("assets", "characters", cid, cid + ".glb"), "rb") as f:
+        if b'"hair_bones"' not in f.read(4 << 20):  # Blender can end with 0 after a script error
+            die("the hair bones step did not finish for %s" % cid)
+
+
 def install(cid, source, run_import):
     os.makedirs(p("assets", "characters", cid), exist_ok=True)
     shutil.copyfile(source, p("assets", "characters", cid, cid + ".glb"))  # the .import file beside it stays
+    add_hair_bones(cid)
     for f in glob.glob(p(".godot", "imported", cid + ".glb-*")):
         os.remove(f)
     if run_import:

@@ -59,3 +59,14 @@ static func get_config() -> MenuPlaceConfig:
 	if _cached == null:
 		_cached = load(PATH) as MenuPlaceConfig
 	return _cached
+
+@export_group("Calm stars and soft horizon")
+@export var star_size: float  ## next to a move's sky: below 1 smaller
+@export var star_share: float  ## below 1 fewer
+@export var star_vary: float  ## 0 to 1: how much their brightness differs
+@export var mist: float  ## 0 to 1: the horizon's colour over the lower sky
+@export var mist_height: float  ## how high it reaches (0 horizon, 1 straight up)
+@export var floor_tint_share: float  ## how much of the tint the floor takes
+@export var floor_fade_from: float  ## shares of sky_metres: from here the floor turns into the horizon
+@export var floor_fade_to: float
+@export var word_metres: float  ## how far from the camera the big faint word stands: behind every hero

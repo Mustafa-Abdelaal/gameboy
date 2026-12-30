@@ -126,7 +126,9 @@ and goes through once more.
 A light bounce on his feet. Now and then: arms crossed, foot tapping, a look over his shoulder. Two clips: the bounce, and the
 impatient one as an idle variation (something a fighter does now and then while he waits; the game has these already).
 **Look at:** `clips/frontiers_idles.mp4` 0:34 to 0:52, `clips/soniccd_outta_here.mp4`, `stills/idle_looks_back.jpg`.
-The stand-in for now is the old `Idle` clip.
+Built 30 December: `custom/Sonic_Idle_Bounce` (2.4 s loop) is how he waits, and `custom/Sonic_Idle_Impatient` (6 s) plays every
+7 to 14 s. Both are written by `pipeline/sonic/make_idles.gd` (shots in `pipeline/sonic/idle_shots.md`), and Super Sonic plays the
+same clips. Running `tools/pipeline.sh idle sonic` again sets his idle back to the Mixamo stand-in: put the bounce back after it.
 
 ## What the game cannot do yet
 
@@ -146,15 +148,32 @@ The stand-in for now is the old `Idle` clip.
 
 1. **Real Shadow and Super Shadow.** The two skins with those names are rough copies of Sonic himself (details in the design file).
    Until they are replaced they stay off his list of skins.
-2. **Nose and mouths** of all Sonic models: the nose is a long black rod, and both mouths show at once.
-3. **A waiting pose the move tools can start from** (`tools/pipeline.sh idle sonic`).
+2. ~~Nose and mouths~~ fixed 30 December for blue and Super Sonic. The rip's face pieces are unposed (the game's face animation
+   places them): `pipeline/sonic/repair.py` pushes the noses back, and the model setting `model_fixes.hide` keeps the right-side
+   mouth hidden (`MouthR`, a spare that can be shown instead). The two false Shadow skins have no separate mouth pieces and were
+   not changed.
+3. ~~A waiting pose the move tools can start from~~ done: `tools/pipeline.sh idle sonic` is accepted.
 
 ## Voices
 
 Japanese voices with English subtitles, as for the other heroes. Sonic is Junichi Kanemaru, Shadow is Koji Yusa.
 **Nobody has listened to these.** The words come from speech recognition, the times from it and from the pauses in the sound. "Sure"
 says how certain the words are. The English is our own translation of the Japanese, not the text of the English games.
-All files are in `inbox/Sonic/references/voice/`, times in seconds. Nothing is cut yet and nothing plays today.
+All files are in `inbox/Sonic/references/voice/`, times in seconds.
+
+**Cut on 2026-12-30:** all 16 lines of the two tables below (10 Sonic, 6 Shadow), in `assets/audio/sonic/voice/`, by
+`pipeline/sonic/voice/build.py`. Their data is in `content/audio/sounds/sonic.tres` and `content/audio/subtitles/sonic.tres`.
+Nothing plays them yet: Sonic has no skin, moves or timelines to ask for them.
+**Checked with speech recognition on 2026-12-30** (`ears.py`): 13 of the 16 cuts came back as the words in the tables, all 6 Shadow
+lines among them. Three to listen to first: the splash line 「決めてやる！」 is followed by about 2 seconds of shouting in the same file;
+the ring line was heard as 「また遊んであるぜ」, one sound away from what we wrote; "Ouch" (0.2 s) was not recognised. The heavy has a
+pause of 0.8 s in the middle (0.98 to 1.82 s). The times of the
+basic, light and other Smash lines sit in the pauses; the heavy and all Shadow cuts are rough (there are no clean pauses).
+
+**Effect sounds:** 27 files from Sonic Adventure 2 in `assets/audio/sonic/sfx/` (`pipeline/sonic/sounds.py`). The names were picked
+from the pack's file names, not by ear; lock-on is its "beep ding alert" and the flames are a stand-in of the same kind.
+**Still missing:** rising pitch for the ring chimes, the emerald notes and the repeated cross rushes (one file each; only the rev has
+three speeds), and any sound a person has confirmed.
 
 | When | Line | English subtitle | File and time | Sure |
 |---|---|---|---|---|

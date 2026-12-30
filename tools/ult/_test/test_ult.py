@@ -163,15 +163,50 @@ class Companion(unittest.TestCase):
                                 ("FLURRY: -56>-32", "FLURRY: -56>-30", "FLURRY")):
             self.assertTrue(any(words in x for x in faults(self.card(old, new))), words)
 
-    def test_wire_writes_the_companion_cue_and_names_what_the_game_lacks(self):
-        plan = ult.build(self.card())
+    def hits(self, count):
+        return mock.patch.object(ult, "move_hits", lambda cid: count)
+
+    def test_wire_writes_the_companion_cue_and_says_when_its_blows_do_no_damage(self):
+        with self.hits(2):
+            plan = ult.build(self.card())
         cue, = [c for c in plan["cues"] if c["kind"] == "companion"]
         self.assertEqual(len(cue["path"]), len(self.card().rows["K"]))
         self.assertEqual(cue["path"][0], "-150 stay home")
         self.assertEqual(cue["path"][2], "-65 go front_of_target 1.0")
         self.assertTrue(cue["path"][-1].startswith("33>60 stay home"))
         self.assertEqual(sum(c["kind"] == "sfx" and c.get("name") == "hit_light" for c in plan["cues"]), 8)
-        self.assertTrue(any(n.startswith("NOT IN THE GAME YET: the 8 companion blows") for n in plan["notes"]))
+        self.assertTrue(any("needs `hits = 9`" in n for n in plan["notes"]))
+
+    def test_nine_blows_that_count_start_at_the_first_one(self):
+        with self.hits(9):
+            plan = ult.build(self.card())
+        self.assertEqual((plan["contact"], plan["gap"]), (112, 5))      # -300>-76, and 76 frames of 60 in eight steps
+        cue, = [c for c in plan["cues"] if c["kind"] == "companion"]
+        self.assertIn("hit 8 on 0 x4", cue["path"][4])
+        self.assertIn("hit 8 on 38 x2.5", next(p for p in cue["path"] if "x2.5" in p))      # the main one
+        self.assertFalse(any("needs `hits" in n for n in plan["notes"]))
+
+    def test_the_world_stands_still_from_the_first_to_the_last_frame_of_its_row(self):
+        for count, start, end in ((2, -75, 15), (9, -37, 13)):      # nine: counted from the first blow, and the last counts 2 frames late
+            with self.hits(count):
+                plan = ult.build(self.card())
+            stops = [c for c in plan["cues"] if c["kind"] == "world_stop"]
+            self.assertEqual([(c["name"], c["frame"], c["scope"]) for c in stops], [("start", start, ult.MOVE), ("end", end, ult.LAST)])
+            self.assertFalse(any(c["kind"] == "dim" for c in plan["cues"]), "the colour goes with the time, no light goes down")
+        text = wm.timeline_text("x", plan, "")
+        self.assertEqual(text.count("holds_hits = true"), 1)
+
+    def test_a_card_without_the_row_keeps_the_time_stop_of_the_file(self):
+        row = next(x for x in self.card().text.splitlines() if x.startswith("W | -150>30 | world stands still"))
+        old = wm.timeline_text("x", dict(cues=wm.world_stop(-45, 15), beats=[], contact=0, gap=1), "").replace("fps = 30", "fps = 60")
+        written = {}
+        real = wm.read
+        with self.hits(2), mock.patch.object(wm, "read", lambda p: old if p.endswith("timelines/jotaro_ultimate.tres") else real(p)), \
+                mock.patch.object(ult, "write", lambda files, dry: written.update(files) or list(files)):
+            quiet(ult.do_wire, self.card(row + "\n", ""), True)
+        kept = [c for c in wm.old_cues(written["content/presentation/timelines/jotaro_ultimate.tres"]) if "world_stop" in c["kind"]]
+        self.assertEqual([(c["name"], c["frame"], c["scope"], c.get("holds_hits")) for c in kept],
+                         [('&"start"', "-22", "0", "true"), ('&"end"', "8", "2", None)])
 
 
 class Camera(unittest.TestCase):

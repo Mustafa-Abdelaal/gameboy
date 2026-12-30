@@ -295,6 +295,17 @@ class Wire(unittest.TestCase):
         more, _ = wm.surroundings(["-90>-40", "jolt", "strong", ""], ["fire"], 6)
         self.assertEqual((more["what"], more["frame"], more["frames"]), ("jolt", -45, 25))
 
+    def test_only_an_ultimate_stops_the_world(self):
+        more, said = wm.surroundings(["-150>30", "world stands still", ""], ["fire"], 6)
+        self.assertIsNone(more)
+        self.assertIn("only an ultimate", said)
+
+    def test_the_time_stop_of_a_file_is_read_back_as_it_was_written(self):
+        cues = wm.world_stop(-45, 15)
+        text = wm.timeline_text("x", dict(cues=cues, beats=[], contact=0, gap=1), "")
+        self.assertEqual(wm.kept_world_stop(text), cues)
+        self.assertEqual(wm.kept_world_stop(""), [])
+
     def test_a_music_out_row_is_a_music_cue_over_its_frames(self):
         more, _ = wm.surroundings(["-300>0", "music out, fade=0.6, back=0.15", ""], ["fire"], 6)
         self.assertEqual(more, {"frame": -150, "what": "music", "name": "out", "frames": 150, "path": ["fade 0.6", "back 0.15"]})
