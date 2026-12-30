@@ -194,6 +194,10 @@ func _aim_camera() -> void:
 		Part.LOOKS:
 			_place.go_to(&"pick", at, time)
 		Part.WEAPON:
+			# No weapon to show: stay back, a close-up would frame only the hero's body.
+			if GalleryLogic.signature_weapon(hero.id) == null:
+				_place.go_to(&"page", at, time)
+				return
 			var bones: Array[StringName] = []
 			var skin := HeroLooks.chosen(hero)
 			if skin != null and skin.worn().hand_bone != &"":
