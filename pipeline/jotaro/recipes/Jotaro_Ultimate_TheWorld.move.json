@@ -1,0 +1,4 @@
+{"parts": [
+  {"clip": "imported/Idle_Calm", "to": 0.76, "speed": 0.12, "planned_speed": 0.12, "blend": 0.12},
+  {"clip": "imported/Idle_Calm", "from": 0.02, "to": 1.07, "arms": "Arms_CapBrim", "blend": 0.12}
+], "over": "Jotaro_Ultimate_TheWorld_weight"}
