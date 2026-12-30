@@ -10,6 +10,7 @@ extends SceneTree
 ## `--squad=archer,saber,welt,mash` saves that squad first (`--back=alice` its back row; the replacement question needs one, and
 ##   only with it does a golden battle take the saved squad).
 ## `--fresh=1` uses an empty save of its own: no "Continue", and the owner's squad and choices stay as they are.
+## `--dev=0` films with developer mode off (only with --fresh).
 ## `--do=<frame>:<state>` forces a battle's state: win, lose, reward, replace.
 ## `CAPTURE_RES=1280x720` in front of the command films in that window size. Other `--name=value` words reach the game as usual.
 ## Frames last their real 1/30 s, so what loads in the background takes as long as in the game.
@@ -46,6 +47,8 @@ func _run() -> void:
 		var store := load("res://game/run/save_store.gd")
 		store.path_override = "user://menu_film_tmp.cfg"
 		DirAccess.remove_absolute(store.path_override)
+		if _args.get("dev", "") == "0":
+			load("res://game/animation_ui/animation_map_store.gd").set_developer_mode(false)
 	if _args.has("squad"):
 		load("res://game/run/save_store.gd").save_squad(PackedStringArray(String(_args["squad"]).split(",")),
 				PackedStringArray(String(_args.get("back", "")).split(",", false)))
