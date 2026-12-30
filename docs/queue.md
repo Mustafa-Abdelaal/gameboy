@@ -99,20 +99,20 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | U6 Options and pause | READY | Sonnet | after U2 |
 | U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2; also: the bottom key strip, move buttons and hero cards still show keyboard keys while a gamepad is in use; the comment "The picked button presses in" in `battle_hud.gd` belongs above `press_cast` |
 | MO5 Review tools: plain film, contact sheet, matching before and after films | DONE (joined 30 December; a hero who walks up to the enemy is not tried yet) | Sonnet | can start at once |
-| L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | RUNNING (helper-7, run 1) | Sonnet | |
+| L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | FOR OWNER (joined, listen to it) | Sonnet | joined `1d85aa3e`; the music and the joke were already right, the last line is louder now |
 | L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | READY | Sonnet | |
-| L22 Sounds nobody has listened to (and the whole fight's loudness, plan row G67): let Gemini listen, fix late or piling-up ones, find the pistol reload | READY | Sonnet | |
+| L22 Sounds nobody has listened to (and the whole fight's loudness, plan row G67): let Gemini listen, fix late or piling-up ones, find the pistol reload | RUNNING (helper-7, run 1) | Sonnet | |
 | L23 Measure the drawing speed in a battle: sharper picture, Madara's meteors, Mash's castle | READY | Sonnet | at night, the graphics card is free |
 | L24 Mouths that move for Mydei, Gintoki and Jotaro | READY | Sonnet | |
-| L25 Clean loop points for the two battle tracks (plan row G67). Second music for the boss's second half: it looks built already; confirm by ear and close it | READY | Sonnet | with L22 |
+| L25 Clean loop points for the two battle tracks (plan row G67). Second music for the boss's second half: it looks built already; confirm by ear and close it | RUNNING (helper-7, run 1) | Sonnet | with L22 |
 | L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | READY | Sonnet | |
-| L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | READY | Sonnet | |
+| L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | RUNNING (helper-7, run 1) | Sonnet | the music drop is already in; only the muffled first impact is missing |
 | L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | READY | Sonnet | the `voice-lines` skill |
 | L32 Sonic: cut his voice lines, find real game sounds | READY | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5 |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |
 | L33 Spoken exchanges in the golden battle (plan row G53): a second hero answers in the opening, a hero answers the boss, all of it can be skipped | RUNNING (helper-9, run 1) | Sonnet | done when: a strip shows each speaker's name, a test covers order and skipping; touches `battle.gd`, not `combatant_view.gd` |
 | L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | READY | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
-| L35 Alice's stun and getting back up from a woman's clips, not Welt's (plan row G82) | READY | Sonnet | after L20 (same hero); needs films; done when: a strip shows stun, loop and recovery with no broken pose |
+| L35 Alice's stun and getting back up from a woman's clips, not Welt's (plan row G82) | READY | Sonnet | needs films; done when: a strip shows stun, loop and recovery with no broken pose |
 | L26 An ultimate pressed on an enemy's turn: film it and look | READY | Sonnet | |
 | L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md` | READY | Sonnet | last, when the night's work is joined |
 
