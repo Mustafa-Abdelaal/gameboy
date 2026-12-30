@@ -83,7 +83,21 @@ is FOR OWNER, DONE or LOCKED.
 | A69 Kiana's greatsword and white armour, as a separate figure the ultimate can show | READY | Opus | same plan, slice 6; after A64; nobody has tried this way yet: prove it with a short film first |
 | A70 Kiana's ultimate, body and camera | READY | Opus | same plan, slice 7; after A69 |
 | A71 Kiana's ultimate, fire and sound | READY | Opus | same plan, slice 8; after A70 |
-| A72 and up: the moves of every hero whose kit a helper wrote (only K7 is left) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
+| A72 Raiden Shogun becomes a hero, with her basic, Origin | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 3; after M19 and M20 |
+| A73 The Shogun's Eye in the air and her ring of lights | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 4 |
+| A74 The Shogun's light, Baleful Omen | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 5; after A72 and A73 |
+| A75 The Shogun's heavy, The Gorge | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 6; after A72; needs the strip that runs along the floor, and so does A79: build it once, whichever comes first |
+| A76 The Shogun's red world and second self | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 7; after M19 |
+| A77 The Shogun's ultimate, body and camera | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 8; after M20, A73 and A76 |
+| A78 The Shogun's ultimate, light and sound | READY | Opus | plan `docs/plans/raiden-shogun-moves.md`, slice 9; after A77 |
+| A79 La Signora's ice shapes and the strip of ice that runs along the floor | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 2; shares its strip with A75 |
+| A80 La Signora becomes a hero, with her basic, Frostblade | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 3; after M21 and A79 |
+| A81 La Signora's light, The Tsaritsa's Benevolence | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 4; after A80 |
+| A82 La Signora's heavy, The Frozen Void | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 5; after A80 |
+| A83 La Signora's moth, wings of fire and ice cocoon | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 6; after A79 |
+| A84 La Signora's ultimate, body and camera | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 7; after M21 and A83 |
+| A85 La Signora's ultimate, fire, frost and the lost turn | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 8; after A84 |
+| A86 Ice on a frozen enemy, La Signora's voices and small touches | READY | Opus | plan `docs/plans/la-signora-moves.md`, slice 9; after A85; shared battle code, one helper at a time |
 
 ### Models and Blender
 
@@ -98,6 +112,9 @@ is FOR OWNER, DONE or LOCKED.
 | M17 Sonic: find real Shadow and Super Shadow models | READY | Sonnet | same plan, slice 11; free sources only |
 | M18 Raiden Mei's dragon: find, repaint, import as a companion, flying clips | READY | Sonnet | same plan as A44, slice 6; the "RoboWyvern" candidate needs a login, so look for one without |
 | M15 Kurama: game-ready model | READY | Sonnet | plan `docs/plans/kurama-moves.md`, "What M15 has to deliver"; no skeleton (about 71 bones), two balls to cut off, a stray fox face to repaint; `inbox/kurama/kurama.glb`; a big non-human body, so check what the pipeline can do first |
+| M19 Raiden Shogun's body: look at the doubled mesh first, waiting pose, cloth, faces | READY | Sonnet | plan `docs/plans/raiden-shogun-moves.md`, slice 1 |
+| M20 Raiden Shogun's polearm and sword | READY | Sonnet | plan `docs/plans/raiden-shogun-moves.md`, slice 2; the polearm is not on disk: make or fetch it |
+| M21 La Signora's body: waiting pose, cloak and hair, face | READY | Sonnet | plan `docs/plans/la-signora-moves.md`, slice 1 |
 
 ### Kits written by helpers (owner, 30 December; these use light-work places)
 
@@ -114,7 +131,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | DONE (30 December) | Opus | |
 | K5 Kenshiro: kit, move plan, references | DONE (30 December, `docs/plans/kenshiro-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | DONE (joined) | Opus | plan `docs/plans/kurama-moves.md`; its moves are A57 to A63 |
-| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | RUNNING (helper-11, run 1) | Opus | after K1 to K6 |
+| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | DONE (joined 30 December: both are heroes of their own) | Opus | plans `docs/plans/raiden-shogun-moves.md` (moves A72 to A78) and `docs/plans/la-signora-moves.md` (moves A79 to A86); they join the character list when their moves exist |
 
 ### Light work (5 helpers, shared with kit writing)
 
@@ -141,10 +158,11 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L37 Three leftovers of the sound check: the pistol reload is asked for at every golden hero's turn, a rebuild of Madara's ultimate loses its muffled hit, Archer's basic lost its extra sound on a critical hit | DONE | Sonnet | see the result page of L22; done when: each is fixed and its test passes; joined 30 December, tests pass |
 | L38 13 script errors at `game/battle/cue_player.gd` line 579 when a battle is left while a move still plays (seen once, after a forced win) | READY | Sonnet | done when: a test leaves a battle in the middle of a move and the log has no error; shared battle code, one helper at a time |
 | L32 Sonic: cut his voice lines, find real game sounds | FOR OWNER | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5; joined 30 December: 16 voice lines and 27 effect sounds; listen to them; still missing: rising ring chimes, emerald notes, repeated cross rushes |
-| L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | READY | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9 |
+| L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | RUNNING (helper-11, run 1) | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9; the line for Kiana is L40 |
 | L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | RUNNING (helper-6) | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |
 | L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | READY | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time |
 | L41 Kiana: cut her voice lines ("Kiana's turn!" and the heavy's line not found yet), subtitles, small moments, look for move sounds | RUNNING (helper-7) | Sonnet | plan `docs/plans/kiana-moves.md`, slice 9; nobody has listened to the cuts, music lies behind them |
+| L42 Raiden Shogun: cut her voice lines, subtitles, small touches | READY | Sonnet | plan `docs/plans/raiden-shogun-moves.md`, slice 10; after A72 |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |
 | L33 Spoken exchanges in the golden battle (plan row G53): a second hero answers in the opening, a hero answers the boss, all of it can be skipped | DONE (joined; nobody has listened to the timing) | Sonnet | done when: a strip shows each speaker's name, a test covers order and skipping; touches `battle.gd`, not `combatant_view.gd` |
 | L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | RUNNING (helper-2, run 1) | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
