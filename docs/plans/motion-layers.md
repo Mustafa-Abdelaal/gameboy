@@ -130,7 +130,7 @@ Measure again with `pipeline/madara/cloth/cost.gd`.
    far above the original clip. At 6.0 it stays near the clip. Put the film next to a "before" film of the same clip.
 3. Look for leaps inside the clips first. A move that ends or begins with a jump back needs `top_speed`; no stiffness cures it.
 4. `top_speed` limits travel, not turning. A very fast spin still throws a coat out; `max_turn_speed` only slows the swing.
-5. Compare `--rate=60` with `30` and `jitter` once at the end. Welt matches within a few degrees; at 30 the hair swings past a little less.
+5. Compare `--rate=60` with `30` and `jitter` once at the end. Welt trails equally far at all three; only at 30 his short hair stops without swinging past.
 6. A script started with `--script` can't use the game's class names (the engine compiles it before the game's shared objects exist):
    `load()` what you need instead. See `pipeline/madara/cloth/cost.gd`.
 
