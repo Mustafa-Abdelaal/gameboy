@@ -46,7 +46,7 @@ is FOR OWNER, DONE or LOCKED.
 | A32 Mydei's ultimate: low-resolution constructions, and the open hand that shows nothing | READY | Opus | when a place is free |
 | A33 Gintoki's heavy, Kick and Send: both stand dead still after the second miss (cheapest and biggest gain) | READY | Opus | plan `docs/plans/gintoki-moves.md`, slice 5 |
 | A34 Gintoki's light, Vanish Cut: the click of the blade going home, then the cuts | READY | Opus | same plan, slice 4; not at the same time as A33 (same hero) |
-| A35 Gintoki's props: scooter, parfait and Jump magazine, then a prop that is carried upright and one that stands on the floor | READY | Sonnet | same plan, slices 1 and 2; slice 2 is shared battle code, one helper at a time |
+| A35 Gintoki's props: scooter, parfait and Jump magazine, then a prop that is carried upright and one that stands on the floor | RUNNING (helper-9: slice 1, the three props; slice 2 still to do) | Sonnet | same plan, slices 1 and 2; slice 2 is shared battle code, one helper at a time |
 | A36 Gintoki's basic, One Cut, with the parfait | READY | Opus | same plan, slice 3; after A35 |
 | A37 Gintoki's ultimate, White Demon: sitting pose, ring of light, new shot card, then the move | READY | Opus | same plan, slices 6 to 8; after A35 |
 | A38 A second model in the middle of a move (Sonic's ball and gold Sonic) | READY | Opus | plan `docs/plans/sonic-moves.md`, slice 2; shared battle code, one helper at a time |
@@ -75,7 +75,15 @@ is FOR OWNER, DONE or LOCKED.
 | A61 Kurama's heavy, Swallowed Tailed Beast Ball | READY | Opus | same plan, slice 5; after A57 and A58 |
 | A62 Kurama's ultimate, first half (seal bars, three foxes, heads waking) | READY | Opus | same plan, slice 6; after A57 and A58 |
 | A63 Kurama's ultimate, second half (two balls, silence, white) | READY | Opus | same plan, slice 7; after A62 |
-| A64 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
+| A64 Kiana's body in battle and a pistol in each hand | READY | Opus | plan `docs/plans/kiana-moves.md`, slice 1; no arm inside the body from three sides; also find out how her face can move |
+| A65 Kiana's basic, Void Kata, and her numbers | READY | Opus | same plan, slice 2; after A64; her attack goes from 1100 to 150 here, unless the owner says otherwise |
+| A66 Kiana's gold ring and falling lance | READY | Sonnet | same plan, slice 3; after A64; stills on a small and a large enemy |
+| A67 Kiana's light, Void Flechette | READY | Opus | same plan, slice 4; after A66 |
+| A68 Kiana's heavy, Comet Fall, with the giant boot | READY | Opus | same plan, slice 5; after A66; the camera never goes below her |
+| A69 Kiana's greatsword and white armour, as a separate figure the ultimate can show | READY | Opus | same plan, slice 6; after A64; nobody has tried this way yet: prove it with a short film first |
+| A70 Kiana's ultimate, body and camera | READY | Opus | same plan, slice 7; after A69 |
+| A71 Kiana's ultimate, fire and sound | READY | Opus | same plan, slice 8; after A70 |
+| A72 and up: the moves of every hero whose kit a helper wrote (only K7 is left) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
 
 ### Models and Blender
 
@@ -100,13 +108,13 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| K1 Kiana: kit, move plan, references | RUNNING (helper-11, run 1) | Opus | new bodies `kianahi` (default) and `kianahi2`; the move tools must point at these |
+| K1 Kiana: kit, move plan, references | DONE (30 December, `docs/plans/kiana-moves.md`; moves are A64 to A71) | Opus | new bodies `kianahi` (default) and `kianahi2`; the move tools must point at these |
 | K2 Raiden Mei: kit, move plan, references | DONE (30 December, `docs/plans/raiden-mei-moves.md`; she joins the character list when her moves exist) | Opus | |
 | K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | DONE (30 December, `docs/plans/sonic-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | DONE (30 December) | Opus | |
 | K5 Kenshiro: kit, move plan, references | DONE (30 December, `docs/plans/kenshiro-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | DONE (joined) | Opus | plan `docs/plans/kurama-moves.md`; its moves are A57 to A63 |
-| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
+| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | RUNNING (helper-11, run 1) | Opus | after K1 to K6 |
 
 ### Light work (5 helpers, shared with kit writing)
 
@@ -119,29 +127,30 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | U4 Team select | READY | Sonnet | after U2; also: the highlight on "Start battle" is hard to see |
 | U5 Collection | READY | Sonnet | after U2; also: the "Weapons" tab and the "All" filter button overlap |
 | U6 Options and pause | READY | Sonnet | after U2; also: Options opens with "Close" picked, at the bottom |
-| U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2; also: the old "TOTAL DAMAGE" number stays on screen while the player aims an ultimate pressed during an enemy's attack; also: the bottom key strip, move buttons and hero cards still show keyboard keys while a gamepad is in use; the comment "The picked button presses in" in `battle_hud.gd` belongs above `press_cast` |
+| U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2; also: the hero's name bar covers the title on Mash's splash for most of its 1.1 s (picture `reports/morning/2026-12-31/mash_splash_in_battle.png`); also: the old "TOTAL DAMAGE" number stays on screen while the player aims an ultimate pressed during an enemy's attack; also: the bottom key strip, move buttons and hero cards still show keyboard keys while a gamepad is in use; the comment "The picked button presses in" in `battle_hud.gd` belongs above `press_cast` |
 | MO5 Review tools: plain film, contact sheet, matching before and after films | DONE (joined 30 December; a hero who walks up to the enemy is not tried yet) | Sonnet | can start at once |
 | L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | FOR OWNER (joined, listen to it) | Sonnet | joined `1d85aa3e`; the music and the joke were already right, the last line is louder now |
-| L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | RUNNING (helper-8, run 1) | Sonnet | |
+| L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | FOR OWNER (joined 30 Dec: Mash's is in the game; Jotaro's three wait for the owner's pick, then wire that one in) | Sonnet | |
 | L22 Sounds nobody has listened to (and the whole fight's loudness, plan row G67): let Gemini listen, fix late or piling-up ones, find the pistol reload | FOR OWNER (joined, listen to it) | Sonnet | result: `docs/research/results/34-battle-sound-check.md` |
 | L23 Measure the drawing speed in a battle: sharper picture, Madara's meteors, Mash's castle | READY | Sonnet | at night, the graphics card is free |
-| L24 Mouths that move for Mydei, Gintoki and Jotaro | RUNNING (helper-9, run 1: Mydei and Gintoki; Jotaro after A25) | Sonnet | |
+| L24 Mouths that move for Mydei, Gintoki and Jotaro | DONE (joined 30 Dec: Mydei, Gintoki, Jotaro) | Sonnet | |
 | L25 Clean loop points for the two battle tracks (plan row G67). Second music for the boss's second half: it looks built already; confirm by ear and close it | FOR OWNER (joined, listen to where the music restarts) | Sonnet | with L22 |
 | L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | DONE (joined) | Sonnet | only the shader check was a real fault; the full check now compiles all 217 shaders |
 | L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | DONE (joined; the muffled hit is in, the music drop already was) | Sonnet | |
-| L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | RUNNING (helper-6, run 1) | Sonnet | the `voice-lines` skill |
+| L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | FOR OWNER (joined; nobody has listened; no sound on his light move, the heavy effort and the seven chant files wait for his moves) | Sonnet | the `voice-lines` skill |
 | L37 Three leftovers of the sound check: the pistol reload is asked for at every golden hero's turn, a rebuild of Madara's ultimate loses its muffled hit, Archer's basic lost its extra sound on a critical hit | DONE | Sonnet | see the result page of L22; done when: each is fixed and its test passes; joined 30 December, tests pass |
 | L38 13 script errors at `game/battle/cue_player.gd` line 579 when a battle is left while a move still plays (seen once, after a forced win) | READY | Sonnet | done when: a test leaves a battle in the middle of a move and the log has no error; shared battle code, one helper at a time |
 | L32 Sonic: cut his voice lines, find real game sounds | FOR OWNER | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5; joined 30 December: 16 voice lines and 27 effect sounds; listen to them; still missing: rising ring chimes, emerald notes, repeated cross rushes |
 | L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | READY | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9 |
-| L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | READY | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |
+| L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | RUNNING (helper-6) | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |
 | L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | READY | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time |
+| L41 Kiana: cut her voice lines ("Kiana's turn!" and the heavy's line not found yet), subtitles, small moments, look for move sounds | RUNNING (helper-7) | Sonnet | plan `docs/plans/kiana-moves.md`, slice 9; nobody has listened to the cuts, music lies behind them |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |
 | L33 Spoken exchanges in the golden battle (plan row G53): a second hero answers in the opening, a hero answers the boss, all of it can be skipped | DONE (joined; nobody has listened to the timing) | Sonnet | done when: a strip shows each speaker's name, a test covers order and skipping; touches `battle.gd`, not `combatant_view.gd` |
 | L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | RUNNING (helper-2, run 1) | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
 | L35 Alice's stun and getting back up from a woman's clips, not Welt's (plan row G82) | READY | Sonnet | needs films; done when: a strip shows stun, loop and recovery with no broken pose |
 | L26 An ultimate pressed on an enemy's turn: film it and look | DONE (joined; no fault found) | Sonnet | pictures `docs/art/captures/ult-on-enemy-turn-*.png` |
-| L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md` | READY | Sonnet | last, when the night's work is joined |
+| L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md`, and `docs/plans/living-faces.md` (Jotaro's mouth moves too now) | READY | Sonnet | last, when the night's work is joined |
 
 ### Details for the new rows
 

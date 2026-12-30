@@ -11,7 +11,80 @@ lines = {
 "shirou_effort": ""
 }
 
+[sub_resource type="Resource" id="vo_shirou_heavy"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_heavy"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_heavy": "Hah!"
+}
+
+[sub_resource type="Resource" id="vo_shirou_trace_on"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_trace_on"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_trace_on": "Trace, on."
+}
+
+[sub_resource type="Resource" id="vo_shirou_ult"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_ult"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_chant_1": "I am the bone of my sword."
+}
+
+[sub_resource type="Resource" id="vo_shirou_hurt"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_hurt"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_hurt": "Ngh!"
+}
+
+[sub_resource type="Resource" id="vo_shirou_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_hurt_heavy"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_hurt_heavy": "Gwah!"
+}
+
+[sub_resource type="Resource" id="vo_shirou_die"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_die"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_die": "Aaaaaaagh!"
+}
+
+[sub_resource type="Resource" id="moment_shirou_turn_start"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_turn_start"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_ikuzo": "Here I come."
+}
+
+[sub_resource type="Resource" id="moment_shirou_battle_won"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_battle_won"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_ippon": "All right, that's a point for me!",
+"shirou_shoubu": "That settles it! My projection magic's not half bad, huh?"
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"shirou"
-entries = Array[ExtResource("2_ent")]([SubResource("shirou_effort")])
+entries = Array[ExtResource("2_ent")]([SubResource("shirou_effort"), SubResource("vo_shirou_heavy"), SubResource("vo_shirou_trace_on"), SubResource("vo_shirou_ult"), SubResource("vo_shirou_hurt"), SubResource("vo_shirou_hurt_heavy"), SubResource("vo_shirou_die"), SubResource("moment_shirou_turn_start"), SubResource("moment_shirou_battle_won")])

@@ -68,3 +68,13 @@ Brows drawn through the fringe at 0.6 (H09 5.4), a light of its own for a face i
 ## Slice 4: mouths for the Star Rail heroes
 
 17 mouth shapes copied from Raiden Shogun to Welt, Saber, Phainon and Mydei (`results/H06-scripts/transfer_shapes.py`), and a `FaceSet` for each. Needs the outline to keep face shapes (done in the style-fit plan, slice 1). Then I, U, E and O mixes for speech.
+
+## Speaking mouths, Mydei and Gintoki (30 December)
+
+- Each has `mouth` in `content/presentation/faces/<hero>.tres` and timings in `content/audio/mouth/<hero>.tres`. Voices that are
+  already sound files: `python3 tools/voice/mouth_from_files.py <hero>` (again whenever a voice file is added or changed).
+- Gintoki moves his face by bones, so his one speaking shape `Mouth_A01` is baked from the bone pose `mouth_talk` of
+  `pipeline/gintoki/face_bones.json` by `pipeline/gintoki/mouth_shape.py` (run again if the model is rebuilt, then import and
+  `tools/anim/face_bones.gd`).
+- A still sheet of a speaking mouth: `MOUTH=<skin id> SAY=<voice file> tools/anim/face_sheet.sh ...` with columns `<expression>/<share>`.
+
