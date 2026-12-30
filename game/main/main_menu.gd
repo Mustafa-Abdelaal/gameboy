@@ -29,6 +29,7 @@ const EXPLAIN := {
 
 
 static var _settings_applied := false
+static var _faded_in := false
 
 var _place: MenuPlace
 var _marked := -1  # the place in the list of the entry last explained
@@ -113,12 +114,31 @@ func _ready() -> void:
 	_place.claim(self, &"menu", MenuPlaceConfig.get_config().hero_place)
 	_explain(_start_button)
 	_show_leader(emblem)
+	_fade_in_once()
 	var arriving: Array = [%Tag, %TitleTop, %TitleBottom, highlight]
 	UiDrift.arrive(arriving + %Menu.get_children(), [$Explain], [%Hints],
 			Vector2(-UiStyle.get_style().enter_slide, 0.0))
 	var style := UiStyle.get_style()  # once all is still, read the screens next door in the background
 	get_tree().create_timer(style.drift_hint_delay + style.drift_enter_time).timeout.connect(
 			UiNav.warm.bind(PackedStringArray([TEAM_SELECT_SCENE, GALLERY_SCENE])))
+
+
+## The first picture of the game comes up from black, with the place and the leader already asked for.
+func _fade_in_once() -> void:
+	if _faded_in:
+		return
+	_faded_in = true
+	var cover := CanvasLayer.new()
+	cover.layer = 98  # tune-ok: above the screen, under the change of screen
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.add_child(black)
+	add_child(cover)
+	var tween := cover.create_tween()
+	tween.tween_property(black, "color:a", 0.0, UiStyle.get_style().first_fade_time)
+	tween.tween_callback(cover.queue_free)
 
 
 ## Down on the last entry goes to the first, and up on the first to the last.
@@ -163,6 +183,7 @@ func _show_leader(emblem: Control) -> void:
 	view.name = "Leader"
 	view.closeness = UiStyle.get_style().hero_closeness
 	view.place = _place
+	view.name_right = true
 	view.place_index = MenuPlaceConfig.get_config().hero_place
 	(%LeaderSlot as Control).add_child(view)
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

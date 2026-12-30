@@ -1,0 +1,114 @@
+{
+ "defaults": {
+  "size": 2048,
+  "yaw": 0,
+  "pitch": -12,
+  "zoom": 0.8,
+  "t": 0.5,
+  "clip": "imported/Idle_Calm",
+  "key": [
+   "#fff0e0",
+   0.5,
+   -22,
+   25
+  ],
+  "fill": [
+   "#b080ff",
+   0.25,
+   -5,
+   -60
+  ],
+  "ambient": 0.2,
+  "rim": [
+   "#ff9ae0",
+   0.9,
+   -12,
+   148
+  ]
+ },
+ "shots": [
+  {
+   "aim": {
+    "RightUpperArm": [
+     -0.55,
+     -0.15,
+     0.8
+    ],
+    "RightLowerArm": [
+     0.2,
+     0.05,
+     1
+    ],
+    "RightHand": [
+     0.2,
+     0,
+     1
+    ],
+    "RightMiddleProximal": [
+     0.1,
+     -1,
+     -0.2
+    ],
+    "RightMiddleIntermediate": [
+     0.3,
+     0,
+     -1
+    ],
+    "RightMiddleDistal": [
+     0.3,
+     1,
+     -0.2
+    ],
+    "RightRingProximal": [
+     0.1,
+     -1,
+     -0.2
+    ],
+    "RightRingIntermediate": [
+     0.3,
+     0,
+     -1
+    ],
+    "RightRingDistal": [
+     0.3,
+     1,
+     -0.2
+    ],
+    "RightLittleProximal": [
+     0.1,
+     -1,
+     -0.2
+    ],
+    "RightLittleIntermediate": [
+     0.3,
+     0,
+     -1
+    ],
+    "RightLittleDistal": [
+     0.3,
+     1,
+     -0.2
+    ],
+    "RightIndexProximal": [
+     0.15,
+     0.05,
+     1
+    ],
+    "RightIndexIntermediate": [
+     0.15,
+     0.05,
+     1
+    ],
+    "RightIndexDistal": [
+     0.15,
+     0.05,
+     1
+    ]
+   },
+   "yaw": 20,
+   "pitch": -20,
+   "fov": 45,
+   "out": "/tmp/claude-1000/s/991027893624/scratchpad/h8/jotaro_1_render.png"
+  }
+ ]
+}

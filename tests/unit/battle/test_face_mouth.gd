@@ -132,10 +132,11 @@ func test_a_face_without_a_mouth_is_never_asked() -> void:
 	assert_bool(face.is_processing()).is_false()
 
 
-## Every mesh that has the shape opens: Gintoki's is in his skin and his lower teeth, Mydei's in one face.
-func test_a_hero_opens_the_mouth_for_his_own_line(who: String, test_parameters := [["gintoki"], ["mydei"]]) -> void:
+## Every mesh that has the shape opens: Gintoki's is in his skin and his lower teeth, the others' in one face.
+func test_a_hero_opens_the_mouth_for_his_own_line(who: String, test_parameters := [["gintoki"], ["mydei"], ["jotaro"]]) -> void:
 	var view := _view(who)
 	var mouth: FaceMouth = FaceExpressions.load_all().set_for(StringName(who + "_default")).mouth
+	var shape: StringName = mouth.open_shapes.keys()[0]
 	var file: String = mouth.timings.lines.keys()[0]
 	var list := mouth.timings.lines[file]
 	var best := 0
@@ -145,7 +146,7 @@ func test_a_hero_opens_the_mouth_for_his_own_line(who: String, test_parameters :
 	var open := func() -> Array:
 		var out := []
 		for mesh: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
-			var i := mesh.find_blend_shape_by_name(&"Mouth_A01")
+			var i := mesh.find_blend_shape_by_name(shape)
 			if i >= 0:
 				out.append(snappedf(mesh.get_blend_shape_value(i), 0.001))
 		return out
@@ -158,6 +159,23 @@ func test_a_hero_opens_the_mouth_for_his_own_line(who: String, test_parameters :
 	_line = ["", 0.0]
 	_tick(view, 1.0)
 	assert_array(open.call()).is_equal(closed)
+
+
+## "Ora" is Star Platinum's cry: its lines are in the timings, all closed.
+func test_jotaro_keeps_his_mouth_shut_while_star_platinum_shouts() -> void:
+	var view := _view("jotaro")
+	var timings := FaceExpressions.load_all().set_for(&"jotaro_default").mouth.timings
+	var closed := view._face.get_parent().find_child("Face", true, false) as MeshInstance3D
+	var i := closed.find_blend_shape_by_name(&"Mouth_Open")
+	var shut := closed.get_blend_shape_value(i)
+	var shouts := 0
+	for file: String in timings.lines:
+		if file.begins_with("jotaro_ora_"):
+			shouts += 1
+			_line = ["%s%s.wav" % [timings.folder, file], 0.3]
+			_tick(view, STEP)
+			assert_float(closed.get_blend_shape_value(i)).is_equal(shut)
+	assert_int(shouts).is_greater(0)
 
 
 ## The real sound player: the clock runs with the sound and stops with it.

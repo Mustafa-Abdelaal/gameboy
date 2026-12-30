@@ -1,0 +1,68 @@
+{
+ "defaults": {
+  "size": 2048,
+  "yaw": 0,
+  "pitch": -12,
+  "zoom": 0.8,
+  "t": 0.5,
+  "clip": "imported/Idle_FoldArms",
+  "key": [
+   "#fff0e0",
+   0.5,
+   -22,
+   25
+  ],
+  "fill": [
+   "#b080ff",
+   0.25,
+   -5,
+   -60
+  ],
+  "ambient": 0.2,
+  "rim": [
+   "#c090ff",
+   1.0,
+   -12,
+   148
+  ]
+ },
+ "shots": [
+  {
+   "aim": {
+    "RightUpperArm": [
+     -0.45,
+     -0.2,
+     0.85
+    ],
+    "RightLowerArm": [
+     0.1,
+     0.05,
+     1
+    ],
+    "RightHand": [
+     0.1,
+     0,
+     1
+    ],
+    "LeftUpperArm": [
+     0.8,
+     -0.3,
+     -0.5
+    ],
+    "LeftLowerArm": [
+     0.1,
+     0.3,
+     0.9
+    ],
+    "LeftHand": [
+     0,
+     0.3,
+     1
+    ]
+   },
+   "yaw": 20,
+   "pitch": -8,
+   "out": "/tmp/claude-1000/s/991027893624/scratchpad/h8/star_platinum_2_render.png"
+  }
+ ]
+}
