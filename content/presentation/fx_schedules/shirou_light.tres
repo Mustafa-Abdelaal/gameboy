@@ -2,62 +2,166 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://content/presentation/shirou_light_fx/cross_cut.tscn" id="cross_cut"]
+[ext_resource type="PackedScene" path="res://content/presentation/shirou_light_fx/trace_arcs.tscn" id="trace_arcs"]
 
 [sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+scene = ExtResource("trace_arcs")
+start = 0.1667
+seconds = 0.5333
+attach = 4
+offset = Vector3(0, 0.05, 0)
+scale = 1.0
+bone = &"RightHand"
+upright = true
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+scene = ExtResource("trace_arcs")
+start = 0.2333
+seconds = 0.5333
+attach = 4
+offset = Vector3(0, 0.05, 0)
+scale = 1.0
+bone = &"LeftHand"
+upright = true
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+preset = &"glint_snap"
+palette = &"teal"
+size = &"M"
+direction = &"auto"
+at = "contact-54"
+weight = &"light"
+bone = &"RightHand"
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+preset = &"glint_snap"
+palette = &"teal"
+size = &"M"
+direction = &"auto"
+at = "contact-50"
+weight = &"light"
+bone = &"LeftHand"
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact-46"
+weight = &"light"
+on = &"hero"
+
+[sub_resource type="Resource" id="e5"]
 script = ExtResource("entry")
 preset = &"dust_puff"
 palette = &"light"
 size = &"S"
 direction = &"auto"
-at = "contact-41"
+at = "contact-12"
 weight = &"light"
 on = &"hero"
 
-[sub_resource type="Resource" id="e1"]
+[sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
-preset = &"slash_arc"
+preset = &"blade_trail"
 palette = &"steel"
 size = &"M"
-direction = &"down_left"
+direction = &"auto"
+at = "contact-5"
+weight = &"light"
+bone = &"RightHand"
+most_frames = 14
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"fire"
+size = &"S"
+direction = &"auto"
 at = "contact"
 weight = &"light"
+offset = Vector3(0, -0.1, 0)
+most_frames = 24
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e8"]
 script = ExtResource("entry")
-preset = &"slash_arc"
-palette = &"steel"
+preset = &"blade_trail"
+palette = &"teal"
 size = &"M"
-direction = &"down_right"
+direction = &"auto"
+at = "contact+23"
+weight = &"light"
+bone = &"LeftHand"
+most_frames = 14
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"fire"
+size = &"S"
+direction = &"auto"
 at = "contact+28"
 weight = &"light"
+offset = Vector3(0, -0.1, 0)
+most_frames = 24
 
-[sub_resource type="Resource" id="e3"]
+[sub_resource type="Resource" id="e10"]
 script = ExtResource("entry")
-preset = &"slash_arc"
+preset = &"blade_trail"
 palette = &"steel"
-size = &"L"
-direction = &"down_left"
-at = "contact+56"
+size = &"M"
+direction = &"auto"
+at = "contact+51"
 weight = &"light"
+bone = &"RightHand"
+most_frames = 22
 
-[sub_resource type="Resource" id="e4"]
+[sub_resource type="Resource" id="e11"]
 script = ExtResource("entry")
-preset = &"slash_arc"
-palette = &"steel"
-size = &"L"
-direction = &"down_right"
-at = "contact+56"
+preset = &"blade_trail"
+palette = &"teal"
+size = &"M"
+direction = &"auto"
+at = "contact+51"
 weight = &"light"
+bone = &"LeftHand"
+most_frames = 22
 
-[sub_resource type="Resource" id="e5"]
+[sub_resource type="Resource" id="e12"]
 script = ExtResource("entry")
-preset = &"spark_shower_snap"
-palette = &"light"
+scene = ExtResource("cross_cut")
+start = 2.4667
+seconds = 0.6667
+attach = 1
+offset = Vector3(0, 1.2, 0)
+scale = 1.0
+
+[sub_resource type="Resource" id="e13"]
+script = ExtResource("entry")
+preset = &"spark_shower"
+palette = &"fire"
 size = &"M"
 direction = &"auto"
 at = "contact+56"
 weight = &"light"
+offset = Vector3(0, -0.1, 0)
+most_frames = 34
+
+[sub_resource type="Resource" id="e14"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact+72"
+weight = &"light"
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14")])

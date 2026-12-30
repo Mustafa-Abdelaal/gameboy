@@ -1,10 +1,9 @@
-"""Writes the data of Shirou's light from ONE list of moments: join file, timeline, camera, effects and their looks, traced look, style.
+"""Writes the data of Shirou's light from ONE list of moments: timeline, camera, effects and their looks, traced look, style.
 Frames are 30 a second. Two clocks: the BODY's (clip, path) stops in a freeze; the FILM's (camera, effects, cues) runs on, so after the hits
 the film is 3, 6 and then 13 frames further than the body. `at` of a ready-made effect counts 60 a second from the first hit.
   python3 -I pipeline/shirou/light/build.py
-  then tools/anim/move.sh shirou try Shirou_Light_KanshouBakuya --moment light, and keep; then two_blades.gd with `fresh` (it reads the path below)
+  then two_blades.gd (it makes the clip and reads the path below) and an import
 Shot table: shot-table.md beside this file. Animation and look, not gameplay."""
-import json
 import random
 import re
 from pathlib import Path
@@ -110,13 +109,6 @@ def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
     print("wrote", path.relative_to(ROOT))
-
-
-def join_file():
-    """Only the traced idle, as long as the move: every other pose is written over it by two_blades.gd. The last part is the idle he comes home to."""
-    idle = "custom/Shirou_Idle_Traced"
-    parts = [{"clip": idle, "to": round(BODY_END / FPS, 4)}]
-    write(ROOT / "pipeline/shirou/recipes" / (CLIP + ".move.json"), json.dumps({"parts": parts}, indent=1) + "\n")
 
 
 def timeline():
@@ -239,7 +231,6 @@ def small_files():
     write(SHOW / "styles/shirou_light.tres", (SHOW / "styles/shirou_reinforced_basic.tres").read_text().replace("shirou_reinforced_basic", "shirou_light"))
 
 
-join_file()
 timeline()
 camera()
 arcs()

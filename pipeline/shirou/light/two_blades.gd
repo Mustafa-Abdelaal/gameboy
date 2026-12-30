@@ -1,15 +1,14 @@
 extends SceneTree
-## Writes Shirou's light over the clip that `move.sh shirou keep` made: both short swords, his trunk and his feet, from the
-## keys below; the traced idle shows only before the first key and after he is home. Frames are 30 a second and count on
-## the BODY's clock (it stands still in a freeze). Places are the hero's own: x to his left, y up, z to the enemy.
+## Makes Shirou's light: both short swords, his trunk and his feet, from the keys below; the traced idle shows only before the
+## first key and after he is home. Frames are 30 a second and count on the BODY's clock (it stands still in a freeze).
+## Places are the hero's own: x to his left, y up, z to the enemy.
 ## The swords are keyed, not the hands: each row says where the hand is from its shoulder and where the blade points. The
 ## hands' turn round the grip is then searched over the whole move: least bent wrists, and the edge first in a cut.
-## After `keep`, or after a change of the keys here or of the path in build.py; then import:
-##   tools/heavy.sh tools/godot.sh headless --script res://pipeline/shirou/light/two_blades.gd [-- fresh]
-## `fresh` takes the clip now in the library as the new starting point (needed once after each `keep`).
+## After a change of the keys here or of the path in build.py; then import:
+##   timeout 900 tools/heavy.sh tools/godot.sh headless --script res://pipeline/shirou/light/two_blades.gd [-- wrists]
 
 const LIBRARY := "res://assets/characters/shirou/shirou_anims.res"
-const START := "res://pipeline/shirou/light/start_clip.res"
+const IDLE := &"Shirou_Idle_Traced"
 const PAIR := "res://content/presentation/traced/shirou_twin_blades.tres"
 const TIMELINE := "res://content/presentation/timelines/shirou_light.tres"
 const CLIP := &"Shirou_Light_KanshouBakuya"
@@ -149,17 +148,37 @@ func _init() -> void:
 			walk = BodyPath.parse(cue.path)
 			walk_from = timeline.contact_frame + cue.frame
 	var lib: AnimationLibrary = load(LIBRARY)
-	if OS.get_cmdline_user_args().has("fresh") or not ResourceLoader.exists(START):
-		var keep := AnimationLibrary.new()
-		keep.add_animation(CLIP, lib.get_animation(CLIP).duplicate(true))
-		ResourceSaver.save(keep, START)
-	var start: AnimationLibrary = ResourceLoader.load(START, "", ResourceLoader.CACHE_MODE_IGNORE)
-	var made := _made(start.get_animation(CLIP))
-	lib.remove_animation(CLIP)
+	if walk == null or not lib.has_animation(IDLE):
+		printerr("STOP: no path cue of the actor in %s, or no clip %s in %s" % [TIMELINE, IDLE, LIBRARY])
+		quit(1)
+		return
+	var made := _made(_idle_for(lib.get_animation(IDLE)))
+	if lib.has_animation(CLIP):
+		lib.remove_animation(CLIP)
 	lib.add_animation(CLIP, made)
 	print("saved: ", error_string(ResourceSaver.save(lib, LIBRARY)))
 	print("furthest out of reach (m), wrists (degrees): ", worst)
 	quit()
+
+
+## The traced idle, as long as the move: what stands before the first key and after he is home.
+func _idle_for(idle: Animation) -> Animation:
+	var out: Animation = idle.duplicate(true)
+	out.length = LEAVE.y / 30.0
+	out.loop_mode = Animation.LOOP_NONE
+	for i in out.get_track_count():
+		var kind := out.track_get_type(i)
+		if kind != Animation.TYPE_ROTATION_3D and kind != Animation.TYPE_POSITION_3D:
+			continue
+		while out.track_get_key_count(i) > 0:
+			out.track_remove_key(i, 0)
+		for k in int(floor(out.length * FPS)) + 1:
+			var t := fmod(k / FPS, idle.length)
+			if kind == Animation.TYPE_ROTATION_3D:
+				out.rotation_track_insert_key(i, k / FPS, idle.rotation_track_interpolate(i, t))
+			else:
+				out.position_track_insert_key(i, k / FPS, idle.position_track_interpolate(i, t))
+	return out
 
 
 func _made(from: Animation) -> Animation:

@@ -55,7 +55,67 @@ volume_db = -2.5
 pitch_random = 0.04
 layers = Array[StringName]([&"shirou_pipe_ring", &"shirou_pipe_thud", &"hit_heavy_body", &"shirou_magic_low"])
 
+[sub_resource type="Resource" id="shirou_trace_chime"]
+script = ExtResource("2_ent")
+key = &"shirou_trace_chime"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_tingyun_02_short20.ogg"
+volume_db = -7.0
+pitch_random = 0.02
+
+[sub_resource type="Resource" id="shirou_trace_chime_low"]
+script = ExtResource("2_ent")
+key = &"shirou_trace_chime_low"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_silverwolf_01.ogg"
+volume_db = -10.0
+pitch_random = 0.02
+
+[sub_resource type="Resource" id="shirou_push"]
+script = ExtResource("2_ent")
+key = &"shirou_push"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_clara_02.ogg"
+volume_db = -9.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="shirou_leap_air"]
+script = ExtResource("2_ent")
+key = &"shirou_leap_air"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_sushang_01.ogg"
+volume_db = -9.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="shirou_land"]
+script = ExtResource("2_ent")
+key = &"shirou_land"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_clara_02.ogg"
+volume_db = -13.0
+pitch_random = 0.06
+
+[sub_resource type="Resource" id="shirou_blade_hit"]
+script = ExtResource("2_ent")
+key = &"shirou_blade_hit"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_Hit_01.ogg"
+volume_db = -4.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_Hit_02.ogg"])
+layers = Array[StringName]([&"hit_light"])
+
+[sub_resource type="Resource" id="shirou_blade_cross"]
+script = ExtResource("2_ent")
+key = &"shirou_blade_cross"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_Hit_03.ogg"
+volume_db = -2.0
+pitch_random = 0.03
+layers = Array[StringName]([&"hit_heavy", &"hit_heavy_body"])
+
+[sub_resource type="Resource" id="shirou_blade_break"]
+script = ExtResource("2_ent")
+key = &"shirou_blade_break"
+path = "res://assets/audio/sfx/kenney/glass_001.ogg"
+volume_db = -6.0
+pitch_random = 0.03
+layers = Array[StringName]([&"shirou_magic_low"])
+
 [resource]
 script = ExtResource("1_map")
 id = &"shirou"
-sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit")])
+sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit"), SubResource("shirou_trace_chime"), SubResource("shirou_trace_chime_low"), SubResource("shirou_push"), SubResource("shirou_leap_air"), SubResource("shirou_land"), SubResource("shirou_blade_hit"), SubResource("shirou_blade_cross"), SubResource("shirou_blade_break")])
