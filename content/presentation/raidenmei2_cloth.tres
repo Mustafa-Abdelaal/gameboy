@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"raiden_mei_thunder_hair_l_07_JNT", "gravity": 0.35, "radius": 0.04, "root": &"raiden_mei_thunder_hair_l_01_JNT", "stiffness": 0.7
+}, {
+"drag": 0.4, "end": &"raiden_mei_thunder_hair_r_07_JNT", "gravity": 0.35, "radius": 0.04, "root": &"raiden_mei_thunder_hair_r_01_JNT", "stiffness": 0.7
+}, {
+"drag": 0.4, "end": &"raiden_mei_thunder_cape_in_04_JNT", "gravity": 0.35, "radius": 0.02, "root": &"raiden_mei_thunder_cape_in_01_JNT", "stiffness": 0.8
+}, {
+"drag": 0.4, "end": &"raiden_mei_thunder_cape_out_04_JNT", "gravity": 0.35, "radius": 0.02, "root": &"raiden_mei_thunder_cape_out_01_JNT", "stiffness": 0.8
+}, {
+"drag": 0.4, "end": &"raiden_mei_thunder_tail_03_JNT", "gravity": 0.35, "radius": 0.03, "root": &"raiden_mei_thunder_tail_01_JNT", "stiffness": 0.9
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.08
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.3, "offset": Vector3(0, 0.03, 0), "radius": 0.1
+}, {
+"bone": &"Spine", "height": 0.3, "offset": Vector3(0, 0.05, 0), "radius": 0.095
+}, {
+"bone": &"Chest", "height": 0.3, "offset": Vector3(0, 0.05, 0), "radius": 0.1
+}, {
+"bone": &"LeftUpperLeg", "height": 0.42, "offset": Vector3(0, 0.18, 0), "radius": 0.08
+}, {
+"bone": &"RightUpperLeg", "height": 0.42, "offset": Vector3(0, 0.18, 0), "radius": 0.08
+}, {
+"bone": &"LeftLowerLeg", "height": 0.42, "offset": Vector3(0, 0.2, 0), "radius": 0.055
+}, {
+"bone": &"RightLowerLeg", "height": 0.42, "offset": Vector3(0, 0.2, 0), "radius": 0.055
+}])

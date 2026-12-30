@@ -87,10 +87,39 @@ Details: "Reviewing a move" in `docs/testing.md`.
 - Feet do not slide when each planted foot is pinned to one floor spot and the leg is solved to reach it (`pipeline/welt/run_in.gd`, 0.4 cm at most).
 - A clip that starts away from the hero's spot must be cut to, not faded in, or the hero visibly slides back (`CombatantView.cut_to_clip`). Start it on the camera's cut to the party.
 
+**Alice's stun from Saber's clips (30 December).** Film: `reports/morning/2026-12-31/alice_stun/`; redo: `pipeline/alice/stun/build.sh`.
+- A woman's Star Rail clips fit her well, but the **recovery ends in the source hero's battle stance** (Saber holds her sword arm straight out). Ease its end into our hero's own idle pose, arms first (`pipeline/alice/stun/finish.gd`).
+- Saber's model already has our bone names: import its exported clips with `--source-profile saber` and **no** `--bonemap`.
+- No enemy can stun a hero yet. `pipeline/alice/stun/film.gd` films it in a real battle by calling `begin_stagger()` and `end_stagger()`; judge jumps from the pictures, not from bone positions (those miss the game's smoothing).
+
+### Breath in a held pose (all heroes)
+- A pose that stands dead still for half a second or more can get a breath without touching the clip: one row in `content/presentation/breath.tres`. Find the pose with `pipeline/breath/measure.gd`.
+- Don't add it to a clip that already breathes, or to one that never stops moving: two breaths at different speeds look like trembling.
+
 ### Alice, ultimate (last line)
 - A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
+
+**Sonic's waiting clips (30 December).** `pipeline/sonic/make_idles.gd` writes both from the rest pose.
+- **A big head and huge gloves break human arm poses:** wrists at chest height put the gloves over his face. Aim the wrists low and by the other arm's elbow, hands turned back, fingers curled hard.
+- **Poses written as body directions and shares of hip height** move to any skin on the same skeleton unchanged.
+
+**Shirou's light, round two (30 December): from "it works" to one flowing move.** Same scripts.
+- **A camera that looks up at a tall boss sinks under the ground.** The rig pulls it 1.5 times as far from the point it looks at, downward too: grass floats and the floor is gone. Work out the key's height as `look - (look - metres) / 1.5` (`low()` in the build script).
+- **Two crossing blades only draw an X from behind (or in front of) the hero.** From the side they are one line. Freeze ON the crossed pose, hands above the shoulders, and open the arms only after the freeze.
+- **A dash needs steps, not a glide:** foot tables in metres from the body for the flights and in metres of ground for the landings, with 0.1 m of `up` in each flight. Let the last landing foot be the one the first cut turns over.
+- **No stall between two cuts:** the first cut's turn swings the other foot forward; when it lands the chest unwinds over it. Something always travels.
+- **A weapon the skin always carries is hidden with the `blade` cue `bare`** at frame 0; `leave` when he is home.
+- **Keep the move's camera until a few frames after the cut home** (last key at home + 4, `idle` shot the same frame): its keys hang on the body, so the picture cuts home with him. Ending earlier leaves an empty picture.
+- **A camera's `shake` amount is squared:** under 1.5 on tier `light` nothing is seen. 2.0 for a small cut, 2.4 on `heavy` plus a `jolt` for the last one.
+
+**Shirou's light, Kanshou and Bakuya (30 December): three cuts with two blades.** Scripts: `pipeline/shirou/light/build.py` (data) and `two_blades.gd` (clip).
+- **A big enemy's own weapon can hang in front of the hero.** The flame_reaver's sword swings to the hero's right side, more so with a `brace` cue. Do not flip the camera: swing it past the hero during the leap and film the cuts from 0.5 to 0.9 m BEHIND him, still at his side. The weapon then hangs beyond him.
+- **Ready-made hit sparks sit at 72% of the enemy's height,** on a 4 m boss that is above the picture. For blades use a small scene of your own with `attach = 1` and an offset at the height of the cut (`cut_spark`).
+- **A white weapon looks black from its shaded side** with the traced-weapon shader: give its look a light `shade_color`. And no coloured lamp in the hand: `glint_snap` painted his whole suit green (`trace_flash` is the same star without the lamp).
+- **Keying two blades straight on the idle works without `move.sh try`:** give the hand's way and the blade's way per frame, let the blade trail the arm by about 45 degrees and stop the wrist at 54 degrees; asking for more bent it to 110.
+- **A camera move must also be listed in `content/presentation/camera/camera_rig.tres`,** or the cue is skipped with only a warning. A crit's black and white drawing hides a drawn X: `no_impact_drawing = true` in the timeline.
 
 **Jotaro's ultimate, The World (30 December): stopped time, a stand that fights, one script.** `pipeline/jotaro/ultimate/build.py` writes all of it but the clips.
 - **A companion's lines keep time only in a timeline of 30 a second** (`fps = 30`). At 60 his punches drift away from the sounds and the content check complains.
