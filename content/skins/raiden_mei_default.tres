@@ -24,6 +24,12 @@ anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
 anim_ultimate = &"stock/Stock_Sword_And_Shield_Casting"
+moment_voice_sounds = {
+&"battle_start": &"raiden_mei_vo_battle_start",
+&"battle_won": &"raiden_mei_vo_battle_won",
+&"turn_start": &"raiden_mei_vo_turn_start",
+&"ultimate_ready": &"raiden_mei_vo_ultimate_ready"
+}
 moments = {
 &"victory": &"custom/Victory"
 }
