@@ -82,6 +82,11 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+**Alice's stun from Saber's clips (30 December).** Film: `reports/morning/2026-12-31/alice_stun/`; redo: `pipeline/alice/stun/build.sh`.
+- A woman's Star Rail clips fit her well, but the **recovery ends in the source hero's battle stance** (Saber holds her sword arm straight out). Ease its end into our hero's own idle pose, arms first (`pipeline/alice/stun/finish.gd`).
+- Saber's model already has our bone names: import its exported clips with `--source-profile saber` and **no** `--bonemap`.
+- No enemy can stun a hero yet. `pipeline/alice/stun/film.gd` films it in a real battle by calling `begin_stagger()` and `end_stagger()`; judge jumps from the pictures, not from bone positions (those miss the game's smoothing).
+
 ### Breath in a held pose (all heroes)
 - A pose that stands dead still for half a second or more can get a breath without touching the clip: one row in `content/presentation/breath.tres`. Find the pose with `pipeline/breath/measure.gd`.
 - Don't add it to a clip that already breathes, or to one that never stops moving: two breaths at different speeds look like trembling.
@@ -90,6 +95,10 @@ Details: "Reviewing a move" in `docs/testing.md`.
 - A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
+
+**Sonic's waiting clips (30 December).** `pipeline/sonic/make_idles.gd` writes both from the rest pose.
+- **A big head and huge gloves break human arm poses:** wrists at chest height put the gloves over his face. Aim the wrists low and by the other arm's elbow, hands turned back, fingers curled hard.
+- **Poses written as body directions and shares of hip height** move to any skin on the same skeleton unchanged.
 
 **Shirou's light, Kanshou and Bakuya (30 December): three cuts with two blades.** Scripts: `pipeline/shirou/light/build.py` (data) and `two_blades.gd` (clip).
 - **A big enemy's own weapon can hang in front of the hero.** The flame_reaver's sword swings to the hero's right side, more so with a `brace` cue. Do not flip the camera: swing it past the hero during the leap and film the cuts from 0.5 to 0.9 m BEHIND him, still at his side. The weapon then hangs beyond him.

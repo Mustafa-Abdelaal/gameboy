@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="kurama_paw_hit"]
+script = ExtResource("2_ent")
+key = &"kurama_paw_hit"
+path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_skill_cast_hit_clara_02.ogg"
+volume_db = -4.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="kurama_tail_slam"]
+script = ExtResource("2_ent")
+key = &"kurama_tail_slam"
+path = "res://assets/audio/madara/sfx/nuns1_battle_125.ogg"
+volume_db = -12.0
+pitch_random = 0.04
+
+[sub_resource type="Resource" id="kurama_fire_cast"]
+script = ExtResource("2_ent")
+key = &"kurama_fire_cast"
+path = "res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill01_w4_fireprowler_00_01.wav"
+volume_db = -6.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill01_w4_fireprowler_00_02.wav"])
+
+[sub_resource type="Resource" id="kurama_fire_hit"]
+script = ExtResource("2_ent")
+key = &"kurama_fire_hit"
+path = "res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill03_hit_w4_fireprowler_00_01.wav"
+volume_db = -6.0
+pitch_random = 0.04
+variants = Array[String](["res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill03_hit_w4_fireprowler_00_02.wav"])
+
+[sub_resource type="Resource" id="moment_kurama_battle_start"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_battle_start"
+path = "res://assets/audio/kurama/voice/kurama_battle_start.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_kurama_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_ultimate_ready"
+path = "res://assets/audio/kurama/voice/kurama_ultimate_ready.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_kurama_weakness_break"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_weakness_break"
+path = "res://assets/audio/kurama/voice/kurama_weakness_break.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_kurama_healed"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_healed"
+path = "res://assets/audio/kurama/voice/kurama_healed.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_kurama_battle_won"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_battle_won"
+path = "res://assets/audio/kurama/voice/kurama_battle_won.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_kurama_ult"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_ult"
+path = "res://assets/audio/kurama/voice/kurama_ult.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_kurama_vs_madara"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_vs_madara"
+path = "res://assets/audio/kurama/voice/kurama_vs_madara.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[resource]
+script = ExtResource("1_map")
+id = &"kurama"
+sounds = Array[ExtResource("2_ent")]([SubResource("kurama_paw_hit"), SubResource("kurama_tail_slam"), SubResource("kurama_fire_cast"), SubResource("kurama_fire_hit"), SubResource("moment_kurama_battle_start"), SubResource("moment_kurama_ultimate_ready"), SubResource("moment_kurama_weakness_break"), SubResource("moment_kurama_healed"), SubResource("moment_kurama_battle_won"), SubResource("vo_kurama_ult"), SubResource("vo_kurama_vs_madara")])

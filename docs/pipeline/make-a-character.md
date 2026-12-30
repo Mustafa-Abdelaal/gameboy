@@ -59,3 +59,8 @@ or the endless config; that is the owner's decision.
 - A file that shrinks its picture places in the material (KHR_texture_transform) looks patchy in
   Blender's flat view; bake the scale into the places first.
 
+## A ripped model whose face pieces are in the wrong place
+
+Some games (Sonic Forces) move face pieces with their face animation, so in the ripped file they sit unposed: two mouths at once,
+a nose sticking out as a rod. Fix it with a script the manifest names (`"repair": "pipeline/<id>/repair.py"`, run on each converted
+model, safe to run twice) and hide spare pieces with `model_fixes.hide`. Example: `pipeline/sonic/repair.py`.

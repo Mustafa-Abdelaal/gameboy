@@ -180,6 +180,11 @@ A **cue** is a line in a move's timetable that makes something happen at a set m
 His voice actor in Japanese is Tesshō Genda. Eleven cuts are in `inbox/kurama/references/voice/`; `NOTES.md` there says how clean and how sure each one is.
 **Nobody has listened to them yet.** The words come from captions and from two runs of a speech-to-text program, so slice 8 starts with a listen.
 
+**Slice 8, state on 30 December.** In: the seven lines below as files, sound rows, subtitles and mouth timings (`pipeline/kurama/voice/lines.md`),
+five of them on his skin's battle moments; paw, tail and fire sounds reused from real game sounds already in the repo (not wired to any move);
+head picture `assets/icons/kurama.png`. Missing: snort, "hmph", gulp, growl and roar (silent). Still to run: `pipeline/kurama/voice/finish.sh`
+(removes the music behind `weakness_break`, `battle_won` and `ult`, transcribes the cuts, imports, content check, audio tests). He stays hidden.
+
 | When | Line | Subtitle | File |
 |---|---|---|---|
 | Battle starts | 「お前は馬鹿か。わしは九尾だぞ。」 | Are you stupid? I am the Nine-Tails. | `i_am_the_nine_tails` |
