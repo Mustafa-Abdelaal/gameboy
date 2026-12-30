@@ -438,4 +438,4 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   and never reached the result screen. Job 9 done (the picture fades up from black).
 - U5 run 1 (30 December): the Collection is a shelf (grid, hero, name) and a hero's page with four parts and round portraits.
   The looks panel is no longer used here: F or Y opens the page's Looks part. New numbers: `content/ui/collection.tres`, two camera
-  spots (`moves`, `weapon`). The weapon view looks a little down at the hand, so no view is from below.
+  spots (`moves`, `weapon`). The weapon view looks a little down at the hand, so no view is from below. The Weapon view stands 3.3 m from the hand, not 1.6 m (closer framed only the hips and chest), and a hero with no signature weapon is not zoomed at all.
