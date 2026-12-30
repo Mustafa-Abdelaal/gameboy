@@ -66,7 +66,7 @@ All paths under `assets/effects/welt/textures/` or `meshes/`, prefix `Eff_` left
 - Invisible capture only (`docs/testing.md`, `tools/move_strip.sh`, `tools/move_video.sh`). Never open a Godot window. One Godot run at a time.
 - Compare each beat with the stills in `reports/hsr_ref/welt/ult_demo/` and fix the differences. Purple, magenta and black are the colours; gold only on the number.
 - Run `tools/verify.sh` (must print `RESULT: PASSED`) before reporting. Do not commit; the coordinator commits.
-- Every third-party asset (including sound taken from the demo) gets a row in `docs/assets.md`.
+- Every third-party asset (including sound taken from the demo) gets a row in `docs/assets/welt.md`.
 
 ## Jobs, in order
 

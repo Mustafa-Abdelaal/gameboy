@@ -121,7 +121,7 @@ question. *Ours:* almost black, and the game seems switched off.
   `AudioHub.dip_music()`, called by `UiDrift` and `UiWipe`; numbers in `audio.tres` beside `duck_db`.
 - A quiet hum under the main menu: a real Star Rail ambience, exported with `tools/hsr_audio/resolve_event.py`
   (`docs/plans/real-sounds.md` says how), looped, at -26 dB, only while a menu place is shown. Our own music must stay clearly
-  louder. If the pack has no ambience of 5 s or longer, leave the hum out and say so. Add its row to `docs/assets.md`.
+  louder. If the pack has no ambience of 5 s or longer, leave the hum out and say so. Add its row to `docs/assets/shared-ui.md`.
 - `UiDrift` plays `ui_screen` at its start; going back plays `ui_back` only.
 - Done when: a film with sound through all three menus has no two loud clicks on one press, measured (nothing in it above -3 dB),
   and the film is on the morning page for the owner to listen to.

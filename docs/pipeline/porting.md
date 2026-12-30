@@ -48,7 +48,7 @@ tools/anim/ready_check.sh gintoki
 ```
 Prints PASS / WARN / FAIL for: the model scene loads and has an AnimationPlayer; the skin `content/skins/<id>_default.tres` exists;
 every clip the skin names exists; the number checks on those clips; hit marks for the attack clips (`content/clip_marks/<id>.tres`
-or `_stock.tres`; missing = WARN); a row for the character in `docs/assets.md`. It ends with `READY`, `READY (with warnings)` or
+or `_stock.tres`; missing = WARN); a row for the character in `docs/assets/<id>.md` (or another file in `docs/assets/`). It ends with `READY`, `READY (with warnings)` or
 `NOT READY`, and makes `reports/ready_check/<id>/slots_1.png` (one frame of each slot clip, labelled with the slot name).
 - FAIL on "model scene": run `tools/pipeline.sh model <id>`. FAIL on "skin": `tools/pipeline.sh wire <id>`.
   FAIL on "clip ...": the skin names a clip that is not in the model's libraries; fix the name in the skin or import the clip.

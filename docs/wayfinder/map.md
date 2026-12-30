@@ -15,7 +15,7 @@ A **phase plan**: an ordered list of phases, each one a playable game that adds 
 ## Notes
 
 - Domain: a turn-based roguelike RPG in Godot 4.8, built by one person to learn game development. Glossary: `CONTEXT.md` (always read it first). Older decisions: `docs/decisions/`; new ones: `docs/adr/`.
-- The repo is private and the game is a local learning project, never published or shared. Do not raise license or redistribution concerns; still note each asset's source in `docs/assets.md`.
+- The repo is private and the game is a local learning project, never published or shared. Do not raise license or redistribution concerns; still note each asset's source in `docs/assets/` (the rule is in `docs/assets.md`).
 - Never invent design the owner hasn't decided. Raise a ticket instead.
 - **Learning rule.** Anything the owner has not yet done by hand is explained step by step, with why; the owner does it; only then does it move to the "unlocked for Claude" list in `docs/learning/unlocked.md`. The owner tells Claude when to unlock something. Planning tickets are not affected.
 - No Star Rail names, art, models, music or mode names. Original names only.

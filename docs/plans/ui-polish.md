@@ -204,7 +204,7 @@ Never call `load()` on a file that a thread is still reading: it froze the whole
 background, wipe and lettering sit well there, and use the travelling highlight on their lists. Done when: the run tests pass
 unchanged.
 
-**Slice 7: sound pass.** Files: the `ui_*` lines of `content/audio/audio.tres`, `docs/assets.md`. Two-layer confirm (a click and
+**Slice 7: sound pass.** Files: the `ui_*` lines of `content/audio/audio.tres`, `docs/assets/shared-ui.md`. Two-layer confirm (a click and
 a soft tail), a quiet hum under the main menu, music that dips during a wipe. Done when: the owner has listened to a film with all
 menu sounds at normal volume and nothing sticks out.
 

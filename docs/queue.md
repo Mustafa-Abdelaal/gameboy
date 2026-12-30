@@ -191,14 +191,14 @@ points and energy as every other hero uses them; a role like the existing ones; 
 row, support). A power the game can't show yet is written as a small, named code job, or left out. Kit numbers are placeholders: copy a
 similar hero's. Hand in: (1) `pipeline/<hero>/briefs/<Hero>_design.md`, saying at its top that a helper wrote it on the owner's order of 30
 December and the owner may change any of it; (2) reference footage, stills and voice lines found free online, in
-`inbox/<hero>/references/`, with rows in `docs/assets.md`, and each move pointing at its files; (3) `docs/plans/<hero>-moves.md`, beat by
+`inbox/<hero>/references/`, with rows in `docs/assets/<hero>.md`, and each move pointing at its files; (3) `docs/plans/<hero>-moves.md`, beat by
 beat with a build order, like the other heroes' plans; (4) the hero's data under `content/` so the content check passes, with the present
 clips as stand-ins. Voices in the hero's own language with correct English subtitles. No films. Done when the four parts exist and the
 content check passes. The coordinator then adds one animation row per move.
 
 **M13 to M15.** The `character-pipeline` skill (`model-onboarder` helper), then `tools/pipeline.sh style <id>` so the model matches the Star
 Rail look. Kiana and Raiden Mei have rigid 65-bone bodies today with the model scaled to a hundredth, which spring bones dislike: the new
-models should replace that if they are better. Every model gets a row in `docs/assets.md`. Stills on the morning page with their full
+models should replace that if they are better. Every model gets a row in `docs/assets/<hero>.md`. Stills on the morning page with their full
 `F:\Projects\gameboy\...` paths.
 
 **L31.** Sources such as the Fate games and the Unlimited Blade Works anime. His lines are in `docs/plans/shirou-moves.md`.
@@ -240,7 +240,7 @@ unseen; `tools/capture_clip_script.sh` with `tools/capture/menu_film.gd` presses
 can't do mouse hover or a gamepad yet, and win, defeat and the wave reward need their state forced: add what is missing, small. References
 already on disk: `inbox/ui_references/` (6 Star Rail battle stills, 8 menu videos of Star Rail, Persona 5, Street Fighter 6, Naruto Storm
 Connections and Guilty Gear, 4 fighting-game menu screenshots) and `reports/hsr_ref/`. Missing: Star Rail menu stills and more Star Rail
-menu footage; collect them free, with rows in `docs/assets.md`. Let Gemini watch the footage (`tools/watch_film.sh`). Write
+menu footage; collect them free, with rows in `docs/assets/shared-ui.md`. Let Gemini watch the footage (`tools/watch_film.sh`). Write
 `docs/plans/ui-feel.md`: per screen, what theirs does that ours doesn't (movement in and out, how buttons answer, layering, the hero on
 screen, type, rhythm, sound), ranked by how much it adds, each as a job with its files and a "done when", sorted into U2 to U7. Star Rail
 counts most. The feeling is the target, never a copy of their layout. Fold in what is still open in `docs/plans/ui-menus.md`,
@@ -377,7 +377,7 @@ cancelling; and stills show the owner of the ultimate in focus and the extra ent
 
 **S1.** Spec: "Sounds" in the review. First write the list `docs/plans/real-sounds.md`: every fake entry (made by `tools/make_*_sounds.py`,
 `pipeline/jotaro/make_sounds.py`, or from `sfx/kenney/`), where it plays, and the real sound that takes its place with its source. Then collect them into
-`assets/audio/` with a row each in `docs/assets.md`. Pick with `tools/watch_film.sh listen` (at most 20 sounds a question; it counts toward the same free limit
+`assets/audio/` with a row each in `docs/assets/<hero id>.md` (or the matching `docs/assets/shared-*.md`). Pick with `tools/watch_film.sh listen` (at most 20 sounds a question; it counts toward the same free limit
 as the films, so ask for `--model gemini-3.5-flash` and at most 8 questions). No voice and no music baked in. Done when at least 9 of 10
 entries have a real sound and the rest are named.
 
