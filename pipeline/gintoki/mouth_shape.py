@@ -2,7 +2,8 @@
 """Gives Gintoki one stored face shape, Mouth_A01 (mouth open for speaking), made from his own mouth bones.
 The pose is the group "mouth_talk" of face_bones.json. It is baked into assets/characters/gintoki/gintoki.glb; nothing else in the
 file changes. Run again after tools/pipeline.sh rebuilds the model, then `tools/godot.sh import`.
-    python3 pipeline/gintoki/mouth_shape.py          needs: numpy"""
+    ~/.local/opt/blender-linux/5.3/python/bin/python3.13 pipeline/gintoki/mouth_shape.py
+                                     (needs numpy; Blender's python has it)"""
 import json, os, struct, sys
 import numpy as np
 
