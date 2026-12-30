@@ -26,7 +26,7 @@ clip in the library holds one hand to the sky, so `ult.sh madara body` stops wit
 clip from the join file the way `body` does after planning (`move.do_try`, then `move.do_keep`).
 
 Wishes the game cannot do today, so they are not on the card:
-the music dropping out and coming back with a crescendo, the muffled sound of the first impact as a real filter, and the
+the music dropping out and coming back with a crescendo, and the
 explosion reflected in his Rinnegan. 
 ```form
 MOVE: Madara_Ultimate_TengaiShinsei
@@ -115,7 +115,7 @@ W | 24>72 | jolt | strong, the second swell
 N | -360 | welt_lattice_rise | the light goes out
 N | -316 | mydei_layer_heat_rise | a low rumble from far off
 N | -302 | madara_vo_ult_fall | he names the technique, calm, as the picture climbs to the sky
-N | -144 | layer_ultimate_blast | the first impact, only its low layer: dull
+N | -144 | layer_ultimate_blast | the first impact, only its low layer: dull, muffled
 N | -90 | layer_lattice_suck | the air is pulled in before the second
 N | -202 | madara_vo_ult_second | his taunt, in the close-up
 N | -34 | ultimate_charge | it climbs while the second one falls

@@ -82,6 +82,9 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Alice, ultimate (last line)
+- A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
+
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.

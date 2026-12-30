@@ -257,7 +257,7 @@ bus = &"UI"
 script = ExtResource("2_ent")
 key = &"pistol_reload"
 path = "res://assets/audio/sfx/pistol_reload.wav"
-volume_db = -6.0
+volume_db = -80.0
 pitch_random = 0.0
 
 [sub_resource type="Resource" id="e29"]
@@ -627,6 +627,7 @@ layers = Array[StringName]([&"minion03_hit_impact"])
 script = ExtResource("2_ent")
 key = &"boss_loop"
 path = "res://assets/audio/music/hsr_boss_flame_reaver.wav"
+loop_from_seconds = 0.00842
 volume_db = -2.0
 pitch_random = 0.0
 beat_seconds = 0.779221
@@ -1222,7 +1223,7 @@ music_fade_time = 1.5
 duck_db = -10.0
 cut_sound_seconds = 3.0
 cut_sound_fade = 0.25
-pool_size = 12
+pool_size = 24
 hover_cooldown = 0.05
 music_bus_db = -12.0
 sfx_bus_db = 0.0
