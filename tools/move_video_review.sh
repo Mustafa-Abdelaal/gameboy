@@ -27,7 +27,8 @@ for (( i = 1; i < ${#POS[@]}; i += 2 )); do
   HERO="${POS[i]}"; MOVE="${POS[i+1]}"; NAME="$DIR/${HERO}_$MOVE"
   # 40 s is only the upper limit: the film ends 0.8 s after the move does (--stopafter).
   for kind in clean plain; do
-    MODE=(); [[ $kind == plain ]] && MODE=(--plain)
+    # The clean film comes first: it notes where the hero went, and the plain film's still camera frames that.
+    MODE=(); [[ $kind == plain ]] && MODE=(--plain "--frame-from=${NAME}_clean.moments.json")
     "$ROOT/tools/move_video.sh" "${NAME}_$kind.avi" "$HERO" "$MOVE" 1.0 40 "$FPS" --moments --stopafter=0.8 \
       ${MODE[@]+"${MODE[@]}"} ${OPTS[@]+"${OPTS[@]}"} || FAILED=1
     [[ -s "${NAME}_$kind.mp4" ]] && rm -f "${NAME}_$kind.avi"  # hundreds of MB, and the MP4 is what gets watched

@@ -9,6 +9,8 @@ extends Node
 ## `--plain=1`: the body alone. A still camera that keeps the whole hero (and his way to the enemy) in view, no
 ## effects, no bars or text, no screen shake, no lights or dimming. The clip, the walking, the hit freezes and the
 ## slow motion stay, so the body moves exactly as in the normal film. Weapons the effect files draw (Archer's bow) stay.
+## The camera frames where the hero's chest went in an earlier run: `--frame-from=<its moments json>` (`lo`, `hi`).
+## Without it, the hero's home.
 ## `--plain-yaw=<deg>` turns the camera (0 = from the side, 90 = from the enemy), `--plain-zoom=<x>` over 1 is closer.
 
 const TIMELINES := "res://content/presentation/timelines"
@@ -26,6 +28,7 @@ const ROOM_SIDE := 1.0  # hero heights added to each side of the way he goes
 var args := {}
 var _kept: Array[Resource] = []  # holds the trimmed timelines in the cache
 var _camera: Camera3D
+var _extent := AABB()  # where the hero's chest has been since the move began
 var _banner_seen := false  # the move's name has been up; the move is over when it leaves
 var _data := {"start": -1, "hits": [], "end": -1, "beats": [], "contact_frame": 0, "timeline_fps": 30}
 var _fps := 30
@@ -59,10 +62,10 @@ func _process(_delta: float) -> void:
 		for view: CombatantView in battle.views.values():
 			view._ring.visible = false
 	_hide_debug_text(battle)
-	_watch(battle)
+	_watch(battle, hero)
 
 
-func _watch(battle: Node) -> void:
+func _watch(battle: Node, hero: CombatantView) -> void:
 	var frame := Engine.get_process_frames()
 	var cues: CuePlayer = battle._cues
 	var changed := false
@@ -77,6 +80,10 @@ func _watch(battle: Node) -> void:
 			_data["beats"].append([String(beat.name), beat.start_frame, beat.end_frame])
 		changed = true
 	elif _data["end"] < 0:
+		var chest := hero.chest_position()
+		_extent = AABB(chest, Vector3.ZERO) if not _data.has("lo") else _extent.expand(chest)
+		_data["lo"] = [_extent.position.x, _extent.position.y, _extent.position.z]
+		_data["hi"] = [_extent.end.x, _extent.end.y, _extent.end.z]
 		for i in cues._stamps.size():
 			if cues._stamps[i] >= 0.0 and i >= _data["hits"].size():
 				_data["hits"].append(frame)
@@ -110,6 +117,7 @@ func _hide_debug_text(battle: Node) -> void:
 		if item != null:
 			item.modulate.a = 0.0
 	battle._banner.self_modulate.a = 1.0 if battle._move_banner_up else 0.0
+	battle._wave_label.modulate.a = 0.0
 
 
 ## Effect schedules cut down to the entries that are a thing in the hero's hands.
@@ -139,38 +147,40 @@ func _is_held_thing(entry: FxScheduleEntry) -> bool:
 ## A still camera from the hero's side, turned a little toward the enemy, far enough for the whole of him.
 func _set_up_plain(battle: Node, hero: CombatantView) -> void:
 	var from := hero.home_position
-	var height := (hero.chest_position().y - from.y) * HEAD_PER_CHEST
+	var chest := hero.chest_position().y - from.y
+	var height := chest * HEAD_PER_CHEST
 	var foe: CombatantView = battle.views.get(battle.sim.enemies[0].key)
 	var way := Vector3.BACK
-	var to := from
 	if foe != null:
-		way = (foe.home_position - from) * Vector3(1, 0, 1)
-		if _walks(battle):
-			to = from + way
-	way = way.normalized()
+		way = ((foe.home_position - from) * Vector3(1, 0, 1)).normalized()
 	var side := way.cross(Vector3.UP)
 	if side.x < 0.0:
 		side = -side  # the side the battle camera looks from, so no scenery is in the way
 	var yaw := deg_to_rad(float(args.get("plain-yaw", YAW)))
 	var back := (side * cos(yaw) + way * sin(yaw)).normalized()
-	var wide := from.distance_to(to) * cos(yaw) + 2.0 * ROOM_SIDE * height
+	var went := _went(AABB(from + Vector3.UP * chest, Vector3.ZERO))
+	var across := back.cross(Vector3.UP).normalized()
+	var wide := absf(went.size.x * across.x) + absf(went.size.z * across.z) + 2.0 * ROOM_SIDE * height
+	var tall := maxf(ROOM_UP * height, went.end.y - from.y + (ROOM_UP - 1.0 / HEAD_PER_CHEST) * height)
 	var half := tan(deg_to_rad(FOV) * 0.5)
 	var size := get_viewport().get_visible_rect().size
-	var distance := maxf(ROOM_UP * height / (2.0 * half), wide / (2.0 * half * size.x / size.y)) / float(args.get("plain-zoom", 1.0))
-	var middle := from.lerp(to, 0.5) + Vector3.UP * height * 0.55
+	var distance := maxf(tall / (2.0 * half), wide / (2.0 * half * size.x / size.y)) / float(args.get("plain-zoom", 1.0))
+	var middle := went.get_center()
+	middle.y = from.y + tall * 0.4
 	_camera = Camera3D.new()
 	_camera.fov = FOV
 	battle.add_child(_camera)
 	_camera.look_at_from_position(middle + (back + Vector3.UP * 0.08).normalized() * distance, middle)
 
 
-func _walks(battle: Node) -> bool:
-	var path := "%s/%s_%s.tres" % [TIMELINES, battle.sim.party[0].data.id, args.get("rehearse-move", "basic")]
-	if not ResourceLoader.exists(path):
-		return true
-	var timeline := load(path) as MoveTimeline
-	return timeline.cues.any(func(c: TimelineCue) -> bool:
-		return c.kind == &"travel" or (c.kind == &"path" and c.who == TimelineCue.Who.ACTOR))
+## Where the chest went in the run `--frame-from` names, together with `home`.
+func _went(home: AABB) -> AABB:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(args.get("frame-from", ""))) if args.has("frame-from") else null
+	if not data is Dictionary or not data.has("lo"):
+		return home
+	var lo: Array = data["lo"]
+	var hi: Array = data["hi"]
+	return home.expand(Vector3(lo[0], lo[1], lo[2])).expand(Vector3(hi[0], hi[1], hi[2]))
 
 
 func _hide_effects(node: Node) -> void:
