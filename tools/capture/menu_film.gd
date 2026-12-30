@@ -7,7 +7,8 @@ extends SceneTree
 ## `--mouse=<frame>:<x>x<y>` glides the pointer there (hover), `--click=<frame>:<x>x<y>` presses and releases it there:
 ##   places on the 1920x1080 picture, whatever the window size.
 ## `--pad=<frame>:<button>` presses a gamepad button: a b x y up down left right lb rb start back.
-## `--squad=archer,saber,welt,mash` saves that squad first (`--back=alice` its back row; the replacement question needs one).
+## `--squad=archer,saber,welt,mash` saves that squad first (`--back=alice` its back row; the replacement question needs one, and
+##   only with it does a golden battle take the saved squad).
 ## `--do=<frame>:<state>` forces a battle's state: win, lose, reward, replace.
 ## `CAPTURE_RES=1280x720` in front of the command films in that window size. Other `--name=value` words reach the game as usual.
 ## Frames last their real 1/30 s, so what loads in the background takes as long as in the game.
@@ -43,6 +44,9 @@ func _run() -> void:
 	if _args.has("squad"):
 		load("res://game/run/save_store.gd").save_squad(PackedStringArray(String(_args["squad"]).split(",")),
 				PackedStringArray(String(_args.get("back", "")).split(",", false)))
+		# A golden battle brings its own squad; with a back row asked for, it takes the saved one.
+		if _args.has("back"):
+			load("res://game/run/run_setup.gd").picked_squad = true
 	change_scene_to_file(_args["scene"])
 	await scene_changed
 	var film := _args.has("film")
@@ -118,6 +122,8 @@ func _pad_button(button: String, pressed: bool) -> void:
 func _force(state: String) -> void:
 	var battle := current_scene
 	battle._generation += 1  # what is still playing stops
+	battle._hide_replacement_prompt()  # an earlier forced question must not stay on top
+	battle._reward_screen.visible = false
 	match state:
 		"win", "lose":
 			var won := state == "win"
@@ -132,7 +138,10 @@ func _force(state: String) -> void:
 		"reward":
 			battle._show_rewards()
 		"replace":
-			battle._show_replacement_prompt()
+			if battle.sim.replacement_choices().is_empty():
+				printerr("menu_film: replace needs a back row (--back=alice)")
+			else:
+				battle._show_replacement_prompt()
 
 
 ## Saves on another thread. The lambda holds the picture; `picture.save_jpg.bind()` would not, and it would be gone.
