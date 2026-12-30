@@ -689,6 +689,7 @@ def cmd_import(cid, args):
         src = work(cid, cid + "_styled.glb")
     shutil.copy(src, glb)
     style_fit.add_hair_bones(cid)
+    run_repair(cid, m, glb)
     for stale in glob.glob(".godot/imported/%s.glb-*" % cid):
         os.remove(stale)
     bonemap = None
@@ -707,6 +708,12 @@ def cmd_import(cid, args):
     mark_done(cid, "import", [glb, glb + ".import"], time.time() - t0)
     ensure_hero_json(cid)
     say("Next:  tools/pipeline.sh model %s" % cid)
+
+
+def run_repair(cid, m, glb):
+    """Manifest "repair": the hero's own script that mends faults of the model file, on every import."""
+    if m.get("repair"):
+        run_or_fail("import", cid, ["python3", m["repair"], glb], "repair")
 
 
 def splice_weapons(cid, text):
@@ -1059,6 +1066,16 @@ model_scene = ExtResource("model")
 """ % (base_skin, skin_model, skin_id(cid, name), display.replace("\\", "\\\\").replace('"', '\\"'))
 
 
+def without_missing_hidden(scene, m, glb):
+    """A skin that lacks one of the base's hidden meshes must not name it in its scene."""
+    with open(glb, "rb") as f:
+        data = f.read()
+    for mesh in m.get("model_fixes", {}).get("hide", []):
+        if ('"%s"' % mesh).encode() not in data:
+            scene = re.sub(r'\n\[node name="%s" [^\n]*\nvisible = false\n' % mesh, "", scene)
+    return scene
+
+
 def cmd_add_skin(cid, args):
     """add-skin <id> <skin_name> <model file> [--display "Name"]: one more look for an existing character."""
     display = ""
@@ -1094,6 +1111,7 @@ def cmd_add_skin(cid, args):
     glb = os.path.join(folder, skin_id(cid, name) + ".glb")
     os.makedirs(work(cid, "logs"), exist_ok=True)
     convert_file(cid, m, src, glb, "add_skin_" + name)
+    run_repair(cid, m, glb)
     # the skin's bones must match the base skeleton, or the base animations will not play on it
     missing, extra = compare_bones(glb_bone_names(base_glb), glb_bone_names(glb))
     for stale in glob.glob(".godot/imported/%s.glb-*" % skin_id(cid, name)):
@@ -1109,7 +1127,7 @@ def cmd_add_skin(cid, args):
     # the skin's model scene is the base scene with this skin's model swapped in (same animation libraries)
     scene = os.path.join(folder, skin_id(cid, name) + "_model.tscn")
     with open(scene, "w") as f:
-        f.write(open(base_scene).read().replace(res(base_glb), res(glb)))
+        f.write(without_missing_hidden(open(base_scene).read().replace(res(base_glb), res(glb)), m, glb))
     # the skin resource: never overwritten if it exists (you may have edited it)
     path = os.path.join("content", "skins", skin_id(cid, name) + ".tres")
     disp = skin_display_name(m["display_name"], name, display)
