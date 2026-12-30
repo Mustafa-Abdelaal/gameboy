@@ -50,6 +50,35 @@ func test_the_swing_is_the_same_at_every_picture_rate() -> void:
 	assert_float(_swing_past([1.0 / 30.0], false) - _swing_past([1.0 / 144.0], false)).is_greater(0.1)
 
 
+## How far (radians) the same joint trails behind when its bone slides at `speed` and has done so for a while.
+func _trails(step: float, speed: float, paced: bool) -> float:
+	var pull := 2.6
+	var drag := 0.4
+	var length := 0.09
+	var n := step * RATE
+	var now := ClothPace.at_step(pull, 1.0 - drag, length, RATE, n, n)
+	var push := speed * step * ClothPace.trail(pull, 1.0 - drag, length, RATE, n, n, now) if paced else 0.0
+	var root := Vector2.ZERO
+	var tail := Vector2(0.0, length)
+	var before := tail
+	for i in int(1.0 / step):
+		root.x += speed * step
+		var next := tail + (tail - before) * now.y + Vector2(push, pull * now.x * step)
+		before = tail
+		tail = root + (next - root).normalized() * length
+	return atan2(root.x - tail.x, tail.y)
+
+
+func test_a_moving_body_is_trailed_equally_far_at_every_picture_rate() -> void:
+	var wanted := _trails(1.0 / RATE, 1.0, true)
+	assert_float(wanted).is_greater(0.1)
+	assert_float(ClothPace.trail(2.6, 0.6, 0.09, RATE, 1.0, 1.0, Vector2(1.0, 0.6))).is_equal_approx(0.0, 0.0001)
+	for step: float in [1.0 / 30.0, 1.0 / 144.0]:
+		assert_float(_trails(step, 1.0, true)).is_equal_approx(wanted, 0.03)
+	# without the push the two rates are far apart
+	assert_float(_trails(1.0 / 144.0, 1.0, false) - _trails(1.0 / 30.0, 1.0, false)).is_greater(0.1)
+
+
 func test_odd_numbers_stay_finite() -> void:
 	for pull: float in [0.0, 0.5, 9.0]:
 		for keeps: float in [0.0, 0.5, 1.0]:
@@ -86,6 +115,7 @@ func test_madara_s_hair_and_capes_are_paced_and_limited() -> void:
 	assert_object(view._cloth_pace).is_not_null()
 	assert_float(view._cloth_limit.max_angular_velocity).is_equal_approx(deg_to_rad(data.max_turn_speed), 0.001)
 	assert_int(view._cloth_limit.get_index()).is_greater(view._cloth_sim.get_index())
+	assert_int(view._cloth_pace.get_index()).is_less(view._cloth_sim.get_index())
 	view.tick(1.0 / RATE)
 	assert_int(view._cloth_pace._joints.size()).is_greater(data.chains.size())
 	assert_float(view._cloth_sim.get_joint_stiffness(0, 0)).is_equal_approx(data.chains[0]["stiffness"], 0.001)

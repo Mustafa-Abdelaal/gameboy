@@ -140,7 +140,7 @@ const HEAD_LOOK_PATH := "res://content/presentation/head_look.tres"
 ## through `_add_bone_helper()`, which keeps this order: the clip switch fade (inertialization), look-at, eyes, squash,
 ## worn things, a steered weapon, closed hands, and the cloth springs last (so cloth reacts to the final body pose)
 ## with the limit on how fast they turn.
-const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth", &"cloth_limit"]
+const BONE_HELPER_ORDER: Array[StringName] = [&"inertialization", &"look_at", &"eyes", &"squash", &"worn", &"steer", &"grip", &"cloth_pace", &"cloth", &"cloth_limit"]
 const BONE_HELPER_META := &"bone_helper"
 ## A hit-stop count at or below this many seconds is done (float rounding, not a feel number).
 const FREEZE_DONE_SECONDS := 0.000001  # tune-ok
@@ -349,7 +349,10 @@ func _add_skirt_physics(model: Node3D) -> void:
 		cap.radius = c["radius"]
 		cap.height = c["height"]
 		cap.position_offset = c["offset"]
-	_cloth_pace = ClothPace.create(sim, data) if data.reference_rate > 0.0 else null
+	_cloth_pace = null
+	if data.reference_rate > 0.0:
+		_cloth_pace = ClothPace.create(sim, data, model if data.center == &"character" else null)
+		_add_bone_helper(skeleton, _cloth_pace, &"cloth_pace")
 	_cloth_limit = _make_cloth_limit(skeleton, data) if data.max_turn_speed > 0.0 else null
 
 
@@ -1533,8 +1536,6 @@ func tick(dt: float) -> void:
 	_advance_wind(step)
 	if _head_look != null:
 		_head_look.living = _face != null and _face.is_held() and not _defeated
-	if _cloth_pace != null:
-		_cloth_pace.prepare(step)
 	if _skeleton != null:
 		_skeleton.advance(step)
 	if _trail != null:

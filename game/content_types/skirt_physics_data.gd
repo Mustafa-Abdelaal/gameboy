@@ -85,6 +85,18 @@ func tip_length(chain: Dictionary) -> float:
 	return chain.get("length", end_bone_length)
 
 
+## Where the loose end of `chain` is, seen from its last bone `bone` (what the engine does with length and direction).
+func tip_point(skeleton: Skeleton3D, bone: int, chain: Dictionary) -> Vector3:
+	var way := String(tip_direction(chain))
+	var rest := skeleton.get_bone_rest(bone)
+	var to := rest.basis.inverse() * rest.origin
+	if way != "from_parent":
+		to = Vector3(float(way.ends_with("x")), float(way.ends_with("y")), float(way.ends_with("z")))
+		if way.begins_with("-"):
+			to = -to
+	return to.normalized() * tip_length(chain)
+
+
 ## Bone names this data uses that `skeleton` does not have (empty = all there).
 func missing_bones(skeleton: Skeleton3D) -> Array[String]:
 	var out: Array[String] = []

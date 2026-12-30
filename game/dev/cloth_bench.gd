@@ -136,20 +136,8 @@ func _tips() -> Array[Vector3]:
 	for c in _data.chains:
 		var bone := skeleton.find_bone(c["end"])
 		var root := skeleton.get_bone_global_pose(skeleton.find_bone(c["root"])).origin
-		var past := Vector3.ZERO
-		if _data.tip_length(c) > 0.0:
-			var way := _data.tip_direction(c)
-			past = skeleton.get_bone_rest(bone).origin if way == &"from_parent" else _axis(way)
-			if way == &"from_parent":
-				past = skeleton.get_bone_rest(bone).basis.inverse() * past
-			past = past.normalized() * _data.tip_length(c)
-		out.append(skeleton.get_bone_global_pose(bone) * past - root)
+		out.append(skeleton.get_bone_global_pose(bone) * _data.tip_point(skeleton, bone, c) - root)
 	return out
-
-
-static func _axis(way: StringName) -> Vector3:
-	var sign_now := -1.0 if String(way).begins_with("-") else 1.0
-	return Vector3(float(String(way).ends_with("x")), float(String(way).ends_with("y")), float(String(way).ends_with("z"))) * sign_now
 
 
 ## One line of the table: per chain "angle from the pose without springs|sideways|up|forward", degrees and centimetres.

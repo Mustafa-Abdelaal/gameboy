@@ -60,6 +60,28 @@ The full page is `docs/research/results/32-motion-layers-audit.md`. In short:
   reworking it. The small route: one new "modifier" (code that adjusts bones after the clip) that adds the breathing clip, placed before the
   cloth step, and moved only by the fighter's own clock. Madara's idle already has breathing baked in, so the layer must not double it.
 
+## How to tune a hero's hair and cloth (learned on Madara, 30 December)
+
+Words used here: a *chain* is a row of bones the springs move (a lock of hair, one panel of a cape). A *joint* is one bone in it.
+
+1. **Measure before filming.** `tools/heavy.sh tools/cloth_film.sh --table=<out.csv> --rate=60 --hero=<hero>` runs the test room (stand, head
+   turn, sudden stop, body turn) without a picture in a few seconds. `python3 tools/cloth_table.py <csv> [<csv> ...]` prints per chain how
+   far it swings, how far it swings past its rest ("past"), and how far off its pose it hangs when still ("rest"). Put many settings in one
+   batch script and queue that once: the wait in the line costs far more than the runs. `--cloth=<file>` tries settings without touching
+   `content/`. Without `--table` the same command makes the film, and `--clips=<clip>,<clip>` plays a hero's own moves in the room.
+2. **Turn on `reference_rate = 60`.** Godot brakes a spring once per picture, so the same numbers swing far at 30 pictures a second and barely
+   at 144. With this setting `game/battle/cloth_pace.gd` works out the right numbers for each picture. At 60 nothing changes.
+   Heroes without the setting move exactly as before.
+3. **Which number does what.** `stiffness` sets how far the chain trails and how quickly it comes back. `drag` is the brake: lower swings past
+   its rest more. A short bone needs a higher stiffness than a long one for the same look. Raise both together: twice the stiffness needs
+   about 1.4 times the drag to keep the same swing past. Aim for 10 to 20 percent past, once.
+4. **A tip of one bone needs a direction.** For a chain of one bone, look in the model which way its hair points (`+z` or `-z` for Madara; his
+   right side is mirrored) and set `direction` and `length`. Without it the spring pulls towards a wrong point.
+5. **Look at "rest" first.** More than about 5 degrees means a body shape pushes the chain all the time. Make that chain's `radius` smaller,
+   or the shape slimmer. `pipeline/madara/cloth/measure.gd` prints how thick the body really is around each bone.
+6. **Armour is stiff, not rigid.** Stiffness about ten times that of a cape, drag 0.5, no gravity.
+7. **`max_turn_speed`** (degrees a second) is the safety net against flips. Keep it high enough that normal swings never touch it.
+
 ## The steps
 
 | Step | What | Done when |

@@ -5,68 +5,86 @@
 [resource]
 script = ExtResource("s")
 chains = Array[Dictionary]([{
-"drag": 0.4, "end": &"L_frontcape_bone4", "gravity": 0.3, "radius": 0.0201, "root": &"L_frontcape_bone1", "stiffness": 0.6
+"drag": 0.24, "end": &"L_frontcape_bone4", "gravity": 0.3, "radius": 0.02, "root": &"L_frontcape_bone1", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"L_sidecape_bone2", "gravity": 0.3, "radius": 0.0201, "root": &"L_sidecape_bone1", "stiffness": 0.6
+"drag": 0.2, "end": &"L_sidecape_bone2", "gravity": 0.3, "radius": 0.02, "root": &"L_sidecape_bone1", "stiffness": 0.8
 }, {
-"drag": 0.4, "end": &"L_backcape_bone2", "gravity": 0.3, "radius": 0.0201, "root": &"L_backcape_bone1", "stiffness": 0.6
+"drag": 0.2, "end": &"L_backcape_bone2", "gravity": 0.3, "radius": 0.02, "root": &"L_backcape_bone1", "stiffness": 0.8
 }, {
-"drag": 0.4, "end": &"R_frontcape_bone3", "gravity": 0.3, "radius": 0.0201, "root": &"R_frontcape_bone1", "stiffness": 0.6
+"drag": 0.24, "end": &"R_frontcape_bone3", "gravity": 0.3, "radius": 0.02, "root": &"R_frontcape_bone1", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"R_sidecape_bone2", "gravity": 0.3, "radius": 0.0201, "root": &"R_sidecape_bone1", "stiffness": 0.6
+"drag": 0.2, "end": &"R_sidecape_bone2", "gravity": 0.3, "radius": 0.02, "root": &"R_sidecape_bone1", "stiffness": 0.8
 }, {
-"drag": 0.4, "end": &"R_backcape_bone2", "gravity": 0.3, "radius": 0.0201, "root": &"R_backcape_bone1", "stiffness": 0.6
+"drag": 0.2, "end": &"R_backcape_bone2", "gravity": 0.3, "radius": 0.02, "root": &"R_backcape_bone1", "stiffness": 0.8
 }, {
-"drag": 0.4, "end": &"hair_B04", "gravity": 0.05, "radius": 0.012, "root": &"hair_B02", "stiffness": 1.3
+"direction": &"+z", "drag": 0.3, "end": &"hair_B04", "gravity": 0.05, "length": 0.12, "radius": 0.012, "root": &"hair_B02", "stiffness": 1.4
 }, {
-"drag": 0.4, "end": &"hair_L03", "gravity": 0.05, "radius": 0.012, "root": &"hair_L02", "stiffness": 2.6
+"direction": &"+z", "drag": 0.42, "end": &"hair_L03", "gravity": 0.05, "length": 0.06, "radius": 0.012, "root": &"hair_L02", "stiffness": 3.0
 }, {
-"drag": 0.4, "end": &"hair_L05", "gravity": 0.05, "radius": 0.012, "root": &"hair_L04", "stiffness": 2.6
+"direction": &"+z", "drag": 0.42, "end": &"hair_L05", "gravity": 0.05, "length": 0.06, "radius": 0.012, "root": &"hair_L04", "stiffness": 3.0
 }, {
-"drag": 0.4, "end": &"hair_L12", "gravity": 0.05, "radius": 0.012, "root": &"hair_L11", "stiffness": 2.6
+"direction": &"+z", "drag": 0.42, "end": &"hair_L12", "gravity": 0.05, "length": 0.06, "radius": 0.012, "root": &"hair_L11", "stiffness": 3.0
 }, {
-"drag": 0.4, "end": &"hair_R03", "gravity": 0.05, "radius": 0.012, "root": &"hair_R02", "stiffness": 2.6
+"direction": &"-z", "drag": 0.42, "end": &"hair_R03", "gravity": 0.05, "length": 0.06, "radius": 0.012, "root": &"hair_R02", "stiffness": 3.0
 }, {
-"drag": 0.4, "end": &"hair_R05", "gravity": 0.05, "radius": 0.012, "root": &"hair_R04", "stiffness": 2.6
+"direction": &"-z", "drag": 0.42, "end": &"hair_R05", "gravity": 0.05, "length": 0.06, "radius": 0.012, "root": &"hair_R04", "stiffness": 3.0
 }, {
-"drag": 0.4, "end": &"hair_R18", "gravity": 0.05, "radius": 0.012, "root": &"hair_R17", "stiffness": 2.6
+"direction": &"-z", "drag": 0.48, "end": &"hair_R18", "gravity": 0.05, "length": 0.05, "radius": 0.012, "root": &"hair_R17", "stiffness": 4.5
 }, {
-"drag": 0.4, "end": &"hair_R16", "gravity": 0.05, "radius": 0.012, "root": &"hair_R15", "stiffness": 2.6
+"direction": &"-z", "drag": 0.48, "end": &"hair_R16", "gravity": 0.05, "length": 0.05, "radius": 0.012, "root": &"hair_R15", "stiffness": 4.5
 }, {
-"drag": 0.4, "end": &"hair_R14", "gravity": 0.05, "radius": 0.012, "root": &"hair_R12", "stiffness": 2.6
+"direction": &"-z", "drag": 0.48, "end": &"hair_R14", "gravity": 0.05, "length": 0.05, "radius": 0.012, "root": &"hair_R12", "stiffness": 4.5
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_B11", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_B11", "stiffness": 1.1
+"direction": &"+z", "drag": 0.42, "end": &"hair_B11", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_B11", "stiffness": 3.6
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_BL01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_BL01", "stiffness": 1.1
+"direction": &"+z", "drag": 0.42, "end": &"hair_BL01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_BL01", "stiffness": 3.6
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_BR01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_BR01", "stiffness": 1.1
+"direction": &"-z", "drag": 0.42, "end": &"hair_BR01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_BR01", "stiffness": 3.6
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_T01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_T01", "stiffness": 1.1
+"direction": &"+z", "drag": 0.42, "end": &"hair_T01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_T01", "stiffness": 3.6
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_T02", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_T02", "stiffness": 1.1
+"direction": &"+z", "drag": 0.42, "end": &"hair_T02", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_T02", "stiffness": 3.6
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_TL01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_TL01", "stiffness": 1.1
+"direction": &"+z", "drag": 0.42, "end": &"hair_TL01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_TL01", "stiffness": 3.6
 }, {
-"direction": &"from_parent", "drag": 0.4, "end": &"hair_TR01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_TR01", "stiffness": 1.1
+"direction": &"-z", "drag": 0.42, "end": &"hair_TR01", "gravity": 0.0, "length": 0.12, "radius": 0.012, "root": &"hair_TR01", "stiffness": 3.6
+}, {
+"direction": &"+z", "drag": 0.55, "end": &"F_Armer_bone04", "gravity": 0.0, "length": 0.11, "radius": 0.005, "root": &"F_Armer_bone01", "stiffness": 22.0
+}, {
+"direction": &"+z", "drag": 0.55, "end": &"L_SideArmer_bone04", "gravity": 0.0, "length": 0.11, "radius": 0.005, "root": &"L_SideArmer_bone01", "stiffness": 22.0
+}, {
+"direction": &"+z", "drag": 0.55, "end": &"R_SideArmer_bone04", "gravity": 0.0, "length": 0.11, "radius": 0.005, "root": &"R_SideArmer_bone01", "stiffness": 22.0
+}, {
+"direction": &"+z", "drag": 0.55, "end": &"L_SholdArmer_bone04", "gravity": 0.0, "length": 0.1, "radius": 0.002, "root": &"L_SholdArmer_bone02", "stiffness": 26.0
+}, {
+"direction": &"+z", "drag": 0.55, "end": &"R_SholdArmer_bone04", "gravity": 0.0, "length": 0.1, "radius": 0.002, "root": &"R_SholdArmer_bone02", "stiffness": 26.0
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05
 end_bone_direction = &"from_parent"
 center = &"character"
 wind = Vector3(0, 0, 0)
-wind_sway_hz = 0
+wind_sway_hz = 0.0
+reference_rate = 60.0
+max_turn_speed = 900.0
 colliders = Array[Dictionary]([{
-"bone": &"Hips", "height": 0.329, "offset": Vector3(0, 0.0583, 0), "radius": 0.0824
+"bone": &"Hips", "height": 0.34, "offset": Vector3(0, 0.058, -0.01), "radius": 0.12
 }, {
-"bone": &"Spine", "height": 0.329, "offset": Vector3(0, 0.0472, 0), "radius": 0.0944
+"bone": &"Spine", "height": 0.36, "offset": Vector3(0, 0.047, -0.01), "radius": 0.12
 }, {
-"bone": &"LeftUpperLeg", "height": 0.528, "offset": Vector3(0, 0.235, 0), "radius": 0.0763
+"bone": &"Chest", "height": 0.34, "offset": Vector3(0, 0.08, -0.01), "radius": 0.12
 }, {
-"bone": &"RightUpperLeg", "height": 0.528, "offset": Vector3(0, 0.235, 0), "radius": 0.0763
+"bone": &"LeftUpperLeg", "height": 0.528, "offset": Vector3(0, 0.235, 0), "radius": 0.085
 }, {
-"bone": &"LeftUpperArm", "height": 0.329, "offset": Vector3(0, 0.136, 0), "radius": 0.0532
+"bone": &"RightUpperLeg", "height": 0.528, "offset": Vector3(0, 0.235, 0), "radius": 0.085
 }, {
-"bone": &"RightUpperArm", "height": 0.329, "offset": Vector3(0, 0.136, 0), "radius": 0.0532
+"bone": &"LeftLowerLeg", "height": 0.46, "offset": Vector3(0, 0.2, 0), "radius": 0.065
 }, {
-"bone": &"Head", "height": 0.235, "offset": Vector3(0, 0.118, 0.0352), "radius": 0.0643
+"bone": &"RightLowerLeg", "height": 0.46, "offset": Vector3(0, 0.2, 0), "radius": 0.065
+}, {
+"bone": &"LeftUpperArm", "height": 0.329, "offset": Vector3(0, 0.136, 0), "radius": 0.045
+}, {
+"bone": &"RightUpperArm", "height": 0.329, "offset": Vector3(0, 0.136, 0), "radius": 0.045
+}, {
+"bone": &"Head", "height": 0.235, "offset": Vector3(0, 0.1, 0.02), "radius": 0.075
 }])
