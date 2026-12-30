@@ -107,18 +107,29 @@ shows inside". Star Rail's own Phainon and Mydei are the reference. Phainon's ul
 **M11.** Only heroes MO1 lists as rigid. Add bone chains and weights in Blender through the hero's pipeline scripts, keep every existing
 clip working (same skeleton names for the body), stills before and after.
 
-**U1.** Capture every screen and every state of it (first shown, hover, focus, pressed, leaving) with the invisible capture route in
-`docs/testing.md`. Collect free footage and screenshots of the same kinds of screens in Honkai: Star Rail (first), Naruto Storm and one top
-fighting game into `inbox/ui_references/` with rows in `docs/assets.md`; let Gemini watch the footage (`tools/watch_film.sh`). Write
+**U1.** Capture every screen and every state of it (first shown, hover, focus, pressed, leaving). `tools/screenshot.sh` shoots a scene
+unseen; `tools/capture_clip_script.sh` with `tools/capture/menu_film.gd` presses keys, so pause, question boxes and panels can be reached. It
+can't do mouse hover or a gamepad yet, and win, defeat and the wave reward need their state forced: add what is missing, small. References
+already on disk: `inbox/ui_references/` (6 Star Rail battle stills, 8 menu videos of Star Rail, Persona 5, Street Fighter 6, Naruto Storm
+Connections and Guilty Gear, 4 fighting-game menu screenshots) and `reports/hsr_ref/`. Missing: Star Rail menu stills and more Star Rail
+menu footage; collect them free, with rows in `docs/assets.md`. Let Gemini watch the footage (`tools/watch_film.sh`). Write
 `docs/plans/ui-feel.md`: per screen, what theirs does that ours doesn't (movement in and out, how buttons answer, layering, the hero on
-screen, type, rhythm, sound), ranked by how much it adds, each as a job with its files and a "done when", sorted into U2 to U7. The feeling
-is the target, never a copy of their layout. Also read what is still open in `docs/plans/ui-menus.md`, `ui-battle-hud.md` and `ui-polish.md`.
+screen, type, rhythm, sound), ranked by how much it adds, each as a job with its files and a "done when", sorted into U2 to U7. Star Rail
+counts most. The feeling is the target, never a copy of their layout. Fold in what is still open in `docs/plans/ui-menus.md`,
+`ui-battle-hud.md` and `ui-polish.md` (its sound pass: a two-layer confirm sound, a hum under the menu, music dipping during transitions).
+The run screens (`game/run_ui/`) are frozen and the developer screens (`game/animation_ui/`) don't count: leave both out.
 
 **U8.** Every screen can be used with keyboard and gamepad alone, focus is never lost, back always works, every press answers with sound
-and movement at once. A test walks through all menus.
+and movement at once. Known gaps from reading the code on 30 December: buttons grow and glow on hover and focus but have no press
+movement (`game/ui/ui_theme.gd`); ultimates have no gamepad button (`game/battle/battle.gd`, about line 889); the battle's skill buttons
+take no focus (`game/battle/action_button.gd:38`); moving by keys ticks only on the screens that attach `ui_sounds.gd`; hero cards in battle
+don't answer the mouse. A test walks through all menus.
 
 **U2 to U7.** Build U1's jobs for that screen. Look and timing numbers are data under `content/`. Stills, and a short film of each
-transition, on the morning page.
+transition, on the morning page. Known gaps to include. U2: the hard cuts from the result screen back to team select or the main menu
+(`game/battle/battle.gd`, about lines 3420 to 3431). U6: the pause screen shows no squad portraits and no wave number, and the music
+doesn't change. U7: the wave reward and the replacement pick are plain buttons with sizes typed into the code (`game/battle/battle.gd`
+about lines 3150 and 3311, `battle.tscn:193-372`), with no entrance; they need the shared look and their numbers moved into `content/`.
 
 **MO5.** `tools/move_video.sh` gets a plain mode (fixed camera, no effects, no on-screen display), a contact sheet (one picture with the
 key moments side by side), and before and after films at the same size and pictures per second. Describe it in `docs/testing.md` and in
