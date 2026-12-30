@@ -126,6 +126,25 @@ Enemy ids are the file names in `content/enemies/`; `--enemy=a,b` puts two there
 acts. `--enemyhp=1` makes the next hit defeat it, `--enemylayers=1` makes the next hit break it. `--fps=30` halves the filming work.
 Any other `--x=y` is passed on to the game. `tools/capture_clip.sh` (a sheet of pictures) takes `--rehearse=<hero> --enemy=<id>` too.
 
+### Reviewing a move (`tools/move_video_review.sh`)
+
+`HEAVY_WAIT=3000 tools/heavy.sh tools/move_video_review.sh <abs out dir> <hero> <move> [<hero> <move> ...]`
+
+For each move it writes `<hero>_<move>_clean` (the normal film), `<hero>_<move>_plain` (the body alone), both as AVI and MP4 at 60
+pictures a second and normal speed, and `<hero>_<move>_sheet.png`: wind-up, peak, up to 4 hits, follow-through and last pose, with the
+time since the move began, first from the clean film, then from the plain one. Options of `move_video.sh` pass through (`--enemy=<id>`,
+`--fps=30`); `--plain-yaw=<deg>` (0 = from the side) and `--plain-zoom=<x>` change the plain film's camera.
+
+- **Plain** (`move_video.sh --plain`, `tools/capture/film_review.gd`): a still camera, no effects, lights, dimming, bars, text or
+  shake. The clip, walking, hit freezes and slow motion stay. Things a hero holds that the effect files draw (Archer's bow) stay; things
+  a timeline shows with a `prop` cue stay too.
+- **Times** (`move_video.sh --moments`): `<film>.moments.json` holds the pictures where the move started, each hit landed and it ended.
+  Wind-up and peak come from the timeline: the peak is where its first strike beat (`release`, `strike`, ...; list in
+  `tools/move_sheet.py`) starts, the wind-up halfway there. A timeline without such a beat gets 0.2 s before the first hit. A move
+  without a timeline has no moments, so no sheet.
+- **Before and after:** `tools/move_sheet.sh compare <before>.mp4 <after>.mp4 <out>.mp4` (no Godot, run it directly). Left is before,
+  right is after, both from the move's start, sound of the film after. Each film needs its `.moments.json` beside it.
+
 ### Filming with the graphics card (`CAPTURE_GPU=1`)
 
 Put `CAPTURE_GPU=1` in front of the same command and the Windows Godot films with the RTX 2060. It runs on a second

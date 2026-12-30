@@ -17,7 +17,8 @@ extends Node
 ##
 ## Movie mode: `--movie=<time scale> --scene=...` only opens the scene and slows game time to that scale (0.25 = a
 ## quarter speed), for Godot's own movie writer: `godot --write-movie out.avi --fixed-fps 30 --quit-after <frames> -- --movie=0.25 ...`
-## (every frame is drawn, so 1 s of move at 0.25 is 120 video frames). Used by tools/move_video.sh. `--seqdir=<dir>` (clip mode)
+## (every frame is drawn, so 1 s of move at 0.25 is 120 video frames). Used by tools/move_video.sh. `--plain=1` and
+## `--moments=<json>` (movie mode) add tools/capture/film_review.gd. `--seqdir=<dir>` (clip mode)
 ## also saves every kept frame as a full-size numbered PNG there (tools/move_frames.sh).
 ##
 ## `--enemy=<id>[,<id>]` (movie and clip mode, with `--rehearse=`): the practising hero faces these real enemies instead
@@ -302,6 +303,10 @@ func _force_react(scene: Node, args: Dictionary) -> void:
 
 func _run_movie(args: Dictionary) -> void:
 	_set_real_enemies(args)
+	if args.has("plain") or args.has("moments"):
+		var review: Node = load("res://tools/capture/film_review.gd").new()
+		review.args = args
+		add_child(review)
 	if args.has("scene"):
 		get_tree().change_scene_to_file(args["scene"])
 	Engine.time_scale = float(args["movie"])
