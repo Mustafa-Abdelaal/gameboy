@@ -61,7 +61,14 @@ is FOR OWNER, DONE or LOCKED.
 | A47 Raiden Mei's heavy, Shinzan Strike | READY | Opus | same plan, slice 5; after M14 and A44 |
 | A48 A hero riding a companion ("carry"), with its test | READY | Opus | same plan, slice 7; shared battle code, one helper at a time |
 | A49 Raiden Mei's ultimate, Amaterasu's Ride | READY | Opus | same plan, slice 8; after M18 and A48 |
-| A50 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
+| A50 Kenshiro: seven points of light on a body, one by one, then a burst | READY | Opus | plan `docs/plans/kenshiro-moves.md`, slice 4; needs only enemies |
+| A51 Kenshiro's basic, Hidden Point Strike | READY | Opus | same plan, slice 1; every film of him waits for M11 (his hair and cloth bones) |
+| A52 Kenshiro's light, Thousand Kicks | READY | Opus | same plan, slice 2; after M11 |
+| A53 Kenshiro's heavy, Splitting Wave | READY | Opus | same plan, slice 3; after M11 |
+| A54 Kenshiro's flying fists, and the night sky with the seven stars | READY | Opus | same plan, slices 5 and 6; after M11 |
+| A55 Kenshiro's ultimate, You Are Already Dead | READY | Opus | same plan, slice 7; after A50 and A54; touches `game/battle/impact_frame.gd` |
+| A56 Kenshiro's small moments: turn, win, hurt, fall, voice | READY | Opus | same plan, slice 8; nobody has listened to his voice files yet |
+| A57 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
 
 ### Models and Blender
 
@@ -89,7 +96,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | K2 Raiden Mei: kit, move plan, references | DONE (30 December, `docs/plans/raiden-mei-moves.md`; she joins the character list when her moves exist) | Opus | |
 | K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | DONE (30 December, `docs/plans/sonic-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | DONE (30 December) | Opus | |
-| K5 Kenshiro: kit, move plan, references | RUNNING (helper-6, run 1) | Opus | |
+| K5 Kenshiro: kit, move plan, references | DONE (30 December, `docs/plans/kenshiro-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | RUNNING (helper-8, run 1) | Opus | |
 | K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
 
@@ -114,7 +121,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L25 Clean loop points for the two battle tracks (plan row G67). Second music for the boss's second half: it looks built already; confirm by ear and close it | RUNNING (helper-7, run 1) | Sonnet | with L22 |
 | L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | READY | Sonnet | |
 | L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | RUNNING (helper-7, run 1) | Sonnet | the music drop is already in; only the muffled first impact is missing |
-| L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | READY | Sonnet | the `voice-lines` skill |
+| L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | RUNNING (helper-6, run 1) | Sonnet | the `voice-lines` skill |
 | L32 Sonic: cut his voice lines, find real game sounds | READY | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5 |
 | L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | READY | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9 |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |
