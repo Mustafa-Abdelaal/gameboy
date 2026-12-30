@@ -90,14 +90,14 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY for run 2: list joined (`docs/plans/ui-feel.md`), films of today's build still missing | Sonnet | run 2 after U8: import, film with the new options of `tools/capture/menu_film.gd`, correct list and pictures; Linux Godot only, `--squad` overwrites the saved team |
-| U8 Keyboard and gamepad through every screen; every press answers | RUNNING (helper-10, run 1) | Sonnet | beside U1 |
+| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | RUNNING (helper-10, run 2) | Sonnet | films today's menus and battle screens, corrects the list in `docs/plans/ui-feel.md`; Linux Godot only, `--squad` overwrites the saved team |
+| U8 Keyboard and gamepad through every screen; every press answers | DONE | Sonnet | joined `030f557d`; tried with simulated gamepad presses, no real gamepad |
 | U2 Shared look and screen-to-screen transitions (from U1's list) | READY | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | READY | Sonnet | after U2 |
-| U4 Team select | READY | Sonnet | after U2 |
+| U4 Team select | READY | Sonnet | after U2; also: the highlight on "Start battle" is hard to see |
 | U5 Collection | READY | Sonnet | after U2 |
 | U6 Options and pause | READY | Sonnet | after U2 |
-| U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2 |
+| U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2; also: the bottom key strip, move buttons and hero cards still show keyboard keys while a gamepad is in use; the comment "The picked button presses in" in `battle_hud.gd` belongs above `press_cast` |
 | MO5 Review tools: plain film, contact sheet, matching before and after films | DONE (joined 30 December; a hero who walks up to the enemy is not tried yet) | Sonnet | can start at once |
 | L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | RUNNING (helper-7, run 1) | Sonnet | |
 | L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | READY | Sonnet | |
