@@ -68,7 +68,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | K1 Kiana: kit, move plan, references | READY | Opus | |
 | K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | RUNNING (helper-8, run 1) | Opus | |
 | K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | RUNNING (helper-9, run 1) | Opus | |
-| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | READY | Opus | |
+| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | RUNNING (helper-6, run 1) | Opus | |
 | K5 Kenshiro: kit, move plan, references | READY | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | READY | Opus | |
 | K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
@@ -77,7 +77,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | RUNNING (helper-6, run 1) | Opus | goes first |
+| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY for run 2: list joined (`docs/plans/ui-feel.md`), films of today's build still missing | Sonnet | run 2 after U8: import, film with the new options of `tools/capture/menu_film.gd`, correct list and pictures; Linux Godot only, `--squad` overwrites the saved team |
 | U8 Keyboard and gamepad through every screen; every press answers | RUNNING (helper-10, run 1) | Sonnet | beside U1 |
 | U2 Shared look and screen-to-screen transitions (from U1's list) | READY | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | READY | Sonnet | after U2 |
