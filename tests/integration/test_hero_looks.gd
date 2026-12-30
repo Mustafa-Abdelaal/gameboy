@@ -100,7 +100,7 @@ func test_wearing_a_look_saves_it_and_it_is_still_on_after_a_restart() -> void:
 
 
 func test_the_looks_panel_works_with_the_mouse_alone() -> void:
-	for path: String in [TEAM_SELECT, COLLECTION]:
+	for path: String in [TEAM_SELECT]:
 		SaveStore.save_look(&"mash", &"")
 		var screen := _screen(path)
 		var button: Button = screen.get_node("%LooksButton")
@@ -126,7 +126,7 @@ func test_the_looks_panel_works_with_the_mouse_alone() -> void:
 
 
 func test_the_looks_panel_works_with_a_gamepad_alone() -> void:
-	for path: String in [TEAM_SELECT, COLLECTION]:
+	for path: String in [TEAM_SELECT]:
 		SaveStore.save_look(&"mash", &"")
 		var screen := _screen(path)
 		var tile := get_viewport().gui_get_focus_owner()

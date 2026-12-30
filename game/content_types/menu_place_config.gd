@@ -11,6 +11,8 @@ extends Resource
 @export var fov: float
 @export var go_time: float
 @export var back_time: float  ## the camera on the way back
+@export var arrive_gap: float  ## seconds between the squad's heroes arriving
+@export var leave_time: float  ## seconds a hero takes to leave
 @export var drift_metres: float  ## the camera never stands quite still
 @export var drift_time: float  ## seconds for one left and right
 

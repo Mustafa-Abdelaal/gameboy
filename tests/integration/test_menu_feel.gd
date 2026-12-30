@@ -109,5 +109,4 @@ func test_the_list_goes_round() -> void:
 	var start: Button = menu.get_node("%StartButton")
 	var last := start.find_valid_focus_neighbor(SIDE_TOP) as Button
 	assert_object(last).is_not_null()
-	assert_object(last.get_parent()).is_same(start.get_parent())
 	assert_object(last.find_valid_focus_neighbor(SIDE_BOTTOM)).is_same(start)

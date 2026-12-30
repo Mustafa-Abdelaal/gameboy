@@ -123,6 +123,17 @@ Never use Acheron's recordings for this Mei.
 | Victory | 「今日の夕飯はなにがいいですか？」 | What would you like for dinner tonight? |
 | Long wait | 「食費、キアナちゃんの分だけでなくなっちゃった。」 | The food budget is gone on Kiana's share alone. |
 
+**Cut on 2026-12-30** (`pipeline/raiden_mei/voice/build.py`): all of the above plus 「強風よ…」, 「千鳥、抜刀！！」, two
+"your turn" lines, a battle-start line, the Kiana line and the sunlight line. Files in `assets/audio/raiden_mei/voice/`
+(`raiden_mei_vo_<key>.wav`), sounds, subtitles and mouth data under `content/audio/`. Nobody has listened to them.
+
+Still to wire:
+- Skin file (when her model lands): `battle_start`, `turn_start`, `turn_start_2`, `ultimate_ready`, `battle_won`.
+- Slice 5 (heavy): `heavy` (一刀両断).
+- Slice 8 (ultimate): `ult_wind`, `ult_kurikara`, `ult_chidori`.
+- Slice 9 and row L40 (long wait, Kiana in the team): `idle_food`, `idle_sunlight`, `kiana_safe`.
+- No line found for: basic, light, hurt, defeat.
+
 ## Models to fetch
 
 | What | Candidate | Note |

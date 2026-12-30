@@ -616,7 +616,7 @@ func _silence_music(cue: TimelineCue, idx: int) -> void:
 
 func _return_music() -> void:
 	_music_ask += 1
-	if _b != null and _b.get("_hub") != null and is_instance_valid(_b._hub):
+	if _b != null and _b.get("_lost_quiet") != true and _b.get("_hub") != null and is_instance_valid(_b._hub):
 		_b._hub.return_music()
 
 

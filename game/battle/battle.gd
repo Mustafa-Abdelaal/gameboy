@@ -96,7 +96,9 @@ var _banner_plate: StyleBox
 var _total_token := 0
 var _swap_mode := false  # the player pressed Swap and is picking a back-row hero
 var _swap_target: Combatant
-var _replace_prompt: Control
+var _replace_prompt: BattleChoice
+## True while a lost battle keeps the music away: a move that ends afterwards must not bring it back.
+var _lost_quiet := false
 var _before_pause: Control  # what had the highlight when the pause menu opened
 var _support_cards: Dictionary = {}  # supporter key -> SupportCard
 ## The boss of this fight (null when none), its wide HP bar and the charge it is telegraphing.
@@ -135,7 +137,7 @@ var _tally := BattleTally.new()  # the numbers of the end screen
 @onready var _wave_label: Label = %WaveLabel
 @onready var _reward_screen: Control = %RewardScreen
 @onready var _move_total_label: Label = %MoveTotalLabel
-@onready var _cards_box: HBoxContainer = %Cards
+var _cards_box: HBoxContainer  # the reward cards on screen
 var _hub: AudioHub
 var _voices: VoiceDirector  # heroes' lines at battle moments
 
@@ -1110,15 +1112,22 @@ func _stop_move() -> void:
 	_end_victory()
 
 
-## Undoes the victory moment (and is harmless without one): the jingle is cut, the scene's music may
-## play again and the camera is centred. The combat HUD comes back through show_hud.
+## Undoes the victory and defeat moments (and is harmless without one): the jingle is cut, the scene's music may
+## play again, the colours are back and the camera is centred. The combat HUD comes back through show_hud.
 func _end_victory() -> void:
 	_hub.stop_sfx(&"victory")
 	_hub.stop_sfx(&"defeat")
 	_hub.release_music()
+	_lost_quiet = false
+	_hub.return_music()
 	if _victory_tween != null:
 		_victory_tween.kill()
 	_camera.h_offset = 0.0
+	if lighting != null:
+		lighting.set_grey(0.0)
+	if _director != null:
+		_director.stand_back = 0.0
+	_fade_display(1.0)
 
 
 ## Builds the stage for the run's next wave. Heroes keep HP, energy and upgrades.
@@ -1633,6 +1642,7 @@ func _play(events: Array[BattleEvent]) -> void:
 	_choosing = false
 	_swap_mode = false
 	_show_buttons_for(null)
+	hud.set_quiet(BattleHud.Quiet.MOVE)
 	# The sim has already moved on to the next actor; rings come back on its TURN_STARTED.
 	_clear_rings()
 	_wave_ender = _wave_ending_defeat(events)
@@ -1681,9 +1691,10 @@ func _play(events: Array[BattleEvent]) -> void:
 		_autoplaying = false
 		_set_fast(false)
 		autoplay_finished.emit()
-	if sim.is_over() or events.is_empty():
+	if sim.is_over():
 		return
-	if _rehearse_id != &"":
+	if events.is_empty() or _rehearse_id != &"":
+		hud.set_quiet(BattleHud.Quiet.NONE)
 		return  # rehearsal: after the move nothing else happens, the hero waits for the next key
 	if _fire_queued():
 		return
@@ -1713,6 +1724,7 @@ func _finish_ultimate() -> void:
 		return
 	var lit := _takeover.is_on()
 	end_takeover()
+	hud.set_quiet(BattleHud.Quiet.MOVE)  # the cards are back for what the ultimate caused
 	if lit:
 		var data := config.ultimate_takeover
 		await _wait(maxf(data.fade_seconds, data.lighting.blend_out_seconds if data.lighting != null else 0.0))
@@ -1865,6 +1877,7 @@ func _present(ev: BattleEvent) -> void:
 				_sfx_swing(ev)
 			if is_ult and ev.source.is_party():
 				_ult = ev
+				hud.set_quiet(BattleHud.Quiet.ULTIMATE)
 			if is_ult and ev.source.is_party() and not fx.fast:
 				_pace.begin(ev.source.key, timeline, takeover_data(ev.source.skin))
 			elif not ev.source.is_party() and not fx.fast and timeline != null and timeline.cues.any(func(c: TimelineCue) -> bool: return c.kind == &"takeover"):
@@ -2090,6 +2103,8 @@ func _present(ev: BattleEvent) -> void:
 			if gen == _generation and ev.outcome == BattleSim.Outcome.VICTORY and _is_last_fight():
 				_voices.offer_one(&"battle_won", sim.party, _cur_source)
 				await _victory_moment()
+			elif gen == _generation and ev.outcome == BattleSim.Outcome.DEFEAT:
+				await _defeat_moment()
 			if gen != _generation:
 				return
 			_show_end(ev.outcome)
@@ -2822,6 +2837,8 @@ func _build_hud() -> void:
 	hud = HUD_SCENE.instantiate()
 	root.add_child(hud)
 	root.move_child(hud, 0)  # under the banner, toast and menus
+	hud.wave_sign = _wave_label
+	_wave_label.modulate.a = 1.0
 	hud.setup(_hud, config)
 	_build_subtitles()
 	var compact := CompactHud.new()
@@ -2926,6 +2943,7 @@ func _screen_body(unit: Combatant, width_share: float) -> Rect2:
 
 func _begin_player_choice() -> void:
 	_choosing = true
+	hud.set_quiet(BattleHud.Quiet.NONE)
 	_target_mode = false
 	var actor := sim.current_actor()
 	_show_buttons_for(actor)
@@ -3031,6 +3049,9 @@ func _begin_aim(unit: Combatant) -> void:
 	_selected_skill = sim.ultimate_of(unit)
 	_selected_target = _default_target(_selected_skill, _targets_of(_selected_skill))
 	_show_buttons_for(null)
+	hud.set_quiet(BattleHud.Quiet.NONE)
+	_total_token += 1  # an enemy's total from before must not stay up while aiming
+	_move_total_label.visible = false
 	hud.show_aim(_selected_skill, unit)
 	_enter_ult_focus(unit, true)
 	_update_hint()
@@ -3165,7 +3186,7 @@ func _confirm_selected() -> void:
 
 # --- Replacement ---------------------------------------------------------------
 
-## A front-row hero fell: a dimmed panel lists the living back-row heroes. It
+## A front-row hero fell: a band of cards (BattleChoice) lists the living back-row heroes. It
 ## cannot be closed; the battle waits for one of them to be picked.
 func _show_replacement_prompt() -> void:
 	_hide_replacement_prompt()
@@ -3173,47 +3194,19 @@ func _show_replacement_prompt() -> void:
 	for unit in sim.party:
 		if not unit.is_alive():
 			fallen = unit.display_name
-	var prompt := Control.new()
-	prompt.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var dim := ColorRect.new()
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(config.bar_background_color, 0.5)  # tune-ok
-	prompt.add_child(dim)
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	prompt.add_child(center)
-	var panel := PanelContainer.new()
-	center.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 16)  # tune-ok
-	panel.add_child(box)
-	var title := Label.new()
-	title.text = "%s has fallen: who steps in?" % fallen
-	title.add_theme_font_size_override("font_size", 32)  # tune-ok
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(title)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)  # tune-ok
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_child(row)
+	var prompt := BattleChoice.new("%s has fallen: who steps in?" % fallen)
 	for unit in sim.replacement_choices():
-		var button := Button.new()
-		button.text = "%s\nHP %d / %d" % [unit.display_name, unit.hp, unit.max_hp]
-		button.custom_minimum_size = Vector2(200, 90)  # tune-ok
-		button.add_theme_font_size_override("font_size", 22)  # tune-ok
-		button.pressed.connect(_answer_replacement.bind(unit))
-		row.add_child(button)
+		prompt.add_hero(_hud, unit, _answer_replacement.bind(unit))
 	var root := _pause_menu.get_parent()
 	root.add_child(prompt)
 	root.move_child(prompt, _pause_menu.get_index())
 	_replace_prompt = prompt
-	UiNav.keep_focus_row(row.get_children())
-	row.get_child(0).grab_focus()
+	prompt.start()
 
 
 func _hide_replacement_prompt() -> void:
 	if _replace_prompt != null:
-		_replace_prompt.queue_free()
+		_replace_prompt.close()
 		_replace_prompt = null
 
 
@@ -3265,8 +3258,10 @@ func _show_fixed_fight_end(won: bool) -> void:
 	_hub.set_ducked(true)
 	hide_hud()
 	_hide_banner(true)  # the last move's name plate
+	if not won:
+		_show_lost_world()
 	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally,
-			ResultPanel.Choice.WON if won else ResultPanel.Choice.LOST)
+			ResultPanel.Choice.WON if won else ResultPanel.Choice.LOST, _result_heroes())
 	battle_finished.emit(BattleSim.Outcome.VICTORY if won else BattleSim.Outcome.DEFEAT)
 
 
@@ -3322,7 +3317,8 @@ func _show_defeat(title: String) -> void:
 	_hub.set_ducked(true)
 	hide_hud()
 	_hide_banner(true)  # the last move's name plate
-	_end_screen.open(_hud, config.defeat_color, not _fast, _tally, ResultPanel.Choice.ENDLESS)
+	_show_lost_world()
+	_end_screen.open(_hud, config.defeat_color, not _fast, _tally, ResultPanel.Choice.ENDLESS, _result_heroes())
 	battle_finished.emit(BattleSim.Outcome.DEFEAT)
 
 
@@ -3337,7 +3333,10 @@ func _show_run_end(outcome: BattleSim.Outcome) -> void:
 		_sfx(&"defeat")
 	hide_hud()
 	_hide_banner(true)  # the last move's name plate
-	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally, ResultPanel.Choice.RUN)
+	if not won:
+		_show_lost_world()
+	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally, ResultPanel.Choice.RUN,
+			_result_heroes(), not won)
 	battle_finished.emit(outcome)
 	if _run_autoplayed:
 		await _wait(0.2)  # tune-ok
@@ -3365,19 +3364,15 @@ func _show_rewards() -> void:
 	_choosing = false
 	_show_buttons_for(null)
 	hud.clear_turn()
-	_clear_children(_cards_box)
+	_clear_children(_reward_screen)
+	var choice := BattleChoice.new("Wave cleared: pick a reward")
 	var cards := run.make_rewards()
 	for card in cards:
-		var button := Button.new()
-		button.text = "%s\n%s" % [card.title, card.description]
-		button.custom_minimum_size = Vector2(300, 200)  # tune-ok
-		button.add_theme_font_size_override("font_size", 26)  # tune-ok
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.pressed.connect(_pick_card.bind(card))
-		_cards_box.add_child(button)
+		choice.add_reward(_hud, card, _pick_card.bind(card))
+	_cards_box = choice.cards
+	_reward_screen.add_child(choice)
 	_reward_screen.visible = true
-	UiNav.keep_focus_row(_cards_box.get_children().slice(-cards.size()))
-	(_cards_box.get_child(_cards_box.get_child_count() - cards.size()) as Button).grab_focus()
+	choice.start()
 	if _autoplaying:
 		_autopick(cards[0], _generation)
 
@@ -3534,6 +3529,50 @@ func _frame_defeat(ev: BattleEvent) -> void:
 ## No wave follows a win here: a node-map battle, or the last wave of a fixed fight.
 func _is_last_fight() -> bool:
 	return run_state != null or (run.encounter != null and run.is_final_wave())
+
+
+## The heroes the result screen lists: the whole squad, back row included.
+func _result_heroes() -> Array[Combatant]:
+	var heroes: Array[Combatant] = sim.party.duplicate()
+	heroes.append_array(sim.back_row)
+	return heroes
+
+
+## The loss: before the panel the colours drain, the music goes down, the camera steps back and the display fades.
+## Giving up from the pause menu has no such moment: _show_lost_world sets the same picture at once.
+func _defeat_moment() -> void:
+	_show_buttons_for(null)
+	hud.clear_turn()
+	_hide_banner(true)
+	if _fast:
+		return
+	var style := UiStyle.get_style()
+	_lost_quiet = true
+	_hub.silence_music(style.defeat_time)
+	_victory_tween = create_tween().set_parallel()
+	_victory_tween.tween_method(lighting.set_grey, 0.0, style.defeat_grey, style.defeat_time)
+	_victory_tween.tween_property(_director, "stand_back", style.defeat_back, style.defeat_time) \
+			.set_trans(Tween.TRANS_SINE)
+	_victory_tween.tween_method(_fade_display, 1.0, 0.0, style.defeat_hud_fade)
+	await _wait(style.defeat_time)
+
+
+## The grey, quiet picture behind a lost battle's panel. Restart undoes it (_end_victory).
+func _show_lost_world() -> void:
+	var style := UiStyle.get_style()
+	if _victory_tween != null:
+		_victory_tween.kill()
+	lighting.set_grey(style.defeat_grey)
+	_director.stand_back = style.defeat_back
+	_lost_quiet = true
+	_hub.silence_music(0.0 if _fast else style.defeat_time)
+	_fade_display(1.0)  # hidden by now, so it is whole again when it comes back
+
+
+func _fade_display(alpha: float) -> void:
+	for node: CanvasItem in [hud, _wave_label, _support_column, _support_buff_label, _status_layer, _boss_hud]:
+		if node != null and is_instance_valid(node):
+			node.modulate.a = alpha
 
 
 ## The win: the battle music fades out, the jingle plays, the combat HUD goes, every front-row hero comes

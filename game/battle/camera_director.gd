@@ -52,6 +52,8 @@ var staged := true
 var fast := false
 ## Share (0..1) of the field of view the ultimate cinematic has zoomed in; EffectsPlayer tweens it.
 var zoom := 0.0
+## Metres the camera stands further back from what it looks at (the squad fell).
+var stand_back := 0.0
 
 var _from: CameraPose = CameraPose.new()
 var _to: CameraPose = CameraPose.new()
@@ -115,6 +117,7 @@ func reset() -> void:
 	_kick_age = 0.0
 	_kick_time = 0.0
 	zoom = 0.0
+	stand_back = 0.0
 	_stop_track()
 	_move = null
 	_waiting = Callable()
@@ -519,7 +522,8 @@ func _apply() -> void:
 	if camera == null or not is_instance_valid(camera):
 		return
 	var p := final_pose()
-	camera.global_transform = BattleCamera.transform_for(p.position, p.look, p.roll)
+	camera.global_transform = BattleCamera.transform_for(
+			p.position + (p.position - p.look).normalized() * stand_back, p.look, p.roll)
 	camera.fov = p.fov
 
 

@@ -39,18 +39,25 @@
   "effect_style": "",
   "clips": {},
   "overrides": {},
+  "repair": "pipeline/sonic/repair.py",
+  "model_fixes": {
+    "skeleton": "Armature/GeneralSkeleton",
+    "hide": [
+      "MouthR"
+    ]
+  },
   "skins": {
     "supersonic": {
       "source": "inbox/Sonic/SuperSonic.FBX",
       "model": "assets/characters/sonic/skins/supersonic/sonic_supersonic.glb"
     },
     "shadow": {
-      "source": "inbox/Sonic/SonicShadow.FBX",
-      "model": "assets/characters/sonic/skins/shadow/sonic_shadow.glb"
+      "source": "inbox/sonic/shadow_candidates/sonic_world_dx/model/model.b3d",
+      "model": "assets/characters/sonic/skins/shadow_real/sonic_shadow_real.glb"
     },
     "supershadow": {
-      "source": "inbox/Sonic/SuperSonicShadow.FBX",
-      "model": "assets/characters/sonic/skins/supershadow/sonic_supershadow.glb"
+      "source": "inbox/sonic/shadow_candidates/sonic_world_dx/model/super.b3d",
+      "model": "assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real.glb"
     }
   }
 }

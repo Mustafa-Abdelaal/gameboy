@@ -6,6 +6,8 @@ extends Control
 @export var word_font: Font = preload("res://content/ui/display_font.tres")
 
 var word := ""
+## How see-through the word is; below 0 = as UiStyle.ghost_color says.
+var alpha := -1.0
 ## In the menu place the word is written there, behind the hero, and this control draws nothing itself.
 var place: MenuPlace
 var _next := ""
@@ -41,7 +43,11 @@ func _write_in_place() -> void:
 	var moved := screen.offset_transform_position if screen != null and screen.offset_transform_enabled else Vector2.ZERO
 	var at := global_position + moved + Vector2(_slide(), size.y / 2.0)  # tune-ok
 	place.write_word(self, word if is_visible_in_tree() else "", word_font, style.ghost_size, at, _fit(),
-			style.ghost_tilt, Color(style.ghost_color, style.ghost_color.a * seen))
+			style.ghost_tilt, Color(style.ghost_color, _alpha() * seen))
+
+
+func _alpha() -> float:
+	return alpha if alpha >= 0.0 else UiStyle.get_style().ghost_color.a
 
 
 func _fit() -> float:
@@ -74,5 +80,5 @@ func _draw() -> void:
 		return
 	var style := UiStyle.get_style()
 	draw_set_transform(Vector2(_slide(), size.y / 2.0), -style.ghost_tilt, Vector2.ONE * _fit())
-	var fill := Color(style.ghost_color, style.ghost_color.a * _shown)
+	var fill := Color(style.ghost_color, _alpha() * _shown)
 	draw_string(word_font, Vector2.ZERO, word, HORIZONTAL_ALIGNMENT_LEFT, -1.0, style.ghost_size, fill)

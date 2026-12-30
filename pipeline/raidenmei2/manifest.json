@@ -1,0 +1,69 @@
+{
+  "id": "raidenmei2",
+  "display_name": "Raidenmei2",
+  "source": "inbox/raiden_mei/raiden_mei_2_honkai_impact.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "raiden_mei_thunder_hair_l_01_JNT",
+    "raiden_mei_thunder_hair_l_02_JNT",
+    "raiden_mei_thunder_hair_l_03_JNT",
+    "raiden_mei_thunder_hair_l_04_JNT",
+    "raiden_mei_thunder_hair_l_05_JNT",
+    "raiden_mei_thunder_hair_l_06_JNT",
+    "raiden_mei_thunder_hair_l_07_JNT",
+    "raiden_mei_thunder_hair_r_01_JNT",
+    "raiden_mei_thunder_hair_r_02_JNT",
+    "raiden_mei_thunder_hair_r_03_JNT",
+    "raiden_mei_thunder_hair_r_04_JNT",
+    "raiden_mei_thunder_hair_r_05_JNT",
+    "raiden_mei_thunder_hair_r_06_JNT",
+    "raiden_mei_thunder_hair_r_07_JNT",
+    "raiden_mei_thunder_cape_in_01_JNT",
+    "raiden_mei_thunder_cape_in_02_JNT",
+    "raiden_mei_thunder_cape_in_03_JNT",
+    "raiden_mei_thunder_cape_in_04_JNT",
+    "raiden_mei_thunder_cape_out_01_JNT",
+    "raiden_mei_thunder_cape_out_02_JNT",
+    "raiden_mei_thunder_cape_out_03_JNT",
+    "raiden_mei_thunder_cape_out_04_JNT",
+    "raiden_mei_thunder_tail_01_JNT",
+    "raiden_mei_thunder_tail_02_JNT",
+    "raiden_mei_thunder_tail_03_JNT"
+  ]
+}
