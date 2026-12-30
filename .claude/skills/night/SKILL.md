@@ -28,13 +28,14 @@ fresh session: `cd /mnt/f/Projects/gameboy && claude --model opus --effort mediu
 
 ## 2. Lanes
 
-Fill all lanes at once. At most five helpers:
+Fill all lanes at once. At most eight helpers (owner, 30 December: there is usage to spare; memory is guarded by `tools/heavy.sh`, not by
+the number of helpers):
 
 | Lane | Helpers | What |
 |---|---|---|
-| Animation | 2 at most | Moves and effects that need films. Two different heroes, never the same files. (Films go one at a time.) Order: the queue's "Learn, then apply" |
-| Models and Blender | 1 | Skins, faces, weapons, arenas, imports |
-| Light work | 2 | Menus, battle display, data, sounds, voices, plans, research. No films; at most stills at the end |
+| Animation and motion system | 3 at most | Moves and effects that need films, and the layered motion system (`docs/plans/motion-layers.md`). Three different heroes, never the same files; shared battle code only one helper at a time. (Films go one at a time.) Order: the queue's "Learn, then apply" |
+| Models and Blender | 1 | Skins, faces, weapons, arenas, imports, bones |
+| Light work | 4 | Menus, battle display, data, sounds, voices, plans, research. No films; at most stills at the end, or one short film of a menu transition |
 
 - A lane with no READY item lends its place to the light lane. If nothing is READY anywhere, say so on the morning page. **Never invent
   work.**

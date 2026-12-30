@@ -1,6 +1,6 @@
 # The queue
 
-The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 28 December, from the owner's
+The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 30 December, in a planning session (new rows at the top). Before that: 28 December, from the owner's
 review of the night of 27 December. Older rows and their details: `git show a280f7bc:docs/queue.md`.
 
 **The owner's review comes first:** `docs/handoffs/2026-12-28-owner-review/README.md` (called "the review" below) says for every move what is wrong
@@ -14,7 +14,133 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Folder:** the work folder under `~/gameboy-work/`. "any" means any free one.
 - Your answers from the morning page go in here: a new item, a changed state, or a line under "Details".
 
-## Learn, then apply (the owner's order for tonight)
+## New on 30 December (planning session): start here
+
+The owner has usage to spare and wants more helpers at once: **up to 8** (3 animation or motion, 1 models, 4 light). Films still go one at
+a time through `tools/heavy.sh`. Last night's moves are "good, not perfect: the animation isn't quite natural yet", and the answer is the
+layered motion system (`docs/plans/motion-layers.md`), not a third run of each move. The older tables below are kept; everything in them
+is FOR OWNER, DONE or LOCKED.
+
+### Motion system (takes one of the three animation places)
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| MO1 Audit of every hero's skeleton and of how clips are played | READY | Sonnet | goes first. If `docs/research/results/32-motion-layers-audit.md` exists, only fill its gaps |
+| MO2 Madara test: hair and cloth that lag and settle, in a plain test scene | READY | Opus | after MO1 |
+| MO3 Make it reusable: one settings file per hero, resets, tests, a second hero | READY | Opus | after MO2 |
+| MO4 Breathing and posture layer with an off switch per move | READY | Opus | after MO3 |
+| MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
+| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY | Sonnet | after MO3 (springs) and MO4 (breathing) |
+
+### Animation (two places beside the motion system, different heroes)
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | READY | Opus | goes first (the owner named it) |
+| A26 Jotaro's light, Star Platinum Strike (3 hits) | READY | Opus | after A25 (same hero) |
+| A27 Jotaro's heavy, ORA ORA ORA (10 quick hits and 1 huge one) | READY | Opus | after A26 |
+| A28 Shirou's light, Kanshou and Bakuya | READY | Opus | goes first for Shirou |
+| A29 Shirou's heavy after Trace On, Rho Aias (uses the flower shield model) | READY | Opus | after A28 |
+| A30 Shirou's ultimate, Unlimited Blade Works | READY | Opus | after A29 |
+| A31 Phainon: sword held backwards in his light; heavy looks wrong against big enemies | READY | Opus | when a place is free |
+| A32 Mydei's ultimate: low-resolution constructions, and the open hand that shows nothing | READY | Opus | when a place is free |
+| New kits from the owner | LOCKED | | The owner is collecting them; each becomes a row when its file is in `pipeline/<hero>/briefs/` |
+
+### Models and Blender
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| M11 Hair and cloth bones for heroes whose hair or clothes are rigid | READY | Opus | after MO1 names them. One hero at a time, golden battle heroes first |
+
+### Light work (4 helpers)
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY | Opus | goes first |
+| U8 Keyboard and gamepad through every screen; every press answers | READY | Sonnet | beside U1 |
+| U2 Shared look and screen-to-screen transitions (from U1's list) | READY | Sonnet | after U1 and U8; alone, the others build on it |
+| U3 Main menu | READY | Sonnet | after U2 |
+| U4 Team select | READY | Sonnet | after U2 |
+| U5 Collection | READY | Sonnet | after U2 |
+| U6 Options and pause | READY | Sonnet | after U2 |
+| U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2 |
+| MO5 Review tools: plain film, contact sheet, matching before and after films | READY | Sonnet | can start at once |
+| L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | READY | Sonnet | |
+| L21 Splash screens for Madara and Mash (the owner: every hero needs one like Welt's) | READY | Sonnet | |
+| L22 Sounds nobody has listened to: let Gemini listen, fix late or piling-up ones, find the pistol reload | READY | Sonnet | |
+| L23 Measure the drawing speed in a battle: sharper picture, Madara's meteors, Mash's castle | READY | Sonnet | at night, the graphics card is free |
+| L24 Mouths that move for the heroes still without (living faces, slice 4 and after) | READY | Sonnet | |
+| L25 Second music for the boss's second half | READY | Sonnet | |
+| L26 An ultimate pressed on an enemy's turn: film it and look | READY | Sonnet | |
+| L27 Bring `docs/STATE.md` up to date (it stops at 20 December) | READY | Sonnet | last, when the night's work is joined |
+
+### Details for the new rows
+
+**All new rows.** CHECK FIRST what exists: several of these may be partly done since the note they come from. Report what you found
+before building. A row whose spec turns out to be missing goes to LOCKED with one line on what the owner owes; build nothing for it.
+
+**MO1 to MO7.** Spec `docs/plans/motion-layers.md` (its rules win). MO1 changes no game file and writes
+`docs/research/results/32-motion-layers-audit.md`. MO2 to MO4 touch shared battle code (`game/battle/combatant_view.gd`): one helper at a
+time, with tests, and every existing move film must still look the same where no layer is switched on. Settings are data under `content/`
+with checks in `tools/validate_content.gd`. Godot's own nodes (`SpringBoneSimulator3D`, `SpringBoneCollision3D`, additive blending) before any
+home-made physics; read the Godot 4.8 pages for them first. MO7: a hero is done when a plain film shows the layers and their four moves
+still pass their tests.
+
+**A25 to A27 (Jotaro).** Spec `docs/plans/jotaro-moves.md` (the owner's answers at the top win; the sections "Ultimate: THE WORLD!", "Light",
+"Heavy", and "Stopped time: how to use it"), the owner's design `docs/handoffs/2026-12-26-owner-review/jotaro-output.md`, forms
+`Jotaro_Ultimate_TheWorld`, `Jotaro_Light_StarPlatinumStrike`, `Jotaro_Heavy_OraOraOra` in `pipeline/jotaro/forms/`. Reference
+`inbox/jotaro/references/`. The time-stop code is built (L18). CHECK FIRST the two tool limits that plan names: the ultimate tool could not
+move Star Platinum (his fighting spirit, a second body), and the move tool refused hits 4 frames apart; fix the tool small, with a test, if
+still true. Put his real voices and sounds into each move's timeline (the plan's "Voices and sounds" table). The splash picture still
+needs the owner's approval: leave it.
+
+**A28 to A30 (Shirou).** Spec `docs/plans/shirou-moves.md` ("Kanshou and Bakuya", "Rho Aias", "Unlimited Blade Works" and its build order),
+the owner's design `shirou-output-2.md` then `shirou-output-1.md` in `docs/handoffs/2026-12-26-owner-review/`, forms
+`Shirou_Light_KanshouBakuya`, `Shirou_Heavy_RhoAias`, card `Shirou_Ultimate_BladeWorks`. Where anime and design disagree, the ufotable
+Unlimited Blade Works anime wins (owner, 26 December). The flower shield model exists (M9). **Never open or use the undressed body in
+`inbox/shirou`.**
+
+**A31, A32.** The owner's words of 24 December: Phainon "still holding his sword backwards in light and in heavy it doesn't look good with
+big enemies at all (and also feel janky)"; Mydei's ultimate constructions are "still very low res" and "he opens his hand but nothing yet
+shows inside". Star Rail's own Phainon and Mydei are the reference. Phainon's ultimate is a placeholder on purpose: leave it.
+
+**M11.** Only heroes MO1 lists as rigid. Add bone chains and weights in Blender through the hero's pipeline scripts, keep every existing
+clip working (same skeleton names for the body), stills before and after.
+
+**U1.** Capture every screen and every state of it (first shown, hover, focus, pressed, leaving) with the invisible capture route in
+`docs/testing.md`. Collect free footage and screenshots of the same kinds of screens in Honkai: Star Rail (first), Naruto Storm and one top
+fighting game into `inbox/ui_references/` with rows in `docs/assets.md`; let Gemini watch the footage (`tools/watch_film.sh`). Write
+`docs/plans/ui-feel.md`: per screen, what theirs does that ours doesn't (movement in and out, how buttons answer, layering, the hero on
+screen, type, rhythm, sound), ranked by how much it adds, each as a job with its files and a "done when", sorted into U2 to U7. The feeling
+is the target, never a copy of their layout. Also read what is still open in `docs/plans/ui-menus.md`, `ui-battle-hud.md` and `ui-polish.md`.
+
+**U8.** Every screen can be used with keyboard and gamepad alone, focus is never lost, back always works, every press answers with sound
+and movement at once. A test walks through all menus.
+
+**U2 to U7.** Build U1's jobs for that screen. Look and timing numbers are data under `content/`. Stills, and a short film of each
+transition, on the morning page.
+
+**MO5.** `tools/move_video.sh` gets a plain mode (fixed camera, no effects, no on-screen display), a contact sheet (one picture with the
+key moments side by side), and before and after films at the same size and pictures per second. Describe it in `docs/testing.md` and in
+`docs/animation/flow-and-impact.md` ("How a move is reviewed", from `docs/plans/motion-layers.md`).
+
+**L20.** Owner, 24 December: her music starts when the stage begins to be built and reaches its high notes when it is complete (no new
+track, the existing one starts earlier); the line she says at the end was never heard; her heavy plays the full joke only the first time in
+a battle, afterwards "she just hits normally her big bomb without the joke".
+
+**L22.** The doubts are in `docs/morning/2026-12-29.md` ("Real sounds for heroes and enemies", "Real sounds in the menus"). At most 8
+questions to Gemini.
+
+**L23.** Through `tools/heavy.sh`, on the graphics card, one at a time. Report pictures per second and the worst single picture for each.
+Change something only where a battle drops under 60.
+
+**L24.** `docs/plans/living-faces.md` and `docs/research/faces/hero-face-inventory.md`.
+
+**L25.** `docs/plans/golden-stage.md`, the row on second-phase music.
+
+**L26.** The film script `pipeline/ult_focus/film.gd` never reaches the enemy's turn: it must play the other heroes' turns first.
+
+## Learn, then apply (the owner's order for the night of 28 December; still the rule for lessons)
 
 > "start with the one with most detailed and constructive feedback and build it, then update your skills and docs and everything with the new
 > stuff you learn to apply it on the next one, so we're actually levelling up our animations"
