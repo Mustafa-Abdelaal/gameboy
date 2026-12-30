@@ -36,7 +36,7 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | RUNNING (helper-2, run 1) | Opus | goes first (the owner named it) |
+| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | READY for run 2 (run 1 joined 30 Dec) | Opus | after L34. Still wrong: the hits burst in one upright column, the camera is far and still while Star Platinum punches, his first close-up hardly moves, the thrown enemy is small, the shot of his cap is dark, a damage number covers him for a moment, a T-pose in the film's very first picture (find out if it shows in the game). Not filmed yet: against Flame Reaver, and with four heroes |
 | A26 Jotaro's light, Star Platinum Strike (3 hits) | READY | Opus | after A25 (same hero) |
 | A27 Jotaro's heavy, ORA ORA ORA (10 quick hits and 1 huge one) | READY | Opus | after A26 |
 | A28 Shirou's light, Kanshou and Bakuya | RUNNING (helper-3, run 1) | Opus | goes first for Shirou |
@@ -138,7 +138,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | READY | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |
 | L33 Spoken exchanges in the golden battle (plan row G53): a second hero answers in the opening, a hero answers the boss, all of it can be skipped | DONE (joined; nobody has listened to the timing) | Sonnet | done when: a strip shows each speaker's name, a test covers order and skipping; touches `battle.gd`, not `combatant_view.gd` |
-| L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | READY | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
+| L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | RUNNING (helper-2, run 1) | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
 | L35 Alice's stun and getting back up from a woman's clips, not Welt's (plan row G82) | READY | Sonnet | needs films; done when: a strip shows stun, loop and recovery with no broken pose |
 | L26 An ultimate pressed on an enemy's turn: film it and look | DONE (joined; no fault found) | Sonnet | pictures `docs/art/captures/ult-on-enemy-turn-*.png` |
 | L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md` | READY | Sonnet | last, when the night's work is joined |
