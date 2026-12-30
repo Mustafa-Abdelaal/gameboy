@@ -24,7 +24,8 @@ extends SceneTree
 ##       (so a T-pose source and an A-pose character agree on where the arm points)
 ##   our bone's world orientation = D * C * (our rest orientation)
 ## Only rotations of the humanoid bones are copied, plus the hips position (scaled by the leg-length
-## ratio). Fingers are skipped unless --fingers=1. The clip goes into the library "imported" of the
+## ratio). On the same skeleton the other bones' positions and scales come too, turned into our bones'
+## axes (our model's import points them differently from the file's). Fingers are skipped unless --fingers=1. The clip goes into the library "imported" of the
 ## character (assets/characters/<id>/<id>_imported.res) next to the existing clips, never over them.
 ## Exit codes: 0 ok, 1 failed, 2 bad usage, 3 bones could not be mapped, 4 file cannot be read.
 
@@ -628,9 +629,22 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 	# child of the hips that rests on the floor and is carried into the hand by position keys (and hidden by scale 0).
 	var x_pos := {}                 # our bone index -> Array[Vector3] per frame
 	var x_scl := {}                 # our bone index -> Array[Vector3] per frame
+	# a position is read in the parent bone's axes and a scale in the bone's own, and ours are not the file's:
+	# Godot's retarget import of our model re-points them. Turn both over (rotations are already done in world space).
+	var x_pturn := {}               # our bone index -> Basis: parent's axes, file -> ours
+	var x_sturn := {}               # our bone index -> Basis: the bone's own axes, file -> ours
 	for i in extra:
 		x_pos[i] = []
 		x_scl[i] = []
+		x_sturn[i] = axes_turn(x_trw[i], x_srw[i])
+		var p := rig.parent[i]
+		var ph: String = rig.hname.get(p, "") if p >= 0 else ""
+		if p < 0:
+			x_pturn[i] = axes_turn(tq, sq)
+		elif ph != "" and copy.has(ph):
+			x_pturn[i] = axes_turn((c_of[ph] as Quaternion) * (t_rw[ph] as Quaternion), s_rw[ph])
+		else:
+			x_pturn[i] = axes_turn(x_trw[p], x_srw[p])
 	var hips_world: Array[Vector3] = []   # per frame: source hips world position
 	s_player.assigned_animation = anim_name
 	s_player.play(anim_name)
@@ -669,8 +683,8 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 				var sb: Basis = sg[extra[i]].basis
 				# a bone scaled to 0 (a hidden prop) has no usable basis: chain the pose rotations instead
 				var xq: Quaternion = sq * (_rot(sb) if absf(sb.determinant()) > 1e-9 else _pose_global_rot(s_skel, extra[i]))
-				(x_pos[i] as Array).append(s_skel.get_bone_pose_position(extra[i]))
-				(x_scl[i] as Array).append(s_skel.get_bone_pose_scale(extra[i]))
+				(x_pos[i] as Array).append((x_pturn[i] as Basis) * s_skel.get_bone_pose_position(extra[i]))
+				(x_scl[i] as Array).append(turned_scale(x_sturn[i], s_skel.get_bone_pose_scale(extra[i])))
 				var xd: Quaternion = xq * (x_srw[i] as Quaternion).inverse()
 				g_q[i] = tq.inverse() * (xd * (x_trw[i] as Quaternion))
 				lq[i] = gpq.inverse() * g_q[i]
@@ -775,6 +789,17 @@ func _retarget(s_root: Node3D, s_skel: Skeleton3D, s_player: AnimationPlayer, an
 	return {"anim": anim, "frames": times.size(), "warnings": warnings}
 
 
+## Takes a vector written in the file's bone axes into ours. Both arguments are that bone's rest
+## orientation in world space.
+static func axes_turn(ours: Quaternion, theirs: Quaternion) -> Basis:
+	return Basis((ours.inverse() * theirs).normalized())
+
+
+## A per-axis scale seen from the turned axes: axes swap places, a sign flip changes nothing.
+static func turned_scale(turn: Basis, scale: Vector3) -> Vector3:
+	return turn.x * turn.x * scale.x + turn.y * turn.y * scale.y + turn.z * turn.z * scale.z
+
+
 ## Global rotation of a source bone from its pose rotations alone (scale ignored, so a bone scaled to 0 still has one).
 func _pose_global_rot(sk: Skeleton3D, bone: int) -> Quaternion:
 	var q := Quaternion.IDENTITY
@@ -786,7 +811,7 @@ func _pose_global_rot(sk: Skeleton3D, bone: int) -> Quaternion:
 
 
 ## Same-skeleton extra bone: keys its local position (is_pos) or scale when it leaves the rest value by more than
-## EXTRA_MOVE_EPS on any frame. Same rig on both sides, so the source's local values are copied as they are.
+## EXTRA_MOVE_EPS on any frame. The values are already in our bones' axes (see axes_turn).
 func _key_extra_move(anim: Animation, path: String, times: Array[float], vals: Array, rest: Vector3, is_pos: bool, moved_bones: Array[String]) -> void:
 	var off := false
 	for v in vals:

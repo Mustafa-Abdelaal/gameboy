@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SceneFxPalette" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_palette.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shirou_blades"
+colors = {
+&"core": Color(4.4, 5.6, 6.0, 1),
+&"white_body": Color(0.18, 0.62, 1.5, 1),
+&"white_glow": Color(0.05, 0.3, 1.0, 1),
+&"black_body": Color(0.05, 1.0, 0.78, 1),
+&"black_glow": Color(0.0, 0.6, 0.45, 1),
+&"orange": Color(2.6, 0.95, 0.16, 1),
+&"orange_deep": Color(0.9, 0.2, 0.02, 1),
+&"orange_core": Color(5.5, 3.6, 1.7, 1)
+}

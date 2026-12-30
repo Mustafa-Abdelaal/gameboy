@@ -47,7 +47,12 @@ static func make(hero: CharacterData, side: float) -> CharacterIcon:
 ## The square's colour for a hero without a picture, and the letter's colour on it.
 static func colour_for(hero: CharacterData) -> Color:
 	if hero != null and hero.default_skin != null:
-		return hero.default_skin.worn().placeholder_color
+		var own := hero.default_skin.worn().placeholder_color
+		if own.get_luminance() <= PALE or hero.elements.is_empty():
+			return own
+		var config := TeamSelectConfig.get_config()  # a white square: the element's colour, as behind a portrait
+		var tinted := config.panel_color.lerp(AttributeIcons.get_icons().colour_of(hero.elements[0]), config.tile_tint)
+		return Color(tinted, 1.0)
 	return Color(0.4, 0.4, 0.45)
 
 

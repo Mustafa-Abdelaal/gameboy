@@ -63,10 +63,7 @@ func _ready() -> void:
 	_title.add_child(_word)
 	_hints.keyboard_text = "Space  choose"
 	_hints.gamepad_text = "A  choose"
-	_hints.add_theme_font_size_override("font_size", style.row_text_size)
-	_hints.add_theme_color_override("font_color", style.text_dim)
 	_hints.custom_minimum_size.y = style.options_row_height
-	_hints.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_rows.add_child(_hints)
 	_rows.sort_children.connect(_lean_rows)
 

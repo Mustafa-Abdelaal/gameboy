@@ -150,18 +150,6 @@ func _place_from_corner(piece: Control, box: Rect2) -> void:
 	piece.offset_bottom = box.end.y
 
 
-func _key_cap(text: String) -> Label:
-	var cap := HudKit.label(_hud, text, _hud.hint_font_size, _hud.key_cap_text_color)
-	cap.add_theme_constant_override("outline_size", 0)  # tune-ok
-	var back := StyleBoxFlat.new()
-	back.bg_color = _hud.key_cap_color
-	back.set_corner_radius_all(_hud.panel_cut_small)
-	back.content_margin_left = _hud.key_cap_padding.x
-	back.content_margin_right = _hud.key_cap_padding.x
-	cap.add_theme_stylebox_override("normal", back)
-	return cap
-
-
 func _style_label(label: Label, size: int, color: Color = Color(0, 0, 0, 0)) -> void:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", maxi(size, _hud.min_font_size))
@@ -345,9 +333,9 @@ func set_keys(title: String, items: Array) -> void:
 		var group := HBoxContainer.new()
 		group.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		group.add_theme_constant_override("separation", int(_hud.strip_gap))
-		group.add_child(_key_cap(item[0]))
+		group.add_child(KeyCap.make(_hud, item[0]))
 		if not String(item[1]).is_empty():
-			group.add_child(_key_cap(item[1]))
+			group.add_child(KeyCap.make(_hud, item[1]))
 		group.add_child(HudKit.label(_hud, item[2], _hud.hint_font_size))  # tune-ok
 		_strip_items.add_child(group)
 	_strip.visible = not items.is_empty()

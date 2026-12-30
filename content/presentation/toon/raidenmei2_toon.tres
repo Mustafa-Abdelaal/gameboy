@@ -1,0 +1,232 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_3_base.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/lightmap.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_3_cloth_warm.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_3_cloth_cool.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_2_base.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_2_skin_warm.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_2_skin_cool.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_2_cloth_warm.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_2_cloth_cool.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_0_base.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_0_skin_warm.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_0_skin_cool.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_4_base.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_4_cloth_warm.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_4_cloth_cool.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_1_base.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_1_hair_warm.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_1_hair_cool.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/lightmap_lit.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_0_cloth_warm.png" id="t19"]
+[ext_resource type="Texture2D" path="res://assets/characters/raidenmei2/toon/Image_0_cloth_cool.png" id="t20"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_armour"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_body"
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t5")
+ramp_cool = ExtResource("t6")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.35
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_boots"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_dress"
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t7")
+ramp_cool = ExtResource("t8")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_face"
+kind = 0
+base = ExtResource("t9")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t10")
+ramp_cool = ExtResource("t11")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.3
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_gem"
+kind = 0
+base = ExtResource("t12")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t13")
+ramp_cool = ExtResource("t14")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.5
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_hair"
+kind = 1
+base = ExtResource("t15")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t16")
+ramp_cool = ExtResource("t17")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.022
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_iris"
+kind = 0
+base = ExtResource("t9")
+light_map = ExtResource("t18")
+ramp_warm = ExtResource("t19")
+ramp_cool = ExtResource("t20")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_lashes"
+kind = 0
+base = ExtResource("t9")
+light_map = ExtResource("t18")
+ramp_warm = ExtResource("t19")
+ramp_cool = ExtResource("t20")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_mouth"
+kind = 0
+base = ExtResource("t9")
+light_map = ExtResource("t18")
+ramp_warm = ExtResource("t19")
+ramp_cool = ExtResource("t20")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_shoes"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_stockings"
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t7")
+ramp_cool = ExtResource("t8")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.5
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("s_surface")
+mesh_name = "raiden_mei_thunder_tail"
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t7")
+ramp_cool = ExtResource("t8")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.5
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = "raidenmei2_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+outline_width_px = 2
+outline_z_push = 0.004
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12")])

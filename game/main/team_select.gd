@@ -295,7 +295,7 @@ func _refresh() -> void:
 		_roster.set_blocked(hero.id, NO_SUPPORT if blocked else "")
 	var missing := _slots.slice(0, _front_size).count(null)
 	_start.disabled = missing > 0
-	_start.theme_type_variation = &"SlantButtonOff" if _start.disabled else &"SlantButton"
+	_start.theme_type_variation = &"SlantButtonOff" if _start.disabled else &"SlantButtonMain"
 	_start.text = "Start battle" if missing == 0 else "Pick %d more" % missing
 	_show_note()
 	if missing == 0 and _read_ahead_at.is_stopped() and is_inside_tree():

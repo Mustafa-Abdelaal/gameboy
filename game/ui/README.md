@@ -10,7 +10,9 @@ Plan and the measured times of real games: `docs/plans/ui-polish.md`. Every time
 |---|---|---|
 | `UiNav.go` / `UiWipe` | a leaning sheet sweeps over the old screen and off the new one; going to the main menu sweeps the other way | call `UiNav.go(get_tree(), path)`; never change scene directly. It reads the new screen from disk while the sheet sweeps in, and faint bands drift over the closed sheet (`wipe_band_*` in `ui_style.tres`) |
 | `UiHighlight` | one gold bar that travels to the chosen entry | place it behind the list, call `track(buttons)`, or `add_row(focus, row, words)` for a row with a slider or list in it, give the buttons the `MenuEntry` theme type |
-| `PopSheet` | what a pop-up stands on: darkens the screen and opens a leaning band or a sheet from the left | `PopSheet.make(content, shape)` as the pop-up's first child; `leave(screen)` when it closes, `open()` if it is only hidden in between |
+| `PopSheet` | what a pop-up stands on: blurs the screen behind and opens a leaning band or a sheet from the left | `PopSheet.make(content, shape)` as the pop-up's first child; `leave(screen)` when it closes, `open()` if it is only hidden in between |
+| `KeyHints` / `KeyCap` | the hint line drawn as keys with a word each; `KeyCap` is also the battle's key cap | an `HBoxContainer` with the script; three spaces part groups, two spaces part keys from the word |
+| `SlantButtonMain`, `SidePanel` (theme types) | the one filled button of a screen; a panel that fades out towards the hero | set `theme_type_variation`; every other button has no box until chosen |
 | `MenuBackdrop` | the moving sky | `UiTheme.swap_background(self)` returns it; `set_tint(color)` and `nudge(-1 or 1)` when the choice changes |
 | `GhostWord` | a huge faint word behind the hero | `show_word(text, side)` |
 | `UiFx.enter` | things slide in one after another | `UiFx.enter(nodes, Vector2(-150, 0))`; usable from the first moment |

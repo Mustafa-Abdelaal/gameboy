@@ -12,6 +12,12 @@ var models_built := 0
 var place: MenuPlace
 var place_index := 0
 var _placed := false
+## On: the name and elements stand against the right edge (the main menu, so that they stay off the hero).
+var name_right := false:
+	set(value):
+		name_right = value
+		_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if value else HORIZONTAL_ALIGNMENT_CENTER
+		_elements.alignment = BoxContainer.ALIGNMENT_END if value else BoxContainer.ALIGNMENT_CENTER
 ## For tests: take the background-loading way even for a model already in memory.
 var load_in_background := false
 

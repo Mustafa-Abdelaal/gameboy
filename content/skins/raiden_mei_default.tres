@@ -2,18 +2,22 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/raiden_mei/raiden_mei_model.tscn" id="m"]
-[ext_resource type="PackedScene" path="res://assets/weapons/blade.tscn" id="w_sword"]
+[ext_resource type="PackedScene" path="res://assets/weapons/raiden_mei_katana/raiden_mei_katana_sheathed.tscn" id="katana"]
 [ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="style"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/raiden_mei_default.png" id="look_icon"]
 
 [resource]
 script = ExtResource("script")
 id = &"raiden_mei_default"
 display_name = "Raiden Mei (Default)"
+portrait = ExtResource("look_icon")
+portrait_face = Rect2(0.39, 0.44, 0.22, 0.18)
 model_scene = ExtResource("m")
 tint_model = false
-weapon_scene = ExtResource("w_sword")
-weapon_rotation_degrees = Vector3(-90, 0, 0)
-weapon_shown_in = Array[int]([2, 3])
+offhand_weapon_scene = ExtResource("katana")
+offhand_weapon_offset = Vector3(0, 0.07, 0.02)
+offhand_weapon_offset = Vector3(0, 0.07, 0.02)
+offhand_weapon_rotation_degrees = Vector3(22, -55, 122)
 effect_style = ExtResource("style")
 anim_idle = &"custom/Idle"
 anim_attack = &"custom/Slash"

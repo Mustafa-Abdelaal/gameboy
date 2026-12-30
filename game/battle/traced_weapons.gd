@@ -244,6 +244,8 @@ func _dress(blade: Blade, metal: MeshInstance3D) -> void:
 		picture = (was as ShaderMaterial).get_shader_parameter(&"base_tex") as Texture2D
 	var body := _material(BLADE_SHADER, {"edge_color": look.edge_color, "edge_energy": look.edge_energy, "edge_length": look.edge_length,
 			"low_end": box.position.y, "high_end": box.end.y, "albedo_tex": picture})
+	if look.shade_color.a > 0.0:
+		body.set_shader_parameter(&"shade_color", look.shade_color)
 	for surface in metal.mesh.get_surface_count():
 		metal.set_surface_override_material(surface, body)
 	blade.metal.append(metal)

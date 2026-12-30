@@ -12,6 +12,8 @@ uniform float pool_metres = 6.0;
 uniform vec3 pool_centre = vec3(0.0);
 uniform float grain = 0.5;
 uniform float far_metres = 90.0;
+uniform float far_from = 0.12;  // shares of far_metres between which the ground becomes the horizon's colour
+uniform float far_to = 0.75;
 
 varying vec3 at;
 
@@ -26,7 +28,7 @@ void fragment() {
 	vec3 col = color_ground.rgb * shade;
 	float r = length(at.xz - pool_centre.xz) / pool_metres;
 	col += color_pool.rgb * exp(-r * r * 2.2) * (0.55 + 0.45 * shade);
-	col = mix(col, color_far.rgb, smoothstep(0.12, 0.75, away / far_metres));
+	col = mix(col, color_far.rgb, smoothstep(far_from, far_to, away / far_metres));
 	ALBEDO = col;
 	ALPHA = share;
 }

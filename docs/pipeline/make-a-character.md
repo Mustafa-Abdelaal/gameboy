@@ -50,3 +50,9 @@ support_attack_aura, support_hit_heal.
 every character fight a headless battle against the sandbox encounter with a bot (front row,
 and back row or support zone when it has those). New characters are not added to the run roster
 or the endless config; that is the owner's decision.
+
+## A ripped model whose face pieces are in the wrong place
+
+Some games (Sonic Forces) move face pieces with their face animation, so in the ripped file they sit unposed: two mouths at once,
+a nose sticking out as a rod. Fix it with a script the manifest names (`"repair": "pipeline/<id>/repair.py"`, run on each converted
+model, safe to run twice) and hide spare pieces with `model_fixes.hide`. Example: `pipeline/sonic/repair.py`.
