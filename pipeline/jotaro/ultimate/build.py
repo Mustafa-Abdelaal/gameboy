@@ -19,6 +19,7 @@ FIRST, BARRAGE, LAST = -76, [-56, -52, -48, -44, -40, -36, -32], 0
 RUNS, DRAWS_BACK, STAND_HOME = 30, 40, 66
 TIMELINE_FPS = 30  # the timeline alone counts 30: a companion's lines and clips only keep time in a timeline of 30 a second
 GAP = 4  # in timeline frames: the rule's nine hits run evenly; nobody sees them (shot-table.md, "Timing in the game")
+CAP, ENDS = 66, 100  # the cut to his hand at the cap, and back to the battle's own camera
 LATE = -8  # how many frames after card frame 0 the rule's last hit really comes; measured in the film
 
 # ------------------------------------------------------------------ the camera. key: (card frame, what it stands on and looks at, numbers, ease)
@@ -46,10 +47,14 @@ CAMERA = {
         (10, FOE, dict(back=0.0, side=-3.05, height=1.28, look_height=1.2, look_ahead=0.62, fov=35), OUT),
         (60, FOE, dict(back=0.0, side=-3.05, height=1.28, look_height=1.2, look_ahead=0.62, fov=35), LINEAR),
     ],
+    # time runs on: near the enemy as he is thrown, back to the battle's own view, then the cap from in front
     "jotaro_ult_runs": [
-        (RUNS, FOE, dict(back=-0.5, side=-7.6, height=1.7, look_height=1.1, look_ahead=1.6, fov=44), LINEAR),
-        (RUNS + 36, FOE, dict(back=-0.8, side=-7.2, height=1.65, look_height=1.1, look_ahead=2.1, fov=44), OUT),
-        (RUNS + 70, FOE, dict(back=-0.8, side=-7.1, height=1.65, look_height=1.1, look_ahead=2.2, fov=44), LINEAR),
+        (RUNS, HIS, dict(back=-4.6, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
+        (RUNS + 5, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
+        (RUNS + 30, HIS, dict(back=1.6, side=2.3, height=1.75, look_height=1.2, look_share=0.8, fov=44), IN_OUT),
+        (CAP, HIS, dict(back=1.9, side=2.3, height=1.75, look_height=1.2, look_share=0.8, fov=44), LINEAR),
+        (CAP + 1, HIS, dict(back=-2.2, side=1.45, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
+        (ENDS, HIS, dict(back=-2.05, side=1.35, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
     ],
 }
 
@@ -142,7 +147,7 @@ VEIL_END = RUNS + 8
 def world():
     p = sheet()
     track(p + "veil_share", VEIL_FROM, (VEIL_FROM, 0), (STOP, 0), (STOP + 15, 0.85), (RUNS, 0.85), (VEIL_END, 0))
-    track(p + "edge_dark", VEIL_FROM, (VEIL_FROM, 0), (STOP, 0), (STOP + 15, 0.55), (RUNS, 0.55), (VEIL_END, 0))
+    track(p + "edge_dark", VEIL_FROM, (VEIL_FROM, 0), (STOP, 0), (STOP + 15, 0.35), (RUNS, 0.35), (VEIL_END, 0))
     track(p + "negative", VEIL_FROM, (VEIL_FROM, 0), (STOP - 0.5, 0), (STOP, 0.9), (STOP + 3, 0.75), (STOP + 8, 0))
     track(p + "ring_at", VEIL_FROM, (VEIL_FROM, "Vector2(%s, %s)" % RING_1), (LAST - 1, "Vector2(%s, %s)" % RING_2), jump=True)
     track(p + "ring_radius", VEIL_FROM, (VEIL_FROM, 0), (STOP, 0.02), (STOP + 6, 0.5), (STOP + 20, 1.7), (LAST - 1, 0.05), (LAST, 0.08), (LAST + 5, 0.34), (LAST + 18, 0.72))
@@ -157,7 +162,7 @@ def runs():
     p = sheet()
     track(p + "negative", 0, (0, 0.8), (3, 0.6), (6, 0))
     track(p + "white", 0, (0, 0.1), (2, 0.35), (4, 0.95), (9, 0.8), (26, 0))
-    track(p + "ring_at", 0, (0, "Vector2(0.62, 0.5)"), jump=True)
+    track(p + "ring_at", 0, (0, "Vector2(0.5, 0.45)"), jump=True)
     track(p + "ring_radius", 0, (0, 0.05), (8, 0.35), (26, 1.2))
     track(p + "ring_bend", 0, (0, 0.05), (8, 0.045), (26, 0))
     scene("time_runs", 28 / FPS)
@@ -193,8 +198,9 @@ def shown(card, name, seconds, attach, offset=(0, 0, 0)):
     return card, dict(scene=name, seconds="%.4f" % seconds, attach=attach, offset="Vector3(%s, %s, %s)" % offset)
 
 
-def burst(card, size, palette, weight, offset):
-    return card, dict(preset='&"ink_burst"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, offset="Vector3(%s, %s, %s)" % offset)
+def burst(card, size, palette, weight, offset, scale):
+    """The sizes are made for the battle's far camera; this one stands three metres away, and a burst hangs for a second."""
+    return card, dict(scale=scale, preset='&"ink_burst"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, offset="Vector3(%s, %s, %s)" % offset)
 
 
 # where each blow lands on the enemy's body: metres from the middle of its chest (up, and toward the camera), so the bursts hang beside each other
@@ -202,10 +208,10 @@ SPOTS = [(0.24, 0.0), (-0.2, 0.05), (0.05, -0.05), (0.38, 0.05), (-0.36, 0.0), (
 SCHEDULES = {
     "jotaro_ultimate_light": (SEEN, [shown(SEEN, "stand_light", (STOP + 8 - SEEN) / FPS, ACTOR)]),
     "jotaro_ultimate_world": (VEIL_FROM, [shown(VEIL_FROM, "world_stands", (VEIL_END - VEIL_FROM) / FPS, CAMERA_AT, (0, 0, -0.5))]),
-    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "M", "ink", "heavy", (0, 0.02, 0)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
+    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "M", "ink", "heavy", (0, 0.02, 0), 0.42), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
                               + [e for i, (card, (up, near)) in enumerate(zip(BARRAGE, SPOTS))
-                                 for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, up, 0)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.25)))]
-                              + [burst(LAST, "L", "violet", "heavy", (0, 0.04, 0)), burst(LAST, "XL", "ink", "heavy", (-0.1, 0.04, 0)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
+                                 for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, up, 0), 0.36), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.25)))]
+                              + [burst(LAST, "L", "violet", "heavy", (0, 0.04, 0), 0.45), burst(LAST, "XL", "ink", "heavy", (-0.1, 0.04, 0), 0.4), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
     "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5))]),
 }
 
@@ -232,7 +238,7 @@ def light():
 script = ExtResource("1_lp")
 id = &"jotaro_ultimate"
 ambient_color = Color(0.5, 0.52, 0.66, 1)
-ambient_energy = 0.42
+ambient_energy = 0.55
 sky_energy = 0.5
 key_color = Color(1, 0.96, 0.92, 1)
 key_energy = 1.0
@@ -241,7 +247,7 @@ rim_color = Color(0.5, 0.42, 1, 1)
 rim_energy = 0.6
 rim_angle_degrees = Vector2(-22, 165)
 rim_specular = 0.0
-exposure = 0.85
+exposure = 1.0
 agx_white = 16.29
 agx_contrast = 1.35
 saturation = 1.0
@@ -314,7 +320,7 @@ CUES = [
     (VEIL_FROM, "fx_schedule", MOVE, name("jotaro_ultimate_world")), (STOP, "world_stop", MOVE, name("start") + "\nholds_hits = true"), (STOP, "sfx", MOVE, name("jotaro_time_stop_hit")), (STOP + 20, "sfx", MOVE, name("jotaro_stopped_world_tone")),
     (-128, "sfx", MOVE, name("jotaro_arm_move")), (-80, "sfx", MOVE, name("swing_heavy")),
     # from the first hit on, everything hangs on one clock
-    (FIRST, "number", EACH, ""), (FIRST, "flash", EACH, ""),
+    (FIRST, "number", EACH, name("one")), (FIRST, "flash", EACH, ""),
     (FIRST, "fx_schedule", FIRST_HIT, name("jotaro_ultimate_fists")), (FIRST, "sfx", FIRST_HIT, name("jotaro_punch_3")), (FIRST, "sfx", FIRST_HIT, name("jotaro_punch_2")),
     (RUSH_FROM, "sfx", FIRST_HIT, name("jotaro_vo_ora_rush_stop")),
     *[(card, "sfx", FIRST_HIT, name("jotaro_punch_1" if i % 2 else "jotaro_punch_2")) for i, card in enumerate(BARRAGE)],
@@ -324,7 +330,7 @@ CUES = [
     (RUNS, "show", LAST_HIT, ALLIES), (RUNS, "sfx", LAST_HIT, name("jotaro_time_resume")), (RUNS, "sfx", LAST_HIT, name("hit_heavy_body")), (RUNS, "sfx", LAST_HIT, name("jotaro_punch_3")),
     (RUNS, "react", LAST_HIT, name("launch")), (RUNS, "path", LAST_HIT, 'path = PackedStringArray("6 up 1.3 away 1.6 rise", "13 away 2.8 fall", "20 away 3.1", "33 home in_out")'),
     (RUNS + 36, "react", LAST_HIT, name("get_up")), (RUNS, "gust", LAST_HIT, gust("away", 1.2, 40)),
-    (RUNS + 70, "return", LAST_HIT, ""), (RUNS + 70, "camera_shot", LAST_HIT, name("idle")),
+    (ENDS, "return", LAST_HIT, ""), (ENDS, "camera_shot", LAST_HIT, name("idle")),
 ]
 BEATS = [("stare", BEGIN, -240), ("declaration", -240, -180), ("time_stops", -180, -130), ("first_strike", -130, FIRST), ("contact", FIRST, FIRST), ("barrage", FIRST, -30), ("last_blow", -30, RUNS), ("time_runs", RUNS, 119)]
 COLORS = ["0.35, 0.5, 0.9", "0.9, 0.55, 0.2", "0.2, 0.75, 0.85", "0.9, 0.25, 0.25", "0.6, 0.35, 0.8", "0.35, 0.75, 0.4"]

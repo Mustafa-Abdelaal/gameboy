@@ -232,6 +232,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"number"
 scope = 1
+name = &"one"
 
 [sub_resource type="Resource" id="cue_23"]
 script = ExtResource("3")

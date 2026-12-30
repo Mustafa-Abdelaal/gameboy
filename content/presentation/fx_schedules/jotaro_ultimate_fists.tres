@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("entry")
 start = 0.0000
+scale = 0.42
 preset = &"ink_burst"
 palette = &"ink"
 size = &"M"
@@ -27,6 +28,7 @@ offset = Vector3(0, 1.25, 0.25)
 [sub_resource type="Resource" id="e2"]
 script = ExtResource("entry")
 start = 0.3333
+scale = 0.36
 preset = &"ink_burst"
 palette = &"ink"
 size = &"M"
@@ -46,6 +48,7 @@ offset = Vector3(0.05, 1.442, 0.25)
 [sub_resource type="Resource" id="e4"]
 script = ExtResource("entry")
 start = 0.4000
+scale = 0.36
 preset = &"ink_burst"
 palette = &"violet"
 size = &"S"
@@ -65,6 +68,7 @@ offset = Vector3(0.1, 1.0899999999999999, 0.25)
 [sub_resource type="Resource" id="e6"]
 script = ExtResource("entry")
 start = 0.4667
+scale = 0.36
 preset = &"ink_burst"
 palette = &"ink"
 size = &"S"
@@ -84,6 +88,7 @@ offset = Vector3(0.0, 1.29, 0.25)
 [sub_resource type="Resource" id="e8"]
 script = ExtResource("entry")
 start = 0.5333
+scale = 0.36
 preset = &"ink_burst"
 palette = &"violet"
 size = &"M"
@@ -103,6 +108,7 @@ offset = Vector3(0.1, 1.554, 0.25)
 [sub_resource type="Resource" id="e10"]
 script = ExtResource("entry")
 start = 0.6000
+scale = 0.36
 preset = &"ink_burst"
 palette = &"ink"
 size = &"S"
@@ -122,6 +128,7 @@ offset = Vector3(0.05, 0.962, 0.25)
 [sub_resource type="Resource" id="e12"]
 script = ExtResource("entry")
 start = 0.6667
+scale = 0.36
 preset = &"ink_burst"
 palette = &"violet"
 size = &"S"
@@ -141,6 +148,7 @@ offset = Vector3(0.13, 1.4100000000000001, 0.25)
 [sub_resource type="Resource" id="e14"]
 script = ExtResource("entry")
 start = 0.7333
+scale = 0.36
 preset = &"ink_burst"
 palette = &"ink"
 size = &"M"
@@ -160,6 +168,7 @@ offset = Vector3(0.05, 1.21, 0.25)
 [sub_resource type="Resource" id="e16"]
 script = ExtResource("entry")
 start = 1.2667
+scale = 0.45
 preset = &"ink_burst"
 palette = &"violet"
 size = &"L"
@@ -171,6 +180,7 @@ offset = Vector3(0, 0.04, 0)
 [sub_resource type="Resource" id="e17"]
 script = ExtResource("entry")
 start = 1.2667
+scale = 0.4
 preset = &"ink_burst"
 palette = &"ink"
 size = &"XL"
