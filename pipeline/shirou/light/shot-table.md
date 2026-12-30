@@ -23,10 +23,10 @@ Two clocks, both 30 frames a second. FILM runs on in a freeze, BODY stands still
 | Film | Body | Shirou | What carries over | Enemy | Camera (two of three) | Light on him | Sound |
 |---|---|---|---|---|---|---|---|
 | 0 to 6 | 0 to 6 | drops into a wide low stance, arms open, hands empty | calm of the traced idle | idle | slides in to a view from his front side | circuits wake | cloth |
-| 6 to 19 | 6 to 19 | white sword draws itself in the right hand, two frames later black in the left; arms out and low | the open arms | idle | creeps | teal from both hands, a small flash as each fills | two chimes |
-| 19 to 23 | 19 to 23 | sinks further, black sword comes across his front, white one back | the low stance | sees him, guard up | starts to leave | circuits full | silence |
-| 23 to 40 | 23 to 40 | back foot throws him: one long low leap | the crouch | guard | goes with him, a little late | none | push, air |
-| 40 to 44 | 40 to 44 | front foot lands, chest still turned away, white sword high behind the shoulder | speed of the leap | guard | stops | none | foot |
+| 6 to 19 | 6 to 19 | white sword draws itself in the right hand, two frames later black in the left; arms out and low | the open arms | idle | comes in low and close | teal from both hands, a small flash as each fills | two chimes |
+| 19 to 23 | 19 to 23 | sinks further, black sword comes across his front, white one back | the low stance | idle | starts to leave | circuits full | silence |
+| 23 to 40 | 23 to 40 | back foot throws him: one long low leap | the crouch | idle | goes with him and passes his side | none | push, air |
+| 40 to 44 | 40 to 44 | front foot lands, chest still turned away, white sword high behind the shoulder | speed of the leap | idle | stops | none | foot |
 | 46 | 46 | **cut 1**: white, from high right down to low left | the leap, spent through the hips | gives, small sparks where it was cut; 3 frames freeze | small kick | sparks | steel, light body |
 | 50 to 60 | 47 to 57 | chest has turned left, black sword is behind the left hip; the chest swings back and pulls it up | cut 1's turn | held up by the next one | still | none | swing |
 | 60 | 57 | **cut 2**: black, from low left up to high right | same | tips the other way; 3 frames freeze | small kick, other way | sparks | steel, light body |
@@ -36,3 +36,6 @@ Two clocks, both 30 frames a second. FILM runs on in a freeze, BODY stands still
 | 90 to 99 | 77 to 86 | home in the same picture the battle view returns, rises out of a slight crouch | the low stance | comes back up | battle view | low glow | none |
 
 Whole move: 99 frames, 3.3 s.
+
+Changed while building (films 2 to 5): the enemy has no guard cue (a tall boss swung its own sword before him), and the camera passes
+his side during the leap, so the cuts are filmed from slightly behind his right side and not from ahead of him.

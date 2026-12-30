@@ -359,7 +359,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"path"
 scope = 3
-path = PackedStringArray("1 away 0.2 left 0.1 spin 0.045", "4 away 0.42 left 0.16 spin 0.065 out", "10 away 0.2 left 0.06 spin 0.015", "12 away 0.36 up 0.14 right 0.12 spin 0.07", "15 away 0.55 up 0.24 right 0.16 spin 0.085 out", "21 away 0.3 right 0.06 spin 0.02", "23 away 0.85 up 0.12 spin 0.09", "26 away 1.6 up 0.22 spin 0.12 out", "31 away 2.0 spin 0.04 out", "34 away 2.0 spin 0", "42 home in_out")
+path = PackedStringArray("1 away 0.2 left 0.1 spin 0.045", "4 away 0.6 left 0.2 spin 0.085 out", "10 away 0.2 left 0.06 spin 0.015", "12 away 0.36 up 0.14 right 0.12 spin 0.07", "15 away 0.7 up 0.3 right 0.16 spin 0.085 out", "21 away 0.3 right 0.06 spin 0.02", "23 away 0.85 up 0.12 spin 0.09", "26 away 2.1 up 0.3 spin 0.13 out", "31 away 2.6 spin 0.04 out", "34 away 2.6 spin 0", "42 home in_out")
 
 [sub_resource type="Resource" id="cue_35"]
 script = ExtResource("3")

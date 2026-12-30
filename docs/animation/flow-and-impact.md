@@ -64,6 +64,13 @@ flow, movement and weight are clearly higher than the first's. A score is a hint
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Shirou's light, Kanshou and Bakuya (30 December): three cuts with two blades.** Scripts: `pipeline/shirou/light/build.py` (data) and `two_blades.gd` (clip).
+- **A big enemy's own weapon can hang in front of the hero.** The flame_reaver's sword swings to the hero's right side, more so with a `brace` cue. Do not flip the camera: swing it past the hero during the leap and film the cuts from 0.5 to 0.9 m BEHIND him, still at his side. The weapon then hangs beyond him.
+- **Ready-made hit sparks sit at 72% of the enemy's height,** on a 4 m boss that is above the picture. For blades use a small scene of your own with `attach = 1` and an offset at the height of the cut (`cut_spark`).
+- **A white weapon looks black from its shaded side** with the traced-weapon shader: give its look a light `shade_color`. And no coloured lamp in the hand: `glint_snap` painted his whole suit green (`trace_flash` is the same star without the lamp).
+- **Keying two blades straight on the idle works without `move.sh try`:** give the hand's way and the blade's way per frame, let the blade trail the arm by about 45 degrees and stop the wrist at 54 degrees; asking for more bent it to 110.
+- **A camera move must also be listed in `content/presentation/camera/camera_rig.tres`,** or the cue is skipped with only a warning. A crit's black and white drawing hides a drawn X: `no_impact_drawing = true` in the timeline.
+
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
 - **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally); its sound sits in the same scene. If it ends in a lasting shield mark, use `game/battle/mark_arrival.gd`: it hides the mark until the big line has shrunk onto it, so nobody ever wears two shapes.
 - **Tall and calm comes from the idle, not from a block stance.** Every stock block stance is a crouch, also when it is lifted. Take the idle, let a weight list raise the hips 4 cm, and lay the feet of one step on it with `pipeline/mash/heavy/step.gd` (the timeline's `path` cue carries the body).

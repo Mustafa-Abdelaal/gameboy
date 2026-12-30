@@ -44,10 +44,10 @@ def path():
 CAMERA = [
     (4, -2.3, 1.75, 0.95, 1.06, 0.2, 40, OUT), (19, -1.8, 1.3, 0.78, 1.1, 0.15, 39, IN_OUT), (22, -1.85, 1.4, 0.76, 1.0, 0.2, 40, LINEAR), (27, -1.7, 3.1, 0.95, 0.85, 0.7, 44, IN_OUT),
     # past his side during the leap: at the cuts it stands a little behind him, so a big enemy's own weapon hangs beyond him and not before him
-    (38, -0.3, 3.6, 0.95, 0.98, 1.0, 44, LINEAR), (46, 0.45, 3.1, 1.08, 1.1, 1.0, 42, OUT), (47, 0.45, 2.9, 1.06, 1.18, 1.02, 42, LINEAR, 2.2), (49, 0.47, 3.05, 1.08, 1.06, 1.0, 42, LINEAR, -0.8),
-    (59, 0.62, 2.95, 1.08, 1.12, 1.0, 41, IN_OUT), (61, 0.62, 2.75, 1.08, 1.2, 1.02, 41, LINEAR, -2.2), (63, 0.64, 2.9, 1.08, 1.08, 1.0, 41, LINEAR, 0.8),
-    (69, 0.8, 2.65, 1.0, 1.18, 0.95, 41, IN_OUT), (74, 0.82, 2.6, 0.98, 1.14, 0.95, 41, LINEAR), (75, 0.8, 2.3, 0.9, 1.32, 1.0, 40, LINEAR, 4.0), (77, 0.85, 2.75, 0.97, 0.98, 1.0, 41, LINEAR, -2.2),
-    (80, 0.85, 2.75, 0.98, 1.12, 1.0, 41, OUT, 0.5), (89, 0.95, 3.1, 1.08, 1.06, 1.0, 42, OUT)]
+    (38, -0.3, 3.6, 0.95, 0.98, 1.0, 44, LINEAR), (45, 0.45, 3.3, 0.86, 1.2, 1.05, 45, OUT), (47, 0.45, 2.75, 0.8, 1.36, 1.1, 45, LINEAR, 3.5), (49, 0.47, 3.0, 0.84, 1.1, 1.05, 45, LINEAR, -1.5), (52, 0.5, 2.95, 0.84, 1.2, 1.05, 45, OUT),
+    (59, 0.62, 2.95, 0.84, 1.18, 1.05, 45, IN_OUT), (61, 0.62, 2.5, 0.78, 1.4, 1.1, 45, LINEAR, -3.5), (63, 0.64, 2.8, 0.84, 1.14, 1.05, 45, LINEAR, 1.5), (66, 0.68, 2.75, 0.84, 1.2, 1.05, 45, OUT),
+    (70, 0.8, 2.6, 0.82, 1.3, 1.0, 44, IN_OUT), (73, 0.82, 2.5, 0.8, 1.28, 1.0, 44, LINEAR), (75, 0.8, 1.95, 0.72, 1.45, 1.1, 44, LINEAR, 5.0), (78, 0.85, 2.65, 0.8, 1.05, 1.05, 45, LINEAR, -2.8),
+    (81, 0.85, 2.7, 0.82, 1.22, 1.05, 45, OUT, 0.6), (89, 0.95, 3.2, 0.9, 1.15, 1.1, 46, OUT)]
 
 CUES = [
     (0, "face", MOVE, {"name": "focused", "look": "target"}),
@@ -67,9 +67,9 @@ CUES = [
     (0, "jolt", LAST, {"amount": 0.6, "frames": 9}),
     (0, "gust", LAST, {"name": "toward", "amount": 0.5, "who": HE, "frames": 9}),
     # the enemy on its body clock from the first hit: gives to one side, tips the other way, is thrown back
-    (0, "path", FIRST, {"path": ["1 away 0.2 left 0.1 spin 0.045", "4 away 0.42 left 0.16 spin 0.065 out", "10 away 0.2 left 0.06 spin 0.015", "12 away 0.36 up 0.14 right 0.12 spin 0.07",
-                                 "15 away 0.55 up 0.24 right 0.16 spin 0.085 out", "21 away 0.3 right 0.06 spin 0.02", "23 away 0.85 up 0.12 spin 0.09", "26 away 1.6 up 0.22 spin 0.12 out", "31 away 2.0 spin 0.04 out",
-                                 "34 away 2.0 spin 0", "42 home in_out"]}),
+    (0, "path", FIRST, {"path": ["1 away 0.2 left 0.1 spin 0.045", "4 away 0.6 left 0.2 spin 0.085 out", "10 away 0.2 left 0.06 spin 0.015", "12 away 0.36 up 0.14 right 0.12 spin 0.07",
+                                 "15 away 0.7 up 0.3 right 0.16 spin 0.085 out", "21 away 0.3 right 0.06 spin 0.02", "23 away 0.85 up 0.12 spin 0.09", "26 away 2.1 up 0.3 spin 0.13 out", "31 away 2.6 spin 0.04 out",
+                                 "34 away 2.6 spin 0", "42 home in_out"]}),
     (LAST_HIT + 9, "blade", LAST, {"name": "shatter", "who": HE, "frames": 20}), (LAST_HIT + 9, "sfx", LAST, {"name": "shirou_blade_break"}),
     (HOME + 13, "camera_shot", LAST, {"name": "idle"}), (HOME + 14, "face", LAST, {"name": "neutral", "look": "target"}),
 ]
