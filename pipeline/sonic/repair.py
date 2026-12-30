@@ -6,7 +6,7 @@ The game this model was ripped from places his face pieces with its own face ani
   is inside the muzzle.
 - There is one mouth mesh for each side of the face and both show. They are renamed MouthL / MouthR (the same in every
   look), so the manifest's model_fixes can hide one and keep it as a spare.
-- The eyelids are unposed too (Super Sonic's look shut): their mesh is renamed Eyelids so model_fixes can hide it.
+- The eyelids are unposed too (Super Sonic's look shut): their mesh is taken off.
 Running it twice does nothing the second time. Usage: python3 pipeline/sonic/repair.py <file.glb> [...]
 """
 import json
@@ -43,6 +43,9 @@ def repair(path):
         side = next((s for s in ("MouthL", "MouthR", "Eyelids") if name.endswith(s)), None)
         if side:
             node["name"] = side
+        if side == "Eyelids":
+            node.pop("mesh")
+            node.pop("skin", None)
         if pushed or side == "Eyelids":
             continue
         joints = [g["nodes"][j]["name"] for j in g["skins"][node["skin"]]["joints"]]

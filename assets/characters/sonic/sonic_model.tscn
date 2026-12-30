@@ -19,6 +19,3 @@ libraries/stock = ExtResource("4_stock")
 
 [node name="MouthR" parent="Wrap/Rig/Armature/GeneralSkeleton"]
 visible = false
-
-[node name="Eyelids" parent="Wrap/Rig/Armature/GeneralSkeleton"]
-visible = false

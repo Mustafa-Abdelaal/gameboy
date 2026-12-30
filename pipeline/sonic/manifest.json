@@ -43,8 +43,7 @@
   "model_fixes": {
     "skeleton": "Armature/GeneralSkeleton",
     "hide": [
-      "MouthR",
-      "Eyelids"
+      "MouthR"
     ]
   },
   "skins": {
