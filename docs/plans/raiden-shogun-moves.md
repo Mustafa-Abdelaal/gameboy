@@ -75,7 +75,7 @@ a little softer than the usual 1.68 and 2.11. **To watch when testing:** two her
 ultimates come in an endless chain, lower the 20 first.
 
 Hero file (`content/characters/raiden_shogun.tres`): element lightning, class lancer, type physical, 950 health, attack 145, defence 60, speed 95,
-energy 120 at most, critical chance and damage as Mei's. For the weapon class only four words are allowed today (sword, gun, catalyst,
+energy 120 at most, critical chance and damage left at their default. For the weapon class only four words are allowed today (sword, gun, catalyst,
 shield_spear): take `shield_spear`. Set `pending_roster = true` as in Mei's file until the moves exist, so she can't be picked half finished.
 
 ## Which rules it uses, and new ones
@@ -194,7 +194,7 @@ light in front of her chest. (3) The order cut, silence, blow. (4) At no point d
 | **Her sword as a weapon** | the real model is on disk: `/mnt/f/Projects/gameboy/inbox/Raiden Shogun/Objects/Katana/Katana.fbx` with its picture | bring it into `assets/weapons/`, one job |
 | **The Eye** | `magic_circle`, `glint`, nothing that opens from a line | One preset with one value for how far it is open: 0 is a line, 1 the full eye. Used by the light and the ultimate |
 | **Ring of tomoe lights** | effects can sit at a fighter; marks one by one do not exist | A small scene with 8 marks in a ring that go on in pairs. No code beyond the scene |
-| **Straight crack that runs and opens** | `ground_crack` (spreads round a point) | One long flat strip that uncovers itself from one end, and a thin upright wall on the same line |
+| **Straight crack that runs and opens** | `ground_crack` (spreads round a point) | One long flat strip that uncovers itself from one end, and a thin upright wall on the same line. La Signora's heavy needs the same strip (`docs/plans/la-signora-moves.md`): build it once |
 | **The second self** | `FrozenCopy` (`game/battle/frozen_copy.gd`): a second body of a fighter, still in one pose of a clip, with tint and edge light | nothing to add; settings: grey tint, violet edge |
 | **The red world** | cue `set` (own scenery, real arena hidden) and `takeover`; examples in `content/presentation/stage_sets/` | One scenery scene: sand floor, red sky, three broken gates |
 | Time standing still | cue `world_stop` (all but the attacker stand still, blows wait until it is let go) | it turns the picture grey, with one setting for the whole game (`content/presentation/world_stop.tres`), while shot 7 is dark blue: lay a blue `overlay` over it. **Try first** whether the first hit in shot 6 may show its number before the stop; hits during the stop wait |
