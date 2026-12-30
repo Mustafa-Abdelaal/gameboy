@@ -17,12 +17,16 @@ func after_test() -> void:
 	SaveStore.path_override = ""
 
 
-func _make_view(character_path: String) -> CombatantView:
+## skin_path: the skin to wear; left empty, the character's default skin.
+func _make_view(character_path: String, skin_path := "") -> CombatantView:
 	var data := load(character_path) as CharacterData
 	var view: CombatantView = VIEW_SCENE.instantiate()
 	view.auto_tick = false
 	add_child(view)
-	view.setup(Combatant.from_character(data, 0), load(CONFIG_PATH) as BattlePresentationConfig)
+	var unit := Combatant.from_character(data, 0)
+	if skin_path != "":
+		unit.skin = load(skin_path) as SkinData
+	view.setup(unit, load(CONFIG_PATH) as BattlePresentationConfig)
 	auto_free(view)
 	assert_object(view._model).is_not_null()
 	return view
@@ -69,7 +73,7 @@ func test_flash_raises_the_hit_flash_and_it_returns_to_zero() -> void:
 
 
 func test_a_skin_without_a_preset_keeps_its_tint_and_overlay() -> void:
-	var view := _make_view("res://content/characters/kiana.tres")
+	var view := _make_view("res://content/characters/kiana.tres", "res://content/skins/kiana_default.tres")
 	assert_object(view._skin.toon_preset).is_null()
 	assert_array(view._toon_meshes).is_empty()
 	for mesh in view._model.find_children("*", "MeshInstance3D", true, false):

@@ -144,6 +144,10 @@ def main():
     # colliders sit on body bones, which the game knows by their humanoid names (the keys of the bone map)
     bonemap = os.path.join(ROOT, "pipeline", a.id, "bonemap.json")
     body = set(json.load(open(bonemap))["map"].keys()) if os.path.exists(bonemap) else set()
+    if any(n.startswith("mixamorig") for n in nameset):  # a Mixamo skeleton gets its humanoid names when Godot imports it
+        body |= {"Hips", "Spine", "Chest", "UpperChest", "Neck", "Head"} | {
+            side + part for side in ("Left", "Right")
+            for part in ("Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot")}
     for c in cfg["colliders"]:
         if c["bone"] in nameset or c["bone"] in body:
             colliders.append(c)

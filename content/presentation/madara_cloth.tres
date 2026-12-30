@@ -67,6 +67,8 @@ wind = Vector3(0, 0, 0)
 wind_sway_hz = 0.0
 reference_rate = 60.0
 max_turn_speed = 900.0
+travel_share = 0.25
+top_speed = 3.0
 colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.34, "offset": Vector3(0, 0.058, -0.01), "radius": 0.12
 }, {

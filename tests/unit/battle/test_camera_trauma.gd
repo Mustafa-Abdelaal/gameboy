@@ -93,3 +93,19 @@ func test_a_tier_adds_its_trauma_from_the_library() -> void:
 	var lib := load("res://content/presentation/feedback.tres") as FeedbackLibrary
 	dir.shake_tier(lib, FeedbackLibrary.Tier.HEAVY, Vector3.ZERO, 1.0)
 	assert_float(dir.trauma()).is_equal_approx(lib.heavy_trauma, 0.0001)
+
+
+## L28: "Jotaro's basic leaves the picture shifted by about 5 pixels". The knock leaves nothing behind: with the idle
+## sway running, a camera that was knocked ends exactly where one that was not does. What moves is the sway itself.
+func test_a_knock_leaves_the_picture_where_it_would_have_been() -> void:
+	var knocked: CameraDirector = _director()[0]
+	var calm: CameraDirector = _director()[0]
+	for dir: CameraDirector in [knocked, calm]:
+		dir.set_sway(true)
+	knocked.add_trauma(0.32, Vector2.RIGHT)
+	for i in 60:
+		knocked.advance(1.0 / 30.0)
+		calm.advance(1.0 / 30.0)
+	assert_vector(knocked.final_pose().position).is_equal_approx(calm.final_pose().position, Vector3.ONE * 0.00001)
+	assert_vector(knocked.final_pose().look).is_equal_approx(calm.final_pose().look, Vector3.ONE * 0.00001)
+	assert_float(knocked.final_pose().roll).is_equal_approx(calm.final_pose().roll, 0.00001)
