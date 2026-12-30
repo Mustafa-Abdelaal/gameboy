@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/shirou_light_fx/palette.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/archer/textures/basic_needle.png" id="needle"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/impact_star.png" id="star"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/streak.png" id="streak"]
+
+[sub_resource type="Curve" id="bloom"]
+_data = [Vector2(0, 0.6000), 0.0000, 5.0000, 1, 1, Vector2(0.08, 1.0000), 5.0000, -0.1923, 1, 1, Vector2(0.6, 0.9000), -0.1923, -1.3750, 1, 1, Vector2(1, 0.3500), -1.3750, 0.0000, 1, 1]
+point_count = 4
+
+
+[sub_resource type="Curve" id="long"]
+_data = [Vector2(0, 0.2182), 0.0000, 0.2462, 1, 1, Vector2(0.25, 0.2797), 0.2462, 0.3305, 1, 1, Vector2(0.5, 0.3623), 0.3305, 0.6041, 1, 1, Vector2(0.75, 0.5134), 0.6041, 1.2053, 1, 1, Vector2(0.875, 0.6640), 1.2053, 2.1440, 1, 1, Vector2(0.95, 0.8248), 2.1440, 3.5033, 1, 1, Vector2(1, 1.0000), 3.5033, 0.0000, 1, 1]
+point_count = 7
+
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, -0.25, 1, 1, Vector2(0.4, 0.9), -0.25, -1.5, 1, 1, Vector2(1, 0), -1.5, 0.0, 1, 1]
+point_count = 3
+
+
+
+[sub_resource type="Curve" id="rise"]
+_data = [Vector2(0, 0), 0.0, 0.0, 1, 1, Vector2(0.45, 0.05), 0.2, 0.2, 1, 1, Vector2(1, 1), 2.5, 0.0, 1, 1]
+point_count = 3
+
+[sub_resource type="Resource" id="star"]
+script = ExtResource("ramp")
+name = &"star"
+kind = 0
+texture = ExtResource("star")
+noise = ExtResource("noise")
+life = 0.2
+size_start = 0.75
+size_end = 1.15
+erode_curve = SubResource("rise")
+tone_low = &"black_glow"
+tone_mid = &"black_body"
+tone_high = &"core"
+draw_order = 2
+pull = 0.62
+additive = false
+
+[resource]
+script = ExtResource("look")
+id = &"shirou_trace_flash"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("star")])

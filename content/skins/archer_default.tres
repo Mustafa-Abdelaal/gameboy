@@ -44,7 +44,7 @@ moments = {
 &"stagger_loop": &"imported/Ani_State_Stun_Loop",
 &"stagger_recover": &"imported/Ani_State_Stun_Recover",
 &"revive": &"imported/Ani_Revive",
-&"victory": &"imported/Ani_TeamStandBy"
+&"victory": &"imported/Adv_Ani_Idle_Show_01"
 }
 recover_clips = {
 &"custom/Archer_Heavy_Shot": &"imported/Ani_Skill02toStandby",
@@ -60,6 +60,7 @@ move_anims = {
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
 }
 move_hit_sounds = {
+&"archer_basic": &"archer_light_hit",
 &"archer_light": &"archer_light_hit",
 &"archer_heavy": &"archer_heavy_hit",
 &"archer_ultimate": &"archer_ult_hit"

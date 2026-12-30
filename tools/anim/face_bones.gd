@@ -6,6 +6,7 @@ extends SceneTree
 ##
 ## The map file:
 ##   "model": the character scene
+##   "shapes": ["<shape>"] (optional) stored shapes of the model, keyed at 0 so that speaking can open them
 ##   "groups": {"<name>": {"<bone>": {"move_mm": [x, y, z], "turn": [x, y, z]}}}   a piece of a face
 ##   "expressions": {"<id>": {"use": ["<group>", ...], "only": ["<bone beginning>", ...] (optional: key only these)}}
 ## Offsets are from the model's rest pose, on the MODEL's axes: x to his left, y up, z forward. "turn" is in
@@ -70,6 +71,13 @@ func _main() -> void:
 			if all[bone] < 0:
 				return _fail("group '%s': no bone '%s'" % [name, bone])
 	var world := skel.global_transform.basis
+	var shaped: Array = []  # [path, shape] of every stored shape the map names, on every mesh that has it
+	for shape: String in map.get("shapes", []):
+		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			if mesh.find_blend_shape_by_name(shape) >= 0:
+				shaped.append([NodePath("%s/%s:%s" % [SKELETON_PATH, skel.get_path_to(mesh), shape]), shape])
+		if not shaped.any(func(s: Array) -> bool: return s[1] == shape):
+			return _fail("no mesh has the shape '%s'" % shape)
 	var lib := AnimationLibrary.new()
 	for id: String in map["expressions"]:
 		var spec: Dictionary = map["expressions"][id]
@@ -105,6 +113,11 @@ func _main() -> void:
 			t = anim.add_track(Animation.TYPE_POSITION_3D)
 			anim.track_set_path(t, path)
 			anim.position_track_insert_key(t, 0.0, position)
+		if only.is_empty():
+			for entry: Array in shaped:
+				var t := anim.add_track(Animation.TYPE_BLEND_SHAPE)
+				anim.track_set_path(t, entry[0])
+				anim.blend_shape_track_insert_key(t, 0.0, 0.0)
 		lib.add_animation(StringName(id), anim)
 	var out := String(args.get("out", "res://assets/characters/%s/%s_face.res" % [cid, cid]))
 	var err := ResourceSaver.save(lib, out)

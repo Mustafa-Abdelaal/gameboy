@@ -53,6 +53,8 @@ var _last_variant := {}  # key -> index of the last variant picked
 var _duck_until := 0
 var _duck_now := 0.0  # dB the music is turned down at this moment (fades toward the target)
 var _duck_ticks := 0
+var _dipped := false  # a menu screen is changing
+var _dip_now := 0.0  # dB the music is down for that
 var _fades := {}  # player -> the Tween fading it out
 var _themes: Array[HeroTheme] = []  # hero themes, the latest last
 var _leaving: Array[HeroTheme] = []  # stopped ones, still fading out
@@ -189,6 +191,20 @@ func _duck_target() -> float:
 	return target
 
 
+## The music steps back while a menu screen changes (`on`), and comes back when the new one is in.
+func dip_music(on: bool) -> void:
+	_dipped = on
+
+
+func _fade_dip(seconds: float) -> void:
+	var target := map.screen_dip_db if _dipped and map != null else 0.0
+	if map == null or is_equal_approx(_dip_now, target):
+		return
+	var time := map.screen_dip_in if _dipped else map.screen_dip_out
+	_dip_now = move_toward(_dip_now, target, absf(map.screen_dip_db) * seconds / maxf(time, 0.001))  # tune-ok
+	_set_music_bus()
+
+
 ## Moves the music toward its ducked or normal level over `seconds` of real time (hit-stop and slow motion do not count).
 func _fade_duck(seconds: float) -> void:
 	var target := _duck_target()
@@ -203,7 +219,7 @@ func _fade_duck(seconds: float) -> void:
 func _set_music_bus() -> void:
 	var music_db := map.music_bus_db if map != null else 0.0
 	var share_db := linear_to_db(maxf(1.0 - _silence, 0.0001))  # tune-ok: -80 dB is silence
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + _duck_now + share_db)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(MUSIC_BUS), linear_to_db(music_volume) + music_db + _duck_now + _dip_now + share_db)
 
 
 ## The music fades to silence over `seconds` of real time (-1 = AudioMap.music_out_fade) and stays away until
@@ -673,6 +689,7 @@ func _process(_delta: float) -> void:
 	var ticks := Time.get_ticks_msec()
 	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_fade_silence((ticks - _duck_ticks) / 1000.0)  # tune-ok
+	_fade_dip((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_check_battle()
 	_fade_themes((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_duck_ticks = ticks

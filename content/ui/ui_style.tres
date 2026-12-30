@@ -29,7 +29,6 @@ panel_in_time = 0.28
 panel_in_slide = 18.0
 stagger_step = 0.045
 fade_time = 0.18
-dialog_dim = Color(0.02, 0.03, 0.06, 0.82)
 dialog_width = 620.0
 dialog_padding = 36.0
 dialog_gap = 16
@@ -52,13 +51,12 @@ options_title_size = 60
 dialog_open_time = 0.17
 dialog_open_curve = 0.35
 dialog_slide = 90.0
-dialog_band_color = Color(0.045, 0.05, 0.1, 0.97)
+dialog_band_color = Color(0.045, 0.05, 0.1, 0.78)
 dialog_band_tilt = 22.0
 dialog_band_line = 4.0
 dialog_close_time = 0.24
-dialog_side_color = Color(0.045, 0.05, 0.1, 0.95)
+dialog_side_color = Color(0.045, 0.05, 0.1, 0.78)
 dialog_side_width = 700.0
-dialog_side_dim = Color(0.02, 0.03, 0.06, 0.6)
 pause_title_size = 92
 pause_row_height = 66.0
 stamp_size = 176
@@ -154,3 +152,9 @@ entry_tints = Dictionary[String, Color]({
 "Rehearsal": Color(0.35, 0.42, 0.5, 1),
 "Run": Color(0.24, 0.42, 0.95, 1)
 })
+hint_size = 20
+hint_gap = 24
+blur_level = 3.5
+blur_spread = 6.0
+blur_mix = 0.45
+first_fade_time = 0.35

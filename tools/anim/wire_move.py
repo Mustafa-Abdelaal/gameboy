@@ -55,6 +55,7 @@ JOLT = re.compile(r"\bjolts?\b", re.I)
 # A W row that takes the battle music away for its frames: "-300>0 | music out, fade=0.6, back=0.15" (seconds, both
 # optional: content/audio/ holds the usual ones)
 MUSIC_OUT = re.compile(r"\bmusic out\b", re.I)
+WORLD_STANDS = re.compile(r"\b(world|time) (stands? still|stops?)\b", re.I)   # a W row: the game's stopped time, from its first frame to its last
 # A sound row (N) with this word in its last field plays as if heard through a wall
 MUFFLED = re.compile(r"\bmuffled\b", re.I)
 # Words of a D row -> wind on the hero's cloth: (words, name, strength, most timeline frames). The springs do the swinging after it.
@@ -258,12 +259,33 @@ def steering(rows, known):
     return told, begin, lines
 
 
+def world_stop(start, end):
+    """The two cues of stopped time (game/battle/world_stop.gd): it begins `start` timeline frames from the first hit and ends `end` frames
+    after the last one. The numbers of the hits wait for the end too."""
+    return [dict(frame=start, kind="world_stop", scope=0, name="start", raw={"holds_hits": "true"}), dict(frame=end, kind="world_stop", scope=2, name="end")]
+
+
+def kept_world_stop(old_text, fps=30):
+    """The stopped time somebody wrote into the timeline by hand, for a form that has no row for it: wiring again must not lose it.
+    -> its cues, in frames of the new timeline"""
+    was = re.search(r"^fps = (\d+)", old_text, re.M)
+    share = fps / int(was[1]) if was else 1
+    out = []
+    for c in old_cues(old_text):
+        if c["kind"] == '&"world_stop"':
+            out.append(dict(frame=round(int(c.get("frame", 0)) * share), kind="world_stop", scope=int(c.get("scope", 1)), name=c["name"][2:-1],
+                            **({"raw": {"holds_hits": c["holds_hits"]}} if "holds_hits" in c else {})))
+    return out
+
+
 def surroundings(row, palettes, after, clock=None, drawn=0):
     """A W row -> (cue fields or None, what it does). `after` = how many timeline frames the impact drawing at form frame
     `drawn` lasts. clock: the hits of the form (hit_clock.Clock), none = the only hit is at 0."""
     at = clock.at if clock else half
     a, b = span(row)
     words = " ".join(row[1:])
+    if WORLD_STANDS.search(row[1]):
+        return None, "surroundings: %s (only an ultimate can stop the world: tools/ult/ult.py writes it)" % row[1]
     asked = row[2].lower() if len(row) > 2 else words.lower()
     # what the row asks for comes before what it is called: "bomb light | crimson light on the floor" is crimson
     colour = next((p for text in (asked, words) for p in palettes if re.search(r"\b%s\b[\w -]*\b(light|glow)" % p, text, re.I)), None)

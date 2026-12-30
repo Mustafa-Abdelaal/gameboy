@@ -14,6 +14,11 @@ uniform vec4 color_cloud : source_color = vec4(0.02, 0.01, 0.03, 1.0);
 uniform vec4 color_light : source_color = vec4(0.4, 0.3, 0.6, 1.0);
 uniform float stars = 1.0;
 uniform float clouds = 0.0;
+uniform float star_size = 1.0;
+uniform float star_share = 1.0;  // how many, next to a move's sky
+uniform float star_vary = 0.0;  // 0 = all equally bright, 1 = from nearly dark to full
+uniform float mist = 0.0;  // the horizon's colour lifted over the lower sky
+uniform float mist_height = 0.2;
 uniform vec3 storm = vec3(0.0);  // from the camera to the target
 uniform float cloud_speed = 0.1;
 uniform float cloud_twist = 0.0;
@@ -43,8 +48,9 @@ float star_field(vec3 d, float cells, float rare) {
 	vec2 cell = floor(p);
 	float pick = gfx_hash(cell);
 	vec2 at = 0.3 + 0.4 * vec2(gfx_hash(cell + 11.0), gfx_hash(cell + 23.0));
-	float size = 0.05 + 0.1 * gfx_hash(cell + 5.0);
-	return step(1.0 - rare, pick) * (1.0 - smoothstep(size * 0.3, size, length(fract(p) - at)));
+	float size = (0.05 + 0.1 * gfx_hash(cell + 5.0)) * star_size;
+	float bright = 1.0 - star_vary * (1.0 - pow(gfx_hash(cell + 41.0), 2.0));
+	return bright * step(1.0 - rare * star_share, pick) * (1.0 - smoothstep(size * 0.3, size, length(fract(p) - at)));
 }
 
 void fragment() {
@@ -73,6 +79,7 @@ void fragment() {
 		col = mix(col, color_cloud.rgb * (0.5 + 1.1 * torn(p * 2.3 + bend)), thick * clamp(clouds * 1.6, 0.0, 1.0));
 		col += color_light.rgb * gap * (0.25 + near) * clamp(clouds * 2.0, 0.0, 1.0);
 	}
+	col = mix(col, color_horizon.rgb, mist * (1.0 - smoothstep(0.0, mist_height, abs(h))));
 	ALBEDO = col;
 	ALPHA = share;
 }
