@@ -3478,11 +3478,13 @@ func _set_fast(on: bool) -> void:
 
 func _on_change_squad_pressed() -> void:
 	RunSetup.picked_squad = true  # the same battle, golden or endless, with the new squad
-	get_tree().change_scene_to_file(TEAM_SELECT_SCENE)
+	get_tree().paused = false
+	UiNav.go(get_tree(), TEAM_SELECT_SCENE)
 
 
 func _on_menu_pressed() -> void:
-	get_tree().change_scene_to_file(MENU_SCENE)
+	get_tree().paused = false
+	UiNav.go(get_tree(), MENU_SCENE)
 
 
 static func _autoplay_from_args() -> int:

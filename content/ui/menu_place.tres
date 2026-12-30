@@ -10,14 +10,15 @@ spots = Dictionary[StringName, Vector4]({
 &"line_up": Vector4(0, 0.6, 6.6, 4.3),
 &"menu": Vector4(-0.7, 0.55, 4.5, 5.2),
 &"page": Vector4(0, 0.55, 4.5, 5.2),
-&"pick": Vector4(-0.18, 0.95, 3.3, 4)
+&"pick": Vector4(-0.29, 0.5, 5.3, 4),
+&"portrait": Vector4(-0.18, 0.95, 3.3, 4)
 })
 fov = 28.0
 go_time = 0.5
 back_time = 0.4
 drift_metres = 0.04
 drift_time = 9.0
-stars = 1.0
+stars = 0.75
 clouds = 0.35
 cloud_color = Color(0.03, 0.025, 0.06, 1)
 cloud_light_share = 0.6
@@ -26,7 +27,7 @@ cloud_size = 1.0
 middle_share = 0.5
 horizon_share = 0.55
 floor_color = Color(0.02, 0.025, 0.05, 1)
-floor_grain = 0.5
+floor_grain = 0.35
 pool_share = 0.45
 pool_metres = 2.5
 pool_behind = 0.8
@@ -43,3 +44,12 @@ shadow_strength = 0.55
 figure_color = Color(0.75, 0.88, 1, 1)
 figure_up_time = 0.06
 figure_fade_time = 0.4
+star_size = 0.55
+star_share = 0.45
+star_vary = 0.8
+mist = 0.55
+mist_height = 0.16
+floor_tint_share = 0.08
+floor_fade_from = 0.0
+floor_fade_to = 0.3
+word_metres = 14.0

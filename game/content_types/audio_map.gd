@@ -67,3 +67,8 @@ func entry(key: StringName) -> AudioEntry:
 		if e != null and e.key == key:
 			return e
 	return null
+
+## The music steps down while a menu screen changes: how far (dB), how fast, and how long back.
+@export var screen_dip_db: float = -6.0  # tune-ok
+@export var screen_dip_in: float = 0.1  # tune-ok
+@export var screen_dip_out: float = 0.6  # tune-ok

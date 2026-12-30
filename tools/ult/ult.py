@@ -41,6 +41,7 @@ SHOTS, MOVES, EASES, PLACES, LIM = (TABLE[k] for k in ("shots", "moves", "eases"
 ANCHORS = {"ACTOR": 0, "TARGET": 1, "TARGETS_CENTRE": 2, "ENEMIES_CENTRE": 3, "PARTY_CENTRE": 4}
 OWN = "SBXN"           # rows only an ultimate has
 MOVE, EACH, LAST, FIRST = 0, 1, 2, 3    # TimelineCue.Scope
+COLOUR_GOES = re.compile(r"\bcolou?rs? drains?\b", re.I)
 RIG = "content/presentation/camera/camera_rig.tres"
 VERBS = "appear grow rattle spin held fly open hover lock burst fade".split()
 NOT_SEEN = "not seen"
@@ -806,15 +807,19 @@ def build(card):
         path.append(" ".join([when, r[1], r[2]] + re.findall(r"\d+(?:\.\d+)?", said)[:1] + clip))
     if path:
         cue(cue_frame(path[0]), "companion", path=path)
-    blows = [c for c in raw["C"] if c[0].startswith("-") and c[3] == "hit" and c[1] == "companion"] if early_hit(card) is None else []
+    counted = early_hit(card) is not None
+    blows = [c for c in raw["C"] if c[0].startswith("-") and c[3] == "hit" and c[1] == "companion"]
     for c in blows:     # its blows before the main one: heard, not yet counted
         f = t(int(c[0]))
         name = wm.pick_sound(wm.HIT_SOUNDS, c[8], "hit_light")[0]
         if name and not any(t(int(r[0])) == f for r in raw["N"]):
             cue(f, "sfx", name=name)
-    if blows:
-        notes.append("NOT IN THE GAME YET: the %d companion blows before the main hit are only heard. Their damage numbers and flinches need the game to stop the world and hold hits "
-                     "(docs/plans/jotaro-moves.md slices 2 and 3), and content/moves/%s_ultimate.tres needs their hit count (slice 5)" % (len(blows), cid))
+    if blows and not counted:
+        notes.append("The %d companion blows before the main hit are only heard, they do no damage: content/moves/%s_ultimate.tres needs `hits = %d`" % (len(blows), cid, len(blows) + 1))
+    stands = next((r for r in raw["W"] if wm.WORLD_STANDS.search(r[1])), None)
+    if stands:
+        a, b = ends(stands[0])
+        cues += wm.world_stop(t(a), t(b))
     palettes = re.findall(r'&"(\w+)": ExtResource', wm.read("content/presentation/fx_picks.tres").split("palettes = {")[1].split("}")[0])
     for r, plain in zip(raw["W"], rows["W"]):
         found = set_states(r)
@@ -824,6 +829,8 @@ def build(card):
             cue(cue_frame(path[0]), "set", name=name, path=path)
         elif r[1].startswith("effects "):       # `W | 0>146 | effects mash_ultimate_wall`: a schedule of own scenes, made by hand
             cue(t(ends(r[0])[0]), "fx_schedule", name=r[1].split()[1])
+        elif r is stands or stands and COLOUR_GOES.search(r[1]):     # stopped time takes the colour with it
+            continue
         elif r is not dark:
             more, said = wm.surroundings(plain, palettes, 0)
             if more:
@@ -866,19 +873,40 @@ def build(card):
     beats = [(n, max(a, 0), b) for n, a, b in beats if b > max(a, 0)]
     contact, gap = -start, hit["gap"]
     early = early_hit(card)
-    if early is not None:       # two blows: the timeline's contact becomes the first one, the main one comes `gap` later
-        gap = -t(early)
-        contact -= gap
-        split_at_first_hit(cues, entries, gap, g(early))
+    if early is not None:       # more blows: the timeline's contact becomes the first one, the main one comes `before` later
+        before, more = -t(early), move_hits(cid) - 1
+        contact -= before
+        split_at_first_hit(cues, entries, before, g(early))
+        gap = max(int(round(before / more)), 1)      # the game spaces the hits of an ultimate evenly
+        late = gap * more - before      # so the last one may count a little late: what waits for it comes that much sooner
+        for c in cues:
+            if c["kind"] == "world_stop" and c["scope"] == LAST:
+                c["frame"] -= late
     order = sorted(range(len(cues)), key=lambda n: (cues[n]["frame"], n))
     return dict(cues=[cues[n] for n in order], entries=entries, contact=contact, gap=gap, beats=beats, sounds=sounds, notes=notes, no_drawing=no_drawing)
 
 
+def move_hits(cid):
+    """How many hits the rules count for this hero's ultimate."""
+    text = wm.read("content/moves/%s_ultimate.tres" % cid)
+    weights, hits = re.search(r"^hit_weights = [^\[]*\[?[^\[]*\[([^\]]*)\]", text, re.M), re.search(r"^hits = (\d+)", text, re.M)
+    return len(weights[1].split(",")) if weights and weights[1].strip() else int(hits[1]) if hits else 1
+
+
 def early_hit(card):
-    """The card frame of the first blow of a two-hit ultimate: a `hit` C row before frame 0. None without one."""
+    """The card frame of the first of several blows: the `hit` C rows before frame 0, when the rules count exactly these and the main one.
+    None without one."""
     found = [int(c[0]) for c in card.rows["C"] if c[0].startswith("-") and c[3] == "hit"]
-    hits = re.search(r"^hits = (\d+)", wm.read("content/moves/%s_ultimate.tres" % card.cid), re.M) if found else None
-    return found[0] if len(found) == 1 and hits and int(hits[1]) == 2 else None
+    return min(found) if found and move_hits(card.cid) == len(found) + 1 else None
+
+
+def later(line, frames):
+    """A line of a set, a prop or a companion with every frame number in it `frames` later: its span, and where `clip x hit 8 on -20` lands."""
+    move_on = lambda m: m[1] + ">".join(wm.num(float(x) + frames) for x in m[2].split(">"))
+    line = re.sub(r"^()(-?[\d.]+(?:>-?[\d.]+)?)", move_on, line)
+    if " on " not in line:      # a clip's hit without `on` lands on the hit of the move
+        line = re.sub(r"( clip \S+ hit [\d.]+)", r"\1 on 0", line)
+    return re.sub(r"( on )(-?[\d.]+)", move_on, line)
 
 
 def split_at_first_hit(cues, entries, gap, early_frame):
@@ -890,7 +918,7 @@ def split_at_first_hit(cues, entries, gap, early_frame):
             if c["frame"] > 0:
                 c["scope"] = FIRST
             elif c["kind"] in ("set", "prop", "companion"):      # their own frames count from the blow too
-                c["path"] = [re.sub(r"^-?[\d.]+(>-?[\d.]+)?", lambda m: ">".join(wm.num(float(x) + gap) for x in m[0].split(">")), line) for line in c["path"]]
+                c["path"] = [later(line, gap) for line in c["path"]]
         elif c["scope"] == FIRST:       # the main hit's freeze, shake and so on stay with the main hit
             c["frame"] += gap
         elif c["kind"] == "sfx" and c["scope"] == EACH:     # the full blast only on the second blow; the first has its N rows
@@ -1025,6 +1053,8 @@ def do_wire(card, dry):
     timeline, schedule = "content/presentation/timelines/%s.tres" % move, "content/presentation/fx_schedules/%s.tres" % move
     old = lambda p: wm.read(p) if wm.exists(p) else ""
     ways = "\nhits_in_turn = true\nhits_in_rounds = true" + ("\nno_impact_drawing = true" if plan["no_drawing"] else "")
+    if not any(c["kind"] == "world_stop" for c in plan["cues"]):
+        plan["cues"] = sorted(plan["cues"] + wm.kept_world_stop(old(timeline)), key=lambda c: c["frame"])
     text = wm.timeline_text(move, plan, old(timeline)).replace("\nbeats = Array", ways + "\nbeats = Array", 1)
     files = {timeline: text}
     if plan["entries"]:
