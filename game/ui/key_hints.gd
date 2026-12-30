@@ -6,6 +6,10 @@ extends HBoxContainer
 
 @export var keyboard_text: String
 @export var gamepad_text: String
+## The text on screen now: the one for the device in use.
+var text: String:
+	get:
+		return gamepad_text if _on_pad else keyboard_text
 
 const STICK_DEADZONE := 0.5  # not gameplay: a resting stick must not switch the text
 
