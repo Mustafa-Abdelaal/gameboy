@@ -13,3 +13,10 @@ extends Resource
 @export var wait: float = 0.0  # tune-ok
 ## It cuts off a moment line of lower rank instead of waiting for it. It never cuts a move's or a hurt line.
 @export var cuts: bool = false
+## Set on an answer, the second half of an exchange: what it answers (one of VoiceRules.ANSWERABLE).
+## Empty on an ordinary moment.
+@export var answers: StringName
+## Which of the hero's lines an answer says (a key of SkinData.moment_voice_sounds).
+@export var line_moment: StringName
+## Quiet seconds between the line being answered and the answer.
+@export var pause: float = 0.0  # tune-ok

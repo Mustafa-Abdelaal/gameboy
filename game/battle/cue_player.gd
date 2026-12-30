@@ -53,6 +53,7 @@ var stage_player: StageCuePlayer
 var arena_jolt: ArenaJolt
 ## Stopped time (the `world_stop` cue).
 var world_stop: WorldStop
+var _stop_ends_in := -1  # the battle generation in which a `world_stop` end cue waits for its frame, -1 = none
 var _music_ask := 0  # raised by every music cue and by the end of a move: the newest one brings the music back
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
 ## (one player holds one schedule), and each plays beside the others.
@@ -538,8 +539,13 @@ func _blow(ev: BattleEvent) -> void:
 func _fire_later(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 	var gen := _gen
 	_b._pending_hits += 1
+	var ends_the_stop := cue.kind == &"world_stop" and cue.name != TimelineCue.TIME_STOPS and not _more_blows_after(ev)
+	if ends_the_stop:
+		_stop_ends_in = gen
 	await get_tree().create_timer(seconds(cue.frame, _tl.fps), false).timeout
 	if gen == _b._generation:
+		if ends_the_stop:
+			_stop_ends_in = -1
 		await _fire(cue, ev, idx)
 	if gen == _b._generation:
 		_b._pending_hits -= 1
@@ -773,9 +779,10 @@ func _show_damage(ev: BattleEvent, as_one := false) -> void:
 		_b._show_damage(ev, as_one)
 
 
-## Time runs on and what was held shows. Harmless when it was not stopped.
+## Time runs on and what was held shows. Harmless when it was not stopped. A move whose own end cue is still on its
+## way (`hits_in_rounds` lets the battle go on before it) keeps time stopped until that cue.
 func end_world_stop() -> void:
-	if world_stop != null:
+	if world_stop != null and _stop_ends_in != _b._generation:
 		world_stop.release()
 
 
@@ -1147,6 +1154,7 @@ func _end_speed() -> void:
 ## The move is over or broken off: every body at its place, visible, out of a held reaction and with its own face,
 ## the things gone, the world at its own speed.
 func settle_bodies() -> void:
+	_stop_ends_in = -1
 	end_world_stop()
 	_end_speed()
 	_return_music()

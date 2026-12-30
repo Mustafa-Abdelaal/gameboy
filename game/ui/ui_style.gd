@@ -152,6 +152,15 @@ extends Resource
 @export var enter_slide: float
 @export var enter_wait_frames: int
 
+@export_group("Drift")  ## between the screens of the menu place (UiDrift)
+@export var drift_out_time: float
+@export var drift_slide: float
+@export var drift_list_delay: float  ## after the scene is changed: title and list
+@export var drift_side_delay: float  ## then the side columns
+@export var drift_hint_delay: float  ## then the key hints
+@export var drift_step: float  ## between two pieces of one group
+@export var drift_enter_time: float
+
 @export_group("Main menu")
 @export var hero_closeness: float  ## 1 is the whole body, more stands closer
 @export var hero_fade_from: float

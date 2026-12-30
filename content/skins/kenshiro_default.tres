@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/kenshiro/kenshiro_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/kenshiro_toon.tres" id="style_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/kenshiro.png" id="look_icon"]
+[ext_resource type="Resource" path="res://content/presentation/kenshiro_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -31,3 +32,4 @@ moments = {
 &"stagger_recover": &"imported/Shared_mydei_stagger_recover",
 &"victory": &"imported/Shared_mydei_victory"
 }
+skirt_physics = ExtResource("cloth")
