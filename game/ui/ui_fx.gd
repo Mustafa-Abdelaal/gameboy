@@ -48,7 +48,7 @@ static func stagger(container: Node, start_delay := 0.0) -> void:
 
 ## The controls slide in from `offset` pixels away, one after another. Safe for children of containers, and
 ## they can be used from the first moment. The first slow frames of a new screen are waited out.
-static func enter(nodes: Array, offset: Vector2, delay := 0.0) -> void:
+static func enter(nodes: Array, offset: Vector2, delay := 0.0, step := -1.0, time := -1.0) -> void:
 	var style := UiStyle.get_style()
 	for i in nodes.size():
 		var node: Control = nodes[i]
@@ -56,16 +56,16 @@ static func enter(nodes: Array, offset: Vector2, delay := 0.0) -> void:
 		node.offset_transform_enabled = true
 		node.offset_transform_visual_only = true
 		node.offset_transform_position = offset
-		_enter_one(node, delay + i * style.enter_step)
+		_enter_one(node, delay + i * (step if step >= 0.0 else style.enter_step),
+				time if time >= 0.0 else style.enter_time)
 
 
-static func _enter_one(node: Control, delay: float) -> void:
+static func _enter_one(node: Control, delay: float, time: float) -> void:
 	var tree := node.get_tree()
 	for i in UiStyle.get_style().enter_wait_frames:
 		await tree.process_frame
 	if not is_instance_valid(node) or not node.is_inside_tree():
 		return
-	var time := UiStyle.get_style().enter_time
 	var t := node.create_tween().set_parallel(true).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, "modulate:a", 1.0, time / 2.0).set_delay(delay)
 	t.tween_property(node, "offset_transform_position", Vector2.ZERO, time).set_delay(delay)

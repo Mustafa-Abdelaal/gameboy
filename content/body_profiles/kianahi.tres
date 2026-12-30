@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_jjuup"]
+
+[resource]
+script = ExtResource("1_jjuup")
+id = &"kianahi"
+model_scene = "res://assets/characters/kianahi/kianahi_model.tscn"
+height = 1.804
+hips_height = 1.004
+hip_joint_height = 0.949
+ankle_height = 0.126
+leg_length = 0.8260000000000001
+arm_length = 0.463
+hand_length = 0.161
+shoulder_width = 0.25
+hip_width = 0.166
+torso_length = 0.454
+head_height = 0.34800000000000003
+floor_offset = 0.137
+body_type = &"slim"

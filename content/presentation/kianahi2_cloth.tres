@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"kianahi2_ponytail_07_JNT", "gravity": 0.35, "radius": 0.03, "root": &"kianahi2_ponytail_01_JNT", "stiffness": 0.7
+}, {
+"drag": 0.4, "end": &"kianahi2_tail_l_04_JNT", "gravity": 0.3, "radius": 0.02, "root": &"kianahi2_tail_l_01_JNT", "stiffness": 0.9
+}, {
+"drag": 0.4, "end": &"kianahi2_tail_r_04_JNT", "gravity": 0.3, "radius": 0.02, "root": &"kianahi2_tail_r_01_JNT", "stiffness": 0.9
+}, {
+"drag": 0.5, "end": &"kianahi2_wing_l_03_JNT", "gravity": 0, "radius": 0.01, "root": &"kianahi2_wing_l_01_JNT", "stiffness": 2.5
+}, {
+"drag": 0.5, "end": &"kianahi2_wing_r_03_JNT", "gravity": 0, "radius": 0.01, "root": &"kianahi2_wing_r_01_JNT", "stiffness": 2.5
+}, {
+"drag": 0.45, "end": &"kianahi2_ribbon_l_05_JNT", "gravity": 0.3, "radius": 0.02, "root": &"kianahi2_ribbon_l_01_JNT", "stiffness": 1.2
+}, {
+"drag": 0.45, "end": &"kianahi2_ribbon_r_05_JNT", "gravity": 0.3, "radius": 0.02, "root": &"kianahi2_ribbon_r_01_JNT", "stiffness": 1.2
+}, {
+"drag": 0.45, "end": &"kianahi2_cape_06_JNT", "gravity": 0.3, "radius": 0.02, "root": &"kianahi2_cape_01_JNT", "stiffness": 1.2
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.08
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.3, "offset": Vector3(0, 0.03, 0), "radius": 0.1
+}, {
+"bone": &"Spine", "height": 0.3, "offset": Vector3(0, 0.05, 0), "radius": 0.095
+}, {
+"bone": &"Chest", "height": 0.3, "offset": Vector3(0, 0.05, 0), "radius": 0.1
+}, {
+"bone": &"LeftUpperLeg", "height": 0.42, "offset": Vector3(0, 0.18, 0), "radius": 0.08
+}, {
+"bone": &"RightUpperLeg", "height": 0.42, "offset": Vector3(0, 0.18, 0), "radius": 0.08
+}, {
+"bone": &"LeftLowerLeg", "height": 0.42, "offset": Vector3(0, 0.2, 0), "radius": 0.055
+}, {
+"bone": &"RightLowerLeg", "height": 0.42, "offset": Vector3(0, 0.2, 0), "radius": 0.055
+}])
