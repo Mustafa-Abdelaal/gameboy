@@ -87,10 +87,21 @@ Details: "Reviewing a move" in `docs/testing.md`.
 - Saber's model already has our bone names: import its exported clips with `--source-profile saber` and **no** `--bonemap`.
 - No enemy can stun a hero yet. `pipeline/alice/stun/film.gd` films it in a real battle by calling `begin_stagger()` and `end_stagger()`; judge jumps from the pictures, not from bone positions (those miss the game's smoothing).
 
+### Breath in a held pose (all heroes)
+- A pose that stands dead still for half a second or more can get a breath without touching the clip: one row in `content/presentation/breath.tres`. Find the pose with `pipeline/breath/measure.gd`.
+- Don't add it to a clip that already breathes, or to one that never stops moving: two breaths at different speeds look like trembling.
+
 ### Alice, ultimate (last line)
 - A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
+
+**Shirou's light, Kanshou and Bakuya (30 December): three cuts with two blades.** Scripts: `pipeline/shirou/light/build.py` (data) and `two_blades.gd` (clip).
+- **A big enemy's own weapon can hang in front of the hero.** The flame_reaver's sword swings to the hero's right side, more so with a `brace` cue. Do not flip the camera: swing it past the hero during the leap and film the cuts from 0.5 to 0.9 m BEHIND him, still at his side. The weapon then hangs beyond him.
+- **Ready-made hit sparks sit at 72% of the enemy's height,** on a 4 m boss that is above the picture. For blades use a small scene of your own with `attach = 1` and an offset at the height of the cut (`cut_spark`).
+- **A white weapon looks black from its shaded side** with the traced-weapon shader: give its look a light `shade_color`. And no coloured lamp in the hand: `glint_snap` painted his whole suit green (`trace_flash` is the same star without the lamp).
+- **Keying two blades straight on the idle works without `move.sh try`:** give the hand's way and the blade's way per frame, let the blade trail the arm by about 45 degrees and stop the wrist at 54 degrees; asking for more bent it to 110.
+- **A camera move must also be listed in `content/presentation/camera/camera_rig.tres`,** or the cue is skipped with only a warning. A crit's black and white drawing hides a drawn X: `no_impact_drawing = true` in the timeline.
 
 **Jotaro's ultimate, The World (30 December): stopped time, a stand that fights, one script.** `pipeline/jotaro/ultimate/build.py` writes all of it but the clips.
 - **A companion's lines keep time only in a timeline of 30 a second** (`fps = 30`). At 60 his punches drift away from the sounds and the content check complains.
@@ -259,3 +270,5 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Light for any hero:** `welt_silhouette_plate.gdshader` reads the depth picture (how far each point is). It makes the hero a dark figure with a coloured edge, darkens the arena 3 pictures before the blow, then throws the blast's colour on ground, enemy and hero. Copy it for Madara or Archer.
 - **Slow processor route:** `CAPTURE_GPU=0 CAPTURE_RES=640x360 tools/move_video.sh ...` films a whole 12 s move in about 4 minutes, plus the waiting line. The film file still plays at true speed, so judge timing, cuts and light from it as usual. Don't judge smoothness finer than 30 pictures a second, or sharpness. Read one sheet at 0.15 s steps, then every single picture around each hit and cut: only that shows a blow that comes too early.
 - **Put ours beside the reference at matching moments, not equal seconds** (`pipeline/welt/ultimate/sheet.py pair`). It showed at once what the single sheets hid: colours too pale, arena too bright, camera too far away at the end.
+
+- **Star Rail map clips (`Adv_Ani_*`), 30 December.** `Run` and `RunStop_L/R` hold no body motion in our exports (hair, coat and face only; checked on Welt and Archer). `Idle_Show` does hold the body, but importing it today keys the extra bones' positions in the wrong axes (bent thin limbs, a beam out of the head): drop every position and scale track except the hips' (`pipeline/welt/victory_clip.gd`).

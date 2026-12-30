@@ -3,7 +3,7 @@
 # No effects, no display, invisible, the same every time. The scene is game/dev/cloth_bench.tscn.
 #
 # Usage: tools/cloth_film.sh <out.avi> [--hero=madara] [--fps=30|60] [--seconds=20] [--cloth=<other settings .tres>]
-#                            [--parts=idle,head,stop,turn,travel] [--clips=<clip>,<clip>] [--slow=0.25]
+#                            [--parts=idle,head,stop,turn,travel] [--clips=<clip>,<clip>] [--slow=0.25] [--breath=0]
 #        tools/cloth_film.sh --table=<out.csv> [--rate=30|60|live|jitter] [the same options]
 #   The film also becomes a small MP4 beside it. The table (no picture, a few seconds) holds how far every chain swings;
 #   rate "live" is the real clock, "jitter" uneven pictures. tools/cloth_table.py compares tables.

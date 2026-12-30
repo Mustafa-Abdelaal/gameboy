@@ -82,7 +82,8 @@ func _begin(old: Control, back: bool) -> void:
 	old.offset_transform_enabled = true
 	old.offset_transform_visual_only = true
 	set_process(true)
-	AudioHub.play(get_tree(), &"ui_screen")
+	AudioHub.play(get_tree(), &"ui_back" if back else &"ui_screen")
+	AudioHub.get_hub(get_tree()).dip_music(true)
 
 
 func _stop() -> void:
@@ -116,6 +117,7 @@ func _process(delta: float) -> void:
 			if current != null and current.get_instance_id() != _old_id:
 				_passed = 0.0
 				_phase = Phase.IN
+				AudioHub.get_hub(get_tree()).dip_music(false)
 				_block.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				if _action.is_valid():  # asked for while the scene changed
 					_begin(current as Control, _back)

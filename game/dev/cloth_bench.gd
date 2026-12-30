@@ -4,6 +4,7 @@ extends Node3D
 ##   --hero=madara  --cloth=<res:// or absolute path of other cloth settings>  --parts=idle,head,stop,turn,travel
 ##   --clips=<clip>,<clip>   plays these clips instead of the parts (after them when --parts is given too)  --slow=0.25  the fighter's own clock
 ##   --table=<csv>  writes how far every chain is from its pose without springs, picture by picture
+##   --breath=0     without the breathing layer (BreathLayer), 0.5 = at half strength
 ##   --jitter=1     uneven pictures, as in a stuttering live game (only for --table)
 
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
@@ -50,6 +51,9 @@ func _ready() -> void:
 	add_child(_view)
 	_view.setup(Combatant.from_character(hero, 0), battle)
 	_view.place(Vector3.ZERO, Vector3.BACK)
+	if _args.has("breath") and _view._breath != null:
+		_view._breath.data = _view._breath.data.duplicate()
+		_view._breath.data.strength = float(_args["breath"])
 	var skeleton := _view._skeleton
 	_mover.head = HeadLook.head_bone_in(skeleton, HEAD_LOOK)
 	_mover.to_body = Transform3D(Basis(Vector3.UP, PI)) * _view.global_transform.affine_inverse() * skeleton.global_transform

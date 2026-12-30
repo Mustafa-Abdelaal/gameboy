@@ -164,7 +164,7 @@ Swap all of these **together with slice 8**, not before: the old ultimate needs 
 
 | Slice | Files | Done when |
 |---|---|---|
-| 1. The three props | `pipeline/gintoki/`, `content/presentation/props/gintoki_parfait.tscn`, `gintoki_scooter.tscn`, `gintoki_jump.tscn` | A still shows each beside him in the right size (scooter about 1.8 m long, cup about 0.2 m high), with its own picture on it |
+| 1. The three props (done) | `pipeline/gintoki/`, `content/presentation/props/gintoki_parfait.tscn`, `gintoki_scooter.tscn`, `gintoki_jump.tscn` | A still shows each beside him in the right size (scooter about 1.8 m long, cup about 0.2 m high), with its own picture on it |
 | 2. Two new ways to place a prop: carried, and parked under the hero | `prop_player.gd`, `prop_path.gd`, `prop_cue_config.gd`, `prop_cues.tres`, their tests | A test shows a carried prop stays upright and doesn't turn, a parked one stands on the floor; every other hero's props move as before |
 | 3. Basic with the parfait | `content/presentation/timelines/gintoki_basic.tres`, the basic's form | In the film the cup is in his hand and never tips; the cut looks as before |
 | 4. Light with the click | the light's form and clip, one sheath sound | The blade is home on the frame of the first cut, and you hear the click just before the cut |
@@ -172,6 +172,8 @@ Swap all of these **together with slice 8**, not before: the old ultimate needs 
 | 6. The sitting pose | one new clip, its form | A still beside the scooter: he sits on it, not in it, and his hands hold the magazine |
 | 7. The ring | one new preset in `content/presentation/fx_presets/` | A film from above shows it being drawn, then opening under four enemies |
 | 8. The ultimate | first its **new shot card** `Gintoki_Ultimate_WhiteDemon`, then clip, camera, light, timeline, voice rows | The card has no FAIL line; the film is 8.0 s long, the first and last picture match, the blow falls on 国 ("country") |
+
+**Slice 1 is done:** use `parfait`, `scooter` or `jump` as the name in a `prop` cue (size 1 is real size; the verb `open` opens the magazine); origins and directions are in `pipeline/gintoki/props/README.md`.
 
 What waits for what: 4 and 5 can go at once. 3 needs 1 and 2. 8 needs 1, 2, 6 and 7. Slices 1, 2, 4, 5 and 7 can run side by side;
 6 needs the scooter of slice 1.

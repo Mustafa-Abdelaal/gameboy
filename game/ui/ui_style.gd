@@ -29,7 +29,6 @@ extends Resource
 @export var fade_time := 0.18
 
 @export_group("Dialogs")
-@export var dialog_dim: Color
 @export var dialog_width: float
 @export var dialog_padding: float
 @export var dialog_gap: int
@@ -46,7 +45,6 @@ extends Resource
 @export var dialog_close_time: float  ## the dark shape snapping shut after its pop-up is gone
 @export var dialog_side_color: Color
 @export var dialog_side_width: float  ## of the sheet from the left (pause), at half its height
-@export var dialog_side_dim: Color  ## lighter than dialog_dim: the battle stays in sight behind it
 @export var pause_title_size: int
 @export var pause_row_height: float
 
@@ -182,3 +180,15 @@ static func get_style() -> UiStyle:
 	if _cached == null:
 		_cached = load(PATH) as UiStyle
 	return _cached
+
+@export_group("Key hints")
+@export var hint_size: int  ## the keys and their words
+@export var hint_gap: int  ## between two pairs
+
+@export_group("Behind a pop-up")
+@export var blur_level: float  ## which smaller copy of the picture is read: higher is blurrier
+@export var blur_spread: float  ## pixels between the nine points that are averaged
+@export var blur_mix: float  ## 0 to 1: how much of bg_top is mixed in
+
+@export_group("Start of the game")
+@export var first_fade_time: float  ## the first picture comes up from black

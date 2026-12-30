@@ -201,9 +201,7 @@ func _build_panel() -> void:
 	var hints := KeyHints.new()
 	hints.keyboard_text = "Space  wear      Esc  cancel"
 	hints.gamepad_text = "A  wear      B  cancel"
-	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hints.add_theme_font_size_override("font_size", _config.caption_font_size)
-	hints.add_theme_color_override("font_color", UiStyle.get_style().text_dim)
+	hints.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(hints)
 
 
@@ -218,7 +216,7 @@ func _label(box: Control, text: String, size_px: int) -> Label:
 func _button(box: Control, text: String, what: Callable) -> void:
 	var button := Button.new()
 	button.text = text
-	button.theme_type_variation = &"SlantButton"
+	button.theme_type_variation = &"SlantButtonMain" if text == "Wear" else &"SlantButton"
 	button.focus_mode = Control.FOCUS_NONE  # keys and gamepad wear or cancel directly
 	button.custom_minimum_size.y = _config.button_height
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
