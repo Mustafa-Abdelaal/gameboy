@@ -436,3 +436,7 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U7 run 1 (30 December), jobs 1, 2, 3 and 9. Job 1: the word crosses the middle with a white line, then the sheet, rows from
+  0.85 s, buttons from 1.25 s. Job 2: 0.8 s of grey (`LightingDirector.set_grey`), quiet music and a camera 0.6 m further back
+  (`CameraDirector.stand_back`, new). Job 3: the rows under the word got lower (42 px) so four heroes of 84 px fit in 1080.
+  Job 9: the cards are cut square (not leaning), with the status pictures as reward icons; Rest and max HP share one picture.

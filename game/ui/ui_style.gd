@@ -192,3 +192,46 @@ static func get_style() -> UiStyle:
 
 @export_group("Start of the game")
 @export var first_fade_time: float  ## the first picture comes up from black
+
+@export_group("A battle won and lost")
+@export var result_word_appear: float
+@export var result_word_grow: float  ## how big VICTORY starts
+@export var result_word_shrink_time: float
+@export var result_word_move_at: float  ## when it leaves the middle for its place
+@export var result_word_move_time: float
+@export var result_streak_run: float  ## the line of light has crossed the screen
+@export var result_streak_gone: float
+@export var result_streak_height: float
+@export var result_rows_at_won: float
+@export var result_row_step_won: float  ## between two rows, won or lost
+@export var result_buttons_at: float  ## the buttons of a won battle
+@export var result_rows_at_lost: float
+@export var result_defeat_fade: float  ## DEFEAT fading in
+@export var result_defeat_color: Color
+@export var result_defeat_echo: Color
+@export var result_echo_alpha: float
+@export var defeat_time: float  ## the colours drain before the panel
+@export var defeat_grey: float  ## the share of colour taken away
+@export var defeat_back: float  ## metres the camera steps back
+@export var defeat_hud_fade: float
+
+@export_group("Choices in battle")  ## "who steps in" and the wave's reward (BattleChoice)
+@export var choice_card_size: Vector2
+@export var choice_gap: int
+@export var choice_heading_size: int
+@export var choice_title_size: int
+@export var choice_text_size: int
+@export var choice_padding: int  ## inside the band, above and below; inside a card
+@export var choice_picture_size: float
+@export var choice_hp_size: Vector2  ## the HP bar on a hero's card
+@export var choice_hp_color: Color
+@export var choice_card_color: Color
+@export var choice_frame_width: int
+@export var choice_in_step: float
+@export var choice_in_time: float
+@export var choice_rise: float
+@export var choice_grow: float  ## the chosen card
+@export var choice_grow_time: float
+@export var choice_bright: float
+@export var choice_dim: float  ## the brightness of the cards not chosen
+@export var choice_reward_icons: Dictionary[String, Texture2D]  ## by what a reward changes

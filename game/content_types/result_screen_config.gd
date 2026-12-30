@@ -37,6 +37,17 @@ extends Resource
 @export var number_band_color: Color
 
 @export_group("Top hero")
+@export var title_height: float  ## room for the stamped word
+@export var line_height: float  ## a row with a name and a number
+@export var hero_name_width: float  ## a longer name is drawn smaller
+@export var bar_height: float
+@export var bar_color: Color
+@export var bar_back_color: Color
+@export var fallen_bar_color: Color
+## Rows that fit down the sheet. With a back row the ones who dealt the most are listed.
+@export var hero_rows := 0
+@export var fallen_shade: float  ## how bright a fallen hero's grey picture is
+@export var best_line_width: float
 @export var portrait_size: float
 @export var hero_card_color: Color
 @export var hero_card_gap: int
