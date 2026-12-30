@@ -159,7 +159,10 @@ All files are in `inbox/Sonic/references/voice/`, times in seconds.
 **Cut on 2026-12-30:** all 16 lines of the two tables below (10 Sonic, 6 Shadow), in `assets/audio/sonic/voice/`, by
 `pipeline/sonic/voice/build.py`. Their data is in `content/audio/sounds/sonic.tres` and `content/audio/subtitles/sonic.tres`.
 Nothing plays them yet: Sonic has no skin, moves or timelines to ask for them.
-The cuts have **not** been checked with speech recognition yet: run `ears.py` on `assets/audio/sonic/voice/*.wav`. The times of the
+**Checked with speech recognition on 2026-12-30** (`ears.py`): 13 of the 16 cuts came back as the words in the tables, all 6 Shadow
+lines among them. Three to listen to first: the splash line 「決めてやる！」 is followed by about 2 seconds of shouting in the same file;
+the ring line was heard as 「また遊んであるぜ」, one sound away from what we wrote; "Ouch" (0.2 s) was not recognised. The heavy has a
+pause of 0.8 s in the middle (0.98 to 1.82 s). The times of the
 basic, light and other Smash lines sit in the pauses; the heavy and all Shadow cuts are rough (there are no clean pauses).
 
 **Effect sounds:** 27 files from Sonic Adventure 2 in `assets/audio/sonic/sfx/` (`pipeline/sonic/sounds.py`). The names were picked
