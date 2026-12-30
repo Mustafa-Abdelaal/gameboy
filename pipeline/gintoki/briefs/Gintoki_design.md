@@ -96,7 +96,7 @@ punches them out of the air and sends them far."
 
 **Where it comes from:** three things fans know. The arms-back run is another Jump comic's, and Gintama has made fun of Naruto in many
 episodes. The kick is how he really fights: in the rooftop duel (episode 9) he kicks Hijikata while the blade misses him by a hair.
-The punch is the bare-fist end of his fight with Takasugi (anime episodes 304 and 305, manga Lessons 514 to 521): shoulder first, a
+The punch is from the bare-fist part of his fight with Takasugi (anime episodes 304 and 305, manga Lessons 514 to 521): shoulder first, a
 long wind-up, and the fist stays in the hit.
 
 **What happens.** He comes in low, arms straight back, deadly serious about it. Left open hand: the enemy leans away. Right open hand:
@@ -155,7 +155,7 @@ comic pages, and lazy, deadly, lazy as the shape.
 
 - **The dash, the leap and the blow from above that breaks the floor are gone.** Phainon's heavy is a leap and an overhead slam into the
   floor, and Saber has the overhead chop. This one never leaves its spot; the enemies are reached by the ring.
-- **It is now about something.** The old one showed that he is strong. This one says why he fights, in his most quoted line.
+- **It is now about something.** The old one showed that he is strong. This one says why he fights, in one of his best-known lines.
 - **No invented words.** "That was this week's issue." and the sigh were made by our voice model. All three lines are now real
   recordings of his actor, and the "Jump" and "busy" lines frame the joke by themselves.
 - **He starts on the scooter** instead of scratching his head. The model came with that scooter; it was left out when he was imported.
