@@ -133,7 +133,6 @@ N | -192 | layer_lattice_chime | the whole book stands
 N | -146 | layer_lattice_hum | the spark
 N | -138 | ultimate_charge | it climbs
 N | -98 | welt_lattice_gather | the world feeds it
-N | -62 | layer_lattice_suck | the last breath in
 N | -56 | alice_vo_ult_end | "...The end.", in the silence, as her palm goes down
 N | -22 | mydei_layer_heat_rise | the fall
 N | 0 | alice_stamp | the stamp

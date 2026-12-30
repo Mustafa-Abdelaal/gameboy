@@ -34,6 +34,20 @@ static func keep_focus(controls: Array) -> void:
 		control.focus_neighbor_right = control.get_path()
 
 
+## Left and right go round a row of `controls`; up and down stay put.
+static func keep_focus_row(controls: Array) -> void:
+	for i in controls.size():
+		var control: Control = controls[i]
+		var before: NodePath = (controls[i - 1] as Control).get_path()  # -1 is the last one
+		var after: NodePath = (controls[(i + 1) % controls.size()] as Control).get_path()
+		control.focus_neighbor_left = before
+		control.focus_previous = before
+		control.focus_neighbor_right = after
+		control.focus_next = after
+		control.focus_neighbor_top = control.get_path()
+		control.focus_neighbor_bottom = control.get_path()
+
+
 ## Straight to `path` with no sweep: the way into a battle, which breaks the last picture of the screen
 ## itself (BattleEntry's glass). After a sweep there would only be a dark screen left to break.
 static func cut(tree: SceneTree, path: String) -> void:

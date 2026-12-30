@@ -40,6 +40,7 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String, center: 
 	set_meta("no_fx", true)  # this button animates itself
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
 		add_theme_stylebox_override(state, StyleBoxEmpty.new())  # _draw() draws the round shape
+	UiFx.press_on(self)
 	_icon = Icon.new()
 	_icon.setup(hud, glyph)
 	add_child(_icon)
