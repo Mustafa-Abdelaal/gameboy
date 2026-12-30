@@ -141,8 +141,10 @@ func test_springs_are_the_last_bone_helper() -> void:
 	var look := LookAtModifier3D.new()
 	view._add_bone_helper(skel, look, &"look_at")
 	var mods: Array[Node] = skel.get_children().filter(func(c: Node) -> bool: return c is SkeletonModifier3D)
-	assert_str(String(mods[-1].name)).is_equal("SkirtPhysics")
-	assert_bool(mods.find(look) < mods.size() - 1).is_true()
+	# Only the cloth's own turn limit may follow the springs (a hero with `max_turn_speed` in his cloth file).
+	var after := mods.slice(mods.find(view._cloth_sim) + 1).map(func(c: Node) -> String: return String(c.name))
+	assert_array(after).is_equal(["ClothTurnLimit"])
+	assert_bool(mods.find(look) < mods.find(view._cloth_sim)).is_true()
 
 
 func test_the_clock_leaves_a_finished_movement_tween_alone() -> void:

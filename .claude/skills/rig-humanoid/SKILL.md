@@ -9,7 +9,11 @@ description: Turn a static humanoid 3D model (no skeleton) into one that can pla
 
 **Rigging** = adding a skeleton (bones) to a mesh and telling each vertex which bones move it (skin weights). Without it nothing can animate. A model is already rigged if it has a skin or skeleton; open it in Godot and look for a `Skeleton3D` node, or read the .glb's JSON header and count its `skins` (a rigged model has at least one) and `animations`.
 
-There is no reliable one-click script for this. A good result needs a person to place a few joints. The least-effort route that works:
+**Without Mixamo's website:** `tools/blender/rig_humanoid.py <id>` builds the skeleton, the skin weights and the hair and cloth bones
+in Blender from a small recipe, `pipeline/<id>/rig.json`. An agent can do all of it. Steps: "Without the website" in
+`.claude/skills/character-pipeline/SKILL.md`. Use it when nobody can log in, or when the model has hair or cloth that must swing.
+
+The older route, where a person places a few joints on the website:
 
 ## The route
 Scripts (run from the repo root, relative paths, Blender found by `tools/blender/run_blender.sh`; regression test: `tools/pipeline/blender_pipeline_test.sh`):

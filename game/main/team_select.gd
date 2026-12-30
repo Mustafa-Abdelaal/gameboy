@@ -24,7 +24,7 @@ var _chosen_place := -1  # the place the player selected; -1 = the first empty f
 var _shown: CharacterData
 var _hub: AudioHub
 var _picker: LookPicker
-var _backdrop: MenuBackdrop
+var _place: MenuPlace
 var _quiet := true  # focus set by the screen itself makes no sound
 var _leaving := false
 var _read_ahead_at := Timer.new()
@@ -52,7 +52,10 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
 func _ready() -> void:
 	UiTheme.apply(self, false)  # the wipe between screens opens on a finished background
-	_backdrop = UiTheme.swap_background(self)
+	_place = UiTheme.swap_place(self)
+	_view.place = _place
+	_view.place_index = MenuPlaceConfig.get_config().hero_place
+	_place.claim(self, &"pick", _view.place_index)
 	_view.swaps = true
 	_view.closeness = _config.stage_closeness
 	_read_ahead_at.one_shot = true
@@ -101,7 +104,8 @@ func _ready() -> void:
 	_focus_first()
 	for i in _roster.heroes().size():
 		UiFx.pop_in(_roster.tile(_roster.heroes()[i].id), minf(i * _config.pop_stagger, _config.pop_total))
-	UiFx.enter([_chips, _chip_name, _battle, _info, _looks, $Places, _start], Vector2(UiStyle.get_style().enter_slide, 0.0))
+	UiDrift.arrive([$Title, _back, _roster], [_chips, _chip_name, _battle, _info, _looks, $Places, _start],
+			[_hints], Vector2(UiStyle.get_style().enter_slide, 0.0))
 	_quiet = false
 
 
@@ -336,8 +340,7 @@ func _set_place(hero: CharacterData) -> void:
 	var color := UiStyle.get_style().backdrop_tint
 	if not hero.elements.is_empty():
 		color = color.lerp(AttributeIcons.get_icons().colour_of(hero.elements[0]), _config.backdrop_share)
-	_backdrop.set_tint(color)
-	_backdrop.nudge(side)
+	_place.set_tint(color)
 
 
 func _on_highlighted(hero: CharacterData) -> void:
@@ -430,6 +433,9 @@ func _focus_first() -> void:
 		if arg.begins_with(HOVER_ARG):
 			_roster.focus_hero(StringName(arg.trim_prefix(HOVER_ARG)))
 			return
+	for hero in picked:  # the hero who stands in the place stays
+		if hero.id == _place.standing(_view.place_index):
+			first = hero.id
 	_roster.focus_hero(first)
 	if _front_full():
 		_start.grab_focus()

@@ -1,0 +1,478 @@
+{
+ "about": "Kiana, black dress. Positions: metres, x her left, y behind, z up (tools/blender/rig_humanoid.py explains every key).",
+ "joints": {
+  "Hips": [
+   0,
+   -0.07,
+   1.0
+  ],
+  "Spine": [
+   0,
+   -0.082,
+   1.075
+  ],
+  "Spine1": [
+   0,
+   -0.095,
+   1.165
+  ],
+  "Spine2": [
+   0,
+   -0.08,
+   1.265
+  ],
+  "Neck": [
+   0,
+   -0.025,
+   1.452
+  ],
+  "Head": [
+   0,
+   -0.03,
+   1.535
+  ],
+  "HeadTop_End": [
+   0,
+   -0.04,
+   1.75
+  ],
+  "LeftShoulder": [
+   0.032,
+   -0.028,
+   1.42
+  ],
+  "LeftArm": [
+   0.125,
+   -0.03,
+   1.402
+  ],
+  "LeftForeArm": [
+   0.303,
+   -0.021,
+   1.249
+  ],
+  "LeftHand": [
+   0.488,
+   -0.026,
+   1.116
+  ],
+  "LeftUpLeg": [
+   0.083,
+   -0.075,
+   0.945
+  ],
+  "LeftLeg": [
+   0.087,
+   -0.03,
+   0.585
+  ],
+  "LeftFoot": [
+   0.092,
+   0.022,
+   0.125
+  ],
+  "LeftToeBase": [
+   0.092,
+   -0.07,
+   0.03
+  ],
+  "LeftToe_End": [
+   0.092,
+   -0.13,
+   0.02
+  ],
+  "LeftHandIndex": [
+   [
+    0.552,
+    -0.049,
+    1.053
+   ],
+   [
+    0.5826,
+    -0.0486,
+    1.035
+   ],
+   [
+    0.6072,
+    -0.0483,
+    1.0206
+   ],
+   [
+    0.6286,
+    -0.048,
+    1.008
+   ]
+  ],
+  "LeftHandMiddle": [
+   [
+    0.555,
+    -0.029,
+    1.056
+   ],
+   [
+    0.5878,
+    -0.0278,
+    1.0336
+   ],
+   [
+    0.614,
+    -0.0268,
+    1.0157
+   ],
+   [
+    0.637,
+    -0.026,
+    1.0
+   ]
+  ],
+  "LeftHandRing": [
+   [
+    0.551,
+    -0.008,
+    1.055
+   ],
+   [
+    0.5814,
+    -0.0072,
+    1.0342
+   ],
+   [
+    0.6057,
+    -0.0066,
+    1.0176
+   ],
+   [
+    0.627,
+    -0.006,
+    1.003
+   ]
+  ],
+  "LeftHandPinky": [
+   [
+    0.538,
+    0.008,
+    1.058
+   ],
+   [
+    0.5596,
+    0.008,
+    1.0404
+   ],
+   [
+    0.5769,
+    0.008,
+    1.0263
+   ],
+   [
+    0.592,
+    0.008,
+    1.014
+   ]
+  ],
+  "LeftHandThumb": [
+   [
+    0.508,
+    -0.054,
+    1.078
+   ],
+   [
+    0.527,
+    -0.069,
+    1.048
+   ],
+   [
+    0.548,
+    -0.078,
+    1.03
+   ],
+   [
+    0.565,
+    -0.086,
+    1.015
+   ]
+  ]
+ },
+ "body_pieces": [
+  3,
+  6,
+  17,
+  21,
+  25
+ ],
+ "cuts": [
+  {
+   "axis": "x",
+   "at": 0,
+   "below": 0.88
+  }
+ ],
+ "spread": 1.0,
+ "bone_pull": {
+  "LeftShoulder": 1.5,
+  "RightShoulder": 1.5,
+  "Neck": 1.1,
+  "LeftArm": 1.15,
+  "RightArm": 1.15
+ },
+ "smooth": 3,
+ "chains": {
+  "kianahi_ponytail": {
+   "parent": "Head",
+   "bones": 7,
+   "path": [
+    [
+     0,
+     0.1,
+     1.7
+    ],
+    [
+     0,
+     0.135,
+     1.55
+    ],
+    [
+     0,
+     0.175,
+     1.42
+    ],
+    [
+     -0.005,
+     0.175,
+     1.18
+    ],
+    [
+     -0.01,
+     0.19,
+     1.02
+    ],
+    [
+     -0.02,
+     0.23,
+     0.85
+    ],
+    [
+     -0.05,
+     0.21,
+     0.7
+    ],
+    [
+     -0.08,
+     0.18,
+     0.58
+    ]
+   ]
+  },
+  "kianahi_cloak_l": {
+   "parent": "Hips",
+   "bones": 4,
+   "mirror": "kianahi_cloak_r",
+   "path": [
+    [
+     0.05,
+     -0.01,
+     1.08
+    ],
+    [
+     0.12,
+     0.03,
+     0.9
+    ],
+    [
+     0.16,
+     0.11,
+     0.72
+    ],
+    [
+     0.22,
+     0.18,
+     0.53
+    ]
+   ]
+  }
+ },
+ "rules": [
+  {
+   "pieces": [
+    17
+   ],
+   "box": [
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     1.1
+    ]
+   ],
+   "smooth": 25
+  },
+  {
+   "pieces": [
+    17,
+    19
+   ],
+   "box": [
+    [
+     null,
+     null,
+     1.24
+    ],
+    [
+     null,
+     null,
+     null
+    ]
+   ],
+   "replace": {
+    "LeftForeArm": "LeftArm",
+    "RightForeArm": "RightArm"
+   }
+  },
+  {
+   "pieces": [
+    4,
+    18,
+    26
+   ],
+   "stiff": true
+  },
+  {
+   "pieces": [
+    6
+   ],
+   "box": [
+    [
+     -0.17,
+     null,
+     0.93
+    ],
+    [
+     0.17,
+     null,
+     1.25
+    ]
+   ],
+   "like": [
+    17
+   ],
+   "fade": 0.05,
+   "inset": 0.007
+  },
+  {
+   "pieces": [
+    14
+   ],
+   "like": [
+    17
+   ]
+  },
+  {
+   "pieces": [
+    0,
+    1,
+    2,
+    5,
+    7,
+    8,
+    9,
+    13,
+    15,
+    20
+   ],
+   "bone": "Head"
+  },
+  {
+   "pieces": [
+    10,
+    11,
+    12,
+    16
+   ],
+   "bone": "Spine2"
+  },
+  {
+   "pieces": [
+    24
+   ],
+   "chains": [
+    "kianahi_ponytail"
+   ]
+  },
+  {
+   "pieces": [
+    22
+   ],
+   "chains": [
+    "kianahi_cloak_l",
+    "kianahi_cloak_r"
+   ],
+   "top": "body",
+   "smooth": 3
+  }
+ ],
+ "colours": {
+  "23": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "names": {
+  "0": "kianahi_mouth_a",
+  "1": "kianahi_hair_cap",
+  "2": "kianahi_bow",
+  "3": "kianahi_arms",
+  "4": "kianahi_buckles_a",
+  "5": "kianahi_mouth_b",
+  "6": "kianahi_body",
+  "7": "kianahi_lashes_brows",
+  "8": "kianahi_eye_sockets",
+  "9": "kianahi_iris",
+  "10": "kianahi_back_ornament",
+  "11": "kianahi_feathers_a",
+  "12": "kianahi_feathers_b",
+  "13": "kianahi_face",
+  "14": "kianahi_belt",
+  "15": "kianahi_mouth_c",
+  "16": "kianahi_cords",
+  "17": "kianahi_dress",
+  "18": "kianahi_epaulette",
+  "19": "kianahi_frills",
+  "20": "kianahi_eye_whites",
+  "21": "kianahi_thigh",
+  "22": "kianahi_cloak",
+  "23": "kianahi_under",
+  "24": "kianahi_hair_ponytail",
+  "25": "kianahi_boots",
+  "26": "kianahi_buckles_b"
+ },
+ "hide": [
+  {
+   "pieces": [
+    6,
+    21,
+    23
+   ],
+   "box": [
+    [
+     null,
+     null,
+     0.8
+    ],
+    [
+     null,
+     null,
+     1.4
+    ]
+   ],
+   "under": [
+    17
+   ],
+   "within": 0.05,
+   "rings": 1
+  }
+ ]
+}

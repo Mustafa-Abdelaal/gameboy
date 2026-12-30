@@ -25,6 +25,7 @@ func _run() -> void:
 	registry.load_all(ResourceLoader.CACHE_MODE_IGNORE)
 	var problems := ContentValidator.validate(registry.all_resources())
 	problems.append_array(_look_problems(registry))
+	problems.append_array(_menu_place_problems())
 	problems.append_array(await _floor_problems(registry))
 	for path in registry.failed_paths:
 		problems.append("could not load %s" % path)
@@ -35,6 +36,26 @@ func _run() -> void:
 	print("validate_content: %d files checked, %d problems" % [
 		registry.all_resources().size() + registry.failed_paths.size(), problems.size()])
 	quit(1 if problems.size() > 0 else 0)
+
+
+## The place behind the menus: times above 0, four places to stand, every camera spot.
+func _menu_place_problems() -> Array[String]:
+	var out: Array[String] = []
+	var c := load(MenuPlaceConfig.PATH) as MenuPlaceConfig
+	if c == null:
+		return ["%s is not a MenuPlaceConfig" % MenuPlaceConfig.PATH]
+	for field: String in ["go_time", "back_time", "drift_time", "tint_time", "figure_up_time", "figure_fade_time",
+			"fov", "pool_metres", "sky_metres"]:
+		if float(c.get(field)) <= 0.0:
+			out.append("menu_place: %s must be above 0" % field)
+	if c.places.size() != 4:
+		out.append("menu_place: needs four places, has %d" % c.places.size())
+	if c.hero_place < 0 or c.hero_place >= c.places.size():
+		out.append("menu_place: hero_place is not one of the places")
+	for spot: StringName in [&"menu", &"pick", &"page", &"line_up"]:
+		if not c.spots.has(spot):
+			out.append("menu_place: no camera spot %s" % spot)
+	return out
 
 
 ## Every body profile that does not float: with its floor_offset applied, the soles in the first frame of the idle clip

@@ -50,7 +50,8 @@ The full page is `docs/research/results/32-motion-layers-audit.md`. In short:
   `SpringBoneSimulator3D` from a settings file per hero (`content/presentation/<hero>_cloth.tres`, type `skirt_physics_data.gd`). Madara
   has 22 chains (capes and hair). They freeze during a hit freeze and reset when a hero jumps to a new place. So the job is to **tune and
   complete** it, not to build it.
-- **What it lacks.** Swings carry over from one move into the next (no reset or settle between moves). Wind is 0 for everyone, so nothing
+- **What it lacks.** (As of the audit; MO2 and MO3 changed much of this, see below.) Swings carry over from one move into the next (no reset or
+  settle between moves). Wind is 0 for everyone, so nothing
   ever gets a push. Many chains are left rigid: Madara's armour plates, seven of Welt's coat chains and his hair, much of Archer's,
   Saber's and Gilgamesh's hair. An earlier study's advice was never built: a limit on how fast a chain may turn (so short hair can't flip
   over), and stiffness set by bone length. Nobody has compared the springs at 30 pictures a second, at 60, and in the live game.
@@ -60,13 +61,86 @@ The full page is `docs/research/results/32-motion-layers-audit.md`. In short:
   reworking it. The small route: one new "modifier" (code that adjusts bones after the clip) that adds the breathing clip, placed before the
   cloth step, and moved only by the fighter's own clock. Madara's idle already has breathing baked in, so the layer must not double it.
 
+## How to tune a hero's hair and cloth (learned on Madara, 30 December)
+
+Words used here: a *chain* is a row of bones the springs move (a lock of hair, one panel of a cape). A *joint* is one bone in it.
+
+1. **Measure before filming.** `tools/heavy.sh tools/cloth_film.sh --table=<out.csv> --rate=60 --hero=<hero>` runs the test room (stand, head
+   turn, sudden stop, body turn) without a picture in a few seconds. `python3 tools/cloth_table.py <csv> [<csv> ...]` prints per chain how
+   far it swings, how far it swings past its rest ("past"), and how far off its pose it hangs when still ("rest"). Put many settings in one
+   batch script and queue that once: the wait in the line costs far more than the runs. `--cloth=<file>` tries settings without touching
+   `content/`. Without `--table` the same command makes the film, and `--clips=<clip>,<clip>` plays a hero's own moves in the room.
+2. **Turn on `reference_rate = 60`.** Godot brakes a spring once per picture, so the same numbers swing far at 30 pictures a second and barely
+   at 144. With this setting `game/battle/cloth_pace.gd` works out the right numbers for each picture. At 60 nothing changes.
+   Heroes without the setting move exactly as before.
+3. **Which number does what.** `stiffness` sets how far the chain trails and how quickly it comes back. `drag` is the brake: lower swings past
+   its rest more. A short bone needs a higher stiffness than a long one for the same look. Raise both together: twice the stiffness needs
+   about 1.4 times the drag to keep the same swing past. Aim for 10 to 20 percent past, once.
+4. **A tip of one bone needs a direction.** For a chain of one bone, look in the model which way its hair points (`+z` or `-z` for Madara; his
+   right side is mirrored) and set `direction` and `length`. Without it the spring pulls towards a wrong point.
+5. **Look at "rest" first.** More than about 5 degrees means a body shape pushes the chain all the time. Make that chain's `radius` smaller,
+   or the shape slimmer. `pipeline/madara/cloth/measure.gd` prints how thick the body really is around each bone. Plates that lie right on
+   the body get `"collide": false`: the arm shape bent Madara's shoulder plates out of place until they had it.
+6. **Armour is stiff, not rigid.** Stiffness about twenty times that of a cape, drag 0.55, no gravity: 12 to 15 degrees in the sudden stop.
+7. **`max_turn_speed`** (degrees a second) is the safety net against flips. Keep it high enough that normal swings hardly touch it.
+8. **What the springs can't fix.** A clip that has its own hair movement baked in wins over them: Madara's ultimate does, and two of his face
+   locks (`hair_R12`, `hair_R15`) flip over inside that clip, 0.45 and 0.95 seconds in.
+
+## The settings that came with Welt (step MO3, 30 December)
+
+Both sit in the hero's `_cloth.tres`, both are 0 (off) for every hero whose file doesn't name them, and both need `reference_rate` above 0
+and `center = &"character"`. The content check says so when they don't.
+
+- **`top_speed`** (metres a second): the fastest movement of the body that the cloth feels. Anything faster takes the cloth along unmoved.
+  Start at 3 (both heroes use it). At 5 the front of Madara's skirt still flared to his hip after the leap; at 2 a sudden stop looks tame.
+  Why it exists: Madara's capes flew up "when he switched to the idle". The switch was innocent. The last quarter second of his basic
+  holds the leap home, at 19 metres a second, and the cape was still up when the idle began. So nothing settles or resets between moves:
+  the cloth just never takes in a leap that no real coat would follow. The cape moves 10 cm there now; it was 40 cm.
+- **`travel_share`** (0 to 1): how much of the hero's own walk or dash across the stage the cloth feels. 0 is as before: the coat hangs still
+  while he runs. 0.25 is right for both heroes so far. In the test dash the cape trails 11 cm at 0.25 and 20 cm at 0.5. A teleport is far
+  above `top_speed`, so it never flings anything.
+- **A push on the cloth** was there already: the cue `gust` in a move's timeline. `name` is `away`, `toward` or `up` (`up` for a landing),
+  `amount` the strength, `frames` how long, `who` whose cloth. It waits in a hit freeze and runs slower in slow motion (now tested). The
+  strength of 1.0 and the limits are in `content/presentation/stage_cues.tres`. 36 timelines use it, so nothing new was added.
+- **Stiffness by bone length was left out, on purpose.** How far a chain trails depends on stiffness and drag, not on length; only how
+  quickly it swings depends on both. One rule would need another factor for every material (hair, coat, plate), and then it saves nothing
+  over writing the number. Start from this table instead:
+
+| What | stiffness | drag | gravity |
+|---|---|---|---|
+| Wide cape (Madara) | 0.8 to 1.0 | 0.2 to 0.24 | 0.3 |
+| Coat panel (Welt) | 6.0 | 0.52 | 0.1 |
+| Coat's back piece (Welt) | 5.0 | 0.5 | 0.25 |
+| Hair, two bones or more (Welt) | 2.8 | 0.48 | 0.02 |
+| Hair, one bone (Welt) | 3.2 | 0.5 | 0.02 |
+| Hair (Madara) | 1.4 (the mane), 3.0 to 4.5 (locks) | 0.3 (the mane), 0.42 to 0.48 | 0 to 0.05 |
+| Armour plate (Madara) | 22 to 26 | 0.55 | 0 |
+
+**What it costs.** Measured on Madara (27 chains, 60 bones), without a picture, in the editor's build of the engine: his skeleton alone
+takes 0.04 ms (thousandths of a second) per picture, Godot's springs add 0.01 ms, and our own step before the springs (`cloth_pace.gd`:
+the same look at every picture rate, travel, top speed) adds 0.28 ms, of which about 0.03 ms is new in MO3 (two runs, so roughly). So about 0.33 ms in all, out of the
+16.7 ms a picture may take at 60 a second. Four such heroes are about 1.3 ms. If that is ever too much, the step can move to compiled code.
+Measure again with `pipeline/madara/cloth/cost.gd`.
+
+**Lessons for the next heroes (step MO7).**
+
+1. Copy `welt_cloth.tres` and change bones, body shapes and numbers. No script needs a change. If one does, the shared part has a gap: say so.
+2. Heroes with clips from the original game already have coat and hair movement in the clip. The springs add lag on top, so start
+   stiffer than looks right in the test room. Welt's coat looked fine there at 1.6, but in his fast spin it rose level with his waist,
+   far above the original clip. At 6.0 it stays near the clip. Put the film next to a "before" film of the same clip.
+3. Look for leaps inside the clips first. A move that ends or begins with a jump back needs `top_speed`; no stiffness cures it.
+4. `top_speed` limits travel, not turning. A very fast spin still throws a coat out; `max_turn_speed` only slows the swing.
+5. Compare `--rate=60` with `30` and `jitter` once at the end. Welt trails equally far at all three; only at 30 his short hair stops without swinging past.
+6. A script started with `--script` can't use the game's class names (the engine compiles it before the game's shared objects exist):
+   `load()` what you need instead. See `pipeline/madara/cloth/cost.gd`.
+
 ## The steps
 
 | Step | What | Done when |
 |---|---|---|
 | MO1 | Audit | Done: `docs/research/results/32-motion-layers-audit.md` |
 | MO2 | Madara: a plain test scene (idle, head turn, sudden stop, body turn; fixed camera, no effects), then tune his 22 chains in it, give his armour plates a small stiff swing, add the turn-speed limit, and compare 30, 60 and live | A film shows hair and capes lagging and settling with one small overshoot, nothing passes through his body, nothing flips, and the three speeds look the same |
-| MO3 | The shared part: what happens between moves (settle, don't carry a wild swing over), a push that a move can give cloth (a blast, a landing), stiffness by bone length, tests. Then Welt as the second hero: his coat and hair, of which only one chain moves today | Welt works by editing his data file alone, and every existing test still passes |
+| MO3 | Done, see "The settings that came with Welt". The shared part: what happens between moves (settle, don't carry a wild swing over), a push that a move can give cloth (a blast, a landing), stiffness by bone length, tests. Then Welt as the second hero: his coat and hair, of which only one chain moves today | Welt works by editing his data file alone, and every existing test still passes |
 | MO4 | The breathing and posture layer as one modifier before the cloth step, with an off switch per move and per idle | A held pose in a move shows a breath that chest and shoulders share; Madara's idle doesn't breathe twice; a test covers the switch and the hit freeze |
 | MO5 | Review tools: plain film, contact sheet, matching before and after films | One command makes all of them for any move |
 | MO6 | Madara's light (the great fire) in four films: clip alone, plus springs, plus breathing, the full move | The four films sit side by side on the morning page |

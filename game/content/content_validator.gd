@@ -693,6 +693,8 @@ static func _check_moment_voices(resources: Array, problems: PackedStringArray) 
 	var audio := _joined_audio(resources)
 	var subtitles := _joined_subtitles(resources)
 	for res in resources:
+		if res is VoiceRules:
+			problems.append_array((res as VoiceRules).validate())
 		if not res is SkinData:
 			continue
 		var table := (res as SkinData).moment_voice_sounds

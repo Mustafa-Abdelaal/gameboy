@@ -1,0 +1,19 @@
+{
+  "about": "Kenshiro's hair: short, stiff, swept back. The bones come from tools/pipeline/hair_bones.py (hair_bones.json); this file holds how they swing, read by tools/pipeline/cloth_setup.py. The hair is stiff on purpose: his head moves so fast in the attacks that softer springs (2 to 7) turned the locks inside out, measured with tools/pipeline/hair_film.gd. The weak swinging wind is what moves it in the idle, where his head hardly moves. The ball in the head is a safety net only: it must stay smaller than the size hair_bones.py prints, or it pushes hair that hangs still.",
+  "shared": {
+    "gravity_direction": [0, -1, 0],
+    "end_bone_length": 0.0,
+    "end_bone_direction": "from_parent",
+    "center": "character",
+    "wind": [0.6, 0.0, -1.0],
+    "wind_sway_hz": 0.35
+  },
+  "groups": [
+    {"name": "forelock", "roots": "^HairFront[A-Z]_00_JNT$", "stiffness": 12.0, "drag": 0.2, "gravity": 0.1, "radius": 0.008},
+    {"name": "nape", "roots": "^HairNape[A-Z]_00_JNT$", "stiffness": 13.0, "drag": 0.2, "gravity": 0.1, "radius": 0.008},
+    {"name": "top and back", "roots": "^Hair(Top|Back)[A-Z]_00_JNT$", "stiffness": 14.0, "drag": 0.2, "gravity": 0.1, "radius": 0.008}
+  ],
+  "colliders": [
+    {"bone": "Head", "radius": 0.052, "height": 0.104, "offset": [0.0, 0.03, 0.016]}
+  ]
+}

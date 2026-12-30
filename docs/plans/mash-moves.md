@@ -150,7 +150,9 @@ The design's full declaration has two more lines ("That which heals all wounds a
 | Full armour | no face; a second sword at her hip once she also holds one | hands, scabbard and cloth crossing the left-arm shield |
 | Ringmaster | no face | built on a swimsuit, so keep cameras modest; "armour" sounds feel wrong; hat and small creature parts in the close shot |
 
-Why the face fails: `content/presentation/face_expressions.tres` has an entry for `mash_default` only, its tracks find meshes by name (`12_mt_cheek`, ...), the other models number theirs differently, and a missing name is skipped without a word (`game/battle/face_player.gd:116`). Fix: one face file per look (or match names without the number), with an entry for each.
+**Built, 30 December (queue item M12, run 1):** the three outfits now have her face. Their models hold the same face meshes under other names; `pipeline/mash/add_outfit_faces.gd` copies the tracks. The "no face" cells above are history.
+
+Why the face failed: `content/presentation/face_expressions.tres` has an entry for `mash_default` only, its tracks find meshes by name (`12_mt_cheek`, ...), the other models number theirs differently, and a missing name is skipped without a word (`game/battle/face_player.gd:116`). Fix: one face file per look (or match names without the number), with an entry for each.
 
 Also per look: the splash picture would show the default outfit (render one per look), and the four have never been seen together in a battle.
 
