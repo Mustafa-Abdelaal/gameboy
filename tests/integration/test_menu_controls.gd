@@ -200,7 +200,7 @@ func test_quit_asks_and_developer_tools_stay_hidden() -> void:
 	AnimationMapStore.set_developer_mode(false)  # on by default when running from the project
 	var menu := _add(MENU_SCENE)
 	for part: String in ["%AnimationsButton", "%DeveloperHeading"]:
-		assert_bool((menu.get_node(part) as Control).visible).is_false()
+		assert_bool((menu.get_node(part) as Control).is_visible_in_tree()).is_false()
 	(menu.get_node("%QuitButton") as Button).grab_focus()  # as when a player presses it
 	(menu.get_node("%QuitButton") as Button).pressed.emit()
 	assert_str(_focus_text()).is_equal("Cancel")
