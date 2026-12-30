@@ -7,6 +7,11 @@ extends Control
 signal model_shown(hero: CharacterData)
 
 var models_built := 0
+## Set before show_hero: the model stands in the menu place behind the screen instead of in a picture of this
+## view's own, and the view only loads it and turns it.
+var place: MenuPlace
+var place_index := 0
+var _placed := false
 ## For tests: take the background-loading way even for a model already in memory.
 var load_in_background := false
 
@@ -100,10 +105,18 @@ func hero() -> CharacterData:
 
 
 func has_model() -> bool:
-	return _model != null
+	return _model != null or _placed
 
 
-## The stage of the live model, or null.
+## Turns the hero (mouse drag, right stick).
+func turn(degrees: float) -> void:
+	if place != null:
+		place.turn(place_index, degrees)
+	elif _stage != null:
+		_stage.turn_by(degrees)
+
+
+## The stage of the live model, or null (also null in the menu place).
 func stage() -> PreviewStage:
 	return _stage
 
@@ -132,6 +145,9 @@ func show_hero(who: CharacterData, look: SkinData = null) -> void:
 	_to_make = false
 	_free_model()
 	_name.text = who.display_name if who != null else ""
+	_placed = false
+	if place != null and _stands_already():
+		return
 	if swaps and _take_back([who, skin_id]):
 		return
 	_show_standin(who)
@@ -139,12 +155,38 @@ func show_hero(who: CharacterData, look: SkinData = null) -> void:
 	_rest_left = 0.0
 	if who == null:
 		_drop_held()
+		if place != null:
+			place.clear(place_index)
 		return
 	var rest := _config.swap_rest_time if swaps else _config.model_rest_time
 	if same_hero or rest <= 0.0:
 		_start_load()
 	else:
 		_rest_left = rest
+
+
+## What the place knows this hero in this look by.
+func _place_key() -> String:
+	return "%s/%s" % [_hero.id if _hero != null else &"", _skin_id]
+
+
+## In the menu place: the hero asked for stands there already, so there is nothing to make.
+func _stands_already() -> bool:
+	if _hero == null or not place.holds(place_index, _place_key()):
+		return false
+	_placed = true
+	_rest_left = 0.0
+	_show_elements(_hero)
+	_standin.texture = null
+	_clear_letter()
+	model_shown.emit(_hero)
+	return true
+
+
+func _clear_letter() -> void:
+	for child in _letter.get_children():
+		_letter.remove_child(child)
+		child.queue_free()
 
 
 ## A line under the name ("No support move"); empty takes no space.
@@ -173,27 +215,27 @@ func _process(delta: float) -> void:
 			_start_load()
 	_collect_loads()
 	_collect_made()
-	if _stage == null:
+	if not has_model():
 		return
 	for device in Input.get_connected_joypads():
 		var push := Input.get_joy_axis(device, JOY_AXIS_RIGHT_X)
 		if absf(push) > _config.stick_deadzone:
-			_stage.turn_by(push * _config.stick_degrees_per_second * delta)
+			turn(push * _config.stick_degrees_per_second * delta)
 
 
 func _gui_input(event: InputEvent) -> void:
 	var drag := event as InputEventMouseMotion
-	if drag != null and _stage != null and drag.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		_stage.turn_by(drag.relative.x * _config.drag_degrees_per_pixel)
+	if drag != null and has_model() and drag.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		turn(drag.relative.x * _config.drag_degrees_per_pixel)
 		accept_event()
 
 
 func _show_standin(who: CharacterData) -> void:
-	for child in _letter.get_children():
-		_letter.remove_child(child)
-		child.queue_free()
+	_clear_letter()
 	var picture: Texture2D = null
-	if who != null:
+	# In the menu place the hero before stays until the next is ready; only one without a model gets a picture.
+	var modelled := place != null and _skin != null and _skin.worn().model_scene != null
+	if who != null and not modelled:
 		picture = CharacterIcon.texture_for(who)
 		var splash := _config.splash_path % who.id
 		if picture == null and ResourceLoader.exists(splash):
@@ -210,6 +252,8 @@ func _show_standin(who: CharacterData) -> void:
 ## The highlight has rested: get the model, in the background when it is not in memory.
 func _start_load() -> void:
 	if _skin == null or _skin.worn().model_scene == null:
+		if place != null:
+			place.clear(place_index)
 		_drop_held()  # a hero without a model: only now, so running past one never empties the stage
 		_letter.visible = true
 		_standin.modulate.a = 1.0
@@ -290,6 +334,15 @@ func _exit_tree() -> void:
 
 func _build(prepared: Node3D = null) -> void:
 	_free_model()
+	if place != null:
+		var model := prepared if prepared != null else PreviewStage.prepare(_skin.worn())
+		if model == null:
+			return
+		place.put(place_index, model, _skin.worn(), _place_key())
+		_placed = true
+		models_built += 1
+		model_shown.emit(_hero)
+		return
 	var container := SubViewportContainer.new()
 	container.stretch = true
 	container.mouse_filter = Control.MOUSE_FILTER_IGNORE

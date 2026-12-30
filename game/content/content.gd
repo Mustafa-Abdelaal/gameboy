@@ -25,4 +25,5 @@ func reload() -> void:
 	TeamBannerConfig.forget()
 	AttributeIcons.forget()
 	UiStyle.forget()
+	MenuPlaceConfig.forget()
 	reloaded.emit()
