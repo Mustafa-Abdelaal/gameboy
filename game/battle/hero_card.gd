@@ -43,6 +43,9 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 	tooltip_text = unit.display_name
 	for state in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 		add_theme_stylebox_override(state, StyleBoxEmpty.new())  # the art below draws the card, so it can lift
+	UiFx.press_on(self)
+	mouse_entered.connect(_hover.bind(true))
+	mouse_exited.connect(_hover.bind(false))
 	_art = CardArt.new()
 	_art.setup(unit, _hud, presentation)
 	add_child(_art)
@@ -55,6 +58,17 @@ func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey 
 	_place()
 	set_hp(unit.hp, unit.max_hp)
 	set_energy(unit.energy, unit.max_energy, false)
+
+
+## The card answers the mouse: it rises and lights up while the pointer is on it.
+func _hover(on: bool) -> void:
+	var style := UiStyle.get_style()
+	offset_transform_enabled = true
+	offset_transform_visual_only = true  # the pointer stays on the card while it rises
+	var t := create_tween().set_parallel(true)
+	var bright := style.hover_brightness if on else 1.0
+	t.tween_property(self, "offset_transform_position:y", -style.card_hover_lift if on else 0.0, style.hover_time)
+	t.tween_property(_art, "self_modulate", Color(bright, bright, bright), style.hover_time)
 
 
 ## Back-row look: the small chip.

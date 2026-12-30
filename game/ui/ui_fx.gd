@@ -84,3 +84,26 @@ static func focus_on_hover(button: Control) -> void:
 		entered[0] = false
 		if not (button is BaseButton and (button as BaseButton).disabled):
 			button.grab_focus())
+
+
+## The button dips and comes back every time it is pressed, by mouse, keys or gamepad.
+static func press_on(button: BaseButton) -> void:
+	button.button_down.connect(bump.bind(button))
+
+
+## The small movement that answers a press. It only draws (offset_transform), so it never fights the
+## hover scale, a container or the highlight bar.
+static func bump(control: Control) -> void:
+	if not control.is_inside_tree():
+		return
+	var style := UiStyle.get_style()
+	control.offset_transform_enabled = true
+	control.offset_transform_visual_only = true
+	control.offset_transform_pivot_ratio = Vector2(0.5, 0.5)  # tune-ok: its middle
+	var running: Tween = control.get_meta("press_tween") if control.has_meta("press_tween") else null
+	if running != null:
+		running.kill()
+	var t := control.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	control.set_meta("press_tween", t)
+	t.tween_property(control, "offset_transform_scale", Vector2.ONE * style.press_scale, style.press_time / 2.0)  # tune-ok
+	t.tween_property(control, "offset_transform_scale", Vector2.ONE, style.press_time / 2.0)  # tune-ok

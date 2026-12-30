@@ -171,6 +171,13 @@ extends Resource
 @export var action_fade_time: float
 @export var action_hotkeys: PackedStringArray
 @export var swap_hotkey: String
+## Gamepad buttons (JoyButton numbers), laid out as in Star Rail: the moves in action_hotkeys' order, swap,
+## and each front hero's ultimate, which only counts while the trigger `ult_pad_axis` is held.
+@export var action_pad_buttons: PackedInt32Array
+@export var swap_pad_button: int
+@export var ult_pad_axis: int
+@export var ult_pad_press: float  ## how far down the trigger counts as held, 0 to 1
+@export var ult_pad_buttons: PackedInt32Array
 ## Keys that move the target pick left and right across the screen (the arrows always do too).
 @export var target_prev_hotkeys: PackedStringArray
 @export var target_next_hotkeys: PackedStringArray
