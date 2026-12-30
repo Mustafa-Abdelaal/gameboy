@@ -20,6 +20,9 @@ extends Resource
 @export var hover_brightness := 1.14
 @export var hover_time := 0.12
 @export var accent_bar_width := 5.0
+@export var press_scale: float  ## how small a pressed button gets for a moment
+@export var press_time: float  ## down and back
+@export var card_hover_lift: float  ## a hero card in battle rises this far under the mouse
 @export var panel_in_time := 0.28
 @export var panel_in_slide := 18.0
 @export var stagger_step := 0.045
