@@ -31,7 +31,7 @@ they hook the strings up to Godot, make the puppeteer's moves, check them, and p
 - Not sure what comes next? Run `tools/pipeline.sh status <id>`. It shows a checklist and the exact next command.
 - Always use short paths relative to the repo folder (like `assets/characters/mira.glb`). Long Windows paths get mangled in the terminal.
 - A model must be: **humanoid** (two arms, two legs, one head), in a **T-pose or A-pose** (arms out), **one body** (not a statue on a base), **textures embedded** in the file.
-- Hair, cloaks and wings follow one bone each. They do not swing or flow.
+- Hair, cloaks and wings without bones of their own follow one bone each and do not swing. Hair can get its own bones afterwards: `docs/pipeline/hair-bones.md`.
 - A new custom animation costs one short request to Claude (see below). Everything else is free.
 
 ## The steps

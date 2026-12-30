@@ -3,7 +3,9 @@ extends SceneTree
 ## Run it once before a change to his bones or springs and once after; the second run makes the before/after sheet and
 ## says how far the body's own bones moved between the two (it should be nothing).
 ## Run: tools/heavy.sh tools/capture_clip_script.sh <repo>/tools/pipeline/hair_film.gd --id=kenshiro --out=/absolute/after \
-##        [--before=/absolute/before] [--shots=idle:1.0,heavy:0.5] [--measure=idle,basic,light,heavy,ultimate,hit] [--away=1.1]
+##        [--before=/absolute/before] [--shots=idle:1.0,heavy:0.5] [--measure=idle,basic,light,heavy,ultimate,hit] [--away=0.95]
+## To find good springs first, without pictures (tools/heavy.sh tools/godot.sh headless --script res://tools/pipeline/hair_film.gd -- ...):
+## --shots= "--try=2:0.35;6:0.2" plays every clip once per "stiffness:drag" for all chains (add ":x,y,z:hz" for a swinging wind).
 ## A shot is <what>:<seconds>; <what> is idle, hit, or an attack named like the skin's clips (basic = <id>_basic).
 ## Words: "swing" = how far a chain's tip is from where stiff hair would put it; "flip" = a bone turning over 45 degrees in one step.
 
@@ -19,6 +21,7 @@ const FLIP_DEGREES := 45.0
 const FOV := 24.0
 const LIFT := 0.05  # the picture's middle, above the head bone
 const BACKDROP := Color(0.42, 0.46, 0.55)
+## Camera places as he sees them: x his left, z in front of him.
 const DIRECTIONS := {"front": Vector3(0.25, 0.05, 1), "side": Vector3(1, 0.05, -0.1)}
 
 var _args := {}
@@ -28,6 +31,7 @@ var _label: Label
 var _view: Node3D  # a CombatantView; naming the class here would load it before Content exists
 var _chain_bones := {}  # bone number -> name
 var _chains: Array = []  # [root, end] bone numbers
+var _try: Array = []  # stiffness, drag, wind, wind swings a second: instead of the hero's own
 var _now := {}  # what skeleton_updated saw this step
 var _poses := {}  # "<clip> <step>" -> the body bones' places and turns
 
@@ -49,8 +53,15 @@ func _run() -> void:
 	for s in String(_args.get("shots", "idle:1.0,idle:2.5,heavy:0.5,heavy:0.9,heavy:1.3")).split(",", false):
 		var p := s.split(":")
 		shots.append([p[0], p[1].to_float()])
-	for clip in String(_args.get("measure", "idle,basic,light,heavy,ultimate,hit")).split(",", false):
-		await _play(clip, shots, out)
+	for setting in String(_args.get("try", "own")).split(";", false):
+		_try = [] if setting == "own" else Array(setting.split(":"))
+		if not _try.is_empty():
+			print("TRY ", setting)
+		for clip in String(_args.get("measure", "idle,basic,light,heavy,ultimate,hit")).split(",", false):
+			await _play(clip, shots, out)
+	if shots.is_empty():
+		quit()
+		return
 	_compare_poses(out)
 	_make_sheet(shots, out)
 	quit()
@@ -110,6 +121,14 @@ func _new_view() -> void:
 				if bone == root_bone:
 					break
 				bone = skel.get_bone_parent(bone)
+		if not _try.is_empty():
+			for i in _view._cloth_sim.setting_count:
+				_view._cloth_sim.set_stiffness(i, String(_try[0]).to_float())
+				_view._cloth_sim.set_drag(i, String(_try[1]).to_float())
+			if _try.size() > 3:
+				var w := String(_try[2]).split_floats(",")
+				data.wind = Vector3(w[0], w[1], w[2])
+				data.wind_sway_hz = String(_try[3]).to_float()
 	skel.skeleton_updated.connect(_see)
 
 
@@ -120,6 +139,7 @@ func _see() -> void:
 	for b in _chain_bones:
 		turns[b] = skel.get_bone_pose_rotation(b)
 	var tips := []
+	var places := []  # the same tips as the head sees them
 	for c in _chains:
 		var stiff := skel.get_bone_global_pose(skel.get_bone_parent(c[0]))
 		var b: int = c[1]
@@ -129,6 +149,7 @@ func _see() -> void:
 			if b == c[0]:
 				break
 			b = skel.get_bone_parent(b)
+		places.append(stiff.affine_inverse() * skel.get_bone_global_pose(c[1]).origin)
 		tips.append((stiff * rest).origin.distance_to(skel.get_bone_global_pose(c[1]).origin))
 	var body := {}
 	for b in skel.get_bone_count():
@@ -136,7 +157,7 @@ func _see() -> void:
 			var t := skel.get_bone_global_pose(b)
 			var q := t.basis.get_rotation_quaternion()
 			body[skel.get_bone_name(b)] = [t.origin.x, t.origin.y, t.origin.z, q.x, q.y, q.z, q.w]
-	_now = {"turns": turns, "tips": tips, "body": body, "head": skel.global_transform * skel.get_bone_global_pose(skel.find_bone("Head")).origin}
+	_now = {"turns": turns, "tips": tips, "places": places, "body": body, "head": skel.global_transform * skel.get_bone_global_pose(skel.find_bone("Head")).origin}
 
 
 func _play(clip: String, shots: Array, out: String) -> void:
@@ -157,6 +178,9 @@ func _play(clip: String, shots: Array, out: String) -> void:
 	var tip_max: Array = []
 	var peak := [0.0, 0.0]
 	var before: Dictionary = _now["turns"]
+	var roam: Array = []  # the box each tip stays in
+	for place in _now["places"]:
+		roam.append(AABB(place, Vector3.ZERO))
 	for step in range(1, MEASURE_STEPS + 1):
 		_view.tick(STEP)
 		await process_frame
@@ -168,6 +192,8 @@ func _play(clip: String, shots: Array, out: String) -> void:
 			if turn > FLIP_DEGREES:
 				flips += 1
 		before = _now["turns"]
+		for i in roam.size():
+			roam[i] = (roam[i] as AABB).expand(_now["places"][i])
 		tip_max.append(_now["tips"].max() if not _chains.is_empty() else 0.0)
 		if tip_max[-1] > peak[0]:
 			peak = [tip_max[-1], step * STEP]
@@ -177,11 +203,12 @@ func _play(clip: String, shots: Array, out: String) -> void:
 			if s[0] == clip and roundi(s[1] / STEP) == step:
 				await _shoot(s, out)
 	if not _chains.is_empty():
-		var mean := 0.0
-		for v in tip_max:
-			mean += v / tip_max.size()
-		print("HAIR %-9s swing: usual %.1f cm, most %.1f cm at %.2f s | fastest bone %.0f degrees in a step (%s) | flips %d" % [
-			clip, mean * 100.0, peak[0] * 100.0, peak[1], worst_turn, worst_bone, flips])
+		var travel := 0.0
+		for box in roam:
+			travel += (box as AABB).size.length() / roam.size()
+		tip_max.sort()
+		print("HAIR %-9s swing: usual %.1f cm, 1 step in 20 over %.1f cm, most %.1f cm at %.2f s | a tip travels %.1f cm | fastest bone %.0f degrees in a step (%s) | flips %d" % [
+			clip, tip_max[tip_max.size() / 2] * 100.0, tip_max[tip_max.size() * 19 / 20] * 100.0, peak[0] * 100.0, peak[1], travel * 100.0, worst_turn, worst_bone, flips])
 	_view.queue_free()
 	await process_frame
 
@@ -189,7 +216,7 @@ func _play(clip: String, shots: Array, out: String) -> void:
 func _shoot(shot: Array, out: String) -> void:
 	for view in DIRECTIONS:
 		var middle: Vector3 = _now["head"] + Vector3.UP * LIFT
-		_cam.position = middle + (DIRECTIONS[view] as Vector3).normalized() * float(_args.get("away", "1.1"))
+		_cam.position = middle + (_view.model_frame().basis.orthonormalized() * (DIRECTIONS[view] as Vector3)).normalized() * float(_args.get("away", "0.95"))
 		_cam.look_at(middle)
 		_label.text = "%s  %s %.2f s" % ["AFTER" if _args.has("before") else "BEFORE", shot[0], shot[1]]
 		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -207,6 +234,7 @@ func _compare_poses(out: String) -> void:
 		return
 	var old: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(String(_args["before"]).path_join("poses.json")))
 	var by_clip := {}
+	var blinked := 0.0
 	for key in _poses:
 		var clip := String(key).get_slice(" ", 0)
 		if not by_clip.has(clip):
@@ -220,11 +248,16 @@ func _compare_poses(out: String) -> void:
 			var b: Array = _poses[key][bone]
 			var gap := Vector3(a[0], a[1], a[2]).distance_to(Vector3(b[0], b[1], b[2]))
 			var turn := rad_to_deg(Quaternion(a[3], a[4], a[5], a[6]).normalized().angle_to(Quaternion(b[3], b[4], b[5], b[6]).normalized()))
+			if String(bone).to_lower().contains("eyelid"):  # he blinks at random times, so these differ in every run
+				blinked = maxf(blinked, turn)
+				continue
 			worst[3] += 1
 			worst[1] = maxf(worst[1], turn)
 			if gap > worst[0]:
 				worst[0] = gap
 				worst[2] = bone
+	if blinked > 0.0:
+		print("BODY eyelids left out: the blinks come at random times (up to %.0f degrees apart)" % blinked)
 	for clip in by_clip:
 		var w: Array = by_clip[clip]
 		print("BODY %-9s %d bone poses compared: moved at most %.5f mm (%s), turned at most %.4f degrees" % [clip, w[3], w[0] * 1000.0, w[2], w[1]])

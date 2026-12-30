@@ -1,8 +1,9 @@
 """Give hair (or loose cloth made of separate strips) that has no bones its own bone chains and weights.
 
-    HEAVY_POOL=wsl tools/heavy.sh tools/blender/run_blender.sh tools/pipeline/hair_bones.py <id> [--look <picture.png>] [--undo] [--dry]
+    HEAVY_POOL=wsl tools/heavy.sh tools/blender/run_blender.sh tools/pipeline/hair_bones.py <id> [--look <picture.png>] [--undo] [--dry] [--config <other.json>]
 
 Reads pipeline/<id>/hair_bones.json (see Kenshiro's; every hero fact is there) and changes assets/characters/<id>/<id>.glb.
+Hair that is one closed lump instead of loose strips: give the piece a "ball" (see plan_lump).
 How it works: every loose strip of the piece is a strand with a root end and a tip end. Strands that lie together share one chain:
 two swinging bones and an end point, named <group><letter>_00_JNT, _01_JNT, _02_JNT, all children of "parent". A strand's root keeps
 the weights it had; towards the tip the chain takes over smoothly.
@@ -25,6 +26,7 @@ from style_fit_blender import Glb, unit  # noqa: E402
 
 LISTS = ("nodes", "accessors", "bufferViews")
 NOTE = "hair_bones"  # the name of our note in the file's asset.extras
+CALM = 400.0  # spring stiffness for each metre of bone that kept Kenshiro's hair in shape during his attacks
 LOOK_TURN = 22.0  # degrees each bone turns in the test pose of the picture
 DEFAULTS = {"fixed": 0.25, "strength": 1.0, "reach_back": 0.0, "flow": None, "alone": False, "shortest": 0.0}
 # fixed: the share of a strand from its root that never swings. strength: how much the tip follows (1 = all of it).
@@ -151,14 +153,55 @@ def positions(glb, piece):
     return np.concatenate([glb.read(p["attributes"]["POSITION"]) for p in find_mesh(glb, piece)[1]["primitives"]]).astype(np.float64)
 
 
+def plan_lump(pos, cfg):
+    """Chains and shares for hair that is ONE closed lump with points (no loose strips). "ball" is [middle of the skull, inner
+    radius, outer radius]: hair at the inner radius never swings, hair at the outer radius swings most. Neighbouring chains
+    fade into each other, so the lump cannot tear."""
+    g = dict(DEFAULTS, **cfg["groups"][0])
+    middle, inner, outer = np.array(cfg["ball"][0], float), cfg["ball"][1], cfg["ball"][2]
+    out = np.linalg.norm(pos - middle, axis=1)
+    t = np.clip((out - inner) / (outer - inner), 0, 1)
+    ends = np.where((t > 0.5) & np.all(pos >= g["box"][0], 1) & np.all(pos <= g["box"][1], 1))[0]
+    if len(ends) < 10 * g["chains"]:
+        sys.exit("STOP: only %d corners stick out of the ball; make its outer radius smaller" % len(ends))
+    found = cluster(pos[ends], g["chains"])
+    chains = []
+    for k in range(g["chains"]):
+        mine = ends[found == k]
+        tip = pos[mine[np.argsort(-out[mine])[:max(3, len(mine) // 5)]]].mean(0)
+        way = unit(pos[mine].mean(0) - middle)
+        root = middle + way * inner - way * g["reach_back"]
+        root = root + unit(root - tip) * max(0.0, 2 * g["shortest"] - np.linalg.norm(root - tip))
+        chains.append({"group": g, "joints": [root, (root + tip) / 2, tip], "centre": pos[mine].mean(0), "strands": len(mine)})
+    chains.sort(key=lambda c: c["joints"][2][0])
+    for i, c in enumerate(chains):
+        c["name"] = g["name"] + chr(ord("A") + i)
+    far = np.stack([np.linalg.norm(pos - c["centre"], axis=1) for c in chains], 1)
+    limit = np.sort(far, 1)[:, min(2, len(chains) - 1)][:, None]  # a chain fades out before it stops being one of the nearest two
+    part = np.maximum(0, 1 - far / np.maximum(limit, 1e-9)) ** 2 + 1e-12
+    part = np.where(part < 1e-9, 0, part)
+    part /= np.maximum(part.sum(1, keepdims=True), 1e-9)
+    inside = np.all(pos >= g["box"][0], 1) & np.all(pos <= g["box"][1], 1)
+    take = smooth(g["fixed"], 1.0, t) * g["strength"] * inside
+    second = smooth(0.45, 1.0, t)
+    share = np.zeros((len(pos), 2 * len(chains)))
+    share[:, 0::2] = part * (take * (1 - second))[:, None]
+    share[:, 1::2] = part * (take * second)[:, None]
+    print("one lump: %d of %d corners swing, %d chains" % ((take > 0).sum(), len(pos), len(chains)))
+    return chains, share
+
+
 def plan_piece(glb, cfg, scalp):
     """Chains and new weights for one piece: lists that build() writes and look() draws."""
     node, mesh = find_mesh(glb, cfg["piece"])
-    if len(mesh["primitives"]) != 1:
-        sys.exit("STOP: %s has more than one surface; not handled" % cfg["piece"])
-    prim = mesh["primitives"][0]
+    if len(mesh["primitives"]) != 1 and "surface" not in cfg:
+        sys.exit("STOP: %s has %d surfaces; name one with \"surface\": 0, 1, ..." % (cfg["piece"], len(mesh["primitives"])))
+    prim = mesh["primitives"][cfg.get("surface", 0)]
     pos = glb.read(prim["attributes"]["POSITION"]).astype(np.float64)
     tris = (glb.read(prim["indices"])[:, 0] if "indices" in prim else np.arange(len(pos))).reshape(-1, 3).astype(np.int64)
+    if "ball" in cfg:
+        chains, share = plan_lump(pos, cfg)
+        return {"node": node, "prim": prim, "pos": pos, "tris": tris, "chains": chains, "share": share, "parent": cfg["parent"]}
     label = strands_of(pos, tris)
     strands, chains = [], []
     groups = [dict(DEFAULTS, **g) for g in cfg["groups"]]
@@ -265,8 +308,8 @@ def report(plans, scalp):
             print("%-12s %7d %6.1f cm %6.1f cm  %s" % (c["name"], c["strands"], 100 * np.linalg.norm(j[1] - j[0]), 100 * np.linalg.norm(j[2] - j[1]),
                                                      " ".join("%.3f" % v for v in j[2])))
     lengths = [np.linalg.norm(c["joints"][i + 1] - c["joints"][i]) for plan in plans for c in plan["chains"] for i in (0, 1)]
-    print("bone length: usual %.1f cm, shortest %.1f cm. A calm start for the springs in cloth.json: stiffness %.1f" % (
-        100 * np.mean(lengths), 100 * min(lengths), 60 * np.mean(lengths)))
+    print("bone length: usual %.1f cm, shortest %.1f cm. A calm start for the springs in cloth.json: stiffness %.0f" % (
+        100 * np.mean(lengths), 100 * min(lengths), CALM * np.mean(lengths)))
     outer = np.array([p for plan in plans for c in plan["chains"] for p in c["joints"][1:]])
     print("a ball inside the head at %s may have a radius up to %.3f m before it pushes a swinging joint at rest" % (
         " ".join("%.3f" % v for v in mid), np.linalg.norm(outer - mid, axis=1).min()))
@@ -323,6 +366,10 @@ def look(source, plans, out):
     scene.collection.objects.link(cam)
     scene.camera = cam
     objects = [scene.objects[p["node"]["name"]] for p in plans]
+    for p, o in zip(plans, objects):
+        if len(o.data.vertices) != len(p["pos"]):
+            print("no picture: %s has more surfaces than the one that swings" % o.name)
+            return
 
     def shape(moves):
         for o, p, m in zip(objects, plans, moves):
@@ -390,7 +437,7 @@ def main():
         glb.write(path)
         return
     base_json, base_bin = json.dumps(glb.g, sort_keys=True), bytes(glb.bin)
-    cfg = json.load(open(os.path.join(ROOT, "pipeline", cid, "hair_bones.json")))
+    cfg = json.load(open(args[args.index("--config") + 1] if "--config" in args else os.path.join(ROOT, "pipeline", cid, "hair_bones.json")))
     scalp = positions(glb, cfg["scalp_piece"])
     plans = [plan_piece(glb, p, scalp) for p in cfg["pieces"]]
     skin = glb.g["skins"][0]
@@ -399,7 +446,7 @@ def main():
             "inverse_binds": skin["inverseBindMatrices"], "prims": [], "children": []}
     for plan in plans:
         at = plan["prim"]["attributes"]
-        note["prims"].append([next(i for i, m in enumerate(meshes) if m["primitives"][0] is plan["prim"]), 0, at["JOINTS_0"], at["WEIGHTS_0"]])
+        note["prims"].append([*next((i, k) for i, m in enumerate(meshes) for k, q in enumerate(m["primitives"]) if q is plan["prim"]), at["JOINTS_0"], at["WEIGHTS_0"]])
         holder = next(j for j in skin["joints"][:note["joints"]] if glb.g["nodes"][j].get("name") == plan["parent"])
         if holder not in [c[0] for c in note["children"]]:
             children = glb.g["nodes"][holder].get("children")
@@ -412,10 +459,11 @@ def main():
     report(plans, scalp)
     names = {j: glb.g["nodes"][j].get("name") for j in skin["joints"]}
     above = {c: names[j] for j in skin["joints"] for c in glb.g["nodes"][j].get("children", []) if c in names}
-    work = os.path.join(ROOT, "pipeline", cid, "work")
-    os.makedirs(work, exist_ok=True)
-    with open(os.path.join(work, "bones.json"), "w") as f:  # so cloth_setup.py needs no Godot run
-        json.dump({"bones": [{"name": n, "parent": above.get(j, "")} for j, n in names.items()]}, f)
+    if "--dry" not in args:
+        work = os.path.join(ROOT, "pipeline", cid, "work")
+        os.makedirs(work, exist_ok=True)
+        with open(os.path.join(work, "bones.json"), "w") as f:  # so cloth_setup.py needs no Godot run
+            json.dump({"bones": [{"name": n, "parent": above.get(j, "")} for j, n in names.items()]}, f)
     out = path if "--dry" not in args else os.path.join(tempfile.mkdtemp(), "dry.glb")
     glb.write(out)
     check = Glb(out)
