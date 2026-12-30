@@ -47,6 +47,7 @@ case "$line" in
   *test.sh*) pool=win; mb=7000; full=1 ;;
   *face_sheet*) pool=wsl; mb=4200; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
   *style_compare*) pool=wsl; mb=4200 ;;
+  *menu_film*battle.tscn*) pool=wsl; mb=7000; alone=0; film=1 ;;   # a menu film of a battle peaked at 7457 MB, 30 Dec 2026
   *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*) pool=wsl; mb=4200; alone=0; film=1 ;;
 esac
 # a command that also builds or imports is not a plain capture
