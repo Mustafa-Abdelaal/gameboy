@@ -13,6 +13,4 @@ LIB=assets/characters/mash/mash_face.res
 for look in gauntlets full_armour ringmaster; do
 	"$ROOT/tools/anim/face_sheet.sh" "assets/characters/mash/skins/$look/mash_${look}_model.tscn" "$LIB" "$CLIPS" "$TMP/$look.png" || exit 1
 done
-# shellcheck source=tools/lib_capture.sh
-source "$ROOT/tools/lib_capture.sh"
-capture_run "$ROOT" "--script res://pipeline/mash/outfit_face_sheet.gd" -- "--dir=$TMP" "--out=$OUT" "--clips=$CLIPS"
+uv run --no-project --with pillow python "$ROOT/pipeline/mash/outfit_face_sheet.py" "$TMP" "$OUT"
