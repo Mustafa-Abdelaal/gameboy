@@ -1,0 +1,53 @@
+{
+ "defaults": {
+  "size": 2048,
+  "yaw": 0,
+  "pitch": -12,
+  "zoom": 0.8,
+  "t": 0.5,
+  "clip": "imported/Idle_Calm",
+  "key": [
+   "#fff0e0",
+   0.5,
+   -22,
+   25
+  ],
+  "fill": [
+   "#b080ff",
+   0.25,
+   -5,
+   -60
+  ],
+  "ambient": 0.2,
+  "rim": [
+   "#ff9ae0",
+   0.9,
+   -12,
+   148
+  ]
+ },
+ "shots": [
+  {
+   "aim": {
+    "LeftUpperArm": [
+     0.7,
+     -0.25,
+     0.65
+    ],
+    "LeftLowerArm": [
+     -0.65,
+     0.75,
+     0.15
+    ],
+    "LeftHand": [
+     -0.8,
+     0.45,
+     -0.2
+    ]
+   },
+   "yaw": 20,
+   "pitch": -4,
+   "out": "/tmp/claude-1000/s/991027893624/scratchpad/h8/jotaro_2_render.png"
+  }
+ ]
+}
