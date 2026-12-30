@@ -181,7 +181,7 @@ other_loops = 0.0
 other_moves = 0.0
 skins = {
 &"archer_default": {
-&"custom/Archer_Heavy_Shot": 1.0
+&"custom/Archer_Heavy_Shot": 0.0
 },
 &"gintoki_default": {
 &"custom/Gintoki_Light_VanishCut": 0.8
@@ -191,7 +191,7 @@ skins = {
 &"imported/Shared_mydei_victory": 1.0
 },
 &"madara_default": {
-&"custom/Madara_Entrance": 1.0,
+&"custom/Madara_Entrance": 0.0,
 &"custom/Madara_Idle_ArmsCrossed": 0.0,
 &"custom/Madara_Idle_GunbaiShift": 0.0,
 &"custom/Madara_Idle_Stand": 0.0,

@@ -158,8 +158,10 @@ a hit freeze holds it, slow motion slows it. A defeated hero doesn't breathe.
 | `fade_in`, `fade_out` | 0.5 and 0.25 seconds, so it never jumps |
 | `spread` | Each fighter breathes up to 10 percent faster or slower, so a team is never in step |
 
-**Who has it.** On: Archer's heavy (while he aims), Welt's light (the pose after the hits), Gintoki's light (the pose after the cut), Madara's entrance
-(the pose before he moves on), and Kenshiro's idle and victory, which hardly moved. Off everywhere else.
+**Who has it.** On: Welt's light (the pose after the hits), Gintoki's light (the pose after the cut)
+and Kenshiro's idle and victory, which hardly moved. Off everywhere else.
+Archer's heavy is off on purpose: the owner wants his body there to follow Star Rail's own calm performance (29 December), and the clip already
+carries its own small breath while he aims (`breath` in `pipeline/archer/heavy/body.json`).
 
 **Who breathes already** (measured with `pipeline/breath/measure.gd`: how far the chest leans against the hips, in degrees).
 The original Star Rail idles: Archer 1.8, Gilgamesh 1.7, Mydei 1.4, Saber 0.9, Welt 0.6, Phainon 0.6. The same Mydei idle on Mash 1.4 and Shirou 1.0.
@@ -177,7 +179,10 @@ Shirou's `Shirou_Idle_Traced` is nearly still (0.2) and could get it; it was lef
 3. The importer gives nearly every body the same bone names, so two names per bone cover all heroes. A new skeleton with other names is
    left alone without an error; add its names to the lists in the file.
 4. Leaning the chest back lowers the shoulders. They need about 4 degrees of lift to rise visibly; at 2 the two cancelled out.
-5. Films with and without: `tools/cloth_film.sh <out.avi> --hero=<hero> --clips=<clip>`, and the same with `--breath=0`.
+5. The arms keep their direction but ride along with the shoulders, so a hand moves up to about 2 cm. Fine for a free hand; not for one that leans on
+   something. Madara's entrance is off for that reason: his fan stands on the ground there and slid 2 cm. Such a pose needs the hand held in place first.
+6. Before a row goes on, look whether the clip's own recipe in `pipeline/` already adds a breath, and what the owner said about that move.
+7. Films with and without: `tools/cloth_film.sh <out.avi> --hero=<hero> --clips=<clip>`, and the same with `--breath=0`.
 
 ## The steps
 
