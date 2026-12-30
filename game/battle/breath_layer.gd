@@ -80,7 +80,8 @@ func _find_bones(sk: Skeleton3D) -> bool:
 	_head = _first(sk, data.head)
 	if _head >= 0 and _add_chain(sk, _head):
 		var above: Array = _chains[_head]
-		_neck = above[2] if above.size() > 2 else -1  # tune-ok: the one after spine and chest
+		# The neck is the one after spine and chest.
+		_neck = above[2] if above.size() > 2 else -1  # tune-ok
 	else:
 		_head = -1
 	# The body's own directions, from where the bones are in the model's rest pose.
