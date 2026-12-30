@@ -30,7 +30,7 @@ const EXPLAIN := {
 
 static var _settings_applied := false
 
-var _backdrop: MenuBackdrop
+var _place: MenuPlace
 var _marked := -1  # the place in the list of the entry last explained
 var _explain_tween: Tween
 
@@ -56,10 +56,10 @@ func _apply_saved_settings() -> void:
 
 func _ready() -> void:
 	UiTheme.apply(self, false)  # no fade: the sheet of UiWipe uncovers the screen
-	_backdrop = UiTheme.swap_background(self)
+	_place = UiTheme.swap_place(self)
 	var emblem := MenuEmblem.new()
 	add_child(emblem)
-	move_child(emblem, 1)  # just above the backdrop, below the menu
+	move_child(emblem, 1)  # below the menu
 	_apply_saved_settings()
 	AudioHub.get_hub(get_tree())
 	RunSession.clear()  # no node-map run goes on once you are in the menu
@@ -110,10 +110,15 @@ func _ready() -> void:
 	var highlight: UiHighlight = %Highlight
 	highlight.track(entries)
 	_join_ends(entries)
+	_place.claim(self, &"menu", MenuPlaceConfig.get_config().hero_place)
 	_explain(_start_button)
 	_show_leader(emblem)
 	var arriving: Array = [%Tag, %TitleTop, %TitleBottom, highlight]
-	UiFx.enter(arriving + %Menu.get_children(), Vector2(-UiStyle.get_style().enter_slide, 0.0))
+	UiDrift.arrive(arriving + %Menu.get_children(), [$Explain], [%Hints],
+			Vector2(-UiStyle.get_style().enter_slide, 0.0))
+	var style := UiStyle.get_style()  # once all is still, read the screens next door in the background
+	get_tree().create_timer(style.drift_hint_delay + style.drift_enter_time).timeout.connect(
+			UiNav.warm.bind(PackedStringArray([TEAM_SELECT_SCENE, GALLERY_SCENE])))
 
 
 ## Down on the last entry goes to the first, and up on the first to the last.
@@ -136,8 +141,7 @@ func _explain(entry: Button) -> void:
 	var side := 1.0 if entry.get_index() > _marked else -1.0
 	_marked = entry.get_index()
 	(%GhostWord as GhostWord).show_word(entry.text, side)
-	_backdrop.set_tint(style.entry_tints.get(entry.text, style.backdrop_tint))
-	_backdrop.nudge(side)
+	_place.set_tint(style.entry_tints.get(entry.text, style.backdrop_tint))
 	if _explain_tween != null:
 		_explain_tween.kill()
 	text.offset_transform_enabled = true
@@ -158,6 +162,8 @@ func _show_leader(emblem: Control) -> void:
 	var view := HeroView.new()
 	view.name = "Leader"
 	view.closeness = UiStyle.get_style().hero_closeness
+	view.place = _place
+	view.place_index = MenuPlaceConfig.get_config().hero_place
 	(%LeaderSlot as Control).add_child(view)
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	view.show_hero(leader)

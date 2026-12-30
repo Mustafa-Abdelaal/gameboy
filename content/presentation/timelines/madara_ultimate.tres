@@ -281,6 +281,7 @@ frame = 0
 kind = &"sfx"
 scope = 3
 name = &"madara_ult_land"
+muffled = true
 
 [sub_resource type="Resource" id="cue_26"]
 script = ExtResource("3")
