@@ -92,7 +92,7 @@ Both sit in the hero's `_cloth.tres`, both are 0 (off) for every hero whose file
 and `center = &"character"`. The content check says so when they don't.
 
 - **`top_speed`** (metres a second): the fastest movement of the body that the cloth feels. Anything faster takes the cloth along unmoved.
-  Start at 3 for a calm coat, 5 for a cape that may swing wide.
+  Start at 3 (both heroes use it). At 5 the front of Madara's skirt still flared to his hip after the leap; at 2 a sudden stop looks tame.
   Why it exists: Madara's capes flew up "when he switched to the idle". The switch was innocent. The last quarter second of his basic
   holds the leap home, at 19 metres a second, and the cape was still up when the idle began. So nothing settles or resets between moves:
   the cloth just never takes in a leap that no real coat would follow. The cape moves 10 cm there now; it was 40 cm.
@@ -108,12 +108,12 @@ and `center = &"character"`. The content check says so when they don't.
 
 | What | stiffness | drag | gravity |
 |---|---|---|---|
-| Wide cape (Madara) | 0.8 to 1.0 | 0.2 to 0.3 | 0.3 |
+| Wide cape (Madara) | 0.8 to 1.0 | 0.2 to 0.24 | 0.3 |
 | Coat panel (Welt) | 1.6 | 0.33 | 0.1 |
 | Coat's back piece (Welt) | 1.9 | 0.35 | 0.25 |
 | Hair, two bones or more (Welt) | 2.8 | 0.48 | 0.02 |
 | Hair, one bone (Welt) | 3.2 | 0.5 | 0.02 |
-| Hair (Madara) | 1.4 long, 3.0 to 4.5 short | 0.42 to 0.48 | 0 to 0.05 |
+| Hair (Madara) | 1.4 (the mane), 3.0 to 4.5 (locks) | 0.3 (the mane), 0.42 to 0.48 | 0 to 0.05 |
 | Armour plate (Madara) | 22 to 26 | 0.55 | 0 |
 
 **What it costs.** `COSTLINE`
