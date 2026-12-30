@@ -1,0 +1,357 @@
+# Menus that feel like a finished game: the job list for U2 to U7
+
+Made on 30 December 2026 for queue row U1. Ours was compared, picture by picture, with Honkai: Star Rail (counts most) and Naruto
+Storm 4. Star Rail's films, pictures and where they came from: `F:\Projects\gameboy\inbox\ui_references\hsr_menus\` (`SOURCES.md`
+in it). Ours beside theirs: `F:\Projects\gameboy\reports\morning\2026-12-31\ui_audit\`.
+
+**The one big difference.** Star Rail's heroes stand in a place: a sky, a floor that catches light, a horizon, a shadow under the
+feet. When you choose something the *camera* moves and the lists fade. Our heroes are pictures cut off at the knees, floating on a
+flat colour, and a dark sheet wipes everything away for every screen. Moving faster or adding more stripes doesn't fix that. The
+place does, so it comes first.
+
+## How to use this list
+
+- A job says what to build, in which files, with which numbers, and when it is done. Nothing is left to choose. When a number
+  looks wrong in a film, change the number, note it in "What changed" at the end, and go on.
+- Jobs are in order of how much they add. Do them in that order and stop where the run ends.
+- **Every time, size and colour below goes into `content/ui/`** (or `content/presentation/` for the battle), never in a `.gd`
+  file. New fields get the names given here. Run `tools/check_magic_numbers.sh` after each `.gd` change.
+- Row U8 (keyboard and gamepad) changes the same files. Start only when it is joined. Every new thing you can press must work with
+  mouse, keyboard and gamepad, and use U8's press movement; don't make a second one.
+- Not in this list: the run screens (`game/run_ui/`) and the developer screens (`game/animation_ui/`). They keep today's look;
+  check with one still each that U2 didn't break them.
+- **Words used:** *ease-out* = starts fast and settles softly. *Fade* = goes from invisible to visible. *Fov* = how wide the
+  camera sees, in degrees. *Tint* = the colour a screen leans towards. *Overlay* = a second skin of colour drawn over a model.
+  *Frame* = one picture; there are 60 in a second.
+
+### How to film a screen
+
+`tools/capture/menu_film.gd` plays keys, mouse and gamepad presses and saves the pictures. Its first lines list every option
+(`--keys`, `--mouse`, `--click`, `--pad`, `--squad`, `--do=<frame>:<win|lose|reward|replace>`). Run it through `tools/heavy.sh` as
+`docs/helper-brief.md` says. Film each change of screen, cut the film into pictures 0.1 s apart, and look at them: that is how the
+times below were measured.
+
+---
+
+## U2. The shared look and the changes between screens
+
+This is two runs: jobs 1 to 3 first (they carry everything else), then 4 to 9.
+
+**1. `MenuPlace`: one place behind the menus.** *Theirs:* a starry sky, a bright misty floor, a glowing horizon, a shadow under
+each hero, and heroes at different depths. *Ours:* a flat colour with leaning bands.
+- New `game/ui/menu_place.gd` (`class_name MenuPlace extends CanvasLayer`, layer -10). One lives on the root window and is reused,
+  exactly as `UiWipe.run` does it: `MenuPlace.get_place(tree)`. In it a full-screen `SubViewportContainer` and `SubViewport` with
+  its own 3D world and `MSAA_4X`.
+- Sky and floor: the shaders `game/battle/backdrop_sky.gdshader` and `backdrop_ground.gdshader`, built the way
+  `BackdropPlayer._build` does. Stars 1.0, clouds 0.35, floor grain 0.5, light pool on the floor 5 m wide, behind the hero.
+- Colours: sky top `bg_top`, sky middle halfway between top and horizon, horizon = the tint x 0.55, floor (0.02, 0.025, 0.05), far
+  floor = the horizon colour, light pool = the tint x 0.45. `set_tint(color)` moves them all in 0.35 s (`tint_time`).
+- Light: `PreviewStage`'s two lights, plus a third from behind (rotation -25, 205, 0, strength 0.6, in the tint's colour) so the
+  outline of the hero glows. Under each hero a soft dark spot on the floor (a flat square 1.1 x 0.7 m, black 55% in the middle to
+  nothing at the edge).
+- Four places to stand, in metres (left-right, up, depth): (-1.5, 0, -0.4), (-0.5, 0, 0), (0.5, 0, 0), (1.5, 0, -0.4).
+- Camera spots, measured from the place of the hero they look at. All with fov 28:
+
+| Spot | Left-right, height, distance | Looks up | Shows |
+|---|---|---|---|
+| `menu` | -0.70, 0.55, 4.5 | 5.2 degrees | whole hero, right of the middle |
+| `pick` | -0.18, 0.95, 3.3 | 4.0 degrees | from the thighs up |
+| `page` | 0.00, 0.55, 4.5 | 5.2 degrees | whole hero in the middle |
+| `line_up` | 0.00, 0.60, 6.6 (from the middle of the four) | 4.3 degrees | all four, feet included |
+
+- `go_to(spot, place)` moves the camera in 0.5 s, ease-out (cubic). When nothing is pressed the camera drifts 0.04 m left and
+  right, once every 9 s, so no screen is ever a still picture.
+- `put(place, model)`, `clear(place)`, `turn(place, degrees)`. A place asked for the hero who already stands there does nothing.
+- `rest()` hides it and stops its drawing. The way into a battle calls it, and it lets go of its heroes, so a battle pays nothing
+  for it.
+- All numbers go into a new `content/ui/menu_place.tres` (`game/content_types/menu_place_config.gd`), checked in
+  `tools/validate_content.gd` (times above 0, four places).
+- Done when: a still of each spot with Archer, Mash and Jotaro shows sky, horizon, floor and shadow, no head or foot cut off at
+  `menu`, `page` and `line_up`, and a battle still starts with no error and no menu hero in memory.
+
+**2. A hero arrives as a figure of light.** *Theirs:* the new hero is a blue-white shape at once, gets their colours in 0.4 s, the
+last light is gone at 0.65 s. *Ours:* two half-clear heroes slide over each other, or the stage is empty for a moment.
+- `HeroView` gets `place: MenuPlace` and `place_index`. When set, `_build` calls `place.put(...)` instead of making its own
+  picture; the loading in the background stays as it is. `_gui_input` and the right stick call `place.turn`.
+- In `MenuPlace.put`: draw an overlay (`material_overlay`, unshaded) of (0.75, 0.88, 1.0) over every mesh. The old hero goes to
+  full light in 0.06 s and is taken away in the same frame the new one appears, full of light. The new one's light fades in 0.40
+  s, ease-out. The shadow stays. Keep a mesh's own overlay and give it back after (weapons use it).
+- While the next model still loads, the old hero stays as they are. Never an empty stage.
+- With flashes switched off in Options: no light, the old one is swapped for the new one in one frame.
+- Done when: a film of five quick changes shows no empty stage, no two heroes at once and no stretched arms in any frame.
+
+**3. Between menus the camera moves and nothing is wiped.** *Theirs:* going from the team to one hero takes 0.6 s: old words out
+by 0.2, camera there by 0.2 to 0.4, new list in from 0.4 to 0.6. *Ours:* a dark sheet covers everything for half a second.
+- In `UiNav.go`: when both the open screen and the next one are the main menu, team select or Collection, use a new
+  `game/ui/ui_drift.gd` instead of `UiWipe`. In this order: the old screen fades out and slides 40 px (0.12 s); the scene is
+  changed; wait 2 frames; the new screen calls `go_to` with its spot, and its pieces come in with `UiFx.enter`, first the title
+  and the list (from 0.05 s), then the side columns (from 0.20 s), then the key hints (from 0.30 s). All still at 0.75 s. The
+  mouse is blocked until the scene is changed. It keeps `UiWipe`'s rule that the newest request wins.
+- Going back is the same with the slide the other way, and faster: the camera takes 0.4 s.
+- Measure the longest frame while the scene changes (print it in the film). Above 0.10 s for a screen: load that screen's scene
+  file once, in the background, as soon as the main menu stands still, and measure again.
+- The wipe stays for everything else: battle results, run screens, developer screens.
+- Done when: the film of main menu, team select, back, Collection, back shows the same hero standing the whole time while the
+  camera moves, and no single-colour frame.
+
+**4. Behind a pop-up you see the world, blurred.** *Theirs:* the live scene stays, strongly blurred, under every list and
+question. *Ours:* 82% black, and the game seems switched off.
+- In `game/ui/pop_sheet.gd`: a full-screen `ColorRect` with a new `game/ui/screen_blur.gdshader` that reads the screen
+  (`hint_screen_texture`, `filter_linear_mipmap`) at mipmap level 3.5, averages 9 points 6 px apart, and mixes in `bg_top` at 45%.
+  Blur and mix grow from 0 in `dialog_open_time`, and go back in `dialog_close_time`.
+- The band and the side sheet themselves become 78% see-through navy; the gold lines stay.
+- Done when: in stills of Options, "Which battle?", Quit and Pause you can still recognise the hero or the fight behind.
+
+**5. The sound pass** (left over from `ui-polish.md`). All in `content/audio/audio.tres`, only real game sounds.
+- Two-layer confirm: `ui_confirm` gets `layers = [&"ui_confirm_tail"]`; the new entry `ui_confirm_tail` plays
+  `Ev_sfx_ui_click_battlePass_lightCone_select_01.ogg` (0.48 s) at -14 dB, bus `UI`, no random pitch.
+- Changes of screen: music goes down 6 dB in 0.10 s when the change starts and comes back in 0.6 s when the new screen is in. New
+  `AudioHub.dip_music()`, called by `UiDrift` and `UiWipe`; numbers in `audio.tres` beside `duck_db`.
+- A quiet hum under the main menu: a real Star Rail ambience, exported with `tools/hsr_audio/resolve_event.py`
+  (`docs/plans/real-sounds.md` says how), looped, at -26 dB, only while a menu place is shown. Our own music must stay clearly
+  louder. If the pack has no ambience of 5 s or longer, leave the hum out and say so. Add its row to `docs/assets.md`.
+- `UiDrift` plays `ui_screen` at its start; going back plays `ui_back` only.
+- Done when: a film with sound through all three menus has no two loud clicks on one press, measured (nothing in it above -3 dB),
+  and the film is on the morning page for the owner to listen to.
+
+**6. Fewer boxes.** *Theirs:* words sit straight on the picture; a panel is a barely visible shade with one thin line. *Ours:*
+every group has a frame. In `content/ui/ui_theme.tres` and `ui_theme.gd`: panels lose their borders (`panel_border_width` 0),
+their back is navy at 55% on the outer side fading to 0% on the side towards the hero; rows are parted by a 1 px line of white at
+12%. **One filled button per screen**, the one that goes on (Start battle, Wear, Resume); every other button is words and an icon
+with no box until it is chosen, then the gold bar. Done when: a still of each screen shows no frame except around the chosen
+thing, and one filled button at most.
+
+**7. Key hints as keys.** *Theirs:* bottom right, a small key picture and one word each. *Ours:* a dim sentence. Make `KeyHints`
+an `HBoxContainer` that reads its text as groups. Three or more spaces part the groups; inside a group two spaces part the pieces,
+the last piece is the word and the ones before it are keys ("Q  E  heroes or weapons" = two keys, one word). The two texts in
+`main_menu.tscn` use a colon: rewrite them this way. It draws each key in a cap with the battle's numbers (`key_cap_color`,
+`key_cap_text_color`, `key_cap_padding` in `battle_hud.tres`), words 20 px, 24 px between pairs. Move the drawing from
+`battle_hud.gd` `_key_cap` into `game/ui/key_cap.gd` and let both use it. `show_texts` stays. Done when: stills on every screen,
+keyboard and gamepad, no text cut off at 1280x720.
+
+**8. No more hard cuts.** `battle.gd` `_on_change_squad_pressed` and `_on_menu_pressed` jump straight to the next screen: use
+`UiNav.go`. (`_continue_run` belongs to the run screens: leave it.) Unpause the game first. Done when: a film of result to team
+select and result to main menu shows the wipe on both.
+
+**9. No wasted first picture.** The very first frame of the game is an empty colour for about 0.3 s. Build the place and ask for
+the leader's model before the main menu's pieces start to come in, and let the first picture fade up from black in 0.35 s. Done
+when: the first film frame that isn't black shows sky and floor.
+
+---
+
+## U3. Main menu
+
+**1. Your hero stands in the place.** Take out `MenuBackdrop`, `MenuEmblem` and the `%LeaderSlot` picture; the leader stands in
+place 1 at spot `menu`. No saved squad: the first finished hero of the roster (`RosterGrid.is_finished`). The highlighted entry's
+colour (`entry_tints`) tints the place. The big faint word stays, at 6% instead of 9%, behind the menu words but over the sky.
+Files: `game/main/main_menu.gd`, `.tscn`. Done when: stills of all five entries, hero's feet on the floor, nothing over the face.
+
+**2. Choosing "Battle" brings the squad.** *Theirs:* the team stands together before a fight. While the "Which battle?" question
+is open the camera goes to `line_up` (0.5 s) and heroes 2, 3 and 4 of the saved squad arrive as figures of light, 0.12 s apart,
+each when their model is ready. Cancel: they leave in 0.2 s and the camera goes back. Going on to team select: they simply stay.
+Start reading their models when "Battle" is highlighted for 0.3 s. Done when: a film from the menu through the question to team
+select shows the same four standing the whole way.
+
+**3. "Which battle?" says what each battle is.** *Ours:* two empty boxes on black. Two leaning cards side by side, 520 x 300 px,
+40 px apart, in the lower half so the squad is seen above: a picture on top (a still of the arena with that battle's boss for the
+golden battle, one with three small enemies for endless waves, made with `tools/screenshot.sh`, saved as
+`assets/ui/battle_golden.png` and `battle_endless.png`), the name in 34 px, one line in 22 px ("Two waves, then the Flame Reaver."
+and "Waves without end. How far do you get?" with the best result under it). Chosen: gold frame, picture brighter (x 1.15) and 4%
+bigger in 0.12 s. The other: 55% dark. In at 0.05 and 0.10 s, sliding up 60 px in 0.28 s. Files: `game/ui/choice_box.gd` (an
+optional picture and line for each choice; other callers stay as they are), `main_menu.gd`. Done when: stills of both chosen, and
+mouse, keyboard and gamepad all work.
+
+**4. The hero is alive.** *Theirs:* the hero looks at you and raises a phone. After 6 s without a press, and then every 14 s, the
+leader plays one clip once and goes back to idle with a 0.3 s blend: their victory clip, or nothing when they have none. It stops
+at once when a press moves the camera. Done when: a 12 s film shows it for Archer and Mash with no jump at either end.
+
+**5. Calm the words.** Name and element of the leader: bottom right above the hints, name 40 px, element icon left of it, no
+longer under the legs. The line that explains the entry stands directly under the list instead of in its own strip in the corner.
+"Animations" and "Rehearsal" move to the bottom left, 20 px and dim, so developer things don't look like part of the game. Done
+when: one still with developer mode on and one with it off.
+
+---
+
+## U4. Team select
+
+**1. The finished squad stands together.** *Theirs:* four heroes in one place, names on the ground beside them. *Ours:* four small
+rectangles; you never see your team. The screen gets two views:
+- **Pick view** (today's screen): camera at `pick` on the place being filled. The hero you highlight stands there.
+- **Line-up view**: opens when the squad is full, 0.25 s after the last pick, and at once when you come in with a full saved
+  squad. Roster, filters and info panel fade out in 0.15 s, the camera goes to `line_up`, all four stand there. Under each: number
+  and name (28 px) and element icon. Bottom right the one filled button "Start battle", focused. Bottom left "Battle: golden" and
+  the back row and support places as they are.
+- From line-up, left and right choose a hero (gold line under the feet, 0.1 s). Enter, A or a click on a hero goes back to the
+  pick view on that place: camera 0.5 s, roster in from 0.25 s. Escape or B goes to the main menu.
+- In the pick view an empty place is a thin circle on the floor, 0.9 m wide, with a plus.
+- Files: `game/main/team_select.gd`, `.tscn`, new `game/main/squad_line_up.gd` for the names and the choosing. `team_select.gd` is
+  already long: put new things in the new file. Existing tests that press the start button or a tile must still pass; change a
+  test only where the full squad now opens the line-up, and say which.
+- Done when: a film picks four heroes, sees them together, swaps the second one, and starts, first with keys, then with the
+  gamepad, then with the mouse.
+
+**2. Unfinished heroes leave the shop window.** Ten of the 24 tiles are grey dummies or a letter on a colour: the strongest
+"student project" sign on the whole screen. Show only heroes for whom `RosterGrid.is_finished` is true; developer mode
+(`AnimationMapStore.developer_mode()`) still shows all. A saved squad that holds a hidden hero keeps working. The filter in
+`RosterGrid.set_heroes`' caller, not in the grid, because the Collection and the tests use the grid too. Fourteen heroes in 5
+columns make three rows. Done when: a still with developer mode off has no dummy and no letter.
+
+**3. The roster arrives once.** The tiles still pop in after the change of screen. With the new change they come in together: the
+whole grid slides 40 px and fades in 0.25 s (`pop_total` 0). *Theirs* does the same: the list is one piece. Done when: no tile
+moves by itself in the film.
+
+**4. Picking feels like something.** On a pick: `ui_confirm`, the hero's battle line (it exists), the hero flashes in light (job 2
+of U2, 0.25 s) and plays their battle-ready clip once, and their number stamps onto the tile (from 1.6 times its size to normal in
+0.12 s). Removing: the figure turns to light and is gone in 0.15 s, with `ui_denied`. Done when: film of pick and remove with
+sound.
+
+**5. Quieter filters.** About 20 tiny icons in one row become one button "Filter" (a small button where the icons are now, reached
+by moving up from the top row as today, and with the key `T`; every gamepad button is taken already) that opens a small sheet
+under it with two labelled rows, Element and Class, icons 44 px. The chosen filter stands beside the button as an icon with an x.
+Files: `game/ui/filter_chips.gd` (Collection uses it too). Done when: works with all three devices on both screens.
+
+**6. Leaving the screen for the fight.** The team banner's four strips: heroes without a big picture (Mash, Jotaro, Kenshiro,
+Kiana) are blurry. Take their picture from the menu place instead: one still per hero at spot `pick`, 1024 px high, saved as an
+asset with `tools/make_icons.gd`'s way of working, and their face boxes in `content/ui/team_banner.tres`. Done when: a still with
+these four has four sharp faces.
+
+---
+
+## U5. Collection
+
+**1. A hero's page is the hero.** *Theirs:* whole body in the middle of the place, six words with icons on the left, facts on the
+right, no boxes. *Ours:* the team select layout again, and the details panel covers the hero. Two steps instead:
+- **Shelf**: the grid (finished heroes only, like U4 job 2; 5 columns) on the left, the hero at spot `pick`, name in 56 px and
+  class and element under it on the right. Nothing else.
+- **Page** (Enter, A, or a click on the hero): the grid leaves in 0.15 s, the camera goes to `page`. Left, a list of four:
+  Overview, Moves, Looks, Weapon (30 px words with an icon, chosen in gold with a thin line under it, no bar). Top: a row of small
+  round portraits, the current one in a gold ring; Q and E, or LB and RB, go to the next hero. Right: the chosen part, 480 px
+  wide, no box.
+- Files: `game/gallery/gallery.gd`, `.tscn`, new `game/gallery/hero_page.gd`; the texts come from `game/ui/hero_info.gd`, split by
+  part. The Weapons tab of today becomes a second shelf, as it is.
+- Done when: stills of all four parts for Archer and Mash, and nothing overlaps the hero's body.
+
+**2. Hero first, words after.** *Theirs:* the hero is there at 0.3 s, the columns by 0.5 s. When the page opens: camera 0 to 0.5
+s, list from 0.15 s, right column from 0.30 s, each fading in 0.2 s and sliding 24 px. Changing hero: words out in 0.10 s, figure
+of light, new words from 0.20 s. Changing part: old out in 0.13 s, new in by 0.27 s. Done when: the times in the film are within 2
+frames.
+
+**3. Each part has its own view.** Overview: `page`. Moves: the camera goes 0.5 m to the left, so the hero stands right of the
+middle, and the hero plays the highlighted move's body clip once when it has been highlighted for 0.4 s (`play_clip` exists; no
+effects). Looks: `pick`, turned 20 degrees. Weapon: 1.6 m from the right hand. Files: two more spots in `menu_place.tres`. Done
+when: a film goes through all four parts for Archer without the hero leaving the picture.
+
+**4. Moves are easy to read.** One move at a time: the list of moves as icon and name; the chosen one opens under it with energy
+and skill-point cost as icons and its text at 24 px, 420 px wide. Numbers in the text in gold. Done when: Archer's longest text
+fits without scrolling at 1920x1080.
+
+**5. Small mends.** The `F looks` hint shows only for heroes with more than one look. The faint name behind the hero is gone on
+the page (the name is on the right). Done when: stills of a hero with one look and one with four.
+
+---
+
+## U6. Options and pause
+
+**1. Pause shows the fight and your squad.** *Theirs:* the battle display leaves, the world is blurred behind the menu. *Ours:*
+turn list, buttons and hints stay beside the menu, half dark. On pause: `hide_hud()` with a 0.12 s fade and the blur of U2 job 4;
+on resume it comes back in 0.15 s. Right of the menu, top to bottom: "Wave 1 of 2" (44 px, from `WaveBanner.wave_words`; nothing
+when empty), then the four heroes in a row: portrait 150 px, name 24 px, HP bar and number, the fallen ones grey. They enter from
+the right, 0.04 s apart, 60 px, from 0.10 s. Files: `game/main/pause_menu.gd`, new `game/main/pause_squad.gd`, `battle.gd` only in
+`_open_pause` and `_close_pause`. Done when: stills early, with one hero fallen, and film of open and close.
+
+**2. The music steps back.** Opening pause: `set_ducked(true)` and the music as if through a wall (the hub has a muffled bus);
+resuming undoes both in 0.4 s. Battle sounds and voices stop and go on where they were. Done when: a film with sound, measured:
+music at least 8 dB lower while paused.
+
+**3. Options gets tabs.** *Theirs:* one subject at a time, icon tabs on top, wide calm rows. *Ours:* two tables side by side in
+small text. Four tabs: Picture, Sound, Comfort, Controls. Q and E, LB and RB, or a click change them (old out 0.08 s, new in 0.17
+s, 24 px slide in the direction you go). Tabs 28 px, chosen in gold with a line under it that travels in 0.12 s. Rows: 1100 px
+wide, 64 px high, name left at 26 px, value right, a 1 px line between, the gold bar on the chosen row. Under the rows one line
+explains the chosen setting (22 px). It opens on the tab used last in this session. Files: `game/main/options.gd`, `.tscn`; texts
+in `game/content_types/options_config.gd`'s resource. Done when: stills of each tab, everything works with all three devices,
+Reset and Close included.
+
+**4. A setting answers.** Sliders play `ui_tick` at the new volume while they move; the value counts with them. Switches slide in
+0.12 s. "Sharper picture" and window size change at once behind the blur. Done when: film with sound.
+
+**5. Questions look like the rest.** "Quit the game?" and "Give up?": title 40 px, one line that says what happens ("Your squad is
+saved."), the safe answer chosen, both answers side by side, 320 px wide, 60 px apart. Files: `choice_box.gd`, `pause_menu.gd`.
+Done when: stills of both.
+
+---
+
+## U7. Battle display, wave plates, win and defeat
+
+**1. Winning is a moment of its own.** *Theirs, from the last hit:* the enemy turns to sparks; small "Battle over" 1 s; dark for
+0.6 s; then the big gold words shrink from twice their size in 0.25 s with a streak of light, hold 0.45 s, move up in 0.3 s; the
+rows come after. *Ours:* the sheet, the word and the rows all arrive at once. Keep our victory camera and poses
+(`_victory_moment`), and stage the result (`game/battle/result_panel.gd`, `_show_at`; numbers in `ui_style.tres`):
+
+| Seconds after the panel opens | What happens |
+|---|---|
+| 0.00 | VICTORY alone in the middle of the screen, twice its size, shrinking to normal by 0.22, ease-out. A white line of light, 6 px high, shoots across the screen behind it and is gone at 0.45 |
+| 0.22 to 0.65 | it stands still |
+| 0.65 to 0.95 | it moves to its place on the sheet while the sheet comes in |
+| from 0.85 | the rows, 0.06 s apart; the numbers count up as today |
+| from 1.25 | the buttons; the first press before that shows everything at once, as today |
+
+Done when: film, and the word never covers a hero's face at its rest place.
+
+**2. Losing feels different.** *Ours:* the same picture with another word. Before the panel: 0.8 s in which the colours drain
+(`LightingDirector.set_grey` from 0 to 0.75), the music goes down with `silence_music(0.8)`, the camera moves back 0.6 m, the
+display fades in 0.2 s. DEFEAT comes with no streak and no gold: normal size, fading in over 0.5 s, letters in cool grey (0.72,
+0.76, 0.84). Restart puts grey back to 0. Giving up from pause skips the 0.8 s. Files: `battle.gd` (new `_defeat_moment`, beside
+`_victory_moment`), `result_panel.gd`. Done when: film; and after Restart the colours are normal.
+
+**3. The result honours all four.** All four heroes, highest damage first: portrait 84 px, name, damage counting up, and a bar as
+long as their share of the best one. The best has the gold line and "Most damage". The fallen are grey. Today's single large row
+goes. Files: `result_panel.gd` `_add_hero`, `content/presentation/result_screen.tres`. Done when: stills with four living and with
+one fallen, and no name cut off.
+
+**4. The display gets out of the way.** *Theirs:* when a move starts, all buttons and cards you can't use leave in 0.15 to 0.3 s
+and the hero has the picture; they are back 0.2 s before the next choice. *Ours:* cards, turn list and boss bar stay over
+close-ups. While a move plays: buttons and key hints fade out in 0.12 s, the hero cards go 60 px down and to 35%, the turn list 40
+px left and to 35%; all back in 0.18 s when the next hero can choose, or when an ultimate is ready to be pressed. An ultimate
+hides them fully. Files: `game/battle/battle_hud.gd` (one new method `set_quiet(level)`), numbers in `battle_hud.tres`. The
+ultimates of heroes stay clickable: at 35% they still answer. Done when: film of a basic, a heavy and an ultimate.
+
+**5. One place for the boss's health.** The boss bar on top and the plate at the right show the same thing. When the target has
+the boss bar, the plate shows only weaknesses and status, no name, no number (`target_plate.gd` already has `no_hp`). The numbers
+on the boss bar 24 px instead of the smallest size. Done when: stills with the boss and with a small enemy as target.
+
+**6. Move names on one line.** `action_name_width` 150 to 190; a name that still doesn't fit goes down to
+`action_font_size_small`, then onto a second line, never a third. Done when: stills of all heroes' buttons, none with three lines.
+
+**7. Words don't sit on faces.** Damage numbers and words such as "Shield" overlap faces and panels in Mash's and Madara's moves.
+Numbers start 0.25 m above the head bone; when the place on screen is inside the face box (the head bone, 0.28 m around it) they
+go to the side with more room. Words of the same moment stack 40 px apart. In a close-up camera (head larger than a quarter of the
+screen height) numbers and the move's name are hidden. They stay 24 px away from cards, plate and turn list. Files:
+`game/battle/number_spread.gd` (it picks the free spot; give it these forbidden boxes), `following_number.gd`, `effects_player.gd`
+where they are made, numbers in `content/presentation/number_look.tres`. Done when: films of Mash's heavy and ultimate and
+Madara's basic with none over a face.
+
+**8. The wave plate says something.** *Ours:* "Wave 1 of 2" in the middle over the heroes' heads, and its sound comes too early.
+Keep the plate but at 14% of the height instead of 24%, add a second line in 22 px (how many enemies, or the boss's name in gold
+on the last wave), and let its sound land with it: `banner_sound = &"wave_start"` in `content/presentation/transitions.tres`, and
+`_start_wave` in `battle.gd` plays `wave_start` itself only when `WaveBanner.title` is empty (today it plays up to a second before
+the plate). Done when: film of both waves, no head behind the plate.
+
+**9. The two old questions get the look.** "Who steps in?" and "Wave cleared: pick a reward" are plain buttons. Both become a
+`PopSheet` band with cards: 300 x 200 px, 28 px apart, title 26 px, text 20 px; for heroes the portrait and an HP bar, for rewards
+the icon of what they change. In one after another, 0.05 s apart, 60 px from below, 0.28 s. Chosen like U3 job 3. Take them out of
+`battle.gd` into `game/battle/battle_choice.gd`; numbers in `ui_style.tres`. Same functions called when chosen
+(`_answer_replacement`, the reward's own). Done when: stills and film with all three devices; the tests for both still pass.
+
+---
+
+## The five that add most
+
+1. The place behind the menus, with the hero standing in it (U2 jobs 1 and 2).
+2. The camera moves between menus and nothing is wiped away (U2 job 3).
+3. The squad standing together, from "Battle" to the start (U3 job 2, U4 job 1).
+4. Winning and losing as moments of their own (U7 jobs 1 and 2).
+5. A hero's page instead of a second roster (U5 jobs 1 and 2), with the unfinished heroes out of sight (U4 job 2).
+
+## What changed while building
+
+(Each run adds a line: which number, from what to what, and why.)
