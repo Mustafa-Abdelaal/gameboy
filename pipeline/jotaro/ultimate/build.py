@@ -207,7 +207,7 @@ def near_burst():
 
 
 def burst(card, size, palette, weight, offset):
-    return card, dict(preset='&"ink_burst_near"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, on='&"feet"', offset="Vector3(%s, %s, %s)" % offset)
+    return card, dict(preset='&"ink_burst_near"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, on='&"floor"', offset="Vector3(%s, %s, %s)" % offset)
 
 
 # where each blow lands on the enemy's body: metres from the height of his fist (up, and toward the camera), so also on a boss of three metres, so the bursts hang beside each other
