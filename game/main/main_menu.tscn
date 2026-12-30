@@ -135,16 +135,51 @@ theme_type_variation = &"MenuEntry"
 alignment = 0
 text = "Quit"
 
-[node name="DeveloperHeading" type="Label" parent="Margin/Row/Left/Menu"]
+[node name="ExplainGap" type="Control" parent="Margin/Row/Left"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="Explain" type="Control" parent="Margin/Row/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(760, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_strip")
+
+[node name="ExplainText" type="Label" parent="Margin/Row/Left/Explain"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_right = -20.0
+theme_override_font_sizes/font_size = 23
+vertical_alignment = 1
+
+[node name="Developer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 110.0
+offset_top = -50.0
+offset_right = 620.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_constants/separation = 24
+
+[node name="DeveloperHeading" type="Label" parent="Developer"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CaptionLabel"
-theme_override_styles/normal = SubResource("caption_indent")
 text = "Developer"
 
-[node name="AnimationsButton" type="Button" parent="Margin/Row/Left/Menu"]
+[node name="AnimationsButton" type="Button" parent="Developer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(430, 58)
+custom_minimum_size = Vector2(180, 36)
 layout_mode = 2
 theme_type_variation = &"MenuEntry"
 alignment = 0
@@ -162,29 +197,23 @@ offset_right = -48.0
 offset_bottom = -52.0
 mouse_filter = 2
 
-[node name="Explain" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 78.0
-offset_top = -102.0
-offset_right = 940.0
-offset_bottom = -54.0
-grow_vertical = 0
-mouse_filter = 2
-script = ExtResource("3_strip")
-
-[node name="ExplainText" type="Label" parent="Explain"]
+[node name="LeaderName" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 34.0
-offset_right = -20.0
-theme_override_font_sizes/font_size = 23
-vertical_alignment = 1
+offset_left = -700.0
+offset_top = -116.0
+offset_right = -28.0
+offset_bottom = -54.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
 
 [node name="Hints" type="HBoxContainer" parent="."]
 unique_name_in_owner = true

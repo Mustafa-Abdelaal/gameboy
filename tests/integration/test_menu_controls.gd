@@ -151,7 +151,7 @@ func test_battle_asks_which_one_and_remembers() -> void:
 	assert_array(opened).is_empty()
 
 	battle_button.pressed.emit()
-	_pad(menu, JOY_BUTTON_DPAD_DOWN)
+	_pad(menu, JOY_BUTTON_DPAD_RIGHT)  # the two cards stand side by side
 	_pad(menu, JOY_BUTTON_A)
 	assert_str(String(RunSetup.fixed_encounter)).is_equal("")
 	assert_bool(RunSetup.picked_squad).is_true()
@@ -159,7 +159,7 @@ func test_battle_asks_which_one_and_remembers() -> void:
 
 	battle_button.pressed.emit()
 	assert_str(_focus_text()).contains("Endless")  # remembered
-	_pad(menu, JOY_BUTTON_DPAD_UP)
+	_pad(menu, JOY_BUTTON_DPAD_LEFT)
 	_pad(menu, JOY_BUTTON_A)
 	assert_str(String(RunSetup.fixed_encounter)).is_equal("golden")
 	assert_array(opened).contains_exactly([menu.TEAM_SELECT_SCENE, menu.TEAM_SELECT_SCENE])
@@ -200,7 +200,7 @@ func test_quit_asks_and_developer_tools_stay_hidden() -> void:
 	AnimationMapStore.set_developer_mode(false)  # on by default when running from the project
 	var menu := _add(MENU_SCENE)
 	for part: String in ["%AnimationsButton", "%DeveloperHeading"]:
-		assert_bool((menu.get_node(part) as Control).visible).is_false()
+		assert_bool((menu.get_node(part) as Control).is_visible_in_tree()).is_false()
 	(menu.get_node("%QuitButton") as Button).grab_focus()  # as when a player presses it
 	(menu.get_node("%QuitButton") as Button).pressed.emit()
 	assert_str(_focus_text()).is_equal("Cancel")

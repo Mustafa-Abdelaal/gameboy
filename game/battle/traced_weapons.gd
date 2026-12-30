@@ -11,7 +11,7 @@ enum Hand { RIGHT, LEFT }
 const VERBS: Dictionary[StringName, Array] = {
 	&"trace": [Hand.LEFT, Hand.RIGHT], &"trace_left": [Hand.LEFT], &"trace_right": [Hand.RIGHT],
 	&"shatter": [Hand.LEFT, Hand.RIGHT], &"shatter_left": [Hand.LEFT], &"shatter_right": [Hand.RIGHT],
-	&"leave": [Hand.LEFT, Hand.RIGHT],
+	&"leave": [Hand.LEFT, Hand.RIGHT], &"bare": [],
 }
 const BONES: Dictionary[Hand, Array] = {Hand.RIGHT: [&"RightHand", &"hand_r"], Hand.LEFT: [&"LeftHand", &"hand_l"]}
 const BLADE_SHADER := preload("res://game/battle/traced_blade.gdshader")
@@ -39,6 +39,7 @@ class Blade:
 
 var pair: TracedPair
 var grip: GripHands  # null = the fingers are left alone
+var bare := false  # a `bare` cue put the skin's own weapon away: empty open hands until `leave`, the end of the move or a reset
 var other_weapon: Array[Hand] = []  # the hands that hold a weapon of the skin's own: they stay closed without a traced one
 
 var _skeleton: Skeleton3D
@@ -85,6 +86,10 @@ func play(verb: StringName, seconds: float) -> bool:
 	if verb == &"leave":  # both hands at once
 		leave(seconds)
 		return true
+	if verb == &"bare":
+		bare = true
+		_close_hands()
+		return true
 	var found := false
 	for hand: Hand in VERBS.get(verb, []):
 		if not _blades.has(hand):
@@ -127,6 +132,7 @@ func shatter(hand: Hand, seconds := 0.0) -> void:
 
 ## The move is over: what is still held goes back into light. Shards in the air fly on.
 func leave(seconds := 0.0) -> void:
+	bare = false
 	for blade: Blade in _blades.values():
 		if blade.state == Blade.State.COMING or blade.state == Blade.State.HELD:
 			blade.state = Blade.State.LEAVING
@@ -137,6 +143,7 @@ func leave(seconds := 0.0) -> void:
 
 ## Everything gone at once (a teleport, a restart).
 func reset() -> void:
+	bare = false
 	for blade: Blade in _blades.values():
 		blade.state = Blade.State.GONE
 		blade.shard_life = 0.0
@@ -174,7 +181,7 @@ func _close_hands() -> void:
 		return
 	for hand: Hand in _blades:
 		var state := _blades[hand].state
-		grip.close(hand, other_weapon.has(hand) or state == Blade.State.COMING or state == Blade.State.HELD, pair.look.grip_seconds)
+		grip.close(hand, (other_weapon.has(hand) and not bare) or state == Blade.State.COMING or state == Blade.State.HELD, pair.look.grip_seconds)
 
 
 ## Puts the state of one weapon into its meshes.

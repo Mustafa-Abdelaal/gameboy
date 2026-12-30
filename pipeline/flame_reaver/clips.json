@@ -1,4 +1,5 @@
 {
+  "about": "To make all clips again in one run (helper bones' positions and scales only; every other track is kept): see the top of pipeline/flame_reaver/reimport_clips.gd. Source: reports/port_pack/flame_reaver/anim_converted.glb (36 MB, md5 056ae69547d9cfac84ee8e94f4a5eee8, not in git). The redo lines below remake one clip whole.",
   "clips": {
     "Ani_Appear": {
       "imported": "2026-12-19",

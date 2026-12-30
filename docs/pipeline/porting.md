@@ -39,7 +39,8 @@ four frames, name, length and verdict). Then it prints a table: clip, length, lo
   that faces the wrong way, or leave the clip out with `--only`. "bone map NOT matched" means command 1's NO TEMPLATE case.
 
 When the file has the same skeleton as the character, the helper bones (twist bones, hair, coat, props) keep their positions and
-scales, turned into our model's bone axes. Flame Reaver's clips were imported before this (30 December 2026) and are still the old way.
+scales, turned into our model's bone axes. To fix an older library without touching its other tracks, import into a scratch library and
+copy over only the non-Hips position and scale tracks (`pipeline/flame_reaver/reimport_clips.gd`).
 
 ## 3. `tools/anim/ready_check.sh <id>`: can it go into the game?
 ```

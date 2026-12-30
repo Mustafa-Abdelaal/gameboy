@@ -585,7 +585,7 @@ func _close_round_own_weapon() -> void:
 ## The weapon that is in the right hand anyway (the run's placeholder, or else the skin's own) steps aside while a traced one
 ## is there, and is back when that one goes.
 func _make_room_for_traced() -> void:
-	var free := not _traced.holds(TracedWeapons.Hand.RIGHT)
+	var free := not _traced.bare and not _traced.holds(TracedWeapons.Hand.RIGHT)
 	if _run_weapon_holder != null and is_instance_valid(_run_weapon_holder):
 		_run_weapon_holder.visible = free
 	elif _own_right_holder != null and is_instance_valid(_own_right_holder) and _skin.weapon_shown_in.is_empty():
