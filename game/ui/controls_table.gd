@@ -9,6 +9,7 @@ const PAD_NAMES := {JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY
 		JOY_BUTTON_BACK: "View", JOY_BUTTON_START: "Menu", JOY_BUTTON_LEFT_SHOULDER: "LB",
 		JOY_BUTTON_RIGHT_SHOULDER: "RB", JOY_BUTTON_DPAD_UP: "D-pad", JOY_BUTTON_DPAD_DOWN: "D-pad",
 		JOY_BUTTON_DPAD_LEFT: "D-pad", JOY_BUTTON_DPAD_RIGHT: "D-pad"}
+const TRIGGER_NAMES := {JOY_AXIS_TRIGGER_LEFT: "LT", JOY_AXIS_TRIGGER_RIGHT: "RT"}
 const ARROWS: PackedStringArray = ["Up", "Down", "Left", "Right"]
 const MOVE_NAMES: PackedStringArray = ["Basic attack", "Light attack", "Heavy attack", "Signature move"]
 const DIRECTIONS: PackedStringArray = ["ui_up", "ui_down", "ui_left", "ui_right"]
@@ -47,7 +48,12 @@ static func sections() -> Array:
 	var ultimates: Array = []
 	for i in hud.ult_hotkeys.size():
 		ultimates.append("battle_ult_%d" % i)
-	battle.append(_row("Ultimate of hero 1 to %d" % ultimates.size(), ultimates, "Click a hero card"))
+	var ultimate := _row("Ultimate of hero 1 to %d" % ultimates.size(), ultimates, "Click a hero card")
+	var face := PackedStringArray()
+	for button in hud.ult_pad_buttons:
+		face.append(PAD_NAMES.get(button, "Button %d" % button))
+	ultimate[2] = "Hold %s, then %s" % [TRIGGER_NAMES.get(hud.ult_pad_axis, "trigger"), ", ".join(face)]
+	battle.append(ultimate)
 	battle.append(_row("Swap with the back row", ["battle_swap"]))
 	battle.append(_row("Change target", ["battle_target_prev", "battle_target_next"] + Array(DIRECTIONS)))
 	battle.append(_row("Use the chosen move", ["ui_accept"], "Click"))

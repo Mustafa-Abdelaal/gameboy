@@ -115,7 +115,88 @@ volume_db = -6.0
 pitch_random = 0.03
 layers = Array[StringName]([&"shirou_magic_low"])
 
+[sub_resource type="Resource" id="vo_shirou_heavy"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_heavy"
+path = "res://assets/audio/shirou/voice/shirou_heavy.wav"
+volume_db = -1.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_shirou_trace_on"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_trace_on"
+path = "res://assets/audio/shirou/voice/shirou_trace_on.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_shirou_ult"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_ult"
+path = "res://assets/audio/shirou/voice/shirou_chant_1.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_shirou_hurt"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_hurt"
+path = "res://assets/audio/shirou/voice/shirou_hurt.wav"
+volume_db = -4.0
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_shirou_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_hurt_heavy"
+path = "res://assets/audio/shirou/voice/shirou_hurt_heavy.wav"
+volume_db = -3.0
+chance = 1.0
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_shirou_die"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_die"
+path = "res://assets/audio/shirou/voice/shirou_die.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_shirou_turn_start"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_turn_start"
+path = "res://assets/audio/shirou/voice/shirou_ikuzo.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="moment_shirou_battle_won"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_battle_won"
+path = "res://assets/audio/shirou/voice/shirou_ippon.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/shirou/voice/shirou_shoubu.wav"])
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
 [resource]
 script = ExtResource("1_map")
 id = &"shirou"
-sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit"), SubResource("shirou_trace_chime"), SubResource("shirou_trace_chime_low"), SubResource("shirou_push"), SubResource("shirou_leap_air"), SubResource("shirou_land"), SubResource("shirou_blade_hit"), SubResource("shirou_blade_cross"), SubResource("shirou_blade_break")])
+sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit"), SubResource("shirou_trace_chime"), SubResource("shirou_trace_chime_low"), SubResource("shirou_push"), SubResource("shirou_leap_air"), SubResource("shirou_land"), SubResource("shirou_blade_hit"), SubResource("shirou_blade_cross"), SubResource("shirou_blade_break"), SubResource("vo_shirou_heavy"), SubResource("vo_shirou_trace_on"), SubResource("vo_shirou_ult"), SubResource("vo_shirou_hurt"), SubResource("vo_shirou_hurt_heavy"), SubResource("vo_shirou_die"), SubResource("moment_shirou_turn_start"), SubResource("moment_shirou_battle_won")])

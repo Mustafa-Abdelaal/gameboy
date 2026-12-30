@@ -19,7 +19,7 @@ var _weapon_buttons: Dictionary = {}  # weapon id -> Button
 var _weapon: WeaponData  # the one shown
 var _shown: CharacterData
 var _on_stage: CharacterData  # the hero in the large view: the one shown, or the shown weapon's owner
-var _backdrop: MenuBackdrop
+var _place: MenuPlace
 var _weapon_mark := GridMark.new()
 var _weapons_open := false
 var _hub: AudioHub
@@ -51,7 +51,11 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 
 func _ready() -> void:
 	UiTheme.apply(self, false)  # the wipe opens on a finished background
-	_backdrop = UiTheme.swap_background(self)
+	_place = UiTheme.swap_place(self)
+	_view.place = _place
+	_view.place_index = MenuPlaceConfig.get_config().hero_place
+	var standing := _place.standing(_view.place_index)
+	_place.claim(self, &"page", _view.place_index)
 	_view.swaps = true
 	_view.flashes = true
 	_view.closeness = _config.page_closeness
@@ -99,10 +103,14 @@ func _ready() -> void:
 	_link_focus()
 	_show_filter_name(_chips.active)
 	_show_tab("--gallerytab=weapons" in OS.get_cmdline_user_args())  # screenshots: open on the Weapons tab
+	if _roster.tile(standing) != null and not _weapons_open:  # the hero who stands in the place stays
+		_quiet = true
+		_roster.focus_hero(standing)
 	for arg in OS.get_cmdline_user_args():  # for screenshots: --hover=<hero id>
 		if arg.begins_with(HOVER_ARG):
 			_roster.focus_hero(StringName(arg.trim_prefix(HOVER_ARG)))
-	UiFx.enter([_characters_tab, _weapons_tab, _chips, _chip_name, _info, _weapon_panel, _looks],
+	UiDrift.arrive([$Title, _back, _characters_tab, _weapons_tab, _roster, _weapon_scroll],
+			[_chips, _chip_name, _info, _weapon_panel, _looks], [_hints],
 			Vector2(UiStyle.get_style().enter_slide, 0.0))
 	for i in _heroes.size():
 		UiFx.pop_in(_roster.tile(_heroes[i].id), minf(i * _config.pop_stagger, _config.pop_total))
@@ -179,7 +187,7 @@ func _select_weapon(weapon: WeaponData) -> void:
 
 ## The hero steps back behind the open kit text.
 func _dim_hero(to: float) -> void:
-	create_tween().tween_property(_view, "modulate:a", to, UiStyle.get_style().hover_time)
+	_place.dim(to)
 
 
 ## Puts `hero` on the stage: the large model, the faint name behind and the light of their element, all moving to
@@ -192,8 +200,7 @@ func _set_stage(hero: CharacterData, side: float) -> void:
 		var color := UiStyle.get_style().backdrop_tint
 		if hero != null and not hero.elements.is_empty():
 			color = color.lerp(AttributeIcons.get_icons().colour_of(hero.elements[0]), _config.backdrop_share)
-		_backdrop.set_tint(color)
-		_backdrop.nudge(side)
+		_place.set_tint(color)
 	_view.show_hero(hero)
 
 

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FxSchedule" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/jotaro/world_stands.tscn" id="world_stands"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("entry")
+start = 0.0000
+scene = ExtResource("world_stands")
+seconds = 3.1667
+attach = 5
+offset = Vector3(0, 0, -0.5)
+
+[resource]
+script = ExtResource("schedule")
+entries = Array[ExtResource("entry")]([SubResource("e0")])

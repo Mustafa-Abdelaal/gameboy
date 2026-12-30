@@ -6,12 +6,12 @@
 [ext_resource type="PackedScene" path="res://assets/props/placeholder_pistol.tscn" id="w_pistol"]
 [ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="st_melee"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_magenta.tres" id="st_gun"]
-[ext_resource type="Texture2D" path="res://assets/icons/kiana.png" id="portrait_tex"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/kiana_default.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("1")
 id = &"kiana_default"
-display_name = "Kiana (Default)"
+display_name = "Kiana (Classic)"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.36, 0.39, 0.24, 0.25)
 placeholder_color = Color(1, 0.75, 0.85, 1)

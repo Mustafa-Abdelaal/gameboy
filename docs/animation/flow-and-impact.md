@@ -60,7 +60,30 @@ Nobody here can hear, but Gemini can: `tools/watch_film.sh listen --about "<purp
 A move is ready for the owner when no link of the weight chain is missing, no cut lies on a dead picture, and the last answer's scores for
 flow, movement and weight are clearly higher than the first's. A score is a hint and not a pass mark. The owner's eyes decide.
 
+## How a move is reviewed
+
+For every important move the builder makes four things (`docs/plans/motion-layers.md`):
+
+1. A **clean film** at normal speed, no debug text.
+2. A **contact sheet**: one picture with the key moments side by side (wind-up, peak, each hit, follow-through, last pose).
+3. A **plain film**: same move, a still camera, no effects, so the body can be judged alone.
+4. A **short written check**: does the chest lead, do the shoulders join in, does the head move naturally on the spine, do hair and cloth
+   lag and settle (swing after the body and come to rest), is anything passing through the body or snapping.
+
+One command makes the first three (1 to 2 minutes a move on the graphics card):
+
+`HEAVY_WAIT=3000 tools/heavy.sh tools/move_video_review.sh /abs/out/dir madara light`
+
+Before you change a move, run it and keep the files. After the change, run it into another folder, then join the two (no Godot):
+
+`tools/move_sheet.sh compare before/madara_light_plain.mp4 after/madara_light_plain.mp4 before_after.mp4`
+
+Details: "Reviewing a move" in `docs/testing.md`.
+
 ## What each move taught us (add yours on top, at most 6 lines a move)
+
+### Alice, ultimate (last line)
+- A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
@@ -70,6 +93,14 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A white weapon looks black from its shaded side** with the traced-weapon shader: give its look a light `shade_color`. And no coloured lamp in the hand: `glint_snap` painted his whole suit green (`trace_flash` is the same star without the lamp).
 - **Keying two blades straight on the idle works without `move.sh try`:** give the hand's way and the blade's way per frame, let the blade trail the arm by about 45 degrees and stop the wrist at 54 degrees; asking for more bent it to 110.
 - **A camera move must also be listed in `content/presentation/camera/camera_rig.tres`,** or the cue is skipped with only a warning. A crit's black and white drawing hides a drawn X: `no_impact_drawing = true` in the timeline.
+
+**Jotaro's ultimate, The World (30 December): stopped time, a stand that fights, one script.** `pipeline/jotaro/ultimate/build.py` writes all of it but the clips.
+- **A companion's lines keep time only in a timeline of 30 a second** (`fps = 30`). At 60 his punches drift away from the sounds and the content check complains.
+- **Stopped time freezes an effect 0.12 s after its start.** A burst that lives 0.15 s hangs there almost gone, so the watcher sees one hit where eight landed; give it about 3 times the life. And it is made for the far battle camera, so 3 m away it covers the fists. A ready-made (preset) entry ignores the entry's `scale` and `start`: make a small copy of the preset (`near_burst()` in the script) and write the moment as `at = contact+20`, or all of them fire on the first hit.
+- **What hangs must be let go in one frame:** the `world_stop` end, the camera cut, the white flash, the throw and one number with the sum (`number` cue named `one`; nine separate numbers lay on top of each other).
+- **A fist aimed from the chest turns with the chest,** so a punch with a twisted chest goes past the enemy. Turn the target back by the same angle (`out_at()` in `pipeline/star_platinum/recipes/make_the_world.py`). The same for a hand at the head in a turned stance.
+- **A ring, a negative and a white flash over the whole picture** are one plate on a CanvasLayer at layer -1 (`assets/effects/jotaro/world.gdshader`): over the 3D, under the bars and words.
+- **When the stock shot after the hit is empty, look at where everybody is.** Hero and thrown enemy stand 13 m apart: one side view can't hold both. Look past the hero to the enemy, then cut to the hero.
 
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
 - **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally); its sound sits in the same scene. If it ends in a lasting shield mark, use `game/battle/mark_arrival.gd`: it hides the mark until the big line has shrunk onto it, so nobody ever wears two shapes.

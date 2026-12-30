@@ -13,20 +13,24 @@
 #                        shield layers, so they react, break and fall as in a battle. They never act.
 #   --boss=<move id>     the golden battle's boss uses this move (e.g. flame_reaver_heavy)
 #   --fps=30|60          pictures a second (default 30; 60 with --enemy or --boss)
+#   --plain              the body alone: still camera, no effects, no bars or text, no shake (tools/capture/film_review.gd)
+#   --moments            also writes <out>.moments.json: the pictures where the move starts, hits and ends
 #   any other --x[=y]    passed to the game, e.g. --enemyhp=1 (next hit defeats), --enemylayers=1 (next hit breaks)
 # Examples: tools/move_video.sh /tmp/a.avi archer heavy 1.0 8 --enemy=aml_minion02
 #           tools/move_video.sh /tmp/b.avi --boss=flame_reaver_heavy
 # For a quick look use tools/move_strip.sh.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-usage() { sed -n '2,22p' "${BASH_SOURCE[0]}" >&2; exit 2; }
-ENEMY=""; BOSS=""; FPS=""; EXTRA=(); POS=()
+usage() { sed -n '2,24p' "${BASH_SOURCE[0]}" >&2; exit 2; }
+ENEMY=""; BOSS=""; FPS=""; EXTRA=(); POS=(); MOMENTS=0
 for arg in "$@"; do
   case "$arg" in
     --enemy=*) ENEMY="${arg#*=}" ;;
     --boss=*) BOSS="${arg#*=}" ;;
     --fps=*) FPS="${arg#*=}" ;;
     -h|--help) usage ;;
+    --plain) EXTRA+=("--plain=1") ;;
+    --moments) MOMENTS=1 ;;
     --*) EXTRA+=("$arg") ;;
     *) POS+=("$arg") ;;
   esac
@@ -51,6 +55,7 @@ fi
 [[ "$FPS" == 30 || "$FPS" == 60 ]] || { echo "video: --fps is 30 or 60" >&2; exit 2; }
 mkdir -p "$(dirname "$OUT")"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
+if [[ $MOMENTS == 1 ]]; then EXTRA+=("--moments=${OUT_ABS%.*}.moments.json" "--filmfps=$FPS"); rm -f "${OUT_ABS%.*}.moments.json"; fi
 FRAMES=$(( SECS * FPS ))
 # shellcheck source=tools/lib_capture.sh
 source "$ROOT/tools/lib_capture.sh"

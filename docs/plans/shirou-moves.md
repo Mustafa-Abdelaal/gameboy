@@ -205,3 +205,13 @@ References: `inbox/shirou/references/` (start with `NOTES.md`; `b3_circuits_open
 Reason: the owner's rule that existing looks must match. What he does, shot by shot, follows the design. These rows replace
 decision 2 above. Slices 3 and 8 (his glow, his sword world) start only after an answer or when nothing else is left.
 The voice files and the EMIYA versions in that folder have not been listened to by anyone.
+
+## Voice files (added 2026-12-30, nobody has listened to them)
+
+Files in `assets/audio/shirou/voice/`, record in `pipeline/shirou/voice/lines.md`. Ultimate timeline not changed.
+
+| Ultimate moment | File | Seconds |
+|---|---|---|
+| anchor: 「体は剣で出来ている」 (plays when the ultimate starts) | shirou_chant_1 | 1.77 |
+| chant, in order | shirou_chant_2, _3, _4, _5, _6 | 2.79, 2.06, 3.86, 4.97, 3.30 |
+| the world appears: no recording of 「無限の剣製」 found; closest is 「この体は、無限の剣で出来ていた」 | shirou_chant_7 | 3.59 |

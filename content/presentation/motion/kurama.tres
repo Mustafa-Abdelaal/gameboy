@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MotionStyle" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/motion_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kurama"
+bob_height = 0.03
+bob_speed = 1.4
+breathe = 0.04
+windup_back = 0.3
+windup_squash = 0.12
+strike_stretch = 0.15
+recoil_distance = 0.12
+recoil_tilt_degrees = 4
+dust_color = Color(1, 0.75, 0.3, 0.8)

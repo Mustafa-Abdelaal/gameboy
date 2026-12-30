@@ -1,0 +1,42 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-30 07:04:46",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/kianahi2/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-30 07:04:59",
+      "seconds": 10.9,
+      "outputs": [
+        "pipeline/kianahi2/work/inspect.json",
+        "pipeline/kianahi2/work/inspect_renders"
+      ]
+    },
+    "prep": {
+      "done_at": "2026-12-30 07:08:17",
+      "seconds": 5.0,
+      "outputs": [
+        "pipeline/kianahi2/work/kianahi2_prep.fbx",
+        "pipeline/kianahi2/work/kianahi2_prep.prep.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-30 08:31:44",
+      "seconds": 38.9,
+      "outputs": [
+        "pipeline/kianahi2/work/kianahi2_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-30 08:34:09",
+      "seconds": 145.3,
+      "outputs": [
+        "assets/characters/kianahi2/kianahi2.glb",
+        "assets/characters/kianahi2/kianahi2.glb.import"
+      ]
+    }
+  }
+}

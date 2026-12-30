@@ -60,7 +60,7 @@ func setup(skin: SkinData, head_shot: bool, spin: bool, prepared: Node3D = null)
 	_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var frame := _frame(model, head_shot)  # before the idle clip moves the bones
 	if not head_shot:  # icons use the rest pose: the idle poses of some skins hunch or raise the arms
-		_play_idle(model, skin)
+		play_idle(model, skin)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = frame.y
@@ -152,7 +152,8 @@ func _bounds(model: Node3D) -> AABB:
 	return box
 
 
-func _play_idle(model: Node3D, skin: SkinData) -> void:
+## Starts the look's idle clip and takes its first pose at once. Also used by MenuPlace.
+static func play_idle(model: Node3D, skin: SkinData) -> void:
 	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if player == null:
 		return

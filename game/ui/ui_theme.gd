@@ -4,14 +4,14 @@ extends RefCounted
 ## the colors and motion times live in content/ui/ui_style.tres (class UiStyle). Set it on a screen's
 ## root Control (or a popup Window); children inherit it. Not project-wide on purpose.
 ##
-## apply() also gives every button under the root a hover/focus tween (scale, brightness, a sliding
-## accent bar) and fades the root in. Set meta "no_fx" on a button to skip the tween.
+## apply() also gives every button under the root a press movement and a hover/focus tween (scale,
+## brightness, a sliding accent bar) and fades the root in. Set meta "no_fx" on a button to skip the tween.
 
 const THEME := preload("res://content/ui/ui_theme.tres")
 
 
 ## Replaces the screen's flat "Background" ColorRect with the shared animated backdrop and lets the
-## direction keys make the small tick sound there. Returns the backdrop, or null without a "Background".
+## direction keys make the small tick sound. Returns the backdrop, or null without a "Background".
 static func swap_background(screen: Node) -> MenuBackdrop:
 	UiSounds.listen(screen)
 	var old := screen.get_node_or_null("Background")
@@ -24,10 +24,22 @@ static func swap_background(screen: Node) -> MenuBackdrop:
 	return backdrop
 
 
+## For the screens that stand in the menu place: takes the flat "Background" away and returns the place
+## behind, so the screen can claim() it.
+static func swap_place(screen: Node) -> MenuPlace:
+	UiSounds.listen(screen)
+	var old := screen.get_node_or_null("Background") as CanvasItem
+	if old != null:
+		old.hide()
+		old.queue_free()
+	return MenuPlace.get_place(screen.get_tree())
+
+
 static func apply(node: Node, fade := true) -> void:
 	node.set("theme", THEME)
 	if not node is Control or not node.is_inside_tree():
 		return
+	UiSounds.listen(node)
 	_decorate_tree(node)
 	var tree := node.get_tree()
 	var on_added := func(added: Node) -> void:
@@ -49,9 +61,12 @@ static func _decorate_tree(node: Node) -> void:
 
 
 static func _decorate(button: BaseButton) -> void:
-	if button.has_meta("ui_fx") or button.has_meta("no_fx") or button is OptionButton:
+	if button.has_meta("ui_fx") or button.has_meta("no_fx"):
 		return
 	button.set_meta("ui_fx", true)
+	UiFx.press_on(button)  # every press answers with a small movement
+	if button is OptionButton:
+		return
 	var style := UiStyle.get_style()
 	if button is Button and (button as Button).theme_type_variation == &"MenuEntry":
 		UiFx.focus_on_hover(button)  # UiHighlight draws the bar and follows the focus

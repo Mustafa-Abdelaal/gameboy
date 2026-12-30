@@ -469,3 +469,28 @@ func test_a_repeat_look_plays_from_the_second_use_until_a_restart(timeout := 600
 	await _until(func() -> bool: return battle._cues.active != null)
 	assert_object(battle._cues.active).is_same(first)
 	assert_bool(await _is_over(plain)).is_true()
+
+
+## The shipped data: Alice's heavy tells the whole joke once, is the plain big bomb after that, and tells it again
+## after a restart.
+func test_alices_heavy_tells_the_joke_once_per_battle(timeout := 600000) -> void:
+	RunSetup.rehearse_hero = &"alice"
+	var battle: Node3D = auto_free(load(BATTLE_SCENE).instantiate())
+	add_child(battle)
+	Engine.time_scale = SPEED
+	var skin: SkinData = battle.sim.party[0].skin
+	var joke: MoveTimeline = skin.timeline_for(&"alice_heavy")
+	var bomb: MoveTimeline = skin.timeline_for(&"alice_heavy", true)
+	assert_object(bomb).is_not_same(joke)
+	for expected: MoveTimeline in [joke, bomb, joke]:
+		battle.sim.skill_points = 3
+		battle.sim.enemies[0].hp = battle.sim.enemies[0].max_hp
+		var over := _fire(battle)
+		await _until(func() -> bool: return battle._cues.active != null)
+		assert_object(battle._cues.active).is_same(expected)
+		assert_bool(await _is_over(over)).is_true()
+		battle._cues.clear()
+		if expected == bomb:
+			battle.restart()
+			for i in 5:
+				await get_tree().process_frame

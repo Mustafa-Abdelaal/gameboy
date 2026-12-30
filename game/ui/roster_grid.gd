@@ -233,6 +233,7 @@ class Tile extends Control:
 		_over.draw.connect(_draw_front)
 		_face.add_child(_over)
 		focus_entered.connect(_show_focus.bind(true))
+		pressed.connect(UiFx.bump.bind(self))
 		focus_exited.connect(_show_focus.bind(false))
 		UiFx.focus_on_hover(self)
 

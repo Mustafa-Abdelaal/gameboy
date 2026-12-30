@@ -688,6 +688,7 @@ def cmd_import(cid, args):
             run_style(cid)
         src = work(cid, cid + "_styled.glb")
     shutil.copy(src, glb)
+    style_fit.add_hair_bones(cid)
     for stale in glob.glob(".godot/imported/%s.glb-*" % cid):
         os.remove(stale)
     bonemap = None

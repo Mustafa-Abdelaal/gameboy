@@ -245,8 +245,8 @@ func _sfx(key: StringName) -> void:
 ## A drag anywhere turns the model: the picker lies over it.
 func _gui_input(event: InputEvent) -> void:
 	var drag := event as InputEventMouseMotion
-	if drag != null and drag.button_mask & MOUSE_BUTTON_MASK_LEFT and _view.stage() != null:
-		_view.stage().turn_by(drag.relative.x * _config.drag_degrees_per_pixel)
+	if drag != null and drag.button_mask & MOUSE_BUTTON_MASK_LEFT :
+		_view.turn(drag.relative.x * _config.drag_degrees_per_pixel)
 		accept_event()
 
 

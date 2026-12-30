@@ -518,7 +518,7 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Files: `game/content_types/subtitle_*.gd`, `game/battle/subtitle_strip.gd` and scene, `content/audio/subtitles.tres`, `battle_hud.tres` (new fields), validator check, one test.
 - Done when: every voice key used in the golden battle has text; a capture shows a subtitle during an ultimate cast; text never covers the HUD bars.
 
-**[ ] G53. The battle's spoken exchanges, with subtitles**
+**[x] G53. The battle's spoken exchanges, with subtitles**
 - Who: sonnet/medium. Size: small. Needs: G51, G52.
 - Do: the opening exchange (two heroes, before the first turn), the boss arrival (boss line if `G49` found one, then a hero), the boss's phase change, the final kill and victory. Each skippable with the battle-start skip key. Timings in `voice_rules.tres`.
 - Done when: a strip of each exchange shows the right speaker name; `tools/verify.sh` passes.

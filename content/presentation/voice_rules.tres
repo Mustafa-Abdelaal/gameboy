@@ -63,8 +63,44 @@ rank = 100
 wait = 8.0
 cuts = true
 
+; Exchanges: a hero answers `answers` with their own line of `line_moment`, `pause` seconds after it ends;
+; `wait` is the longest the answer waits, counted from when the first line was asked for.
+
+[sub_resource type="Resource" id="opening_answer"]
+script = ExtResource("2_row")
+moment = &"opening_answer"
+chance = 1.00
+cooldown = 0.0
+rank = 55
+wait = 8.0
+answers = &"battle_start"
+line_moment = &"battle_start"
+pause = 0.35
+
+[sub_resource type="Resource" id="boss_answer"]
+script = ExtResource("2_row")
+moment = &"boss_answer"
+chance = 1.00
+cooldown = 0.0
+rank = 55
+wait = 9.0
+answers = &"entrance"
+line_moment = &"battle_start"
+pause = 0.4
+
+[sub_resource type="Resource" id="phase_answer"]
+script = ExtResource("2_row")
+moment = &"phase_answer"
+chance = 1.00
+cooldown = 0.0
+rank = 55
+wait = 7.0
+answers = &"phase_change"
+line_moment = &"weakness_break"
+pause = 0.3
+
 [resource]
 script = ExtResource("1_rules")
 id = &"voice_rules"
-moments = Array[ExtResource("2_row")]([SubResource("battle_start"), SubResource("turn_start"), SubResource("ultimate_ready"), SubResource("weakness_break"), SubResource("healed"), SubResource("revived"), SubResource("battle_won")])
+moments = Array[ExtResource("2_row")]([SubResource("battle_start"), SubResource("turn_start"), SubResource("ultimate_ready"), SubResource("weakness_break"), SubResource("healed"), SubResource("revived"), SubResource("battle_won"), SubResource("opening_answer"), SubResource("boss_answer"), SubResource("phase_answer")])
 gap = 0.4

@@ -6,196 +6,453 @@
 
 [sub_resource type="Resource" id="beat_0"]
 script = ExtResource("2")
-name = &"charge"
+name = &"stare"
 start_frame = 0
-end_frame = 50
-color = Color(0.9, 0.55, 0.2, 1)
+end_frame = 36
+color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
-name = &"hold"
-start_frame = 50
-end_frame = 147
-color = Color(0.6, 0.35, 0.8, 1)
+name = &"declaration"
+start_frame = 36
+end_frame = 66
+color = Color(0.9, 0.55, 0.2, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
-name = &"travel"
-start_frame = 147
-end_frame = 169
-color = Color(0.35, 0.75, 0.4, 1)
+name = &"time_stops"
+start_frame = 66
+end_frame = 91
+color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_3"]
 script = ExtResource("2")
-name = &"contact"
-start_frame = 169
-end_frame = 169
+name = &"first_strike"
+start_frame = 91
+end_frame = 118
 color = Color(0.9, 0.25, 0.25, 1)
 
 [sub_resource type="Resource" id="beat_4"]
 script = ExtResource("2")
-name = &"reaction"
-start_frame = 169
-end_frame = 189
-color = Color(0.9, 0.8, 0.3, 1)
+name = &"contact"
+start_frame = 118
+end_frame = 118
+color = Color(0.6, 0.35, 0.8, 1)
 
 [sub_resource type="Resource" id="beat_5"]
 script = ExtResource("2")
-name = &"return"
-start_frame = 189
-end_frame = 239
+name = &"barrage"
+start_frame = 118
+end_frame = 141
 color = Color(0.35, 0.75, 0.4, 1)
+
+[sub_resource type="Resource" id="beat_6"]
+script = ExtResource("2")
+name = &"last_blow"
+start_frame = 141
+end_frame = 171
+color = Color(0.35, 0.5, 0.9, 1)
+
+[sub_resource type="Resource" id="beat_7"]
+script = ExtResource("2")
+name = &"time_runs"
+start_frame = 171
+end_frame = 215
+color = Color(0.9, 0.55, 0.2, 1)
 
 [sub_resource type="Resource" id="cue_0"]
 script = ExtResource("3")
-frame = -169
-kind = &"charge"
-scope = 0
-
-[sub_resource type="Resource" id="cue_stand"]
-script = ExtResource("3")
-frame = -169
-kind = &"companion"
-scope = 0
-path = PackedStringArray("-169>40 stay home")
-
-[sub_resource type="Resource" id="cue_takeover"]
-script = ExtResource("3")
-frame = -169
+frame = -118
 kind = &"takeover"
 scope = 0
 
 [sub_resource type="Resource" id="cue_1"]
 script = ExtResource("3")
-frame = -119
-kind = &"burst"
+frame = -118
+kind = &"music"
 scope = 0
+name = &"out"
+frames = 171
+path = PackedStringArray("fade 0.5", "back 0.3")
 
 [sub_resource type="Resource" id="cue_2"]
 script = ExtResource("3")
-frame = -119
-kind = &"overlay"
+frame = -118
+kind = &"clip"
 scope = 0
-name = &"in"
+name = &"custom/Jotaro_Ultimate_TheWorld"
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
-frame = -119
-kind = &"banner"
+frame = -112
+kind = &"camera_move"
 scope = 0
-name = &"in"
+name = &"jotaro_ult"
 
 [sub_resource type="Resource" id="cue_4"]
 script = ExtResource("3")
-frame = -22
-kind = &"overlay"
+frame = -112
+kind = &"hide"
 scope = 0
-name = &"out"
+who = 0
+allies = true
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
-frame = -22
-kind = &"banner"
+frame = -112
+kind = &"fx_schedule"
 scope = 0
-name = &"out"
+name = &"jotaro_ultimate_light"
 
 [sub_resource type="Resource" id="cue_6"]
 script = ExtResource("3")
-frame = -22
-kind = &"swing"
+frame = -112
+kind = &"face"
 scope = 0
+name = &"focused"
+cut = true
+look = &"target"
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -22
-kind = &"travel"
+frame = -110
+kind = &"sfx"
 scope = 0
+name = &"jotaro_vo_star_platinum"
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = 0
-kind = &"number"
-scope = 1
+frame = -107
+kind = &"gust"
+scope = 0
+name = &"toward"
+amount = 0.4
+who = 1
+frames = 20
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
-frame = 0
-kind = &"hitstop"
-scope = 1
+frame = -96
+kind = &"sfx"
+scope = 0
+name = &"jotaro_time_stop_build"
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = 0
-kind = &"sfx"
-scope = 1
+frame = -83
+kind = &"face"
+scope = 0
+name = &"neutral"
+cut = true
+look = &"target"
 
 [sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")
-frame = 0
-kind = &"vfx"
-scope = 1
-own_shake = true
+frame = -80
+kind = &"companion"
+scope = 0
+path = PackedStringArray("-80 stay home", "-58 stay home clip StarPlatinum_TheWorld", "-27.5 rush front_of_target 2.2", "-27 go front_of_target 1.25", "-12 stay front_of_target 1.25", "58>71 go home")
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
-frame = 0
-kind = &"flash"
-scope = 1
+frame = -80
+kind = &"sfx"
+scope = 0
+name = &"jotaro_stand_appear"
 
 [sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
-frame = 20
-kind = &"return"
-scope = 2
-
-[sub_resource type="Resource" id="cue_face"]
-script = ExtResource("3")
-frame = -169
-kind = &"camera_move"
+frame = -77
+kind = &"gust"
 scope = 0
-name = &"ult_face"
+name = &"away"
+amount = 0.7
+who = 1
+frames = 18
 
-[sub_resource type="Resource" id="cue_sweep"]
+[sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
-frame = -119
-kind = &"camera_move"
+frame = -66
+kind = &"sfx"
 scope = 0
-name = &"ult_sweep"
+name = &"jotaro_vo_the_world"
 
-[sub_resource type="Resource" id="cue_impact"]
+[sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
-frame = -22
-kind = &"camera_move"
+frame = -54
+kind = &"sfx"
 scope = 0
-name = &"ult_impact"
+name = &"jotaro_arm_move"
 
-[sub_resource type="Resource" id="cue_home"]
+[sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
-frame = 50
-kind = &"camera_shot"
-scope = 2
-name = &"idle"
+frame = -38
+kind = &"fx_schedule"
+scope = 0
+name = &"jotaro_ultimate_world"
 
-[sub_resource type="Resource" id="cue_time_stops"]
+[sub_resource type="Resource" id="cue_17"]
 script = ExtResource("3")
-frame = -45
+frame = -37
 kind = &"world_stop"
 scope = 0
 name = &"start"
 holds_hits = true
 
-[sub_resource type="Resource" id="cue_time_runs"]
+[sub_resource type="Resource" id="cue_18"]
 script = ExtResource("3")
-frame = 15
+frame = -37
+kind = &"sfx"
+scope = 0
+name = &"jotaro_time_stop_hit"
+
+[sub_resource type="Resource" id="cue_19"]
+script = ExtResource("3")
+frame = -27
+kind = &"sfx"
+scope = 0
+name = &"jotaro_stopped_world_tone"
+
+[sub_resource type="Resource" id="cue_20"]
+script = ExtResource("3")
+frame = -26
+kind = &"sfx"
+scope = 0
+name = &"jotaro_arm_move"
+
+[sub_resource type="Resource" id="cue_21"]
+script = ExtResource("3")
+frame = -2
+kind = &"sfx"
+scope = 0
+name = &"swing_heavy"
+
+[sub_resource type="Resource" id="cue_22"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+name = &"one"
+
+[sub_resource type="Resource" id="cue_23"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_24"]
+script = ExtResource("3")
+frame = 0
+kind = &"fx_schedule"
+scope = 3
+name = &"jotaro_ultimate_fists"
+
+[sub_resource type="Resource" id="cue_25"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_3"
+
+[sub_resource type="Resource" id="cue_26"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_2"
+
+[sub_resource type="Resource" id="cue_27"]
+script = ExtResource("3")
+frame = 9
+kind = &"sfx"
+scope = 3
+name = &"jotaro_vo_ora_rush_stop"
+
+[sub_resource type="Resource" id="cue_28"]
+script = ExtResource("3")
+frame = 10
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_2"
+
+[sub_resource type="Resource" id="cue_29"]
+script = ExtResource("3")
+frame = 12
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_1"
+
+[sub_resource type="Resource" id="cue_30"]
+script = ExtResource("3")
+frame = 14
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_2"
+
+[sub_resource type="Resource" id="cue_31"]
+script = ExtResource("3")
+frame = 16
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_1"
+
+[sub_resource type="Resource" id="cue_32"]
+script = ExtResource("3")
+frame = 18
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_2"
+
+[sub_resource type="Resource" id="cue_33"]
+script = ExtResource("3")
+frame = 20
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_1"
+
+[sub_resource type="Resource" id="cue_34"]
+script = ExtResource("3")
+frame = 22
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_2"
+
+[sub_resource type="Resource" id="cue_35"]
+script = ExtResource("3")
+frame = 36
+kind = &"sfx"
+scope = 3
+name = &"swing_heavy"
+
+[sub_resource type="Resource" id="cue_36"]
+script = ExtResource("3")
+frame = 38
+kind = &"sfx"
+scope = 3
+name = &"jotaro_punch_3"
+
+[sub_resource type="Resource" id="cue_37"]
+script = ExtResource("3")
+frame = 38
+kind = &"sfx"
+scope = 3
+name = &"hit_heavy"
+
+[sub_resource type="Resource" id="cue_38"]
+script = ExtResource("3")
+frame = 38
+kind = &"sfx"
+scope = 3
+name = &"jotaro_time_stop_hit"
+
+[sub_resource type="Resource" id="cue_39"]
+script = ExtResource("3")
+frame = 19
 kind = &"world_stop"
 scope = 2
 name = &"end"
 
+[sub_resource type="Resource" id="cue_40"]
+script = ExtResource("3")
+frame = 53
+kind = &"lights_up"
+scope = 3
+
+[sub_resource type="Resource" id="cue_41"]
+script = ExtResource("3")
+frame = 19
+kind = &"camera_move"
+scope = 2
+name = &"jotaro_ult_runs"
+
+[sub_resource type="Resource" id="cue_42"]
+script = ExtResource("3")
+frame = 19
+kind = &"fx_schedule"
+scope = 2
+name = &"jotaro_ultimate_runs"
+
+[sub_resource type="Resource" id="cue_43"]
+script = ExtResource("3")
+frame = 19
+kind = &"show"
+scope = 2
+who = 0
+allies = true
+
+[sub_resource type="Resource" id="cue_44"]
+script = ExtResource("3")
+frame = 19
+kind = &"sfx"
+scope = 2
+name = &"jotaro_time_resume"
+
+[sub_resource type="Resource" id="cue_45"]
+script = ExtResource("3")
+frame = 19
+kind = &"sfx"
+scope = 2
+name = &"hit_heavy_body"
+
+[sub_resource type="Resource" id="cue_46"]
+script = ExtResource("3")
+frame = 19
+kind = &"sfx"
+scope = 2
+name = &"jotaro_punch_3"
+
+[sub_resource type="Resource" id="cue_47"]
+script = ExtResource("3")
+frame = 19
+kind = &"react"
+scope = 2
+name = &"launch"
+
+[sub_resource type="Resource" id="cue_48"]
+script = ExtResource("3")
+frame = 19
+kind = &"path"
+scope = 2
+path = PackedStringArray("7 up 1.5 away 2.2 rise", "15 away 4.4 fall", "20 away 4.9", "34 home in_out")
+
+[sub_resource type="Resource" id="cue_49"]
+script = ExtResource("3")
+frame = 19
+kind = &"gust"
+scope = 2
+name = &"away"
+amount = 1.2
+who = 1
+frames = 20
+
+[sub_resource type="Resource" id="cue_50"]
+script = ExtResource("3")
+frame = 37
+kind = &"react"
+scope = 2
+name = &"get_up"
+
+[sub_resource type="Resource" id="cue_51"]
+script = ExtResource("3")
+frame = 57
+kind = &"return"
+scope = 2
+
+[sub_resource type="Resource" id="cue_52"]
+script = ExtResource("3")
+frame = 57
+kind = &"camera_shot"
+scope = 2
+name = &"idle"
+
 [resource]
 script = ExtResource("1")
 id = &"jotaro_ultimate"
-fps = 100
-contact_frame = 169
+fps = 30
+contact_frame = 118
+fallback_hit_gap_frames = 4
 hits_in_turn = true
-beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_takeover"), SubResource("cue_stand"), SubResource("cue_face"), SubResource("cue_sweep"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_impact"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_time_stops"), SubResource("cue_time_runs"), SubResource("cue_13"), SubResource("cue_home")])
+hits_in_rounds = true
+no_impact_drawing = true
+beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31"), SubResource("cue_32"), SubResource("cue_33"), SubResource("cue_34"), SubResource("cue_35"), SubResource("cue_36"), SubResource("cue_37"), SubResource("cue_38"), SubResource("cue_39"), SubResource("cue_40"), SubResource("cue_41"), SubResource("cue_42"), SubResource("cue_43"), SubResource("cue_44"), SubResource("cue_45"), SubResource("cue_46"), SubResource("cue_47"), SubResource("cue_48"), SubResource("cue_49"), SubResource("cue_50"), SubResource("cue_51"), SubResource("cue_52")])

@@ -138,7 +138,7 @@ cooldown = 0.1
 script = ExtResource("2_ent")
 key = &"welt_die"
 path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_01.wav"
-volume_db = -4.0
+volume_db = 6.0
 pitch_random = 0.03
 variants = Array[String](["res://assets/audio/welt/sfx/Ev_sfx_avatar_die_welt_02.wav"])
 cooldown = 0.1
@@ -199,7 +199,7 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="welt_lattice_gather"]
 script = ExtResource("2_ent")
 key = &"welt_lattice_gather"
-path = "res://assets/audio/sfx/ultimate_charge.wav"
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_welt_01.wav"
 volume_db = -9.0
 cooldown = 0.2
 layers = Array[StringName]([&"layer_lattice_hum", &"layer_lattice_ring_a", &"layer_lattice_ring_b"])
@@ -207,26 +207,26 @@ layers = Array[StringName]([&"layer_lattice_hum", &"layer_lattice_ring_a", &"lay
 [sub_resource type="Resource" id="welt_lattice_rise"]
 script = ExtResource("2_ent")
 key = &"welt_lattice_rise"
-path = "res://assets/audio/sfx/kenney/phaserUp5.ogg"
-volume_db = -9.0
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_atk_cast_welt_02.wav"
+volume_db = -12.5
 cooldown = 0.2
 layers = Array[StringName]([&"layer_lattice_bell_a", &"layer_lattice_bell_b", &"layer_lattice_bell_c"])
 
 [sub_resource type="Resource" id="welt_lattice_collapse"]
 script = ExtResource("2_ent")
 key = &"welt_lattice_collapse"
-path = "res://assets/audio/sfx/kenney/phaserDown2.ogg"
-volume_db = -6.0
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_skill_cast_welt_02.wav"
+volume_db = -11.0
 cooldown = 0.2
 layers = Array[StringName]([&"layer_lattice_suck"])
 
 [sub_resource type="Resource" id="welt_lattice_break"]
 script = ExtResource("2_ent")
 key = &"welt_lattice_break"
-path = "res://assets/audio/sfx/ultimate_blast.wav"
-volume_db = -5.0
+path = "res://assets/audio/welt/sfx/Ev_sfx_avatar_ultra_skill_hit_welt_07.wav"
+volume_db = -3.5
 cooldown = 0.2
-layers = Array[StringName]([&"layer_lattice_glass_a", &"layer_lattice_glass_b", &"layer_lattice_thud", &"layer_lattice_chime"])
+layers = Array[StringName]([&"layer_lattice_glass_a", &"layer_lattice_glass_b", &"layer_lattice_chime"])
 duck_seconds = 1.4
 
 [sub_resource type="Resource" id="vo_welt_die"]

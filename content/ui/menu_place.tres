@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MenuPlaceConfig" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/menu_place_config.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+places = PackedVector3Array(-1.5, 0, -0.4, -0.5, 0, 0, 0.5, 0, 0, 1.5, 0, -0.4)
+hero_place = 1
+spots = Dictionary[StringName, Vector4]({
+&"line_up": Vector4(0, 0.6, 6.6, 4.3),
+&"menu": Vector4(-0.7, 0.55, 4.5, 5.2),
+&"page": Vector4(0, 0.55, 4.5, 5.2),
+&"pick": Vector4(-0.18, 0.95, 3.3, 4)
+})
+fov = 28.0
+go_time = 0.5
+back_time = 0.4
+drift_metres = 0.04
+drift_time = 9.0
+stars = 1.0
+clouds = 0.35
+cloud_color = Color(0.03, 0.025, 0.06, 1)
+cloud_light_share = 0.6
+cloud_speed = 0.02
+cloud_size = 1.0
+middle_share = 0.5
+horizon_share = 0.55
+floor_color = Color(0.02, 0.025, 0.05, 1)
+floor_grain = 0.5
+pool_share = 0.45
+pool_metres = 2.5
+pool_behind = 0.8
+sky_metres = 90.0
+tint_time = 0.35
+ambient_color = Color(0.85, 0.85, 0.9, 1)
+ambient_energy = 0.7
+key_rotation = Vector3(-35, 25, 0)
+key_energy = 1.1
+rim_rotation = Vector3(-25, 205, 0)
+rim_energy = 0.6
+shadow_size = Vector2(1.1, 0.7)
+shadow_strength = 0.55
+figure_color = Color(0.75, 0.88, 1, 1)
+figure_up_time = 0.06
+figure_fade_time = 0.4
