@@ -88,6 +88,8 @@ func _run() -> void:
 	# The battle's cartoon look, so the ink outline is judged too.
 	var preset: ToonPreset
 	var skin_path := "res://content/skins/%s_default.tres" % String(args["model"]).get_base_dir().get_file()
+	if not ResourceLoader.exists(skin_path):  # an outfit: assets/.../skins/<look>/<skin id>_model.tscn
+		skin_path = "res://content/skins/%s.tres" % String(args["model"]).get_file().trim_suffix("_model.tscn")
 	if ResourceLoader.exists(skin_path):
 		preset = (load(skin_path) as SkinData).worn().toon_preset
 	var toon: Array[MeshInstance3D] = ToonLook.apply(model.find_children("*", "MeshInstance3D", true, false), preset)

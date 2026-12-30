@@ -60,6 +60,26 @@ Nobody here can hear, but Gemini can: `tools/watch_film.sh listen --about "<purp
 A move is ready for the owner when no link of the weight chain is missing, no cut lies on a dead picture, and the last answer's scores for
 flow, movement and weight are clearly higher than the first's. A score is a hint and not a pass mark. The owner's eyes decide.
 
+## How a move is reviewed
+
+For every important move the builder makes four things (`docs/plans/motion-layers.md`):
+
+1. A **clean film** at normal speed, no debug text.
+2. A **contact sheet**: one picture with the key moments side by side (wind-up, peak, each hit, follow-through, last pose).
+3. A **plain film**: same move, a still camera, no effects, so the body can be judged alone.
+4. A **short written check**: does the chest lead, do the shoulders join in, does the head move naturally on the spine, do hair and cloth
+   lag and settle (swing after the body and come to rest), is anything passing through the body or snapping.
+
+One command makes the first three (1 to 2 minutes a move on the graphics card):
+
+`HEAVY_WAIT=3000 tools/heavy.sh tools/move_video_review.sh /abs/out/dir madara light`
+
+Before you change a move, run it and keep the files. After the change, run it into another folder, then join the two (no Godot):
+
+`tools/move_sheet.sh compare before/madara_light_plain.mp4 after/madara_light_plain.mp4 before_after.mp4`
+
+Details: "Reviewing a move" in `docs/testing.md`.
+
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
