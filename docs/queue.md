@@ -30,7 +30,7 @@ is FOR OWNER, DONE or LOCKED.
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | FOR OWNER (joined, watch the cloth films) | Opus | after MO2; leftover for MO7: Welt's coat rises for 0.2 s in his fast spin |
 | MO4 Breathing and posture layer with an off switch per move | RUNNING (helper-1, run 1) | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
-| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY | Sonnet | after MO3 (springs) and MO4 (breathing) |
+| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed` |
 
 ### Animation (two places beside the motion system, different heroes)
 
@@ -81,11 +81,12 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| M11 Hair and cloth bones for the rigid heroes: Kenshiro first (Shirou and Jotaro have animation helpers now), then Shirou, then Jotaro's hair | RUNNING (helper-5, Kenshiro, run 1) | Opus | one hero at a time; not the same hero an animation helper is on |
+| M11 Hair bones for Kenshiro | FOR OWNER | Opus | joined 30 December: 20 small chains in his hair, the cloth stays stiff; picture on the morning page; his light still flings the hair about 6 cm, the new setting `top_speed` can cure that (his MO7 row) |
+| M11b Hair and cloth bones for Shirou, then Jotaro's hair | READY | Opus | steps and starting settings in `docs/pipeline/hair-bones.md`; not while an animation helper is on that hero; Jotaro already has `hair01` and `hair02`, try springs on those first |
 | M12 Faces for Mash's three other outfits | DONE (30 December; not yet seen talking in a battle) | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
 | M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | DONE (joined) | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb`; the black dress is her default look; skeletons without the website: `tools/blender/rig_humanoid.py` |
 | M14 Raiden Mei: the new model, sword and sheath in her left hand, and Acheron from Star Rail as her skin | RUNNING (helper-4, run 1) | Sonnet | after M13 (these files have no skeleton); plan `docs/plans/raiden-mei-moves.md`, slice 1; for Acheron try the `hsr-export` skill first; `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
-| M16 Sonic: repair nose and mouths, a waiting pose the move tools accept, the two waiting clips | READY | Sonnet | plan `docs/plans/sonic-moves.md`, slices 1 and 6 |
+| M16 Sonic: repair nose and mouths, a waiting pose the move tools accept, the two waiting clips | RUNNING (helper-5, run 1) | Sonnet | plan `docs/plans/sonic-moves.md`, slices 1 and 6 |
 | M17 Sonic: find real Shadow and Super Shadow models | READY | Sonnet | same plan, slice 11; free sources only |
 | M18 Raiden Mei's dragon: find, repaint, import as a companion, flying clips | READY | Sonnet | same plan as A44, slice 6; the "RoboWyvern" candidate needs a login, so look for one without |
 | M15 Kurama: game-ready model | READY | Sonnet | plan `docs/plans/kurama-moves.md`, "What M15 has to deliver"; no skeleton (about 71 bones), two balls to cut off, a stray fox face to repaint; `inbox/kurama/kurama.glb`; a big non-human body, so check what the pipeline can do first |
