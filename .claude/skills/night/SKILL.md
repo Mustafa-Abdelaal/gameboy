@@ -28,21 +28,23 @@ fresh session: `cd /mnt/f/Projects/gameboy && claude --model opus --effort mediu
 
 ## 2. Lanes
 
-Fill all lanes at once. At most eight helpers (owner, 30 December: there is usage to spare; memory is guarded by `tools/heavy.sh`, not by
-the number of helpers):
+Fill all lanes at once. At most ten helpers (owner, 30 December: there is usage to spare, use the whole PC, and never crash it; memory is
+guarded by `tools/heavy.sh`, not by the number of helpers):
 
 | Lane | Helpers | What |
 |---|---|---|
-| Animation and motion system | 3 at most | Moves and effects that need films, and the layered motion system (`docs/plans/motion-layers.md`). Three different heroes, never the same files; shared battle code only one helper at a time. (Films go one at a time.) Order: the queue's "Learn, then apply" |
-| Models and Blender | 1 | Skins, faces, weapons, arenas, imports, bones |
-| Light work | 4 | Menus, battle display, data, sounds, voices, plans, research. No films; at most stills at the end, or one short film of a menu transition |
+| Animation and motion system | 3 at most | Moves and effects that need films, and the layered motion system (`docs/plans/motion-layers.md`). Three different heroes, never the same files; shared battle code only one helper at a time. `tools/heavy.sh` decides how many films fit at once; each helper films from its own work folder. Order: the queue's "Learn, then apply" |
+| Models and Blender | 2 | Skins, faces, weapons, arenas, imports, bones. Two different heroes |
+| Light work and kit writing | 5 | Menus, battle display, data, sounds, voices, plans, research, and kits for heroes that have none (the queue's K rows). No films; at most stills at the end, or one short film of a menu transition |
 
 - A lane with no READY item lends its place to the light lane. If nothing is READY anywhere, say so on the morning page. **Never invent
   work.**
 - The golden battle's items (Alice, Archer, Welt, Madara, the boss Flame Reaver) come first in each lane, but never hold another lane up.
 - READY means: the owner's own spec or approval (for a hero's kit or move), reference files that exist on disk, the files it touches, and a
-  "done when". Check the paths before handing it out. No spec means LOCKED, with one line on what the owner must give. **Never design a kit
-  or move the owner hasn't written or approved.** The run, shop, back row, support and endless stay frozen until the owner lifts that.
+  "done when". Check the paths before handing it out. A hero with no kit from the owner gets one written by a helper first (owner, 30 December: the
+  queue's K rows say how); when that kit is joined, add one animation row per move, basic first. **Never rewrite or replace a design the
+  owner wrote** (Shirou, Mash, Jotaro, Madara, Alice): theirs wins. Anything else with no spec is LOCKED, with one line on what the owner
+  must give. The run, shop, back row, support and endless stay frozen until the owner lifts that.
 
 ## 3. Hand out
 
@@ -82,6 +84,8 @@ Run helpers in the background. Don't poll; you are woken when one ends.
 - Stop opening new items after **30 points** of the week used tonight (or the number the owner typed), or at **90%** of the week. The owner
   doesn't want work to stop early: below that, keep every lane full. Running items
   finish. If the week resets during the night, count again from the new number.
+- **Never crash the PC.** If `tools/heavy.sh` ends with exit 76 (memory ran low) twice in one night, or `some avg10` in
+  `/proc/pressure/memory` is above 10, hand out no new animation or model item until both are quiet again, and go on with light work.
 - Heavy programs (Godot, Blender, films, tests) only through `tools/heavy.sh`. Exit 75: busy, try later. Exit 76: the watchdog stopped the
   job because memory ran low; run it again later, alone. Exit 124: a film ran too long; find out why first.
 - The queue is the memory: update and commit it at every change. After a crash, `/night` again carries on from it.

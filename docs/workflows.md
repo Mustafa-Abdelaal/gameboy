@@ -10,7 +10,8 @@ the queue (`docs/queue.md`).
 Open a session on Opus at high effort (`/model opus`, then `/effort high`). Talk, decide, write specs. It fills the queue and builds
 nothing itself; anything that must be built now goes to a helper (an agent it starts).
 
-A hero's move can only be built once you wrote or approved it. Without that it sits in the queue as LOCKED, with a line on what you owe.
+A hero with your own kit is built from it, and your design always wins. A hero without one gets a kit written by a helper first (your order
+of 30 December), in the fan's spirit of your Shirou, Madara and Mash designs; you can change any of it afterwards.
 
 ### 2. Night shift (you're away)
 
@@ -21,8 +22,8 @@ cd /mnt/f/Projects/gameboy && claude --model opus --effort medium -n night
 /night
 ```
 
-`/night 20` lets it use up to 20 points of the weekly limit (default 30). It hands the queue to up to eight helpers at once (3 animation
-or motion system, 1 models, 4 light work), joins what is good, and runs the full check at the end.
+`/night 20` lets it use up to 20 points of the weekly limit (default 30). It hands the queue to up to ten helpers at once (3 animation
+or motion system, 2 models, 5 light work and kit writing), joins what is good, and runs the full check at the end.
 
 **Easiest start:** double-click `F:\Projects\gameboy\night.cmd`. It does the same, and if Linux goes down it starts a new night session,
 which carries on from the queue (at most 6 times).

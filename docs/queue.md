@@ -16,8 +16,8 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 
 ## New on 30 December (planning session): start here
 
-The owner has usage to spare and wants more helpers at once: **up to 8** (3 animation or motion, 1 models, 4 light). Films still go one at
-a time through `tools/heavy.sh`. Last night's moves are "good, not perfect: the animation isn't quite natural yet", and the answer is the
+The owner has usage to spare and wants more helpers at once: **up to 10** (3 animation or motion, 2 models, 5 light work and kit writing).
+Every heavy program goes through `tools/heavy.sh`, which decides how many fit in memory at once. Last night's moves are "good, not perfect: the animation isn't quite natural yet", and the answer is the
 layered motion system (`docs/plans/motion-layers.md`), not a third run of each move. The older tables below are kept; everything in them
 is FOR OWNER, DONE or LOCKED.
 
@@ -44,7 +44,7 @@ is FOR OWNER, DONE or LOCKED.
 | A30 Shirou's ultimate, Unlimited Blade Works | READY | Opus | after A29 |
 | A31 Phainon: sword held backwards in his light; heavy looks wrong against big enemies | READY | Opus | when a place is free |
 | A32 Mydei's ultimate: low-resolution constructions, and the open hand that shows nothing | READY | Opus | when a place is free |
-| New kits from the owner | LOCKED | | The owner is collecting them; each becomes a row when its file is in `pipeline/<hero>/briefs/` |
+| A33 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
 
 ### Models and Blender
 
@@ -52,8 +52,28 @@ is FOR OWNER, DONE or LOCKED.
 |---|---|---|---|
 | M11 Hair and cloth bones for the rigid heroes: Shirou, then Jotaro's hair, then Kenshiro | READY | Opus | one hero at a time; not the same hero an animation helper is on |
 | M12 Faces for Mash's three other outfits | READY | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
+| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | READY | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
+| M14 Raiden Mei: the new model, and Acheron from Star Rail as her skin | READY | Sonnet | `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
+| M15 Kurama: game-ready model | READY | Sonnet | `inbox/kurama/kurama.glb`; a big non-human body, so check what the pipeline can do first |
 
-### Light work (4 helpers)
+### Kits written by helpers (owner, 30 December; these use light-work places)
+
+The owner: "I don't have specific kits for them (and for many characters like Sonic or Gintoki) so also have agents writing the kits. Make
+them creative in a fan-service/fan-fic way like how I turned what I know about Shirou/Madara/Mash into actual kits ... with our technical
+limitations in mind so you don't have to wait for anything from me". This lifts the rule of 26 December for heroes **without** a kit from
+the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still win and are never rewritten.
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| K1 Kiana: kit, move plan, references | READY | Opus | |
+| K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | READY | Opus | |
+| K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | READY | Opus | |
+| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | READY | Opus | |
+| K5 Kenshiro: kit, move plan, references | READY | Opus | |
+| K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | READY | Opus | |
+| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
+
+### Light work (5 helpers, shared with kit writing)
 
 | Item | State | Model | Needs |
 |---|---|---|---|
@@ -74,6 +94,7 @@ is FOR OWNER, DONE or LOCKED.
 | L25 Second music for the boss's second half: it looks built already; confirm by ear and close it | READY | Sonnet | with L22 |
 | L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | READY | Sonnet | |
 | L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | READY | Sonnet | |
+| L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | READY | Sonnet | the `voice-lines` skill |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | READY | Sonnet | writes a list for the morning page, builds nothing |
 | L26 An ultimate pressed on an enemy's turn: film it and look | READY | Sonnet | |
 | L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md` | READY | Sonnet | last, when the night's work is joined |
@@ -82,6 +103,28 @@ is FOR OWNER, DONE or LOCKED.
 
 **All new rows.** CHECK FIRST what exists: several of these may be partly done since the note they come from. Report what you found
 before building. A row whose spec turns out to be missing goes to LOCKED with one line on what the owner owes; build nothing for it.
+
+**K1 to K7 (kits).** One helper per hero. Read first, as the examples of what a kit looks like and how deep it goes: the owner's own
+designs `docs/handoffs/2026-12-26-owner-review/shirou-output-2.md`, `mash-output.md`, `jotaro-output.md` and
+`pipeline/madara/briefs/Madara_design.md`. Then `CONTEXT.md`, `docs/product/vision.md`, and the "What the game cannot do" parts of
+`docs/plans/jotaro-moves.md` and `docs/plans/shirou-moves.md`. Write for a fan of the character: every move comes from a scene, a power or a
+line that fans know and love (name the episode, chapter or game move), and the four moves must differ from each other in shape, rhythm and
+camera, never four versions of one attack. Stay inside what the game has: a basic, a light, a heavy and an ultimate; the shared skill
+points and energy as every other hero uses them; a role like the existing ones; nothing that needs the frozen systems (run, shop, back
+row, support). A power the game can't show yet is written as a small, named code job, or left out. Kit numbers are placeholders: copy a
+similar hero's. Hand in: (1) `pipeline/<hero>/briefs/<Hero>_design.md`, saying at its top that a helper wrote it on the owner's order of 30
+December and the owner may change any of it; (2) reference footage, stills and voice lines found free online, in
+`inbox/<hero>/references/`, with rows in `docs/assets.md`, and each move pointing at its files; (3) `docs/plans/<hero>-moves.md`, beat by
+beat with a build order, like the other heroes' plans; (4) the hero's data under `content/` so the content check passes, with the present
+clips as stand-ins. Voices in the hero's own language with correct English subtitles. No films. Done when the four parts exist and the
+content check passes. The coordinator then adds one animation row per move.
+
+**M13 to M15.** The `character-pipeline` skill (`model-onboarder` helper), then `tools/pipeline.sh style <id>` so the model matches the Star
+Rail look. Kiana and Raiden Mei have rigid 65-bone bodies today with the model scaled to a hundredth, which spring bones dislike: the new
+models should replace that if they are better. Every model gets a row in `docs/assets.md`. Stills on the morning page with their full
+`F:\Projects\gameboy\...` paths.
+
+**L31.** Sources such as the Fate games and the Unlimited Blade Works anime. His lines are in `docs/plans/shirou-moves.md`.
 
 **MO1 to MO7.** Spec `docs/plans/motion-layers.md` (its rules and its steps table win) and the audit
 `docs/research/results/32-motion-layers-audit.md`: hair and cloth physics already exist for nine heroes, so this is tuning and completing,
@@ -214,8 +257,8 @@ Change something only where a battle drops under 60.
 | L17 Welt's mouth moves when he speaks | FOR OWNER | joined | Sonnet | after A17's last run (his lines change there) |
 | L18 Jotaro's time stop (the code) | DONE | helper-3 | Opus | after L15, S2 and S3 are joined |
 | L19 Shirou's own music in battle | FOR OWNER (joined, listen to it) | helper-5 | Sonnet | started beside L18, no shared files |
-| Kenshiro's kit and moves, Gintoki's kit | LOCKED | | | You write the kit (`pipeline/<hero>/briefs/`) |
-| Sonic, Kurama | LOCKED | | | You write their kits |
+| Kenshiro's kit and moves, Gintoki's kit | see K4, K5 at the top (30 December: helpers write the kits) | | | |
+| Sonic, Kurama | see K3, K6 at the top | | | |
 | Element effects and team tag bonuses | LOCKED | | | You ask for it |
 | Balance | LOCKED | | | You say what to change, or "balance it" |
 | Run, shop, back row, support, endless | LOCKED | | | You lift the freeze |
