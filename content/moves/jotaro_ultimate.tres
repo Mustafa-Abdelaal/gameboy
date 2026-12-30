@@ -7,15 +7,16 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 2.11
-hits = 2
-target = 1
+hits = 9
+hit_weights = Array[float]([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 4.0])
+target = 0
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"jotaro_ultimate"
 display_name = "Star Platinum: The World"
-description = "2 hits on every enemy."
+description = "9 hits on one enemy, the last one the hardest."
 kind = 3
 skill_point_change = 0
 energy_gain = 5
