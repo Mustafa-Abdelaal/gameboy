@@ -6,7 +6,10 @@ extends Resource
 ## The moments the battle offers.
 const MOMENTS: Array[StringName] = [
 	&"battle_start", &"turn_start", &"ultimate_ready", &"weakness_break", &"healed", &"revived", &"battle_won",
+	&"opening_answer", &"boss_answer", &"phase_answer",
 ]
+## What a row with `answers` may answer: the heroes' opening line, or a line of the enemy's.
+const ANSWERABLE: Array[StringName] = [&"battle_start", &"entrance", &"phase_change", &"broken"]
 ## The moments an enemy speaks at. They play at once, without a rule here: who wins is the sound's priority.
 const FOE_MOMENTS: Array[StringName] = [&"entrance", &"phase_change", &"broken"]
 
@@ -23,6 +26,14 @@ func rule(moment: StringName) -> VoiceMomentRule:
 	return null
 
 
+## The row that answers `leading` (one of ANSWERABLE), or null.
+func answer_to(leading: StringName) -> VoiceMomentRule:
+	for row in moments:
+		if row != null and row.answers == leading:
+			return row
+	return null
+
+
 func validate() -> Array[String]:
 	var out: Array[String] = []
 	var seen := {}
@@ -35,6 +46,8 @@ func validate() -> Array[String]:
 		if seen.has(row.moment):
 			out.append("voice rules: moment %s twice" % row.moment)
 		seen[row.moment] = true
+		if not row.answers.is_empty() and (not ANSWERABLE.has(row.answers) or not MOMENTS.has(row.line_moment) or row.pause < 0.0):
+			out.append("voice rules: %s: an answer needs a known line to answer, a known line_moment and no negative pause" % row.moment)
 		if row.chance <= 0.0 or row.chance > 1.0 or row.cooldown < 0.0 or row.wait < 0.0:
 			out.append("voice rules: %s: chance must be above 0 and at most 1, cooldown and wait not negative" % row.moment)
 	if gap < 0.0:

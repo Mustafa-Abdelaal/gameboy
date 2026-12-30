@@ -6,7 +6,8 @@ extends Resource
 ## One entry per chain, a Dictionary with keys: root (bone name), end (bone name),
 ## stiffness, drag, gravity (floats), radius (joint size, meters). Optional: direction and length,
 ## this chain's own end_bone_direction and end_bone_length. A single loose bone is a chain too (root = end),
-## and needs both: its direction is the way the cloth hangs from it.
+## and needs both: its direction is the way the cloth hangs from it. Also optional: collide (true unless said); false =
+## the body shapes do not push this chain, for stiff plates that sit right on the body.
 @export var chains: Array[Dictionary] = []
 ## Direction gravity pulls the skirt (in the bone's model space).
 @export var gravity_direction: Vector3 = Vector3(0, -1, 0)
@@ -22,6 +23,11 @@ extends Resource
 @export var wind: Vector3 = Vector3.ZERO
 ## How fast the wind swings in and out, in swings per second (a sine). 0 = a steady wind.
 @export var wind_sway_hz: float = 0.0
+## The pictures a second the chains' stiffness, drag and gravity are meant for. Above 0 the cloth swings the same at any
+## picture rate and in slow motion (ClothPace). 0 = the engine's own way: the same numbers swing more at 30 than at 144.
+@export var reference_rate: float = 0.0
+## The fastest a bone of a chain may turn, in degrees per second, so short hair cannot flip over. 0 = no limit.
+@export var max_turn_speed: float = 0.0
 ## One entry per leg capsule, a Dictionary with keys: bone (bone name), radius, height (meters),
 ## offset (Vector3, from the bone origin; along the bone's own axis for the middle of the limb).
 @export var colliders: Array[Dictionary] = []
@@ -53,6 +59,8 @@ func validate() -> Array[String]:
 			out.append("skirt physics: chain %s has a stiffness, drag (0..1) or radius out of range" % c.get("root", "?"))
 		if not DIRECTIONS.has(c.get("direction", &"from_parent")) or tip_length(c) < 0.0:
 			out.append("skirt physics: chain %s has an unknown direction or a negative length" % c.get("root", "?"))
+		if not c.get("collide", true) is bool:
+			out.append("skirt physics: chain %s has a 'collide' that is not true or false" % c.get("root", "?"))
 		if c.get("root", "") == c.get("end", "") and tip_length(c) <= 0.0:
 			out.append("skirt physics: chain %s is one bone, so it needs a length above 0" % c.get("root", "?"))
 	if not DIRECTIONS.has(end_bone_direction):
@@ -61,6 +69,8 @@ func validate() -> Array[String]:
 		out.append("skirt physics: center '%s' is not one of %s" % [center, CENTERS])
 	if wind_sway_hz < 0.0:
 		out.append("skirt physics: wind_sway_hz must not be negative")
+	if reference_rate < 0.0 or max_turn_speed < 0.0:
+		out.append("skirt physics: reference_rate and max_turn_speed must not be negative")
 	for c in colliders:
 		for key in ["bone", "radius", "height", "offset"]:
 			if not c.has(key):
@@ -76,6 +86,18 @@ func tip_direction(chain: Dictionary) -> StringName:
 
 func tip_length(chain: Dictionary) -> float:
 	return chain.get("length", end_bone_length)
+
+
+## Where the loose end of `chain` is, seen from its last bone `bone` (what the engine does with length and direction).
+func tip_point(skeleton: Skeleton3D, bone: int, chain: Dictionary) -> Vector3:
+	var way := String(tip_direction(chain))
+	var rest := skeleton.get_bone_rest(bone)
+	var to := rest.basis.inverse() * rest.origin
+	if way != "from_parent":
+		to = Vector3(float(way.ends_with("x")), float(way.ends_with("y")), float(way.ends_with("z")))
+		if way.begins_with("-"):
+			to = -to
+	return to.normalized() * tip_length(chain)
 
 
 ## Bone names this data uses that `skeleton` does not have (empty = all there).
