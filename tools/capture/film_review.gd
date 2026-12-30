@@ -5,6 +5,7 @@ extends Node
 ## `--moments=<abs json>`: writes when the move starts, when each hit lands and when it is over, as film pictures, with
 ## the timeline's beats. tools/move_sheet.py cuts the contact sheet and the before/after film from it.
 ## `--stopafter=<s>`: ends the film this long after the move is over.
+## Both also take the developer's text off the picture (the timeline strip, the key hints, the "Rehearsal" chip).
 ## `--plain=1`: the body alone. A still camera that keeps the whole hero (and his way to the enemy) in view, no
 ## effects, no bars or text, no screen shake, no lights or dimming. The clip, the walking, the hit freezes and the
 ## slow motion stay, so the body moves exactly as in the normal film. Weapons the effect files draw (Archer's bow) stay.
@@ -25,6 +26,7 @@ const ROOM_SIDE := 1.0  # hero heights added to each side of the way he goes
 var args := {}
 var _kept: Array[Resource] = []  # holds the trimmed timelines in the cache
 var _camera: Camera3D
+var _banner_seen := false  # the move's name has been up; the move is over when it leaves
 var _data := {"start": -1, "hits": [], "end": -1, "beats": [], "contact_frame": 0, "timeline_fps": 30}
 var _fps := 30
 
@@ -34,6 +36,11 @@ func _ready() -> void:
 	_fps = int(args.get("filmfps", "30"))
 	if args.has("plain"):
 		_trim_timelines()
+		_trim_schedules()
+		# The move can start before the first _process here, so the player is redirected as it joins the tree.
+		get_tree().node_added.connect(func(n: Node) -> void:
+			if n is CuePlayer:
+				n.schedule_dir = SCHEDULES)
 		get_tree().root.canvas_cull_mask = 0  # every bar, banner, subtitle and screen effect
 
 
@@ -49,6 +56,9 @@ func _process(_delta: float) -> void:
 			_set_up_plain(battle, hero)
 		_camera.make_current()
 		_hide_effects(battle)
+		for view: CombatantView in battle.views.values():
+			view._ring.visible = false
+	_hide_debug_text(battle)
 	_watch(battle)
 
 
@@ -71,7 +81,9 @@ func _watch(battle: Node) -> void:
 			if cues._stamps[i] >= 0.0 and i >= _data["hits"].size():
 				_data["hits"].append(frame)
 				changed = true
-		if battle._choosing:
+		# Rehearsal offers no next turn, so the move's name leaving the screen is the end.
+		_banner_seen = _banner_seen or battle._move_banner_up
+		if battle._choosing or (_banner_seen and not battle._move_banner_up):
 			_data["end"] = frame
 			changed = true
 	elif args.has("stopafter") and frame >= _data["end"] + int(float(args["stopafter"]) * _fps):
@@ -92,8 +104,16 @@ func _trim_timelines() -> void:
 		_kept.append(timeline)
 
 
+func _hide_debug_text(battle: Node) -> void:
+	for wanted in ["RehearsalHint", "TimelineStrip"]:
+		var item := battle.find_child(wanted, true, false) as CanvasItem
+		if item != null:
+			item.modulate.a = 0.0
+	battle._banner.self_modulate.a = 1.0 if battle._move_banner_up else 0.0
+
+
 ## Effect schedules cut down to the entries that are a thing in the hero's hands.
-func _trim_schedules(battle: Node) -> void:
+func _trim_schedules() -> void:
 	DirAccess.make_dir_recursive_absolute(SCHEDULES)
 	for file in DirAccess.get_files_at(FxSchedule.DIR):
 		var path := "%s/%s" % [FxSchedule.DIR, file.trim_suffix(".remap")]
@@ -105,7 +125,6 @@ func _trim_schedules(battle: Node) -> void:
 		copy.hide_arena = false
 		copy.backdrop = null
 		ResourceSaver.save(copy, "%s/%s" % [SCHEDULES, path.get_file()])
-	battle._cues.schedule_dir = SCHEDULES
 
 
 func _is_held_thing(entry: FxScheduleEntry) -> bool:
@@ -119,7 +138,6 @@ func _is_held_thing(entry: FxScheduleEntry) -> bool:
 
 ## A still camera from the hero's side, turned a little toward the enemy, far enough for the whole of him.
 func _set_up_plain(battle: Node, hero: CombatantView) -> void:
-	_trim_schedules(battle)
 	var from := hero.home_position
 	var height := (hero.chest_position().y - from.y) * HEAD_PER_CHEST
 	var foe: CombatantView = battle.views.get(battle.sim.enemies[0].key)

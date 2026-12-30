@@ -130,7 +130,8 @@ Any other `--x=y` is passed on to the game. `tools/capture_clip.sh` (a sheet of 
 
 `HEAVY_WAIT=3000 tools/heavy.sh tools/move_video_review.sh <abs out dir> <hero> <move> [<hero> <move> ...]`
 
-For each move it writes `<hero>_<move>_clean` (the normal film), `<hero>_<move>_plain` (the body alone), both as AVI and MP4 at 60
+For each move it writes `<hero>_<move>_clean` (the normal film without the developer's strip, key hints and "Rehearsal" chip),
+`<hero>_<move>_plain` (the body alone), both as MP4 (the much bigger AVI is removed) at 60
 pictures a second and normal speed, and `<hero>_<move>_sheet.png`: wind-up, peak, up to 4 hits, follow-through and last pose, with the
 time since the move began, first from the clean film, then from the plain one. Options of `move_video.sh` pass through (`--enemy=<id>`,
 `--fps=30`); `--plain-yaw=<deg>` (0 = from the side) and `--plain-zoom=<x>` change the plain film's camera.

@@ -5,7 +5,7 @@
 # Usage: tools/heavy.sh tools/move_video_review.sh <out_dir> <hero> <move> [<hero> <move> ...] [options]
 #   options are those of tools/move_video.sh: --enemy=<id>, --fps=30 (default 60), --enemyhp=1, --plain-yaw=<deg>,
 #   --plain-zoom=<x> (the last two change only the plain film)
-# Writes <out_dir>/<hero>_<move>_{clean,plain}.{avi,mp4,moments.json} and <hero>_<move>_sheet.png.
+# Writes <out_dir>/<hero>_<move>_{clean,plain}.{mp4,moments.json} and <hero>_<move>_sheet.png.
 # Before and after a change (no Godot, run it directly):
 #   tools/move_sheet.sh compare <before>.mp4 <after>.mp4 <out>.mp4
 set -uo pipefail
@@ -30,6 +30,7 @@ for (( i = 1; i < ${#POS[@]}; i += 2 )); do
     MODE=(); [[ $kind == plain ]] && MODE=(--plain)
     "$ROOT/tools/move_video.sh" "${NAME}_$kind.avi" "$HERO" "$MOVE" 1.0 40 "$FPS" --moments --stopafter=0.8 \
       ${MODE[@]+"${MODE[@]}"} ${OPTS[@]+"${OPTS[@]}"} || FAILED=1
+    [[ -s "${NAME}_$kind.mp4" ]] && rm -f "${NAME}_$kind.avi"  # hundreds of MB, and the MP4 is what gets watched
   done
   "$ROOT/tools/move_sheet.sh" sheet "${NAME}_sheet.png" "${NAME}_clean.mp4" "${NAME}_plain.mp4" || FAILED=1
 done
