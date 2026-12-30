@@ -28,6 +28,7 @@ LISTS = ("nodes", "accessors", "bufferViews")
 NOTE = "hair_bones"  # the name of our note in the file's asset.extras
 CALM = 400.0  # spring stiffness for each metre of bone that kept Kenshiro's hair in shape during his attacks
 LOOK_TURN = 22.0  # degrees each bone turns in the test pose of the picture
+SMALL = 0.02  # a neck or chest weight under this may be dropped to make room for the hair bones
 DEFAULTS = {"fixed": 0.25, "strength": 1.0, "reach_back": 0.0, "flow": None, "alone": False, "shortest": 0.0}
 # fixed: the share of a strand from its root that never swings. strength: how much the tip follows (1 = all of it).
 # reach_back: metres the first bone starts under the root (longer bones swing calmer). shortest: no bone shorter than this.
@@ -191,6 +192,22 @@ def plan_lump(pos, cfg):
     return chains, share
 
 
+def on_the_head(glb, prim, parent):
+    """Which places in every corner's bone list are the head bone or a bone under it, and their weight together (0 to 1). The
+    rest, often the neck at the back of the hair, must stay: a chain hangs on the head and would lift that hair off the neck."""
+    nodes, joints = glb.g["nodes"], glb.g["skins"][0]["joints"]
+    todo, below = [j for j in joints if nodes[j].get("name") == parent], set()
+    if not todo:
+        sys.exit("STOP: no bone called %s" % parent)
+    while todo:
+        n = todo.pop()
+        below.add(n)
+        todo += nodes[n].get("children", [])
+    mine = np.array([j in below for j in joints])[glb.read(prim["attributes"]["JOINTS_0"]).astype(np.int64)]
+    w = glb.read(prim["attributes"]["WEIGHTS_0"]).astype(np.float64)
+    return mine, (w * mine).sum(1, keepdims=True) / np.maximum(w.sum(1, keepdims=True), 1e-9)
+
+
 def plan_piece(glb, cfg, scalp):
     """Chains and new weights for one piece: lists that build() writes and look() draws."""
     node, mesh = find_mesh(glb, cfg["piece"])
@@ -201,6 +218,7 @@ def plan_piece(glb, cfg, scalp):
     tris = (glb.read(prim["indices"])[:, 0] if "indices" in prim else np.arange(len(pos))).reshape(-1, 3).astype(np.int64)
     if "ball" in cfg:
         chains, share = plan_lump(pos, cfg)
+        share = share * on_the_head(glb, prim, cfg["parent"])[1]
         return {"node": node, "prim": prim, "pos": pos, "tris": tris, "chains": chains, "share": share, "parent": cfg["parent"]}
     label = strands_of(pos, tris)
     strands, chains = [], []
@@ -248,6 +266,7 @@ def plan_piece(glb, cfg, scalp):
         for k, part in mix:
             share[s["rows"], 2 * k] = take * part * (1 - outer)
             share[s["rows"], 2 * k + 1] = take * part * outer
+    share *= on_the_head(glb, prim, cfg["parent"])[1]
     return {"node": node, "prim": prim, "pos": pos, "tris": tris, "chains": chains, "share": share, "parent": cfg["parent"]}
 
 
@@ -286,12 +305,18 @@ def add_bones(glb, plan):
 def write_weights(glb, plan, columns):
     at = plan["prim"]["attributes"]
     old_j, old_w = glb.read(at["JOINTS_0"]).astype(np.int64), glb.read(at["WEIGHTS_0"]).astype(np.float64)
-    left = 1 - plan["share"].sum(1, keepdims=True)
+    old_w = old_w / np.maximum(old_w.sum(1, keepdims=True), 1e-9)
+    on_head, head = on_the_head(glb, plan["prim"], plan["parent"])
+    left = 1 - plan["share"].sum(1, keepdims=True) / np.maximum(head, 1e-9)
     joints = np.concatenate([old_j, np.broadcast_to(columns, plan["share"].shape)], 1)
-    weights = np.concatenate([old_w / np.maximum(old_w.sum(1, keepdims=True), 1e-9) * left, plan["share"]], 1)
-    best = np.argsort(-weights, 1, kind="stable")[:, :4]  # the game takes four bones a corner
+    weights = np.concatenate([np.where(on_head, old_w * left, old_w), plan["share"]], 1)
+    stay = np.concatenate([~on_head & (old_w > SMALL), np.zeros(plan["share"].shape, bool)], 1)
+    best = np.argsort(-(weights + stay), 1, kind="stable")[:, :4]  # the game takes four bones a corner; neck and chest go first
     w = np.take_along_axis(weights, best, 1)
+    fixed = np.take_along_axis(stay, best, 1)
     print("%s: the four-bone limit cut at most %.1f%% of a corner's weight" % (plan["node"]["name"], 100 * (1 - w.sum(1)).max()))
+    moving = np.where(fixed, 0, w).sum(1, keepdims=True)  # what was cut goes back to the head side, so the neck keeps its share
+    w = np.where(fixed, w, w * (1 - np.where(fixed, w, 0).sum(1, keepdims=True)) / np.maximum(moving, 1e-9))
     w /= w.sum(1, keepdims=True)
     j = np.where(w > 0, np.take_along_axis(joints, best, 1), 0)
     same = plan["share"].sum(1) == 0  # corners that don't swing keep exactly what they had

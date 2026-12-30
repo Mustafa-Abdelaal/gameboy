@@ -26,6 +26,29 @@ Words used here:
 To undo: the script with `--undo` gives the original model's data back. Importing the hero again
 (`tools/pipeline.sh import` or `style`) adds the hair bones again by itself.
 
+## Hair that is one closed lump (Shirou, Jotaro)
+
+There are no loose strips to group, so give the piece a `"ball"`: `[middle of the skull, inner radius, outer radius]` in metres.
+Hair at the inner radius never moves, hair at the outer radius moves most, and neighbouring chains fade into each other. Only the
+first group is used; its `box` says which corners may swing and `chains` how many there are.
+
+**Shirou** was tried on 30 December without changing his model. The hair bent without tearing (edges x0.67 to x1.37). Start from this
+as `pipeline/shirou/hair_bones.json`:
+
+```json
+{"scalp_piece": "Face", "pieces": [{"piece": "Hair", "parent": "bip_head", "ball": [[0, 1.575, 0.005], 0.095, 0.135],
+ "groups": [{"name": "Hair", "box": [[-1, 1, -1], [1, 3, 1]], "chains": 12, "fixed": 0.1, "strength": 0.8,
+  "reach_back": 0.015, "shortest": 0.028}]}]}
+```
+
+Two things to check before keeping it. In the test bends the hair at the back of his neck lifted off the skin and showed a dark gap.
+The script has since learned to leave the neck's share alone (see below), but Shirou was not tried again: if the gap is still there,
+raise the lowest height in `box` from 1 to about 1.5. And the fringe hardly moves because only the farthest points swing (try a smaller outer radius).
+
+**Jotaro** was only looked at, not tried. His hair is surface 1 (`cap_hair`) of the piece `Cap`, so the piece also needs
+`"surface": 1`; the hat itself stays still. The script cannot draw a picture of such a piece yet, so judge it with `hair_film.gd`.
+He already has two hair bones, `hair01` and `hair02`: see first whether springs on those are enough.
+
 ## Why the body cannot change
 
 The script does not save the model through Blender, because Blender rewrites every bone. It only adds new bones and weights at the
@@ -36,6 +59,9 @@ end of the file and checks that taking them away gives the original back to the 
 - **Short hair needs very stiff springs.** The usual advice (stiffness 60 for each metre of bone, so about 2 here) turned locks
   inside out in every attack: tips swung 15 cm and bones jumped 170 degrees in one step. About 400 for each metre (12 to 14) with drag 0.2 holds.
 - **In the idle the head hardly moves, so springs alone show nothing.** A weak swinging `wind` in `cloth.json` does it.
+- **Hair at the back of the neck partly follows the neck, not only the head.** The first version gave all of it to the head, so it
+  sat too high and left the neck bare whenever he bowed his head, which is nearly always. The script now takes only the head's
+  share. The swing numbers did not show this at all; only the before and after pictures side by side did.
 - **Longer bones swing calmer.** `reach_back` starts the first bone a little under the skin, `shortest` sets the least length.
 - **`strength` 0.8** lets the hair follow only 80% of its chain. It hides the wildest moment without killing the sway.
 - **A ball inside the head** keeps hair out of the skull, but it must be smaller than the size the script prints. A larger ball
