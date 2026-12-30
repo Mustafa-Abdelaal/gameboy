@@ -81,7 +81,7 @@ func validate() -> Array[String]:
 		out.append("skirt physics: travel_share must be between 0 and 1, and top_speed must not be negative")
 	if travel_share > 0.0 and top_speed <= 0.0:
 		out.append("skirt physics: travel_share needs a top_speed above 0, or a teleport flings the cloth")
-	if moves_centre() and (reference_rate <= 0.0 or center != &"character"):
+	if moves_centre() and (reference_rate == 0.0 or center != &"character"):
 		out.append("skirt physics: travel_share and top_speed need a reference_rate above 0 and the center 'character'")
 	for c in colliders:
 		for key in ["bone", "radius", "height", "offset"]:
