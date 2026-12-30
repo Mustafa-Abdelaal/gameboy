@@ -60,6 +60,7 @@ move_anims = {
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
 }
 move_hit_sounds = {
+&"archer_basic": &"archer_light_hit",
 &"archer_light": &"archer_light_hit",
 &"archer_heavy": &"archer_heavy_hit",
 &"archer_ultimate": &"archer_ult_hit"

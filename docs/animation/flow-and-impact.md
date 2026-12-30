@@ -87,6 +87,14 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Jotaro's ultimate, The World (30 December): stopped time, a stand that fights, one script.** `pipeline/jotaro/ultimate/build.py` writes all of it but the clips.
+- **A companion's lines keep time only in a timeline of 30 a second** (`fps = 30`). At 60 his punches drift away from the sounds and the content check complains.
+- **Stopped time freezes an effect 0.12 s after its start.** A burst that lives 0.15 s hangs there almost gone, so the watcher sees one hit where eight landed; give it about 3 times the life. And it is made for the far battle camera, so 3 m away it covers the fists. A ready-made (preset) entry ignores the entry's `scale` and `start`: make a small copy of the preset (`near_burst()` in the script) and write the moment as `at = contact+20`, or all of them fire on the first hit.
+- **What hangs must be let go in one frame:** the `world_stop` end, the camera cut, the white flash, the throw and one number with the sum (`number` cue named `one`; nine separate numbers lay on top of each other).
+- **A fist aimed from the chest turns with the chest,** so a punch with a twisted chest goes past the enemy. Turn the target back by the same angle (`out_at()` in `pipeline/star_platinum/recipes/make_the_world.py`). The same for a hand at the head in a turned stance.
+- **A ring, a negative and a white flash over the whole picture** are one plate on a CanvasLayer at layer -1 (`assets/effects/jotaro/world.gdshader`): over the 3D, under the bars and words.
+- **When the stock shot after the hit is empty, look at where everybody is.** Hero and thrown enemy stand 13 m apart: one side view can't hold both. Look past the hero to the enemy, then cut to the hero.
+
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
 - **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally); its sound sits in the same scene. If it ends in a lasting shield mark, use `game/battle/mark_arrival.gd`: it hides the mark until the big line has shrunk onto it, so nobody ever wears two shapes.
 - **Tall and calm comes from the idle, not from a block stance.** Every stock block stance is a crouch, also when it is lifted. Take the idle, let a weight list raise the hips 4 cm, and lay the feet of one step on it with `pipeline/mash/heavy/step.gd` (the timeline's `path` cue carries the body).

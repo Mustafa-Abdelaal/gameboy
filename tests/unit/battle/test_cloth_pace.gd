@@ -101,7 +101,7 @@ func _view_of(hero: String) -> CombatantView:
 
 
 func test_a_hero_without_the_settings_keeps_godot_s_own_springs() -> void:
-	var view := _view_of("welt")
+	var view := _view_of("saber")
 	assert_object(view._cloth_sim).is_not_null()
 	assert_object(view._cloth_pace).is_null()
 	assert_object(view._cloth_limit).is_null()

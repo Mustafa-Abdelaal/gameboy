@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 0
+anchor = 0
+look_at = 1
+back = -4.6
+side = 2.3
+height = 1.5
+look_height = 1.2
+look_share = 1.0
+look_ahead = 0.3
+roll_degrees = 0.0
+fov = 42.0
+path = 0
+ease = 0
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 20
+anchor = 0
+look_at = 1
+back = -4.5
+side = 2.3
+height = 1.5
+look_height = 1.2
+look_share = 1.0
+look_ahead = 0.3
+roll_degrees = 0.0
+fov = 42.0
+path = 0
+ease = 0
+
+[sub_resource type="Resource" id="key_2"]
+script = ExtResource("2")
+frame = 38
+anchor = 0
+look_at = 1
+back = -1.4
+side = 2.3
+height = 1.7
+look_height = 1.2
+look_share = 0.95
+look_ahead = 0.0
+roll_degrees = 0.0
+fov = 44.0
+path = 0
+ease = 5
+
+[sub_resource type="Resource" id="key_3"]
+script = ExtResource("2")
+frame = 45
+anchor = 0
+look_at = 1
+back = -1.2
+side = 2.3
+height = 1.7
+look_height = 1.2
+look_share = 0.95
+look_ahead = 0.0
+roll_degrees = 0.0
+fov = 44.0
+path = 0
+ease = 0
+
+[sub_resource type="Resource" id="key_4"]
+script = ExtResource("2")
+frame = 45
+anchor = 0
+look_at = 1
+back = -2.2
+side = 0.45
+height = 1.55
+look_height = 1.56
+look_share = 0.0
+look_ahead = -0.15
+roll_degrees = 0.0
+fov = 30.0
+path = 0
+ease = 0
+
+[sub_resource type="Resource" id="key_5"]
+script = ExtResource("2")
+frame = 76
+anchor = 0
+look_at = 1
+back = -2.05
+side = 0.4
+height = 1.55
+look_height = 1.56
+look_share = 0.0
+look_ahead = -0.15
+roll_degrees = 0.0
+fov = 30.0
+path = 0
+ease = 2
+
+[resource]
+script = ExtResource("1")
+id = &"jotaro_ult_runs"
+fps = 60
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5")])
+return_shot = &""
+heroes_only = true
+hides_tags = false
+along_body = false
+numbers_follow = true
