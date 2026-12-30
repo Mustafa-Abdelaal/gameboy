@@ -61,13 +61,12 @@ CAMERA = {
         (-180, HIS, dict(back=3.4, side=2.3, height=1.75, look_height=1.25, look_ahead=3.0, fov=48), LINEAR),
         (-131, HIS, dict(back=3.4, side=2.3, height=1.75, look_height=1.25, look_ahead=3.0, fov=48), LINEAR),
     ],
-    # its own move, because it stands further back from a tall enemy (fits_tall_targets) and the faces above must not
     "jotaro_ult_fists": [
-        (-130, FOE, side_view(3.5, 43) | dict(look_ahead=1.35), LINEAR),
-        (-100, FOE, side_view(3.2, 42), OUT),
-        (-77, FOE, side_view(2.75, 41), LINEAR),
+        (-130, FOE, side_view(3.0, 46) | dict(look_ahead=1.3), LINEAR),
+        (-100, FOE, side_view(2.9, 43), OUT),
+        (-77, FOE, side_view(2.65, 41), LINEAR),
         (-75, FOE, side_view(2.5, 42, 2.0, 0.05), LINEAR),
-        (-71, FOE, side_view(2.75, 41), OUT),
+        (-71, FOE, side_view(2.7, 41), OUT),
         *knocks(),
         (BARRAGE[-1] + 3, FOE, side_view(2.2, 36), LINEAR),
         (-14, FOE, side_view(2.95, 36, look=1.24), IN_OUT),  # it backs off with the fist: room for the big one
@@ -91,7 +90,7 @@ CAMERA = {
         (ENDS, HIS, dict(back=-1.75, side=0.35, height=1.4, look_height=1.6, look_ahead=-0.15, fov=29), OUT),
     ],
 }
-FITS_TALL = ["jotaro_ult_fists", "jotaro_ult_runs"]
+FITS_TALL = ["jotaro_ult_runs"]  # not the fists: further back, the sword of the flame_reaver hangs between the camera and the stand
 SHOWS_TAGS = ["jotaro_ult_runs", "jotaro_ult_cap"]
 
 
@@ -207,7 +206,7 @@ def runs():
 def stand_light():
     """The purple light of the stand on his cheek and back; it is there before the stand is. +x = his left, where the stand comes."""
     node("Lamp", "OmniLight3D", transform="Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.75, -0.55)", light_color="Color(0.55, 0.32, 1, 1)", light_energy=0.0, omni_range=2.6, light_specular=0.3)
-    track("Lamp:light_energy", SEEN, (SEEN, 0), (LIGHT, 0), (LIGHT + 15, 1.6), (STAND, 2.2), (STAND + 24, 2.8), (-190, 1.9), (STOP, 1.9), (STOP + 6, 0))
+    track("Lamp:light_energy", SEEN, (SEEN, 0), (LIGHT, 0), (LIGHT + 15, 0.9), (STAND, 1.1), (STAND + 24, 1.8), (-190, 1.2), (STOP, 1.2), (STOP + 6, 0))
     scene("stand_light", (STOP + 8 - SEEN) / FPS)
 
 

@@ -14,7 +14,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.0000, 0.6667, 0.9167, 1.0667, 1.4667, 1.8333, 2.5000, 2.6000),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 1.6, 2.2, 2.8, 1.9, 1.9, 0.0]
+"values": [0.0, 0.0, 0.9, 1.1, 1.8, 1.2, 1.2, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="library"]
