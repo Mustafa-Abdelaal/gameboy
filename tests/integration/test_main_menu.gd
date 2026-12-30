@@ -68,3 +68,23 @@ func test_the_saved_squad_leader_is_shown() -> void:
 	var view := _leader(_open())
 	assert_object(view).is_not_null()
 	assert_str(str(view.hero().id)).is_equal("welt")
+
+
+func test_the_leader_plays_their_victory_clip_and_rests_again() -> void:
+	for id: String in ["mash", "archer"]:
+		SaveStore.save_squad(PackedStringArray([id]))
+		var menu := _open()
+		for i in 600:
+			if not (menu._leader_clips() as Dictionary).is_empty():
+				break
+			await get_tree().process_frame
+		var found: Dictionary = menu._leader_clips()
+		assert_bool(found.is_empty()).override_failure_message(id + " has no clip to play").is_false()
+		var player: AnimationPlayer = found["player"]
+		var clip: StringName = found["clip"]
+		print(id, " victory clip ", clip, " ", player.get_animation(clip).length, " s")
+		menu._play_alive()
+		assert_str(str(player.current_animation)).is_equal(str(clip))
+		menu._rest_leader()
+		assert_str(str(player.current_animation)).is_not_equal(str(clip))
+		remove_child(menu)

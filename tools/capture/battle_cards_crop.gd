@@ -5,8 +5,8 @@ extends SceneTree
 const SIZE := Vector2i(1140, 360)  # twice the picture part of a card, the lean included
 ## Which still and which part of it, for each picture.
 const CUTS := {
-	"battle_golden": ["golden_240", Rect2i(0, 0, 1920, 606)],
-	"battle_endless": ["endless_240", Rect2i(0, 0, 1920, 606)],
+	"battle_golden": ["golden_240", Rect2i(330, 205, 1580, 499)],
+	"battle_endless": ["endless_240", Rect2i(640, 380, 1140, 360)],
 }
 
 

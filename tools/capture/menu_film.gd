@@ -48,7 +48,7 @@ func _run() -> void:
 		store.path_override = "user://menu_film_tmp.cfg"
 		DirAccess.remove_absolute(store.path_override)
 		if _args.get("dev", "") == "0":
-			load("res://game/animation_ui/animation_map_store.gd").set_developer_mode(false)
+			load("res://game/battle/animation_map_store.gd").set_developer_mode(false)
 	if _args.has("squad"):
 		load("res://game/run/save_store.gd").save_squad(PackedStringArray(String(_args["squad"]).split(",")),
 				PackedStringArray(String(_args.get("back", "")).split(",", false)))

@@ -436,3 +436,9 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U3 run 1 (30 December), jobs 1 to 5. The `line_up` camera spot changed from height 0.6 m, 6.6 m away, tilt 4.3 to
+  0.95 m, 7.1 m, tilt -3.7, and "Which battle?" moved to the top of the screen, because the cards covered the squad's legs
+  and the words sat over them. The camera is still at hip height, not low. The idle movement uses each skin's own victory
+  clip. The quiet hum was skipped: there is no real game sound for it in `assets/`. The change from main menu to team
+  select took at most 0.108 s on a calm film (0.856 s on one made while the machine was loaded); the limit is 0.10 s.
+  Team select shows only the highlighted hero, so the other three squad heroes stay standing behind its panels (U4).

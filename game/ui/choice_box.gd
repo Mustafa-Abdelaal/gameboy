@@ -28,6 +28,7 @@ static func ask(parent: Node, question: String, answers: PackedStringArray, focu
 		UiNav.keep_focus(box.buttons)
 	else:
 		UiNav.keep_focus_row(box.buttons)
+		box._slide_cards_up()  # only now are they in the tree
 	box.buttons[focused].grab_focus()
 	AudioHub.play(box.get_tree(), &"ui_open")
 	return box
@@ -59,6 +60,7 @@ func _build_cards(question: String, answers: PackedStringArray, cards: Array[Dic
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_bottom", int(style.card_bottom))
+	margin.add_theme_constant_override("margin_top", int(style.card_bottom))
 	add_child(margin)
 	var rows := VBoxContainer.new()
 	rows.alignment = BoxContainer.ALIGNMENT_END
@@ -69,7 +71,8 @@ func _build_cards(question: String, answers: PackedStringArray, cards: Array[Dic
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = &"TitleLabel"
 	title.add_theme_font_size_override("font_size", style.dialog_title_size)
-	rows.add_child(title)
+	title.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # at the top: the squad stands between it and the cards
+	margin.add_child(title)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", style.card_gap)
@@ -79,7 +82,12 @@ func _build_cards(question: String, answers: PackedStringArray, cards: Array[Dic
 		card.pressed.connect(answer.bind(i))
 		row.add_child(card)
 		buttons.append(card)
-		UiFx.enter([card], Vector2(0.0, style.card_in_slide), style.card_in_delay + i * style.card_in_step, 0.0,
+
+
+func _slide_cards_up() -> void:
+	var style := UiStyle.get_style()
+	for i in buttons.size():
+		UiFx.enter([buttons[i]], Vector2(0.0, style.card_in_slide), style.card_in_delay + i * style.card_in_step, 0.0,
 				style.card_in_time)
 
 

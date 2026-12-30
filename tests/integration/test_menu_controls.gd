@@ -151,7 +151,7 @@ func test_battle_asks_which_one_and_remembers() -> void:
 	assert_array(opened).is_empty()
 
 	battle_button.pressed.emit()
-	_pad(menu, JOY_BUTTON_DPAD_DOWN)
+	_pad(menu, JOY_BUTTON_DPAD_RIGHT)  # the two cards stand side by side
 	_pad(menu, JOY_BUTTON_A)
 	assert_str(String(RunSetup.fixed_encounter)).is_equal("")
 	assert_bool(RunSetup.picked_squad).is_true()
@@ -159,7 +159,7 @@ func test_battle_asks_which_one_and_remembers() -> void:
 
 	battle_button.pressed.emit()
 	assert_str(_focus_text()).contains("Endless")  # remembered
-	_pad(menu, JOY_BUTTON_DPAD_UP)
+	_pad(menu, JOY_BUTTON_DPAD_LEFT)
 	_pad(menu, JOY_BUTTON_A)
 	assert_str(String(RunSetup.fixed_encounter)).is_equal("golden")
 	assert_array(opened).contains_exactly([menu.TEAM_SELECT_SCENE, menu.TEAM_SELECT_SCENE])
