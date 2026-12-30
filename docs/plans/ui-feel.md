@@ -436,3 +436,11 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U6 run 1 (30 December), jobs 1 to 5. The numbers live in `content/options/options.tres` (not in `content/ui/`), because
+  `ui_style.gd` was being changed by another run. Differences: "Reset to defaults" and "Close" stand side by side under the
+  rows; the list of controls uses 20 px words so the tab fits; on that tab, which has no setting, "Close" is chosen. The
+  thin lines and small pictures the queue asked for are on the pause rows, the Options rows and the tabs (drawn by
+  `game/main/menu_glyph.gd`). A question gets its explaining line and side-by-side answers only when its text is listed in
+  `question_lines` in `options.tres`; "Abandon the saved run?" is listed too. The pause muffling is a filter on the music
+  itself (the muffled bus would follow the effects slider); its return time is `pause_release` in `audio.tres`. The music was
+  measured, not filmed with sound.

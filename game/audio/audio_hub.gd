@@ -17,6 +17,7 @@ const SFX_BUS := &"SFX"
 const UI_BUS := &"UI"
 const VOICE_BUS := &"Voice"
 const MUFFLED_BUS := &"Muffled"
+const OPEN_HZ := 20500.0  # a low-pass this high lets everything through; not a setting
 
 static var _hub: AudioHub
 ## Counts plays; for debug checks only.
@@ -44,6 +45,9 @@ var _music_tween: Tween
 var _streams := {}  # key -> AudioStream
 var _warming: Array[String] = []  # files being read in the background (warm)
 var _ducked := false
+var _paused := false  # the battle's pause menu is open
+var _resuming := false  # the music is on its way back from a pause
+var _wall := 0.0  # 0 = the music as it is, 1 = as if heard through a wall
 var _silence := 0.0  # 0 = the music as it is, 1 = none of it (silence_music)
 var _silence_to := 0.0
 var _silence_speed := 0.0  # share per second of real time
@@ -98,6 +102,7 @@ func _ready() -> void:
 	_make_bus(UI_BUS)
 	_make_bus(VOICE_BUS)
 	_make_muffled_bus()
+	_make_music_wall()
 	_add_limiter()
 	var pool_size := map.pool_size if map != null else 8  # tune-ok
 	for i in maxi(pool_size, 1):
@@ -153,6 +158,24 @@ func _make_muffled_bus() -> void:
 	(AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter).cutoff_hz = map.muffled_cutoff_hz
 
 
+## A low-pass filter on the music itself, off until the game is paused.
+func _make_music_wall() -> void:
+	var bus := AudioServer.get_bus_index(MUSIC_BUS)
+	if map == null or _wall_index(bus) >= 0:
+		return
+	var filter := AudioEffectLowPassFilter.new()
+	filter.cutoff_hz = OPEN_HZ
+	AudioServer.add_bus_effect(bus, filter)
+	AudioServer.set_bus_effect_enabled(bus, _wall_index(bus), false)
+
+
+static func _wall_index(bus: int) -> int:
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i) is AudioEffectLowPassFilter:
+			return i
+	return -1
+
+
 ## One hard limiter on Master, shared by every hub.
 func _add_limiter() -> void:
 	if map == null:
@@ -185,7 +208,7 @@ func apply_volumes() -> void:
 func _duck_target() -> float:
 	if map == null:
 		return 0.0
-	var target := map.duck_db if (_ducked or _duck_until > Time.get_ticks_msec()) else 0.0
+	var target := map.duck_db if (_paused or _ducked or _duck_until > Time.get_ticks_msec()) else 0.0
 	if _voice != null and _voice.playing and _voice_priority >= map.voice_duck_min_priority:
 		target = minf(target, map.voice_duck_db)
 	return target
@@ -209,8 +232,10 @@ func _fade_dip(seconds: float) -> void:
 func _fade_duck(seconds: float) -> void:
 	var target := _duck_target()
 	if map == null or is_equal_approx(_duck_now, target):
+		_resuming = false
 		return
-	var time := map.duck_attack if target < _duck_now else map.duck_release
+	var back := map.pause_release if _resuming else map.duck_release
+	var time := map.duck_attack if target < _duck_now else back
 	_duck_now = move_toward(_duck_now, target, maxf(absf(map.duck_db), absf(map.voice_duck_db)) * seconds / maxf(time, 0.001))  # tune-ok
 	_set_music_bus()
 
@@ -250,6 +275,37 @@ func _fade_silence(seconds: float) -> void:
 		return
 	_silence = _silence_to if is_inf(_silence_speed) else move_toward(_silence, _silence_to, _silence_speed * seconds)
 	_set_music_bus()
+
+
+## The pause menu (`on`): the music steps down and sounds as if through a wall, and the battle's sounds and
+## voices stop where they are. Menu clicks still play.
+func set_paused(on: bool) -> void:
+	if on == _paused:
+		return
+	_paused = on
+	_resuming = not on
+	var players: Array[AudioStreamPlayer] = _pool.duplicate()
+	players.append(_voice)
+	for player in players:
+		if not on:
+			player.stream_paused = false
+		elif player.playing and player.bus != UI_BUS:
+			player.stream_paused = true
+
+
+func _fade_wall(seconds: float) -> void:
+	var target := 1.0 if _paused else 0.0
+	if map == null or is_equal_approx(_wall, target):
+		return
+	var time := map.duck_attack if _paused else map.pause_release
+	_wall = move_toward(_wall, target, seconds / maxf(time, 0.001))  # tune-ok
+	var bus := AudioServer.get_bus_index(MUSIC_BUS)
+	var index := _wall_index(bus)
+	if index < 0:
+		return
+	AudioServer.set_bus_effect_enabled(bus, index, _wall > 0.0)
+	(AudioServer.get_bus_effect(bus, index) as AudioEffectLowPassFilter).cutoff_hz = \
+			OPEN_HZ * pow(map.muffled_cutoff_hz / OPEN_HZ, _wall)  # even steps to the ear
 
 
 func set_ducked(on: bool) -> void:
@@ -317,6 +373,7 @@ func _start(entry: AudioEntry, stream: AudioStream, muffled := false) -> bool:
 	player.bus = MUFFLED_BUS if muffled and entry.bus != VOICE_BUS else entry.bus
 	player.volume_db = entry.volume_db - randf() * entry.volume_random_db
 	player.pitch_scale = 1.0 + randf_range(-entry.pitch_random, entry.pitch_random)
+	player.stream_paused = false
 	player.play()
 	return true
 
@@ -363,7 +420,7 @@ func voice_key() -> StringName:
 
 func _free_player() -> AudioStreamPlayer:
 	for p in _pool:
-		if not p.playing:
+		if not p.playing and not p.stream_paused:
 			return p
 	return _pool[0]  # all busy: cut the oldest slot
 
@@ -688,6 +745,7 @@ func _process(_delta: float) -> void:
 	_collect_warm()
 	var ticks := Time.get_ticks_msec()
 	_fade_duck((ticks - _duck_ticks) / 1000.0)  # tune-ok
+	_fade_wall((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_fade_silence((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_fade_dip((ticks - _duck_ticks) / 1000.0)  # tune-ok
 	_check_battle()

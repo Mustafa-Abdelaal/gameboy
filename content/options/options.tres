@@ -9,4 +9,56 @@ default_master_volume = 1.0
 default_music_volume = 0.6
 default_sfx_volume = 0.8
 sharp_picture_scale = 1.5
+tab_names = PackedStringArray("Picture", "Sound", "Comfort", "Controls")
+explain = Dictionary[String, String]({
+"CloseButton": "Keep these settings and go back.",
+"EffectsSlider": "Hits, voices and menu clicks.",
+"FlashesCheck": "Bright flashes and the still pictures on a heavy hit.",
+"FullscreenCheck": "The game fills the whole screen.",
+"MasterSlider": "How loud the whole game is.",
+"MusicSlider": "How loud the music is.",
+"ResetButton": "Put every setting back to how a new game starts.",
+"SharpCheck": "Smoother edges on heroes and enemies. Turn off if the game stutters.",
+"SizeOption": "How big the game's window is. Left and right change it.",
+"SubtitlesCheck": "Shows what the heroes say, in English."
+})
+title_size = 44
+tab_size = 28
+tab_gap = 56
+tab_line_height = 3.0
+tab_line_time = 0.12
+tab_out_time = 0.08
+tab_in_time = 0.17
+tab_slide = 24.0
+row_width = 1100.0
+row_height = 64.0
+name_size = 26
+explain_size = 22
+line_color = Color(1, 1, 1, 0.12)
+line_height = 1.0
+icon_size = 28
+switch_size = Vector2(68, 32)
+switch_inset = 4.0
+switch_time = 0.12
+controls_text_size = 20
+controls_row_gap = 2
+portrait_size = 150.0
+hero_name_size = 24
+wave_size = 44
+hero_gap = 36
+hp_bar_height = 10.0
+squad_delay = 0.1
+squad_step = 0.04
+squad_slide = 60.0
+hud_out_time = 0.12
+hud_in_time = 0.15
+fallen_brightness = 0.55
+question_lines = Dictionary[String, String]({
+"Abandon the saved run?": "The saved run is deleted. Your squad is kept.",
+"Give up this battle?": "The battle ends now and counts as lost.",
+"Quit the game?": "Your squad is saved."
+})
+question_title_size = 40
+answer_width = 320.0
+answer_gap = 60
 window_sizes = Array[Vector2i]([Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)])

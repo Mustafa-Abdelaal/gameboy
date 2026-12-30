@@ -38,6 +38,8 @@ const HERO_DIR := "res://content/audio/sounds"
 ## Voice lines below this priority (grunts) do not duck the music.
 @export var voice_duck_min_priority: int = 1  # tune-ok
 ## How fast (seconds) the music comes back after a duck.
+## How fast (seconds) the music comes back, and clears, when the pause menu closes.
+@export var pause_release: float = 0.4  # tune-ok
 @export var duck_release: float = 0.6  # tune-ok
 ## A music cue (`music out`) that names no times of its own: seconds into the silence, and seconds back.
 @export var music_out_fade: float = 0.6  # tune-ok

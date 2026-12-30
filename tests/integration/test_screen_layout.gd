@@ -106,7 +106,7 @@ func test_battle_screens_fit_every_window(timeout := 600000) -> void:  # tune-ok
 		frames += 1
 	assert_bool(battle._choosing).is_true()
 	await _check("battle HUD", viewport)
-	battle._pause_menu.visible = true
+	battle._open_pause()
 	await _check("pause", viewport)
 	(battle._pause_menu.get_node("%PauseControlsButton") as Button).pressed.emit()
 	await _check("pause controls", viewport)
@@ -114,7 +114,7 @@ func test_battle_screens_fit_every_window(timeout := 600000) -> void:  # tune-ok
 	(battle._pause_menu.get_node("%GiveUpButton") as Button).pressed.emit()
 	await _check("give up question", viewport)
 	battle._pause_menu.get_node("ChoiceBox").answer(-1)
-	battle._pause_menu.visible = false
+	battle._close_pause()
 	battle._show_replacement_prompt()
 	await _check("replacement prompt", viewport)
 	battle._hide_replacement_prompt()
