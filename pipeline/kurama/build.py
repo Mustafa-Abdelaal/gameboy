@@ -13,9 +13,7 @@ import geo
 import rig
 
 FPS = 30
-BALL_TEXTURE = 1024
 BODY = os.path.join(common.ROOT, "assets/characters/kurama/kurama.glb")
-BALL = os.path.join(common.ROOT, "assets/props/kurama/ball_%s.glb")
 
 
 def make(name, v, f, uv, material):
@@ -97,30 +95,17 @@ def main():
     uv = np.array([d.uv for d in mesh.uv_layers.active.data])[loops]
     material = mesh.materials[0]
     v, f = geo.weld(common.points(source), f)
-    masks = geo.ball_faces(v, f)
+    v, f, uv, _ = geo.whole_hands(v, f, uv, tex)
     v, uv = geo.repaint(v, f, uv, tex)
     bpy.data.objects.remove(source)
 
-    bv, bf, buv = geo.close_holes(v, f[masks["body"]], uv[masks["body"]], tex)
-    bv, bf = geo.used(bv, bf)
-    w = rig.weights(bv, bf)
-    skin = make("Kurama", bv, bf, buv, material)
-    arm = armature(bv, w, skin)
+    w = rig.weights(v, f)
+    skin = make("Kurama", v, f, uv, material)
+    arm = armature(v, w, skin)
     # "-loop" makes Godot repeat the clip
     animate(arm, "Kurama_Idle-loop", rig.IDLE_SECONDS, rig.idle)
     export(BODY, [arm, skin], True)
-    print("BUILT bones", len(rig.BONES), "points", len(bv), "faces", len(bf), "open edges loops", len(geo.holes(bf)))
-
-    for i in bpy.data.images:
-        if i.size[0] > BALL_TEXTURE:
-            i.scale(BALL_TEXTURE, BALL_TEXTURE)
-            i.pack()
-    for name, ball in geo.BALLS.items():
-        cv, cf, cuv = geo.close_holes(v, f[masks[name]], uv[masks[name]], tex)
-        cv, cf = geo.used(cv, cf)
-        o = make("Ball" + name.title(), cv - np.array(ball["at"]), cf, cuv, material)
-        export(BALL % name, [o], False)
-        print("BALL", name, len(cf))
+    print("BUILT bones", len(rig.BONES), "points", len(v), "faces", len(f), "holes", len(geo.holes(f)))
 
 
 try:

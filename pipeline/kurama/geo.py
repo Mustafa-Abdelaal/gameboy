@@ -1,13 +1,11 @@
-"""Kurama's mesh work in plain numpy: welding, cutting the two balls off and closing the palms.
+"""Kurama's mesh work in plain numpy: welding, cutting the two balls off, giving every arm a whole hand, paint fixes.
+The source is one closed skin: cutting five wrists sets both balls loose, and a copied hand closes each cut, so no hole is left.
 Positions are metres: x = his left, y = behind him, z = up (see common.py)."""
 import numpy as np
 
-# The two balls: middle, the way the disc faces, radius with the flames, half thickness.
-BALLS = {
-    "black": {"at": (0.99, 0.10, 2.36), "face": (-0.05, -1.0, -0.1), "radius": 0.56, "half": 0.24},
-    "gold": {"at": (-0.82, 0.12, 2.45), "face": (0.07, -0.9, -0.43), "radius": 0.57, "half": 0.27},
-}
-# The six hands that hold the balls, which the cut must leave: the middle of a 0.6 m front picture of each hand, then in
+# The middle of the two balls in the source model.
+BALLS = {"black": (0.99, 0.10, 2.36), "gold": (-0.82, 0.12, 2.45)}
+# The six raised hands: the middle of a 0.6 m front picture of each hand, then in
 # that picture's pixels (718 to the metre, middle at 215.5) the wrist and every claw tip; then the arm (elbow, wrist).
 HANDS = [
     ((0.66, 0.20, 2.46), (150, 305), [(165, 112), (192, 118), (232, 150), (275, 195), (150, 190)], (0.37, 0.22, 2.17)),
@@ -52,21 +50,6 @@ def hands(v, f):
     return out
 
 
-def hand_faces(v, f):
-    """A mask over the faces: the six holding hands and their forearms."""
-    mid = v[f].mean(1)
-    keep = np.zeros(len(f), bool)
-    for h in hands(v, f):
-        keep |= segment_distance(mid, h["elbow"], h["wrist"]) < 0.115
-        keep |= segment_distance(mid, h["wrist"], h["palm"]) < 0.095
-        keep |= np.linalg.norm(mid - h["palm"], axis=1) < 0.095
-        for c in h["claws"]:
-            knuckle = h["palm"] + (c - h["palm"]) * 0.35
-            keep |= segment_distance(mid, h["palm"], knuckle) < 0.07
-            keep |= segment_distance(mid, knuckle, c) < 0.048
-    return keep
-
-
 def segment_distance(p, a, b):
     a, b = np.asarray(a, float), np.asarray(b, float)
     ab = b - a
@@ -98,49 +81,6 @@ def pieces(n, f):
         label = new
 
 
-def ball_faces(v, f):
-    """For each ball a mask over the faces. Everything else is Kurama."""
-    mid = v[f].mean(1)
-    keep = hand_faces(v, f)
-    out = {}
-    for name, ball in BALLS.items():
-        n = np.array(ball["face"], float)
-        n /= np.linalg.norm(n)
-        d = mid - ball["at"]
-        t = d @ n
-        radial = np.linalg.norm(d - t[:, None] * n, axis=1)
-        out[name] = (radial < ball["radius"]) & (np.abs(t) < ball["half"]) & ~keep & (np.abs(mid[:, 0]) > 0.3) & (mid[:, 2] > 1.9)
-    # crumbs the cut left loose on his side go with the ball they are nearest to
-    rest = ~(out["black"] | out["gold"])
-    label = pieces(len(v), f[rest])
-    lab = label[f[:, 0]]
-    main = np.bincount(lab[rest]).argmax()
-    loose = rest & (lab != main)
-    for name, ball in BALLS.items():
-        near = np.linalg.norm(mid - ball["at"], axis=1) < 0.8
-        out[name] |= loose & near
-    # a ball is its one big piece; loose fingers and flecks that came with it are thrown away
-    drop = np.zeros(len(f), bool)
-    for name in BALLS:
-        big = largest(len(v), f, out[name])
-        drop |= out[name] & ~big
-        out[name] = big
-    body = ~(out["black"] | out["gold"]) & ~drop
-    out["body"] = body & ~crumbs(len(v), f, body)
-    return out
-
-
-def largest(n, f, mask):
-    lab = pieces(n, f[mask])[f[:, 0]]
-    return mask & (lab == np.bincount(lab[mask]).argmax())
-
-
-def crumbs(n, f, mask, least=60):
-    """Faces of pieces too small to be anything."""
-    lab = pieces(n, f[mask])[f[:, 0]]
-    return mask & (np.bincount(lab[mask], minlength=n)[lab] < least)
-
-
 def holes(f):
     """Closed rings of edges that only one face uses (point numbers in order, turned so a new face fits)."""
     e = edges_of(f)
@@ -166,41 +106,192 @@ def holes(f):
     return [l for l in loops if len(l) >= 3]
 
 
-def close_holes(v, f, uv, tex=None):
-    """A fan over every hole, painted with the colour found on its rim. Returns v, f, uv with the new faces at the end."""
-    corner = {}
-    for tri, t in zip(f.tolist(), uv):
-        for p, q in zip(tri, t):
-            corner[p] = q
-    newv, newf, newuv = [v], [f], [uv]
-    n = len(v)
-    for loop in holes(f):
-        centre = v[loop].mean(0)
-        spot = corner[loop[0]]
-        if tex is not None:  # the rim point with the most middling colour, so a black claw doesn't paint the whole cap
-            rim = np.array([corner[p] for p in loop])
-            at = (np.mod(rim, 1) * (np.array(tex.shape[1::-1]) - 1)).astype(int)
-            colours = tex[at[:, 1], at[:, 0]].astype(float)
-            spot = rim[np.linalg.norm(colours - np.median(colours, axis=0), axis=1).argmin()]
-        newv.append(centre[None])
-        for a, b in zip(loop, loop[1:] + loop[:1]):
-            newf.append(np.array([[a, b, n]]))
-            newuv.append(np.repeat(spot[None], 3, 0)[None])
-        n += 1
-    return np.concatenate(newv), np.concatenate(newf), np.concatenate(newuv)
-
-
 def used(v, f):
     """Only the points the faces use."""
     ids, back = np.unique(f, return_inverse=True)
     return v[ids], back.reshape(f.shape)
 
 
+# Every raised hand is a copy of his one whole hand: number 4 in HANDS, his right front one (mirrored for the left arms).
+# Per hand: where its own arm is cut (metres past the wrist, minus = nearer the elbow), the ball its palm turns to, and how many
+# degrees it is rolled about the arm away from that.
+DONOR, DONOR_CUT, DONOR_PALM = 4, -0.05, (0.845, 0, 0.534)
+# The finger too many on that hand, in its own axes (palm side, across, along the arm): where it is cut, which way it points, its tip.
+EXTRA_AT, EXTRA_WAY, EXTRA_TIP = (0.0, -0.01, 0.135), (0.15, 0, 1), (0.021, 0.036, 0.237)
+GRAFTS = {0: (-0.075, "black", 0), 1: (-0.105, "black", 90), 2: (-0.075, "black", -30), 3: (-0.085, "gold", 0), 5: (-0.05, "gold", 0)}
+
+
+def side_frame(axis, towards):
+    """Rows: the side the palm looks to, the third way, along the arm."""
+    z = axis / np.linalg.norm(axis)
+    x = towards - (towards @ z) * z
+    x /= np.linalg.norm(x)
+    return np.stack([x, np.cross(z, x), z])
+
+
+def clip(v, f, uv, origin, normal, near):
+    """Splits the faces the plane goes through, close to origin. Returns v, f, uv, and which faces are past the plane there."""
+    h = (v - origin) @ normal
+    mid = v[f].mean(1) - origin
+    flat = np.linalg.norm(mid - (mid @ normal)[:, None] * normal, axis=1) < near
+    cross = flat & (h[f].min(1) < 0) & (h[f].max(1) > 0)
+    points, newf, newuv, made = [], [], [], {}
+    for tri, t in zip(f[cross].tolist(), uv[cross]):
+        below, above = [], []
+        for i in range(3):
+            a, b, ta, tb = tri[i], tri[(i + 1) % 3], t[i], t[(i + 1) % 3]
+            (above if h[a] > 0 else below).append((a, ta))
+            if (h[a] > 0) != (h[b] > 0):
+                s, key = h[a] / (h[a] - h[b]), (min(a, b), max(a, b))
+                if key not in made:
+                    made[key] = len(v) + len(points)
+                    points.append(v[a] + s * (v[b] - v[a]))
+                for part in (above, below):
+                    part.append((made[key], ta + s * (tb - ta)))
+        for part in (below, above):
+            for i in range(1, len(part) - 1):
+                newf.append([part[0][0], part[i][0], part[i + 1][0]])
+                newuv.append([part[0][1], part[i][1], part[i + 1][1]])
+    v = np.concatenate([v, points])
+    f, uv = np.concatenate([f[~cross], newf]), np.concatenate([uv[~cross], newuv])
+    mid = v[f].mean(1) - origin
+    up = mid @ normal
+    flat = np.linalg.norm(mid - up[:, None] * normal, axis=1) < near
+    return v, f, uv, flat & (up > 0) & (up < 0.12)
+
+
+def rim(v, f, origin, normal):
+    """The longest ring of open edges lying in the plane."""
+    flat = np.abs((v - origin) @ normal) < 1e-6
+    rings = [l for l in holes(f) if flat[l].mean() > 0.6]
+    return max(rings, key=lambda l: np.linalg.norm(v[l] - np.roll(v[l], 1, 0), axis=1).sum())
+
+
+def bridge(v, a, b):
+    """Triangles between two rings that run opposite ways round (as holes() gives them)."""
+    b = b[::-1]
+    k = np.linalg.norm(v[b] - v[a[0]], axis=1).argmin()
+    b = b[k:] + b[:k]
+    i = j = 0
+    out = []
+    while i < len(a) or j < len(b):
+        p, q = a[i % len(a)], b[j % len(b)]
+        p2, q2 = a[(i + 1) % len(a)], b[(j + 1) % len(b)]
+        if j == len(b) or (i < len(a) and np.linalg.norm(v[p2] - v[q]) < np.linalg.norm(v[q2] - v[p])):
+            out.append([p, p2, q])
+            i += 1
+        else:
+            out.append([p, q2, q])
+            j += 1
+    return np.array(out)
+
+
+def main_piece(n, f):
+    lab = pieces(n, f)[f[:, 0]]
+    return lab == np.bincount(lab).argmax()
+
+
+def relax(v, f, move, rounds):
+    """Pulls the points in `move` to the middle of their neighbours, again and again: rounds a corner off."""
+    v, e = v.copy(), edges_of(f)
+    move = np.intersect1d(np.arange(len(v))[move], f)
+    for _ in range(rounds):
+        total, count = np.zeros_like(v), np.zeros(len(v))
+        for a, b in ((e[:, 0], e[:, 1]), (e[:, 1], e[:, 0])):
+            np.add.at(total, a, v[b])
+            np.add.at(count, a, 1)
+        v[move] = total[move] / count[move][:, None]
+    return v
+
+
+def cap(v, f, uv, ring, raise_by):
+    """Closes a ring with a low roof, in the paint of the faces round it."""
+    middle = v[ring].mean(0) + raise_by
+    n = len(v)
+    paint = uv[np.isin(f, ring).any(1)].mean(1)
+    pick = paint[np.linalg.norm(paint - np.median(paint, 0), axis=1).argmin()]
+    new = [[a, b, n] for a, b in zip(ring, ring[1:] + ring[:1])]
+    return np.concatenate([v, middle[None]]), np.concatenate([f, new]), np.concatenate([uv, np.tile(pick, (len(new), 3, 1))])
+
+
+def five_digits(v, f, uv, at, df):
+    """The source hand has a thumb and five fingers: takes the short one beyond the little finger off."""
+    o, normal = at + np.array(EXTRA_AT) @ df, np.array(EXTRA_WAY) @ df
+    normal /= np.linalg.norm(normal)
+    v, f, uv, _ = clip(v, f, uv, o, normal, 0.06)
+    mid = v[f].mean(1) - o
+    above = np.nonzero((mid @ normal > 0) & (np.linalg.norm(mid, axis=1) < 0.2))[0]
+    lab = pieces(len(v), f[above])
+    tip = np.linalg.norm(v - (at + np.array(EXTRA_TIP) @ df), axis=1).argmin()
+    gone = above[lab[f[above][:, 0]] == lab[tip]]
+    keep = np.ones(len(f), bool)
+    keep[gone] = False
+    f, uv = f[keep], uv[keep]
+    v, f, uv = cap(v, f, uv, rim(v, f, o, normal), normal * 0.01)
+    q = (v - at) @ df.T - EXTRA_AT
+    near = (np.linalg.norm(q, axis=1) < 0.065) & (q[:, 0] > -0.04) & (q[:, 2] < 0.01)
+    return relax(v, f, near, 60), f, uv
+
+
+def whole_hands(v, f, uv, tex):
+    """Cuts five hands off below their black band, with the balls they hold, and puts a copy of the whole one on each arm.
+    Returns v, f, uv and per hand the matrix that takes a point of the donor hand to its copy."""
+    hs = hands(v, f)
+    d = hs[DONOR]
+    df = side_frame(d["wrist"] - d["elbow"], np.array(DONOR_PALM))
+    at = d["wrist"] + df[2] * DONOR_CUT
+    v, f, uv = five_digits(v, f, uv, at, df)
+    dv, dfaces, duv, _ = clip(v, f, uv, at, df[2], 0.13)
+    mid = dv[dfaces].mean(1)
+    past = ((mid - at) @ df[2] > 0) & (np.linalg.norm(mid - d["palm"], axis=1) < 0.3)
+    dfaces, duv = dfaces[past], duv[past]
+    big = main_piece(len(dv), dfaces)
+    dv, dfaces = used(dv, dfaces[big])
+    duv = duv[big]
+    dring = rim(dv, dfaces, at, df[2])
+    dmid = dv[dring].mean(0)
+    dsize = np.linalg.norm(dv[dring] - dmid, axis=1).mean()
+
+    stumps = {}
+    for i, (cut, ball, roll) in GRAFTS.items():
+        h = hs[i]
+        frame = side_frame(h["wrist"] - h["elbow"], np.array(BALLS[ball]) - h["wrist"])
+        c, s = np.cos(np.radians(roll)), np.sin(np.radians(roll))
+        frame = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) @ frame
+        o = h["wrist"] + frame[2] * cut
+        v, f, uv, past = clip(v, f, uv, o, frame[2], 0.12)
+        f, uv = f[~past], uv[~past]
+        stumps[i] = (o, frame)
+    big = main_piece(len(v), f)
+    f, uv = f[big], uv[big]
+
+    at = (np.mod(uv, 1) * (np.array(tex.shape[1::-1]) - 1)).astype(int)
+    black = uv[tex[at[..., 1], at[..., 0]].astype(int).sum(2).max(1).argmin()]
+    matrix = {DONOR: np.eye(4)}
+    for i, (o, frame) in stumps.items():
+        ring = rim(v, f, o, frame[2])
+        mid = v[ring].mean(0)
+        size = np.clip(np.linalg.norm(v[ring] - mid, axis=1).mean() / dsize, 0.95, 1.15)
+        left = i < 3
+        r = size * frame.T @ np.diag([1.0, -1.0 if left else 1.0, 1.0]) @ df
+        m = np.eye(4)
+        m[:3, :3], m[:3, 3] = r, mid + frame[2] * 0.004 - r @ dmid
+        matrix[i] = m
+        way = -1 if left else 1  # a mirrored face has to be turned round
+        n = len(v)
+        v = np.concatenate([v, dv @ r.T + m[:3, 3]])
+        seam = bridge(v, ring, [p + n for p in dring[::way]])
+        f = np.concatenate([f, dfaces[:, ::way] + n, seam])
+        uv = np.concatenate([uv, duv[:, ::way], np.repeat(black[None], len(seam), 0)])
+    for ring in holes(f):  # two slits of a few centimetres where a cut met a fold
+        v, f, uv = cap(v, f, uv, ring, 0)
+    return (*used(v, f), uv, matrix)
+
+
 # Paint mistakes of the source: (x from, to, z from, to, only faces in front of this y, flatten the shape too)
 PATCHES = [
     (-0.06, 0.09, 1.43, 1.70, -0.05, True),  # a spare little fox face in the middle of his chest
     (0.735, 0.825, 1.65, 1.72, 0.12, False),  # a stray mark on his left forearm
-    (1.035, 1.095, 2.17, 2.27, 0.10, False),  # a stray orange mark on the black ball
 ]
 
 
@@ -225,11 +316,5 @@ def repaint(v, f, uv, tex):
         if flatten:
             move = np.unique(f[inside])
             move = move[~np.isin(move, f[~inside])]
-            e = edges_of(f[inside])
-            for _ in range(300):
-                total, count = np.zeros_like(v), np.zeros(len(v))
-                for a, b in ((e[:, 0], e[:, 1]), (e[:, 1], e[:, 0])):
-                    np.add.at(total, a, v[b])
-                    np.add.at(count, a, 1)
-                v[move] = total[move] / count[move][:, None]
+            v = relax(v, f[inside], move, 300)
     return v, uv
