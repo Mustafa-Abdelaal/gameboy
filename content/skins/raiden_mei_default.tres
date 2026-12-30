@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/raiden_mei/raiden_mei_model.tscn" id="m"]
+[ext_resource type="PackedScene" path="res://assets/props/placeholder_sword.tscn" id="w_sword"]
+[ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="style"]
 
 [resource]
 script = ExtResource("script")
@@ -9,7 +11,21 @@ id = &"raiden_mei_default"
 display_name = "Raiden Mei (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+weapon_scene = ExtResource("w_sword")
+weapon_rotation_degrees = Vector3(-90, 0, 0)
+weapon_shown_in = Array[int]([2, 3])
+effect_style = ExtResource("style")
 anim_idle = &"custom/Idle"
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
+anim_ultimate = &"stock/Stock_Sword_And_Shield_Casting"
+moments = {
+&"victory": &"custom/Victory"
+}
+move_anims = {
+&"raiden_mei_basic": [&"imported/Set_Attack"],
+&"raiden_mei_light": [&"stock/Stock_Magic_Spell_Casting"],
+&"raiden_mei_heavy": [&"custom/HeavySlash"],
+&"raiden_mei_ultimate": [&"stock/Stock_Sword_And_Shield_Casting"]
+}
