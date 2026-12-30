@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="Resource" path="res://content/presentation/motion/kurama.tres" id="motion"]
+[ext_resource type="Texture2D" path="res://assets/icons/kurama.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -11,3 +12,12 @@ placeholder_color = Color(1, 0.72, 0.12, 1)
 body_scale = 1.5
 stand_forward = -0.8
 motion_style = ExtResource("motion")
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.34, 0.28, 0.32, 0.34)
+moment_voice_sounds = {
+&"battle_start": &"kurama_vo_battle_start",
+&"ultimate_ready": &"kurama_vo_ultimate_ready",
+&"weakness_break": &"kurama_vo_weakness_break",
+&"healed": &"kurama_vo_healed",
+&"battle_won": &"kurama_vo_battle_won"
+}
