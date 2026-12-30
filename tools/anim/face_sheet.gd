@@ -2,6 +2,9 @@ extends SceneTree
 ## Close-up strip of the face in several expressions (invisible capture, see tools/anim/face_sheet.sh).
 ## Args after "--": --model=res://x.tscn --lib=res://face.res --clips=neutral,hurt@0.5,smile --out=<png>
 ##   [--views=front,three] [--zoom=1] [--look=0.07 (metres above the head bone)] [--base=<clip name in the face library, played first as the base>]
+## --mouth=<skin id> --say=<voice file of the hero, no .wav>: the speaking mouth, through the game's own FacePlayer.
+## A column is then "<expression>/<share>": the face holds the expression, at the moment of that line where the mouth
+## is nearest to <share> open (0 = no line sounds). --lib is still given, for the framing.
 ## A clip name may carry "@seconds" (the moment shown); without it the last pose of the clip is shown.
 ## One row per view, one column per clip.
 
@@ -69,10 +72,19 @@ func _run() -> void:
 		return
 	var own := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var own_root: Node = own.get_node(own.root_node) if own != null else null
+	var mouth: FacePlayer = null
+	if args.has("mouth"):
+		var ids: Array[StringName] = [StringName(args["mouth"])]
+		mouth = FacePlayer.create(model, ids)
+		if mouth == null:
+			printerr("face_sheet: no face for ", args["mouth"])
+			quit(1)
+			return
+		mouth.set_process(false)
 	for n in model.find_children("*", "AnimationPlayer", true, false):
 		n.get_parent().remove_child(n)
 		n.free()
-	var first := lib.get_animation(StringName(clips[0].get_slice("@", 0)))
+	var first := lib.get_animation(StringName(clips[0].get_slice("@", 0).get_slice("/", 0)))
 	var proot := PoseLib.player_root_for(model, skel, first)
 	if own_root != null and _all_resolve(own_root, first):
 		proot = own_root      # bones and face shapes in one library: both are named from the body player's root
@@ -100,14 +112,17 @@ func _run() -> void:
 	cam.current = true
 	var sheet := Image.create(CELL.x * clips.size(), CELL.y * views.size(), false, Image.FORMAT_RGB8)
 	for c in clips.size():
-		var name := StringName(clips[c].get_slice("@", 0))
-		var anim := lib.get_animation(name)
-		var t := anim.length - 0.001
-		if "@" in clips[c]:
-			t = float(clips[c].get_slice("@", 1))
-		ap.play(name)
-		ap.seek(t, true)
-		ap.pause()
+		if mouth != null:
+			_say(mouth, String(args["mouth"]), String(args["say"]), clips[c])
+		else:
+			var name := StringName(clips[c].get_slice("@", 0))
+			var anim := lib.get_animation(name)
+			var t := anim.length - 0.001
+			if "@" in clips[c]:
+				t = float(clips[c].get_slice("@", 1))
+			ap.play(name)
+			ap.seek(t, true)
+			ap.pause()
 		await process_frame
 		if preset != null and head >= 0:  # what CombatantView does every tick, for the shade on the face
 			var vectors := ToonLook.head_vectors(skel, head, preset.head_forward_axis, preset.head_right_axis)
@@ -132,6 +147,24 @@ func _run() -> void:
 	var err := sheet.save_png(String(args["out"]))
 	print("face_sheet ", args["out"], " err=", err)
 	quit(0 if err == OK else 1)
+
+
+## One column of the speaking sheet, "<expression>/<share open>".
+func _say(face: FacePlayer, skin: String, line: String, column: String) -> void:
+	var hero := skin.trim_suffix("_default")
+	var timings := load("res://content/audio/mouth/%s.tres" % hero) as MouthTimings
+	var path := timings.folder + line + ".wav"
+	var want := float(column.get_slice("/", 1))
+	var at := 0.0
+	var steps: PackedFloat32Array = timings.lines[line]
+	for i in steps.size():
+		if absf(steps[i] - want) < absf(timings.open_at(path, at) - want):
+			at = i * timings.step
+	face.voice_now = func() -> Array: return [path, at] if want > 0.0 else ["", 0.0]
+	face.hold(StringName(column.get_slice("/", 0)), true)
+	face.tick(1.0)
+	face.speak(1.0)
+	print("%s: %s at %.2f s, mouth %.2f" % [column, line, at, timings.open_at(path, at) if want > 0.0 else 0.0])
 
 
 func _all_resolve(from: Node, anim: Animation) -> bool:
