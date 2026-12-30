@@ -97,6 +97,7 @@ var _total_token := 0
 var _swap_mode := false  # the player pressed Swap and is picking a back-row hero
 var _swap_target: Combatant
 var _replace_prompt: Control
+var _before_pause: Control  # what had the highlight when the pause menu opened
 var _support_cards: Dictionary = {}  # supporter key -> SupportCard
 ## The boss of this fight (null when none), its wide HP bar and the charge it is telegraphing.
 var _boss: Combatant
@@ -584,17 +585,25 @@ func _push_out(tag: UnitStatus, rect: Rect2) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
+	if _voices != null and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
+		_voices.skip_exchange()  # the opening's skip key; the press is not used up, so it still does its own job
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
 		reload_content()
 		get_viewport().set_input_as_handled()
 	elif _opening_on and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
 		skip_opening()
 		get_viewport().set_input_as_handled()
+	elif _pad_ultimate(event):
+		get_viewport().set_input_as_handled()
 	elif key != null and key.pressed and not key.echo and _rehearsal_key(key.keycode):
 		get_viewport().set_input_as_handled()
 	elif key != null and key.pressed and not key.echo and _clock_key(key.keycode):
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel") and not _end_screen.visible:
+	elif event.is_action_pressed("ui_cancel") and _end_screen.visible:  # back: highlight the way out
+		_sfx(&"ui_back")
+		_menu_button.grab_focus()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
 		_sfx(&"ui_back")
 		if not _take_back():
 			_open_pause()
@@ -608,6 +617,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept") and _choosing:
 		_sfx(&"ui_confirm" if _swap_mode or _selected_skill != null else &"ui_error")
+		if _aiming == null and _selected_skill != null and not _swap_mode:
+			hud.bump_action(ACTION_KINDS.find(_selected_skill.kind))
 		_confirm_selected()
 		get_viewport().set_input_as_handled()
 	elif _choosing and (event.is_action_pressed("battle_target_prev") or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up")):
@@ -866,32 +877,63 @@ func _hotkey_pressed(event: InputEvent) -> bool:
 				if not hud.action_button_enabled(i):  # a usable one sounds in _on_action_button
 					_sfx(&"ui_denied" if hud.action_button_unaffordable(i) else &"ui_error")
 				hud.deny_action(i)
+				hud.bump_action(i)
 				_on_action_button(ACTION_KINDS[i], true)
 			return true
 	for unit in sim.party:
 		if not unit.in_back_row and event.is_action_pressed("battle_ult_%d" % unit.slot):
-			var works := sim.replacement_choices().has(unit) if _swap_mode and _choosing else hud.ult_ready(unit) and sim.can_ultimate(unit)
-			_sfx(&"ui_confirm" if works else &"ui_error")
-			_on_card_pressed(unit)
+			_call_ultimate(unit)
 			return true
 	if event.is_action_pressed("battle_swap"):
 		if hud.swap_available():
 			_sfx(&"ui_click")
+			hud.bump_swap()
 			_on_swap_button()
 		return true
 	return false
 
 
+## A front hero's ultimate by number key or gamepad: sound and movement at once, then the card's click.
+func _call_ultimate(unit: Combatant) -> void:
+	var works := sim.replacement_choices().has(unit) if _swap_mode and _choosing else hud.ult_ready(unit) and sim.can_ultimate(unit)
+	_sfx(&"ui_confirm" if works else &"ui_error")
+	hud.bump_card(unit)
+	_on_card_pressed(unit)
+
+
+## Star Rail's gamepad: with the trigger held, a face button calls a front hero's ultimate and does
+## nothing else (no move, no back). Buttons and trigger: content/presentation/battle_hud.tres.
+func _pad_ultimate(event: InputEvent) -> bool:
+	var button := event as InputEventJoypadButton
+	if button == null or not button.pressed or not Input.is_action_pressed("battle_ult_modifier"):
+		return false
+	var slot := Content.registry.presentation().hud.ult_pad_buttons.find(button.button_index)
+	if slot < 0:
+		return false
+	if sim == null or _end_screen.visible or _reward_screen.visible or _pause_menu.visible:
+		return true
+	for unit in sim.party:
+		if not unit.in_back_row and unit.slot == slot:
+			_call_ultimate(unit)
+	return true
+
+
 ## Adds the battle's own input actions at runtime (project.godot is not touched): the keys come
-## from the hotkey labels in the HUD config, the gamepad buttons are fixed.
+## from the hotkey labels in the HUD config, the gamepad buttons from its pad numbers.
 static func _register_inputs() -> void:
 	var hud := Content.registry.presentation().hud
-	var pad := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]
+	var pad := hud.action_pad_buttons
 	for i in hud.action_hotkeys.size():
 		_add_action("battle_action_%d" % i, hud.action_hotkeys[i], pad[i] if i < pad.size() else -1)
 	for i in hud.ult_hotkeys.size():
 		_add_action("battle_ult_%d" % i, hud.ult_hotkeys[i], -1)
-	_add_action("battle_swap", hud.swap_hotkey, JOY_BUTTON_BACK)
+	_add_action("battle_swap", hud.swap_hotkey, hud.swap_pad_button)
+	if not InputMap.has_action("battle_ult_modifier"):
+		InputMap.add_action("battle_ult_modifier", hud.ult_pad_press)
+		var trigger := InputEventJoypadMotion.new()
+		trigger.axis = hud.ult_pad_axis as JoyAxis
+		trigger.axis_value = 1.0
+		InputMap.action_add_event("battle_ult_modifier", trigger)
 	for key_name in hud.target_prev_hotkeys:
 		_add_action("battle_target_prev", key_name, -1)
 	for key_name in hud.target_next_hotkeys:
@@ -1208,7 +1250,7 @@ func _start_after_arrival() -> void:
 			return
 	_opening_on = false
 	if run.wave == 1:  # a later wave is the same battle
-		_voices.offer_one(&"battle_start", sim.party)
+		_voices.offer_exchange(&"battle_start", sim.party)
 	_play(sim.start())
 
 
@@ -1260,7 +1302,10 @@ func _foe_line(unit: Combatant, moment: StringName) -> void:
 	if unit == null or unit.is_party() or unit.skin == null:
 		return
 	var table := unit.skin.moment_voice_sounds
-	_sfx(StringName(table.get(moment, table.get(String(moment), &""))))
+	var key := StringName(table.get(moment, table.get(String(moment), &"")))
+	_sfx(key)
+	if _voices != null and sim != null:
+		_voices.answer(moment, key, sim.party)
 
 
 func _reveal_hud() -> void:
@@ -1764,7 +1809,9 @@ func _present(ev: BattleEvent) -> void:
 			end_takeover()
 			_end_move_banner()
 			_sfx(&"turn_start")
-			if ev.source.is_party() and _style_for(ev.source, null).kind == EffectStyle.Kind.GUN:
+			# The skin's own style, not _style_for: its fallback is a gun style and would make every plain hero reload.
+			var own_style: EffectStyle = ev.source.skin.effect_style if ev.source.skin != null else null
+			if ev.source.is_party() and own_style != null and own_style.kind == EffectStyle.Kind.GUN:
 				_sfx(&"pistol_reload")  # a pistol hero reloads as the next turn starts
 			if ev.source.is_party() and views.has(ev.source.key):
 				views[ev.source.key].begin_ready()  # not awaited: the player can act at once
@@ -3160,6 +3207,7 @@ func _show_replacement_prompt() -> void:
 	root.add_child(prompt)
 	root.move_child(prompt, _pause_menu.get_index())
 	_replace_prompt = prompt
+	UiNav.keep_focus_row(row.get_children())
 	row.get_child(0).grab_focus()
 
 
@@ -3223,6 +3271,8 @@ func _show_fixed_fight_end(won: bool) -> void:
 
 
 func _open_pause() -> void:
+	if not _pause_menu.visible:
+		_before_pause = get_viewport().gui_get_focus_owner()
 	_pause_menu.visible = true
 	get_tree().paused = true
 
@@ -3230,7 +3280,10 @@ func _open_pause() -> void:
 func _close_pause() -> void:
 	_pause_menu.visible = false
 	get_tree().paused = false
-	if _replace_prompt != null:  # keys and gamepad go back to its buttons
+	# keys and gamepad go back to where they were: a reward card, the prompt's buttons
+	if is_instance_valid(_before_pause) and _before_pause.is_inside_tree() and _before_pause.is_visible_in_tree():
+		_before_pause.grab_focus()
+	elif _replace_prompt != null:
 		(_replace_prompt.find_children("*", "Button", true, false)[0] as Button).grab_focus()
 
 
@@ -3323,6 +3376,7 @@ func _show_rewards() -> void:
 		button.pressed.connect(_pick_card.bind(card))
 		_cards_box.add_child(button)
 	_reward_screen.visible = true
+	UiNav.keep_focus_row(_cards_box.get_children().slice(-cards.size()))
 	(_cards_box.get_child(_cards_box.get_child_count() - cards.size()) as Button).grab_focus()
 	if _autoplaying:
 		_autopick(cards[0], _generation)

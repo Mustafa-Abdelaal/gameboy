@@ -1,0 +1,127 @@
+{
+  "about": "First simple cloth setup, read by tools/pipeline/cloth_setup.py. Chains are made by tools/blender/rig_humanoid.py (rig.json, chains).",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.08,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "ponytail",
+      "roots": "^kianahi2_ponytail_01_JNT$",
+      "stiffness": 0.7,
+      "drag": 0.4,
+      "gravity": 0.35,
+      "radius": 0.03
+    },
+    {
+      "name": "tail",
+      "roots": "^kianahi2_tail_[lr]_01_JNT$",
+      "stiffness": 0.9,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.02
+    },
+    {
+      "name": "wings",
+      "roots": "^kianahi2_wing_[lr]_01_JNT$",
+      "stiffness": 2.5,
+      "drag": 0.5,
+      "gravity": 0,
+      "radius": 0.01
+    },
+    {
+      "name": "ribbons",
+      "roots": "^kianahi2_ribbon_[lr]_01_JNT$",
+      "stiffness": 1.2,
+      "drag": 0.45,
+      "gravity": 0.3,
+      "radius": 0.02
+    },
+    {
+      "name": "cape",
+      "roots": "^kianahi2_cape_01_JNT$",
+      "stiffness": 1.2,
+      "drag": 0.45,
+      "gravity": 0.3,
+      "radius": 0.02
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.1,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.03,
+        0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.095,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "bone": "Chest",
+      "radius": 0.1,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.08,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.08,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "bone": "LeftLowerLeg",
+      "radius": 0.055,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "bone": "RightLowerLeg",
+      "radius": 0.055,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    }
+  ]
+}

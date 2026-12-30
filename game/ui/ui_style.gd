@@ -20,6 +20,9 @@ extends Resource
 @export var hover_brightness := 1.14
 @export var hover_time := 0.12
 @export var accent_bar_width := 5.0
+@export var press_scale: float  ## how small a pressed button gets for a moment
+@export var press_time: float  ## down and back
+@export var card_hover_lift: float  ## a hero card in battle rises this far under the mouse
 @export var panel_in_time := 0.28
 @export var panel_in_slide := 18.0
 @export var stagger_step := 0.045
@@ -148,6 +151,15 @@ extends Resource
 @export var enter_step: float
 @export var enter_slide: float
 @export var enter_wait_frames: int
+
+@export_group("Drift")  ## between the screens of the menu place (UiDrift)
+@export var drift_out_time: float
+@export var drift_slide: float
+@export var drift_list_delay: float  ## after the scene is changed: title and list
+@export var drift_side_delay: float  ## then the side columns
+@export var drift_hint_delay: float  ## then the key hints
+@export var drift_step: float  ## between two pieces of one group
+@export var drift_enter_time: float
 
 @export_group("Main menu")
 @export var hero_closeness: float  ## 1 is the whole body, more stands closer
