@@ -57,6 +57,7 @@ func _start(action: Callable, back: bool) -> void:
 	_sheet.mouse_filter = Control.MOUSE_FILTER_STOP  # no double clicks while covering
 	set_process(true)
 	AudioHub.play(get_tree(), &"ui_screen")
+	AudioHub.get_hub(get_tree()).dip_music(true)
 
 
 func _process(delta: float) -> void:
@@ -79,6 +80,7 @@ func _process(delta: float) -> void:
 			_frames += 1
 			if _frames > HOLD_FRAMES and _held >= style.wipe_hold_time:
 				_phase = Phase.REVEAL
+				AudioHub.get_hub(get_tree()).dip_music(false)
 				_progress = 0.0
 				_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		Phase.REVEAL:
