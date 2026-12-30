@@ -22,16 +22,16 @@ layers = Array[StringName]([&"archer_layer_ult_glass"])
 [sub_resource type="Resource" id="archer_layer_mark_glass"]
 script = ExtResource("2_ent")
 key = &"archer_layer_mark_glass"
-path = "res://assets/audio/sfx/kenney/glass_001.ogg"
-volume_db = -8.0
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_skill_cast_hit_yanqing_01.ogg"
+volume_db = -9.0
 cooldown = 0.2
 delay = 0.4
 
 [sub_resource type="Resource" id="archer_ult_draw"]
 script = ExtResource("2_ent")
 key = &"archer_ult_draw"
-path = "res://assets/audio/sfx/kenney/phaserUp2.ogg"
-volume_db = -9.0
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_archer_Skill01_01.ogg"
+volume_db = -10.0
 cooldown = 0.2
 
 [sub_resource type="Resource" id="archer_layer_ult_deep"]
@@ -141,8 +141,8 @@ cooldown = 0.1
 [sub_resource type="Resource" id="archer_light_hit"]
 script = ExtResource("2_ent")
 key = &"archer_light_hit"
-path = "res://assets/audio/sfx/kenney/pluck_001.ogg"
-volume_db = 0.0
+path = "res://assets/audio/archer/sfx/Ev_sfx_avatar_archer_Skill01_Hit_01.ogg"
+volume_db = -5.0
 cooldown = 0.08
 
 [sub_resource type="Resource" id="archer_heavy_hit"]

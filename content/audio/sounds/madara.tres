@@ -98,8 +98,8 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="madara_susanoo_rise"]
 script = ExtResource("2_ent")
 key = &"madara_susanoo_rise"
-path = "res://assets/audio/sfx/ultimate_charge.wav"
-volume_db = -5.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_21.ogg"
+volume_db = -10.0
 cooldown = 1.0
 layers = Array[StringName]([&"madara_layer_rise_stone", &"layer_lattice_hum"])
 duck_seconds = 1.0
@@ -107,22 +107,22 @@ duck_seconds = 1.0
 [sub_resource type="Resource" id="madara_layer_rise_stone"]
 script = ExtResource("2_ent")
 key = &"madara_layer_rise_stone"
-path = "res://assets/audio/sfx/kenney/impactMining_002.ogg"
-volume_db = -6.0
+path = "res://assets/audio/madara/sfx/nuns1_battle_127.ogg"
+volume_db = -13.0
 
 [sub_resource type="Resource" id="madara_blade_flare"]
 script = ExtResource("2_ent")
 key = &"madara_blade_flare"
-path = "res://assets/audio/sfx/kenney/impactGlass_heavy_001.ogg"
-volume_db = -9.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_27.ogg"
+volume_db = -21.5
 cooldown = 0.2
 layers = Array[StringName]([&"layer_lattice_ring_a"])
 
 [sub_resource type="Resource" id="madara_blade_1"]
 script = ExtResource("2_ent")
 key = &"madara_blade_1"
-path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
-volume_db = -6.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_31.ogg"
+volume_db = -14.5
 cooldown = 0.2
 layers = Array[StringName]([&"madara_layer_boom_1", &"madara_layer_deep_1", &"layer_lattice_bell_c"])
 duck_seconds = 0.4
@@ -130,14 +130,14 @@ duck_seconds = 0.4
 [sub_resource type="Resource" id="madara_layer_boom_1"]
 script = ExtResource("2_ent")
 key = &"madara_layer_boom_1"
-path = "res://assets/audio/sfx/kenney/impactPunch_heavy_000.ogg"
-volume_db = -5.0
+path = "res://assets/audio/madara/sfx/nuns1_battle_125.ogg"
+volume_db = -13.5
 
 [sub_resource type="Resource" id="madara_blade_2"]
 script = ExtResource("2_ent")
 key = &"madara_blade_2"
-path = "res://assets/audio/sfx/kenney/impactMining_001.ogg"
-volume_db = -3.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_6.ogg"
+volume_db = -7.5
 cooldown = 0.2
 layers = Array[StringName]([&"madara_layer_boom_2", &"madara_layer_deep_2", &"enemy_stomp", &"layer_lattice_bell_b"])
 duck_seconds = 0.6
@@ -145,14 +145,14 @@ duck_seconds = 0.6
 [sub_resource type="Resource" id="madara_layer_boom_2"]
 script = ExtResource("2_ent")
 key = &"madara_layer_boom_2"
-path = "res://assets/audio/sfx/kenney/impactPunch_heavy_002.ogg"
-volume_db = -3.0
+path = "res://assets/audio/madara/sfx/nuns1_battle_87.ogg"
+volume_db = -9.5
 
 [sub_resource type="Resource" id="madara_blade_3"]
 script = ExtResource("2_ent")
 key = &"madara_blade_3"
-path = "res://assets/audio/sfx/kenney/impactMining_000.ogg"
-volume_db = 0.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_3.ogg"
+volume_db = -3.5
 cooldown = 0.2
 layers = Array[StringName]([&"madara_layer_boom_3", &"madara_heavy_bass", &"madara_heavy_punch", &"mydei_layer_quake_blast", &"enemy_stomp", &"layer_lattice_bell_a", &"layer_lattice_glass_b"])
 duck_seconds = 1.6
@@ -160,8 +160,8 @@ duck_seconds = 1.6
 [sub_resource type="Resource" id="madara_layer_boom_3"]
 script = ExtResource("2_ent")
 key = &"madara_layer_boom_3"
-path = "res://assets/audio/sfx/hit_heavy.wav"
-volume_db = -1.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_17.ogg"
+volume_db = -6.5
 
 [sub_resource type="Resource" id="moment_madara_battle_start"]
 script = ExtResource("2_ent")
@@ -199,22 +199,22 @@ bus = &"Voice"
 [sub_resource type="Resource" id="madara_layer_deep_1"]
 script = ExtResource("2_ent")
 key = &"madara_layer_deep_1"
-path = "res://assets/audio/sfx/ultimate_blast.wav"
-volume_db = -13.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl.ogg"
+volume_db = -14.5
 
 [sub_resource type="Resource" id="madara_layer_deep_2"]
 script = ExtResource("2_ent")
 key = &"madara_layer_deep_2"
-path = "res://assets/audio/sfx/ultimate_blast.wav"
-volume_db = -8.5
+path = "res://assets/audio/madara/sfx/nuns1_battle_12.ogg"
+volume_db = -11.5
 
 [sub_resource type="Resource" id="madara_rocks_fall"]
 script = ExtResource("2_ent")
 key = &"madara_rocks_fall"
-path = "res://assets/audio/sfx/kenney/impactMining_001.ogg"
-volume_db = -13.0
+path = "res://assets/audio/madara/sfx/nuns1_hugebtl_5.ogg"
+volume_db = -17.5
 pitch_random = 0.05
-variants = Array[String](["res://assets/audio/sfx/kenney/impactMining_002.ogg"])
+variants = Array[String](["res://assets/audio/madara/sfx/nuns1_battle_63.ogg"])
 
 [sub_resource type="Resource" id="madara_ult_dark"]
 script = ExtResource("2_ent")
@@ -309,13 +309,13 @@ duck_seconds = 1.6
 script = ExtResource("2_ent")
 key = &"madara_heavy_bass"
 path = "res://assets/audio/madara/sfx/light_last.ogg"
-volume_db = 4.0
+volume_db = 1.0
 
 [sub_resource type="Resource" id="madara_heavy_punch"]
 script = ExtResource("2_ent")
 key = &"madara_heavy_punch"
-path = "res://assets/audio/sfx/ultimate_blast.wav"
-volume_db = 0.0
+path = "res://assets/audio/madara/sfx/nuns1_battle_125.ogg"
+volume_db = -6.0
 
 [sub_resource type="Resource" id="madara_heavy_crumbs"]
 script = ExtResource("2_ent")
