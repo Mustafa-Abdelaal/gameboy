@@ -90,8 +90,8 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | U5 Collection | READY | Sonnet | after U2 |
 | U6 Options and pause | READY | Sonnet | after U2 |
 | U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2 |
-| MO5 Review tools: plain film, contact sheet, matching before and after films | RUNNING (helper-7, run 1) | Sonnet | can start at once |
-| L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | READY | Sonnet | |
+| MO5 Review tools: plain film, contact sheet, matching before and after films | DONE (joined 30 December; a hero who walks up to the enemy is not tried yet) | Sonnet | can start at once |
+| L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | RUNNING (helper-7, run 1) | Sonnet | |
 | L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | READY | Sonnet | |
 | L22 Sounds nobody has listened to: let Gemini listen, fix late or piling-up ones, find the pistol reload | READY | Sonnet | |
 | L23 Measure the drawing speed in a battle: sharper picture, Madara's meteors, Mash's castle | READY | Sonnet | at night, the graphics card is free |
