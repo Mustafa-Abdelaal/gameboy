@@ -2,5 +2,6 @@
 
 One page per night shift, newest first.
 
+- [31 December 2026](2026-12-31.md): the shift that started on 30 December at 07:00
 - [29 December 2026](2026-12-29.md): the night of 28 December
 - [28 December 2026](2026-12-28.md): the night of 27 December

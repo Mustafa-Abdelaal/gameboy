@@ -1,5 +1,5 @@
 {
-	"about": "Mash's face, mixed from the face shapes of her model: small, sincere expressions. `open` is what her voice lines use (content/audio/mouth/mash.tres). Built by tools/anim/face_shapes.sh mash. How: docs/pipeline/face-expressions.md",
+	"about": "Mash's face, mixed from the face shapes of her model: small, sincere expressions. `open` is what her voice lines use (content/audio/mouth/mash.tres). Built by tools/anim/face_shapes.sh mash, then ALWAYS pipeline/mash/add_outfit_faces.gd (copies every track under the other outfits' mesh names). How: docs/pipeline/face-expressions.md",
 	"meshes": ["12_mt_cheek", "13_mt_faceparts_r_bs", "14_mt_faceparts_l_bs", "15_mt_face_bs1", "16_mt_faceparts_r_bs", "17_mt_faceparts_l_bs", "18_mt_faceparts_r_bs", "19_mt_faceparts_l_bs", "20_mt_face_bs1", "21_mt_oral", "22_mt_faceparts_l_bs"],
 	"expressions": {
 		"neutral": {
