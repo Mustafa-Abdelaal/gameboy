@@ -295,7 +295,7 @@ func set_paused(on: bool) -> void:
 
 func _fade_wall(seconds: float) -> void:
 	var target := 1.0 if _paused else 0.0
-	if map == null or is_equal_approx(_wall, target):
+	if map == null or _wall == target:  # exact: almost zero would leave the filter on
 		return
 	var time := map.duck_attack if _paused else map.pause_release
 	_wall = move_toward(_wall, target, seconds / maxf(time, 0.001))  # tune-ok
