@@ -28,6 +28,12 @@ extends Resource
 @export var reference_rate: float = 0.0
 ## The fastest a bone of a chain may turn, in degrees per second, so short hair cannot flip over. 0 = no limit.
 @export var max_turn_speed: float = 0.0
+## How much of the hero's own travel (a dash, being knocked back) the cloth feels: 0 = nothing, 1 = all of it.
+## This and `top_speed` need `reference_rate` above 0 and the center "character".
+@export_range(0.0, 1.0) var travel_share: float = 0.0
+## The fastest movement the cloth feels, in metres per second, of the body inside a clip and of the travel together.
+## Anything faster (a leap home inside a clip, a teleport) counts as this. 0 = no limit.
+@export var top_speed: float = 0.0
 ## One entry per leg capsule, a Dictionary with keys: bone (bone name), radius, height (meters),
 ## offset (Vector3, from the bone origin; along the bone's own axis for the middle of the limb).
 @export var colliders: Array[Dictionary] = []
@@ -71,6 +77,12 @@ func validate() -> Array[String]:
 		out.append("skirt physics: wind_sway_hz must not be negative")
 	if reference_rate < 0.0 or max_turn_speed < 0.0:
 		out.append("skirt physics: reference_rate and max_turn_speed must not be negative")
+	if travel_share < 0.0 or travel_share > 1.0 or top_speed < 0.0:
+		out.append("skirt physics: travel_share must be between 0 and 1, and top_speed must not be negative")
+	if travel_share > 0.0 and top_speed <= 0.0:
+		out.append("skirt physics: travel_share needs a top_speed above 0, or a teleport flings the cloth")
+	if moves_centre() and (reference_rate <= 0.0 or center != &"character"):
+		out.append("skirt physics: travel_share and top_speed need a reference_rate above 0 and the center 'character'")
 	for c in colliders:
 		for key in ["bone", "radius", "height", "offset"]:
 			if not c.has(key):
@@ -78,6 +90,11 @@ func validate() -> Array[String]:
 		if c.get("radius", 0.0) <= 0.0 or c.get("height", 0.0) <= 0.0:
 			out.append("skirt physics: collider %s needs a radius and height above 0" % c.get("bone", "?"))
 	return out
+
+
+## True when the point the springs swing round is not simply the model (travel_share, top_speed).
+func moves_centre() -> bool:
+	return travel_share > 0.0 or top_speed > 0.0
 
 
 func tip_direction(chain: Dictionary) -> StringName:

@@ -40,7 +40,7 @@ func test_welt_cloth_data_loads_and_bones_exist() -> void:
 
 
 func test_validate_flags_bad_values() -> void:
-	var data := load("res://content/presentation/welt_cloth.tres").duplicate() as SkirtPhysicsData
+	var data := load("res://content/presentation/saber_cloth.tres").duplicate() as SkirtPhysicsData
 	data.center = &"moon"
 	data.end_bone_direction = &"sideways"
 	data.wind_sway_hz = -1.0
