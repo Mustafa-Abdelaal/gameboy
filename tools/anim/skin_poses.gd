@@ -1,14 +1,20 @@
 extends SceneTree
 ## Pictures of skins in the poses that show a bad skeleton: front, side, back, arms up, deep crouch, one clip, and close-ups
-## of the shoulders and wrists. In the game's own toon look, without cloth physics. For a new or newly rigged model.
+## of the raised shoulders and of the back. In the game's own toon look, without cloth physics. For a new or newly rigged model.
 ## Run it through tools/anim/skin_poses.sh. Args after "--":
 ##   --skins=<skin id>[,<skin id>]  --out=<folder>  [--clip=custom/Kiana_Slash] [--at=0.45 (share of the clip)]
 ## Writes <skin id>_poses.png for each skin, and beside.png (all of them from the front) when there are several.
 
-const CELL := Vector2i(800, 900)
+const CELL := Vector2i(720, 900)
 const COLUMNS := 4
 const BACK := Color(0.45, 0.47, 0.5)
 const DEG := PI / 180.0
+## The picture holds this many model heights, so that raised arms and a clip that lifts the body still fit ...
+const TALL_PER_HEAD_BONE := 1.2  # a body is about this many times as tall as its head joint sits
+const FRAME_HEIGHTS := 1.38
+const FRAME_ABOVE := 0.27  # ... and this much of a height is above the head
+const HEAD_SPACE := 0.12  # close-ups: space above the head, in model heights
+const CLOSER := 2.1
 
 var _args := {}
 
@@ -26,7 +32,7 @@ func _run() -> void:
 	for id in str(_args.get("skins", "")).split(",", false):
 		var skin := load("res://content/skins/%s.tres" % id) as SkinData
 		var cells: Array[Image] = []
-		for pose in ["front", "side", "back", "up", "crouch", "clip", "up_close", "clip_close"]:
+		for pose in ["front", "side", "back", "up", "crouch", "clip", "up_close", "back_close"]:
 			cells.append(await _shoot(skin, pose))
 		fronts.append(cells[0])
 		_sheet(cells, "%s_poses.png" % id)
@@ -48,8 +54,8 @@ func _shoot(skin: SkinData, pose: String) -> Image:
 		push_error("skin_poses: no model for %s" % skin.id)
 		quit(1)
 	var skeleton := stage.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	stage.turn_by({"side": 90.0, "back": 180.0, "crouch": -35.0, "clip": -35.0, "clip_close": -35.0}.get(pose, 0.0))
-	if pose.begins_with("clip"):
+	stage.turn_by({"side": 90.0, "back": 180.0, "back_close": 180.0, "crouch": -35.0, "clip": -35.0}.get(pose, 0.0))
+	if pose == "clip":
 		var clip := str(_args.get("clip", skin.worn().anim_attack))
 		if not stage.play_clip(clip, false):
 			push_error("skin_poses: %s has no clip %s" % [skin.id, clip])
@@ -60,8 +66,7 @@ func _shoot(skin: SkinData, pose: String) -> Image:
 		(stage.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).stop()
 		skeleton.reset_bone_poses()
 		_pose(skeleton, pose)
-	if pose.ends_with("_close"):
-		stage.look_closer(2.4, -0.05)
+	_frame(stage, pose.ends_with("_close"))
 	for i in 6:
 		await process_frame
 	await RenderingServer.frame_post_draw
@@ -69,6 +74,19 @@ func _shoot(skin: SkinData, pose: String) -> Image:
 	image.convert(Image.FORMAT_RGB8)
 	viewport.queue_free()
 	return image
+
+
+## The menu's own framing is tight around the standing body.
+func _frame(stage: PreviewStage, close: bool) -> void:
+	var cam := stage.find_children("*", "Camera3D", true, false)[0] as Camera3D
+	var skeleton := stage.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var rest := skeleton.global_transform * skeleton.get_bone_global_rest(skeleton.find_bone("Head"))
+	var tall := rest.origin.y * TALL_PER_HEAD_BONE
+	cam.size = tall * FRAME_HEIGHTS
+	cam.position.y = tall * (1.0 + FRAME_ABOVE) - cam.size / 2.0
+	if close:
+		cam.size /= CLOSER
+		cam.position.y = tall * (1.0 + HEAD_SPACE) - cam.size / 2.0
 
 
 ## Every hero looks along +Z in its own space; its left is +X.

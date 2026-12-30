@@ -5,6 +5,7 @@
 [ext_resource type="AnimationLibrary" path="res://assets/characters/kiana_rigged_custom_anims.res" id="3_lib"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/kiana_imported.res" id="9_imported"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/kiana_stock.res" id="9_stock"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/kianahi2/kianahi2_fitted.res" id="10_fitted"]
 
 [node name="KianaArmourModel" type="Node3D"]
 
@@ -15,5 +16,6 @@
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Wrap/Rig"]
 libraries/stock = ExtResource("9_stock")
 libraries/imported = ExtResource("9_imported")
+libraries/fitted = ExtResource("10_fitted")
 libraries/ = ExtResource("2_lib")
 libraries/custom = ExtResource("3_lib")

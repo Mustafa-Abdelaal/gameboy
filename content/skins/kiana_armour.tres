@@ -5,12 +5,16 @@
 [ext_resource type="PackedScene" path="res://assets/characters/kianahi2/kianahi2_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/kianahi2_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/kianahi2_toon.tres" id="skin_toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/kiana_armour.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"kiana_armour"
 display_name = "Kiana (Armour)"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.37, 0.5, 0.25, 0.21)
 base = ExtResource("base")
 model_scene = ExtResource("m")
+anim_idle = &"fitted/Kiana_Idle"
 skirt_physics = ExtResource("cloth")
 toon_preset = ExtResource("skin_toon")

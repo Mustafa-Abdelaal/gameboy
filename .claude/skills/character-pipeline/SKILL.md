@@ -59,6 +59,10 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
       For one more look of a hero who is in the game: `tools/pipeline.sh add-skin <hero> <name> pipeline/<id>/work/<id>_styled.glb`.
    d. Cloth: `pipeline/<id>/cloth.json` (copy Kiana's), then `python3 -I tools/pipeline/cloth_setup.py <id>`. The chain bones are
       named `<chain>_01_JNT`, `_02_JNT` and so on, which is what that script looks for.
+   e. Look at it in the game: `tools/anim/skin_poses.sh <out folder> <skin id>[,<old skin id>]` takes pictures of a skin from the
+      front, side and back, with arms up, in a deep crouch and in one clip (and the skins beside each other).
+      A hand that rested on the old body's hip can sink into the new one: `tools/anim/fit_clip.gd` makes a copy of a clip with
+      the arms moved out, for this body only.
 5. **If the verdict is `already_rigged` and the bone names are the model's own (not `mixamorig` and not Godot names):
    the bone-map stop.** `all` stops after writing `pipeline/<id>/bonemap.json` with `"checked": false`.
    You must verify it yourself using the real hierarchy, then ask the owner to confirm:
