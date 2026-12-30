@@ -240,10 +240,20 @@ tools/blender/run_blender.sh pipeline/kurama/build.py`; bones and poses are in
   left, middle) and `Arm3_R` (his right, low and back), each with forearm and hand.
 - **Legs:** `Thigh_`, `Shin_`, `Hock_`, `Paw_`. **Tails:** `Tail1_1` to `Tail9_3`; 1 to 3 go to his
   left (top to bottom), 4 to 6 to his right, 7 to 9 are the low back ones.
-- **Balls:** `content/presentation/props/kurama_ball_gold.tscn` and `kurama_ball_black.tscn`, each
-  centred on its own middle. No move uses them yet.
-- **A move must avoid:** showing a palm close up (the caps where a ball was cut off are flat and
-  rough). The thumbs are placed by guess.
+- **Balls:** `content/presentation/props/kurama_ball_gold.tscn` and `kurama_ball_black.tscn`: round
+  spheres made by script (radius 0.32 m, centred), painted by `assets/props/kurama/ball.gdshader` (a
+  shader is a small program that colours a surface). No move uses them yet.
+- **Hands:** all six are copies of one whole hand (four fingers and a thumb), so a palm may be shown
+  close up. Each hand's palm direction is in `PALMS` in `rig.py`.
+- **Safe limits** (`JAW_SAFE`, `BELLY_SAFE`): open the middle jaw at most 20 degrees (looked right up to
+  22), swell `Belly` to at most 1.3 times its size (still round at 1.6, but the arms get close).
+- **Writing a pose:** a bone takes a direction, or `(direction, degrees)` to also turn it about itself; a
+  hand takes `(direction, palm direction)`. Upper arms need the turn `ROLL_L` / `ROLL_R` (110 and -110),
+  or the elbows crease.
+- **Folded tails** (`TAILS_FOLDED`) are an open fan about 2.9 m wide; all nine show from the front. A
+  wider fan would reach the hero in the next place (2.1 m away).
+- **A move must avoid:** a ball of full size in his left upper hand with closed fingers (the claws go
+  into it). Hold it a little further out.
 
 ## Decided
 

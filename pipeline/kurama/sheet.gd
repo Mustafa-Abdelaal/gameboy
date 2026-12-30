@@ -1,6 +1,17 @@
 extends SceneTree
 ## Stills of the imported model: tools/heavy.sh tools/capture_clip_script.sh pipeline/kurama/sheet.gd --out=/abs/folder
-## Writes kurama_body.png (waiting clip above, resting pose below; front, side, back) and kurama_balls.png.
+## Writes kurama_body.png (waiting clip above, resting pose below; front, side, back) kurama_balls.png
+## and kurama_hands.png (all six hands: palms above, backs below).
+
+## Per hand: its middle, where the palm looks, where the fingers point (three left arms, then three right ones).
+const HANDS := [
+	[Vector3(0.655, 2.45, -0.183), Vector3(0.6, -0.75, 0.28), Vector3(0.088, 0.173, 0.009)],
+	[Vector3(0.956, 2.09, -0.183), Vector3(-0.63, 0.29, 0.72), Vector3(0.174, 0.085, 0.016)],
+	[Vector3(1.04, 1.94, -0.045), Vector3(-0.44, 0.47, -0.77), Vector3(0.139, 0.093, 0.068)],
+	[Vector3(-0.437, 2.58, -0.218), Vector3(-0.92, -0.27, 0.3), Vector3(0.015, 0.191, -0.031)],
+	[Vector3(-0.981, 2.1, 0.414), Vector3(0.85, 0.53, 0), Vector3(-0.13, 0.084, 0.068)],
+	[Vector3(-1.19, 2.17, -0.253), Vector3(0.85, 0.5, 0.2), Vector3(-0.156, 0.115, 0.001)],
+]
 
 var _out := ""
 
@@ -36,11 +47,27 @@ func _run() -> void:
 		ball.position = Vector3(-1.95 + i * 1.3, 0, 0)
 		ball.rotation_degrees.y = 0.0 if i % 2 == 0 else 55.0
 		balls.add_child(ball)
+	var hands: Array[SubViewport] = []
+	for i in HANDS.size():
+		for back in 2:
+			var view := _stage(Vector2i(420, 480), Vector3.ZERO, 0.5)
+			view.add_child(load("res://assets/characters/kurama/kurama_model.tscn").instantiate())
+			var camera := view.get_camera_3d()
+			camera.near = 0.01
+			var side: Vector3 = HANDS[i][1].normalized() * (0.45 if back == 0 else -0.45)
+			camera.look_at_from_position(HANDS[i][0] + side, HANDS[i][0], HANDS[i][2])
+			hands.append(view)
 	for n in 12:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	var error := body.get_texture().get_image().save_png(_out.path_join("kurama_body.png"))
 	error = maxi(error, balls.get_texture().get_image().save_png(_out.path_join("kurama_balls.png")))
+	var sheet := Image.create(420 * HANDS.size(), 960, false, Image.FORMAT_RGBA8)
+	for i in hands.size():
+		var shot := hands[i].get_texture().get_image()
+		shot.convert(Image.FORMAT_RGBA8)
+		sheet.blit_rect(shot, Rect2i(0, 0, 420, 480), Vector2i(420 * (i / 2), 480 * (i % 2)))
+	error = maxi(error, sheet.save_png(_out.path_join("kurama_hands.png")))
 	print("SHEET ", error)
 	quit(error)
 

@@ -1,7 +1,26 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/props/kurama/ball_gold.glb" id="2_glb"]
+[ext_resource type="Shader" path="res://assets/props/kurama/ball.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="skin"]
+shader = ExtResource("1_shader")
+shader_parameter/deep = Color(1.0, 0.42, 0.03, 1)
+shader_parameter/swirl = Color(1.0, 0.9, 0.35, 1)
+shader_parameter/rim = Color(1.0, 0.75, 0.2, 1)
+shader_parameter/glow = 1.5
+shader_parameter/swirl_sharpness = 1.2
+shader_parameter/rim_width = 3.0
+shader_parameter/speed = 0.35
+shader_parameter/shine = 0.0
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("skin")
+radius = 0.32
+height = 0.64
+radial_segments = 48
+rings = 24
 
 [node name="KuramaBallGold" type="Node3D"]
 
-[node name="Mesh" parent="." instance=ExtResource("2_glb")]
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("ball")

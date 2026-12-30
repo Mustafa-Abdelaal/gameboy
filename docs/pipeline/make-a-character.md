@@ -58,6 +58,10 @@ or the endless config; that is the owner's decision.
 - Try poses in plain numpy (`rig.skin`) before building; no Blender queue needed.
 - A file that shrinks its picture places in the material (KHR_texture_transform) looks patchy in
   Blender's flat view; bake the scale into the places first.
+- A prop fused into a hand: don't cut the prop off and patch the holes (it leaves flat fans). Cut at the
+  wrist and copy the model's best whole hand there, with its paint (`geo.whole_hands`).
+- A simple prop (a ball) is better made new, as a sphere with a shader, than cut from the model.
+- The numpy pictures (`softrender.py`) eat memory: a whole body at 1 mm took 8.6 GB. Crop to the part in view.
 
 ## A ripped model whose face pieces are in the wrong place
 
