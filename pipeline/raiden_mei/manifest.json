@@ -36,5 +36,11 @@
   "effect_style": "",
   "clips": {},
   "overrides": {},
-  "gender": "female"
+  "gender": "female",
+  "skins": {
+    "thunder": {
+      "source": "pipeline/raidenmei2/work/raidenmei2_styled.glb",
+      "model": "assets/characters/raiden_mei/skins/thunder/raiden_mei_thunder.glb"
+    }
+  }
 }

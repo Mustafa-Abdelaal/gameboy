@@ -1,0 +1,89 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-30 12:14:10",
+      "seconds": 9.6,
+      "outputs": [
+        "inbox/raiden_mei_acheron/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/c/Users/Mustafa/Downloads/hsr/acheron/avatar_00",
+        "2 model files, 18 textures, 16 battle clips (Adv_Ani story clips left out; --all-anim copies them)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-30 12:22:37",
+      "seconds": 49.2,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/work/inspect.json",
+        "pipeline/raiden_mei_acheron/work/raiden_mei_acheron_rigged.glb",
+        "pipeline/raiden_mei_acheron/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "295 bones, 6 meshes (Body, Face, Face_Mask, Hair_00, Hair_01, Hair_Ultra)",
+        "look at pipeline/raiden_mei_acheron/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-30 12:22:38",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-4/pipeline/raiden_mei_acheron/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-30 12:30:54",
+      "seconds": 0.4,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/work/raiden_mei_acheron_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Acheron_00_Body_Color_A_L.png",
+        "Face <- Avatar_Acheron_00_Face_Color.png",
+        "Face_Mask <- Avatar_Acheron_00_Face_Color.png",
+        "Hair_00 <- Avatar_Acheron_00_Hair_Color.png",
+        "Hair_01 <- Avatar_Acheron_00_Hair_Color.png",
+        "Hair_Ultra <- Avatar_Acheron_00_Hair_Color.png",
+        "6 mesh(es) textured in pipeline/raiden_mei_acheron/work/raiden_mei_acheron_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-30 12:33:05",
+      "seconds": 130.6,
+      "outputs": [
+        "assets/characters/raiden_mei_acheron/raiden_mei_acheron.glb",
+        "assets/characters/raiden_mei_acheron/raiden_mei_acheron_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0166 m -> 1.66 m",
+        "height 1.659 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-30 12:33:33",
+      "seconds": 28.5,
+      "outputs": [
+        "pipeline/raiden_mei_acheron/cloth.json",
+        "content/presentation/raiden_mei_acheron_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/raiden_mei_acheron/cloth.json: skirt 7, ribbons 4, hair 22",
+        "content/presentation/raiden_mei_acheron_cloth.tres written; 107 bones leave the clips to the physics"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "variant": "avatar_00"
+  }
+}
