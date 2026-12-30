@@ -13,3 +13,13 @@ anim_idle = &"custom/Idle"
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
+anim_ultimate = &"custom/SonicVictory"
+moments = {
+&"victory": &"custom/SonicVictory"
+}
+move_anims = {
+&"sonic_basic": [&"custom/HomingAttack"],
+&"sonic_light": [&"custom/BoostRun"],
+&"sonic_heavy": [&"custom/SpinDash"],
+&"sonic_ultimate": [&"custom/SonicVictory"]
+}
