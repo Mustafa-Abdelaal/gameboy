@@ -82,6 +82,11 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Welt and Archer, run-in entrance (30 December)
+- The stock jog is really a fast run (about 5 m/s, feet on the floor for 0.1 s, hips bobbing 23 cm). For a calm hero take only the upper body, a third of the bob and the leg shapes; plan the footsteps from your own speed (`pipeline/welt/run_in.json`).
+- Feet do not slide when each planted foot is pinned to one floor spot and the leg is solved to reach it (`pipeline/welt/run_in.gd`, 0.4 cm at most).
+- A clip that starts away from the hero's spot must be cut to, not faded in, or the hero visibly slides back (`CombatantView.cut_to_clip`). Start it on the camera's cut to the party.
+
 ### Alice, ultimate (last line)
 - A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
