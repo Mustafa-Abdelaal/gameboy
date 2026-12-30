@@ -444,3 +444,4 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   `question_lines` in `options.tres`; "Abandon the saved run?" is listed too. The pause muffling is a filter on the music
   itself (the muffled bus would follow the effects slider); its return time is `pause_release` in `audio.tres`. The music was
   measured, not filmed with sound.
+  Still to be looked at: stills of the four options tabs and both questions, and closing pause (run 1 ran out of turns; `tools/capture/pause_film.gd`). Measured in a run without a window: music -30.4 dB before pause, -43.6 dB paused, -30.5 dB after.

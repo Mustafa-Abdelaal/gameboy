@@ -5,6 +5,7 @@ extends SceneTree
 ## `CAPTURE_RES=1280x720` in front films in that window size.
 
 var _out := ""
+var _frames := 0
 var _record: AudioEffectCapture
 
 
@@ -13,6 +14,12 @@ func _initialize() -> void:
 		if arg.begins_with("--out="):
 			_out = arg.substr(6)
 	_run.call_deferred()
+
+
+## A film that hit an error stops by itself, instead of waiting for the queue to end it.
+func _process(_delta: float) -> bool:
+	_frames += 1
+	return _frames > 6000
 
 
 func _run() -> void:
@@ -78,7 +85,13 @@ func _wait(seconds: float) -> void:
 
 func _picture(name: String) -> void:
 	await process_frame
+	if DisplayServer.get_name() == "headless":  # a dry run: errors and loudness, no pictures
+		print("pause_film: would save %s, focus on %s, box %s" % [name, root.gui_get_focus_owner(), root.find_child("ChoiceBox", true, false)])
+		return
 	await RenderingServer.frame_post_draw
+	if not name.begins_with("open_") and not name.begins_with("close_"):
+		var box := root.find_child("ChoiceBox", true, false) as Control
+		print("pause_film: saving %s at frame %d, box %s %s" % [name, _frames, box, box.is_visible_in_tree() if box != null else false])
 	root.get_texture().get_image().save_png(_out.path_join(name + ".png"))
 
 
