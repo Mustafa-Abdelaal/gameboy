@@ -171,8 +171,8 @@ extends Resource
 ## ready, ready_loop, light_hit, heavy_hit, hit_back, hit_left, hit_right, stagger_start, stagger_loop,
 ## stagger_recover, and for a boss charge_start, charge_loop (the held wind-up of a telegraphed
 ## move) and phase_change. light_hit and heavy_hit are blows from the front; the optional hit_back, hit_left and
-## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance,
-## revive and victory can be looked up with moment_clip() but nothing plays them yet.
+## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance
+## plays as the unit arrives, victory when the battle is won; nothing plays revive yet.
 ## defeat_heavy is the death clip when a heavy hit or an ultimate kills.
 ## brace, launch, knockdown, knockdown_loop and get_up are played by a timeline's `react` cues; body_cues.tres says which
 ## other moment stands in when a skin has none.

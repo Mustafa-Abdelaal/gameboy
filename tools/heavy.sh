@@ -10,7 +10,7 @@
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
 #   the same films, and the fx benches, with CAPTURE_GPU=1 (graphics card, Windows)   Windows pool, GPU_MB; one at a time on the whole PC
-# A film that runs too long is stopped (exit 124): a still after 6 minutes, any other film after 20. HEAVY_MAX=<seconds> changes it.
+# A film that runs too long is stopped (exit 124): a still after 6 minutes, a film made by its own script after 10, any other film after 20. HEAVY_MAX=<seconds> changes it.
 # Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
 # While a job runs, tools/heavy_watch.sh (the watchdog) looks at the memory every 2 seconds. When Linux is nearly out, it stops the
@@ -76,6 +76,7 @@ fi
 # A picture that never came held the line for 45 minutes on 26 Dec 2026. The time counts from the start, not the wait.
 max=0; [ $film = 1 ] && max=1200
 case "$line" in *screenshot.sh*) [ $film = 1 ] && max=360 ;; esac
+case "$line" in *capture_clip_script.sh*) [ $film = 1 ] && max=600 ;; esac
 max=${HEAVY_MAX:-$max}
 # How long nobody else may start after this job. A film copies the project before its Godot shows up, so it needs the full minute.
 # A small Linux check is running within seconds, and wsl_growing counts what it still has to grow (27 Dec 2026: 22 jobs stood in line behind this).

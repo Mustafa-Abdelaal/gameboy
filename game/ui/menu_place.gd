@@ -19,6 +19,7 @@ class Stand:
 	var covered: Array = []  # [mesh, its own overlay]
 	var going := false  # the old one is turning to light
 	var share := 0.0  # how much of a figure of light, 1 = all
+	var leaving := 0.0  # seconds until the one who was sent away is gone
 
 
 static var _instance: MenuPlace
@@ -240,6 +241,8 @@ func _wanted_key(stand: Stand) -> String:
 ## frame the new one comes. With flashes off in Options they change places in one frame.
 func put(place: int, model: Node3D, skin: SkinData, key: String) -> void:
 	var stand := _stands[place]
+	if stand.leaving > 0.0:
+		clear(place)
 	if _wanted_key(stand) == key:
 		model.free()
 		return
@@ -270,7 +273,22 @@ func clear(place: int) -> void:
 	stand.key = ""
 	stand.going = false
 	stand.share = 0.0
+	stand.leaving = 0.0
 	stand.shadow.visible = false
+
+
+## The one on `place` turns to light and is gone after `time` seconds. With flashes off, at once.
+func dismiss(place: int, time: float) -> void:
+	var stand := _stands[place]
+	_drop_next(stand)
+	if stand.model == null or time <= 0.0 or not SaveStore.flashes_on():
+		clear(place)
+		return
+	stand.going = false
+	stand.share = 1.0
+	_cover(stand)
+	stand.key = ""
+	stand.leaving = time
 
 
 func turn(place: int, degrees: float) -> void:
@@ -410,7 +428,19 @@ func _process(delta: float) -> void:
 		_dim = move_toward(_dim, _dim_to, delta / UiStyle.get_style().hover_time)
 		_container.modulate = Color(_dim, _dim, _dim)
 	for stand in _stands:
-		_step_figure(stand, delta)
+		if stand.leaving > 0.0:
+			_step_leaving(stand, delta)
+		else:
+			_step_figure(stand, delta)
+
+
+func _step_leaving(stand: Stand, delta: float) -> void:
+	stand.leaving -= delta
+	if stand.leaving <= 0.0:
+		clear(_stands.find(stand))
+		return
+	for pair: Array in stand.covered:
+		(pair[0] as MeshInstance3D).transparency = 1.0 - stand.leaving / _config.leave_time
 
 
 func _step_figure(stand: Stand, delta: float) -> void:

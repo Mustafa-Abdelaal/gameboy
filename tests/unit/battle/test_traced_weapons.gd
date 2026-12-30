@@ -129,3 +129,14 @@ func test_only_a_look_with_a_shade_colour_changes_the_dark_side() -> void:
 			assert_that(shade).is_null()  # the shader's own tone
 		assert_bool(look.shade_color.a > 0.0).is_equal(hero == "shirou")
 		view.end_body_cues()
+
+
+func test_bare_hands_hide_his_own_weapon_until_the_move_ends() -> void:
+	var view := _view("shirou")
+	assert_bool(view._own_right_holder.visible).is_true()
+	view.play_blades(&"bare", 0.0)
+	await _run(view, STEP)
+	assert_bool(view._own_right_holder.visible).is_false()
+	view.end_body_cues()
+	await _run(view, STEP)
+	assert_bool(view._own_right_holder.visible).is_true()

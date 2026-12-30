@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="Resource" path="res://content/skins/raiden_mei_default.tres" id="base"]
+[ext_resource type="PackedScene" path="res://assets/characters/raiden_mei_acheron/raiden_mei_acheron_model.tscn" id="model"]
+[ext_resource type="Resource" path="res://content/presentation/raiden_mei_acheron_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/raiden_mei_katana/raiden_mei_katana_sheathed.tscn" id="katana"]
+[ext_resource type="Resource" path="res://content/presentation/toon/raiden_mei_acheron_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/raiden_mei_acheron.png" id="look_icon"]
+
+[resource]
+script = ExtResource("script")
+id = &"raiden_mei_acheron"
+display_name = "Raiden Mei (Acheron)"
+portrait = ExtResource("look_icon")
+portrait_face = Rect2(0.4, 0.46, 0.2, 0.18)
+base = ExtResource("base")
+keep_own = Array[StringName]([&"weapon_scene", &"weapon_shown_in"])
+model_scene = ExtResource("model")
+tint_model = false
+offhand_weapon_scene = ExtResource("katana")
+offhand_weapon_offset = Vector3(0, 0.07, 0.02)
+offhand_weapon_rotation_degrees = Vector3(24, -58, 123)
+skirt_physics = ExtResource("cloth")
+toon_preset = ExtResource("toon")
