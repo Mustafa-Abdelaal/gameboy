@@ -136,7 +136,8 @@ pictures a second and normal speed, and `<hero>_<move>_sheet.png`: wind-up, peak
 time since the move began, first from the clean film, then from the plain one. Options of `move_video.sh` pass through (`--enemy=<id>`,
 `--fps=30`); `--plain-yaw=<deg>` (0 = from the side) and `--plain-zoom=<x>` change the plain film's camera.
 
-- **Plain** (`move_video.sh --plain`, `tools/capture/film_review.gd`): a still camera, no effects, lights, dimming, bars, text or
+- **Plain** (`move_video.sh --plain`, `tools/capture/film_review.gd`): a still camera (framed on where the hero went in the clean film,
+  `--frame-from=<its moments json>`), no effects, lights, dimming, bars, text or
   shake. The clip, walking, hit freezes and slow motion stay. Things a hero holds that the effect files draw (Archer's bow) stay; things
   a timeline shows with a `prop` cue stay too.
 - **Times** (`move_video.sh --moments`): `<film>.moments.json` holds the pictures where the move started, each hit landed and it ended.
