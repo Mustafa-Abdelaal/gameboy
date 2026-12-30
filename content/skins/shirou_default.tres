@@ -61,6 +61,19 @@ move_effect_styles = {
 &"shirou_basic": ExtResource("st_basic"),
 &"shirou_reinforced_basic": ExtResource("st_reinforced")
 }
+hurt_sound = &"shirou_vo_hurt"
+hurt_heavy_sound = &"shirou_vo_hurt_heavy"
+defeat_sound = &"shirou_vo_die"
+move_voice_sounds = {
+&"shirou_heavy": &"shirou_vo_heavy",
+&"shirou_trace_on": &"shirou_vo_trace_on",
+&"shirou_ultimate": &"shirou_vo_ult"
+}
+moment_voice_sounds = {
+&"battle_start": &"shirou_vo_turn_start",
+&"turn_start": &"shirou_vo_turn_start",
+&"battle_won": &"shirou_vo_battle_won"
+}
 move_hit_sounds = {
 &"shirou_basic": &"shirou_pipe_hit",
 &"shirou_reinforced_basic": &"shirou_reinforced_hit",

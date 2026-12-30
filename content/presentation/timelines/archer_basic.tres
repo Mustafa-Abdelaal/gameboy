@@ -101,7 +101,6 @@ scope = 1
 script = ExtResource("3")
 frame = 0
 kind = &"sfx"
-name = &"archer_light_hit"
 scope = 1
 
 [sub_resource type="Resource" id="cue_8"]

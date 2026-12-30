@@ -118,7 +118,7 @@ CUES = [
     (at("tilt") + 0.1, "look", quoted("First") + f"\nwho = 0\nframes = {f(4.6)}"),
     # 3. it lands on them and hangs
     (at("land") - 0.02, "camera_move", quoted("madara_ult_land")), (HIT1 - 0.22, "react", quoted("brace")),
-    (HIT1, "number*", ""), (HIT1, "hitstop", "frames = 3"), (HIT1, "react", quoted("knockdown")), (HIT1, "jolt", "amount = 1.2\nframes = 36"), (HIT1, "sfx", quoted("madara_ult_land")),
+    (HIT1, "number*", ""), (HIT1, "hitstop", "frames = 3"), (HIT1, "react", quoted("knockdown")), (HIT1, "jolt", "amount = 1.2\nframes = 36"), (HIT1, "sfx", quoted("madara_ult_land") + "\nmuffled = true"),
     # 4. the question
     (at("face") - 0.02, "camera_move", quoted("madara_ult_face")), (at("face") - 0.02, "face", face("neutral", "target", CUT)),
     (at("face") + 0.1, "gust", gust("away", 0.4, 1.0)), (at("face") + 0.3, "sfx", quoted("madara_vo_ult_second")), (at("face") + 0.85, "face", face("half_smile", "target")), (at("second") - 0.18, "face", face("half_smile", "away")),

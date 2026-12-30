@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://game/content_types/face_set.gd" id="2"]
 [ext_resource type="AnimationLibrary" path="res://assets/characters/mydei/mydei_face.res" id="face_mydei"]
 [ext_resource type="Script" path="res://game/content_types/face_pace.gd" id="pace"]
+[ext_resource type="Script" path="res://game/content_types/face_mouth.gd" id="mouth"]
+[ext_resource type="Resource" path="res://content/audio/mouth/mydei.tres" id="mouth_mydei"]
 [ext_resource type="Resource" path="res://content/presentation/face_parts/gaze_welt.tres" id="gaze_welt"]
 [ext_resource type="Resource" path="res://content/presentation/face_parts/pace_angry.tres" id="pace_angry"]
 [ext_resource type="Resource" path="res://content/presentation/face_parts/pace_back.tres" id="pace_back"]
@@ -11,6 +13,16 @@
 [ext_resource type="Resource" path="res://content/presentation/face_parts/pace_pain_leave.tres" id="pace_pain_leave"]
 [ext_resource type="Resource" path="res://content/presentation/face_parts/pace_snap.tres" id="pace_snap"]
 [ext_resource type="Resource" path="res://content/presentation/face_parts/pace_surprise.tres" id="pace_surprise"]
+
+[sub_resource type="Resource" id="Mouth_mydei"]
+script = ExtResource("mouth")
+open_shapes = Dictionary[StringName, float]({
+&"Mouth_A01": 0.7
+})
+mouth_prefix = "Mouth_"
+keep_expression = 0.3
+close_seconds = 0.08
+timings = ExtResource("mouth_mydei")
 
 [sub_resource type="Resource" id="Resource_mydei"]
 script = ExtResource("2")
@@ -95,6 +107,7 @@ words = Dictionary[StringName, StringName]({
 &"wink": &"half_smile"
 })
 eyes_shut = Array[StringName]([&"hurt", &"hurt_heavy"])
+mouth = SubResource("Mouth_mydei")
 
 [resource]
 script = ExtResource("1")

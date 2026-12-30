@@ -422,3 +422,6 @@ Done when: stills of the same turn after a key press and after a gamepad press.
 - U1 run 2 (30 December): checked against films. Fixed: the wave sign is above the heads, not over them; move buttons already
   hide during moves; the result does not arrive all at once; "Which battle?" is not two empty boxes; Options opens on "Close".
   Added U7 job 10 (gamepad names in battle). "Unfinished heroes out of sight" joins the top five; the hero's page leaves it.
+- U2 run 1 (30 December): the light pool's radius is 2.5 m (`pool_metres`), for the 5 m width the spec asks for. The change
+  between menu screens got its own small times in `content/ui/ui_style.tres` (group "Drift"): 0.12 s out, 0.012 s between
+  pieces, 0.30 s for a piece to come in, so all is still by 0.75 s.
