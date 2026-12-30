@@ -434,13 +434,13 @@ name = &"get_up"
 
 [sub_resource type="Resource" id="cue_51"]
 script = ExtResource("3")
-frame = 55
+frame = 57
 kind = &"return"
 scope = 2
 
 [sub_resource type="Resource" id="cue_52"]
 script = ExtResource("3")
-frame = 55
+frame = 57
 kind = &"camera_shot"
 scope = 2
 name = &"idle"

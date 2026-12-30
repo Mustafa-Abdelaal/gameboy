@@ -19,7 +19,7 @@ FIRST, BARRAGE, LAST = -76, [-56, -52, -48, -44, -40, -36, -32], 0
 RUNS, DRAWS_BACK, STAND_HOME = 30, 40, 66
 TIMELINE_FPS = 30  # the timeline alone counts 30: a companion's lines and clips only keep time in a timeline of 30 a second
 GAP = 4  # in timeline frames: the rule's nine hits run evenly; nobody sees them (shot-table.md, "Timing in the game")
-CAP, ENDS = 70, 102  # the cut to his hand at the cap, and back to the battle's own camera
+CAP, ENDS = 74, 106  # the cut to his hand at the cap, and back to the battle's own camera
 LATE = -8  # how many frames after card frame 0 the rule's last hit really comes; measured in the film
 
 # ------------------------------------------------------------------ the camera. key: (card frame, what it stands on and looks at, numbers, ease)
@@ -55,8 +55,8 @@ CAMERA = {
         (RUNS + 20, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
         (RUNS + 38, HIS, dict(back=-1.4, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), IN_OUT),
         (CAP, HIS, dict(back=-1.2, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), LINEAR),
-        (CAP + 1, HIS, dict(back=-2.2, side=-1.3, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
-        (ENDS, HIS, dict(back=-2.05, side=-1.2, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
+        (CAP + 1, HIS, dict(back=-2.2, side=0.45, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
+        (ENDS, HIS, dict(back=-2.05, side=0.4, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
     ],
 }
 
@@ -182,7 +182,7 @@ def smear():
     m = sub("ShaderMaterial", "streaks", shader=file("Shader", FX + "smear.gdshader", "smear"), resource_local_to_scene="true", **{"shader_parameter/share": 1.0, "shader_parameter/seed": 0.0})
     node("Streaks", "MeshInstance3D", mesh=sub("QuadMesh", "square", size="Vector2(1.05, 0.34)"), material_override=m, cast_shadow=0,
          transform="Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0.55)")  # its x runs along -z, to the enemy
-    track("Streaks:material_override:shader_parameter/share", 0, (0, 1.0), (8, 0.75), (24, 0))
+    track("Streaks:material_override:shader_parameter/share", 0, (0, 1.0), (4, 0.8), (6.5, 0))  # gone before the stopped world catches it (7 frames): seven hanging smears hid the last fist
     scene("fist_smear", 24 / FPS)
 
 
@@ -231,7 +231,7 @@ SCHEDULES = {
     "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "S", "ink", "light", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.6))]
                               + [e for i, (card, (up, near)) in enumerate(zip(BARRAGE, SPOTS))
                                  for e in (burst(card, "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.6)))]
-                              + [burst(LAST, "L", "ink", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "M", "violet", "light", (0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
+                              + [burst(LAST, "XL", "ink", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "L", "violet", "light", (0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
     "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5)), dust(RUNS + 6, "L"), dust(RUNS + 30, "M")]),
 }
 
