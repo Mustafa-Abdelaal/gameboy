@@ -50,8 +50,8 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| M11 Hair and cloth bones for the rigid heroes: Shirou, then Jotaro's hair, then Kenshiro | READY | Opus | one hero at a time; not the same hero an animation helper is on |
-| M12 Faces for Mash's three other outfits | RUNNING (helper-5, run 1) | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
+| M11 Hair and cloth bones for the rigid heroes: Kenshiro first (Shirou and Jotaro have animation helpers now), then Shirou, then Jotaro's hair | RUNNING (helper-5, Kenshiro, run 1) | Opus | one hero at a time; not the same hero an animation helper is on |
+| M12 Faces for Mash's three other outfits | DONE (30 December; not yet seen talking in a battle) | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
 | M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | RUNNING (helper-4, run 1) | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
 | M14 Raiden Mei: the new model, and Acheron from Star Rail as her skin | READY | Sonnet | `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
 | M15 Kurama: game-ready model | READY | Sonnet | `inbox/kurama/kurama.glb`; a big non-human body, so check what the pipeline can do first |
@@ -68,7 +68,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | K1 Kiana: kit, move plan, references | READY | Opus | |
 | K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | RUNNING (helper-8, run 1) | Opus | |
 | K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | RUNNING (helper-9, run 1) | Opus | |
-| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | READY | Opus | |
+| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | RUNNING (helper-6, run 1) | Opus | |
 | K5 Kenshiro: kit, move plan, references | READY | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | READY | Opus | |
 | K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
@@ -77,7 +77,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | RUNNING (helper-6, run 1) | Opus | goes first |
+| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY for run 2: list joined (`docs/plans/ui-feel.md`), films of today's build still missing | Sonnet | run 2 after U8: import, film with the new options of `tools/capture/menu_film.gd`, correct list and pictures; Linux Godot only, `--squad` overwrites the saved team |
 | U8 Keyboard and gamepad through every screen; every press answers | RUNNING (helper-10, run 1) | Sonnet | beside U1 |
 | U2 Shared look and screen-to-screen transitions (from U1's list) | READY | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | READY | Sonnet | after U2 |
