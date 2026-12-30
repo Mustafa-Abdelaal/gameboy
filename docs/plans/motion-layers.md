@@ -109,20 +109,25 @@ and `center = &"character"`. The content check says so when they don't.
 | What | stiffness | drag | gravity |
 |---|---|---|---|
 | Wide cape (Madara) | 0.8 to 1.0 | 0.2 to 0.24 | 0.3 |
-| Coat panel (Welt) | 1.6 | 0.33 | 0.1 |
-| Coat's back piece (Welt) | 1.9 | 0.35 | 0.25 |
+| Coat panel (Welt) | 6.0 | 0.52 | 0.1 |
+| Coat's back piece (Welt) | 5.0 | 0.5 | 0.25 |
 | Hair, two bones or more (Welt) | 2.8 | 0.48 | 0.02 |
 | Hair, one bone (Welt) | 3.2 | 0.5 | 0.02 |
 | Hair (Madara) | 1.4 (the mane), 3.0 to 4.5 (locks) | 0.3 (the mane), 0.42 to 0.48 | 0 to 0.05 |
 | Armour plate (Madara) | 22 to 26 | 0.55 | 0 |
 
-**What it costs.** `COSTLINE`
+**What it costs.** Measured on Madara (27 chains, 60 bones), without a picture, in the editor's build of the engine: his skeleton alone
+takes 0.04 ms (thousandths of a second) per picture, Godot's springs add 0.01 ms, and our own step before the springs (`cloth_pace.gd`:
+the same look at every picture rate, travel, top speed) adds 0.28 ms, of which about 0.03 ms is new in MO3 (two runs, so roughly). So about 0.33 ms in all, out of the
+16.7 ms a picture may take at 60 a second. Four such heroes are about 1.3 ms. If that is ever too much, the step can move to compiled code.
+Measure again with `pipeline/madara/cloth/cost.gd`.
 
 **Lessons for the next heroes (step MO7).**
 
 1. Copy `welt_cloth.tres` and change bones, body shapes and numbers. No script needs a change. If one does, the shared part has a gap: say so.
-2. Heroes with clips from the original game already have coat and hair movement in the clip. The springs add lag on top, so start stiffer
-   than looks right in the idle, and judge the hero's own moves, not only the sudden stop.
+2. Heroes with clips from the original game already have coat and hair movement in the clip. The springs add lag on top, so start
+   stiffer than looks right in the test room. Welt's coat looked fine there at 1.6, but in his fast spin it rose level with his waist,
+   far above the original clip. At 6.0 it stays near the clip. Put the film next to a "before" film of the same clip.
 3. Look for leaps inside the clips first. A move that ends or begins with a jump back needs `top_speed`; no stiffness cures it.
 4. `top_speed` limits travel, not turning. A very fast spin still throws a coat out; `max_turn_speed` only slows the swing.
 5. Compare `--rate=60` with `30` and `jitter` once at the end. Welt matches within a few degrees; at 30 the hair swings past a little less.
