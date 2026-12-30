@@ -26,7 +26,7 @@ is FOR OWNER, DONE or LOCKED.
 | Item | State | Model | Needs |
 |---|---|---|---|
 | MO1 Audit of every hero's skeleton and of how clips are played | DONE (30 December, by reading files; nothing was run) | Sonnet | `docs/research/results/32-motion-layers-audit.md` |
-| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | READY | Opus | goes first |
+| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | RUNNING (helper-1, run 1) | Opus | goes first |
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | READY | Opus | after MO2 |
 | MO4 Breathing and posture layer with an off switch per move | READY | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
@@ -36,10 +36,10 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | READY | Opus | goes first (the owner named it) |
+| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | RUNNING (helper-2, run 1) | Opus | goes first (the owner named it) |
 | A26 Jotaro's light, Star Platinum Strike (3 hits) | READY | Opus | after A25 (same hero) |
 | A27 Jotaro's heavy, ORA ORA ORA (10 quick hits and 1 huge one) | READY | Opus | after A26 |
-| A28 Shirou's light, Kanshou and Bakuya | READY | Opus | goes first for Shirou |
+| A28 Shirou's light, Kanshou and Bakuya | RUNNING (helper-3, run 1) | Opus | goes first for Shirou |
 | A29 Shirou's heavy after Trace On, Rho Aias (uses the flower shield model) | READY | Opus | after A28 |
 | A30 Shirou's ultimate, Unlimited Blade Works | READY | Opus | after A29 |
 | A31 Phainon: sword held backwards in his light; heavy looks wrong against big enemies | READY | Opus | when a place is free |
@@ -51,8 +51,8 @@ is FOR OWNER, DONE or LOCKED.
 | Item | State | Model | Needs |
 |---|---|---|---|
 | M11 Hair and cloth bones for the rigid heroes: Shirou, then Jotaro's hair, then Kenshiro | READY | Opus | one hero at a time; not the same hero an animation helper is on |
-| M12 Faces for Mash's three other outfits | READY | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
-| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | READY | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
+| M12 Faces for Mash's three other outfits | RUNNING (helper-5, run 1) | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
+| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | RUNNING (helper-4, run 1) | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
 | M14 Raiden Mei: the new model, and Acheron from Star Rail as her skin | READY | Sonnet | `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
 | M15 Kurama: game-ready model | READY | Sonnet | `inbox/kurama/kurama.glb`; a big non-human body, so check what the pipeline can do first |
 
@@ -66,8 +66,8 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | Item | State | Model | Needs |
 |---|---|---|---|
 | K1 Kiana: kit, move plan, references | READY | Opus | |
-| K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | READY | Opus | |
-| K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | READY | Opus | |
+| K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | RUNNING (helper-8, run 1) | Opus | |
+| K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | RUNNING (helper-9, run 1) | Opus | |
 | K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | READY | Opus | |
 | K5 Kenshiro: kit, move plan, references | READY | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | READY | Opus | |
@@ -77,15 +77,15 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY | Opus | goes first |
-| U8 Keyboard and gamepad through every screen; every press answers | READY | Sonnet | beside U1 |
+| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | RUNNING (helper-6, run 1) | Opus | goes first |
+| U8 Keyboard and gamepad through every screen; every press answers | RUNNING (helper-10, run 1) | Sonnet | beside U1 |
 | U2 Shared look and screen-to-screen transitions (from U1's list) | READY | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | READY | Sonnet | after U2 |
 | U4 Team select | READY | Sonnet | after U2 |
 | U5 Collection | READY | Sonnet | after U2 |
 | U6 Options and pause | READY | Sonnet | after U2 |
 | U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2 |
-| MO5 Review tools: plain film, contact sheet, matching before and after films | READY | Sonnet | can start at once |
+| MO5 Review tools: plain film, contact sheet, matching before and after films | RUNNING (helper-7, run 1) | Sonnet | can start at once |
 | L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | READY | Sonnet | |
 | L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | READY | Sonnet | |
 | L22 Sounds nobody has listened to: let Gemini listen, fix late or piling-up ones, find the pistol reload | READY | Sonnet | |
