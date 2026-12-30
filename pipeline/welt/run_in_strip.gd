@@ -9,8 +9,19 @@ const METRES_HIGH := 2.3
 const CENTRE_Z := -1.3
 
 
+var _frames := 0
+
+
 func _initialize() -> void:
 	_run.call_deferred()
+
+
+## Ends the program when a script error stopped _run before its quit().
+func _process(_delta: float) -> bool:
+	_frames += 1
+	if _frames > 600:
+		quit(1)
+	return false
 
 
 func _run() -> void:

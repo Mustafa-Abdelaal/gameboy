@@ -15,7 +15,7 @@ const SLOTS := {
 	&"assist": "The back-row assist move (nothing plays it yet).",
 	&"hit": "Being hit and surviving.",
 	&"death": "Being defeated.",
-	&"victory": "The battle is won (nothing plays it yet).",
+	&"victory": "The battle is won: the hero's own pose.",
 	&"block": "Guarding or defending (nothing plays it yet).",
 }
 

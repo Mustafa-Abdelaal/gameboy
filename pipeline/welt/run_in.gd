@@ -6,7 +6,7 @@ extends SceneTree
 ## The clip carries the travel in the hips, starts behind the hero's place and ends on the idle's first pose.
 ## Numbers: pipeline/<hero>/run_in.json. Prints how far each planted foot moves.
 ##   tools/anim/import_clip.sh <hero> assets/animations/ual1/UAL1_Standard.glb --name Stock_Jog --loop --library preview \
-##       --bonemap res://tools/anim/bonemaps/ue_mannequin.json --anim Jog_Fwd_Loop --no-root-motion --no-record
+##       --bonemap tools/anim/bonemaps/ue_mannequin.json --anim Jog_Fwd_Loop --no-root-motion --no-record
 ##   godot --headless --script res://pipeline/welt/run_in.gd -- --hero=welt      (then delete the preview library)
 
 const FPS := 60.0
@@ -27,7 +27,22 @@ var idle_pose := {}
 var idle_global: Array[Transform3D] = []
 
 
+var _frames := 0
+
+
 func _initialize() -> void:
+	_run.call_deferred()
+
+
+## A script error stops _run before its quit(): this ends the program anyway, so it never hangs.
+func _process(_delta: float) -> bool:
+	_frames += 1
+	if _frames > 20:
+		quit(1)
+	return false
+
+
+func _run() -> void:
 	var args := {}
 	for a in OS.get_cmdline_user_args():
 		args[a.get_slice("=", 0)] = a.get_slice("=", 1)
@@ -36,6 +51,7 @@ func _initialize() -> void:
 	cfg = JSON.parse_string(FileAccess.get_file_as_string("res://pipeline/%s/run_in.json" % hero))
 	var model := (load(dir + "model.tscn") as PackedScene).instantiate()
 	root.add_child(model)
+	await process_frame
 	sk = model.find_children("*", "Skeleton3D", true, false)[0]
 	var into := load(dir + "imported.res") as AnimationLibrary
 	var scratch := load(dir + "preview.res") as AnimationLibrary
@@ -55,6 +71,9 @@ func _initialize() -> void:
 		idle_global.append(sk.get_bone_global_pose(i))
 	fwd = signf(_at("LeftToes").z - _at("LeftFoot").z)
 	var made := _build()
+	if made == null:
+		quit(1)
+		return
 	if into.has_animation(CLIP):
 		into.remove_animation(CLIP)
 	into.add_animation(CLIP, made)
@@ -114,45 +133,19 @@ func _smooth(from: float, to: float, x: float) -> float:
 	return smoothstep(from, to, x)
 
 
-## Where the stock jog has each foot on the floor: {on, off (jog seconds, off > on), speed (units a second)}.
-func _stance(side: String) -> Dictionary:
-	var n := 120
-	var step := jog.length / n
-	var feet: Array[Vector3] = []
-	var low := INF
-	for k in n:
-		_apply(_jog_at(k * step))
-		feet.append(_at(side + "Foot"))
-		low = minf(low, feet[k].y)
-	var down: Array[bool] = []
-	for k in n:
-		var back := (feet[(k + 1) % n].z - feet[(k + n - 1) % n].z) * fwd < 0.0
-		down.append(back and feet[k].y < low + float(cfg["floor_tolerance"]) / scale_up)
-	var best_on := 0
-	var best_len := 0
-	for k in n:
-		if down[k] and not down[(k + n - 1) % n]:
-			var length := 0
-			while down[(k + length) % n] and length < n:
-				length += 1
-			if length > best_len:
-				best_len = length
-				best_on = k
-	var travelled := (feet[best_on].z - feet[(best_on + best_len - 1) % n].z) * fwd
-	return {"on": best_on * step, "off": (best_on + best_len - 1) * step, "speed": travelled / ((best_len - 1) * step)}
-
-
 func _build() -> Animation:
-	var rate: float = cfg["jog_rate"]
 	var run_s: float = cfg["run_seconds"]  # until the front foot plants to stop
 	var brake: float = float(cfg["brake_metres"]) / scale_up
 	var total: float = run_s + float(cfg["stop_seconds"])
 	var front := 0 if idle_global[_bone("LeftFoot")].origin.z * fwd >= idle_global[_bone("RightFoot")].origin.z * fwd else 1
 	var rear := 1 - front
-	var stance := [_stance("Left"), _stance("Right")]
-	var speed: float = (stance[0]["speed"] + stance[1]["speed"]) * 0.5 * rate
+	var speed: float = float(cfg["speed"]) / scale_up
+	var step_s: float = cfg["step_seconds"]
+	var stance_s: float = cfg["stance_seconds"]
 	var brake_s := 2.0 * brake / speed
-	var jog_of := func(t: float) -> float: return float(stance[front]["on"]) + (t - run_s) * rate
+	# the jog puts its left foot down at jog_left_down, the right one half a round later
+	var jog_of := func(t: float) -> float:
+		return float(cfg["jog_left_down"]) + front * jog.length * 0.5 + (t - run_s) / (2.0 * step_s) * jog.length
 	var root_z := func(t: float) -> float:  # forward travel still to go is negative
 		if t <= run_s:
 			return -brake - speed * (run_s - t)
@@ -161,28 +154,21 @@ func _build() -> Animation:
 	var idle_foot: Array[Vector3] = []
 	for side in SIDES:
 		idle_foot.append(idle_global[_bone(side + "Foot")].origin)
-	# The jog's own ankle at time t, carried forward by the travel.
-	var natural := func(f: int, t: float) -> Vector3:
-		_apply(_jog_at(jog_of.call(t)))
-		return _at(SIDES[f] + "Foot") + Vector3(0.0, 0.0, fwd * root_z.call(t))
-	# Pins: {from, to (seconds), spot}. A foot inside a pin does not move.
+	# Pins: {from, to (seconds), spot}. A foot inside a pin does not move. Counted back from the front foot's last.
 	var pins: Array = [[], []]
-	for f in 2:
-		var period := jog.length / rate
-		var first: float = run_s + (float(stance[f]["on"]) - float(stance[front]["on"])) / rate
-		var held: float = (float(stance[f]["off"]) - float(stance[f]["on"])) / rate
-		for m in range(-6, 3):
-			var from := first + m * period
-			if from + held < 0.0 or from >= run_s - 0.01:
-				continue
-			var to := minf(from + held, run_s - 0.02)
-			var spot: Vector3 = natural.call(f, (from + to) * 0.5)
-			spot.y = idle_foot[f].y
-			pins[f].append({"from": from, "to": to, "spot": spot})
+	for m in range(8, 0, -1):
+		var f := front if m % 2 == 0 else rear
+		var from := run_s - m * step_s
+		var spot: Vector3 = idle_foot[f]
+		spot.z += fwd * (root_z.call(from) + speed * stance_s * 0.5)
+		pins[f].append({"from": from, "to": from + stance_s, "spot": spot})
 	pins[front].append({"from": run_s, "to": total, "spot": idle_foot[front]})
 	var rear_land: float = run_s + float(cfg["rear_step_seconds"])
-	var rear_off: float = pins[rear][-1]["to"] if not pins[rear].is_empty() else 0.0
 	pins[rear].append({"from": rear_land, "to": total, "spot": idle_foot[rear]})
+
+	var mean_y := 0.0
+	for k in 40:
+		mean_y += (_jog_at(k * jog.length / 40.0)[_bone("Hips")][1] as Vector3).y / 40.0
 
 	var frames := int(ceilf(total * FPS)) + 1
 	var rots: Array = []
@@ -197,7 +183,8 @@ func _build() -> Animation:
 			var w := _weight(sk.get_bone_name(i)) * run_w
 			pose[i] = [(idle_pose[i][0] as Quaternion).slerp(jp[i][0], w).normalized(), idle_pose[i][1]]
 		# the hips: height and sway of the jog, the travel, the sink and settle of the stop
-		var at: Vector3 = (idle_pose[hips_bone][1] as Vector3).lerp(jp[hips_bone][1], run_w)
+		var at: Vector3 = idle_pose[hips_bone][1]
+		at.y += run_w * (((jp[hips_bone][1] as Vector3).y - mean_y) * float(cfg["bob"]) - float(cfg["run_crouch_metres"]) / scale_up)
 		at.z += fwd * root_z.call(t)
 		var x := t - run_s
 		var down: float = cfg["sink_down_seconds"]
@@ -212,12 +199,8 @@ func _build() -> Animation:
 		var targets: Array[Vector3] = []
 		var flat: Array[float] = []
 		for f in 2:
-			var nat: Vector3 = natural.call(f, t)
-			var goal := _foot_goal(f, t, nat, pins[f], natural)
-			if f == rear and t > rear_off and t < rear_land:
-				var s := _smooth(rear_off, rear_land, t)
-				goal = (pins[rear][-2]["spot"] as Vector3).lerp(idle_foot[rear], s)
-				goal.y += sin(s * PI) * float(cfg["rear_lift_metres"]) / scale_up
+			var last: bool = f == rear and t > pins[f][-2]["to"]
+			var goal := _foot_goal(t, pins[f], float(cfg["rear_lift_metres" if last else "lift_metres"]) / scale_up)
 			goal.y = maxf(goal.y, idle_foot[f].y)
 			targets.append(goal)
 			flat.append(_flatness(t, pins[f]))
@@ -271,32 +254,19 @@ func _weight(bone_name: String) -> float:
 	return 0.0
 
 
-## The ankle's place: on a pin it stands still; between two pins it follows the jog, bent to leave one and meet the next.
-func _foot_goal(f: int, t: float, nat: Vector3, list: Array, natural: Callable) -> Vector3:
-	var before: Dictionary = {}
-	var after: Dictionary = {}
+## The ankle's place: on a pin it stands still, between two pins it swings from one to the next, `lift` high.
+func _foot_goal(t: float, list: Array, lift: float) -> Vector3:
+	var before: Dictionary = list[0]
 	for pin: Dictionary in list:
 		if t >= pin["from"] and t <= pin["to"]:
 			return pin["spot"]
-		if pin["to"] < t:
-			before = pin
-		elif after.is_empty():
-			after = pin
-	var fix_before := Vector3.ZERO
-	var fix_after := Vector3.ZERO
-	var from := 0.0
-	var to := 0.0
-	if not before.is_empty():
-		from = before["to"]
-		fix_before = (before["spot"] as Vector3) - (natural.call(f, from) as Vector3)
-	if not after.is_empty():
-		to = after["from"]
-		fix_after = (after["spot"] as Vector3) - (natural.call(f, to) as Vector3)
-	if before.is_empty():
-		return nat + fix_after
-	if after.is_empty():
-		return nat + fix_before
-	return nat + fix_before.lerp(fix_after, _smooth(from, to, t))
+		if pin["from"] > t:
+			var s := _smooth(before["to"], pin["from"], t)
+			var at := (before["spot"] as Vector3).lerp(pin["spot"], s)
+			at.y += sin(pow(s, 0.75) * PI) * lift
+			return at
+		before = pin
+	return before["spot"]
 
 
 ## 1 while the sole lies flat on the floor, easing in and out around each pin.
