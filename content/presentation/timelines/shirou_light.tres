@@ -229,7 +229,7 @@ name = &"swing_heavy"
 
 [sub_resource type="Resource" id="cue_17"]
 script = ExtResource("3")
-frame = 23
+frame = 22
 kind = &"sfx"
 scope = 0
 name = &"shirou_effort"
@@ -372,7 +372,7 @@ path = PackedStringArray("1 away 0.25 left 0.1 spin 0.06", "3 away 0.6 left 0.2 
 
 [sub_resource type="Resource" id="cue_36"]
 script = ExtResource("3")
-frame = 2
+frame = 0
 kind = &"blade"
 scope = 2
 name = &"shatter"
@@ -388,7 +388,7 @@ name = &"shirou_blade_break"
 
 [sub_resource type="Resource" id="cue_38"]
 script = ExtResource("3")
-frame = 25
+frame = 27
 kind = &"camera_shot"
 scope = 2
 name = &"idle"

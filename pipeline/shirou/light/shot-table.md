@@ -33,8 +33,8 @@ Two clocks, both 30 frames a second. FILM runs on in a freeze, BODY stands still
 | 40 | 40 | **cut 1**: white, high right to low left; 3 frames freeze | the run, spent through the hips | tips one way | kick | sparks | steel |
 | 44 to 52 | 41 to 49 | the turn swings the right foot forward, it lands, chest unwinds over it | cut 1's turn | held up by the next one | still | none | swing |
 | 53 | 50 | **cut 2**: black, low left to high right; 3 frames freeze | same | tips the other way | kick, other way | sparks | steel |
-| 57 to 65 | 51 to 59 | the black arm pulls him tall, the white one joins it crossed, left foot steps in | cut 2's arm is already up | open | closer, behind his shoulder | circuits full | silence, effort at 63 |
-| 66 | 60 | **cut 3**: stomp, both blades cross in front of him; 8 frames freeze ON the X, cracks run through the swords | the raised arms and the falling weight | jammed | far the biggest kick | orange middle, blue and teal rays | heavy steel, glass |
+| 57 to 65 | 51 to 59 | the black arm pulls him tall, the white one joins it crossed, left foot steps in | cut 2's arm is already up | open | closer, behind his shoulder | circuits full | silence, effort at 62: its loudest part comes just before the steel |
+| 66 | 60 | **cut 3**: stomp, both blades cross in front of him; both swords break on contact and 8 frames freeze ON the X | the raised arms and the falling weight | jammed | far the biggest kick | orange middle, blue and teal rays | heavy steel, glass at 68 |
 | 75 to 89 | 61 to 75 | arms tear open and low, deepest stance, pieces fly | cut 3 | thrown back, the X is gone | thrown back, settles | teal shards | none |
 | 89 to 98 | 75 to 84 | home, rises out of a slight crouch | the low stance | comes back up | battle view | low glow | none |
 

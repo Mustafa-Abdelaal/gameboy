@@ -59,11 +59,13 @@ CAMERA = [
     (16, -1.9, 1.35, 0.5, 0.85, 0.15, 40.5, OUT, -1.0), (19, -1.9, 1.6, 0.5, 0.78, 0.2, 41, IN_OUT),
     # past his side during the rush: at the cuts it stands behind him, so a big enemy's own weapon hangs beyond him and its head is in the picture
     (23, -1.6, 2.9, 0.6, 0.75, 0.6, 47, IN_OUT), (28, -0.6, 3.3, 0.7, 0.9, 1.0, 48, LINEAR), (34, 0.45, 2.9, low(1.4), 1.4, 1.3, 49, LINEAR), (39, 0.8, 2.45, low(1.75), 1.75, 1.35, 50, OUT),
-    (CONTACT + 1, 0.8, 2.05, low(2.0, 0.45), 2.0, 1.4, 47, LINEAR, 5.0), (CONTACT + 3, 0.85, 2.45, low(1.65), 1.65, 1.35, 52, LINEAR, -2.5), (CONTACT + 6, 0.9, 2.35, low(1.8), 1.8, 1.35, 50, OUT),
-    (52, 1.05, 2.25, low(1.85), 1.85, 1.35, 50, IN_OUT), (54, 1.05, 1.85, low(2.15, 0.45), 2.15, 1.4, 47, LINEAR, -5.0), (56, 1.15, 2.2, low(1.75), 1.75, 1.35, 52, LINEAR, 2.5),
+    (CONTACT + 1, 0.8, 2.1, low(1.85, 0.45), 1.85, 1.4, 49, LINEAR, 5.0), (CONTACT + 3, 0.85, 2.45, low(1.65), 1.65, 1.35, 52, LINEAR, -2.5), (CONTACT + 6, 0.9, 2.35, low(1.8), 1.8, 1.35, 50, OUT),
+    (52, 1.05, 2.25, low(1.85), 1.85, 1.35, 50, IN_OUT), (54, 1.05, 1.9, low(2.0, 0.45), 2.0, 1.4, 48, LINEAR, -5.0), (56, 1.15, 2.2, low(1.75), 1.75, 1.35, 52, LINEAR, 2.5),
     # the crossed cut from behind his shoulder: only from there the two blades draw an X and not one line
-    (65, 1.75, 1.2, low(2.0), 2.0, 1.3, 49, IN_OUT), (67, 1.45, 0.95, low(2.4, 0.45), 2.4, 1.45, 43, LINEAR, 9.0), (69, 1.95, 1.4, low(1.7, 0.75), 1.7, 1.25, 55, LINEAR, -6.0),
-    (71, 1.75, 1.2, low(2.1), 2.1, 1.35, 50, LINEAR, 3.0), (74, 1.8, 1.25, low(1.95), 1.95, 1.35, 50, OUT), (HOME + FROZEN - 1, 2.1, 1.7, low(1.8, 0.8), 1.8, 1.5, 51, OUT)]
+    (65, 1.75, 1.2, low(2.0), 2.0, 1.3, 49, IN_OUT), (67, 1.45, 0.95, low(2.05, 0.45), 2.05, 1.45, 45, LINEAR, 9.0), (69, 1.95, 1.4, low(1.7, 0.75), 1.7, 1.25, 55, LINEAR, -6.0),
+    (71, 1.75, 1.2, low(2.1), 2.1, 1.35, 50, LINEAR, 3.0), (74, 1.8, 1.25, low(1.95), 1.95, 1.35, 50, OUT), (HOME + FROZEN - 1, 2.1, 1.7, low(1.8, 0.8), 1.8, 1.5, 51, OUT),
+    # the move keeps the camera until he stands at home: its keys hang on his body, so the picture cuts home with him
+    (HOME + FROZEN + 4, 2.1, 1.6, low(1.7, 0.9), 1.7, 1.5, 51, LINEAR)]
 
 CUES = [
     (0, "blade", MOVE, {"name": "bare", "who": HE}),  # the pipe is never seen in this move
@@ -75,7 +77,7 @@ CUES = [
     (18, "sfx", MOVE, {"name": "shirou_push"}), (20, "sfx", MOVE, {"name": "shirou_leap_air"}),
     (19, "gust", MOVE, {"name": "away", "amount": 0.5, "who": HE, "frames": 16}),
     (35, "sfx", MOVE, {"name": "shirou_land"}),
-    (37, "sfx", MOVE, {"name": "swing"}), (50, "sfx", MOVE, {"name": "swing"}), (LAST_HIT - 3, "sfx", MOVE, {"name": "swing_heavy"}), (LAST_HIT - 3, "sfx", MOVE, {"name": "shirou_effort"}),
+    (37, "sfx", MOVE, {"name": "swing"}), (50, "sfx", MOVE, {"name": "swing"}), (LAST_HIT - 3, "sfx", MOVE, {"name": "swing_heavy"}), (LAST_HIT - 4, "sfx", MOVE, {"name": "shirou_effort"}),
     (0, "number", EACH, {}), (0, "flash", EACH, {"amount": 0.15}),
     (0, "sfx", FIRST, {"name": "shirou_blade_hit"}), (GAP, "sfx", FIRST, {"name": "shirou_blade_hit"}), (0, "sfx", LAST, {}),
     (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "light", "frames": 3}), (0, "shake", FIRST, {"tier": "light", "amount": 2.0}),
@@ -88,8 +90,8 @@ CUES = [
     (0, "path", FIRST, {"path": ["1 away 0.25 left 0.1 spin 0.06", "3 away 0.6 left 0.2 spin 0.1 out", "8 away 0.25 left 0.06 spin 0.02", "11 away 0.5 up 0.18 right 0.14 spin 0.09",
                                  "14 away 0.8 up 0.34 right 0.18 spin 0.11 out", "18 away 0.4 right 0.06 spin 0.03", "21 away 0.9 up 0.15 spin 0.11", "24 away 2.2 up 0.35 spin 0.16 out", "29 away 3.0 spin 0.05 out",
                                  "34 away 3.1 spin 0", "43 home in_out"]}),
-    (LAST_HIT + 2, "blade", LAST, {"name": "shatter", "who": HE, "frames": 18}), (LAST_HIT + 2, "sfx", LAST, {"name": "shirou_blade_break"}),
-    (HOME + FROZEN + 2, "camera_shot", LAST, {"name": "idle"}), (HOME + FROZEN, "blade", LAST, {"name": "leave", "who": HE}), (HOME + FROZEN + 1, "face", LAST, {"name": "neutral", "look": "target"}),
+    (0, "blade", LAST, {"name": "shatter", "who": HE, "frames": 18}), (LAST_HIT + 2, "sfx", LAST, {"name": "shirou_blade_break"}),
+    (HOME + FROZEN + 4, "camera_shot", LAST, {"name": "idle"}), (HOME + FROZEN, "blade", LAST, {"name": "leave", "who": HE}), (HOME + FROZEN + 1, "face", LAST, {"name": "neutral", "look": "target"}),
 ]
 
 FX = [
