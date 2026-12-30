@@ -1,5 +1,21 @@
 {
   "clips": {
+    "Adv_Ani_Idle_Show_01": {
+      "imported": "2026-12-30",
+      "library": "imported",
+      "options": {
+        "anim": "Adv_Ani_Idle_Show_01",
+        "bonemap": "res://reports/port_pack/archer_show/Src_archer_converted_bonemap.json",
+        "exclude-bones": "skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "preview",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/port_pack.sh archer <folder holding only Avatar_Archer_00_Adv_Ani_Idle_Show_01.anim from inbox/archer/hsr_export/avatar_00/anim> --library preview --bonemap reports/port_pack/archer/Anim_converted_bonemap.json --fingers --fps 60 --no-clearance --exclude-bones skirtBL_a_01_JNT,skirtBL_a_02_JNT,skirtBL_a_03_JNT,skirtBL_a_04_JNT,skirtBL_b_01_JNT,skirtBL_b_02_JNT,skirtBL_b_03_JNT,skirtBL_b_04_JNT,skirtBL_b_05_JNT,skirtBR_a_01_JNT,skirtBR_a_02_JNT,skirtBR_a_03_JNT,skirtBR_a_04_JNT,skirtBR_b_01_JNT,skirtBR_b_02_JNT,skirtBR_b_03_JNT,skirtBR_b_04_JNT,skirtBR_b_05_JNT,skirtL_01_JNT,skirtL_02_JNT,skirtL_03_JNT,skirtL_04_JNT,skirtR_01_JNT,skirtR_02_JNT,skirtR_03_JNT,skirtR_04_JNT,beltFL_00_JNT,beltFL_01_JNT,beltFR_00_JNT,beltFR_01_JNT,PendantA_L_01_JNT,PendantA_L_02_JNT,PendantA_L_03_JNT,PendantA_R_01_JNT,PendantA_R_02_JNT,PendantA_R_03_JNT,RibbonB_L_01_JNT,RibbonB_L_02_JNT,RibbonC_L_01_JNT,RibbonC_L_02_JNT,RibbonC_L_03_JNT,RibbonD_L_01_JNT,RibbonD_L_02_JNT,RibbonE_L_01_JNT,RibbonE_L_02_JNT,RibbonB_R_01_JNT,RibbonB_R_02_JNT,RibbonC_R_01_JNT,RibbonC_R_02_JNT,RibbonC_R_03_JNT,RibbonD_R_01_JNT,RibbonD_R_02_JNT,RibbonE_R_01_JNT,RibbonE_R_02_JNT,HairA_01_JNT,HairA_02_JNT,HairB_01_JNT,HairB_02_JNT,HairC_01_JNT,HairC_02_JNT,HairD_01_JNT,HairD_02_JNT --no-overview --out-dir reports/port_pack/archer_show && tools/godot.sh headless --script res://pipeline/welt/victory_clip.gd -- --hero=archer --clip=Adv_Ani_Idle_Show_01 (then drop the preview library)",
+      "source_animation": "Adv_Ani_Idle_Show_01",
+      "source_file": "reports/port_pack/archer_show/src_archer_converted.glb"
+    },
     "Ani_Die": {
       "imported": "2026-12-18",
       "library": "imported",
