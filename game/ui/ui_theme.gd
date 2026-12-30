@@ -24,6 +24,17 @@ static func swap_background(screen: Node) -> MenuBackdrop:
 	return backdrop
 
 
+## For the screens that stand in the menu place: takes the flat "Background" away and returns the place
+## behind, so the screen can claim() it.
+static func swap_place(screen: Node) -> MenuPlace:
+	UiSounds.listen(screen)
+	var old := screen.get_node_or_null("Background") as CanvasItem
+	if old != null:
+		old.hide()
+		old.queue_free()
+	return MenuPlace.get_place(screen.get_tree())
+
+
 static func apply(node: Node, fade := true) -> void:
 	node.set("theme", THEME)
 	if not node is Control or not node.is_inside_tree():

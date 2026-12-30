@@ -108,6 +108,24 @@ func test_effects_hang_and_run_on() -> void:
 	assert_bool(await _is_over(over)).is_true()
 
 
+## With `hits_in_rounds` the battle goes on while a cue after the last blow still waits for its frame.
+func test_blows_in_rounds_keep_time_stopped_until_the_end_cue() -> void:
+	var battle := _stopped_battle()
+	var timeline: MoveTimeline = _skin.timelines.values()[0]
+	timeline.hits_in_turn = true
+	timeline.hits_in_rounds = true
+	var over := _fire(battle, "ultimate")
+	assert_bool(await _is_stopped(battle)).is_true()
+	var blows := _blows(battle).size()
+	assert_bool(await _holds(battle, blows)).is_true()
+	var landed: float = battle._cues._t
+	assert_bool(await _runs(battle)).is_true()
+	assert_float(battle._cues._t - landed).is_greater(LATE * 0.9 / timeline.fps)
+	_check_time_runs(battle)
+	assert_bool(await _is_over(over)).is_true()
+	_check_settled(battle)
+
+
 ## One effect at the enemy and one on the attacker, 0.2 seconds each.
 func _schedule() -> FxSchedule:
 	var packed := PackedScene.new()

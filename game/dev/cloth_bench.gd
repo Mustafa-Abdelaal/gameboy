@@ -1,13 +1,14 @@
 extends Node3D
 ## A plain test of a hero's hair and cloth: standing, head turn, sudden stop, body turn. Fixed cameras (front and back
 ## side by side), no effects, no display. Start it with tools/cloth_film.sh.
-##   --hero=madara  --cloth=<res:// or absolute path of other cloth settings>  --parts=idle,head,stop,turn
-##   --clips=<clip>,<clip>   plays these clips instead of the parts  --slow=0.25  the fighter's own clock
+##   --hero=madara  --cloth=<res:// or absolute path of other cloth settings>  --parts=idle,head,stop,turn,travel
+##   --clips=<clip>,<clip>   plays these clips instead of the parts (after them when --parts is given too)  --slow=0.25  the fighter's own clock
 ##   --table=<csv>  writes how far every chain is from its pose without springs, picture by picture
 ##   --jitter=1     uneven pictures, as in a stuttering live game (only for --table)
 
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const JITTER: Array[float] = [1.0 / 144.0, 1.0 / 75.0, 1.0 / 60.0, 1.0 / 50.0, 1.0 / 33.0]
+const PARTS := "idle,head,stop,turn"
 const HEAD_LOOK := preload("res://content/presentation/head_look.tres")
 
 @export var battle: BattlePresentationConfig
@@ -19,12 +20,14 @@ const HEAD_LOOK := preload("res://content/presentation/head_look.tres")
 @export var dash_seconds := 0.4
 @export_range(0.0, 360.0) var turn_degrees := 180.0
 @export var turn_seconds := 0.35
+@export var travel_metres := 2.5
+@export var travel_seconds := 0.4
 @export var settle_seconds := 1.0
 
 var _view: CombatantView
 var _mover := BenchMover.new()
 var _data: SkirtPhysicsData
-var _args := {"hero": "madara", "parts": "idle,head,stop,turn", "slow": "1"}
+var _args := {"hero": "madara", "slow": "1"}
 var _plan: Array[Dictionary] = []  # one step after the other: part, seconds, and what moves from where to where
 var _step := 0
 var _t := 0.0
@@ -59,13 +62,13 @@ func _ready() -> void:
 		for c in _data.chains:
 			names.append(c["root"])
 		_table.store_line(",".join(names))
+	if _args.has("parts") or not _args.has("clips"):
+		for part in String(_args.get("parts", PARTS)).split(","):
+			_add_part(part)
 	if _args.has("clips"):
 		for clip in String(_args["clips"]).split(","):
 			_plan.append({"part": clip.get_file(), "clip": clip, "seconds": _view._anim.get_animation(clip).length / float(_args["slow"])})
-			_plan.append({"part": clip.get_file(), "seconds": rest_seconds})
-	else:
-		for part in String(_args["parts"]).split(","):
-			_add_part(part)
+			_plan.append({"part": clip.get_file().right(9) + " end", "seconds": rest_seconds})
 	for i in int(settle_seconds * Engine.physics_ticks_per_second):
 		_view.tick(1.0 / Engine.physics_ticks_per_second)
 	_begin()
@@ -84,6 +87,10 @@ func _add_part(part: String) -> void:
 		"stop":
 			for to: float in [1.0, 0.0]:
 				_plan.append({"part": part, "seconds": dash_seconds, "slide": Vector2(1.0 - to, to) * dash_metres})
+				_plan.append({"part": part, "seconds": rest_seconds})
+		"travel":  # the whole fighter goes, as in a dash of the battle
+			for to: float in [1.0, 0.0]:
+				_plan.append({"part": part, "seconds": travel_seconds, "travel": Vector2(1.0 - to, to) * travel_metres})
 				_plan.append({"part": part, "seconds": rest_seconds})
 		"turn":
 			for to: float in [1.0, 0.0]:
@@ -125,6 +132,8 @@ func _move(u: float) -> void:
 		_mover.head_turn = lerpf(now["head"].x, now["head"].y, smoothstep(0.0, 1.0, u))
 	if now.has("turn"):
 		_mover.turn = lerpf(now["turn"].x, now["turn"].y, smoothstep(0.0, 1.0, u))
+	if now.has("travel"):
+		_view.position = Vector3.BACK * lerpf(now["travel"].x, now["travel"].y, smoothstep(0.0, 1.0, u))
 	if now.has("slide"):
 		_mover.slide.z = lerpf(now["slide"].x, now["slide"].y, u * u)
 

@@ -10,6 +10,11 @@ extends SkeletonModifier3D
 ## numbers for a step `n` times as long after one of `m` times (both 1 = exactly the numbers in the data).
 ## While the body moves, the cloth trails behind it, and that distance must not follow the picture rate either: so this
 ## sits right before the springs, sees how fast each joint's place moves, and adds the push that is missing (`trail`).
+##
+## It also moves the point the springs swing round (their centre), when the data asks for it. What the centre does
+## together with the body, the cloth does not feel. Without the settings the centre is the model itself. With
+## `travel_share` it stays behind a little when the hero travels, and with `top_speed` it goes along with everything
+## that is faster (a leap home at the end of a clip, a teleport), so that a leap cannot throw the cloth up.
 
 ## Closer than this to zero there is nothing to divide by.
 const STILL := 0.0001  # tune-ok
@@ -22,6 +27,9 @@ var _sim: SpringBoneSimulator3D
 var _data: SkirtPhysicsData
 var _joints: Array[Dictionary] = []  # setting, joint, pull (stiffness and gravity together), stiffness, keeps, gravity, length, bone, tail, was
 var _centre: Node3D  # the springs swing relative to this, or null = the world
+var _centres: Array[Dictionary] = []  # node, bone (the cloth hangs from it), off (from the model to the centre), was (the bone's place)
+var _centre_of: Array[int] = []  # per chain: its place in _centres
+var _body_at := Vector3.ZERO  # the model's place at the last step
 var _last := 0.0  # the step before this one, in reference steps; 0 = none yet
 
 
@@ -33,7 +41,64 @@ static func create(sim: SpringBoneSimulator3D, data: SkirtPhysicsData, centre: N
 	pace._centre = centre
 	for i in data.chains.size():
 		sim.set_individual_config(i, true)
+	if centre != null and data.moves_centre():
+		pace._make_centres(sim.get_parent() as Skeleton3D)
 	return pace
+
+
+## One centre for all chains that hang from the same bone: the head moves another way than the hips.
+func _make_centres(skeleton: Skeleton3D) -> void:
+	var cloth := _cloth_bones(skeleton)
+	var known: Array[int] = []
+	for i in _data.chains.size():
+		var from := skeleton.find_bone(_data.chains[i]["root"])
+		while from >= 0 and cloth.has(from):
+			from = skeleton.get_bone_parent(from)
+		var place := known.find(from)
+		if place < 0:
+			place = known.size()
+			known.append(from)
+			var node := Node3D.new()
+			node.name = "ClothCentre%d" % place
+			node.top_level = true
+			_sim.add_child(node)
+			_centres.append({"node": node, "bone": from, "off": Vector3.ZERO, "was": Vector3.ZERO})
+		_centre_of.append(place)
+		_sim.set_center_node(i, _sim.get_path_to(_centres[place]["node"]))
+
+
+func _cloth_bones(skeleton: Skeleton3D) -> Dictionary:
+	var out := {}
+	for c in _data.chains:
+		var root := skeleton.find_bone(c["root"])
+		var bone := skeleton.find_bone(c["end"])
+		while bone >= 0 and bone != root:
+			out[bone] = true
+			bone = skeleton.get_bone_parent(bone)
+		out[root] = true
+	return out
+
+
+## Puts every centre where the cloth should feel it for this step. Only its place: gravity and wind are read in the
+## centre's own directions, so it must stay turned like the model.
+func _move_centres(skeleton: Skeleton3D, step: float) -> void:
+	var body := _centre.global_transform
+	var into_body := body.affine_inverse()
+	var travel := (body.origin - _body_at) * _data.travel_share
+	_body_at = body.origin
+	for c in _centres:
+		var place := into_body * skeleton.global_transform
+		if int(c["bone"]) >= 0:
+			place *= skeleton.get_bone_global_pose(c["bone"])
+		var shift := Vector3.ZERO
+		if _last > 0.0:
+			var felt := body.basis * (place.origin - (c["was"] as Vector3)) + travel
+			shift = -travel
+			if _data.top_speed > 0.0:
+				shift += felt - felt.limit_length(_data.top_speed * step)
+		c["was"] = place.origin
+		c["off"] = (c["off"] as Vector3) + into_body.basis * shift if _last > 0.0 else Vector3.ZERO
+		(c["node"] as Node3D).global_transform = body * Transform3D(Basis.IDENTITY, c["off"])
 
 
 func _process_modification_with_delta(step: float) -> void:
@@ -45,6 +110,11 @@ func _process_modification_with_delta(step: float) -> void:
 	var to_centre := skeleton.global_transform
 	if _centre != null:
 		to_centre = _centre.global_transform.affine_inverse() * to_centre
+	var to_centres: Array[Transform3D] = []
+	if not _centres.is_empty():
+		_move_centres(skeleton, step)
+		for c in _centres:
+			to_centres.append((c["node"] as Node3D).global_transform.affine_inverse() * skeleton.global_transform)
 	var fresh := _last <= 0.0 or _last > LONG_PICTURE
 	var n := step * _data.reference_rate
 	var m := n if fresh else _last
@@ -58,6 +128,8 @@ func _process_modification_with_delta(step: float) -> void:
 		var k: int = j["joint"]
 		_sim.set_joint_stiffness(i, k, j["stiffness"] * now.x)
 		_sim.set_joint_drag(i, k, 1.0 - now.y)
+		if not to_centres.is_empty():
+			to_centre = to_centres[_centre_of[i]]
 		var place := to_centre * (skeleton.get_bone_global_pose(j["bone"]) * (j["tail"] as Vector3))
 		var moved := Vector3.ZERO if fresh else place - (j["was"] as Vector3)
 		j["was"] = place

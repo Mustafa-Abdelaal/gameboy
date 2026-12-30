@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/jotaro.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/jotaro_ultimate_takeover.tres" id="takeover"]
 
 [resource]
 script = ExtResource("script")
@@ -26,11 +27,12 @@ anim_defeat = &"imported/Shared_mydei_defeat"
 toon_preset = ExtResource("style_toon")
 skirt_physics = ExtResource("cloth")
 companion = ExtResource("stand")
+ultimate_takeover = ExtResource("takeover")
 move_anims = {
 &"jotaro_basic": [&"custom/Jotaro_Basic_Punch"],
 &"jotaro_light": [&"custom/Jotaro_Light_Ora"],
 &"jotaro_heavy": [&"custom/Jotaro_Heavy_OraUppercut"],
-&"jotaro_ultimate": [&"imported/Shared_mydei_ultimate"]
+&"jotaro_ultimate": [&"custom/Jotaro_Ultimate_TheWorld"]
 }
 moments = {
 &"heavy_hit": &"imported/Shared_mydei_heavy_hit",
