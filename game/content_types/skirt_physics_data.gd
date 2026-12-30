@@ -6,7 +6,8 @@ extends Resource
 ## One entry per chain, a Dictionary with keys: root (bone name), end (bone name),
 ## stiffness, drag, gravity (floats), radius (joint size, meters). Optional: direction and length,
 ## this chain's own end_bone_direction and end_bone_length. A single loose bone is a chain too (root = end),
-## and needs both: its direction is the way the cloth hangs from it.
+## and needs both: its direction is the way the cloth hangs from it. Also optional: collide (true unless said); false =
+## the body shapes do not push this chain, for stiff plates that sit right on the body.
 @export var chains: Array[Dictionary] = []
 ## Direction gravity pulls the skirt (in the bone's model space).
 @export var gravity_direction: Vector3 = Vector3(0, -1, 0)
@@ -58,6 +59,8 @@ func validate() -> Array[String]:
 			out.append("skirt physics: chain %s has a stiffness, drag (0..1) or radius out of range" % c.get("root", "?"))
 		if not DIRECTIONS.has(c.get("direction", &"from_parent")) or tip_length(c) < 0.0:
 			out.append("skirt physics: chain %s has an unknown direction or a negative length" % c.get("root", "?"))
+		if not c.get("collide", true) is bool:
+			out.append("skirt physics: chain %s has a 'collide' that is not true or false" % c.get("root", "?"))
 		if c.get("root", "") == c.get("end", "") and tip_length(c) <= 0.0:
 			out.append("skirt physics: chain %s is one bone, so it needs a length above 0" % c.get("root", "?"))
 	if not DIRECTIONS.has(end_bone_direction):

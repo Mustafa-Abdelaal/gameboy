@@ -55,9 +55,9 @@ chains = Array[Dictionary]([{
 }, {
 "direction": &"+z", "drag": 0.55, "end": &"R_SideArmer_bone04", "gravity": 0.0, "length": 0.11, "radius": 0.005, "root": &"R_SideArmer_bone01", "stiffness": 22.0
 }, {
-"direction": &"+z", "drag": 0.55, "end": &"L_SholdArmer_bone04", "gravity": 0.0, "length": 0.1, "radius": 0.002, "root": &"L_SholdArmer_bone02", "stiffness": 26.0
+"collide": false, "direction": &"+z", "drag": 0.55, "end": &"L_SholdArmer_bone04", "gravity": 0.0, "length": 0.1, "radius": 0.002, "root": &"L_SholdArmer_bone02", "stiffness": 26.0
 }, {
-"direction": &"+z", "drag": 0.55, "end": &"R_SholdArmer_bone04", "gravity": 0.0, "length": 0.1, "radius": 0.002, "root": &"R_SholdArmer_bone02", "stiffness": 26.0
+"collide": false, "direction": &"+z", "drag": 0.55, "end": &"R_SholdArmer_bone04", "gravity": 0.0, "length": 0.1, "radius": 0.002, "root": &"R_SholdArmer_bone02", "stiffness": 26.0
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05

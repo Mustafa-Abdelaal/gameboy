@@ -326,6 +326,8 @@ func _add_skirt_physics(model: Node3D) -> void:
 		if data.tip_length(c) > 0.0:
 			sim.set_end_bone_length(i, data.tip_length(c))
 		sim.set_radius(i, c["radius"])
+		if not c.get("collide", true):
+			sim.set_enable_all_child_collisions(i, false)
 		sim.set_stiffness(i, c["stiffness"])
 		sim.set_drag(i, c["drag"])
 		sim.set_gravity(i, c["gravity"])

@@ -117,10 +117,19 @@ func test_madara_s_hair_and_capes_are_paced_and_limited() -> void:
 	assert_int(view._cloth_limit.get_index()).is_greater(view._cloth_sim.get_index())
 	assert_int(view._cloth_pace.get_index()).is_less(view._cloth_sim.get_index())
 	view.tick(1.0 / RATE)
+	await get_tree().process_frame  # the skeleton's helpers run at the end of the frame
 	assert_int(view._cloth_pace._joints.size()).is_greater(data.chains.size())
 	assert_float(view._cloth_sim.get_joint_stiffness(0, 0)).is_equal_approx(data.chains[0]["stiffness"], 0.001)
 	view.tick(1.0 / 30.0)
+	await get_tree().process_frame
 	assert_float(view._cloth_sim.get_joint_stiffness(0, 0)).is_greater(data.chains[0]["stiffness"])
+
+
+func test_a_chain_can_be_left_alone_by_the_body_shapes() -> void:
+	var view := _view_of("madara")
+	var chains := view._skin.skirt_physics.chains
+	for i in chains.size():
+		assert_bool(view._cloth_sim.are_all_child_collisions_enabled(i)).is_equal(chains[i].get("collide", true))
 
 
 func test_the_check_flags_negative_settings() -> void:

@@ -78,9 +78,13 @@ Words used here: a *chain* is a row of bones the springs move (a lock of hair, o
 4. **A tip of one bone needs a direction.** For a chain of one bone, look in the model which way its hair points (`+z` or `-z` for Madara; his
    right side is mirrored) and set `direction` and `length`. Without it the spring pulls towards a wrong point.
 5. **Look at "rest" first.** More than about 5 degrees means a body shape pushes the chain all the time. Make that chain's `radius` smaller,
-   or the shape slimmer. `pipeline/madara/cloth/measure.gd` prints how thick the body really is around each bone.
-6. **Armour is stiff, not rigid.** Stiffness about ten times that of a cape, drag 0.5, no gravity.
-7. **`max_turn_speed`** (degrees a second) is the safety net against flips. Keep it high enough that normal swings never touch it.
+   or the shape slimmer. `pipeline/madara/cloth/measure.gd` prints how thick the body really is around each bone. Plates that lie right on
+   the body get `"collide": false`: the arm shape bent Madara's shoulder plates out of place until they had it.
+6. **Armour is stiff, not rigid.** Stiffness about twenty times that of a cape, drag 0.55, no gravity: 12 to 15 degrees in the sudden stop.
+7. **`max_turn_speed`** (degrees a second) is the safety net against flips. Keep it high enough that normal swings hardly touch it.
+8. **What the springs can't fix.** A clip that has its own hair movement baked in wins over them: Madara's ultimate does, and two of his face
+   locks (`hair_R12`, `hair_R15`) flip over inside that clip, 0.45 and 0.95 seconds in. And a jump of the whole body from the end of a
+   move into the idle still throws the capes up for a moment (his basic): that is step MO3.
 
 ## The steps
 
