@@ -75,7 +75,15 @@ is FOR OWNER, DONE or LOCKED.
 | A61 Kurama's heavy, Swallowed Tailed Beast Ball | READY | Opus | same plan, slice 5; after A57 and A58 |
 | A62 Kurama's ultimate, first half (seal bars, three foxes, heads waking) | READY | Opus | same plan, slice 6; after A57 and A58 |
 | A63 Kurama's ultimate, second half (two balls, silence, white) | READY | Opus | same plan, slice 7; after A62 |
-| A64 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
+| A64 Kiana's body in battle and a pistol in each hand | READY | Opus | plan `docs/plans/kiana-moves.md`, slice 1; no arm inside the body from three sides; also find out how her face can move |
+| A65 Kiana's basic, Void Kata, and her numbers | READY | Opus | same plan, slice 2; after A64; her attack goes from 1100 to 150 here, unless the owner says otherwise |
+| A66 Kiana's gold ring and falling lance | READY | Sonnet | same plan, slice 3; after A64; stills on a small and a large enemy |
+| A67 Kiana's light, Void Flechette | READY | Opus | same plan, slice 4; after A66 |
+| A68 Kiana's heavy, Comet Fall, with the giant boot | READY | Opus | same plan, slice 5; after A66; the camera never goes below her |
+| A69 Kiana's greatsword and white armour, as a separate figure the ultimate can show | READY | Opus | same plan, slice 6; after A64; nobody has tried this way yet: prove it with a short film first |
+| A70 Kiana's ultimate, body and camera | READY | Opus | same plan, slice 7; after A69 |
+| A71 Kiana's ultimate, fire and sound | READY | Opus | same plan, slice 8; after A70 |
+| A72 and up: the moves of every hero whose kit a helper wrote (only K7 is left) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
 
 ### Models and Blender
 
@@ -100,13 +108,13 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| K1 Kiana: kit, move plan, references | RUNNING (helper-11, run 1) | Opus | new bodies `kianahi` (default) and `kianahi2`; the move tools must point at these |
+| K1 Kiana: kit, move plan, references | DONE (30 December, `docs/plans/kiana-moves.md`; moves are A64 to A71) | Opus | new bodies `kianahi` (default) and `kianahi2`; the move tools must point at these |
 | K2 Raiden Mei: kit, move plan, references | DONE (30 December, `docs/plans/raiden-mei-moves.md`; she joins the character list when her moves exist) | Opus | |
 | K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | DONE (30 December, `docs/plans/sonic-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | DONE (30 December) | Opus | |
 | K5 Kenshiro: kit, move plan, references | DONE (30 December, `docs/plans/kenshiro-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | DONE (joined) | Opus | plan `docs/plans/kurama-moves.md`; its moves are A57 to A63 |
-| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
+| K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | RUNNING (helper-11, run 1) | Opus | after K1 to K6 |
 
 ### Light work (5 helpers, shared with kit writing)
 
@@ -136,6 +144,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | READY | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9 |
 | L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | READY | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |
 | L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | READY | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time |
+| L41 Kiana: cut her voice lines ("Kiana's turn!" and the heavy's line not found yet), subtitles, small moments, look for move sounds | READY | Sonnet | plan `docs/plans/kiana-moves.md`, slice 9; nobody has listened to the cuts, music lies behind them |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |
 | L33 Spoken exchanges in the golden battle (plan row G53): a second hero answers in the opening, a hero answers the boss, all of it can be skipped | DONE (joined; nobody has listened to the timing) | Sonnet | done when: a strip shows each speaker's name, a test covers order and skipping; touches `battle.gd`, not `combatant_view.gd` |
 | L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | RUNNING (helper-2, run 1) | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
