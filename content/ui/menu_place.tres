@@ -11,7 +11,9 @@ spots = Dictionary[StringName, Vector4]({
 &"menu": Vector4(-0.7, 0.55, 4.5, 5.2),
 &"page": Vector4(0, 0.55, 4.5, 5.2),
 &"pick": Vector4(-0.29, 0.5, 5.3, 4),
-&"portrait": Vector4(-0.18, 0.95, 3.3, 4)
+&"portrait": Vector4(-0.18, 0.95, 3.3, 4),
+&"moves": Vector4(-0.5, 0.55, 4.5, 5.2),
+&"weapon": Vector4(0.25, 0.42, 1.6, -12)
 })
 fov = 28.0
 go_time = 0.5
