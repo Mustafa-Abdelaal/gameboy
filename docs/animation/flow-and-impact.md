@@ -100,6 +100,15 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A big head and huge gloves break human arm poses:** wrists at chest height put the gloves over his face. Aim the wrists low and by the other arm's elbow, hands turned back, fingers curled hard.
 - **Poses written as body directions and shares of hip height** move to any skin on the same skeleton unchanged.
 
+**Shirou's light, round two (30 December): from "it works" to one flowing move.** Same scripts.
+- **A camera that looks up at a tall boss sinks under the ground.** The rig pulls it 1.5 times as far from the point it looks at, downward too: grass floats and the floor is gone. Work out the key's height as `look - (look - metres) / 1.5` (`low()` in the build script).
+- **Two crossing blades only draw an X from behind (or in front of) the hero.** From the side they are one line. Freeze ON the crossed pose, hands above the shoulders, and open the arms only after the freeze.
+- **A dash needs steps, not a glide:** foot tables in metres from the body for the flights and in metres of ground for the landings, with 0.1 m of `up` in each flight. Let the last landing foot be the one the first cut turns over.
+- **No stall between two cuts:** the first cut's turn swings the other foot forward; when it lands the chest unwinds over it. Something always travels.
+- **A weapon the skin always carries is hidden with the `blade` cue `bare`** at frame 0; `leave` when he is home.
+- **Keep the move's camera until a few frames after the cut home** (last key at home + 4, `idle` shot the same frame): its keys hang on the body, so the picture cuts home with him. Ending earlier leaves an empty picture.
+- **A camera's `shake` amount is squared:** under 1.5 on tier `light` nothing is seen. 2.0 for a small cut, 2.4 on `heavy` plus a `jolt` for the last one.
+
 **Shirou's light, Kanshou and Bakuya (30 December): three cuts with two blades.** Scripts: `pipeline/shirou/light/build.py` (data) and `two_blades.gd` (clip).
 - **A big enemy's own weapon can hang in front of the hero.** The flame_reaver's sword swings to the hero's right side, more so with a `brace` cue. Do not flip the camera: swing it past the hero during the leap and film the cuts from 0.5 to 0.9 m BEHIND him, still at his side. The weapon then hangs beyond him.
 - **Ready-made hit sparks sit at 72% of the enemy's height,** on a 4 m boss that is above the picture. For blades use a small scene of your own with `attach = 1` and an offset at the height of the cut (`cut_spark`).
