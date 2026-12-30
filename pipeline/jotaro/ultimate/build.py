@@ -19,7 +19,7 @@ FIRST, BARRAGE, LAST = -76, [-56, -52, -48, -44, -40, -36, -32], 0
 RUNS, DRAWS_BACK, STAND_HOME = 30, 40, 66
 TIMELINE_FPS = 30  # the timeline alone counts 30: a companion's lines and clips only keep time in a timeline of 30 a second
 GAP = 4  # in timeline frames: the rule's nine hits run evenly; nobody sees them (shot-table.md, "Timing in the game")
-CAP, ENDS = 66, 100  # the cut to his hand at the cap, and back to the battle's own camera
+CAP, ENDS = 70, 102  # the cut to his hand at the cap, and back to the battle's own camera
 LATE = -8  # how many frames after card frame 0 the rule's last hit really comes; measured in the film
 
 # ------------------------------------------------------------------ the camera. key: (card frame, what it stands on and looks at, numbers, ease)
@@ -38,7 +38,9 @@ CAMERA = {
         (-131, HIS, dict(back=3.4, side=2.3, height=1.75, look_height=1.25, look_ahead=3.0, fov=48), LINEAR),
         (-130, FOE, dict(back=0.0, side=-3.5, height=1.35, look_height=1.15, look_ahead=1.35, fov=43), LINEAR),
         (-100, FOE, dict(back=0.0, side=-3.3, height=1.3, look_height=1.15, look_ahead=0.75, fov=42), OUT),
-        (-71, FOE, dict(back=0.0, side=-3.3, height=1.3, look_height=1.15, look_ahead=0.75, fov=42), LINEAR),
+        (-77, FOE, dict(back=0.0, side=-3.12, height=1.3, look_height=1.15, look_ahead=0.72, fov=42), LINEAR),
+        (-74, FOE, dict(back=0.0, side=-3.3, height=1.24, look_height=1.2, look_ahead=0.62, fov=43.5, roll_degrees=1.0), OUT),
+        (-71, FOE, dict(back=0.0, side=-3.2, height=1.3, look_height=1.15, look_ahead=0.72, fov=42), LINEAR),
         (-70, FOE, dict(back=0.0, side=-3.2, height=1.3, look_height=1.2, look_ahead=0.6, fov=34), LINEAR),
         (-31, FOE, dict(back=0.0, side=-3.2, height=1.3, look_height=1.2, look_ahead=0.6, fov=34), LINEAR),
         (-1, FOE, dict(back=0.0, side=-2.85, height=1.28, look_height=1.2, look_ahead=0.62, fov=34), IN_OUT),
@@ -50,8 +52,8 @@ CAMERA = {
     # time runs on: near the enemy as he is thrown, back to the battle's own view, then the cap from in front
     "jotaro_ult_runs": [
         (RUNS, HIS, dict(back=-4.6, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
-        (RUNS + 12, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
-        (RUNS + 34, HIS, dict(back=-1.4, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), IN_OUT),
+        (RUNS + 20, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
+        (RUNS + 38, HIS, dict(back=-1.4, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), IN_OUT),
         (CAP, HIS, dict(back=-1.2, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), LINEAR),
         (CAP + 1, HIS, dict(back=-2.2, side=1.45, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
         (ENDS, HIS, dict(back=-2.05, side=1.35, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
@@ -186,7 +188,7 @@ def smear():
 
 def blow_light():
     node("Lamp", "OmniLight3D", transform="Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.4, 0.7)", light_color="Color(0.8, 0.72, 1, 1)", light_energy=0.0, omni_range=4.0, light_specular=0.4)
-    track("Lamp:light_energy", 0, (0, 9.0), (3, 6.0), (7, 2.6), (40, 0))
+    track("Lamp:light_energy", 0, (0, 6.0), (3, 4.0), (7, 1.6), (40, 0))
     scene("blow_light", 40 / FPS)
 
 
@@ -210,17 +212,22 @@ def burst(card, size, palette, weight, offset):
     return card, dict(preset='&"ink_burst_near"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, on='&"floor"', offset="Vector3(%s, %s, %s)" % offset)
 
 
+def dust(card, size):
+    """Off the ground under the enemy: once as he is thrown, once where he comes down."""
+    return card, dict(preset='&"dust_puff"', palette='&"light"', size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"heavy"', on='&"floor"')
+
+
 # where each blow lands on the enemy's body: metres from the height of his fist (up, and toward the camera), so also on a boss of three metres, so the bursts hang beside each other
 SPOTS = [(0.24, 0.0), (-0.2, 0.05), (0.05, -0.05), (0.38, 0.05), (-0.36, 0.0), (0.2, 0.08), (-0.05, 0.0)]
 FIST, FRONT = 1.3, -0.3  # metres over the floor, and from the middle of the enemy toward the stand
 SCHEDULES = {
     "jotaro_ultimate_light": (SEEN, [shown(SEEN, "stand_light", (STOP + 8 - SEEN) / FPS, ACTOR)]),
     "jotaro_ultimate_world": (VEIL_FROM, [shown(VEIL_FROM, "world_stands", (VEIL_END - VEIL_FROM) / FPS, CAMERA_AT, (0, 0, -0.5))]),
-    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "M", "ink", "heavy", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
+    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "S", "ink", "heavy", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
                               + [e for i, (card, (up, near)) in enumerate(zip(BARRAGE, SPOTS))
                                  for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.25)))]
-                              + [burst(LAST, "L", "violet", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "L", "ink", "heavy", (-0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
-    "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5))]),
+                              + [burst(LAST, "L", "violet", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "XL", "ink", "light", (-0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
+    "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5)), dust(RUNS + 6, "L"), dust(RUNS + 30, "M")]),
 }
 
 
@@ -315,8 +322,8 @@ face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
 gust = lambda way, amount, frames, who=1: 'name = &"%s"\namount = %s\nwho = %d\nframes = %d' % (way, amount, who, frames // 2)
 half = lambda card: ("%.1f" % ((card - FIRST) / 2)).replace(".0", "")  # companion lines count 30 a second from the first hit
 ALLIES = "who = 0\nallies = true"
-STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 0.8" % half(-130),
-               "%s stay front_of_target 0.8" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
+STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 0.9" % half(-130),
+               "%s stay front_of_target 0.9" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
 CUES = [
     (BEGIN, "takeover", MOVE, ""), (BEGIN, "music", MOVE, name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.5", "back 0.3")' % ((RUNS - BEGIN) // 2)),
     (BEGIN, "clip", MOVE, name("custom/Jotaro_Ultimate_TheWorld")),
@@ -336,7 +343,7 @@ CUES = [
     # time runs on
     (RUNS, "world_stop", LAST_HIT, name("end")), (RUNS, "lights_up", FIRST_HIT, ""), (RUNS, "camera_move", LAST_HIT, name("jotaro_ult_runs")), (RUNS, "fx_schedule", LAST_HIT, name("jotaro_ultimate_runs")),
     (RUNS, "show", LAST_HIT, ALLIES), (RUNS, "sfx", LAST_HIT, name("jotaro_time_resume")), (RUNS, "sfx", LAST_HIT, name("hit_heavy_body")), (RUNS, "sfx", LAST_HIT, name("jotaro_punch_3")),
-    (RUNS, "react", LAST_HIT, name("launch")), (RUNS, "path", LAST_HIT, 'path = PackedStringArray("6 up 1.3 away 1.6 rise", "13 away 2.8 fall", "20 away 3.1", "33 home in_out")'),
+    (RUNS, "react", LAST_HIT, name("launch")), (RUNS, "path", LAST_HIT, 'path = PackedStringArray("7 up 1.5 away 2.2 rise", "15 away 4.4 fall", "20 away 4.9", "34 home in_out")'),
     (RUNS + 36, "react", LAST_HIT, name("get_up")), (RUNS, "gust", LAST_HIT, gust("away", 1.2, 40)),
     (ENDS, "return", LAST_HIT, ""), (ENDS, "camera_shot", LAST_HIT, name("idle")),
 ]

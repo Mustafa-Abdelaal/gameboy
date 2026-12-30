@@ -12,6 +12,28 @@ seconds = 0.4667
 attach = 5
 offset = Vector3(0, 0, -0.5)
 
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("entry")
+start = 0.1000
+preset = &"dust_puff"
+palette = &"light"
+size = &"L"
+direction = &"auto"
+at = "contact"
+weight = &"heavy"
+on = &"floor"
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("entry")
+start = 0.5000
+preset = &"dust_puff"
+palette = &"light"
+size = &"M"
+direction = &"auto"
+at = "contact"
+weight = &"heavy"
+on = &"floor"
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])

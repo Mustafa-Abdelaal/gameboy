@@ -21,7 +21,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 12
+frame = 20
 anchor = 0
 look_at = 1
 back = -4.5
@@ -37,7 +37,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 34
+frame = 38
 anchor = 0
 look_at = 1
 back = -1.4
@@ -53,7 +53,7 @@ ease = 5
 
 [sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 37
+frame = 41
 anchor = 0
 look_at = 1
 back = -1.2
@@ -69,7 +69,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_4"]
 script = ExtResource("2")
-frame = 37
+frame = 41
 anchor = 0
 look_at = 1
 back = -2.2
@@ -85,7 +85,7 @@ ease = 0
 
 [sub_resource type="Resource" id="key_5"]
 script = ExtResource("2")
-frame = 70
+frame = 72
 anchor = 0
 look_at = 1
 back = -2.05

@@ -151,7 +151,7 @@ script = ExtResource("3")
 frame = -80
 kind = &"companion"
 scope = 0
-path = PackedStringArray("-80 stay home", "-58 stay home clip StarPlatinum_TheWorld", "-27.5 rush front_of_target 1.9", "-27 go front_of_target 0.8", "-12 stay front_of_target 0.8", "58>71 go home")
+path = PackedStringArray("-80 stay home", "-58 stay home clip StarPlatinum_TheWorld", "-27.5 rush front_of_target 1.9", "-27 go front_of_target 0.9", "-12 stay front_of_target 0.9", "58>71 go home")
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
@@ -413,7 +413,7 @@ script = ExtResource("3")
 frame = 19
 kind = &"path"
 scope = 2
-path = PackedStringArray("6 up 1.3 away 1.6 rise", "13 away 2.8 fall", "20 away 3.1", "33 home in_out")
+path = PackedStringArray("7 up 1.5 away 2.2 rise", "15 away 4.4 fall", "20 away 4.9", "34 home in_out")
 
 [sub_resource type="Resource" id="cue_49"]
 script = ExtResource("3")
@@ -434,13 +434,13 @@ name = &"get_up"
 
 [sub_resource type="Resource" id="cue_51"]
 script = ExtResource("3")
-frame = 54
+frame = 55
 kind = &"return"
 scope = 2
 
 [sub_resource type="Resource" id="cue_52"]
 script = ExtResource("3")
-frame = 54
+frame = 55
 kind = &"camera_shot"
 scope = 2
 name = &"idle"
