@@ -17,8 +17,9 @@ LIGHT, STAND, HAND = -260, -236, -192
 STOP = -150
 FIRST, BARRAGE, LAST = -76, [-56, -52, -48, -44, -40, -36, -32], 0
 RUNS, DRAWS_BACK, STAND_HOME = 30, 40, 66
-GAP = 9  # the rule's nine hits run evenly; nobody sees them (shot-table.md, "Timing in the game")
-LATE = 0  # how many frames after card frame 0 the rule's last hit really comes; measured in the film
+TIMELINE_FPS = 30  # the timeline alone counts 30: a companion's lines and clips only keep time in a timeline of 30 a second
+GAP = 4  # in timeline frames: the rule's nine hits run evenly; nobody sees them (shot-table.md, "Timing in the game")
+LATE = -8  # how many frames after card frame 0 the rule's last hit really comes; measured in the film
 
 # ------------------------------------------------------------------ the camera. key: (card frame, what it stands on and looks at, numbers, ease)
 LINEAR, IN, OUT, IN_OUT = 0, 1, 2, 5
@@ -297,14 +298,13 @@ def rush_voice():
 MOVE, EACH, LAST_HIT, FIRST_HIT = 0, 1, 2, 3
 name = lambda n: 'name = &"%s"' % n
 face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
-gust = lambda way, amount, frames, who=1: 'name = &"%s"\namount = %s\nwho = %d\nframes = %d' % (way, amount, who, frames)
+gust = lambda way, amount, frames, who=1: 'name = &"%s"\namount = %s\nwho = %d\nframes = %d' % (way, amount, who, frames // 2)
 half = lambda card: ("%.1f" % ((card - FIRST) / 2)).replace(".0", "")  # companion lines count 30 a second from the first hit
 ALLIES = "who = 0\nallies = true"
-# the content check wants the first line's number equal to the cue's frame; the lines count 30 a second and the cue 60, so the first line simply begins too early
-STAND_LINES = ["%d stay home" % (STAND - FIRST), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 1.0" % half(-130),
+STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 1.0" % half(-130),
                "%s stay front_of_target 1.0" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
 CUES = [
-    (BEGIN, "takeover", MOVE, ""), (BEGIN, "music", MOVE, name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.5", "back 0.3")' % (RUNS - BEGIN)),
+    (BEGIN, "takeover", MOVE, ""), (BEGIN, "music", MOVE, name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.5", "back 0.3")' % ((RUNS - BEGIN) // 2)),
     (BEGIN, "clip", MOVE, name("custom/Jotaro_Ultimate_TheWorld")),
     (SEEN, "camera_move", MOVE, name("jotaro_ult")), (SEEN, "hide", MOVE, ALLIES), (SEEN, "fx_schedule", MOVE, name("jotaro_ultimate_light")),
     (SEEN, "face", MOVE, face("focused", "target")), (SEEN + 4, "sfx", MOVE, name("jotaro_vo_star_platinum")), (SEEN + 10, "gust", MOVE, gust("toward", 0.4, 40)),
@@ -322,7 +322,7 @@ CUES = [
     # time runs on
     (RUNS, "world_stop", LAST_HIT, name("end")), (RUNS, "lights_up", FIRST_HIT, ""), (RUNS, "camera_move", LAST_HIT, name("jotaro_ult_runs")), (RUNS, "fx_schedule", LAST_HIT, name("jotaro_ultimate_runs")),
     (RUNS, "show", LAST_HIT, ALLIES), (RUNS, "sfx", LAST_HIT, name("jotaro_time_resume")), (RUNS, "sfx", LAST_HIT, name("hit_heavy_body")), (RUNS, "sfx", LAST_HIT, name("jotaro_punch_3")),
-    (RUNS, "react", LAST_HIT, name("launch")), (RUNS, "path", LAST_HIT, 'path = PackedStringArray("12 up 1.3 away 1.6 rise", "26 away 2.8 fall", "40 away 3.1", "66 home in_out")'),
+    (RUNS, "react", LAST_HIT, name("launch")), (RUNS, "path", LAST_HIT, 'path = PackedStringArray("6 up 1.3 away 1.6 rise", "13 away 2.8 fall", "20 away 3.1", "33 home in_out")'),
     (RUNS + 36, "react", LAST_HIT, name("get_up")), (RUNS, "gust", LAST_HIT, gust("away", 1.2, 40)),
     (RUNS + 70, "return", LAST_HIT, ""), (RUNS + 70, "camera_shot", LAST_HIT, name("idle")),
 ]
@@ -334,14 +334,14 @@ def timeline():
     out = ['[gd_resource type="Resource" script_class="MoveTimeline" format=3]\n']
     out += ['[ext_resource type="Script" path="res://game/content_types/%s.gd" id="%d"]' % (s, i) for i, s in enumerate(["move_timeline", "timeline_beat", "timeline_cue"], 1)] + [""]
     for i, (n, a, b) in enumerate(BEATS):
-        out.append('[sub_resource type="Resource" id="beat_%d"]\nscript = ExtResource("2")\nname = &"%s"\nstart_frame = %d\nend_frame = %d\ncolor = Color(%s, 1)\n' % (i, n, a - BEGIN, b - BEGIN, COLORS[i % 6]))
+        out.append('[sub_resource type="Resource" id="beat_%d"]\nscript = ExtResource("2")\nname = &"%s"\nstart_frame = %d\nend_frame = %d\ncolor = Color(%s, 1)\n' % (i, n, (a - BEGIN) // 2, (b - BEGIN) // 2, COLORS[i % 6]))
     cues = sorted(CUES, key=lambda c: c[0])
     for i, (card, kind, scope, extra) in enumerate(cues):
         frame = card - LATE if scope == LAST_HIT else card - FIRST
-        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = %d\n%s' % (i, frame, kind, scope, extra + "\n" if extra else ""))
+        out.append('[sub_resource type="Resource" id="cue_%d"]\nscript = ExtResource("3")\nframe = %d\nkind = &"%s"\nscope = %d\n%s' % (i, frame // 2, kind, scope, extra + "\n" if extra else ""))
     refs = lambda word, n: ", ".join('SubResource("%s_%d")' % (word, i) for i in range(n))
     out.append('[resource]\nscript = ExtResource("1")\nid = &"jotaro_ultimate"\nfps = %d\ncontact_frame = %d\nfallback_hit_gap_frames = %d\nhits_in_turn = true\nhits_in_rounds = true\nno_impact_drawing = true\nbeats = Array[ExtResource("2")]([%s])\ncues = Array[ExtResource("3")]([%s])\n'
-               % (FPS, FIRST - BEGIN, GAP, refs("beat", len(BEATS)), refs("cue", len(cues))))
+               % (TIMELINE_FPS, (FIRST - BEGIN) // 2, GAP, refs("beat", len(BEATS)), refs("cue", len(cues))))
     write(SHOW / "timelines/jotaro_ultimate.tres", "\n".join(out))
 
 
