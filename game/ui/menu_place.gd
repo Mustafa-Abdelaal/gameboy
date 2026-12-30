@@ -30,6 +30,8 @@ var _camera := Camera3D.new()
 var _sky := MeshInstance3D.new()
 var _ground := MeshInstance3D.new()
 var _rim := DirectionalLight3D.new()
+var _word := Label3D.new()  # the big faint word, behind the heroes (GhostWord feeds it)
+var _word_owner: Node
 var _stands: Array[Stand] = []
 var _screen: Node
 var _orphaned := 0
@@ -102,6 +104,13 @@ func _build_world() -> void:
 	_viewport.add_child(_rim)
 	_camera.fov = _config.fov
 	_viewport.add_child(_camera)
+	_word.shaded = false
+	_word.outline_size = 0
+	_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_word.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_word.render_priority = Material.RENDER_PRIORITY_MIN + 3  # over sky, floor and shadows, under the heroes
+	_word.visible = false
+	_camera.add_child(_word)
 	var ball := SphereMesh.new()
 	ball.radius = _config.sky_metres
 	ball.height = _config.sky_metres * 2.0  # tune-ok
@@ -159,6 +168,9 @@ func _shadow_mesh() -> PlaneMesh:
 ## once when the place was resting. When the screen leaves and no other claims it, the place rests.
 func claim(screen: Node, spot: StringName, place: int) -> void:
 	_screen = screen
+	var ghost := screen.get_node_or_null("GhostWord") as GhostWord
+	if ghost != null:
+		ghost.place = self
 	screen.tree_exited.connect(_left.bind(screen), CONNECT_ONE_SHOT)
 	var time := next_time if next_time >= 0.0 else _config.go_time
 	next_time = -1.0
@@ -265,6 +277,30 @@ func turn(place: int, degrees: float) -> void:
 	_stands[place].pivot.rotation_degrees.y += degrees
 
 
+## Writes `text` behind the heroes, `from` naming who asks. Its baseline starts at `at` on the screen, `scale`
+## times the font's size, turned by `tilt` radians.
+func write_word(from: Node, text: String, font: Font, font_size: int, at: Vector2, scale: float, tilt: float,
+		color: Color) -> void:
+	_word_owner = from
+	var screen := _container.size
+	var metres := 2.0 * _config.word_metres * tan(deg_to_rad(_config.fov) / 2.0) / maxf(screen.y, 1.0)  # tune-ok
+	_word.text = text
+	_word.font = font
+	_word.font_size = font_size
+	_word.pixel_size = metres * scale
+	_word.offset = Vector2(0.0, -font.get_descent(font_size))
+	_word.position = Vector3((at.x - screen.x / 2.0) * metres, (screen.y / 2.0 - at.y) * metres,  # tune-ok
+			-_config.word_metres)
+	_word.rotation = Vector3(0.0, 0.0, tilt)
+	_word.modulate = color
+	_word.visible = not text.is_empty() and color.a > 0.0
+
+
+func erase_word(from: Node) -> void:
+	if _word_owner == from:
+		_word.visible = false
+
+
 ## The place steps back behind an open text (1 = as usual).
 func dim(share: float) -> void:
 	_dim_to = share
@@ -286,6 +322,7 @@ func _sleep() -> void:
 	_screen = null
 	for i in _stands.size():
 		clear(i)
+	_word.visible = false
 	visible = false
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_moved = 1.0
@@ -421,6 +458,11 @@ func _paint() -> void:
 	sky.set_shader_parameter(&"color_horizon", horizon)
 	sky.set_shader_parameter(&"stars", _config.stars)
 	sky.set_shader_parameter(&"clouds", _config.clouds)
+	sky.set_shader_parameter(&"star_size", _config.star_size)
+	sky.set_shader_parameter(&"star_share", _config.star_share)
+	sky.set_shader_parameter(&"star_vary", _config.star_vary)
+	sky.set_shader_parameter(&"mist", _config.mist)
+	sky.set_shader_parameter(&"mist_height", _config.mist_height)
 	sky.set_shader_parameter(&"color_cloud", _config.cloud_color)
 	sky.set_shader_parameter(&"color_light", _tint * _config.cloud_light_share)
 	sky.set_shader_parameter(&"cloud_speed", _config.cloud_speed)
@@ -429,7 +471,11 @@ func _paint() -> void:
 	var pool := _tint * _config.pool_share
 	pool.a = 1.0
 	var behind := _config.places[_config.hero_place] - Vector3(0.0, 0.0, _config.pool_behind)
-	ground.set_shader_parameter(&"color_ground", _config.floor_color)
+	var floor_color := _config.floor_color + _tint * _config.floor_tint_share
+	floor_color.a = 1.0
+	ground.set_shader_parameter(&"color_ground", floor_color)
+	ground.set_shader_parameter(&"far_from", _config.floor_fade_from)
+	ground.set_shader_parameter(&"far_to", _config.floor_fade_to)
 	ground.set_shader_parameter(&"color_far", horizon)
 	ground.set_shader_parameter(&"color_pool", pool)
 	ground.set_shader_parameter(&"pool_metres", _config.pool_metres)
