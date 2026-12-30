@@ -40,5 +40,5 @@ Two clocks, both 30 frames a second. FILM runs on in a freeze, BODY stands still
 
 Whole move: 98 frames, 3.3 s. Round one was a leap, a stall between the cuts and arms opened side by side.
 
-Changed while building (films 2 to 5): the enemy has no guard cue (a tall boss swung its own sword before him), and the camera passes
+Changed while building: the enemy has no guard cue (a tall boss swung its own sword before him), and the camera passes
 his side during the leap, so the cuts are filmed from slightly behind his right side and not from ahead of him.

@@ -97,6 +97,7 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A dash needs steps, not a glide:** foot tables in metres from the body for the flights and in metres of ground for the landings, with 0.1 m of `up` in each flight. Let the last landing foot be the one the first cut turns over.
 - **No stall between two cuts:** the first cut's turn swings the other foot forward; when it lands the chest unwinds over it. Something always travels.
 - **A weapon the skin always carries is hidden with the `blade` cue `bare`** at frame 0; `leave` when he is home.
+- **Keep the move's camera until a few frames after the cut home** (last key at home + 4, `idle` shot the same frame): its keys hang on the body, so the picture cuts home with him. Ending earlier leaves an empty picture.
 - **A camera's `shake` amount is squared:** under 1.5 on tier `light` nothing is seen. 2.0 for a small cut, 2.4 on `heavy` plus a `jolt` for the last one.
 
 **Shirou's light, Kanshou and Bakuya (30 December): three cuts with two blades.** Scripts: `pipeline/shirou/light/build.py` (data) and `two_blades.gd` (clip).
