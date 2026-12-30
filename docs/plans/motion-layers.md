@@ -134,6 +134,51 @@ Measure again with `pipeline/madara/cloth/cost.gd`.
 6. A script started with `--script` can't use the game's class names (the engine compiles it before the game's shared objects exist):
    `load()` what you need instead. See `pipeline/madara/cloth/cost.gd`.
 
+## The breathing layer (step MO4, 30 December)
+
+What it does: when a clip lets a hero stand still, his chest lifts and leans back a little, his shoulders rise and his upper back
+follows, once every three to four seconds. Over an idle his body also turns and leans very slowly, about a degree.
+Hips and legs are never touched. The arms and the head keep the direction the clip gives them, so a hand or a weapon tip only shifts by
+a few millimetres.
+
+**Where it sits.** `game/battle/breath_layer.gd`, a modifier (code that adjusts bones after the clip). It runs right after the fade between
+two clips and before the head turn, the grip and the cloth, so the cloth reacts to the breath. It moves only with the fighter's own clock:
+a hit freeze holds it, slow motion slows it. A defeated hero doesn't breathe.
+
+**All settings are in one file for all heroes**, `content/presentation/breath.tres` (what each means: `game/content_types/breath_data.gd`):
+
+| Setting | What it does |
+|---|---|
+| `skins` | The switch per clip: skin, clip name, strength. 0 = off, 1 = as written. A skin takes over the rows of its base skin |
+| `other_loops`, `other_moves` | Clips nobody listed: both 0, so a new hero gets nothing until somebody looks at him |
+| `pauses` | Seconds of a clip in which the layer stays silent, because the move has a breath of its own there |
+| `strength` | Everything at once. 0 = off for everybody |
+| `calm`, `posture`, `held` | The hand-made clips: breath over an idle, slow change of posture over an idle, breath over a held pose |
+| `still_speed`, `moving_speed` | In a move it only breathes while chest and arms are nearly still: fully below 12 degrees a second, not at all above 45 |
+| `fade_in`, `fade_out` | 0.5 and 0.25 seconds, so it never jumps |
+| `spread` | Each fighter breathes up to 10 percent faster or slower, so a team is never in step |
+
+**Who has it.** On: Archer's heavy (while he aims), Welt's light (the pose after the hits), Gintoki's light (the pose after the cut), Madara's entrance
+(the pose before he moves on), and Kenshiro's idle and victory, which hardly moved. Off everywhere else.
+
+**Who breathes already** (measured with `pipeline/breath/measure.gd`: how far the chest leans against the hips, in degrees).
+The original Star Rail idles: Archer 1.8, Gilgamesh 1.7, Mydei 1.4, Saber 0.9, Welt 0.6, Phainon 0.6. The same Mydei idle on Mash 1.4 and Shirou 1.0.
+Alice 2.1. Our own idles: Madara's three 4.6 to 7.0, Gintoki 9.7, Jotaro and Star Platinum 4.0, Kiana 4.0, Raiden Mei 4.0, La Signora and Raiden Shogun 2.5,
+Sonic and his skins 3.5, the first heroes on the practice doll 3.3 to 4.2. All Star Rail stun and ready loops too.
+Shirou's `Shirou_Idle_Traced` is nearly still (0.2) and could get it; it was left alone because his moves are being worked on.
+
+**What it costs.** Measured on Madara with `pipeline/breath/cost.gd`: 0.10 ms (thousandths of a second) per picture while it breathes, 0.03 ms while it waits.
+
+**Lessons for the next heroes.**
+
+1. Run `tools/heavy.sh tools/godot.sh headless --script res://pipeline/breath/measure.gd -- --skin=<skin>` first. "held" lists the poses a clip holds
+   and how far the chest still leans in them. Under about 1 degree for half a second or more: a row with 1.0 is worth trying. More: it breathes already.
+2. `--trace=<clip>` prints the speed every tenth of a second. Most of our own moves never hold still, so most need nothing. The layer isn't a cure for them.
+3. The importer gives nearly every body the same bone names, so two names per bone cover all heroes. A new skeleton with other names is
+   left alone without an error; add its names to the lists in the file.
+4. Leaning the chest back lowers the shoulders. They need about 4 degrees of lift to rise visibly; at 2 the two cancelled out.
+5. Films with and without: `tools/cloth_film.sh <out.avi> --hero=<hero> --clips=<clip>`, and the same with `--breath=0`.
+
 ## The steps
 
 | Step | What | Done when |
@@ -141,7 +186,7 @@ Measure again with `pipeline/madara/cloth/cost.gd`.
 | MO1 | Audit | Done: `docs/research/results/32-motion-layers-audit.md` |
 | MO2 | Madara: a plain test scene (idle, head turn, sudden stop, body turn; fixed camera, no effects), then tune his 22 chains in it, give his armour plates a small stiff swing, add the turn-speed limit, and compare 30, 60 and live | A film shows hair and capes lagging and settling with one small overshoot, nothing passes through his body, nothing flips, and the three speeds look the same |
 | MO3 | Done, see "The settings that came with Welt". The shared part: what happens between moves (settle, don't carry a wild swing over), a push that a move can give cloth (a blast, a landing), stiffness by bone length, tests. Then Welt as the second hero: his coat and hair, of which only one chain moves today | Welt works by editing his data file alone, and every existing test still passes |
-| MO4 | The breathing and posture layer as one modifier before the cloth step, with an off switch per move and per idle | A held pose in a move shows a breath that chest and shoulders share; Madara's idle doesn't breathe twice; a test covers the switch and the hit freeze |
+| MO4 | Done, see "The breathing layer". The breathing and posture layer as one modifier before the cloth step, with an off switch per move and per idle | A held pose in a move shows a breath that chest and shoulders share; Madara's idle doesn't breathe twice; a test covers the switch and the hit freeze |
 | MO5 | Review tools: plain film, contact sheet, matching before and after films | One command makes all of them for any move |
 | MO6 | Madara's light (the great fire) in four films: clip alone, plus springs, plus breathing, the full move | The four films sit side by side on the morning page |
 | MO7 | Every other hero, one row each: chains that are still rigid, then tuning. Golden battle heroes first (Archer, Alice), then Saber, Gilgamesh, Mydei, Phainon, Mash, Jotaro's coat and Star Platinum, Gintoki, Sonic | Each hero's plain film shows the layers working, and nothing broke in their moves |

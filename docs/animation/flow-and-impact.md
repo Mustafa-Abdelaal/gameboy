@@ -82,6 +82,10 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Breath in a held pose (all heroes)
+- A pose that stands dead still for half a second or more can get a breath without touching the clip: one row in `content/presentation/breath.tres`. Find the pose with `pipeline/breath/measure.gd`.
+- Don't add it to a clip that already breathes, or to one that never stops moving: two breaths at different speeds look like trembling.
+
 ### Alice, ultimate (last line)
 - A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
