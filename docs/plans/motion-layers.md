@@ -133,6 +133,12 @@ Measure again with `pipeline/madara/cloth/cost.gd`.
 5. Compare `--rate=60` with `30` and `jitter` once at the end. Welt trails equally far at all three; only at 30 his short hair stops without swinging past.
 6. A script started with `--script` can't use the game's class names (the engine compiles it before the game's shared objects exist):
    `load()` what you need instead. See `pipeline/madara/cloth/cost.gd`.
+7. **Alice (a calm hero, many thin chains).** Welt's four extra settings, and every chain stiffer: skirt 2.4 to 5.5, hair 2.2 (pigtails) to 4
+   (short locks), sleeves 6, long ribbons 1.1, drag 0.3 to 0.5. In the test stop she now swings 11 to 63 degrees (was 39 to 111), mostly
+   once past by 7 to 19 percent. A "rest" that stays the same whatever the stiffness means a body shape pushes the chain: her front and side
+   skirt pieces went from 12-13 to 6 degrees with `radius` 0.012 instead of 0.026.
+8. **Don't put `imported/...` clips in a film command.** `tools/heavy.sh` reads the word "import" as an import job, so the film runs on the
+   processor (very slow, no time limit). `--parts=idle` already shows the idle.
 
 ## The breathing layer (step MO4, 30 December)
 
