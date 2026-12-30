@@ -26,7 +26,7 @@ is FOR OWNER, DONE or LOCKED.
 | Item | State | Model | Needs |
 |---|---|---|---|
 | MO1 Audit of every hero's skeleton and of how clips are played | DONE (30 December, by reading files; nothing was run) | Sonnet | `docs/research/results/32-motion-layers-audit.md` |
-| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | READY | Opus | goes first |
+| MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | RUNNING (helper-1, run 1) | Opus | goes first |
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | READY | Opus | after MO2 |
 | MO4 Breathing and posture layer with an off switch per move | READY | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | READY | Opus | after MO4 and MO5 |
@@ -36,23 +36,28 @@ is FOR OWNER, DONE or LOCKED.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | READY | Opus | goes first (the owner named it) |
+| A25 Jotaro's ultimate, THE WORLD: his own animation in place of the stock one | RUNNING (helper-2, run 1) | Opus | goes first (the owner named it) |
 | A26 Jotaro's light, Star Platinum Strike (3 hits) | READY | Opus | after A25 (same hero) |
 | A27 Jotaro's heavy, ORA ORA ORA (10 quick hits and 1 huge one) | READY | Opus | after A26 |
-| A28 Shirou's light, Kanshou and Bakuya | READY | Opus | goes first for Shirou |
+| A28 Shirou's light, Kanshou and Bakuya | RUNNING (helper-3, run 1) | Opus | goes first for Shirou |
 | A29 Shirou's heavy after Trace On, Rho Aias (uses the flower shield model) | READY | Opus | after A28 |
 | A30 Shirou's ultimate, Unlimited Blade Works | READY | Opus | after A29 |
 | A31 Phainon: sword held backwards in his light; heavy looks wrong against big enemies | READY | Opus | when a place is free |
 | A32 Mydei's ultimate: low-resolution constructions, and the open hand that shows nothing | READY | Opus | when a place is free |
-| A33 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
+| A33 Gintoki's heavy, Kick and Send: both stand dead still after the second miss (cheapest and biggest gain) | READY | Opus | plan `docs/plans/gintoki-moves.md`, slice 5 |
+| A34 Gintoki's light, Vanish Cut: the click of the blade going home, then the cuts | READY | Opus | same plan, slice 4; not at the same time as A33 (same hero) |
+| A35 Gintoki's props: scooter, parfait and Jump magazine, then a prop that is carried upright and one that stands on the floor | READY | Sonnet | same plan, slices 1 and 2; slice 2 is shared battle code, one helper at a time |
+| A36 Gintoki's basic, One Cut, with the parfait | READY | Opus | same plan, slice 3; after A35 |
+| A37 Gintoki's ultimate, White Demon: sitting pose, ring of light, new shot card, then the move | READY | Opus | same plan, slices 6 to 8; after A35 |
+| A38 and up: the moves of every hero whose kit a helper wrote (K1 to K7) | READY when that hero's K row is joined | Opus | The coordinator adds one row per move then, basic first. This is the owner's order, not invented work |
 
 ### Models and Blender
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| M11 Hair and cloth bones for the rigid heroes: Shirou, then Jotaro's hair, then Kenshiro | READY | Opus | one hero at a time; not the same hero an animation helper is on |
-| M12 Faces for Mash's three other outfits | READY | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
-| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | READY | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
+| M11 Hair and cloth bones for the rigid heroes: Kenshiro first (Shirou and Jotaro have animation helpers now), then Shirou, then Jotaro's hair | RUNNING (helper-5, Kenshiro, run 1) | Opus | one hero at a time; not the same hero an animation helper is on |
+| M12 Faces for Mash's three other outfits | DONE (30 December; not yet seen talking in a battle) | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
+| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | RUNNING (helper-4, run 1) | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
 | M14 Raiden Mei: the new model, and Acheron from Star Rail as her skin | READY | Sonnet | `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
 | M15 Kurama: game-ready model | READY | Sonnet | `inbox/kurama/kurama.glb`; a big non-human body, so check what the pipeline can do first |
 
@@ -66,10 +71,10 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | Item | State | Model | Needs |
 |---|---|---|---|
 | K1 Kiana: kit, move plan, references | READY | Opus | |
-| K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | READY | Opus | |
-| K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | READY | Opus | |
-| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | READY | Opus | |
-| K5 Kenshiro: kit, move plan, references | READY | Opus | |
+| K2 Raiden Mei: kit, move plan, references (she has skins but no hero file yet) | RUNNING (helper-8, run 1) | Opus | |
+| K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | RUNNING (helper-9, run 1) | Opus | |
+| K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | DONE (30 December) | Opus | |
+| K5 Kenshiro: kit, move plan, references | RUNNING (helper-6, run 1) | Opus | |
 | K6 Kurama: kit, move plan, references (a model is in `inbox/kurama/`) | READY | Opus | |
 | K7 Raiden Shogun and La Signora: find out whether each is a hero of her own or another hero's skin; a hero of her own gets a kit | READY | Opus | after K1 to K6 |
 
@@ -77,15 +82,15 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY | Opus | goes first |
-| U8 Keyboard and gamepad through every screen; every press answers | READY | Sonnet | beside U1 |
+| U1 Menu and battle-screen audit against Star Rail and Naruto Storm | READY for run 2: list joined (`docs/plans/ui-feel.md`), films of today's build still missing | Sonnet | run 2 after U8: import, film with the new options of `tools/capture/menu_film.gd`, correct list and pictures; Linux Godot only, `--squad` overwrites the saved team |
+| U8 Keyboard and gamepad through every screen; every press answers | RUNNING (helper-10, run 1) | Sonnet | beside U1 |
 | U2 Shared look and screen-to-screen transitions (from U1's list) | READY | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | READY | Sonnet | after U2 |
 | U4 Team select | READY | Sonnet | after U2 |
 | U5 Collection | READY | Sonnet | after U2 |
 | U6 Options and pause | READY | Sonnet | after U2 |
 | U7 Battle display, wave plates, win and defeat screens | READY | Sonnet | after U2 |
-| MO5 Review tools: plain film, contact sheet, matching before and after films | READY | Sonnet | can start at once |
+| MO5 Review tools: plain film, contact sheet, matching before and after films | RUNNING (helper-7, run 1) | Sonnet | can start at once |
 | L20 Alice's three notes from the owner (music earlier in her ultimate, the unheard last line, the joke only once a battle) | READY | Sonnet | |
 | L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | READY | Sonnet | |
 | L22 Sounds nobody has listened to: let Gemini listen, fix late or piling-up ones, find the pistol reload | READY | Sonnet | |
