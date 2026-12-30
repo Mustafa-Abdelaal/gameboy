@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_d4y01"]
+
+[resource]
+script = ExtResource("1_d4y01")
+id = &"raidenmei2"
+model_scene = "res://assets/characters/raidenmei2/raidenmei2_model.tscn"
+height = 1.8
+hips_height = 1.04
+hip_joint_height = 0.99
+ankle_height = 0.3
+leg_length = 0.6910000000000001
+arm_length = 0.353
+hand_length = 0.135
+shoulder_width = 0.264
+hip_width = 0.14400000000000002
+torso_length = 0.45
+head_height = 0.31
+floor_offset = 0.212
+body_type = &"slim"

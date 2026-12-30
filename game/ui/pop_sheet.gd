@@ -12,6 +12,21 @@ var _content: Control  # moves and fades in with the sheet
 var _opened := 0.0  # 0 to 1
 var _leaving := false
 var _tall := 0.0  # the content's height
+var _blur := ColorRect.new()
+
+
+func _init() -> void:
+	var style := UiStyle.get_style()
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://game/ui/screen_blur.gdshader")
+	for pair: Array in [["level", style.blur_level], ["spread", style.blur_spread], ["tint", style.bg_top],
+			["mix_share", style.blur_mix], ["amount", 0.0]]:
+		material.set_shader_parameter(pair[0], pair[1])
+	_blur.material = material
+	_blur.show_behind_parent = true  # the shape and its lines are drawn over it
+	_blur.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_blur.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_blur)
 
 
 ## A sheet under `content`, which must be a child of a container or stand still itself.
@@ -87,8 +102,7 @@ func _side_width() -> float:
 func _draw() -> void:
 	var style := UiStyle.get_style()
 	var eased := _eased()
-	var dim := style.dialog_dim if _shape == Shape.BAND else style.dialog_side_dim
-	draw_rect(Rect2(Vector2.ZERO, size), Color(dim, dim.a * eased))
+	(_blur.material as ShaderMaterial).set_shader_parameter(&"amount", clampf(eased, 0.0, 1.0))
 	if _shape == Shape.BAND:
 		_draw_band(style, eased)
 	else:

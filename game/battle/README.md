@@ -22,6 +22,10 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
   plays n actions by itself, sped up by `autoplay_time_scale`, then emits `autoplay_finished`.
   Restarts bump a generation counter so animations of the old battle stop.
 
+### Breath and posture (`breath_layer.gd`)
+- `BreathLayer` lays a small breath on top of a clip: over an idle, or in a move while the clip holds a pose. Which clips get it, and all numbers:
+  `content/presentation/breath.tres` (`BreathData`); a clip nobody listed gets nothing. How to choose: `docs/plans/motion-layers.md`, "The breathing layer".
+
 ### The start of a wave (`battle_entry.gd`)
 - `BattleEntry` writes the whole start of a wave on battle.gd's one `_opening` tween, so one key or click ends all of
   it (`skip_opening()`), and `_stop_move()` clears it. Numbers and texts: `content/presentation/transitions.tres`.

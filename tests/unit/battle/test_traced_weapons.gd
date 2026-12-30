@@ -114,3 +114,18 @@ func test_a_hero_without_a_pair_has_no_blades() -> void:
 	var view := _view("welt")
 	assert_bool(view.play_blades(&"trace", 0.0)).is_false()
 	assert_object(view._traced).is_null()
+
+
+func test_only_a_look_with_a_shade_colour_changes_the_dark_side() -> void:
+	for hero: String in ["shirou", "archer"]:
+		var view := _view(hero)
+		view.play_blades(&"trace", 0.0)
+		var look := view._traced.pair.look
+		var metal: MeshInstance3D = view._traced._blades[RIGHT].metal[0]
+		var shade: Variant = (metal.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter(&"shade_color")
+		if look.shade_color.a > 0.0:
+			assert_that(shade).is_equal(look.shade_color)
+		else:
+			assert_that(shade).is_null()  # the shader's own tone
+		assert_bool(look.shade_color.a > 0.0).is_equal(hero == "shirou")
+		view.end_body_cues()

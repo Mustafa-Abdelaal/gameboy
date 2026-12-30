@@ -1,0 +1,244 @@
+[gd_resource type="Resource" script_class="SceneFxLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_01.obj" id="m0"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_02.obj" id="m1"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_03.obj" id="m2"]
+[ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_04.obj" id="m3"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_05.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_07.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Lightning_03.png" id="t2"]
+
+[sub_resource type="Resource" id="l0"]
+script = ExtResource("layer")
+name = &"bolt_0"
+mesh = ExtResource("m1")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.7, 1, 0.93, 1)
+brightness = 6.5
+size_start = 0.303
+size_end = 0.303
+delay = 0.0000
+life = 0.0918
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.0, 81.5, 13.8)
+offset = Vector3(0.032, 0.003, -0.043)
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("layer")
+name = &"bolt_1"
+mesh = ExtResource("m1")
+texture = ExtResource("t2")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.12, 0.85, 0.68, 1)
+brightness = 6.0
+size_start = 0.313
+size_end = 0.313
+delay = 0.0350
+life = 0.0775
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.0, 146.5, -43.0)
+offset = Vector3(-0.010, 0.174, 0.024)
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("layer")
+name = &"bolt_2"
+mesh = ExtResource("m1")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.7, 1, 0.93, 1)
+brightness = 6.5
+size_start = 0.445
+size_end = 0.445
+delay = 0.0700
+life = 0.1062
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 220.5, 41.8)
+offset = Vector3(-0.006, 0.000, 0.052)
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("layer")
+name = &"bolt_3"
+mesh = ExtResource("m2")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.12, 0.85, 0.68, 1)
+brightness = 6.0
+size_start = 0.337
+size_end = 0.337
+delay = 0.1050
+life = 0.0908
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 261.2, 7.6)
+offset = Vector3(0.046, 0.001, -0.052)
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("layer")
+name = &"bolt_4"
+mesh = ExtResource("m3")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.7, 1, 0.93, 1)
+brightness = 6.5
+size_start = 0.366
+size_end = 0.366
+delay = 0.1400
+life = 0.0849
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 287.1, 33.7)
+offset = Vector3(-0.014, 0.076, 0.021)
+
+[sub_resource type="Resource" id="l5"]
+script = ExtResource("layer")
+name = &"bolt_5"
+mesh = ExtResource("m2")
+texture = ExtResource("t2")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.12, 0.85, 0.68, 1)
+brightness = 6.0
+size_start = 0.326
+size_end = 0.326
+delay = 0.1750
+life = 0.0776
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 340.1, -27.8)
+offset = Vector3(-0.053, 0.191, -0.017)
+
+[sub_resource type="Resource" id="l6"]
+script = ExtResource("layer")
+name = &"bolt_6"
+mesh = ExtResource("m3")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.7, 1, 0.93, 1)
+brightness = 6.5
+size_start = 0.419
+size_end = 0.419
+delay = 0.2100
+life = 0.0743
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.0, 261.7, 2.1)
+offset = Vector3(0.005, 0.062, -0.009)
+
+[sub_resource type="Resource" id="l7"]
+script = ExtResource("layer")
+name = &"bolt_7"
+mesh = ExtResource("m1")
+texture = ExtResource("t1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.12, 0.85, 0.68, 1)
+brightness = 6.0
+size_start = 0.414
+size_end = 0.414
+delay = 0.2450
+life = 0.1046
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 168.3, -26.4)
+offset = Vector3(-0.056, 0.059, 0.022)
+
+[sub_resource type="Resource" id="l8"]
+script = ExtResource("layer")
+name = &"bolt_8"
+mesh = ExtResource("m1")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.7, 1, 0.93, 1)
+brightness = 6.5
+size_start = 0.33
+size_end = 0.33
+delay = 0.2800
+life = 0.1032
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(0.0, 233.4, -4.5)
+offset = Vector3(0.021, -0.029, -0.012)
+
+[sub_resource type="Resource" id="l9"]
+script = ExtResource("layer")
+name = &"bolt_9"
+mesh = ExtResource("m1")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.12, 0.85, 0.68, 1)
+brightness = 6.0
+size_start = 0.391
+size_end = 0.391
+delay = 0.3150
+life = 0.0969
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 313.6, 10.7)
+offset = Vector3(-0.006, -0.012, 0.032)
+
+[sub_resource type="Resource" id="l10"]
+script = ExtResource("layer")
+name = &"bolt_10"
+mesh = ExtResource("m0")
+texture = ExtResource("t0")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.7, 1, 0.93, 1)
+brightness = 6.5
+size_start = 0.314
+size_end = 0.314
+delay = 0.3500
+life = 0.0880
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 340.7, -1.8)
+offset = Vector3(0.028, 0.149, -0.013)
+
+[sub_resource type="Resource" id="l11"]
+script = ExtResource("layer")
+name = &"bolt_11"
+mesh = ExtResource("m0")
+texture = ExtResource("t1")
+shape = 2
+texture_channel = 1
+billboard = false
+color = Color(0.12, 0.85, 0.68, 1)
+brightness = 6.0
+size_start = 0.433
+size_end = 0.433
+delay = 0.3850
+life = 0.0796
+peak = 0.2
+hold_until = 0.6
+rotation_degrees = Vector3(180.0, 207.1, 43.3)
+offset = Vector3(-0.015, -0.028, -0.020)
+
+[resource]
+script = ExtResource("look")
+id = &"shirou_trace_arcs"
+layers = Array[ExtResource("layer")]([SubResource("l0"), SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5"), SubResource("l6"), SubResource("l7"), SubResource("l8"), SubResource("l9"), SubResource("l10"), SubResource("l11")])
