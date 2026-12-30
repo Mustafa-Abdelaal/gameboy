@@ -82,6 +82,11 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+**Alice's stun from Saber's clips (30 December).** Film: `reports/morning/2026-12-31/alice_stun/`; redo: `pipeline/alice/stun/build.sh`.
+- A woman's Star Rail clips fit her well, but the **recovery ends in the source hero's battle stance** (Saber holds her sword arm straight out). Ease its end into our hero's own idle pose, arms first (`pipeline/alice/stun/finish.gd`).
+- Saber's model already has our bone names: import its exported clips with `--source-profile saber` and **no** `--bonemap`.
+- No enemy can stun a hero yet. `pipeline/alice/stun/film.gd` films it in a real battle by calling `begin_stagger()` and `end_stagger()`; judge jumps from the pictures, not from bone positions (those miss the game's smoothing).
+
 ### Alice, ultimate (last line)
 - A spoken line needs the air: a sound that starts on the same frame covers it, even with the music turned down. Film with sound and compare the line's level with what plays under it; aim for 6 dB or more on the syllables.
 
