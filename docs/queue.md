@@ -46,7 +46,7 @@ is FOR OWNER, DONE or LOCKED.
 | A32 Mydei's ultimate: low-resolution constructions, and the open hand that shows nothing | READY | Opus | when a place is free |
 | A33 Gintoki's heavy, Kick and Send: both stand dead still after the second miss (cheapest and biggest gain) | READY | Opus | plan `docs/plans/gintoki-moves.md`, slice 5 |
 | A34 Gintoki's light, Vanish Cut: the click of the blade going home, then the cuts | READY | Opus | same plan, slice 4; not at the same time as A33 (same hero) |
-| A35 Gintoki's props: scooter, parfait and Jump magazine, then a prop that is carried upright and one that stands on the floor | READY | Sonnet | same plan, slices 1 and 2; slice 2 is shared battle code, one helper at a time |
+| A35 Gintoki's props: scooter, parfait and Jump magazine, then a prop that is carried upright and one that stands on the floor | RUNNING (helper-9: slice 1, the three props; slice 2 still to do) | Sonnet | same plan, slices 1 and 2; slice 2 is shared battle code, one helper at a time |
 | A36 Gintoki's basic, One Cut, with the parfait | READY | Opus | same plan, slice 3; after A35 |
 | A37 Gintoki's ultimate, White Demon: sitting pose, ring of light, new shot card, then the move | READY | Opus | same plan, slices 6 to 8; after A35 |
 | A38 A second model in the middle of a move (Sonic's ball and gold Sonic) | READY | Opus | plan `docs/plans/sonic-moves.md`, slice 2; shared battle code, one helper at a time |
@@ -133,7 +133,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L21 Splash screen for Mash (the owner: every hero needs one like Welt's), and three candidate pictures for Jotaro's for the owner to pick from | RUNNING (helper-8, run 1) | Sonnet | |
 | L22 Sounds nobody has listened to (and the whole fight's loudness, plan row G67): let Gemini listen, fix late or piling-up ones, find the pistol reload | FOR OWNER (joined, listen to it) | Sonnet | result: `docs/research/results/34-battle-sound-check.md` |
 | L23 Measure the drawing speed in a battle: sharper picture, Madara's meteors, Mash's castle | READY | Sonnet | at night, the graphics card is free |
-| L24 Mouths that move for Mydei, Gintoki and Jotaro | RUNNING (Mydei and Gintoki joined 30 Dec; helper-9: Jotaro, before A25's run 2) | Sonnet | |
+| L24 Mouths that move for Mydei, Gintoki and Jotaro | DONE (joined 30 Dec: Mydei, Gintoki, Jotaro) | Sonnet | |
 | L25 Clean loop points for the two battle tracks (plan row G67). Second music for the boss's second half: it looks built already; confirm by ear and close it | FOR OWNER (joined, listen to where the music restarts) | Sonnet | with L22 |
 | L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | DONE (joined) | Sonnet | only the shader check was a real fault; the full check now compiles all 217 shaders |
 | L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | DONE (joined; the muffled hit is in, the music drop already was) | Sonnet | |
@@ -150,7 +150,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L34 Welt and Archer run in at the start and strike their own victory pose (plan row G50) | RUNNING (helper-2, run 1) | Sonnet | needs films, so it takes an animation place; done when: a strip per hero shows the run-in and the pose with the weapon in the hand |
 | L35 Alice's stun and getting back up from a woman's clips, not Welt's (plan row G82) | READY | Sonnet | needs films; done when: a strip shows stun, loop and recovery with no broken pose |
 | L26 An ultimate pressed on an enemy's turn: film it and look | DONE (joined; no fault found) | Sonnet | pictures `docs/art/captures/ult-on-enemy-turn-*.png` |
-| L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md` | READY | Sonnet | last, when the night's work is joined |
+| L27 Bring the stale pages up to date: `docs/STATE.md`, `docs/plans/jotaro-moves.md`, `docs/plans/mash-moves.md`, the ticks in `golden-stage.md`, and `docs/plans/living-faces.md` (Jotaro's mouth moves too now) | READY | Sonnet | last, when the night's work is joined |
 
 ### Details for the new rows
 
