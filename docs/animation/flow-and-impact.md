@@ -87,6 +87,10 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 Write only what the next hero can use: what was tried, what it did to the picture, the setting or file that did it.
 
+**Sonic's waiting clips (30 December).** `pipeline/sonic/make_idles.gd` writes both from the rest pose.
+- **A big head and huge gloves break human arm poses:** wrists at chest height put the gloves over his face. Aim the wrists low and by the other arm's elbow, hands turned back, fingers curled hard.
+- **Poses written as body directions and shares of hip height** move to any skin on the same skeleton unchanged.
+
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
 - **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally); its sound sits in the same scene. If it ends in a lasting shield mark, use `game/battle/mark_arrival.gd`: it hides the mark until the big line has shrunk onto it, so nobody ever wears two shapes.
 - **Tall and calm comes from the idle, not from a block stance.** Every stock block stance is a crouch, also when it is lifted. Take the idle, let a weight list raise the hips 4 cm, and lay the feet of one step on it with `pipeline/mash/heavy/step.gd` (the timeline's `path` cue carries the body).

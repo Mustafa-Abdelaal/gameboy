@@ -3,13 +3,21 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/sonic/sonic_model.tscn" id="m"]
 
+[ext_resource type="Script" path="res://game/content_types/idle_variation.gd" id="idle_var"]
+
+[sub_resource type="Resource" id="idle_impatient"]
+script = ExtResource("idle_var")
+clip = &"custom/Sonic_Idle_Impatient"
+
 [resource]
 script = ExtResource("script")
 id = &"sonic_default"
 display_name = "Sonic (Default)"
 model_scene = ExtResource("m")
 tint_model = false
-anim_idle = &"custom/Idle"
+anim_idle = &"custom/Sonic_Idle_Bounce"
+idle_variations = Array[ExtResource("idle_var")]([SubResource("idle_impatient")])
+idle_variation_every = Vector2(7, 14)
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"

@@ -126,7 +126,9 @@ and goes through once more.
 A light bounce on his feet. Now and then: arms crossed, foot tapping, a look over his shoulder. Two clips: the bounce, and the
 impatient one as an idle variation (something a fighter does now and then while he waits; the game has these already).
 **Look at:** `clips/frontiers_idles.mp4` 0:34 to 0:52, `clips/soniccd_outta_here.mp4`, `stills/idle_looks_back.jpg`.
-The stand-in for now is the old `Idle` clip.
+Built 30 December: `custom/Sonic_Idle_Bounce` (2.4 s loop) is how he waits, and `custom/Sonic_Idle_Impatient` (6 s) plays every
+7 to 14 s. Both are written by `pipeline/sonic/make_idles.gd` (shots in `pipeline/sonic/idle_shots.md`), and Super Sonic plays the
+same clips. Running `tools/pipeline.sh idle sonic` again sets his idle back to the Mixamo stand-in: put the bounce back after it.
 
 ## What the game cannot do yet
 
@@ -146,8 +148,11 @@ The stand-in for now is the old `Idle` clip.
 
 1. **Real Shadow and Super Shadow.** The two skins with those names are rough copies of Sonic himself (details in the design file).
    Until they are replaced they stay off his list of skins.
-2. **Nose and mouths** of all Sonic models: the nose is a long black rod, and both mouths show at once.
-3. **A waiting pose the move tools can start from** (`tools/pipeline.sh idle sonic`).
+2. ~~Nose and mouths~~ fixed 30 December for blue and Super Sonic. The rip's face pieces are unposed (the game's face animation
+   places them): `pipeline/sonic/repair.py` pushes the noses back, and the model setting `model_fixes.hide` keeps the right-side
+   mouth hidden (`MouthR`, a spare that can be shown instead). The two false Shadow skins have no separate mouth pieces and were
+   not changed.
+3. ~~A waiting pose the move tools can start from~~ done: `tools/pipeline.sh idle sonic` is accepted.
 
 ## Voices
 
