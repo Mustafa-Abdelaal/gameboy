@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/ink.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/snap.tres" id="snap"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_mid.tres" id="erode_mid"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/blunt_star.png" id="blunt_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/blow.tres" id="blow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/erode_end.tres" id="erode_end"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/heat_hold.tres" id="heat_hold"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/blunt_wedges.png" id="blunt_wedges"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/reveal_fast.tres" id="reveal_fast"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/quick.tres" id="quick"]
+
+[sub_resource type="Resource" id="star_edge"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"star_edge"
+texture = ExtResource("blunt_star")
+delay = 0
+life = 0.16667
+size_start = 0
+size_end = 1.32
+size_curve = ExtResource("blow")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.1
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+redraw_seconds = 0.0
+boil = 0.0
+follows_aim = true
+draw_order = 0
+pull = 0.5
+additive = false
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"deep"
+
+[sub_resource type="Resource" id="wedges_edge"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"wedges_edge"
+texture = ExtResource("blunt_wedges")
+delay = 0.01667
+life = 0.15
+size_start = 0.95
+size_end = 1.62
+size_curve = ExtResource("snap")
+reveal_curve = ExtResource("reveal_fast")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.95
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+follows_aim = true
+draw_order = 0
+pull = 0.5
+additive = false
+tone_low = &"deep"
+tone_mid = &"deep"
+tone_high = &"deep"
+
+[sub_resource type="Resource" id="star"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"star"
+texture = ExtResource("blunt_star")
+delay = 0
+life = 0.15
+size_start = 0
+size_end = 1.0
+size_curve = ExtResource("blow")
+erode_curve = ExtResource("erode_end")
+erode_by_order = 0.1
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+redraw_seconds = 0.0
+boil = 0.0
+follows_aim = true
+draw_order = 1
+pull = 0.5
+additive = false
+
+[sub_resource type="Resource" id="wedges"]
+script = ExtResource("ramp")
+kind = 0
+noise = ExtResource("chunky_noise")
+name = &"wedges"
+texture = ExtResource("blunt_wedges")
+delay = 0.01667
+life = 0.13333
+size_start = 0.8
+size_end = 1.36
+size_curve = ExtResource("snap")
+reveal_curve = ExtResource("reveal_fast")
+erode_curve = ExtResource("erode_mid")
+erode_by_order = 0.95
+erode_rim = 0
+heat_curve = ExtResource("heat_hold")
+follows_aim = true
+draw_order = 1
+pull = 0.5
+additive = false
+
+[sub_resource type="Resource" id="lamp"]
+script = ExtResource("ramp")
+name = &"lamp"
+kind = 5
+delay = 0.00833
+life = 0.08333
+size_start = 2.0
+size_end = 2.0
+strength_curve = ExtResource("quick")
+lamp_energy = 2.2
+additive = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"ink_burst_near"
+scale = 0.34
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("star_edge"), SubResource("wedges_edge"), SubResource("star"), SubResource("wedges"), SubResource("lamp")])
+
+[resource]
+script = ExtResource("preset")
+id = &"ink_burst_near"
+use_for = "A bare fist lands, drawn like a manga: a small white star with a dark outline and a short white light. No ring, no chips, no dust. Use it with the palette ink."
+look = SubResource("the_look")
+place = 4
+lead_frames = 0
+fly_frames = 0
+stays = true

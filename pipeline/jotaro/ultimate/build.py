@@ -36,9 +36,9 @@ CAMERA = {
         (-181, HIS, dict(back=-2.35, side=1.6, height=1.5, look_height=1.48, look_ahead=-0.2, fov=33), LINEAR),
         (-180, HIS, dict(back=3.4, side=2.3, height=1.75, look_height=1.25, look_ahead=3.0, fov=48), LINEAR),
         (-131, HIS, dict(back=3.4, side=2.3, height=1.75, look_height=1.25, look_ahead=3.0, fov=48), LINEAR),
-        (-130, FOE, dict(back=0.0, side=-4.3, height=1.35, look_height=1.15, look_ahead=1.35, fov=36), LINEAR),
-        (-100, FOE, dict(back=0.0, side=-4.0, height=1.3, look_height=1.15, look_ahead=0.75, fov=36), OUT),
-        (-71, FOE, dict(back=0.0, side=-4.0, height=1.3, look_height=1.15, look_ahead=0.75, fov=36), LINEAR),
+        (-130, FOE, dict(back=0.0, side=-3.5, height=1.35, look_height=1.15, look_ahead=1.35, fov=43), LINEAR),
+        (-100, FOE, dict(back=0.0, side=-3.3, height=1.3, look_height=1.15, look_ahead=0.75, fov=42), OUT),
+        (-71, FOE, dict(back=0.0, side=-3.3, height=1.3, look_height=1.15, look_ahead=0.75, fov=42), LINEAR),
         (-70, FOE, dict(back=0.0, side=-3.2, height=1.3, look_height=1.2, look_ahead=0.6, fov=34), LINEAR),
         (-31, FOE, dict(back=0.0, side=-3.2, height=1.3, look_height=1.2, look_ahead=0.6, fov=34), LINEAR),
         (-1, FOE, dict(back=0.0, side=-2.85, height=1.28, look_height=1.2, look_ahead=0.62, fov=34), IN_OUT),
@@ -50,9 +50,9 @@ CAMERA = {
     # time runs on: near the enemy as he is thrown, back to the battle's own view, then the cap from in front
     "jotaro_ult_runs": [
         (RUNS, HIS, dict(back=-4.6, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
-        (RUNS + 5, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
-        (RUNS + 30, HIS, dict(back=1.6, side=2.3, height=1.75, look_height=1.2, look_share=0.8, fov=44), IN_OUT),
-        (CAP, HIS, dict(back=1.9, side=2.3, height=1.75, look_height=1.2, look_share=0.8, fov=44), LINEAR),
+        (RUNS + 12, HIS, dict(back=-4.5, side=2.3, height=1.5, look_height=1.2, look_share=1.0, look_ahead=0.3, fov=42), LINEAR),
+        (RUNS + 34, HIS, dict(back=-1.4, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), IN_OUT),
+        (CAP, HIS, dict(back=-1.2, side=2.3, height=1.7, look_height=1.2, look_share=0.95, fov=44), LINEAR),
         (CAP + 1, HIS, dict(back=-2.2, side=1.45, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), LINEAR),
         (ENDS, HIS, dict(back=-2.05, side=1.35, height=1.55, look_height=1.56, look_ahead=-0.15, fov=30), OUT),
     ],
@@ -161,7 +161,7 @@ RING_1, RING_2 = (0.42, 0.33), (0.6, 0.47)  # on the picture: the stand's raised
 def runs():
     p = sheet()
     track(p + "negative", 0, (0, 0.8), (3, 0.6), (6, 0))
-    track(p + "white", 0, (0, 0.1), (2, 0.35), (4, 0.95), (9, 0.8), (26, 0))
+    track(p + "white", 0, (0, 0.1), (2, 0.35), (4, 0.95), (7, 0.6), (15, 0))
     track(p + "ring_at", 0, (0, "Vector2(0.5, 0.45)"), jump=True)
     track(p + "ring_radius", 0, (0, 0.05), (8, 0.35), (26, 1.2))
     track(p + "ring_bend", 0, (0, 0.05), (8, 0.045), (26, 0))
@@ -198,20 +198,28 @@ def shown(card, name, seconds, attach, offset=(0, 0, 0)):
     return card, dict(scene=name, seconds="%.4f" % seconds, attach=attach, offset="Vector3(%s, %s, %s)" % offset)
 
 
-def burst(card, size, palette, weight, offset, scale):
-    """The sizes are made for the battle's far camera; this one stands three metres away, and a burst hangs for a second."""
-    return card, dict(scale=scale, preset='&"ink_burst"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, offset="Vector3(%s, %s, %s)" % offset)
+NEAR = 0.34  # the ready-made burst is drawn for the battle's far camera; these hang for a second, three metres away
 
 
-# where each blow lands on the enemy's body: metres from the middle of its chest (up, and toward the camera), so the bursts hang beside each other
+def near_burst():
+    text = (SHOW / "fx_presets/ink_burst.tres").read_text().replace('id = &"ink_burst"', 'id = &"ink_burst_near"')
+    write(SHOW / "fx_presets/ink_burst_near.tres", re.sub(r'(script = ExtResource\("look"\)\nid = [^\n]*\n)', r"\g<1>scale = %s\n" % NEAR, text, count=1))
+
+
+def burst(card, size, palette, weight, offset):
+    return card, dict(preset='&"ink_burst_near"', palette='&"%s"' % palette, size='&"%s"' % size, direction='&"auto"', at='"contact"', weight='&"%s"' % weight, on='&"feet"', offset="Vector3(%s, %s, %s)" % offset)
+
+
+# where each blow lands on the enemy's body: metres from the height of his fist (up, and toward the camera), so also on a boss of three metres, so the bursts hang beside each other
 SPOTS = [(0.24, 0.0), (-0.2, 0.05), (0.05, -0.05), (0.38, 0.05), (-0.36, 0.0), (0.2, 0.08), (-0.05, 0.0)]
+FIST, FRONT = 1.3, -0.3  # metres over the floor, and from the middle of the enemy toward the stand
 SCHEDULES = {
     "jotaro_ultimate_light": (SEEN, [shown(SEEN, "stand_light", (STOP + 8 - SEEN) / FPS, ACTOR)]),
     "jotaro_ultimate_world": (VEIL_FROM, [shown(VEIL_FROM, "world_stands", (VEIL_END - VEIL_FROM) / FPS, CAMERA_AT, (0, 0, -0.5))]),
-    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "M", "ink", "heavy", (0, 0.02, 0), 0.42), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
+    "jotaro_ultimate_fists": (FIRST, [burst(FIRST, "M", "ink", "heavy", (0, FIST, FRONT)), shown(FIRST, "fist_smear", 0.4, TARGET, (0, 1.25, 0.25))]
                               + [e for i, (card, (up, near)) in enumerate(zip(BARRAGE, SPOTS))
-                                 for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, up, 0), 0.36), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.25)))]
-                              + [burst(LAST, "L", "violet", "heavy", (0, 0.04, 0), 0.45), burst(LAST, "XL", "ink", "heavy", (-0.1, 0.04, 0), 0.4), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
+                                 for e in (burst(card, "M" if i % 3 == 0 else "S", "violet" if i % 2 else "ink", "light", (near, FIST + up, FRONT)), shown(card, "fist_smear", 0.4, TARGET, (0.05 + near, 1.25 + up * 0.8, 0.25)))]
+                              + [burst(LAST, "L", "violet", "light", (0, FIST + 0.04, FRONT)), burst(LAST, "L", "ink", "heavy", (-0.1, FIST + 0.04, FRONT)), shown(LAST, "blow_light", 40 / FPS, TARGET)]),
     "jotaro_ultimate_runs": (RUNS, [shown(RUNS, "time_runs", 28 / FPS, CAMERA_AT, (0, 0, -0.5))]),
 }
 
@@ -241,10 +249,10 @@ ambient_color = Color(0.5, 0.52, 0.66, 1)
 ambient_energy = 0.55
 sky_energy = 0.5
 key_color = Color(1, 0.96, 0.92, 1)
-key_energy = 1.0
+key_energy = 1.25
 key_angle_degrees = Vector2(-48, -35)
 rim_color = Color(0.5, 0.42, 1, 1)
-rim_energy = 0.6
+rim_energy = 1.4
 rim_angle_degrees = Vector2(-22, 165)
 rim_specular = 0.0
 exposure = 1.0
@@ -307,8 +315,8 @@ face = lambda n, look: 'name = &"%s"\ncut = true\nlook = &"%s"' % (n, look)
 gust = lambda way, amount, frames, who=1: 'name = &"%s"\namount = %s\nwho = %d\nframes = %d' % (way, amount, who, frames // 2)
 half = lambda card: ("%.1f" % ((card - FIRST) / 2)).replace(".0", "")  # companion lines count 30 a second from the first hit
 ALLIES = "who = 0\nallies = true"
-STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 1.0" % half(-130),
-               "%s stay front_of_target 1.0" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
+STAND_LINES = ["%s stay home" % half(STAND), "%s stay home clip StarPlatinum_TheWorld" % half(HAND), "%s rush front_of_target 1.9" % half(-131), "%s go front_of_target 0.8" % half(-130),
+               "%s stay front_of_target 0.8" % half(-100), "%s>%s go home" % (half(DRAWS_BACK), half(STAND_HOME))]
 CUES = [
     (BEGIN, "takeover", MOVE, ""), (BEGIN, "music", MOVE, name("out") + '\nframes = %d\npath = PackedStringArray("fade 0.5", "back 0.3")' % ((RUNS - BEGIN) // 2)),
     (BEGIN, "clip", MOVE, name("custom/Jotaro_Ultimate_TheWorld")),
@@ -367,6 +375,7 @@ runs()
 stand_light()
 smear()
 blow_light()
+near_burst()
 schedules()
 light()
 rush_voice()

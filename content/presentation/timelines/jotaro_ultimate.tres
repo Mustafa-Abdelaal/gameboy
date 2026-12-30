@@ -151,7 +151,7 @@ script = ExtResource("3")
 frame = -80
 kind = &"companion"
 scope = 0
-path = PackedStringArray("-80 stay home", "-58 stay home clip StarPlatinum_TheWorld", "-27.5 rush front_of_target 1.9", "-27 go front_of_target 1.0", "-12 stay front_of_target 1.0", "58>71 go home")
+path = PackedStringArray("-80 stay home", "-58 stay home clip StarPlatinum_TheWorld", "-27.5 rush front_of_target 1.9", "-27 go front_of_target 0.8", "-12 stay front_of_target 0.8", "58>71 go home")
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")

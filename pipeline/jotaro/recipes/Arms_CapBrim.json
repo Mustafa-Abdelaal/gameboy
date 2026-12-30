@@ -4,6 +4,6 @@
  "keys": {
   "R_UpperArm": [[0, 8, 0, 43], [1.05, 8, 0, 43, "inout"]],
   "R_LowerArm": [[0, -28, 0, 0], [1.05, -28, 0, 0, "inout"]],
-  "R_HandPos": [[0.05, "free"], [0.38, "head", 0.13, 0.09, 0.1, "inout"], [0.46, "head", 0.13, 0.09, 0.1, "linear"], [0.56, "head", 0.13, 0.065, 0.11, "inout"], [0.68, "head", 0.13, 0.065, 0.11, "linear"], [1.0, "free", "inout"]],
+  "R_HandPos": [[0.05, "free"], [0.38, "head", 0.13, 0.135, 0.12, "inout"], [0.46, "head", 0.13, 0.135, 0.12, "linear"], [0.56, "head", 0.13, 0.11, 0.13, "inout"], [0.68, "head", 0.13, 0.11, 0.13, "linear"], [1.0, "free", "inout"]],
   "R_hand_shape": [[0, "relaxed"], [0.3, "pinch"], [0.75, "pinch"], [1.0, "relaxed"]]
  }}

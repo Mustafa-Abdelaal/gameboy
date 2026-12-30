@@ -66,7 +66,7 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 
 **Jotaro's ultimate, The World (30 December): stopped time, a stand that fights, one script.** `pipeline/jotaro/ultimate/build.py` writes all of it but the clips.
 - **A companion's lines keep time only in a timeline of 30 a second** (`fps = 30`). At 60 his punches drift away from the sounds and the content check complains.
-- **An effect that hangs in stopped time hangs at its biggest.** A burst made for the far battle camera filled half of a camera 3 m away and hid the fists for a second. Give it `scale` 0.35 to 0.45 in the fx_schedule.
+- **An effect that hangs in stopped time hangs at its biggest.** A burst made for the far battle camera filled half of a camera 3 m away and hid the fists for a second. A ready-made (preset) entry ignores the entry's `scale`; make a small copy of the preset (`ink_burst_near`, written by `near_burst()` in the script).
 - **What hangs must be let go in one frame:** the `world_stop` end, the camera cut, the white flash, the throw and one number with the sum (`number` cue named `one`; nine separate numbers lay on top of each other).
 - **A fist aimed from the chest turns with the chest,** so a punch with a twisted chest goes past the enemy. Turn the target back by the same angle (`out_at()` in `pipeline/star_platinum/recipes/make_the_world.py`). The same for a hand at the head in a turned stance.
 - **A ring, a negative and a white flash over the whole picture** are one plate on a CanvasLayer at layer -1 (`assets/effects/jotaro/world.gdshader`): over the 3D, under the bars and words.
