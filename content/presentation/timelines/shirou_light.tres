@@ -115,7 +115,7 @@ frame = -24
 kind = &"path"
 scope = 0
 who = 1
-path = PackedStringArray("for 11.5", "1 toward 0.05", "2 toward 0.35", "4 toward 1.5 up 0.114", "6 toward 2.95 up 0.195", "8 toward 4.4 up 0.244", "10 toward 5.8 up 0.260", "12 toward 7.1 up 0.244", "14 toward 8.2 up 0.195", "16 toward 9.05 up 0.114", "18 toward 9.6", "20 toward 9.88", "22 toward 10.0", "24 toward 10.12", "26 toward 10.18", "32 toward 10.2", "35 toward 10.28", "40 toward 10.32", "44 toward 10.42", "46 toward 10.56", "48 toward 10.62", "54 toward 10.64", "55 home cut")
+path = PackedStringArray("for 11.5", "1 toward 0.05", "2 toward 0.35", "4 toward 1.55 up 0.114", "6 toward 3.05 up 0.195", "8 toward 4.55 up 0.244", "10 toward 6.0 up 0.260", "12 toward 7.35 up 0.244", "14 toward 8.5 up 0.195", "16 toward 9.4 up 0.114", "18 toward 10.0", "20 toward 10.28", "22 toward 10.4", "24 toward 10.52", "26 toward 10.58", "32 toward 10.6", "35 toward 10.68", "40 toward 10.72", "44 toward 10.82", "46 toward 10.96", "48 toward 11.02", "54 toward 11.04", "55 home cut")
 
 [sub_resource type="Resource" id="cue_3"]
 script = ExtResource("3")
@@ -192,87 +192,80 @@ frames = 14
 
 [sub_resource type="Resource" id="cue_12"]
 script = ExtResource("3")
-frame = -14
-kind = &"react"
-scope = 0
-name = &"brace"
-
-[sub_resource type="Resource" id="cue_13"]
-script = ExtResource("3")
 frame = -6
 kind = &"sfx"
 scope = 0
 name = &"shirou_land"
 
-[sub_resource type="Resource" id="cue_14"]
+[sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
 frame = -3
 kind = &"sfx"
 scope = 0
 name = &"swing"
 
-[sub_resource type="Resource" id="cue_15"]
+[sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")
 frame = 10
 kind = &"sfx"
 scope = 0
 name = &"swing"
 
-[sub_resource type="Resource" id="cue_16"]
+[sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")
 frame = 25
 kind = &"sfx"
 scope = 0
 name = &"swing_heavy"
 
-[sub_resource type="Resource" id="cue_17"]
+[sub_resource type="Resource" id="cue_16"]
 script = ExtResource("3")
 frame = 25
 kind = &"sfx"
 scope = 0
 name = &"shirou_effort"
 
-[sub_resource type="Resource" id="cue_18"]
+[sub_resource type="Resource" id="cue_17"]
 script = ExtResource("3")
 frame = 0
 kind = &"number"
 scope = 1
 
-[sub_resource type="Resource" id="cue_19"]
+[sub_resource type="Resource" id="cue_18"]
 script = ExtResource("3")
 frame = 0
 kind = &"flash"
 scope = 1
 amount = 0.3
 
-[sub_resource type="Resource" id="cue_20"]
+[sub_resource type="Resource" id="cue_19"]
 script = ExtResource("3")
 frame = 0
 kind = &"sfx"
 scope = 3
 name = &"shirou_blade_hit"
 
-[sub_resource type="Resource" id="cue_21"]
+[sub_resource type="Resource" id="cue_20"]
 script = ExtResource("3")
 frame = 14
 kind = &"sfx"
 scope = 3
 name = &"shirou_blade_hit"
 
-[sub_resource type="Resource" id="cue_22"]
+[sub_resource type="Resource" id="cue_21"]
 script = ExtResource("3")
 frame = 0
 kind = &"sfx"
 scope = 2
 
-[sub_resource type="Resource" id="cue_23"]
+[sub_resource type="Resource" id="cue_22"]
 script = ExtResource("3")
 frame = 0
 kind = &"react"
 scope = 3
 name = &"light"
 
-[sub_resource type="Resource" id="cue_24"]
+[sub_resource type="Resource" id="cue_23"]
 script = ExtResource("3")
 frame = 1
 kind = &"hitstop"
@@ -280,7 +273,7 @@ scope = 3
 tier = &"light"
 frames = 3
 
-[sub_resource type="Resource" id="cue_25"]
+[sub_resource type="Resource" id="cue_24"]
 script = ExtResource("3")
 frame = 0
 kind = &"shake"
@@ -288,14 +281,14 @@ scope = 3
 tier = &"light"
 amount = 0.7
 
-[sub_resource type="Resource" id="cue_26"]
+[sub_resource type="Resource" id="cue_25"]
 script = ExtResource("3")
 frame = 14
 kind = &"react"
 scope = 3
 name = &"light"
 
-[sub_resource type="Resource" id="cue_27"]
+[sub_resource type="Resource" id="cue_26"]
 script = ExtResource("3")
 frame = 15
 kind = &"hitstop"
@@ -303,7 +296,7 @@ scope = 3
 tier = &"light"
 frames = 3
 
-[sub_resource type="Resource" id="cue_28"]
+[sub_resource type="Resource" id="cue_27"]
 script = ExtResource("3")
 frame = 14
 kind = &"shake"
@@ -311,7 +304,7 @@ scope = 3
 tier = &"light"
 amount = 0.8
 
-[sub_resource type="Resource" id="cue_29"]
+[sub_resource type="Resource" id="cue_28"]
 script = ExtResource("3")
 frame = 16
 kind = &"circuits"
@@ -320,14 +313,14 @@ amount = 1.0
 who = 1
 frames = 24
 
-[sub_resource type="Resource" id="cue_30"]
+[sub_resource type="Resource" id="cue_29"]
 script = ExtResource("3")
 frame = 0
 kind = &"react"
 scope = 2
 name = &"heavy"
 
-[sub_resource type="Resource" id="cue_31"]
+[sub_resource type="Resource" id="cue_30"]
 script = ExtResource("3")
 frame = 1
 kind = &"hitstop"
@@ -335,7 +328,7 @@ scope = 2
 tier = &"heavy"
 frames = 7
 
-[sub_resource type="Resource" id="cue_32"]
+[sub_resource type="Resource" id="cue_31"]
 script = ExtResource("3")
 frame = 0
 kind = &"shake"
@@ -343,7 +336,7 @@ scope = 2
 tier = &"heavy"
 amount = 1.5
 
-[sub_resource type="Resource" id="cue_33"]
+[sub_resource type="Resource" id="cue_32"]
 script = ExtResource("3")
 frame = 0
 kind = &"jolt"
@@ -351,7 +344,7 @@ scope = 2
 amount = 0.35
 frames = 9
 
-[sub_resource type="Resource" id="cue_34"]
+[sub_resource type="Resource" id="cue_33"]
 script = ExtResource("3")
 frame = 0
 kind = &"gust"
@@ -361,14 +354,14 @@ amount = 0.5
 who = 1
 frames = 9
 
-[sub_resource type="Resource" id="cue_35"]
+[sub_resource type="Resource" id="cue_34"]
 script = ExtResource("3")
 frame = 0
 kind = &"path"
 scope = 3
 path = PackedStringArray("1 away 0.1 left 0.06 spin 0.02", "4 away 0.16 left 0.1 spin 0.035 out", "10 away 0.15 left 0.08 spin 0.02", "12 away 0.24 right 0.06 spin 0.035", "15 away 0.3 right 0.1 spin 0.045 out", "21 away 0.3 right 0.08 spin 0.025", "23 away 0.55 spin 0.06", "26 away 0.95 spin 0.08 out", "31 away 1.15 spin 0.03 out", "34 away 1.15 spin 0", "40 home in_out")
 
-[sub_resource type="Resource" id="cue_36"]
+[sub_resource type="Resource" id="cue_35"]
 script = ExtResource("3")
 frame = 9
 kind = &"blade"
@@ -377,21 +370,21 @@ name = &"shatter"
 who = 1
 frames = 20
 
-[sub_resource type="Resource" id="cue_37"]
+[sub_resource type="Resource" id="cue_36"]
 script = ExtResource("3")
 frame = 9
 kind = &"sfx"
 scope = 2
 name = &"shirou_blade_break"
 
-[sub_resource type="Resource" id="cue_38"]
+[sub_resource type="Resource" id="cue_37"]
 script = ExtResource("3")
 frame = 16
 kind = &"camera_shot"
 scope = 2
 name = &"idle"
 
-[sub_resource type="Resource" id="cue_39"]
+[sub_resource type="Resource" id="cue_38"]
 script = ExtResource("3")
 frame = 17
 kind = &"face"
@@ -408,4 +401,4 @@ fallback_hit_gap_frames = 14
 one_clip = true
 no_impact_drawing = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5"), SubResource("beat_6"), SubResource("beat_7"), SubResource("beat_8"), SubResource("beat_9"), SubResource("beat_10"), SubResource("beat_11"), SubResource("beat_12")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31"), SubResource("cue_32"), SubResource("cue_33"), SubResource("cue_34"), SubResource("cue_35"), SubResource("cue_36"), SubResource("cue_37"), SubResource("cue_38"), SubResource("cue_39")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("cue_21"), SubResource("cue_22"), SubResource("cue_23"), SubResource("cue_24"), SubResource("cue_25"), SubResource("cue_26"), SubResource("cue_27"), SubResource("cue_28"), SubResource("cue_29"), SubResource("cue_30"), SubResource("cue_31"), SubResource("cue_32"), SubResource("cue_33"), SubResource("cue_34"), SubResource("cue_35"), SubResource("cue_36"), SubResource("cue_37"), SubResource("cue_38")])

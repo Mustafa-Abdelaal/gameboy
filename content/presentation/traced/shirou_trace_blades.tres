@@ -23,3 +23,4 @@ shard_fall = 2.2
 shard_light_at = 0.45
 grip_seconds = 0.12
 leave_seconds = 0.35
+shade_color = Color(0.93, 0.95, 1, 1)

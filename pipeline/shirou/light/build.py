@@ -26,8 +26,7 @@ BEATS = [("ready", 0, 6), ("cast", 6, 19), ("gather", 19, 23), ("pounce", 23, 40
 
 # where he is, metres to the enemy, on the body's clock; up = the one long low leap
 PUSH, LAND, UP = 24, 40, 0.26
-WAY = [(23, 0.05), (24, 0.35), (26, 1.5), (28, 2.95), (30, 4.4), (32, 5.8), (34, 7.1), (36, 8.2), (38, 9.05), (40, 9.6), (42, 9.88), (44, 10.0), (46, 10.12),
-       (48, 10.18), (54, 10.2), (57, 10.28), (62, 10.32), (66, 10.42), (68, 10.56), (70, 10.62), (76, 10.64)]
+WAY = [(23, 0.05), (24, 0.35), (26, 1.55), (28, 3.05), (30, 4.55), (32, 6.0), (34, 7.35), (36, 8.5), (38, 9.4), (40, 10.0), (42, 10.28), (44, 10.4), (46, 10.52), (48, 10.58), (54, 10.6), (57, 10.68), (62, 10.72), (66, 10.82), (68, 10.96), (70, 11.02), (76, 11.04)]
 HOME = 77
 
 
@@ -43,11 +42,12 @@ def path():
 
 # frame, back, side, height, look_height, look_ahead, fov, ease, roll in degrees (all from his body, wherever it is; back below 0 = ahead of him)
 CAMERA = [
-    (8, -2.7, 2.1, 1.12, 1.02, 0.3, 40, OUT), (20, -2.55, 1.9, 1.02, 0.95, 0.35, 37, LINEAR), (27, -1.5, 3.4, 0.95, 0.85, 0.75, 44, IN_OUT),
-    (38, -1.45, 3.9, 0.95, 0.92, 0.95, 44, LINEAR), (46, -1.75, 3.35, 1.1, 1.0, 0.95, 41, OUT), (47, -1.73, 3.15, 1.08, 1.08, 0.97, 41, LINEAR, 2.2), (49, -1.75, 3.3, 1.1, 0.96, 0.95, 41, LINEAR, -0.8),
-    (59, -1.85, 3.2, 1.12, 1.02, 0.95, 40, IN_OUT), (61, -1.83, 3.0, 1.12, 1.1, 0.97, 40, LINEAR, -2.2), (63, -1.85, 3.15, 1.12, 0.98, 0.95, 40, LINEAR, 0.8),
-    (69, -1.95, 2.85, 1.05, 1.08, 0.9, 39, IN_OUT), (74, -2.0, 2.8, 1.03, 1.02, 0.9, 39, LINEAR), (75, -1.95, 2.5, 0.95, 1.22, 0.95, 38, LINEAR, 4.0), (77, -1.98, 2.95, 1.02, 0.86, 0.95, 39, LINEAR, -2.2),
-    (80, -1.98, 2.95, 1.04, 1.02, 0.95, 39, OUT, 0.5), (89, -2.05, 3.35, 1.12, 0.98, 1.0, 41, OUT)]
+    (8, -2.7, 2.1, 1.12, 1.02, 0.3, 40, OUT), (20, -2.55, 1.9, 1.02, 0.95, 0.35, 37, LINEAR), (27, -1.7, 3.1, 0.95, 0.85, 0.7, 44, IN_OUT),
+    # past his side during the leap: at the cuts it stands a little behind him, so a big enemy's own weapon hangs beyond him and not before him
+    (38, -0.3, 3.6, 0.95, 0.98, 1.0, 44, LINEAR), (46, 0.45, 3.1, 1.08, 1.1, 1.0, 42, OUT), (47, 0.45, 2.9, 1.06, 1.18, 1.02, 42, LINEAR, 2.2), (49, 0.47, 3.05, 1.08, 1.06, 1.0, 42, LINEAR, -0.8),
+    (59, 0.62, 2.95, 1.08, 1.12, 1.0, 41, IN_OUT), (61, 0.62, 2.75, 1.08, 1.2, 1.02, 41, LINEAR, -2.2), (63, 0.64, 2.9, 1.08, 1.08, 1.0, 41, LINEAR, 0.8),
+    (69, 0.8, 2.65, 1.0, 1.18, 0.95, 41, IN_OUT), (74, 0.82, 2.6, 0.98, 1.14, 0.95, 41, LINEAR), (75, 0.8, 2.3, 0.9, 1.32, 1.0, 40, LINEAR, 4.0), (77, 0.85, 2.75, 0.97, 0.98, 1.0, 41, LINEAR, -2.2),
+    (80, 0.85, 2.75, 0.98, 1.12, 1.0, 41, OUT, 0.5), (89, 0.95, 3.1, 1.08, 1.06, 1.0, 42, OUT)]
 
 CUES = [
     (0, "face", MOVE, {"name": "focused", "look": "target"}),
@@ -56,7 +56,6 @@ CUES = [
     (6, "sfx", MOVE, {"name": "shirou_trace_chime"}), (9, "sfx", MOVE, {"name": "shirou_trace_chime_low"}),
     (23, "sfx", MOVE, {"name": "shirou_push"}), (25, "sfx", MOVE, {"name": "shirou_leap_air"}),
     (24, "gust", MOVE, {"name": "away", "amount": 0.45, "who": HE, "frames": 14}),
-    (32, "react", MOVE, {"name": "brace"}),
     (40, "sfx", MOVE, {"name": "shirou_land"}),
     (43, "sfx", MOVE, {"name": "swing"}), (56, "sfx", MOVE, {"name": "swing"}), (71, "sfx", MOVE, {"name": "swing_heavy"}), (71, "sfx", MOVE, {"name": "shirou_effort"}),
     (0, "number", EACH, {}), (0, "flash", EACH, {"amount": 0.3}),
@@ -79,8 +78,6 @@ LATE = ("blade", "camera_shot", "face")  # written as frames of the move, counte
 FX = [
     {"scene": "trace_arcs", "start": 5, "frames": 16, "attach": 4, "bone": "RightHand", "upright": True, "offset": (0, 0.05, 0), "scale": 1.0},
     {"scene": "trace_arcs", "start": 7, "frames": 16, "attach": 4, "bone": "LeftHand", "upright": True, "offset": (0, 0.05, 0), "scale": 1.0},
-    {"preset": "glint_snap", "palette": "teal", "size": "M", "at": "contact-54", "bone": "RightHand"},
-    {"preset": "glint_snap", "palette": "teal", "size": "M", "at": "contact-50", "bone": "LeftHand"},
     {"preset": "dust_puff", "palette": "light", "size": "M", "at": "contact-46", "on": "hero"},
     {"preset": "dust_puff", "palette": "light", "size": "S", "at": "contact-12", "on": "hero"},
     {"preset": "blade_trail", "palette": "steel", "size": "M", "at": "contact-5", "bone": "RightHand", "most_frames": 14},
@@ -89,7 +86,7 @@ FX = [
     {"preset": "spark_shower", "palette": "fire", "size": "S", "at": "contact+28", "most_frames": 24, "move": (0, -0.1, 0)},
     {"preset": "blade_trail", "palette": "steel", "size": "M", "at": "contact+51", "bone": "RightHand", "most_frames": 22},
     {"preset": "blade_trail", "palette": "teal", "size": "M", "at": "contact+51", "bone": "LeftHand", "most_frames": 22},
-    {"scene": "cross_cut", "start": LAST_HIT, "frames": 20, "attach": 1, "offset": (0, 1.2, 0), "scale": 1.0},
+    {"scene": "cross_cut", "start": LAST_HIT, "frames": 20, "attach": 1, "offset": (0, 1.45, 0), "scale": 1.1},
     {"preset": "spark_shower", "palette": "fire", "size": "M", "at": "contact+56", "most_frames": 34, "move": (0, -0.1, 0)},
     {"preset": "dust_puff", "palette": "light", "size": "M", "at": "contact+72"},
 ]
@@ -178,7 +175,7 @@ def arcs():
     count = 12
     for i in range(count):
         bright = i % 2 == 0
-        size = round(dice.uniform(0.5, 0.85), 3)
+        size = round(dice.uniform(0.2, 0.36), 3)
         out.append('[sub_resource type="Resource" id="l%d"]\nscript = ExtResource("layer")\nname = &"bolt_%d"\nmesh = ExtResource("m%d")\ntexture = ExtResource("t%d")\nshape = 2\ntexture_channel = 1\nbillboard = false\n'
                    'color = Color(%s, 1)\nbrightness = %s\nsize_start = %s\nsize_end = %s\ndelay = %.4f\nlife = %.4f\npeak = 0.2\nhold_until = 0.6\nrotation_degrees = Vector3(%.1f, %.1f, %.1f)\noffset = Vector3(%.3f, %.3f, %.3f)\n'
                    % (i, i, dice.randrange(4), 0 if bright else dice.randrange(3), "0.7, 1, 0.93" if bright else "0.12, 0.85, 0.68", 3.2 if bright else 4.0, size, size, i * 0.035, dice.uniform(0.07, 0.11),
@@ -225,6 +222,7 @@ def small_files():
     look = (SHOW / "traced/trace_on.tres").read_text()
     for key, new in (("line_color", "Color(0.12, 0.95, 0.76, 1)"), ("edge_color", "Color(0.6, 1, 0.9, 1)"), ("line_energy", "3.2"), ("line_width", "0.0045"), ("shard_speed", "3.2")):
         look = re.sub(r"(?m)^%s = .*$" % key, "%s = %s" % (key, new), look)
+    look = look.rstrip() + "\nshade_color = Color(0.93, 0.95, 1, 1)\n"  # Bakuya is white, also on the side away from the sun
     write(SHOW / "traced/shirou_trace_blades.tres", look)
     pair = SHOW / "traced/shirou_twin_blades.tres"
     write(pair, pair.read_text().replace("traced/trace_on.tres", "traced/shirou_trace_blades.tres"))
