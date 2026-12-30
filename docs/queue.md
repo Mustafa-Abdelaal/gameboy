@@ -83,8 +83,8 @@ is FOR OWNER, DONE or LOCKED.
 |---|---|---|---|
 | M11 Hair and cloth bones for the rigid heroes: Kenshiro first (Shirou and Jotaro have animation helpers now), then Shirou, then Jotaro's hair | RUNNING (helper-5, Kenshiro, run 1) | Opus | one hero at a time; not the same hero an animation helper is on |
 | M12 Faces for Mash's three other outfits | DONE (30 December; not yet seen talking in a battle) | Sonnet | `docs/plans/mash-moves.md`, "Skins" |
-| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | RUNNING (helper-4, run 1) | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb` |
-| M14 Raiden Mei: the new model, sword and sheath in her left hand, and Acheron from Star Rail as her skin | READY | Sonnet | after M13 (these files have no skeleton); plan `docs/plans/raiden-mei-moves.md`, slice 1; for Acheron try the `hsr-export` skill first; `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
+| M13 Kiana: the two new models the owner added, as skins, and a real skeleton with hair and cloth bones | DONE (joined) | Sonnet | `inbox/kiana/kiana_1__honkai_impact.glb`, `inbox/kiana/kiana_honkai_impact (1).glb`; the black dress is her default look; skeletons without the website: `tools/blender/rig_humanoid.py` |
+| M14 Raiden Mei: the new model, sword and sheath in her left hand, and Acheron from Star Rail as her skin | RUNNING (helper-4, run 1) | Sonnet | after M13 (these files have no skeleton); plan `docs/plans/raiden-mei-moves.md`, slice 1; for Acheron try the `hsr-export` skill first; `inbox/raiden_mei/raiden_mei_2_honkai_impact.glb`, `inbox/raiden_mei/akheron_honkai_star_rail.glb` |
 | M16 Sonic: repair nose and mouths, a waiting pose the move tools accept, the two waiting clips | READY | Sonnet | plan `docs/plans/sonic-moves.md`, slices 1 and 6 |
 | M17 Sonic: find real Shadow and Super Shadow models | READY | Sonnet | same plan, slice 11; free sources only |
 | M18 Raiden Mei's dragon: find, repaint, import as a companion, flying clips | READY | Sonnet | same plan as A44, slice 6; the "RoboWyvern" candidate needs a login, so look for one without |
@@ -99,7 +99,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| K1 Kiana: kit, move plan, references | READY | Opus | |
+| K1 Kiana: kit, move plan, references | RUNNING (helper-11, run 1) | Opus | new bodies `kianahi` (default) and `kianahi2`; the move tools must point at these |
 | K2 Raiden Mei: kit, move plan, references | DONE (30 December, `docs/plans/raiden-mei-moves.md`; she joins the character list when her moves exist) | Opus | |
 | K3 Sonic: kit, move plan, references (his skins: Shadow, Super Sonic, Super Shadow) | DONE (30 December, `docs/plans/sonic-moves.md`; he joins the character list when his moves exist) | Opus | |
 | K4 Gintoki: keep the owner's short words for his moves, write the rest of the kit and his ultimate | DONE (30 December) | Opus | |
@@ -113,7 +113,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 |---|---|---|---|
 | U1 Menu and battle-screen audit against Star Rail and Naruto Storm | DONE (joined) | Sonnet | films today's menus and battle screens, corrects the list in `docs/plans/ui-feel.md`; Linux Godot only, `--squad` overwrites the saved team |
 | U8 Keyboard and gamepad through every screen; every press answers | DONE | Sonnet | joined `030f557d`; tried with simulated gamepad presses, no real gamepad |
-| U2 Shared look and screen-to-screen transitions (from U1's list) | RUNNING (helper-10, run 1: jobs 1 to 3) | Sonnet | after U1 and U8; alone, the others build on it |
+| U2 Shared look and screen-to-screen transitions (from U1's list) | RUNNING (helper-10, run 2: jobs 4 to 9; jobs 1 to 3 joined) | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | READY | Sonnet | after U2 |
 | U4 Team select | READY | Sonnet | after U2; also: the highlight on "Start battle" is hard to see |
 | U5 Collection | READY | Sonnet | after U2; also: the "Weapons" tab and the "All" filter button overlap |
@@ -129,9 +129,9 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L28 Small faults the morning pages name: Jotaro's basic leaves the camera 5 pixels off; the giant fades 0.07 s late; the data check misses a broken shader | DONE (joined) | Sonnet | only the shader check was a real fault; the full check now compiles all 217 shaders |
 | L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | DONE (joined; the muffled hit is in, the music drop already was) | Sonnet | |
 | L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | RUNNING (helper-6, run 1) | Sonnet | the `voice-lines` skill |
-| L37 Three leftovers of the sound check: the pistol reload is asked for at every golden hero's turn, a rebuild of Madara's ultimate loses its muffled hit, Archer's basic lost its extra sound on a critical hit | RUNNING (helper-7, run 1) | Sonnet | see the result page of L22; done when: each is fixed and its test passes |
+| L37 Three leftovers of the sound check: the pistol reload is asked for at every golden hero's turn, a rebuild of Madara's ultimate loses its muffled hit, Archer's basic lost its extra sound on a critical hit | built, waits for the join with L32 | Sonnet | see the result page of L22; done when: each is fixed and its test passes |
 | L38 13 script errors at `game/battle/cue_player.gd` line 579 when a battle is left while a move still plays (seen once, after a forced win) | READY | Sonnet | done when: a test leaves a battle in the middle of a move and the log has no error; shared battle code, one helper at a time |
-| L32 Sonic: cut his voice lines, find real game sounds | RUNNING (helper-7, run 1, after L37) | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5 |
+| L32 Sonic: cut his voice lines, find real game sounds | RUNNING (helper-7: built, its checks run) | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5 |
 | L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | READY | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9 |
 | L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | READY | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |
 | L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | READY | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time |
