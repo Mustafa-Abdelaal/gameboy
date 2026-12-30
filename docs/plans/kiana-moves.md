@@ -236,7 +236,14 @@ tone for the embers. The best source is her own game; the films only have them u
 
 ## Voices
 
-All Japanese, by Rie Kugimiya, her voice in the game. Files are in `inbox/kiana/references/voice/`; none is in the game yet.
+All Japanese, by Rie Kugimiya, her voice in the game. Files are in `inbox/kiana/references/voice/`.
+
+**In the game since 30 December** (files in `assets/audio/kiana/voice/`, record in `pipeline/kiana/voice/lines.md`, nobody has listened):
+her turn, "Kiana's turn!" on a break (now found, from a Herrscher of Finality voice video), ultimate ready, the ultimate's line (plays when
+today's ultimate starts) and victory. Long wait (`kiana_vo_long_wait`) and Mei (`kiana_vo_with_mei`) have sound and subtitle but nothing
+plays them yet. **Missing, so silent:** fight begins, the heavy, being hit. (The same video has 「この一撃はかなり痛いよ」, "This one's going to
+hurt!", which could serve the heavy if the owner likes it.) **Her mouth does not move:** her face has no mouth shape yet (slice 1); the timings
+are ready in `content/audio/mouth/kiana.tres`, and a new `content/presentation/faces/kiana.tres` must name them.
 A small speech-to-text program wrote down what they say. **Nobody has listened to them,** and there is music behind them, louder in the three
 marked with a star. Clean recordings would be better; whoever puts a line in listens first.
 
