@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="moment_kiana_turn_start"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_turn_start"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_turn_start": "I'll keep fighting, carrying everyone's hopes."
+}
+
+[sub_resource type="Resource" id="moment_kiana_break"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_break"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_break": "Kiana's turn!"
+}
+
+[sub_resource type="Resource" id="moment_kiana_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_ultimate_ready"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_ultimate_ready": "I still remember that flame, even now."
+}
+
+[sub_resource type="Resource" id="vo_kiana_ult"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_ult"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_ult": "I will burn away the night sky and carry the light far beyond."
+}
+
+[sub_resource type="Resource" id="moment_kiana_battle_won"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_battle_won"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_battle_won": "You're watching, right?"
+}
+
+[sub_resource type="Resource" id="moment_kiana_long_wait"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_long_wait"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_long_wait": "Ah, I'm hungry. I wonder if there's food in the fridge."
+}
+
+[sub_resource type="Resource" id="moment_kiana_with_mei"]
+script = ExtResource("2_ent")
+key = &"kiana_vo_with_mei"
+speaker = "Kiana"
+color = Color(1, 0.7, 0.55, 1)
+lines = {
+"kiana_with_mei": "I believe in Mei. We're the best partners there are."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"kiana"
+entries = Array[ExtResource("2_ent")]([SubResource("moment_kiana_turn_start"), SubResource("moment_kiana_break"), SubResource("moment_kiana_ultimate_ready"), SubResource("vo_kiana_ult"), SubResource("moment_kiana_battle_won"), SubResource("moment_kiana_long_wait"), SubResource("moment_kiana_with_mei")])

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
 [ext_resource type="Resource" path="res://content/skins/raiden_mei_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/skins/raiden_mei_thunder.tres" id="skin_thunder"]
+[ext_resource type="Resource" path="res://content/skins/raiden_mei_acheron.tres" id="skin_acheron"]
 [ext_resource type="Resource" path="res://content/moves/raiden_mei_basic.tres" id="basic"]
 [ext_resource type="Resource" path="res://content/moves/raiden_mei_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/raiden_mei_heavy.tres" id="heavy"]
@@ -29,4 +31,4 @@ light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
 default_skin = ExtResource("skin")
-skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
+skins = Array[ExtResource("skin_type")]([ExtResource("skin"), ExtResource("skin_thunder"), ExtResource("skin_acheron")])

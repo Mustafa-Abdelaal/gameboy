@@ -1,0 +1,217 @@
+[gd_resource type="Resource" script_class="BreathData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/breath_data.gd" id="1"]
+
+[sub_resource type="Animation" id="calm"]
+resource_name = "calm"
+length = 4.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:spine")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5, 1.8, 2.7, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.22, 0, 0), Vector3(0.5, 0, 0), Vector3(0.48, 0, 0), Vector3(0.15, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:chest")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.5, 1.8, 2.7, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.75, 0, 0), Vector3(1.5, 0, 0), Vector3(1.45, 0, 0), Vector3(0.5, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:shoulders")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.85, 1.65, 1.95, 2.85, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.9, 0.4, 0), Vector3(4, 0.9, 0), Vector3(3.8, 0.9, 0), Vector3(1.2, 0.3, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:neck")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 1.7, 2, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.5, 0, 0), Vector3(-0.5, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body:head")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 1.8, 2.1, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.4, 0, 0), Vector3(0.38, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="posture"]
+resource_name = "posture"
+length = 12.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:spine")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.1, 5.4, 8.3, 10.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.2, 0.5, 0.3), Vector3(-0.1, 0.6, 0.35), Vector3(0.1, -0.4, -0.3), Vector3(0, -0.3, -0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:chest")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.4, 5.8, 8.8, 11),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.2, 0.6, -0.2), Vector3(-0.1, 0.7, -0.25), Vector3(0.1, -0.5, 0.2), Vector3(0, -0.3, 0.1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:head")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.6, 5.9, 8, 11.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.2, 0.4, 0.3), Vector3(0, 0.6, 0.2), Vector3(0.2, -0.6, -0.4), Vector3(0, -0.2, -0.1)]
+}
+
+[sub_resource type="Animation" id="held"]
+resource_name = "held"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:spine")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.1, 1.35, 2.1, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.25, 0, 0), Vector3(0.55, 0, 0), Vector3(0.52, 0, 0), Vector3(0.12, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:chest")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.1, 1.35, 2.1, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.9, 0, 0), Vector3(1.8, 0, 0), Vector3(1.7, 0, 0), Vector3(0.45, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:shoulders")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.05, 0.6, 1.2, 1.45, 2.2, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(2.3, 0.5, 0), Vector3(4.8, 1, 0), Vector3(4.6, 1, 0), Vector3(1.3, 0.3, 0), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:neck")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 1.2, 1.45, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.6, 0, 0), Vector3(-0.6, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body:head")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1, 1.3, 1.55, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.4, 0, 0), Vector3(0.4, 0, 0), Vector3(0, 0, 0)]
+}
+
+[resource]
+script = ExtResource("1")
+id = &"breath"
+strength = 1.0
+other_loops = 0.0
+other_moves = 0.0
+skins = {
+&"archer_default": {
+&"custom/Archer_Heavy_Shot": 0.0
+},
+&"gintoki_default": {
+&"custom/Gintoki_Light_VanishCut": 0.8
+},
+&"kenshiro_default": {
+&"imported/Shared_mydei_idle": 1.0,
+&"imported/Shared_mydei_victory": 1.0
+},
+&"madara_default": {
+&"custom/Madara_Entrance": 0.0,
+&"custom/Madara_Idle_ArmsCrossed": 0.0,
+&"custom/Madara_Idle_GunbaiShift": 0.0,
+&"custom/Madara_Idle_Stand": 0.0,
+&"custom/Madara_Light_GreatFire": 0.0
+},
+&"welt_default": {
+&"imported/Ani_Skill02": 0.8
+}
+}
+pauses = {}
+calm = SubResource("calm")
+posture = SubResource("posture")
+held = SubResource("held")
+spread = 0.1
+fade_in = 0.5
+fade_out = 0.25
+still_speed = 12.0
+moving_speed = 45.0
+collar_left = Array[StringName]([&"LeftShoulder", &"clavicle_l"])
+collar_right = Array[StringName]([&"RightShoulder", &"clavicle_r"])
+arm_left = Array[StringName]([&"LeftUpperArm", &"upperarm_l"])
+arm_right = Array[StringName]([&"RightUpperArm", &"upperarm_r"])
+head = Array[StringName]([&"Head"])

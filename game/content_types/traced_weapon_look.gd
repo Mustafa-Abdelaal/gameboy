@@ -22,6 +22,9 @@ extends Resource
 @export var edge_length: float
 ## Seconds the lines glow on when the weapon is whole.
 @export var lines_fade_seconds: float
+## The metal on the side away from the sun, as a share of its own colour. See-through (alpha 0) = the shader's own dark tone.
+## A white weapon needs a light one, or it looks black from its shaded side.
+@export var shade_color := Color(0, 0, 0, 0)
 @export_group("Breaking")
 ## Seconds the shards live when the cue gives no frames.
 @export var shatter_seconds: float

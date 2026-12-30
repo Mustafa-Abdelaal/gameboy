@@ -385,6 +385,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		out.append_array((res as MotionSmoothing).validate())
 	for res in registry.all_of(&"HeadLookConfig"):
 		out.append_array((res as HeadLookConfig).validate())
+	for res in registry.all_of(&"BreathData"):
+		out.append_array(_breath_problems(res as BreathData, registry))
 	for res in registry.all_of(&"ClipMarks"):
 		for p in (res as ClipMarks).validate():
 			out.append(p)
@@ -425,6 +427,26 @@ func _shared_move_problems(registry: ContentRegistry) -> Array[String]:
 		if catalog == null:
 			out.append("shared move sets exist but content/shared_moves/catalog.tres is missing")
 		out.append_array((res as SharedMoveSets).validate(catalog))
+	return out
+
+
+## Problems with the breath layer: what it says itself, and rows for a skin or clip that doesn't exist.
+func _breath_problems(breath: BreathData, registry: ContentRegistry) -> Array[String]:
+	var out: Array[String] = []
+	out.append_array(breath.validate())
+	var named := {}
+	for table: Dictionary in [breath.skins, breath.pauses]:
+		for skin_id: StringName in table:
+			named[skin_id] = (named.get(skin_id, []) as Array) + (table[skin_id] as Dictionary).keys()
+	for skin_id: StringName in named:
+		var skin := registry.find(&"SkinData", skin_id) as SkinData
+		if skin == null:
+			out.append("breath: there is no skin %s" % skin_id)
+			continue
+		var clips := _model_clips(skin.worn())
+		for clip: StringName in named[skin_id]:
+			if not clips.has(clip):
+				out.append("breath: skin %s has no clip %s" % [skin_id, clip])
 	return out
 
 
