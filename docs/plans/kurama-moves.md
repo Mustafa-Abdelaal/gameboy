@@ -221,6 +221,25 @@ One head, two arms, nine tails, about 40 bones. M15 becomes much easier and the 
 0 first, then 1 and 2. After those, 3, 4 and 5 can be done in any order, but not side by side (same hero files). 6 before 7. 8 can start any time.
 **If the skeleton takes long:** slice 2 doesn't need it, except the great tail and the balls, which only need cutting from the model.
 
+## What M15 built
+
+The model has its skeleton (71 bones) and one waiting clip. Rebuild with `tools/heavy.sh
+tools/blender/run_blender.sh pipeline/kurama/build.py`; bones and poses are in
+`pipeline/kurama/rig.py`. He is still hidden from the character list.
+
+- **Bone names** (`_L` is his left): `Hips`, `Spine`, `Spine1`, `Chest`, `Belly`; middle head
+  `Neck`, `Head`, `Jaw`; side heads `Neck_L`, `Head_L`, `Neck_R`, `Head_R`.
+- **The arms that move fully** (front pair, black rings): `Shoulder_L`, `Arm_L`, `ForeArm_L`,
+  `Hand_L`, `Fingers_L`, `Thumb_L` and the same with `_R`.
+- **Simple arms:** `Arm2_`, `ForeArm2_`, `Hand2_` (upper, raised) on both sides; `Arm3_L` (his
+  left, middle) and `Arm3_R` (his right, low and back), each with forearm and hand.
+- **Legs:** `Thigh_`, `Shin_`, `Hock_`, `Paw_`. **Tails:** `Tail1_1` to `Tail9_3`; 1 to 3 go to his
+  left (top to bottom), 4 to 6 to his right, 7 to 9 are the low back ones.
+- **Balls:** `content/presentation/props/kurama_ball_gold.tscn` and `kurama_ball_black.tscn`, each
+  centred on its own middle. No move uses them yet.
+- **A move must avoid:** showing a palm close up (the caps where a ball was cut off are flat and
+  rough). The thumbs are placed by guess.
+
 ## Decided
 
 - Three heads and six arms at all times. Taking the extra ones off outside the ultimate would leave holes to patch, and sleeping heads are funnier.

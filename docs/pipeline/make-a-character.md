@@ -50,3 +50,12 @@ support_attack_aura, support_hit_heal.
 every character fight a headless battle against the sandbox encounter with a bot (front row,
 and back row or support zone when it has those). New characters are not added to the run roster
 or the endless config; that is the owner's decision.
+
+## A body no human rig fits (Kurama, `pipeline/kurama/`)
+
+- Give it its own script: bones as a table of positions, skin by closeness to each bone, then
+  spread over the surface to the points no bone is close to.
+- Try poses in plain numpy (`rig.skin`) before building; no Blender queue needed.
+- A file that shrinks its picture places in the material (KHR_texture_transform) looks patchy in
+  Blender's flat view; bake the scale into the places first.
+

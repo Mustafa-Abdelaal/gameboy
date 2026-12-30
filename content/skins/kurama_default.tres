@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="Resource" path="res://content/presentation/motion/kurama.tres" id="motion"]
+[ext_resource type="PackedScene" path="res://assets/characters/kurama/kurama_model.tscn" id="model"]
+[ext_resource type="Resource" path="res://content/presentation/kurama_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
 id = &"kurama_default"
 display_name = "Kurama (Default)"
 placeholder_color = Color(1, 0.72, 0.12, 1)
-body_scale = 1.5
+model_scene = ExtResource("model")
+model_scale = 1.0
+tint_model = false
+anim_idle = &"Kurama_Idle"
+skirt_physics = ExtResource("cloth")
 stand_forward = -0.8
 motion_style = ExtResource("motion")
