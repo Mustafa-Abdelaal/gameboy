@@ -436,6 +436,20 @@ func _fade_keys() -> void:
 
 
 ## The picked button presses in as its move is cast.
+## A key or gamepad press moves what it acted on, as a click does.
+func bump_action(index: int) -> void:
+	UiFx.bump(_action_buttons[index])
+
+
+func bump_card(unit: Combatant) -> void:
+	if _cards.has(unit.key):
+		UiFx.bump(_cards[unit.key])
+
+
+func bump_swap() -> void:
+	UiFx.bump(_swap_button)
+
+
 func press_cast() -> void:
 	for button in _action_buttons:
 		if button.visible and button.button_pressed:

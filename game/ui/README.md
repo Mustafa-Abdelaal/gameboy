@@ -15,7 +15,8 @@ Plan and the measured times of real games: `docs/plans/ui-polish.md`. Every time
 | `GhostWord` | a huge faint word behind the hero | `show_word(text, side)` |
 | `UiFx.enter` | things slide in one after another | `UiFx.enter(nodes, Vector2(-150, 0))`; usable from the first moment |
 | `UiFx.focus_on_hover` | a moving pointer highlights an entry, a resting one doesn't | built into `MenuEntry`; call it on other buttons |
-| `UiSounds` | direction keys and gamepad tick like the mouse does | comes with `swap_background`, or `UiSounds.listen(self)` |
+| `UiSounds` | the one focus helper: direction keys and gamepad tick, and a lost highlight comes back on the next press | comes with `UiTheme.apply` (one node under the tree root) |
+| `UiFx.press_on` / `bump` | a pressed button dips for a moment (`press_scale`, `press_time` in ui_style.tres) | buttons get it from `UiTheme.apply`; call it for a control that is no button |
 | `SlantStrip`, `Slant` | the leaning dark strip and the leaning shape itself | put a Label in the strip; `Slant.fill`, `.frame`, `.picture` and `.slice` inside `_draw`, `Slant.has` in `_has_point` |
 | `GridMark` | one gold frame that travels over a grid | lay it over the grid in the same box, `go_to(tile)`, `flash()` when picked |
 | `SlantButton`, `SlantButtonOff` | leaning button that turns gold when chosen; the second for one that can't be pressed yet | set as `theme_type_variation` |
