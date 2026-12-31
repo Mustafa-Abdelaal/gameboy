@@ -127,17 +127,18 @@ static func read_args() -> void:
 				state.finish_node()
 
 
-## Screenshots: a seeded run for the hub (gold, a full board, `bench_count` heroes on the bench, one merged hero,
+## Screenshots: a seeded run for the hub (gold, as many heroes on the board as `level` allows, `bench_count` heroes on the bench, one merged hero,
 ## standing in an item shop, which `--hubshop=items` opens). `--hubdemo[=bench_count]` on the hub scene; with `--hubmerge` buying offer 0 completes a merge.
-static func start_demo(bench_count: int, merge_demo := false) -> void:
+static func start_demo(bench_count: int, merge_demo := false, level := 7) -> void:  # tune-ok: demo only
 	start(&"normal")
+	state.level = level
 	state.gold = 14  # tune-ok: demo only
 	state.enter_item_shop()
 	var rows: Array = state.config.characters.duplicate()
 	rows.shuffle()
 	for row in rows:  # fill the board first
 		var slot := state.team.board.free_slot_for(row.character)
-		if slot >= 0 and not state.all_heroes().any(func(h: OwnedHero) -> bool: return h.data.id == row.character.id) and state.pool.remove(row.character.id):
+		if slot >= 0 and not state.team.is_full() and not state.all_heroes().any(func(h: OwnedHero) -> bool: return h.data.id == row.character.id) and state.pool.remove(row.character.id):
 			state.team.board.slots[slot] = OwnedHero.make(row.character)
 	var first: OwnedHero = state.team.board.heroes()[0]
 	first.rank = 2

@@ -44,6 +44,7 @@ func _longest_weapons() -> Array[WeaponData]:
 func _full_run() -> RunState:
 	RunSession.start(&"short")
 	var run := RunSession.state
+	run.level = run.max_level()
 	var rows: Array = run.config.characters.duplicate()
 	rows.sort_custom(func(a: Variant, b: Variant) -> bool:
 		return a.character.display_name.length() > b.character.display_name.length())

@@ -7,8 +7,8 @@ Plain classes, no nodes; numbers in `content/run/run.tres` (`RunConfig`, `RunDif
 `RunMap.generate()` makes a seeded map of `RunNode`s (easy fight, hard fight, reward, boss). `RunState` owns
 the run: gold, the position and the rules (`choose_node`, `start_battle`, `finish_battle`, `open_reward`),
 plus the hub economy of spec `docs/specs/04-hub-and-shops.md`: `CharacterPool` (27 copies per character),
-`CharacterShop` (5 offers drawn by rarity weight), `RunTeam` = `Bench` (10 slots) + `Board` (4 front, 4 back,
-1 support) with move/swap and auto-merge (3 copies of a rank become one of the next rank, max rank 4).
+`CharacterShop` (5 offers drawn by rarity weight), `RunTeam` = `Bench` (15 slots) + `Board` (4 front, 10 back,
+1 support; `RunTeam.limit` says how many may be filled, from the player level and the bonus slots in `RunState`) with move/swap and auto-merge (3 copies of a rank become one of the next rank, max rank 4).
 `RunState.buy_offer` / `refresh_shop` / `move_hero` are what a hub screen calls. Run mode has its own base
 stats per character (`RunCharacterRow` rows in `content/run/run.tres`: rarity 1 or 3, price, stats); the rank
 bonus is applied in `RunState.make_combatant`, so the combat code is untouched. A reward node pays gold,

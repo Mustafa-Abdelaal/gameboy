@@ -296,6 +296,7 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 		problems.append("%s: reward_every_layers must be at least 1" % label)
 	if c.starting_squad_size < 1 or c.front_size < 1 or c.back_size < 0 or c.support_size < 0 or c.bench_size < 1:
 		problems.append("%s: squad, board and bench sizes are wrong" % label)
+	_check_player_levels(c, label, problems)
 	if c.max_rank < 1 or c.merge_copies < 2 or c.stat_bonus_per_rank < 0.0:
 		problems.append("%s: max_rank must be at least 1, merge_copies at least 2 and the rank bonus not negative" % label)
 	if c.pool_copies < 1 or c.shop_size < 1 or c.refresh_cost < 0:
@@ -325,6 +326,26 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 
 ## Every character of content/characters/ needs exactly one run row with rarity 1 or 3, a price above 0
 ## and positive run stats.
+static func _check_player_levels(c: RunConfig, label: String, problems: PackedStringArray) -> void:
+	if c.team_limits.is_empty() or c.xp_to_next.size() != c.team_limits.size() - 1:
+		problems.append("%s: team_limits needs one number per level and xp_to_next one fewer" % label)
+		return
+	for i in range(1, c.team_limits.size()):
+		if c.team_limits[i] < c.team_limits[i - 1]:
+			problems.append("%s: team_limits must not go down from one level to the next" % label)
+			break
+	if c.xp_to_next.any(func(xp: int) -> bool: return xp < 1):
+		problems.append("%s: every xp_to_next must be at least 1" % label)
+	if c.team_limits[0] < c.starting_squad_size:
+		problems.append("%s: the first team limit must hold the starting squad" % label)
+	if c.team_limits[-1] + c.bonus_team_slots_max > c.front_size + c.back_size + c.support_size:
+		problems.append("%s: the highest team limit plus the bonus slots is more than the board has places" % label)
+	if c.xp_buy_cost < 1 or c.xp_buy_amount < 1 or c.xp_per_win < 0:
+		problems.append("%s: xp_buy_cost and xp_buy_amount must be at least 1 and xp_per_win not negative" % label)
+	if c.bonus_team_slots_max < 0 or c.bonus_team_slot_price < 1:
+		problems.append("%s: bonus_team_slots_max must not be negative and its price at least 1" % label)
+
+
 static func _check_run_characters(c: RunConfig, label: String, problems: PackedStringArray) -> void:
 	var seen := {}
 	for row in c.characters:
@@ -1325,8 +1346,9 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"map_row_height": p.map_row_height, "map_button_size.x": p.map_button_size.x,
 		"map_button_size.y": p.map_button_size.y, "map_font_size": p.map_font_size,
 		"camera_fov": p.camera_fov, "tile_size": p.tile_size,
-		"tile_thickness": p.tile_thickness, "row_gap": p.row_gap, "hero_scale": p.hero_scale,
+		"tile_thickness": p.tile_thickness, "row_gap": p.row_gap, "back_line_size": p.back_line_size, "hero_scale": p.hero_scale,
 		"tag_font_size": p.tag_font_size, "caption_font_size": p.caption_font_size,
+		"level_bar_size.x": p.level_bar_size.x, "level_bar_size.y": p.level_bar_size.y,
 		"bench_card_size.x": p.bench_card_size.x, "bench_card_size.y": p.bench_card_size.y,
 		"shop_card_size.x": p.shop_card_size.x, "shop_card_size.y": p.shop_card_size.y,
 		"weapon_card_size.x": p.weapon_card_size.x, "weapon_card_size.y": p.weapon_card_size.y,
@@ -1445,7 +1467,7 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"defeat_duration": p.defeat_duration, "toast_duration": p.toast_duration,
 		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
-		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
+		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale, "back_row_room": p.back_row_room,
 		"hud.card_status_size": p.hud.card_status_size if p.hud != null else 0.0,
 		"hud.card_status_max": p.hud.card_status_max if p.hud != null else 0,
 		"hud.back_card_status_max": p.hud.back_card_status_max if p.hud != null else 0,
