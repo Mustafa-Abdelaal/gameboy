@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/cocolia/cocolia_model.tscn" id="m"]
+[ext_resource type="Texture2D" path="res://assets/icons/enemies/cocolia.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -39,3 +40,4 @@ move_hit_sounds = {
 &"cocolia_ultimate": &"m2_hit_rend"
 }
 model_scale = 0.45
+portrait = ExtResource("portrait_tex")

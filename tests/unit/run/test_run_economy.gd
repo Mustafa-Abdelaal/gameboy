@@ -298,6 +298,14 @@ func test_selling_pays_price_times_base_copies_and_does_not_refill_the_pool() ->
 	assert_int(run.pool.count(id)).is_equal(pool_before)
 
 
+func test_the_share_a_sale_pays_back_is_data() -> void:
+	config = config.duplicate()
+	config.sell_share = 0.5
+	var run := _run()
+	var hero := OwnedHero.make(_char(&"kiana"), 2)
+	assert_int(run.sell_value(hero)).is_equal(roundi(config.row_for(&"kiana").price * config.merge_copies * 0.5))
+
+
 func test_cannot_sell_an_empty_slot_or_the_last_hero() -> void:
 	var run := _run()
 	assert_bool(run.sell_hero(RunTeam.Place.BENCH, 0)).is_false()

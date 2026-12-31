@@ -9,8 +9,9 @@
 script = ExtResource("1")
 id = &"kenshiro_weapon"
 display_name = "Hokuto Shinken"
-description = "The signature weapon of Kenshiro: Kenshiro fights with bare hands. Class: sword."
+description = "The signature weapon of Kenshiro: he fights with bare hands. Sword heroes can use it too."
 weapon_class = &"sword"
+kind_name = "Bare Hands"
 rarity = 1
 max_hp = 40
 attack = 12

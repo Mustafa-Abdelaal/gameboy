@@ -390,6 +390,7 @@ gold_boss = 50
 pool_copies = 27
 shop_size = 5
 refresh_cost = 1
+sell_share = 1.0
 weight_rarity_1 = 90.0
 weight_rarity_3 = 10.0
 rarity_3_boost = 10.0

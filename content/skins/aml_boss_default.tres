@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/aml_boss/aml_boss_model.tscn" id="m"]
+[ext_resource type="Texture2D" path="res://assets/icons/enemies/aml_boss.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -38,3 +39,4 @@ move_hit_sounds = {
 &"aml_boss_ultimate": &"m2_hit_rend"
 }
 model_scale = 0.14
+portrait = ExtResource("portrait_tex")
