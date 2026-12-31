@@ -57,6 +57,8 @@ func _build() -> void:
 	_message.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message.modulate.a = 0.0
 	stage.add_child(_message)
+	if state.last_fight_gold > 0:
+		stage.add_child(_fight_report())
 	_root.add_child(_action_row())
 	_bench_row = HBoxContainer.new()
 	_bench_row.add_theme_constant_override("separation", 8)  # tune-ok: look only
@@ -128,6 +130,19 @@ func _action_row() -> Control:
 	_sell.pressed.connect(_on_sell)
 	row.add_child(_sell)
 	return row
+
+
+## What the fight just won gave: the gold, the weapon that dropped, and a drop lost to a full bag.
+func _fight_report() -> Control:
+	var lines := PackedStringArray(["Fight won: +%d gold" % state.last_fight_gold])
+	for w in state.last_weapon_drops:
+		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.class_label(w.data.weapon_class)])
+	for w in state.last_lost_drops:
+		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
+	var report := _strip(_label("\n".join(lines), _cfg.hint_font_size))
+	report.name = "FightReport"
+	report.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return report
 
 
 # --- showing the run ---------------------------------------------------------------------------
