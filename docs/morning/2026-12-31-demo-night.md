@@ -20,6 +20,9 @@
 
 ## 2. Joined the game
 
+- **Sonic has moves of his own,** taken from real animations of the fan game Sonic World DX: basic, light, heavy, ultimate, being hit and falling. The
+  first three read well. **The ultimate is still weak:** he hits from far away, and the close-up misses his face. Pictures:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\sonic\`.
 - **Alice's hands and braids are fixed.** Her right hand used to sink up to 9 cm into the ornament on her hip; it now rests on top of it in every
   move. Her long braids hang down instead of sticking out like wings. Film:
   `F:\Projects\gameboy\reports\morning\2026-12-31-demo\alice_fix\alice_standing_after.mp4`. Not yet watched inside a real battle.
@@ -31,7 +34,7 @@
   Claymore Guard, Lycan, Borisin Chieftain, Dream Figure and Grizzly. Three bosses: Flame Reaver, Cocolia and Voidranger: Overlord. The made-up monsters no
   longer appear there; the test battles still use them, and removing them is the next job. Pictures:
   `F:\Projects\gameboy\reports\morning\2026-12-31-demo\enemies\battle\`. Still to do: enemies show a letter instead of a face in the turn order.
-- **Kurama's body is ready:** he stands and breathes at full size. Players can't pick him yet, because he has no moves. From the front he hides both
+- **Kurama's body is ready:** he stands and breathes at full size. He has no moves yet, but the menus offer him by mistake; a helper is fixing that. From the front he hides both
   enemies, so he will need his own camera. Film: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\kurama\kurama_standing.mp4`.
 - **The end of a run now has proper screens.** After a fight you see the gold you won and, when an item shop opens, what it sells. After the
   last fight you see how far you got, your team, your gold and your weapons, with buttons for a new run and the main menu. Pictures:
