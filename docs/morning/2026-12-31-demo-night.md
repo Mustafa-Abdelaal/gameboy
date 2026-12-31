@@ -20,6 +20,9 @@
 
 ## 2. Joined the game
 
+- **The end of a run now has proper screens.** After a fight you see the gold you won and, when an item shop opens, what it sells. After the
+  last fight you see how far you got, your team, your gold and your weapons, with buttons for a new run and the main menu. Pictures:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_end\`. Not tried with a real gamepad.
 - **Bringing in a Star Rail hero now keeps everything the hero comes with:** every animation file, and every camera movement the game
   ships for them. Before, story animations and cameras were left behind. Archer has 97 animation files and 4 cameras, Welt has 84 and 1;
   the lists are in `pipeline/archer/clips_all.md` and `pipeline/welt/clips_all.md`. No move looks different yet: the cameras are ready
