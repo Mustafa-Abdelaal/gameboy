@@ -51,7 +51,7 @@ def text(data):
             missed.append("- %s: %s" % (cid, clips))
             continue
         used = clip_check.played(cid)
-        found = clip_check.verdicts(clips, clip_check.game_clips(cid))
+        found = clip_check.verdicts(clip_check.of_kind(clips, False), clip_check.game_clips(cid))
         bad = [v for v in found if v[0] == "FAIL" and v[1] in used]
         spare = [v for v in found if v[0] == "FAIL" and v[1] not in used]
         warn = [v for v in found if v[0] == "WARN" and v[1] in used]

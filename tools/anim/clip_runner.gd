@@ -4,7 +4,7 @@ extends RefCounted
 ## A new kind of check: a script with the functions described in joint_check.gd, added to CHECKS.
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
-const CHECKS: Array[GDScript] = [preload("res://tools/anim/joint_check.gd")]
+const CHECKS: Array[GDScript] = [preload("res://tools/anim/joint_check.gd"), preload("res://tools/anim/inside_check.gd")]
 
 var rig: RefCounted
 var skel: Skeleton3D
@@ -33,8 +33,8 @@ func load_model(model: Node) -> String:
 	return ""
 
 
-## Every fault of one clip, from all checks.
-func check_clip(anim: Animation) -> Array:
+## Every fault of one clip, from all checks. name: the clip's "library/name", for checks that care (a `clip` var).
+func check_clip(anim: Animation, name := "") -> Array:
 	var rot := {}
 	var pos := {}
 	for ti in anim.get_track_count():
@@ -46,6 +46,8 @@ func check_clip(anim: Animation) -> Array:
 		elif anim.track_get_type(ti) == Animation.TYPE_POSITION_3D:
 			pos[bone] = ti
 	for check in checks:
+		if "clip" in check:
+			check.clip = name
 		check.start(anim)
 	var n: int = rig.n_bones
 	var g: Array = []
@@ -56,7 +58,7 @@ func check_clip(anim: Animation) -> Array:
 		for i in n:
 			var rest: Transform3D = rig.rest_local[i]
 			var q: Quaternion = anim.rotation_track_interpolate(rot[i], t) if rot.has(i) else rest.basis.get_rotation_quaternion()
-			var o: Vector3 = anim.position_track_interpolate(pos[i], t) if pos.has(i) else rest.origin
+			var o: Vector3 = anim.position_track_interpolate(pos[i], t) * skel.motion_scale if pos.has(i) else rest.origin
 			var local := Transform3D(Basis(q), o)
 			g[i] = local if rig.parent[i] < 0 else g[rig.parent[i]] * local
 		for check in checks:
