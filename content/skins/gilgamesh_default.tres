@@ -37,7 +37,7 @@ move_anims = {
 &"gilgamesh_heavy": [&"imported/Ani_Skill02"],
 &"gilgamesh_ultimate": [&"imported/Ani_Skill03"],
 &"gilgamesh_assist": [&"imported/Ani_MazeSkill01"],
-&"gilgamesh_signature": [&"imported/Ani_Skill02"]
+&"gilgamesh_signature": [&"imported/Ani_PassiveSkill_Combo"]
 }
 skirt_physics = ExtResource("cloth")
 weapon_scene = ExtResource("w_weapon")

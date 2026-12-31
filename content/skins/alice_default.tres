@@ -44,7 +44,8 @@ move_anims = {
 &"alice_basic": [&"custom/Alice_Basic_TinySpark"],
 &"alice_light": [&"custom/Alice_Light_PrototypeB"],
 &"alice_heavy": [&"custom/Alice_Heavy_TooMuchPowder"],
-&"alice_ultimate": [&"custom/Alice_Ultimate_StorybookRewrite"]
+&"alice_ultimate": [&"custom/Alice_Ultimate_StorybookRewrite"],
+&"alice_signature": [&"custom/AliceCastGrand"]
 }
 move_effect_styles = {
 &"alice_basic": ExtResource("st_basic"),

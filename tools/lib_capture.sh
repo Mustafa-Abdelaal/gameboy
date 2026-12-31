@@ -11,7 +11,10 @@ CAPTURE_GPU_DIR="${CAPTURE_GPU_DIR:-/mnt/f/Caches/gameboy-gpu}"
 
 # True when the engine and game args record many pictures (a film), not one still or a sheet of models.
 _capture_is_film() {
-  [[ " $* " == *" --write-movie "* || " $* " == *" --clip="* || " $* " == *" --watch="* || " $* " == *" --movie="* || "$*" == *film_script_tmp.gd* ]]
+  # tools/anim/sheet.gd takes a --clip= too (which animation to draw), and writes still sheets only
+  local clip=" --clip="
+  [[ " $* " == *" res://tools/anim/sheet.gd "* ]] && clip=" --write-movie "
+  [[ " $* " == *" --write-movie "* || " $* " == *"$clip"* || " $* " == *" --watch="* || " $* " == *" --movie="* || "$*" == *film_script_tmp.gd* ]]
 }
 
 capture_run() {
