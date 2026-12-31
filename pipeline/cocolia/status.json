@@ -31,8 +31,8 @@
       ]
     },
     "model": {
-      "done_at": "2026-12-31 08:56:48",
-      "seconds": 0.0,
+      "done_at": "2026-12-31 09:03:42",
+      "seconds": 0.1,
       "outputs": [
         "assets/characters/cocolia/cocolia_model.tscn"
       ]

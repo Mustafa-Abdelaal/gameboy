@@ -231,7 +231,7 @@
    "special": "Blood Howl"
   }
  },
- "cocolia": {
+ "cocolia": {"model_scale": 0.45, 
   "body_split": [[0, "Monster_W1_CocoliaP2_00_Body2_Color.png"], [6496, "Monster_W1_CocoliaP2_00_Body1_Color.png"], [24880, "Monster_W1_CocoliaP2_00_Body2_Color.png"], [35418, "Monster_W1_CocoliaP2_00_Body1_Color.png"]],
   "name": "Cocolia, Mother of Deception",
   "stats_from": "hollow_tyrant",
@@ -270,7 +270,7 @@
   "huge": true,
   "phase": "Full Burn"
  },
- "aml_boss": {
+ "aml_boss": {"model_scale": 0.14, 
   "body_split": [[0, "Monster_AML_Boss_00_01_Color.png"], [12012, "Monster_AML_Boss_00_03_Color.png"], [23351, "Monster_AML_Boss_00_04_Color.png"], [24778, "Monster_AML_Boss_00_02_Color.png"]],
   "name": "Voidranger: Overlord",
   "stats_from": "hollow_tyrant",

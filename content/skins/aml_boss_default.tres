@@ -37,3 +37,4 @@ move_hit_sounds = {
 &"aml_boss_special": &"m2_hit_rend",
 &"aml_boss_ultimate": &"m2_hit_rend"
 }
+model_scale = 0.14

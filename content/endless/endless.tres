@@ -21,7 +21,10 @@
 [ext_resource type="Resource" path="res://content/enemies/dream_figure.tres" id="e_dream_figure"]
 [ext_resource type="Resource" path="res://content/enemies/claymore.tres" id="e_claymore"]
 [ext_resource type="Resource" path="res://content/enemies/automaton_grizzly.tres" id="e_automaton_grizzly"]
+[ext_resource type="Resource" path="res://content/enemies/aml_elite01.tres" id="e_aml_elite01"]
 [ext_resource type="Resource" path="res://content/enemies/lycan_king.tres" id="e_lycan_king"]
+[ext_resource type="Resource" path="res://content/enemies/cocolia.tres" id="e_cocolia"]
+[ext_resource type="Resource" path="res://content/enemies/aml_boss.tres" id="e_aml_boss"]
 [ext_resource type="Resource" path="res://content/enemies/flame_reaver.tres" id="e_tyrant"]
 [ext_resource type="Resource" path="res://content/stages/marsh.tres" id="st_marsh"]
 [ext_resource type="Resource" path="res://content/stages/ruins.tres" id="st_ruins"]
@@ -78,6 +81,12 @@ enemy = ExtResource("e_automaton_grizzly")
 first_wave = 1
 weight = 1.0
 
+[sub_resource type="Resource" id="row_aml_elite01"]
+script = ExtResource("rowS")
+enemy = ExtResource("e_aml_elite01")
+first_wave = 1
+weight = 1.0
+
 [sub_resource type="Resource" id="row_lycan_king"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_lycan_king")
@@ -93,7 +102,7 @@ boss_count = 0
 script = ExtResource("entS")
 normal_count = 2
 boss_count = 1
-boss_pool = Array[ExtResource("enS")]([ExtResource("e_tyrant")])
+boss_pool = Array[ExtResource("enS")]([ExtResource("e_tyrant"), ExtResource("e_cocolia"), ExtResource("e_aml_boss")])
 boss_hp_mult = 5.2
 boss_attack_mult = 2.6
 stage = ExtResource("st_boss_arena")
@@ -113,7 +122,7 @@ wave_size_step_waves = 2
 wave_size_cap = 8
 hp_growth = 1.06
 attack_growth = 1.06
-pool = Array[ExtResource("rowS")]([SubResource("row_aml_minion02"), SubResource("row_aml_minion03"), SubResource("row_silvermane_soldier"), SubResource("row_silvermane_gunner"), SubResource("row_lycan"), SubResource("row_dream_figure"), SubResource("row_claymore"), SubResource("row_automaton_grizzly"), SubResource("row_lycan_king")])
+pool = Array[ExtResource("rowS")]([SubResource("row_aml_minion02"), SubResource("row_aml_minion03"), SubResource("row_silvermane_soldier"), SubResource("row_silvermane_gunner"), SubResource("row_lycan"), SubResource("row_dream_figure"), SubResource("row_claymore"), SubResource("row_automaton_grizzly"), SubResource("row_aml_elite01"), SubResource("row_lycan_king")])
 reward_every_waves = 1
 cards_offered = 3
 heal_share = 0.3

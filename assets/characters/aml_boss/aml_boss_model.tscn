@@ -7,7 +7,7 @@
 [node name="Voidranger:OverlordModel" type="Node3D"]
 
 [node name="Wrap" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
 
 [node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]
 

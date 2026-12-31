@@ -38,3 +38,4 @@ move_hit_sounds = {
 &"cocolia_special": &"m2_hit_rend",
 &"cocolia_ultimate": &"m2_hit_rend"
 }
+model_scale = 0.45
