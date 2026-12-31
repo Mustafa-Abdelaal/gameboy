@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("damage_effect")
+multiplier = 2.0
+hits = 1
+target = 1
+timing = 0
+
+[resource]
+script = ExtResource("move_data")
+id = &"himeko_heavy"
+display_name = "Victory Rush"
+description = "She calls a shot from orbit: one blast that hits every enemy at once."
+kind = 2
+skill_point_change = -1
+energy_gain = 30
+energy_cost = 0
+pick = 0
+impact = 30
+delivery = 2
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])

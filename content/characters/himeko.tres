@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/himeko_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/himeko_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/himeko_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/himeko_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/himeko_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/himeko_assist.tres" id="assist"]
+[ext_resource type="Resource" path="res://content/moves/himeko_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"himeko"
+elements = Array[StringName]([&"fire"])
+combat_class = &"caster"
+combat_type = &"magical"
+tags = Array[StringName]([&"trailblazer"])
+weapon_class = &"catalyst"
+display_name = "Himeko"
+description = "The navigator who repaired the Astral Express. Coffee in one hand, an orbital cannon in the other: she burns one enemy with her saw, or all of them from the sky."
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+assist = ExtResource("assist")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
