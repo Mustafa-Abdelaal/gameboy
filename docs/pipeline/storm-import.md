@@ -53,6 +53,9 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
   All clips go in with ONE Godot start (`tools/anim/import_clips_batch.gd`), so a hero takes about 15 starts, not 60.
   When each blow lands: `tools/storm/marks.py <id>` keeps as many moments as the move has hits in `kit.json`; a wrong one is
   set by hand there (`"marks": {"heavy": [0.77]}`). It used to count Mydei's hits, so a 4-hit light got 2 moments.
+  The same script writes the ultimate's own schedule (`content/presentation/timelines/<id>_ultimate.tres`). The shared one
+  lands every blow at once, 1.7 s in, and the hero went on punching on his way home. His own one starts the clip
+  just before the first contact and spaces the blows evenly, as close to the real ones as it can.
   `FROM=clips` in front skips the model steps, `FROM=checks` runs only the checks.
 - After looking at the battle strips: `tools/storm/make_kit.py <id> --join` adds the signature move, the weapon and
   the run row, and takes the hero out of hiding.
