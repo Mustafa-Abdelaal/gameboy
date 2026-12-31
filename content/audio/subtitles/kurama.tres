@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="moment_kurama_battle_start"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_battle_start"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_battle_start": "Are you stupid? I am the Nine-Tails."
+}
+
+[sub_resource type="Resource" id="moment_kurama_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_ultimate_ready"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_ultimate_ready": "I am a mass of hatred."
+}
+
+[sub_resource type="Resource" id="moment_kurama_weakness_break"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_weakness_break"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_weakness_break": "Don't get cocky."
+}
+
+[sub_resource type="Resource" id="moment_kurama_healed"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_healed"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_healed": "I wasn't lonely!"
+}
+
+[sub_resource type="Resource" id="moment_kurama_battle_won"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_battle_won"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_battle_won": "Yes... that is who you are."
+}
+
+[sub_resource type="Resource" id="vo_kurama_ult"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_ult"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_ult": "This damned seal!"
+}
+
+[sub_resource type="Resource" id="vo_kurama_vs_madara"]
+script = ExtResource("2_ent")
+key = &"kurama_vo_vs_madara"
+speaker = "Kurama"
+color = Color(1, 0.72, 0.12, 1)
+lines = {
+"kurama_vs_madara": "I only did it because I liked you better than Madara!"
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"kurama"
+entries = Array[ExtResource("2_ent")]([SubResource("moment_kurama_battle_start"), SubResource("moment_kurama_ultimate_ready"), SubResource("moment_kurama_weakness_break"), SubResource("moment_kurama_healed"), SubResource("moment_kurama_battle_won"), SubResource("vo_kurama_ult"), SubResource("vo_kurama_vs_madara")])

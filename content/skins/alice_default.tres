@@ -73,9 +73,9 @@ moments = {
 &"entrance": &"custom/Alice_Entrance",
 &"light_hit": &"custom/Alice_Hit_Light",
 &"heavy_hit": &"custom/Alice_Hit_Heavy",
-&"stagger_start": &"imported/Shared_welt_stagger_start",
-&"stagger_loop": &"imported/Shared_welt_stagger_loop",
-&"stagger_recover": &"imported/Shared_welt_stagger_recover",
+&"stagger_start": &"imported/Shared_saber_stagger_start",
+&"stagger_loop": &"imported/Shared_saber_stagger_loop",
+&"stagger_recover": &"imported/Shared_saber_stagger_recover",
 &"victory": &"custom/Alice_Victory"
 }
 ultimate_takeover = ExtResource("ult_takeover")

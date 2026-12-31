@@ -8,8 +8,8 @@ there is MISSING. Without it the section comes after the game checks and does no
 Checks, each printed as PASS / WARN / FAIL: the model scene loads and has an AnimationPlayer; the skin
 content/skins/<id>_default.tres exists; every clip the skin names (anim_idle, anim_attack, anim_hit, anim_defeat,
 anim_ultimate, every move_anims entry ...) exists in the model's libraries; qa_library.gd passes on those clips; every
-attack clip has hit marks (content/clip_marks/<id>.tres or _stock.tres; none yet = WARN); docs/assets.md mentions the
-character. Also one overview picture: one frame of each slot clip in a grid, labelled with the slot name.
+attack clip has hit marks (content/clip_marks/<id>.tres or _stock.tres; none yet = WARN); docs/assets/<id>.md (or a row in
+another file in docs/assets/) lists the character. Also one overview picture: one frame of each slot clip in a grid, labelled with the slot name.
 Exit code 1 when any check FAILs.
 """
 import json
@@ -272,17 +272,25 @@ def main(argv):
             res("WARN", "hit marks", "no hit marks for: %s (content/clip_marks/%s.tres)" % (", ".join(nomark), cid))
         else:
             res("PASS", "hit marks", "all %d attack clip(s) have marks" % len(attack))
-    # 6. docs/assets.md
+    # 6. the asset list: docs/assets/<id>.md, or a row naming him in another file there
     names = {cid.lower(), cid.replace("_", " ").lower()}
     dn = re.sub(r"\s*\(.*\)\s*$", "", info.get("display_name", "")).strip().lower()
     if dn:
         names.add(dn)
-    docs = open(os.path.join(ROOT, "docs", "assets.md")).read().lower() if os.path.exists(os.path.join(ROOT, "docs", "assets.md")) else ""
-    hit = [n for n in names if n and n in docs]
-    if hit:
-        res("PASS", "docs/assets.md", "mentions '%s'" % hit[0])
+    rows = {}
+    adir = os.path.join(ROOT, "docs", "assets")
+    for f in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
+        if f.endswith(".md"):
+            with open(os.path.join(adir, f), encoding="utf-8") as fh:
+                # table rows only: not the title line or the table header
+                rows[f] = "\n".join(l for l in fh.read().lower().splitlines() if l.startswith("| ") and not l.startswith("| file or folder |"))
+    own = cid + ".md"
+    if rows.get(own):
+        res("PASS", "asset list", "docs/assets/%s has rows" % own)
+    elif any(n and n in text for n in names for text in rows.values()):
+        res("PASS", "asset list", "a row in docs/assets/ mentions him")
     else:
-        res("WARN", "docs/assets.md", "no row mentions '%s'. Add the source, author and license (CLAUDE.md, Assets)" % cid)
+        res("WARN", "asset list", "no row mentions '%s'. Add the source, author and license to docs/assets/%s (CLAUDE.md, Assets)" % (cid, own))
     # 7. overview picture
     if "--no-overview" not in argv and slots:
         items = []

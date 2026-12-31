@@ -109,7 +109,7 @@ How the dance is converted, and why:
 - **Size.** Hip and foot movement is stored in leg lengths, so a short and a tall character take the same steps.
 
 Expect `qa` to warn "very fast move": MMD dances snap to a new pose in one frame on purpose. Fingers follow the dance; faces do not.
-The SENTE MAIS dance (two dancers, `Dance_SenteMais_1` and `_2`) and its song (`assets/audio/music/sente_mais.wav`) are credited in `docs/assets.md`.
+The SENTE MAIS dance (two dancers, `Dance_SenteMais_1` and `_2`) and its song (`assets/audio/music/sente_mais.wav`) are credited in `docs/assets/shared-animations.md`.
 
 ## The Mixamo step in detail
 

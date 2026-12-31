@@ -26,6 +26,7 @@ func _run() -> void:
 	var problems := ContentValidator.validate(registry.all_resources())
 	problems.append_array(_look_problems(registry))
 	problems.append_array(_menu_place_problems())
+	problems.append_array(_collection_problems())
 	problems.append_array(await _floor_problems(registry))
 	for path in registry.failed_paths:
 		problems.append("could not load %s" % path)
@@ -36,6 +37,14 @@ func _run() -> void:
 	print("validate_content: %d files checked, %d problems" % [
 		registry.all_resources().size() + registry.failed_paths.size(), problems.size()])
 	quit(1 if problems.size() > 0 else 0)
+
+
+## The Collection's shelf and hero page.
+func _collection_problems() -> Array[String]:
+	var c := load(CollectionConfig.PATH) as CollectionConfig
+	if c == null:
+		return ["%s is not a CollectionConfig" % CollectionConfig.PATH]
+	return c.validate()
 
 
 ## The place behind the menus: times above 0, four places to stand, every camera spot.
@@ -52,7 +61,7 @@ func _menu_place_problems() -> Array[String]:
 		out.append("menu_place: needs four places, has %d" % c.places.size())
 	if c.hero_place < 0 or c.hero_place >= c.places.size():
 		out.append("menu_place: hero_place is not one of the places")
-	for spot: StringName in [&"menu", &"pick", &"page", &"line_up"]:
+	for spot: StringName in [&"menu", &"pick", &"page", &"line_up", &"moves", &"weapon"]:
 		if not c.spots.has(spot):
 			out.append("menu_place: no camera spot %s" % spot)
 	return out
@@ -385,6 +394,8 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 		out.append_array((res as MotionSmoothing).validate())
 	for res in registry.all_of(&"HeadLookConfig"):
 		out.append_array((res as HeadLookConfig).validate())
+	for res in registry.all_of(&"BreathData"):
+		out.append_array(_breath_problems(res as BreathData, registry))
 	for res in registry.all_of(&"ClipMarks"):
 		for p in (res as ClipMarks).validate():
 			out.append(p)
@@ -425,6 +436,26 @@ func _shared_move_problems(registry: ContentRegistry) -> Array[String]:
 		if catalog == null:
 			out.append("shared move sets exist but content/shared_moves/catalog.tres is missing")
 		out.append_array((res as SharedMoveSets).validate(catalog))
+	return out
+
+
+## Problems with the breath layer: what it says itself, and rows for a skin or clip that doesn't exist.
+func _breath_problems(breath: BreathData, registry: ContentRegistry) -> Array[String]:
+	var out: Array[String] = []
+	out.append_array(breath.validate())
+	var named := {}
+	for table: Dictionary in [breath.skins, breath.pauses]:
+		for skin_id: StringName in table:
+			named[skin_id] = (named.get(skin_id, []) as Array) + (table[skin_id] as Dictionary).keys()
+	for skin_id: StringName in named:
+		var skin := registry.find(&"SkinData", skin_id) as SkinData
+		if skin == null:
+			out.append("breath: there is no skin %s" % skin_id)
+			continue
+		var clips := _model_clips(skin.worn())
+		for clip: StringName in named[skin_id]:
+			if not clips.has(clip):
+				out.append("breath: skin %s has no clip %s" % [skin_id, clip])
 	return out
 
 

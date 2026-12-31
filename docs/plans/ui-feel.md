@@ -121,7 +121,7 @@ question. *Ours:* almost black, and the game seems switched off.
   `AudioHub.dip_music()`, called by `UiDrift` and `UiWipe`; numbers in `audio.tres` beside `duck_db`.
 - A quiet hum under the main menu: a real Star Rail ambience, exported with `tools/hsr_audio/resolve_event.py`
   (`docs/plans/real-sounds.md` says how), looped, at -26 dB, only while a menu place is shown. Our own music must stay clearly
-  louder. If the pack has no ambience of 5 s or longer, leave the hum out and say so. Add its row to `docs/assets.md`.
+  louder. If the pack has no ambience of 5 s or longer, leave the hum out and say so. Add its row to `docs/assets/shared-ui.md`.
 - `UiDrift` plays `ui_screen` at its start; going back plays `ui_back` only.
 - Done when: a film with sound through all three menus has no two loud clicks on one press, measured (nothing in it above -3 dB),
   and the film is on the morning page for the owner to listen to.
@@ -445,3 +445,24 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   itself (the muffled bus would follow the effects slider); its return time is `pause_release` in `audio.tres`. The music was
   measured, not filmed with sound.
   Still to be looked at: stills of the four options tabs and both questions, and closing pause (run 1 ran out of turns; `tools/capture/pause_film.gd`). Measured in a run without a window: music -30.4 dB before pause, -43.6 dB paused, -30.5 dB after.
+- U7 run 1 (30 December), jobs 1, 2, 3 and 9. Job 1: the word crosses the middle with a white line, then the sheet, rows from
+  0.85 s, buttons from 1.25 s. Job 2: 0.8 s of grey (`LightingDirector.set_grey`), quiet music and a camera 0.6 m further back
+  (`CameraDirector.stand_back`, new). Job 3: the rows under the word got lower (42 px) so four heroes of 84 px fit in 1080.
+  Job 9: the cards are cut square (not leaning), with the status pictures as reward icons; Rest and max HP share one picture.
+- U5 run 1 (30 December): the Collection is a shelf (grid, hero, name) and a hero's page with four parts and round portraits.
+  The looks panel is no longer used here: F or Y opens the page's Looks part. New numbers: `content/ui/collection.tres`, two camera
+  spots (`moves`, `weapon`). The weapon view looks a little down at the hand, so no view is from below. The Weapon view stands 3.3 m from the hand, not 1.6 m (closer framed only the hips and chest), and a hero with no signature weapon is not zoomed at all.
+- U7 jobs 4, 5, 6 and 10 (30 December):
+  Job 4: `set_quiet` in `battle_hud.gd`. The cards stay at 35% while a move plays even when an ultimate is ready; they
+  come back when the next hero can choose or an ultimate is being aimed.
+  Job 5: with the boss as target the right plate shows only weaknesses and statuses and is only as wide as they are. The
+  boss bar is 30 px tall with 24 px numbers.
+  Job 6: the move buttons stand 190 px apart (was 156) so two long names don't run into each other.
+  Job 10: the names follow the last key, mouse button or gamepad press; the strip drops its mouse column on a gamepad.
+  Also: Mash's splash carries `has_title`, and the hero-name bar stays away while such a card shows.
+- U3 run 1 (30 December), jobs 1 to 5. The `line_up` camera spot changed from height 0.6 m, 6.6 m away, tilt 4.3 to
+  0.95 m, 7.1 m, tilt -3.7, and "Which battle?" moved to the top of the screen, because the cards covered the squad's legs
+  and the words sat over them. The camera is still at hip height, not low. The idle movement uses each skin's own victory
+  clip. The quiet hum was skipped: there is no real game sound for it in `assets/`. The change from main menu to team
+  select took at most 0.108 s on a calm film (0.856 s on one made while the machine was loaded); the limit is 0.10 s.
+  Team select shows only the highlighted hero, so the other three squad heroes stay standing behind its panels (U4).

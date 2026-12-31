@@ -49,6 +49,11 @@ func test_menus_fit_every_window(timeout := 600000) -> void:  # tune-ok
 	var gallery: Control = load("res://game/gallery/gallery.tscn").instantiate()
 	var viewport := _viewport(gallery)
 	await _check("gallery heroes", viewport)
+	gallery.open_page()
+	for part in HeroPage.PART_NAMES.size():
+		gallery._page.set_part(part)
+		await _check("gallery page " + HeroPage.PART_NAMES[part], viewport)
+	gallery.close_page()
 	gallery._show_tab(true)
 	await _check("gallery weapons", viewport)
 	viewport.queue_free()

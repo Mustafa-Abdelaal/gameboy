@@ -42,4 +42,4 @@ Also nice for a graceful feel: "Twirl", "Hip Hop Dancing" (victory).
 3. Run `tools/pipeline.sh stock all`. Every character gets the new clips in its `stock` library; look at them with `tools/viewer.sh <id>`.
    See `docs/pipeline/README.md`, section "Stock animations: every character gets all".
 4. The older 9-slot sets (`tools/anim/apply_set.sh`) still work and may reference a catalog id.
-- Mixamo files are downloads from the internet: they are only read as data, never run. Source: mixamo.com (Adobe terms), noted in `docs/assets.md`.
+- Mixamo files are downloads from the internet: they are only read as data, never run. Source: mixamo.com (Adobe terms), noted in `docs/assets/shared-animations.md`.

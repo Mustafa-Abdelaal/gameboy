@@ -72,6 +72,81 @@ func test_battle_hide_hud_hides_the_rest_and_show_hud_restores_the_prior_state()
 	assert_bool(battle.hud.is_visible_in_tree()).is_true()
 
 
+func _battle() -> Node3D:
+	BattleHud.last_device = -1
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = -1
+	add_child(battle)
+	auto_free(battle)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	return battle
+
+
+func test_quiet_moves_the_cards_and_turn_list_aside_and_brings_them_home() -> void:
+	var battle: Node3D = await _battle()
+	var hud: BattleHud = battle.hud
+	var config: HudConfig = battle._hud
+	var card_top := hud._cards_column.offset_top
+	var rail_left := hud._turn_rail.offset_left
+	hud.set_quiet(BattleHud.Quiet.MOVE, true)
+	assert_float(hud._cards_column.offset_top).is_equal_approx(card_top + config.quiet_card_drop, 0.01)
+	assert_float(hud._turn_rail.offset_left).is_equal_approx(rail_left - config.quiet_rail_shift, 0.01)
+	assert_float(hud._cards_column.modulate.a).is_equal_approx(config.quiet_alpha, 0.01)
+	assert_float(battle._wave_label.modulate.a).is_equal(0.0)
+	hud.set_quiet(BattleHud.Quiet.ULTIMATE, true)
+	assert_float(hud._cards_column.modulate.a).is_equal(0.0)
+	assert_float(hud._cards_column.offset_top).is_equal_approx(card_top + config.quiet_card_drop, 0.01)
+	hud.set_quiet(BattleHud.Quiet.NONE, true)
+	assert_float(hud._cards_column.offset_top).is_equal_approx(card_top, 0.01)
+	assert_float(hud._turn_rail.offset_left).is_equal_approx(rail_left, 0.01)
+	assert_float(hud._cards_column.modulate.a).is_equal(1.0)
+	assert_float(battle._wave_label.modulate.a).is_equal(1.0)
+
+
+func test_a_quiet_hero_card_still_takes_the_click_for_its_ultimate() -> void:
+	var battle: Node3D = await _battle()
+	var hud: BattleHud = battle.hud
+	hud.set_quiet(BattleHud.Quiet.MOVE, true)
+	await get_tree().process_frame
+	var card: HeroCard = hud._cards.values()[0]
+	assert_bool(card.is_visible_in_tree()).is_true()
+	assert_int(card.mouse_filter).is_not_equal(Control.MOUSE_FILTER_IGNORE)
+	monitor_signals(card, false)
+	var at := card.get_global_rect().get_center()
+	for down in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = down
+		click.position = at
+		click.global_position = at
+		card.get_viewport().push_input(click, true)
+		await get_tree().process_frame
+	await assert_signal(card).is_emitted("pressed")
+
+
+func test_the_keys_on_screen_follow_the_device_used_last() -> void:
+	var battle: Node3D = await _battle()
+	var hud: BattleHud = battle.hud
+	var config: HudConfig = battle._hud
+	var hero: Combatant = hud._front[0]
+	assert_str(hud.ult_hotkey(hero)).is_equal(config.ult_hotkeys[hero.slot])
+	assert_str(hud._action_buttons[0]._badge.text).is_equal(config.action_hotkeys[0])
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	pad.pressed = true
+	hud._input(pad)
+	assert_str(hud.ult_hotkey(hero)).is_equal(ControlsTable.PAD_NAMES[config.ult_pad_buttons[hero.slot]])
+	assert_str(hud._action_buttons[0]._badge.text).is_equal(ControlsTable.PAD_NAMES[config.action_pad_buttons[0]])
+	assert_str(hud._pad_key(config.cast_hotkey)).is_equal("A")
+	var key := InputEventKey.new()
+	key.keycode = KEY_Q
+	key.pressed = true
+	hud._input(key)
+	assert_str(hud._action_buttons[0]._badge.text).is_equal(config.action_hotkeys[0])
+	BattleHud.last_device = -1
+
+
 func test_the_aimed_ultimates_button_is_on_screen() -> void:
 	var battle: Node3D = load(BATTLE_SCENE).instantiate()
 	battle.autoplay_actions = -1

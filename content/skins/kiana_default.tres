@@ -36,3 +36,12 @@ move_anims = {
 &"kiana_light": [&"custom/Kiana_Shoot"],
 &"kiana_heavy": [&"custom/Kiana_Heavy_Slash", &"custom/Kiana_Heavy_Headshot"]
 }
+move_voice_sounds = {
+&"kiana_ultimate": &"kiana_vo_ult"
+}
+moment_voice_sounds = {
+&"turn_start": &"kiana_vo_turn_start",
+&"weakness_break": &"kiana_vo_break",
+&"ultimate_ready": &"kiana_vo_ultimate_ready",
+&"battle_won": &"kiana_vo_battle_won"
+}

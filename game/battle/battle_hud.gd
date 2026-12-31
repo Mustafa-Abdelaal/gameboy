@@ -19,6 +19,16 @@ signal locked_pressed  # a locked action button or a locked ultimate's card was 
 
 const ACTION_KINDS := [MoveData.Kind.BASIC, MoveData.Kind.LIGHT, MoveData.Kind.HEAVY, MoveData.Kind.SIGNATURE]
 
+## How far out of the way the display is (set_quiet).
+enum Quiet { NONE, MOVE, ULTIMATE }
+
+## The device used last: the keys on screen are its names. Static: a new wave builds a new HUD.
+## -1 = nothing pressed yet (then a plugged-in gamepad counts).
+static var last_device := -1  # 0 keyboard and mouse, 1 gamepad
+
+## The "Wave 1 of 2" plate, which the battle owns: it fades while a move plays.
+var wave_sign: CanvasItem
+
 var _hud: HudConfig
 var _config: BattlePresentationConfig
 var _turn_rail: TurnRail
@@ -37,6 +47,13 @@ var _strip: PanelContainer
 var _strip_items: HBoxContainer
 var _slide_tween: Tween
 var _slide_time := 0.0
+var _quiet := Quiet.NONE
+var _quiet_share := 0.0  # 0 = home, 1 = out of the way
+var _quiet_tween: Tween
+var _front: Array[Combatant] = []
+var _aim_unit: Combatant
+var _aim_key := ""
+var _strip_data: Array = []  # [title, items] as the battle gave them, in keyboard names
 
 @onready var _cards_column: VBoxContainer = %Cards
 @onready var _back_cards_box: HBoxContainer = %BackCards
@@ -120,6 +137,7 @@ func setup(hud: HudConfig, config: BattlePresentationConfig) -> void:
 	add_child(_marks)
 	UiTheme.apply(self, false)
 	theme = HudKit.theme_for(hud)  # the battle look (Saira, cut-corner panels) over the shared menu theme
+	_refresh_keys()
 
 
 ## The key strip under the action buttons: an optional line saying what is being picked, then the keys.
@@ -173,6 +191,7 @@ func show_all() -> void:
 ## The battle's opening: the turn rail comes in from the left, the hero cards from below and the
 ## action column from the right, each from `distance` pixels away, over `time` seconds.
 func slide_on(time: float, distance: float) -> void:
+	set_quiet(Quiet.NONE, true)
 	_slide_time = time
 	_slide_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	var pieces := {_turn_rail: Vector2.LEFT, _cards_column: Vector2.DOWN, _column: Vector2.RIGHT}
@@ -196,6 +215,100 @@ func _place_slid(share: float, piece: Control, home: Vector4, away: Vector2) -> 
 	piece.offset_top = home.y + by.y
 	piece.offset_right = home.z + by.x
 	piece.offset_bottom = home.w + by.y
+
+
+## The display gets out of the way of a move: the hero cards go down and the turn rail left, both
+## see-through (the cards still take clicks), and the wave sign fades. ULTIMATE leaves nothing of them.
+func set_quiet(level: Quiet, at_once := false) -> void:
+	if level == _quiet and not at_once:
+		return
+	_quiet = level
+	if _quiet_tween != null:
+		_quiet_tween.kill()
+	finish_slide()  # both move the same pieces
+	var share := 0.0 if level == Quiet.NONE else 1.0
+	var alpha := 1.0
+	if level != Quiet.NONE:
+		alpha = _hud.quiet_alpha if level == Quiet.MOVE else 0.0
+	var sign_alpha := 1.0 if level == Quiet.NONE else 0.0
+	if at_once or not is_inside_tree():
+		_shift_quiet(share)
+		_turn_rail.modulate.a = alpha
+		_cards_column.modulate.a = alpha
+		if wave_sign != null:
+			wave_sign.modulate.a = sign_alpha
+		return
+	var time := _hud.quiet_back_time if level == Quiet.NONE else _hud.quiet_leave_time
+	_quiet_tween = create_tween().set_parallel()
+	_quiet_tween.tween_method(_shift_quiet, _quiet_share, share, time)
+	_quiet_tween.tween_property(_turn_rail, "modulate:a", alpha, time)
+	_quiet_tween.tween_property(_cards_column, "modulate:a", alpha, time)
+	if wave_sign != null:
+		_quiet_tween.tween_property(wave_sign, "modulate:a", sign_alpha, time)
+
+
+func _shift_quiet(share: float) -> void:
+	var by := share - _quiet_share
+	_quiet_share = share
+	_turn_rail.offset_left -= by * _hud.quiet_rail_shift
+	_turn_rail.offset_right -= by * _hud.quiet_rail_shift
+	_cards_column.offset_top += by * _hud.quiet_card_drop
+	_cards_column.offset_bottom += by * _hud.quiet_card_drop
+
+
+# --- Which device the key names are for -----------------------------------------
+
+func on_pad() -> bool:
+	return last_device == 1 if last_device >= 0 else not Input.get_connected_joypads().is_empty()
+
+
+func _input(event: InputEvent) -> void:
+	var motion := event as InputEventJoypadMotion
+	if event is InputEventJoypadButton or (motion != null and absf(motion.axis_value) > KeyHints.STICK_DEADZONE):
+		_use_device(1)
+	elif event is InputEventKey or event is InputEventMouseButton:
+		_use_device(0)
+
+
+func _use_device(device: int) -> void:
+	var was := on_pad()
+	last_device = device
+	if was != on_pad():
+		_refresh_keys()
+
+
+## Every key name on the display, again, for the device in use.
+func _refresh_keys() -> void:
+	for i in _action_buttons.size():
+		_action_buttons[i].set_key(_pad_name(_hud.action_pad_buttons[i]) if on_pad() else _hud.action_hotkeys[i])
+	_swap_button.set_key(_pad_name(_hud.swap_pad_button) if on_pad() else _hud.swap_hotkey)
+	for unit in _front:
+		_cards[unit.key].set_hotkey(ult_hotkey(unit))
+	if _aim_button.visible:
+		_aim_key = ult_hotkey(_aim_unit)
+		_aim_button.set_aim_keys(_cast_key(), _aim_key)
+	_fill_strip()
+
+
+func _pad_name(button: int) -> String:
+	return ControlsTable.PAD_NAMES.get(button, str(button))
+
+
+func _cast_key() -> String:
+	return _pad_name(JOY_BUTTON_A) if on_pad() else _hud.cast_hotkey
+
+
+## A key of the strip, given in keyboard names, as the gamepad calls it.
+func _pad_key(key: String) -> String:
+	if key == _hud.cast_hotkey:
+		return _pad_name(JOY_BUTTON_A)
+	if key == _hud.back_hotkey:
+		return _pad_name(JOY_BUTTON_B)
+	if key == "%s %s" % [_hud.target_prev_hotkeys[0], _hud.target_next_hotkeys[0]]:
+		return _pad_name(JOY_BUTTON_DPAD_LEFT)
+	if key == "%s-%s" % [_hud.ult_hotkeys[0], _hud.ult_hotkeys[-1]]:
+		return ControlsTable.TRIGGER_NAMES.get(_hud.ult_pad_axis, key)
+	return key
 
 
 ## Rehearsal mode: one hero and a dummy that never acts, so no action bar, target picking or rail.
@@ -225,6 +338,7 @@ func layout_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
 	for card: HeroCard in _cards.values():
 		if card.get_parent() != null:
 			card.get_parent().remove_child(card)
+	_front = party.duplicate()
 	for unit in party:
 		_hero_cards_box.add_child(_cards[unit.key])
 		_cards[unit.key].set_compact(false)
@@ -245,6 +359,8 @@ func back_row_end(back_count: int) -> Vector2:
 func ult_hotkey(unit: Combatant) -> String:
 	if unit.in_back_row or unit.slot >= _hud.ult_hotkeys.size():
 		return ""
+	if on_pad():
+		return _pad_name(_hud.ult_pad_buttons[unit.slot])
 	return _hud.ult_hotkeys[unit.slot]
 
 
@@ -326,6 +442,13 @@ func set_keys(title: String, items: Array) -> void:
 	if _keys_tween != null:
 		_keys_tween.kill()
 	_key_box.modulate.a = 1.0
+	_strip_data = [title, items]
+	_fill_strip()
+
+
+func _fill_strip() -> void:
+	var title: String = _strip_data[0] if not _strip_data.is_empty() else ""
+	var items: Array = _strip_data[1] if not _strip_data.is_empty() else []
 	for child in _strip_items.get_children():
 		_strip_items.remove_child(child)
 		child.queue_free()
@@ -333,8 +456,8 @@ func set_keys(title: String, items: Array) -> void:
 		var group := HBoxContainer.new()
 		group.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		group.add_theme_constant_override("separation", int(_hud.strip_gap))
-		group.add_child(KeyCap.make(_hud, item[0]))
-		if not String(item[1]).is_empty():
+		group.add_child(KeyCap.make(_hud, _pad_key(item[0]) if on_pad() else item[0]))
+		if not String(item[1]).is_empty() and not on_pad():
 			group.add_child(KeyCap.make(_hud, item[1]))
 		group.add_child(HudKit.label(_hud, item[2], _hud.hint_font_size))  # tune-ok
 		_strip_items.add_child(group)
@@ -423,7 +546,6 @@ func _fade_keys() -> void:
 	_keys_tween.tween_callback(set_keys.bind("", []))
 
 
-## The picked button presses in as its move is cast.
 ## A key or gamepad press moves what it acted on, as a click does.
 func bump_action(index: int) -> void:
 	UiFx.bump(_action_buttons[index])
@@ -438,6 +560,7 @@ func bump_swap() -> void:
 	UiFx.bump(_swap_button)
 
 
+## The picked button presses in as its move is cast.
 func press_cast() -> void:
 	for button in _action_buttons:
 		if button.visible and button.button_pressed:
@@ -453,7 +576,9 @@ func deny_action(index: int) -> void:
 
 ## The one big button of an aimed ultimate, in place of the move buttons.
 func show_aim(ult: MoveData, unit: Combatant) -> void:
-	_aim_button.show_aim(ult, _hud.cast_hotkey, ult_hotkey(unit))
+	_aim_key = ult_hotkey(unit)
+	_aim_unit = unit
+	_aim_button.show_aim(ult, _cast_key(), _aim_key)
 	_aim_button.visible = true
 
 

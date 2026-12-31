@@ -2,7 +2,7 @@
 """Cuts Sonic's (and Shadow's) voice lines from the recordings and writes his sound and subtitle files.
 Run with the voice tools' "measure" environment, after pipeline/sonic/sounds.py (the effect sounds):
     $VOICE_HOME/envs/measure/bin/python pipeline/sonic/voice/build.py
-Sources: inbox/Sonic/references/voice/ (rows in docs/assets.md). The cuts sit in the pauses; ears.py shows what
+Sources: inbox/Sonic/references/voice/ (rows in docs/assets/sonic.md). The cuts sit in the pauses; ears.py shows what
 speech recognition hears there. Nobody has listened to any of them.
 """
 import json

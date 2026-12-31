@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="raiden_mei_vo_battle_start"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_battle_start"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_battle_start": "Stay on your guard. You never know when danger will come."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_turn_start"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_turn_start"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_turn_start": "Commencing action."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_turn_start_2"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_turn_start_2"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_turn_start_2": "Let's go."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_ultimate_ready"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_ultimate_ready": "The thunder is coming..."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_heavy"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_heavy": "Cut in two with one stroke!"
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_ult_wind"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_ult_wind"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_ult_wind": "Strong wind, obey me."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_ult_kurikara"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_ult_kurikara"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_ult_kurikara": "Roar, Kurikara."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_ult_chidori"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_ult_chidori"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_ult_chidori": "Chidori, draw!"
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_battle_won"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_battle_won"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_battle_won": "What would you like for dinner tonight?"
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_idle_food"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_idle_food"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_idle_food": "The food budget is gone on Kiana's share alone."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_kiana_safe"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_kiana_safe"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_kiana_safe": "As long as Kiana is safe, I don't care what becomes of me."
+}
+
+[sub_resource type="Resource" id="raiden_mei_vo_idle_sunlight"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_idle_sunlight"
+speaker = "Raiden Mei"
+color = Color(0.72, 0.5, 1, 1)
+lines = {
+"raiden_mei_vo_idle_sunlight": "The sunlight is warm. May she always be able to bask in sun like this."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"raiden_mei"
+entries = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_turn_start_2"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult_wind"), SubResource("raiden_mei_vo_ult_kurikara"), SubResource("raiden_mei_vo_ult_chidori"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_idle_sunlight")])

@@ -8,6 +8,8 @@ extends Resource
 @export var id: StringName
 @export_group("Splash image")
 @export var splash: Texture2D
+## The picture carries the move's title itself: the hero's name bar stays away while it shows.
+@export var has_title: bool = false
 ## Seconds into the card when the splash, the ribbons and the streaks appear (before it only the backdrop shows).
 @export var splash_start: float = 1.0
 ## Height of the (square) image as a share of the screen height.

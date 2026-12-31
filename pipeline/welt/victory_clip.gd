@@ -1,8 +1,10 @@
 extends SceneTree
 ## Makes a hero's victory clip safe to play: takes a show clip from a scratch library (imported with
 ## `port_pack.sh --library preview`), drops every position and scale track except the hips' and adds it to the
-## hero's own library. Why: import_clip.gd writes the extra bones' positions in the source file's bone axes, which
-## differ from our model's, so twist bones, hair and coat flew off (thin bent limbs, a beam out of the head).
+## hero's own library. Why: import_clip.gd used to write the extra bones' positions in the source file's bone axes,
+## which differ from our model's, so twist bones, hair and coat flew off (thin bent limbs, a beam out of the head).
+## The tool is fixed since 30 December 2026 and a plain import_clip.sh now does the job (it also keeps the small cloth
+## moves and face-bone scales this drops). Kept because the clip in the game was made with it.
 ##   godot --headless --script res://pipeline/welt/victory_clip.gd -- --hero=welt --clip=Adv_Ani_Idle_Show_01
 
 

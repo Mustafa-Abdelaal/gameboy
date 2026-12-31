@@ -18,10 +18,11 @@ const OLD_HITS := {
 const GAP_TOLERANCE := 0.05
 const GIVE_UP := 3000  # frames
 ## Ultimates that open without the dim and the name band, because the film they are rebuilt from has none
-## (docs/plans/archer-ultimate.md, "Ours before this work", shot A). Every other hero must show both.
-const NO_BANNER: Array[StringName] = [&"archer"]
-## Their ultimates bring their own darkness (a backdrop, Madara's grey sky, or Mash's castle night), so the general screen dim stays off.
-const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara", &"mash"]
+## (docs/plans/archer-ultimate.md, "Ours before this work", shot A), or because the design has none: Jotaro's only title
+## belongs to his splash picture (docs/plans/jotaro-moves.md, "Ultimate"). Every other hero must show both.
+const NO_BANNER: Array[StringName] = [&"archer", &"jotaro"]
+## Their ultimates bring their own darkness (a backdrop, Madara's grey sky, Mash's castle night, or Jotaro's stopped grey world), so the general screen dim stays off.
+const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara", &"mash", &"jotaro"]
 const SPEED := 2.0
 const SAVE_FILE := "user://test_ultimate_tmp.cfg"
 
