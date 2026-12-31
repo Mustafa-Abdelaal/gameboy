@@ -293,3 +293,11 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Put ours beside the reference at matching moments, not equal seconds** (`pipeline/welt/ultimate/sheet.py pair`). It showed at once what the single sheets hid: colours too pale, arena too bright, camera too far away at the end.
 
 - **Star Rail map clips (`Adv_Ani_*`), 30 December.** `Run` and `RunStop_L/R` hold no body motion in our exports (hair, coat and face only; checked on Welt and Archer). `Idle_Show` does hold the body, but importing it today keys the extra bones' positions in the wrong axes (bent thin limbs, a beam out of the head): drop every position and scale track except the hips' (`pipeline/welt/victory_clip.gd`).
+
+**Sonic's moves from a fan game, 31 December.** Table: `pipeline/sonic/moves_h40.md`.
+- **Clips from a creature with the same body beat human clips.** Human clips on Sonic's short body gave knees and elbows bending backwards. A Sonic-style rig's own animations did not.
+- **Old Blitz3D `.b3d` model files can hold animations.** The `SEQS` chunks are named ranges on one long timeline (`pipeline/sonic/h40/b3d_sequences.md`). Clips of 0.3 s are too short for a move: chain several in the converter (`h40/moves.json`).
+- **Choose clips from a stick-figure sheet first.** A plain Python script that draws the bones of each range costs seconds and no Godot.
+- **Run the joint check straight after the import, before wiring.** A clip chained before the import counts as "the game's own", so it only warns: read the warnings, don't count FAILs alone. A clip joined after the import (`joins.json`) counts as ours, so twists that came from the source fail.
+- **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
+- **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.
