@@ -77,6 +77,17 @@ func test_a_move_key_selects_and_the_same_key_again_uses_it() -> void:
 	assert_int(battle.sim.turn_number).is_greater(turn)
 
 
+func test_picking_another_attack_changes_the_waiting_pose() -> void:
+	RunSetup.squad.assign([Content.registry.character(&"welt"), Content.registry.character(&"archer")])
+	var battle: Node3D = await _battle()
+	var view: CombatantView = battle.views[battle.sim.current_actor().key]
+	view.begin_ready()  # an enemy that went first may still have him flinching
+	_key(battle, KEY_E)
+	assert_str(view._anim.current_animation).is_equal("imported/Ani_Skill01toSkill02")
+	_key(battle, KEY_ESCAPE)
+	assert_str(view._anim.current_animation).is_equal("imported/Ani_Skill02toSkill01")
+
+
 func test_a_and_d_move_the_target_across_the_screen_and_space_uses_the_move() -> void:
 	var battle: Node3D = await _battle()
 	var first: Combatant = battle._selected_target
