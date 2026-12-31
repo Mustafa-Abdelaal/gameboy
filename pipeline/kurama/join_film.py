@@ -1,4 +1,4 @@
-"""Joins f_*.jpg into an mp4 and a four-picture sheet: join_film.py <folder> <out.mp4> <sheet.png>"""
+"""Joins f_*.jpg into an mp4 and a four-picture sheet: uv run --no-project --with av --with pillow python join_film.py <folder> <out.mp4> <sheet.png>"""
 import av, glob, sys
 from fractions import Fraction
 from PIL import Image
