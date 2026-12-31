@@ -87,6 +87,7 @@ func _ready() -> void:
 	_run_button.pressed.connect(_on_run_pressed)
 	if SaveStore.has_run():
 		var cont := Button.new()
+		cont.name = "ContinueButton"
 		cont.text = "Continue"
 		cont.custom_minimum_size = _run_button.custom_minimum_size
 		cont.theme_type_variation = &"MenuEntry"
@@ -327,7 +328,7 @@ func _open_rehearsal(args: PackedStringArray) -> bool:
 ## "Which battle?": the camera draws back, the squad arrives and the two battles stand as cards below them.
 func _on_start_pressed() -> void:
 	var box := ChoiceBox.ask(self, "Which battle?", ["Golden battle", "Endless waves"],
-			0 if SaveStore.golden_chosen() else 1, _battle_cards())
+			0 if SaveStore.golden_chosen() else 1, _battle_cards()).with_back()
 	box.answered.connect(_on_battle_chosen)
 	if _alive_left > 0.0:
 		_rest_leader()
@@ -370,15 +371,38 @@ func _on_battle_chosen(index: int) -> void:
 	_fade_to.call(TEAM_SELECT_SCENE)
 
 
+## A new run in two presses: Run, then "start now" (the last run length and squad). The other answer goes
+## through the length and squad screens. A saved run is only thrown away by an answer that says so.
 func _on_run_pressed() -> void:
-	if not SaveStore.has_run():
-		UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE)
-		return
-	var box := ChoiceBox.ask(self, "Abandon the saved run?", ["Cancel", "Abandon"])
+	var saved := SaveStore.has_run()
+	var difficulty := Content.registry.run_config().difficulty(RunSession.pending_difficulty)
+	var now := "start now (%s)" % difficulty.display_name
+	var answers: PackedStringArray = ["Cancel", "Abandon and " + now, "Abandon and choose"] if saved \
+			else ["S" + now.substr(1), "Choose length and squad"]
+	var box := ChoiceBox.ask(self, "Abandon the saved run?" if saved else "New run", answers).with_back()
 	box.answered.connect(func(index: int) -> void:
-		if index == 1:
+		var choice := index - 1 if saved else index  # 0 = start now, 1 = choose
+		if index < 0 or choice < 0:
+			return
+		if saved:
 			SaveStore.delete_run()
-			UiNav.go(get_tree(), RunSession.DIFFICULTY_SCENE))
+		if choice == 0:
+			_quick_run()
+		else:
+			_fade_to.call(RunSession.DIFFICULTY_SCENE))
+
+
+## The last squad if it still fits, else one drawn by chance.
+func _quick_run() -> void:
+	var config := Content.registry.run_config()
+	var roster := Content.registry.meta().starting_roster
+	var ids: Array = Array(RunSession.get_profile().last_squad).filter(func(id: String) -> bool:
+		return roster.any(func(c: CharacterData) -> bool: return str(c.id) == id))
+	if ids.size() != mini(config.starting_squad_size, roster.size()):
+		ids = []
+	RunSession.start(RunSession.pending_difficulty, ids)
+	_fade_to.call(RunSession.MAP_SCENE)
+	UiNav.forget(RunSession.MAP_SCENE)  # back from the hub lands on Continue, not on Run
 
 
 ## Developer mode: the practice room, with Welt if the game has him, else the first hero.

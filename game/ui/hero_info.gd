@@ -245,6 +245,15 @@ class Details extends Control:
 		box.bg_color.a = 1.0  # nothing shows through the text
 		_panel.add_theme_stylebox_override("panel", box)
 		add_child(_panel)
+		var back := Button.new()
+		back.name = "Back"
+		back.text = "< Back"
+		back.theme_type_variation = &"SlantButton"
+		back.focus_mode = Control.FOCUS_NONE  # keys and gamepad have Escape and B
+		back.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, _config.padding)
+		back.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		back.pressed.connect(close)
+		add_child(back)
 
 	func _ready() -> void:
 		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

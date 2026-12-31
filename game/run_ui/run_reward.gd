@@ -25,13 +25,27 @@ func _build() -> void:
 	var next := _button("Continue", 32, Vector2(300, 72))  # tune-ok
 	next.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	next.name = "Continue"
-	next.pressed.connect(func() -> void:
-		state.leave_item_shop()
-		RunSession.save()
-		_go(RunSession.MAP_SCENE))
+	next.pressed.connect(_leave)
 	_root.add_child(next)
 	next.grab_focus()
 	UiFx.stagger(_root)
+
+
+func _leave() -> void:
+	state.leave_item_shop()
+	RunSession.save()
+	_go(RunSession.MAP_SCENE)
+
+
+## Back is Continue, but asks first when an item shop would be lost with it.
+func _on_back() -> void:
+	if not state.item_shop_here():
+		_leave()
+		return
+	var box := ChoiceBox.ask(self, "Leave the item shop behind?", ["Stay", "Leave"])
+	box.answered.connect(func(index: int) -> void:
+		if index == 1:
+			_leave())
 
 
 func _auto_step() -> void:

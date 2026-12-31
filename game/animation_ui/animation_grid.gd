@@ -4,6 +4,9 @@ extends Control
 
 const MENU_SCENE := "res://game/main/main_menu.tscn"
 
+## How Back leaves (tests replace it).
+var _fade_to: Callable = func(path: String) -> void: UiNav.go(get_tree(), path)
+
 @onready var _grid: GridContainer = %Grid
 @onready var _back: Button = %BackButton
 
@@ -20,7 +23,13 @@ func _ready() -> void:
 		tile.toggle_mode = false
 		tile.pressed.connect(func() -> void:
 			AssignScreen.pending_character = hero.id
-			get_tree().change_scene_to_file(AssignScreen.SCENE))
+			UiNav.go(get_tree(), AssignScreen.SCENE))
 		_grid.add_child(tile)
-	_back.pressed.connect(func() -> void: UiNav.go(get_tree(), MENU_SCENE))
+	_back.pressed.connect(func() -> void: _fade_to.call(MENU_SCENE))
 	_back.grab_focus.call_deferred()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_fade_to.call(MENU_SCENE)
