@@ -8,7 +8,8 @@ const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const WEIGHTS := 5    # key i counts 1 + (i mod 5) times, so two keys that swap places still change the sum
 
 
-## {track path: [key count, sum of times, sum x, sum y, sum z, sum w]}
+## {"track path|track type": [key count, sum of times, sum x, sum y, sum z, sum w]}. The type is part of the name because the hips
+## have two tracks on one path (their turn and their place).
 static func of(anim: Animation) -> Dictionary:
 	var out := {}
 	for tr in anim.get_track_count():
@@ -28,7 +29,7 @@ static func of(anim: Animation) -> Dictionary:
 				row[4] += v.z * w
 			elif v is float or v is int:
 				row[2] += float(v) * w
-		out[String(anim.track_get_path(tr))] = row
+		out["%s|%d" % [anim.track_get_path(tr), anim.track_get_type(tr)]] = row
 	return out
 
 

@@ -29,7 +29,7 @@
  ],
  "prints": {
   "Arms_CapBrim on jotaro_model.tscn": {
-   "%GeneralSkeleton:Chest": [
+   "%GeneralSkeleton:Chest|2": [
     68,
     106.0399,
     1.75403360836208,
@@ -37,7 +37,7 @@
     0.0,
     200.99234443903
    ],
-   "%GeneralSkeleton:Head": [
+   "%GeneralSkeleton:Head|2": [
     68,
     106.0399,
     -1.75403360836208,
@@ -45,7 +45,15 @@
     0.0,
     200.99234443903
    ],
-   "%GeneralSkeleton:Hips": [
+   "%GeneralSkeleton:Hips|1": [
+    68,
+    106.0399,
+    -0.00000000011548911761812,
+    -2.18782327137887,
+    -0.00000038101205390717,
+    0.0
+   ],
+   "%GeneralSkeleton:Hips|2": [
     68,
     106.0399,
     0.0,
@@ -53,7 +61,7 @@
     0.0,
     201.0
    ],
-   "%GeneralSkeleton:LeftFoot": [
+   "%GeneralSkeleton:LeftFoot|2": [
     68,
     106.0399,
     0.0250058013189118,
@@ -61,7 +69,7 @@
     -151.916221082211,
     0.0208446616088622
    ],
-   "%GeneralSkeleton:LeftHand": [
+   "%GeneralSkeleton:LeftHand|2": [
     68,
     106.0399,
     0.0,
@@ -69,7 +77,7 @@
     0.00000439325231127441,
     142.128472566605
    ],
-   "%GeneralSkeleton:LeftIndexDistal": [
+   "%GeneralSkeleton:LeftIndexDistal|2": [
     68,
     106.0399,
     24.0604322478175,
@@ -77,7 +85,7 @@
     0.00313348245799716,
     199.554740309715
    ],
-   "%GeneralSkeleton:LeftIndexIntermediate": [
+   "%GeneralSkeleton:LeftIndexIntermediate|2": [
     68,
     106.0399,
     41.3612168133259,
@@ -85,7 +93,7 @@
     0.0053866304224357,
     196.698377430439
    ],
-   "%GeneralSkeleton:LeftIndexProximal": [
+   "%GeneralSkeleton:LeftIndexProximal|2": [
     68,
     106.0399,
     34.9032808989286,
@@ -93,7 +101,7 @@
     0.00454558840829122,
     197.946353673935
    ],
-   "%GeneralSkeleton:LeftLittleDistal": [
+   "%GeneralSkeleton:LeftLittleDistal|2": [
     68,
     106.0399,
     24.0604322478175,
@@ -101,7 +109,7 @@
     0.00313348245799716,
     199.554740309715
    ],
-   "%GeneralSkeleton:LeftLittleIntermediate": [
+   "%GeneralSkeleton:LeftLittleIntermediate|2": [
     68,
     106.0399,
     41.3612168133259,
@@ -109,7 +117,7 @@
     0.0053866304224357,
     196.698377430439
    ],
-   "%GeneralSkeleton:LeftLittleProximal": [
+   "%GeneralSkeleton:LeftLittleProximal|2": [
     68,
     106.0399,
     34.9032808989286,
@@ -117,7 +125,7 @@
     0.00454558840829122,
     197.946353673935
    ],
-   "%GeneralSkeleton:LeftLowerArm": [
+   "%GeneralSkeleton:LeftLowerArm|2": [
     68,
     106.0399,
     11.9600626118481,
@@ -125,7 +133,7 @@
     11.9511243849993,
     124.986773014069
    ],
-   "%GeneralSkeleton:LeftLowerLeg": [
+   "%GeneralSkeleton:LeftLowerLeg|2": [
     68,
     106.0399,
     -0.000416620789110311,
@@ -133,7 +141,7 @@
     28.4207010269165,
     0.0643747414578684
    ],
-   "%GeneralSkeleton:LeftMiddleDistal": [
+   "%GeneralSkeleton:LeftMiddleDistal|2": [
     68,
     106.0399,
     24.0604322478175,
@@ -141,7 +149,7 @@
     0.00313348245799716,
     199.554740309715
    ],
-   "%GeneralSkeleton:LeftMiddleIntermediate": [
+   "%GeneralSkeleton:LeftMiddleIntermediate|2": [
     68,
     106.0399,
     41.3612168133259,
@@ -149,7 +157,7 @@
     0.0053866304224357,
     196.698377430439
    ],
-   "%GeneralSkeleton:LeftMiddleProximal": [
+   "%GeneralSkeleton:LeftMiddleProximal|2": [
     68,
     106.0399,
     34.9032808989286,
@@ -157,7 +165,7 @@
     0.00454558840829122,
     197.946353673935
    ],
-   "%GeneralSkeleton:LeftRingDistal": [
+   "%GeneralSkeleton:LeftRingDistal|2": [
     68,
     106.0399,
     24.0604322478175,
@@ -165,7 +173,7 @@
     0.00313348245799716,
     199.554740309715
    ],
-   "%GeneralSkeleton:LeftRingIntermediate": [
+   "%GeneralSkeleton:LeftRingIntermediate|2": [
     68,
     106.0399,
     41.3612168133259,
@@ -173,7 +181,7 @@
     0.0053866304224357,
     196.698377430439
    ],
-   "%GeneralSkeleton:LeftRingProximal": [
+   "%GeneralSkeleton:LeftRingProximal|2": [
     68,
     106.0399,
     34.9032808989286,
@@ -181,7 +189,7 @@
     0.00454558840829122,
     197.946353673935
    ],
-   "%GeneralSkeleton:LeftShoulder": [
+   "%GeneralSkeleton:LeftShoulder|2": [
     68,
     106.0399,
     104.788096547127,
@@ -189,7 +197,7 @@
     104.788096547127,
     -96.0205982923508
    ],
-   "%GeneralSkeleton:LeftThumbDistal": [
+   "%GeneralSkeleton:LeftThumbDistal|2": [
     68,
     106.0399,
     -0.00188258374964789,
@@ -197,7 +205,7 @@
     11.8084729202092,
     200.479302048683
    ],
-   "%GeneralSkeleton:LeftThumbMetacarpal": [
+   "%GeneralSkeleton:LeftThumbMetacarpal|2": [
     68,
     106.0399,
     -40.3838478773832,
@@ -205,7 +213,7 @@
     45.7033126205206,
     136.269368648529
    ],
-   "%GeneralSkeleton:LeftThumbProximal": [
+   "%GeneralSkeleton:LeftThumbProximal|2": [
     68,
     106.0399,
     -0.00273801699222531,
@@ -213,7 +221,7 @@
     17.1594022884965,
     199.898905098438
    ],
-   "%GeneralSkeleton:LeftToes": [
+   "%GeneralSkeleton:LeftToes|2": [
     68,
     106.0399,
     0.0,
@@ -221,7 +229,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:LeftUpperArm": [
+   "%GeneralSkeleton:LeftUpperArm|2": [
     68,
     106.0399,
     -4.99378591775894,
@@ -229,7 +237,7 @@
     143.505850553513,
     -4.87199181318283
    ],
-   "%GeneralSkeleton:LeftUpperLeg": [
+   "%GeneralSkeleton:LeftUpperLeg|2": [
     68,
     106.0399,
     0.0325011870008893,
@@ -237,7 +245,7 @@
     200.502232789993,
     0.0024838988256306
    ],
-   "%GeneralSkeleton:Neck": [
+   "%GeneralSkeleton:Neck|2": [
     68,
     106.0399,
     -3.50793355889618,
@@ -245,7 +253,7 @@
     0.0,
     200.969389736652
    ],
-   "%GeneralSkeleton:RightFoot": [
+   "%GeneralSkeleton:RightFoot|2": [
     68,
     106.0399,
     -0.0249740745493909,
@@ -253,7 +261,7 @@
     -151.916209101677,
     -0.0207945530855795
    ],
-   "%GeneralSkeleton:RightHand": [
+   "%GeneralSkeleton:RightHand|2": [
     68,
     106.0399,
     0.00000663963052582872,
@@ -261,7 +269,7 @@
     -0.00000352784954937846,
     142.128464400768
    ],
-   "%GeneralSkeleton:RightIndexDistal": [
+   "%GeneralSkeleton:RightIndexDistal|2": [
     68,
     106.0399,
     38.9381718635559,
@@ -269,7 +277,7 @@
     0.00276935833062453,
     196.846980512142
    ],
-   "%GeneralSkeleton:RightIndexIntermediate": [
+   "%GeneralSkeleton:RightIndexIntermediate|2": [
     68,
     106.0399,
     66.2061963826418,
@@ -277,7 +285,7 @@
     0.00470871304969478,
     188.713746368885
    ],
-   "%GeneralSkeleton:RightIndexProximal": [
+   "%GeneralSkeleton:RightIndexProximal|2": [
     68,
     106.0399,
     56.1385133415461,
@@ -285,7 +293,7 @@
     0.0039926799308887,
     192.255060255527
    ],
-   "%GeneralSkeleton:RightLittleDistal": [
+   "%GeneralSkeleton:RightLittleDistal|2": [
     68,
     106.0399,
     22.61191970855,
@@ -293,7 +301,7 @@
     0.00160820362179948,
     199.676088988781
    ],
-   "%GeneralSkeleton:RightLittleIntermediate": [
+   "%GeneralSkeleton:RightLittleIntermediate|2": [
     68,
     106.0399,
     38.8735493570566,
@@ -301,7 +309,7 @@
     0.00276476220369659,
     197.060157835484
    ],
-   "%GeneralSkeleton:RightLittleProximal": [
+   "%GeneralSkeleton:RightLittleProximal|2": [
     68,
     106.0399,
     32.8031282573938,
@@ -309,7 +317,7 @@
     0.00233302210290276,
     198.202989757061
    ],
-   "%GeneralSkeleton:RightLowerArm": [
+   "%GeneralSkeleton:RightLowerArm|2": [
     68,
     106.0399,
     43.4187009111047,
@@ -317,7 +325,7 @@
     -43.4156660735607,
     124.054380059242
    ],
-   "%GeneralSkeleton:RightLowerLeg": [
+   "%GeneralSkeleton:RightLowerLeg|2": [
     68,
     106.0399,
     0.000451619464001851,
@@ -325,7 +333,7 @@
     28.4206770658493,
     -0.0642651967937127
    ],
-   "%GeneralSkeleton:RightMiddleDistal": [
+   "%GeneralSkeleton:RightMiddleDistal|2": [
     68,
     106.0399,
     27.1714063286781,
@@ -333,7 +341,7 @@
     0.00193248311734351,
     199.142972111702
    ],
-   "%GeneralSkeleton:RightMiddleIntermediate": [
+   "%GeneralSkeleton:RightMiddleIntermediate|2": [
     68,
     106.0399,
     46.6419417411089,
@@ -341,7 +349,7 @@
     0.00331726537206123,
     195.476946353912
    ],
-   "%GeneralSkeleton:RightMiddleProximal": [
+   "%GeneralSkeleton:RightMiddleProximal|2": [
     68,
     106.0399,
     39.3843325525522,
@@ -349,7 +357,7 @@
     0.00280109012601315,
     197.078004419804
    ],
-   "%GeneralSkeleton:RightRingDistal": [
+   "%GeneralSkeleton:RightRingDistal|2": [
     68,
     106.0399,
     24.8965295106173,
@@ -357,7 +365,7 @@
     0.00177068950961257,
     199.449152231216
    ],
-   "%GeneralSkeleton:RightRingIntermediate": [
+   "%GeneralSkeleton:RightRingIntermediate|2": [
     68,
     106.0399,
     42.782700419426,
@@ -365,7 +373,7 @@
     0.00304278868043184,
     196.385000228882
    ],
-   "%GeneralSkeleton:RightRingProximal": [
+   "%GeneralSkeleton:RightRingProximal|2": [
     68,
     106.0399,
     36.108665138483,
@@ -373,7 +381,7 @@
     0.00256811828239734,
     197.723618984222
    ],
-   "%GeneralSkeleton:RightShoulder": [
+   "%GeneralSkeleton:RightShoulder|2": [
     68,
     106.0399,
     104.788096547127,
@@ -381,7 +389,7 @@
     -104.788096547127,
     -96.0205982923508
    ],
-   "%GeneralSkeleton:RightThumbDistal": [
+   "%GeneralSkeleton:RightThumbDistal|2": [
     68,
     106.0399,
     0.00163592325202444,
@@ -389,7 +397,7 @@
     -18.7580047883093,
     199.535447061062
    ],
-   "%GeneralSkeleton:RightThumbMetacarpal": [
+   "%GeneralSkeleton:RightThumbMetacarpal|2": [
     68,
     106.0399,
     -38.7940810471773,
@@ -397,7 +405,7 @@
     -47.2616505622864,
     136.724544882774
    ],
-   "%GeneralSkeleton:RightThumbProximal": [
+   "%GeneralSkeleton:RightThumbProximal|2": [
     68,
     106.0399,
     0.0023675280531279,
@@ -405,7 +413,7 @@
     -27.1977008767426,
     197.906766653061
    ],
-   "%GeneralSkeleton:RightToes": [
+   "%GeneralSkeleton:RightToes|2": [
     68,
     106.0399,
     0.0,
@@ -413,7 +421,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:RightUpperArm": [
+   "%GeneralSkeleton:RightUpperArm|2": [
     68,
     106.0399,
     112.581759836525,
@@ -421,7 +429,7 @@
     63.7512632608414,
     20.182565338444
    ],
-   "%GeneralSkeleton:RightUpperLeg": [
+   "%GeneralSkeleton:RightUpperLeg|2": [
     68,
     106.0399,
     -0.0324485586461378,
@@ -429,7 +437,7 @@
     200.502232789993,
     -0.00246149693157349
    ],
-   "%GeneralSkeleton:Spine": [
+   "%GeneralSkeleton:Spine|2": [
     68,
     106.0399,
     3.50793355889618,
@@ -437,7 +445,7 @@
     0.0,
     200.969389736652
    ],
-   "%GeneralSkeleton:UpperChest": [
+   "%GeneralSkeleton:UpperChest|2": [
     68,
     106.0399,
     0.0,
@@ -447,7 +455,7 @@
    ]
   },
   "HeavySlash on jotaro_model.tscn mirrored": {
-   "%GeneralSkeleton:Chest": [
+   "%GeneralSkeleton:Chest|2": [
     7,
     8.12,
     0.37396159209311,
@@ -455,7 +463,7 @@
     -0.0740054650232196,
     17.9173556566238
    ],
-   "%GeneralSkeleton:Head": [
+   "%GeneralSkeleton:Head|2": [
     7,
     8.12,
     0.511618467047811,
@@ -463,7 +471,15 @@
     0.120668657124043,
     17.7894223928452
    ],
-   "%GeneralSkeleton:Hips": [
+   "%GeneralSkeleton:Hips|1": [
+    7,
+    8.12,
+    -0.0000000000103423090404287,
+    -3.54420076869428,
+    1.812229981613,
+    0.0
+   ],
+   "%GeneralSkeleton:Hips|2": [
     7,
     8.12,
     0.862847484648228,
@@ -471,7 +487,7 @@
     -0.241544418036938,
     17.6801528334618
    ],
-   "%GeneralSkeleton:LeftFoot": [
+   "%GeneralSkeleton:LeftFoot|2": [
     7,
     8.12,
     0.402669732429786,
@@ -479,7 +495,7 @@
     -15.1211790442467,
     2.57875078931829
    ],
-   "%GeneralSkeleton:LeftHand": [
+   "%GeneralSkeleton:LeftHand|2": [
     7,
     8.12,
     0.781084418296814,
@@ -487,7 +503,7 @@
     0.780500826862408,
     13.6566581130028
    ],
-   "%GeneralSkeleton:LeftIndexDistal": [
+   "%GeneralSkeleton:LeftIndexDistal|2": [
     7,
     8.12,
     7.93608542531729,
@@ -495,7 +511,7 @@
     0.00103354688872059,
     16.0877349972725
    ],
-   "%GeneralSkeleton:LeftIndexIntermediate": [
+   "%GeneralSkeleton:LeftIndexIntermediate|2": [
     7,
     8.12,
     12.6933614909649,
@@ -503,7 +519,7 @@
     0.00165310529700946,
     12.5076416134834
    ],
-   "%GeneralSkeleton:LeftIndexProximal": [
+   "%GeneralSkeleton:LeftIndexProximal|2": [
     7,
     8.12,
     11.0580427497625,
@@ -511,7 +527,7 @@
     0.00144013148201338,
     14.0396789312363
    ],
-   "%GeneralSkeleton:LeftLittleDistal": [
+   "%GeneralSkeleton:LeftLittleDistal|2": [
     7,
     8.12,
     7.93608542531729,
@@ -519,7 +535,7 @@
     0.00103354688872059,
     16.0877349972725
    ],
-   "%GeneralSkeleton:LeftLittleIntermediate": [
+   "%GeneralSkeleton:LeftLittleIntermediate|2": [
     7,
     8.12,
     12.6933614909649,
@@ -527,7 +543,7 @@
     0.00165310529700946,
     12.5076416134834
    ],
-   "%GeneralSkeleton:LeftLittleProximal": [
+   "%GeneralSkeleton:LeftLittleProximal|2": [
     7,
     8.12,
     11.0580427497625,
@@ -535,7 +551,7 @@
     0.00144013148201338,
     14.0396789312363
    ],
-   "%GeneralSkeleton:LeftLowerArm": [
+   "%GeneralSkeleton:LeftLowerArm|2": [
     7,
     8.12,
     1.75018332898617,
@@ -543,7 +559,7 @@
     1.74887507781386,
     9.65875121951103
    ],
-   "%GeneralSkeleton:LeftLowerLeg": [
+   "%GeneralSkeleton:LeftLowerLeg|2": [
     7,
     8.12,
     1.35290261955197,
@@ -551,7 +567,7 @@
     9.97622886300087,
     0.607116037805099
    ],
-   "%GeneralSkeleton:LeftMiddleDistal": [
+   "%GeneralSkeleton:LeftMiddleDistal|2": [
     7,
     8.12,
     7.93608542531729,
@@ -559,7 +575,7 @@
     0.00103354688872059,
     16.0877349972725
    ],
-   "%GeneralSkeleton:LeftMiddleIntermediate": [
+   "%GeneralSkeleton:LeftMiddleIntermediate|2": [
     7,
     8.12,
     12.6933614909649,
@@ -567,7 +583,7 @@
     0.00165310529700946,
     12.5076416134834
    ],
-   "%GeneralSkeleton:LeftMiddleProximal": [
+   "%GeneralSkeleton:LeftMiddleProximal|2": [
     7,
     8.12,
     11.0580427497625,
@@ -575,7 +591,7 @@
     0.00144013148201338,
     14.0396789312363
    ],
-   "%GeneralSkeleton:LeftRingDistal": [
+   "%GeneralSkeleton:LeftRingDistal|2": [
     7,
     8.12,
     7.93608542531729,
@@ -583,7 +599,7 @@
     0.00103354688872059,
     16.0877349972725
    ],
-   "%GeneralSkeleton:LeftRingIntermediate": [
+   "%GeneralSkeleton:LeftRingIntermediate|2": [
     7,
     8.12,
     12.6933614909649,
@@ -591,7 +607,7 @@
     0.00165310529700946,
     12.5076416134834
    ],
-   "%GeneralSkeleton:LeftRingProximal": [
+   "%GeneralSkeleton:LeftRingProximal|2": [
     7,
     8.12,
     11.0580427497625,
@@ -599,7 +615,7 @@
     0.00144013148201338,
     14.0396789312363
    ],
-   "%GeneralSkeleton:LeftShoulder": [
+   "%GeneralSkeleton:LeftShoulder|2": [
     7,
     8.12,
     7.69369533658028,
@@ -607,7 +623,7 @@
     9.42917367815971,
     -8.38141989707947
    ],
-   "%GeneralSkeleton:LeftThumbDistal": [
+   "%GeneralSkeleton:LeftThumbDistal|2": [
     7,
     8.12,
     -0.00063525684436172,
@@ -615,7 +631,7 @@
     3.98463714495301,
     17.3031299114227
    ],
-   "%GeneralSkeleton:LeftThumbMetacarpal": [
+   "%GeneralSkeleton:LeftThumbMetacarpal|2": [
     7,
     8.12,
     -2.93618482351303,
@@ -623,7 +639,7 @@
     4.75242851674557,
     12.3830338716507
    ],
-   "%GeneralSkeleton:LeftThumbProximal": [
+   "%GeneralSkeleton:LeftThumbProximal|2": [
     7,
     8.12,
     -0.000910080307221506,
@@ -631,7 +647,7 @@
     5.70822186022997,
     16.5368763804436
    ],
-   "%GeneralSkeleton:LeftToes": [
+   "%GeneralSkeleton:LeftToes|2": [
     7,
     8.12,
     0.0,
@@ -639,7 +655,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:LeftUpperArm": [
+   "%GeneralSkeleton:LeftUpperArm|2": [
     7,
     8.12,
     -6.52005465328693,
@@ -647,7 +663,7 @@
     3.40843361616135,
     3.71662318706512
    ],
-   "%GeneralSkeleton:LeftUpperLeg": [
+   "%GeneralSkeleton:LeftUpperLeg|2": [
     7,
     8.12,
     0.418995653570164,
@@ -655,7 +671,7 @@
     15.8313404917717,
     -0.221536514362924
    ],
-   "%GeneralSkeleton:Neck": [
+   "%GeneralSkeleton:Neck|2": [
     7,
     8.12,
     -0.0174524057656527,
@@ -663,7 +679,7 @@
     0.0,
     17.9703672528267
    ],
-   "%GeneralSkeleton:RightFoot": [
+   "%GeneralSkeleton:RightFoot|2": [
     7,
     8.12,
     1.56373221847753,
@@ -671,7 +687,7 @@
     -15.7882227301598,
     2.46106172307918
    ],
-   "%GeneralSkeleton:RightHand": [
+   "%GeneralSkeleton:RightHand|2": [
     7,
     8.12,
     0.000000536441802978516,
@@ -679,7 +695,7 @@
     -0.000000220417859964073,
     12.7279229164124
    ],
-   "%GeneralSkeleton:RightIndexDistal": [
+   "%GeneralSkeleton:RightIndexDistal|2": [
     7,
     8.12,
     2.77791446447372,
@@ -687,7 +703,7 @@
     0.000197570666387037,
     17.7468011975288
    ],
-   "%GeneralSkeleton:RightIndexIntermediate": [
+   "%GeneralSkeleton:RightIndexIntermediate|2": [
     7,
     8.12,
     4.73432371020317,
@@ -695,7 +711,7 @@
     0.000336714286277129,
     17.2520291805267
    ],
-   "%GeneralSkeleton:RightIndexProximal": [
+   "%GeneralSkeleton:RightIndexProximal|2": [
     7,
     8.12,
     4.01023133099079,
@@ -703,7 +719,7 @@
     0.00028521543390525,
     17.4672830104828
    ],
-   "%GeneralSkeleton:RightLittleDistal": [
+   "%GeneralSkeleton:RightLittleDistal|2": [
     7,
     8.12,
     2.77791446447372,
@@ -711,7 +727,7 @@
     0.000197570666387037,
     17.7468011975288
    ],
-   "%GeneralSkeleton:RightLittleIntermediate": [
+   "%GeneralSkeleton:RightLittleIntermediate|2": [
     7,
     8.12,
     4.73432371020317,
@@ -719,7 +735,7 @@
     0.000336714286277129,
     17.2520291805267
    ],
-   "%GeneralSkeleton:RightLittleProximal": [
+   "%GeneralSkeleton:RightLittleProximal|2": [
     7,
     8.12,
     4.01023133099079,
@@ -727,7 +743,7 @@
     0.00028521543390525,
     17.4672830104828
    ],
-   "%GeneralSkeleton:RightLowerArm": [
+   "%GeneralSkeleton:RightLowerArm|2": [
     7,
     8.12,
     2.34630128368735,
@@ -735,7 +751,7 @@
     -2.34726048633456,
     9.00798541307449
    ],
-   "%GeneralSkeleton:RightLowerLeg": [
+   "%GeneralSkeleton:RightLowerLeg|2": [
     7,
     8.12,
     1.00079415417349,
@@ -743,7 +759,7 @@
     8.21153452992439,
     -0.96499569399748
    ],
-   "%GeneralSkeleton:RightMiddleDistal": [
+   "%GeneralSkeleton:RightMiddleDistal|2": [
     7,
     8.12,
     2.77791446447372,
@@ -751,7 +767,7 @@
     0.000197570666387037,
     17.7468011975288
    ],
-   "%GeneralSkeleton:RightMiddleIntermediate": [
+   "%GeneralSkeleton:RightMiddleIntermediate|2": [
     7,
     8.12,
     4.73432371020317,
@@ -759,7 +775,7 @@
     0.000336714286277129,
     17.2520291805267
    ],
-   "%GeneralSkeleton:RightMiddleProximal": [
+   "%GeneralSkeleton:RightMiddleProximal|2": [
     7,
     8.12,
     4.01023133099079,
@@ -767,7 +783,7 @@
     0.00028521543390525,
     17.4672830104828
    ],
-   "%GeneralSkeleton:RightRingDistal": [
+   "%GeneralSkeleton:RightRingDistal|2": [
     7,
     8.12,
     2.77791446447372,
@@ -775,7 +791,7 @@
     0.000197570666387037,
     17.7468011975288
    ],
-   "%GeneralSkeleton:RightRingIntermediate": [
+   "%GeneralSkeleton:RightRingIntermediate|2": [
     7,
     8.12,
     4.73432371020317,
@@ -783,7 +799,7 @@
     0.000336714286277129,
     17.2520291805267
    ],
-   "%GeneralSkeleton:RightRingProximal": [
+   "%GeneralSkeleton:RightRingProximal|2": [
     7,
     8.12,
     4.01023133099079,
@@ -791,7 +807,7 @@
     0.00028521543390525,
     17.4672830104828
    ],
-   "%GeneralSkeleton:RightShoulder": [
+   "%GeneralSkeleton:RightShoulder|2": [
     7,
     8.12,
     9.34921604394913,
@@ -799,7 +815,7 @@
     -9.40502768754959,
     -8.57065460085869
    ],
-   "%GeneralSkeleton:RightThumbDistal": [
+   "%GeneralSkeleton:RightThumbDistal|2": [
     7,
     8.12,
     0.000119184092909563,
@@ -807,7 +823,7 @@
     -1.36660189926624,
     17.9085560441017
    ],
-   "%GeneralSkeleton:RightThumbMetacarpal": [
+   "%GeneralSkeleton:RightThumbMetacarpal|2": [
     7,
     8.12,
     -3.54554729163647,
@@ -815,7 +831,7 @@
     -4.16221259534359,
     12.2234569191933
    ],
-   "%GeneralSkeleton:RightThumbProximal": [
+   "%GeneralSkeleton:RightThumbProximal|2": [
     7,
     8.12,
     0.000172513896359305,
@@ -823,7 +839,7 @@
     -1.98238499462605,
     17.8069208264351
    ],
-   "%GeneralSkeleton:RightToes": [
+   "%GeneralSkeleton:RightToes|2": [
     7,
     8.12,
     0.0,
@@ -831,7 +847,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:RightUpperArm": [
+   "%GeneralSkeleton:RightUpperArm|2": [
     7,
     8.12,
     -3.17494910210371,
@@ -839,7 +855,7 @@
     -11.6424908638,
     -0.0452174693346024
    ],
-   "%GeneralSkeleton:RightUpperLeg": [
+   "%GeneralSkeleton:RightUpperLeg|2": [
     7,
     8.12,
     0.680119085896877,
@@ -847,7 +863,7 @@
     17.2367703914642,
     1.61138452932755
    ],
-   "%GeneralSkeleton:Spine": [
+   "%GeneralSkeleton:Spine|2": [
     7,
     8.12,
     0.709882514551282,
@@ -855,7 +871,7 @@
     -0.152161632664502,
     17.839619576931
    ],
-   "%GeneralSkeleton:UpperChest": [
+   "%GeneralSkeleton:UpperChest|2": [
     7,
     8.12,
     -0.106491842772812,
@@ -865,7 +881,7 @@
    ]
   },
   "Hit on jotaro_model.tscn": {
-   "%GeneralSkeleton:Chest": [
+   "%GeneralSkeleton:Chest|2": [
     6,
     5.2,
     -0.548905020579696,
@@ -873,7 +889,7 @@
     0.0152084557339549,
     15.9738657474518
    ],
-   "%GeneralSkeleton:Head": [
+   "%GeneralSkeleton:Head|2": [
     6,
     5.2,
     -0.735538272187114,
@@ -881,7 +897,15 @@
     0.236021220684052,
     15.931049823761
    ],
-   "%GeneralSkeleton:Hips": [
+   "%GeneralSkeleton:Hips|1": [
+    6,
+    5.2,
+    -0.181425996125319,
+    -0.609577480703592,
+    -0.89805871251539,
+    0.0
+   ],
+   "%GeneralSkeleton:Hips|2": [
     6,
     5.2,
     -0.366262044757605,
@@ -889,7 +913,7 @@
     -0.235377294942737,
     15.9886957406998
    ],
-   "%GeneralSkeleton:LeftFoot": [
+   "%GeneralSkeleton:LeftFoot|2": [
     6,
     5.2,
     -0.309523200179683,
@@ -897,7 +921,7 @@
     -12.3761514425278,
     0.386823759567051
    ],
-   "%GeneralSkeleton:LeftHand": [
+   "%GeneralSkeleton:LeftHand|2": [
     6,
     5.2,
     0.0,
@@ -905,7 +929,7 @@
     0.000000349711626768112,
     11.3137092590332
    ],
-   "%GeneralSkeleton:LeftIndexDistal": [
+   "%GeneralSkeleton:LeftIndexDistal|2": [
     6,
     5.2,
     1.57777231931686,
@@ -913,7 +937,7 @@
     0.000205479353098781,
     15.9125534892082
    ],
-   "%GeneralSkeleton:LeftIndexIntermediate": [
+   "%GeneralSkeleton:LeftIndexIntermediate|2": [
     6,
     5.2,
     2.71356588602066,
@@ -921,7 +945,7 @@
     0.000353398121660575,
     15.7397121191025
    ],
-   "%GeneralSkeleton:LeftIndexProximal": [
+   "%GeneralSkeleton:LeftIndexProximal|2": [
     6,
     5.2,
     2.2894067466259,
@@ -929,7 +953,7 @@
     0.000298158242912905,
     15.815231025219
    ],
-   "%GeneralSkeleton:LeftLittleDistal": [
+   "%GeneralSkeleton:LeftLittleDistal|2": [
     6,
     5.2,
     1.57777231931686,
@@ -937,7 +961,7 @@
     0.000205479353098781,
     15.9125534892082
    ],
-   "%GeneralSkeleton:LeftLittleIntermediate": [
+   "%GeneralSkeleton:LeftLittleIntermediate|2": [
     6,
     5.2,
     2.71356588602066,
@@ -945,7 +969,7 @@
     0.000353398121660575,
     15.7397121191025
    ],
-   "%GeneralSkeleton:LeftLittleProximal": [
+   "%GeneralSkeleton:LeftLittleProximal|2": [
     6,
     5.2,
     2.2894067466259,
@@ -953,7 +977,7 @@
     0.000298158242912905,
     15.815231025219
    ],
-   "%GeneralSkeleton:LeftLowerArm": [
+   "%GeneralSkeleton:LeftLowerArm|2": [
     6,
     5.2,
     1.45526097342372,
@@ -961,7 +985,7 @@
     1.45417316257954,
     9.10959422588348
    ],
-   "%GeneralSkeleton:LeftLowerLeg": [
+   "%GeneralSkeleton:LeftLowerLeg|2": [
     6,
     5.2,
     -0.0460968437491829,
@@ -969,7 +993,7 @@
     4.52248013019562,
     0.171280409384053
    ],
-   "%GeneralSkeleton:LeftMiddleDistal": [
+   "%GeneralSkeleton:LeftMiddleDistal|2": [
     6,
     5.2,
     1.57777231931686,
@@ -977,7 +1001,7 @@
     0.000205479353098781,
     15.9125534892082
    ],
-   "%GeneralSkeleton:LeftMiddleIntermediate": [
+   "%GeneralSkeleton:LeftMiddleIntermediate|2": [
     6,
     5.2,
     2.71356588602066,
@@ -985,7 +1009,7 @@
     0.000353398121660575,
     15.7397121191025
    ],
-   "%GeneralSkeleton:LeftMiddleProximal": [
+   "%GeneralSkeleton:LeftMiddleProximal|2": [
     6,
     5.2,
     2.2894067466259,
@@ -993,7 +1017,7 @@
     0.000298158242912905,
     15.815231025219
    ],
-   "%GeneralSkeleton:LeftRingDistal": [
+   "%GeneralSkeleton:LeftRingDistal|2": [
     6,
     5.2,
     1.57777231931686,
@@ -1001,7 +1025,7 @@
     0.000205479353098781,
     15.9125534892082
    ],
-   "%GeneralSkeleton:LeftRingIntermediate": [
+   "%GeneralSkeleton:LeftRingIntermediate|2": [
     6,
     5.2,
     2.71356588602066,
@@ -1009,7 +1033,7 @@
     0.000353398121660575,
     15.7397121191025
    ],
-   "%GeneralSkeleton:LeftRingProximal": [
+   "%GeneralSkeleton:LeftRingProximal|2": [
     6,
     5.2,
     2.2894067466259,
@@ -1017,7 +1041,7 @@
     0.000298158242912905,
     15.815231025219
    ],
-   "%GeneralSkeleton:LeftShoulder": [
+   "%GeneralSkeleton:LeftShoulder|2": [
     6,
     5.2,
     8.4800860285759,
@@ -1025,7 +1049,7 @@
     8.06372672319412,
     -7.89916905760765
    ],
-   "%GeneralSkeleton:LeftThumbDistal": [
+   "%GeneralSkeleton:LeftThumbDistal|2": [
     6,
     5.2,
     -0.000123432335385587,
@@ -1033,7 +1057,7 @@
     0.774227112531662,
     15.9684955477715
    ],
-   "%GeneralSkeleton:LeftThumbMetacarpal": [
+   "%GeneralSkeleton:LeftThumbMetacarpal|2": [
     6,
     5.2,
     -3.25213566422462,
@@ -1041,7 +1065,7 @@
     3.60088089108467,
     10.8359582424164
    ],
-   "%GeneralSkeleton:LeftThumbProximal": [
+   "%GeneralSkeleton:LeftThumbProximal|2": [
     6,
     5.2,
     -0.000179578439656325,
@@ -1049,7 +1073,7 @@
     1.12517056241632,
     15.9333776831627
    ],
-   "%GeneralSkeleton:LeftToes": [
+   "%GeneralSkeleton:LeftToes|2": [
     6,
     5.2,
     0.0,
@@ -1057,7 +1081,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:LeftUpperArm": [
+   "%GeneralSkeleton:LeftUpperArm|2": [
     6,
     5.2,
     0.605332665145397,
@@ -1065,7 +1089,7 @@
     11.1865936517715,
     0.65169358253479
    ],
-   "%GeneralSkeleton:LeftUpperLeg": [
+   "%GeneralSkeleton:LeftUpperLeg|2": [
     6,
     5.2,
     -0.0908101157692727,
@@ -1073,7 +1097,7 @@
     15.7530712485313,
     -0.746825392371647
    ],
-   "%GeneralSkeleton:Neck": [
+   "%GeneralSkeleton:Neck|2": [
     6,
     5.2,
     -0.697543507441878,
@@ -1081,7 +1105,7 @@
     0.0,
     15.977470934391
    ],
-   "%GeneralSkeleton:RightFoot": [
+   "%GeneralSkeleton:RightFoot|2": [
     6,
     5.2,
     0.392993511413806,
@@ -1089,7 +1113,7 @@
     -12.7922362089157,
     0.524655666449689
    ],
-   "%GeneralSkeleton:RightHand": [
+   "%GeneralSkeleton:RightHand|2": [
     6,
     5.2,
     0.000000476837158203125,
@@ -1097,7 +1121,7 @@
     -0.000000195926986634731,
     11.3137092590332
    ],
-   "%GeneralSkeleton:RightIndexDistal": [
+   "%GeneralSkeleton:RightIndexDistal|2": [
     6,
     5.2,
     1.5777724198997,
@@ -1105,7 +1129,7 @@
     0.000112214237560693,
     15.9125534892082
    ],
-   "%GeneralSkeleton:RightIndexIntermediate": [
+   "%GeneralSkeleton:RightIndexIntermediate|2": [
     6,
     5.2,
     2.71356608718634,
@@ -1113,7 +1137,7 @@
     0.000192994089047716,
     15.7397121191025
    ],
-   "%GeneralSkeleton:RightIndexProximal": [
+   "%GeneralSkeleton:RightIndexProximal|2": [
     6,
     5.2,
     2.28940694779158,
@@ -1121,7 +1145,7 @@
     0.000162827062013093,
     15.815231025219
    ],
-   "%GeneralSkeleton:RightLittleDistal": [
+   "%GeneralSkeleton:RightLittleDistal|2": [
     6,
     5.2,
     1.5777724198997,
@@ -1129,7 +1153,7 @@
     0.000112214237560693,
     15.9125534892082
    ],
-   "%GeneralSkeleton:RightLittleIntermediate": [
+   "%GeneralSkeleton:RightLittleIntermediate|2": [
     6,
     5.2,
     2.71356608718634,
@@ -1137,7 +1161,7 @@
     0.000192994089047716,
     15.7397121191025
    ],
-   "%GeneralSkeleton:RightLittleProximal": [
+   "%GeneralSkeleton:RightLittleProximal|2": [
     6,
     5.2,
     2.28940694779158,
@@ -1145,7 +1169,7 @@
     0.000162827062013093,
     15.815231025219
    ],
-   "%GeneralSkeleton:RightLowerArm": [
+   "%GeneralSkeleton:RightLowerArm|2": [
     6,
     5.2,
     1.45441699400544,
@@ -1153,7 +1177,7 @@
     -1.45501166954637,
     9.10959225893021
    ],
-   "%GeneralSkeleton:RightLowerLeg": [
+   "%GeneralSkeleton:RightLowerLeg|2": [
     6,
     5.2,
     0.00473082861935836,
@@ -1161,7 +1185,7 @@
     3.80665391683578,
     -0.0159795221989043
    ],
-   "%GeneralSkeleton:RightMiddleDistal": [
+   "%GeneralSkeleton:RightMiddleDistal|2": [
     6,
     5.2,
     1.5777724198997,
@@ -1169,7 +1193,7 @@
     0.000112214237560693,
     15.9125534892082
    ],
-   "%GeneralSkeleton:RightMiddleIntermediate": [
+   "%GeneralSkeleton:RightMiddleIntermediate|2": [
     6,
     5.2,
     2.71356608718634,
@@ -1177,7 +1201,7 @@
     0.000192994089047716,
     15.7397121191025
    ],
-   "%GeneralSkeleton:RightMiddleProximal": [
+   "%GeneralSkeleton:RightMiddleProximal|2": [
     6,
     5.2,
     2.28940694779158,
@@ -1185,7 +1209,7 @@
     0.000162827062013093,
     15.815231025219
    ],
-   "%GeneralSkeleton:RightRingDistal": [
+   "%GeneralSkeleton:RightRingDistal|2": [
     6,
     5.2,
     1.5777724198997,
@@ -1193,7 +1217,7 @@
     0.000112214237560693,
     15.9125534892082
    ],
-   "%GeneralSkeleton:RightRingIntermediate": [
+   "%GeneralSkeleton:RightRingIntermediate|2": [
     6,
     5.2,
     2.71356608718634,
@@ -1201,7 +1225,7 @@
     0.000192994089047716,
     15.7397121191025
    ],
-   "%GeneralSkeleton:RightRingProximal": [
+   "%GeneralSkeleton:RightRingProximal|2": [
     6,
     5.2,
     2.28940694779158,
@@ -1209,7 +1233,7 @@
     0.000162827062013093,
     15.815231025219
    ],
-   "%GeneralSkeleton:RightShoulder": [
+   "%GeneralSkeleton:RightShoulder|2": [
     6,
     5.2,
     8.4800860285759,
@@ -1217,7 +1241,7 @@
     -8.06372672319412,
     -7.89916905760765
    ],
-   "%GeneralSkeleton:RightThumbDistal": [
+   "%GeneralSkeleton:RightThumbDistal|2": [
     6,
     5.2,
     0.0000674936736686504,
@@ -1225,7 +1249,7 @@
     -0.773903479799628,
     15.9684955477715
    ],
-   "%GeneralSkeleton:RightThumbMetacarpal": [
+   "%GeneralSkeleton:RightThumbMetacarpal|2": [
     6,
     5.2,
     -3.25213332474232,
@@ -1233,7 +1257,7 @@
     -3.60081307590008,
     10.8360723853111
    ],
-   "%GeneralSkeleton:RightThumbProximal": [
+   "%GeneralSkeleton:RightThumbProximal|2": [
     6,
     5.2,
     0.0000977883566974924,
@@ -1241,7 +1265,7 @@
     -1.12470020726323,
     15.9333776831627
    ],
-   "%GeneralSkeleton:RightToes": [
+   "%GeneralSkeleton:RightToes|2": [
     6,
     5.2,
     0.0,
@@ -1249,7 +1273,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:RightUpperArm": [
+   "%GeneralSkeleton:RightUpperArm|2": [
     6,
     5.2,
     0.603111371397972,
@@ -1257,7 +1281,7 @@
     -11.1867178082466,
     0.647246479988098
    ],
-   "%GeneralSkeleton:RightUpperLeg": [
+   "%GeneralSkeleton:RightUpperLeg|2": [
     6,
     5.2,
     -0.014975822341512,
@@ -1265,7 +1289,7 @@
     15.9515478610992,
     -0.213671021921982
    ],
-   "%GeneralSkeleton:Spine": [
+   "%GeneralSkeleton:Spine|2": [
     6,
     5.2,
     -0.40038606338203,
@@ -1273,7 +1297,7 @@
     0.0250984500162303,
     15.9705607891083
    ],
-   "%GeneralSkeleton:UpperChest": [
+   "%GeneralSkeleton:UpperChest|2": [
     6,
     5.2,
     -0.453490152955055,
@@ -1283,7 +1307,7 @@
    ]
   },
   "Jotaro_Ultimate_TheWorld_weight on jotaro_model.tscn": {
-   "%GeneralSkeleton:Chest": [
+   "%GeneralSkeleton:Chest|2": [
     441,
     4812.7399,
     -3.29852100319476,
@@ -1291,7 +1315,7 @@
     0.0,
     1320.96792423725
    ],
-   "%GeneralSkeleton:Head": [
+   "%GeneralSkeleton:Head|2": [
     441,
     4812.7399,
     69.5064062867386,
@@ -1299,7 +1323,15 @@
     0.0,
     1318.68338823318
    ],
-   "%GeneralSkeleton:Hips": [
+   "%GeneralSkeleton:Hips|1": [
+    441,
+    4812.7399,
+    -0.00000000075901056902257,
+    -14.378679310903,
+    -0.00000250406429458394,
+    0.0
+   ],
+   "%GeneralSkeleton:Hips|2": [
     441,
     4812.7399,
     0.0,
@@ -1307,7 +1339,7 @@
     0.0,
     1321.0
    ],
-   "%GeneralSkeleton:LeftFoot": [
+   "%GeneralSkeleton:LeftFoot|2": [
     441,
     4812.7399,
     0.164341609663097,
@@ -1315,7 +1347,7 @@
     -998.414567410946,
     0.136994019827398
    ],
-   "%GeneralSkeleton:LeftHand": [
+   "%GeneralSkeleton:LeftHand|2": [
     441,
     4812.7399,
     0.0,
@@ -1323,7 +1355,7 @@
     0.0000288730661850423,
     934.088120698929
    ],
-   "%GeneralSkeleton:LeftIndexDistal": [
+   "%GeneralSkeleton:LeftIndexDistal|2": [
     441,
     4812.7399,
     158.128512434661,
@@ -1331,7 +1363,7 @@
     0.0205936832189764,
     1311.50155198574
    ],
-   "%GeneralSkeleton:LeftIndexIntermediate": [
+   "%GeneralSkeleton:LeftIndexIntermediate|2": [
     441,
     4812.7399,
     271.831678658724,
@@ -1339,7 +1371,7 @@
     0.0354016855126247,
     1292.72913724184
    ],
-   "%GeneralSkeleton:LeftIndexProximal": [
+   "%GeneralSkeleton:LeftIndexProximal|2": [
     441,
     4812.7399,
     229.389224216342,
@@ -1347,7 +1379,7 @@
     0.0298742402355856,
     1300.93101096153
    ],
-   "%GeneralSkeleton:LeftLittleDistal": [
+   "%GeneralSkeleton:LeftLittleDistal|2": [
     441,
     4812.7399,
     158.128512434661,
@@ -1355,7 +1387,7 @@
     0.0205936832189764,
     1311.50155198574
    ],
-   "%GeneralSkeleton:LeftLittleIntermediate": [
+   "%GeneralSkeleton:LeftLittleIntermediate|2": [
     441,
     4812.7399,
     271.831678658724,
@@ -1363,7 +1395,7 @@
     0.0354016855126247,
     1292.72913724184
    ],
-   "%GeneralSkeleton:LeftLittleProximal": [
+   "%GeneralSkeleton:LeftLittleProximal|2": [
     441,
     4812.7399,
     229.389224216342,
@@ -1371,7 +1403,7 @@
     0.0298742402355856,
     1300.93101096153
    ],
-   "%GeneralSkeleton:LeftLowerArm": [
+   "%GeneralSkeleton:LeftLowerArm|2": [
     441,
     4812.7399,
     78.6031975634396,
@@ -1379,7 +1411,7 @@
     78.5444542914629,
     821.430483341217
    ],
-   "%GeneralSkeleton:LeftLowerLeg": [
+   "%GeneralSkeleton:LeftLowerLeg|2": [
     441,
     4812.7399,
     -0.00273808986275981,
@@ -1387,7 +1419,7 @@
     186.784806251526,
     0.423079768486787
    ],
-   "%GeneralSkeleton:LeftMiddleDistal": [
+   "%GeneralSkeleton:LeftMiddleDistal|2": [
     441,
     4812.7399,
     158.128512434661,
@@ -1395,7 +1427,7 @@
     0.0205936832189764,
     1311.50155198574
    ],
-   "%GeneralSkeleton:LeftMiddleIntermediate": [
+   "%GeneralSkeleton:LeftMiddleIntermediate|2": [
     441,
     4812.7399,
     271.831678658724,
@@ -1403,7 +1435,7 @@
     0.0354016855126247,
     1292.72913724184
    ],
-   "%GeneralSkeleton:LeftMiddleProximal": [
+   "%GeneralSkeleton:LeftMiddleProximal|2": [
     441,
     4812.7399,
     229.389224216342,
@@ -1411,7 +1443,7 @@
     0.0298742402355856,
     1300.93101096153
    ],
-   "%GeneralSkeleton:LeftRingDistal": [
+   "%GeneralSkeleton:LeftRingDistal|2": [
     441,
     4812.7399,
     158.128512434661,
@@ -1419,7 +1451,7 @@
     0.0205936832189764,
     1311.50155198574
    ],
-   "%GeneralSkeleton:LeftRingIntermediate": [
+   "%GeneralSkeleton:LeftRingIntermediate|2": [
     441,
     4812.7399,
     271.831678658724,
@@ -1427,7 +1459,7 @@
     0.0354016855126247,
     1292.72913724184
    ],
-   "%GeneralSkeleton:LeftRingProximal": [
+   "%GeneralSkeleton:LeftRingProximal|2": [
     441,
     4812.7399,
     229.389224216342,
@@ -1435,7 +1467,7 @@
     0.0298742402355856,
     1300.93101096153
    ],
-   "%GeneralSkeleton:LeftShoulder": [
+   "%GeneralSkeleton:LeftShoulder|2": [
     441,
     4812.7399,
     688.6819678545,
@@ -1443,7 +1475,7 @@
     688.6819678545,
     -631.060747981071
    ],
-   "%GeneralSkeleton:LeftThumbDistal": [
+   "%GeneralSkeleton:LeftThumbDistal|2": [
     441,
     4812.7399,
     -0.0123726026531585,
@@ -1451,7 +1483,7 @@
     77.6069289930165,
     1317.57790052891
    ],
-   "%GeneralSkeleton:LeftThumbMetacarpal": [
+   "%GeneralSkeleton:LeftThumbMetacarpal|2": [
     441,
     4812.7399,
     -265.408273860812,
@@ -1459,7 +1491,7 @@
     300.368537172675,
     895.581273555756
    ],
-   "%GeneralSkeleton:LeftThumbProximal": [
+   "%GeneralSkeleton:LeftThumbProximal|2": [
     441,
     4812.7399,
     -0.0179946290882071,
@@ -1467,7 +1499,7 @@
     112.773982204497,
     1313.76345092058
    ],
-   "%GeneralSkeleton:LeftToes": [
+   "%GeneralSkeleton:LeftToes|2": [
     441,
     4812.7399,
     0.0,
@@ -1475,7 +1507,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:LeftUpperArm": [
+   "%GeneralSkeleton:LeftUpperArm|2": [
     441,
     4812.7399,
     -32.8198567032814,
@@ -1483,7 +1515,7 @@
     943.140440702438,
     -32.0194088816643
    ],
-   "%GeneralSkeleton:LeftUpperLeg": [
+   "%GeneralSkeleton:LeftUpperLeg|2": [
     441,
     4812.7399,
     0.213602328498382,
@@ -1491,7 +1523,7 @@
     1317.72860455513,
     0.0163245290978011
    ],
-   "%GeneralSkeleton:Neck": [
+   "%GeneralSkeleton:Neck|2": [
     441,
     4812.7399,
     38.7369944867096,
@@ -1499,7 +1531,7 @@
     0.0,
     1320.3029422164
    ],
-   "%GeneralSkeleton:RightFoot": [
+   "%GeneralSkeleton:RightFoot|2": [
     441,
     4812.7399,
     -0.164133096914156,
@@ -1507,7 +1539,7 @@
     -998.41448867321,
     -0.136664699632092
    ],
-   "%GeneralSkeleton:RightHand": [
+   "%GeneralSkeleton:RightHand|2": [
     441,
     4812.7399,
     0.0000393688678741455,
@@ -1515,7 +1547,7 @@
     -0.00001617622183403,
     934.088120698929
    ],
-   "%GeneralSkeleton:RightIndexDistal": [
+   "%GeneralSkeleton:RightIndexDistal|2": [
     441,
     4812.7399,
     158.128522276878,
@@ -1523,7 +1555,7 @@
     0.0112464076973993,
     1311.50155198574
    ],
-   "%GeneralSkeleton:RightIndexIntermediate": [
+   "%GeneralSkeleton:RightIndexIntermediate|2": [
     441,
     4812.7399,
     271.831698343158,
@@ -1531,7 +1563,7 @@
     0.0193331982291056,
     1292.72913724184
    ],
-   "%GeneralSkeleton:RightIndexProximal": [
+   "%GeneralSkeleton:RightIndexProximal|2": [
     441,
     4812.7399,
     229.389243900776,
@@ -1539,7 +1571,7 @@
     0.0163146075856275,
     1300.93101096153
    ],
-   "%GeneralSkeleton:RightLittleDistal": [
+   "%GeneralSkeleton:RightLittleDistal|2": [
     441,
     4812.7399,
     158.128522276878,
@@ -1547,7 +1579,7 @@
     0.0112464076973993,
     1311.50155198574
    ],
-   "%GeneralSkeleton:RightLittleIntermediate": [
+   "%GeneralSkeleton:RightLittleIntermediate|2": [
     441,
     4812.7399,
     271.831698343158,
@@ -1555,7 +1587,7 @@
     0.0193331982291056,
     1292.72913724184
    ],
-   "%GeneralSkeleton:RightLittleProximal": [
+   "%GeneralSkeleton:RightLittleProximal|2": [
     441,
     4812.7399,
     229.389243900776,
@@ -1563,7 +1595,7 @@
     0.0163146075856275,
     1300.93101096153
    ],
-   "%GeneralSkeleton:RightLowerArm": [
+   "%GeneralSkeleton:RightLowerArm|2": [
     441,
     4812.7399,
     78.5575887300074,
@@ -1571,7 +1603,7 @@
     -78.5897235684097,
     821.430404603481
    ],
-   "%GeneralSkeleton:RightLowerLeg": [
+   "%GeneralSkeleton:RightLowerLeg|2": [
     441,
     4812.7399,
     0.00296810602958431,
@@ -1579,7 +1611,7 @@
     186.784648776054,
     -0.422359825694002
    ],
-   "%GeneralSkeleton:RightMiddleDistal": [
+   "%GeneralSkeleton:RightMiddleDistal|2": [
     441,
     4812.7399,
     158.128522276878,
@@ -1587,7 +1619,7 @@
     0.0112464076973993,
     1311.50155198574
    ],
-   "%GeneralSkeleton:RightMiddleIntermediate": [
+   "%GeneralSkeleton:RightMiddleIntermediate|2": [
     441,
     4812.7399,
     271.831698343158,
@@ -1595,7 +1627,7 @@
     0.0193331982291056,
     1292.72913724184
    ],
-   "%GeneralSkeleton:RightMiddleProximal": [
+   "%GeneralSkeleton:RightMiddleProximal|2": [
     441,
     4812.7399,
     229.389243900776,
@@ -1603,7 +1635,7 @@
     0.0163146075856275,
     1300.93101096153
    ],
-   "%GeneralSkeleton:RightRingDistal": [
+   "%GeneralSkeleton:RightRingDistal|2": [
     441,
     4812.7399,
     158.128522276878,
@@ -1611,7 +1643,7 @@
     0.0112464076973993,
     1311.50155198574
    ],
-   "%GeneralSkeleton:RightRingIntermediate": [
+   "%GeneralSkeleton:RightRingIntermediate|2": [
     441,
     4812.7399,
     271.831698343158,
@@ -1619,7 +1651,7 @@
     0.0193331982291056,
     1292.72913724184
    ],
-   "%GeneralSkeleton:RightRingProximal": [
+   "%GeneralSkeleton:RightRingProximal|2": [
     441,
     4812.7399,
     229.389243900776,
@@ -1627,7 +1659,7 @@
     0.0163146075856275,
     1300.93101096153
    ],
-   "%GeneralSkeleton:RightShoulder": [
+   "%GeneralSkeleton:RightShoulder|2": [
     441,
     4812.7399,
     688.6819678545,
@@ -1635,7 +1667,7 @@
     -688.6819678545,
     -631.060747981071
    ],
-   "%GeneralSkeleton:RightThumbDistal": [
+   "%GeneralSkeleton:RightThumbDistal|2": [
     441,
     4812.7399,
     0.00676542664814406,
@@ -1643,7 +1675,7 @@
     -77.5744890458882,
     1317.57790052891
    ],
-   "%GeneralSkeleton:RightThumbMetacarpal": [
+   "%GeneralSkeleton:RightThumbMetacarpal|2": [
     441,
     4812.7399,
     -265.408037647605,
@@ -1651,7 +1683,7 @@
     -300.361726358533,
     895.592690527439
    ],
-   "%GeneralSkeleton:RightThumbProximal": [
+   "%GeneralSkeleton:RightThumbProximal|2": [
     441,
     4812.7399,
     0.00980538554722443,
@@ -1659,7 +1691,7 @@
     -112.726837985218,
     1313.76345092058
    ],
-   "%GeneralSkeleton:RightToes": [
+   "%GeneralSkeleton:RightToes|2": [
     441,
     4812.7399,
     0.0,
@@ -1667,7 +1699,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:RightUpperArm": [
+   "%GeneralSkeleton:RightUpperArm|2": [
     441,
     4812.7399,
     -32.9980500414968,
@@ -1675,7 +1707,7 @@
     -943.133669257164,
     -32.3913068920374
    ],
-   "%GeneralSkeleton:RightUpperLeg": [
+   "%GeneralSkeleton:RightUpperLeg|2": [
     441,
     4812.7399,
     -0.213256447619642,
@@ -1683,7 +1715,7 @@
     1317.72860455513,
     -0.0161773007293959
    ],
-   "%GeneralSkeleton:Spine": [
+   "%GeneralSkeleton:Spine|2": [
     441,
     4812.7399,
     23.0546280164272,
@@ -1691,7 +1723,7 @@
     0.0,
     1320.79882508516
    ],
-   "%GeneralSkeleton:UpperChest": [
+   "%GeneralSkeleton:UpperChest|2": [
     441,
     4812.7399,
     0.0,
@@ -1701,7 +1733,7 @@
    ]
   },
   "Slash on jotaro_model.tscn": {
-   "%GeneralSkeleton:Chest": [
+   "%GeneralSkeleton:Chest|2": [
     8,
     9.96,
     0.348357349634171,
@@ -1709,7 +1741,7 @@
     0.0200867764651775,
     20.9618704319
    ],
-   "%GeneralSkeleton:Head": [
+   "%GeneralSkeleton:Head|2": [
     8,
     9.96,
     0.0690641365945339,
@@ -1717,7 +1749,15 @@
     -0.0376636008732021,
     20.8965248465538
    ],
-   "%GeneralSkeleton:Hips": [
+   "%GeneralSkeleton:Hips|1": [
+    8,
+    9.96,
+    -0.0000000000120660272138334,
+    -1.19023271650076,
+    1.02705265568433,
+    0.0
+   ],
+   "%GeneralSkeleton:Hips|2": [
     8,
     9.96,
     0.484520964324474,
@@ -1725,7 +1765,7 @@
     0.0552120706997812,
     20.8590351939201
    ],
-   "%GeneralSkeleton:LeftFoot": [
+   "%GeneralSkeleton:LeftFoot|2": [
     8,
     9.96,
     -1.0957465331303,
@@ -1733,7 +1773,7 @@
     -16.9973577260971,
     -0.847771727800136
    ],
-   "%GeneralSkeleton:LeftHand": [
+   "%GeneralSkeleton:LeftHand|2": [
     8,
     9.96,
     0.0,
@@ -1741,7 +1781,7 @@
     0.000000458996510133147,
     14.8492434024811
    ],
-   "%GeneralSkeleton:LeftIndexDistal": [
+   "%GeneralSkeleton:LeftIndexDistal|2": [
     8,
     9.96,
     2.91275034844875,
@@ -1749,7 +1789,7 @@
     0.000379338678612839,
     20.7954407334328
    ],
-   "%GeneralSkeleton:LeftIndexIntermediate": [
+   "%GeneralSkeleton:LeftIndexIntermediate|2": [
     8,
     9.96,
     4.99820818006992,
@@ -1757,7 +1797,7 @@
     0.000650935882731574,
     20.3917245268822
    ],
-   "%GeneralSkeleton:LeftIndexProximal": [
+   "%GeneralSkeleton:LeftIndexProximal|2": [
     8,
     9.96,
     4.22112701833248,
@@ -1765,7 +1805,7 @@
     0.000549733596926671,
     20.568019926548
    ],
-   "%GeneralSkeleton:LeftLittleDistal": [
+   "%GeneralSkeleton:LeftLittleDistal|2": [
     8,
     9.96,
     2.91275034844875,
@@ -1773,7 +1813,7 @@
     0.000379338678612839,
     20.7954407334328
    ],
-   "%GeneralSkeleton:LeftLittleIntermediate": [
+   "%GeneralSkeleton:LeftLittleIntermediate|2": [
     8,
     9.96,
     4.99820818006992,
@@ -1781,7 +1821,7 @@
     0.000650935882731574,
     20.3917245268822
    ],
-   "%GeneralSkeleton:LeftLittleProximal": [
+   "%GeneralSkeleton:LeftLittleProximal|2": [
     8,
     9.96,
     4.22112701833248,
@@ -1789,7 +1829,7 @@
     0.000549733596926671,
     20.568019926548
    ],
-   "%GeneralSkeleton:LeftLowerArm": [
+   "%GeneralSkeleton:LeftLowerArm|2": [
     8,
     9.96,
     2.10930439084768,
@@ -1797,7 +1837,7 @@
     2.10772810131311,
     11.6228874325752
    ],
-   "%GeneralSkeleton:LeftLowerLeg": [
+   "%GeneralSkeleton:LeftLowerLeg|2": [
     8,
     9.96,
     -0.442032596423815,
@@ -1805,7 +1845,7 @@
     5.77972990274429,
     0.286457794019952
    ],
-   "%GeneralSkeleton:LeftMiddleDistal": [
+   "%GeneralSkeleton:LeftMiddleDistal|2": [
     8,
     9.96,
     2.91275034844875,
@@ -1813,7 +1853,7 @@
     0.000379338678612839,
     20.7954407334328
    ],
-   "%GeneralSkeleton:LeftMiddleIntermediate": [
+   "%GeneralSkeleton:LeftMiddleIntermediate|2": [
     8,
     9.96,
     4.99820818006992,
@@ -1821,7 +1861,7 @@
     0.000650935882731574,
     20.3917245268822
    ],
-   "%GeneralSkeleton:LeftMiddleProximal": [
+   "%GeneralSkeleton:LeftMiddleProximal|2": [
     8,
     9.96,
     4.22112701833248,
@@ -1829,7 +1869,7 @@
     0.000549733596926671,
     20.568019926548
    ],
-   "%GeneralSkeleton:LeftRingDistal": [
+   "%GeneralSkeleton:LeftRingDistal|2": [
     8,
     9.96,
     2.91275034844875,
@@ -1837,7 +1877,7 @@
     0.000379338678612839,
     20.7954407334328
    ],
-   "%GeneralSkeleton:LeftRingIntermediate": [
+   "%GeneralSkeleton:LeftRingIntermediate|2": [
     8,
     9.96,
     4.99820818006992,
@@ -1845,7 +1885,7 @@
     0.000650935882731574,
     20.3917245268822
    ],
-   "%GeneralSkeleton:LeftRingProximal": [
+   "%GeneralSkeleton:LeftRingProximal|2": [
     8,
     9.96,
     4.22112701833248,
@@ -1853,7 +1893,7 @@
     0.000549733596926671,
     20.568019926548
    ],
-   "%GeneralSkeleton:LeftShoulder": [
+   "%GeneralSkeleton:LeftShoulder|2": [
     8,
     9.96,
     10.9480100870132,
@@ -1861,7 +1901,7 @@
     10.9480100870132,
     -10.0320028066635
    ],
-   "%GeneralSkeleton:LeftThumbDistal": [
+   "%GeneralSkeleton:LeftThumbDistal|2": [
     8,
     9.96,
     -0.000228036699809309,
@@ -1869,7 +1909,7 @@
     1.43035607039928,
     20.9262795448303
    ],
-   "%GeneralSkeleton:LeftThumbMetacarpal": [
+   "%GeneralSkeleton:LeftThumbMetacarpal|2": [
     8,
     9.96,
     -4.17451882362366,
@@ -1877,7 +1917,7 @@
     4.81905734539032,
     14.2502155303955
    ],
-   "%GeneralSkeleton:LeftThumbProximal": [
+   "%GeneralSkeleton:LeftThumbProximal|2": [
     8,
     9.96,
     -0.000331484894559253,
@@ -1885,7 +1925,7 @@
     2.07775981724262,
     20.8441346883774
    ],
-   "%GeneralSkeleton:LeftToes": [
+   "%GeneralSkeleton:LeftToes|2": [
     8,
     9.96,
     0.0,
@@ -1893,7 +1933,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:LeftUpperArm": [
+   "%GeneralSkeleton:LeftUpperArm|2": [
     8,
     9.96,
     -0.662928521633148,
@@ -1901,7 +1941,7 @@
     14.2190830111504,
     -0.765168607234955
    ],
-   "%GeneralSkeleton:LeftUpperLeg": [
+   "%GeneralSkeleton:LeftUpperLeg|2": [
     8,
     9.96,
     -0.547351027606055,
@@ -1909,7 +1949,7 @@
     20.6003624200821,
     -0.858149522970052
    ],
-   "%GeneralSkeleton:Neck": [
+   "%GeneralSkeleton:Neck|2": [
     8,
     9.96,
     -0.100353209010791,
@@ -1917,7 +1957,7 @@
     -0.000209332174563315,
     20.9781093001366
    ],
-   "%GeneralSkeleton:RightFoot": [
+   "%GeneralSkeleton:RightFoot|2": [
     8,
     9.96,
     -0.649821902101394,
@@ -1925,7 +1965,7 @@
     -16.644934117794,
     -1.53923033730825
    ],
-   "%GeneralSkeleton:RightHand": [
+   "%GeneralSkeleton:RightHand|2": [
     8,
     9.96,
     0.652403861284256,
@@ -1933,7 +1973,7 @@
     -0.652670421535731,
     15.6402262449265
    ],
-   "%GeneralSkeleton:RightIndexDistal": [
+   "%GeneralSkeleton:RightIndexDistal|2": [
     8,
     9.96,
     7.79400810599327,
@@ -1941,7 +1981,7 @@
     0.000554324975382769,
     19.3111463189125
    ],
-   "%GeneralSkeleton:RightIndexIntermediate": [
+   "%GeneralSkeleton:RightIndexIntermediate|2": [
     8,
     9.96,
     12.6297340989113,
@@ -1949,7 +1989,7 @@
     0.000898251186299603,
     16.124283015728
    ],
-   "%GeneralSkeleton:RightIndexProximal": [
+   "%GeneralSkeleton:RightIndexProximal|2": [
     8,
     9.96,
     10.9388543963432,
@@ -1957,7 +1997,7 @@
     0.000777992547227768,
     17.4922615289688
    ],
-   "%GeneralSkeleton:RightLittleDistal": [
+   "%GeneralSkeleton:RightLittleDistal|2": [
     8,
     9.96,
     7.79400810599327,
@@ -1965,7 +2005,7 @@
     0.000554324975382769,
     19.3111463189125
    ],
-   "%GeneralSkeleton:RightLittleIntermediate": [
+   "%GeneralSkeleton:RightLittleIntermediate|2": [
     8,
     9.96,
     12.6297340989113,
@@ -1973,7 +2013,7 @@
     0.000898251186299603,
     16.124283015728
    ],
-   "%GeneralSkeleton:RightLittleProximal": [
+   "%GeneralSkeleton:RightLittleProximal|2": [
     8,
     9.96,
     10.9388543963432,
@@ -1981,7 +2021,7 @@
     0.000777992547227768,
     17.4922615289688
    ],
-   "%GeneralSkeleton:RightLowerArm": [
+   "%GeneralSkeleton:RightLowerArm|2": [
     8,
     9.96,
     1.8461972810328,
@@ -1989,7 +2029,7 @@
     -1.84695180132985,
     11.8307730257511
    ],
-   "%GeneralSkeleton:RightLowerLeg": [
+   "%GeneralSkeleton:RightLowerLeg|2": [
     8,
     9.96,
     -0.605525685285102,
@@ -1997,7 +2037,7 @@
     6.55381321907043,
     -0.15282180882059
    ],
-   "%GeneralSkeleton:RightMiddleDistal": [
+   "%GeneralSkeleton:RightMiddleDistal|2": [
     8,
     9.96,
     7.79400810599327,
@@ -2005,7 +2045,7 @@
     0.000554324975382769,
     19.3111463189125
    ],
-   "%GeneralSkeleton:RightMiddleIntermediate": [
+   "%GeneralSkeleton:RightMiddleIntermediate|2": [
     8,
     9.96,
     12.6297340989113,
@@ -2013,7 +2053,7 @@
     0.000898251186299603,
     16.124283015728
    ],
-   "%GeneralSkeleton:RightMiddleProximal": [
+   "%GeneralSkeleton:RightMiddleProximal|2": [
     8,
     9.96,
     10.9388543963432,
@@ -2021,7 +2061,7 @@
     0.000777992547227768,
     17.4922615289688
    ],
-   "%GeneralSkeleton:RightRingDistal": [
+   "%GeneralSkeleton:RightRingDistal|2": [
     8,
     9.96,
     7.79400810599327,
@@ -2029,7 +2069,7 @@
     0.000554324975382769,
     19.3111463189125
    ],
-   "%GeneralSkeleton:RightRingIntermediate": [
+   "%GeneralSkeleton:RightRingIntermediate|2": [
     8,
     9.96,
     12.6297340989113,
@@ -2037,7 +2077,7 @@
     0.000898251186299603,
     16.124283015728
    ],
-   "%GeneralSkeleton:RightRingProximal": [
+   "%GeneralSkeleton:RightRingProximal|2": [
     8,
     9.96,
     10.9388543963432,
@@ -2045,7 +2085,7 @@
     0.000777992547227768,
     17.4922615289688
    ],
-   "%GeneralSkeleton:RightShoulder": [
+   "%GeneralSkeleton:RightShoulder|2": [
     8,
     9.96,
     9.63376685976982,
@@ -2053,7 +2093,7 @@
     -10.9282203018665,
     -9.93886458873749
    ],
-   "%GeneralSkeleton:RightThumbDistal": [
+   "%GeneralSkeleton:RightThumbDistal|2": [
     8,
     9.96,
     0.00033977260136453,
@@ -2061,7 +2101,7 @@
     -3.89593841135502,
     20.3855556845665
    ],
-   "%GeneralSkeleton:RightThumbMetacarpal": [
+   "%GeneralSkeleton:RightThumbMetacarpal|2": [
     8,
     9.96,
     -3.60173638164997,
@@ -2069,7 +2109,7 @@
     -5.3742947280407,
     14.4025814533234
    ],
-   "%GeneralSkeleton:RightThumbProximal": [
+   "%GeneralSkeleton:RightThumbProximal|2": [
     8,
     9.96,
     0.000487371207782417,
@@ -2077,7 +2117,7 @@
     -5.5952296257019,
     19.7086058855057
    ],
-   "%GeneralSkeleton:RightToes": [
+   "%GeneralSkeleton:RightToes|2": [
     8,
     9.96,
     0.0,
@@ -2085,7 +2125,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:RightUpperArm": [
+   "%GeneralSkeleton:RightUpperArm|2": [
     8,
     9.96,
     -6.30253815278411,
@@ -2093,7 +2133,7 @@
     -5.82216235995293,
     2.83659011125565
    ],
-   "%GeneralSkeleton:RightUpperLeg": [
+   "%GeneralSkeleton:RightUpperLeg|2": [
     8,
     9.96,
     -0.482744798704516,
@@ -2101,7 +2141,7 @@
     20.2935261130333,
     0.0317045978663373
    ],
-   "%GeneralSkeleton:Spine": [
+   "%GeneralSkeleton:Spine|2": [
     8,
     9.96,
     0.616627687588334,
@@ -2109,7 +2149,7 @@
     0.0697660109726712,
     20.920297563076
    ],
-   "%GeneralSkeleton:UpperChest": [
+   "%GeneralSkeleton:UpperChest|2": [
     8,
     9.96,
     0.0,
@@ -2119,7 +2159,7 @@
    ]
   },
   "Victory on jotaro_model.tscn": {
-   "%GeneralSkeleton:Chest": [
+   "%GeneralSkeleton:Chest|2": [
     5,
     12.45,
     -0.858217680826783,
@@ -2127,7 +2167,7 @@
     -0.0465721387881786,
     14.9404440522194
    ],
-   "%GeneralSkeleton:Head": [
+   "%GeneralSkeleton:Head|2": [
     5,
     12.45,
     -0.842709777876735,
@@ -2135,7 +2175,15 @@
     0.172033694107085,
     14.8890908360481
    ],
-   "%GeneralSkeleton:Hips": [
+   "%GeneralSkeleton:Hips|1": [
+    5,
+    12.45,
+    -0.00000000000861859086702388,
+    -0.21044117026031,
+    0.172354668280018,
+    0.0
+   ],
+   "%GeneralSkeleton:Hips|2": [
     5,
     12.45,
     -0.195900795981288,
@@ -2143,7 +2191,7 @@
     -0.135100962477736,
     14.9633696675301
    ],
-   "%GeneralSkeleton:LeftFoot": [
+   "%GeneralSkeleton:LeftFoot|2": [
     5,
     12.45,
     -1.2926810933568,
@@ -2151,7 +2199,7 @@
     -11.1384154558182,
     -0.596102732080908
    ],
-   "%GeneralSkeleton:LeftHand": [
+   "%GeneralSkeleton:LeftHand|2": [
     5,
     12.45,
     0.0637978315353394,
@@ -2159,7 +2207,7 @@
     1.04859390060301,
     11.360728263855
    ],
-   "%GeneralSkeleton:LeftIndexDistal": [
+   "%GeneralSkeleton:LeftIndexDistal|2": [
     5,
     12.45,
     1.79555464535952,
@@ -2167,7 +2215,7 @@
     0.0002338419744774,
     14.8921447992325
    ],
-   "%GeneralSkeleton:LeftIndexIntermediate": [
+   "%GeneralSkeleton:LeftIndexIntermediate|2": [
     5,
     12.45,
     3.08665797114372,
@@ -2175,7 +2223,7 @@
     0.000401987344957888,
     14.6789833903313
    ],
-   "%GeneralSkeleton:LeftIndexProximal": [
+   "%GeneralSkeleton:LeftIndexProximal|2": [
     5,
     12.45,
     2.60472245514393,
@@ -2183,7 +2231,7 @@
     0.000339223015544121,
     14.772115945816
    ],
-   "%GeneralSkeleton:LeftLittleDistal": [
+   "%GeneralSkeleton:LeftLittleDistal|2": [
     5,
     12.45,
     1.79555464535952,
@@ -2191,7 +2239,7 @@
     0.0002338419744774,
     14.8921447992325
    ],
-   "%GeneralSkeleton:LeftLittleIntermediate": [
+   "%GeneralSkeleton:LeftLittleIntermediate|2": [
     5,
     12.45,
     3.08665797114372,
@@ -2199,7 +2247,7 @@
     0.000401987344957888,
     14.6789833903313
    ],
-   "%GeneralSkeleton:LeftLittleProximal": [
+   "%GeneralSkeleton:LeftLittleProximal|2": [
     5,
     12.45,
     2.60472245514393,
@@ -2207,7 +2255,7 @@
     0.000339223015544121,
     14.772115945816
    ],
-   "%GeneralSkeleton:LeftLowerArm": [
+   "%GeneralSkeleton:LeftLowerArm|2": [
     5,
     12.45,
     1.34046379104257,
@@ -2215,7 +2263,7 @@
     2.98321177065372,
     6.10140585899353
    ],
-   "%GeneralSkeleton:LeftLowerLeg": [
+   "%GeneralSkeleton:LeftLowerLeg|2": [
     5,
     12.45,
     -0.142239110160517,
@@ -2223,7 +2271,7 @@
     2.3995012473315,
     0.10252125171246
    ],
-   "%GeneralSkeleton:LeftMiddleDistal": [
+   "%GeneralSkeleton:LeftMiddleDistal|2": [
     5,
     12.45,
     1.79555464535952,
@@ -2231,7 +2279,7 @@
     0.0002338419744774,
     14.8921447992325
    ],
-   "%GeneralSkeleton:LeftMiddleIntermediate": [
+   "%GeneralSkeleton:LeftMiddleIntermediate|2": [
     5,
     12.45,
     3.08665797114372,
@@ -2239,7 +2287,7 @@
     0.000401987344957888,
     14.6789833903313
    ],
-   "%GeneralSkeleton:LeftMiddleProximal": [
+   "%GeneralSkeleton:LeftMiddleProximal|2": [
     5,
     12.45,
     2.60472245514393,
@@ -2247,7 +2295,7 @@
     0.000339223015544121,
     14.772115945816
    ],
-   "%GeneralSkeleton:LeftRingDistal": [
+   "%GeneralSkeleton:LeftRingDistal|2": [
     5,
     12.45,
     1.79555464535952,
@@ -2255,7 +2303,7 @@
     0.0002338419744774,
     14.8921447992325
    ],
-   "%GeneralSkeleton:LeftRingIntermediate": [
+   "%GeneralSkeleton:LeftRingIntermediate|2": [
     5,
     12.45,
     3.08665797114372,
@@ -2263,7 +2311,7 @@
     0.000401987344957888,
     14.6789833903313
    ],
-   "%GeneralSkeleton:LeftRingProximal": [
+   "%GeneralSkeleton:LeftRingProximal|2": [
     5,
     12.45,
     2.60472245514393,
@@ -2271,7 +2319,7 @@
     0.000339223015544121,
     14.772115945816
    ],
-   "%GeneralSkeleton:LeftShoulder": [
+   "%GeneralSkeleton:LeftShoulder|2": [
     5,
     12.45,
     7.82000720500946,
@@ -2279,7 +2327,7 @@
     7.82000720500946,
     -7.16571629047394
    ],
-   "%GeneralSkeleton:LeftThumbDistal": [
+   "%GeneralSkeleton:LeftThumbDistal|2": [
     5,
     12.45,
     -0.000140491324600589,
@@ -2287,7 +2335,7 @@
     0.881229322403669,
     14.9611419439316
    ],
-   "%GeneralSkeleton:LeftThumbMetacarpal": [
+   "%GeneralSkeleton:LeftThumbMetacarpal|2": [
     5,
     12.45,
     -3.01371999084949,
@@ -2295,7 +2343,7 @@
     3.41069497168064,
     10.1693558692932
    ],
-   "%GeneralSkeleton:LeftThumbProximal": [
+   "%GeneralSkeleton:LeftThumbProximal|2": [
     5,
     12.45,
     -0.000204329626285471,
@@ -2303,7 +2351,7 @@
     1.28055240958929,
     14.9178287386894
    ],
-   "%GeneralSkeleton:LeftToes": [
+   "%GeneralSkeleton:LeftToes|2": [
     5,
     12.45,
     0.0,
@@ -2311,7 +2359,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:LeftUpperArm": [
+   "%GeneralSkeleton:LeftUpperArm|2": [
     5,
     12.45,
     -0.10387222468853,
@@ -2319,7 +2367,7 @@
     10.3121747970581,
     -0.096526026725769
    ],
-   "%GeneralSkeleton:LeftUpperLeg": [
+   "%GeneralSkeleton:LeftUpperLeg|2": [
     5,
     12.45,
     -0.753136998682749,
@@ -2327,7 +2375,7 @@
     14.8350062966347,
     -0.770240492201083
    ],
-   "%GeneralSkeleton:Neck": [
+   "%GeneralSkeleton:Neck|2": [
     5,
     12.45,
     -0.681620301678777,
@@ -2335,7 +2383,7 @@
     0.106835559476167,
     14.9381183385849
    ],
-   "%GeneralSkeleton:RightFoot": [
+   "%GeneralSkeleton:RightFoot|2": [
     5,
     12.45,
     1.38726872626285,
@@ -2343,7 +2391,7 @@
     -11.4243780374527,
     0.829021777506568
    ],
-   "%GeneralSkeleton:RightHand": [
+   "%GeneralSkeleton:RightHand|2": [
     5,
     12.45,
     0.00000044703483581543,
@@ -2351,7 +2399,7 @@
     -0.000000183681549970061,
     10.6066024303436
    ],
-   "%GeneralSkeleton:RightIndexDistal": [
+   "%GeneralSkeleton:RightIndexDistal|2": [
     5,
     12.45,
     6.09763327240944,
@@ -2359,7 +2407,7 @@
     0.000433675506428699,
     13.5971505045891
    ],
-   "%GeneralSkeleton:RightIndexIntermediate": [
+   "%GeneralSkeleton:RightIndexIntermediate|2": [
     5,
     12.45,
     9.80456577241421,
@@ -2367,7 +2415,7 @@
     0.000697319736900681,
     10.9655720591545
    ],
-   "%GeneralSkeleton:RightIndexProximal": [
+   "%GeneralSkeleton:RightIndexProximal|2": [
     5,
     12.45,
     8.52116584777832,
@@ -2375,7 +2423,7 @@
     0.000606041840910621,
     12.0925935506821
    ],
-   "%GeneralSkeleton:RightLittleDistal": [
+   "%GeneralSkeleton:RightLittleDistal|2": [
     5,
     12.45,
     6.09763327240944,
@@ -2383,7 +2431,7 @@
     0.000433675506428699,
     13.5971505045891
    ],
-   "%GeneralSkeleton:RightLittleIntermediate": [
+   "%GeneralSkeleton:RightLittleIntermediate|2": [
     5,
     12.45,
     9.80456577241421,
@@ -2391,7 +2439,7 @@
     0.000697319736900681,
     10.9655720591545
    ],
-   "%GeneralSkeleton:RightLittleProximal": [
+   "%GeneralSkeleton:RightLittleProximal|2": [
     5,
     12.45,
     8.52116584777832,
@@ -2399,7 +2447,7 @@
     0.000606041840910621,
     12.0925935506821
    ],
-   "%GeneralSkeleton:RightLowerArm": [
+   "%GeneralSkeleton:RightLowerArm|2": [
     5,
     12.45,
     0.985803995281458,
@@ -2407,7 +2455,7 @@
     -0.986206471920013,
     9.16653674840927
    ],
-   "%GeneralSkeleton:RightLowerLeg": [
+   "%GeneralSkeleton:RightLowerLeg|2": [
     5,
     12.45,
     0.0419426640037273,
@@ -2415,7 +2463,7 @@
     1.12653048336506,
     -0.0485434514703229
    ],
-   "%GeneralSkeleton:RightMiddleDistal": [
+   "%GeneralSkeleton:RightMiddleDistal|2": [
     5,
     12.45,
     6.09763327240944,
@@ -2423,7 +2471,7 @@
     0.000433675506428699,
     13.5971505045891
    ],
-   "%GeneralSkeleton:RightMiddleIntermediate": [
+   "%GeneralSkeleton:RightMiddleIntermediate|2": [
     5,
     12.45,
     9.80456577241421,
@@ -2431,7 +2479,7 @@
     0.000697319736900681,
     10.9655720591545
    ],
-   "%GeneralSkeleton:RightMiddleProximal": [
+   "%GeneralSkeleton:RightMiddleProximal|2": [
     5,
     12.45,
     8.52116584777832,
@@ -2439,7 +2487,7 @@
     0.000606041840910621,
     12.0925935506821
    ],
-   "%GeneralSkeleton:RightRingDistal": [
+   "%GeneralSkeleton:RightRingDistal|2": [
     5,
     12.45,
     6.09763327240944,
@@ -2447,7 +2495,7 @@
     0.000433675506428699,
     13.5971505045891
    ],
-   "%GeneralSkeleton:RightRingIntermediate": [
+   "%GeneralSkeleton:RightRingIntermediate|2": [
     5,
     12.45,
     9.80456577241421,
@@ -2455,7 +2503,7 @@
     0.000697319736900681,
     10.9655720591545
    ],
-   "%GeneralSkeleton:RightRingProximal": [
+   "%GeneralSkeleton:RightRingProximal|2": [
     5,
     12.45,
     8.52116584777832,
@@ -2463,7 +2511,7 @@
     0.000606041840910621,
     12.0925935506821
    ],
-   "%GeneralSkeleton:RightShoulder": [
+   "%GeneralSkeleton:RightShoulder|2": [
     5,
     12.45,
     7.03261250257492,
@@ -2471,7 +2519,7 @@
     -7.03261250257492,
     -7.92430955171585
    ],
-   "%GeneralSkeleton:RightThumbDistal": [
+   "%GeneralSkeleton:RightThumbDistal|2": [
     5,
     12.45,
     0.000266465480763145,
@@ -2479,7 +2527,7 @@
     -3.05537616088986,
     14.4889789223671
    ],
-   "%GeneralSkeleton:RightThumbMetacarpal": [
+   "%GeneralSkeleton:RightThumbMetacarpal|2": [
     5,
     12.45,
     -2.50863152742386,
@@ -2487,7 +2535,7 @@
     -3.90048889815807,
     10.3039048314095
    ],
-   "%GeneralSkeleton:RightThumbProximal": [
+   "%GeneralSkeleton:RightThumbProximal|2": [
     5,
     12.45,
     0.000381662561267149,
@@ -2495,7 +2543,7 @@
     -4.38139184564352,
     13.9268062710762
    ],
-   "%GeneralSkeleton:RightToes": [
+   "%GeneralSkeleton:RightToes|2": [
     5,
     12.45,
     0.0,
@@ -2503,7 +2551,7 @@
     0.0,
     0.0
    ],
-   "%GeneralSkeleton:RightUpperArm": [
+   "%GeneralSkeleton:RightUpperArm|2": [
     5,
     12.45,
     0.883643485605717,
@@ -2511,7 +2559,7 @@
     5.43729639053345,
     -0.933192059397697
    ],
-   "%GeneralSkeleton:RightUpperLeg": [
+   "%GeneralSkeleton:RightUpperLeg|2": [
     5,
     12.45,
     -0.621315844517085,
@@ -2519,7 +2567,7 @@
     14.8830473423004,
     0.374789106366734
    ],
-   "%GeneralSkeleton:Spine": [
+   "%GeneralSkeleton:Spine|2": [
     5,
     12.45,
     -0.383910587057471,
@@ -2527,7 +2575,7 @@
     0.0727498878259212,
     14.9595254659653
    ],
-   "%GeneralSkeleton:UpperChest": [
+   "%GeneralSkeleton:UpperChest|2": [
     5,
     12.45,
     0.0,

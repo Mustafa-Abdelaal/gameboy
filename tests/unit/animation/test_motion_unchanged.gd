@@ -6,6 +6,7 @@ extends GdUnitTestSuite
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const Motion := preload("res://tools/anim/motion.gd")
 const ClipPrint := preload("res://tools/anim/clip_print.gd")
+const MoveClip := preload("res://tools/anim/move_clip.gd")
 const BEFORE := "res://tests/unit/animation/motion_unchanged.json"
 
 
@@ -127,17 +128,92 @@ func test_the_body_moves_in_order_and_ends_together() -> void:
 	assert_float(Motion.delay(own, "Hips", 1.0, length)).is_equal_approx(-9.0 / 60.0, 0.0001)
 
 
-func test_a_wrist_typed_as_angles_goes_round_the_shoulder_and_reaches_its_key_places() -> void:
-	var rig := _rig()
-	var keys := {"R_UpperArm": [[0.0, 0, 0, 0], [0.3, 0, 0, 0], [0.7, 0, 80, 0], [1.0, 0, 80, 0]],
-		"R_LowerArm": [[0.0, 0, 0, 0], [0.3, 0, 0, 0], [0.7, 0, 0, 0], [1.0, 0, 0, 0]]}
-	var plain: Animation = rig.build({"name": "X", "length": 1.0, "hold_end": true, "base": "stance_relaxed", "keys": keys}, "%S")["anim"]
-	var moved: Animation = rig.build({"name": "X", "length": 1.0, "hold_end": true, "base": "stance_relaxed", "motion": true, "keys": keys}, "%S")["anim"]
+## The wrist's place seen from the shoulder, in the chest's own directions.
+func _wrist(rig: PoseLib, anim: Animation, t: float) -> Vector3:
+	var g := _pose(rig, anim, t)
 	var up: int = rig.hmap["RightUpperArm"]
-	var hand: int = rig.hmap["RightHand"]
-	var reach := 0.28 + 0.25
-	for t: float in [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0]:
-		var g := _pose(rig, moved, t)
-		assert_float((g[up] as Transform3D).origin.distance_to((g[hand] as Transform3D).origin)).is_equal_approx(reach, 0.01)    # the arm stays straight: an arc, not a cut across
-	for t: float in [0.0, 1.0]:    # starts and ends where the typed poses are
-		assert_vector((_pose(rig, moved, t)[hand] as Transform3D).origin).is_equal_approx((_pose(rig, plain, t)[hand] as Transform3D).origin, Vector3.ONE * 0.01)
+	var from: Vector3 = (g[rig.hmap["RightHand"]] as Transform3D).origin - (g[up] as Transform3D).origin
+	return (g[rig.parent[up]] as Transform3D).basis.inverse() * from
+
+
+func _arm_clip(rig: PoseLib, keys: Dictionary, motion: Variant = null) -> Animation:
+	var r := {"name": "X", "length": 1.4, "hold_end": true, "base": "stance_relaxed", "keys": keys}
+	if motion != null:
+		r["motion"] = motion
+	return rig.build(r, "%S")["anim"]
+
+
+## The upper arm swings forward while the elbow bends: the middle of the way is where the curve shows.
+func _bending_arm(word: String) -> Dictionary:
+	var keys := {}
+	for row: Array in [["Chest", 30.0], ["R_UpperArm", 80.0], ["R_LowerArm", 100.0]]:
+		var there := [0.7, 0, row[1], 0] if word == "" else [0.7, 0, row[1], 0, word]
+		keys[row[0]] = [[0.0, 0, 0, 0], [0.4, 0, 0, 0], there, [1.4, 0, row[1], 0]]
+	return keys
+
+
+func test_a_bending_arm_takes_another_way_with_the_wrist_curve_than_without() -> void:
+	var rig := _rig()
+	var curved := _arm_clip(rig, _bending_arm(""), true)
+	var joints_only := _arm_clip(rig, _bending_arm(""), {"hand_curves": false})
+	assert_float(_wrist(rig, curved, 0.55).distance_to(_wrist(rig, joints_only, 0.55))).is_greater(0.02)
+	for t: float in [0.0, 1.4]:    # both ways start and end on the typed poses
+		assert_vector(_wrist(rig, curved, t)).is_equal_approx(_wrist(rig, joints_only, t), Vector3.ONE * 0.01)
+
+
+func test_a_misspelled_on_time_part_is_refused() -> void:
+	var r := {"name": "X", "length": 1.4, "base": "stance_relaxed", "keys": _bending_arm(""), "motion": {"on_time": "R_LowerArm"}}
+	assert_str(", ".join(PoseLib.validate_recipe(r))).contains("unknown on_time")
+	r["motion"] = {"on_time": "LowerArm"}
+	assert_str(", ".join(PoseLib.validate_recipe(r))).not_contains("unknown on_time")
+
+
+func test_a_blow_on_lower_arm_time_has_the_wrist_at_its_typed_place_at_the_hit() -> void:
+	var rig := _rig()
+	var typed := _wrist(rig, _arm_clip(rig, _bending_arm("")), 0.7)
+	var on_time := _arm_clip(rig, _bending_arm("heavy"), {"on_time": "LowerArm"})
+	var late := _arm_clip(rig, _bending_arm("heavy"), true)    # "Chest" keeps the typed times: the wrist is behind
+	assert_float(_wrist(rig, on_time, 0.7).distance_to(typed)).is_less(0.01)
+	assert_float(_wrist(rig, late, 0.7).distance_to(typed)).is_greater(0.02)
+
+
+func test_a_change_between_joined_parts_is_shared_out_in_body_order_only_when_asked() -> void:
+	var m := Motion.load_data()
+	for x: float in [0.0, 0.3, 0.5, 1.0]:    # a kind that is not in the list (hair, cloth) is not moved in time
+		assert_float(Motion.blend_share(m, "", x, 0.5)).is_equal_approx(smoothstep(0.0, 1.0, x), 0.0001)
+	assert_float(Motion.blend_share(m, "Hips", 0.5, 0.5)).is_greater(Motion.blend_share(m, "Hand", 0.5, 0.5))
+	assert_float(Motion.blend_share(m, "Hand", 0.0, 0.5)).is_equal(0.0)
+	assert_float(Motion.blend_share(m, "Hand", 1.0, 0.5)).is_equal_approx(1.0, 0.0001)
+
+	var sk: Skeleton3D = auto_free(Skeleton3D.new())
+	var names := ["Hips", "Chest", "RightHand"]
+	for i in names.size():
+		sk.add_bone(names[i])
+		if i > 0:
+			sk.set_bone_parent(i, i - 1)
+	var parts: Array = []
+	for deg: float in [0.0, 90.0]:
+		var src := Animation.new()
+		src.length = 0.5
+		for bone: String in ["Chest", "RightHand"]:
+			var tr := src.add_track(Animation.TYPE_ROTATION_3D)
+			src.track_set_path(tr, NodePath("%GeneralSkeleton:" + bone))
+			src.rotation_track_insert_key(tr, 0.0, Quaternion(Vector3.UP, deg_to_rad(deg)))
+		parts.append({"anim": src, "a": 0.0, "b": 0.5, "speed": 1.0, "hold": 0.0, "blend": 0.5, "drift": 0.0, "wave": {},
+			"stands": parts.size(), "legs": false})
+	var tool: SceneTree = MoveClip.new()    # its _initialize does not run here: only the join is called
+	tool.skel = sk
+	tool.hips = 0
+	tool.dumped = {"Hips": 0, "Chest": 1, "RightHand": 2}
+	var plain: Animation = tool._join(parts, [], {})
+	var asked: Animation = tool._join(parts, [], {}, m)
+	tool.free()
+	assert_float(_turned(plain, "Chest", 0.75)).is_equal_approx(45.0, 1.0)    # half way through the change: everything together
+	assert_float(_turned(plain, "RightHand", 0.75)).is_equal_approx(45.0, 1.0)
+	assert_float(_turned(asked, "Chest", 0.75)).is_greater(_turned(asked, "RightHand", 0.75) + 5.0)
+	assert_float(_turned(asked, "RightHand", 1.0)).is_equal_approx(90.0, 0.5)
+
+
+func _turned(anim: Animation, bone: String, t: float) -> float:
+	var tr := anim.find_track(NodePath("%GeneralSkeleton:" + bone), Animation.TYPE_ROTATION_3D)
+	return rad_to_deg(Quaternion.IDENTITY.angle_to(anim.rotation_track_interpolate(tr, t)))
