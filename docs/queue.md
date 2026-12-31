@@ -121,7 +121,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| P1 Kiana's placeholder sword and pistols replaced by real ones | RUNNING (folder check) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
+| P1 Kiana's placeholder sword and pistols replaced by real ones | RUNNING run 2 (folder check): her greatsword made in Blender from the pictures. Pistols: no free copy without a login, the owner is asked to download one | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | READY | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | READY | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
