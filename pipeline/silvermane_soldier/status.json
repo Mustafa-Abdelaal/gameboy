@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 04:37:22",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/silvermane_soldier/manifest.json"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 04:55:27",
+      "seconds": 1.2,
+      "outputs": [
+        "pipeline/silvermane_soldier/work/silvermane_soldier_rigged.glb"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 04:55:26",
+      "seconds": 3.8,
+      "outputs": [
+        "pipeline/silvermane_soldier/work/inspect.json",
+        "pipeline/silvermane_soldier/work/inspect_renders"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 04:57:12",
+      "seconds": 103.5,
+      "outputs": [
+        "assets/characters/silvermane_soldier/silvermane_soldier.glb",
+        "assets/characters/silvermane_soldier/silvermane_soldier.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 05:02:31",
+      "seconds": 0.4,
+      "outputs": [
+        "assets/characters/silvermane_soldier/silvermane_soldier_model.tscn"
+      ]
+    }
+  }
+}

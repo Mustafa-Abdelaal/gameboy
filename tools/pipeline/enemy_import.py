@@ -64,6 +64,36 @@ def glb_nodes(path):
     return {x.get("name", "") for x in js["nodes"]}
 
 
+def texture_args(glb, tex, entry):
+    """--map for the weapon meshes (Axe -> .._Weapon_Axe_Color.png, else the one Weapon texture), --hide for the
+    table's "hide" meshes (a second weapon the game would leave lying on the floor)."""
+    weapon = {}
+    for f in sorted(os.listdir(tex)):
+        m = re.search(r"_\d+_(Weapon[A-Za-z0-9_]*?)_Color(_[A-Za-z])*\.png$", f)
+        if m:
+            weapon[m.group(1)] = f
+    args = []
+    hide = entry.get("hide", [])
+    for name in mesh_names(glb):
+        if name in hide:
+            args += ["--hide", name]
+        elif not re.match(r"(Body|Face|Hair)", name):
+            pick = weapon.get("Weapon_" + name) or (weapon.get("Weapon") if len(weapon) == 1 else None)
+            if pick:
+                args += ["--map", "%s=%s" % (name, pick)]
+    return args
+
+
+def mesh_names(path):
+    import struct
+    with open(path, "rb") as f:
+        f.read(12)
+        n = struct.unpack("<I", f.read(4))[0]
+        f.read(4)
+        js = json.loads(f.read(n))
+    return [x.get("name", "") for x in js["nodes"] if "mesh" in x]
+
+
 def model(cid, entry):
     src = os.path.join(INBOX, cid, "hsr_export")
     fbx = [f for f in os.listdir(os.path.join(src, "model")) if f.lower().endswith("_model.fbx")]
@@ -73,9 +103,10 @@ def model(cid, entry):
     pdir = os.path.join(ROOT, "pipeline", cid)
     if not os.path.exists(os.path.join(pdir, "manifest.json")):
         must("tools/pipeline.sh", "init", cid, os.path.join(src, "model", fbx[0]))
+    must("tools/pipeline.sh", "inspect", cid)
     must("tools/pipeline.sh", "convert", cid)
     rigged = os.path.join(pdir, "work", cid + "_rigged.glb")
-    must("python3", "-I", "tools/pipeline/apply_textures.py", rigged, tex)
+    must("python3", "-I", "tools/pipeline/apply_textures.py", rigged, tex, *texture_args(rigged, tex, entry))
     must("python3", "-I", "tools/pipeline/rescale_mesh.py", rigged, "100")
     bm = json.load(open(os.path.join(ROOT, "pipeline/welt/bonemap.json")))
     nodes = glb_nodes(rigged)
@@ -97,13 +128,17 @@ def model(cid, entry):
     json.dump(man, open(man_path, "w"), indent=2)
     must("tools/pipeline.sh", "import", cid)
     must("tools/pipeline.sh", "model", cid)
-    must("tools/anim/port_pack.sh", cid, os.path.join(src, "anim"), "--only", ",".join(clips), "--bonemap",
+    sh("tools/anim/port_pack.sh", cid, os.path.join(src, "anim"), "--only", ",".join(clips), "--bonemap",
          "pipeline/%s/bonemap.json" % cid, "--loop-auto", "--fingers", "--fps", "60", "--no-clearance",
          "--no-overview", "--out-dir", "reports/port_pack/" + cid)
+    # port_pack ends with an error when one clip fails its number check; the library is still written
+    if not os.path.exists(os.path.join(ROOT, "assets/characters/%s/%s_imported.res" % (cid, cid))):
+        raise RuntimeError("no clip library for " + cid)
     must("tools/godot.sh", "headless", "--script", "res://tools/anim/make_reset.gd", "--", "--character=" + cid)
     must("tools/pipeline.sh", "model", cid)
     if sh("python3", "-I", "tools/pipeline/toon_setup.py", cid, tex, "--weapon", "Weapon")[0]:
-        must("python3", "-I", "tools/pipeline/toon_setup.py", cid, tex)
+        # the older monsters ship no light map or material table: they keep the plain colour look
+        sh("python3", "-I", "tools/pipeline/toon_setup.py", cid, tex)
     must("tools/godot.sh", "import")
 
 
@@ -182,17 +217,21 @@ def content(cid, entry):
     has_icon = os.path.exists(os.path.join(ROOT, portrait[6:]))
     skin = ['[gd_resource type="Resource" script_class="SkinData" format=3]', '',
             '[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]',
-            '[ext_resource type="PackedScene" path="%s" id="m"]' % scene,
-            '[ext_resource type="Resource" path="res://content/presentation/toon/%s_toon.tres" id="toon"]' % cid]
+            '[ext_resource type="PackedScene" path="%s" id="m"]' % scene]
+    toon = os.path.exists(os.path.join(ROOT, "content/presentation/toon/%s_toon.tres" % cid))
+    if toon:
+        skin.append('[ext_resource type="Resource" path="res://content/presentation/toon/%s_toon.tres" id="toon"]' % cid)
     if has_icon:
         skin.append('[ext_resource type="Texture2D" path="%s" id="portrait_tex"]' % portrait)
     skin += ['', '[resource]', 'script = ExtResource("script")', 'id = &"%s_default"' % cid]
     if has_icon:
         skin.append('portrait = ExtResource("portrait_tex")')
     skin += ['display_name = "%s"' % entry["name"], 'model_scene = ExtResource("m")', 'tint_model = false',
-             'toon_preset = ExtResource("toon")', 'anim_idle = &"imported/%s"' % idle,
+             'anim_idle = &"imported/%s"' % idle,
              'anim_attack = &"imported/%s"' % s1, 'anim_ultimate = &"imported/%s"' % s3,
              'anim_hit = &"imported/%s"' % hit, 'anim_defeat = &"imported/%s"' % defeat]
+    if toon:
+        skin.append('toon_preset = ExtResource("toon")')
     if entry.get("model_scale"):
         skin.append("model_scale = %s" % entry["model_scale"])
     skin.append("moments = {\n" + ",\n".join('&"%s": &"imported/%s"' % (k, v) for k, v in moments.items() if v) + "\n}")

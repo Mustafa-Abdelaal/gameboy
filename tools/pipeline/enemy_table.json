@@ -13,7 +13,10 @@
    "basic": "Halberd Cut",
    "heavy": "Guard Breaker",
    "special": "Rallying Charge"
-  }
+  },
+  "hide": [
+   "Gun"
+  ]
  },
  "silvermane_gunner": {
   "name": "Silvermane Cannoneer",

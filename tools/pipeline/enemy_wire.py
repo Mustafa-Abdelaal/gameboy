@@ -43,7 +43,7 @@ def edit(path, first_wave_hard=None, run=False):
 edit("content/run/run.tres", run=True)
 edit("content/endless/endless.tres")
 for path, swap in (("content/encounters/bog_ambush.tres", {"mire_gnawer": "silvermane_soldier", "hollow_sentinel": "automaton_grizzly"}),
-                   ("content/encounters/five_enemies.tres", {"mire_gnawer": "automaton_spider", "bog_spitter": "silvermane_gunner",
+                   ("content/encounters/five_enemies.tres", {"mire_gnawer": "lycan", "bog_spitter": "silvermane_gunner",
                                                              "hollow_sentinel": "silvermane_soldier", "marsh_brute": "automaton_grizzly"})):
     s = open(os.path.join(ROOT, path)).read()
     for old, new in swap.items():
