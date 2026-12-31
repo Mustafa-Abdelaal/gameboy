@@ -26,13 +26,13 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Owner, 13:47: the cheapest model that does the job well, not the strongest.** Sonnet (`implementer`) for one-command imports, kits, data, docs, searches, clean-ups; Haiku (`test-runner`) for checks; Opus (`implementer-hard`) only for run rules, shared battle code and reference-matching moves; Fable only if Opus failed.
 - Team is 12 heroes at level 10 plus 2 bonus slots; Train Heartnet "leave him for now" (lifted about 20:50, row H50); film recorder to normal priority (row F22).
 
-**RUNNING at 22:00.** After a crash, look in each folder (commits and unsaved files) and carry on. The `check` folder is free.
+**RUNNING at 22:10.** After a crash, look in each folder (commits and unsaved files) and carry on. The `check` folder is free.
 
 | Work | Folder |
 |---|---|
 | H50 Train Heartnet, on Boothill | `helper-19` |
 | H1 Silver Wolf | `helper-17` |
-| H1 eight Star Rail exports | none |
+| H1 export index rebuild and re-export | none |
 | R12, R16, R19 boss balance | `helper-10` |
 | R13, R20 run faults | `helper-16` |
 | BR1-BR5 battle-rule faults | `helper-2` |
@@ -47,8 +47,8 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 | F23, F24 films onto the SSD | `helper-6` |
 | SV12 voice pull, four heroes | none |
 | H64 Lancer search | none |
-| P14 look-and-feel plan | none |
-| H50 Train's gun clips | none |
+| RV1 Opus review of run and battle changes | none |
+| LF10 late-sound check, no Godot | main folder |
 
 Blade waits (the owner marked it "sure"). Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden Shogun's body, on hold),
 `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
@@ -59,7 +59,7 @@ Blade waits (the owner marked it "sure"). Folders not to reuse: `helper-1` (Shir
 |---|---|---|
 | R12 Player levels set team size | FOR OWNER (joined; part RUNNING in `helper-10`) | Owner: "level 10 we have [1]2 correct, special store gives 2 so you can have 14"; "bond" idea not to be built yet. Boss balance not joined (Flame Reaver target missed). Done: tests, stills, scripted run. Notes: `docs/queue-notes/R12.md` |
 | F22 Film recorder at normal priority | READY | Film recorder at normal priority in Windows; one real film passes. Notes: `docs/queue-notes/F22.md` |
-| H50 Train Heartnet as a hero | IN PROGRESS | Train is the base hero with Boothill's kit, Boothill a skin. `helper-19`; gun clips: `docs/research/2026-12-31/train-gun-clips.md`. Owner's 21:55 words: `docs/queue-notes/H50-2155.md`. Notes: `docs/queue-notes/H50.md` |
+| H50 Train Heartnet as a hero | IN PROGRESS | Sonnet | Base hero with Boothill's kit, Boothill a skin (`helper-19`). Clips (`docs/research/2026-12-31/train-gun-clips.md`): `Skill11` light, `Skill02` heavy, check stills. Notes: `docs/queue-notes/H50.md`, `H50-2155.md`, `H50-clips.md` |
 | Run faults seen in the pictures | FOR OWNER (joined 31 December 17:41, `3f858ff9`) | Enemy faces in turn order, "Merged!" over name tags, Welt's cane called a sword, Sonic's shop card, sell by dropping. Selling now pays full price. Notes: `docs/queue-notes/run-faults-seen.md` |
 | R13 Seven run faults | RUNNING (`helper-16`) | Fix seven faults the scripted run found (numbers, icons, names, faces, labels), with TX1 and R20. Done: stills, run tests pass. Notes: `docs/queue-notes/R13.md` |
 | R14 Click-through run script | READY, when heavy jobs are few | Haiku. Scripted run of the game. First check it does not touch the owner's saved run (`user://run_save.json`); keep `~/gameboy-work/check` as it is. |
@@ -114,7 +114,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F7 In-between movement made by code | RUNNING (`helper-8`) | Opus | Smoother in-between movement; NOT done until before and after films. Notes: `docs/queue-notes/F7.md` |
 | F9 Per-hero camera and sound lists | READY | Opus | One camera and sound file per hero. Until joined, join hero work one at a time. Notes: `docs/queue-notes/F9.md` |
 | F12 Work folders share game files | READY | Opus | Two work folders share game files; write down before and after times. Notes: `docs/queue-notes/F12.md` |
-| F13 One command to join and push | READY | Sonnet | `tools/join.sh` joins and pushes in one command; prove on one real join. Notes: `docs/queue-notes/F13.md` |
+| F13 One command to join and push | IN PROGRESS (written, needs one real join) | Sonnet | `tools/join.sh`, committed; a dry run on `check` printed "WOULD JOIN check". Done: one real join. Notes: `docs/queue-notes/F13.md` |
+| RV1 Review today's run and battle changes | IN PROGRESS | Opus | Report: `docs/research/2026-12-31/review-run-and-battle-2200.md`. |
 | F14 Memory guard watches the disk | READY, after F11 | Opus | Memory guard waits on a stuck disk; limit in `tools/heavy.sh`. Notes: `docs/queue-notes/F14.md` |
 | F16 Scripts set their own settings | READY, after F11 | Sonnet | Scripts set their own settings and guard each Godot start. |
 | F19 No-numbers check covers the run | READY | Sonnet | `tools/check_magic_numbers.sh` also covers `game/run`, `game/meta`. |
@@ -249,7 +250,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes | IN PROGRESS | Sonnet for the first hero, then Haiku (`model-onboarder`) | One command per hero (`tools/pipeline.sh hsr`); several joined or in work. Follow the owner's hero order above. Notes: `docs/queue-notes/H1.md` |
+| H1 Star Rail heroes | IN PROGRESS | Sonnet for the first hero, then Haiku (`model-onboarder`) | One command a hero (`tools/pipeline.sh hsr`), in the owner's order above. Export of eight failed 21:30; redo IN PROGRESS, their imports wait. Notes: `docs/queue-notes/H1.md`, `H1-export.md` |
 | H2 H1 kits and data | LOCKED | Sonnet | Silver Wolf is wanted; Blade is "sure", so it waits. Notes: `docs/queue-notes/H2.md` |
 | H3 H1 effects, sounds, voices | READY | Sonnet | Effects, real sounds, Japanese voices, after each hero joins. |
 | H10 Genshin export route | Run 1 joined; READY for run 2 | Sonnet | Turn Genshin body movement into bone turns (Raiden Shogun). Run 2: Opus. Notes: `docs/queue-notes/H10.md` |
@@ -357,7 +358,6 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 |---|---|---|---|
 | P1 Kiana's weapons | RUNNING (`helper-11`) | Sonnet | Real sword and pistols for Kiana (greatsword joined; pistol at `inbox/kiana/weapons/`, shrink first). R11 waits. Notes: `docs/queue-notes/P1.md` |
 | P13 Skin picker error | READY | Sonnet | Skin picker prints an error when the game closes; write down the cause and remove it. |
-| P14 Look-and-feel plan | IN PROGRESS | Opus | Audit the battle against the owner's video notes; ranked list and fixed benchmark shots in `docs/plans/look-and-feel.md`, build items after. Notes: `docs/queue-notes/P14.md` |
 | P12 No "PLACEHOLDER" text | CLOSED (same work as TX3) | Haiku | Placeholder texts: same as TX3. |
 | UX1 Battle boxes overlap | READY | Sonnet | Battle boxes stop covering each other. |
 | UX2 Hub main action | READY, after R13 | Opus | Run team screen has one main thing. |
@@ -382,6 +382,33 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 For UX1 to UX10: the details are on the page, under the fix with the same number. UX2, UX3, UX4, UX8, UX9 and UX10 touch the run's
 screens, so they start after the five run faults (joined) and R13 are joined, one helper at a time. Each is done when new stills show
 the change and the screen's tests pass.
+
+### Look and feel
+
+Plan: `docs/plans/look-and-feel.md`; the number in brackets is its item heading. Rows are in its order of work.
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| LF1 Benchmark picture set (2.1) | READY, first; needs Godot stills | Sonnet | `tools/look_set.sh`; two unchanged runs give the same stills, first `_before` set saved. Pairs share a name, ending `_before`, `_after`. |
+| LF2 Measure frame time (2.2) | READY, after LF1 | Sonnet | Four frame times written down. |
+| LF3 Rim light in run arenas (2.3) | READY, after LF1 | Sonnet | Madara's outline reads in all six. |
+| LF4 Obsidian floor dims in ultimates (2.4) | READY, after LF1; one `game/battle/` helper at a time | Opus | Test: lines fall, then return. |
+| LF10 Check for late sounds (3.3) | IN PROGRESS (main folder, no Godot) | Sonnet | Finds `danheng_01`, not Archer's basic. |
+| LF5 Ground for run arenas (2.5) | READY, after LF3; one `game/battle/` helper at a time | Opus marsh, Sonnet rest | No checkerboard left. |
+| LF6 Shadows reach enemies (2.6) | READY, after LF5; one `game/battle/` helper at a time | Opus | Every enemy has a visible shadow. |
+| LF7 Feet on the floor (2.7) | READY, after LF6; one `game/battle/` helper at a time | Opus | Feet visibly touch the black floor. |
+| LF8 Air and sky in run arenas (2.8) | READY, after LF7 | Sonnet | Each arena recognisable from a still. |
+| LF9 Enemies match hero style (2.9) | READY, after LF7 | Opus | Worst enemy sits near Welt's style. |
+| LF11 Trails in shared moves (3.1) | READY, after LF7 | Sonnet | Trail on the swing; none without a weapon. |
+| LF12 After the hit (3.2) | READY, after LF11 | Opus | Coat push and fading dust; one film. |
+| LF13 Body under light hit (3.4) | READY, after LF7 and LF10 | Sonnet | Sound check passes; you listen. |
+| LF14 Swing sound on the swing (3.5) | READY, after LF7; one `game/battle/` helper at a time | Opus | One swing sound, before contact. |
+| LF15 Golden four small gaps (3.6) | READY, after LF7 | Opus | Welt's basic freezes; soft hit star. |
+| LF16 Obsidian floor reflections (4.1) | READY, later: after LF2, LF7; one `game/battle/` helper at a time | Opus | Faint; under 16.7 ms a frame. |
+| LF17 Blurred background close-ups (4.2) | READY, later: after LF2; one `game/battle/` helper at a time | Opus | Trial on Alice's ultimate. |
+| LF18 Shockwave on biggest hits (4.3) | READY, later: after LF2 | Opus | Under half a second, covers no face. |
+| LF19 Lessons into checks and skills | READY, each after its item | Sonnet | The plan's table "What goes into a skill or a check". |
+| LF20 Three look questions | FOR OWNER | none | Arenas now? Pick: yes, marsh first. Black floor? Pick: keep, add light. Low/High graphics? Pick: not yet. Unanswered, picks are built. Notes: `docs/queue-notes/LF20.md` |
 
 ### Details for the 31 December rows
 

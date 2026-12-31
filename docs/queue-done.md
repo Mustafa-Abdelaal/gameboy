@@ -85,6 +85,7 @@
 
 | Item | State | Model | Needs |
 |---|---|---|---|
+| P14 Look-and-feel plan | DONE, 31 December | Opus | Audit of the twelve techniques from the owner's video notes plus a ranked plan of 18 work items. `docs/plans/look-and-feel.md`; notes: `docs/queue-notes/P14.md` |
 | NV9 Replace developer words on screen, and give Kiana's moves plain names | DONE, joined `7bb6edbf`, 21:25 | Sonnet | Small. Done when these screens show no "(placeholder)", "pool" (the hidden stock of hero copies) or "node" (a stop on the map). From `docs/research/2026-12-31/menus-and-navigation-audit.md` |
 | NV8 Remember the last run length (Short, Normal or Long) | DONE, joined `7bb6edbf`, 21:25 | Sonnet | Small. Today "Start now" says Short again after a restart. Done when after a reload "Start now" names the last length. From `docs/research/2026-12-31/menus-and-navigation-audit.md` |
 | NV7 Save volume, full screen and window size as they change | DONE, joined `7bb6edbf`, 21:25 | Sonnet | Small. Today they are saved only when Options is closed, so closing the game window loses them. Done when a test changes the volume, never closes Options, and it is saved. From `docs/research/2026-12-31/menus-and-navigation-audit.md` |
