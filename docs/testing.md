@@ -187,8 +187,16 @@ Example: `CAPTURE_GPU=1 HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh /tmp/
   So judge by eye, not by comparing pixels.
 - `tools/heavy.sh` asks for 2100 + 1000 MB of Windows memory and lets one such film run at a time on the whole PC.
   A software film may run beside it when both fit.
-- The copy of the project is `F:\Caches\gameboy-gpu\<work folder>` (3.2 GB each). First time 8 minutes, then 2 s
+- **Why one at a time** (looked up on 31 Dec 2026, and not tried with two): the limit was set for the card's own memory. The card has
+  6 GB, one full-size film takes about 1.9 GB of it, and that was never measured with two. Two more things would have to change
+  first: every film shares one settings folder (`_user`: the save file, the shader caches), and Windows must have 5200 MB free for
+  two (on the afternoon of 31 December it had 3400).
+- The copy of the project is `F:\Caches\gameboy-gpu\<work folder>` (3.2 GB each). First time 8 minutes or more, then 2 s
   (`tools/capture_mirror.sh` keeps a list of what it sent in `_lists`). Import new files first (`tools/godot.sh import`).
+  `tools/heavy.sh` makes this copy **before** the job takes the film place, so the card films for others meanwhile (until
+  31 December the copy held the place: the first film of 11 new work folders took 6 to 18 minutes, and 4 hit their time limit).
+- **A film is much slower while Linux jobs run beside it.** Measured on the night of 31 December: under 2 minutes with one Linux job
+  beside it, over 5 minutes with three. A time limit that fits a quiet PC (`HEAVY_MAX=360`) cut off films that were only slow.
 - Its settings, saves and shader caches live in `F:\Caches\gameboy-gpu\_user`, never in the owner's own game folder.
 - `tools/capture/hidden_desktop.ps1` starts and stops Godot. When the caller stops or dies, or after 900 s
   (`CAPTURE_GPU_MAX`), Windows ends Godot, so nothing stays running unseen.

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_klu0s"]
+
+[resource]
+script = ExtResource("1_klu0s")
+id = &"acheron"
+character_id = &"acheron"
+marks = {
+"imported/Ani_MazeAttack01": PackedFloat32Array(0.117, 0.267),
+"imported/Ani_MazeSkill01": PackedFloat32Array(0.233),
+"imported/Ani_Skill01": PackedFloat32Array(0.617),
+"imported/Ani_Skill02": PackedFloat32Array(0.383, 0.883, 1.267),
+"imported/Ani_Skill03": PackedFloat32Array(3.1, 3.55)
+}
+extra_hit_gap = 0.12
