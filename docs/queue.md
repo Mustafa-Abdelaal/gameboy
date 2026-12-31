@@ -99,7 +99,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
 | H11 Genshin heroes, 30 names | READY | Sonnet for the first, then Haiku | after H10. Details below |
-| H20 The Naruto Storm route, proved on one hero | RUNNING (helper-13, second helper) | Sonnet | can start at once; the pack already plays in Blender. Details below |
+| H20 The Naruto Storm route, proved on one hero | RUNNING: built and committed (helper-13); the coordinator's own background job takes the pictures and checks, then joins | Sonnet | can start at once; the pack already plays in Blender. Details below |
 | H21 Storm heroes in bulk | READY | Sonnet | after H20. Details below |
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
