@@ -290,6 +290,14 @@ func _add_line(cfg: ResultScreenConfig, text: String, value: Label) -> void:
 		line.add_child(value)
 	row.add_child(line)
 	_add_row(row)
+	if value == null:
+		return
+	# A value wider than the panel by itself wraps, or it would push the panel and the title off the screen.
+	var room := cfg.width - 2.0 * style.result_row_padding  # tune-ok
+	var font := value.get_theme_font("font")
+	if font.get_string_size(value.text, HORIZONTAL_ALIGNMENT_LEFT, -1, cfg.number_font_size).x > room:
+		value.custom_minimum_size.x = room
+		value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _strip(color: Color, height: float, padding: float) -> PanelContainer:
