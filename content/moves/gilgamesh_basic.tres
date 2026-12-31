@@ -14,7 +14,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"gilgamesh_basic"
-display_name = "Jab"
+display_name = "Merodach"
 description = "Plain 1-hit basic."
 kind = 0
 skill_point_change = 1

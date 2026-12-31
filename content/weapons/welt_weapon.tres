@@ -12,6 +12,7 @@ display_name = "Gravity Cane"
 description = "The signature weapon of Welt: his gravity cane. Sword heroes can use it too."
 weapon_class = &"sword"
 kind_name = "Cane"
+picture = &"cane"
 rarity = 2
 max_hp = 40
 attack = 12

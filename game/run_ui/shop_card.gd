@@ -17,6 +17,7 @@ static func make(config: HubPresentationConfig, hero: CharacterData, rarity: int
 	var box := column(card)
 	var picture := PortraitArt.new()
 	picture.hero = hero
+	picture.back = config.portrait_back_color
 	picture.custom_minimum_size = Vector2(0, config.shop_art_height)
 	box.add_child(picture)
 	card.art = picture
@@ -94,6 +95,7 @@ func turn_over(delay: float) -> void:
 ## The portrait filling its space, cut around the face. Without a picture: the letter square.
 class PortraitArt extends Control:
 	var hero: CharacterData
+	var back: Color
 	var _texture: Texture2D
 
 	func _init() -> void:
@@ -103,15 +105,15 @@ class PortraitArt extends Control:
 	func _draw() -> void:
 		_texture = CharacterIcon.texture_for(hero)
 		if _texture == null:
-			var back := CharacterIcon.colour_for(hero)
-			draw_rect(Rect2(Vector2.ZERO, size), back)
+			var square := CharacterIcon.colour_for(hero)
+			draw_rect(Rect2(Vector2.ZERO, size), square)
 			var font := ThemeDB.fallback_font
 			var font_size := int(size.y * CharacterIcon.LETTER_SHARE)
 			draw_string(font, Vector2(0, size.y * 0.7), hero.display_name.left(1), HORIZONTAL_ALIGNMENT_CENTER,  # tune-ok
-					size.x, font_size, CharacterIcon.letter_colour(back))
+					size.x, font_size, CharacterIcon.letter_colour(square))
 			return
 		var full := _texture.get_size()
 		var cut := size * minf(full.x / size.x, full.y / size.y)
 		var at := Vector2((full.x - cut.x) / 2.0, 0.0)  # tune-ok: middle, from the top
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.12, 0.13, 0.18))  # tune-ok: behind a cut-out portrait
+		draw_rect(Rect2(Vector2.ZERO, size), back)
 		draw_texture_rect_region(_texture, Rect2(Vector2.ZERO, size), Rect2(at, cut))

@@ -11,7 +11,9 @@ extends RunScreen
 
 const LAST_HERO := "Your last character cannot be sold"
 const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
-const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board, or buy XP in the shop to level up"
+const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
+const FULL_BUY_XP := ", or buy XP in the shop to level up"
+const FULL_BUY_SLOT := ", or buy an extra team slot in a weapon shop"
 const NO_FRONT := "Put at least one hero in the front row before a fight"
 
 var _cfg: HubPresentationConfig
@@ -192,7 +194,7 @@ func _refresh() -> void:
 	if _gold_tween != null:
 		_gold_tween.kill()
 	_gold.text = "Gold: %d" % state.gold
-	_cleared.text = "Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()]
+	_cleared.text = _stops_text()
 	_level.refresh()
 	_rebuild_bench()
 	_board.refresh()
@@ -385,7 +387,7 @@ func _landed(place: int, index: int) -> void:
 func _refused(from_place: int, place: int, index: int) -> void:
 	AudioHub.play(get_tree(), _cfg.denied_sound)
 	var full := state.team.one_too_many(from_place, place, index)
-	_flash(TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()] if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
+	_flash(_team_full_text() if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
 
 
 # --- actions -----------------------------------------------------------------------------------
@@ -626,6 +628,16 @@ func _on_node_chosen(id: int) -> void:
 
 
 ## Smoke test: buy what it can pay (XP too once it owns more heroes than the team may hold), put the bench on the
+## Says only the ways to get one more slot that are still open.
+func _team_full_text() -> String:
+	var text := TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()]
+	if state.level < state.max_level():
+		return text + FULL_BUY_XP
+	if state.bonus_team_slots < state.config.bonus_team_slots_max:
+		return text + FULL_BUY_SLOT
+	return text
+
+
 ## board, then take the first node.
 func _auto_step() -> void:
 	for slot in state.shop_offers().size():

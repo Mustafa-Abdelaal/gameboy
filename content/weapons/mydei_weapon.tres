@@ -12,6 +12,7 @@ display_name = "Bloodied Gauntlets"
 description = "The signature weapon of Mydei: the gauntlets he fights with. Sword heroes can use them too."
 weapon_class = &"sword"
 kind_name = "Gauntlets"
+picture = &"fist"
 rarity = 2
 max_hp = 40
 attack = 12

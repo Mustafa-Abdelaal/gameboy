@@ -243,7 +243,7 @@ func _start_drag(_at: Vector2, index: int) -> Variant:
 	_sel_hero = null
 	_message = ""
 	_fill_heroes()
-	set_drag_preview(WeaponGlyph.make(weapon.data.weapon_class, _cfg.icon_size,
+	set_drag_preview(WeaponGlyph.make(weapon.data.picture_id(), _cfg.icon_size,
 			RarityCard.colour_of(_cfg, weapon.data.rarity)))
 	return {"weapon": index}
 
@@ -291,7 +291,7 @@ func _hero_tile(entry: Dictionary, picked: OwnedWeapon) -> RarityCard:
 	box.add_child(RarityCard.line(hero.data.display_name, _cfg.card_small_font_size, Color.WHITE, false))
 	box.add_child(RarityCard.line(HubCard.pips(hero.rank, _state.config.max_rank), _cfg.card_small_font_size, _cfg.gold_color))
 	if hero.weapon != null:  # what they hold, in the corner
-		var held := WeaponGlyph.make(hero.weapon.data.weapon_class, _cfg.owner_face_size,
+		var held := WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.owner_face_size,
 				RarityCard.colour_of(_cfg, hero.weapon.data.rarity).lightened(0.45))  # tune-ok: look only
 		held.position = Vector2(_cfg.hero_tile_size.x - _cfg.owner_face_size - 6, 6)  # tune-ok: top right corner
 		held.size = Vector2.ONE * _cfg.owner_face_size

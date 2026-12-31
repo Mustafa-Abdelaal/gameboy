@@ -60,11 +60,12 @@ func show_hero(hero: OwnedHero, picked: OwnedHero = null) -> void:
 	names.add_child(_text(HubCard.pips(hero.rank, _state.config.max_rank), _cfg.panel_font_size, _cfg.gold_color))
 	if HubBoardView.can_merge(_state, hero):
 		names.add_child(_text("One more copy merges it", _cfg.panel_font_size, _cfg.tile_valid_color))
-	_box.add_child(_text("Health %d    Attack %d" % [who.max_hp, who.attack], _cfg.panel_font_size))
+	var ranked := _state.ranked_stats(hero)
+	_box.add_child(_text("Health %d    Attack %d" % [ranked["max_hp"], ranked["attack"]], _cfg.panel_font_size))
 	if hero.weapon != null:
 		var data := hero.weapon.data
 		var row := HBoxContainer.new()
-		row.add_child(HubBoardView.picture(str(data.weapon_class), _cfg.tag_icon_size, Color.WHITE))
+		row.add_child(WeaponGlyph.make(data.picture_id(), _cfg.tag_icon_size))
 		row.add_child(_trimmed("%s %s" % [data.display_name.replace(" (placeholder)", ""), HubCard.pips(hero.weapon.rank, _state.config.weapon_max_rank)], _cfg.panel_font_size))
 		_box.add_child(row)
 		var stats := _trimmed(WeaponText.stats(data, hero.weapon.rank, _state), _cfg.panel_font_size)
