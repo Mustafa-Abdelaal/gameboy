@@ -139,6 +139,7 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 		for unit in party + back_row + support:
 			for status in unit.statuses:
 				status.applied_turn = 0
+				status.ticked_turn = -1
 	else:
 		clear_all_statuses()
 	for unit in all_units():
@@ -1080,11 +1081,14 @@ func _delay_current(events: Array[BattleEvent]) -> void:
 
 
 ## End of `unit`'s turn: every status ticks down one turn, except the ones
-## applied during this very turn. Expired ones are removed.
+## applied during this very turn (or renewed after their tick, when an ultimate
+## pushed the turn back). Expired ones are removed.
 func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 	var speed_before := unit.effective_speed()
 	for s in unit.statuses.duplicate():
-		if s.applied_turn == turn_number or s.permanent:
+		var renewed_after_tick: bool = s.ticked_turn >= 0 and s.applied_turn >= s.ticked_turn
+		s.ticked_turn = -1
+		if s.applied_turn == turn_number or renewed_after_tick or s.permanent:
 			continue
 		s.turns_left -= 1
 		if s.turns_left <= 0:
@@ -1104,14 +1108,18 @@ func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 
 ## Start of the current unit's turn: damage over time ticks (ignoring defense and
 ## the flat cut, soaked by a shield, never a crit). If it kills the unit, the
-## turn is skipped. On a boss the ticks can break its charged attack, and then start a phase, before it acts.
+## turn is skipped. A turn that was pushed back does not tick again.
+## On a boss the ticks can break its charged attack, and then start a phase, before it acts.
 func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 	var unit := _current
 	if unit == null:
 		return
 	var first_event := events.size()
 	for s in unit.statuses.duplicate():
+		if s.ticked_turn >= 0:
+			continue
 		if s.effect is HealOverTimeEffect and unit.is_alive():
+			s.ticked_turn = turn_number
 			var healed := mini(roundi(unit.max_hp * (s.effect as HealOverTimeEffect).share * s.stacks), unit.max_hp - unit.hp)
 			unit.hp += healed
 			var heal_ev := BattleEvent.new(BattleEvent.Type.HEALED)
@@ -1123,6 +1131,7 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 			continue
 		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
 			continue
+		s.ticked_turn = turn_number
 		var through := unit.soak(unit.reduced(s.tick_damage()), events)
 		unit.hp = maxi(unit.hp - through, 0)
 		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
