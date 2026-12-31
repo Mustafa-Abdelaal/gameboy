@@ -188,6 +188,10 @@ pose and settles; a wrist typed as arm angles travels on a curve round the shoul
   body order. The recipe named in `"over"` asks for itself, in its own file.
 - A hero's own script: `Motion.load_data()`, then `Motion.eval(keys, t - Motion.delay(m, "Head", t, length), m, PoseLib.ease_amount)`.
 - Other numbers for one move only: `"motion": {"order_frames": {"Head": 8}, "hand_curves": false}`.
+- **A blow (punch, kick, swing): write `"motion": {"on_time": "LowerArm"}`.** The part named in `on_time` keeps the typed times. With the
+  usual `"Chest"` the fist lands 4 frames (0.07 s) after the hit time you typed; with `"LowerArm"` the body leads and the fist is on time.
+- **Two joined-move cases ignore "motion" without any message:** a move made of one single whole clip (there is no change between parts),
+  and a change between two parts that stand on the same footprints where one of them borrowed its legs (`"legs"`).
 
 **One word on a key** says how the change INTO that key feels: `[0.9, 0, 88, 0, "heavy"]`.
 
@@ -197,6 +201,9 @@ pose and settles; a wrist typed as arm angles travels on a curve round the shoul
 | `snap` | leaves at once, arrives fast, swings about 10 percent past and settles in 3 frames | a head turn, a flick |
 | `drift` | fast first, then floats in and stops softly | winding back, settling down |
 | `heavy` | starts slowly, lands at full speed, a small deep swing past, settles slowly | the blow of a heavy hit |
+
+`drift` and `heavy` are refused on hands placed by position and on blades (`R_HandPos`, `L_HandPos`, `R_Blade`, `L_Blade`); the old
+words work there. For a recipe with "motion" the recipe checker skips its speed, sudden-jump, wind-up and hold checks, and says so.
 
 The old words (`linear`, `in`, `out`, `inout`, `over`, `hold`) keep their old shape. Every number (the frames each
 body part is late, how far a swing goes past, what counts as fast) is in `tools/anim/motion.json`: change it there,
