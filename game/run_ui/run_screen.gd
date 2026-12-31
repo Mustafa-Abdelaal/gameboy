@@ -171,14 +171,9 @@ func _face(hero: OwnedHero, side: float, name_width := 0.0) -> Control:
 	return box
 
 
-## One line for each weapon the last won fight dropped, and for each one a full bag lost.
+## This run's drop_lines, for the screens.
 func _drop_lines() -> PackedStringArray:
-	var lines := PackedStringArray()
-	for w in state.last_weapon_drops:
-		lines.append("Weapon dropped: %s %s" % [w.data.display_name, WeaponText.stars(w.data)])
-	for w in state.last_lost_drops:
-		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
-	return lines
+	return drop_lines(state)
 
 
 ## Counts `label` up from nothing to `to`, ticking. `format` holds one %d.
