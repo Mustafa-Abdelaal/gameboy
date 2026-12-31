@@ -5,6 +5,9 @@
 [ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
 [ext_resource type="Resource" path="res://content/presentation/archer_light_fx/palette.tres" id="palette"]
 [ext_resource type="Texture2D" path="res://assets/effects/library/chunky_noise.png" id="chunky_noise"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
 
 [sub_resource type="Curve" id="breaks"]
 _data = [Vector2(0, 0), 0.0, 0.11429, 1, 1, Vector2(0.35, 0.04), 0.11429, 1.47692, 1, 1, Vector2(1, 1), 1.47692, 0.0, 1, 1]
@@ -38,14 +41,14 @@ tone_mid = &"body"
 tone_high = &"body"
 tone_gain = Vector3(1, 0.6, 0.8)
 blade_from = 0.55
-blade_reach = 1.25
-blade_soft = 0.5
+blade_reach = 1.35
+blade_soft = 0.75
 blade_edge = 0
 blade_lead = 0
 blade_body = 0.45
 blade_run_in = 1.3
 blade_threads = Vector2(0.2, 0.8)
-opacity = 0.5
+opacity = 0.4
 draw_order = -1
 blade_min_speed = 8
 additive = false
@@ -104,8 +107,56 @@ pull = 0.04
 blade_min_speed = 8
 additive = false
 
+[sub_resource type="Resource" id="dust"]
+script = ExtResource("ramp")
+name = &"dust"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.0
+life = 0.2
+size_curve = ExtResource("pop_shrink")
+spark_count = 28
+spark_size = 0.06
+spark_speed = 0.8
+spark_speed_min_share = 0.3
+spark_spread_degrees = 180.0
+spark_emit_radius = 0.06
+spark_gravity = 0.6
+spark_explosiveness = 0.0
+bit_life_spread = 0.7
+bit_size_min = 0.35
+tone_high = &"core"
+tone_mid = &"body"
+draw_order = 2
+pull = 0.05
+additive = false
+
+[sub_resource type="Resource" id="glints"]
+script = ExtResource("ramp")
+name = &"glints"
+kind = 3
+texture = ExtResource("glint_star")
+delay = 0.02
+life = 0.18
+size_curve = ExtResource("pop_shrink")
+spark_count = 8
+spark_size = 0.11
+spark_speed = 1.2
+spark_speed_min_share = 0.3
+spark_spread_degrees = 180.0
+spark_emit_radius = 0.06
+spark_gravity = 0.6
+spark_explosiveness = 0.0
+bit_life_spread = 0.7
+bit_size_min = 0.35
+tone_high = &"core"
+tone_mid = &"body"
+draw_order = 2
+pull = 0.05
+additive = false
+
 [resource]
 script = ExtResource("look")
 id = &"archer_light_trail"
 palette = ExtResource("palette")
-layers = Array[ExtResource("layer")]([SubResource("halo"), SubResource("ribbon"), SubResource("heat")])
+layers = Array[ExtResource("layer")]([SubResource("halo"), SubResource("ribbon"), SubResource("heat"), SubResource("dust"), SubResource("glints")])

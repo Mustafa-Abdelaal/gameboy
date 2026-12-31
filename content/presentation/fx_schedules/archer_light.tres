@@ -83,7 +83,14 @@ size = &"M"
 at = "contact-49"
 bone = &"LeftHand"
 
+[sub_resource type="Resource" id="p_4"]
+script = ExtResource("entry")
+preset = &"after_dots"
+palette = &"azure"
+size = &"M"
+at = "contact+11"
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e_0"), SubResource("e_1"), SubResource("e_2"), SubResource("e_3"), SubResource("e_4"), SubResource("p_0"), SubResource("p_1"), SubResource("p_2"), SubResource("p_3")])
+entries = Array[ExtResource("entry")]([SubResource("e_0"), SubResource("e_1"), SubResource("e_2"), SubResource("e_3"), SubResource("e_4"), SubResource("p_0"), SubResource("p_1"), SubResource("p_2"), SubResource("p_3"), SubResource("p_4")])
 backdrop = ExtResource("backdrop")

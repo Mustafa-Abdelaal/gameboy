@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/kanshou.tscn" id="kanshou"]
 [ext_resource type="Script" path="res://game/battle/gravity_fx.gd" id="fx"]
 [ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_light.tres" id="light"]
+[ext_resource type="Script" path="res://game/battle/scene_fx.gd" id="sparks_fx"]
+[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/trail_sparks.tres" id="sparks"]
 
 [sub_resource type="StandardMaterial3D" id="ghost_0"]
 transparency = 1
@@ -301,6 +303,10 @@ transform = Transform3D(-0.9205, 0.2378, -0.3100, 0.2501, 0.9682, 0.0000, 0.3002
 script = ExtResource("fx")
 look = ExtResource("light")
 
+[node name="Sparks" type="Node3D" parent="Left"]
+script = ExtResource("sparks_fx")
+look = ExtResource("sparks")
+
 [node name="Right" type="Node3D" parent="."]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000)
 
@@ -418,6 +424,10 @@ cast_shadow = 0
 transform = Transform3D(0.9205, 0.2378, -0.3100, -0.2501, 0.9682, 0.0000, 0.3002, 0.0775, 0.9507, 0.0000, 0.0000, 0.0000)
 script = ExtResource("fx")
 look = ExtResource("light")
+
+[node name="Sparks" type="Node3D" parent="Right"]
+script = ExtResource("sparks_fx")
+look = ExtResource("sparks")
 
 [node name="Player" type="AnimationPlayer" parent="."]
 libraries = {
