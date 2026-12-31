@@ -23,7 +23,8 @@ move_anims = {
 &"kenshiro_basic": [&"imported/Shared_mydei_basic"],
 &"kenshiro_light": [&"imported/Shared_mydei_light"],
 &"kenshiro_heavy": [&"imported/Shared_mydei_heavy"],
-&"kenshiro_ultimate": [&"imported/Shared_mydei_ultimate"]
+&"kenshiro_ultimate": [&"imported/Shared_mydei_ultimate"],
+&"kenshiro_signature": [&"imported/Shared_mydei_heavy"]
 }
 moments = {
 &"heavy_hit": &"imported/Shared_mydei_heavy_hit",
