@@ -21,13 +21,21 @@ static func class_label(weapon_class: StringName) -> String:
 
 ## "HP +120  ATK +27 ..." at `rank` (0 values are left out).
 static func stats(weapon: WeaponData, rank: int, run: RunState) -> String:
-	var factor := run.weapon_rank_factor(rank)
 	var parts := PackedStringArray()
-	for pair in [["HP", weapon.max_hp], ["ATK", weapon.attack], ["DEF", weapon.defense], ["SPD", weapon.speed]]:
-		var value := roundi(pair[1] * factor)
-		if value != 0:
-			parts.append("%s %+d" % [pair[0], value])
+	var all := values(weapon, rank, run)
+	for stat: String in all:
+		if all[stat] != 0:
+			parts.append("%s %+d" % [stat, all[stat]])
 	return "  ".join(parts) if not parts.is_empty() else "no stats"
+
+
+## Stat name -> flat bonus at `rank`. A null weapon gives all zeros (empty hands).
+static func values(weapon: WeaponData, rank: int, run: RunState) -> Dictionary:
+	if weapon == null:
+		return {"HP": 0, "ATK": 0, "DEF": 0, "SPD": 0}
+	var factor := run.weapon_rank_factor(rank)
+	return {"HP": roundi(weapon.max_hp * factor), "ATK": roundi(weapon.attack * factor),
+			"DEF": roundi(weapon.defense * factor), "SPD": roundi(weapon.speed * factor)}
 
 
 ## The normal effect: the names of its statuses, or "none".
@@ -47,14 +55,11 @@ static func signature(weapon: WeaponData) -> String:
 	return "Signature (%s only): %s" % [owner_name, weapon.signature_move.display_name]
 
 
-## [text, color] for what `hero_data` gets from `weapon`: same class "stats + effect" (green), another
-## class "stats only", the signature owner also "signature move: <name>".
+## [text, color]: the one mark of `hero_data` for `weapon`: "Signature" (its owner), "Class effect"
+## (same class) or "Stats only".
 static func for_hero(weapon: WeaponData, hero_data: CharacterData) -> Array:
-	var same_class := hero_data.weapon_class == weapon.weapon_class
-	var is_owner := hero_data.id == weapon.signature_owner and weapon.signature_move != null
-	var text := "stats + effect" if same_class else "stats only"
-	var color := Color(0.5, 0.95, 0.55) if same_class else Color(1, 0.75, 0.4)  # tune-ok: look only
-	if is_owner:
-		text = "%s, signature move: %s" % [text, weapon.signature_move.display_name]
-		color = Color(0.55, 0.9, 1.0)  # tune-ok: look only
-	return [text, color]
+	if hero_data.id == weapon.signature_owner and weapon.signature_move != null:
+		return ["Signature", Color(1, 0.84, 0.3)]  # tune-ok: look only
+	if hero_data.weapon_class == weapon.weapon_class:
+		return ["Class effect", Color(0.5, 0.95, 0.55)]  # tune-ok: look only
+	return ["Stats only", Color(1, 0.75, 0.4)]  # tune-ok: look only

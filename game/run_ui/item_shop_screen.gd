@@ -1,12 +1,13 @@
 class_name ItemShopScreen
 extends RunScreen
-## The special item shop of a reward node, on its own screen: weapon offers as cards (click to buy),
-## a paid Refresh, your gold and a Leave button. It exists only while RunState.item_shop_here().
+## The special item shop of a reward node, on its own screen: weapon offers as cards with their price
+## (click to buy), one detail panel, a paid Refresh, your gold and a Leave button. It exists only while RunState.item_shop_here().
 ## It only calls RunState methods (buy_weapon_offer, refresh_weapon_shop); Leave goes back to the reward screen.
 
 var _cfg: HubPresentationConfig
 var _body: VBoxContainer
 var _message := ""
+var _detail: VBoxContainer
 
 
 func _build() -> void:
@@ -17,8 +18,19 @@ func _build() -> void:
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 20)  # tune-ok: look only
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body.alignment = BoxContainer.ALIGNMENT_CENTER
 	_root.add_child(_body)
 	_rebuild()
+	_focus.call_deferred("")
+
+
+## Puts the highlight on `wanted`, else the first weapon you can buy, else Refresh, else Leave.
+func _focus(wanted: String) -> void:
+	var names: Array = [wanted]
+	for slot in state.weapon_offers().size():
+		names.append("WeaponOffer_%d" % slot)
+	names.append_array(["RefreshWeapons", "Leave"])
+	RarityCard.focus_first(self, names)
 
 
 func _rebuild() -> void:
@@ -40,16 +52,25 @@ func _rebuild() -> void:
 	row.name = "WeaponOffers"
 	row.add_theme_constant_override("separation", 14)  # tune-ok: look only
 	_body.add_child(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_detail = VBoxContainer.new()
+	_detail.name = "Detail"
+	_detail.custom_minimum_size = Vector2(0, _cfg.weapon_detail_height)
 	var offers := state.weapon_offers()
 	for slot in offers.size():
-		var card := _offer_card(slot, offers[slot])
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # the cards share the full width
-		row.add_child(card)
+		row.add_child(_offer_card(slot, offers[slot]))
+	_body.add_child(_detail)
+	for slot in offers.size():
+		if offers[slot] != null:
+			_show_detail(offers[slot])
+			break
 	var footer := HBoxContainer.new()
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
 	footer.add_theme_constant_override("separation", 20)  # tune-ok: look only
 	_body.add_child(footer)
 	var refresh := _button("Refresh (%d gold)" % state.config.item_shop_refresh_cost, _cfg.body_font_size, Vector2(300, 56))  # tune-ok: look only
 	refresh.name = "RefreshWeapons"
+	_feel(refresh)
 	refresh.disabled = not state.can_refresh_weapon_shop()
 	refresh.pressed.connect(_on_refresh)
 	footer.add_child(refresh)
@@ -58,45 +79,49 @@ func _rebuild() -> void:
 	var msg := _label(_message, _cfg.hint_font_size)
 	msg.add_theme_color_override("font_color", Color(1, 0.6, 0.5))  # tune-ok: look only
 	footer.add_child(msg)
-	var hint := _label("This shop is only here at this reward node. When you leave, it is gone.", _cfg.hint_font_size)
+	var hint := _label("This shop is only here at this reward node. When you leave, it is gone.", _cfg.hint_font_size,
+			HORIZONTAL_ALIGNMENT_CENTER)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
 	_body.add_child(hint)
 	var leave := _button("Leave", _cfg.body_font_size, Vector2(300, 64))  # tune-ok: look only
 	leave.name = "Leave"
+	_feel(leave)
 	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	leave.pressed.connect(_on_leave)
 	_body.add_child(leave)
 
 
-## One offer: the weapon card (text at the top, compact) with a Buy button under it.
 func _offer_card(slot: int, offer: WeaponData) -> Control:
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 8)  # tune-ok: look only
-	column.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var card_size := Vector2(_cfg.shop_card_size.x, get_theme_constant("item_card_height", &"RunStrip"))
 	if offer == null:
-		var empty := HubCard.make_text(_cfg, card_size, "Sold", [], Color.WHITE, true)
+		var empty := RarityCard.make_frame(_cfg, _cfg.item_card_size, 0)
+		empty.name = "WeaponOffer_%d" % slot
 		empty.disabled = true
-		column.add_child(empty)
-		return column
-	var extra: Array = [["Price: %d gold" % state.weapon_offer_price(slot), _cfg.gold_color]]
+		var sold := RarityCard.column(empty)
+		sold.alignment = BoxContainer.ALIGNMENT_CENTER
+		sold.add_child(RarityCard.line("Sold", _cfg.title_font_size, Color(1, 1, 1, 0.45)))  # tune-ok: look only
+		return empty
 	var reason := ""
 	if not state.can_buy_weapon_offer(slot):
 		reason = "Not enough gold" if not state.can_afford(state.weapon_offer_price(slot)) else "Bag full"
-		extra.append([reason, Color(1, 0.6, 0.5)])  # tune-ok: look only
-	var card := WeaponModal.weapon_card(state, _cfg, OwnedWeapon.make(offer), card_size, extra, true)
+	var card := WeaponCard.make(state, _cfg, OwnedWeapon.make(offer), _cfg.item_card_size, state.weapon_offer_price(slot), reason)
 	card.name = "WeaponOffer_%d" % slot
-	card.disabled = not reason.is_empty()
+	card.focus_entered.connect(_show_detail.bind(offer))
+	card.mouse_entered.connect(_show_detail.bind(offer))
 	card.pressed.connect(_on_buy.bind(slot))
-	column.add_child(card)
-	var buy := _button("Buy (%d gold)" % state.weapon_offer_price(slot), _cfg.body_font_size, Vector2(0, 56))  # tune-ok: look only
-	if not reason.is_empty():
-		buy.text = reason
-	buy.name = "BuyOffer_%d" % slot
-	buy.disabled = not reason.is_empty()
-	buy.pressed.connect(_on_buy.bind(slot))
-	column.add_child(buy)
-	return column
+	return card
+
+
+func _show_detail(offer: WeaponData) -> void:
+	for c in _detail.get_children():
+		_detail.remove_child(c)
+		c.queue_free()
+	_detail.add_child(WeaponCard.detail(state, _cfg, OwnedWeapon.make(offer)))
+
+
+func _feel(button: Button) -> void:
+	button.focus_mode = Control.FOCUS_ALL
+	UiFx.press_on(button)
+	UiFx.focus_on_hover(button)
 
 
 func _on_buy(slot: int) -> void:
@@ -105,6 +130,7 @@ func _on_buy(slot: int) -> void:
 		AudioHub.play(get_tree(), &"shop_buy")
 		RunSession.save()
 	_rebuild()
+	_focus("WeaponOffer_%d" % slot)
 
 
 func _on_refresh() -> void:
@@ -114,6 +140,7 @@ func _on_refresh() -> void:
 	else:
 		_message = "Refresh needs %d gold" % state.config.item_shop_refresh_cost
 	_rebuild()
+	_focus("RefreshWeapons")
 
 
 func _on_leave() -> void:

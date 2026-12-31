@@ -11,6 +11,7 @@ const SETTLE := 60  # frames: a sweep between screens, the cards flying in
 
 var _out := ""
 var _walk := false
+var _shops := false  # only the shop, weapon and item shop screens
 var _frame := 0
 var _saving: Array[int] = []
 var _session: GDScript
@@ -20,6 +21,8 @@ func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			_out = arg.substr(6)
+		elif arg.begins_with("--shops"):
+			_shops = true
 		elif arg.begins_with("--walk"):
 			_walk = true
 	_trace("start")
@@ -44,8 +47,12 @@ func _run() -> void:
 	_session = load("res://game/run_ui/run_session.gd")
 	_trace("session loaded")
 	await process_frame
-	if _walk:
+	if _walk and _shops:
+		await _film_shops()
+	elif _walk:
 		await _film_walk()
+	elif _shops:
+		await _shop_stills()
 	else:
 		await _stills()
 	for task in _saving:
@@ -128,6 +135,71 @@ func _stills() -> void:
 	_state().nodes_cleared = _state().map.nodes.size()
 	await _open("res://game/run_ui/run_over.tscn")
 	await _still("19_run_won")
+
+
+## The shop windows only: a fresh shop, no gold, a merge offer, the weapons with a full bag, the item shop.
+func _shop_stills() -> void:
+	_session.call("start_demo", 5)
+	_session.call("give_demo_weapons")
+	_state().leave_item_shop()
+	_state().gold = 0
+	await _open("res://game/run_ui/team_hub.tscn")
+	await _click("ShopButton")
+	await _wait(SETTLE)
+	await _still("05_shop_no_gold")
+	await _click("Close")
+	await _wait(20)
+	_state().gold = 14
+	_offer_a_merge()
+	await _click("ShopButton")
+	await _wait(SETTLE)
+	await _key("right")
+	await _wait(20)
+	await _still("09_shop")
+	await _click("Offer_0")
+	await _wait(SETTLE)
+	await _still("10_shop_bought")
+	await _click("Close")
+	await _wait(20)
+	var drops := _state().config.weapons
+	for i in _state().config.weapon_bag_size:
+		_state().bag.add(OwnedWeapon.make(drops[i % drops.size()], 1))
+	await _click("WeaponsButton")
+	await _wait(SETTLE)
+	await _still("12_weapons")
+	await _click("Weapon_1")
+	await _wait(20)
+	await _still("13_weapons_picked")
+	await _click("Close")
+	await _wait(20)
+	_state().gold = 14
+	_reward_node()
+	await _open("res://game/run_ui/item_shop_screen.tscn")
+	await _still("15_item_shop")
+
+
+## One buy and one refresh, for the film.
+func _film_shops() -> void:
+	_session.call("start_demo", 5)
+	_state().leave_item_shop()
+	_state().gold = 14
+	_offer_a_merge()
+	await _open("res://game/run_ui/team_hub.tscn")
+	await _click("ShopButton")
+	await _wait(SETTLE)
+	await _click("Offer_0")
+	await _wait(SETTLE)
+	await _click("Refresh")
+	await _wait(SETTLE)
+
+
+## Puts a hero you hold two plain copies of into the first offer (buying it merges).
+func _offer_a_merge() -> void:
+	var run := _state()
+	for hero in run.all_heroes():
+		if hero.rank == 1 and run.team.count_of(hero.data.id, 1) == run.config.merge_copies - 1:
+			run.shop.offers[0] = hero.data
+			return
 
 
 func _film_walk() -> void:
