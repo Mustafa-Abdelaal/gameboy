@@ -312,3 +312,4 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Run the joint check straight after the import, before wiring.** A clip chained before the import counts as "the game's own", so it only warns: read the warnings, don't count FAILs alone. A clip joined after the import (`joins.json`) counts as ours, so twists that came from the source fail.
 - **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
 - **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.
+- **Take an ultimate's damage times from the poses, and keep hero and enemies in one picture (Kafka, 31 December).** A still strip of the bare clip (`tools/anim/sheet.sh`) finds the poses; only the battle strip (`tools/move_strip.sh`) shows camera and damage. Shot table: `pipeline/kafka/ultimate/shot-table.md`.
