@@ -43,6 +43,9 @@
 - **A check for impossibly bent arms and legs.** It found one fault we could see: Shirou's left knee in his light attack, 1 second in (`...\2026-12-31-demo\joint_check\shirou_light_knee.png`). Not repaired yet. List: `docs/research/results/35-joint-limits-today.md`.
 - **A way to open Jujutsu Kaisen mod files.** Gojo's body comes out whole (`...\2026-12-31-demo\jjk_gojo\gojo.png`); he is not in the game yet. His eye and hair pictures and his moves are not in the mod files, so he would need borrowed moves. Yuji, Sukuna, Megumi and Toji are in the same files.
 - **Leaving a battle while a move still plays** no longer causes script errors.
+- **The run's team board works with mouse, keyboard and gamepad:** drag a hero between bench and board, or pick one up and put it down
+  with keys. After a fight a small panel says how much gold and which weapon you won. Picture: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_parts\hub.png`.
+  Please try dragging once with a real mouse; the test machine has none. Known fault: Jotaro's Stand covers the dots under Welt's name.
 - **A search page for every animation we have:** 3,718 clips from all heroes and packs, 2,034 of them with small pictures. Open
   `F:\Projects\gameboy\reports\clip_index\index.html` and type words like "hook punch". Helpers use it to find real moves for heroes who only
   have borrowed ones; Kenshiro and Sonic are first. Nobody has opened the page in a real browser yet.
