@@ -13,7 +13,7 @@ All times are game seconds since the move began. They live in one place, `build.
 
 | Time | Shot | Body | Camera | Effect | Two of three that work | Carries over the cut | Light on him |
 |---|---|---|---|---|---|---|---|
-| 0-0.70 | Face, from in front and a little below, as in Star Rail | Star Rail's own close-up clip (`Ani_Skill02_C01`) at its own speed: both hands overhead with bow and string, head bowed so he looks at us from under his brow, the hands sink a few centimetres; at 0.60 the pull begins | still, a slow drift in; the bow stands on the right of the picture | bow, then the arrow and its first red heat as the pull begins | body + camera | the cut falls inside the pull: the hand is moving on both sides of it | cool, red from the arrow |
+| 0-0.70 | Face, from 47 degrees to his right (where his face points in this clip) and a little below, as in Star Rail | Star Rail's own close-up clip (`Ani_Skill02_C01`) at its own speed: both hands overhead with bow and string, head bowed so he looks at us from under his brow, the hands sink a few centimetres; at 0.60 the pull begins | still, a slow drift in; the bow stands on the right of the picture | bow, then the arrow and its first red heat as the pull begins | body + camera | the cut falls inside the pull: the hand is moving on both sides of it | cool, red from the arrow |
 | 0.70-1.00 | Tight side | the rest of the pull: the drawing hand comes down past his eye and stops (the clip ends at 0.88) | slow push in | red star, red lines | body + effect | arrow stays on the same line | red |
 | 1.00-1.95 | Wide, low: Star Rail's own camera for this shot | the last few centimetres of the pull right after the cut, then still; the coat streams back | on the ground 1.9 m at his side, wide lens (62 degrees), looking up at him; it does not move | red, then from 1.20 blue, lightning | camera + effect | arrow points to the right side | blue, growing |
 | 1.95-2.37 | Release | only the bow hand swings aside, then he is already straightening up | no cut (Star Rail stays in this view too): the lens kicks out to 68 degrees and comes back | beam, white pop, dust at his feet | camera + effect | beam leads right | blue-white from the beam |
@@ -46,13 +46,15 @@ The freeze and the slow time add about 0.5 s, so on the clock the move takes abo
 - **Everything else:** `Ani_Skill02`. It starts at 0.97, where its drawing hand is where the close-up clip leaves it; 1.06-1.235 the aim;
   1.25-1.30 the release, only the bow hand jerks aside; 1.35-1.60 he gathers his feet and rises 4 cm; 1.60-1.70 both arms drop; from 1.70 he
   stands relaxed. After the release it plays at its own speed, as in the film. The two clips stand 8 cm apart in hip height, so they
-  change on the camera cut at 1.00.
+  change on the camera cut at 1.00 (exactly 0.9917, between two pictures, so body and camera always change together).
 - **Cameras:** Star Rail's files `archer_skill02_c02` and `archer_skill02_c01andc02` are one and the same still camera: the low wide aim
-  shot. Its place is typed into `build.py` as the keys from 1.00. The face shot's camera is not in the exported files: it is set by eye
-  against the film. `Ani_Skill02_C01toC02` is the short way into the aim for the repeated shot without a close-up: not used.
+  shot. Its place is typed into `build.py` as the keys from 1.00. The face shot's camera is not in the exported files: it is placed
+  by numbers (`joints.gd` writes where head and hands are) to match the film: face left of the middle, bow hand upper right. `Ani_Skill02_C01toC02` is the short way into the aim for the repeated shot without a close-up: not used.
 - On top lies nothing but a breath of about one degree in the trunk.
 
 ## Tried and turned down
+
+The face camera straight in front of him (first try, 31 December): the bow stands between him and the lens and hides his face from 0.2 s on.
 
 The technique's clip (`Ani_MazeSkill01`) for the face shot, with a camera from the side his chest faces (until 31 December): one arm bent
 over his head, the left foot 20% of his height from Star Rail's place.
