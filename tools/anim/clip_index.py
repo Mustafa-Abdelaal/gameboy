@@ -58,8 +58,6 @@ def spec(work):
             continue
         scene = path[1]
         key = re.sub(r"_model$", "", os.path.splitext(os.path.basename(scene))[0])
-        if "/mannequin/" in scene:
-            key = "mannequin"
         models.setdefault(scene, key)
     extra = [{"key": os.path.basename(os.path.dirname(p)) if "/humanoid/" not in p else os.path.basename(p)[:4].lower(), "path": "res://" + os.path.relpath(p, ROOT)}
              for p in sorted(glob.glob(os.path.join(ROOT, "assets/animations/humanoid/*.glb")))]

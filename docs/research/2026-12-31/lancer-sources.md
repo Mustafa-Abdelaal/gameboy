@@ -125,3 +125,68 @@ His FGO voice is Nobutoshi Canna. Use the Japanese recordings, with these Englis
 
 1. Open [FateViewer](https://katboi01.github.io/FateViewer/) and look for Cu Chulainn.
 2. Say whether you own Fate/Extella Link.
+
+## Update, 31 December, late evening: Extella Link and FGO
+
+You said Cu Chulainn's attacks play in FateViewer, and that you own Fate/Extella Link but it is not downloaded. Nothing was downloaded for this update either.
+
+### Short answer
+
+- **Best find:** FGO's Lancer is one public 5.6 MB file that very likely holds his body and his animation clips. A ready-made free program turns it into an FBX file that Blender opens. This corrects the earlier part of this page, which said the tool had to be built from code.
+- **Extella Link:** I found his body and spear online, but **no ripped animations for him**.
+- **Not tested:** nobody here has opened the FGO file yet.
+
+A few more words used below:
+
+- **glb:** a single-file 3D format that Godot reads well. A helper can turn an FBX into a glb.
+- **XPS (XNALara):** a free fan program for posing models, with its own model file type that Blender can open with an add-on (a small plug-in).
+- **Noesis:** a free program that opens many games' model files and saves them as other types.
+- **AnimeStudio:** the export program already on your PC, the one we use for Star Rail.
+
+### What I found
+
+| Find | What it holds | Account? | How sure |
+|---|---|---|---|
+| [FGO Lancer file](https://static.atlasacademy.io/JP/Servants/300100/300100) (Atlas Academy, a public FGO database) and [its texture picture](https://static.atlasacademy.io/JP/Servants/300100/textures/300100.png) | 3D body with skeleton and clips, in the game engine's own packed file (Unity) | No | File exists (checked). Contents: fairly sure, not opened |
+| [Ready-made FGO extractor](https://github.com/StableSteady/AssetStudio/releases/tag/v1.0), `AssetStudioCLI.zip`, 23 MB | Turns that file into `chr.fbx` with every clip in it, plus textures | No | Read its code; not run |
+| [Extella Link Cu Chulainn on DeviantArt](https://www.deviantart.com/kaiserraiser/art/F-EL-Cu-Chulainn-793694256) by kaiserraiser | Body and Gae Bolg spear, XPS type, can be posed, **no animations** | Yes, to download. Free | Sure (read the page) |
+| [Partial copy of Extella Link's files on GitHub](https://github.com/1234uiojkm/fate-extella-link-extract) | Models and textures (`.mdl`, needs Noesis and a plug-in). **No movement data** in its file list | No | Sure about no movement data. I did not work out which numbered model is him |
+| [Extella Link rip post](http://mechanicalsaviour.blogspot.com/2019/04/fate-extella-link-model-rip.html) by Mechanical Saviour | Tools package; the post also lists models and "motion" | No (likely) | Low: the post says its links are still being redone |
+| [Guilty Gear mod using Samurai Remnant's Lancer](https://gamebanana.com/mods/514742) on GameBanana | His newest, most detailed body, fitted to another character. No animations mentioned | No (likely) | Read its listing only. Much hand work to get him out |
+
+Other games: I found no ripped animations of him from Fate/Extella (the [first game's rip post](http://mechanicalsaviour.blogspot.com/2018/01/fate-extella-3d-model-rip.html) has FBX packs but does not list characters, and its links may be dead), Samurai Remnant, unlimited codes or FGO Arcade. From memory, the Melty Blood games are flat drawings and he is not in them. The two Steam Workshop packs are gone.
+
+### FGO: is it 3D, and can the clips come out?
+
+**It is 3D with a skeleton, not flat drawings moved around.** The evidence: the extractor saves a model with bones and clips to FBX, a [second fan viewer](https://github.com/StableSteady/FATE) loads bones from that file, and FateViewer has a 3D camera. I have not seen the file myself. The models are low-detail with painted textures, and there may be spare face or hand pieces stacked on top of each other that we have to hide.
+
+**How FateViewer gets them:** its [source page](https://git.japari.cafe/katboi01/FateViewer) is a Unity project whose short readme does not say where the files come from. It has no save or export button that I know of. The other viewer downloads from Atlas Academy at the address in the table, so we can use that same file.
+
+**Saving it out:**
+
+1. You download the file (one click).
+2. A helper tries to export it with AnimeStudio, which is already on the PC and can save a model with clips as FBX. Untested on FGO.
+3. If that fails, we use the ready-made extractor. You download the zip, unzip it, and drag the `300100` file onto `AssetStudioCLI.exe`. It writes `chr.fbx` next to the file. It is made for .NET 6 (a free Microsoft runtime, the support files a program needs to start) and your PC has .NET 10 only, so Windows may ask you to install .NET 6. It is a small program by an unknown author, so scan it first.
+4. Blender opens the FBX. A helper moves the clips onto the Star Rail body (retargeting). The two skeletons differ, so expect hand fixing.
+
+His big move (Noble Phantasm) may or may not be in the same file, and the spear may need the Sketchfab one.
+
+### Recommendation
+
+Easiest route to his own attacks on a 3D body:
+
+1. **FGO clips on the Star Rail body.** Your clicks:
+   - Make the folder `F:\Projects\gameboy\inbox\lancer_fgo`.
+   - Click [the Lancer file](https://static.atlasacademy.io/JP/Servants/300100/300100) and save it there. It is named `300100`, with no file ending.
+   - Tell a helper it is there. Only if AnimeStudio fails: download [the extractor zip](https://github.com/StableSteady/AssetStudio/releases/download/v1.0/AssetStudioCLI.zip) and do step 3 above.
+2. **Your own copy of Extella Link.** Better-looking moves, much more work. Your click: install the game. Whether any free tool reads its movement files is not confirmed.
+3. **Everything else** (unlimited codes, Samurai Remnant): not worth it now. No clicks.
+
+**Meanwhile, do not wait:** build him with the Star Rail body and Dan Heng's spear clips as planned (no clicks), and swap in FGO's moves if the file works out.
+
+### Not opened or not checked
+
+- **Nothing was downloaded or run.** I only asked the Atlas Academy server whether the file exists and read its small contents list.
+- **Refused or failed:** Reddit is closed to the search tool; The Models Resource refused earlier; a Steam page answered "too many requests"; Atlas Academy's servant data page gave a server error. I did not try to get round any of these.
+- **Not searched properly:** VG-Resource forums (my searches found nothing there). Open3DLab: one search, no Cu Chulainn. Sketchfab and Nexus were covered earlier.
+- **Not opened:** the DeviantArt pack, the Google Drive tools package, the GitHub model files and the GameBanana zip.

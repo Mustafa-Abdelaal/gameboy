@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/kiana_model.tscn" id="2_model"]
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/weapons/kiana_greatsword.tscn" id="w_sword"]
-[ext_resource type="PackedScene" path="res://assets/props/placeholder_pistol.tscn" id="w_pistol"]
+[ext_resource type="PackedScene" path="res://assets/weapons/kiana_pistol.tscn" id="w_pistol"]
 [ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="st_melee"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_magenta.tres" id="st_gun"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/kiana_default.png" id="portrait_tex"]
@@ -21,7 +21,8 @@ hand_bone = &"mixamorig_RightHand"
 weapon_scene = ExtResource("w_sword")
 weapon_rotation_degrees = Vector3(90, 0, 0)
 offhand_weapon_scene = ExtResource("w_pistol")
-offhand_weapon_rotation_degrees = Vector3(120, 0, 0)
+offhand_weapon_offset = Vector3(0, 0.02, 0.083)
+offhand_weapon_rotation_degrees = Vector3(60, 180, -90)
 effect_style = ExtResource("st_melee")
 move_effect_styles = {
 &"kiana_light": ExtResource("st_gun"),

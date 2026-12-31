@@ -345,6 +345,14 @@ func rank_stat_factor(rank: int) -> float:
 	return 1.0 + config.stat_bonus_per_rank * (rank - 1)
 
 
+## `hero`'s health, attack and defense at their rank, before the weapon is added (make_combatant adds it).
+func ranked_stats(hero: OwnedHero) -> Dictionary:
+	var row := config.row_for(hero.data.id)
+	var factor := rank_stat_factor(hero.rank)
+	return {"max_hp": maxi(roundi(row.max_hp * factor), 1), "attack": maxi(roundi(row.attack * factor), 1),
+			"defense": maxi(roundi(row.defense * factor), 1)}
+
+
 func can_afford(price: int) -> bool:
 	return gold >= price
 
@@ -645,10 +653,10 @@ func make_combatant(hero: OwnedHero, slot: int, zone: Board.Zone) -> Combatant:
 		_:
 			unit = Combatant.from_character(hero.data, slot, zone == Board.Zone.BACK)
 	var row := config.row_for(hero.data.id)
-	var factor := rank_stat_factor(hero.rank)
-	unit.max_hp = maxi(roundi(row.max_hp * factor), 1)
-	unit.attack = maxi(roundi(row.attack * factor), 1)
-	unit.defense = maxi(roundi(row.defense * factor), 1)
+	var ranked := ranked_stats(hero)
+	unit.max_hp = ranked["max_hp"]
+	unit.attack = ranked["attack"]
+	unit.defense = ranked["defense"]
 	unit.speed = row.speed
 	unit.max_energy = row.max_energy
 	_apply_weapon(hero, unit)

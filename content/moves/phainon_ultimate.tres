@@ -14,7 +14,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"phainon_ultimate"
-display_name = "Sweeping Finisher"
+display_name = "He Who Bears the World Must Burn"
 description = "Two hits on every enemy."
 kind = 3
 skill_point_change = 0

@@ -8,7 +8,7 @@
 #   game_frames  how long a stretch of the move to cover, from the start (default 180 = 6 s);
 #                the 12 frames are evenly spread over it
 #   extra        e.g. --closeup=party_0 --from=30 --cols=6 --cellw=640
-# Example: tools/move_strip.sh /tmp/ashbrand_heavy.png ashbrand heavy 120
+# Example: tools/move_strip.sh /tmp/welt_heavy.png welt heavy 120
 # The cell number to game frame and seconds list is printed at the end.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

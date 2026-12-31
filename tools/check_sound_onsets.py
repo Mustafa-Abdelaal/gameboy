@@ -4,8 +4,10 @@
 A hit sound must be heard the moment the hit lands. Some sound files begin with silence or a slow
 swell, so their loud part comes late and the hit feels soft. This lists those files.
 
-Run from anywhere:   python3 -I tools/check_sound_onsets.py [--strict] [--markdown] [--all]
+Run from anywhere:   python3 -I tools/check_sound_onsets.py [--strict | --strict-hits] [--markdown] [--all]
   --strict    exit code 1 when a late sound is found (without it the exit code is 0: report only)
+  --strict-hits  exit code 1 only when a HIT sound is late; late swings are listed but don't fail
+              (used by tools/verify.sh). With no decoder it prints "SKIPPED: ..." and exits 0.
   --markdown  print the late list as a Markdown table
   --all       also print every file that was measured, with its time
 
@@ -116,6 +118,14 @@ def samples(path):
     return data, channels, rate
 
 
+def decoder():
+    """The program that turns .ogg and .mp3 into .wav ("" when there is none)."""
+    tool = os.environ.get("VGMSTREAM", VGMSTREAM)
+    if os.access(tool, os.X_OK):
+        return tool
+    return "ffmpeg" if shutil.which("ffmpeg") else ""
+
+
 def onset(path, share, scratch):
     """Seconds until the level first reaches `share` of the file's own peak; else why it can't be told."""
     if not os.path.isfile(path):
@@ -127,13 +137,13 @@ def onset(path, share, scratch):
             data = None  # a .wav packed in a way Python can't read: decode it like the others
         if data is None:
             out = os.path.join(scratch, "decoded.wav")
-            tool = os.environ.get("VGMSTREAM", VGMSTREAM)
-            if os.access(tool, os.X_OK):
-                command = [tool, "-i", "-o", out, path]
-            elif shutil.which("ffmpeg"):
+            tool = decoder()
+            if not tool:
+                return None, "no decoder"
+            if tool == "ffmpeg":
                 command = ["ffmpeg", "-y", "-v", "error", "-i", path, "-c:a", "pcm_s16le", out]
             else:
-                return None, "no decoder"
+                command = [tool, "-i", "-o", out, path]
             subprocess.run(command, check=True, capture_output=True)
             data, channels, rate = samples(out)
     except Exception as error:  # one unreadable file must not stop the list
@@ -147,6 +157,9 @@ def onset(path, share, scratch):
 
 
 def main():
+    if "--strict-hits" in sys.argv and not decoder():
+        print("SKIPPED: late-sound check, no sound decoder (no vgmstream-cli at VGMSTREAM or its usual path, no ffmpeg).")
+        return 0
     settings = read("content/presentation/sound_check.tres")
     limit = float(field(settings, "metadata/onset_limit_seconds"))
     share = float(field(settings, "metadata/loud_share_of_peak"))
@@ -209,7 +222,8 @@ def main():
     if "--all" in sys.argv:
         for path, (seconds, why) in sorted(measured.items()):
             print("%s  %s" % ("  ?  " if seconds is None else "%.3f" % seconds, path))
-    return 1 if "--strict" in sys.argv and late else 0
+    late_hit = any(row[3] == "hit" for row in late)
+    return 1 if ("--strict" in sys.argv and late) or ("--strict-hits" in sys.argv and late_hit) else 0
 
 
 if __name__ == "__main__":

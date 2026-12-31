@@ -3,7 +3,7 @@ extends SceneTree
 ## range (seeded, so the same seed gives the same result) and writes the BAKED files:
 ##   content/moves/<id>_<slot>.tres, content/characters/<id>.tres (and content/skins/<id>_default.tres
 ##   when no --skin is given). Nothing is rolled at runtime. How to use: docs/pipeline/make-a-character.md
-## Run: tools/make_character.sh --id=vexa --name="Vexa Ro" --hp=900 --attack=140 --defense=55 --speed=108 \
+## Run: tools/make_character.sh --id=hero_id --name="Hero Name" --hp=900 --attack=140 --defense=55 --speed=108 \
 ##        --basic=basic_jab --light=light_flurry --heavy=heavy_crusher --ultimate=ult_sweep --seed=7
 
 const SLOTS: Array[String] = ["basic", "light", "heavy", "ultimate", "assist", "support"]

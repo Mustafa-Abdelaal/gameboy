@@ -12,6 +12,9 @@ var amount: float = 0.0
 var caster: Combatant
 ## BattleSim.turn_number when it was last applied; that turn does not count down.
 var applied_turn: int = 0
+## BattleSim.turn_number when it ticked for a turn the holder has not finished yet, else -1. An ultimate can push
+## that turn back; the status then does not tick a second time when the turn arrives.
+var ticked_turn: int = -1
 ## True for a weapon effect: lasts the whole fight, never counts down.
 var permanent := false
 

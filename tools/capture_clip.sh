@@ -24,6 +24,10 @@ OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 # shellcheck source=tools/lib_capture.sh
 source "$ROOT/tools/lib_capture.sh"
 GAME_ROOT="$("$ROOT/tools/capture_mirror.sh")"  # fast copy of the project (see that script)
+rm -f "$OUT_ABS"  # an old sheet must not pass for a new one
 capture_run "$GAME_ROOT" "--fixed-fps 30" -- "--clip=$OUT_ABS" "--scene=res://game/battle/battle.tscn" \
   "--autoplay=$ACTION" "--cells=$CELLS" "--fps=30" "${@:4}"
-exit $?
+code=$?
+# Godot can end with exit 0 without writing anything.
+[[ -s "$OUT_ABS" ]] || { echo "capture_clip.sh: FAILED: no sheet was written at $OUT_ABS (exit $code)" >&2; exit $(( code ? code : 1 )); }
+exit $code
