@@ -692,17 +692,26 @@ static func _check_themes(resources: Array, problems: PackedStringArray) -> void
 static func _check_moment_voices(resources: Array, problems: PackedStringArray) -> void:
 	var audio := _joined_audio(resources)
 	var subtitles := _joined_subtitles(resources)
+	var heroes := resources.filter(func(res: Variant) -> bool: return res is CharacterData).map(
+			func(hero: CharacterData) -> StringName: return hero.id)
 	for res in resources:
 		if res is VoiceRules:
 			problems.append_array((res as VoiceRules).validate())
 		if not res is SkinData:
 			continue
-		var table := (res as SkinData).moment_voice_sounds
+		var table := (res as SkinData).moment_voice_sounds.duplicate()
+		var about: Dictionary = (res as SkinData).team_voice_sounds
+		for moment: Variant in about:
+			for id: Variant in (about[moment] if about[moment] != null else {}):
+				if not heroes.has(StringName(id)):
+					problems.append("%s: team line %s: no character %s" % [_label(res), moment, id])
+				table["%s with %s" % [moment, id]] = about[moment][id]
 		for moment: Variant in table:
 			if table[moment] == null:  # a variant refusing its base's line
 				continue
 			var who := "%s: moment line %s" % [_label(res), moment]
-			if not (VoiceRules.MOMENTS.has(StringName(moment)) or VoiceRules.FOE_MOMENTS.has(StringName(moment))):
+			var plain := StringName(str(moment).get_slice(" with ", 0))
+			if not (VoiceRules.MOMENTS.has(plain) or VoiceRules.FOE_MOMENTS.has(plain)):
 				problems.append("%s: unknown moment" % who)
 			var key := StringName(table[moment])
 			var entry := audio.entry(key) if audio != null else null
@@ -1315,17 +1324,30 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"map_strip_height": p.map_strip_height, "map_column_width": p.map_column_width,
 		"map_row_height": p.map_row_height, "map_button_size.x": p.map_button_size.x,
 		"map_button_size.y": p.map_button_size.y, "map_font_size": p.map_font_size,
-		"camera_distance": p.camera_distance, "camera_fov": p.camera_fov, "tile_size": p.tile_size,
+		"camera_fov": p.camera_fov, "tile_size": p.tile_size,
 		"tile_thickness": p.tile_thickness, "row_gap": p.row_gap, "hero_scale": p.hero_scale,
 		"tag_font_size": p.tag_font_size, "caption_font_size": p.caption_font_size,
 		"bench_card_size.x": p.bench_card_size.x, "bench_card_size.y": p.bench_card_size.y,
 		"shop_card_size.x": p.shop_card_size.x, "shop_card_size.y": p.shop_card_size.y,
 		"weapon_card_size.x": p.weapon_card_size.x, "weapon_card_size.y": p.weapon_card_size.y,
-		"hero_row_size.x": p.hero_row_size.x, "hero_row_size.y": p.hero_row_size.y, "weapon_list_height": p.weapon_list_height,
+		"item_card_size.x": p.item_card_size.x, "item_card_size.y": p.item_card_size.y,
+		"hero_tile_size.x": p.hero_tile_size.x, "hero_tile_size.y": p.hero_tile_size.y,
+		"bag_columns": p.bag_columns, "hero_columns": p.hero_columns, "weapon_rows_shown": p.weapon_rows_shown,
+		"hero_rows_shown": p.hero_rows_shown, "shop_art_height": p.shop_art_height,
+		"shop_detail_height": p.shop_detail_height, "weapon_detail_height": p.weapon_detail_height,
+		"glyph_share": p.glyph_share, "owner_face_size": p.owner_face_size, "coin_size": p.coin_size,
+		"stat_change_font_size": p.stat_change_font_size, "pulse_time": p.pulse_time, "flip_time": p.flip_time,
+		"fly_time": p.fly_time, "count_time": p.count_time,
 		"icon_size": p.icon_size, "card_font_size": p.card_font_size,
 		"card_small_font_size": p.card_small_font_size, "title_font_size": p.title_font_size,
 		"body_font_size": p.body_font_size, "hint_font_size": p.hint_font_size,
 		"message_font_size": p.message_font_size, "message_seconds": p.message_seconds,
+		"map_boss_scale.x": p.map_boss_scale.x, "map_boss_scale.y": p.map_boss_scale.y, "map_icon_size": p.map_icon_size,
+		"map_pulse_seconds": p.map_pulse_seconds, "tile_depth": p.tile_depth, "floor_size.x": p.floor_size.x,
+		"floor_size.y": p.floor_size.y, "tag_icon_size": p.tag_icon_size, "panel_width": p.panel_width,
+		"board_top_pad": p.board_top_pad, "board_head_margin": p.board_head_margin, "panel_slant": p.panel_slant, "panel_pad": p.panel_pad,
+		"panel_face_size": p.panel_face_size, "panel_font_size": p.panel_font_size, "bounce_scale": p.bounce_scale,
+		"bounce_seconds": p.bounce_seconds, "flash_seconds": p.flash_seconds,
 	}
 	for field in must_be_positive:
 		if must_be_positive[field] <= 0:
@@ -1336,6 +1358,8 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		problems.append("%s: tile_gap and support_gap must not be negative" % _label(p))
 	if p.tile_empty_dim < 0 or p.tile_empty_dim > 1:
 		problems.append("%s: tile_empty_dim must be between 0 and 1" % _label(p))
+	if p.rarity_colors.size() < WeaponData.MAX_RARITY:
+		problems.append("%s: rarity_colors needs one colour per rarity" % _label(p))
 
 
 static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray) -> void:

@@ -17,6 +17,8 @@ var speaking := func() -> StringName: return &""
 var play := func(_key: StringName) -> void: pass
 ## Cuts the voice line that is sounding.
 var stop := func() -> void: pass
+## The character ids of everyone in the team, back row and support included (SkinData.team_voice_sounds).
+var team := func() -> Array[StringName]: return []
 
 var _waiting: Dictionary = {}  # the one line that wants to speak: rule, unit, key, until
 var _spoke := {}  # moment -> when it last started
@@ -72,7 +74,9 @@ func offer_one(moment: StringName, units: Array[Combatant], preferred: Combatant
 	if rng.randf() >= row.chance:
 		return false
 	_reply = {}  # a moment of higher rank ends the exchange
-	var who: Combatant = preferred if able.has(preferred) else able[rng.randi_range(0, able.size() - 1)]
+	var about := able.filter(func(u: Combatant) -> bool: return not _team_line(u, moment).is_empty())
+	var pick: Array = able if about.is_empty() else about
+	var who: Combatant = preferred if able.has(preferred) else pick[rng.randi_range(0, pick.size() - 1)]
 	_waiting = {"rule": row, "unit": who, "key": _line(who, moment), "until": time + row.wait}
 	return true
 
@@ -95,10 +99,11 @@ func answer(leading: StringName, lead_key: StringName, units: Array[Combatant], 
 		return false
 	var able: Array[Combatant] = []
 	var fresh: Array[Combatant] = []
+	var among_heroes := leading == &"battle_start"  # a line about a teammate is no answer to an enemy
 	for unit in units:
 		if unit == null or unit == speaker or not unit.is_alive():
 			continue
-		var line := _line(unit, row.line_moment)
+		var line := _line(unit, row.line_moment, among_heroes)
 		if line.is_empty() or line == lead_key:
 			continue
 		able.append(unit)
@@ -109,7 +114,7 @@ func answer(leading: StringName, lead_key: StringName, units: Array[Combatant], 
 	if not fresh.is_empty():
 		able = fresh
 	var who := able[rng.randi_range(0, able.size() - 1)]
-	var key := _line(who, row.line_moment)
+	var key := _line(who, row.line_moment, among_heroes)
 	_used[key] = true
 	if not _waiting.is_empty() and (_waiting.rule as VoiceMomentRule).rank < row.rank:
 		_waiting = {}
@@ -136,12 +141,31 @@ func skip_exchange() -> bool:
 	return true
 
 
-func _line(unit: Combatant, moment: StringName) -> StringName:
+func _line(unit: Combatant, moment: StringName, with_team := true) -> StringName:
+	if with_team:
+		var about := _team_line(unit, moment)
+		if not about.is_empty():
+			return about
 	if unit.skin == null:
 		return &""
 	var table := unit.skin.moment_voice_sounds
 	var key: Variant = table.get(moment, table.get(String(moment)))
 	return &"" if key == null else StringName(key)
+
+
+## The hero's line about a teammate at this moment, &"" unless that teammate is in the team.
+func _team_line(unit: Combatant, moment: StringName) -> StringName:
+	if unit.skin == null:
+		return &""
+	var table := unit.skin.team_voice_sounds
+	var lines: Dictionary = table.get(moment, table.get(String(moment), {}))
+	if lines.is_empty():
+		return &""
+	var here: Array[StringName] = team.call()
+	for id: Variant in lines:
+		if here.has(StringName(id)):
+			return StringName(lines[id])
+	return &""
 
 
 func _process(_delta: float) -> void:

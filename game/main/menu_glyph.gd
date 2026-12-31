@@ -15,6 +15,13 @@ const SHAPES := {
 	"close": '<path d="M5 5 L19 19 M19 5 L5 19"/>',
 	"coin": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5 V15.5"/>',
 	"sword": '<path d="M20 4 L19 9 L10 18 L6 14 L15 5 Z M5 13 L11 19 M7.5 16.5 L4 20"/>',
+	"swords": '<path d="M4 4 L16 16 M13 19 L19 13 M17 17 L21 21 M20 4 L8 16 M11 19 L5 13 M7 17 L3 21"/>',
+	"gift": '<path d="M4 11 H20 V21 H4 Z M3 7 H21 V11 H3 Z M12 7 V21 M12 7 C6 7 6 2 9 3 C11 4 12 7 12 7 C12 7 13 4 15 3 C18 2 18 7 12 7"/>',
+	"crown": '<path d="M3 19 L2 7 L8 12 L12 4 L16 12 L22 7 L21 19 Z" fill="#fff"/>',
+	"gun": '<path d="M3 6 H21 V11 H13 L11 20 H6 L8 11 H3 Z" fill="#fff"/>',
+	"catalyst": '<path d="M12 2 L19 10 L12 18 L5 10 Z M5 21 H19"/>',
+	"shield_spear": '<path d="M4 4 H20 V12 C20 17 16 20 12 22 C8 20 4 17 4 12 Z M12 8 V16"/>',
+	"merge": '<path d="M4 13 L12 5 L20 13 M4 20 L12 12 L20 20" stroke-width="3"/>',
 }
 const BOX := 24.0  # the shapes' own size
 

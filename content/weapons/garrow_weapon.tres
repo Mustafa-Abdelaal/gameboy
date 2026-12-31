@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1")
 id = &"garrow_weapon"
-display_name = "Thane Bulwark (placeholder)"
+display_name = "Thane Bulwark"
 description = "The signature weapon of Garrow. Class: shield and spear."
 weapon_class = &"shield_spear"
 rarity = 1

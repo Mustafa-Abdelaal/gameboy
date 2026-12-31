@@ -271,3 +271,82 @@ func test_a_drag_let_go_on_nothing_changes_nothing_and_a_click_still_works() -> 
 		_mouse(at, false)
 		await _frames()
 	assert_object(run.team.board.slots[2]).is_same(benched)
+
+
+# --- a map and a board you can read ---
+
+func test_only_nodes_you_can_fight_take_the_highlight_and_none_overlap() -> void:
+	var run := _run()
+	var hub := await _hub(run)
+	var open: Array[int] = []
+	for node in run.available_nodes():
+		open.append(node.id)
+	var rects: Array[Rect2] = []
+	for node in run.map.nodes:
+		var button := _control(hub, "Node_%d" % node.id) as Button
+		assert_int(button.focus_mode).is_equal(Control.FOCUS_ALL if open.has(node.id) else Control.FOCUS_NONE)
+		for other in rects:
+			assert_bool(other.intersects(button.get_global_rect())).override_failure_message("node %d" % node.id).is_false()
+		rects.append(button.get_global_rect())
+
+
+func test_the_board_and_the_panel_fit_the_screen() -> void:
+	for window: Vector2 in [Vector2(1920, 1080), Vector2(1280, 720)]:  # tune-ok: the two checked sizes
+		var run := _squad_run(true)
+		for i in run.team.board.slots.size():
+			run.team.board.slots[i] = OwnedHero.make(config.roster[i])
+		RunSession.state = run
+		var view: SubViewport = auto_free(SubViewport.new())
+		var base := Vector2(1920, 1080)  # tune-ok: the design size
+		view.size = Vector2i(window / minf(window.x / base.x, window.y / base.y))
+		add_child(view)
+		var hub: RunTeamHub = load(HUB).instantiate()
+		view.add_child(hub)
+		await _frames(6)
+		_check_layout(hub, run, "%dx%d" % [window.x, window.y])
+
+
+func _check_layout(hub: RunTeamHub, run: RunState, at: String) -> void:
+	var screen := Rect2(Vector2.ZERO, hub.get_viewport_rect().size)
+	var board: HubBoardView = hub._board
+	var area := board.get_global_rect().grow(1.0)
+	var tags: Array[Rect2] = []
+	var heads: Array[Rect2] = []
+	for i in run.team.board.slots.size():
+		var head := board.head_rect(i)
+		head.position += board.get_global_rect().position
+		assert_bool(area.encloses(head)).override_failure_message("%s head %d %s in %s" % [at, i, head, area]).is_true()
+		heads.append(head)
+	for i in run.team.board.slots.size():
+		var tag := (board.find_child("Tag_%d" % i, true, false) as Control).get_global_rect()
+		assert_bool(area.encloses(tag)).override_failure_message("%s tag %d %s" % [at, i, tag]).is_true()
+		for other in tags:
+			assert_bool(other.intersects(tag)).override_failure_message("%s tag %d on a tag" % [at, i]).is_false()
+		for j in heads.size():
+			assert_bool(heads[j].intersects(tag)).override_failure_message("%s tag %d on head %d" % [at, i, j]).is_false()
+		tags.append(tag)
+	var panel := _control(hub, "HeroPanel")
+	var rect := panel.get_global_rect()
+	assert_bool(screen.grow(1.0).encloses(rect)).is_true()
+	var cfg := Content.registry.hub_presentation()
+	for control: Control in panel.find_children("*", "Control", true, false):
+		if not (control is Label or control is TextureRect) or control.is_queued_for_deletion():
+			continue
+		var inner := control.get_global_rect()
+		var left := rect.position.x + cfg.panel_slant * (rect.size.y / 2.0 - (inner.position.y - rect.position.y))
+		var right := rect.end.x + cfg.panel_slant * (rect.size.y / 2.0 - (inner.end.y - rect.position.y)) - cfg.panel_slant * rect.size.y / 2.0
+		assert_bool(inner.position.x >= left and inner.end.x <= right + 1.0).override_failure_message("%s panel %s outside %s..%s" % [at, inner, left, right]).is_true()
+	# The shape is drawn inside the panel's rect, so the Sell button only has to stay out of the rect.
+	assert_bool(_control(hub, "Sell").get_global_rect().intersects(rect)).override_failure_message("%s Sell under the panel" % at).is_false()
+	assert_bool(screen.grow(1.0).encloses(_control(hub, "Bench_9").get_global_rect())).is_true()
+
+
+func test_the_panel_goes_back_to_the_picked_hero_and_says_so() -> void:
+	var run := _squad_run(true)
+	var hub := await _hub(run)
+	hub._select(RunTeam.Place.BOARD, 0)
+	hub._refresh()
+	hub._look(RunTeam.Place.BOARD, 1)
+	assert_str((hub.find_child("PickState", true, false) as Label).text).contains("Looking only")
+	hub._look(RunTeam.Place.BOARD, -1)
+	assert_str((hub.find_child("PickState", true, false) as Label).text).is_equal("Picked up")

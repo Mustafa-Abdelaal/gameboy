@@ -210,6 +210,7 @@ func _ready() -> void:
 	_voices.name = "Voices"
 	add_child(_voices)
 	_voices.setup(_hub)
+	_voices.team = _team_ids
 	UiTheme.apply($HUD/Root)
 	$HUD/Root.theme = HudKit.theme_for(Content.registry.presentation().hud)  # Saira and cut-corner panels for the whole battle HUD
 	_register_inputs()
@@ -1309,6 +1310,17 @@ func _enter(unit: Combatant) -> void:
 		views[unit.key].play_moment_fx(unit.skin.appear_fx)
 		_sfx(unit.skin.appear_fx.sound)
 	_foe_line(unit, &"entrance")
+
+
+## Who is in the team, for the lines that are only said with a certain hero there.
+func _team_ids() -> Array[StringName]:
+	var out: Array[StringName] = []
+	if sim != null:
+		for unit: Combatant in sim.party + sim.back_row + sim.support:
+			var hero := unit.data as CharacterData
+			if hero != null:
+				out.append(hero.id)
+	return out
 
 
 ## An enemy's own spoken line at one of VoiceRules.FOE_MOMENTS. Heroes speak through VoiceDirector instead.
@@ -3354,7 +3366,7 @@ func _give_up() -> void:
 	_show_buttons_for(null)
 	hud.clear_turn()
 	if run_state != null:
-		_on_menu_pressed()  # giving up a node-map run: back to the main menu
+		_on_menu_pressed()  # leaving a run's fight: the menu, and Continue brings the run back as saved at the hub
 		return
 	run.abandon()
 	if run.encounter != null:
@@ -3388,6 +3400,9 @@ func _show_run_end(outcome: BattleSim.Outcome) -> void:
 	var won := outcome == BattleSim.Outcome.VICTORY
 	_result_label.text = ResultPanel.look().victory_title if won else ResultPanel.look().defeat_title
 	_stats_label.text = "Gold won: %d\nGold: %d" % [_run_gold, run_state.gold] if won else "Your squad fell."
+	if won:
+		for line in RunScreen.drop_lines(run_state):
+			_stats_label.text += "\n" + line
 	if not won:
 		_sfx(&"defeat")
 	hide_hud()

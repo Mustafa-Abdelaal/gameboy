@@ -260,3 +260,44 @@ func test_the_games_rules_are_valid() -> void:
 	assert_array(Array(rules.validate())).is_empty()
 	for moment in VoiceRules.MOMENTS:
 		assert_object(rules.rule(moment)).override_failure_message(moment).is_not_null()
+
+
+## The real skins' lines about a teammate: said with that hero in the team, never without.
+func test_a_line_about_a_teammate_needs_that_hero_in_the_team() -> void:
+	for row: Array in [["kurama", &"battle_start", &"madara", &"kurama_vo_vs_madara"],
+			["raiden_mei", &"battle_start", &"kiana", &"raiden_mei_vo_kiana_safe"],
+			["raiden_mei", &"battle_won", &"kiana", &"raiden_mei_vo_idle_food"]]:
+		var unit := _hero(row[0], [])
+		unit.skin = load("res://content/skins/%s_default.tres" % row[0])
+		var director := _director([_rule(row[1], 1)])
+		for with_them: bool in [true, false]:
+			director.reset()
+			_played = []
+			_sounding = &""
+			_now += 100.0
+			director.team = func() -> Array[StringName]:
+				var ids: Array[StringName] = [&"welt"]
+				if with_them:
+					ids.append(row[2])
+				return ids
+			for i in 20:
+				director.offer(row[1], unit)
+				director.step()
+				_sounding = &""
+				director.step()  # hears the line end, then the quiet gap passes
+				_now += 100.0
+			assert_int(_played.count(row[3])).is_equal(20 if with_them else 0)
+
+
+func test_the_hero_with_something_to_say_about_a_teammate_speaks_first() -> void:
+	var talker := _hero("a", [&"battle_start"])
+	talker.skin.team_voice_sounds = {&"battle_start": {&"b": &"a_about_b"}}
+	var director := _director([_rule(&"battle_start", 1)])
+	director.team = func() -> Array[StringName]:
+		var ids: Array[StringName] = [&"a", &"b"]
+		return ids
+	var units: Array[Combatant] = [_hero("b", [&"battle_start"]), talker]
+	director.offer_one(&"battle_start", units)
+	director.step()
+	assert_array(_played).contains_exactly([&"a_about_b"])
+

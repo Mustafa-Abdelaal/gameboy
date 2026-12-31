@@ -30,6 +30,10 @@ moment_voice_sounds = {
 &"turn_start": &"raiden_mei_vo_turn_start",
 &"ultimate_ready": &"raiden_mei_vo_ultimate_ready"
 }
+team_voice_sounds = {
+&"battle_start": {&"kiana": &"raiden_mei_vo_kiana_safe"},
+&"battle_won": {&"kiana": &"raiden_mei_vo_idle_food"}
+}
 moments = {
 &"victory": &"custom/Victory"
 }
