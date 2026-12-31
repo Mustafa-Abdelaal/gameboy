@@ -1392,7 +1392,8 @@ static func _check_team_banner(p: TeamBannerConfig, problems: PackedStringArray)
 	for hero_id in p.faces:
 		if not p.faces[hero_id].has_area() or not Rect2(0, 0, 1, 1).encloses(p.faces[hero_id]):
 			problems.append("%s: the face of %s must be a box inside the picture (0 to 1)" % [_label(p), hero_id])
-		if not ResourceLoader.exists(TeamSelectConfig.get_config().splash_path % hero_id):
+		if not ResourceLoader.exists(p.still_path % hero_id) \
+				and not ResourceLoader.exists(TeamSelectConfig.get_config().splash_path % hero_id):
 			problems.append("%s: %s has a face but no big picture" % [_label(p), hero_id])
 
 

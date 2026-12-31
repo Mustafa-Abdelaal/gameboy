@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_vlm3o"]
+
+[resource]
+script = ExtResource("1_vlm3o")
+id = &"lycan"
+character_id = &"lycan"
+marks = {
+"imported/Ani_Skill01": PackedFloat32Array(0.983, 1.533),
+"imported/Ani_Skill02": PackedFloat32Array(0.633, 0.817)
+}
+extra_hit_gap = 0.12

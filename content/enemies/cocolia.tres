@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/boss_phase.gd" id="ph"]
+[ext_resource type="Resource" path="res://content/skins/cocolia_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/cocolia_basic.tres" id="mv_basic"]
+[ext_resource type="Resource" path="res://content/moves/cocolia_heavy.tres" id="mv_heavy"]
+[ext_resource type="Resource" path="res://content/moves/cocolia_special.tres" id="mv_special"]
+
+[sub_resource type="Resource" id="row_basic"]
+script = ExtResource("er")
+move = ExtResource("mv_basic")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_heavy"]
+script = ExtResource("er")
+move = ExtResource("mv_heavy")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_special"]
+script = ExtResource("er")
+move = ExtResource("mv_special")
+weight = 1.5
+target_rule = 0
+[sub_resource type="Resource" id="phase_2"]
+script = ExtResource("ph")
+display_name = "Mother of Deception"
+hp_threshold = 50.0
+moves = Array[ExtResource("er")]([SubResource("row_basic"), SubResource("row_heavy"), SubResource("row_special")])
+attack_mult = 1.2
+speed_mult = 1.15
+
+
+[resource]
+script = ExtResource("1")
+id = &"cocolia"
+weaknesses = Array[StringName]([&"fire", &"lightning", &"wind"])
+combat_class = &"caster"
+combat_type = &"magical"
+display_name = "Cocolia, Mother of Deception"
+max_hp = 4000
+attack = 100
+defense = 40
+speed = 90
+poise = 30
+size_class = &"huge"
+phases = Array[ExtResource("ph")]([SubResource("phase_2")])
+moves = Array[ExtResource("er")]([SubResource("row_basic"), SubResource("row_heavy"), SubResource("row_special")])
+skin = ExtResource("sk")

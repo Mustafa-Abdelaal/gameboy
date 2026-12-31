@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 06:26:57",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/aml_boss/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 08:29:57",
+      "seconds": 18.0,
+      "outputs": [
+        "pipeline/aml_boss/work/inspect.json",
+        "pipeline/aml_boss/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 08:29:59",
+      "seconds": 2.0,
+      "outputs": [
+        "pipeline/aml_boss/work/aml_boss_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 08:31:10",
+      "seconds": 69.4,
+      "outputs": [
+        "assets/characters/aml_boss/aml_boss.glb",
+        "assets/characters/aml_boss/aml_boss.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 08:40:26",
+      "seconds": 0.4,
+      "outputs": [
+        "assets/characters/aml_boss/aml_boss_model.tscn"
+      ]
+    }
+  }
+}

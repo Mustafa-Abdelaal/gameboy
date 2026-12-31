@@ -5,6 +5,8 @@ extends Control
 
 var state: RunState
 var _root: VBoxContainer
+## How this screen goes to another (tests replace it).
+var _fade_to: Callable = func(path: String) -> void: UiNav.go(get_tree(), path)
 
 
 func _ready() -> void:
@@ -26,6 +28,7 @@ func _ready() -> void:
 		UiNav.go.call_deferred(get_tree(), RunSession.MENU_SCENE)
 		return
 	_build()
+	add_child(FocusKeeper.new())
 	if RunSession.auto:
 		_auto_wait.call_deferred()
 
@@ -51,18 +54,29 @@ func _auto_step() -> void:
 
 
 func _go(path: String) -> void:
-	UiNav.go.call_deferred(get_tree(), path)
+	_fade_to.call_deferred(path)
 
 
-## Override: the scene Escape goes back to ("" = Escape does nothing).
+## Override: the scene Back (Escape, gamepad B) goes to ("" = see _on_back).
 func _back_scene() -> String:
 	return ""
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not _back_scene().is_empty():
+	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		_on_back()
+
+
+## What Back does. A screen with no scene behind it presses its own "Quit" button (the hub's Save and quit).
+func _on_back() -> void:
+	if not _back_scene().is_empty():
+		AudioHub.play(get_tree(), &"ui_back")
 		_go(_back_scene())
+		return
+	var leave := find_child("Quit", true, false) as Button
+	if leave != null:
+		leave.pressed.emit()
 
 
 func _label(text: String, size: int = 28, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:  # tune-ok
@@ -118,9 +132,9 @@ func _top_bar() -> Control:
 	bar.add_theme_constant_override("separation", 40)  # tune-ok
 	bar.add_child(_label("Gold: %d" % state.gold, 32))  # tune-ok
 	bar.add_child(_label("Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()], 32))  # tune-ok
-	var squad := HBoxContainer.new()
+	var squad := HFlowContainer.new()  # a full board and bench wraps to a second row
 	squad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	squad.alignment = BoxContainer.ALIGNMENT_END
+	squad.alignment = FlowContainer.ALIGNMENT_END
 	for hero in state.owned:
 		squad.add_child(_face(hero, Content.registry.hub_presentation().top_face_size))
 	bar.add_child(squad)

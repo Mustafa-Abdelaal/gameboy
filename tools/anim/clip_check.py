@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Do a hero's finished clips keep the joints within their limits, whatever made them?
+"""Do a hero's finished clips keep the joints within their limits, whatever made them? And do hands, forearms and
+held weapons stay outside the body and clothes (inside_check.gd, faults marked "check": "inside")?
 
     tools/anim/clip_check.py <hero> [--clips lib/Name,...] [--report FILE.json]
 
 Plays every clip of the hero's model (one Godot start) and names clip, time and joint of each fault. Limits:
-move_limits.json "joints". A clip that comes unchanged from a game's own files only warns. Exit code 1 when any
-clip FAILs, 2 when the check could not run.
+move_limits.json "joints" and "inside". A clip that comes unchanged from a game's own files only warns. Exit code 1
+when any clip FAILs on a joint (inside-the-body faults are a warning for now), 2 when the check could not run.
 """
 import glob
 import json
@@ -93,9 +94,19 @@ def over_by(fault):
     return fault["value"] / fault["limit"]
 
 
+def inside(fault):
+    return fault.get("check") == "inside"
+
+
+def of_kind(clips, is_inside):
+    """The same clips with only the joint faults, or only the inside-the-body ones."""
+    return [dict(c, faults=[f for f in c["faults"] if inside(f) == is_inside]) for c in clips]
+
+
 def line(fault):
     seconds = sum(b - a for a, b, _ in fault["ranges"])
-    return "%s %.0f deg (limit %d) at %.2fs%s" % (fault["joint"], fault["value"], fault["limit"], fault["time"],
+    unit = "cm deep" if inside(fault) else "deg"
+    return "%s %.0f %s (limit %d) at %.2fs%s" % (fault["joint"], fault["value"], unit, fault["limit"], fault["time"],
                                                   ", over for %.1fs" % seconds if seconds >= 0.1 else "")
 
 
@@ -106,21 +117,28 @@ def verdicts(clips, unchanged):
         if not c["faults"]:
             continue
         faults = sorted(c["faults"], key=lambda f: (f["level"] != "FAIL", -over_by(f)))
-        game = all(unchanged(c["clip"], f["joint"]) for f in faults)
-        level = "FAIL" if any(f["level"] == "FAIL" and not unchanged(c["clip"], f["joint"]) for f in faults) else "WARN"
+        # anything inside the body is the arms' doing, so a clip whose arms we moved counts as ours there
+        own = [(f, unchanged(c["clip"], "arm" if inside(f) else f["joint"])) for f in faults]
+        game = all(g for _, g in own)
+        level = "FAIL" if any(f["level"] == "FAIL" and not g for f, g in own) else "WARN"
         out.append((level, c["clip"], faults, game))
     return sorted(out, key=lambda v: (v[0] != "FAIL", -over_by(v[2][0])))
 
 
 def ready_rows(cid, used, clips):
     """-> ready_check's rows (level, name, detail). used: the clips the skin plays. Only those can FAIL."""
-    found = verdicts(clips, game_clips(cid))
+    unchanged = game_clips(cid)
+    found = verdicts(of_kind(clips, False), unchanged)
     rows = [(level, "joints " + clip, "; ".join(line(f) for f in faults[:3]) + (" (the game's own clip)" if game else ""))
             for level, clip, faults, game in found if clip in used]
     rest = sum(1 for v in found if v[1] not in used)
     if rest:
         rows.append(("WARN", "joints, clips not played", "%d clip(s) the skin does not play are over a limit: tools/anim/clip_check.py %s" % (rest, cid)))
-    return rows or [("PASS", "joint limits", "%d clip(s) checked" % len(clips))]
+    rows = rows or [("PASS", "joint limits", "%d clip(s) checked" % len(clips))]
+    sunk = verdicts(of_kind(clips, True), unchanged)    # a warning for now, whatever the depth
+    rows += [("WARN", "inside body " + clip, "; ".join(line(f) for f in faults[:3]) + (" (the game's own clip)" if game else ""))
+             for _, clip, faults, game in sunk if clip in used]
+    return rows
 
 
 def main(argv):
@@ -138,14 +156,16 @@ def main(argv):
     if clips is None:
         print("STOP  %s: the clips could not be checked: %s" % (cid, err))
         return 2
-    found = verdicts(clips, game_clips(cid))
-    for level, clip, faults, game in found:
+    unchanged = game_clips(cid)
+    found, sunk = verdicts(of_kind(clips, False), unchanged), verdicts(of_kind(clips, True), unchanged)
+    for level, clip, faults, game in found + [("WARN",) + v[1:] for v in sunk]:
         print("%-4s  %s%s: %s" % (level, clip, " (the game's own clip)" if game else "", "; ".join(line(f) for f in faults)))
     fails = sum(1 for v in found if v[0] == "FAIL")
-    print("%s: %d clips checked, %d FAIL, %d WARN" % (cid, len(clips), fails, len(found) - fails))
+    print("%s: %d clips checked, %d FAIL, %d WARN, %d with something inside the body" % (
+        cid, len(clips), fails, len(found) - fails, len(sunk)))
     if "--report" in opts:
         with open(opts["--report"], "w") as f:
-            json.dump({"hero": cid, "clips": clips, "verdicts": [[l, c, x, g] for l, c, x, g in found]}, f)
+            json.dump({"hero": cid, "clips": clips, "verdicts": [[l, c, x, g] for l, c, x, g in found + sunk]}, f)
     return 1 if fails else 0
 
 

@@ -43,6 +43,7 @@ func _run() -> void:
 	var store: GDScript = load("res://game/run/save_store.gd")
 	store.set("path_override", "user://run_screens_tmp.cfg")
 	DirAccess.remove_absolute("user://run_screens_tmp.cfg")
+	DirAccess.remove_absolute("user://run_screens_tmp_profile.json")  # the last squad and wins of an earlier run
 	_trace("store ready")
 	_session = load("res://game/run_ui/run_session.gd")
 	_trace("session loaded")

@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 06:17:45",
+      "seconds": 0.7,
+      "outputs": [
+        "pipeline/cocolia/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 08:55:54",
+      "seconds": 15.5,
+      "outputs": [
+        "pipeline/cocolia/work/inspect.json",
+        "pipeline/cocolia/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 08:55:57",
+      "seconds": 2.6,
+      "outputs": [
+        "pipeline/cocolia/work/cocolia_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 08:56:48",
+      "seconds": 49.4,
+      "outputs": [
+        "assets/characters/cocolia/cocolia.glb",
+        "assets/characters/cocolia/cocolia.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 09:03:42",
+      "seconds": 0.1,
+      "outputs": [
+        "assets/characters/cocolia/cocolia_model.tscn"
+      ]
+    }
+  }
+}

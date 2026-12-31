@@ -52,7 +52,7 @@ static func clear() -> void:
 static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 	var registry := Content.registry
 	var config := registry.run_config()
-	var roster: Array = config.roster.duplicate()
+	var roster: Array = RosterGrid.offered(config.roster)
 	var heroes: Array = []
 	for id in squad_ids:
 		var character := registry.character(StringName(str(id)))
