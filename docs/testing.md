@@ -215,13 +215,20 @@ Example: `CAPTURE_GPU=1 HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh /tmp/
   6 GB, one full-size film takes about 1.9 GB of it, and that was never measured with two. Two more things would have to change
   first: every film shares one settings folder (`_user`: the save file, the shader caches), and Windows must have 5200 MB free for
   two (on the afternoon of 31 December it had 3400).
-- The copy of the project is `F:\Caches\gameboy-gpu\<work folder>` (3.2 GB each). First time 8 minutes or more, then 2 s
+- The copy of the project is `C:\Caches\gameboy-gpu\<work folder>` (3.5 to 4.5 GB each, 8 GB for the main folder). C: is the
+  fast drive (an SSD, a drive with no spinning disk). A work folder gets a new copy there only while C: has 15 GB free; otherwise
+  it goes to `F:\Caches\gameboy-gpu` as before (`capture_gpu_dir` in `tools/lib_capture.sh`). Nothing deletes old copies.
+  First time 8 minutes or more (measured on F:), then 2 s
   (`tools/capture_mirror.sh` keeps a list of what it sent in `_lists`). Import new files first (`tools/godot.sh import`).
   `tools/heavy.sh` makes this copy **before** the job takes the film place, so the card films for others meanwhile (until
   31 December the copy held the place: the first film of 11 new work folders took 6 to 18 minutes, and 4 hit their time limit).
 - **A film is much slower while Linux jobs run beside it.** Measured on the night of 31 December: under 2 minutes with one Linux job
   beside it, over 5 minutes with three. A time limit that fits a quiet PC (`HEAVY_MAX=360`) cut off films that were only slow.
-- Its settings, saves and shader caches live in `F:\Caches\gameboy-gpu\_user`, never in the owner's own game folder.
+- **A film waits while the disk is stuck.** Before a film starts, the script reads the disk stall figure (`full avg10` in
+  `/proc/pressure/io`: the share of the last 10 seconds, in percent, in which programs stood waiting for the disk). Above 60
+  it waits and looks again, for up to 3 minutes, then films anyway and prints a warning. `CAPTURE_STALL_LIMIT` and
+  `CAPTURE_STALL_WAIT` change the two numbers. Stills don't wait. The wait counts against the film's time limit.
+- Its settings, saves and shader caches live in `_user` beside the copies, never in the owner's own game folder.
 - `tools/capture/hidden_desktop.ps1` starts and stops Godot. When the caller stops or dies, or after 900 s
   (`CAPTURE_GPU_MAX`), Windows ends Godot, so nothing stays running unseen.
 
