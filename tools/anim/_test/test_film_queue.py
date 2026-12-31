@@ -19,6 +19,9 @@ class FilmQueue(unittest.TestCase):
         for name in ("CAPTURE_GPU", "HEAVY_MB", "HEAVY_POOL", "HEAVY_ALONE", "BLENDER_BIN"):
             env.pop(name, None)
         env.update(extra)
+        box = tempfile.TemporaryDirectory()   # a waiting line of its own, never the real one
+        self.addCleanup(box.cleanup)
+        env["HEAVY_QUEUE_DIR"] = box.name
         return subprocess.run([HEAVY, "--plan", *words], cwd=ROOT, env=env, capture_output=True, text=True).stdout
 
     def test_the_watch_films_go_to_the_graphics_card_and_a_build_does_not(self):

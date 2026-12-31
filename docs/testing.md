@@ -67,7 +67,8 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
 - **Exit code 76 means "stopped to save the PC".** A watchdog (`tools/heavy_watch.sh`, started by itself) looks at
   the memory every 2 seconds. When Linux is nearly out, it stops the newest heavy job. Try that job again
   later, alone. What it did is in `~/.cache/gameboy-watchdog.log`.
-- **Exit code 77 means "refused".** A full check (`tools/verify.sh`, or `tools/test.sh` with no path) may not start from a helper's work
+- **Exit code 77 means "refused".** A full check (`tools/verify.sh`, `tools/test.sh` with no path or with
+  the whole `res://tests` folder, or `tools/test_parallel.py`) may not start from a helper's work
   folder (`~/gameboy-work/...`): it needs most of the PC's memory. The coordinator runs it in the main folder. Trying again does not help.
 - **The guard's own tests:** `python3 tools/_test/test_heavy.py` (about 2 minutes). They use a waiting line of their own and never start Godot.
 - **A big job that waits long holds the others back for 5 minutes at a stretch, no longer.** A job that has waited 8 minutes for Linux
@@ -77,8 +78,8 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
   `tools/heavy.sh` from there. The last three columns say when a job asked for its turn, how many seconds it waited,
   and what the command was (older lines end before that).
   Windows jobs have no peak there (a dash): only Linux memory is measured.
-- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only Linux jobs that ask 2000 MB or less start, one at a time.
-  Since the asks were raised on 31 December that is the Linux Blender, not tests, checks or imports.
+- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only Linux jobs that ask 2800 MB or less start, one at a time:
+  one test file, the content check or the Linux Blender. Several test files in one call, imports and scripts of your own wait.
 - **What each kind of job asks for** (set on 31 December 2026 from measured peaks). It starts when this much and 1000 MB more is free.
   The numbers are at the top of `tools/heavy.sh`; `tools/heavy.sh --plan <command>` says what a command would ask.
 

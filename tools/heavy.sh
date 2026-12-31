@@ -25,7 +25,7 @@
 # (its first 300 letters, on one line). Lines from before 31 Dec 2026, and lines from older copies of this script, end earlier. HEAVY_LOG_DIR=<folder> moves it.
 # Swap (disk space Linux uses when memory is full) counts too: with under 1000 MB of it left, a Linux job must find 1000 MB more.
 # While a big game from tools/heavy_games.txt runs on Windows, films on the graphics card and all Windows jobs wait. Linux jobs start
-# only at 2000 MB or less, one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
+# only at GAME_JOB_MB or less (one test file, the content check, Blender; never an import), one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
 # Replace this file with mv, never edit it in place.
 # The waiting line lives in /dev/shm (a folder held in memory) on purpose: a restart empties it, so no dead job can hold a place.
 # Process numbers are used again and again, so tickets and job notes also hold the start time of their process.
@@ -43,11 +43,17 @@ plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 # The full check (tools/verify.sh, or tools/test.sh with no path) is refused in a helper's work folder. On 31 Dec 2026 one stood in line there
 # for memory that never came free, and nine younger jobs stood still behind it for half an hour. The main folder may still run it.
-q=$'"\''; before="(^|[[:space:]/;&|($q])"; after="[[:space:];&|)<>$q]"; nl=$'\n'
-full_check="${before}(verify\\.sh($after|\$)|test\\.sh[[:blank:]]*([0-9]*[;&|)<>$q$nl]|\$))"
-case "$here/" in "$HOME"/gameboy-work/*) if [[ "$*" =~ $full_check ]]; then
-  echo "REFUSED: no full check in a helper's work folder ($here), because it needs most of the PC's memory and holds up every other helper. Run tools/test.sh with the res:// test files you changed; the coordinator runs the full check in the main folder." >&2; exit 77
-fi ;; esac
+# tools/test_parallel.py (the program behind the full test run) and tools/test.sh with the whole tests folder as a path are the same thing.
+said="$*"; line="$said"; q=$'"\''; nl=$'\n'
+# tools/test.sh takes a path without res:// too: write it with res://, so that everything below sees chosen files
+case "$line" in *test.sh*) line=${line//"$here/"/}; for c in " " '"' "'"; do line=${line//"${c}./tests/"/"${c}tests/"}; line=${line//"${c}tests/"/"${c}res://tests/"}; done ;; esac
+before="(^|[[:space:]/;&|($q])"; after="([[:space:];&|)<>$q]|\$)"
+no_path="[[:blank:]]*[$q]*[[:blank:]]*([0-9]*[;&|)<>$nl]|\$)"   # nothing after it. A quote counts as the end only when no path follows
+all_of_it="[$q]?[[:blank:]]([^;&|$nl]*[[:blank:]$q])?(res://(tests/?)?|(\\./)?tests)$after"
+full_check="${before}((verify\\.sh|test_parallel\\.py)$after|test\\.sh($no_path|$all_of_it))"
+is_full=0; [[ "$line" =~ $full_check ]] && is_full=1
+case "$is_full$here/" in 1"$HOME"/gameboy-work/*)
+  echo "REFUSED: no full check in a helper's work folder ($here), because it needs most of the PC's memory and holds up every other helper. Run tools/test.sh with the res:// test files you changed; the coordinator runs the full check in the main folder." >&2; exit 77 ;; esac
 # These numbers were set again on 31 Dec 2026 from that day's measured peaks (docs/research/2026-12-31/workflow-audit.md, "Right-sized memory
 # asks"): most jobs used more than they asked for, and the watchdog had to stop 27 of them.
 IMPORT_MB=2500     # an import on the Linux Godot: 9 of 10 stayed under 2489 MB, the biggest took 3102 (it was 2100)
@@ -61,9 +67,9 @@ TEST_FILE_MB=50    # each further file in one tools/test.sh call, on the Windows
 TESTS_MAX_MB=3100  # and never more than this. On the Linux Godot several files ask this at once: 9 of 10 calls stayed under 3197 MB (it was at most 2700)
 PART_MB=2700       # one part of a full test run (tools/test_parallel.py): 2200 to 2350 MB each
 GPU_MB=2100   # one graphics-card film: 1360 to 2051 MB of Windows memory (golden battle), measured 27 Dec 2026; its 1.9 GB on the card is not counted
-line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0; other=0
-case "$line" in
-  *verify.sh*) pool=win; mb=7000; full=1 ;;
+pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0; other=0
+case "$is_full$line" in
+  1*|*verify.sh*) pool=win; mb=7000; full=1 ;;
   *test.sh*test_battle_scene*) pool=win; mb=2100 ;;
   *test.sh*test_content_registry*) pool=win; mb=2000 ;;   # loads every hero and effect once
   *test.sh*res://*) pool=win; mb=2500 ;;
@@ -98,19 +104,20 @@ case "$1" in *blender-linux/blender|*anim/sheet.sh) to_wsl ;; esac
 esac
 # One test file or the content check.
 check=0
-[ $pool = wsl ] || [ $other = 1 ] && case "$line" in *test_battle_scene*|*test_content_registry*) [ $pool = wsl ] && mb=$CHECK_MB ;; *validate_content.gd*) mb=$CONTENT_MB; check=1 ;; *test.sh*res://*) mb=$CHECK_MB ;; esac
+[ $full = 1 ] || { { [ $pool = wsl ] || [ $other = 1 ]; } && case "$line" in *test_battle_scene*|*test_content_registry*) [ $pool = wsl ] && mb=$CHECK_MB ;; *validate_content.gd*) mb=$CONTENT_MB; check=1 ;; *test.sh*res://*) mb=$CHECK_MB ;; esac; }
 # Several test files or folders in one tools/test.sh call. A folder counts as one, as it always did.
 tests=0; [ $full = 1 ] || case "$line" in *test.sh*res://*) t=${line//res:/}; tests=$(((${#line} - ${#t}) / 4)) ;; esac
 [ $tests -gt 1 ] && [ $pool = wsl ] && mb=$TESTS_MAX_MB
 [ $tests -gt 1 ] && { mb=$((mb + (tests - 1) * TEST_FILE_MB)); [ $mb -gt $TESTS_MAX_MB ] && mb=$TESTS_MAX_MB; }
-import=0; [ $full = 1 ] || case "$line" in *"godot.sh import"*|*" --import"*|*make_icons.sh*) import=1 ;; esac
+import=0; imports=0; [ $full = 1 ] || case "$line" in *"godot.sh import"*|*" --import"*|*make_icons.sh*) import=1 ;; esac
+[ $import = 0 ] || imports=1   # imports: also the commands below, that import on the way
 # an import together with something bigger in one command keeps the bigger number
 [ $import = 1 ] && { [ $pool = wsl ] || [ $other = 1 ]; } && case "$other$check$line" in
   10*blender*|0*|11*) [ $mb -ge $IMPORT_MB ] || mb=$IMPORT_MB ;;
   *) mb=$IMPORT_MB ;;
 esac
 # these bring a model into the game and run an import on the way
-case "${GODOT_BIN:-}" in *linux*) case "$line" in *pipeline.sh*|*toon_setup.py*|*weapon_setup.py*|*style_fit.py*) if [ $pool = both ]; then linux_mb=$IMPORT_MB; else mb=$IMPORT_MB; fi ;; esac ;; esac
+case "${GODOT_BIN:-}" in *linux*) case "$line" in *pipeline.sh*|*toon_setup.py*|*weapon_setup.py*|*style_fit.py*) imports=1; if [ $pool = both ]; then linux_mb=$IMPORT_MB; else mb=$IMPORT_MB; fi ;; esac ;; esac
 # CAPTURE_GPU=1: Windows Godot films with the graphics card (tools/lib_capture.sh). It needs Windows memory, and the card's 6 GB take one film.
 # It is the normal way to film since 27 Dec 2026 for the project's own scripts (tools/...). CAPTURE_GPU=0 films on the processor.
 # Someone's own wrapper script is not switched by itself: it may start the software Godot directly.
@@ -142,6 +149,7 @@ case "$1" in tools/test.sh|./tools/test.sh|"$here"/tools/test.sh) [ $pool = wsl 
 # What the Linux Godots that already run still have to grow (each one is counted as FULL_MB when loaded), whoever started them.
 # Without this, films that were still loading looked small, too many were let in, and WSL died twice on 25 Dec 2026.
 FULL_MB=4200   # a film: 2.7 GB of its own plus 1.4 GB shared, measured 4204 MB on 25 Dec 2026
+GAME_JOB_MB=2800    # while a big game runs, no Linux job that asks more than this starts: the content check still may
 GAME_HOST_MB=2000   # the same, while a big game runs
 HOST_MB=500     # Windows must have this much free when a Linux job starts (WSL lives in Windows memory)
 BATTLE_TEST_MB=2450   # tests/integration/test_battle_scene.gd alone, at most 2411 MB on 30 Dec 2026 (it was 2100)
@@ -173,7 +181,7 @@ if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB${linux_mb:+ (on Wind
   [ $pool != win ] && [ "$(swap_extra)" -gt 0 ] && echo "swap is nearly full: needs 1000 MB more"
   g=$(game)
   if [ -n "$g" ]; then
-    if [ $pool != wsl ] || [ "${linux_mb:-$mb}" -gt 2000 ]; then echo "the game $g runs on Windows: this waits until it is closed"
+    if [ $pool != wsl ] || [ $imports = 1 ] || [ "${linux_mb:-$mb}" -gt $GAME_JOB_MB ]; then echo "the game $g runs on Windows: this waits until it is closed"
     else echo "the game $g runs on Windows: this may start, one at a time, with $GAME_HOST_MB MB free on Windows"; fi
   fi
   exit 0
@@ -185,7 +193,7 @@ case "$line" in
   *test.sh*res://*) what=one_test ;; *test.sh*) what=all_tests ;; *validate_content*) what=validate_content ;;
   *face_sheet*) what=face_sheet ;; *style_compare*) what=style_compare ;; *anim/sheet.sh*) what=sheet ;; *blender*) what=blender ;;
 esac
-[ $film = 1 ] && what=film; [ $gpu = 1 ] && what=film_graphics_card; [ $import = 1 ] && what=import
+[ $full = 1 ] && [ $what != verify ] && what=all_tests; [ $film = 1 ] && what=film; [ $gpu = 1 ] && what=film_graphics_card; [ $import = 1 ] && what=import
 end=$((SECONDS + ${HEAVY_WAIT:-540}))   # HEAVY_WAIT=<seconds>: wait longer, for a background job
 left() { local t=$((end - SECONDS)); [ $t -gt 0 ] && echo $t || echo 0; }
 # Which lock: a film works on a COPY of the project (tools/capture_mirror.sh), so films wait for each other per copy.
@@ -280,7 +288,8 @@ while :; do
   g=""; [ -z "$why" ] && g=$(game)
   if [ -n "$g" ]; then
     if [ $pool != wsl ]; then why="Windows runs a big game ($g): graphics-card films and Windows jobs wait until it is closed"
-    elif [ "${linux_mb:-$mb}" -gt 2000 ]; then why="Windows runs a big game ($g): until it is closed only Linux jobs of 2000 MB or less start, this needs ${linux_mb:-$mb}"
+    elif [ $imports = 1 ]; then why="Windows runs a big game ($g): imports wait until it is closed"
+    elif [ "${linux_mb:-$mb}" -gt $GAME_JOB_MB ]; then why="Windows runs a big game ($g): until it is closed only Linux jobs of $GAME_JOB_MB MB or less start, this needs ${linux_mb:-$mb}"
     elif [ "$(linux_jobs)" -gt 0 ]; then why="Windows runs a big game ($g): until it is closed Linux jobs run one at a time, and one runs now"; fi
   fi
   extra=0
@@ -315,7 +324,7 @@ while :; do
     # Write the job down first, then start the watchdog. It ends at once when one already runs. It must not keep our locks open.
     if start_of $pid; then
       job="$S/jobs/$pid.$started.$pool"; trap 'rm -f "$ticket" "$note" "${job:?}.job" "${job:?}.peak" "${job:?}.stopped"' EXIT
-      echo "$$ ${me#*.} $what in $here: ${line:0:200}" > "$job.job"
+      echo "$$ ${me#*.} $what in $here: ${said:0:200}" > "$job.job"
       if [ -f "$tools/heavy_watch.sh" ]; then setsid bash "$tools/heavy_watch.sh" </dev/null >/dev/null 2>&1 6>&- 7>&- 8>&- 9>&- &
       else echo "heavy.sh: $tools/heavy_watch.sh is missing, nobody watches the memory" >&2; fi
     fi
@@ -334,7 +343,7 @@ while :; do
       [ -s "$peaks" ] || printf 'time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool\tasked\twaited_s\tcommand\n' >> "$peaks"
       read -r had_columns < "$peaks"; case "$had_columns" in time*waited_s*) ;; time*) sed -i '1s/$/\tasked\twaited_s/' "$peaks" ;; esac   # a list from before 30 Dec 2026
       case "$had_columns" in *command*) ;; time*) sed -i '1{/\tcommand/!s/$/\tcommand/}' "$peaks" ;; esac   # a list from before 31 Dec 2026
-      command_text=${line:0:300}; command_text=${command_text//[$'\t\r\n']/ }
+      command_text=${said:0:300}; command_text=${command_text//[$'\t\r\n']/ }
       printf '%(%F %T)T\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' -1 "$what" "$here" "${linux_mb:-$mb}" "$peak" "$low" "$code" "$pool" "$asked" "${waited:--}" "$command_text" >> "$peaks"
       [ -n "$had" ] && { echo "STOPPED: memory ran low ($had MB left), so this job, the newest heavy one, was stopped before Linux could freeze. Try again later, alone." >&2; exit 76; }
     fi

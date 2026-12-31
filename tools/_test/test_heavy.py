@@ -55,7 +55,10 @@ class Guard(unittest.TestCase):
 
 class FullCheck(Guard):
     FULL = (("tools/verify.sh",), ("tools/test.sh",), ("bash", "-c", "tools/verify.sh > /x.log 2>&1"), ("bash", "-c", "cd . && tools/test.sh 2>&1 | tail"),
-            ("bash", "-c", "tools/test.sh; echo done"), ("bash", "-c", "tools/test.sh\necho done"))
+            ("bash", "-c", "tools/test.sh; echo done"), ("bash", "-c", "tools/test.sh\necho done"),
+            ("bash", "-c", "bash -c 'tools/test.sh'"), ("bash", "-c", "'tools/test.sh' | tail"), ("python3", "tools/test_parallel.py"),
+            ("tools/test.sh", "res://tests"), ("tools/test.sh", "res://tests/"), ("tools/test.sh", "tests"), ("tools/test.sh", "tests/"),
+            ("tools/test.sh", "res://tests/unit", "res://tests"), ("bash", "-c", "tools/test.sh 'res://tests' 2>&1"))
 
     def test_a_work_folder_may_not_run_the_full_check(self):
         for words in self.FULL:
@@ -70,11 +73,20 @@ class FullCheck(Guard):
             done = self.heavy("--plan", *words)
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn("full_test_run=1", done.stdout)
+            self.assertIn("needs=5500+1000", self.heavy("--plan", *words, GODOT_BIN=LINUX_GODOT, HEAVY_POOL="").stdout, words)
 
     def test_a_work_folder_may_run_chosen_tests(self):
         for words in (("tools/test.sh", "res://tests/unit/a.gd"), ("tools/test.sh", "tests/unit/a.gd"), ("bash", "-c", "tools/test.sh res://tests/unit 2>&1"),
-                      ("tools/godot.sh", "import"), ("bash", "my_test.sh"), ("true",)):
+                      ("tools/godot.sh", "import"), ("bash", "my_test.sh"), ("true",),
+                      ("bash", "-c", "tools/test.sh \"res://tests/unit/a.gd\""), ("bash", "-c", "tools/test.sh 'res://tests/unit/a.gd'"),
+                      ("bash", "-c", "\"tools/test.sh\" \"res://tests/unit/a.gd\"")):
             self.assertEqual(self.heavy("--plan", *words, here=self.helper).returncode, 0, words)
+
+    def test_a_path_without_res_counts_as_chosen_files(self):
+        for mb, words in ((2400, ("tools/test.sh", "tests/unit/a.gd")), (2400, ("bash", "-c", "tools/test.sh './tests/unit/a.gd'")),
+                          (2400, ("tools/test.sh", self.helper + "/tests/unit/a.gd")), (3100, ("tools/test.sh", "tests/unit/a.gd", "tests/unit/b.gd"))):
+            out = self.heavy("--plan", *words, here=self.helper, GODOT_BIN=LINUX_GODOT, HEAVY_POOL="").stdout
+            self.assertIn("needs=%d+1000 MB alone_in_folder=1 full_test_run=0" % mb, out, words)
 
 
 class Asks(Guard):
@@ -103,6 +115,24 @@ class Asks(Guard):
             with open(os.path.join(self.box, "bin", "ps"), "w") as f:
                 f.write("#!/usr/bin/env bash\necho '%s'\n" % (godot + words))
             self.assertIn("WSL %d MB" % (12000 - full_size + 1000), self.heavy("--plan", "true").stdout, words)
+
+    def test_while_a_big_game_runs(self):
+        with open(os.path.join(self.box, "bin", "tasklist.exe"), "w") as f:
+            f.write("#!/usr/bin/env bash\necho '\"BigGame.exe\",\"1\"'\n")
+        games = os.path.join(self.box, "games.txt")
+        with open(games, "w") as f:
+            f.write("BigGame\n")
+        content = ("tools/godot.sh", "headless", "--script", "res://tools/validate_content.gd")
+        for may, words in ((True, ("tools/test.sh", "res://tests/a.gd")), (True, content), (False, ("tools/godot.sh", "import")),
+                           (False, ("python3", "tools/pipeline/toon_setup.py")), (False, ("tools/test.sh", "res://a.gd", "res://b.gd")), (False, ("bash", "my_job.sh"))):
+            out = self.heavy("--plan", *words, GODOT_BIN=LINUX_GODOT, HEAVY_GAMES_FILE=games).stdout
+            self.assertIn("this may start, one at a time" if may else "this waits until it is closed", out, words)
+        # the same rule where a job really starts
+        self.assertEqual(self.heavy("true", HEAVY_GAMES_FILE=games, HEAVY_MB="2800", HEAVY_WAIT="1").returncode, 0)
+        for extra, words in (({"HEAVY_MB": "2801"}, ("true",)), ({}, ("echo", "godot.sh import"))):
+            done = self.heavy(*words, HEAVY_GAMES_FILE=games, HEAVY_WAIT="1", **extra)
+            self.assertEqual(done.returncode, 75, words)
+            self.assertIn("big game (BigGame)", done.stdout)
 
     def test_without_the_linux_godot(self):
         for needs, words in (("pool=win needs=7000+1000 MB", ("tools/verify.sh",)), ("pool=win needs=2500+1000 MB", ("tools/test.sh", "res://tests/a.gd")),
