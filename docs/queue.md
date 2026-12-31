@@ -85,7 +85,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | DONE (joined 31 December: 16 real heroes in the run with their own weapons) | Sonnet | after R1 and F1. Details below |
 | R6 Picking the squad and the difficulty for a run | RUNNING (helper-8): job 6 of docs/plans/ui-run.md | Sonnet | after R5 |
 | R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | READY | Sonnet | after R5 and R3 |
-| R8 The character shop, the item shop and the weapons screen | READY | Sonnet | after R5 and R4 |
+| R8 The character shop, the item shop and the weapons screen | RUNNING run 1 (folder check) | Sonnet | after R5 and R4 |
 | R9 Reward, run over, and the way back to the main menu | READY | Sonnet | after R5 |
 | R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
 | R11 Remove every mannequin and placeholder hero and enemy | READY | Sonnet | after R1, R2, P1 and P2; one helper, it touches many tests. Details below |
@@ -121,7 +121,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| P1 Kiana's placeholder sword and pistols replaced by real ones | RUNNING run 2 (folder check): her greatsword made in Blender from the pictures. Pistols: no free copy without a login, the owner is asked to download one | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
+| P1 Kiana's placeholder sword and pistols replaced by real ones | FOR OWNER (greatsword joined 31 Dec; the pistol waits for the owner's download) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | RUNNING (helper-10), with U4b | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | READY | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
