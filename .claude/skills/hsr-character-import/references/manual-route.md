@@ -74,7 +74,7 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
 11. **Hit marks.** One mark per hit of each move, in the clip's own (trimmed) time, in `content/clip_marks/<id>.tres`. Get candidates with `tools/anim/detect_hits.sh res://assets/characters/<id>/<id>_model.tscn imported/Ani_Skill03 --lib=res://assets/characters/<id>/<id>_imported.res --hits=2`, then check by eye with `tools/anim/sheet.sh` (`--from/--to`) before trusting them. A move with 2 hits needs 2 marks.
     - **Hero ultimates ignore marks**: the timeline `content/presentation/timelines/ultimate_template.tres` shows the number at a fixed time, about 1.7 s after the clip starts. Trim the ultimate clip so its strike is near there (Saber's ended at about 1.3 s of the trimmed clip), then check the capture.
 12. **Data checklist** (`content/characters/<id>.tres` and the moves):
-    - `max_hp` on the same scale as the other heroes. Look at Vexa (900) and Ashbrand (950) first. A tiny value like 40 means the template was never filled in.
+    - `max_hp` on the same scale as the other heroes. Look at Welt (900) and Kiana (800) first. A tiny value like 40 means the template was never filled in.
     - Marks per hit match each move's hit count.
     - Signature and support moves have clips (step 10).
     - Every number stays in `content/` (project rule); run `tools/check_magic_numbers.sh` if unsure.
