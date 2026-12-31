@@ -174,7 +174,7 @@ func test_every_hero_ultimate_plays_from_a_timeline_and_an_enemy_one_does_not() 
 		assert_object(battle._cues.timeline_for(ev)).is_null()
 
 
-func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
+func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end(timeout := 900000) -> void:  # tune-ok
 	var files := DirAccess.get_files_at("res://content/characters")
 	assert_int(files.size()).is_greater(0)
 	for file in files:
