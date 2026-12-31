@@ -238,5 +238,13 @@
   "hand_height": 0.15, "hand_chest": 0.2, "hand_side": 0.15, "hand_front": 0.15, "elbow_tight": 75, "elbow_straight": 135, "hands_close": 0.2, "hands_wide": 0.6,
   "lean_back": -8, "lean_slight": 6, "lean_lean": 15, "lean_deep": 28, "lean_flat": 42,
   "drop_bent": 0.08, "drop_deep": 0.25, "drop_kneel": 0.42, "slack": 0.05, "slack_lean": 5
+ },
+ "joints": {
+  "from": "F3, clip_check.gd: the joint limits of animate-moves/references/posing.md, measured on the finished clip. Each pair is [most allowed, broken] in degrees: over the first warns, over the second fails (a game's own unchanged clip only warns). Knees have no row there: 155 is about a deep squat (guess). elbow_turned / knee_turned: how far the upper arm or thigh is twisted when a joint folds against it (beyond the limit the skin wrings). *_backwards: how far past straight before the direction counts; up to the second number it only warns. *_across: folds off to one side by less than that, only ever a warning. sample_fps = pictures measured a second",
+  "sample_fps": 60,
+  "elbow_bent": [145, 155], "elbow_backwards": [12, 20], "elbow_turned": [120, 140], "elbow_across": [100, 360], "knee_bent": [155, 165], "knee_backwards": [12, 20], "knee_turned": [70, 100], "knee_across": [100, 360],
+  "wrist_bent": [60, 80], "shoulder_turned": [40, 50], "upper_arm_behind": [55, 70],
+  "back_forward": [60, 65], "back_back": [25, 30], "back_side": [25, 30], "back_twist": [35, 40],
+  "neck_forward": [40, 45], "neck_back": [35, 40], "neck_side": [30, 35], "neck_twist": [75, 80]
  }
 }
