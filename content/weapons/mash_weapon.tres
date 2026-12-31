@@ -9,8 +9,9 @@
 script = ExtResource("1")
 id = &"mash_weapon"
 display_name = "Round Table Shield"
-description = "The signature weapon of Mash: Mash's great shield. Class: shield and spear."
+description = "The signature weapon of Mash: her great shield. Shield and spear heroes can use it too."
 weapon_class = &"shield_spear"
+kind_name = "Shield"
 rarity = 1
 max_hp = 80
 attack = 8

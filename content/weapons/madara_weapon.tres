@@ -9,8 +9,9 @@
 script = ExtResource("1")
 id = &"madara_weapon"
 display_name = "Gunbai"
-description = "The signature weapon of Madara: Madara's war fan. Class: sword."
+description = "The signature weapon of Madara: his war fan. Sword heroes can use it too."
 weapon_class = &"sword"
+kind_name = "War Fan"
 rarity = 2
 max_hp = 80
 attack = 19
