@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# H40: brings the clips Sonic's new moves are cut from into his "imported" library. Then run h40/build.sh.
+# H40: Sonic's clips from Super Shadow's animations (Sonic World DX, super.b3d; table in ../moves_h40.md).
+# Usage (through tools/heavy.sh): pipeline/sonic/h40/import.sh [folder with super.b3d]
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
-for c in "Flip Kick:Shared_stock_Flip_Kick" "Flying Kick:Shared_stock_Flying_Kick" "Butterfly Twirl:Shared_stock_Butterfly_Twirl" "Chapa-Giratoria:Shared_stock_Chapa_Giratoria"; do
-  tools/anim/import_clip.sh sonic "assets/animations/stock/${c%%:*}.fbx" --name "${c##*:}" --no-root-motion --in-place --fit-body
+SRC="${1:-/mnt/f/Projects/gameboy/inbox/sonic/shadow_candidates/sonic_world_dx/model}"
+GLB=pipeline/sonic/work/imports/shadow_anims.glb
+mkdir -p pipeline/sonic/work/imports
+python3 -I pipeline/sonic/shadow_b3d.py "$SRC" --anims "$GLB" pipeline/sonic/h40/moves.json
+for n in Idle Hit Defeat Basic Light Heavy Ultimate; do
+  loop=(); [[ $n == Idle ]] && loop=(--loop)
+  tools/anim/import_clip.sh sonic "$GLB" --bonemap pipeline/sonic/bonemap.json --anim "Shared_shadow_$n" \
+    --name "Shared_shadow_$n" --in-place --no-clearance "${loop[@]}"
 done
-for a in Roll Jump_Start Jump_Land Sprint_Loop; do
-  tools/anim/import_clip.sh sonic assets/animations/ual1/UAL1_Standard.glb --name "Shared_ual1_$a" --bonemap tools/anim/bonemaps/ue_mannequin.json --anim "$a" --in-place --fit-body
-done
-C=imported/Shared_stock_Flip_Kick,imported/Shared_stock_Flying_Kick,imported/Shared_stock_Butterfly_Twirl,imported/Shared_stock_Chapa_Giratoria,imported/Shared_ual1_Roll,imported/Shared_ual1_Jump_Start,imported/Shared_ual1_Jump_Land,imported/Shared_ual1_Sprint_Loop
-tools/godot.sh headless --script res://pipeline/kenshiro/h40/measure.gd -- --hero=sonic --clips=$C

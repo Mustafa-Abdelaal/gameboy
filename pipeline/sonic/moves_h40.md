@@ -1,29 +1,27 @@
-# Sonic: first moves from real clips (queue row H40)
+# Sonic: moves from real clips (queue row H40)
 
-**NOT IN THE GAME.** The kick and roll clips come out broken on Sonic's skeleton: the joint check
-(`tools/anim/ready_check.sh sonic`, 2026-12-31) found knees bent the wrong way (limb twisted up to 180
-degrees), elbows backwards and the spine past 90 degrees. His skin still plays the old `custom/` moves.
-Fix how free-library clips are fitted to his short body first, then use the plan below. Draft join list
-and hit marks: `h40/joins_draft.json`, `h40/sonic_marks_draft.tres.txt`.
-
-Plan: cut and joined by `h40/joins_draft.json`; built by `h40/import.sh`, then `tools/anim/join_clips.gd` on the draft list. Sonic has no animation clips
-of his own (his downloads are models only), so these come from the free libraries. No pose typed by
-hand, no effect added, the kit did not change.
+Clips: Super Shadow's own animations from the Sonic World DX files (same body shape as Sonic), list in
+`h40/b3d_sequences.md`. How they are chained: `h40/moves.json`. Built and imported by `h40/import.sh`
+(`shadow_b3d.py --anims`, then `tools/anim/import_clip.sh` with `bonemap.json`; rotations are carried over
+relative to each rest pose). No human clip, no hand-typed pose, no added effect, the kit did not change.
 
 ## Chain lines
 
-- Basic, Homing Attack: jumps, curls into a ball, comes out with a kick, lands.
-- Light, Light Speed Dash: flying kick, flip kick, spinning kick, the hardest last.
-- Heavy, Spin Dash: rolls on the spot three times to rev up, lands.
-- Ultimate, Super Sonic: twirls in the air, curls, flies through with a kick.
+- Basic, Homing Attack: springs up, curls into a ball, comes out with a kick, lands.
+- Light, Light Speed Dash: three kicks in passing, the last one spinning in the air.
+- Heavy, Spin Dash: crouches, revs as a ball (four turns), bursts out with a flip kick, lands.
+- Ultimate, Super Sonic: somersaults up, flies through, curls, finishes with a battle kick, lands.
 
 ## Shot table (seconds are inside the new clip)
 
-| Move | New clip | Taken from | Why | Length | Hits (kit) | Contacts |
+| Move | New clip | Sequences of super.b3d | Why | Length | Hits (kit) | Contacts |
 |---|---|---|---|---|---|---|
-| Basic | `Shared_sonic_basic` | UAL1 `Jump_Start`, `Roll`; stock `Flying_Kick`; UAL1 `Jump_Land` | the only jump and curl in the libraries | about 2.2 | 1 | 1.4 |
-| Light | `Shared_sonic_light` | stock `Flying_Kick`, `Flip_Kick`, `Chapa_Giratoria` | three different moving kicks | about 1.9 | 3 | 0.25, 0.8, 1.55 |
-| Heavy | `Shared_sonic_heavy` | UAL1 `Roll` three times, `Jump_Land` | a spinning ball revving | about 2.6 | 1 | 1.8 |
-| Ultimate | `Shared_sonic_ultimate` | stock `Butterfly_Twirl`, UAL1 `Roll`, stock `Flying_Kick` | an airborne spin, then the strike | about 3.1 | 2 (all enemies) | 0.75, 2.55 |
+| Idle | `Shared_shadow_Idle` | SuperShadowIdle at half speed, looping | the only calm standing loop | 1.07 | - | - |
+| Hit | `Shared_shadow_Hit` | Damage | the file's own flinch | 0.38 | - | - |
+| Defeat | `Shared_shadow_Defeat` | Damage, Dead held | the file's own fall pose | 1.25 | - | - |
+| Basic | `Shared_shadow_Basic` | Spring, Spin x2, Kick1, Landing | jump, ball, strike, land | 1.93 | 1 | 1.24 |
+| Light | `Shared_shadow_Light` | PunchR, PunchL, CombatKick | three quick different strikes | 1.30 | 3 | 0.12, 0.53, 0.97 |
+| Heavy | `Shared_shadow_Heavy` | Landing, Spin x4, Kick, Landing | a ball revving, one big blow | 2.64 | 1 | 1.82 |
+| Ultimate | `Shared_shadow_Ultimate` | RingTrick, SuperShadowRun, Spin x2, BattleKick, Landing | Super form's own flight, then the finisher | 3.63 | 2 (all enemies) | 1.36, 2.60 |
 
-Still missing: the clips do not travel toward the enemy by themselves.
+The sideways travel of the clips is removed; Sonic stays where the battle puts him.
