@@ -110,7 +110,7 @@
  },
  "claymore": {
   "name": "Claymore Guard",
-  "stats_from": "hollow_sentinel",
+  "stats_from": "marsh_brute",
   "class": "berserker",
   "type": "physical",
   "weak": [

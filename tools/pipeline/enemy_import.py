@@ -112,6 +112,8 @@ def model(cid, entry):
     nodes = glb_nodes(rigged)
     missing = [h for h, b in bm["map"].items() if b not in nodes]
     bm["map"] = {h: b for h, b in bm["map"].items() if b in nodes}
+    if "Neck" not in bm["map"] and "Neck1_M" in nodes:  # the Borisin have two neck bones
+        bm["map"]["Neck"] = "Neck1_M"
     bm.update(name=cid, checked=True, about="Welt's map (same Star Rail bone names), only the bones this model has.")
     for need in ("Hips", "LeftUpperArm", "RightUpperArm", "LeftUpperLeg", "RightUpperLeg"):
         if need not in bm["map"]:

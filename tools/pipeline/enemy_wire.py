@@ -18,11 +18,13 @@ def ext(c):
 
 def edit(path, first_wave_hard=None, run=False):
     s = open(os.path.join(ROOT, path)).read()
-    lines = [ext(c) for c in normal + hard + bosses]
-    s = s.replace(ext(OLD[0]), "\n".join(lines))
-    for c in OLD[1:]:
+    # takes out the placeholders and whatever an earlier run of this script put in, so it can be run again
+    names = OLD + normal + hard + bosses
+    for c in names:
         s = s.replace(ext(c) + "\n", "")
     s = re.sub(r'\[ext_resource [^\n]*id="e_time_eater"\]\n', "", s)
+    at = s.index('[ext_resource type="Resource" path="res://content/enemies/flame_reaver.tres"')
+    s = s[:at] + "".join(ext(c) + "\n" for c in normal + hard + bosses) + s[at:]
     rows = []
     for i, c in enumerate(normal + hard):
         wave = 1
@@ -30,8 +32,10 @@ def edit(path, first_wave_hard=None, run=False):
             wave = 5 if c in hard else (3 if i % 3 == 2 else 1)
         rows.append('[sub_resource type="Resource" id="row_%s"]\nscript = ExtResource("rowS")\n'
                     'enemy = ExtResource("e_%s")\nfirst_wave = %d\nweight = 1.0\n' % (c, c, wave))
-    block = re.compile(r'(\[sub_resource type="Resource" id="row_(?:%s)"\]\n(?:[^\[\n][^\n]*\n)+\n)+' % "|".join(OLD))
-    s = block.sub(lambda m: "\n".join(rows) + "\n", s, count=1)
+    block = re.compile(r'\[sub_resource type="Resource" id="row_(?:%s)"\]\n(?:[^\[\n][^\n]*\n)+\n' % "|".join(names))
+    first = block.search(s).start()
+    s = block.sub("", s)
+    s = s[:first] + "".join(r + "\n" for r in rows) + s[first:]
     s = re.sub(r'pool = Array\[ExtResource\("rowS"\)\]\(\[[^\n]*\]\)', 'pool = Array[ExtResource("rowS")]([%s])'
                % ", ".join('SubResource("row_%s")' % c for c in normal + hard), s)
     boss_list = ", ".join(['ExtResource("e_tyrant")'] + ['ExtResource("e_%s")' % c for c in bosses])
@@ -42,12 +46,17 @@ def edit(path, first_wave_hard=None, run=False):
 
 edit("content/run/run.tres", run=True)
 edit("content/endless/endless.tres")
-for path, swap in (("content/encounters/bog_ambush.tres", {"mire_gnawer": "silvermane_soldier", "hollow_sentinel": "automaton_grizzly"}),
-                   ("content/encounters/five_enemies.tres", {"mire_gnawer": "lycan", "bog_spitter": "silvermane_gunner",
-                                                             "hollow_sentinel": "silvermane_soldier", "marsh_brute": "automaton_grizzly"})):
+# for each placeholder, the first of these that has been imported takes its place
+for path, swap in (("content/encounters/bog_ambush.tres", {"mire_gnawer": ["silvermane_soldier"],
+                                                           "hollow_sentinel": ["automaton_grizzly", "claymore"]}),
+                   ("content/encounters/five_enemies.tres", {"mire_gnawer": ["lycan", "aml_minion03"],
+                                                             "bog_spitter": ["silvermane_gunner", "aml_minion02"],
+                                                             "hollow_sentinel": ["silvermane_soldier"],
+                                                             "marsh_brute": ["automaton_grizzly", "claymore"]})):
     s = open(os.path.join(ROOT, path)).read()
-    for old, new in swap.items():
-        if new in have:
+    for old, options in swap.items():
+        new = next((c for c in options if c in have or c.startswith("aml_minion")), None)
+        if new:
             s = s.replace("res://content/enemies/%s.tres" % old, "res://content/enemies/%s.tres" % new)
     open(os.path.join(ROOT, path), "w").write(s)
     print("wired", path)

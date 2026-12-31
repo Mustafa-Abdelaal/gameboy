@@ -11,12 +11,11 @@
 [ext_resource type="Resource" path="res://content/characters/archer.tres" id="c_archer"]
 [ext_resource type="Resource" path="res://content/characters/mydei.tres" id="c_mydei"]
 [ext_resource type="Resource" path="res://content/characters/saber.tres" id="c_saber"]
-[ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="e_mire_gnawer"]
-[ext_resource type="Resource" path="res://content/enemies/hollow_sentinel.tres" id="e_hollow_sentinel"]
-[ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="e_bog_spitter"]
-[ext_resource type="Resource" path="res://content/enemies/marsh_brute.tres" id="e_marsh_brute"]
+[ext_resource type="Resource" path="res://content/enemies/aml_minion02.tres" id="e_aml_minion02"]
+[ext_resource type="Resource" path="res://content/enemies/aml_minion03.tres" id="e_aml_minion03"]
+[ext_resource type="Resource" path="res://content/enemies/silvermane_soldier.tres" id="e_silvermane_soldier"]
+[ext_resource type="Resource" path="res://content/enemies/claymore.tres" id="e_claymore"]
 [ext_resource type="Resource" path="res://content/enemies/flame_reaver.tres" id="e_tyrant"]
-[ext_resource type="Resource" path="res://content/enemies/time_eater.tres" id="e_time_eater"]
 [ext_resource type="Script" path="res://game/content_types/stage_data.gd" id="stS"]
 [ext_resource type="Resource" path="res://content/stages/marsh.tres" id="st_marsh"]
 [ext_resource type="Resource" path="res://content/stages/ruins.tres" id="st_ruins"]
@@ -117,27 +116,27 @@ defense = 55
 speed = 100
 max_energy = 120
 
-[sub_resource type="Resource" id="row_mire_gnawer"]
+[sub_resource type="Resource" id="row_aml_minion02"]
 script = ExtResource("rowS")
-enemy = ExtResource("e_mire_gnawer")
+enemy = ExtResource("e_aml_minion02")
 first_wave = 1
 weight = 1.0
 
-[sub_resource type="Resource" id="row_hollow_sentinel"]
+[sub_resource type="Resource" id="row_aml_minion03"]
 script = ExtResource("rowS")
-enemy = ExtResource("e_hollow_sentinel")
+enemy = ExtResource("e_aml_minion03")
 first_wave = 1
 weight = 1.0
 
-[sub_resource type="Resource" id="row_bog_spitter"]
+[sub_resource type="Resource" id="row_silvermane_soldier"]
 script = ExtResource("rowS")
-enemy = ExtResource("e_bog_spitter")
+enemy = ExtResource("e_silvermane_soldier")
 first_wave = 3
 weight = 1.0
 
-[sub_resource type="Resource" id="row_marsh_brute"]
+[sub_resource type="Resource" id="row_claymore"]
 script = ExtResource("rowS")
-enemy = ExtResource("e_marsh_brute")
+enemy = ExtResource("e_claymore")
 first_wave = 5
 weight = 1.0
 
@@ -185,11 +184,11 @@ enemy_step_layers = 15
 enemy_cap = 6
 hard_hp_mult = 1.9
 hard_attack_mult = 1.5
-bosses = Array[ExtResource("enemyS")]([ExtResource("e_tyrant"), ExtResource("e_time_eater")])
+bosses = Array[ExtResource("enemyS")]([ExtResource("e_tyrant")])
 boss_hp_mult = 5.2
 boss_attack_mult = 2.6
 boss_escorts = 0
-pool = Array[ExtResource("rowS")]([SubResource("row_mire_gnawer"), SubResource("row_hollow_sentinel"), SubResource("row_bog_spitter"), SubResource("row_marsh_brute")])
+pool = Array[ExtResource("rowS")]([SubResource("row_aml_minion02"), SubResource("row_aml_minion03"), SubResource("row_silvermane_soldier"), SubResource("row_claymore")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
 weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_mydei"), ExtResource("w_orrin"), ExtResource("w_saber"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra")])

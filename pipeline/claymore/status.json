@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 05:22:52",
+      "seconds": 0.7,
+      "outputs": [
+        "pipeline/claymore/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 05:23:19",
+      "seconds": 26.0,
+      "outputs": [
+        "pipeline/claymore/work/inspect.json",
+        "pipeline/claymore/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 05:23:22",
+      "seconds": 3.2,
+      "outputs": [
+        "pipeline/claymore/work/claymore_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 05:24:21",
+      "seconds": 56.9,
+      "outputs": [
+        "assets/characters/claymore/claymore.glb",
+        "assets/characters/claymore/claymore.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 05:27:36",
+      "seconds": 0.1,
+      "outputs": [
+        "assets/characters/claymore/claymore_model.tscn"
+      ]
+    }
+  }
+}
