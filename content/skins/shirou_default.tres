@@ -36,7 +36,8 @@ move_anims = {
 &"shirou_reinforced_basic": [&"custom/Shirou_Basic_ReinforcedPipe"],
 &"shirou_trace_on": [&"custom/Shirou_Basic_TraceOn"],
 &"shirou_rho_aias": [&"custom/Shirou_Basic_TraceOn"],
-&"shirou_ultimate": [&"custom/Shirou_Ultimate_UnlimitedBladeWorks"]
+&"shirou_ultimate": [&"custom/Shirou_Ultimate_UnlimitedBladeWorks"],
+&"shirou_signature": [&"custom/Shirou_Light_TraceAgain"]
 }
 toon_preset = ExtResource("style_toon")
 moments = {

@@ -20,6 +20,7 @@ combat_type = &"magical"
 weapon_class = &"catalyst"
 display_name = "Mora Thistle"
 description = "A leech fighter in dark green. Heals herself by fighting."
+pending_roster = true
 max_hp = 1000
 attack = 130
 defense = 65

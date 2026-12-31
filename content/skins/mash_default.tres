@@ -31,7 +31,8 @@ move_anims = {
 &"mash_basic": [&"custom/Mash_Basic_ShieldStrike"],
 &"mash_light": [&"custom/Mash_Light_CombatTechnique"],
 &"mash_heavy": [&"custom/Mash_Heavy_GuardiansProtection"],
-&"mash_ultimate": [&"custom/Mash_Ultimate_Camelot"]
+&"mash_ultimate": [&"custom/Mash_Ultimate_Camelot"],
+&"mash_signature": [&"custom/Mash_Heavy_ShieldSlam"]
 }
 timelines = {
 &"mash_ultimate": ExtResource("tl_ult"),
@@ -41,6 +42,7 @@ timelines = {
 }
 skirt_physics = ExtResource("cloth")
 moments = {
+&"ready": &"imported/Shared_mydei_victory",
 &"heavy_hit": &"imported/Shared_mydei_heavy_hit",
 &"stagger_start": &"imported/Shared_mydei_stagger_start",
 &"stagger_loop": &"imported/Shared_mydei_stagger_loop",

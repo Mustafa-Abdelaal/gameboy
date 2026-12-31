@@ -7,6 +7,9 @@ const TIMEOUT_MS := 30000  # tune-ok
 
 func after_test() -> void:
 	Engine.time_scale = 1.0
+	RunSetup.squad.clear()
+	RunSetup.back_row.clear()
+	RunSetup.support.clear()
 
 
 func _battle() -> Node3D:
@@ -32,6 +35,12 @@ func _key(battle: Node3D, code: Key) -> void:
 	event.keycode = code
 	event.pressed = true
 	battle._unhandled_input(event)
+
+
+## Kiana is the one run hero whose ultimate asks for a target; the default squad has her in the back row.
+func _battle_with_a_picked_ultimate() -> Node3D:
+	RunSetup.squad.assign([Content.registry.character(&"kiana"), Content.registry.character(&"welt")])
+	return await _battle()
 
 
 ## Fills `unit`'s energy so its ultimate can be called.
@@ -111,7 +120,7 @@ func test_an_ally_move_lights_up_allies_and_starts_on_the_most_hurt() -> void:
 
 
 func test_an_ultimate_asks_for_its_target_and_can_be_taken_back() -> void:
-	var battle: Node3D = await _battle()
+	var battle: Node3D = await _battle_with_a_picked_ultimate()
 	var hero := _front_hero_with_ult(battle, true)
 	_ready_ult(battle, hero)
 	_key(battle, _number(hero))
@@ -126,7 +135,7 @@ func test_an_ultimate_asks_for_its_target_and_can_be_taken_back() -> void:
 
 
 func test_the_numpad_calls_an_ultimate_and_space_fires_it_on_the_picked_target() -> void:
-	var battle: Node3D = await _battle()
+	var battle: Node3D = await _battle_with_a_picked_ultimate()
 	var hero := _front_hero_with_ult(battle, true)
 	_ready_ult(battle, hero)
 	_key(battle, (KEY_KP_1 + hero.slot) as Key)
@@ -141,7 +150,7 @@ func test_the_numpad_calls_an_ultimate_and_space_fires_it_on_the_picked_target()
 
 
 func test_an_ultimate_called_during_a_move_is_aimed_when_the_queue_reaches_it() -> void:
-	var battle: Node3D = await _battle()
+	var battle: Node3D = await _battle_with_a_picked_ultimate()
 	var hero := _front_hero_with_ult(battle, true)
 	_ready_ult(battle, hero)
 	_key(battle, KEY_SPACE)  # the basic starts playing

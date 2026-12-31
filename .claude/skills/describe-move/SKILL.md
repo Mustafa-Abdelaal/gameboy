@@ -102,6 +102,14 @@ are the owner's: change none of the idea.
 
 ## 3. Study what he named
 
+**First list the hero's own animation files**, so a real one is not passed over: `pipeline/<id>/clips_all.md` (a Star Rail hero;
+how: `hsr-character-import`), the model and animation packs in `inbox/`, the index of all clips once it exists
+(`tools/anim/find_clip.sh`), and the mod-site scout's list once it exists (`reports/morning/<date>/mod_scout/index.html`).
+
+A reference picture shows **the hero's own body from a matching angle**, and every sheet that puts ours beside the reference has a
+**body row** (head, elbows, feet) at matching moments: Jotaro's sheet showed his stand (the ghost that fights for him) and Madara's
+had no row for his head.
+
 - **A Star Rail character:** real motion we can measure. Look for the clip with `find` (section 5), or bring it
   in with the `hsr-export` skill.
 - **Another 3D game:** good video for timing and poses. How:
@@ -126,9 +134,11 @@ Save it as `pipeline/<id>/forms/<Name>.form.md`, with the name `<Hero>_<Kind>_<S
 5. **Contacts, places,** then the prop, effects, camera and loose parts. The enemy stands 11.5 m away in battle: `G`
    rows start and end with hero x 0.0, enemy x 11.5 (older forms say 6.3: copy their timing only). `wire` writes
    `for 11.5` in the timeline itself; never type it. Getting there: "Covering ground" below. Effects are names from the shelf, never numbers of your
-   own. No file in `content/presentation/fx_presets/`: mark it `(missing)`.
+   own. No file in `content/presentation/fx_presets/`: mark it `(missing)`. **Hit effects come off the enemy where it was hit**, never
+   in open air: an effect drawn anywhere else looks random.
 6. **Source clip**, the last field of each `A` row: empty for `ready`, `settle`, `home` and `vanish`. Else a
-   clip name, "recipe" (only for a hand gesture), or empty when `find` should choose.
+   clip name, "recipe" (poses typed by hand), or empty when `find` should choose. **"recipe" only where no clip has the action, and only
+   for Welt, Madara, Archer and Alice**: other heroes use real animation files, because hand-made moves cost the most.
 7. **Gestures.** A recipe beat needs a gesture word from [gestures](../animate-moves/references/gestures.md) in its
    pose sentence ("lobs", "claps once", "tips her hat"). Name the side when both hands act: "taps it off the left
    fingertips into the open right palm".
@@ -245,12 +255,12 @@ tools/anim/move.sh <id> find pipeline/<id>/forms/<Name>.form.md
   and run `find`. They still touch end to start and use allowed words. `form` and `plan` need the whole form.
 - Not sure a clip fits? `tools/anim/move.sh <id> show <clip>` makes a picture of it on this hero and leaves nothing behind.
 - Read the `GESTURE` lines: is that what you meant for each hand? `FAIL gesture missing` names the two nearest: use
-  their words, or ask the main session for a new pose. Never pass such a form on.
+  their words, or, where a recipe is allowed (section 4, point 6), ask the main session for a new pose. Never pass such a form on.
 - Read `What the viewer sees` aloud at its seconds. Lost anywhere? So is the player.
 - Fix until there is no `FAIL`. Each `WARN`: fix it, or know why you keep it.
 - `find` says `NOTHING FITS` for a beat: first try a neighbour verb, way or height that still reads the
-  same, at most two such changes per beat. Then a recipe if it is a hand gesture. Else tell the owner that
-  motion is missing. Known gap: open-hand swipes while running (stop first, then swipe).
+  same, at most two such changes per beat. Then a recipe, if it is a hand gesture and the hero may have one (section 4, point 6). Else
+  tell the owner that motion is missing. Known gap: open-hand swipes while running (stop first, then swipe).
 - Read the pose sentences alone, as a stranger. Can you act it out without guessing? If not, rewrite.
 
 ## 6. Build what is missing
