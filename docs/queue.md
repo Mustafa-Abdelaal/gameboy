@@ -84,7 +84,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | DONE (joined 31 December) | Sonnet | can start at once with the list; building after R1. Details below |
 | R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | DONE (joined 31 December: 16 real heroes in the run with their own weapons) | Sonnet | after R1 and F1. Details below |
 | R6 Picking the squad and the difficulty for a run | RUNNING (helper-8): job 6 of docs/plans/ui-run.md | Sonnet | after R5 |
-| R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | RUNNING run 1 (helper-5, with R9's unjoined work merged in) | Sonnet | after R5 and R3 |
+| R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | RUNNING (helper-5: built and committed, 17 tests pass; waits for its first pictures, then join) | Sonnet | after R5 and R3 |
 | R8 The character shop, the item shop and the weapons screen | RUNNING run 1 (folder check) | Sonnet | after R5 and R4 |
 | R9 Reward, run over, and the way back to the main menu | RUNNING run 1 (helper-15) | Sonnet | after R5 |
 | R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
@@ -122,7 +122,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | Item | State | Model | Needs |
 |---|---|---|---|
 | P1 Kiana's placeholder sword and pistols replaced by real ones | FOR OWNER (greatsword joined 31 Dec; the pistol waits for the owner's download) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
-| P2 A hero without a body is hidden from the menus instead of shown as a mannequin | RUNNING (helper-10), with U4b | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
+| P2 A hero without a body is hidden from the menus instead of shown as a mannequin | RUNNING (helper-10: built, with U4b and Sonic's pictures; waits for tests and screen pictures, then join) | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | RUNNING run 1 (helper-12) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
 ### Details for the 31 December rows
