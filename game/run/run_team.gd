@@ -11,6 +11,7 @@ extends RefCounted
 ##                                          copy of the next rank (any mix of bench and board); returns
 ##                                          how many merges happened. Run it after every new copy.
 ##                                          Weapons of merged-away copies are appended to `returned_weapons`.
+##   team.merges_at_once(id) -> bool        true when one more rank-1 copy of this character would merge
 ##   team.auto_arrange()                    fills free board slots from the bench with sensible heroes, up to `limit`
 ##   team.all_heroes() / team.count_of(id, rank)
 
@@ -33,6 +34,11 @@ func _init(run_config: RunConfig) -> void:
 ## Puts a new copy on the bench. False when the bench is full.
 func add_to_bench(hero: OwnedHero) -> bool:
 	return bench.add(hero) >= 0
+
+
+## True when a new rank-1 copy of this character would merge the moment it arrives.
+func merges_at_once(character_id: StringName) -> bool:
+	return count_of(character_id, 1) >= _config.merge_copies - 1
 
 
 ## Puts a new copy straight on the board (start of a run), or on the bench when no board slot fits.

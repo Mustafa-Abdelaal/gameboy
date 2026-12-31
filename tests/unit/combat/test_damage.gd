@@ -74,8 +74,8 @@ func test_minimum_damage_applies() -> void:
 
 func test_tweak_hero_attack_in_data_raises_damage() -> void:
 	# The owner's workflow: change a number in the data, no code change.
-	var shipped: CharacterData = load("res://content/characters/ashbrand.tres")
-	var foe: EnemyData = load("res://content/enemies/mire_gnawer.tres")
+	var shipped: CharacterData = load("res://content/characters/saber.tres")
+	var foe: EnemyData = load("res://content/enemies/automaton_grizzly.tres")  # slower than Saber, so she acts first, and nothing cuts the damage
 	var b := F.balance()
 	var before := _first_hit(shipped, foe, b).amount
 	var tweaked := shipped.duplicate() as CharacterData

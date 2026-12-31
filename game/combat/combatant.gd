@@ -5,7 +5,7 @@ extends RefCounted
 
 enum Team { PARTY, ENEMY }
 
-## Unique within one battle, for example "party_0_ashbrand". Stable for the
+## Unique within one battle, for example "party_0_saber". Stable for the
 ## whole battle, so the scene can map it to its model node.
 var key: String
 var team: Team

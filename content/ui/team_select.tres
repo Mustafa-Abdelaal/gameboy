@@ -2,12 +2,10 @@
 
 [ext_resource type="Script" path="res://game/content_types/team_select_config.gd" id="1_script"]
 [ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="2_font"]
-[ext_resource type="PackedScene" path="res://assets/characters/mannequin/hero_model.tscn" id="3_dummy"]
 
 [resource]
 script = ExtResource("1_script")
 font = ExtResource("2_font")
-dummy_models = Array[PackedScene]([ExtResource("3_dummy")])
 panel_color = Color(0.055, 0.071, 0.102, 0.92)
 panel_border = Color(0.62, 0.8, 0.95, 0.45)
 panel_border_width = 0

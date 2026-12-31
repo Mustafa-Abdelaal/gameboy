@@ -8,7 +8,7 @@ extends RefCounted
 ##
 ##   var registry := ContentRegistry.new()
 ##   registry.load_all()
-##   var hero := registry.character(&"ashbrand")
+##   var hero := registry.character(&"saber")
 ##
 ## The game shares one registry through the `Content` autoload.
 

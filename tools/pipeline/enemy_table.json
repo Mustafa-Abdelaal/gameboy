@@ -1,7 +1,7 @@
 {
  "silvermane_soldier": {
   "name": "Silvermane Soldier",
-  "stats_from": "hollow_sentinel",
+  "stats_from": "silvermane_soldier",
   "class": "shielder",
   "type": "physical",
   "weak": [
@@ -20,7 +20,7 @@
  },
  "silvermane_gunner": {
   "name": "Silvermane Cannoneer",
-  "stats_from": "bog_spitter",
+  "stats_from": "silvermane_gunner",
   "class": "archer",
   "type": "magical",
   "weak": [
@@ -35,7 +35,7 @@
  },
  "silvermane_lieutenant": {
   "name": "Silvermane Lieutenant",
-  "stats_from": "hollow_sentinel",
+  "stats_from": "silvermane_soldier",
   "class": "lancer",
   "type": "physical",
   "weak": [
@@ -50,7 +50,7 @@
  },
  "automaton_beetle": {
   "name": "Automaton Beetle",
-  "stats_from": "mire_gnawer",
+  "stats": {"max_hp": 500, "attack": 90, "defense": 30, "speed": 95},
   "class": "assassin",
   "type": "physical",
   "weak": [
@@ -65,7 +65,7 @@
  },
  "automaton_spider": {
   "name": "Automaton Spider",
-  "stats_from": "mire_gnawer",
+  "stats": {"max_hp": 500, "attack": 90, "defense": 30, "speed": 95},
   "class": "assassin",
   "type": "physical",
   "weak": [
@@ -80,7 +80,7 @@
  },
  "aml_minion01": {
   "name": "Voidranger: Eliminator",
-  "stats_from": "mire_gnawer",
+  "stats": {"max_hp": 500, "attack": 90, "defense": 30, "speed": 95},
   "class": "rider",
   "type": "physical",
   "weak": [
@@ -95,7 +95,7 @@
  },
  "sw_minion01": {
   "name": "Mara Spawn",
-  "stats_from": "mire_gnawer",
+  "stats": {"max_hp": 500, "attack": 90, "defense": 30, "speed": 95},
   "class": "assassin",
   "type": "physical",
   "weak": [
@@ -110,7 +110,7 @@
  },
  "claymore": {
   "name": "Claymore Guard",
-  "stats_from": "marsh_brute",
+  "stats_from": "automaton_grizzly",
   "class": "berserker",
   "type": "physical",
   "weak": [
@@ -125,7 +125,7 @@
  },
  "lycan": {
   "name": "Borisin Hunter",
-  "stats_from": "bog_spitter",
+  "stats_from": "silvermane_gunner",
   "class": "assassin",
   "type": "physical",
   "weak": [
@@ -140,7 +140,7 @@
  },
  "dream_figure": {
   "name": "Dreamland Figure",
-  "stats_from": "bog_spitter",
+  "stats_from": "silvermane_gunner",
   "class": "caster",
   "type": "magical",
   "weak": [
@@ -155,7 +155,7 @@
  },
  "xp_minion01": {
   "name": "Stray Construct",
-  "stats_from": "mire_gnawer",
+  "stats": {"max_hp": 500, "attack": 90, "defense": 30, "speed": 95},
   "class": "assassin",
   "type": "physical",
   "weak": [
@@ -170,7 +170,7 @@
  },
  "snakeman": {
   "name": "Snake Warrior",
-  "stats_from": "hollow_sentinel",
+  "stats_from": "silvermane_soldier",
   "class": "lancer",
   "type": "physical",
   "weak": [
@@ -185,7 +185,7 @@
  },
  "automaton_grizzly": {
   "name": "Automaton Grizzly",
-  "stats_from": "marsh_brute",
+  "stats_from": "automaton_grizzly",
   "class": "rider",
   "type": "physical",
   "weak": [
@@ -201,7 +201,7 @@
  },
  "aml_elite01": {
   "name": "Voidranger: Trampler",
-  "stats_from": "marsh_brute",
+  "stats_from": "automaton_grizzly",
   "class": "lancer",
   "type": "physical",
   "weak": [
@@ -217,7 +217,7 @@
  },
  "lycan_king": {
   "name": "Borisin Chieftain",
-  "stats_from": "marsh_brute",
+  "stats_from": "automaton_grizzly",
   "class": "berserker",
   "type": "physical",
   "weak": [
@@ -234,7 +234,7 @@
  "cocolia": {"model_scale": 0.45, 
   "body_split": [[0, "Monster_W1_CocoliaP2_00_Body2_Color.png"], [6496, "Monster_W1_CocoliaP2_00_Body1_Color.png"], [24880, "Monster_W1_CocoliaP2_00_Body2_Color.png"], [35418, "Monster_W1_CocoliaP2_00_Body1_Color.png"]],
   "name": "Cocolia, Mother of Deception",
-  "stats_from": "hollow_tyrant",
+  "stats_from": "cocolia",
   "class": "caster",
   "type": "magical",
   "weak": [
@@ -253,7 +253,7 @@
  },
  "sam": {
   "name": "SAM",
-  "stats_from": "hollow_tyrant",
+  "stats_from": "cocolia",
   "class": "berserker",
   "type": "magical",
   "weak": [
@@ -273,7 +273,7 @@
  "aml_boss": {"model_scale": 0.14, 
   "body_split": [[0, "Monster_AML_Boss_00_01_Color.png"], [12012, "Monster_AML_Boss_00_03_Color.png"], [23351, "Monster_AML_Boss_00_04_Color.png"], [24778, "Monster_AML_Boss_00_02_Color.png"]],
   "name": "Voidranger: Overlord",
-  "stats_from": "hollow_tyrant",
+  "stats_from": "cocolia",
   "class": "berserker",
   "type": "physical",
   "weak": [

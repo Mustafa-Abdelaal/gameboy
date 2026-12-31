@@ -102,7 +102,7 @@ func test_the_blink_runs_on_a_chosen_face() -> void:
 
 
 func test_a_body_without_a_moving_face_takes_the_cue_quietly() -> void:
-	var view := _view("ashbrand")
+	var view := _view("kiana")  # a hero with no face data of her own
 	assert_object(view._face).is_null()
 	assert_bool(view.hold_face(&"grin")).is_true()
 	view.end_body_cues()
