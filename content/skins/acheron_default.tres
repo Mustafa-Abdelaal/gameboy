@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/acheron_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/acheron_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="style"]
+[ext_resource type="Texture2D" path="res://assets/icons/acheron.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -14,6 +15,8 @@ id = &"acheron_default"
 display_name = "Acheron (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.36, 0.51, 0.18, 0.18)
 effect_style = ExtResource("style")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"

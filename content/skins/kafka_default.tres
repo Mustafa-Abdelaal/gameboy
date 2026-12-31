@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://content/presentation/kafka_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/kafka_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_magenta.tres" id="style"]
+[ext_resource type="Texture2D" path="res://assets/icons/kafka.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -14,6 +15,8 @@ id = &"kafka_default"
 display_name = "Kafka (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.38, 0.53, 0.16, 0.17)
 effect_style = ExtResource("style")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
