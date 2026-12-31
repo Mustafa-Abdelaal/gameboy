@@ -3,6 +3,58 @@
 > **Read this first.** Rows of the work list (`docs/queue.md`) that are DONE, under the same headings, newest first.
 > Rows with no time written come after the timed ones. Details paragraphs stayed in `docs/queue.md`.
 
+## Moved on 31 December about 22:40: DONE and CLOSED rows
+
+From "Fixes and setup (these go first)":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| L46 Stale docs from rule sweep | CLOSED (merged into L27) | Sonnet | Stale docs and skill: done with L27. |
+| T6 Two rule questions | CLOSED (both answered by the owner) | Sonnet | Owner: stunned ultimate "no, same rule for enemies"; full bench merge buy "sure". Notes: `docs/queue-notes/T6.md` |
+| BR6 Stacking same-name effects | CLOSED (owner: no caps) | Opus | Owner: "I don't like capping things as I really love wacky combos". Slows, Shocks, Knots keep adding up. Notes: `docs/queue-notes/BR6.md` |
+
+From "The run":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| EC4 Sell price | CLOSED | Sonnet | Owner: "keep selling same price as cost for now". No change. Notes: `docs/queue-notes/EC4.md` |
+| EC8 Heroes at level 10 | CLOSED | Haiku | Owner: the game stays at 12 plus 2; 14 at most. |
+
+From "Heroes in bulk":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| H30 Mod-site scout | DONE for Madara | Haiku (a helper with web search) | Madara packs downloaded; other links are the owner's clicks. Notes: `docs/queue-notes/H30.md` |
+| H57 Kushina | CLOSED (owner skipped) | none | Kushina has no body model. Owner: "skip her, she's not a big/fan-favorite anyways". |
+| PW1 Welt's heavy | CLOSED (owner: leave it) | Sonnet | Owner: "if it looks good I'd say leave it" (balance later). Notes: `docs/queue-notes/PW1.md` |
+
+From "Golden four polish":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| MC10 Madara signature fire | CLOSED (same move as MC14) | Sonnet | A fire breath does not show Limbo. Notes: `docs/queue-notes/MC10.md` |
+| GW1 Madara ultimate round 3 | CLOSED (owner: good enough for now) | Opus | Madara's ultimate, third round. Owner: "I say they're good enough for now". Notes: `docs/queue-notes/GW1.md` |
+| GW2 Welt ultimate round 3 | CLOSED (owner: good enough for now) | Opus | Welt's ultimate, third round. Owner: "I say they're good enough for now". |
+| GW3 Archer light swords | CLOSED (same work as G5) | Opus | Archer's light: close with G5. Notes: `docs/queue-notes/GW3.md` |
+| GW4 Madara basic, entrance | CLOSED (covered by MC1, MC4 and MC7) | Opus for the basic, Sonnet for the entrance | Madara's real clips: covered by MC1, MC4, MC7. |
+| GW5 Madara light, Alice arms | CLOSED (in G3) | Sonnet | Madara's light and Alice's arms: now in G3. |
+| GW7 Madara heavy finish | CLOSED (in MC3) | Opus | Now MC3. |
+| TX1 Real health and attack | CLOSED (in R13) | Sonnet | Team screen shows real health and attack: built in R13. Notes: `docs/queue-notes/TX1.md` |
+| TX3 Hero move texts | CLOSED (TX7 did Phainon and Gilgamesh; Kiana is TX10) | Sonnet | Texts for Kiana, Phainon, Gilgamesh. Notes: `docs/queue-notes/TX3.md` |
+| TX6 One-hit heavies | CLOSED (owner: not a rule) | Sonnet | Owner: "not really... it's a best practice not a rule (like Madara heavy for example)". Only Archer's heavy changes (G7). Notes: `docs/queue-notes/TX6.md` |
+
+From "Game polish":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| P12 No "PLACEHOLDER" text | CLOSED (same work as TX3) | Haiku | Placeholder texts: same as TX3. |
+
+From "Look and feel":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| LF21 Late hit sounds land on time | DONE 22:25 (shows after the next main import) | Sonnet | All 9 fixed: 8 trimmed copies, Saber 0.05 s wait removed. 23 late swings left for your ears. |
+
 ## New on 31 December, 13:15: the demo day shift. Start here
 
 | Row | Folder | Helper and model |

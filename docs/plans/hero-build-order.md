@@ -135,7 +135,7 @@ For all seven: have model, clips and weapon **not yet** (the 21:30 export failed
 
 Albedo, Alhaitham, Arlecchino, Bennett, Candace, Cyno, Furina, Klee, Mavuika, Nahida, Navia, Neuvillette, Skirk, Tartaglia, Xiao, Varka, Yae Miko, Zhongli, Anastasya.
 
-- Have: nothing exported, no kit plans. The game is installed.
+- Have: nothing exported, kit plans for all 19 are written in `docs/research/2026-12-31/genshin-kits/` (22:35). The game is installed.
 - Route: Genshin converter, then one import each. Sonnet.
 - Blocked by: the converter above, and a list of which names are in the game (about 85 minutes of running; Haiku can do it and it can start now). Not running.
 - Done when: as above, per hero.
@@ -199,7 +199,7 @@ Start only after group 1. Same order rule.
 
 | Hero | Route | What blocks it |
 |---|---|---|
-| Blade | Star Rail import (`ren`, exported with clips) | owner's order; no kit plan in `hsr-kits/` |
+| Blade | Star Rail import (`ren`, exported with clips) | owner's order; kit plan written: `hsr-kits/ren.md` (22:38) |
 | Blade, second version | Star Rail import (`mortenaxblade`) | not exported, no kit |
 | Black Swan | Star Rail import (`blackswan`) | not exported, no kit |
 | Feixiao | Star Rail import (`feixiao`) | not exported, no kit |
