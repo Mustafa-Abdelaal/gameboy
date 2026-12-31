@@ -56,6 +56,17 @@ def game_clips(cid, root=ROOT):
     return unchanged
 
 
+def played(cid):
+    """The clips named by any skin that wears this model (one hero's skins can use several models)."""
+    out = set()
+    for path in glob.glob(os.path.join(ROOT, "content", "skins", "*.tres")):
+        with open(path, encoding="utf-8") as f:
+            said = f.read()
+        if "/%s_model.tscn\"" % cid in said:
+            out |= set(re.findall(r'&"((?:imported|custom|stock)/[^"]+)"', said))
+    return out
+
+
 def measure(cid, clips=None, lib=None, run=None):
     """-> [{"clip", "length", "faults"}], or None and the last lines Godot said. run: ready_check's godot()."""
     args = ["--script", "res://tools/anim/clip_check.gd", "--", "--id=" + cid]

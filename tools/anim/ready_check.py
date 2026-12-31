@@ -261,7 +261,7 @@ def main(argv):
     if clips is None:
         res("WARN", "joint limits", "not checked: " + err[-200:])
     else:
-        for row in clip_check.ready_rows(cid, {c for _, c, _ in slots}, clips):
+        for row in clip_check.ready_rows(cid, {c for _, c, _ in slots} | clip_check.played(cid), clips):
             res(*row)
     # 5. hit marks
     own = parse_marks(os.path.join(ROOT, "content", "clip_marks", cid + ".tres"))

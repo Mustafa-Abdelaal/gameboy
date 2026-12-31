@@ -7,7 +7,6 @@
 import glob
 import json
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,17 +40,6 @@ def heroes():
     return sorted(found)
 
 
-def played(cid):
-    """The clips named by any skin that wears this model (one hero's skins can use several models)."""
-    out = set()
-    for path in glob.glob(os.path.join(ROOT, "content", "skins", "*.tres")):
-        with open(path, encoding="utf-8") as f:
-            said = f.read()
-        if "/%s_model.tscn\"" % cid in said:
-            out |= set(re.findall(r'&"((?:imported|custom|stock)/[^"]+)"', said))
-    return out
-
-
 def text(data):
     """data: {hero: the clips clip_check.measure gave, or a string saying why it could not}"""
     rows, parts, missed = [], [], []
@@ -59,7 +47,7 @@ def text(data):
         if isinstance(clips, str):
             missed.append("- %s: %s" % (cid, clips))
             continue
-        used = played(cid)
+        used = clip_check.played(cid)
         found = clip_check.verdicts(clips, clip_check.game_clips(cid))
         bad = [v for v in found if v[0] == "FAIL" and v[1] in used]
         spare = [v for v in found if v[0] == "FAIL" and v[1] not in used]
