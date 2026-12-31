@@ -125,6 +125,12 @@ frame = -44
 kind = &"swing"
 scope = 0
 
+[sub_resource type="Resource" id="cue_swing_3"]
+script = ExtResource("3")
+frame = 0
+kind = &"swing"
+scope = 0
+
 [sub_resource type="Resource" id="cue_number"]
 script = ExtResource("3")
 frame = 0
@@ -135,7 +141,16 @@ scope = 1
 script = ExtResource("3")
 frame = 0
 kind = &"hitstop"
-scope = 1
+scope = 3
+frames = 3
+amount = 1.0
+
+[sub_resource type="Resource" id="cue_stop_last"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 2
+frames = 6
 
 [sub_resource type="Resource" id="cue_sound"]
 script = ExtResource("3")
@@ -178,4 +193,4 @@ fallback_hit_gap_frames = 27
 hits_in_turn = true
 hits_in_rounds = true
 beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_draw"), SubResource("beat_cuts"), SubResource("beat_hits"), SubResource("beat_follow")])
-cues = Array[ExtResource("3")]([SubResource("cue_charge"), SubResource("cue_takeover"), SubResource("cue_face"), SubResource("cue_clip"), SubResource("cue_sweep"), SubResource("cue_burst"), SubResource("cue_dim_in"), SubResource("cue_band_in"), SubResource("cue_dim_out"), SubResource("cue_band_out"), SubResource("cue_cuts"), SubResource("cue_swing"), SubResource("cue_swing_2"), SubResource("cue_number"), SubResource("cue_stop"), SubResource("cue_sound"), SubResource("cue_spark"), SubResource("cue_flash"), SubResource("cue_return"), SubResource("cue_idle")])
+cues = Array[ExtResource("3")]([SubResource("cue_charge"), SubResource("cue_takeover"), SubResource("cue_face"), SubResource("cue_clip"), SubResource("cue_sweep"), SubResource("cue_burst"), SubResource("cue_dim_in"), SubResource("cue_band_in"), SubResource("cue_dim_out"), SubResource("cue_band_out"), SubResource("cue_cuts"), SubResource("cue_swing"), SubResource("cue_swing_2"), SubResource("cue_swing_3"), SubResource("cue_number"), SubResource("cue_stop"), SubResource("cue_stop_last"), SubResource("cue_sound"), SubResource("cue_spark"), SubResource("cue_flash"), SubResource("cue_return"), SubResource("cue_idle")])

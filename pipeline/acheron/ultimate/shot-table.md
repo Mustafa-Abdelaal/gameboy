@@ -15,4 +15,4 @@ she flies up 6 m at 0.7 s of `_02` and all of `_03` plays up there with her own 
 | 0.5 to 1.9 | the camera swings behind her, name band, she draws | the turn of her body | body and camera | spotlight |
 | 1.9 to 2.9 | from the front, low: two cuts | the blade still moving | body and camera (it travels round her) | spotlight |
 | 2.9 to 4.9 | from behind her, enemies in view: hit 1 at 3.10, hit 2 at 3.55 | the third cut | body, camera, enemies flinch | flash of the hits |
-| 4.9 to 6.0 | from the front: she turns, sheathes, stands | her turn | body and camera | spotlight |
+| 4.9 to 6.0 | from the party's side: she turns her back on the enemies and stands, her face to us, the enemies behind her | her turn | body and camera | spotlight |

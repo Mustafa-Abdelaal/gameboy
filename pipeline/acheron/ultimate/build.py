@@ -33,8 +33,10 @@ cues = [
 	cue("cuts", CUTS, "camera_move", name=named("acheron_ult")),
 	cue("swing", 1.92, "swing"),
 	cue("swing_2", 2.36, "swing"),
+	cue("swing_3", HIT_1, "swing"),  # keep a cue on the hit itself: the first blow lands when the last opening cue is over, not at contact_frame
 	cue("number", None, "number", 1),
-	cue("stop", None, "hitstop", 1),
+	cue("stop", HIT_1, "hitstop", 3, frames=3, amount=1.0),  # amount 1: she cuts on, only the enemies are held
+	cue("stop_last", HIT_2, "hitstop", 2, frames=6),
 	cue("sound", None, "sfx", 1),
 	cue("spark", None, "vfx", 1, own_shake="true"),
 	cue("flash", None, "flash", 1),
@@ -68,8 +70,8 @@ KEYS = [
 	(HIT_2, 3, 2.9, 1.7, 1.0, 1.2, 0.3, 6.0, 40.0, 7),
 	(HIT_2 + 0.12, 3, 3.8, 2.0, 1.2, 1.2, 0.3, 2.0, 46.0, 2),
 	(SHEATHE, 3, 4.3, 2.4, 1.5, 1.2, 0.3, 0.0, 44.0, 5),
-	(SHEATHE, 0, -3.2, -1.2, 1.0, 1.05, 0.0, -2.0, 38.0, 0),
-	(HOME, 0, -2.6, -0.8, 1.25, 1.15, 0.0, 0.0, 36.0, 5),
+	(SHEATHE, 3, 3.3, -1.1, 0.9, 1.05, 0.0, -2.0, 40.0, 0),
+	(HOME, 3, 2.7, -0.7, 1.2, 1.15, 0.0, 0.0, 38.0, 5),
 ]
 out = ['[gd_resource type="Resource" script_class="CameraMove" format=3]', "",
 	'[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]',
