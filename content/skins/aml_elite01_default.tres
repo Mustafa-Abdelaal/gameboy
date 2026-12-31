@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/aml_elite01/aml_elite01_model.tscn" id="m"]
+
+[resource]
+script = ExtResource("script")
+id = &"aml_elite01_default"
+display_name = "Voidranger: Trampler"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill03"
+anim_hit = &"imported/Ani_Hit_HF"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Appear",
+&"light_hit": &"imported/Ani_Hit_HF",
+&"heavy_hit": &"imported/Ani_Hit_HB",
+&"stagger_start": &"imported/Ani_Break_Occur",
+&"stagger_loop": &"imported/Ani_Break_Loop",
+&"stagger_recover": &"imported/Ani_Break_Recover"
+}
+move_anims = {
+&"aml_elite01_basic": [&"imported/Ani_Skill01"],
+&"aml_elite01_light": [&"imported/Ani_Skill01"],
+&"aml_elite01_heavy": [&"imported/Ani_Skill02"],
+&"aml_elite01_special": [&"imported/Ani_Skill03"],
+&"aml_elite01_ultimate": [&"imported/Ani_Skill03"]
+}
+defeat_sound = &"m2_die"
+hurt_sound = &"minion02_hurt"
+hurt_heavy_sound = &"minion02_hurt_heavy"
+move_hit_sounds = {
+&"aml_elite01_basic": &"m2_hit_slash",
+&"aml_elite01_light": &"m2_hit_slash",
+&"aml_elite01_heavy": &"m2_hit_rend",
+&"aml_elite01_special": &"m2_hit_rend",
+&"aml_elite01_ultimate": &"m2_hit_rend"
+}

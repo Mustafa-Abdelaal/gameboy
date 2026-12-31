@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_37ooi"]
+
+[resource]
+script = ExtResource("1_37ooi")
+id = &"cocolia"
+character_id = &"cocolia"
+marks = {
+"imported/Ani_Skill01": PackedFloat32Array(0.2, 0.617),
+"imported/Ani_Skill02": PackedFloat32Array(0.183, 1.1),
+"imported/Ani_Skill04": PackedFloat32Array(0.717)
+}
+extra_hit_gap = 0.12

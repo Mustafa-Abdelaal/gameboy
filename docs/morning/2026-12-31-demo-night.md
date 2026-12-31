@@ -13,9 +13,16 @@
   differently for each attack, as in Star Rail. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\ready_poses\`. The pink
   capsules in two of them are the game's blood drips (the hero is bleeding there); they are too big and too pink, and a helper is fixing that.
   No film was made of the change from one pose to the other. Known fault: Archer's head bends far down for a moment on the way.
+- **Madara's light attack, with and without moving cloth** (1 minute). The game moves hair and cloth with "springs": small calculations that make
+  them lag behind the body. Without: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\madara_cloth\light_springs_off.mp4`. With:
+  `F:\Projects\gameboy\reports\morning\2026-12-31\madara_cloth_after2.mp4`, from about 18 seconds. The whole move in a battle:
+  `F:\Projects\gameboy\reports\morning\2026-12-31\madara_light_in_battle.mp4`. Judge: do the hair and robe look alive, or do they distract?
 
 ## 2. Joined the game
 
+- **The end of a run now has proper screens.** After a fight you see the gold you won and, when an item shop opens, what it sells. After the
+  last fight you see how far you got, your team, your gold and your weapons, with buttons for a new run and the main menu. Pictures:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_end\`. Not tried with a real gamepad.
 - **Bringing in a Star Rail hero now keeps everything the hero comes with:** every animation file, and every camera movement the game
   ships for them. Before, story animations and cameras were left behind. Archer has 97 animation files and 4 cameras, Welt has 84 and 1;
   the lists are in `pipeline/archer/clips_all.md` and `pipeline/welt/clips_all.md`. No move looks different yet: the cameras are ready
