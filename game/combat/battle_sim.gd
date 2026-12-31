@@ -857,11 +857,12 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
 	_finish_turn(events)
 
 
-## After a whole move: damage that reached a charging boss counts toward breaking the charge.
+## After a whole move, or after the start-of-turn ticks: damage that reached a charging boss counts toward
+## breaking the charge.
 func _track_charge_damage(events: Array[BattleEvent], first_event: int) -> void:
 	for i in range(first_event, events.size()):
 		var ev := events[i]
-		if ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.target == null:
+		if (ev.type != BattleEvent.Type.DAMAGE_DEALT and ev.type != BattleEvent.Type.DOT_TICK) or ev.target == null:
 			continue
 		var boss := ev.target
 		if not boss.is_charging() or boss.charge_broken or not boss.is_alive():
@@ -1103,11 +1104,12 @@ func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 
 ## Start of the current unit's turn: damage over time ticks (ignoring defense and
 ## the flat cut, soaked by a shield, never a crit). If it kills the unit, the
-## turn is skipped.
+## turn is skipped. On a boss the ticks can break its charged attack, and then start a phase, before it acts.
 func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 	var unit := _current
 	if unit == null:
 		return
+	var first_event := events.size()
 	for s in unit.statuses.duplicate():
 		if s.effect is HealOverTimeEffect and unit.is_alive():
 			var healed := mini(roundi(unit.max_hp * (s.effect as HealOverTimeEffect).share * s.stacks), unit.max_hp - unit.hp)
@@ -1136,7 +1138,9 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 			defeated.target = unit
 			events.append(defeated)
 			unit.statuses.clear()
+	_track_charge_damage(events, first_event)
 	if unit.is_alive():
+		_check_phases(events)
 		return
 	if _after_action(events):
 		return
