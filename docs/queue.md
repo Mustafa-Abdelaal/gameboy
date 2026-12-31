@@ -24,6 +24,13 @@ until there's no more usage". Every row is open now, the Opus rows too; "after t
 back. The strongest model goes first (the Model column below is last night's; the handoff's table replaces it). Up to 16 helpers; at
 most three on work that needs films, at most four imports or Blender jobs at once.
 
+**Owner, 13:47: the cheapest model that does the job well, not the strongest.** Usage was going too fast (the week at 93% with the
+reset at 16:00; the 5-hour window, which resets at 18:40, filling by about 1.6 points a minute). The owner wants the most work for the
+usage. So every new helper starts on the cheapest model that can do its job competently: Sonnet (`implementer`) for hero imports that
+have a one-command route, kits, data, docs, web searches and clean-ups; Haiku (`test-runner`) to run checks; Opus (`implementer-hard`)
+only for run rules, shared battle code and a move that must match a reference; Fable only if Opus failed. Helpers already deep in a
+job finish it. This replaces "the strongest model goes first" above and in the handoff.
+
 **RUNNING since 13:25 (the day shift's first wave).** After a crash, look in each folder (commits and unsaved files) and carry on.
 
 | Row | Folder | Helper and model |
