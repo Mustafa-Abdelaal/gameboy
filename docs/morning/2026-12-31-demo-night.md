@@ -22,6 +22,9 @@
   already a job in the queue.
 - **Options and pause look finished:** Options has four pages (picture, sound, comfort, controls). Pausing shows your squad with their
   health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
+- **Team select shows your squad as a line-up:** the four chosen heroes stand side by side at full size, only finished heroes are
+  offered, and picking one makes them move and speak. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\team_select\`.
+  Still to do: Sonic shows as a letter because he has no portrait, and the row of small filter icons becomes one button.
 - **Only real heroes in the run, 16 of them, each with their own weapon:** Archer, Mydei, Saber, Welt, Kiana, Alice, Madara, Phainon,
   Raiden Mei, Gilgamesh, Gintoki, Jotaro, Kenshiro, Mash, Shirou and Sonic. The ten made-up heroes are out. Kenshiro, Sonic and Kiana
   have no animation of their own for their weapon's special move yet. An old saved run that holds a made-up hero is thrown away when the game loads.
