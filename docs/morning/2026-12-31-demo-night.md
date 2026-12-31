@@ -51,6 +51,8 @@
   have borrowed ones; Kenshiro and Sonic are first. Nobody has opened the page in a real browser yet.
 - **Moving between screens is quicker:** a new run starts in two presses (Run, then "Start now"). Escape, or B on a gamepad, goes back
   one screen everywhere, and the button you left from is still highlighted. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\navigation\`.
+- **One Filter button in the Collection and on team select**, in place of about 20 small icons. It opens a panel where you pick element or role. Heroes
+  that have no body yet are no longer offered in any menu, so no mannequin shows up. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\filter_button\collection\`.
 
 ## 3. Not good enough yet
 
