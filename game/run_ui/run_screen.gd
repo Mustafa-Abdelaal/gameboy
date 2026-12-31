@@ -118,9 +118,9 @@ func _top_bar() -> Control:
 	bar.add_theme_constant_override("separation", 40)  # tune-ok
 	bar.add_child(_label("Gold: %d" % state.gold, 32))  # tune-ok
 	bar.add_child(_label("Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()], 32))  # tune-ok
-	var squad := HBoxContainer.new()
+	var squad := HFlowContainer.new()  # a full board and bench wraps to a second row
 	squad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	squad.alignment = BoxContainer.ALIGNMENT_END
+	squad.alignment = FlowContainer.ALIGNMENT_END
 	for hero in state.owned:
 		squad.add_child(_face(hero, Content.registry.hub_presentation().top_face_size))
 	bar.add_child(squad)

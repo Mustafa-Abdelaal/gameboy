@@ -64,13 +64,23 @@ func _shop_choice(cfg: HubPresentationConfig) -> Button:
 	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(text)
 	text.add_child(_label("Visit item shop", cfg.message_font_size))
+	var items := GridContainer.new()
+	items.columns = 2
+	items.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	items.add_theme_constant_override("h_separation", cfg.section_gap * 3)
+	text.add_child(items)
 	for weapon in state.weapon_offers():
 		if weapon != null:
-			text.add_child(_label("%s  %s" % [WeaponText.short_name(weapon, 40), WeaponText.stars(weapon)], cfg.hint_font_size))  # tune-ok: letters
+			items.add_child(_label("%s  %s" % [WeaponText.short_name(weapon, 40), WeaponText.stars(weapon)], cfg.hint_font_size))  # tune-ok: letters
 	text.add_child(_label("Gone when you leave", cfg.hint_font_size))
+	# A button does not grow with what is inside it, so the card is sized to its words.
+	var fit := func() -> void:
+		visit.custom_minimum_size = cfg.shop_choice_size.max(row.get_combined_minimum_size() + Vector2.ONE * cfg.section_gap * 4)
+	row.minimum_size_changed.connect(fit)
+	visit.ready.connect(fit)
 	# The words stay readable on the button's light fill while it is marked.
 	var tint := func(color: Color) -> void:
-		for label: Label in text.get_children():
+		for label: Label in text.find_children("*", "Label", true, false):
 			label.add_theme_color_override("font_color", color)
 		sword.modulate = color if color == UiStyle.get_style().highlight_text else cfg.gold_color
 	visit.focus_entered.connect(tint.bind(UiStyle.get_style().highlight_text))

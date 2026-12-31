@@ -110,3 +110,5 @@ extends Resource
 ## Seconds a gold number takes to count up, and the tick it makes.
 @export var count_up_seconds: float
 @export var count_up_sound: StringName
+## Different weapons named on the run-over screen; the rest are counted as "+N more".
+@export var over_weapons_shown: int

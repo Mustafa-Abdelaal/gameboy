@@ -13,11 +13,18 @@ func _build() -> void:
 	var color := UiStyle.get_style().success if state.won else UiStyle.get_style().danger
 	_wash(color)
 	AudioHub.play(get_tree(), _cfg.over_won_sound if state.won else _cfg.over_lost_sound)
+	# The buttons sit outside the part that can grow, so they are always on the screen.
+	var body := ScrollContainer.new()
+	body.name = "Body"
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_root.add_child(body)
 	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", _cfg.section_gap * 2)
-	_root.add_child(box)
+	box.add_theme_constant_override("separation", _cfg.section_gap)
+	body.add_child(box)
 	var title := _label("Run complete" if state.won else "Run over", _cfg.over_title_font_size, HORIZONTAL_ALIGNMENT_CENTER)
 	title.name = "Title"
 	title.add_theme_color_override("font_color", color)
@@ -28,7 +35,7 @@ func _build() -> void:
 	if not state.team.bench.heroes().is_empty():
 		box.add_child(_faces("Bench", state.team.bench.heroes(), _cfg.over_bench_face_size))
 	box.add_child(_spoils())
-	box.add_child(_buttons())
+	_root.add_child(_buttons())
 	UiFx.stagger(box)
 
 
@@ -100,8 +107,17 @@ func _spoils() -> Control:
 	list.alignment = FlowContainer.ALIGNMENT_CENTER
 	list.add_theme_constant_override("h_separation", _cfg.section_gap * 3)
 	list.add_child(_label("Weapons: %d" % held.size(), _cfg.hint_font_size))
+	var counts := {}  # "name stars" -> how many of it are held
 	for weapon in held:
-		list.add_child(_label("%s %s" % [WeaponText.short_name(weapon.data, 40), WeaponText.stars(weapon.data)], _cfg.hint_font_size))  # tune-ok: letters
+		var entry := "%s %s" % [WeaponText.short_name(weapon.data, 40), WeaponText.stars(weapon.data)]  # tune-ok: letters
+		counts[entry] = int(counts.get(entry, 0)) + 1
+	var left := held.size()
+	for entry: String in counts.keys().slice(0, _cfg.over_weapons_shown):
+		var count := int(counts[entry])
+		left -= count
+		list.add_child(_label(entry if count == 1 else "%s x%d" % [entry, count], _cfg.hint_font_size))
+	if left > 0:
+		list.add_child(_label("+%d more" % left, _cfg.hint_font_size))
 	box.add_child(list)
 	return _strip(box)
 
