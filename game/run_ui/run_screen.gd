@@ -79,6 +79,16 @@ func _on_back() -> void:
 		leave.pressed.emit()
 
 
+## One line for each weapon the last won fight dropped, and for each one a full bag lost.
+static func drop_lines(run: RunState) -> PackedStringArray:
+	var lines := PackedStringArray()
+	for w in run.last_weapon_drops:
+		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.class_label(w.data.weapon_class)])
+	for w in run.last_lost_drops:
+		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
+	return lines
+
+
 func _label(text: String, size: int = 28, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:  # tune-ok
 	var l := Label.new()
 	l.text = text

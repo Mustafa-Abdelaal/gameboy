@@ -692,17 +692,26 @@ static func _check_themes(resources: Array, problems: PackedStringArray) -> void
 static func _check_moment_voices(resources: Array, problems: PackedStringArray) -> void:
 	var audio := _joined_audio(resources)
 	var subtitles := _joined_subtitles(resources)
+	var heroes := resources.filter(func(res: Variant) -> bool: return res is CharacterData).map(
+			func(hero: CharacterData) -> StringName: return hero.id)
 	for res in resources:
 		if res is VoiceRules:
 			problems.append_array((res as VoiceRules).validate())
 		if not res is SkinData:
 			continue
-		var table := (res as SkinData).moment_voice_sounds
+		var table := (res as SkinData).moment_voice_sounds.duplicate()
+		var about: Dictionary = (res as SkinData).team_voice_sounds
+		for moment: Variant in about:
+			for id: Variant in (about[moment] if about[moment] != null else {}):
+				if not heroes.has(StringName(id)):
+					problems.append("%s: team line %s: no character %s" % [_label(res), moment, id])
+				table["%s with %s" % [moment, id]] = about[moment][id]
 		for moment: Variant in table:
 			if table[moment] == null:  # a variant refusing its base's line
 				continue
 			var who := "%s: moment line %s" % [_label(res), moment]
-			if not (VoiceRules.MOMENTS.has(StringName(moment)) or VoiceRules.FOE_MOMENTS.has(StringName(moment))):
+			var plain := StringName(str(moment).get_slice(" with ", 0))
+			if not (VoiceRules.MOMENTS.has(plain) or VoiceRules.FOE_MOMENTS.has(plain)):
 				problems.append("%s: unknown moment" % who)
 			var key := StringName(table[moment])
 			var entry := audio.entry(key) if audio != null else null
