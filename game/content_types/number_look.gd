@@ -28,6 +28,14 @@ extends Resource
 
 ## The part of the 1920x1080 screen numbers stay inside (clear of the cards and buttons), how many one unit may
 ## have in the air, and how fast the oldest one goes when there is one too many.
+@export_group("Faces")
+## A number starts this far above the head bone; `face_radius` around that bone is a face no number lies over.
+@export var above_head: float
+@export var face_radius: float
+@export var panel_gap: float  # pixels a number stays from the target plate
+## A head box taller than this share of the screen is a close-up: no numbers and no move name then.
+@export var close_up_share: float
+
 @export_group("Limits")
 @export var area: Rect2
 @export var max_per_unit: int

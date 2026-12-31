@@ -6,6 +6,7 @@ extends Control
 
 var _look: TransitionsConfig
 var _label: Label
+var _sub: Label  # the second line: how many enemies, or the boss
 var _tween: Tween
 
 
@@ -40,16 +41,27 @@ static func corner_words(look: TransitionsConfig, run: EndlessRun) -> String:
 	return "\n".join(lines)
 
 
-func present(look: TransitionsConfig, text: String) -> void:
+func present(look: TransitionsConfig, text: String, sub := "", boss := false) -> void:
 	finish()
 	_look = look
 	if _label == null:
 		_label = HudKit.label(Content.registry.presentation().hud, text, look.banner_font_size, look.banner_text_color)
 		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		add_child(_label)
+		var column := VBoxContainer.new()
+		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.alignment = BoxContainer.ALIGNMENT_CENTER
+		column.add_theme_constant_override("separation", look.banner_line_gap)
+		column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(column)
+		column.add_child(_label)
+		_sub = HudKit.label(Content.registry.presentation().hud, "", look.banner_sub_font_size, look.banner_text_color)
+		_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(_sub)
 	_label.text = text
+	_sub.text = sub
+	_sub.visible = sub != ""
+	_sub.add_theme_color_override("font_color", look.banner_accent_color if boss else look.banner_text_color)
 	size = look.banner_size
 	var area := get_viewport_rect().size
 	var home := area.x / 2.0 - size.x / 2.0  # the middle of the screen  # tune-ok
