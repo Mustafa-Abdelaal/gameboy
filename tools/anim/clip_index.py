@@ -470,22 +470,24 @@ b{font-size:15px}small{color:#99a;display:block}.tag{color:#8c8}
 <script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id), STEP=200; let shown=STEP, hits=[];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let partial=false; const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const split=s=>(s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Za-z])(\\d)/g,'$1 $2').replace(/[^A-Za-z0-9]+/g,' ')+' '+s).toLowerCase();
 for(const c of CLIPS) c.t=[['name',5],['hero',4],['kind',3],['words',2],['skeleton',1]].map(([f,p])=>[' '+split(c[f]),p]);
 for(const [id,key] of [['hero','hero'],['kind','kind']]) for(const v of [...new Set(CLIPS.map(c=>c[key]))].sort()) $(id).add(new Option(v,v));
 function search(){
   const terms=$('q').value.toLowerCase().match(/[a-z0-9_]+/g)||[];
-  hits=[];
+  hits=[]; const some=[]; let most=1;    // no clip with all the words: show those with the most of them
   for(const c of CLIPS){
     if($('hero').value&&c.hero!==$('hero').value||$('kind').value&&c.kind!==$('kind').value||$('game').checked&&!c.in_game) continue;
-    let points=0, all=true;
+    let points=0, found=0;
     for(const t of terms){
       let best=0; for(const [text,p] of c.t) if((SAME[t]||[t]).some(w=>new RegExp('[^a-z]'+w).test(text))) best=Math.max(best,p);
-      if(!best){all=false;break} points+=best;
+      if(best){found++; points+=best}
     }
-    if(all) hits.push([points,c]);
+    if(found===terms.length) hits.push([points,c]);
+    else if(found>=most){ if(found>most){most=found; some.length=0} some.push([points,c]) }
   }
+  partial=!hits.length&&terms.length>1; if(partial) hits=some;
   hits.sort((a,b)=>b[0]-a[0]||b[1].in_game-a[1].in_game); shown=STEP; draw();
 }
 function draw(){
@@ -495,7 +497,7 @@ function draw(){
       :esc(c.note||'no picture');
     return `<div class="row"><div class="pic">${pic}</div><div><b>${esc(c.name)}</b> <span class="tag">${c.in_game?'in the game':'not in the game'}</span>
 <small>${esc(c.hero)} · ${c.length==null?'? ':c.length}s · ${c.kind} · ${esc(c.skeleton)}</small><small>${esc(c.file)}</small><small>${esc(c.words)} ${c.picture||c.film?esc(c.note):''}</small></div></div>`}).join('');
-  $('count').textContent=`${hits.length} of ${CLIPS.length} clips`; $('more').hidden=hits.length<=shown;
+  $('count').textContent=(partial?'no clip has all the words, these have most: ':'')+`${hits.length} of ${CLIPS.length} clips`; $('more').hidden=hits.length<=shown;
   for(const v of $('list').querySelectorAll('video')){
     see.observe(v);
     v.onmouseenter=()=>{v.currentTime=+v.dataset.a;v.play()}; v.onmouseleave=()=>v.pause();

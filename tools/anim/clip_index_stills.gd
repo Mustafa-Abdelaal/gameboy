@@ -105,6 +105,8 @@ func _run() -> void:
 		for c: Dictionary in todo:
 			var anim := String(c["anim"])
 			if not player.has_animation(anim):
+				anim = anim.validate_node_name()    # a loaded file can rename "mixamo.com" to "mixamo_com"
+			if not player.has_animation(anim):
 				continue
 			var length := player.get_animation(anim).length
 			# First where the body goes in this clip, so the camera holds all of it. A model's rest pose cannot be trusted for that.
