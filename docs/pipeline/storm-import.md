@@ -44,7 +44,17 @@ Solved in the scripts, nothing to do:
 - Storm calls the face `kao` and the hair `kami`; the style step knows both now (it stopped with
   "found no face piece" before). No `style.pieces` needed in the manifest.
 
+- The exported `.glb` carries its own clips, so the model got a second AnimationPlayer (the Godot node that plays
+  moves). The battle found that one first and he stood with arms out in every move. `into_game.py` now switches
+  `animation/import` off in `assets/characters/<id>/<id>.glb.import`. The ready check and the Blender stills do
+  NOT show this fault: only the battle does.
+- `import_clip.sh` capitalizes clip names (`idle` becomes `imported/Idle`); the script writes them that way.
+
 Still by hand:
+- Look at a battle strip of every hero before calling it done.
+- A chakra-mode body (`6kcm` on Naruto) is pale gold all over in its own texture. The pack also holds a shadow
+  colour texture and an orange gradient that Storm's own shader adds; we do not use them yet. Check the textures in
+  `look/` before choosing a body.
 - Choose clips from `clips.tsv`: hips travel small. The four-letter `skl`/`spl` clips often fly metres away.
 - Defeat: the `dow0` clip keeps the hero upright (the game presumably lays the body down itself), and `dsf0`/`dsb0`
   are slides and flips. The skin keeps the shared defeat.
@@ -56,4 +66,5 @@ Still by hand:
 
 ## Time per hero
 On a busy PC the pipeline command took about 35 minutes (style 7, stock 8, moves 6, check 7), converting and looking
-about 30, clips and kit about 20. Budget 1.5 hours per hero, mostly waiting; several heroes can queue together.
+about 30, clips and kit about 20. Importing the 8 clips took another 1.5 hours and the four strips up to 1 hour, both in the
+heavy-job queue. Budget 3 hours per hero, mostly waiting; several heroes can queue together.

@@ -26,6 +26,13 @@ def run(*cmd):
 
 
 hero = sys.argv[1]
+# The exported .glb carries its own clips, so Godot gives the model a second AnimationPlayer that the battle
+# finds first: he stands in the rest pose in every move. Turn that import off (our clips live in the .res files).
+imp = "assets/characters/%s/%s.glb.import" % (hero, hero)
+s = open(imp, encoding="utf-8").read()
+if "animation/import=true" in s:
+    open(imp, "w", encoding="utf-8").write(s.replace("animation/import=true", "animation/import=false"))
+    run("tools/godot.sh", "headless", "--import")
 glb = "pipeline/%s/source/%s.glb" % (hero, hero)
 for clip in CLIPS:
     run("tools/anim/import_clip.sh", hero, glb, "--anim", clip, "--name", clip,
