@@ -2,14 +2,10 @@
 
 [ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
 [ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_base.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/naruto_last_chakra_base.png" id="t0"]
 [ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/lightmap.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_cloth_warm.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_cloth_cool.png" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_hair_warm.png" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_hair_cool.png" id="t5"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_skin_warm.png" id="t6"]
-[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmbody_0_skin_cool.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/naruto_last_chakra_warm.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/naruto_last_chakra_cool.png" id="t3"]
 [ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/lightmap_lit.png" id="t8"]
 [ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmeye_0_base.png" id="t9"]
 [ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmeye_0_cloth_warm.png" id="t10"]
@@ -26,9 +22,12 @@ ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.5
+rim_strength = 1
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.3
 outline_width = 1
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s1"]
 script = ExtResource("s_surface")
@@ -41,9 +40,12 @@ ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.5
+rim_strength = 1
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.3
 outline_width = 1
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s2"]
 script = ExtResource("s_surface")
@@ -56,9 +58,12 @@ ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.5
+rim_strength = 1
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.3
 outline_width = 1
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s3"]
 script = ExtResource("s_surface")
@@ -66,14 +71,17 @@ mesh_name = "kami (1) [6kcmbody3]"
 kind = 1
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t4")
-ramp_cool = ExtResource("t5")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.15
+rim_strength = 0.7
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.3
 outline_width = 0.6
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s4"]
 script = ExtResource("s_surface")
@@ -81,14 +89,17 @@ mesh_name = "kami (2) [6kcmbody1]"
 kind = 1
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t4")
-ramp_cool = ExtResource("t5")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.15
+rim_strength = 0.7
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.3
 outline_width = 0.6
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s5"]
 script = ExtResource("s_surface")
@@ -96,14 +107,17 @@ mesh_name = "kami (3) [6kcmbody2]"
 kind = 1
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t4")
-ramp_cool = ExtResource("t5")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.15
+rim_strength = 0.7
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.3
 outline_width = 0.6
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s6"]
 script = ExtResource("s_surface")
@@ -111,14 +125,17 @@ mesh_name = "kao (1) [6kcmbody4]"
 kind = 0
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t6")
-ramp_cool = ExtResource("t7")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.3
+rim_strength = 0.4
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.18
 outline_width = 0.3
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s7"]
 script = ExtResource("s_surface")
@@ -126,14 +143,17 @@ mesh_name = "kao (2) [6kcmbody1]"
 kind = 0
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t6")
-ramp_cool = ExtResource("t7")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.3
+rim_strength = 0.4
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.18
 outline_width = 0.3
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s8"]
 script = ExtResource("s_surface")
@@ -141,14 +161,17 @@ mesh_name = "kao (3) [6kcmbody5]"
 kind = 0
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t6")
-ramp_cool = ExtResource("t7")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
-rim_strength = 0.3
+rim_strength = 0.4
+glow_key = Color(1, 0.659, 0.11, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.18
 outline_width = 0.3
-outline_color = Color(0.09, 0.07, 0.1, 1)
+outline_color = Color(0.2, 0.05, 0.02, 1)
 
 [sub_resource type="Resource" id="s9"]
 script = ExtResource("s_surface")

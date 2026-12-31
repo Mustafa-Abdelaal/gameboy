@@ -52,9 +52,7 @@ Solved in the scripts, nothing to do:
 
 Still by hand:
 - Look at a battle strip of every hero before calling it done.
-- A chakra-mode body (`6kcm` on Naruto) is pale gold all over in its own texture. The pack also holds a shadow
-  colour texture and an orange gradient that Storm's own shader adds; we do not use them yet. Check the textures in
-  `look/` before choosing a body.
+- A chakra-mode body looks like a flat cream statue after the pipeline. Give it its glow (next section).
 - Choose clips from `clips.tsv`: hips travel small. The four-letter `skl`/`spl` clips often fly metres away.
 - Defeat: the `dow0` clip keeps the hero upright (the game presumably lays the body down itself), and `dsf0`/`dsb0`
   are slides and flips. The skin keeps the shared defeat.
@@ -63,6 +61,19 @@ Still by hand:
 - The clips carry no effects (no Rasengan, no chakra): those are the game's own particle files and are not converted.
 - `tools/pipeline.sh character` rewrites `pipeline/board.json`; a helper puts the saved one back
   (`git show HEAD:pipeline/board.json > pipeline/board.json`).
+
+## A chakra-mode body: give it its glow
+Naruto's `6kcm` body (Minato has one too) is pale cream with dark red lines in its own texture; Storm's shader lays
+the orange glow on top. We bake it in once, after step 3 (words: a **ramp** is the small picture that says what colour
+the shadow side takes; the **toon file** is `content/presentation/toon/<id>_toon.tres`):
+1. `tools/storm/blender.sh chakra.py <look folder> <code>_tex_<code>body_0.png <code>_tex_<code>_falloff00_0.png FFA81C
+   assets/characters/<id>/toon <id>` writes a golden body texture with dark markings and two ramps tinted by the
+   pack's orange gradient (`falloff00`). `FFA81C` is Naruto's gold.
+2. In the toon file, point every surface except the eyes at `<id>_chakra_base.png`, `_chakra_warm` and `_chakra_cool`.
+3. Make it glow with `glow_key` (colours near this one glow): set it to the same gold, `glow_key_range` 0.3 and
+   `glow_key_strength` about 0.3 on body and hair, lower on the face so it stays readable. Dark lines do not glow.
+   A brighter edge is `rim_strength`. No shader change is needed.
+4. The pipeline's style step rewrites the toon file: run it again only if you redo these lines afterwards.
 
 ## Time per hero
 On a busy PC the pipeline command took about 35 minutes (style 7, stock 8, moves 6, check 7), converting and looking
