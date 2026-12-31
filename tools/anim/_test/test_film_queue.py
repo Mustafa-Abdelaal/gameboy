@@ -19,6 +19,9 @@ class FilmQueue(unittest.TestCase):
         for name in ("CAPTURE_GPU", "HEAVY_MB", "HEAVY_POOL", "HEAVY_ALONE", "BLENDER_BIN"):
             env.pop(name, None)
         env.update(extra)
+        box = tempfile.TemporaryDirectory()   # a waiting line of its own, never the real one
+        self.addCleanup(box.cleanup)
+        env["HEAVY_QUEUE_DIR"] = box.name
         return subprocess.run([HEAVY, "--plan", *words], cwd=ROOT, env=env, capture_output=True, text=True).stdout
 
     def test_the_watch_films_go_to_the_graphics_card_and_a_build_does_not(self):
@@ -31,15 +34,15 @@ class FilmQueue(unittest.TestCase):
         windows = "/mnt/f/DevTools/Blender/blender.exe"
         wrapper = ("tools/blender/run_blender.sh", "x.py")
         pipeline = ("tools/pipeline.sh", "prep", "alice")
-        self.assertIn("pool=wsl needs=2000+1000 MB alone_in_folder=1", self.plan(linux, "-b"))
-        self.assertIn("pool=wsl needs=2000+1000", self.plan(linux, "-b", GODOT_BIN="/x/Godot.exe"))
+        self.assertIn("pool=wsl needs=1700+1000 MB alone_in_folder=1", self.plan(linux, "-b"))
+        self.assertIn("pool=wsl needs=1700+1000", self.plan(linux, "-b", GODOT_BIN="/x/Godot.exe"))
         # any program that is there stands in for the Linux Blender that BLENDER_BIN names
-        self.assertIn("pool=wsl needs=2000+1000", self.plan(*wrapper, BLENDER_BIN="/bin/true"))
-        self.assertIn("pool=wsl needs=2100+1000", self.plan(*pipeline, BLENDER_BIN="/bin/true"))
+        self.assertIn("pool=wsl needs=1700+1000", self.plan(*wrapper, BLENDER_BIN="/bin/true"))
+        self.assertIn("pool=wsl needs=2500+1000", self.plan(*pipeline, BLENDER_BIN="/bin/true"))
         for words, extra in (((windows, "-b"), {}), ((windows, "-b"), {"BLENDER_BIN": "/bin/true"}), (wrapper, {}),
                              (wrapper, {"BLENDER_BIN": windows}), (wrapper, {"BLENDER_BIN": "/x/not/there"})):
             self.assertIn("pool=both needs=2000+1000", self.plan(*words, **extra), (words, extra))
-        self.assertIn("pool=both needs=2000+1000 MB (on Windows; 2100+1000 MB on Linux)", self.plan(*pipeline))
+        self.assertIn("pool=both needs=2000+1000 MB (on Windows; 2500+1000 MB on Linux)", self.plan(*pipeline))
         self.assertIn("pool=both", self.plan(*pipeline, BLENDER_BIN="/bin/true", GODOT_BIN="/x/Godot.exe"))
         self.assertIn("pool=both", self.plan(linux, "-b", HEAVY_POOL="both"))
 

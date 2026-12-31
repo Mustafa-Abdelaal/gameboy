@@ -108,6 +108,7 @@ Run helpers in the background. Don't poll; you are woken when one ends.
   `/proc/pressure/memory` is above 10, hand out no new animation or model item until both are quiet again, and go on with light work.
 - Heavy programs (Godot, Blender, films, tests) only through `tools/heavy.sh`. Exit 75: busy, try later. Exit 76: the watchdog stopped the
   job because memory ran low; run it again later, alone. Exit 124: a film ran too long; find out why first.
+  Exit 77: refused, a full check may not start in a helper's folder; run only the changed tests there, and the full check in the main folder.
 - The queue is the memory: update and commit it at every change. After a crash, `/night` again carries on from it.
 - Nothing you need later stays only in the session's temporary folder.
 
@@ -135,7 +136,7 @@ main folder's `reports/`, also when filming from a work folder. `reports/` is no
 
 1. Read `git diff --stat`, then only the parts that could break something (shared code, content other heroes use), and look at the pictures.
    Never print a whole diff or log: that is what filled the coordinator's memory. After an item is joined, forget it; the queue remembers.
-2. Run its tests (in its folder, through `tools/heavy.sh`).
+2. Run the test files its changes touch (in its folder, through `tools/heavy.sh`; never a full check there).
 3. Join: `tools/worktree.sh join <name>` from the main folder, then `git push`.
 4. Film the clip, set the queue state (FOR OWNER when the owner must look, else DONE), write the morning page, commit both by path.
 
@@ -144,6 +145,6 @@ judged against its reference; "nothing is broken" is not enough.
 
 ## 8. End of the night
 
-One full check, `tools/verify.sh`, through `tools/heavy.sh`. If it fails, find the cause, or take that item out again with `git revert` of
+One full check, `tools/heavy.sh tools/verify.sh`, from the main folder. If it fails, find the cause, or take that item out again with `git revert` of
 its own commits (newest first; never reset) and say so. Then finish the morning page, commit, push, and reply with where the page is. The
 reply starts with **DONE!** when nothing of yours is still running.

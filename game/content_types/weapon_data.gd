@@ -14,6 +14,9 @@ const MAX_RARITY := 3  # tune-ok
 @export var display_name: String
 @export_multiline var description: String
 @export var weapon_class: StringName
+## What the screens call it when the class name is not true for it: Welt's cane is of the class "sword",
+## but reads "Cane". Empty = the class name. Words only: who can use it still goes by `weapon_class`.
+@export var kind_name: String
 ## 1 to MAX_RARITY.
 @export var rarity: int = 1
 @export_group("Stat bonuses")

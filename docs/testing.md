@@ -1,6 +1,7 @@
 # Testing
 
-One command runs every automated check: `tools/verify.sh`. It must end with `RESULT: PASSED`.
+One command runs every automated check: `tools/verify.sh`, run in the main folder only (a work folder runs chosen test files). It must end
+with `RESULT: PASSED`.
 
 ## Four levels
 
@@ -39,7 +40,7 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
 
 ## Running the tests in parts
 
-`tools/test.sh` with no argument runs the test files in up to 4 Godot processes at the same time
+`tools/test.sh` with no argument (main folder only) runs the test files in up to 4 Godot processes at the same time
 (`tools/test_parallel.py`). With folders or files (one or several) it runs one process. On this PC on 23 Dec
 2026 a full run took 7 to 9 minutes in 2 parts, against 14 in one process. After adding a new
 `class_name`, run `tools/godot.sh import` first (`tools/verify.sh` does).
@@ -67,10 +68,33 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
 - **Exit code 76 means "stopped to save the PC".** A watchdog (`tools/heavy_watch.sh`, started by itself) looks at
   the memory every 2 seconds. When Linux is nearly out, it stops the newest heavy job. Try that job again
   later, alone. What it did is in `~/.cache/gameboy-watchdog.log`.
+- **Exit code 77 means "refused".** A full check (`tools/verify.sh`, `tools/test.sh` with no path or with
+  the whole `res://tests` folder, or `tools/test_parallel.py`) may not start from a helper's work
+  folder (`~/gameboy-work/...`): it needs most of the PC's memory. The coordinator runs it in the main folder. Trying again does not help.
+- **The guard's own tests:** `python3 tools/_test/test_heavy.py` (about 2 minutes). They use a waiting line of their own and never start Godot.
+- **A big job that waits long holds the others back for 5 minutes at a stretch, no longer.** A job that has waited 8 minutes for Linux
+  memory goes before every younger one. The clock is cut into turns of 5 minutes: in one turn younger jobs wait for it, in the next one
+  whatever fits may start past it, and so on. The big job keeps its place. Why it still starts one day: see `FAIR` and `HOLD` in the script.
 - **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
-  `tools/heavy.sh` from there. The last two columns say when a job asked for its turn and how many seconds it waited.
+  `tools/heavy.sh` from there. The last three columns say when a job asked for its turn, how many seconds it waited,
+  and what the command was (older lines end before that).
   Windows jobs have no peak there (a dash): only Linux memory is measured.
-- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only small Linux jobs start, one at a time.
+- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only Linux jobs that ask 2800 MB or less start, one at a time:
+  one test file, the content check or the Linux Blender. Several test files in one call, imports and scripts of your own wait.
+- **What each kind of job asks for** (set on 31 December 2026 from measured peaks). It starts when this much and 1000 MB more is free.
+  The numbers are at the top of `tools/heavy.sh`; `tools/heavy.sh --plan <command>` says what a command would ask.
+
+| Job | Asks, on the Linux Godot |
+|---|---|
+| One test file | 2400 MB |
+| Several test files or folders in one call | 3100 MB |
+| Content check (`validate_content.gd`) | 2800 MB |
+| Import | 2500 MB |
+| Full check, or all tests | 5500 MB (Windows Godot: 7000 MB of Windows memory) |
+| Linux Blender | 1700 MB (Windows Blender: 2000 MB in both memories) |
+| Sheet of stills (`tools/anim/sheet.sh`), face sheet, film on the processor | 4200 MB |
+| Film on the graphics card | 2100 MB of Windows memory |
+| Anything else, such as your own script | 3000 MB |
 
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
