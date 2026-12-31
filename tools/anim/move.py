@@ -44,7 +44,7 @@ import wire_move  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MIN_FREE_MB = 2000
-MOVE_KEYS = {"parts", "blend", "loop", "hold_end", "over"}
+MOVE_KEYS = {"parts", "blend", "loop", "hold_end", "over", "motion"}    # "motion": in-between movement by tools/anim/motion.gd, only when written
 OVER_KEYS = {"Hips_pos", "Hips", "Spine", "Chest", "UpperChest", "Neck", "Head"}    # the only bones an "over" recipe may move
 PART_KEYS = {"clip", "from", "to", "speed", "hold", "blend", "swap", "drift", "legs", "arms", "wave", "floor", "weapons", "at_home", "planned_speed"}
 LIBRARIES = {"imported": "_imported.res", "custom": "_anims.res"}    # what comes before the / in a part's clip
@@ -206,6 +206,8 @@ def build(cid, name, move, recipes, work, problems):
     spec = {"name": name, "loop": move.get("loop", False), "drift_speed": find_clip.LIMITS["join"]["drift_speed"], "flow": find_clip.LIMITS["body"]["flow"], "home_most": find_clip.LIMITS["travel"]["home_most_m"], "home_lift": find_clip.LIMITS["travel"]["home_from_m"], "parts": []}
     if "blend" in move:
         spec["blend"] = move["blend"]
+    if move.get("motion"):
+        spec["motion"] = move["motion"]
     if "over" in move:
         spec.update(over=move["over"], over_lib=res(parts_lib), over_keys=sorted(read_json(recipes[move["over"]])["keys"]))
     for p in move["parts"]:

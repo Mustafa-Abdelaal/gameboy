@@ -3,41 +3,49 @@
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/night.tscn" id="night"]
+[ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/swords_far.tscn" id="swords_far"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/swords.tscn" id="swords"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/cut.tscn" id="cut"]
 [ext_resource type="PackedScene" path="res://content/presentation/archer_light_fx/cross.tscn" id="cross"]
 [ext_resource type="Resource" path="res://content/presentation/backdrops/archer_light.tres" id="backdrop"]
 
-[sub_resource type="Resource" id="night"]
+[sub_resource type="Resource" id="e_0"]
 script = ExtResource("entry")
 scene = ExtResource("night")
-start = 0.2
-seconds = 0.5667
+start = 0.420
+seconds = 0.797
 attach = 0
 face_enemies = true
 
-[sub_resource type="Resource" id="swords"]
+[sub_resource type="Resource" id="e_1"]
+script = ExtResource("entry")
+scene = ExtResource("swords_far")
+start = 0.533
+seconds = 0.684
+attach = 5
+
+[sub_resource type="Resource" id="e_2"]
 script = ExtResource("entry")
 scene = ExtResource("swords")
-start = 0
-seconds = 2
+start = 0.000
+seconds = 1.750
 attach = 0
 
-[sub_resource type="Resource" id="cut"]
+[sub_resource type="Resource" id="e_3"]
 script = ExtResource("entry")
 scene = ExtResource("cut")
-start = 1.1
-seconds = 0.4
+start = 1.367
+seconds = 0.400
 attach = 0
 offset = Vector3(0, 1.15, 0)
 fly_seconds = 0.001
 fly_to = Vector3(0, 1.15, 0)
 
-[sub_resource type="Resource" id="cross"]
+[sub_resource type="Resource" id="e_4"]
 script = ExtResource("entry")
 scene = ExtResource("cross")
-start = 1.467
-seconds = 0.6
+start = 1.495
+seconds = 0.600
 attach = 0
 offset = Vector3(0, 1.15, 0)
 fly_seconds = 0.001
@@ -45,5 +53,5 @@ fly_to = Vector3(0, 1.15, 0)
 
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("night"), SubResource("swords"), SubResource("cut"), SubResource("cross")])
+entries = Array[ExtResource("entry")]([SubResource("e_0"), SubResource("e_1"), SubResource("e_2"), SubResource("e_3"), SubResource("e_4")])
 backdrop = ExtResource("backdrop")

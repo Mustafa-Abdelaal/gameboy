@@ -1,0 +1,3 @@
+# MC3: long notes (moved word for word from docs/queue.md)
+
+| MC3 Real half-body Susanoo: swap our giant's model in the heavy, keep the 1, 1, 2 hit timing | READY, low priority, after MC1 (the owner answered at about 21:15) | Opus | Replaces a lot of finished work. From `docs/research/2026-12-31/madara-pack-clips-plan.md` Also from GW7: lighter dust. **Owner:** "sure, just pick the option that looks best without much effort of trouble since he already looks good now (80% polished I'd say)". So compare the two Susanoos (the giant ghostly warrior around him) in stills and keep whichever looks better for little work. No question to the owner any more. |

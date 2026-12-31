@@ -1,0 +1,3 @@
+# RD2: long notes (moved word for word from docs/queue.md)
+
+| RD2 Stop the free shop refresh | READY | Sonnet | `game/run/run_state.gd:379-390`, `:481`. Sold copies go back in the stock, and one free refresh per stop. Any number goes in `content/run/run.tres`. The test idea "selling does not put the copy back" in `test-gaps.md` then turns round. The owner keeps selling at full price (20:20), so a lower sell price is not the way out. From `docs/research/2026-12-31/run-dead-ends-and-save-audit.md` Warning from `docs/research/2026-12-31/run-economy-by-sums.md` (its row EC1 is this same job): paying back half doesn't work, because 0.5 gold rounds up to 1. |

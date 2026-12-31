@@ -96,7 +96,7 @@ shader_parameter/width = 0.5
 shader_parameter/color_core = Color(0.62, 0.95, 1, 1)
 shader_parameter/color_body = Color(0.04, 0.62, 1, 1)
 shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
-shader_parameter/intensity = 1.1
+shader_parameter/intensity = 0.75
 shader_parameter/cover = 0.08
 shader_parameter/core = 0.07
 shader_parameter/grain = 0.8
@@ -116,8 +116,8 @@ fade_in = 0.01
 fade_out = 0
 offset = Vector3(-0.821, 0, 0)
 rotation_degrees = Vector3(0, 0, 0)
-size_start = 2.76
-size_end = 2.76
+size_start = 2.3
+size_end = 2.3
 
 [sub_resource type="ShaderMaterial" id="m4"]
 render_priority = 5
@@ -127,7 +127,7 @@ shader_parameter/width = 0.0992
 shader_parameter/color_core = Color(1.35, 1.5, 1.7, 1)
 shader_parameter/color_body = Color(0.12, 0.6, 1, 1)
 shader_parameter/color_edge = Color(0, 0.14, 0.95, 1)
-shader_parameter/intensity = 1.6
+shader_parameter/intensity = 1.2
 shader_parameter/cover = 0.4
 shader_parameter/core = 0.22
 shader_parameter/grain = 0.1
@@ -147,8 +147,8 @@ fade_in = 0.01
 fade_out = 0
 offset = Vector3(0, 0.02, 0)
 rotation_degrees = Vector3(0, 0, 0)
-size_start = 3.22
-size_end = 3.22
+size_start = 2.5
+size_end = 2.5
 
 [resource]
 script = ExtResource("look")

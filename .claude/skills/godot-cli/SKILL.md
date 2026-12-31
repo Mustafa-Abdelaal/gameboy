@@ -5,8 +5,7 @@ description: How to run Godot for this project from the command line - the tools
 
 # Godot from the command line (Godot 4.8-stable)
 
-Everything here was tried on 11 Dec 2026 with the Linux Godot 4.8-stable binary. The WSL plus
-Windows `Godot.exe` path is written in but not yet tested on the PC.
+Everything here was tried on 11 Dec 2026 with the Linux Godot 4.8-stable binary.
 
 ## Finding Godot
 `tools/godot.sh` uses `$GODOT_BIN`, else `godot` or `godot4` on PATH, else stops with exit 127
@@ -28,10 +27,13 @@ On Windows (WSL calling Godot.exe):
 | `tools/godot.sh headless <args>` | `godot --headless --path <project> <args>` |
 | `tools/godot.sh import` | `godot --headless --path <project> --import` (imports, then quits) |
 
-Run a headless script: `tools/godot.sh headless --script res://tools/check_scripts.gd`.
+Run a headless script: `tools/heavy.sh tools/godot.sh headless --script res://tools/check_scripts.gd`.
 The script must `extends SceneTree`, do its work in `_initialize()`, and call `quit(code)`.
 
 ## The checks
+- Start all of these through `tools/heavy.sh` (the memory guard: it makes heavy programs wait until the PC has memory). In a work
+  folder run only chosen test files: a full check there is refused (exit 77). Exit 75: busy, try again. Exit 76: stopped for
+  memory, run again alone.
 - `tools/verify.sh`: import, load every script and scene, content validation, tests. Prints a
   PASS/FAIL line per step and `RESULT: PASSED` or `RESULT: FAILED` (exit 1). On failure it prints
   that step's full output. Each step has a 600 s time limit (`VERIFY_STEP_TIMEOUT` to change).
@@ -43,7 +45,7 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
   `reports/` (git-ignored).
 
 ## Screenshots
-`tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after
+`tools/heavy.sh tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after
 `--` (`--screenshot=`, `--scene=`, `--frames=`). The `ScreenshotTool` autoload
 (`game/boot/screenshot_tool.gd`) opens the scene, waits the frames, saves the viewport, quits.
 - Invisible by default: runs the Linux Godot (`~/.local/opt/godot/` or `$GODOT_CAPTURE_BIN`) under
@@ -52,11 +54,11 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
 - Headless cannot render, so this is not part of verify.sh.
 - The PNG is 1920x1080 (the script passes `--resolution 1920x1080`; the Windows window override
   of 1280x720 only applies to the windowed route).
-- Motion: `tools/capture_clip.sh <sheet.png> [action] [cells]` makes one numbered contact sheet of
+- Motion: `tools/heavy.sh tools/capture_clip.sh <sheet.png> [action] [cells]` makes one numbered contact sheet of
   autoplay action number `action` (see docs/testing.md, "Visual capture").
 - Open the PNG with the Read tool to look at it.
 - A battle mid-fight: add `--autoplay=<n>` after the frames, e.g.
-  `tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=5`. The battle
+  `tools/heavy.sh tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=5`. The battle
   plays n actions by itself (fast; the last one at normal speed), the tool waits for its
   `autoplay_finished` signal, then waits the frames. Few frames (2) keep the last damage
   numbers on screen. A large n (1000) plays to the end screen.
@@ -72,7 +74,7 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
   `git status` before and after).
 - Clip frames need `--fixed-fps 30` (the script sets it); the last autoplayed action runs at normal
   speed, earlier ones are time-scaled and not recorded.
-- 4 CPU cores: a clip uses them all (about 80 s); don't start two at once.
+- A clip drawn by the processor uses every core (about 80 s); don't start two at once.
 
 ## Reading Godot errors
 - `SCRIPT ERROR: Parse Error: <message>` followed by `at: GDScript::reload (res://path.gd:LINE)`:
