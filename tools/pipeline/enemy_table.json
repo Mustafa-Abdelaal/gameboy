@@ -232,6 +232,7 @@
   }
  },
  "cocolia": {
+  "hold": "not seen yet: she is outside every test picture",
   "name": "Cocolia, Mother of Deception",
   "stats_from": "hollow_tyrant",
   "class": "caster",
@@ -270,6 +271,7 @@
   "phase": "Full Burn"
  },
  "aml_boss": {
+  "hold": "body colours are scrambled: only one of its four body textures is used",
   "name": "Voidranger: Overlord",
   "stats_from": "hollow_tyrant",
   "class": "berserker",

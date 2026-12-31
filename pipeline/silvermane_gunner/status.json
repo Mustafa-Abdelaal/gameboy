@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 06:37:59",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/silvermane_gunner/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 06:38:15",
+      "seconds": 16.1,
+      "outputs": [
+        "pipeline/silvermane_gunner/work/inspect.json",
+        "pipeline/silvermane_gunner/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 06:38:17",
+      "seconds": 1.9,
+      "outputs": [
+        "pipeline/silvermane_gunner/work/silvermane_gunner_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 06:39:06",
+      "seconds": 49.1,
+      "outputs": [
+        "assets/characters/silvermane_gunner/silvermane_gunner.glb",
+        "assets/characters/silvermane_gunner/silvermane_gunner.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 06:40:23",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/silvermane_gunner/silvermane_gunner_model.tscn"
+      ]
+    }
+  }
+}

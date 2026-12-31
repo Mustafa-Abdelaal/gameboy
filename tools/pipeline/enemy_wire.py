@@ -6,7 +6,8 @@ import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OLD = ["mire_gnawer", "hollow_sentinel", "bog_spitter", "marsh_brute"]
 table = json.load(open(os.path.join(ROOT, "tools/pipeline/enemy_table.json")))
-have = [c for c in table if os.path.exists(os.path.join(ROOT, "content/enemies/%s.tres" % c))]
+done = [c for c in table if os.path.exists(os.path.join(ROOT, "content/enemies/%s.tres" % c))]
+have = [c for c in done if not table[c].get("hold")]  # "hold": why an imported enemy isn't in the game yet
 bosses = [c for c in have if table[c].get("boss")]
 hard = [c for c in have if table[c]["stats_from"] == "marsh_brute"]
 normal = ["aml_minion02", "aml_minion03"] + [c for c in have if c not in bosses and c not in hard]
@@ -19,7 +20,7 @@ def ext(c):
 def edit(path, first_wave_hard=None, run=False):
     s = open(os.path.join(ROOT, path)).read()
     # takes out the placeholders and whatever an earlier run of this script put in, so it can be run again
-    names = OLD + normal + hard + bosses
+    names = OLD + ["aml_minion02", "aml_minion03"] + done
     for c in names:
         s = s.replace(ext(c) + "\n", "")
     s = re.sub(r'\[ext_resource [^\n]*id="e_time_eater"\]\n', "", s)

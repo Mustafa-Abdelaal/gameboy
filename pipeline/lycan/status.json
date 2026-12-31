@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 04:40:24",
+      "seconds": 0.4,
+      "outputs": [
+        "pipeline/lycan/manifest.json"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 05:42:08",
+      "seconds": 1.8,
+      "outputs": [
+        "pipeline/lycan/work/lycan_rigged.glb"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 05:42:06",
+      "seconds": 24.4,
+      "outputs": [
+        "pipeline/lycan/work/inspect.json",
+        "pipeline/lycan/work/inspect_renders"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 05:42:43",
+      "seconds": 34.4,
+      "outputs": [
+        "assets/characters/lycan/lycan.glb",
+        "assets/characters/lycan/lycan.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 05:44:38",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/lycan/lycan_model.tscn"
+      ]
+    }
+  }
+}

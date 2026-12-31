@@ -1,0 +1,55 @@
+{
+  "id": "aml_elite01",
+  "display_name": "Voidranger: Trampler",
+  "source": "inbox/aml_elite01/Monster_AML_Elite01_00_Model.fbx",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "deterministic": true,
+  "in_place": [
+    "Ani_Break_Occur",
+    "Ani_Break_Recover",
+    "Ani_Skill01",
+    "Ani_Skill02",
+    "Ani_Skill03"
+  ],
+  "root_motion": {
+    "Ani_Die": true
+  },
+  "trim": {
+    "Ani_Hit_HF": "0.05,99",
+    "Ani_Hit_HB": "0.05,99",
+    "Ani_Die": "0.05,99"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 07:19:02",
+      "seconds": 2.1,
+      "outputs": [
+        "pipeline/dream_figure/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 07:20:14",
+      "seconds": 72.2,
+      "outputs": [
+        "pipeline/dream_figure/work/inspect.json",
+        "pipeline/dream_figure/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 07:20:17",
+      "seconds": 3.2,
+      "outputs": [
+        "pipeline/dream_figure/work/dream_figure_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 07:23:47",
+      "seconds": 205.4,
+      "outputs": [
+        "assets/characters/dream_figure/dream_figure.glb",
+        "assets/characters/dream_figure/dream_figure.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 07:29:03",
+      "seconds": 1.5,
+      "outputs": [
+        "assets/characters/dream_figure/dream_figure_model.tscn"
+      ]
+    }
+  }
+}

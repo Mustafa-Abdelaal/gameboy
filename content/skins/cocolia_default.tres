@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/cocolia/cocolia_model.tscn" id="m"]
+
+[resource]
+script = ExtResource("script")
+id = &"cocolia_default"
+display_name = "Cocolia, Mother of Deception"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill04"
+anim_hit = &"imported/Ani_Hit_HF"
+anim_defeat = &"imported/Ani_die"
+moments = {
+&"light_hit": &"imported/Ani_Hit_HF",
+&"heavy_hit": &"imported/Ani_Hit_HB",
+&"stagger_start": &"imported/Ani_Break_Occur",
+&"stagger_loop": &"imported/Ani_Break_Loop",
+&"stagger_recover": &"imported/Ani_Break_Recover"
+}
+move_anims = {
+&"cocolia_basic": [&"imported/Ani_Skill01"],
+&"cocolia_light": [&"imported/Ani_Skill01"],
+&"cocolia_heavy": [&"imported/Ani_Skill02"],
+&"cocolia_special": [&"imported/Ani_Skill04"],
+&"cocolia_ultimate": [&"imported/Ani_Skill04"]
+}
+defeat_sound = &"m2_die"
+hurt_sound = &"minion02_hurt"
+hurt_heavy_sound = &"minion02_hurt_heavy"
+move_hit_sounds = {
+&"cocolia_basic": &"m2_hit_slash",
+&"cocolia_light": &"m2_hit_slash",
+&"cocolia_heavy": &"m2_hit_rend",
+&"cocolia_special": &"m2_hit_rend",
+&"cocolia_ultimate": &"m2_hit_rend"
+}

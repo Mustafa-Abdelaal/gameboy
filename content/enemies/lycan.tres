@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/lycan_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/lycan_basic.tres" id="mv_basic"]
+[ext_resource type="Resource" path="res://content/moves/lycan_heavy.tres" id="mv_heavy"]
+
+[sub_resource type="Resource" id="row_basic"]
+script = ExtResource("er")
+move = ExtResource("mv_basic")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_heavy"]
+script = ExtResource("er")
+move = ExtResource("mv_heavy")
+weight = 2.0
+target_rule = 0
+
+[resource]
+script = ExtResource("1")
+id = &"lycan"
+weaknesses = Array[StringName]([&"fire", &"light"])
+combat_class = &"assassin"
+combat_type = &"physical"
+display_name = "Borisin Hunter"
+max_hp = 350
+attack = 80
+defense = 20
+speed = 110
+moves = Array[ExtResource("er")]([SubResource("row_basic"), SubResource("row_heavy")])
+skin = ExtResource("sk")

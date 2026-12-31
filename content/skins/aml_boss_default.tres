@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/aml_boss/aml_boss_model.tscn" id="m"]
+
+[resource]
+script = ExtResource("script")
+id = &"aml_boss_default"
+display_name = "Voidranger: Overlord"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill07"
+anim_hit = &"imported/Ani_Hit_Break"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"light_hit": &"imported/Ani_Hit_Break",
+&"heavy_hit": &"imported/Ani_Hit_Break",
+&"stagger_start": &"imported/Ani_Break_Occur",
+&"stagger_loop": &"imported/Ani_Break_Loop"
+}
+move_anims = {
+&"aml_boss_basic": [&"imported/Ani_Skill01"],
+&"aml_boss_light": [&"imported/Ani_Skill01"],
+&"aml_boss_heavy": [&"imported/Ani_Skill04"],
+&"aml_boss_special": [&"imported/Ani_Skill07"],
+&"aml_boss_ultimate": [&"imported/Ani_Skill07"]
+}
+defeat_sound = &"m2_die"
+hurt_sound = &"minion02_hurt"
+hurt_heavy_sound = &"minion02_hurt_heavy"
+move_hit_sounds = {
+&"aml_boss_basic": &"m2_hit_slash",
+&"aml_boss_light": &"m2_hit_slash",
+&"aml_boss_heavy": &"m2_hit_rend",
+&"aml_boss_special": &"m2_hit_rend",
+&"aml_boss_ultimate": &"m2_hit_rend"
+}

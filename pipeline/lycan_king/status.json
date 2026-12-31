@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 06:51:52",
+      "seconds": 1.7,
+      "outputs": [
+        "pipeline/lycan_king/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 06:52:34",
+      "seconds": 42.0,
+      "outputs": [
+        "pipeline/lycan_king/work/inspect.json",
+        "pipeline/lycan_king/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 06:52:36",
+      "seconds": 2.2,
+      "outputs": [
+        "pipeline/lycan_king/work/lycan_king_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 06:55:30",
+      "seconds": 169.9,
+      "outputs": [
+        "assets/characters/lycan_king/lycan_king.glb",
+        "assets/characters/lycan_king/lycan_king.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 07:04:47",
+      "seconds": 0.3,
+      "outputs": [
+        "assets/characters/lycan_king/lycan_king_model.tscn"
+      ]
+    }
+  }
+}

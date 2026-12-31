@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_chog5"]
+
+[resource]
+script = ExtResource("1_chog5")
+id = &"aml_boss"
+character_id = &"aml_boss"
+marks = {
+"imported/Ani_Skill01": PackedFloat32Array(2.767),
+"imported/Ani_Skill04": PackedFloat32Array(2.85),
+"imported/Ani_Skill07": PackedFloat32Array(3.2)
+}
+extra_hit_gap = 0.12
