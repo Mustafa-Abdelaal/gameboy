@@ -86,7 +86,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R6 Picking the squad and the difficulty for a run | RUNNING (helper-8): job 6 of docs/plans/ui-run.md | Sonnet | after R5 |
 | R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | READY | Sonnet | after R5 and R3 |
 | R8 The character shop, the item shop and the weapons screen | RUNNING run 1 (folder check) | Sonnet | after R5 and R4 |
-| R9 Reward, run over, and the way back to the main menu | READY | Sonnet | after R5 |
+| R9 Reward, run over, and the way back to the main menu | RUNNING run 1 (helper-15) | Sonnet | after R5 |
 | R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
 | R11 Remove every mannequin and placeholder hero and enemy | READY | Sonnet | after R1, R2, P1 and P2; one helper, it touches many tests. Details below |
 
