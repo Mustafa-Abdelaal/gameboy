@@ -874,7 +874,8 @@ static func _check_weapon(w: WeaponData, problems: PackedStringArray, checked: D
 
 
 ## Across all weapons (only when some are loaded): every character has a weapon class and exactly one
-## signature weapon, the weapon's class equals its owner's, and run.tres lists every weapon.
+## signature weapon, the weapon's class equals its owner's, and run.tres lists every weapon except
+## those of heroes hidden from runs (`pending_roster`), so theirs never drop or sell.
 static func _check_weapon_set(resources: Array, problems: PackedStringArray) -> void:
 	var weapons: Array[WeaponData] = []
 	var characters := {}
@@ -904,7 +905,8 @@ static func _check_weapon_set(resources: Array, problems: PackedStringArray) -> 
 			problems.append("character %s must own exactly one signature weapon, has %d" % [id, int(owned.get(id, 0))])
 	for run in runs:
 		for w in weapons:
-			if run.weapon_for(w.id) == null:
+			var holder := characters.get(str(w.signature_owner)) as CharacterData
+			if run.weapon_for(w.id) == null and (holder == null or not holder.pending_roster):
 				problems.append("%s: weapon %s is not listed in its weapons" % [_label(run), w.id])
 		var n := WeaponData.MAX_RARITY
 		if run.weapon_rarity_weights.size() != n or run.weapon_prices.size() != n:

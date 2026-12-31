@@ -18,6 +18,14 @@ const EXPLAIN := {
 	&"GiveUpButton": "End this battle now. It counts as lost.",
 }
 
+const GLYPHS := {
+	&"ResumeButton": "play",
+	&"PauseRestartButton": "again",
+	&"PauseControlsButton": "pad",
+	&"PauseOptionsButton": "gear",
+	&"GiveUpButton": "flag",
+}
+
 @onready var _resume: Button = %ResumeButton
 @onready var _options: Button = %PauseOptionsButton
 @onready var _give_up: Button = %GiveUpButton
@@ -29,6 +37,11 @@ const EXPLAIN := {
 var _sheet: PopSheet
 var _explain := Label.new()
 var _was_open := false
+var _squad := PauseSquad.new()
+var _hid_hud := false  # step_back hid the battle's display, so step_forward brings it back
+var _pieces: Array = []  # the parts of the display it hid (untyped: a floating number may be freed meanwhile)
+var _alphas := {}  # piece -> its own alpha, while it fades
+var _fade: Tween
 
 
 func _ready() -> void:
@@ -53,6 +66,62 @@ func _ready() -> void:
 			UiFx.enter(shown, Vector2(-UiStyle.get_style().dialog_slide, 0.0)))
 
 
+## The battle pauses: its display (`hud_up`, not already hidden by a move) fades away with `hide_hud`,
+## and the squad and the wave come in beside the menu.
+func step_back(hide_hud: Callable, hud_up: bool, heroes: Array, wave: String) -> void:
+	_end_fade()
+	_squad.show_squad(heroes, wave)
+	_hid_hud = hud_up
+	if not hud_up:
+		return
+	_pieces.clear()
+	for child in get_parent().get_children():
+		var piece := child as CanvasItem
+		if piece != null and piece != self and piece.visible:
+			_pieces.append(piece)
+	hide_hud.call()
+	_pieces = _pieces.filter(func(piece) -> bool: return is_instance_valid(piece) and not piece.visible)
+	for piece in _pieces:
+		piece.visible = true
+	_fade_pieces(false, Content.registry.options().hud_out_time)
+
+
+## The battle goes on: what step_back hid comes back with `show_hud`.
+func step_forward(show_hud: Callable) -> void:
+	_end_fade()
+	if not _hid_hud:
+		return
+	_hid_hud = false
+	show_hud.call()
+	_fade_pieces(true, Content.registry.options().hud_in_time)
+
+
+func _fade_pieces(coming: bool, time: float) -> void:
+	_pieces = _pieces.filter(func(piece) -> bool: return is_instance_valid(piece))
+	if _pieces.is_empty():
+		return
+	_fade = create_tween().set_parallel(true).set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	for piece in _pieces:
+		_alphas[piece] = piece.modulate.a
+		if coming:
+			piece.modulate.a = 0.0
+		_fade.tween_property(piece, "modulate:a", _alphas[piece] if coming else 0.0, time)
+	_fade.chain().tween_callback(_end_fade)
+
+
+## Puts a fade straight at its end: the pieces get their own alpha back, hidden ones stay hidden.
+func _end_fade() -> void:
+	if _fade != null:
+		_fade.kill()
+		_fade = null
+	for piece in _alphas:
+		if is_instance_valid(piece):
+			piece.modulate.a = _alphas[piece]
+			if _hid_hud:
+				piece.visible = false
+	_alphas.clear()
+
+
 ## The scene holds a centred box; this makes it the sheet from the left. The nodes and what they do stay.
 func _build_look() -> void:
 	var style := UiStyle.get_style()
@@ -65,6 +134,8 @@ func _build_look() -> void:
 			entry.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the title
 		entry.custom_minimum_size.y = style.pause_row_height
 		entry.focus_entered.connect(func() -> void: _explain.text = EXPLAIN[entry.name])
+		MenuGlyph.dress(entry, GLYPHS[entry.name], Content.registry.options().icon_size)
+		MenuGlyph.line_under(entry)
 	UiTheme.apply(self, false)
 	($Dim as ColorRect).color = Color.TRANSPARENT  # the sheet darkens the battle; this still stops clicks
 	_center.anchor_right = 0.0
@@ -90,6 +161,7 @@ func _build_look() -> void:
 	_explain.add_theme_font_size_override("font_size", style.row_text_size)
 	_explain.add_theme_color_override("font_color", style.text_main)
 	_explain.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	add_child(_squad)
 	for line: Control in [_explain, hints]:
 		line.custom_minimum_size.y = style.options_row_height
 		_rows.add_child(line)

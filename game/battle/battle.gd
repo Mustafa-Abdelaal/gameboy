@@ -483,6 +483,7 @@ func _sfx(key: StringName, muffled := false) -> void:
 
 
 func _exit_tree() -> void:
+	_generation += 1  # a move may still be playing: whatever waits on it ends here, as on a restart
 	if is_instance_valid(_hub):
 		_hub.set_ducked(false)
 		_hub.set_music_override(&"")
@@ -3089,7 +3090,10 @@ func _select_skill(skill: MoveData) -> void:
 	var targets := sim.valid_targets(skill) if skill != null else ([] as Array[Combatant])
 	if not targets.has(_selected_target):
 		_selected_target = _default_target(skill, targets)
-	_show_buttons_for(sim.current_actor())
+	var actor := sim.current_actor()
+	if skill != null and actor != null and views.has(actor.key):
+		views[actor.key].ready_for(skill.id)
+	_show_buttons_for(actor)
 	_update_hint()
 	_refresh_rings()
 	_director.show_pick(_selected_target)
@@ -3268,6 +3272,9 @@ func _show_fixed_fight_end(won: bool) -> void:
 func _open_pause() -> void:
 	if not _pause_menu.visible:
 		_before_pause = get_viewport().gui_get_focus_owner()
+		AudioHub.get_hub(get_tree()).set_paused(true)
+		_pause_menu.step_back(hide_hud, _hud_was_visible.is_empty(), sim.party if sim != null else [],
+				WaveBanner.title(_entry.look, run) if run_state == null else "")
 	_pause_menu.visible = true
 	get_tree().paused = true
 
@@ -3275,6 +3282,8 @@ func _open_pause() -> void:
 func _close_pause() -> void:
 	_pause_menu.visible = false
 	get_tree().paused = false
+	AudioHub.get_hub(get_tree()).set_paused(false)
+	_pause_menu.step_forward(show_hud)
 	# keys and gamepad go back to where they were: a reward card, the prompt's buttons
 	if is_instance_valid(_before_pause) and _before_pause.is_inside_tree() and _before_pause.is_visible_in_tree():
 		_before_pause.grab_focus()
