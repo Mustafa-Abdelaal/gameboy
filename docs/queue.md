@@ -64,12 +64,12 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| F1 The Star Rail import keeps every clip and the camera files | READY | Sonnet | first of all; H1 and G1 wait for it. Details below |
-| F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | READY | Sonnet | no films; can start at once. Details below |
-| F3 Joint limits checked on the finished clip, whatever made it | READY | Sonnet | can start at once. Details below |
+| F1 The Star Rail import keeps every clip and the camera files | DONE, joined (the full one-command import has not been run since the change; H1's first hero proves it) | Sonnet | first of all; H1 and G1 wait for it. Details below |
+| F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
+| F3 Joint limits checked on the finished clip, whatever made it | RUNNING (helper-4, pictures of the worst faults) | Sonnet | can start at once. Details below |
 | F4 A check for arms and hands inside the body | READY | Sonnet | after F3 (same tool). Details below |
-| F6 Measure our move against the game's own clip, elbows included | READY | Sonnet | after F1. Details below |
-| F8 One searchable index of every clip of every hero and pack, with pictures | READY | Sonnet | after F1; H40 waits for it. Details below |
+| F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
+| F8 One searchable index of every clip of every hero and pack, with pictures | RUNNING (helper-14) | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
 | F9 Each hero's own list of camera moves and sounds | READY | Opus | after the reset; shared battle code, one helper at a time. Until it is joined, join hero work one hero at a time. Details below |
@@ -78,11 +78,11 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| R1 Real heroes in the run | READY | Sonnet | first run row. Details below |
-| R2 Real enemies for the run, from Star Rail | READY | Sonnet | takes a models place; can start at once. Details below |
-| R5 Run screens: film them all, compare, write the plan | READY | Sonnet | can start at once; writes `docs/plans/ui-run.md` and the jobs for R6 to R9. Details below |
+| R1 Real heroes in the run | DONE (joined 31 December; 5 real heroes, the rest come with R4) | Sonnet | first run row. Details below |
+| R2 Real enemies for the run, from Star Rail | RUNNING (helper-6) | Sonnet | takes a models place; can start at once. Details below |
+| R5 Run screens: film them all, compare, write the plan | RUNNING (helper-8) | Sonnet | can start at once; writes `docs/plans/ui-run.md` and the jobs for R6 to R9. Details below |
 | R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | READY | Sonnet | can start at once with the list; building after R1. Details below |
-| R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | READY | Sonnet | after R1 and F1. Details below |
+| R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | RUNNING (helper-5) | Sonnet | after R1 and F1. Details below |
 | R6 Picking the squad and the difficulty for a run | READY | Sonnet | after R5 |
 | R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | READY | Sonnet | after R5 and R3 |
 | R8 The character shop, the item shop and the weapons screen | READY | Sonnet | after R5 and R4 |
@@ -94,24 +94,26 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | READY | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | READY for run 2, waits for the new game map that helper-6 is building (Acheron is half done in helper-2, not joined; Kafka is not in the old map) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
-| H10 The Genshin export route, proved on Raiden Shogun | READY | Sonnet | can start at once. Details below |
+| H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
 | H11 Genshin heroes, 30 names | READY | Sonnet for the first, then Haiku | after H10. Details below |
-| H20 The Naruto Storm route, proved on one hero | READY | Sonnet | can start at once; the pack already plays in Blender. Details below |
+| H20 The Naruto Storm route, proved on one hero | RUNNING (helper-13, second helper) | Sonnet | can start at once; the pack already plays in Blender. Details below |
 | H21 Storm heroes in bulk | READY | Sonnet | after H20. Details below |
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
-| H23 The Jujutsu Kaisen route, a trial on Gojo | READY | Sonnet | can start at once; a new format. Details below |
-| H30 Mod-site scout: the best models, skins and animations for every hero | READY | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
+| H23 The Jujutsu Kaisen route, a trial on Gojo | RUNNING (helper-12) | Sonnet | can start at once; a new format. Details below |
+| H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
 | H40 Real moves for heroes that have a body but only stock or borrowed moves | READY | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| G2 Welt and Archer: which moves use a look-alike where the game's own clip or camera exists | READY | Sonnet | after F1; a list, no building. Details below |
+| G2 Welt and Archer: which moves use a look-alike where the game's own clip or camera exists | DONE (31 December: two finds became G5 and G6, one went into G1) | Sonnet | after F1; a list, no building. Details below |
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
+| G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
+| G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | RUNNING (helper-9) | Sonnet | shared battle code: one helper at a time. Details below |
 | G4 Alice: her arms against her wide dress, and the braids left over from MO7 | READY | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
 
@@ -119,7 +121,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| P1 Kiana's placeholder sword and pistols replaced by real ones | READY | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
+| P1 Kiana's placeholder sword and pistols replaced by real ones | RUNNING run 2 (folder check): her greatsword made in Blender from the pictures. Pistols: no free copy without a login, the owner is asked to download one | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | READY | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | READY | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
@@ -337,6 +339,27 @@ the shot, `Ani_Skill02_C01`, its link `Ani_Skill02_C01toC02` and the camera file
 `Ani_Skill02_C02_Camera` sit unused in `inbox/archer/hsr_export/avatar_00/anim/`. Play the unused clip first and confirm it is the one
 in the footage. Then rebuild the close-up from it and its camera. He stays calm and practised, with no trembling and no big recoil
 (owner, 29 December). F6's numbers and a film beside the reference go on the morning page; the lesson goes into the skill.
+Also look at the aim and the release: after the close-up, `pipeline/archer/heavy/build.py:36` types the whole camera by hand, while
+`content/presentation/camera/tracks/hsr/archer_skill02_c02.tres` (1.25 s, the game's own) may be the real one. View it first.
+Measured by F6 (`tools/anim/clip_diff.sh`, how to use it: `docs/pipeline/authoring-animations.md`): in the close-up the left foot is
+off by 20% of his height, the left knee is 19 degrees too straight and the right elbow 17 degrees too straight; by 0.80 s his right hand
+is off by 22%. Correcting single joints won't do; use the game's clip for the whole shot. Whether that clip is the one in the
+footage is still to be confirmed by eye.
+
+**G5.** (Found by G2.) His light is meant to copy Star Rail's follow-up attack, two thrown swords (`docs/plans/welt-archer-effects.md:25`),
+but `content/skins/archer_default.tres:55` plays `imported/Ani_Skill01`, the same clip as his basic. The follow-up's own files,
+`Ani_PassiveSkill` and its Combo version, are in `inbox/archer/hsr_export/avatar_00/anim/`; its camera is ready as
+`content/presentation/camera/tracks/hsr/archer_passiveskill.tres` (1.23 s). Play the clip first and confirm it is the two-sword throw.
+Then import it, point the skin at it, map the camera in the skin's `clip_cameras`, and re-time
+`content/presentation/timelines/archer_light.tres` and its effects to the new release and hit times. Still two hits, back in place quickly.
+If it fits, his assist (`archer_default.tres:58`, now his walking-about technique) uses the same clip. Done when the light no longer
+looks like the basic and a film beside the Star Rail clip is on the morning page.
+
+**G6.** (Found by G2.) Both heroes stand in one waiting pose whichever attack is picked. Star Rail ships a pose for the second skill and
+the links to it and back (`Ani_Skill01toSkill02`, `Ani_Skill02_Ready_Loop`, `Ani_Skill02toSkill01`): imported for Welt, only in his export
+folder for Archer. `begin_ready()` in `game/battle/combatant_view.gd:1312` only knows one pose. Let a skin name a pose per attack (data in
+the skin); picking another attack in `game/battle/battle.gd` (about lines 1829 and 2748) plays the link and then the new loop. A hero
+without these clips behaves as now. Done when a test covers both cases and stills of both heroes in both poses are on the morning page.
 
 **G3.** The owner asked several times for the head movement of the anime in Madara's light; it is 24 hand-typed values over 5.2 s
 with no sideways tilt (`pipeline/madara/make_light.gd:36-39,121-123`), and the comparison sheet has no row for his head. In the anime
@@ -473,10 +496,10 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | U8 Keyboard and gamepad through every screen; every press answers | DONE | Sonnet | joined `030f557d`; tried with simulated gamepad presses, no real gamepad |
 | U2 Shared look and screen-to-screen transitions (from U1's list) | FOR OWNER (joined 30 Dec, both runs) | Sonnet | after U1 and U8; alone, the others build on it |
 | U3 Main menu | FOR OWNER (joined; hum left out: no real game sound for it; Mash's victory movement does not show, given to U4) | Sonnet | after U2; also: there is no quiet hum behind the menus yet (look for a real game sound); the result screen back to the menus was never watched |
-| U4 Team select | READY (run 1 built jobs 1, 2, 3, 4 and part of 6 in helper-10, not joined) | Sonnet | after U2; also: the highlight on "Start battle" is hard to see; also: the first change to team select froze 0.42 s (limit 0.10); the banner between team select and the battle has no strip for Mash (`content/ui/team_banner.tres`, `faces`) although her splash exists now; `_go()` in `game/ui/team_banner.gd` waits without a time limit; check at 1280x720 too. **What remains:** (1) `test_focus_walk` has 2 failures at line 146: a full squad now opens the line-up view, so the test must first pick a `SquadLineUp.Spot` and press A; (2) nobody has seen it: film the line-up, the pick view and 1280x720 with `tools/capture/menu_film.gd`; (3) `content/ui/menu_place.tres` `hero_place` went from 1 to 0, look at the main menu; (4) no banner pictures for Jotaro, Kenshiro and Kiana (`tools/make_icons.gd --banner`), and the face box for Mash is a guess; (5) the visible movement for Mash is still missing. Commits `997258d1`, `f9ca0991`, `1eca4b66` |
+| U4 Team select | RUNNING (helper-10: built, tests pass, the coordinator films it) | Sonnet | after U2; also: the highlight on "Start battle" is hard to see; also: the first change to team select froze 0.42 s (limit 0.10); the banner between team select and the battle has no strip for Mash (`content/ui/team_banner.tres`, `faces`) although her splash exists now; `_go()` in `game/ui/team_banner.gd` waits without a time limit; check at 1280x720 too. **What remains:** (1) `test_focus_walk` has 2 failures at line 146: a full squad now opens the line-up view, so the test must first pick a `SquadLineUp.Spot` and press A; (2) nobody has seen it: film the line-up, the pick view and 1280x720 with `tools/capture/menu_film.gd`; (3) `content/ui/menu_place.tres` `hero_place` went from 1 to 0, look at the main menu; (4) no banner pictures for Jotaro, Kenshiro and Kiana (`tools/make_icons.gd --banner`), and the face box for Mash is a guess; (5) the visible movement for Mash is still missing. Commits `997258d1`, `f9ca0991`, `1eca4b66` |
 | U4b Team select, last part: `docs/plans/ui-feel.md`, U4 job 5 (one "Filter" button in place of about 20 small icons) | READY after U4 and U5 are joined | Sonnet | the Collection uses the same `game/ui/filter_chips.gd`; also: Sonic has no portrait and shows as a letter tile (make one the way Raiden Mei's was made, `portrait` in `content/skins/raiden_mei_default.tres`); check that the pages of the Collection change in the times of `content/ui/collection.tres` |
 | U5 Collection | FOR OWNER (joined 30 December; page timings not measured in the film) | Sonnet | after U2; also: the "Weapons" tab and the "All" filter button overlap; also: the big name is half hidden behind the info panel; rows have no thin line and no icon |
-| U6 Options and pause | READY (run 2 done in helper-9, only the join and a last look remain) | Sonnet | after U2; also: Options opens with "Close" picked, at the bottom; also: rows have no thin line and no icon. **What remains:** merging main gives two conflicts: `game/ui/choice_box.gd` in `ask()` (keep the picture cards from main and put the `if box._side_by_side:` block after them) and `docs/plans/ui-feel.md` (keep both). Then run `test_focus_walk`, `test_menu_controls`, `test_menu_screens`, `test_screen_layout`, `test_options_tabs`; film with `tools/capture/pause_film.gd` at 1920x1080 and 1280x720 (`CAPTURE_RES=1280x720`). Commits up to `bb601f16` |
+| U6 Options and pause | FOR OWNER (joined 31 December; seen at 1280x720 only, the 1920x1080 film was stopped as too long twice) | Sonnet | after U2; also: Options opens with "Close" picked, at the bottom; also: rows have no thin line and no icon. **What remains:** merging main gives two conflicts: `game/ui/choice_box.gd` in `ask()` (keep the picture cards from main and put the `if box._side_by_side:` block after them) and `docs/plans/ui-feel.md` (keep both). Then run `test_focus_walk`, `test_menu_controls`, `test_menu_screens`, `test_screen_layout`, `test_options_tabs`; film with `tools/capture/pause_film.gd` at 1920x1080 and 1280x720 (`CAPTURE_RES=1280x720`). Commits up to `bb601f16` |
 | U7 Battle display, first half: `docs/plans/ui-feel.md` U7 jobs 4, 5, 6 and 10 (gets out of the way, boss health in one place, move names, gamepad names) | FOR OWNER (joined 30 December; leftovers went to U7c) | Sonnet | after U2; also: the hero's name bar covers the title on Mash's splash for most of its 1.1 s (picture `reports/morning/2026-12-31/mash_splash_in_battle.png`); also: the old "TOTAL DAMAGE" number stays on screen while the player aims an ultimate pressed during an enemy's attack; also: the comment "The picked button presses in" in `battle_hud.gd` belongs above `press_cast` |
 | U7b Battle display, second half: same plan, U7 jobs 1, 2, 3 and 9 (winning, losing, all four heroes in the result, the two questions) | FOR OWNER (joined 30 Dec) | Sonnet | works in `result_panel.gd` and `battle.gd`; may run beside U7 |
 | U7c Battle display, last part: same plan, U7 jobs 7 and 8 (numbers not over faces, the wave plate) | READY | Sonnet | after U7b (both touch `battle.gd`). The "Wave 1 of 2" sign lies over the word VICTORY or DEFEAT. Left over from U7: the spoken subtitle can run under the Swap button; "Guardian's Protection" sits close to its neighbour; the floating "Shield" words overlap the target's plate after Mash's ultimate; the floor line shines through "One enemy, 1 hit"; take one picture to prove the name of Madara's heavy is no longer cut |
@@ -491,7 +514,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L29 Madara's ultimate can't drop the music or muffle a hit: add both as cues | DONE (joined; the muffled hit is in, the music drop already was) | Sonnet | |
 | L31 Shirou's voice: find his Japanese lines free online, put them in, with correct English subtitles | FOR OWNER (joined; nobody has listened; no sound on his light move, the heavy effort and the seven chant files wait for his moves) | Sonnet | the `voice-lines` skill |
 | L37 Three leftovers of the sound check: the pistol reload is asked for at every golden hero's turn, a rebuild of Madara's ultimate loses its muffled hit, Archer's basic lost its extra sound on a critical hit | DONE | Sonnet | see the result page of L22; done when: each is fixed and its test passes; joined 30 December, tests pass |
-| L38 13 script errors at `game/battle/cue_player.gd` line 579 when a battle is left while a move still plays (seen once, after a forced win) | READY | Sonnet | done when: a test leaves a battle in the middle of a move and the log has no error; shared battle code, one helper at a time |
+| L38 13 script errors at `game/battle/cue_player.gd` line 579 when a battle is left while a move still plays (seen once, after a forced win) | RUNNING (helper-9, with G6) | Sonnet | done when: a test leaves a battle in the middle of a move and the log has no error; shared battle code, one helper at a time |
 | L32 Sonic: cut his voice lines, find real game sounds | FOR OWNER | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5; joined 30 December: 16 voice lines and 27 effect sounds; listen to them; still missing: rising ring chimes, emerald notes, repeated cross rushes |
 | L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | FOR OWNER (listen) | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9; the line for Kiana is L40 |
 | L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | FOR OWNER (30 December): listen to `assets/audio/kurama/voice/` | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |

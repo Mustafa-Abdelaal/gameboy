@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" path="res://game/content_types/meta_config.gd" id="cfg"]
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="charS"]
-[ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="h_ashbrand"]
-[ext_resource type="Resource" path="res://content/characters/liora.tres" id="h_liora"]
-[ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="h_tamsin"]
-[ext_resource type="Resource" path="res://content/characters/brann.tres" id="h_brann"]
+[ext_resource type="Resource" path="res://content/characters/archer.tres" id="h_archer"]
+[ext_resource type="Resource" path="res://content/characters/kiana.tres" id="h_kiana"]
+[ext_resource type="Resource" path="res://content/characters/mydei.tres" id="h_mydei"]
+[ext_resource type="Resource" path="res://content/characters/saber.tres" id="h_saber"]
+[ext_resource type="Resource" path="res://content/characters/welt.tres" id="h_welt"]
 
 [resource]
 script = ExtResource("cfg")
 id = &"meta"
-starting_roster = Array[ExtResource("charS")]([ExtResource("h_ashbrand"), ExtResource("h_liora"), ExtResource("h_tamsin"), ExtResource("h_brann")])
+starting_roster = Array[ExtResource("charS")]([ExtResource("h_archer"), ExtResource("h_kiana"), ExtResource("h_mydei"), ExtResource("h_saber"), ExtResource("h_welt")])

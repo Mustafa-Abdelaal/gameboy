@@ -11,6 +11,7 @@ signal answered(index: int)
 var buttons: Array[Button] = []
 var _previous: Control
 var _sheet: PopSheet
+var _side_by_side := false
 
 
 static func ask(parent: Node, question: String, answers: PackedStringArray, focused := 0,
@@ -29,6 +30,11 @@ static func ask(parent: Node, question: String, answers: PackedStringArray, focu
 	else:
 		UiNav.keep_focus_row(box.buttons)
 		box._slide_cards_up()  # only now are they in the tree
+	if box._side_by_side:  # left and right go between the two answers, and up and down do as well
+		for i in box.buttons.size():
+			var other := box.buttons[i].get_path_to(box.buttons[1 - i])
+			box.buttons[i].focus_neighbor_left = other
+			box.buttons[i].focus_neighbor_right = other
 	box.buttons[focused].grab_focus()
 	AudioHub.play(box.get_tree(), &"ui_open")
 	return box
@@ -118,6 +124,20 @@ func _build(question: String, answers: PackedStringArray) -> void:
 	title.theme_type_variation = &"TitleLabel"
 	title.add_theme_font_size_override("font_size", style.dialog_title_size)
 	rows.add_child(title)
+	var config := Content.registry.options()
+	var holder: BoxContainer = rows
+	_side_by_side = answers.size() == 2 and config != null and config.question_lines.has(question)  # tune-ok
+	if _side_by_side:
+		title.add_theme_font_size_override("font_size", config.question_title_size)
+		var line := Label.new()
+		line.text = config.question_lines[question]
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		line.add_theme_font_size_override("font_size", config.explain_size)
+		rows.add_child(line)
+		holder = HBoxContainer.new()
+		holder.alignment = BoxContainer.ALIGNMENT_CENTER
+		holder.add_theme_constant_override("separation", config.answer_gap)
+		rows.add_child(holder)
 	for i in answers.size():
 		var button := Button.new()
 		button.text = answers[i]
@@ -126,6 +146,8 @@ func _build(question: String, answers: PackedStringArray) -> void:
 		button.add_theme_font_size_override("font_size", style.dialog_button_size)
 		button.pressed.connect(answer.bind(i))
 		UiFx.focus_on_hover(button)  # one mark for mouse and keys
-		rows.add_child(button)
+		if _side_by_side:
+			button.custom_minimum_size.x = config.answer_width
+		holder.add_child(button)
 		buttons.append(button)
 	highlight.track(buttons)
