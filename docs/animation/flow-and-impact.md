@@ -82,6 +82,11 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Alice, hand in the hip ornament and braids like wings (31 December)
+- The idle was clean; the fault was the "same" arm pose typed by hand into the move recipes. `pipeline/alice/arm_off_hip.gd` moves only the frames that are too deep (at most 6 cm, eased over 0.15 s), wrist bend unchanged. Run it again after rebuilding one of her moves.
+- Turning the forearm while keeping the hand's angle bends the wrist (61 degrees on her light). Let the hand go with the forearm.
+- Long hair that sticks out standing: the springs' stiffness holds the model's own shape. Lower it and raise gravity (braids: 2.2 / 0.12 to 1.0 / 1.3; they went from 30 to 10 degrees off straight down, and swing less).
+
 ### Welt and Archer, run-in entrance (30 December)
 - The stock jog is really a fast run (about 5 m/s, feet on the floor for 0.1 s, hips bobbing 23 cm). For a calm hero take only the upper body, a third of the bob and the leg shapes; plan the footsteps from your own speed (`pipeline/welt/run_in.json`).
 - Feet do not slide when each planted foot is pinned to one floor spot and the leg is solved to reach it (`pipeline/welt/run_in.gd`, 0.4 cm at most).
