@@ -13,16 +13,16 @@ All times are game seconds since the move began. They live in one place, `build.
 
 | Time | Shot | Body | Camera | Effect | Two of three that work | Carries over the cut | Light on him |
 |---|---|---|---|---|---|---|---|
-| 0-0.80 | Face, from the side his chest faces | hands already overhead with bow and string; at 0.40-0.60 he draws them down and apart to his eye | a little below him, drifts round with the pull; the bow arm leaves the picture on the right | bow appears, first red heat | body + camera | the arrow points to the right side | cool, red from the arrow |
-| 0.80-1.20 | Tight side | drawn, still | slow push in | red star, red lines | camera + effect | arrow stays on the same line | red |
-| 1.20-1.95 | Wide, low | still; the coat streams back (Star Rail holds this pose 1.15 s too) | lens narrows 38 to 27 degrees | red turns blue, lightning | camera + effect | arrow points to the right side | blue, growing |
-| 1.95-2.37 | Release | only the bow hand swings aside, then he is already straightening up | jumps to a 66 degree lens, kicks | beam, white pop, dust at his feet | camera + effect | beam leads right | blue-white from the beam |
+| 0-0.70 | Face, from in front and a little below, as in Star Rail | Star Rail's own close-up clip (`Ani_Skill02_C01`) at its own speed: both hands overhead with bow and string, head bowed so he looks at us from under his brow, the hands sink a few centimetres; at 0.60 the pull begins | still, a slow drift in; the bow stands on the right of the picture | bow, then the arrow and its first red heat as the pull begins | body + camera | the cut falls inside the pull: the hand is moving on both sides of it | cool, red from the arrow |
+| 0.70-1.00 | Tight side | the rest of the pull: the drawing hand comes down past his eye and stops (the clip ends at 0.88) | slow push in | red star, red lines | body + effect | arrow stays on the same line | red |
+| 1.00-1.95 | Wide, low: Star Rail's own camera for this shot | the last few centimetres of the pull right after the cut, then still; the coat streams back | on the ground 1.9 m at his side, wide lens (62 degrees), looking up at him; it does not move | red, then from 1.20 blue, lightning | camera + effect | arrow points to the right side | blue, growing |
+| 1.95-2.37 | Release | only the bow hand swings aside, then he is already straightening up | no cut (Star Rail stays in this view too): the lens kicks out to 68 degrees and comes back | beam, white pop, dust at his feet | camera + effect | beam leads right | blue-white from the beam |
 | 2.37-2.78 | Ride | (out of picture) | flies beside the arrow, horizon tilted | arrow, rings left behind | camera + effect | arrow flies right | not in picture |
 | 2.78-3.08 | Pierce | enemy bends and stands still | almost stops | near silence, dark; white and black picture 3.00-3.08 | body + effect | enemy in the centre | the enemy: white rim |
 | 3.08-4.05 | Blast, from behind Archer | stands relaxed, both arms low; the coat flies, he does not move | slow heavy sway and shake | dome, rocks, dust, embers, scar | camera + effect | blast stays centre right | orange on the coat's front edge |
 | 4.05-4.55 | Home | goes on standing, into his idle | one move home, no cut | dust and scar fade, sky returns | camera + effect | no cut | back to the arena's |
 
-**Weight chain, all outside his body:** the arrow charges 0.80-1.95, release 1.95 (beam, light, camera kick), travel 2.37-2.78, pierce and
+**Weight chain, all outside his body:** the arrow charges 0.70-1.95, release 1.95 (beam, light, camera kick), travel 2.37-2.78, pierce and
 freeze 2.78 (the enemy bends), silence to 3.08, blast 3.08 (the enemy is thrown), wind in his coat 3.17, dust and scar gone by 4.75.
 The freeze and the slow time add about 0.5 s, so on the clock the move takes about 5 s.
 
@@ -40,16 +40,22 @@ The freeze and the slow time add about 0.5 s, so on the clock the move takes abo
 
 ## Which clips that is (measured with `measure.gd`)
 
-- **Face shot:** `Ani_MazeSkill01`, 0.04-0.42. It has the hands overhead and the pull down past the eye. `Ani_Skill02` stands frozen with the
-  hands at shoulder height there. The feet of the two clips differ, so they change on the camera cut at 0.80.
-- **Everything else:** `Ani_Skill02`. 1.06-1.235 the aim, spread over 1.15 s; 1.25-1.30 the release, only the bow hand jerks aside; 1.35-1.60 he
-  gathers his feet and rises 4 cm; 1.60-1.70 both arms drop; from 1.70 he stands relaxed. After the release it plays at its own speed, as in
-  the film.
+- **Face shot and the pull:** `Ani_Skill02_C01` (0.88 s), Star Rail's own clip for exactly this shot, imported 31 December. Hands over the
+  head until 0.60, the pull 0.60-0.80, head bowed 20 degrees and turned to us. Until then the game played the technique's clip
+  (`Ani_MazeSkill01`) here, which has other legs and a bent arm over the head.
+- **Everything else:** `Ani_Skill02`. It starts at 0.97, where its drawing hand is where the close-up clip leaves it; 1.06-1.235 the aim;
+  1.25-1.30 the release, only the bow hand jerks aside; 1.35-1.60 he gathers his feet and rises 4 cm; 1.60-1.70 both arms drop; from 1.70 he
+  stands relaxed. After the release it plays at its own speed, as in the film. The two clips stand 8 cm apart in hip height, so they
+  change on the camera cut at 1.00.
+- **Cameras:** Star Rail's files `archer_skill02_c02` and `archer_skill02_c01andc02` are one and the same still camera: the low wide aim
+  shot. Its place is typed into `build.py` as the keys from 1.00. The face shot's camera is not in the exported files: it is set by eye
+  against the film. `Ani_Skill02_C01toC02` is the short way into the aim for the repeated shot without a close-up: not used.
 - On top lies nothing but a breath of about one degree in the trunk.
 
 ## Tried and turned down
 
-The face shot from straight in front: in the technique's clip his face turns 37 degrees to the side, so the bow stood before it.
+The technique's clip (`Ani_MazeSkill01`) for the face shot, with a camera from the side his chest faces (until 31 December): one arm bent
+over his head, the left foot 20% of his height from Star Rail's place.
 
 Films `archer_heavy_run1_film1` to `film3`: shaking arms, trunk and hips thrown back, a sliding back foot, a long brace against the wind. The
 owner: "looks like he's exerting himself way too much!" It is in git (`b0a56861`), don't bring it back.
