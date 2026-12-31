@@ -20,6 +20,7 @@ combat_type = &"physical"
 weapon_class = &"sword"
 display_name = "Brann Oakhollow"
 description = "A slow bruiser with a big hammer. The answer to enemies with armor."
+pending_roster = true
 max_hp = 1500
 attack = 120
 defense = 120

@@ -13,7 +13,13 @@ your shot table, your notes) goes in your work folder and is committed, never on
 - One run is at most about 60 turns (a turn is one step: a reply with its tool calls). A move or effect gets **two runs**, then the owner
   sees it as it is, with what is still wrong. No third run without the owner.
 - Before building an animated move, read `docs/animation/flow-and-impact.md`, write its chain line and **shot table**, and commit them. Before
-  you finish, add your lessons to that page.
+  you finish, add your lessons to that page. Also:
+  - First list the hero's animation files, so a real one is not passed over: `pipeline/<id>/clips_all.md` (Star Rail), the packs in
+    `inbox/`, the clip index once it exists (`tools/anim/find_clip.sh`), the mod-site scout's list once it exists.
+  - Type a pose by hand only where no clip has it, and only for Welt, Madara, Archer and Alice (hand-made moves cost the most).
+  - A reference picture shows the hero's own body from a matching angle, and every comparison sheet has a body row (head, elbows,
+    feet) at matching moments, or a wrong body passes.
+  - Hit effects come off the enemy where it was hit, not out of open air (that looks random).
 - **Read parts, not whole files.** For a script over 1000 lines (`battle.gd`, `combatant_view.gd`, `cue_player.gd`): `grep -n "^func\|^@export"`
   first, then only the lines you need. On 27 December half of all file reads repeated a file the helper had already read: write what you
   found into your notes file instead.

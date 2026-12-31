@@ -50,17 +50,17 @@ func test_which_battle_brings_the_squad_and_back_sends_it_away() -> void:
 	assert_object(box.buttons[0]).is_instanceof(ChoiceCard)
 	assert_object(box.buttons[0].find_valid_focus_neighbor(SIDE_RIGHT)).is_same(box.buttons[1])
 	for i in 600:
-		if place.standing(0) == &"saber" and place.standing(3) == &"mash":
+		if place.standing(1) == &"saber" and place.standing(3) == &"mash":
 			break
 		await get_tree().process_frame
-	assert_str(str(place.standing(1))).is_equal("archer")
-	assert_str(str(place.standing(0))).is_equal("saber")
+	assert_str(str(place.standing(0))).is_equal("archer")
+	assert_str(str(place.standing(1))).is_equal("saber")
 	assert_str(str(place.standing(2))).is_equal("welt")
 	assert_str(str(place.standing(3))).is_equal("mash")
 	box.answer(-1)
-	for at: int in [0, 2, 3]:
+	for at: int in [1, 2, 3]:
 		assert_str(str(place.standing(at))).is_empty()
-	assert_str(str(place.standing(1))).is_equal("archer")
+	assert_str(str(place.standing(0))).is_equal("archer")
 
 
 func test_the_saved_squad_leader_is_shown() -> void:

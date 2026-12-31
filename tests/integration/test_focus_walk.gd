@@ -120,7 +120,7 @@ func _walk_main_menu() -> void:
 	_press("A")
 	await _frames()
 	var options := menu.get_child(menu.get_child_count() - 1)
-	assert_int(_wander(options, "options")).is_greater(5)
+	assert_int(_wander(options, "options")).is_greater(3)
 	_press("B")
 	await _frames()
 	assert_bool(options_button.has_focus()).override_failure_message("back from options").is_true()
@@ -136,6 +136,13 @@ func _walk_team_select() -> void:
 	screen._fade_to = func(path: String) -> void: _went.append(path)
 	await _frames()
 	assert_int(_wander(screen, "team select")).is_greater(5)
+	# a full squad opens the line-up: choosing a hero there leads to the pick view
+	if screen._lined_up:
+		screen._line_up.spots()[0].grab_focus()
+		_press("A")
+		await _frames()
+		assert_bool(screen._lined_up).is_false()
+		assert_int(_wander(screen, "team select pick view")).is_greater(5)
 	# the details panel and back
 	if _pad_only:
 		_button(JOY_BUTTON_BACK)

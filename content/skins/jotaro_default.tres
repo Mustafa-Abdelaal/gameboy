@@ -32,7 +32,8 @@ move_anims = {
 &"jotaro_basic": [&"custom/Jotaro_Basic_Punch"],
 &"jotaro_light": [&"custom/Jotaro_Light_Ora"],
 &"jotaro_heavy": [&"custom/Jotaro_Heavy_OraUppercut"],
-&"jotaro_ultimate": [&"custom/Jotaro_Ultimate_TheWorld"]
+&"jotaro_ultimate": [&"custom/Jotaro_Ultimate_TheWorld"],
+&"jotaro_signature": [&"custom/Jotaro_Basic_StarPlatinum"]
 }
 moments = {
 &"heavy_hit": &"imported/Shared_mydei_heavy_hit",
