@@ -91,7 +91,7 @@ cooldown = 0.3
 [sub_resource type="Resource" id="e8"]
 script = ExtResource("2_ent")
 key = &"enemy_spit"
-path = "res://assets/audio/sfx/enemies/Ev_sfx_avatar_atk_cast_serval_01.ogg"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_avatar_atk_cast_serval_01_trim.wav"
 volume_db = -5.0
 pitch_random = 0.06
 
@@ -197,7 +197,7 @@ pitch_random = 0.03
 [sub_resource type="Resource" id="e20"]
 script = ExtResource("2_ent")
 key = &"layer_enemy_stomp"
-path = "res://assets/audio/sfx/enemies/Ev_sfx_boss_hit_w2_xuanlu_01_common_03.ogg"
+path = "res://assets/audio/sfx/enemies/Ev_sfx_boss_hit_w2_xuanlu_01_common_03_trim.wav"
 volume_db = -7.0
 pitch_random = 0.03
 
@@ -263,7 +263,7 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="e29"]
 script = ExtResource("2_ent")
 key = &"pistol_shot"
-path = "res://assets/audio/sfx/shared/Ev_sfx_monster_skill_01_soldiergun_02.ogg"
+path = "res://assets/audio/sfx/shared/Ev_sfx_monster_skill_01_soldiergun_02_trim.wav"
 volume_db = -6.0
 pitch_random = 0.06
 volume_random_db = 2.0
@@ -293,7 +293,7 @@ key = &"slash"
 path = "res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_01.ogg"
 volume_db = -8.0
 pitch_random = 0.06
-variants = Array[String](["res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_02.ogg", "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_danheng_02.ogg"])
+variants = Array[String](["res://assets/audio/sfx/shared/Ev_sfx_avatar_saber_Skill01_02_trim.wav", "res://assets/audio/sfx/shared/Ev_sfx_avatar_atk_cast_danheng_02_trim.wav"])
 volume_random_db = 2.0
 cooldown = 0.05
 
@@ -1054,7 +1054,7 @@ pitch_random = 0.03
 [sub_resource type="Resource" id="e_fr_hit_slam"]
 script = ExtResource("2_ent")
 key = &"fr_hit_slam"
-path = "res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill05_attack_w4_fireprowler_01_03.wav"
+path = "res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill05_attack_w4_fireprowler_01_03_trim.wav"
 volume_db = -3.0
 variants = Array[String](["res://assets/audio/sfx/flame_reaver/Ev_sfx_monster_skill05_attack_w4_fireprowler_01_04.wav"])
 cooldown = 0.2

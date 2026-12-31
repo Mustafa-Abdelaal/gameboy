@@ -59,7 +59,7 @@ static func role_of(hero: CharacterData) -> String:
 	for id in [hero.combat_class, hero.combat_type]:
 		if id != &"":
 			words.append(icons.name_of(id))
-	return " · ".join(words) if not words.is_empty() else WeaponText.class_label(hero.weapon_class)
+	return " · ".join(words) if not words.is_empty() else WeaponText.hero_kind(hero)
 
 
 func _add_glow() -> void:

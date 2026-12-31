@@ -297,7 +297,7 @@ func _hero_tile(entry: Dictionary, picked: OwnedWeapon) -> RarityCard:
 		held.size = Vector2.ONE * _cfg.owner_face_size
 		tile.add_child(held)
 	if picked == null:
-		box.add_child(RarityCard.line(WeaponText.class_label(hero.data.weapon_class), _cfg.card_small_font_size,
+		box.add_child(RarityCard.line(WeaponText.hero_kind(hero.data), _cfg.card_small_font_size,
 				Color(1, 1, 1, 0.6), false))  # tune-ok: look only
 		box.add_child(RarityCard.line(entry["where"], _cfg.card_small_font_size, Color(1, 1, 1, 0.45), false))  # tune-ok
 		return tile
@@ -362,9 +362,19 @@ func _on_unequip() -> void:
 	_rebuild()
 
 
+## Asks first: the highlight starts on Keep, so one press (or the same button twice) never sells.
 func _on_sell() -> void:
 	if _sel_weapon < 0:
 		return
+	var weapon := _state.weapon_bag()[_sel_weapon]
+	var box := ChoiceBox.ask(self, "Sell %s for %d gold?" % [weapon.data.display_name,
+			_state.weapon_sell_value(weapon)], ["Keep", "Sell"])
+	box.answered.connect(func(index: int) -> void:
+		if index == 1:
+			_sell_picked())
+
+
+func _sell_picked() -> void:
 	var value := _state.weapon_sell_value(_state.weapon_bag()[_sel_weapon])
 	if _state.sell_weapon(_sel_weapon):
 		_message = "Sold for %d gold" % value

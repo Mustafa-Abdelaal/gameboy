@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 11:13:26",
+      "seconds": 1.7,
+      "outputs": [
+        "pipeline/himeko/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 11:13:43",
+      "seconds": 19.0,
+      "outputs": [
+        "pipeline/himeko/work/inspect.json",
+        "pipeline/himeko/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 11:13:45",
+      "seconds": 20.6,
+      "outputs": [
+        "pipeline/himeko/work/himeko_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 11:13:45",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/himeko/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 11:19:49",
+      "seconds": 363.4,
+      "outputs": [
+        "assets/characters/himeko/himeko.glb",
+        "assets/characters/himeko/himeko.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 11:19:49",
+      "seconds": 364.3,
+      "outputs": [
+        "assets/characters/himeko/himeko_model.tscn"
+      ]
+    }
+  }
+}

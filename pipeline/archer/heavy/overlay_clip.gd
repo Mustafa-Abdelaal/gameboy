@@ -7,6 +7,7 @@ extends "res://tools/anim/move_clip.gd"
 ## Run: tools/heavy.sh tools/godot.sh headless --script res://pipeline/archer/heavy/overlay_clip.gd
 
 const JSON_AT := "res://pipeline/archer/heavy/body.json"
+const HAIR := 0.0005  # seconds between the last key of one part and the first of the next
 const TRUNK: Array[String] = ["Spine", "Chest", "UpperChest"]
 const KINDS: Array[int] = [Animation.TYPE_ROTATION_3D, Animation.TYPE_POSITION_3D, Animation.TYPE_SCALE_3D]
 
@@ -28,12 +29,9 @@ func _joined(plan: Dictionary, lib: AnimationLibrary) -> Animation:
 	var out := Animation.new()
 	out.length = plan["seconds"]
 	var tracks := {}  # [path, kind] -> new track
-	for f in int(round(out.length / STEP)) + 1:
-		var t := minf(f * STEP, out.length)
-		var part: Dictionary = plan["parts"][0]
-		for p: Dictionary in plan["parts"]:
-			if t >= float(p["at"]) - STEP * 0.5:
-				part = p
+	for moment: Array in _moments(plan["parts"], out.length):
+		var t: float = moment[0]
+		var part: Dictionary = moment[1]
 		var src := lib.get_animation(part["clip"])
 		var at := _one(part["time"], t)
 		var breath := _breath(src, at, _one(plan["breath"], t))
@@ -50,6 +48,23 @@ func _joined(plan: Dictionary, lib: AnimationLibrary) -> Animation:
 			if kind == Animation.TYPE_ROTATION_3D and breath.has(path):
 				value = breath[path]
 			_put(out, tracks[key], kind, t, value)
+	return out
+
+
+## Every key to write, as [second, part]: one per picture, and at each change of part the old pose up to a hair before it
+## and the new pose at it. Without those two he would slide from one clip into the other during the picture before the cut.
+func _moments(parts: Array, length: float) -> Array:
+	var out := []
+	for f in int(round(length / STEP)) + 1:
+		var t := minf(f * STEP, length)
+		var part: Dictionary = parts[0]
+		for p: Dictionary in parts:
+			if t >= float(p["at"]):
+				part = p
+		out.append([t, part])
+	for n in range(1, parts.size()):
+		out.append([float(parts[n]["at"]) - HAIR, parts[n - 1]])
+		out.append([float(parts[n]["at"]), parts[n]])
 	return out
 
 

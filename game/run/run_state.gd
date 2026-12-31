@@ -14,7 +14,8 @@ extends RefCounted
 ##
 ## Flow, one node at a time:
 ##   available_nodes() -> Array[RunNode]   what the player may pick now (empty while a node is open)
-##   choose_node(id) -> bool               opens that node; then by run.current().kind:
+##   choose_node(id) -> bool               opens that node (false for a fight while nobody stands in the front row:
+##                                         can_fight()); then by run.current().kind:
 ##     fight / boss:  start_battle() -> BattleSim   play it, then finish_battle(sim) -> int gold won
 ##                    (defeat sets over = true and returns 0)
 ##     reward:        open_reward() -> int   pays the reward gold, may open the item shop, raises the
@@ -27,8 +28,14 @@ extends RefCounted
 ##   buy_offer(slot) -> bool                 pays, moves the copy pool -> bench, merges, auto-refreshes
 ##                                           (free) when every offer is bought
 ##   can_refresh() / refresh_shop() -> bool  optional extra refresh, costs refresh_cost gold (offers also refresh free after every node)
+##   level, xp, bonus_team_slots             the player level of this run (1 up to max_level()), XP towards the next one
+##   team_limit() -> int                     heroes allowed on the board in total: the level's limit plus the bonus slots
+##   xp_needed() -> int                      XP from this level to the next; 0 at the highest level
+##   can_buy_xp() / buy_xp() -> bool         xp_buy_cost gold for xp_buy_amount XP; levels up by itself
+##   can_buy_bonus_slot() / buy_bonus_slot() -> bool   one more team slot, only while item_shop_here()
 ##   sell_hero(place, index) -> bool         pays sell_value (price x base copies in it); never refills the pool
-##   move_hero(from_place, from_i, to_place, to_i) -> bool    RunTeam.Place.BENCH / BOARD; swaps if taken
+##   move_hero(from_place, from_i, to_place, to_i) -> bool    RunTeam.Place.BENCH / BOARD; swaps if taken;
+##                                           false for one hero more than team_limit()
 ##   all_heroes() -> Array[OwnedHero]        board first, then bench
 ##   rank_stat_factor(rank) -> float         e.g. 1.2 at rank 2
 ##
@@ -66,6 +73,16 @@ var won := false
 var pool: CharacterPool
 var shop: CharacterShop
 var team: RunTeam
+## Player level of this run (it decides team_limit()), the XP gained towards the next one, and extra slots bought in item shops.
+var level := 1:
+	set(value):
+		level = clampi(value, 1, max_level())
+		_set_team_limit()
+var xp := 0
+var bonus_team_slots := 0:
+	set(value):
+		bonus_team_slots = clampi(value, 0, config.bonus_team_slots_max)
+		_set_team_limit()
 ## Added to the rarity-3 weight of shop draws. Each reward node adds config.rarity_3_boost, up to the cap, for the rest of the run.
 var rarity_boost := 0.0
 ## Weapons you own that nobody holds, the item shop offers, and what the last won fight dropped.
@@ -146,6 +163,7 @@ func to_dict() -> Dictionary:
 		"node_open": _node_open and current() != null and current().kind == RunNode.Kind.REWARD,
 		"pool": pool.to_dict(), "shop": shop.to_array(),
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
+		"level": level, "xp": xp, "bonus_team_slots": bonus_team_slots,
 		"rarity_boost": rarity_boost, "shop_here": _shop_here,
 		"weapon_bag": bag.items.map(func(w: OwnedWeapon) -> Dictionary: return w.to_dict()),
 		"weapon_shop": weapon_shop.to_array(), "weapon_rng_state": str(_weapon_rng.state),
@@ -164,9 +182,12 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 		return null
 	var run := RunState.new(config, registry.balance(), [], [], diff_id, int(str(data["seed"])))
 	run.team = RunTeam.new(config)
+	var board_data: Array = (data.get("board", []) as Array).duplicate()
+	while board_data.size() < run.team.board.slots.size():  # saved with a shorter back row: the support slots stay last
+		board_data.insert(maxi(board_data.size() - config.support_size, 0), null)
 	if not run._load_heroes(run.team.bench.slots, data.get("bench", []), registry):
 		return null
-	if not run._load_heroes(run.team.board.slots, data.get("board", []), registry):
+	if not run._load_heroes(run.team.board.slots, board_data, registry):
 		return null
 	if run.team.all_heroes().is_empty():
 		return null
@@ -183,6 +204,9 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 		if w == null:
 			return null
 		run.bag.add(w)
+	run.bonus_team_slots = int(data.get("bonus_team_slots", 0))
+	run.level = int(data.get("level", run._level_for(run.team.board.heroes().size())))  # saves from before levels have none
+	run.xp = int(data.get("xp", 0))
 	run.gold = int(data.get("gold", 0))
 	run.current_node = int(data.get("current_node", -1))
 	if run.current_node >= run.map.nodes.size():
@@ -249,9 +273,16 @@ func available_nodes() -> Array[RunNode]:
 	return result
 
 
+## A fight needs at least one hero in the front row.
+func can_fight() -> bool:
+	return not lineup_front().is_empty()
+
+
 func choose_node(id: int) -> bool:
 	for n in available_nodes():
 		if n.id == id:
+			if n.is_fight() and not can_fight():
+				return false
 			current_node = id
 			_node_open = true
 			leave_item_shop()
@@ -372,10 +403,76 @@ func refresh_shop() -> bool:
 	return true
 
 
-## What selling a hero pays: the price of one copy times the base copies inside it (merge_copies
+# --- player level and team limit -----------------------------------------------------------
+
+func max_level() -> int:
+	return config.team_limits.size()
+
+
+## Heroes that may stand on the board in total: the level's limit plus the bonus team slots.
+func team_limit() -> int:
+	return config.team_limits[level - 1] + bonus_team_slots
+
+
+func _set_team_limit() -> void:
+	if team != null:
+		team.limit = team_limit()
+
+
+## The lowest level whose team limit holds this many heroes.
+func _level_for(heroes: int) -> int:
+	for i in config.team_limits.size():
+		if config.team_limits[i] >= heroes:
+			return i + 1
+	return max_level()
+
+
+## XP from this level to the next; 0 at the highest level.
+func xp_needed() -> int:
+	return 0 if level >= max_level() else config.xp_to_next[level - 1]
+
+
+## Adds XP and goes up as many levels as it pays for; what is left counts towards the next one.
+func gain_xp(amount: int) -> void:
+	xp += amount
+	while level < max_level() and xp >= xp_needed():
+		xp -= xp_needed()
+		level += 1
+	if level >= max_level():
+		xp = 0
+
+
+func can_buy_xp() -> bool:
+	return level < max_level() and can_afford(config.xp_buy_cost)
+
+
+## Pays xp_buy_cost for xp_buy_amount XP. False at the highest level or when you cannot pay.
+func buy_xp() -> bool:
+	if not can_buy_xp():
+		return false
+	gold -= config.xp_buy_cost
+	gain_xp(config.xp_buy_amount)
+	return true
+
+
+## True in an item shop, while the run has fewer than bonus_team_slots_max extra slots and you can pay.
+func can_buy_bonus_slot() -> bool:
+	return _shop_here and bonus_team_slots < config.bonus_team_slots_max and can_afford(config.bonus_team_slot_price)
+
+
+## Pays bonus_team_slot_price for one more team slot, for the rest of this run.
+func buy_bonus_slot() -> bool:
+	if not can_buy_bonus_slot():
+		return false
+	gold -= config.bonus_team_slot_price
+	bonus_team_slots += 1
+	return true
+
+
+## What selling a hero pays: config.sell_share of the price of one copy times the base copies inside it (merge_copies
 ## to the power rank - 1: rank 2 = 3 copies, rank 3 = 9, rank 4 = 27).
 func sell_value(hero: OwnedHero) -> int:
-	return maxi(config.row_for(hero.data.id).price, 1) * roundi(pow(config.merge_copies, hero.rank - 1))
+	return roundi(maxi(config.row_for(hero.data.id).price, 1) * pow(config.merge_copies, hero.rank - 1) * config.sell_share)
 
 
 ## Sells the hero in a bench or board slot for sell_value. The copy does not go back to the pool.
@@ -495,9 +592,9 @@ func refresh_weapon_shop() -> bool:
 	return true
 
 
-## What selling a weapon pays: the price of one copy times the base copies in it (same rule as heroes).
+## What selling a weapon pays: config.sell_share of the price of one copy times the base copies in it (same rule as heroes).
 func weapon_sell_value(weapon: OwnedWeapon) -> int:
-	return maxi(config.weapon_price(weapon.data.rarity), 1) * roundi(pow(config.weapon_merge_copies, weapon.rank - 1))
+	return roundi(maxi(config.weapon_price(weapon.data.rarity), 1) * pow(config.weapon_merge_copies, weapon.rank - 1) * config.sell_share)
 
 
 ## Sells the bag weapon at bag_index. False when there is none.
@@ -582,7 +679,6 @@ func _apply_weapon(hero: OwnedHero, unit: Combatant) -> void:
 
 ## Builds the fight of the open fight/boss node. Enemies come from the pool, scaled by layer.
 func start_battle() -> BattleSim:
-	team.ensure_front_fighter()
 	var node := current()
 	var depth := node.layer + 1
 	var picks: Array[EnemyData] = []
@@ -640,7 +736,7 @@ func start_battle() -> BattleSim:
 	return sim
 
 
-## Call when the battle is over. Victory: pays gold (returned), counts the node, wins the run on
+## Call when the battle is over. Victory: pays gold (returned) and XP, counts the node, wins the run on
 ## the boss. Defeat: the run is over, returns 0.
 func finish_battle(sim: BattleSim) -> int:
 	if not _node_open or not sim.is_over():
@@ -662,6 +758,7 @@ func finish_battle(sim: BattleSim) -> int:
 		won = true
 	gold += reward
 	last_fight_gold = reward
+	gain_xp(config.xp_per_win)
 	finish_node()
 	if won:
 		ended.emit(true, difficulty.id)

@@ -8,58 +8,40 @@ script = ExtResource("2")
 frame = 0
 anchor = 0
 look_at = 1
-back = -0.68
-side = 0.92
-height = -0.28
-look_height = 0.06
+back = -0.87
+side = 0.94
+height = -0.34
+look_height = 0.09
 look_share = 0.0
-roll_degrees = -5.0
-fov = 33.0
+roll_degrees = -3.0
+fov = 36.0
 path = 0
 ease = 5
 size_from = 1
 from_head = true
-screen_place = Vector2(-0.24, 0.08)
+screen_place = Vector2(-0.22, 0.16)
 
 [sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 26
+frame = 84
 anchor = 0
 look_at = 1
-back = -0.66
-side = 0.98
-height = -0.26
-look_height = 0.05
+back = -0.8
+side = 0.86
+height = -0.32
+look_height = 0.09
 look_share = 0.0
-roll_degrees = -4.0
-fov = 33.0
+roll_degrees = -3.0
+fov = 36.0
 path = 0
 ease = 5
 size_from = 1
 from_head = true
-screen_place = Vector2(-0.26, 0.1)
+screen_place = Vector2(-0.22, 0.2)
 
 [sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 48
-anchor = 0
-look_at = 1
-back = -0.6
-side = 1.1
-height = -0.2
-look_height = 0.02
-look_share = 0.0
-roll_degrees = -2.0
-fov = 34.0
-path = 0
-ease = 5
-size_from = 1
-from_head = true
-screen_place = Vector2(-0.3, 0.14)
-
-[sub_resource type="Resource" id="key_3"]
-script = ExtResource("2")
-frame = 48
+frame = 84
 anchor = 0
 look_at = 1
 back = -1.42
@@ -75,153 +57,117 @@ size_from = 1
 from_head = true
 screen_place = Vector2(-0.4, 0.2)
 
-[sub_resource type="Resource" id="key_4"]
+[sub_resource type="Resource" id="key_3"]
 script = ExtResource("2")
-frame = 72
+frame = 119
 anchor = 0
 look_at = 1
-back = -1.15
-side = 1.0
+back = -1.22
+side = 1.08
 height = 0.0
 look_height = -0.14
 look_share = 0.0
 roll_degrees = -4.0
-fov = 30.0
+fov = 31.0
 path = 0
 ease = 5
 size_from = 1
 from_head = true
 screen_place = Vector2(-0.4, 0.2)
 
-[sub_resource type="Resource" id="key_5"]
+[sub_resource type="Resource" id="key_4"]
 script = ExtResource("2")
-frame = 72
+frame = 119
 anchor = 0
 look_at = 1
-back = -2.35
-side = 3.5
-height = 1.05
-look_height = 1.35
+back = -0.27
+side = 1.9
+height = 0.04
+look_height = 0.99
 look_share = 0.0
-roll_degrees = -3.0
-fov = 38.0
+roll_degrees = -2.3
+fov = 61.6
 path = 0
 ease = 5
 size_from = 1
 from_head = false
-screen_place = Vector2(-0.45, 0.3)
+screen_place = Vector2(-0.34, 0.0)
+
+[sub_resource type="Resource" id="key_5"]
+script = ExtResource("2")
+frame = 234
+anchor = 0
+look_at = 1
+back = -0.27
+side = 1.9
+height = 0.04
+look_height = 0.99
+look_share = 0.0
+roll_degrees = -2.3
+fov = 61.9
+path = 0
+ease = 5
+size_from = 1
+from_head = false
+screen_place = Vector2(-0.34, 0.0)
 
 [sub_resource type="Resource" id="key_6"]
 script = ExtResource("2")
-frame = 110
+frame = 241
 anchor = 0
 look_at = 1
-back = -1.8
-side = 2.6
-height = 1.05
-look_height = 1.38
+back = -0.4
+side = 2.05
+height = 0.04
+look_height = 1.02
 look_share = 0.0
-roll_degrees = -5.0
-fov = 29.0
+roll_degrees = 1.5
+fov = 68.0
 path = 0
 ease = 5
 size_from = 1
 from_head = false
-screen_place = Vector2(-0.42, 0.24)
+screen_place = Vector2(-0.35, -0.02)
 
 [sub_resource type="Resource" id="key_7"]
 script = ExtResource("2")
-frame = 117
+frame = 258
 anchor = 0
 look_at = 1
-back = -1.75
-side = 2.52
-height = 1.05
-look_height = 1.38
+back = -0.33
+side = 1.97
+height = 0.04
+look_height = 1.0
 look_share = 0.0
-roll_degrees = -5.0
-fov = 27.0
+roll_degrees = -1.5
+fov = 63.5
 path = 0
 ease = 5
 size_from = 1
 from_head = false
-screen_place = Vector2(-0.42, 0.24)
+screen_place = Vector2(-0.34, 0.0)
 
 [sub_resource type="Resource" id="key_8"]
 script = ExtResource("2")
-frame = 117
+frame = 284
 anchor = 0
 look_at = 1
-back = -2.05
-side = 1.95
-height = 0.75
-look_height = 1.1
+back = -0.3
+side = 1.93
+height = 0.04
+look_height = 0.99
 look_share = 0.0
-roll_degrees = 4.0
-fov = 58.0
+roll_degrees = -2.0
+fov = 62.5
 path = 0
 ease = 5
 size_from = 1
 from_head = false
-screen_place = Vector2(-0.36, 0.06)
+screen_place = Vector2(-0.34, 0.0)
 
 [sub_resource type="Resource" id="key_9"]
 script = ExtResource("2")
-frame = 121
-anchor = 0
-look_at = 1
-back = -2.45
-side = 2.25
-height = 0.62
-look_height = 1.15
-look_share = 0.0
-roll_degrees = 9.0
-fov = 66.0
-path = 0
-ease = 5
-size_from = 1
-from_head = false
-screen_place = Vector2(-0.38, 0.02)
-
-[sub_resource type="Resource" id="key_10"]
-script = ExtResource("2")
-frame = 128
-anchor = 0
-look_at = 1
-back = -2.35
-side = 2.2
-height = 0.7
-look_height = 1.1
-look_share = 0.0
-roll_degrees = 4.0
-fov = 60.0
-path = 0
-ease = 5
-size_from = 1
-from_head = false
-screen_place = Vector2(-0.36, 0.06)
-
-[sub_resource type="Resource" id="key_11"]
-script = ExtResource("2")
-frame = 142
-anchor = 0
-look_at = 1
-back = -2.2
-side = 2.1
-height = 0.72
-look_height = 1.08
-look_share = 0.0
-roll_degrees = 5.0
-fov = 56.0
-path = 0
-ease = 5
-size_from = 1
-from_head = false
-screen_place = Vector2(-0.34, 0.06)
-
-[sub_resource type="Resource" id="key_12"]
-script = ExtResource("2")
-frame = 142
+frame = 284
 anchor = 0
 look_at = 1
 back = -0.6
@@ -237,9 +183,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.34, -0.05)
 
-[sub_resource type="Resource" id="key_13"]
+[sub_resource type="Resource" id="key_10"]
 script = ExtResource("2")
-frame = 159
+frame = 317
 anchor = 0
 look_at = 1
 back = -3.9
@@ -255,9 +201,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.32, -0.05)
 
-[sub_resource type="Resource" id="key_14"]
+[sub_resource type="Resource" id="key_11"]
 script = ExtResource("2")
-frame = 167
+frame = 334
 anchor = 0
 look_at = 1
 back = -4.8
@@ -273,9 +219,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.24, -0.05)
 
-[sub_resource type="Resource" id="key_15"]
+[sub_resource type="Resource" id="key_12"]
 script = ExtResource("2")
-frame = 173
+frame = 346
 anchor = 0
 look_at = 1
 back = -4.95
@@ -291,9 +237,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.24, -0.05)
 
-[sub_resource type="Resource" id="key_16"]
+[sub_resource type="Resource" id="key_13"]
 script = ExtResource("2")
-frame = 185
+frame = 370
 anchor = 0
 look_at = 1
 back = -5.05
@@ -309,9 +255,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.22, -0.05)
 
-[sub_resource type="Resource" id="key_17"]
+[sub_resource type="Resource" id="key_14"]
 script = ExtResource("2")
-frame = 185
+frame = 370
 anchor = 0
 look_at = 1
 back = 4.2
@@ -327,9 +273,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.4, 0.0)
 
-[sub_resource type="Resource" id="key_18"]
+[sub_resource type="Resource" id="key_15"]
 script = ExtResource("2")
-frame = 190
+frame = 380
 anchor = 0
 look_at = 1
 back = 5.1
@@ -345,9 +291,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.4, 0.02)
 
-[sub_resource type="Resource" id="key_19"]
+[sub_resource type="Resource" id="key_16"]
 script = ExtResource("2")
-frame = 211
+frame = 422
 anchor = 0
 look_at = 1
 back = 4.85
@@ -363,9 +309,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.4, -0.01)
 
-[sub_resource type="Resource" id="key_20"]
+[sub_resource type="Resource" id="key_17"]
 script = ExtResource("2")
-frame = 224
+frame = 449
 anchor = 0
 look_at = 1
 back = 5.0
@@ -381,9 +327,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.4, 0.01)
 
-[sub_resource type="Resource" id="key_21"]
+[sub_resource type="Resource" id="key_18"]
 script = ExtResource("2")
-frame = 235
+frame = 470
 anchor = 0
 look_at = 1
 back = 4.8
@@ -399,9 +345,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.4, 0.0)
 
-[sub_resource type="Resource" id="key_22"]
+[sub_resource type="Resource" id="key_19"]
 script = ExtResource("2")
-frame = 243
+frame = 486
 anchor = 0
 look_at = 1
 back = 4.8
@@ -417,9 +363,9 @@ size_from = 1
 from_head = false
 screen_place = Vector2(0.34, 0.0)
 
-[sub_resource type="Resource" id="key_23"]
+[sub_resource type="Resource" id="key_20"]
 script = ExtResource("2")
-frame = 273
+frame = 546
 anchor = 0
 look_at = 3
 back = 4.6
@@ -437,8 +383,8 @@ screen_place = Vector2(0.0, 0.0)
 
 [resource]
 script = ExtResource("1")
-fps = 60
-keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9"), SubResource("key_10"), SubResource("key_11"), SubResource("key_12"), SubResource("key_13"), SubResource("key_14"), SubResource("key_15"), SubResource("key_16"), SubResource("key_17"), SubResource("key_18"), SubResource("key_19"), SubResource("key_20"), SubResource("key_21"), SubResource("key_22"), SubResource("key_23")])
+fps = 120
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9"), SubResource("key_10"), SubResource("key_11"), SubResource("key_12"), SubResource("key_13"), SubResource("key_14"), SubResource("key_15"), SubResource("key_16"), SubResource("key_17"), SubResource("key_18"), SubResource("key_19"), SubResource("key_20")])
 return_shot = &""
 heroes_only = true
 hides_tags = true

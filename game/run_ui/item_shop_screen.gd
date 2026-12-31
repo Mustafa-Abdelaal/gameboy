@@ -1,8 +1,8 @@
 class_name ItemShopScreen
 extends RunScreen
 ## The special item shop of a reward node, on its own screen: weapon offers as cards with their price
-## (click to buy), one detail panel, a paid Refresh, your gold and a Leave button. It exists only while RunState.item_shop_here().
-## It only calls RunState methods (buy_weapon_offer, refresh_weapon_shop); Leave goes back to the reward screen.
+## (click to buy), one detail panel, a paid Refresh, an extra team slot, your gold and a Leave button. It exists only while RunState.item_shop_here().
+## It only calls RunState methods (buy_weapon_offer, refresh_weapon_shop, buy_bonus_slot); Leave goes back to the reward screen.
 
 var _cfg: HubPresentationConfig
 var _body: VBoxContainer
@@ -74,12 +74,20 @@ func _rebuild() -> void:
 	refresh.disabled = not state.can_refresh_weapon_shop()
 	refresh.pressed.connect(_on_refresh)
 	footer.add_child(refresh)
+	var slots := [state.bonus_team_slots, state.config.bonus_team_slots_max]
+	var bonus := _button("Extra team slot (%d gold)   %d / %d" % ([state.config.bonus_team_slot_price] + slots) if slots[0] < slots[1]
+			else "Extra team slots   %d / %d" % slots, _cfg.body_font_size, Vector2(480, 56))  # tune-ok: look only
+	bonus.name = "BonusSlot"
+	_feel(bonus)
+	bonus.disabled = not state.can_buy_bonus_slot()
+	bonus.pressed.connect(_on_bonus_slot)
+	footer.add_child(bonus)
 	var bag_text := "Weapon bag: %d / %d" % [state.weapon_bag().size(), state.config.weapon_bag_size]
 	footer.add_child(_label(bag_text, _cfg.body_font_size))
 	var msg := _label(_message, _cfg.hint_font_size)
 	msg.add_theme_color_override("font_color", Color(1, 0.6, 0.5))  # tune-ok: look only
 	footer.add_child(msg)
-	var hint := _label("This shop is only here at this reward node. When you leave, it is gone.", _cfg.hint_font_size,
+	var hint := _label("This shop is only here at this stop. When you leave, it is gone.", _cfg.hint_font_size,
 			HORIZONTAL_ALIGNMENT_CENTER)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
 	_body.add_child(hint)
@@ -140,6 +148,15 @@ func _on_refresh() -> void:
 		_message = "Refresh needs %d gold" % state.config.item_shop_refresh_cost
 	_rebuild()
 	_focus("RefreshWeapons")
+
+
+func _on_bonus_slot() -> void:
+	_message = ""
+	if state.buy_bonus_slot():
+		AudioHub.play(get_tree(), &"shop_buy")
+		RunSession.save()
+	_rebuild()
+	_focus("BonusSlot")
 
 
 func _on_leave() -> void:

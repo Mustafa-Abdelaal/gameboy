@@ -91,7 +91,7 @@ Set `GODOT_BIN` first (`docs/handoffs/START-HERE.md`; the `godot-cli` skill has 
 
 | Command | What it does |
 |---|---|
-| `tools/verify.sh` | Every check: import, scripts, content, tests. Run before saying anything is done |
+| `tools/verify.sh` | Every check: import, scripts, content, tests. Main folder only (it is refused in a helper's work folder). Run before saying anything is done |
 | `tools/test.sh [res://tests/...]` | Only the GdUnit4 tests, or one folder or file |
 | `tools/godot.sh editor` / `run` | Open the editor / run the game |
 | `tools/godot.sh headless <args>` | Run Godot headless |

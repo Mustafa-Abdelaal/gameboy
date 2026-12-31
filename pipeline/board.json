@@ -13,6 +13,133 @@
   ],
   "skins": [
     {
+      "id": "acheron_default",
+      "character": "acheron",
+      "model": "assets/characters/acheron/acheron_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move acheron_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move acheron_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move acheron_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move acheron_ultimate",
+          "note": "clip not in pipeline/acheron/clips.json",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "acheron_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "acheron_signature": [
+          "imported/Ani_Skill02"
+        ],
+        "acheron_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 36,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Empty",
+        "imported/Ani_ExRank",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill02",
+        "imported/Ani_MazeSkill03",
+        "imported/Ani_Skill01_Ready_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_01",
+        "imported/Ani_Skill03_01_Slow",
+        "imported/Ani_Skill03_02",
+        "imported/Ani_Skill03_02_Ready",
+        "imported/Ani_Skill03_02_Slow",
+        "imported/Ani_Skill03_03",
+        "imported/Ani_Skill03_03_Ready",
+        "imported/Ani_Skill03_End",
+        "imported/Ani_Skill03_Ready",
+        "imported/Ani_Skill03_Start",
+        "imported/Ani_Skill03_Start_Slow",
+        "imported/Ani_StandBy_01"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 7
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "ultimate: clip not in pipeline/acheron/clips.json",
+        "Ani_Skill02 shared by heavy, signature",
+        "22 unused clip(s)"
+      ]
+    },
+    {
       "id": "alice_default",
       "character": "alice",
       "model": "assets/characters/alice/alice_model.tscn",
@@ -583,10 +710,9 @@
           "status": "own"
         },
         "light": {
-          "clip": "imported/Ani_Skill01",
+          "clip": "imported/Ani_PassiveSkill",
           "via": "move archer_light",
-          "status": "same",
-          "same_as": "basic"
+          "status": "own"
         },
         "heavy": {
           "clip": "custom/Archer_Heavy_Shot",
@@ -624,12 +750,7 @@
           "status": "own"
         }
       },
-      "shared_clips": {
-        "imported/Ani_Skill01": [
-          "basic",
-          "light"
-        ]
-      },
+      "shared_clips": {},
       "other_moves": {
         "archer_assist": [
           "imported/Ani_MazeSkill01"
@@ -641,11 +762,13 @@
           "imported/Ani_Skill01_Ready"
         ]
       },
-      "library_clips": 24,
+      "library_clips": 27,
       "unused_clips": [
         "imported/Ani_Hit_Stun",
         "imported/Ani_MazeAttack01",
         "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_C01",
+        "imported/Ani_Skill02_C01toC02",
         "imported/Ani_Skill02_Ready_Loop",
         "imported/Ani_Skill02toSkill01",
         "imported/Ani_Skill02toStandby",
@@ -654,7 +777,8 @@
         "imported/Ani_TeamStandBy"
       ],
       "clips_without_hit_marks": [
-        "custom/Archer_Heavy_Shot"
+        "custom/Archer_Heavy_Shot",
+        "imported/Ani_PassiveSkill"
       ],
       "toon": {
         "present": true,
@@ -677,8 +801,7 @@
         "move_styles": 4
       },
       "problems": [
-        "Ani_Skill01 shared by basic, light",
-        "9 unused clip(s)"
+        "11 unused clip(s)"
       ]
     },
     {
@@ -2072,6 +2195,112 @@
       ]
     },
     {
+      "id": "himeko_default",
+      "character": "himeko",
+      "model": "assets/characters/himeko/himeko_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move himeko_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move himeko_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_PassiveSkill",
+          "via": "move himeko_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move himeko_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {
+        "himeko_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "himeko_signature": [
+          "imported/Ani_MazeAttack01"
+        ],
+        "himeko_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 25,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_Skill01_Ready_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Ready",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_Railgun",
+        "imported/Ani_Skill03_Ready"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 4
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "9 unused clip(s)"
+      ]
+    },
+    {
       "id": "hollow_sentinel_default",
       "character": "hollow_sentinel",
       "model": "assets/enemies/hollow_sentinel.tscn",
@@ -2520,6 +2749,117 @@
       },
       "problems": [
         "47 unused clip(s)"
+      ]
+    },
+    {
+      "id": "kafka_default",
+      "character": "kafka",
+      "model": "assets/characters/kafka/kafka_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move kafka_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move kafka_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move kafka_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move kafka_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "kafka_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "kafka_signature": [
+          "imported/Ani_Skill02"
+        ],
+        "kafka_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 23,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_PassiveSkill",
+        "imported/Ani_Skill01_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_Ready"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 5
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "Ani_Skill02 shared by heavy, signature",
+        "8 unused clip(s)"
       ]
     },
     {
@@ -3659,8 +3999,10 @@
           "custom/Madara_Light_GreatFireAnnihilation"
         ]
       },
-      "library_clips": 66,
+      "library_clips": 68,
       "unused_clips": [
+        "imported/FireHold",
+        "imported/FireSeal",
         "imported/Shared_mar_7th_Ani_Skill11_Alt",
         "imported/Shared_mydei_basic",
         "imported/Shared_mydei_defeat",
@@ -3750,7 +4092,7 @@
         "move_styles": 0
       },
       "problems": [
-        "63 unused clip(s)"
+        "65 unused clip(s)"
       ]
     },
     {
