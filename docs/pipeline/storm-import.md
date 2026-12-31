@@ -48,7 +48,10 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
 - `tools/storm/blender.sh batch.py look.py a.png a.xfbin + export.py plan.json + ...` runs many steps in one Blender
   start, so they wait in the heavy-job line only once. Failed steps are named at the end.
 - Write `pipeline/<id>/kit.json` (copy Shisui's). `tools/storm/make_kit.py <id>` writes the hero and his six moves, still hidden.
-- `HEAVY_POOL=wsl HEAVY_MB=2400 tools/heavy.sh tools/storm/hero.sh <id>` does steps 3 to 6 above as one job.
+- `tools/storm/hero.sh <id>`, in the background, does steps 3 to 6 above. Do NOT put `tools/heavy.sh` in front: the script asks for
+  a turn at each Godot or Blender start by itself. (One turn for the whole script held other helpers up for an hour on 31 December.)
+  All clips go in with ONE Godot start (`tools/anim/import_clips_batch.gd`), so a hero takes about 15 starts, not 60.
+  `FROM=clips` in front skips the model steps, `FROM=checks` runs only the checks.
 - After looking at the battle strips: `tools/storm/make_kit.py <id> --join` adds the signature move, the weapon and
   the run row, and takes the hero out of hiding.
 
