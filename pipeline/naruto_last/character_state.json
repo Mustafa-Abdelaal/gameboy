@@ -18,8 +18,8 @@
     },
     "rig": {
       "status": "done",
-      "at": "2026-12-31 03:23:26",
-      "seconds": 0.2,
+      "at": "2026-12-31 03:42:53",
+      "seconds": 4.1,
       "outputs": [
         "pipeline/naruto_last/work/naruto_last_rigged.glb"
       ],
@@ -29,16 +29,144 @@
       ]
     },
     "style": {
-      "status": "failed",
-      "at": "2026-12-31 03:23:29",
-      "seconds": 2.8,
+      "status": "done",
+      "at": "2026-12-31 03:50:18",
+      "seconds": 444.8,
+      "outputs": [
+        "content/presentation/toon/naruto_last_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh naruto_last compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-31 03:51:06",
+      "seconds": 48.1,
+      "outputs": [
+        "assets/characters/naruto_last/naruto_last.glb",
+        "assets/characters/naruto_last/naruto_last_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 03:51:06",
+      "seconds": 0.0,
       "outputs": [],
-      "notes": [],
-      "error": "a pipeline command stopped with exit code 1 (its output is above)"
+      "notes": [
+        "14 of 14 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-31 03:52:48",
+      "seconds": 102.2,
+      "outputs": [
+        "content/skins/naruto_last_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-31 04:00:50",
+      "seconds": 481.9,
+      "outputs": [
+        "assets/characters/naruto_last/naruto_last_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 04:01:00",
+      "seconds": 10.2,
+      "outputs": [
+        "content/body_profiles/naruto_last.tres"
+      ],
+      "notes": [
+        "body profile written: | naruto_last | 1.551 | 0.848 | 0.848 | 0.102 | 0.758 | 0.511 | 0.160 | 0.344 | 0.217 | 0.623 | 0.082 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 04:01:23",
+      "seconds": 22.3,
+      "outputs": [
+        "pipeline/naruto_last/cloth.json",
+        "content/presentation/naruto_last_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: cloak: l frontcape bone1, r frontcape bone1",
+        "content/presentation/naruto_last_cloth.tres written and linked in the skin"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-31 04:07:03",
+      "seconds": 340.5,
+      "outputs": [
+        "content/skins/naruto_last_default.tres",
+        "assets/characters/naruto_last/naruto_last_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/naruto_last_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on broad yet (mydei_idle, mydei_basic, mydei_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-31 05:29:30",
+      "seconds": 279.1,
+      "outputs": [
+        "content/clip_marks/naruto_last.tres"
+      ],
+      "notes": [
+        "basic (Basic): 1 marks at 0.183",
+        "light (Light): 2 marks at 0.183, 0.583",
+        "heavy (Heavy): 3 marks at 0.167, 0.567, 1.433",
+        "ultimate (Ultimate): 2 marks at 0.817, 2.467",
+        "no clip for the assist move: no marks",
+        "guess: heavy (Heavy) at 0.167 s scores 0.37: a guess",
+        "guess: heavy (Heavy) at 1.433 s scores 0.08: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 04:07:58",
+      "seconds": 0.0,
+      "outputs": [
+        "content/characters/naruto_last.tres"
+      ],
+      "notes": [
+        "content/characters/naruto_last.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-31 04:15:20",
+      "seconds": 442.4,
+      "outputs": [
+        "pipeline/naruto_last/work/character_report.md"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 1 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? TC.... 38 38 unused clip(s)",
+        "report: pipeline/naruto_last/work/character_report.md"
+      ]
     }
   },
   "waiting": null,
   "args": {
-    "file": "inbox/naruto_last/naruto_last.glb"
+    "file": "pipeline/naruto_last/source/naruto_last.glb",
+    "marks_file": "content/clip_marks/naruto_last.tres"
   }
 }

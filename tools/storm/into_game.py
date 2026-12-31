@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Puts a Storm hero's own clips into the game (docs/pipeline/storm-import.md, section 3).
+
+    python3 tools/storm/into_game.py <id>
+
+Run after `tools/pipeline.sh character` finished (it writes the skin with borrowed moves). Reads the .glb in
+pipeline/<id>/source/, imports each clip (the import capitalizes the name: idle becomes imported/Idle), points content/skins/<id>_default.tres at them and reads the hit
+moments again. Needs GODOT_BIN; every Godot start goes through tools/heavy.sh.
+"""
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
+CLIPS = ["idle", "basic", "light", "heavy", "ultimate", "hit", "stagger", "victory"]
+# Defeat stays the shared one: the Storm "dow" clips keep him upright here (the game lays the body down itself).
+
+
+def run(*cmd):
+    r = subprocess.run(["tools/heavy.sh", *cmd], capture_output=True, text=True)
+    print("\n".join((r.stdout + r.stderr).strip().splitlines()[-4:]), flush=True)
+    if r.returncode or "SCRIPT ERROR" in r.stdout + r.stderr:
+        sys.exit("into_game: failed (exit %d): %s" % (r.returncode, " ".join(cmd)))
+
+
+hero = sys.argv[1]
+glb = "pipeline/%s/source/%s.glb" % (hero, hero)
+for clip in CLIPS:
+    run("tools/anim/import_clip.sh", hero, glb, "--anim", clip, "--name", clip,
+        "--bonemap", "tools/anim/bonemaps/storm.json", *(["--loop"] if clip == "idle" else []))
+
+path = "content/skins/%s_default.tres" % hero
+s = open(path, encoding="utf-8").read()
+for field, clip in (("anim_idle", "idle"), ("anim_attack", "basic"), ("anim_hit", "hit")):
+    s = re.sub(r'^%s = .*$' % field, '%s = &"imported/%s"' % (field, clip.capitalize()), s, flags=re.M)
+moves = ",\n".join('&"%s_%s": [&"imported/%s"]' % (hero, m, m.capitalize()) for m in ("basic", "light", "heavy", "ultimate"))
+s = re.sub(r"^move_anims = \{.*?^\}", "move_anims = {\n%s\n}" % moves, s, flags=re.M | re.S)
+for moment, clip in (("heavy_hit", "hit"), ("stagger_start", "stagger"), ("stagger_loop", "stagger"),
+                     ("stagger_recover", "idle"), ("victory", "victory")):
+    s = re.sub(r'^&"%s": &"[^"]*"' % moment, '&"%s": &"imported/%s"' % (moment, clip.capitalize()), s, flags=re.M)
+open(path, "w", encoding="utf-8").write(s)
+run("tools/pipeline.sh", "character", hero, "--only", "marks")

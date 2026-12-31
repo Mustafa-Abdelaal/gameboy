@@ -16,17 +16,68 @@
       ]
     },
     "convert": {
-      "done_at": "2026-12-31 03:23:26",
-      "seconds": 20.0,
+      "done_at": "2026-12-31 03:42:52",
+      "seconds": 3.8,
       "outputs": [
         "pipeline/naruto_last/work/naruto_last_rigged.glb"
       ]
     },
     "bonemap": {
-      "done_at": "2026-12-31 03:23:26",
-      "seconds": 20.2,
+      "done_at": "2026-12-31 03:42:52",
+      "seconds": 3.8,
       "outputs": [
         "pipeline/naruto_last/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-31 03:50:18",
+      "seconds": 444.8,
+      "outputs": [
+        "pipeline/naruto_last/work/naruto_last_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 03:51:06",
+      "seconds": 48.1,
+      "outputs": [
+        "assets/characters/naruto_last/naruto_last.glb",
+        "assets/characters/naruto_last/naruto_last.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 03:51:06",
+      "seconds": 497.3,
+      "outputs": [
+        "assets/characters/naruto_last/naruto_last_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-31 03:52:01",
+      "seconds": 55.0,
+      "outputs": [
+        "assets/characters/naruto_last/naruto_last_anims.res",
+        "assets/characters/naruto_last/naruto_last_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-31 03:52:31",
+      "seconds": 582.6,
+      "outputs": [
+        "pipeline/naruto_last/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-31 03:52:48",
+      "seconds": 599.5,
+      "outputs": [
+        "content/skins/naruto_last_default.tres"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-31 04:00:50",
+      "seconds": 1081.4,
+      "outputs": [
+        "assets/characters/naruto_last/naruto_last_stock.res"
       ]
     }
   }
