@@ -181,7 +181,7 @@ Give each of these pairs to one helper: BH2 with RD1, BH4 with F21, BH5 with RD6
 | R19 Reachable levels | RUNNING (`helper-10`) | Haiku | Player levels are reachable (`run.tres`). |
 | R22 Hub asks the run rules | READY | Sonnet | Merge and weapon-bonus rules live only in `game/run`, with a test. |
 | R23 Key hints outside small windows | READY | Sonnet | Squad-pick key hints stick out of small windows; `test_run_screens_fit_every_window` passes. Notes: `docs/queue-notes/R23.md` |
-| R24 Item shop error line | READY | Sonnet | Item shop prints `p_pattern.is_empty()` (in `_focus`). Check R13 first. Notes: `docs/queue-notes/R24.md` |
+| R24 Item shop error line | DONE (was already fixed by commit `db57bb28`; the 01:31 test log has no such line) | Sonnet | Item shop prints `p_pattern.is_empty()` (in `_focus`). Check R13 first. Notes: `docs/queue-notes/R24.md` |
 | E1 New enemy | READY | Sonnet | "Present Inebriated in Revelry" (already exported). |
 | E2 Tough enemies earlier | BUILT, waits for the boss-balance join (`helper-10`) | Haiku | Tough enemies from depth 3. Owner: two stops earlier: "sure". On the boss-balance branch, not joined. Notes: `docs/queue-notes/E2.md` |
 | E3a Enemy import for any body shape | READY | Opus | `enemy_import.py` takes a body that is not human-shaped, proven on the Spider. Done when the Spider shows waiting, attack, hurt and death in a fight. Notes: `docs/queue-notes/E3.md` |
@@ -205,7 +205,7 @@ Give each of these pairs to one helper: BH2 with RD1, BH4 with F21, BH5 with RD6
 | RD9 Run hero lists | READY | Sonnet | Check every run hero is in the price list, hero list and `starting_roster`. |
 | RD10 Boss picture and saves | READY | Sonnet | The boss picture option (`--boss`) leaves the saved run alone. |
 | RD11 Play guide | READY | Sonnet | Correct the play guide. |
-| EC2 Full bench merge buy | READY (approved by the owner) | Sonnet | A full bench can buy the copy that merges at once (test). Owner: "sure". Notes: `docs/queue-notes/EC2.md` |
+| EC2 Full bench merge buy | DONE (joined 01:31 on 1 January as `afe0632a`; run tests 140 pass; has its own test) | Sonnet | A full bench can buy the copy that merges at once (test). Owner: "sure". Notes: `docs/queue-notes/EC2.md` |
 | EC3 Run spec correction | READY | Haiku | Correct gold pay and first squad in `docs/specs/04-hub-and-shops.md`. |
 | EC5 Level speed | FOR OWNER | Sonnet | How fast should levels come? Pick: 6 XP a press. Ours to tweak. Notes: `docs/queue-notes/EC5.md` |
 | EC6 Kiana's price | BUILT, waits for the boss-balance join (`helper-10`) | Sonnet | Owner: "sure and again I'll tweak all of this later". Kiana: 3 to 9 gold. Notes: `docs/queue-notes/EC6.md` |
@@ -382,9 +382,9 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | UX8 Hero select | READY, after UX4 | Sonnet | Calmer hero select; squad pick matches. |
 | UX9 Shop cards | READY, after UX4 | Sonnet | Shop cards that sell the hero. |
 | UX10 End-of-run screen | READY, after UX6 | Sonnet | End-of-run screen feels like an ending. |
-| NV2 Ask before quit | READY (approved: ask first) | Sonnet | Escape or gamepad B on the run hub asks before save and quit. Owner: "sure and again I'll tweak all of this later". Notes: `docs/queue-notes/NV2.md` |
-| NV5 "Merged!" message | READY | Sonnet | "Merged!" message not hidden behind the shop. Notes: `docs/queue-notes/NV5.md` |
-| NV6 Reasons on off buttons | READY | Sonnet | A reason beside each of four switched-off buttons. |
+| NV2 Ask before quit | DONE (joined 01:31 on 1 January as `afe0632a`; run tests 140 pass; Escape or B on the team screen asks "Save and quit?" with No highlighted) | Sonnet | Escape or gamepad B on the run hub asks before save and quit. Owner: "sure and again I'll tweak all of this later". Notes: `docs/queue-notes/NV2.md` |
+| NV5 "Merged!" message | DONE (joined 01:31 on 1 January as `afe0632a`; run tests 140 pass; no picture taken; the message still does not show when a merge does not raise your best rank of that hero, and weapon merges show none) | Sonnet | "Merged!" message not hidden behind the shop. Notes: `docs/queue-notes/NV5.md` |
+| NV6 Reasons on off buttons | DONE (joined 01:31 on 1 January as `afe0632a`; run tests 140 pass; not looked at on screen) | Sonnet | A reason beside each of four switched-off buttons. |
 | NV11 Restart asks first | READY | Sonnet | Pause "Restart" asks first, "No" highlighted. Plan: `docs/plans/battle-end-safety.md` |
 | NV12 Save load message | READY | Sonnet | Say why a saved run cannot load (test); with RD4. Plan: `docs/plans/battle-end-safety.md` |
 | NV13 "Stop", not "Node" | READY (NV9 is joined; check first what it already fixed) | Sonnet | Say "Stop", not "Node", in the run and battle. |
