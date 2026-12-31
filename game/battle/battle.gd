@@ -483,6 +483,7 @@ func _sfx(key: StringName, muffled := false) -> void:
 
 
 func _exit_tree() -> void:
+	_generation += 1  # a move may still be playing: whatever waits on it ends here, as on a restart
 	if is_instance_valid(_hub):
 		_hub.set_ducked(false)
 		_hub.set_music_override(&"")
