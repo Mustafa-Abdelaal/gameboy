@@ -1,0 +1,44 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-31 03:23:26",
+      "seconds": 19.6,
+      "outputs": [
+        "pipeline/naruto_last/work/inspect.json",
+        "pipeline/naruto_last/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "verdict already_rigged; 192 bones, height 1.63 m; textures: 2",
+        "warning: 2 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 2 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.37 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/naruto_last/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-31 03:23:26",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/naruto_last/work/naruto_last_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/naruto_last/bonemap.json",
+        "192 bones, 14 meshes"
+      ]
+    },
+    "style": {
+      "status": "failed",
+      "at": "2026-12-31 03:23:29",
+      "seconds": 2.8,
+      "outputs": [],
+      "notes": [],
+      "error": "a pipeline command stopped with exit code 1 (its output is above)"
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "inbox/naruto_last/naruto_last.glb"
+  }
+}

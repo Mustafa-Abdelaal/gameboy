@@ -1,0 +1,33 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 03:14:39",
+      "seconds": 1.8,
+      "outputs": [
+        "pipeline/naruto_last/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 03:23:26",
+      "seconds": 20.0,
+      "outputs": [
+        "pipeline/naruto_last/work/inspect.json",
+        "pipeline/naruto_last/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 03:23:26",
+      "seconds": 20.0,
+      "outputs": [
+        "pipeline/naruto_last/work/naruto_last_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 03:23:26",
+      "seconds": 20.2,
+      "outputs": [
+        "pipeline/naruto_last/bonemap.json"
+      ]
+    }
+  }
+}

@@ -237,7 +237,7 @@ def subdivide(part, max_move, crease, floor, top):
 # --- which kind of piece ------------------------------------------------------------------------
 
 RULES = (("eyes", r"eye_?[lr](?![a-z])|eye_ken|iris|eyelens|eye_shadow|eye_di|oniku|(?<![a-z])eyes?(?![a-z])"), ("brows", r"lash|brow"),
-         ("mouth", r"teeth|tooth|tongue|mouth"), ("hair", r"hair"), ("face", r"face"),
+         ("mouth", r"teeth|tooth|tongue|mouth"), ("hair", r"hair|(?<![a-z])kami(?![a-z])"), ("face", r"face|(?<![a-z])kao(?![a-z])"),
          ("metal", r"metal|swoe?rd|swoed|glass"), ("skin", r"skin|hand"))
 
 

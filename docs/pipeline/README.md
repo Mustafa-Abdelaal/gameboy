@@ -25,6 +25,7 @@ they hook the strings up to Godot, make the puppeteer's moves, check them, and p
 ## Read this first
 
 - To look at a model or its animations in a window, run `tools/viewer.sh <id or file>` (walkthrough: `docs/pipeline/viewer.md`).
+- A hero from Naruto Storm files, with his own animations: `docs/pipeline/storm-import.md`.
 
 - You do **one** manual thing per model: the Mixamo step. About 5 minutes of clicking.
 - Everything else is one command: `tools/pipeline.sh all <id>`. It stops by itself at the Mixamo step and tells you what to do.
