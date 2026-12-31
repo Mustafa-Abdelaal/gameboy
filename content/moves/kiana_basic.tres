@@ -11,8 +11,8 @@ multiplier = 0.9
 [resource]
 script = ExtResource("2")
 id = &"kiana_basic"
-display_name = "Basic (placeholder)"
-description = "PLACEHOLDER, not designed yet."
+display_name = "Sword Cut"
+description = "A single strike on one enemy. Earns 1 skill point."
 skill_point_change = 1
 energy_gain = 20
 pick = 1
