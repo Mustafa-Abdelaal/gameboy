@@ -1,11 +1,15 @@
 extends Control
 ## Pause overlay of the battle (the battle pauses the tree; this keeps running).
-## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up asks first.
+## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up asks first. In a run's fight
+## that button leaves instead: the run is saved at the hub, so only this fight starts over.
 ## The buttons stand on a dark leaning sheet that comes in from the left, with the battle in sight beside it.
 
 signal resume_requested
 signal give_up_requested
 signal restart_requested
+
+const LEAVE_TEXT := "Leave (run is saved)"
+const LEAVE_EXPLAIN := "To the menu. Continue brings the run back; this fight starts over."
 
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
@@ -59,6 +63,7 @@ func _ready() -> void:
 			AudioHub.play(get_tree(), &"ui_open")
 			_sheet.open()
 			_restart.visible = RunSession.state == null  # a node-map fight is not played twice
+			_give_up.text = "Give up" if RunSession.state == null else LEAVE_TEXT
 			var shown: Array = [_resume, _restart, _controls, _options, _give_up].filter(
 					func(button: Button) -> bool: return button.visible)
 			UiNav.keep_focus(shown)
@@ -133,7 +138,8 @@ func _build_look() -> void:
 		for box: String in ["normal", "hover", "pressed", "focus"]:
 			entry.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the title
 		entry.custom_minimum_size.y = style.pause_row_height
-		entry.focus_entered.connect(func() -> void: _explain.text = EXPLAIN[entry.name])
+		entry.focus_entered.connect(func() -> void:
+			_explain.text = LEAVE_EXPLAIN if entry == _give_up and RunSession.state != null else EXPLAIN[entry.name])
 		MenuGlyph.dress(entry, GLYPHS[entry.name], Content.registry.options().icon_size)
 		MenuGlyph.line_under(entry)
 	UiTheme.apply(self, false)
@@ -175,7 +181,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ask_give_up() -> void:
-	var box := ChoiceBox.ask(self, "Give up this battle?", ["No", "Give up"])
+	var box := ChoiceBox.ask(self, "Give up this battle?", ["No", "Give up"]) if RunSession.state == null \
+			else ChoiceBox.ask(self, "Leave? Your run is saved; this fight starts over.", ["No", "Leave"])
 	box.answered.connect(func(index: int) -> void:
 		if index == 1:
 			give_up_requested.emit()

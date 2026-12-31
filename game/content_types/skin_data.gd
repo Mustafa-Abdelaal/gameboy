@@ -122,6 +122,9 @@ extends Resource
 @export var move_voice_sounds: Dictionary = {}
 ## Lines at battle moments: moment name (one of VoiceRules.MOMENTS) -> sound key. A moment not listed stays quiet.
 @export var moment_voice_sounds: Dictionary = {}
+## Lines only said when a named hero is in the team: moment name -> {character id -> sound key}. With that hero
+## there, the line stands in for the moment's ordinary one and this hero gets the word first.
+@export var team_voice_sounds: Dictionary = {}
 ## Sound keys played when this unit takes a hit it survives: a light one, and a heavy one (anything above
 ## the light feedback tier). Empty = no grunt.
 @export var hurt_sound: StringName

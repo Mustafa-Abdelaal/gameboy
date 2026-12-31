@@ -144,9 +144,23 @@ func test_a_run_fight_keeps_the_gold_and_offers_continue() -> void:
 	add_child(battle)
 	auto_free(battle)
 	var look := ResultPanel.look()
+	var pause: Control = battle._pause_menu
+	pause.visible = true  # in a run the button leaves, and says the run is kept
+	assert_str((pause.get_node("%GiveUpButton") as Button).text).is_equal(pause.LEAVE_TEXT)
+	pause.visible = false
+	for unit: Combatant in battle.sim.enemies + battle.sim.enemy_queue:
+		unit.hp = 0
+	battle.sim.enemy_queue.clear()
+	battle.sim.outcome = BattleSim.Outcome.VICTORY
 	battle._show_run_end(BattleSim.Outcome.VICTORY)
 
-	assert_str((battle.get_node("%StatsLabel") as Label).text).contains("Gold won:")
+	var stats := (battle.get_node("%StatsLabel") as Label).text
+	assert_str(stats).contains("Gold won:")
+	var drops: PackedStringArray = RunScreen.drop_lines(RunSession.state)
+	assert_bool(drops.is_empty()).override_failure_message("a won fight dropped nothing").is_false()
+	for line in drops:
+		assert_str(stats).contains(line)
+	assert_array(battle._team_ids()).is_not_empty()
 	assert_array(_shown_buttons(battle)).is_equal([look.continue_text, look.main_menu_text])
 	assert_bool(_button(battle, "RestartButton").has_focus()).is_true()
 

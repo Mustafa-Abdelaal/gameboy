@@ -21,3 +21,6 @@ moment_voice_sounds = {
 &"healed": &"kurama_vo_healed",
 &"battle_won": &"kurama_vo_battle_won"
 }
+team_voice_sounds = {
+&"battle_start": {&"madara": &"kurama_vo_vs_madara"}
+}
