@@ -183,6 +183,19 @@ def ease_amount(name, u):
     return u * u * (3 - 2 * u)
 
 
+def asks_motion(r):
+    """True when the recipe asks for the code-made in-betweens (tools/anim/motion.gd): "motion": true or a {...}."""
+    return r.get("motion") is True or isinstance(r.get("motion"), dict)
+
+
+def words_of(r):
+    """The words a key of this recipe may carry: the ease names, and motion.json's feel words when it asks for motion."""
+    if not asks_motion(r):
+        return EASES
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "motion.json"), encoding="utf-8") as f:
+        return EASES + tuple(w for w in json.load(f)["feels"] if w not in EASES)
+
+
 def evaluate(keys, t, interp):
     """keys: [[time, [x, y, z], ease or None], ...] covering 0..length."""
     if len(keys) == 1 or t <= keys[0][0]:
@@ -277,8 +290,8 @@ def check_format(r, rep):
                 rep.add("FAIL", "%s: a key needs %d numbers plus an optional ease word, got %r." % (ch, want, k),
                         "curl keys are [time, value]; all others [time, x, y, z].")
                 break
-            if len(k) > want and k[want] not in EASES:
-                rep.add("FAIL", "%s: unknown ease %r." % (ch, k[want]), "use one of %s." % ", ".join(EASES))
+            if len(k) > want and k[want] not in words_of(r):
+                rep.add("FAIL", "%s: unknown ease %r." % (ch, k[want]), "use one of %s." % ", ".join(words_of(r)))
                 break
             if k[0] < 0 or k[0] > length + 0.0001 or k[0] <= last:
                 rep.add("FAIL", "%s: key time %s is out of order or outside 0..%s." % (ch, k[0], length),
@@ -325,6 +338,10 @@ def check_hands(r, rep):
             continue
         last = None
         for k in lst:
+            if isinstance(k, list) and len(k) > 2 and k[-1] != "free" and k[-1] in words_of(r) and k[-1] not in EASES:
+                rep.add("FAIL", "%s: %r does nothing on a hand placed by position or on a blade." % (ch, k[-1]),
+                        "use one of %s there; %r works on turns, feet and hips." % (", ".join(EASES), k[-1]))
+                continue
             p = parse_hand_key(ch, k)
             if p is None:
                 rep.add("FAIL", "%s: bad key %r." % (ch, k),
@@ -382,7 +399,7 @@ def channels_of(r, base):
 def check_timing_shape(r, moment, rep):
     length = float(r["length"])
     keys = r["keys"]
-    eased = any(isinstance(k[-1], str) and k[-1] in EASES for lst in keys.values() for k in lst)
+    eased = asks_motion(r) or any(isinstance(k[-1], str) and k[-1] in EASES for lst in keys.values() for k in lst)
     if moment not in STILL_MOMENTS:
         times = sorted({0.0, length} | {round(float(k[0]), 4) for lst in keys.values() for k in lst})
         gaps = [b - a for a, b in zip(times, times[1:])]
@@ -540,6 +557,10 @@ def spread_fix(keys, at, over):
 
 
 def check_motion(r, moment, chans, rep):
+    if asks_motion(r):
+        rep.add("NOTE", "this recipe asks for \"motion\", which makes its own in-betweens: the speed, sudden-jump, wind-up "
+                "and hold checks do not apply and were not run; look at the strip.")
+        return
     length = float(r["length"])
     eased = any(k[2] for lst in chans.values() for k in lst)
     interp = "eased" if eased else r.get("interp", "cubic")
