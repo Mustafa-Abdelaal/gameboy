@@ -3427,7 +3427,7 @@ func _continue_run() -> void:
 func _update_wave_label() -> void:
 	var text := "Rehearsal"
 	if _rehearse_id == &"" and run_state != null:
-		text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
+		text = "%s\nStop %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.layers.size()]
 	elif _rehearse_id == &"":
 		text = WaveBanner.corner_words(_entry.look, run)
 	_entry.write_corner(_wave_label, text)

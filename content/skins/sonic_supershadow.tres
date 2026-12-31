@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/skins/sonic_default.tres" id="base"]
 [ext_resource type="Resource" path="res://content/presentation/toon/sonic_supershadow_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/sonic_supershadow.png" id="portrait"]
 
 [resource]
 script = ExtResource("script")
@@ -17,3 +18,5 @@ anim_attack = &"imported/Shared_shadow_Basic"
 anim_hit = &"imported/Shared_shadow_Hit"
 anim_defeat = &"imported/Shared_shadow_Defeat"
 toon_preset = ExtResource("toon")
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.21, 0.26, 0.58, 0.37)

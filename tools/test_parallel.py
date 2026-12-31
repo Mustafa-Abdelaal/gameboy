@@ -296,6 +296,9 @@ def main():
     solo = sorted(f for f in SOLO if f in suites)
     cases = sum(len(c) for c in suites.values())
     print(f"{len(suites)} test files, {cases} test functions, {len(parts)} parts ({why})")
+    if not cases:  # zero tests is never a pass
+        print("tools/test.sh: no tests found under tests/. Nothing was run.", file=sys.stderr)
+        return 3
 
     if "--dry-run" in sys.argv:
         for label, (total, files) in enumerate(parts, 1):

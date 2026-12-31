@@ -9,10 +9,13 @@ while true; do
 	sleep 60
 	now=$(date +%s)
 	for f in "$@"; do
-		quiet=$(( (now - $(stat -L -c %Y "$f")) / 60 ))
+		# a wrong file name broke the sum below, which ended the loop without a word
+		changed=$(stat -L -c %Y "$f" 2>/dev/null) || { echo "MISSING: $f"; exit 0; }
+		quiet=$(( (now - changed) / 60 ))
 		(( quiet >= QUIET_MIN )) && { echo "QUIET ${quiet}m: $(basename "$f" .output)"; exit 0; }
 	done
-	hung=$(ps -eo pid,etimes,args | awk -v m=$((HANG_MIN * 60)) '$2 > m && /[G]odot|[v]erify\.sh|[t]est\.sh/ && !/awk/')
+	# only real Godot processes: a job waiting in line in heavy.sh is old but not hung
+	hung=$(ps -eo pid,etimes,args | awk -v m=$((HANG_MIN * 60)) '$2 > m && /[G]odot_v4|[G]dUnitCmdTool/ && !/heavy\.sh|awk/')
 	[[ -n $hung ]] && { printf 'LONG-RUNNING:\n%s\n' "${hung:0:600}"; exit 0; }
 	(( (now - start) / 60 >= CHECK_MIN )) && { echo "CHECK-IN after ${CHECK_MIN}m: agents still writing"; exit 0; }
 done

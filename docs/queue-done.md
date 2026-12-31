@@ -3,6 +3,94 @@
 > **Read this first.** Rows of the work list (`docs/queue.md`) that are DONE, under the same headings, newest first.
 > Rows with no time written come after the timed ones. Details paragraphs stayed in `docs/queue.md`.
 
+## Moved on 1 January about 00:45: the queue clean-up (row SP13)
+
+Rows marked DONE are finished. Rows marked CLOSED or SPLIT moved because another row now carries their work.
+
+From "Fixes and setup (these go first)":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| F23 Film copies on the SSD | DONE, joined 00:13 as `08bebf30` (a real film of Welt's basic attack finished at 23:37; C: has room for about 3 more folders' copies, then new ones fall back to F:) | Sonnet | Put the film copies on the fast C: drive (`CAPTURE_GPU_DIR`). |
+| F24 Films wait for a stuck disk | DONE, joined 00:13 as `08bebf30` (a film waits up to 3 minutes while the disk is stuck; NOT confirmed: a still loading in about a minute, and the wait in a real run. Trap: a film can report success with an empty screen, search its log for `SCRIPT ERROR`) | Sonnet | Films wait on a stuck disk; a test loads in about a minute. Notes: `docs/queue-notes/F24.md` |
+| SW2 Films not finishing | DONE 00:13 (F23 and F24 joined; a film finished at 23:37). Still open: films record slower than the docs say | Opus | Disk overload stopped films (F23, F24 fix it). Done: a film finishes. Notes: `docs/queue-notes/SW2.md` |
+| BR1 Damage over time breaks boss charge | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | It counts toward breaking a boss's charge and next phase. Test each. |
+| BR2 Status ticks once per turn | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | A status ticks once per turn, even when an ultimate delays it. |
+| BR3 One-turn stun | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | Costs one turn; no swapping while stunned; a stunned hero can no longer fire its ultimate or swap with the back row. Owner: "no, same rule for enemies". Notes: `docs/queue-notes/BR3.md` |
+| BR4 Rules refuse wrong requests | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | The rules refuse wrong requests themselves (four small checks). |
+| BR5 New wave's first fighter | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | New wave's first fighter gets healing and damage over time; assist delay shown. All five (BR1 to BR5) are fixed, each with a test, 143 of 143 tests passed in the helper's folder; joined 22:55. |
+| BH7 Hit effects per hero | SPLIT into BH7a and BH7b, not finished. Was: READY | Opus | Effect styles instead of the amber gun; Acheron, Kafka first; pictures. |
+
+From "Look and feel":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| LF22 Late-sound check in the full check | DONE 22:41 (not yet run inside a full check) | Sonnet | `tools/verify.sh` step "sounds" runs `python3 -I tools/check_sound_onsets.py --strict-hits`: fails only on a late hit sound, skips without the decoder. |
+| LF20 Three look questions | CLOSED (answered 22:50) | none | Arenas: low priority for now. Black floor: "do what you think looks best", so keep it black with a faint pool of light (LF7). Low/High graphics: not yet. Notes: `docs/queue-notes/LF20.md` |
+
+From "The run":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| R25 Back-row questions | CLOSED (answered 22:50, built by R15) | none | Who picks a back-row move? The computer: light or heavy, ultimate when full. Shared skill points? Not touched. Also my picks: no self-trigger through another hero; wait after a back-row turn 1.5x. |
+| R20 Honest counters | DONE 00:37 on 1 January (joined with R13, `b6767874`; marked at the queue clean-up: `helper-16` holds nothing that is not in main, and the two screens say "stops") | Sonnet | Honest stop counter and messages (with R13). |
+| E3 Enemies of any body shape | SPLIT into E3a and E3b, not finished. Was: READY | Opus | Import any body shape; five enemies, four clips each. Notes: `docs/queue-notes/E3.md` |
+| E8 More bosses and enemies | SPLIT into E8a to E8c, not finished. Was: READY, later | Sonnet | Yanqing as a fifth boss, Guardian Shadow, "Past Confined and Caged". |
+| R18 Enemies grow with the run | SPLIT into R18a and R18b, not finished. Was: READY, after R17 and `helper-10` | Opus | Enemies grow with the run; before and after numbers on the morning page. |
+
+From "31 December, 13:15: the demo day shift":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| R13 Seven run faults | DONE 00:37 on 1 January (joined as `b6767874`; content check 1430 files 0 problems, run tests 136 cases 0 failures; `tests/integration/test_run_pick.gd` last ran before the two review fixes). Jingliu joined at 00:40 as `46c11ab3` (content check 1448 files 0 problems, tests 135 of 135). Left for later rows: Kafka has no portrait; the team-full message overlaps name labels on the board; several assist and support moves share generic names; the end-of-run test printout still says "nodes"; no real old save file was loaded; pictures in `reports/morning/2026-12-31-day/run_faults2/` predate the last fixes | Fix seven faults the scripted run found (numbers, icons, names, faces, labels), with TX1 and R20, plus 2 review faults (hero panel numbers, old saves). Early review 22:45: "fix first, 2 findings" (`docs/research/2026-12-31/review-run-faults-2245.md`), both sent to the helper at 22:46. Done: stills, run tests pass. Notes: `docs/queue-notes/R13.md`, `R13-review.md` |
+
+From "Heroes in bulk":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| SV1 Acheron and Kafka icons | CLOSED (covered by MF1, the same job) | Haiku | Download from StarRailRes (public Star Rail pictures); check the hero is right. |
+| H22 JoJo route | CLOSED (a heading, not a job: the work is rows H51 to H54; Kenshiro's moves are under H40) | Sonnet | JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro. Owner: the downloads are "done (both jotaro part 3 & 4 are together)". Notes: `docs/queue-notes/H22.md` |
+| H69 Next battle rules after follow-ups (was numbered H60 here) | SPLIT into C1a, C1b, C3 (its rule 1) and H69a to H69c, not finished. Was: READY, after H56 joins | Opus | Order from the count of which missing rules block the most wanted heroes (`docs/plans/rules-new-kits-need.md`): first "deals or takes more damage" (16 heroes), then damage, shields and heals that grow with health or defense (7), then a hero's own counter (15). One helper at a time on `game/combat/`, Opus review before joining. Build plan written 23:27: `docs/plans/next-battle-rules.md`. Order: (1) deals or takes more damage, about 110 helper turns; (2) damage, heals and shields that grow from health or defense, about 60 turns, does not touch `game/combat/` so it may run beside another rules job; (3) a hero's own counter, about 150 turns, after follow-ups join because it builds on their trigger code. Coordinator's picks on the plan's open choices: a status with no stack limit is written as no limit at all, not as 99 (the owner wants no caps); back-row heroes fill their counter; a defeated hero's counter goes back to its start; Yae's bolt per stored charge is added damage per point; damage over time may grow from defense. |
+| H11 Genshin heroes | SPLIT into H11a to H11t, not finished. Was: READY | Sonnet for the first, then Haiku | Genshin heroes (30 names), after H10. All 19 wanted have kit plans: `docs/research/2026-12-31/genshin-kits/`. Anastasya (the Tsaritsa): support role confirmed by the owner, 22:50, as her plan has it. |
+| H21 Storm heroes in bulk | SPLIT into H21a to H21g (Kushina is skipped, row H57; Iruka and Rin are dropped, do not build them), not finished. Was: RUNNING (`helper-12`, `helper-13`) | Sonnet | Minato (Edo Tensei), Hashirama, Sasuke wanted; Iruka and Rin are dropped, so do not build them. Notes: `docs/queue-notes/H21.md` |
+| H3 H1 effects, sounds, voices | SPLIT into H3a to H3j (Acheron, Kafka, Himeko and Jingliu are covered by SV4, SV5, SV9 and SV12), not finished. Was: READY | Sonnet | Effects, real sounds, Japanese voices, after each hero joins. |
+
+From "Golden four polish":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| GW6 Archer heavy finish | CLOSED (merged into G1, not finished: your verdict is still needed there) FOR OWNER | Opus | Archer's heavy beam and face need your film verdict; one hit (G7). Notes: `docs/queue-notes/GW6.md` |
+| GW8 Alice, Madara sounds | SPLIT into GW8a and GW8b, not finished. Was: READY (Madara); Alice's part LATER | Sonnet | Own sounds for Alice and Madara. Alice waits: no polish place (owner, 22:50). |
+| GW9 Assist moves | SPLIT into GW9a and GW9b, not finished. Was: READY (Madara); Alice's part LATER | Sonnet | Own assist and support movements for Madara and Alice. Alice waits: no polish place (owner, 22:50). |
+| GW10 Body faults | SPLIT into GW10a and GW10b, not finished. Was: READY (Welt, Madara); Alice's part LATER | Sonnet | Body faults: Welt's coat and hand, Madara's fan and hair, Alice behind the result panel. Alice waits: no polish place (owner, 22:50). |
+| GW11 Voice lines | SPLIT into GW11a and GW11b, not finished. Was: READY (Madara); Alice's part LATER | Sonnet | Missing voice lines for Madara and Alice, subtitled. Alice waits: no polish place (owner, 22:50). |
+
+From "Animation lane":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| A19 Archer heavy | CLOSED (merged into G1, not finished: your verdict is still needed there) FOR OWNER | Opus | Folder: helper-4. Owner, 29 December: he strains too much; it must look like routine, as in Star Rail. Run 2 kept for your comments. Notes: `docs/queue-notes/A19.md` |
+| A20 Madara light | CLOSED (merged into G3, not finished: your verdict is still needed there) FOR OWNER (joined, two runs done) | Opus | Folder: helper-2. after A18 (same hero) |
+
+From "Motion system":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| MO6 Madara light films | CLOSED (merged into G3, not finished: your verdict is still needed there) FOR OWNER | Haiku | Madara's light in four films, in `reports/morning/2026-12-31-demo/`. Notes: `docs/queue-notes/MO6.md` |
+
+From "Game polish":
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| UX7 Weapon cards | SPLIT into UX7a and UX7b, not finished. Was: READY | Sonnet | Weapon cards show the real weapon (heavy job). |
+
+From "Light lane": two pointer lines to rows K3 to K6, which are finished or gone:
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| Kenshiro's kit and moves, Gintoki's kit | see K4, K5 at the top (30 December: helpers write the kits) |  | Folder: .  |
+| Sonic, Kurama | see K3, K6 at the top |  | Folder: .  |
+
 ## Moved on 31 December about 22:40: DONE and CLOSED rows
 
 From "Fixes and setup (these go first)":
