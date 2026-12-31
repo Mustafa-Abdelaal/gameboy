@@ -77,7 +77,7 @@ multiplier = 0.15
 move("basic", "Sawblade Tuning", "One swing of her saw at one enemy. Earns 1 skill point.", 0, 1, 22, 0, 1, "1.0", 1, 0, short="Sawblade", impact=10)
 move("light", "Molten Detonation", "Three fiery hits on one enemy, the last by far the hardest. Leaves it burning for 2 turns.", 1, -1, 28, 0, 1, "1.56", 3, 0,
      short="Detonation", weights="[1.0, 1.0, 3.0]", impact=5, burn=True)
-move("heavy", "Victory Rush", "She calls a shot from orbit: one blast that hits every enemy at once.", 2, -1, 30, 0, 0, "2.0", 1, 1, impact=30, delivery=2)
+move("heavy", "Victory Rush", "She calls a shot from orbit: one blast that hits every enemy at once.", 2, -1, 30, 0, 0, "2.0", 1, 1, impact=30, delivery=1)
 move("ultimate", "Heavenly Flare", "The orbital cannon fires at full power, straight down on every enemy.", 3, 0, 5, 108, 0, "2.34", 1, 1,
      short="Flare", impact=45, delivery=2)
 move("assist", "Incomplete Combustion", "A small burst of fire on one enemy.", 4, 0, 15, 0, 1, "0.42", 1, 0)

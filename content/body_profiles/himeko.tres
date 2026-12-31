@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_70tt6"]
+
+[resource]
+script = ExtResource("1_70tt6")
+id = &"himeko"
+model_scene = "res://assets/characters/himeko/himeko_model.tscn"
+height = 1.651
+hips_height = 0.984
+hip_joint_height = 0.984
+ankle_height = 0.128
+leg_length = 0.858
+arm_length = 0.45
+hand_length = 0.137
+shoulder_width = 0.194
+hip_width = 0.133
+torso_length = 0.399
+head_height = 0.269
+body_type = &"slim"

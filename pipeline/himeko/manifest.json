@@ -50,7 +50,8 @@
     "trim": "auto: guessed from where the hips go (tools/pipeline/propose_clip_options.py)",
     "borrowed_moments": "auto: no Star Rail entrance or victory clip: borrowed from the standard table",
     "hsr.weapon_mesh": "owner 2026-12-31",
-    "hsr.moves": "helper 2026-12-31: her Star Rail skill (3 hits) is the light, her follow-up attack (cannon from orbit) the heavy"
+    "hsr.moves": "helper 2026-12-31: her Star Rail skill (3 hits) is the light, her follow-up attack (cannon from orbit) the heavy",
+    "hsr.ultimate_marks_ok": "helper 2026-12-31: kept the blow at 1.40 s, removed a false mark at 0.23 s (score 0.02)"
   },
   "hsr": {
     "name": "himeko",
@@ -96,7 +97,8 @@
     "face_map": "tall_woman",
     "data_template": "welt",
     "face": false,
-    "weapon_mesh": "none"
+    "weapon_mesh": "none",
+    "ultimate_marks_ok": "accept"
   },
   "exclude_bones": [
     "PendantC1_JNT",

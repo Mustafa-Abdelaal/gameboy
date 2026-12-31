@@ -132,11 +132,47 @@
         "toon_setup: texture set Railgun matches no mesh and the body has no second UV set: left out",
         "linked toon_preset in content/skins/himeko_default.tres"
       ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 15:20:52",
+      "seconds": 0.1,
+      "outputs": [
+        "content/characters/himeko.tres"
+      ],
+      "notes": [
+        "content/characters/himeko.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 15:23:09",
+      "seconds": 137.1,
+      "outputs": [
+        "content/body_profiles/himeko.tres"
+      ],
+      "notes": [
+        "body profile written: | himeko | 1.651 | 0.984 | 0.984 | 0.128 | 0.858 | 0.450 | 0.137 | 0.194 | 0.133 | 0.399 | 0.269 | slim |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2026-12-31 15:23:28",
+      "seconds": 19.2,
+      "outputs": [
+        "pipeline/himeko/clips_all.md",
+        "content/presentation/camera/tracks/hsr/himeko_passiveskill.tres",
+        "content/presentation/camera/tracks/hsr/himeko_skill03.tres"
+      ],
+      "notes": [
+        "112 exported files listed, 2 camera tracks"
+      ]
     }
   },
   "waiting": null,
   "args": {
     "clips_library": "assets/characters/himeko/himeko_imported.res",
-    "toon_preset": "content/presentation/toon/himeko_toon.tres"
+    "toon_preset": "content/presentation/toon/himeko_toon.tres",
+    "marks_file": "content/clip_marks/himeko.tres"
   }
 }
