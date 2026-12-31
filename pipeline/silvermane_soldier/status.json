@@ -23,16 +23,16 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-31 04:57:12",
-      "seconds": 103.5,
+      "done_at": "2026-12-31 08:26:59",
+      "seconds": 32.3,
       "outputs": [
         "assets/characters/silvermane_soldier/silvermane_soldier.glb",
         "assets/characters/silvermane_soldier/silvermane_soldier.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 05:02:31",
-      "seconds": 0.4,
+      "done_at": "2026-12-31 08:27:27",
+      "seconds": 0.0,
       "outputs": [
         "assets/characters/silvermane_soldier/silvermane_soldier_model.tscn"
       ]

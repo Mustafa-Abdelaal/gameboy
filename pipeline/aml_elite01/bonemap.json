@@ -5,7 +5,6 @@
   "map": {
     "Hips": "Root_M",
     "Spine": "Spine1_M",
-    "UpperChest": "Chest_M",
     "Neck": "Neck_M",
     "Head": "Head_M",
     "LeftShoulder": "Scapula_L",
@@ -51,6 +50,7 @@
     "RightRingDistal": "RingFinger3_R",
     "RightLittleProximal": "PinkyFinger1_R",
     "RightLittleIntermediate": "PinkyFinger2_R",
-    "RightLittleDistal": "PinkyFinger3_R"
+    "RightLittleDistal": "PinkyFinger3_R",
+    "Chest": "Chest_M"
   }
 }

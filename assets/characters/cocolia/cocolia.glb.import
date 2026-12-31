@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://boppnr85o1wvq"
+uid="uid://fewqo5c6f8lt"
 path="res://.godot/imported/cocolia.glb-90f194a78975ff000e005cede8aa94a2.scn"
 
 [deps]
@@ -113,7 +113,8 @@ _subresources={
 "bone_map/RightFoot": &"Ankle_R",
 "bone_map/RightToes": &"Toes_R",
 "script": null
-)
+),
+"retarget/rest_fixer/normalize_position_tracks": false
 }
 }
 }

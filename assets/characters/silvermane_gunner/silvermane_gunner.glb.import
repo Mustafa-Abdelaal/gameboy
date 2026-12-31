@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cf42cmuj5iwki"
+uid="uid://b0rp173vspk1u"
 path="res://.godot/imported/silvermane_gunner.glb-bdaa071ad475697a718321179919e854.scn"
 
 [deps]
@@ -113,7 +113,8 @@ _subresources={
 "bone_map/RightFoot": &"Ankle_R",
 "bone_map/RightToes": &"Toes_R",
 "script": null
-)
+),
+"retarget/rest_fixer/normalize_position_tracks": false
 }
 }
 }

@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://7x34w0uxx7ed"
+uid="uid://bcmsldvehsrlk"
 path="res://.godot/imported/claymore.glb-771b9714bfbfed7c73e7681f58ab14dd.scn"
 
 [deps]
@@ -113,7 +113,8 @@ _subresources={
 "bone_map/RightFoot": &"Ankle_R",
 "bone_map/RightToes": &"Toes_R",
 "script": null
-)
+),
+"retarget/rest_fixer/normalize_position_tracks": false
 }
 }
 }

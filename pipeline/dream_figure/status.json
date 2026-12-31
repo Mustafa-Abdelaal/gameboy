@@ -23,16 +23,16 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-31 07:23:47",
-      "seconds": 205.4,
+      "done_at": "2026-12-31 08:17:15",
+      "seconds": 47.6,
       "outputs": [
         "assets/characters/dream_figure/dream_figure.glb",
         "assets/characters/dream_figure/dream_figure.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 07:29:03",
-      "seconds": 1.5,
+      "done_at": "2026-12-31 08:18:10",
+      "seconds": 0.0,
       "outputs": [
         "assets/characters/dream_figure/dream_figure_model.tscn"
       ]

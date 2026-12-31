@@ -107,6 +107,9 @@ def model(cid, entry):
     must("tools/pipeline.sh", "convert", cid)
     rigged = os.path.join(pdir, "work", cid + "_rigged.glb")
     must("python3", "-I", "tools/pipeline/apply_textures.py", rigged, tex, *texture_args(rigged, tex, entry))
+    split = entry.get("body_split")  # [[first triangle, texture], ...]: see split_body.py
+    if split:
+        must("python3", "-I", "tools/pipeline/split_body.py", rigged, tex, "Body", *("%d:%s" % tuple(run) for run in split))
     must("python3", "-I", "tools/pipeline/rescale_mesh.py", rigged, "100")
     bm = json.load(open(os.path.join(ROOT, "pipeline/welt/bonemap.json")))
     nodes = glb_nodes(rigged)
@@ -114,6 +117,8 @@ def model(cid, entry):
     bm["map"] = {h: b for h, b in bm["map"].items() if b in nodes}
     if "Neck" not in bm["map"] and "Neck1_M" in nodes:  # the Borisin have two neck bones
         bm["map"]["Neck"] = "Neck1_M"
+    if "Chest" not in bm["map"] and "UpperChest" in bm["map"]:  # a two-bone spine (the Trampler)
+        bm["map"]["Chest"] = bm["map"].pop("UpperChest")
     bm.update(name=cid, checked=True, about="Welt's map (same Star Rail bone names), only the bones this model has.")
     for need in ("Hips", "LeftUpperArm", "RightUpperArm", "LeftUpperLeg", "RightUpperLeg"):
         if need not in bm["map"]:
@@ -123,7 +128,7 @@ def model(cid, entry):
     clips, _ = pick_clips(os.path.join(src, "anim"))
     man_path = os.path.join(pdir, "manifest.json")
     man = json.load(open(man_path))
-    man.update(display_name=entry["name"], deterministic=True,
+    man.update(display_name=entry["name"], deterministic=True, hips_in_metres=True,
                in_place=[c for c in clips if "Skill" in c or "Break_Occur" in c or "Break_Recover" in c],
                root_motion={c: True for c in clips if "die" in c.lower()},
                trim={c: "0.05,99" for c in clips if c.endswith(("Die", "die", "Hit_HF", "Hit_HB"))})
@@ -138,7 +143,9 @@ def model(cid, entry):
         raise RuntimeError("no clip library for " + cid)
     must("tools/godot.sh", "headless", "--script", "res://tools/anim/make_reset.gd", "--", "--character=" + cid)
     must("tools/pipeline.sh", "model", cid)
-    if sh("python3", "-I", "tools/pipeline/toon_setup.py", cid, tex, "--weapon", "Weapon")[0]:
+    if split:  # the toon preset knows one texture per mesh, so a split body keeps the plain colour look
+        pass
+    elif sh("python3", "-I", "tools/pipeline/toon_setup.py", cid, tex, "--weapon", "Weapon")[0]:
         # the older monsters ship no light map or material table: they keep the plain colour look
         sh("python3", "-I", "tools/pipeline/toon_setup.py", cid, tex)
     must("tools/godot.sh", "import")

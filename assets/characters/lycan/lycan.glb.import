@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cgd7h1jfcug5k"
+uid="uid://c2xeeeioev5ne"
 path="res://.godot/imported/lycan.glb-2d5f30dd6f8396a6f322ed79895021bb.scn"
 
 [deps]
@@ -113,7 +113,8 @@ _subresources={
 "bone_map/RightFoot": &"Ankle_R",
 "bone_map/RightToes": &"",
 "script": null
-)
+),
+"retarget/rest_fixer/normalize_position_tracks": false
 }
 }
 }

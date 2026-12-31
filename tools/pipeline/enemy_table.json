@@ -232,7 +232,7 @@
   }
  },
  "cocolia": {
-  "hold": "not seen yet: she is outside every test picture",
+  "body_split": [[0, "Monster_W1_CocoliaP2_00_Body2_Color.png"], [6496, "Monster_W1_CocoliaP2_00_Body1_Color.png"], [24880, "Monster_W1_CocoliaP2_00_Body2_Color.png"], [35418, "Monster_W1_CocoliaP2_00_Body1_Color.png"]],
   "name": "Cocolia, Mother of Deception",
   "stats_from": "hollow_tyrant",
   "class": "caster",
@@ -271,7 +271,7 @@
   "phase": "Full Burn"
  },
  "aml_boss": {
-  "hold": "body colours are scrambled: only one of its four body textures is used",
+  "body_split": [[0, "Monster_AML_Boss_00_01_Color.png"], [12012, "Monster_AML_Boss_00_03_Color.png"], [23351, "Monster_AML_Boss_00_04_Color.png"], [24778, "Monster_AML_Boss_00_02_Color.png"]],
   "name": "Voidranger: Overlord",
   "stats_from": "hollow_tyrant",
   "class": "berserker",

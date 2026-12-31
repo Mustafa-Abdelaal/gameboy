@@ -23,16 +23,16 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-31 05:56:12",
-      "seconds": 212.3,
+      "done_at": "2026-12-31 08:28:33",
+      "seconds": 21.8,
       "outputs": [
         "assets/characters/automaton_grizzly/automaton_grizzly.glb",
         "assets/characters/automaton_grizzly/automaton_grizzly.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 06:00:27",
-      "seconds": 0.3,
+      "done_at": "2026-12-31 08:28:46",
+      "seconds": 0.0,
       "outputs": [
         "assets/characters/automaton_grizzly/automaton_grizzly_model.tscn"
       ]

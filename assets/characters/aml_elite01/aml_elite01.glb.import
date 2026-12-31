@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b4qowr1chysuh"
+uid="uid://biltsd6t7an3g"
 path="res://.godot/imported/aml_elite01.glb-48b37b7e683de7dd1db727b2387d9051.scn"
 
 [deps]
@@ -59,8 +59,8 @@ _subresources={
 "bone_map/Root": &"",
 "bone_map/Hips": &"Root_M",
 "bone_map/Spine": &"Spine1_M",
-"bone_map/Chest": &"",
-"bone_map/UpperChest": &"Chest_M",
+"bone_map/Chest": &"Chest_M",
+"bone_map/UpperChest": &"",
 "bone_map/Neck": &"Neck_M",
 "bone_map/Head": &"Head_M",
 "bone_map/LeftEye": &"",
@@ -113,7 +113,8 @@ _subresources={
 "bone_map/RightFoot": &"Ankle_R",
 "bone_map/RightToes": &"",
 "script": null
-)
+),
+"retarget/rest_fixer/normalize_position_tracks": false
 }
 }
 }

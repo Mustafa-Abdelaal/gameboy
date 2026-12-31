@@ -48,5 +48,6 @@
   },
   "trim": {
     "Ani_Die": "0.05,99"
-  }
+  },
+  "hips_in_metres": true
 }

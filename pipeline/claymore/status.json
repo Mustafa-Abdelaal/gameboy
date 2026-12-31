@@ -23,16 +23,16 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-31 05:24:21",
-      "seconds": 56.9,
+      "done_at": "2026-12-31 08:16:05",
+      "seconds": 29.5,
       "outputs": [
         "assets/characters/claymore/claymore.glb",
         "assets/characters/claymore/claymore.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 05:27:36",
-      "seconds": 0.1,
+      "done_at": "2026-12-31 08:16:18",
+      "seconds": 0.0,
       "outputs": [
         "assets/characters/claymore/claymore_model.tscn"
       ]

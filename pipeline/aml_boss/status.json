@@ -8,31 +8,31 @@
       ]
     },
     "inspect": {
-      "done_at": "2026-12-31 06:27:11",
-      "seconds": 13.8,
+      "done_at": "2026-12-31 08:29:57",
+      "seconds": 18.0,
       "outputs": [
         "pipeline/aml_boss/work/inspect.json",
         "pipeline/aml_boss/work/inspect_renders"
       ]
     },
     "convert": {
-      "done_at": "2026-12-31 06:27:14",
-      "seconds": 2.9,
+      "done_at": "2026-12-31 08:29:59",
+      "seconds": 2.0,
       "outputs": [
         "pipeline/aml_boss/work/aml_boss_rigged.glb"
       ]
     },
     "import": {
-      "done_at": "2026-12-31 06:27:44",
-      "seconds": 28.9,
+      "done_at": "2026-12-31 08:31:10",
+      "seconds": 69.4,
       "outputs": [
         "assets/characters/aml_boss/aml_boss.glb",
         "assets/characters/aml_boss/aml_boss.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 06:33:48",
-      "seconds": 0.1,
+      "done_at": "2026-12-31 08:40:26",
+      "seconds": 0.4,
       "outputs": [
         "assets/characters/aml_boss/aml_boss_model.tscn"
       ]

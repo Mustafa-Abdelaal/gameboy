@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ce1r56tidk16b"
+uid="uid://dkbqpixnxp7sf"
 path="res://.godot/imported/lycan_king.glb-4a82d7c78f6208092b58a838e4843cc0.scn"
 
 [deps]
@@ -113,7 +113,8 @@ _subresources={
 "bone_map/RightFoot": &"Ankle_R",
 "bone_map/RightToes": &"",
 "script": null
-)
+),
+"retarget/rest_fixer/normalize_position_tracks": false
 }
 }
 }

@@ -23,15 +23,15 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-31 05:42:43",
-      "seconds": 34.4,
+      "done_at": "2026-12-31 08:25:13",
+      "seconds": 81.8,
       "outputs": [
         "assets/characters/lycan/lycan.glb",
         "assets/characters/lycan/lycan.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 05:44:38",
+      "done_at": "2026-12-31 08:25:26",
       "seconds": 0.0,
       "outputs": [
         "assets/characters/lycan/lycan_model.tscn"

@@ -23,15 +23,15 @@
       ]
     },
     "import": {
-      "done_at": "2026-12-31 06:39:06",
-      "seconds": 49.1,
+      "done_at": "2026-12-31 08:27:53",
+      "seconds": 18.7,
       "outputs": [
         "assets/characters/silvermane_gunner/silvermane_gunner.glb",
         "assets/characters/silvermane_gunner/silvermane_gunner.glb.import"
       ]
     },
     "model": {
-      "done_at": "2026-12-31 06:40:23",
+      "done_at": "2026-12-31 08:28:05",
       "seconds": 0.0,
       "outputs": [
         "assets/characters/silvermane_gunner/silvermane_gunner_model.tscn"

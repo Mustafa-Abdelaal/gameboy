@@ -51,5 +51,6 @@
     "Ani_Hit_HF": "0.05,99",
     "Ani_Hit_HB": "0.05,99",
     "Ani_die": "0.05,99"
-  }
+  },
+  "hips_in_metres": true
 }
