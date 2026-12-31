@@ -10,12 +10,17 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
   `bod1s`, `skl1`, `skl2` (jutsu), `spl1` (ultimate) hold the clips. A folder with only `prm` or sound files has no model.
 - Look before choosing, because mods swap outfits: `tools/storm/blender.sh look.py <out.png> <model.xfbin>`
   writes front and side pictures and the textures.
+- `look.py` prints every bone with its place (`BONE ... @ x y z`): compare those of two bodies before making one a skin of the other.
 
 ## 2. List the clips, then export
 - Edit `tools/storm/plans.py`: folder, model, clip files, and which source clip becomes `idle`, `basic`, `light`,
   `heavy`, `ultimate`, `hit`, `stagger`, `defeat`, `victory`. First run it with no `out` to get `clips.tsv`
   (every clip with its length and how far the hips travel). Pick clips that travel little; most ultimate clips fly
   10 m or more and cannot play on a fixed battle stage. Naruto's list: `storm-clips-naruto_last.tsv`.
+- Choosing clips by eye: `sheet.py <plan.json> <folder>` takes 8 stills of every clip that stays in place, straight from the pack's files;
+  `~/.cache/compare-venv/bin/python -I tools/storm/sheet_join.py <folder> <out.png>` joins them, one named row per clip.
+- A part that comes out bright pink has a picture the mod left to the game itself (Mecha-Naruto's headband). In the plan, `"drop"` leaves out
+  parts by name and `"pictures"` gives a material another picture.
 - Export ONE clip first and look at the stills, then all: `tools/storm/blender.sh export.py <plan.json>`.
   It writes the `.glb` and five stills per clip. Blender runs in the background through `tools/heavy.sh`.
 - The script already handles three traps: doubled animation curves (the importer add-on fails on them), bone names

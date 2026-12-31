@@ -2,7 +2,8 @@
 # Loads one Storm body plus its animation files, writes the list of every body clip, and (when the plan names clips)
 # saves body + skeleton + those clips as one .glb, then re-opens the .glb and takes stills of each clip.
 # plan: {"dir": folder with the .xfbin files, "model": "xxxxbod1.xfbin", "anims": [...], "list": "clips.tsv",
-#        "out": "hero.glb" or "", "stills": "folder", "clips": {"new name": ["source clip", ...]}}
+#        "out": "hero.glb" or "", "stills": "folder", "clips": {"new name": ["source clip", ...]},
+#        "drop": [parts of mesh names to leave out], "pictures": {"material": "picture to use instead"}}   (both optional)
 # More than one source clip under a name = those clips of the hero played one after another.
 import bpy, sys, os, json, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +18,7 @@ sc = bpy.context.scene
 sc.render.fps = 30
 common.read(imp, failed, src(plan['model']), False)
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
-meshes = common.body_meshes(arm)
+meshes = [o for o in common.body_meshes(arm) if not any(k in o.name for k in plan.get('drop', []))]
 keep = set(meshes)
 for o in meshes:
     print('BIND', o.name, o.parent_type, o.parent_bone or '-', [m.type for m in o.modifiers],
@@ -63,6 +64,7 @@ for o in meshes:
     for slot in o.material_slots:
         old = slot.material
         tex = next((n.image for n in old.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+        tex = bpy.data.images.get(plan.get('pictures', {}).get(old.name, ''), tex)
         new = bpy.data.materials.new(old.name + '_plain')
         new.use_nodes = True
         nt = new.node_tree
