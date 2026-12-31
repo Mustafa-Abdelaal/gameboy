@@ -15,7 +15,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"gilgamesh_light"
-display_name = "Double Cut"
+display_name = "Gate of Babylon"
 description = "Two quick strikes on one enemy, the second harder."
 kind = 1
 skill_point_change = -1

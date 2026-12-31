@@ -2,11 +2,9 @@
 
 ## Read this first
 
-- **Can we do it? Yes.** The real voice lines and move sounds are in your installed game, and the project already pulled them this way for Welt and others.
-- **What is missing:** each new hero's sound names (not checked yet), and your OK to run the sound converter, which is a downloaded program. Nothing new to download.
-- **Next step:** when the disk is quiet, pull Acheron's voice lines from the voice files only (step 1 below), then wire them in.
-
-Tonight's test **did not produce a sound file**. The disk was overloaded and the pull hit its 7-minute limit.
+- **The sounds for Acheron, Kafka, Himeko and Jingliu are pulled** into `inbox/hsr_exports/<hero>/audio/`. Nothing is wired into the game, and nobody has listened yet.
+- **The "voice-only folder" shortcut does not work.** Use the full Japanese folder, as described below.
+- **Next:** check the picks in `voice-picks-four-heroes.md`, then wire them in.
 
 ## Words used here
 
@@ -15,127 +13,84 @@ Tonight's test **did not produce a sound file**. The disk was overloaded and the
 - **Bank**: a list inside a pack that says which sounds play for a given name.
 - **Event name**: the name the game uses to call a sound, such as `Ev_vo_avatar_ultra_skill_cast_welt`.
 - **`.wem`**: one sound in the game's own packed format. Godot cannot play it.
-- **`.wav`**: an ordinary sound file. Godot plays it, and it is what Welt uses, so we do not need `.ogg`.
+- **`.wav`**: an ordinary sound file. Godot plays it.
 - **Converter (`vgmstream-cli`)**: the free program that turns `.wem` into `.wav`.
 - **Skin**: the file that says how a hero looks and sounds.
-- **Timeline cue**: one entry saying "at this moment of the move, do this".
 
-## How Welt's sound is wired today
+## The route that works
 
-| What | File | Fields |
-|---|---|---|
-| Every sound he has | `content/audio/sounds/welt.tres` | one entry per sound: `key`, `path`, `variants` (other takes, picked at random), `volume_db` (loudness), `bus` (`Voice` or `SFX`), `priority` (which voice line wins), `chance`, `cooldown` |
-| Line spoken on a move | `content/skins/welt_default.tres` | `move_voice_sounds`: move name to sound key |
-| Grunt when hit | same skin | `hurt_sound`, `hurt_heavy_sound` |
-| Line on defeat | same skin | `defeat_sound` |
-| Sound when a move swings and when it hits | same skin | `move_swing_sounds`, `move_hit_sounds`: move name to sound key |
-| Sound at one exact moment | the move's timeline in `content/presentation/` | a sound cue with the key and the frame (60 frames are one second) |
-| Lines at battle start, turn start, victory and so on | same skin | `moment_voice_sounds` |
-| English subtitles | `content/audio/subtitles/welt.tres` | per key: speaker, colour, and English text per file |
-| Mouth movement | `content/audio/mouth/welt.tres` (written by a tool) and `content/presentation/faces/welt.tres` | how far the mouth opens over time |
+Run from `/mnt/f/Projects/gameboy`. The scripts are in `tools/hsr_audio/`, and each one explains itself at the top.
 
-The sound files are in `assets/audio/welt/voice/` and `assets/audio/welt/sfx/`.
+**Character numbers** in the game's tables: Acheron 1308, Kafka 1005, Himeko 1003, Jingliu 1212. Himeko is 1003, the first Himeko. "Himeko Nova" is a different character.
 
-## Where the game keeps voices and sounds
-
-Under `E:\Games\Star Rail\Games\StarRail_Data\`:
-
-| What | Folder | Size |
-|---|---|---|
-| Move sounds | `StreamingAssets\Audio\AudioPackage\Windows\` (`Banks*.pck`, `Streamed*.pck`) | about 5 GB |
-| Newer move sounds, probably | its `SFX\` subfolder, and `SFX_4.8_*.pck` under `Persistent\...\Windows\` | 239 MB plus a little |
-| Japanese voices | `Persistent\Audio\AudioPackage\Windows\Japanese\` | 8.0 GB (the voice banks and streamed voices we need are 1.7 GB) |
-| English voices | `Persistent\Audio\AudioPackage\Windows\English\` | 7.5 GB |
-
-**Which language:** use Japanese. Your rule of 26 December is that all voices are Japanese with English subtitles (`docs/helper-brief.md`). The English voices are installed too if you change your mind.
-
-**The model export tool cannot do sound.** `AnimeStudio.CLI` reads the game's picture, model and animation files. Its help text shows no sound option, and the sounds live in the separate Wwise packs. We use our own script, `tools/hsr_audio/resolve_event.py`.
-
-## Tools on this PC
-
-| Tool | State |
-|---|---|
-| `tools/hsr_audio/resolve_event.py` (our script: event name to `.wem`) | here, used for Welt and others |
-| Links to the Japanese packs: `~/.cache/gameboy-study-scratch/hsr_audio_links/jp` | here. It is in a cache folder, so it could get cleared |
-| `vgmstream-cli` r2168 | here: `/mnt/c/Users/Mustafa/Downloads/hsr/audio_test/vgmstream/vgmstream-cli` (not found by `which`, so call it by full path) |
-| `ffmpeg`, `ww2ogg`, `revorb`, `sox`, and Python sound modules | not installed, not needed |
-
-**You have nothing to download.** The converter came from its official page, <https://github.com/vgmstream/vgmstream> (release r2168), as written in `docs/art/welt-sound-extraction.md`. Helpers are told never to run programs that came from a download, so I did not run it. Please say whether this one is allowed. It has been used many times for this project.
-
-## The route, step by step
-
-Run from `/mnt/f/Projects/gameboy`.
-
-**1. Make a voice-only link folder (not tested).** A link is a shortcut to a file, so nothing is copied. The script then reads 1.7 GB instead of 6.8 GB.
+**1. Get the names.** The voice lines and their text come from the game's `VoiceAtlas.json`, `TextMapJP.json` and `TextMapEN.json` (copies in `~/.cache/gameboy-study-scratch/hsr_text/`). Move sound names come from the public copy of the game's move settings (see `docs/research/results/03-extract-audio-and-voice.md`).
 
 ```
-L=~/.cache/gameboy-study-scratch/hsr_audio_links
-mkdir -p $L/jp_voice
-ln -s "$L"/jp/Banks_VoBanks*.pck "$L"/jp/Streamed_VoBanks*.pck $L/jp_voice/
+python3 -I tools/hsr_audio/find_voice_names.py --text ~/.cache/gameboy-study-scratch/hsr_text \
+  --settings <folder with the Avatar_*.json move settings> --out <names folder> acheron:Acheron:1308
 ```
 
-**2. Pull the voice lines (script tested before on other heroes; not finished for Acheron).**
+This writes `voice_names.txt` and `sfx_names.txt`. Without `--settings`, the move sound names are only guesses.
+
+**2. Pull the sounds.** Give the full Japanese folder, which is a folder of links (shortcuts to the game's own files).
 
 ```
-mkdir -p inbox/hsr_exports/acheron/audio_test
-python3 -I tools/hsr_audio/resolve_event.py ~/.cache/gameboy-study-scratch/hsr_audio_links/jp_voice \
-  inbox/hsr_exports/acheron/audio_test Ev_vo_avatar_ultra_skill_cast_acheron Ev_vo_avatar_atk_cast_acheron
+python3 -I tools/hsr_audio/pull_sounds.py ~/.cache/gameboy-study-scratch/hsr_audio_links/jp \
+  <out folder> @<names folder>/voice_names.txt > pull.log
 ```
 
-It prints `NOT FOUND` for a wrong name. Give all of a hero's names in one go, because each run reads the packs again.
+Put all names in one `@` file, because every run reads all the packs again. A full run took about 25 minutes while other jobs were running.
 
-Tonight's try used the full `jp` folder, was cut off after 7 minutes and wrote no file. The empty test folder was removed. An earlier note says reading all packs took about 90 seconds on a quiet PC.
-
-**3. Pull the move sounds (not tested for these heroes).** Same command, but with the game folder itself:
-
-```
-"/mnt/e/Games/Star Rail/Games/StarRail_Data/StreamingAssets/Audio/AudioPackage/Windows"
-```
-
-**4. Convert to `.wav` (not tested tonight; needs your OK for the converter).**
+**3. Convert to `.wav`.** For one file:
 
 ```
 V=/mnt/c/Users/Mustafa/Downloads/hsr/audio_test/vgmstream/vgmstream-cli
-for f in inbox/hsr_exports/acheron/audio_test/*.wem; do $V -o "${f%.wem}.wav" "$f"; done
+$V -i -o out.wav in.wem
 ```
 
-**5. Put the files in the game (used for Phainon; not tested for these heroes).**
+`-i` means "play it once, don't repeat loops". Use this program only to convert game sound files.
+
+**Or do step 3 for a whole hero**, which also writes a `LIST.md` describing every file:
+
+```
+python3 -I tools/hsr_audio/build_lists.py --names <names folder>/names.json \
+  --voice-list <names folder>/voice_names.txt --sfx-list <names folder>/sfx_names.txt \
+  --pull pull.log <out folder> --vgmstream $V --out inbox/hsr_exports acheron
+```
+
+**4. If a sound is "missing".** `find_sound_ids.py` searches every pack of the game for a sound's number.
+
+## Three traps
+
+- **A folder with only the voice packs finds nothing.** The earlier version of this page suggested linking only `VoBanks` files to save reading. Those packs hold the voice audio, but the names are defined in the ordinary `Banks*.pck` packs. The try ended with every name `NOT FOUND`.
+- **One kind of sound group was skipped without a word.** A "blend" group (type 9 in the bank) plays several sounds together. `resolve_event.py` now follows it, like the other group types.
+- **"Cannot allocate memory".** Reading a whole big pack at once from the game drive failed. `pull_sounds.py` reads in 4 MB pieces.
+
+## What is still missing
+
+- Sounds that are in no pack we searched: 8 pieces of Acheron's ultimate hit sounds, 2 of Kafka's ultimate hit, 2 of Himeko's ultimate cast, 2 of Jingliu's ultimate hit.
+- Voice takes used during a fight (`Ev_vo_...`) have no text in the game's tables. Only the archive lines (`Ev_archive_vo_...`) do.
+
+## Putting them in the game
+
+This was used for Phainon and is not yet tried on these four.
 
 - Copy voices to `assets/audio/<hero>/voice/` and move sounds to `assets/audio/<hero>/sfx/`.
 - Write `pipeline/<hero>/voice/lines.md`, copying `pipeline/phainon/voice/lines.md`.
-- `tools/voice/voice.sh <hero> mouth`, then `tools/heavy.sh tools/godot.sh import`.
-- `tools/voice/voice.sh <hero> wire --dry-run`, then again without `--dry-run`.
+- Run `tools/voice/voice.sh <hero> mouth` (works out the mouth movement), then `tools/heavy.sh tools/godot.sh import`.
+- Run `tools/voice/voice.sh <hero> wire --dry-run`, then again without `--dry-run`.
 - Add the move sounds to `content/audio/sounds/<hero>.tres` and the skin's `move_swing_sounds` and `move_hit_sounds` by hand.
 - Add a row per file to `docs/assets/<hero>.md`.
 - Run the content check: `tools/heavy.sh tools/godot.sh headless --script res://tools/validate_content.gd`.
 
-**A better way to find names (tried on Welt, Mydei and Archer by an earlier research job).** A public fan project publishes the game's move settings, which list every sound each move plays and when. See `docs/research/results/03-extract-audio-and-voice.md`. Use it if guessed names fail.
+## Where the sound settings live in the game project
 
-## What each hero needs first
+| What | File |
+|---|---|
+| Every sound a hero has | `content/audio/sounds/<hero>.tres` |
+| Which line or sound goes with which move | the hero's skin in `content/skins/` |
+| A sound at one exact moment | the move's timeline in `content/presentation/` |
+| English subtitles | `content/audio/subtitles/<hero>.tres` |
+| Mouth movement | `content/audio/mouth/<hero>.tres` and `content/presentation/faces/<hero>.tres` |
 
-None of these names has been checked. They follow Welt's pattern. Replace `<h>` with `acheron`, `kafka`, `himeko` or `jingliu`.
-
-| Order | Need | Name to try | Goes into |
-|---|---|---|---|
-| 1 | Ultimate line | `Ev_vo_avatar_ultra_skill_cast_<h>` | `move_voice_sounds` |
-| 2 | Light and heavy shout | `Ev_vo_avatar_atk_cast_<h>`, `Ev_vo_avatar_skill_cast_<h>` | `move_voice_sounds` |
-| 3 | One hit sound per move | `Ev_sfx_avatar_atk_cast_hit_<h>`, `Ev_sfx_avatar_skill_cast_hit_<h>`, `Ev_sfx_avatar_ultra_skill_hit_<h>`, or `Ev_sfx_avatar_<h>_Skill01_Hit` | `move_hit_sounds` |
-| 4 | Hit grunts | `Ev_vo_avatar_hit_light_<h>`, `Ev_vo_avatar_hit_heavy_<h>` | `hurt_sound`, `hurt_heavy_sound` |
-| 5 | Defeat line | `Ev_archive_vo_avatar_die_<h>_01` | `defeat_sound` |
-| 6 | Swing sounds | the same names as row 3 without `_hit` | `move_swing_sounds` |
-
-| Hero | State | Watch out for |
-|---|---|---|
-| Acheron | in the game, silent | do her first |
-| Kafka | in the game, silent | gunshots and sword hits are probably separate sounds |
-| Himeko | her skin and moves are in `content/` | there is a second Himeko in the game, so check the pulled voice is the right one |
-| Jingliu | about to join | wire after she has joined, so the move names are final |
-
-## Risks
-
-- **Names may not match.** Underscores and numbers are not consistent between heroes. Fallback: the public move settings above.
-- **A sound may be missed.** The script only reads packs named `Banks*` and `Streamed*` directly in the folder it is given, not the `SFX\` subfolder or the `SFX_4.8` pack.
-- **Disk load.** Reading gigabytes from the game drive is slow while other jobs run. Do the pulls one at a time on a quiet PC.
-- **Nobody can listen but you.** A helper cannot tell whether a line fits its move. Expect a short listening list after wiring.
-- **Subtitles.** Check each against what the Japanese actually says, not the game's freer English text.
-- **Mouth movement** needs a mouth shape on the face. Without it the voice plays with a still mouth.
+All voices are Japanese with English subtitles (your rule of 26 December). Check each subtitle against the Japanese, not the game's freer English.

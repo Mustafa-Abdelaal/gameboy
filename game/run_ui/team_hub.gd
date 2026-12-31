@@ -11,7 +11,9 @@ extends RunScreen
 
 const LAST_HERO := "Your last character cannot be sold"
 const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
-const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board, or buy XP in the shop to level up"
+const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
+const FULL_BUY_XP := ", or buy XP in the shop to level up"
+const FULL_BUY_SLOT := ", or buy an extra team slot in an item shop"
 const NO_FRONT := "Put at least one hero in the front row before a fight"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
@@ -198,7 +200,7 @@ func _refresh() -> void:
 	if _gold_tween != null:
 		_gold_tween.kill()
 	_gold.text = "Gold: %d" % state.gold
-	_cleared.text = "Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()]
+	_cleared.text = _stops_text()
 	_level.refresh()
 	_rebuild_bench()
 	_board.refresh()
@@ -270,14 +272,14 @@ func _rebuild_bench() -> void:
 func _mark_card(card: HubCard, hero: OwnedHero) -> void:
 	var marks: Array = []
 	if hero.weapon != null:
-		marks.append([str(hero.weapon.data.weapon_class), Color.WHITE, Control.PRESET_TOP_RIGHT])
+		marks.append([WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size), Control.PRESET_TOP_RIGHT])
 	if HubBoardView.can_merge(state, hero):
-		marks.append(["merge", _cfg.tile_valid_color, Control.PRESET_TOP_LEFT])
+		marks.append([HubBoardView.picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color), Control.PRESET_TOP_LEFT])
 	for mark: Array in marks:
-		var picture := HubBoardView.picture(mark[0], _cfg.tag_icon_size, mark[1])
+		var picture: Control = mark[0]
 		card.add_child(picture)
-		var inset := 26 if mark[2] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
-		picture.set_anchors_and_offsets_preset(mark[2], Control.PRESET_MODE_MINSIZE)
+		var inset := 26 if mark[1] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
+		picture.set_anchors_and_offsets_preset(mark[1], Control.PRESET_MODE_MINSIZE)
 		picture.position += Vector2(inset, 8)  # tune-ok: look only
 
 
@@ -391,7 +393,7 @@ func _landed(place: int, index: int) -> void:
 func _refused(from_place: int, place: int, index: int) -> void:
 	AudioHub.play(get_tree(), _cfg.denied_sound)
 	var full := state.team.one_too_many(from_place, place, index)
-	_flash(TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()] if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
+	_flash(_team_full_text() if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
 
 
 # --- actions -----------------------------------------------------------------------------------
@@ -641,6 +643,16 @@ func _on_node_chosen(id: int) -> void:
 			_go(RunSession.REWARD_SCENE)
 		_:
 			UiNav.cut.call_deferred(get_tree(), RunSession.BATTLE_SCENE)
+
+
+## Says only the ways to get one more slot that are still open.
+func _team_full_text() -> String:
+	var text := TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()]
+	if state.level < state.max_level():
+		return text + FULL_BUY_XP
+	if state.bonus_team_slots < state.config.bonus_team_slots_max:
+		return text + FULL_BUY_SLOT
+	return text
 
 
 ## Smoke test: buy what it can pay (XP too once it owns more heroes than the team may hold), put the bench on the
