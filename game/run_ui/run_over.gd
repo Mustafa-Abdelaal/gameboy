@@ -155,6 +155,6 @@ func _leave(path: String) -> void:
 
 func _auto_step() -> void:
 	SaveStore.delete_run()
-	print("RUNPLAY: reached run-over (won=%s, nodes cleared %d/%d, gold %d)" % [state.won, state.nodes_cleared, state.map.nodes.size(), state.gold])
+	print("RUNPLAY: reached run-over (won=%s, stops cleared %d/%d, gold %d)" % [state.won, state.nodes_cleared, state.map.layers.size(), state.gold])
 	RunSession.clear()
 	get_tree().quit(0)
