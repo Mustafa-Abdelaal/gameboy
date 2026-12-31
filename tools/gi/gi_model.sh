@@ -11,5 +11,9 @@ while read -r b || [ -n "$b" ]; do cp -n "$G/$b" "$R/blocks_model/"; done < "$R/
 cd "$R"
 "$A/AnimeStudio.CLI.exe" "$(wslpath -w "$R/blocks_model")" "$(wslpath -w "$R/model")" --game GI --names "^$NAME\$" \
   --types Animator --group_assets ByType | grep -v "ClassIDType\|Loading" | tail -12
+# The Avatar (the table that turns muscle values into bone turns), from the same copied blocks.
+mkdir -p "$R/avatar"
+"$A/AnimeStudio.CLI.exe" "$(wslpath -w "$R/blocks_model")" "$(wslpath -w "$R/avatar")" --game GI \
+  --types Avatar --export_type JSON --group_assets ByType | grep -v "ClassIDType\|Loading" | tail -12 || true
 rm -rf "$R/blocks_model"
-find "$R/model" -type f -printf '%s %P\n'
+find "$R/model" "$R/avatar" -type f -printf '%s %P\n'
