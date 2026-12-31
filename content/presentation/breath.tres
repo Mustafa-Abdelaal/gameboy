@@ -195,7 +195,7 @@ skins = {
 &"custom/Madara_Idle_ArmsCrossed": 0.0,
 &"custom/Madara_Idle_GunbaiShift": 0.0,
 &"custom/Madara_Idle_Stand": 0.0,
-&"custom/Madara_Light_GreatFire": 0.0
+&"custom/Madara_Light_GreatFire": 0.6
 },
 &"welt_default": {
 &"imported/Ani_Skill02": 0.8
