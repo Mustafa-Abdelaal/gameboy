@@ -2,12 +2,13 @@ extends SceneTree
 ## Small contact sheets (5 stills in a row) of many clips of many models in ONE Godot start. Needs a renderer:
 ## run it through tools/anim/clip_stills.sh, never headless.
 ##   --spec=<abs json> {"jobs":[{"model":"res://x.tscn or /abs/x.glb", "clips":[{"anim":"imported/Name","out":"/abs/x.jpg"}]}]}
-## A sheet that is already there is kept, so a second run only makes the new ones. A model with no mesh is drawn as lines.
+## A sheet that is already there is kept, so a second run only makes the new ones. A model with no mesh, or a job with "lines": true, is drawn as lines.
 
 const FRAMES := 5
 const CELL := Vector2i(96, 128)
 const FOV := 28.0
-const DIST_PER_HEIGHT := 2.6
+const MARGIN := 1.25    # room round the bones for the head, clothes and weapons
+const STRAY := 0.02
 const VIEW_TURN_DEG := 30.0
 
 var vp: SubViewport
@@ -85,7 +86,10 @@ func _run() -> void:
 			continue
 		var player: AnimationPlayer = players[0]
 		var lines: MeshInstance3D = null
-		if model.find_children("*", "MeshInstance3D", true, false).is_empty():
+		var meshes := model.find_children("*", "MeshInstance3D", true, false)
+		if meshes.is_empty() or job.get("lines", false):
+			for m: MeshInstance3D in meshes:
+				m.visible = false
 			lines = MeshInstance3D.new()
 			lines.mesh = ImmediateMesh.new()
 			var mat := StandardMaterial3D.new()
@@ -93,36 +97,44 @@ func _run() -> void:
 			mat.albedo_color = Color(0.05, 0.05, 0.1)
 			lines.material_override = mat
 			vp.add_child(lines)
-		# height of the body at rest, in world units
-		var low := INF
-		var high := -INF
-		for i in skel.get_bone_count():
-			var y := (skel.global_transform * skel.get_bone_global_rest(i)).origin.y
-			low = minf(low, y)
-			high = maxf(high, y)
-		var height := maxf(high - low, 0.01)
 		var hips := -1
 		for wanted in ["Hips", "Root_M", "mixamorig_Hips", "pelvis", "Bip001 Pelvis", "hips"]:
 			hips = skel.find_bone(wanted)
 			if hips >= 0:
 				break
-		cam.near = height * 0.05
 		for c: Dictionary in todo:
 			var anim := String(c["anim"])
 			if not player.has_animation(anim):
 				continue
 			var length := player.get_animation(anim).length
+			# First where the body goes in this clip, so the camera holds all of it. A model's rest pose cannot be trusted for that.
+			var ys: Array[float] = []
+			var reach: Array[float] = []
+			var places: Array[Vector3] = []
+			for f in FRAMES:
+				_pose(skel, player, anim, length * (f + 0.5) / FRAMES)
+				var at := (skel.global_transform * skel.get_bone_global_pose(maxi(hips, 0))).origin
+				places.append(at)
+				for i in skel.get_bone_count():
+					var p := (skel.global_transform * skel.get_bone_global_pose(i)).origin
+					ys.append(p.y)
+					reach.append(Vector2(p.x - at.x, p.z - at.z).length())
+			ys.sort()
+			reach.sort()
+			# a few stray bones (aim targets, props lying at the origin) are left out of the frame
+			var low: float = ys[int(ys.size() * STRAY)]
+			var high: float = ys[int(ys.size() * (1.0 - STRAY))]
+			var height := maxf(high - low, 0.01)
+			var half_wide: float = minf(reach[int(reach.size() * (1.0 - STRAY))], height)
+			var half_fov := tan(deg_to_rad(FOV) * 0.5)
+			var dist := MARGIN * maxf(height * 0.5 / half_fov, half_wide / (half_fov * CELL.x / CELL.y))
+			cam.near = dist * 0.02
 			var strip := Image.create_empty(CELL.x * FRAMES, CELL.y, false, Image.FORMAT_RGB8)
 			for f in FRAMES:
-				skel.reset_bone_poses()
-				player.play(anim)
-				player.seek(length * (f + 0.5) / FRAMES, true)
-				player.pause()
-				skel.force_update_all_bone_transforms()
-				var at := (skel.global_transform * skel.get_bone_global_pose(maxi(hips, 0))).origin
-				var mid := Vector3(at.x, low + height * 0.5, at.z)
+				_pose(skel, player, anim, length * (f + 0.5) / FRAMES)
+				var mid := Vector3(places[f].x, (low + high) * 0.5, places[f].z)
 				var dir := Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(VIEW_TURN_DEG))
-				cam.look_at_from_position(mid + dir * height * DIST_PER_HEIGHT, mid)
+				cam.look_at_from_position(mid + dir * dist, mid)
 				if lines != null:
 					_draw_bones(lines.mesh as ImmediateMesh, skel)
 				await process_frame
@@ -138,6 +150,14 @@ func _run() -> void:
 		model.free()
 	print("CLIPSTILLS made %d" % made)
 	quit()
+
+
+func _pose(skel: Skeleton3D, player: AnimationPlayer, anim: String, time: float) -> void:
+	skel.reset_bone_poses()
+	player.play(anim)
+	player.seek(time, true)
+	player.pause()
+	skel.force_update_all_bone_transforms()
 
 
 func _draw_bones(mesh: ImmediateMesh, skel: Skeleton3D) -> void:

@@ -647,10 +647,17 @@ def main(argv):
         rows, partial = word_search(json.load(f)["clips"], " ".join(args.query), args.hero, args.kind)
     if partial:
         print("No clip has all the words; these have the most of them.")
-    for r in rows[:args.n]:
+    # the same clip carried by many heroes is one line
+    same = {}
+    for r in rows:
+        same.setdefault((r["name"], r["length"]), []).append(r)
+    for group in list(same.values())[:args.n]:
+        r = group[0]
         length = "%5.2fs" % r["length"] if r["length"] is not None else "    ? "
-        print("%-18s %-44s %s %-6s %-7s %s" % (r["hero"], r["name"], length, r["kind"], "in game" if r["in_game"] else "pack", r["file"]))
-    print("%d match%s%s" % (len(rows), "" if len(rows) == 1 else "es", " (first %d shown, -n for more)" % args.n if len(rows) > args.n else ""))
+        also = sorted({x["hero"] for x in group} - {r["hero"]})
+        print("%-18s %-44s %s %-6s %-7s %s%s" % (r["hero"], r["name"], length, r["kind"], "in game" if r["in_game"] else "pack", r["file"],
+                                                "  (also: %s)" % ", ".join(also) if also else ""))
+    print("%d different clips, %d places%s" % (len(same), len(rows), " (first %d shown, -n for more)" % args.n if len(same) > args.n else ""))
 
 
 if __name__ == "__main__":

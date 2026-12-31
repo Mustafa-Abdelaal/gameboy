@@ -20,6 +20,6 @@ HEAVY_ALONE=0 tools/heavy.sh tools/godot.sh headless --script res://tools/anim/c
 python3 tools/anim/clip_index.py build "$WORK"
 if [[ $PICTURES == 1 ]]; then
   if [[ $RAW == 1 ]]; then python3 tools/anim/clip_index.py raw "$WORK"; fi
-  HEAVY_MB="${HEAVY_MB:-4200}" HEAVY_ALONE=0 tools/heavy.sh tools/anim/clip_stills.sh "$WORK/jobs.json"
+  HEAVY_MB="${HEAVY_MB:-4200}" HEAVY_MAX="${HEAVY_MAX:-3600}" HEAVY_ALONE=0 tools/heavy.sh tools/anim/clip_stills.sh "$WORK/jobs.json"
 fi
 python3 tools/anim/clip_index.py page "$WORK"

@@ -262,6 +262,8 @@ def build(work):
     def job(model, anim, out):
         jobs.setdefault(model, []).append({"anim": anim, "out": os.path.join(work, "img", out)})
 
+    lines = set()    # models drawn as bare bones: the welt_clips skin comes out stretched away from its skeleton
+
     stock_in_game = set()
     for c in sorted(scan, key=lambda c: (c["key"] in ("stock", "ual1", "ual2"), c["key"], c["anim"])):
         hero, name = c["key"], c["name"]
@@ -327,6 +329,8 @@ def build(work):
                 continue
             hero = parts[0].removesuffix("_clips")    # "welt_clips" holds Welt's raw files already put on his model
             unpictured = {(e["hero"], rows[e["row"]]["name"]): i for i, e in enumerate(raw)} if hero != parts[0] else {}
+            if hero != parts[0]:
+                lines.add(path)
             for name, length in clips:
                 if length <= 0.05:    # a single pose saved with a model
                     continue
@@ -374,7 +378,7 @@ def build(work):
     save(os.path.join(work, "rows.json"), rows)
     raw = [e for e in raw if not e.get("done")]
     save(os.path.join(work, "raw.json"), raw)
-    save(os.path.join(work, "jobs.json"), {"jobs": [{"model": m, "clips": c} for m, c in jobs.items()]})
+    save(os.path.join(work, "jobs.json"), {"jobs": [{"model": m, "clips": c, "lines": m in lines} for m, c in jobs.items()]})
     write_index(rows)
     print("%d clips, %d pictures listed, %d raw files still to put on a model" % (len(rows), sum(map(len, jobs.values())), len(raw)))
 
@@ -418,7 +422,9 @@ def raw(work):
                 done = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools/anim/unity_anim_to_glb.py"), rig, glb + ".part", "--strip-prefix", "$^"]
                                       + [e["path"] for e in part], capture_output=True, text=True)
                 if done.returncode:
-                    print("not converted: %s %d..: %s" % (hero, i, done.stderr.strip()[-300:]))
+                    print("not converted: %s %d..: %s" % (hero, i, done.stderr.strip()[-300:]), flush=True)
+                    for e, _, _ in todo:
+                        rows[e["row"]]["note"] = "no picture yet: the conversion failed, run tools/anim/clip_index.sh again"
                     continue
                 os.replace(glb + ".part", glb)
             with open(glb, "rb") as f:
