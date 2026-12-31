@@ -51,6 +51,8 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
 - `tools/storm/hero.sh <id>`, in the background, does steps 3 to 6 above. Do NOT put `tools/heavy.sh` in front: the script asks for
   a turn at each Godot or Blender start by itself. (One turn for the whole script held other helpers up for an hour on 31 December.)
   All clips go in with ONE Godot start (`tools/anim/import_clips_batch.gd`), so a hero takes about 15 starts, not 60.
+  When each blow lands: `tools/storm/marks.py <id>` keeps as many moments as the move has hits in `kit.json`; a wrong one is
+  set by hand there (`"marks": {"heavy": [0.77]}`). It used to count Mydei's hits, so a 4-hit light got 2 moments.
   `FROM=clips` in front skips the model steps, `FROM=checks` runs only the checks.
 - After looking at the battle strips: `tools/storm/make_kit.py <id> --join` adds the signature move, the weapon and
   the run row, and takes the hero out of hiding.

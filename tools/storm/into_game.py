@@ -3,7 +3,7 @@
     python3 tools/storm/into_game.py <id>      every Godot start waits its turn in the heavy-program line
 
 Reads pipeline/<id>/source/<id>.glb (made by tools/storm/export.py, clips named idle basic light heavy ultimate
-hit stagger victory). Needs GODOT_BIN. Godot starts: one import, one for ALL clips, one for the feet, four for the blows.
+hit stagger victory). Needs GODOT_BIN. Godot starts: one import, one for ALL clips, one for the feet, one for the blows.
 """
 import json
 import os
@@ -77,7 +77,4 @@ s = put(s, "moments", "{\n%s\n}" % ",\n".join('&"%s": &"imported/%s"' % p for p 
 open(path, "w", encoding="utf-8").write(s)
 
 run("tools/anim/measure_soles.sh", "--skins=%s_default" % hero, "--write=1")   # the soles stand on the floor in OUR idle
-marks = "content/clip_marks/%s.tres" % hero
-if os.path.exists(marks):
-    os.remove(marks)
-run("tools/pipeline.sh", "character", hero, "--only", "marks")   # when each blow lands
+run("python3", "tools/storm/marks.py", hero, queue=[])   # when each blow lands (asks for its own turn)
