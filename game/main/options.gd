@@ -356,6 +356,7 @@ func _add_slider(id: String, title: String, value: float, setter: Callable) -> v
 		number.text = percent(v)
 		setter.call(v)
 		_hub.apply_volumes()
+		_save_volumes()
 		if not _quiet:
 			_hub.play_sfx(&"ui_tick"))
 	slider.focus_entered.connect(_darken_slider.bind(slider, true))  # gold on the gold bar can't be seen
@@ -400,6 +401,7 @@ func reset_to_defaults() -> void:
 	_fullscreen.button_pressed = false
 	WindowFit.set_custom(false)
 	WindowFit.apply(WindowFit.FILL_REQUEST)
+	_save_window(false, WindowFit.current_fitted_width())
 	var options := Content.registry.options()
 	if options != null:
 		var volumes: Array[float] = [options.default_master_volume, options.default_music_volume, options.default_sfx_volume]
@@ -422,17 +424,28 @@ func _on_size_keys(event: InputEvent) -> void:
 	_on_size_selected(index)
 
 
-func close() -> void:
+## Each change is written as it is made, so closing the game's window loses nothing.
+func _save_volumes() -> void:
 	SaveStore.save_audio(_hub.master_volume, _hub.music_volume, _hub.sfx_volume)
+
+
+func _save_window(fullscreen: bool, width: int) -> void:
 	if not Engine.is_embedded_in_editor():  # there the editor sets the size: not the owner's choice
-		var w := WindowFit.current_fitted_width()
-		SaveStore.save_settings(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, Vector2i(w, int(round(w * 9.0 / 16.0))))
+		SaveStore.save_settings(fullscreen, Vector2i(width, int(round(width * 9.0 / 16.0))))
+
+
+func close() -> void:
+	_save_volumes()
+	_save_window(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, WindowFit.current_fitted_width())
 	_sheet.leave(get_parent())
 	closed.emit()
 	queue_free()
 
 
 func _on_fullscreen_toggled(on: bool) -> void:
+	var saved: int = SaveStore.load_settings()["window_width"]
+	# Going full screen keeps the window's width of before; coming back keeps the one saved then.
+	_save_window(on, saved if not on and saved > 0 else WindowFit.current_fitted_width())
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 	_sizes.disabled = on or _sizes.item_count == 0
 
@@ -447,6 +460,7 @@ func _on_size_selected(index: int) -> void:
 	WindowFit.apply(size.x)
 	if not Engine.is_embedded_in_editor():
 		WindowFit.set_custom(true)
+	_save_window(false, size.x)
 
 
 ## The switch at the right end of an on/off row; its knob slides over when the row is pressed.
