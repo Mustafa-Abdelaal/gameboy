@@ -8,7 +8,8 @@ there is MISSING. Without it the section comes after the game checks and does no
 Checks, each printed as PASS / WARN / FAIL: the model scene loads and has an AnimationPlayer; the skin
 content/skins/<id>_default.tres exists; every clip the skin names (anim_idle, anim_attack, anim_hit, anim_defeat,
 anim_ultimate, every move_anims entry ...) exists in the model's libraries; qa_library.gd passes on those clips; every
-attack clip has hit marks (content/clip_marks/<id>.tres or _stock.tres; none yet = WARN); docs/assets/<id>.md (or a row in
+attack clip has hit marks (content/clip_marks/<id>.tres or _stock.tres; none yet = WARN); no joint past its limit (clip_check.py: a clip the skin plays
+FAILs, a game's own unchanged clip or one it does not play only WARNs); docs/assets/<id>.md (or a row in
 another file in docs/assets/) lists the character. Also one overview picture: one frame of each slot clip in a grid, labelled with the slot name.
 Exit code 1 when any check FAILs.
 """
@@ -17,6 +18,9 @@ import os
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))    # run with python3 -I
+import clip_check  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -252,6 +256,13 @@ def main(argv):
             res("PASS", "QA on slot clips", "%d clip(s) checked, no problem" % len(verdict))
         for c, v in sorted(bad.items()):
             res(v[0], "QA " + c, "; ".join(v[1])[:150])
+    # 4b. joint limits on every finished clip (clip_check.py)
+    clips, err = clip_check.measure(cid, run=godot)
+    if clips is None:
+        res("WARN", "joint limits", "not checked: " + err[-200:])
+    else:
+        for row in clip_check.ready_rows(cid, {c for _, c, _ in slots}, clips):
+            res(*row)
     # 5. hit marks
     own = parse_marks(os.path.join(ROOT, "content", "clip_marks", cid + ".tres"))
     stock = parse_marks(os.path.join(ROOT, "content", "clip_marks", "_stock.tres"))
