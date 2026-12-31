@@ -13,7 +13,7 @@ const LAST_HERO := "Your last character cannot be sold"
 const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
 const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
 const FULL_BUY_XP := ", or buy XP in the shop to level up"
-const FULL_BUY_SLOT := ", or buy an extra team slot in a weapon shop"
+const FULL_BUY_SLOT := ", or buy an extra team slot in an item shop"
 const NO_FRONT := "Put at least one hero in the front row before a fight"
 
 var _cfg: HubPresentationConfig
