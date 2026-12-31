@@ -74,7 +74,8 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
   memory goes before every younger one. The clock is cut into turns of 5 minutes: in one turn younger jobs wait for it, in the next one
   whatever fits may start past it, and so on. The big job keeps its place. Why it still starts one day: see `FAIR` and `HOLD` in the script.
 - **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
-  `tools/heavy.sh` from there. The last two columns say when a job asked for its turn and how many seconds it waited.
+  `tools/heavy.sh` from there. The last three columns say when a job asked for its turn, how many seconds it waited,
+  and what the command was (older lines end before that).
   Windows jobs have no peak there (a dash): only Linux memory is measured.
 - **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only Linux jobs that ask 2000 MB or less start, one at a time.
   Since the asks were raised on 31 December that is the Linux Blender, not tests, checks or imports.

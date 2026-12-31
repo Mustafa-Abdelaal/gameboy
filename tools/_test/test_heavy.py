@@ -112,6 +112,33 @@ class Asks(Guard):
             self.asks(needs, *words)
 
 
+class PeaksList(Guard):
+    """The list of what each job used, which also says what the command was."""
+    FIRST = "time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool"
+    ROW = "2026-12-29 10:00:00\tother\t/x\t2000\t1500\t4000\t0\twsl"
+
+    def after(self, before, *words):
+        path = os.path.join(self.box, "gameboy-heavy-peaks.tsv")
+        if before is not None:
+            with open(path, "w") as f:
+                f.write(before)
+        self.assertEqual(self.heavy(*words).returncode, 0)
+        with open(path) as f:
+            return f.read().split("\n")
+
+    def test_the_command_is_written_down_and_old_lines_stay_as_they_were(self):
+        now = self.FIRST + "\tasked\twaited_s"
+        row_now = self.ROW + "\t2026-12-29 09:59:00\t60"
+        for before in (None, self.FIRST + "\n" + self.ROW + "\n", now + "\n" + self.ROW + "\n" + row_now + "\n", now + "\tcommand\n" + row_now + "\n"):
+            lines = self.after(before, "bash", "-c", "true\ttab\necho second line")
+            self.assertEqual(lines[0], now + "\tcommand")
+            if before:
+                self.assertEqual(lines[1:-2], before.split("\n")[1:-1])
+            last = lines[-2].split("\t")
+            self.assertEqual(len(last), 11)
+            self.assertEqual((last[1], last[6], last[7], last[10]), ("other", "0", "wsl", "bash -c true tab echo second line"))
+
+
 class OldBigJob(Guard):
     """Turns of 20 seconds instead of 5 minutes. A turn with an even number holds younger jobs back, the next one lets them past."""
     HOLD = 20

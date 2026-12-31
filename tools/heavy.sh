@@ -21,7 +21,8 @@
 # While a job runs, tools/heavy_watch.sh (the watchdog) looks at the memory every 2 seconds. When Linux is nearly out, it stops the
 # newest heavy job: that heavy.sh says STOPPED and ends with exit 76. Try it again later, alone. HEAVY_WATCH_MB=<n> changes the limit (900).
 # What each job really used goes to ~/.cache/gameboy-heavy-peaks.tsv; use it to correct the numbers in this file.
-# Its last two columns: when the job asked for a turn (this call, not HEAVY_SINCE) and how many seconds it waited before it started. HEAVY_LOG_DIR=<folder> moves it.
+# Its last three columns: when the job asked for a turn (this call, not HEAVY_SINCE), how many seconds it waited before it started, and the command
+# (its first 300 letters, on one line). Lines from before 31 Dec 2026, and lines from older copies of this script, end earlier. HEAVY_LOG_DIR=<folder> moves it.
 # Swap (disk space Linux uses when memory is full) counts too: with under 1000 MB of it left, a Linux job must find 1000 MB more.
 # While a big game from tools/heavy_games.txt runs on Windows, films on the graphics card and all Windows jobs wait. Linux jobs start
 # only at 2000 MB or less, one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
@@ -182,7 +183,7 @@ what=other
 case "$line" in
   *verify.sh*) what=verify ;; *test.sh*res://*res://*) what=several_tests ;; *test_battle_scene*) what=test_battle_scene ;; *test_content_registry*) what=test_content_registry ;;
   *test.sh*res://*) what=one_test ;; *test.sh*) what=all_tests ;; *validate_content*) what=validate_content ;;
-  *face_sheet*) what=face_sheet ;; *style_compare*) what=style_compare ;; *blender*) what=blender ;;
+  *face_sheet*) what=face_sheet ;; *style_compare*) what=style_compare ;; *anim/sheet.sh*) what=sheet ;; *blender*) what=blender ;;
 esac
 [ $film = 1 ] && what=film; [ $gpu = 1 ] && what=film_graphics_card; [ $import = 1 ] && what=import
 end=$((SECONDS + ${HEAVY_WAIT:-540}))   # HEAVY_WAIT=<seconds>: wait longer, for a background job
@@ -330,9 +331,11 @@ while :; do
       # New columns go at the end, so that whatever reads this list keeps working.
       peak=-; low=-; [ -f "$job.peak" ] && read -r peak low < "$job.peak"; [ $pool = win ] && peak=-
       mkdir -p "$logs"; peaks="$logs/gameboy-heavy-peaks.tsv"
-      [ -s "$peaks" ] || printf 'time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool\tasked\twaited_s\n' >> "$peaks"
+      [ -s "$peaks" ] || printf 'time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool\tasked\twaited_s\tcommand\n' >> "$peaks"
       read -r had_columns < "$peaks"; case "$had_columns" in time*waited_s*) ;; time*) sed -i '1s/$/\tasked\twaited_s/' "$peaks" ;; esac   # a list from before 30 Dec 2026
-      printf '%(%F %T)T\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' -1 "$what" "$here" "${linux_mb:-$mb}" "$peak" "$low" "$code" "$pool" "$asked" "${waited:--}" >> "$peaks"
+      case "$had_columns" in *command*) ;; time*) sed -i '1{/\tcommand/!s/$/\tcommand/}' "$peaks" ;; esac   # a list from before 31 Dec 2026
+      command_text=${line:0:300}; command_text=${command_text//[$'\t\r\n']/ }
+      printf '%(%F %T)T\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' -1 "$what" "$here" "${linux_mb:-$mb}" "$peak" "$low" "$code" "$pool" "$asked" "${waited:--}" "$command_text" >> "$peaks"
       [ -n "$had" ] && { echo "STOPPED: memory ran low ($had MB left), so this job, the newest heavy one, was stopped before Linux could freeze. Try again later, alone." >&2; exit 76; }
     fi
     [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
