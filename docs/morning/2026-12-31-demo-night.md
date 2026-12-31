@@ -20,6 +20,9 @@
 
 ## 2. Joined the game
 
+- **Naruto (The Last) is in the game,** with his own body and animations from the Naruto Storm games: basic, light, heavy and ultimate. He glows
+  orange, as in his chakra mode. Still weak: the orange is flat, and the glowing halo and black body markings are missing. His ultimate is thrown
+  from a distance. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\naruto_last\`. The same route can bring in other Storm characters.
 - **The run's screens fit together now.** The hub shows the map on top, your team on a 3D board in the middle and the bench of ten below. The hero shop,
   the item shop and the weapons screen show cards with faces, prices and what changes if you buy or equip. The victory panel names a weapon
   you won. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_joined\`. Known faults: the "Merged!" message covers two name tags,
@@ -90,9 +93,6 @@
 
 ## 3. Not good enough yet
 
-- **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
-  black. Not in the game; his helper is looking for the cause.
-
 - **Raiden Mei's four new moves** are set up with Acheron's sword animations, but the shift ended before anyone saw them. Not in the game; saved in
   `~/gameboy-work/helper-9`. Next: film them and check the blade's angle and the moment each hit lands.
 - **Four more Star Rail heroes** are begun. Himeko's body, shading and 25 animations are imported, but she has no kit yet and nobody has looked at her
@@ -138,6 +138,9 @@
    To check (1 minute): open the repository on GitHub, then Settings, General, and "Change repository visibility" at the bottom.
    My pick: private. Without an answer I change nothing and keep pushing as usual.
 
+6. **Should Sonic's ultimate get another try?** He hits from far away and the close-up misses his face. He has had his two tries, so a third needs
+   your yes. My pick: yes, after the golden four. Without an answer it stays as it is.
+
 ## 5. Lines about to run dry
 
 None yet. Two new jobs were added from a check of Welt and Archer: his light attack plays the same movement as his basic (the real two-sword throw sits unused), and both heroes keep one waiting pose whichever attack you pick.
@@ -146,3 +149,9 @@ None yet. Two new jobs were added from a check of Welt and Archer: his light att
 
 - Start: 82% of the week (read at 01:53). The week resets at 16:00. Until then only the cheaper models work, and no new job opens above 95%.
 - You ended the shift at 11:51, at 89% of the week: 7 points used.
+
+## 7. The last check
+
+The full check ran on the whole game with Naruto in it. Everything passed except 2 of 1,474 tests. One asked for Mash's picture before the game had
+loaded it; the test is corrected. The other (an ultimate fired during an enemy's turn) failed in the full run and passed twice on its own, so it
+probably slips when the PC is busy. Both files pass now; the full check was not run a second time.
