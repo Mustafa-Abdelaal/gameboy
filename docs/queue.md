@@ -238,7 +238,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes | IN PROGRESS | Sonnet for the first hero, then Haiku (`model-onboarder`) | One command a hero (`tools/pipeline.sh hsr`), in the owner's order above. Export of eight failed 21:30; redo IN PROGRESS, their imports wait. Notes: `docs/queue-notes/H1.md`, `H1-export.md` |
+| H1 Star Rail heroes | IN PROGRESS | Sonnet for the first hero, then Haiku (`model-onboarder`) | One command a hero (`tools/pipeline.sh hsr`), in the owner's order above. Export redone and finished 00:40 on 1 January: the asset map (the list of which game file holds what) was rebuilt in 54 minutes, and Fu Xuan, Bronya, Rin Tohsaka (with bow and arrow as plain shapes), Jing Yuan (with his spirit), Anaxa, Himeko Nova (with her summon), Cyrene and Dan Heng are in `inbox/hsr_exports/` with all seven usual clip groups. Star Rail's own Lancer has only a standing clip, so he borrows Dan Heng's spear clips. Cyrene's summon has clips but no visible shape. Their imports wait for a Godot place. Notes: `docs/queue-notes/H1.md`, `H1-export.md` |
 | H2 H1 kits and data | LOCKED | Sonnet | Silver Wolf is wanted; Blade is "sure", so it waits. Notes: `docs/queue-notes/H2.md` |
 | H3 H1 effects, sounds, voices | READY | Sonnet | Effects, real sounds, Japanese voices, after each hero joins. |
 | H10 Genshin export route | Run 1 joined; READY for run 2 | Sonnet | Turn Genshin body movement into bone turns (Raiden Shogun). Run 2: Opus. Notes: `docs/queue-notes/H10.md` |
