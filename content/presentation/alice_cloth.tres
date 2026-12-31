@@ -25,21 +25,21 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.38, "end": &"Bone_RibbonB04_R", "gravity": 0.2, "radius": 0.026, "root": &"Bone_RibbonB01_R", "stiffness": 2.2
 }, {
-"drag": 0.3, "end": &"Bone_RibbonA06_L", "gravity": 0.3, "radius": 0.0136, "root": &"Bone_RibbonA01_L", "stiffness": 1.1
+"drag": 0.3, "end": &"Bone_RibbonA06_L", "gravity": 0.9, "radius": 0.0136, "root": &"Bone_RibbonA01_L", "stiffness": 0.8
 }, {
-"drag": 0.3, "end": &"Bone_RibbonA06_R", "gravity": 0.3, "radius": 0.0136, "root": &"Bone_RibbonA01_R", "stiffness": 1.1
+"drag": 0.3, "end": &"Bone_RibbonA06_R", "gravity": 0.9, "radius": 0.0136, "root": &"Bone_RibbonA01_R", "stiffness": 0.8
 }, {
 "drag": 0.44, "end": &"Bone_HairD02_R", "gravity": 0.05, "radius": 0.0136, "root": &"Bone_HairD01_R", "stiffness": 4.0
 }, {
-"drag": 0.34, "end": &"Bone_HairF06_R", "gravity": 0.12, "radius": 0.0136, "root": &"Bone_HairF02_R", "stiffness": 2.2
+"drag": 0.34, "end": &"Bone_HairF06_R", "gravity": 1.3, "radius": 0.0136, "root": &"Bone_HairF02_R", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"Bone_HairG03_R", "gravity": 0.1, "radius": 0.0136, "root": &"Bone_HairG01_R", "stiffness": 3.0
+"drag": 0.4, "end": &"Bone_HairG03_R", "gravity": 1.1, "radius": 0.0136, "root": &"Bone_HairG01_R", "stiffness": 1.5
 }, {
 "drag": 0.44, "end": &"Bone_HairH03_L", "gravity": 0.05, "radius": 0.0136, "root": &"Bone_HairH01_L", "stiffness": 4.0
 }, {
-"drag": 0.34, "end": &"Bone_HairJ06_L", "gravity": 0.12, "radius": 0.0136, "root": &"Bone_HairJ02_L", "stiffness": 2.2
+"drag": 0.34, "end": &"Bone_HairJ06_L", "gravity": 1.3, "radius": 0.0136, "root": &"Bone_HairJ02_L", "stiffness": 1.0
 }, {
-"drag": 0.4, "end": &"Bone_HairL03_L", "gravity": 0.1, "radius": 0.0136, "root": &"Bone_HairL01_L", "stiffness": 3.0
+"drag": 0.4, "end": &"Bone_HairL03_L", "gravity": 1.1, "radius": 0.0136, "root": &"Bone_HairL01_L", "stiffness": 1.5
 }, {
 "direction": &"+x", "drag": 0.5, "end": &"Bone_SleeveBack01_L", "gravity": 0.1, "length": 0.18, "radius": 0.012, "root": &"Bone_SleeveBack01_L", "stiffness": 6.0
 }, {

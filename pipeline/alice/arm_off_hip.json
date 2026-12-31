@@ -1,0 +1,47 @@
+{
+  "ease_s": 0.15,
+  "rules": [
+    {
+      "at_clip": "custom/Alice_Victory",
+      "at_time": 0.0,
+      "clips": [
+        "custom/AliceCastGrand",
+        "custom/Alice_Basic_TinySpark",
+        "custom/Alice_Buff_StandTall",
+        "custom/Alice_Defeat",
+        "custom/Alice_Entrance",
+        "custom/Alice_Heavy_BigBomb",
+        "custom/Alice_Heavy_TooMuchPowder",
+        "custom/Alice_Hit_Heavy",
+        "custom/Alice_Hit_Light",
+        "custom/Alice_Light_PrototypeB",
+        "custom/Alice_Ultimate_StorybookRewrite",
+        "custom/Alice_Victory"
+      ],
+      "direction": [
+        -0.845154225826263,
+        0.169030860066414,
+        0.507092535495758
+      ],
+      "name": "right hand on the hip",
+      "side": "Right"
+    },
+    {
+      "at_clip": "custom/Alice_Entrance",
+      "at_time": 0.23,
+      "clips": [
+        "custom/Alice_Entrance"
+      ],
+      "direction": [
+        0.816496551036835,
+        0.408248275518417,
+        -0.408248275518417
+      ],
+      "name": "left hand in the entrance",
+      "side": "Left"
+    }
+  ],
+  "search_max_m": 0.09,
+  "search_step_m": 0.005,
+  "target_depth_m": 0.025
+}
