@@ -118,7 +118,7 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 | Himeko, Nova form | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
 | Jing Yuan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
 | Rin Tohsaka | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Lancer | HSR | Not started | In the installed game: model, own clips | Ready-made | none known | W |
+| Lancer | HSR | Not started | Body ready; attacks must be borrowed (Dan Heng's spear clips) | medium | No attack clips of his own | W |
 
 - "New battle rules" are things the game cannot do yet, such as "this enemy takes more damage". A stand-in works until they are built (`H56`).
 - HSR export gives models and clips only. Voices, icons and effects are a second step.
@@ -208,7 +208,7 @@ The Genshin names are the ones you listed (`H11`). The game is installed, but no
 
 Only heroes you marked `W` that cannot be played yet and are not being built tonight. Easiest first.
 
-1. **Ready-made, nothing in the way:** Minato, Hashirama (Naruto Storm, already prepared); Fu Xuan, Lancer (Honkai: Star Rail, one command each).
+1. **Ready-made, nothing in the way:** Minato, Hashirama (Naruto Storm, already prepared); Fu Xuan (Honkai: Star Rail, one command).
 2. **Ready-made, but the full kit needs new battle rules (a stand-in works until then):** Silver Wolf (already exported); Anaxa, Bronya, Cyrene, Jing Yuan, Himeko (Nova form), Rin Tohsaka and the second Silver Wolf (one command each).
 3. **Some fitting:** Jolyne, DIO (JoJo, after the Josuke test); Raiden Shogun (needs the Genshin converter).
 4. **Stitching (body but no moves of its own):** Gojo, Yuji, Sukuna, Toji, Kurama, La Signora, Endou, Gouenji, Berserker.

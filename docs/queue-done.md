@@ -23,6 +23,7 @@
 
 | Item | State | Model | Needs |
 |---|---|---|---|
+| RV1 Review today's run and battle changes | DONE, 31 December 22:00 | Opus | Nothing that crashes, traps the player, loses a save or makes free gold. Two real faults, added to R13. `docs/research/2026-12-31/review-run-and-battle-2200.md` |
 | WF12 Before and after pictures sit side by side | DONE, 31 December | none | Owner: "make sure the file names as identical and have "before" or "after" at the end, basically I browse the images with an image viewer so I want to switch back and forth". Same name ending `_before` and `_after`; rule in `docs/helper-brief.md`. |
 | F26 Setup upgrades search | DONE, committed, 31 December | none | `docs/research/2026-12-31/setup-upgrades.md`; the trial it suggests is row F27. Notes: `docs/queue-notes/F26.md` |
 | F17 Short queue | DONE, 31 December about 21:45: DONE rows moved to `docs/queue-done.md`. The 40 KB target is not met: open rows and the detail paragraphs stayed. Later that evening long row text moved to `docs/queue-notes/`, now under 60,000 bytes (`a3fbd3e2`) | Haiku | Move DONE rows and past sections to `docs/queue-done.md`, keep every open row. Done when `docs/queue.md` is under 40 KB. From `docs/research/2026-12-31/workflow-audit.md` |
@@ -67,6 +68,7 @@
 
 | Item | State | Model | Needs |
 |---|---|---|---|
+| H64 Lancer from Fate | DONE, 31 December 22:10 | Sonnet | `hsr-kits/lancer.md` rewritten from Fate/Grand Order; sources in `lancer-sources.md`, both in `docs/research/2026-12-31/`. Owner's two points: row H67. Notes: `docs/queue-notes/H64.md` |
 | H66 Kit plans for eight non-Star-Rail heroes | DONE, committed, 31 December | none | Minato, Hashirama, Jolyne, DIO, Gojo, Yuji, Sukuna, Toji, easiest first: `docs/research/2026-12-31/hero-kits/`. Kurama, Raiden Shogun and La Signora already had plans in `docs/plans/`. |
 | H60 Kit plans (each hero's moves and numbers) for nine wanted Star Rail heroes | DONE, committed `10d09e40` | none | `docs/research/2026-12-31/hsr-kits/` |
 | H61 The hero list's readiness column (how much work each hero is) filled in for the wanted and "yeah sure" heroes | DONE, committed `d75be412` | none | `docs/roster.md` |
@@ -76,6 +78,7 @@
 
 | Item | State | Model | Needs |
 |---|---|---|---|
+| TX4 Fix sentences | DONE (in TX7, joined 31 December 21:43) | Sonnet | Text fixes for five heroes. Notes: `docs/queue-notes/TX4.md` |
 | TX7 Text fixes | DONE, joined 31 December 21:43 (`0374b3cc`, pushed) | Sonnet | 32 on-screen wording fixes. Kiana's 11 and a filler description are rows TX9 and TX10. Notes: `docs/queue-notes/TX7.md` |
 | G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | DONE (joined 31 December about 21:00, `f2180437`, pushed) | Opus | after the reset; after G1. Details below. Reviewed 31 Dec about 18:45: too early to say, do not join yet (`docs/research/2026-12-31/review-madara-light-and-archer-light.md`); fixes sent to its helper. Joined: a two-sword throw, his face close up, two spinning blue swords on a night sky, hits at 1.37 s and 1.55 s, back on the arena at about 2.0 s. 6 test files, 38 tests, 0 failures; content check 1,412 files, 0 problems. No film made, so speed and feel are unjudged; the main folder needs one import first. Faults and traps under "G5, after the join" below. Pictures: `reports/morning/2026-12-31-day/archer/light_v1.png`. |
 | G4 Alice: her arms against her wide dress, and the braids left over from MO7 | DONE (joined b4834f26; not yet watched in a real battle) | Sonnet | after F4. Details below |
@@ -94,6 +97,12 @@
 | NV1 Reward stop (the screen after a won fight): focus starts on the weapon shop, and Continue asks before losing an unvisited shop | DONE, joined `7bb6edbf`, 21:25 | Sonnet | Small. Focus is which button the keyboard or gamepad is on; today it starts on Continue, so one extra confirm press throws the shop away. Done when a test shows two confirm presses do not lose the shop. From `docs/research/2026-12-31/menus-and-navigation-audit.md` |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | DONE (joined 31 December: two presses into a run, Back on every screen) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | DONE | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
+
+### Look and feel
+
+| Item | State | Model | Needs |
+|---|---|---|---|
+| LF10 Check for late sounds (3.3) | DONE, 31 December | Sonnet | `tools/check_sound_onsets.py`; 32 of 128 files late (9 hits, 23 swings). Reports only, not in `tools/verify.sh`. `docs/research/2026-12-31/late-sounds.md` |
 
 ## New on 30 December (planning session)
 

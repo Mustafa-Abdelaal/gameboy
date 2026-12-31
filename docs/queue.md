@@ -26,29 +26,27 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Owner, 13:47: the cheapest model that does the job well, not the strongest.** Sonnet (`implementer`) for one-command imports, kits, data, docs, searches, clean-ups; Haiku (`test-runner`) for checks; Opus (`implementer-hard`) only for run rules, shared battle code and reference-matching moves; Fable only if Opus failed.
 - Team is 12 heroes at level 10 plus 2 bonus slots; Train Heartnet "leave him for now" (lifted about 20:50, row H50); film recorder to normal priority (row F22).
 
-**RUNNING at 22:10.** After a crash, look in each folder (commits and unsaved files) and carry on. The `check` folder is free.
+**RUNNING at 22:20.** After a crash, look in each folder (commits and unsaved files) and carry on. The `check` folder is free.
 
 | Work | Folder |
 |---|---|
-| H50 Train Heartnet, on Boothill | `helper-19` |
-| H1 Silver Wolf | `helper-17` |
-| H1 export index rebuild and re-export | none |
-| R12, R16, R19 boss balance | `helper-10` |
-| R13, R20 run faults | `helper-16` |
-| BR1-BR5 battle-rule faults | `helper-2` |
-| MEM1 tests need less memory | `helper-15` |
-| R11, P1 placeholder removal, Kiana's pistol | `helper-11` |
-| H1 Jingliu | `helper-5` |
-| H1 Himeko fixes | `helper-4` |
-| Hit colours and faces | `helper-18` |
-| H51 Josuke | `helper-8` |
-| H21 Shisui | `helper-12` |
-| H21 Storm heroes, second half | `helper-13` |
-| F23, F24 films onto the SSD | `helper-6` |
-| SV12 voice pull, four heroes | none |
-| H64 Lancer search | none |
-| RV1 Opus review of run and battle changes | none |
-| LF10 late-sound check, no Godot | main folder |
+| Train Heartnet, on Boothill's skeleton | `helper-19` |
+| Boss balance | `helper-10` |
+| Himeko fixes | `helper-4` |
+| Jingliu fixes | `helper-5` |
+| Storm heroes, second half: Jiraiya, Mecha-Naruto, Naruto's Hokage skin | `helper-13` |
+| Run faults and the two review fixes | `helper-16` |
+| Tests need less memory | `helper-15` |
+| Battle-rule faults | `helper-2` |
+| Placeholder removal test | `helper-11` |
+| Acheron and Kafka hit colours and face pictures | `helper-18` |
+| Josuke | `helper-8` |
+| Shisui checks | `helper-12` |
+| Films onto the SSD | `helper-6` |
+| Silver Wolf | `helper-17` |
+| Star Rail voices for four heroes | none |
+| Star Rail file index rebuild, re-export of eight heroes | none |
+| Late hit sounds fix, no Godot | main folder |
 
 Blade waits (the owner marked it "sure"). Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden Shogun's body, on hold),
 `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
@@ -61,7 +59,7 @@ Blade waits (the owner marked it "sure"). Folders not to reuse: `helper-1` (Shir
 | F22 Film recorder at normal priority | READY | Film recorder at normal priority in Windows; one real film passes. Notes: `docs/queue-notes/F22.md` |
 | H50 Train Heartnet as a hero | IN PROGRESS | Sonnet | Base hero with Boothill's kit, Boothill a skin (`helper-19`). Clips (`docs/research/2026-12-31/train-gun-clips.md`): `Skill11` light, `Skill02` heavy, check stills. Notes: `docs/queue-notes/H50.md`, `H50-2155.md`, `H50-clips.md` |
 | Run faults seen in the pictures | FOR OWNER (joined 31 December 17:41, `3f858ff9`) | Enemy faces in turn order, "Merged!" over name tags, Welt's cane called a sword, Sonic's shop card, sell by dropping. Selling now pays full price. Notes: `docs/queue-notes/run-faults-seen.md` |
-| R13 Seven run faults | RUNNING (`helper-16`) | Fix seven faults the scripted run found (numbers, icons, names, faces, labels), with TX1 and R20. Done: stills, run tests pass. Notes: `docs/queue-notes/R13.md` |
+| R13 Seven run faults | RUNNING (`helper-16`) | Fix seven faults the scripted run found (numbers, icons, names, faces, labels), with TX1 and R20, plus 2 review faults (hero panel numbers, old saves). Done: stills, run tests pass. Notes: `docs/queue-notes/R13.md`, `R13-review.md` |
 | R14 Click-through run script | READY, when heavy jobs are few | Haiku. Scripted run of the game. First check it does not touch the owner's saved run (`user://run_save.json`); keep `~/gameboy-work/check` as it is. |
 | F10 Try vork for effect clips | READY, after the demo | Try vork (3D program) for smoke clips. Read its install script before running it. Notes: `docs/queue-notes/F10.md` |
 
@@ -115,7 +113,6 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F9 Per-hero camera and sound lists | READY | Opus | One camera and sound file per hero. Until joined, join hero work one at a time. Notes: `docs/queue-notes/F9.md` |
 | F12 Work folders share game files | READY | Opus | Two work folders share game files; write down before and after times. Notes: `docs/queue-notes/F12.md` |
 | F13 One command to join and push | IN PROGRESS (written, needs one real join) | Sonnet | `tools/join.sh`, committed; a dry run on `check` printed "WOULD JOIN check". Done: one real join. Notes: `docs/queue-notes/F13.md` |
-| RV1 Review today's run and battle changes | IN PROGRESS | Opus | Report: `docs/research/2026-12-31/review-run-and-battle-2200.md`. |
 | F14 Memory guard watches the disk | READY, after F11 | Opus | Memory guard waits on a stuck disk; limit in `tools/heavy.sh`. Notes: `docs/queue-notes/F14.md` |
 | F16 Scripts set their own settings | READY, after F11 | Sonnet | Scripts set their own settings and guard each Godot start. |
 | F19 No-numbers check covers the run | READY | Sonnet | `tools/check_magic_numbers.sh` also covers `game/run`, `game/meta`. |
@@ -277,7 +274,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | H59 Naruto's default look | READY, with the Storm heroes (H21) | Sonnet | Owner wants Naruto's Shippuden end look as default: "I don't really like his "The Last" look". Notes: `docs/queue-notes/H59.md` |
 | H62 Minato, Hashirama numbers | READY, at their import (`helper-12`) | Sonnet | No limit on Minato's speed boosts or Hashirama's slow (owner: no caps). Minato gets the usual energy: 22 basic, 29 light and heavy. |
 | H63 Check Yuji and Sukuna models | READY, at their import | Sonnet | Show the owner pictures: Yuji's model is from the later story, maybe not school-uniform Yuji; the Sukuna model is labelled "Gojo Vessel". |
-| H64 Lancer from Fate | IN PROGRESS | Sonnet | Rewrite `docs/research/2026-12-31/hsr-kits/lancer.md` from Fate/Grand Order; search `lancer-sources.md` beside it. The "invented kit OK?" question is closed. Notes: `docs/queue-notes/H64.md` |
+| H67 Lancer: two things | FOR OWNER | none | (1) Open https://katboi01.github.io/FateViewer/ : do Cu Chulainn's Fate/Grand Order model and animations show? (2) Do you own Fate/Extella Link? No answer: Star Rail body, Dan Heng's spear attacks. |
 | H65 Train's long black coat | READY, after H50 | Sonnet | A later skin (another look). Owner: "later we'll add the long black coat as skin". |
 | SV1 Acheron and Kafka icons | READY | Haiku | Download from StarRailRes (public Star Rail pictures); check the hero is right. |
 | SV2 Sonic voices and sounds | READY | Sonnet | Nothing first; you listen afterwards. |
@@ -343,9 +340,8 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | GW11 Voice lines | READY | Sonnet | Missing voice lines for Madara and Alice, subtitled. |
 | GW12 Faces and trails | READY | Sonnet | Films of Welt, Archer and Madara basics: check faces and trails. |
 | TX1 Real health and attack | CLOSED (in R13) | Sonnet | Team screen shows real health and attack: built in R13. Notes: `docs/queue-notes/TX1.md` |
-| TX2 Signature texts | READY (in TX7, not alone) | Sonnet | Signature texts, done by TX7. Name picked: "Limbo: Border Jail". Notes: `docs/queue-notes/TX2.md` |
-| TX3 Hero move texts | READY (in TX7, not alone) | Sonnet | Texts for Kiana, Phainon, Gilgamesh: done by TX7. Notes: `docs/queue-notes/TX3.md` |
-| TX4 Fix sentences | READY (in TX7, not alone) | Sonnet | Text fixes for five heroes: done by TX7. Notes: `docs/queue-notes/TX4.md` |
+| TX2 Signature texts | RUNNING (`helper-10`, name only) | Sonnet | Texts done in TX7. Left: Madara's "Limbo: Border Jail", on the boss-balance branch, not joined. Notes: `docs/queue-notes/TX2.md` |
+| TX3 Hero move texts | CLOSED (TX7 did Phainon and Gilgamesh; Kiana is TX10) | Sonnet | Texts for Kiana, Phainon, Gilgamesh. Notes: `docs/queue-notes/TX3.md` |
 | TX5 Saber's light hits | ON HOLD (until Saber's kit is worked on) | Sonnet | Saber's light hits several times. Owner: "both can be changed later when working on characters' kits so whatever". Notes: `docs/queue-notes/TX5.md` |
 | TX6 One-hit heavies | CLOSED (owner: not a rule) | Sonnet | Owner: "not really... it's a best practice not a rule (like Madara heavy for example)". Only Archer's heavy changes (G7). Notes: `docs/queue-notes/TX6.md` |
 | TX8 Texts state no false limit | READY, after TX7 | Sonnet | No move text states a stacking limit the game lacks. Owner: no caps. |
@@ -389,11 +385,12 @@ Plan: `docs/plans/look-and-feel.md`; the number in brackets is its item heading.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
+| LF21 Late hit sounds land on time | IN PROGRESS (main folder, no Godot) | Sonnet | The 9 late hit sounds; worst: gun `pistol_shot` 0.27 s, spit `enemy_spit` 0.22 s. |
+| LF22 Late-sound check in the full check | READY, after LF21 | Sonnet | Add to `tools/verify.sh`: `python3 -I tools/check_sound_onsets.py --strict` |
 | LF1 Benchmark picture set (2.1) | READY, first; needs Godot stills | Sonnet | `tools/look_set.sh`; two unchanged runs give the same stills, first `_before` set saved. Pairs share a name, ending `_before`, `_after`. |
 | LF2 Measure frame time (2.2) | READY, after LF1 | Sonnet | Four frame times written down. |
 | LF3 Rim light in run arenas (2.3) | READY, after LF1 | Sonnet | Madara's outline reads in all six. |
 | LF4 Obsidian floor dims in ultimates (2.4) | READY, after LF1; one `game/battle/` helper at a time | Opus | Test: lines fall, then return. |
-| LF10 Check for late sounds (3.3) | IN PROGRESS (main folder, no Godot) | Sonnet | Finds `danheng_01`, not Archer's basic. |
 | LF5 Ground for run arenas (2.5) | READY, after LF3; one `game/battle/` helper at a time | Opus marsh, Sonnet rest | No checkerboard left. |
 | LF6 Shadows reach enemies (2.6) | READY, after LF5; one `game/battle/` helper at a time | Opus | Every enemy has a visible shadow. |
 | LF7 Feet on the floor (2.7) | READY, after LF6; one `game/battle/` helper at a time | Opus | Feet visibly touch the black floor. |

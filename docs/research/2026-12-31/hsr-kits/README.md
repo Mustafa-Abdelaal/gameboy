@@ -18,7 +18,7 @@ A **follow-up attack** is a free hit that fires by itself after some action. A *
 | 6 | [Himeko, Nova form](himekonova.md) | damage and squad boost | extra ally button, summon, counter, follow-up | yes |
 | 7 | [Anaxa](anaxa.md) | damage, strips defense | adding weaknesses, bouncing hits, follow-up | yes |
 | 8 | [Cyrene](cyrene.md) | support | summon, counter, firing allies' ultimates | yes, but furthest from her real kit |
-| 9 | [Lancer](lancer.md) | fast single-target damage | blocking healing, surviving death | not sure: kit invented, attack clips not checked |
+| 9 | [Lancer](lancer.md) | fast single-target damage | blocking healing, surviving death | kit taken from Fate/Grand Order (31 December, 22:10); attacks must be borrowed |
 
 "Yes" means the hero can be imported now using the stand-in written in the file.
 
