@@ -11,10 +11,13 @@ extends RunScreen
 
 const LAST_HERO := "Your last character cannot be sold"
 const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
+const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board, or buy XP in the shop to level up"
+const NO_FRONT := "Put at least one hero in the front row before a fight"
 
 var _cfg: HubPresentationConfig
 var _gold: Label
 var _cleared: Label
+var _level: LevelBar
 var _board: HubBoardView
 var _bench_row: HBoxContainer
 var _bench_cards: Array[HubCard] = []
@@ -110,7 +113,7 @@ func _build() -> void:
 
 func _top_bar_row() -> Control:
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 36)  # tune-ok: look only
+	bar.add_theme_constant_override("separation", 20)  # tune-ok: look only
 	_gold = _label("", _cfg.title_font_size)
 	_gold.name = "Gold"
 	_gold.add_theme_color_override("font_color", _cfg.gold_color)
@@ -118,6 +121,8 @@ func _top_bar_row() -> Control:
 	_cleared = _label("", _cfg.body_font_size)
 	bar.add_child(_cleared)
 	bar.add_child(_label("Difficulty: %s" % state.difficulty.display_name, _cfg.body_font_size))
+	_level = LevelBar.make(state, _cfg)
+	bar.add_child(_level)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(spacer)
@@ -188,6 +193,7 @@ func _refresh() -> void:
 		_gold_tween.kill()
 	_gold.text = "Gold: %d" % state.gold
 	_cleared.text = "Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()]
+	_level.refresh()
 	_rebuild_bench()
 	_board.refresh()
 	_show_selection()
@@ -207,7 +213,7 @@ func _show_selection() -> void:
 				continue
 			var other := board.slots[i]
 			var swap_back_ok := other == null or _sel_place != RunTeam.Place.BOARD or board.can_place(other.data, _sel_index)
-			if board.can_place(selected.data, i) and swap_back_ok:
+			if board.can_place(selected.data, i) and swap_back_ok and not state.team.one_too_many(_sel_place, RunTeam.Place.BOARD, i):
 				valid.append(i)
 	_board.set_highlight(_sel_index if _sel_place == RunTeam.Place.BOARD else -1, valid, selected != null)
 	_show_panel()
@@ -376,9 +382,10 @@ func _landed(place: int, index: int) -> void:
 		_board.bounce(index)
 
 
-func _refused(place: int, index: int) -> void:
+func _refused(from_place: int, place: int, index: int) -> void:
 	AudioHub.play(get_tree(), _cfg.denied_sound)
-	_flash(CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
+	var full := state.team.one_too_many(from_place, place, index)
+	_flash(TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()] if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
 
 
 # --- actions -----------------------------------------------------------------------------------
@@ -401,7 +408,7 @@ func _on_slot(place: int, index: int) -> void:
 		_after_change()
 		_landed(place, index)
 		return
-	_refused(place, index)
+	_refused(_sel_place, place, index)
 	if hero != null:
 		_select(place, index)
 	_refresh()
@@ -430,7 +437,7 @@ func _drop_on(data: Variant, place: int, index: int) -> void:
 		_after_change()
 		_landed(place, index)
 	else:
-		_refused(place, index)
+		_refused(from[0], place, index)
 		_show_selection()
 
 
@@ -606,6 +613,9 @@ func _close_shop() -> void:
 
 func _on_node_chosen(id: int) -> void:
 	if not state.choose_node(id):
+		if not state.can_fight():
+			AudioHub.play(get_tree(), _cfg.denied_sound)
+			_flash(NO_FRONT)
 		return
 	AudioHub.play(get_tree(), &"node_select")
 	match state.current().kind:
@@ -615,9 +625,12 @@ func _on_node_chosen(id: int) -> void:
 			UiNav.cut.call_deferred(get_tree(), RunSession.BATTLE_SCENE)
 
 
-## Smoke test: buy what it can pay, put the bench on the board, then take the first node.
+## Smoke test: buy what it can pay (XP too once it owns more heroes than the team may hold), put the bench on the
+## board, then take the first node.
 func _auto_step() -> void:
 	for slot in state.shop_offers().size():
+		if state.all_heroes().size() >= state.team_limit():
+			state.buy_xp()
 		state.buy_offer(slot)
 	state.team.auto_arrange()
 	var nodes := state.available_nodes()

@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import tres_data  # noqa: E402
 
 ROOT = tres_data.ROOT
-NUM = re.compile(r"^(.*_)(\d\d)(_JNT)$")
+NUM = re.compile(r"^(.*?)(\d{1,2})(_JNT)$")  # Skirt_01_JNT and HairB1_JNT alike; the width of the number is kept
 
 
 def find_chains(names, min_bones):
@@ -33,13 +33,13 @@ def find_chains(names, min_bones):
         m = NUM.match(n)
         if not m:
             continue
-        prev = "%s%02d%s" % (m.group(1), int(m.group(2)) - 1, m.group(3))
+        prev = "%s%0*d%s" % (m.group(1), len(m.group(2)), int(m.group(2)) - 1, m.group(3))
         if prev in nameset:
             continue  # not the first bone of its chain
         chain = [n]
         while True:
             mm = NUM.match(chain[-1])
-            nxt = "%s%02d%s" % (mm.group(1), int(mm.group(2)) + 1, mm.group(3))
+            nxt = "%s%0*d%s" % (mm.group(1), len(mm.group(2)), int(mm.group(2)) + 1, mm.group(3))
             if nxt not in nameset:
                 break
             chain.append(nxt)

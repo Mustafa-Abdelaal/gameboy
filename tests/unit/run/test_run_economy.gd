@@ -93,7 +93,7 @@ func test_buying_every_offer_refreshes_for_free() -> void:
 		assert_bool(run.buy_offer(slot)).is_true()
 		if run.team.bench.is_full():
 			break
-	# five buys fit on the bench (10 slots); the shop must be full again and not cost extra
+	# five buys fit on the bench; the shop must be full again and not cost extra
 	assert_bool(run.shop.all_taken()).is_false()
 	assert_int(run.shop_offers().size()).is_equal(config.shop_size)
 	assert_array(run.shop.to_array()).is_not_equal(first)
@@ -159,6 +159,7 @@ func test_move_and_swap_between_bench_and_board() -> void:
 
 func test_back_row_needs_an_assist_and_support_needs_a_support_skill() -> void:
 	var run := _run()
+	run.level = 5  # tune-ok: room on the board
 	var back_slot := config.front_size
 	var support_slot := config.front_size + config.back_size
 	var support_only := _char(&"archer").duplicate() as CharacterData  # every run hero has an assist, so take it off a copy

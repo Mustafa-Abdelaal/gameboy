@@ -82,6 +82,12 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Acheron, ultimate from the game's own clips (31 December)
+- With `hits_in_turn`, the first blow lands when the **last opening cue** is over, not at `contact_frame` (that number is waited for only with a prop, set or companion). Put an opening cue (a sound, a shake) at frame 0, or the damage comes early: hers came 0.75 s before the cut.
+- The clip's hit marks are not read in this mode: `contact_frame` and `fallback_hit_gap_frames` carry the times of the cuts (`tools/anim/detect_hits.sh`).
+- A hit-stop (a very short freeze on a hit) pushes the rest of her clip later. `amount = 1.0` on the earlier hits holds only the enemies, so the next cut stays on time; the full stop is for the last hit.
+- Some Star Rail ultimates jump 6 m up between two parts, for a scene of their own. Print the hip height over the joined clip, and cut before the jump (`pipeline/acheron/joins.json`).
+
 ### Alice, hand in the hip ornament and braids like wings (31 December)
 - The idle was clean; the fault was the "same" arm pose typed by hand into the move recipes. `pipeline/alice/arm_off_hip.gd` moves only the frames that are too deep (at most 6 cm, eased over 0.15 s), wrist bend unchanged. Run it again after rebuilding one of her moves.
 - Turning the forearm while keeping the hand's angle bends the wrist (61 degrees on her light). Let the hand go with the forearm.
@@ -306,3 +312,4 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Run the joint check straight after the import, before wiring.** A clip chained before the import counts as "the game's own", so it only warns: read the warnings, don't count FAILs alone. A clip joined after the import (`joins.json`) counts as ours, so twists that came from the source fail.
 - **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
 - **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.
+- **Take an ultimate's damage times from the poses, and keep hero and enemies in one picture (Kafka, 31 December).** A still strip of the bare clip (`tools/anim/sheet.sh`) finds the poses; only the battle strip (`tools/move_strip.sh`) shows camera and damage. Shot table: `pipeline/kafka/ultimate/shot-table.md`.

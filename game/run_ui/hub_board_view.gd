@@ -1,6 +1,6 @@
 class_name HubBoardView
 extends Control
-## The team board seen from a high camera: 9 tiles (front row, back row, support) with each hero's 3D
+## The team board seen from a high camera: one tile per place (front row, back row in lines, support) with each hero's 3D
 ## model standing on its tile, a name tag with rank pips under it, and the tile highlights for the
 ## selection. Clicking a tile emits slot_clicked(index); so does pressing confirm while the tile has the
 ## keyboard or gamepad focus (each tile has an invisible button over it, "Tile_<index>"). Dragging from a
@@ -91,8 +91,15 @@ func _build_world() -> void:
 	var half_rows := 0.0
 	var min_x := INF
 	var max_x := -INF
-	# Front row far from the camera (z negative), back row near it, support to the right of both.
-	var rows := [[Board.Zone.FRONT, board.front_size, -_cfg.row_gap / 2.0], [Board.Zone.BACK, board.back_size, _cfg.row_gap / 2.0]]
+	# Front row far from the camera (z negative), the lines of the back row near it, support to the right of those.
+	var rows := [[Board.Zone.FRONT, board.front_size, 0.0]]
+	var left := board.back_size
+	while left > 0:
+		rows.append([Board.Zone.BACK, mini(left, _cfg.back_line_size), rows.size() * _cfg.row_gap])
+		left -= _cfg.back_line_size
+	for row in rows:
+		row[2] -= (rows.size() - 1) * _cfg.row_gap / 2.0
+	var support_z: float = (rows[mini(1, rows.size() - 1)][2] + rows[-1][2]) / 2.0
 	for row in rows:
 		half_rows = maxf(half_rows, (row[1] - 1) * pitch / 2.0)
 	for row in rows:
@@ -100,7 +107,7 @@ func _build_world() -> void:
 			_add_tile(row[0], Vector3((i - (row[1] - 1) / 2.0) * pitch, 0.0, row[2]))
 	var support_x := half_rows + _cfg.tile_size / 2.0 + _cfg.support_gap + _cfg.tile_size / 2.0
 	for i in board.support_size:
-		_add_tile(Board.Zone.SUPPORT, Vector3(support_x, 0.0, _cfg.row_gap / 2.0 + (i - (board.support_size - 1) / 2.0) * pitch))
+		_add_tile(Board.Zone.SUPPORT, Vector3(support_x, 0.0, support_z + (i - (board.support_size - 1) / 2.0) * pitch))
 	for p in _tile_pos:
 		min_x = minf(min_x, p.x)
 		max_x = maxf(max_x, p.x)
@@ -110,7 +117,7 @@ func _build_world() -> void:
 	_add_floor(Vector3((min_x + max_x) / 2.0, -_cfg.tile_thickness, 0.0))
 	_views.resize(_tile_pos.size())
 	_heroes_by_slot.resize(_tile_pos.size())
-	_captions_for(rows, support_x, pitch)
+	_captions_for(rows, Vector3(support_x, 0.0, support_z), pitch)
 	for i in _tile_pos.size():
 		_add_proxy(i)
 
@@ -231,13 +238,13 @@ func _add_proxy(index: int) -> void:
 	_proxies.append(b)
 
 
-func _captions_for(rows: Array, support_x: float, pitch: float) -> void:
+func _captions_for(rows: Array, support: Vector3, pitch: float) -> void:
 	var names := {Board.Zone.FRONT: "FRONT", Board.Zone.BACK: "BACK"}
-	for row in rows:
+	for row in rows.slice(0, 2):  # one name for all the lines of the back row
 		var x: float = -(row[1] - 1) * pitch / 2.0 - _cfg.tile_size / 2.0 - 0.25
 		_add_caption(names[row[0]], Vector3(x, 0.0, row[2]), true)
 	# Right of its tile, where no hero stands in front of it.
-	_add_caption("SUPPORT", Vector3(support_x + _cfg.tile_size / 2.0 + 0.25, 0.0, _cfg.row_gap / 2.0), false)
+	_add_caption("SUPPORT", support + Vector3(_cfg.tile_size / 2.0 + 0.25, 0.0, 0.0), false)
 
 
 func _add_caption(text: String, at: Vector3, align_right: bool) -> void:
@@ -454,6 +461,7 @@ func _layout_overlay() -> void:
 		var p := _camera.unproject_position(c[1])
 		l.position = p - Vector2(l.size.x if l.get_meta("right") else 0.0, l.size.y / 2.0)
 	var half := Vector3(_cfg.tile_size / 2.0, 0.0, _cfg.tile_depth / 2.0)
+	var board := _state.team.board
 	for i in _proxies.size():
 		var rect := Rect2(_camera.unproject_position(_tile_pos[i] - half), Vector2.ZERO)
 		for side: Vector3 in [Vector3(1, 0, 1), Vector3(-1, 0, 1), Vector3(1, 0, -1)]:
@@ -463,13 +471,18 @@ func _layout_overlay() -> void:
 	for i in _tags.size():
 		var tag := _tags[i]
 		tag.reset_size()
-		if _state.team.board.zone_of(i) == Board.Zone.FRONT and _views[i] != null:
+		if board.zone_of(i) == Board.Zone.FRONT and _views[i] != null:
 			# Above the head, so it never lies over the faces of the row in front of it.
 			var above := _camera.unproject_position(_tile_pos[i] + Vector3.UP * _views[i]["top"])
 			tag.position = above - Vector2(tag.size.x / 2.0, tag.size.y)
 			continue
 		var p := _camera.unproject_position(_tile_pos[i] + Vector3(0.0, 0.0, _cfg.tile_depth / 2.0 + _cfg.tag_front_offset))
 		tag.position = p - Vector2(tag.size.x / 2.0, 0.0)
+		var below := i + _cfg.back_line_size
+		if board.zone_of(i) == Board.Zone.BACK and below < board.front_size + board.back_size and _views[below] != null:
+			# A hero stands right in front: end above their head, over this hero's own feet.
+			var heads := _camera.unproject_position(_tile_pos[below] + Vector3.UP * _views[below]["top"])
+			tag.position.y = minf(p.y, heads.y - tag.size.y)
 
 
 # --- mouse -------------------------------------------------------------------------------------

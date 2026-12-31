@@ -5,25 +5,29 @@ extends RefCounted
 ##
 ##   team.add_to_bench(hero) -> bool        false when the bench is full
 ##   team.move(Place.BENCH, 2, Place.BOARD, 0) -> bool   moves, or swaps when the target is taken.
-##                                          False when a hero may not stand in the slot it would get
+##                                          False when a hero may not stand in the slot it would get, or
+##                                          when it would be one hero too many on the board (`limit`)
 ##   team.merge() -> int                    merges every group of merge_copies same-rank copies into one
 ##                                          copy of the next rank (any mix of bench and board); returns
 ##                                          how many merges happened. Run it after every new copy.
 ##                                          Weapons of merged-away copies are appended to `returned_weapons`.
-##   team.auto_arrange()                    fills free board slots from the bench with sensible heroes
+##   team.auto_arrange()                    fills free board slots from the bench with sensible heroes, up to `limit`
 ##   team.all_heroes() / team.count_of(id, rank)
 
 enum Place { BENCH, BOARD }
 
 var bench: Bench
 var board: Board
+## Heroes that may stand on the board at once. RunState keeps it in step with the player level and the bonus slots.
+var limit := 0
 var _config: RunConfig
 
 
-func _init(run_config: RunConfig, back_extra := 0) -> void:
+func _init(run_config: RunConfig) -> void:
 	_config = run_config
 	bench = Bench.new(_config.bench_size)
-	board = Board.new(_config.front_size, _config.back_size + back_extra, _config.support_size)
+	limit = _config.team_limits[0]
+	board = Board.new(_config.front_size, _config.back_size, _config.support_size)
 
 
 ## Puts a new copy on the bench. False when the bench is full.
@@ -32,13 +36,23 @@ func add_to_bench(hero: OwnedHero) -> bool:
 
 
 ## Puts a new copy straight on the board (start of a run), or on the bench when no board slot fits.
-## False when neither has room.
+## or the team is full. False when neither has room.
 func add_anywhere(hero: OwnedHero) -> bool:
-	var slot := board.free_slot_for(hero.data)
+	var slot := -1 if is_full() else board.free_slot_for(hero.data)
 	if slot >= 0:
 		board.slots[slot] = hero
 		return true
 	return add_to_bench(hero)
+
+
+## No more heroes fit on the board: the team limit is reached. Swapping still works.
+func is_full() -> bool:
+	return board.heroes().size() >= limit
+
+
+## True when a hero coming from there would be one more than the limit: from the bench to an empty board slot.
+func one_too_many(from_place: Place, to_place: Place, to_index: int) -> bool:
+	return from_place == Place.BENCH and to_place == Place.BOARD and hero_at(to_place, to_index) == null and is_full()
 
 
 func all_heroes() -> Array[OwnedHero]:
@@ -71,7 +85,8 @@ func remove_at(place: Place, index: int) -> OwnedHero:
 
 ## Moves the hero at (from_place, from_index) to the target slot. A hero already there swaps places.
 ## False (nothing changes) when the source is empty, a slot does not exist, or a hero may not stand
-## in the slot it would get (back row needs an assist, support needs a support skill).
+## in the slot it would get (back row needs an assist, support needs a support skill), or when a bench hero
+## would go to an empty board slot while the team is full.
 func move(from_place: Place, from_index: int, to_place: Place, to_index: int) -> bool:
 	var from_list := _slots(from_place)
 	var to_list := _slots(to_place)
@@ -82,6 +97,8 @@ func move(from_place: Place, from_index: int, to_place: Place, to_index: int) ->
 	var mover := from_list[from_index]
 	var other := to_list[to_index]
 	if mover == null:
+		return false
+	if one_too_many(from_place, to_place, to_index):
 		return false
 	if to_place == Place.BOARD and not board.can_place(mover.data, to_index):
 		return false
@@ -138,10 +155,12 @@ func _merge_one(character_id: StringName, rank: int, returned_weapons: Array[Own
 	return true
 
 
-## Fills free board slots from the bench: first the front row, then back-row and support slots with
-## heroes that fit there. Never moves a hero already on the board. Simple helper for starts and bots.
+## Fills free board slots from the bench until the team is full: first the front row, then support and back-row slots
+## with heroes that fit there. Never moves a hero already on the board. Simple helper for bots.
 func auto_arrange() -> void:
-	for i in board.slots.size():
+	for i: int in board.fill_order():
+		if is_full():
+			return
 		if board.slots[i] != null:
 			continue
 		for b in bench.slots.size():
@@ -150,24 +169,6 @@ func auto_arrange() -> void:
 				board.slots[i] = h
 				bench.slots[b] = null
 				break
-
-
-## Makes sure someone stands in the front row (a fight needs one): moves the first hero found there.
-## False when you own nobody.
-func ensure_front_fighter() -> bool:
-	if not board.heroes_in(Board.Zone.FRONT).is_empty():
-		return true
-	for i in board.slots.size():
-		if board.slots[i] != null:
-			board.slots[0] = board.slots[i]
-			board.slots[i] = null
-			return true
-	for b in bench.slots.size():
-		if bench.slots[b] != null:
-			board.slots[0] = bench.slots[b]
-			bench.slots[b] = null
-			return true
-	return false
 
 
 func _slots(place: Place) -> Array[OwnedHero]:

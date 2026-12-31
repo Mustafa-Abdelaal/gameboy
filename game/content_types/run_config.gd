@@ -31,6 +31,19 @@ extends Resource
 @export var support_size: int = 0
 ## Slots where bought characters wait; they do not fight.
 @export var bench_size: int = 0
+## How many heroes may stand on the board in total (front, back and support), one number per player level. The list's
+## length is also the highest level.
+@export var team_limits: Array[int] = []
+## XP from each level to the next: the first number takes level 1 to 2. One number fewer than `team_limits`.
+@export var xp_to_next: Array[int] = []
+## The hero shop's Buy XP: gold for one press, and the XP it gives.
+@export var xp_buy_cost: int = 0
+@export var xp_buy_amount: int = 0
+## XP for each won fight (0 = only bought XP counts).
+@export var xp_per_win: int = 0
+## Extra team slots on top of the level's limit, sold in the item shop of reward nodes: how many a run can have, gold for each.
+@export var bonus_team_slots_max: int = 0
+@export var bonus_team_slot_price: int = 0
 ## After a fight: true = everyone is back at full HP (placeholder rule), false = HP carries over.
 @export var restore_hp_after_fight: bool = true
 ## When HP carries over, a fallen hero returns with this share of max HP.

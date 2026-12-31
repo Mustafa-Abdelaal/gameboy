@@ -12,6 +12,8 @@
 #   the same films, and the fx benches, with CAPTURE_GPU=1 (graphics card, Windows)   Windows pool, GPU_MB; one at a time on the whole PC
 # A film that runs too long is stopped (exit 124): a still after 6 minutes, a film made by its own script after 10, any other film after 20. HEAVY_MAX=<seconds> changes it.
 # Films: one at a time per project copy; with CAPTURE_MIRROR_DIR=<own folder> they run beside other sessions' films.
+# A graphics-card film's copy of the project is brought up to date BEFORE the job takes the one film place (see "copy first" below).
+# tools/capture_watch.sh is the film inside `tools/anim/move.sh <id> build`; `move.sh <id> watch` and `tools/ult/ult.sh <id> watch` are films themselves.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
 # Several test files in one call (tools/test.sh res://a.gd res://b.gd) are one job with one Godot start: CHECK_MB plus TEST_FILE_MB for each further file.
 # While a job runs, tools/heavy_watch.sh (the watchdog) looks at the memory every 2 seconds. When Linux is nearly out, it stops the
@@ -56,12 +58,22 @@ case "$line" in
   *style_compare*) pool=wsl; mb=4200 ;;
   *menu_film*battle.tscn*) pool=wsl; mb=7000; alone=0; film=1 ;;   # a menu film of a battle peaked at 7457 MB, 30 Dec 2026
   *cloth_film*--table*) pool=wsl; mb=2000 ;;   # no picture, only numbers
-  *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*cloth_film*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*) pool=wsl; mb=4200; alone=0; film=1 ;;
+  *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*cloth_film*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*|*"ult.sh "*" watch"*|*capture_watch.sh*) pool=wsl; mb=4200; alone=0; film=1 ;;
 esac
 # a command that also builds or imports is not a plain capture
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
-# With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
-case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
+# With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory.
+# Blender is the Windows one (tools/blender/run_blender.sh picks it by itself) unless the command names the Linux one or BLENDER_BIN does.
+linux_blender=0
+case "$line" in
+  *.exe*) ;;   # a Windows program is named
+  *blender-linux/blender*) linux_blender=1 ;;
+  *blender*|*pipeline.sh*) case "${BLENDER_BIN:-}" in ""|*.exe) ;; *) [ -x "$BLENDER_BIN" ] && linux_blender=1 ;; esac ;;
+esac
+to_wsl() { [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; }; }
+case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) [ $linux_blender = 0 ] || to_wsl ;; *) to_wsl ;; esac ;; esac
+# the Linux Blender started directly needs no Windows memory, whichever Godot is set
+case "$1" in *blender-linux/blender) to_wsl ;; esac
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
 [ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *validate_content.gd*) mb=$CONTENT_MB ;; *test.sh*res://*) mb=2000 ;; esac
 # Several test files or folders in one tools/test.sh call. A folder counts as one, as it always did.
@@ -200,6 +212,20 @@ older_waits() {   # prints the process number of an older job that is owed the m
     echo "$p"; return
   done
 }
+# Copy first. A film on the graphics card reads a copy of the project on the Windows drive (tools/capture_mirror.sh). For a work folder
+# that was just made, bringing that copy up to date takes 6 to 18 minutes, and it used to happen inside the film script, while the job
+# held the one film place and the card did nothing: on the night of 31 Dec 2026 the first film of 11 folders ran that long, and 4 of
+# them hit their time limit. Here the job has no place in the line yet (its ticket keeps the time it asked), so the card films for
+# others meanwhile, and the copy inside the film script finds next to nothing left to do. One at a time per folder, and never while
+# an earlier film of the same folder still reads the copy: this lock is held until the job ends.
+if [ $gpu = 1 ] && [ "${CAPTURE_MIRROR:-on}" != keep ] && [ -x "$here/tools/capture_mirror.sh" ]; then
+  exec 6>"$S/copy$(echo "$here" | tr '/ ' '__').lock"
+  flock -w "$(left)" 6 || { echo "BUSY: an earlier film of $here still runs"; exit 75; }
+  t=$(left)
+  if [ "$t" -gt 0 ]; then
+    CAPTURE_GPU=1 timeout "$t" "$here/tools/capture_mirror.sh" >/dev/null || echo "heavy.sh: the film's copy of the project is not up to date yet; the film script goes on with it" >&2
+  fi
+fi
 why=""; take_folder
 win=$(echo "$here" | sed -E 's#^/mnt/([a-z])/#\U\1:/#; s#/#\\#g')
 while :; do
@@ -249,14 +275,14 @@ while :; do
   if [ -z "$why" ]; then
     rm -f "$note"; waited=$(($(date +%s) - asked_s))
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
-    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 7>&- 8>&- 9>&- &
+    ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 6>&- 7>&- 8>&- 9>&- &
     pid=$!
     trap 'kill $pid 2>/dev/null' INT TERM
     # Write the job down first, then start the watchdog. It ends at once when one already runs. It must not keep our locks open.
     if start_of $pid; then
       job="$S/jobs/$pid.$started.$pool"; trap 'rm -f "$ticket" "$note" "${job:?}.job" "${job:?}.peak" "${job:?}.stopped"' EXIT
       echo "$$ ${me#*.} $what in $here: ${line:0:200}" > "$job.job"
-      if [ -f "$tools/heavy_watch.sh" ]; then setsid bash "$tools/heavy_watch.sh" </dev/null >/dev/null 2>&1 7>&- 8>&- 9>&- &
+      if [ -f "$tools/heavy_watch.sh" ]; then setsid bash "$tools/heavy_watch.sh" </dev/null >/dev/null 2>&1 6>&- 7>&- 8>&- 9>&- &
       else echo "heavy.sh: $tools/heavy_watch.sh is missing, nobody watches the memory" >&2; fi
     fi
     # nobody else starts for a while ($settle seconds), or until this one ends: it has to reach its full size first
