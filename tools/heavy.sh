@@ -62,8 +62,18 @@ case "$line" in
 esac
 # a command that also builds or imports is not a plain capture
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
-# With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory. Blender stays a Windows program.
-case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) ;; *) [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; } ;; esac ;; esac
+# With the Linux Godot (every worktree of tools/worktree.sh uses it) tests, checks and imports use WSL memory.
+# Blender is the Windows one (tools/blender/run_blender.sh picks it by itself) unless the command names the Linux one or BLENDER_BIN does.
+linux_blender=0
+case "$line" in
+  *.exe*) ;;   # a Windows program is named
+  *blender-linux/blender*) linux_blender=1 ;;
+  *blender*|*pipeline.sh*) case "${BLENDER_BIN:-}" in ""|*.exe) ;; *) [ -x "$BLENDER_BIN" ] && linux_blender=1 ;; esac ;;
+esac
+to_wsl() { [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; }; }
+case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) [ $linux_blender = 0 ] || to_wsl ;; *) to_wsl ;; esac ;; esac
+# the Linux Blender started directly needs no Windows memory, whichever Godot is set
+case "$1" in *blender-linux/blender) to_wsl ;; esac
 # One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
 [ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *validate_content.gd*) mb=$CONTENT_MB ;; *test.sh*res://*) mb=2000 ;; esac
 # Several test files or folders in one tools/test.sh call. A folder counts as one, as it always did.

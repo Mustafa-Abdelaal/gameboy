@@ -14,16 +14,34 @@ HEAVY = os.path.join(ROOT, "tools", "heavy.sh")
 
 @unittest.skipUnless(shutil.which("powershell.exe"), "needs Windows beside WSL")
 class FilmQueue(unittest.TestCase):
-    def plan(self, *words):
+    def plan(self, *words, **extra):
         env = dict(os.environ, GODOT_BIN="/x/Godot_v4.8-stable_linux.x86_64")
-        for name in ("CAPTURE_GPU", "HEAVY_MB", "HEAVY_POOL", "HEAVY_ALONE"):
+        for name in ("CAPTURE_GPU", "HEAVY_MB", "HEAVY_POOL", "HEAVY_ALONE", "BLENDER_BIN"):
             env.pop(name, None)
+        env.update(extra)
         return subprocess.run([HEAVY, "--plan", *words], cwd=ROOT, env=env, capture_output=True, text=True).stdout
 
     def test_the_watch_films_go_to_the_graphics_card_and_a_build_does_not(self):
         for words in (("tools/capture_watch.sh", "30", "--watch=/x.json"), ("tools/ult/ult.sh", "alice", "watch"), ("tools/anim/move.sh", "alice", "watch", "basic")):
             self.assertIn("pool=win needs=2100+1000", self.plan(*words), words)
         self.assertIn("pool=wsl", self.plan("tools/anim/move.sh", "alice", "build", "pipeline/alice/forms/X.form.md", "--from", "watch"))
+
+    def test_the_linux_blender_needs_linux_memory_only(self):
+        linux = "/x/blender-linux/blender"
+        windows = "/mnt/f/DevTools/Blender/blender.exe"
+        wrapper = ("tools/blender/run_blender.sh", "x.py")
+        pipeline = ("tools/pipeline.sh", "prep", "alice")
+        self.assertIn("pool=wsl needs=2000+1000 MB alone_in_folder=1", self.plan(linux, "-b"))
+        self.assertIn("pool=wsl needs=2000+1000", self.plan(linux, "-b", GODOT_BIN="/x/Godot.exe"))
+        # any program that is there stands in for the Linux Blender that BLENDER_BIN names
+        self.assertIn("pool=wsl needs=2000+1000", self.plan(*wrapper, BLENDER_BIN="/bin/true"))
+        self.assertIn("pool=wsl needs=2100+1000", self.plan(*pipeline, BLENDER_BIN="/bin/true"))
+        for words, extra in (((windows, "-b"), {}), ((windows, "-b"), {"BLENDER_BIN": "/bin/true"}), (wrapper, {}),
+                             (wrapper, {"BLENDER_BIN": windows}), (wrapper, {"BLENDER_BIN": "/x/not/there"})):
+            self.assertIn("pool=both needs=2000+1000", self.plan(*words, **extra), (words, extra))
+        self.assertIn("pool=both needs=2000+1000 MB (on Windows; 2100+1000 MB on Linux)", self.plan(*pipeline))
+        self.assertIn("pool=both", self.plan(*pipeline, BLENDER_BIN="/bin/true", GODOT_BIN="/x/Godot.exe"))
+        self.assertIn("pool=both", self.plan(linux, "-b", HEAVY_POOL="both"))
 
     def test_the_copy_is_made_before_the_film_takes_its_place(self):
         """A stand-in project: its copy step and its film each note whether the one film place (a lock file) is taken at that moment."""

@@ -54,8 +54,8 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 - All helpers share one scratch folder. Put your scripts, logs and pictures in your own subfolder there, named after your job:
   on 27 Dec 2026 one helper overwrote another's `run_tests.sh`, and the waiting job would have run the wrong tests.
 - "Tests pass" also means no `SCRIPT ERROR` in the log. The totals do not count those.
-- Blender: also set `BLENDER_BIN=~/.local/opt/blender-linux/blender HEAVY_POOL=wsl` (same version as the Windows one). The Windows one
-  waits for Windows memory, which is nearly always full. `HEAVY_POOL=wsl` is for Blender commands only. Put steps that belong together in one run.
+- Blender: also set `BLENDER_BIN=~/.local/opt/blender-linux/blender` (same version as the Windows one); `--plan` then says `pool=wsl`. The
+  Windows one waits for Windows memory, which is nearly always full. Put steps that belong together in one run.
 - Checks that don't depend on each other (one call with all your test files, the content check) go out together in one message, each
   through `tools/heavy.sh` (with `HEAVY_ALONE=0` when it only reads the project). It lets in what fits.
 - Stop only processes you started yourself. Clean up your own files in `/tmp`.
