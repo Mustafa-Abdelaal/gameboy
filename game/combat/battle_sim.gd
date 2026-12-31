@@ -139,6 +139,7 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 		for unit in party + back_row + support:
 			for status in unit.statuses:
 				status.applied_turn = 0
+				status.ticked_turn = -1
 	else:
 		clear_all_statuses()
 	for unit in all_units():
@@ -220,7 +221,7 @@ func replacement_choices() -> Array[Combatant]:
 
 ## True when the current hero may swap with a back-row hero right now.
 func can_swap() -> bool:
-	return is_player_turn() and not needs_replacement() and not living(back_row).is_empty()
+	return is_player_turn() and not _current.is_stunned() and not needs_replacement() and not living(back_row).is_empty()
 
 
 func is_over() -> bool:
@@ -239,7 +240,7 @@ func preview_turns(count: int) -> Array[Combatant]:
 	var actor := _current
 	for i in count:
 		result.append(actor)
-		values[actor] = _base_action_value(actor)
+		values[actor] = _base_action_value(actor) * (balance.assist_turn_delay_multiplier if actor.in_back_row else 1.0)
 		actor = _lowest(values)
 	return result
 
@@ -310,13 +311,15 @@ func ultimate_of(unit: Combatant) -> MoveData:
 	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
 
 
-## True when `unit` is a living hero whose energy is enough for its ultimate and
-## the battle is still on. This is also the check when a queued ultimate reaches the front.
+## True when `unit` is a living hero, not stunned, whose energy is enough for its ultimate, the squad has the
+## skill points it costs (most cost none) and the battle is still on.
+## This is also the check when a queued ultimate reaches the front.
 func can_ultimate(unit: Combatant) -> bool:
-	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or not unit.is_party():
+	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or unit.is_stunned() or not unit.is_party():
 		return false
 	var ult := ultimate_of(unit)
-	return ult != null and unit.energy >= ult.energy_cost and not valid_targets_for(unit, ult).is_empty()
+	return ult != null and unit.energy >= ult.energy_cost and skill_points + ult.skill_point_change >= 0 \
+			and not valid_targets_for(unit, ult).is_empty()
 
 
 ## What `move` by `actor` would do to `target`, without changing anything (for the screen):
@@ -333,12 +336,15 @@ func matchup(actor: Combatant, move: MoveData, target: Combatant) -> Dictionary:
 
 # --- Acting ------------------------------------------------------------------
 
-## The first TURN_STARTED event. Call once when the battle scene opens.
+## The first TURN_STARTED event, with the first fighter's damage and healing over time (statuses can come
+## from the wave before). Call once when the battle scene opens.
 func start() -> Array[BattleEvent]:
 	var events: Array[BattleEvent] = []
 	if not is_over():
 		events.append(_turn_started_event())
-		if needs_replacement():
+		_start_of_turn_ticks(events)
+		# A tick that felled a front-row hero has asked for the replacement already.
+		if needs_replacement() and events[-1].type != BattleEvent.Type.REPLACEMENT_NEEDED:
 			_announce_replacement(events)
 	return events
 
@@ -401,10 +407,10 @@ func next_queued() -> QueuedAction:
 
 
 ## Changes the target of the next queued action (an ultimate is aimed when its turn comes).
-## False when `target` is not one the move may go on; the old target stays.
+## False when `target` is not one the move may go on, or the action has no move (a swap); the old target stays.
 func retarget_next(target: Combatant) -> bool:
 	var action := next_queued()
-	if action == null or not _target_ok(action.actor, action.move, target):
+	if action == null or action.move == null or not _target_ok(action.actor, action.move, target):
 		return false
 	action.target = target
 	return true
@@ -428,7 +434,7 @@ func resolve_next() -> Array[BattleEvent]:
 		return events
 	match action.kind:
 		QueuedAction.Kind.ULTIMATE:
-			if can_ultimate(action.actor):
+			if can_ultimate(action.actor) and not _target_lost(action):
 				_execute_move(action.actor, action.move, action.target, events)
 				if not _after_action(events):
 					if not _current.is_alive():
@@ -436,7 +442,7 @@ func resolve_next() -> Array[BattleEvent]:
 					elif _current.broken:
 						_delay_current(events)
 		QueuedAction.Kind.TURN_MOVE:
-			if action.actor == _current and can_use(action.move):
+			if action.actor == _current and can_use(action.move) and not _target_lost(action):
 				_turn_mover = action.actor
 				_execute_move(action.actor, action.move, action.target, events)
 				_turn_mover = null
@@ -585,11 +591,26 @@ func _auto_target(actor: Combatant, move: MoveData) -> Combatant:
 	return target
 
 
+## False when the queue is full, or `action` uses up a turn and that unit already has such an action waiting.
 func _enqueue(action: QueuedAction) -> bool:
 	if action_queue.size() >= balance.action_queue_max:
 		return false
+	if _uses_turn(action) and action_queue.any(func(a: QueuedAction) -> bool: return a.actor == action.actor and _uses_turn(a)):
+		return false
 	action_queue.append(action)
 	return true
+
+
+func _uses_turn(action: QueuedAction) -> bool:
+	return action.kind != QueuedAction.Kind.ULTIMATE and action.kind != QueuedAction.Kind.REPLACE
+
+
+## True when the picked target fell while the action waited and the move cannot go on without it. A move with
+## hits on an enemy can: they go to another one (EffectContext.begin_hit).
+func _target_lost(action: QueuedAction) -> bool:
+	if action.move.pick == MoveData.Pick.NONE or (action.target != null and action.target.is_alive()):
+		return false
+	return action.move.pick != MoveData.Pick.OPPONENT or action.move.hit_count() == 0
 
 
 func _target_ok(actor: Combatant, move: MoveData, target: Combatant) -> bool:
@@ -857,11 +878,12 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
 	_finish_turn(events)
 
 
-## After a whole move: damage that reached a charging boss counts toward breaking the charge.
+## After a whole move, or after the start-of-turn ticks: damage that reached a charging boss counts toward
+## breaking the charge.
 func _track_charge_damage(events: Array[BattleEvent], first_event: int) -> void:
 	for i in range(first_event, events.size()):
 		var ev := events[i]
-		if ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.target == null:
+		if (ev.type != BattleEvent.Type.DAMAGE_DEALT and ev.type != BattleEvent.Type.DOT_TICK) or ev.target == null:
 			continue
 		var boss := ev.target
 		if not boss.is_charging() or boss.charge_broken or not boss.is_alive():
@@ -1000,6 +1022,10 @@ func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
 	skipped.source = actor
 	skipped.amount = 1 if actor.is_stunned() else 0
 	events.append(skipped)
+	# The stun has cost this turn, so the turn counts for it, also when the stun landed during this very turn.
+	for status in actor.statuses:
+		if status.effect is StunEffect:
+			status.applied_turn = 0
 	_finish_turn(events)
 
 
@@ -1079,11 +1105,14 @@ func _delay_current(events: Array[BattleEvent]) -> void:
 
 
 ## End of `unit`'s turn: every status ticks down one turn, except the ones
-## applied during this very turn. Expired ones are removed.
+## applied during this very turn (or renewed after their tick, when an ultimate
+## pushed the turn back). Expired ones are removed.
 func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 	var speed_before := unit.effective_speed()
 	for s in unit.statuses.duplicate():
-		if s.applied_turn == turn_number or s.permanent:
+		var renewed_after_tick: bool = s.ticked_turn >= 0 and s.applied_turn >= s.ticked_turn
+		s.ticked_turn = -1
+		if s.applied_turn == turn_number or renewed_after_tick or s.permanent:
 			continue
 		s.turns_left -= 1
 		if s.turns_left <= 0:
@@ -1103,13 +1132,18 @@ func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 
 ## Start of the current unit's turn: damage over time ticks (ignoring defense and
 ## the flat cut, soaked by a shield, never a crit). If it kills the unit, the
-## turn is skipped.
+## turn is skipped. A turn that was pushed back does not tick again.
+## On a boss the ticks can break its charged attack, and then start a phase, before it acts.
 func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 	var unit := _current
 	if unit == null:
 		return
+	var first_event := events.size()
 	for s in unit.statuses.duplicate():
+		if s.ticked_turn >= 0:
+			continue
 		if s.effect is HealOverTimeEffect and unit.is_alive():
+			s.ticked_turn = turn_number
 			var healed := mini(roundi(unit.max_hp * (s.effect as HealOverTimeEffect).share * s.stacks), unit.max_hp - unit.hp)
 			unit.hp += healed
 			var heal_ev := BattleEvent.new(BattleEvent.Type.HEALED)
@@ -1121,6 +1155,7 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 			continue
 		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
 			continue
+		s.ticked_turn = turn_number
 		var through := unit.soak(unit.reduced(s.tick_damage()), events)
 		unit.hp = maxi(unit.hp - through, 0)
 		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
@@ -1136,7 +1171,9 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 			defeated.target = unit
 			events.append(defeated)
 			unit.statuses.clear()
+	_track_charge_damage(events, first_event)
 	if unit.is_alive():
+		_check_phases(events)
 		return
 	if _after_action(events):
 		return

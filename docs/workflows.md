@@ -22,8 +22,8 @@ cd /mnt/f/Projects/gameboy && claude --model opus --effort medium -n night
 /night
 ```
 
-`/night 20` lets it use up to 20 points of the weekly limit (default 30). It hands the queue to up to ten helpers at once (3 animation
-or motion system, 2 models, 5 light work and kit writing), joins what is good, and runs the full check at the end.
+`/night 20` lets it use up to 20 points of the weekly limit (default 30). It hands the queue to several helpers at once (how many is in
+the night manual, `.claude/skills/night/SKILL.md`, "Lanes"), joins what is good, and runs the full check at the end.
 
 **Easiest start:** double-click `F:\Projects\gameboy\night.cmd`. It does the same, and if Linux goes down it starts a new night session,
 which carries on from the queue (at most 6 times).

@@ -1,7 +1,8 @@
 class_name RunRewardScreen
 extends RunScreen
 ## A reward node: no fight. Opening it pays the extra gold; when the node holds the special item shop a
-## "Visit item shop" button opens its own screen. Continue leaves the node (the shop is gone then).
+## "Visit item shop" button opens its own screen and has the highlight first. Continue leaves the node (the
+## shop is gone then), so it asks first while the shop was never opened.
 
 
 func _build() -> void:
@@ -17,14 +18,16 @@ func _build() -> void:
 		badge.name = "RareBadge"
 		badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_root.add_child(badge)
+	var visit: Button
 	if state.item_shop_here():
-		_root.add_child(_shop_choice(cfg))
+		visit = _shop_choice(cfg)
+		_root.add_child(visit)
 	var next := _button("Continue", 32, Vector2(300, 72))  # tune-ok
 	next.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	next.name = "Continue"
-	next.pressed.connect(_leave)
+	next.pressed.connect(_on_continue)
 	_root.add_child(next)
-	next.grab_focus()
+	(visit if visit != null else next).grab_focus()
 	UiFx.stagger(_root)
 
 
@@ -34,11 +37,22 @@ func _leave() -> void:
 	_go(RunSession.MAP_SCENE)
 
 
-## Back is Continue, but asks first when an item shop would be lost with it.
-func _on_back() -> void:
-	if not state.item_shop_here():
+func _on_continue() -> void:
+	if state.item_shop_here() and RunSession.shop_seen_node != state.current_node:
+		_ask_leave()
+	else:
 		_leave()
-		return
+
+
+## Back is Continue, but asks first whenever an item shop would be lost with it.
+func _on_back() -> void:
+	if state.item_shop_here():
+		_ask_leave()
+	else:
+		_leave()
+
+
+func _ask_leave() -> void:
 	var box := ChoiceBox.ask(self, "Leave the item shop behind?", ["Stay", "Leave"])
 	box.answered.connect(func(index: int) -> void:
 		if index == 1:
@@ -64,7 +78,9 @@ func _shop_choice(cfg: HubPresentationConfig) -> Button:
 	var visit := _button("", cfg.body_font_size, cfg.shop_choice_size)
 	visit.name = "VisitItemShop"
 	visit.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	visit.pressed.connect(func() -> void: _go(RunSession.ITEM_SHOP_SCENE))
+	visit.pressed.connect(func() -> void:
+		RunSession.shop_seen_node = state.current_node
+		_go(RunSession.ITEM_SHOP_SCENE))
 	var row := HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER

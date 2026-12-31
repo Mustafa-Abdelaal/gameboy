@@ -18,7 +18,7 @@ An original turn-based roguelike RPG with a very large roster of characters. Wor
 
 ## The modes
 1. **Endless mode** (the demo): choose your characters and fight endless enemy waves.
-2. **The run** (later): a node map like Arknights' Castle mode, with a shop like Teamfight Tactics or Currency Wars where you buy and upgrade characters. The run starts with random starter characters.
+2. **The run**: a node map like Arknights' Castle mode, with a shop like Teamfight Tactics or Currency Wars where you buy and upgrade characters. You pick the starting squad (or press Random).
 3. **Friend trial** (last): a friend joins with a code to try the game.
 
 ## How it looks
