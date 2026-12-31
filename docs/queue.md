@@ -67,7 +67,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F1 The Star Rail import keeps every clip and the camera files | DONE, joined (the full one-command import has not been run since the change; H1's first hero proves it) | Sonnet | first of all; H1 and G1 wait for it. Details below |
 | F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
 | F3 Joint limits checked on the finished clip, whatever made it | DONE (joined 31 Dec; list in docs/research/results/35-joint-limits-today.md) | Sonnet | can start at once. Details below |
-| F4 A check for arms and hands inside the body | RUNNING run 1 (helper-4) | Sonnet | after F3 (same tool). Details below |
+| F4 A check for arms and hands inside the body | DONE | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | DONE (joined 31 December: page `F:\Projects\gameboy\reports\clip_index\index.html`, search `tools/anim/find_clip.sh "hook punch"`) | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
@@ -94,7 +94,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2): one helper finishes Acheron and Kafka (first batch) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2): the last import steps, checks and pictures of Acheron and Kafka run as a background job. Their files are NOT saved in git yet: the automatic safety check refused the helper's save, so it waits for the owner's yes (morning page, question 4) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
@@ -104,7 +104,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
 | H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
-| H40 Real moves for heroes that have a body but only stock or borrowed moves | RUNNING (helper-14): Kenshiro run 1 done but not joined, pictures are being taken, joint check fails (back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light). Sonic run 2: human clips break on his short body, so he gets the 63 to 74 real sequences found in `inbox/sonic/shadow_candidates/sonic_world_dx/model/*.b3d` | Sonnet | after F8. Details below |
+| H40 Real moves for heroes that have a body but only stock or borrowed moves | RUNNING (helper-14). Sonic run 2 is built from real clips and saved in his folder (`8d0a25d9`); tests, the full joint check and pictures run as a background job, then the coordinator looks and joins or sends him to the owner. Kenshiro run 1 looked at, NOT joined; run 2 on Opus after the reset, in the same folder after Sonic. To fix: heavy lands crouched beside the enemy instead of on it, and on the way back he is cut off at the bottom of the picture; ultimate shows one hit from far away, no storm of punches; joints: back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light, elbows backwards up to 20 in the ultimate. The light reads well (three kicks). Pictures: `reports/morning/2026-12-31-demo/h40/kenshiro/` | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
@@ -114,7 +114,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
 | G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
 | G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | FOR OWNER: joined. Pictures in `reports/morning/2026-12-31-demo/ready_poses/`. Left over: an enemy hit that lands after the hero's turn starts replaces the waiting pose; Archer's step into the pose bends his head 62 degrees for a moment | Sonnet | shared battle code: one helper at a time. Details below |
-| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | READY | Sonnet | after F4. Details below |
+| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | RUNNING | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
 
 ### Game polish
@@ -384,7 +384,7 @@ is FOR OWNER, DONE or LOCKED.
 | MO2 Madara: plain test scene, then tune the hair and cape physics he already has, and free his armour plates a little | FOR OWNER (joined; watch the before and after films on the morning page) | Opus | goes first |
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | FOR OWNER (joined, watch the cloth films) | Opus | after MO2; leftover for MO7: Welt's coat rises for 0.2 s in his fast spin |
 | MO4 Breathing and posture layer with an off switch per move | FOR OWNER (joined 30 Dec; on for Welt's and Gintoki's light, Kenshiro's idle and victory; the other idles already breathe) | Opus | after MO3 |
-| MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | RUNNING | Haiku | Only ONE film is missing: his light with the springs off (`madara_cloth_before.mp4` stops before it). Springs on: `madara_cloth_after2.mp4` from about 18 s. Full move: `madara_light_in_battle.mp4`. Breathing: no film, he has no breath row, so it would look the same. All in `reports/morning/2026-12-31/` |
+| MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | FOR OWNER | Haiku | All films are there. Springs off: `reports/morning/2026-12-31-demo/madara_cloth/light_springs_off.mp4`. Springs on: `madara_cloth_after2.mp4` from about 18 s. Full move: `madara_light_in_battle.mp4`. Breathing: no film, he has no breath row, so it would look the same. The others are in `reports/morning/2026-12-31/` |
 | MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY (Alice: run 1 done in helper-11, not joined; the other heroes are open) | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed`. **Alice, what remains:** her long braids now stick out sideways like wings, even standing (`alice_cloth_after.mp4`, before: `alice_cloth_before.mp4`). Give the long hair more gravity (`HairF`, `HairG`, `HairJ`, `HairL`, maybe `RibbonA`) in `content/presentation/alice_cloth.tres`, film again, then join. Commits `99ef158e`, `3cf93c65`; the rest of it is good (tests and content check pass) |
 
 ### Animation (two places beside the motion system, different heroes)
