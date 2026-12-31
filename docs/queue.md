@@ -65,7 +65,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | Item | State | Model | Needs |
 |---|---|---|---|
 | F1 The Star Rail import keeps every clip and the camera files | DONE, joined (the full one-command import has not been run since the change; H1's first hero proves it) | Sonnet | first of all; H1 and G1 wait for it. Details below |
-| F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | RUNNING (helper-2) | Sonnet | no films; can start at once. Details below |
+| F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
 | F3 Joint limits checked on the finished clip, whatever made it | RUNNING (helper-4) | Sonnet | can start at once. Details below |
 | F4 A check for arms and hands inside the body | READY | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | READY | Sonnet | after F1. Details below |
@@ -94,7 +94,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | READY | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2: Kafka first, then Acheron) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | RUNNING (helper-12) | Sonnet | can start at once. Details below |

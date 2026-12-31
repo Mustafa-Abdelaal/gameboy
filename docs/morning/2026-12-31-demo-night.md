@@ -13,6 +13,8 @@ Nothing yet.
   ships for them. Before, story animations and cameras were left behind. Archer has 97 animation files and 4 cameras, Welt has 84 and 1;
   the lists are in `pipeline/archer/clips_all.md` and `pipeline/welt/clips_all.md`. No move looks different yet: the cameras are ready
   to use, and Archer's heavy attack is the first that needs them.
+- **The guides the helpers follow now hold six lessons from last week,** among them: look for a hero's real animation files before making
+  a move, and hit effects come off the enemy where it was hit.
 
 ## 3. Not good enough yet
 
