@@ -60,7 +60,8 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   turn, re-checked with `can_ultimate(hero)` at the front and dropped silently if invalid),
   `sim.resolve_next()` (one action's events), `sim.resolve_all()`. Convenience wrappers:
   `perform(move, target)`, `run_enemy_turn()`, `skip_turn()`. The queue holds at most
-  `BalanceConfig.action_queue_max` actions. Turn moves are `usable_actions()` (not the ultimate);
+  `BalanceConfig.action_queue_max` actions, and one turn action (move, swap, skip) per unit. A move whose picked target
+  fell while it waited is dropped unpaid, unless it has hits that can go to another enemy. Turn moves are `usable_actions()` (not the ultimate);
   `valid_targets_for(actor, move)`, `ultimate_of(unit)`.
 
 ## Back row (phase 2 chunk A, simulation only)

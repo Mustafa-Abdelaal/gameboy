@@ -311,13 +311,15 @@ func ultimate_of(unit: Combatant) -> MoveData:
 	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
 
 
-## True when `unit` is a living hero, not stunned, whose energy is enough for its ultimate and
-## the battle is still on. This is also the check when a queued ultimate reaches the front.
+## True when `unit` is a living hero, not stunned, whose energy is enough for its ultimate, the squad has the
+## skill points it costs (most cost none) and the battle is still on.
+## This is also the check when a queued ultimate reaches the front.
 func can_ultimate(unit: Combatant) -> bool:
 	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or unit.is_stunned() or not unit.is_party():
 		return false
 	var ult := ultimate_of(unit)
-	return ult != null and unit.energy >= ult.energy_cost and not valid_targets_for(unit, ult).is_empty()
+	return ult != null and unit.energy >= ult.energy_cost and skill_points + ult.skill_point_change >= 0 \
+			and not valid_targets_for(unit, ult).is_empty()
 
 
 ## What `move` by `actor` would do to `target`, without changing anything (for the screen):
@@ -402,10 +404,10 @@ func next_queued() -> QueuedAction:
 
 
 ## Changes the target of the next queued action (an ultimate is aimed when its turn comes).
-## False when `target` is not one the move may go on; the old target stays.
+## False when `target` is not one the move may go on, or the action has no move (a swap); the old target stays.
 func retarget_next(target: Combatant) -> bool:
 	var action := next_queued()
-	if action == null or not _target_ok(action.actor, action.move, target):
+	if action == null or action.move == null or not _target_ok(action.actor, action.move, target):
 		return false
 	action.target = target
 	return true
@@ -429,7 +431,7 @@ func resolve_next() -> Array[BattleEvent]:
 		return events
 	match action.kind:
 		QueuedAction.Kind.ULTIMATE:
-			if can_ultimate(action.actor):
+			if can_ultimate(action.actor) and not _target_lost(action):
 				_execute_move(action.actor, action.move, action.target, events)
 				if not _after_action(events):
 					if not _current.is_alive():
@@ -437,7 +439,7 @@ func resolve_next() -> Array[BattleEvent]:
 					elif _current.broken:
 						_delay_current(events)
 		QueuedAction.Kind.TURN_MOVE:
-			if action.actor == _current and can_use(action.move):
+			if action.actor == _current and can_use(action.move) and not _target_lost(action):
 				_turn_mover = action.actor
 				_execute_move(action.actor, action.move, action.target, events)
 				_turn_mover = null
@@ -586,11 +588,26 @@ func _auto_target(actor: Combatant, move: MoveData) -> Combatant:
 	return target
 
 
+## False when the queue is full, or `action` uses up a turn and that unit already has such an action waiting.
 func _enqueue(action: QueuedAction) -> bool:
 	if action_queue.size() >= balance.action_queue_max:
 		return false
+	if _uses_turn(action) and action_queue.any(func(a: QueuedAction) -> bool: return a.actor == action.actor and _uses_turn(a)):
+		return false
 	action_queue.append(action)
 	return true
+
+
+func _uses_turn(action: QueuedAction) -> bool:
+	return action.kind != QueuedAction.Kind.ULTIMATE and action.kind != QueuedAction.Kind.REPLACE
+
+
+## True when the picked target fell while the action waited and the move cannot go on without it. A move with
+## hits on an enemy can: they go to another one (EffectContext.begin_hit).
+func _target_lost(action: QueuedAction) -> bool:
+	if action.move.pick == MoveData.Pick.NONE or (action.target != null and action.target.is_alive()):
+		return false
+	return action.move.pick != MoveData.Pick.OPPONENT or action.move.hit_count() == 0
 
 
 func _target_ok(actor: Combatant, move: MoveData, target: Combatant) -> bool:
