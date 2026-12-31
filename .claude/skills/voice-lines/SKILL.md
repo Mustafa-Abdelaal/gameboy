@@ -17,8 +17,9 @@ Do the steps in order. `<hero>` is the id, such as `alice`. Never play a sound o
 
 - Everything big lives in `$VOICE_HOME` (default `~/.cache/gameboy-study-scratch/voice`), never in the repo.
 - Real clips: 10 or more, `<n>_audio.wav` with `<n>_metadata.json` (its words) in `$VOICE_HOME/<hero>_en/`.
-- Tools missing? `tools/voice/setup.sh "$VOICE_HOME" measure qwen` (a long download, run it in the background).
-- `free -m`: 5000 MB available or wait. Never a voice model and Godot at the same time.
+- Tools missing? `HEAVY_POOL=wsl tools/heavy.sh tools/voice/setup.sh "$VOICE_HOME" measure qwen` (a long download, run it in the background).
+- The voice model and Godot go through `tools/heavy.sh` (the memory guard: it waits until the PC has memory). The voice model needs
+  5000 MB, so say so with `HEAVY_MB=5000`. Never a voice model and Godot at the same time.
 
 ## Voices are Japanese (owner, 2026-12-26)
 
@@ -45,8 +46,8 @@ Check: `tools/voice/voice.sh <hero> lines` ends with `OK`.
 ## 2. Speak and measure
 
 ```
-tools/voice/voice.sh <hero> say --takes 10      # minutes; run it in the background
-tools/voice/voice.sh <hero> check
+HEAVY_POOL=wsl HEAVY_MB=5000 tools/heavy.sh tools/voice/voice.sh <hero> say --takes 10      # minutes; run it in the background
+HEAVY_POOL=wsl HEAVY_MB=5000 tools/heavy.sh tools/voice/voice.sh <hero> check
 ```
 
 `check` prints the best takes of every line:
@@ -59,7 +60,7 @@ tools/voice/voice.sh <hero> check
 | pitch, range | near the hero's real clips; a playful line has a range of 6 or more, a flat one under 4 |
 | heard | the right words |
 
-It ends with `PICKED one for every line`, or `NO GOOD TAKE for: ...`. Then, in this order: `say --only <file> --takes 24`;
+It ends with `PICKED one for every line`, or `NO GOOD TAKE for: ...`. Then, in this order: `say --only <file> --takes 24` (through `tools/heavy.sh`, as above);
 a longer sentence with the word in [ ]; another mood; `real:<clip>[words]` to cut the word from a real clip, or `real:<clip>[0.0-0.6s] + Oops!` to put a real laugh (cut by seconds) in front.
 Another take by hand: `tools/voice/voice.sh <hero> pick <file> <take>`.
 
@@ -67,7 +68,7 @@ Another take by hand: `tools/voice/voice.sh <hero> pick <file> <take>`.
 
 ```
 tools/voice/voice.sh <hero> mouth
-tools/godot.sh import
+tools/heavy.sh tools/godot.sh import
 ```
 
 This trims, levels and saves the files in `assets/audio/<hero>/voice/` and writes `content/audio/mouth/<hero>.tres`.
@@ -79,7 +80,7 @@ Add a row per file to `docs/assets/<hero>.md` (see `docs/assets/alice.md`).
    hurt and defeat lines, and the face's mouth. Safe to repeat.
 2. For a line in a move it prints which `N` row is missing. Add it to the form (60 fps, 0 = the main hit):
    `N | -112 | alice_vo_light | Prototype B. Off you go.`
-3. Wire the move again: `tools/anim/move.sh <hero> wire <form>`, or `tools/ult/ult.sh <hero> wire` for the ultimate. Never
+3. Wire the move again: `tools/heavy.sh tools/anim/move.sh <hero> wire <form>`, or `tools/heavy.sh tools/ult/ult.sh <hero> wire` for the ultimate. Never
    write a voice line into a timeline by hand: the next `wire` would delete it.
 
 Placing a line:
@@ -98,7 +99,7 @@ Look: `tools/move_strip.sh` does NOT show the mouth right, because its pictures 
 it (minutes, in the background), then take pictures out of the film:
 
 ```
-tools/move_video.sh <film.avi> <hero> heavy 1 14
+tools/heavy.sh tools/move_video.sh <film.avi> <hero> heavy 1 14
 tools/voice/voice.sh <hero> film <film.avi> <out.png> [--at 300,306,312] [--crop 0.3,0.1,0.7,0.9]
 ```
 
@@ -117,8 +118,8 @@ Then the content check names any missing file or subtitle.
 ## 6. Check
 
 ```
-tools/godot.sh headless --script res://tools/validate_content.gd
-tools/test.sh res://tests/unit/battle/test_face_mouth.gd
+tools/heavy.sh tools/godot.sh headless --script res://tools/validate_content.gd
+tools/heavy.sh tools/test.sh res://tests/unit/battle/test_face_mouth.gd
 python3 tools/voice/_test/test_voice.py
 ```
 

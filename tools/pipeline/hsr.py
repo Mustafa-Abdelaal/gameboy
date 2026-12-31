@@ -40,6 +40,7 @@ import tres_data  # noqa: E402
 
 DEFAULT_VARIANT = "avatar_00"
 EXPORT_SKILL = os.path.expanduser("~/.claude/skills/hsr-export/hsr_export.py")
+EXPORT_RUN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hsr_export_run.py")  # the same skill with the newest game map
 KNOWN_PROPS = ("Idleshow", "Phone")  # meshes in the hero file that are not part of the fighter
 HEIGHT_RANGE = (1.2, 2.2)  # metres: a hero outside this gets the "is that right?" question
 TINY = 0.1  # a model shorter than this (metres) has its mesh still in the FBX's centimetre units
@@ -403,7 +404,8 @@ def step_export(ctx):
             raise Failure("no export for '%s' in Downloads and the hsr-export skill is missing" % name, HINTS["export"])
         ctx.say("  no export in Downloads: running the hsr-export skill (about 90 s, the first scan of the game map 70 s more)")
         log = pm.work(ctx.id, "logs", "hsr_export.log")
-        code = pm.run(["python3", "-I", EXPORT_SKILL, "export", name, "--variant", variant], log)
+        out = ["--out", os.environ["HSR_DOWNLOADS"]] if os.environ.get("HSR_DOWNLOADS") else []  # find_download looks only there
+        code = pm.run(["python3", "-I", EXPORT_RUN, "export", name, "--variant", variant] + out, log)
         src = find_download(name, variant)
         if src is None:
             if code == 0:  # the tool ran but found nothing: the name is probably wrong

@@ -297,7 +297,7 @@ func _hero_tile(entry: Dictionary, picked: OwnedWeapon) -> RarityCard:
 		held.size = Vector2.ONE * _cfg.owner_face_size
 		tile.add_child(held)
 	if picked == null:
-		box.add_child(RarityCard.line(WeaponText.class_label(hero.data.weapon_class), _cfg.card_small_font_size,
+		box.add_child(RarityCard.line(WeaponText.hero_kind(hero.data), _cfg.card_small_font_size,
 				Color(1, 1, 1, 0.6), false))  # tune-ok: look only
 		box.add_child(RarityCard.line(entry["where"], _cfg.card_small_font_size, Color(1, 1, 1, 0.45), false))  # tune-ok
 		return tile

@@ -250,3 +250,24 @@ func _until(condition: Callable) -> void:
 	var deadline := Time.get_ticks_msec() + 30000  # tune-ok
 	while not condition.call() and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
+
+
+## A run may put ten heroes in the back row: their cards and the supporter beside them stop before the Swap button.
+func test_ten_back_row_cards_and_a_supporter_end_before_the_swap_button() -> void:
+	var battle: Node3D = await _battle()
+	await get_tree().process_frame
+	var hud: BattleHud = battle.hud
+	var back: Array[Combatant] = []
+	for i in 10:  # tune-ok: the places in the back row
+		back.append(Combatant.from_character(battle.sim.party[0].data, i, true))
+	for old in hud._back_cards_box.get_children():  # the cards of the battle's own back row
+		old.free()
+	hud.build_cards(battle.sim.party, back)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var cfg: BattlePresentationConfig = battle.config
+	var swap := hud.find_child("SwapButton", true, false) as Control
+	var end := hud.back_row_end(back.size()).x
+	assert_float((hud._cards[back[-1].key] as Control).get_global_rect().end.x).is_less_equal(end)
+	assert_float(end + cfg.support_icon_size).is_less_equal(swap.get_global_rect().position.x)
+	assert_float(hud.back_card_width(4)).is_equal(cfg.back_card_size.x)

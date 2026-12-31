@@ -76,11 +76,13 @@ func _faces(caption: String, heroes: Array[OwnedHero], side: float) -> Control:
 	var box := VBoxContainer.new()
 	box.name = caption
 	box.add_child(_label(caption, _cfg.hint_font_size, HORIZONTAL_ALIGNMENT_CENTER))
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", _cfg.section_gap)
+	var row := HFlowContainer.new()
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", _cfg.section_gap)
+	# A big team gets narrower names, so it stays on one line. 64 is the screen's own margin, left and right.
+	var room := (get_viewport_rect().size.x - 64.0) / maxi(heroes.size(), 1) - _cfg.section_gap  # tune-ok: look only
 	for hero in heroes:
-		row.add_child(_face(hero, side, _cfg.over_name_width))
+		row.add_child(_face(hero, side, clampf(room, side, _cfg.over_name_width)))
 	box.add_child(row)
 	return box
 

@@ -17,6 +17,7 @@ var _hud: HudConfig
 var _art: CardArt
 var _hp: TrailBar
 var _compact := false
+var compact_width := 0.0  # of the small chip, set before set_compact(true); 0 = the full back_card_size
 var _active := false
 var _picked := false
 var _hotkey := ""
@@ -74,16 +75,26 @@ func _hover(on: bool) -> void:
 ## Back-row look: the small chip.
 func set_compact(on: bool) -> void:
 	_compact = on
-	chips.setup(_config, _hud.card_status_size, _hud.back_card_status_max if on else _hud.card_status_max)
+	var most := _hud.card_status_max
+	if on:  # a narrower chip has room for fewer status pictures
+		var full := _config.back_card_size.x - _config.back_card_chips_at.x
+		most = maxi(floori(_hud.back_card_status_max * (full - _missing_width()) / full), 1)
+	chips.setup(_config, _hud.card_status_size, most)
 	_place()
 	_refresh()
 
 
+## How much narrower than back_card_size this chip is.
+func _missing_width() -> float:
+	return _config.back_card_size.x - compact_width if _compact and compact_width > 0.0 else 0.0
+
+
 func _place() -> void:
-	custom_minimum_size = _config.back_card_size if _compact else _hud.card_size
+	custom_minimum_size = _config.back_card_size - Vector2(_missing_width(), 0.0) if _compact else _hud.card_size
 	_art.size = custom_minimum_size
 	_art.compact = _compact
 	var bar := _config.back_card_bar if _compact else _hud.card_hp_rect
+	bar.size.x -= _missing_width()
 	_hp.position = bar.position
 	_hp.custom_minimum_size = bar.size
 	_hp.size = bar.size

@@ -1,0 +1,231 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-31 07:48:45",
+      "seconds": 209.2,
+      "outputs": [
+        "inbox/kafka/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/kafka/avatar_00",
+        "2 model files, 26 textures, 23 battle clips, 94 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-31 07:50:53",
+      "seconds": 127.7,
+      "outputs": [
+        "pipeline/kafka/work/inspect.json",
+        "pipeline/kafka/work/kafka_rigged.glb",
+        "pipeline/kafka/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "249 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/kafka/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-31 07:50:54",
+      "seconds": 1.1,
+      "outputs": [
+        "pipeline/kafka/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-2/pipeline/kafka/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 07:50:55",
+      "seconds": 0.8,
+      "outputs": [
+        "pipeline/kafka/work/kafka_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Kafka_00_Body2_Color.png",
+        "Face <- Avatar_Kafka_00_Face_Color.png",
+        "Face_Mask <- Avatar_Kafka_00_Face_Color.png",
+        "Hair <- Avatar_Kafka_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/kafka/work/kafka_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-31 07:53:57",
+      "seconds": 181.4,
+      "outputs": [
+        "assets/characters/kafka/kafka.glb",
+        "assets/characters/kafka/kafka_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0166 m -> 1.66 m",
+        "height 1.655 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 09:04:07",
+      "seconds": 69.7,
+      "outputs": [
+        "pipeline/kafka/cloth.json",
+        "content/presentation/kafka_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/kafka/cloth.json: belts 6, hair 14, cloak 11",
+        "content/presentation/kafka_cloth.tres written; 92 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2026-12-31 09:10:42",
+      "seconds": 395.0,
+      "outputs": [
+        "assets/characters/kafka/kafka_imported.res",
+        "pipeline/kafka/clip_guess.json"
+      ],
+      "notes": [
+        "23 clips in assets/characters/kafka/kafka_imported.res, 6 loop",
+        "guess: 5 clips in place (the battle moves the hero): Ani_Hit_H, Ani_MazeAttack01, Ani_Skill01, Ani_Skill02, Ani_Skill03",
+        "guess: 4 with a start trim, a cut or a long action to trim: Ani_Die 0.05,2.8, Ani_Hit_H 0.05,2.1, Ani_MazeSkill01 0,1.82, Ani_Skill03 1.68,4.62",
+        "QA of the import, as port_pack.sh counts it: 23 clips: 10 PASS, 9 WARN, 4 FAIL"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2026-12-31 09:10:43",
+      "seconds": 0.4,
+      "outputs": [
+        "content/skins/kafka_default.tres"
+      ],
+      "notes": [
+        "completed content/skins/kafka_default.tres",
+        "filled in: skirt_physics = res://content/presentation/kafka_cloth.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "8 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_PassiveSkill, Ani_Skill01_Loop, Ani_Skill01toSkill02, Ani_Skill02_Loop, Ani_Skill02toSkill01, Ani_Skill03_Ready",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2026-12-31 09:19:57",
+      "seconds": 553.6,
+      "outputs": [
+        "assets/weapons/kafka_weapon/kafka_weapon.tscn",
+        "content/skins/kafka_default.tres",
+        "pipeline/kafka/work/sheets/weapon_idle.png",
+        "pipeline/kafka/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Weapon: 1.38 m long (axis y), tip out at the thumb side",
+        "grip: offset [-0.001, 0.02, 0.078], rotation [2.4, -2.1, -82.5] (a first guess: look at the sheets)",
+        "sheet: pipeline/kafka/work/sheets/weapon_idle.png",
+        "sheet: pipeline/kafka/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2026-12-31 09:20:33",
+      "seconds": 36.2,
+      "outputs": [
+        "content/presentation/toon/kafka_toon.tres",
+        "content/skins/kafka_default.tres"
+      ],
+      "notes": [
+        "face shadow map: W_170_Lady_FaceMap_00.png",
+        "toon_setup: texture set Grenade matches no mesh and the body has no second UV set: left out",
+        "the skin already has a toon_preset: left alone"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-31 09:22:49",
+      "seconds": 136.2,
+      "outputs": [
+        "content/clip_marks/kafka.tres",
+        "pipeline/kafka/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 1.017",
+        "light (Ani_MazeAttack01): 2 marks at 0.050, 0.267",
+        "heavy (Ani_Skill02): 3 marks at 0.683, 0.900, 1.750",
+        "ultimate (Ani_Skill03): 2 marks at 1.400, 2.650",
+        "assist (Ani_MazeSkill01): 1 marks at 0.417"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 09:23:01",
+      "seconds": 11.5,
+      "outputs": [
+        "content/characters/kafka.tres",
+        "content/moves/kafka_basic.tres",
+        "content/moves/kafka_light.tres",
+        "content/moves/kafka_heavy.tres",
+        "content/moves/kafka_ultimate.tres",
+        "content/moves/kafka_assist.tres",
+        "content/moves/kafka_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "the move numbers are placeholders rolled from those templates (the owner tunes them in content/moves/kafka_*.tres)"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 09:23:12",
+      "seconds": 11.6,
+      "outputs": [
+        "content/body_profiles/kafka.tres"
+      ],
+      "notes": [
+        "body profile written: | kafka | 1.655 | 0.987 | 0.987 | 0.130 | 0.858 | 0.450 | 0.137 | 0.194 | 0.133 | 0.399 | 0.271 | slim |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2026-12-31 09:23:12",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/kafka/clips_all.md",
+        "content/presentation/camera/tracks/hsr/kafka_passiveskill.tres",
+        "content/presentation/camera/tracks/hsr/kafka_skill03.tres"
+      ],
+      "notes": [
+        "94 exported files listed, 2 camera tracks"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-31 09:27:43",
+      "seconds": 271.2,
+      "outputs": [
+        "pipeline/kafka/work/hsr_report.md",
+        "pipeline/kafka/work/hsr_check.json",
+        "pipeline/kafka/work/sheets/StandBy.png",
+        "pipeline/kafka/work/sheets/Hit_L.png",
+        "pipeline/kafka/work/sheets/Skill01.png",
+        "pipeline/kafka/work/sheets/Skill02.png",
+        "pipeline/kafka/work/sheets/Skill03.png",
+        "pipeline/kafka/work/sheets/Die.png"
+      ],
+      "notes": [
+        "ready check: 3 FAIL, 4 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (2 of 5 measures faulted)",
+        "tools/verify.sh: SKIPPED",
+        "report: pipeline/kafka/work/hsr_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/kafka/kafka_imported.res",
+    "toon_preset": "content/presentation/toon/kafka_toon.tres",
+    "marks_file": "content/clip_marks/kafka.tres",
+    "data_file": "content/characters/kafka.tres"
+  }
+}

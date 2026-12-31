@@ -57,7 +57,8 @@ Write the jobs as a table (job, agent, model, effort, files, how it's proven) be
 
 ### Who gets which job
 
-Every row is a starting point. A model or effort written in the slice wins over this table. Pass
+Every row is a starting point. A model or effort written in the slice wins over this table, and the running handoff or `/night`
+overrules it. Pass
 `model` and `effort` on each Agent call; this skill is the instruction that allows setting effort.
 
 | Kind of job | Agent | Model | Effort |
@@ -97,8 +98,8 @@ The owner set this on 2026-12-18, after a session sat idle for an hour waiting f
   run them one after the other. If no heavy agent fits, run a light one (reading, docs, planning) or do a
   small job yourself, and free memory in the meantime.
 - **When memory is short, find out why** before waiting: `free -m`, `ps -eo pid,rss,etimes,args --sort=-rss | head`,
-  `du -sh /tmp/*` (`/tmp` is held in RAM), and `ListAgents` for what the other session is doing.
-- **Clear caches nobody is using.** `/tmp` is the place to look: study videos, Python tools, old captures.
+  `du -sh /tmp/*` (`/tmp` is on the disk; old files there cost disk, not memory), and `ListAgents` for what the other session is doing.
+- **Clear caches nobody is using.** Old study videos, Python tools and captures in `/tmp` cost disk space.
   Check `pgrep -af "godot|blender|rsync"` first. The capture copy moved to disk on 2026-12-23
   (`~/.cache/gameboy-capture-mirror`) and no longer costs memory. Don't stop another
   session's processes; ask that session, or the owner.
@@ -162,7 +163,7 @@ Check with `offload evidence list --days 30 | grep gameboy`.
 
 ## 7. Close the slice
 
-1. `test-runner` runs `tools/verify.sh`. It must say `RESULT: PASSED`. If it fails in a file this
+1. `test-runner` runs `tools/heavy.sh tools/verify.sh` in the main folder (refused in a work folder). It must say `RESULT: PASSED`. If it fails in a file this
    slice didn't touch, the other session is probably mid-change: wait for its commit and run again.
 2. Mark the slice `[x]` with the date in its plan. Add one short line to `docs/STATE.md`, details to
    the bottom of `docs/state-log.md`.

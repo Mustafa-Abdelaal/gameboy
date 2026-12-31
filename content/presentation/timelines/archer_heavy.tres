@@ -8,20 +8,20 @@
 script = ExtResource("2")
 name = &"raise"
 start_frame = 0
-end_frame = 28
+end_frame = 36
 color = Color(0.20, 0.45, 0.8, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
 name = &"pull"
-start_frame = 28
-end_frame = 48
+start_frame = 36
+end_frame = 60
 color = Color(0.28, 0.45, 0.8, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
 name = &"hold"
-start_frame = 48
+start_frame = 60
 end_frame = 117
 color = Color(0.36, 0.45, 0.8, 1)
 
@@ -127,17 +127,17 @@ who = 1
 
 [sub_resource type="Resource" id="cue_8"]
 script = ExtResource("3")
-frame = -116
+frame = -122
 kind = &"gust"
 scope = 0
 name = &"away"
 amount = 0.5
-frames = 36
+frames = 30
 who = 1
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
-frame = -95
+frame = -107
 kind = &"gust"
 scope = 0
 name = &"away"
@@ -147,12 +147,12 @@ who = 1
 
 [sub_resource type="Resource" id="cue_10"]
 script = ExtResource("3")
-frame = -74
+frame = -77
 kind = &"gust"
 scope = 0
 name = &"away"
 amount = 1.2
-frames = 24
+frames = 27
 who = 1
 
 [sub_resource type="Resource" id="cue_11"]

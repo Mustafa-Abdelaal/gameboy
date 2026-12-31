@@ -58,7 +58,7 @@ This was the hidden reason Welt's ultimate looked like a slideshow, and no comma
 - Never write game code and never build a missing prop, set or effect. Report it.
 - Never swap something missing for something similar.
 - Never run two Godot commands at once. `watch`: start it in the background and wait for the notice.
-- Never commit. Never open a game window. Never say whether it *feels* good: the owner does.
+- In a work folder, commit as `docs/helper-brief.md` says; in the main folder, do not commit unless told. Never open a game window. Never say whether it *feels* good: the owner does.
 
 ## Step 1. Check the card
 
@@ -124,7 +124,8 @@ After all files, write one line for each `MUST_READ_AS` point and each `MUST_NOT
 
 Too small to judge: `tools/ult/ult.sh <id> watch --frames=-142,-30,2` saves those card frames bigger.
 
-**Film sizes.** `watch` already films small; run it as written. Any other film you make for a review round (for the video judge, or to
+**Film sizes.** Look at stills (pictures taken from a clip, `tools/anim/sheet.sh`) for review rounds; film once, at the end of the run.
+`watch` already films small; run it as written. Any other film you make for a review round (for the video judge, or to
 check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for example
 `FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <abs>.avi <id> ultimate 1.0 16`. Only the final film for the owner in
 `reports/morning/<date>/` is full size: the same command without `FILM_SIZE=small`, made once, after the last round.
