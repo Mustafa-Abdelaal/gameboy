@@ -374,14 +374,14 @@ func test_save_mid_node_keeps_the_open_shop_and_its_offers() -> void:
 func test_save_round_trip_keeps_weapons_shop_and_equipment() -> void:
 	var a := _run(11)
 	a.enter_item_shop()
-	a.bag.add(_weapon(&"liora_weapon", 2))
-	a.team.board.heroes()[0].weapon = _weapon(&"dax_weapon", 3)
+	a.bag.add(_weapon(&"saber_weapon", 2))
+	a.team.board.heroes()[0].weapon = _weapon(&"madara_weapon", 3)
 	var b := RunState.from_dict(JSON.parse_string(JSON.stringify(a.to_dict())), registry)
 	assert_object(b).is_not_null()
-	assert_str(b.bag.items[0].data.id).is_equal(&"liora_weapon")
+	assert_str(b.bag.items[0].data.id).is_equal(&"saber_weapon")
 	assert_int(b.bag.items[0].rank).is_equal(2)
 	assert_array(b.weapon_shop.to_array()).is_equal(a.weapon_shop.to_array())
-	assert_str(b.team.board.heroes()[0].weapon.data.id).is_equal(&"dax_weapon")
+	assert_str(b.team.board.heroes()[0].weapon.data.id).is_equal(&"madara_weapon")
 	assert_int(b.team.board.heroes()[0].weapon.rank).is_equal(3)
 	# the weapon stream continues the same way
 	assert_str(WeaponShop.draw(config, a._weapon_rng, 0.0).id).is_equal(WeaponShop.draw(config, b._weapon_rng, 0.0).id)
