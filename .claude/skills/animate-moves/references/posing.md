@@ -51,6 +51,9 @@ x in `_pos`).
 
 ## Limits (the linter checks these)
 
+The linter reads recipes only. `tools/anim/clip_check.py <hero>` measures the same limits on every finished clip
+(build scripts, borrowed and joined clips too); `move.sh try` and the ready check run it. Numbers: `move_limits.json` "joints".
+
 | Part | Stay within |
 |---|---|
 | elbow (`LowerArm x`) | -145 to about 5 |
