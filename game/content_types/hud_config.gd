@@ -218,6 +218,13 @@ extends Resource
 @export var toughness_shake_pixels: float
 @export var toughness_shake_waves: float
 ## The key strip's gap to the bottom of the screen.
+## While a move plays the hero cards go `quiet_card_drop` pixels down, the turn rail `quiet_rail_shift`
+## left, both to `quiet_alpha`; seconds to leave and to come back (BattleHud.set_quiet).
+@export var quiet_card_drop: float
+@export var quiet_rail_shift: float
+@export var quiet_alpha: float
+@export var quiet_leave_time: float
+@export var quiet_back_time: float
 @export var strip_bottom: float
 @export var pip_gap: float
 @export var pip_filled_color: Color

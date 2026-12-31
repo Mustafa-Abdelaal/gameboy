@@ -97,7 +97,7 @@ Real character models and animations instead of capsules, using free Mixamo char
 animations (idle, attack, hit, defeat). A skin's `model_scene` already replaces the capsule
 when it is set (`game/battle/combatant_view.gd`), so the first step is importing one Mixamo
 character, making a scene for it, pointing a skin at it, and playing its animations from the
-same events the capsules use now. Log every asset in `docs/assets.md`. See `docs/roadmap.md`.
+same events the capsules use now. Log every asset in `docs/assets/` (rule in `docs/assets.md`). See `docs/roadmap.md`.
 
 ## Not yet checked on Windows
 Everything was verified on Linux with the Linux Godot binary. Running the Windows `Godot.exe`

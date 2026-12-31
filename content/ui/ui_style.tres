@@ -1,6 +1,10 @@
-[gd_resource type="Resource" script_class="UiStyle" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="UiStyle" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://game/ui/ui_style.gd" id="1_style"]
+[ext_resource type="Texture2D" path="res://assets/ui/status/heal_over_time.svg" id="r_hp"]
+[ext_resource type="Texture2D" path="res://assets/ui/status/attack.svg" id="r_attack"]
+[ext_resource type="Texture2D" path="res://assets/ui/status/defense.svg" id="r_defense"]
+[ext_resource type="Texture2D" path="res://assets/ui/status/speed.svg" id="r_speed"]
 
 [resource]
 script = ExtResource("1_style")
@@ -158,6 +162,50 @@ blur_level = 3.5
 blur_spread = 6.0
 blur_mix = 0.45
 first_fade_time = 0.35
+result_word_appear = 0.05
+result_word_grow = 2.0
+result_word_shrink_time = 0.22
+result_word_move_at = 0.65
+result_word_move_time = 0.3
+result_streak_run = 0.18
+result_streak_gone = 0.45
+result_streak_height = 6.0
+result_rows_at_won = 0.85
+result_row_step_won = 0.06
+result_buttons_at = 1.25
+result_rows_at_lost = 0.4
+result_defeat_fade = 0.5
+result_defeat_color = Color(0.72, 0.76, 0.84, 1)
+result_defeat_echo = Color(0.2, 0.23, 0.32, 1)
+result_echo_alpha = 0.75
+defeat_time = 0.8
+defeat_grey = 0.75
+defeat_back = 0.6
+defeat_hud_fade = 0.2
+choice_card_size = Vector2(300, 240)
+choice_gap = 28
+choice_heading_size = 44
+choice_title_size = 26
+choice_text_size = 20
+choice_padding = 16
+choice_picture_size = 76.0
+choice_hp_size = Vector2(230, 10)
+choice_hp_color = Color(0.45, 0.86, 0.58, 1)
+choice_card_color = Color(0.07, 0.085, 0.16, 0.94)
+choice_frame_width = 4
+choice_in_step = 0.05
+choice_in_time = 0.28
+choice_rise = 60.0
+choice_grow = 1.04
+choice_grow_time = 0.12
+choice_bright = 1.15
+choice_dim = 0.45
+choice_reward_icons = Dictionary[String, Texture2D]({
+"hp": ExtResource("r_hp"),
+"attack": ExtResource("r_attack"),
+"defense": ExtResource("r_defense"),
+"speed": ExtResource("r_speed")
+})
 menu_ghost_alpha = 0.06
 menu_name_size = 40
 menu_element_side = 44.0

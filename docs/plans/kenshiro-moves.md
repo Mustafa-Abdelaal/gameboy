@@ -179,7 +179,7 @@ whoever puts a line into the game checks it first, above all that it is really K
 | Spare | the names of two techniques, two more cries, and 悲しい男よ、誰よりも愛深きゆえに ("Sad man, because your love was deeper than anyone's") | `name_hundred_fists.wav`, `name_splitting_wave.wav`, `cry_uwataa_2.wav`, `cry_ata.wav`, `sad_man.wav` | 0.9 to 3.9 s |
 
 A cry has no meaning, so its subtitle is only the sound, "Atatata!". Sources: the slot-machine game "Hokuto no Ken" for PlayStation 2
-(clean, no music), the 1984 anime itself, and a comparison of his actors. Links in `docs/assets.md`. The program could
+(clean, no music), the 1984 anime itself, and a comparison of his actors. Links in `docs/assets/kenshiro.md`. The program could
 not write down the cries, which is normal. For winning and falling no line was found.
 
 ## Build order (one helper each)

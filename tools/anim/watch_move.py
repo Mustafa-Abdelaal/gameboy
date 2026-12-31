@@ -871,7 +871,7 @@ def capture(cid, kind, data, strip=None, frames=(), beats=(), faces_until=0, zer
         args += ["--watch-strip=" + strip, "--watch-frames=" + ",".join("%.2f" % f for f in frames), "--watch-beats=" + "|".join("%d:%d:%s" % b for b in beats)]
     script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 30" -- "$@"'
     p = subprocess.run(["bash", "-c", script, "_"] + args, cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600,
-                       env=dict(os.environ, CAPTURE_RES=os.environ.get("CAPTURE_RES", "640x360")))
+                       env=dict(os.environ, CAPTURE_RES=os.environ.get("CAPTURE_RES", "640x360"), ALLOW_SOFTWARE_FILM="1"))  # tools/heavy.sh sends `build` to the processor
     if not os.path.exists(data) or (strip and not os.path.exists(strip)):
         raise move.Stop("the battle did not run: %s" % " | ".join(x for x in (p.stdout + p.stderr).splitlines() if re.search("watch:|ERROR", x))[:600])
     found = move.read_json(data)

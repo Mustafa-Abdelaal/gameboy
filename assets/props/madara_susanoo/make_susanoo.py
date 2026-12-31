@@ -3,7 +3,7 @@
     BLENDER_BIN=<blender 5.3> tools/blender/run_blender.sh assets/props/madara_susanoo/make_susanoo.py [-- --render]
 
 The body starts from "GEO-body_male_realistic" of Blender's free Human Base Meshes bundle (CC0), read from
-inbox/madara/human_base_meshes/ (docs/assets.md says where to download it). This script widens it, cuts it at the
+inbox/madara/human_base_meshes/ (docs/assets/madara.md says where to download it). This script widens it, cuts it at the
 waist, gives it a second pair of arms and a modelled head, melts all of that into one skin, and lays the glowing
 line drawing on it. It writes assets/props/madara_susanoo/madara_susanoo.glb; make_susanoo_props.gd (beside this
 file) makes the game's scene from it. With --render: clay pictures in trash/madara_review/susanoo/.

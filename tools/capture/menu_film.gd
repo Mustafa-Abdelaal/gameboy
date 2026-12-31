@@ -11,8 +11,9 @@ extends SceneTree
 ##   only with it does a golden battle take the saved squad).
 ## `--fresh=1` uses an empty save of its own: no "Continue", and the owner's squad and choices stay as they are.
 ## `--timing=1` prints every frame whose work took longer than 0.05 s (a freeze); use it without --film.
+## `--do=<frame>:<state>` forces a battle's state: win, lose, reward, replace; fall (the second hero is down);
+## defeat (the squad falls, played as in the game: the moment before the panel and all).
 ## `--dev=0` films with developer mode off (only with --fresh).
-## `--do=<frame>:<state>` forces a battle's state: win, lose, reward, replace.
 ## `CAPTURE_RES=1280x720` in front of the command films in that window size. Other `--name=value` words reach the game as usual.
 ## Frames last their real 1/30 s, so what loads in the background takes as long as in the game.
 
@@ -134,6 +135,19 @@ func _pad_button(button: String, pressed: bool) -> void:
 ## Shows a battle's end, its reward or its replacement question without playing the fight up to there.
 func _force(state: String) -> void:
 	var battle := current_scene
+	if state == "fall":
+		battle.sim.party[1].hp = 0
+		return
+	if state == "defeat":
+		for hero: RefCounted in battle.sim.party:
+			hero.hp = 0
+			battle.views[hero.key].play_defeat()
+		battle.sim.outcome = BattleSim.Outcome.DEFEAT
+		var ended := BattleEvent.new(BattleEvent.Type.BATTLE_ENDED)
+		ended.outcome = BattleSim.Outcome.DEFEAT
+		battle._choosing = false
+		battle._play([ended] as Array[BattleEvent])
+		return
 	battle._generation += 1  # what is still playing stops
 	battle._hide_replacement_prompt()  # an earlier forced question must not stay on top
 	battle._reward_screen.visible = false
@@ -144,7 +158,10 @@ func _force(state: String) -> void:
 			battle.run.enemies_defeated = 6 if won else 3
 			battle._tally.turns = 17
 			battle._tally.total_damage = 48210
-			battle._tally._by_hero[battle.sim.party[0]] = 21544
+			var dealt := [21544, 14210, 8890, 3566]  # tune-ok: made-up damage for the picture
+			for i in mini(battle.sim.party.size(), dealt.size()):
+				if battle.sim.party[i].is_alive():
+					battle._tally._by_hero[battle.sim.party[i]] = dealt[i]
 			for enemy: RefCounted in battle.sim.enemies if won else []:
 				battle.views[enemy.key].visible = false
 			battle._show_fixed_fight_end(won)

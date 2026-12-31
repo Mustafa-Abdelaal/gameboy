@@ -95,4 +95,4 @@ The run's boss node uses one boss of `RunConfig.bosses` (the Hollow Tyrant, `con
   `_apply_support_buffs()` into `Combatant.support_*_share` and a max HP bonus) or a charging skill (`MoveData.charge_source`,
   `charge_per_event`, `charge_needed`). `_execute_move` ends with `_charge_supporters()`, which adds charge from the move's
   events and calls `_fire_support()` once per full bar (events `SUPPORT_CHARGED`, `SUPPORT_FIRED`). Support skills never charge.
-- Details and the UI API: `docs/archive/handoffs/2026-12-12-demo-build.md`. Rules: `docs/adr/0004-supporters-take-no-turns-and-charge-from-events.md`.
+- Details and the UI API: `docs/handoffs/2026-12-12-demo-build.md`. Rules: `docs/adr/0004-supporters-take-no-turns-and-charge-from-events.md`.

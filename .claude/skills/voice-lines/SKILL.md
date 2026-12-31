@@ -71,7 +71,7 @@ tools/godot.sh import
 ```
 
 This trims, levels and saves the files in `assets/audio/<hero>/voice/` and writes `content/audio/mouth/<hero>.tres`.
-Add a row per file to `docs/assets.md` (see Alice's rows).
+Add a row per file to `docs/assets/<hero>.md` (see `docs/assets/alice.md`).
 
 ## 4. Put them in the game
 
@@ -106,7 +106,7 @@ tools/voice/voice.sh <hero> film <film.avi> <out.png> [--at 300,306,312] [--crop
 
 `game/battle/voice_director.gd` speaks them; how often and which wins: `content/presentation/voice_rules.tres`. A new hero needs
 data only. Do all of it for each file, and leave out a moment the hero has no line for (it stays quiet):
-- `assets/audio/<hero>/voice/<hero>_<moment>.wav` (turn start: `_1`, `_2`), Japanese, and its row in `docs/assets.md`.
+- `assets/audio/<hero>/voice/<hero>_<moment>.wav` (turn start: `_1`, `_2`), Japanese, and its row in `docs/assets/<hero>.md`.
 - `content/audio/sounds/<hero>.tres`: a sound with key `<hero>_vo_<moment>`, bus `Voice`, `priority` 1 (so moves and hurts replace it). Its
   sub_resource id starts `moment_`, never `vo_`: `wire` deletes `vo_<hero>_*` blocks that lines.md doesn't name.
 - `content/audio/subtitles/<hero>.tres`: an entry for the same key, the English for each file.

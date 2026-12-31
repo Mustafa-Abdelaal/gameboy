@@ -34,9 +34,9 @@ static var _settings_applied := false
 static var _faded_in := false
 
 var _place: MenuPlace
-var _squad := MenuSquad.new()
+var _squad: MenuSquad  # made in _show_leader(), so a menu that closes at once leaves nothing behind
 var _leader: HeroView
-var _leader_name := HBoxContainer.new()  # element icons and name, bottom right
+@onready var _leader_name: HBoxContainer = %LeaderName  # element icons and name, bottom right
 var _entries: Array[Button] = []
 var _faded: Array[CanvasItem] = []  # what steps back while "Which battle?" is open
 var _fade_tween: Tween
@@ -214,6 +214,7 @@ func _show_leader() -> void:
 			if RosterGrid.is_finished(hero):
 				leader = hero
 				break
+	_squad = MenuSquad.new()
 	add_child(_squad)
 	_squad.setup(_place, squad)
 	_squad.send_away()  # back from team select: only the leader stays
@@ -233,7 +234,6 @@ func _show_leader() -> void:
 
 func _write_name(hero: CharacterData) -> void:
 	var style := UiStyle.get_style()
-	_leader_name = %LeaderName
 	for id in hero.elements:
 		_leader_name.add_child(AttributeBadge.make(id, style.menu_element_side))
 	var label := Label.new()
@@ -247,7 +247,7 @@ func _write_name(hero: CharacterData) -> void:
 func _process(delta: float) -> void:
 	var style := UiStyle.get_style()
 	_on_battle = _on_battle + delta if _start_button.has_focus() else 0.0
-	if _on_battle >= style.squad_ready_wait and _squad.is_inside_tree():
+	if _on_battle >= style.squad_ready_wait and _squad != null:
 		_squad.read()
 	if get_node_or_null("ChoiceBox") != null:
 		return

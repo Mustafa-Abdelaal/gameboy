@@ -589,3 +589,62 @@ func _paint() -> void:
 	ground.set_shader_parameter(&"pool_centre", behind)
 	ground.set_shader_parameter(&"grain", _config.floor_grain)
 	ground.set_shader_parameter(&"far_metres", _config.sky_metres)
+
+
+## The camera takes `spot` seen from `point` (the Collection's close look at a hand) instead of from a place.
+func go_to_point(spot: StringName, point: Vector3, time: float) -> void:
+	var seen: Vector4 = _config.spots[spot]
+	_move_time = time
+	_from = _to if _moved >= 1.0 else _camera_now()
+	_to = Vector4(point.x + seen.x, point.y + seen.y, point.z + seen.z, seen.w)
+	_moved = 0.0 if _move_time > 0.0 else 1.0
+	_aim()
+
+
+## Where the first of `bones` that the model on `place` has is now, or `fallback` from the place itself.
+func bone_point(place: int, bones: Array[StringName], fallback: Vector3) -> Vector3:
+	var model := _stands[place].model
+	if model != null and model.is_inside_tree():
+		var skeletons := model.find_children("*", "Skeleton3D", true, false)
+		if not skeletons.is_empty():
+			var skeleton := skeletons[0] as Skeleton3D
+			for bone in bones:
+				var at := skeleton.find_bone(bone)
+				if at >= 0:
+					return skeleton.global_transform * skeleton.get_bone_global_pose(at).origin
+	return _config.places[place] + fallback
+
+
+## Turns the figure on `place` to `degrees` (0 = facing front).
+func face(place: int, degrees: float, time: float) -> void:
+	var pivot := _stands[place].pivot
+	if pivot.has_meta("turn") and pivot.get_meta("turn") != null:
+		(pivot.get_meta("turn") as Tween).kill()
+	if time <= 0.0 or not is_inside_tree():
+		pivot.rotation_degrees.y = degrees
+		return
+	var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	pivot.set_meta("turn", tween)
+	tween.tween_property(pivot, "rotation_degrees:y", degrees, time)
+
+
+## Plays `clip` once on the figure on `place`, then its idle again. False when the model has no such clip.
+func play_once(place: int, skin: SkinData, clip: StringName) -> bool:
+	var model := _stands[place].model
+	if model == null:
+		return false
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player == null or clip == &"" or not player.has_animation(clip):
+		return false
+	player.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	player.stop()
+	player.play(clip)
+	for old in player.animation_finished.get_connections():
+		if old["callable"].get_method() == &"_clip_over":
+			player.animation_finished.disconnect(old["callable"])
+	player.animation_finished.connect(_clip_over.bind(model, skin), CONNECT_ONE_SHOT)
+	return true
+
+
+func _clip_over(_clip: StringName, model: Node3D, skin: SkinData) -> void:
+	PreviewStage.play_idle(model, skin)

@@ -109,6 +109,20 @@ func _grow(picked: bool) -> void:
 	_grow_tween.tween_method(_set_diameter, _diameter, _base_diameter(picked), _hud.action_grow_time)
 
 
+## The name of the button's key, for the device in use.
+func set_key(key: String) -> void:
+	_badge.text = key
+	_badge.reset_size()
+	_badge.position = Vector2(_diameter, 0) - Vector2(_badge.size.x * 0.8, _badge.size.y * 0.1)  # tune-ok
+
+
+## The aimed ultimate's two keys: the cast key under it, the hero's own in the badge.
+func set_aim_keys(cast_key: String, ult_key: String) -> void:
+	_badge.visible = ult_key != ""
+	set_key(ult_key)
+	_show_detail(cast_key)
+
+
 ## The cast: the button presses in and comes back (the bar fades meanwhile; nothing waits for it).
 func press_in() -> void:
 	if not is_inside_tree():
@@ -173,14 +187,14 @@ func _gui_input(event: InputEvent) -> void:
 		denied_pressed.emit()
 
 
-## The whole move name between the neighbours: one line, or two when it is too long for one. Only a word
-## that is still too wide at the smallest size is cut.
+## The whole move name between the neighbours: one line, at a smaller size if need be, else two (never
+## three). Only a word that is still too wide at the smallest size is cut.
 func _fit_name(text: String) -> void:
 	var font := HudKit.theme_for(_hud).default_font
 	var width := _hud.action_name_width
-	var full := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_font_size).x
+	var small := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _hud.action_small_font_size).x
 	var words := text.split(" ", false)
-	if full <= width or words.size() < 2:  # tune-ok
+	if small <= width or words.size() < 2:  # tune-ok
 		HudKit.fit(_hud, _name, text, _hud.action_font_size, width)
 		_place_label(_name, _diameter)
 		return
@@ -226,12 +240,10 @@ func show_swap(enabled: bool, selected: bool) -> void:
 func show_aim(move: MoveData, cast_key: String, ult_key: String) -> void:
 	skill = move
 	_icon.texture = move.icon
-	_badge.text = ult_key
-	_badge.visible = ult_key != ""
 	var move_name := move.display_name.replace(" (placeholder)", "")
 	_fit_name(move.short_name if move.short_name != "" else move_name)
-	_show_detail(cast_key)
 	tooltip_text = move.description if move.description != "" else move_name
+	set_aim_keys(cast_key, ult_key)
 	_set_diameter(_diameter)
 
 

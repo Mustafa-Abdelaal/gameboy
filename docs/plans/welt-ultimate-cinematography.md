@@ -48,7 +48,7 @@ VFX & Finale [00:09]: A horizontal, lingering neon-magenta energy slash line hov
 Implementation takeaways (owner's notes): hard cuts, not smooth moves, between shots 2, 3, 5 and 6. Swap to a dark void during shots 3 to 7, then cross-fade back to the arena in shot 7 so the slash line and impact happen in the real arena. Additive glow on the magenta strokes (#FF1E8A to white core), a radial pinch and chromatic aberration at about video 5 s, and a short freeze-frame as the diagonal slash cuts the sphere (about video 6 s).
 
 ## Jobs (in order)
-1. Splash art: find Welt's ultimate cut-in or splash art (HSR game files via the `hsr-export` skill first, otherwise online), add it with a row in `docs/assets.md`.
+1. Splash art: find Welt's ultimate cut-in or splash art (HSR game files via the `hsr-export` skill first, otherwise online), add it with a row in `docs/assets/welt.md`.
 2. Shots 2 and 3, the void swap and dust motes (game 1.95 to 4.45 s).
 3. Shots 6 and 7, the arena snap-back, the red slash line over the enemies and its burst (game 8.1 to 11.4 s).
 4. Splash overlay built from the art (blurred dark battle behind, ribbons, shards, gold title on the right third).

@@ -47,7 +47,7 @@ Status values: **done**, **in progress**, **next**, **planned**.
 | 6 Original characters and polish | The owner's own models, art and sound | planned |
 | 7 Friend trial by code | A limited multiplayer: a friend joins with a code to try the game | planned |
 
-The feature lists inside each phase come from the tickets in `docs/archive/wayfinder/tickets/`. Turn order stays speed-based; the reason is `docs/adr/0001-speed-order-turns.md`.
+The feature lists inside each phase come from the tickets in `docs/wayfinder/tickets/`. Turn order stays speed-based; the reason is `docs/adr/0001-speed-order-turns.md`.
 
 ## Phase 0 progress (the old M1)
 - **done**: data types for balance, skills, effects (damage, heal), characters, skins, enemies,
@@ -75,7 +75,7 @@ Phase 4 (the node-map run: rules in `game/run/`, screens in `game/run_ui/`) is b
 - Shop: buying a new hero or a duplicate (star goes up), the heal item, greyed-out cards when you are short on gold or at max star. Rest: the 3 cards.
 - Escape in a run fight, then Give up: should go straight to the main menu.
 - Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop and rest cards have a very faint outline.
-- Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/archive/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
+- Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
 - Balance (gold, prices, enemy growth, boss) is all placeholder in `content/run/run.tres`.
 
 ## Anime VFX pass (built, not yet judged by the owner)
@@ -96,7 +96,7 @@ Phase 2 is built (back row, swapping, assists, five statuses, all on screen) but
 - Statuses: bleed, defense down, shield, attack up and taunt show as chips with stack count and turns; numbers float for bleed ticks and shield hits; taunt limits the target rings.
 - Not seen in screenshots by the builder: the shield chip and number, a defense-down chip, the Marsh Brute, the replacement prompt.
 - The front-row name tags still overlap each other a little, and chips add to that.
-- Every number and move listed under "Placeholders to design" in `docs/archive/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
+- Every number and move listed under "Placeholders to design" in `docs/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
 
 Character pipeline (a new 3D model to a playable skin, one command per step): `docs/pipeline/README.md`.
 Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`; four proof characters (vexa, garrow, zephyra, orrin) exist but are not in the run roster.
