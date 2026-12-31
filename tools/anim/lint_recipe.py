@@ -192,8 +192,19 @@ def words_of(r):
     """The words a key of this recipe may carry: the ease names, and motion.json's feel words when it asks for motion."""
     if not asks_motion(r):
         return EASES
+    return EASES + tuple(w for w in motion_data()["feels"] if w not in EASES)
+
+
+def motion_data():
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "motion.json"), encoding="utf-8") as f:
-        return EASES + tuple(w for w in json.load(f)["feels"] if w not in EASES)
+        return json.load(f)
+
+
+def timing_part(r):
+    """(the part that keeps the typed times, the parts it may name) for a recipe that asks for motion."""
+    data = motion_data()
+    own = r["motion"] if isinstance(r["motion"], dict) else {}
+    return own.get("on_time", data["on_time"]), list(dict(data["order_frames"], **own.get("order_frames", {})))
 
 
 def evaluate(keys, t, interp):
@@ -558,8 +569,15 @@ def spread_fix(keys, at, over):
 
 def check_motion(r, moment, chans, rep):
     if asks_motion(r):
-        rep.add("NOTE", "this recipe asks for \"motion\", which makes its own in-betweens: the speed, sudden-jump, wind-up "
-                "and hold checks do not apply and were not run; look at the strip.")
+        rep.add("WARN", "this recipe asks for \"motion\", which makes its own in-betweens: the speed, sudden-jump, wind-up "
+                "and hold checks do not apply and were not run.", "look at the strip.")
+        on_time, parts = timing_part(r)
+        if on_time not in parts:
+            rep.add("FAIL", "\"motion\": unknown on_time %r." % on_time,
+                    "use one of %s (no R_ or L_ in front)." % ", ".join(parts))
+        elif moment in ATTACKS and on_time == "Chest":
+            rep.add("WARN", "the chest keeps the typed times, so a fist or blade arrives a few frames late.",
+                    "for a blow write \"motion\": {\"on_time\": \"LowerArm\"}.")
         return
     length = float(r["length"])
     eased = any(k[2] for lst in chans.values() for k in lst)

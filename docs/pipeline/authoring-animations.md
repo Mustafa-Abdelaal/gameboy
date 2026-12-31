@@ -190,6 +190,7 @@ pose and settles; a wrist typed as arm angles travels on a curve round the shoul
 - Other numbers for one move only: `"motion": {"order_frames": {"Head": 8}, "hand_curves": false}`.
 - **A blow (punch, kick, swing): write `"motion": {"on_time": "LowerArm"}`.** The part named in `on_time` keeps the typed times. With the
   usual `"Chest"` the fist lands 4 frames (0.07 s) after the hit time you typed; with `"LowerArm"` the body leads and the fist is on time.
+  Write the part with no `R_` or `L_` in front: an unknown name is refused, and the checker warns about an attack left on `"Chest"`.
 - **Two joined-move cases ignore "motion" without any message:** a move made of one single whole clip (there is no change between parts),
   and a change between two parts that stand on the same footprints where one of them borrowed its legs (`"legs"`).
 

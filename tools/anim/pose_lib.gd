@@ -528,6 +528,9 @@ static func validate_recipe(r: Dictionary) -> PackedStringArray:
 	var known := channel_names() + finger_channels()
 	var keys: Dictionary = r.get("keys", {})
 	var words := _words(r)
+	var on_time := Motion.on_time_problem(Motion.of_recipe(r))
+	if on_time != "":
+		bad.append("%s: %s" % [nm, on_time])
 	bad.append_array(HandIk.validate(r, EASES))
 	for ch in keys:
 		if HandIk.is_channel(ch):

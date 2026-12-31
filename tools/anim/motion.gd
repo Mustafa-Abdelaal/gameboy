@@ -32,6 +32,14 @@ static func of_recipe(r: Dictionary) -> Dictionary:
 	return load_data(asked) if asked is Dictionary or (asked is bool and asked) else {}
 
 
+## "" when "on_time" names a part that order_frames lists (or nothing was asked), else what is wrong. A misspelled name
+## would silently count as the hips, and a blow would land late.
+static func on_time_problem(m: Dictionary) -> String:
+	if m.is_empty() or (m["order_frames"] as Dictionary).has(m["on_time"]):
+		return ""
+	return "\"motion\": unknown on_time \"%s\" (valid, with no R_ or L_ in front: %s)" % [m["on_time"], ", ".join((m["order_frames"] as Dictionary).keys())]
+
+
 ## The words a key may carry in a move that asked for motion, besides the old ease names.
 static func feel_words() -> PackedStringArray:
 	var m: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA_FILE))

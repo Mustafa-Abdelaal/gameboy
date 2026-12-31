@@ -196,6 +196,11 @@ func _make() -> int:
 	var model := _rig(model_path)
 	if model == null:
 		return 2
+	var motion: Dictionary = Motion.load_data(spec["motion"]) if spec.get("motion") else {}
+	var on_time := Motion.on_time_problem(motion)
+	if on_time != "":
+		print("PROBLEM FAIL %s" % on_time)
+		return 1
 	var parts: Array = []
 	for p: Dictionary in spec["parts"]:
 		var lib := load(String(p["lib"])) as AnimationLibrary
@@ -238,7 +243,7 @@ func _make() -> int:
 		out = parts[0]["anim"]
 		spans = [[0.0, out.length, out.length]]
 	else:
-		out = _join(parts, spans, spec.get("flow", {}), Motion.load_data(spec["motion"]) if spec.get("motion") else {})
+		out = _join(parts, spans, spec.get("flow", {}), motion)
 		if bool(spec.get("loop", false)):
 			out.loop_mode = Animation.LOOP_LINEAR
 	if spec.has("over"):

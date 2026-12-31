@@ -76,6 +76,17 @@ class LintTest(unittest.TestCase):
         r["keys"]["R_HandPos"] = [[0.5, 0.1, 1.0, 0.3, "heavy"]]
         self.assertIn("does nothing on a hand placed by position", messages(r))
 
+    def test_motion_on_time(self):
+        r = copy.deepcopy(GOOD)
+        r["motion"] = True
+        self.assertIn("arrives a few frames late", messages(r))
+        r["motion"] = {"on_time": "LowerArm"}
+        self.assertNotIn("arrives a few frames late", messages(r))
+        for wrong in ("R_LowerArm", "Fist"):
+            r["motion"] = {"on_time": wrong}
+            self.assertIn("unknown on_time", messages(r))
+            self.assertGreater(lint_recipe.lint(r, "basic").fails, 0)
+
     def test_motion_demo_passes(self):
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "motion_demo.json")
         with open(path, encoding="utf-8") as f:
