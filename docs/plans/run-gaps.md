@@ -69,8 +69,8 @@ Still not reachable by keyboard or gamepad: the cards inside the shop window and
 | Play test with the balance bot | built as a tool that drives a run; not run for this list | `tools/balance_sim.gd` |
 
 Two rules in the code that the spec does not say: the back row needs a hero with an assist move and the
-support slot a hero with a support skill (`RunTeam.can_place`), and an empty front row is filled from
-the bench by itself (`ensure_front_fighter`).
+support slot a hero with a support skill (`RunTeam.can_place`), and a fight with an empty front row is
+refused with "Put at least one hero in the front row".
 
 ## Spec 05: weapons
 

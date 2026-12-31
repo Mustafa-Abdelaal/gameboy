@@ -143,8 +143,24 @@ func test_bonus_slots_are_sold_in_the_item_shop_only_and_stop_at_two() -> void:
 	assert_bool(run.buy_bonus_slot()).is_false()
 	assert_int(run.gold).is_equal(1000)
 	assert_int(run.bonus_team_slots).is_equal(2)
-	var full := _full_team(10, 2)
-	assert_int(full.team.board.heroes().size()).is_equal(config.team_limits[9] + 2)
+
+
+## At level 10 with a full board, each bought bonus place lets exactly one more hero move up from the bench.
+func test_each_bought_bonus_slot_takes_one_more_hero_on_the_board() -> void:
+	var run := _full_team(10)
+	var able := _all_round()
+	run.team.bench.slots[1] = OwnedHero.make(able)
+	run.team.bench.slots[2] = OwnedHero.make(able)
+	run.enter_item_shop()
+	var next := config.team_limits[9]  # the first empty board slot
+	assert_bool(run.move_hero(RunTeam.Place.BENCH, 0, RunTeam.Place.BOARD, next)).is_false()
+	for bench in 2:
+		run.gold = config.bonus_team_slot_price
+		assert_bool(run.buy_bonus_slot()).is_true()
+		assert_bool(run.move_hero(RunTeam.Place.BENCH, bench, RunTeam.Place.BOARD, next)).is_true()
+		next += 1
+		assert_bool(run.move_hero(RunTeam.Place.BENCH, bench + 1, RunTeam.Place.BOARD, next)).is_false()
+	assert_int(run.team.board.heroes().size()).is_equal(config.team_limits[9] + 2)
 
 
 func test_no_fight_without_a_hero_in_the_front_row() -> void:

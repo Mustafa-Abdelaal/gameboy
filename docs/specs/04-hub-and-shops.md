@@ -82,7 +82,7 @@ The numbers are in `content/run/run.tres`:
 
 | Field | Now | Meaning |
 |---|---|---|
-| `team_limits` | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | Heroes allowed at each level. **Open:** 3 plus one per level gives 12 at level 10, the owner wrote 13. Changing this line is the whole change. |
+| `team_limits` | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | Heroes allowed at each level. Settled: 12 at level 10 (3 plus one per level), plus the 2 bought bonus places. |
 | `xp_to_next` | 4, 8, 12, ... 36 | XP from each level to the next (placeholder) |
 | `xp_buy_cost`, `xp_buy_amount` | 4 and 4 | Gold for one press of Buy XP, and the XP it gives (placeholder) |
 | `xp_per_win` | 2 | XP for a won fight, 0 turns it off (placeholder) |
