@@ -26,6 +26,7 @@ func _run() -> void:
 	var problems := ContentValidator.validate(registry.all_resources())
 	problems.append_array(_look_problems(registry))
 	problems.append_array(_menu_place_problems())
+	problems.append_array(_collection_problems())
 	problems.append_array(await _floor_problems(registry))
 	for path in registry.failed_paths:
 		problems.append("could not load %s" % path)
@@ -36,6 +37,14 @@ func _run() -> void:
 	print("validate_content: %d files checked, %d problems" % [
 		registry.all_resources().size() + registry.failed_paths.size(), problems.size()])
 	quit(1 if problems.size() > 0 else 0)
+
+
+## The Collection's shelf and hero page.
+func _collection_problems() -> Array[String]:
+	var c := load(CollectionConfig.PATH) as CollectionConfig
+	if c == null:
+		return ["%s is not a CollectionConfig" % CollectionConfig.PATH]
+	return c.validate()
 
 
 ## The place behind the menus: times above 0, four places to stand, every camera spot.
@@ -52,7 +61,7 @@ func _menu_place_problems() -> Array[String]:
 		out.append("menu_place: needs four places, has %d" % c.places.size())
 	if c.hero_place < 0 or c.hero_place >= c.places.size():
 		out.append("menu_place: hero_place is not one of the places")
-	for spot: StringName in [&"menu", &"pick", &"page", &"line_up"]:
+	for spot: StringName in [&"menu", &"pick", &"page", &"line_up", &"moves", &"weapon"]:
 		if not c.spots.has(spot):
 			out.append("menu_place: no camera spot %s" % spot)
 	return out
@@ -313,7 +322,7 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			var clips := _model_clips(skin)
 			var has_clip := (func(clip: StringName) -> bool: return clips.has(clip)) if skin.model_scene != null else Callable()
 			for p in skin.moment_problems(has_clip) + skin.recover_problems(has_clip) + skin.clip_camera_problems(has_clip) \
-					+ skin.clip_end_problems(has_clip):
+					+ skin.clip_end_problems(has_clip) + skin.ready_pose_problems(has_clip):
 				out.append("skin %s: %s" % [skin.id, p])
 			if has_clip.is_valid():
 				for clip in timeline_clips:

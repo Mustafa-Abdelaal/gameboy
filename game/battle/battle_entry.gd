@@ -84,8 +84,17 @@ func _plan_opening(plan: Tween, lead: float) -> void:
 		if unit.is_party():
 			delay = config.opening_hero_delay + config.opening_hero_stagger * heroes
 			heroes += 1
-		plan.tween_callback(_battle._enter.bind(unit)).set_delay(lead + delay)
+			plan.tween_callback(_hero_enters.bind(unit)).set_delay(lead + delay)
+		else:
+			plan.tween_callback(_battle._enter.bind(unit)).set_delay(lead + delay)
 	plan.tween_callback(announce).set_delay(lead + look.opening_banner_delay)
+
+
+## A hero's entrance starts at once, on the camera's cut to the heroes. A run-in begins behind the hero's place,
+## and the clip switch fade would show him sliding there from where he stood.
+func _hero_enters(unit: Combatant) -> void:
+	_battle._enter(unit)
+	_battle.views[unit.key].cut_to_clip()
 
 
 ## A later wave, or a battle on the run map: the enemies appear under the wave's camera move.

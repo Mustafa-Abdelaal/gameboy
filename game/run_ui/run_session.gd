@@ -52,7 +52,7 @@ static func clear() -> void:
 static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 	var registry := Content.registry
 	var config := registry.run_config()
-	var roster: Array = config.roster.duplicate()
+	var roster: Array = RosterGrid.offered(config.roster)
 	var heroes: Array = []
 	for id in squad_ids:
 		var character := registry.character(StringName(str(id)))
@@ -176,6 +176,6 @@ static func give_demo_weapons() -> void:
 			break
 
 
-## "Name ★★" for a squad list (one star per rank).
+## "Name ●●○○" for a squad list: rank is shown with dots everywhere (stars mean rarity).
 static func hero_text(hero: OwnedHero) -> String:
-	return "%s %s" % [hero.data.display_name, "★".repeat(hero.rank)]
+	return "%s %s" % [hero.data.display_name, HubCard.pips(hero.rank, Content.registry.run_config().max_rank)]

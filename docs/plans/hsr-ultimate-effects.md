@@ -85,7 +85,7 @@ Each slice is one fresh agent for 40 to 60 turns. "Heavy" means it runs Godot, B
 
 **1. Finish Welt's ingredients** (sonnet, heavy)
 - Read: this plan's export section, `tools/hsr/README.md`, `tools/hsr/export_welt_effects.py`, the `hsr-export` skill, `docs/research/results/02-extract-vfx-and-particles.md` finding 3.
-- Do: add `Shader:None`, export the missing block, pack meshes to FBX into `assets/effects/welt/`, and export the 6 effect clips and the timeline (raw and JSON) to `Downloads/hsr/welt/`. Set up the UnityPy venv and decode `*skill03*`, then save `summary.json` as `docs/research/results/02-vfx-decode/skill03_summary.json`. Add rows to `docs/assets.md` and update `tools/hsr/README.md`.
+- Do: add `Shader:None`, export the missing block, pack meshes to FBX into `assets/effects/welt/`, and export the 6 effect clips and the timeline (raw and JSON) to `Downloads/hsr/welt/`. Set up the UnityPy venv and decode `*skill03*`, then save `summary.json` as `docs/research/results/02-vfx-decode/skill03_summary.json`. Add rows to `docs/assets/welt.md` and update `tools/hsr/README.md`.
 - Done when: every texture and mesh named in the ultimate section of `welt-effects-ingredients.md` is in the repo, the decode reports all objects exact, and `tools/verify.sh` passes.
 
 **2. When does each piece start? (timeline probe)** (opus, light, time-boxed)

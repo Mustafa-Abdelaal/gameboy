@@ -31,7 +31,7 @@ def capture(cid, data, strip, frames, labels, first, cols, heads, only=(), pages
     script = 'source tools/lib_capture.sh; capture_run "$(tools/capture_mirror.sh)" "--fixed-fps 60" -- "$@"'
     try:
         p = subprocess.run(["bash", "-c", script, "_"] + args, cwd=ult.ROOT, capture_output=True, text=True, errors="replace", timeout=W["timeout_s"],
-                           env=dict(os.environ, CAPTURE_RES=os.environ.get("CAPTURE_RES", "640x360")))
+                           env=dict(os.environ, CAPTURE_RES=os.environ.get("CAPTURE_RES", "640x360"), ALLOW_SOFTWARE_FILM="1"))  # tools/heavy.sh has no graphics-card route for `ult.sh watch`
     except subprocess.TimeoutExpired:
         raise ult.Stop("the film took more than %d minutes. Fix: run it again when no other Godot runs (the drawing is done by the processor)" % (W["timeout_s"] // 60))
     said = [x for x in (p.stdout + p.stderr).splitlines() if re.search("watch:|ERROR", x)]

@@ -6,29 +6,22 @@
 [ext_resource type="Script" path="res://game/content_types/run_character_row.gd" id="crowS"]
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="enemyS"]
 [ext_resource type="Script" path="res://game/content_types/endless_pool_row.gd" id="rowS"]
-[ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="h_ashbrand"]
-[ext_resource type="Resource" path="res://content/characters/liora.tres" id="h_liora"]
-[ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="h_tamsin"]
-[ext_resource type="Resource" path="res://content/characters/welt.tres" id="h_welt"]
-[ext_resource type="Resource" path="res://content/characters/archer.tres" id="h_archer"]
-[ext_resource type="Resource" path="res://content/characters/brann.tres" id="h_brann"]
-[ext_resource type="Resource" path="res://content/characters/dax.tres" id="h_dax"]
-[ext_resource type="Resource" path="res://content/characters/mora.tres" id="h_mora"]
-[ext_resource type="Resource" path="res://content/characters/ashbrand.tres" id="c_ashbrand"]
-[ext_resource type="Resource" path="res://content/characters/brann.tres" id="c_brann"]
-[ext_resource type="Resource" path="res://content/characters/dax.tres" id="c_dax"]
-[ext_resource type="Resource" path="res://content/characters/garrow.tres" id="c_garrow"]
 [ext_resource type="Resource" path="res://content/characters/kiana.tres" id="c_kiana"]
 [ext_resource type="Resource" path="res://content/characters/welt.tres" id="c_welt"]
 [ext_resource type="Resource" path="res://content/characters/archer.tres" id="c_archer"]
 [ext_resource type="Resource" path="res://content/characters/mydei.tres" id="c_mydei"]
 [ext_resource type="Resource" path="res://content/characters/saber.tres" id="c_saber"]
-[ext_resource type="Resource" path="res://content/characters/liora.tres" id="c_liora"]
-[ext_resource type="Resource" path="res://content/characters/mora.tres" id="c_mora"]
-[ext_resource type="Resource" path="res://content/characters/orrin.tres" id="c_orrin"]
-[ext_resource type="Resource" path="res://content/characters/tamsin.tres" id="c_tamsin"]
-[ext_resource type="Resource" path="res://content/characters/vexa.tres" id="c_vexa"]
-[ext_resource type="Resource" path="res://content/characters/zephyra.tres" id="c_zephyra"]
+[ext_resource type="Resource" path="res://content/characters/alice.tres" id="c_alice"]
+[ext_resource type="Resource" path="res://content/characters/madara.tres" id="c_madara"]
+[ext_resource type="Resource" path="res://content/characters/phainon.tres" id="c_phainon"]
+[ext_resource type="Resource" path="res://content/characters/raiden_mei.tres" id="c_raiden_mei"]
+[ext_resource type="Resource" path="res://content/characters/gilgamesh.tres" id="c_gilgamesh"]
+[ext_resource type="Resource" path="res://content/characters/gintoki.tres" id="c_gintoki"]
+[ext_resource type="Resource" path="res://content/characters/jotaro.tres" id="c_jotaro"]
+[ext_resource type="Resource" path="res://content/characters/kenshiro.tres" id="c_kenshiro"]
+[ext_resource type="Resource" path="res://content/characters/mash.tres" id="c_mash"]
+[ext_resource type="Resource" path="res://content/characters/shirou.tres" id="c_shirou"]
+[ext_resource type="Resource" path="res://content/characters/sonic.tres" id="c_sonic"]
 [ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="e_mire_gnawer"]
 [ext_resource type="Resource" path="res://content/enemies/hollow_sentinel.tres" id="e_hollow_sentinel"]
 [ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="e_bog_spitter"]
@@ -43,21 +36,22 @@
 [ext_resource type="Resource" path="res://content/stages/ember_wastes.tres" id="st_ember_wastes"]
 [ext_resource type="Resource" path="res://content/stages/boss_arena.tres" id="st_boss_arena"]
 
-[ext_resource type="Resource" path="res://content/weapons/ashbrand_weapon.tres" id="w_ashbrand"]
-[ext_resource type="Resource" path="res://content/weapons/brann_weapon.tres" id="w_brann"]
-[ext_resource type="Resource" path="res://content/weapons/dax_weapon.tres" id="w_dax"]
-[ext_resource type="Resource" path="res://content/weapons/garrow_weapon.tres" id="w_garrow"]
 [ext_resource type="Resource" path="res://content/weapons/kiana_weapon.tres" id="w_kiana"]
 [ext_resource type="Resource" path="res://content/weapons/welt_weapon.tres" id="w_welt"]
 [ext_resource type="Resource" path="res://content/weapons/archer_weapon.tres" id="w_archer"]
 [ext_resource type="Resource" path="res://content/weapons/mydei_weapon.tres" id="w_mydei"]
 [ext_resource type="Resource" path="res://content/weapons/saber_weapon.tres" id="w_saber"]
-[ext_resource type="Resource" path="res://content/weapons/liora_weapon.tres" id="w_liora"]
-[ext_resource type="Resource" path="res://content/weapons/mora_weapon.tres" id="w_mora"]
-[ext_resource type="Resource" path="res://content/weapons/orrin_weapon.tres" id="w_orrin"]
-[ext_resource type="Resource" path="res://content/weapons/tamsin_weapon.tres" id="w_tamsin"]
-[ext_resource type="Resource" path="res://content/weapons/vexa_weapon.tres" id="w_vexa"]
-[ext_resource type="Resource" path="res://content/weapons/zephyra_weapon.tres" id="w_zephyra"]
+[ext_resource type="Resource" path="res://content/weapons/alice_weapon.tres" id="w_alice"]
+[ext_resource type="Resource" path="res://content/weapons/madara_weapon.tres" id="w_madara"]
+[ext_resource type="Resource" path="res://content/weapons/phainon_weapon.tres" id="w_phainon"]
+[ext_resource type="Resource" path="res://content/weapons/raiden_mei_weapon.tres" id="w_raiden_mei"]
+[ext_resource type="Resource" path="res://content/weapons/gilgamesh_weapon.tres" id="w_gilgamesh"]
+[ext_resource type="Resource" path="res://content/weapons/gintoki_weapon.tres" id="w_gintoki"]
+[ext_resource type="Resource" path="res://content/weapons/jotaro_weapon.tres" id="w_jotaro"]
+[ext_resource type="Resource" path="res://content/weapons/kenshiro_weapon.tres" id="w_kenshiro"]
+[ext_resource type="Resource" path="res://content/weapons/mash_weapon.tres" id="w_mash"]
+[ext_resource type="Resource" path="res://content/weapons/shirou_weapon.tres" id="w_shirou"]
+[ext_resource type="Resource" path="res://content/weapons/sonic_weapon.tres" id="w_sonic"]
 [ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="weaponS"]
 
 [sub_resource type="Resource" id="d_short"]
@@ -80,57 +74,13 @@ display_name = "Long"
 node_count = 30
 unlock_requires = &"normal"
 
-[sub_resource type="Resource" id="rc_ashbrand"]
-script = ExtResource("crowS")
-character = ExtResource("c_ashbrand")
-rarity = 1
-price = 1
-max_hp = 950
-attack = 150
-defense = 60
-speed = 105
-max_energy = 120
-
-[sub_resource type="Resource" id="rc_brann"]
-script = ExtResource("crowS")
-character = ExtResource("c_brann")
-rarity = 1
-price = 1
-max_hp = 1500
-attack = 120
-defense = 120
-speed = 80
-max_energy = 140
-
-[sub_resource type="Resource" id="rc_dax"]
-script = ExtResource("crowS")
-character = ExtResource("c_dax")
-rarity = 1
-price = 1
-max_hp = 700
-attack = 160
-defense = 40
-speed = 110
-max_energy = 100
-
-[sub_resource type="Resource" id="rc_garrow"]
-script = ExtResource("crowS")
-character = ExtResource("c_garrow")
-rarity = 1
-price = 1
-max_hp = 1400
-attack = 90
-defense = 110
-speed = 85
-max_energy = 120
-
 [sub_resource type="Resource" id="rc_kiana"]
 script = ExtResource("crowS")
 character = ExtResource("c_kiana")
 rarity = 3
 price = 3
-max_hp = 1600
-attack = 220
+max_hp = 2000
+attack = 300
 defense = 45
 speed = 130
 max_energy = 100
@@ -179,71 +129,126 @@ defense = 55
 speed = 100
 max_energy = 120
 
-[sub_resource type="Resource" id="rc_liora"]
+[sub_resource type="Resource" id="rc_alice"]
 script = ExtResource("crowS")
-character = ExtResource("c_liora")
-rarity = 1
-price = 1
-max_hp = 1050
-attack = 100
-defense = 70
-speed = 100
-max_energy = 100
-
-[sub_resource type="Resource" id="rc_mora"]
-script = ExtResource("crowS")
-character = ExtResource("c_mora")
-rarity = 1
-price = 1
-max_hp = 1000
-attack = 130
-defense = 65
-speed = 98
-max_energy = 110
-
-[sub_resource type="Resource" id="rc_orrin"]
-script = ExtResource("crowS")
-character = ExtResource("c_orrin")
-rarity = 1
-price = 1
-max_hp = 850
-attack = 100
-defense = 60
-speed = 100
-max_energy = 119
-
-[sub_resource type="Resource" id="rc_tamsin"]
-script = ExtResource("crowS")
-character = ExtResource("c_tamsin")
-rarity = 1
-price = 1
-max_hp = 800
-attack = 110
-defense = 45
-speed = 130
-max_energy = 100
-
-[sub_resource type="Resource" id="rc_vexa"]
-script = ExtResource("crowS")
-character = ExtResource("c_vexa")
+character = ExtResource("c_alice")
 rarity = 1
 price = 1
 max_hp = 900
-attack = 140
+attack = 150
 defense = 55
-speed = 108
-max_energy = 108
+speed = 100
+max_energy = 120
 
-[sub_resource type="Resource" id="rc_zephyra"]
+[sub_resource type="Resource" id="rc_madara"]
 script = ExtResource("crowS")
-character = ExtResource("c_zephyra")
+character = ExtResource("c_madara")
 rarity = 1
 price = 1
-max_hp = 620
-attack = 175
-defense = 30
-speed = 125
-max_energy = 130
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_phainon"]
+script = ExtResource("crowS")
+character = ExtResource("c_phainon")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_raiden_mei"]
+script = ExtResource("crowS")
+character = ExtResource("c_raiden_mei")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_gilgamesh"]
+script = ExtResource("crowS")
+character = ExtResource("c_gilgamesh")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_gintoki"]
+script = ExtResource("crowS")
+character = ExtResource("c_gintoki")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_jotaro"]
+script = ExtResource("crowS")
+character = ExtResource("c_jotaro")
+rarity = 1
+price = 1
+max_hp = 920
+attack = 150
+defense = 60
+speed = 99
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_kenshiro"]
+script = ExtResource("crowS")
+character = ExtResource("c_kenshiro")
+rarity = 1
+price = 1
+max_hp = 940
+attack = 145
+defense = 60
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_mash"]
+script = ExtResource("crowS")
+character = ExtResource("c_mash")
+rarity = 1
+price = 1
+max_hp = 1000
+attack = 105
+defense = 100
+speed = 95
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_shirou"]
+script = ExtResource("crowS")
+character = ExtResource("c_shirou")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_sonic"]
+script = ExtResource("crowS")
+character = ExtResource("c_sonic")
+rarity = 1
+price = 1
+max_hp = 800
+attack = 150
+defense = 45
+speed = 130
+max_energy = 120
 
 [sub_resource type="Resource" id="row_mire_gnawer"]
 script = ExtResource("rowS")
@@ -272,9 +277,9 @@ weight = 1.0
 [resource]
 script = ExtResource("cfg")
 id = &"run"
-roster = Array[ExtResource("charS")]([ExtResource("h_ashbrand"), ExtResource("h_liora"), ExtResource("h_tamsin"), ExtResource("h_brann"), ExtResource("h_dax"), ExtResource("h_mora"), ExtResource("h_welt")])
+roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt"), ExtResource("c_alice"), ExtResource("c_madara"), ExtResource("c_phainon"), ExtResource("c_raiden_mei"), ExtResource("c_gilgamesh"), ExtResource("c_gintoki"), ExtResource("c_jotaro"), ExtResource("c_kenshiro"), ExtResource("c_mash"), ExtResource("c_shirou"), ExtResource("c_sonic")])
 difficulties = Array[ExtResource("diffS")]([SubResource("d_short"), SubResource("d_normal"), SubResource("d_long")])
-characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_ashbrand"), SubResource("rc_brann"), SubResource("rc_dax"), SubResource("rc_garrow"), SubResource("rc_kiana"), SubResource("rc_liora"), SubResource("rc_mora"), SubResource("rc_mydei"), SubResource("rc_orrin"), SubResource("rc_saber"), SubResource("rc_tamsin"), SubResource("rc_vexa"), SubResource("rc_welt"), SubResource("rc_zephyra")])
+characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt"), SubResource("rc_alice"), SubResource("rc_madara"), SubResource("rc_phainon"), SubResource("rc_raiden_mei"), SubResource("rc_gilgamesh"), SubResource("rc_gintoki"), SubResource("rc_jotaro"), SubResource("rc_kenshiro"), SubResource("rc_mash"), SubResource("rc_shirou"), SubResource("rc_sonic")])
 layer_min = 2
 layer_max = 3
 weight_easy = 4.0
@@ -320,7 +325,7 @@ boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_mire_gnawer"), SubResource("row_hollow_sentinel"), SubResource("row_bog_spitter"), SubResource("row_marsh_brute")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
-weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_mydei"), ExtResource("w_orrin"), ExtResource("w_saber"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra")])
+weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_kiana"), ExtResource("w_mydei"), ExtResource("w_saber"), ExtResource("w_welt"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic")])
 weapon_drops_per_node = 1
 weapon_rarity_weights = Array[float]([60.0, 30.0, 10.0])
 weapon_prices = Array[int]([4, 8, 15])

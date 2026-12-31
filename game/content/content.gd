@@ -26,4 +26,5 @@ func reload() -> void:
 	AttributeIcons.forget()
 	UiStyle.forget()
 	MenuPlaceConfig.forget()
+	CollectionConfig.forget()
 	reloaded.emit()

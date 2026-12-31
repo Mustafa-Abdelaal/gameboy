@@ -46,7 +46,10 @@
     "Ani_MazeAttack01": false,
     "Ani_MazeSkill01": false,
     "Ani_Skill01_Ready": false,
-    "Ani_Die": true
+    "Ani_Die": true,
+    "Ani_Skill01toSkill02": false,
+    "Ani_Skill02_Ready_Loop": false,
+    "Ani_Skill02toSkill01": false
   },
   "trim": {
     "Ani_Hit_H": "0.05,2.33",
@@ -124,7 +127,7 @@
     "Ani_MazeAttack01"
   ],
   "borrowed_moments": {
-    "entrance": "Ani_Skill01_Ready (no Star Rail entrance clip exported)",
+    "entrance": "Run_In (stock jog and a hand-made stop, pipeline/welt/run_in.gd; Star Rail's run clips hold no body)",
     "victory": "Ani_TeamStandBy (no Star Rail victory clip exported)"
   }
 }

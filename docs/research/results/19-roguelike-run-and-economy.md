@@ -283,7 +283,7 @@ All read 2026-12-14 unless noted. Repo paths are at `main` `5069d6d`.
 - [S4] `tools/balance_sim.gd` (`_hub` lines 218 to 250, `_pick_starting_squad`, `_smart_node`). https://github.com/Mustafa-Abdelaal/gameboy/blob/main/tools/balance_sim.gd
 - [S5] `docs/testing.md`, balance log 2026-12-12 (30 runs, seed 1). https://github.com/Mustafa-Abdelaal/gameboy/blob/main/docs/testing.md
 - [S6] `content/meta/meta.tres` (`starting_roster`) and `game/run_ui/run_squad_pick.gd`. https://github.com/Mustafa-Abdelaal/gameboy/tree/main/content/meta
-- [S7] `docs/STATE.md`, `docs/roadmap.md`, `docs/product/vision.md`, `docs/archive/specs/02-run.md`, `03-meta.md`, `04-hub-and-shops.md`, `docs/wayfinder/map.md`. https://github.com/Mustafa-Abdelaal/gameboy/tree/main/docs
+- [S7] `docs/STATE.md`, `docs/roadmap.md`, `docs/product/vision.md`, `docs/specs/02-run.md`, `03-meta.md`, `04-hub-and-shops.md`, `docs/wayfinder/map.md`. https://github.com/Mustafa-Abdelaal/gameboy/tree/main/docs
 - [S8] `docs/art/target.md` (pace budget, lines 48 to 55). https://github.com/Mustafa-Abdelaal/gameboy/blob/main/docs/art/target.md
 - [S9] `docs/research/results/15-enemy-design.md` (sections 5 and 8). https://github.com/Mustafa-Abdelaal/gameboy/blob/main/docs/research/results/15-enemy-design.md
 - [S10] My scratch model, run 2026-12-14 with Python 3 on a cloud Linux machine: [`19-run-economy-model.py`](19-run-economy-model.py), 4000 maps and 1000 economy runs per case.

@@ -28,6 +28,8 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
 1. `<id>` = short lowercase name (the owner's, or the file name). Run `tools/pipeline.sh status <id>`.
    If it says the character does not exist: `tools/pipeline.sh init <id> <model file>`, then `status` again.
    `.obj` files are fine: `init` converts them to a `.glb` in `inbox/<id>/` and keeps the colors (textures).
+   A `.dae` file (an older 3D format) must be made into a `.glb` first: `init` can't read it, and going through Godot put the bones
+   in the wrong places. Converters to copy: `inbox/madara/dae_to_glb.py` (one mesh) and `pipeline/kenshiro/convert_source_model.py`.
 2. Run `tools/pipeline.sh all <id>`. Read the output. It runs every scripted step and prints "Next:" or "STOP".
 3. Look at what `inspect` found: read the PNGs in `pipeline/<id>/work/inspect_renders/` (Read tool) and
    `pipeline/<id>/work/inspect.json` field `verdict`. Warnings like "pieces stick out behind the body" are normal for hair/cloaks.
@@ -95,8 +97,9 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
 
 11. Several looks of one character in one inbox folder (e.g. `Sonic.FBX`, `SuperSonic.FBX`, `SonicShadow.FBX`): run the whole
    pipeline once for the base look, then `tools/pipeline.sh add-skin <id> <skin_name> <file>` for each other look (see
-   docs/pipeline/README.md "Adding another look"). Pass on its bone-mismatch warning to the owner. Ball forms and face-part
-   files are NOT skins: do not add them.
+   docs/pipeline/README.md "Adding another look"). A skin is a colour swap on the same skeleton (the bones that move the model), so no
+   animation breaks. `add-skin` does not refuse another skeleton, it only warns and still registers it: on that warning, never make the
+   game use that skin, and tell the owner. Ball forms and face-part files are NOT skins: do not add them.
 
 ## One command for any model
 
@@ -125,7 +128,8 @@ For a finished model (also a Star Rail one), in this order:
 
 1. `tools/anim/ready_check.sh <id> --moves`. Every `MISSING required` line prints its own fix. Set the choices in
    `pipeline/<id>/hero.json` (look at the head before `face_can_show`).
-2. The skills `describe-move` (strong model), `animate-moves`, `animate-ultimate`, then `voice-lines`.
+2. Before any move is built, list the hero's animation files (step 1 of `animate-moves`), so a real one is not passed over.
+3. The skills `describe-move` (strong model), `animate-moves`, `animate-ultimate`, then `voice-lines`.
 
 ## Escalate (return a short report asking for Sonnet) when
 the bone map looks wrong and you cannot tell why, the same step fails twice, `qa` has FAIL lines that remain after the facing check (step 3) and the skinning check (step 7), or the sheets still show a broken body after those fixes.

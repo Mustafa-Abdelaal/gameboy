@@ -19,6 +19,10 @@ class Stand:
 	var covered: Array = []  # [mesh, its own overlay]
 	var going := false  # the old one is turning to light
 	var share := 0.0  # how much of a figure of light, 1 = all
+	var leaving := 0.0  # seconds until the one who was sent away is gone
+	var leave_for := 1.0  # how long that takes
+	var fade_for := 1.0  # how long the light takes to fall off
+	var ring: Node3D  # the circle of an empty place
 
 
 static var _instance: MenuPlace
@@ -33,6 +37,9 @@ var _rim := DirectionalLight3D.new()
 var _word := Label3D.new()  # the big faint word, behind the heroes (GhostWord feeds it)
 var _word_owner: Node
 var _stands: Array[Stand] = []
+var _solo := -1  # only the hero on this place is drawn
+var _pool_from := Vector3.ZERO  # the light on the floor goes with the camera
+var _pool_to := Vector3.ZERO
 var _screen: Node
 var _orphaned := 0
 var _awake := false
@@ -128,6 +135,9 @@ func _build_world() -> void:
 		stand.shadow.position = at + Vector3(0.0, 0.004, 0.0)  # tune-ok: just over the floor
 		stand.shadow.visible = false
 		_viewport.add_child(stand.shadow)
+		stand.ring = _ring_node()
+		stand.ring.position = at + Vector3(0.0, 0.008, 0.0)  # tune-ok: just over the shadow
+		_viewport.add_child(stand.ring)
 		_stands.append(stand)
 
 
@@ -164,6 +174,60 @@ func _shadow_mesh() -> PlaneMesh:
 	return plane
 
 
+## The thin circle with a plus that marks an empty place.
+func _ring_node() -> Node3D:
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.albedo_color = _config.ring_color
+	var torus := TorusMesh.new()
+	torus.outer_radius = _config.ring_metres / 2.0  # tune-ok
+	torus.inner_radius = torus.outer_radius - _config.ring_line_metres
+	var out := Node3D.new()
+	var meshes: Array[Mesh] = [torus]
+	var arm := _config.ring_metres / 4.0  # tune-ok: the plus is half as wide as the circle
+	for size: Vector3 in [Vector3(arm, 0.002, _config.ring_line_metres), Vector3(_config.ring_line_metres, 0.002, arm)]:
+		var bar := BoxMesh.new()
+		bar.size = size
+		meshes.append(bar)
+	for mesh in meshes:
+		var node := MeshInstance3D.new()
+		node.mesh = mesh
+		node.material_override = material
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		out.add_child(node)
+	out.visible = false
+	return out
+
+
+func set_ring(place: int, on: bool) -> void:
+	_stands[place].ring.visible = on
+
+
+## Only the hero on `place` is drawn; -1 draws everyone.
+func solo(place: int) -> void:
+	_solo = place
+	for i in _stands.size():
+		var stand := _stands[i]
+		stand.pivot.visible = place < 0 or i == place
+		stand.shadow.visible = stand.pivot.visible and stand.model != null
+
+
+## Where a point of the place is on the screen.
+func screen_point(world: Vector3) -> Vector2:
+	return _camera.unproject_position(world) if _camera.is_inside_tree() else Vector2.ZERO
+
+
+## The hero on `place` lights up and gets their colours back in `time` seconds.
+func flash(place: int, time: float) -> void:
+	var stand := _stands[place]
+	if stand.model == null or stand.going or stand.leaving > 0.0 or not SaveStore.flashes_on():
+		return
+	stand.fade_for = time
+	stand.share = 1.0
+	_cover(stand)
+
+
 ## `screen` shows the place from `spot`, looking at the hero's place. The camera moves there, or is there at
 ## once when the place was resting. When the screen leaves and no other claims it, the place rests.
 func claim(screen: Node, spot: StringName, place: int) -> void:
@@ -182,6 +246,11 @@ func claim(screen: Node, spot: StringName, place: int) -> void:
 		set_process(true)
 	_dim = 1.0
 	_dim_to = 1.0
+	for i in _stands.size():
+		if not _stands[i].pivot.visible:
+			clear(i)  # out of sight on the screen before: must not pop back
+		_stands[i].ring.visible = false
+	solo(-1)
 	_container.modulate = Color.WHITE
 	go_to(spot, place, time)
 
@@ -198,6 +267,10 @@ func go_to(spot: StringName, place: int, time := -1.0) -> void:
 	_move_time = time if time >= 0.0 else _config.go_time
 	_from = _to if _moved >= 1.0 else _camera_now()
 	_to = goal
+	_pool_from = _pool_to
+	_pool_to = at
+	if _move_time <= 0.0:
+		_pool_from = at
 	_moved = 0.0 if _move_time > 0.0 else 1.0
 	_aim()
 
@@ -240,6 +313,8 @@ func _wanted_key(stand: Stand) -> String:
 ## frame the new one comes. With flashes off in Options they change places in one frame.
 func put(place: int, model: Node3D, skin: SkinData, key: String) -> void:
 	var stand := _stands[place]
+	if stand.leaving > 0.0:
+		clear(place)
 	if _wanted_key(stand) == key:
 		model.free()
 		return
@@ -270,7 +345,25 @@ func clear(place: int) -> void:
 	stand.key = ""
 	stand.going = false
 	stand.share = 0.0
+	stand.leaving = 0.0
 	stand.shadow.visible = false
+	for pair: Array in stand.covered:
+		pair[0].transparency = 0.0
+
+
+## The one on `place` turns to light and is gone after `time` seconds. With flashes off, at once.
+func dismiss(place: int, time: float) -> void:
+	var stand := _stands[place]
+	_drop_next(stand)
+	if stand.model == null or time <= 0.0 or not SaveStore.flashes_on():
+		clear(place)
+		return
+	stand.going = false
+	stand.share = 1.0
+	_cover(stand)
+	stand.key = ""
+	stand.leaving = time
+	stand.leave_for = time
 
 
 func turn(place: int, degrees: float) -> void:
@@ -357,11 +450,12 @@ func _swap(stand: Stand, next: Dictionary) -> void:
 	if model.get_parent() == null:
 		stand.pivot.add_child(model)
 	model.visible = true
-	stand.shadow.visible = true
+	stand.shadow.visible = stand.pivot.visible
 	PreviewStage.play_idle(model, skin)  # takes the pose at once: no stretched arms
 	if not model.is_inside_tree():
 		model.tree_entered.connect(PreviewStage.play_idle.bind(model, skin), CONNECT_ONE_SHOT)
 	if SaveStore.flashes_on():
+		stand.fade_for = _config.figure_fade_time
 		stand.share = 1.0
 		_cover(stand)
 
@@ -410,7 +504,19 @@ func _process(delta: float) -> void:
 		_dim = move_toward(_dim, _dim_to, delta / UiStyle.get_style().hover_time)
 		_container.modulate = Color(_dim, _dim, _dim)
 	for stand in _stands:
-		_step_figure(stand, delta)
+		if stand.leaving > 0.0:
+			_step_leaving(stand, delta)
+		else:
+			_step_figure(stand, delta)
+
+
+func _step_leaving(stand: Stand, delta: float) -> void:
+	stand.leaving -= delta
+	if stand.leaving <= 0.0:
+		clear(_stands.find(stand))
+		return
+	for pair: Array in stand.covered:
+		(pair[0] as MeshInstance3D).transparency = 1.0 - stand.leaving / stand.leave_for
 
 
 func _step_figure(stand: Stand, delta: float) -> void:
@@ -422,7 +528,7 @@ func _step_figure(stand: Stand, delta: float) -> void:
 		if stand.share >= 1.0 and not stand.next.is_empty():
 			_swap(stand, stand.next)
 		return
-	stand.share = maxf(stand.share - delta / _config.figure_fade_time, 0.0)
+	stand.share = maxf(stand.share - delta / stand.fade_for, 0.0)
 	if stand.share <= 0.0:
 		_uncover(stand)
 		return
@@ -470,7 +576,8 @@ func _paint() -> void:
 	var ground := _ground.material_override as ShaderMaterial
 	var pool := _tint * _config.pool_share
 	pool.a = 1.0
-	var behind := _config.places[_config.hero_place] - Vector3(0.0, 0.0, _config.pool_behind)
+	var left := 1.0 - _moved
+	var behind := _pool_from.lerp(_pool_to, 1.0 - left * left * left) - Vector3(0.0, 0.0, _config.pool_behind)
 	var floor_color := _config.floor_color + _tint * _config.floor_tint_share
 	floor_color.a = 1.0
 	ground.set_shader_parameter(&"color_ground", floor_color)
@@ -482,3 +589,62 @@ func _paint() -> void:
 	ground.set_shader_parameter(&"pool_centre", behind)
 	ground.set_shader_parameter(&"grain", _config.floor_grain)
 	ground.set_shader_parameter(&"far_metres", _config.sky_metres)
+
+
+## The camera takes `spot` seen from `point` (the Collection's close look at a hand) instead of from a place.
+func go_to_point(spot: StringName, point: Vector3, time: float) -> void:
+	var seen: Vector4 = _config.spots[spot]
+	_move_time = time
+	_from = _to if _moved >= 1.0 else _camera_now()
+	_to = Vector4(point.x + seen.x, point.y + seen.y, point.z + seen.z, seen.w)
+	_moved = 0.0 if _move_time > 0.0 else 1.0
+	_aim()
+
+
+## Where the first of `bones` that the model on `place` has is now, or `fallback` from the place itself.
+func bone_point(place: int, bones: Array[StringName], fallback: Vector3) -> Vector3:
+	var model := _stands[place].model
+	if model != null and model.is_inside_tree():
+		var skeletons := model.find_children("*", "Skeleton3D", true, false)
+		if not skeletons.is_empty():
+			var skeleton := skeletons[0] as Skeleton3D
+			for bone in bones:
+				var at := skeleton.find_bone(bone)
+				if at >= 0:
+					return skeleton.global_transform * skeleton.get_bone_global_pose(at).origin
+	return _config.places[place] + fallback
+
+
+## Turns the figure on `place` to `degrees` (0 = facing front).
+func face(place: int, degrees: float, time: float) -> void:
+	var pivot := _stands[place].pivot
+	if pivot.has_meta("turn") and pivot.get_meta("turn") != null:
+		(pivot.get_meta("turn") as Tween).kill()
+	if time <= 0.0 or not is_inside_tree():
+		pivot.rotation_degrees.y = degrees
+		return
+	var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	pivot.set_meta("turn", tween)
+	tween.tween_property(pivot, "rotation_degrees:y", degrees, time)
+
+
+## Plays `clip` once on the figure on `place`, then its idle again. False when the model has no such clip.
+func play_once(place: int, skin: SkinData, clip: StringName) -> bool:
+	var model := _stands[place].model
+	if model == null:
+		return false
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player == null or clip == &"" or not player.has_animation(clip):
+		return false
+	player.get_animation(clip).loop_mode = Animation.LOOP_NONE
+	player.stop()
+	player.play(clip)
+	for old in player.animation_finished.get_connections():
+		if old["callable"].get_method() == &"_clip_over":
+			player.animation_finished.disconnect(old["callable"])
+	player.animation_finished.connect(_clip_over.bind(model, skin), CONNECT_ONE_SHOT)
+	return true
+
+
+func _clip_over(_clip: StringName, model: Node3D, skin: SkinData) -> void:
+	PreviewStage.play_idle(model, skin)

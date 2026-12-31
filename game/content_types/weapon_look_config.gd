@@ -1,7 +1,8 @@
 class_name WeaponLookConfig
 extends Resource
-## The placeholder weapon looks for the hand of a hero (hub board and battle): one WeaponClassLook per
-## weapon class, plus the rank glint. One file: content/presentation/weapon_looks.tres.
+## Stand-in shapes for the run weapon in a hero's hand (hub board and battle): at most one WeaponClassLook
+## per weapon class, plus the rank glint. A class with no look draws nothing, so the hero keeps their own
+## weapon model (what ships: every run hero brings their real one). One file: content/presentation/weapon_looks.tres.
 
 @export var id: StringName
 @export var looks: Array[WeaponClassLook] = []
@@ -23,9 +24,7 @@ func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
 	for cls in WeaponData.CLASSES:
 		var look := look_for(cls)
-		if look == null:
-			problems.append("weapon_looks: no look for class %s" % cls)
-		else:
+		if look != null:
 			var p := look.validate()
 			if not p.is_empty():
 				problems.append("weapon_looks %s: %s" % [cls, p])

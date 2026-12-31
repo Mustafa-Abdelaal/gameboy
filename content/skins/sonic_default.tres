@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/sonic/sonic_model.tscn" id="m"]
 
 [ext_resource type="Script" path="res://game/content_types/idle_variation.gd" id="idle_var"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/sonic_default.png" id="portrait"]
 
 [sub_resource type="Resource" id="idle_impatient"]
 script = ExtResource("idle_var")
@@ -29,5 +30,8 @@ move_anims = {
 &"sonic_basic": [&"custom/HomingAttack"],
 &"sonic_light": [&"custom/BoostRun"],
 &"sonic_heavy": [&"custom/SpinDash"],
-&"sonic_ultimate": [&"custom/SonicVictory"]
+&"sonic_ultimate": [&"custom/SonicVictory"],
+&"sonic_signature": [&"custom/BoostRun"]
 }
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.2, 0.2, 0.6, 0.55)

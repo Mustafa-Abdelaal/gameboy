@@ -12,8 +12,8 @@ Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/ski
 
 ## One command (since 2026-12-18)
 
-`tools/pipeline.sh hsr <name>` does the whole import below in 15 steps (export, model, bonemap, textures, scale, cloth,
-clips, moments, weapon, toon, marks, data, body, check; face expressions are off). Design: `docs/pipeline/hsr-one-command-design.md`.
+`tools/pipeline.sh hsr <name>` does the whole import below in 16 steps (export, model, bonemap, textures, scale, cloth,
+clips, moments, weapon, toon, marks, data, body, cameras, check; face expressions are off). Design: `docs/pipeline/hsr-one-command-design.md`.
 Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 - It skips finished steps. `--from <step>` redoes a step and all after, `--only <step>` runs one, `--id <id>` uses another id.
 - When it needs a choice it prints ONE question, saves its place in `pipeline/<id>/hsr_state.json` and exits 3. Answer with
@@ -22,6 +22,21 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 - Step 15 writes `pipeline/<id>/work/hsr_report.md` (stylised FAILs, guessed hit marks, sheets): read it, it is the owner's list.
 - `python3 tools/pipeline/compare_hero.py <a> <b>` compares two heroes (bone map, choices, clips, skin, marks, cloth, toon, board row).
 - The parts below stay the manual route and the explanation of what each step does.
+
+## Every file of the export is kept and listed (since 2026-12-31)
+
+- The export step copies **every** `.anim`: battle clips, story clips (`Adv_Ani_*`) and camera files (`*_Camera`). Only
+  battle clips go into the clip library, as before (`--all-anim` is no longer needed).
+- Step `cameras` bakes each camera file into a CameraTrack (a recorded camera, one position per frame) in
+  `content/presentation/camera/tracks/hsr/<id>_<name>.tres` and writes `pipeline/<id>/clips_all.md`: one line per exported
+  file saying whether the game uses it. By hand, for any hero with an export:
+  `python3 -I tools/pipeline/hsr_cameras.py <id>` (no Godot; a long body clip takes a few minutes to read).
+- **Before building a move, list his animation files** and use his real clip and camera where one exists: `clips_all.md`, the packs
+  in `inbox/`, the index of all clips once it exists (`tools/anim/find_clip.sh`), and the mod-site scout's list once it exists
+  (`reports/morning/<date>/mod_scout/index.html`). A real one passed over means work done twice and a worse move.
+- Playing a baked camera: map the clip the timeline's `clip` cue plays to the track in the skin's `clip_cameras`
+  (`&"imported/Ani_Skill03": ExtResource(...)`). The import never wires it. A track already there is never rebaked,
+  so hand edits (`end_frame`, `skips`) stay; delete the file to bake it again.
 
 ## Hard rules
 1. Short repo-relative paths. Never commit or push unless told.
@@ -60,7 +75,7 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 ## Part 2: the battle clips
 
 Use only the `Ani_*` clips (the battle set: StandBy, Hit, Die, Skill01..03, MazeAttack01, MazeSkill01, ...).
-Drop the `Adv_Ani_*` story clips: they key only cloth and hair, not the body, and nothing uses them.
+Leave the `Adv_Ani_*` story clips out of the library unless a moment needs one (Archer's victory plays `Adv_Ani_Idle_Show_01`, imported by hand); they stay in the export folder and in `clips_all.md`.
 The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
 
 5. **Write the options in `pipeline/<id>/manifest.json`** (copy Welt's file as the template):
@@ -97,6 +112,8 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
    4. Tune quickly with `tools/anim/sheet.sh ... --skin --wofs x,y,z --wrot x,y,z` (renders invisibly). Check idle plus every strike: the shaft must stay in the fist and never swing across the body.
    5. Write the final values in the skin (`weapon_scene`, `weapon_offset`, `weapon_rotation_degrees`) and the manifest `weapons`.
 10. **Skin.** In `content/skins/<id>_default.tres` set `anim_idle/attack/ultimate/hit/defeat` and a `move_anims` entry for every move the character has, including signature and support (Welt: signature uses `Ani_Skill02`, support uses `Ani_Skill01_Ready`). Use `imported/Ani_<Name>` names.
+    An extra look (another skin) is a colour swap on the same skeleton (the bones that move the model), so no animation breaks.
+    `tools/pipeline.sh add-skin` only warns about another skeleton and still registers it: on that warning, don't use the skin.
 11. **Hit marks.** One mark per hit of each move, in the clip's own (trimmed) time, in `content/clip_marks/<id>.tres`. Get candidates with `tools/anim/detect_hits.sh res://assets/characters/<id>/<id>_model.tscn imported/Ani_Skill03 --lib=res://assets/characters/<id>/<id>_imported.res --hits=2`, then check by eye with `tools/anim/sheet.sh` (`--from/--to`) before trusting them. A move with 2 hits needs 2 marks.
     - **Hero ultimates ignore marks**: the timeline `content/presentation/timelines/ultimate_template.tres` shows the number at a fixed time, about 1.7 s after the clip starts. Trim the ultimate clip so its strike is near there (Saber's ended at about 1.3 s of the trimmed clip), then check the capture.
 12. **Data checklist** (`content/characters/<id>.tres` and the moves):
