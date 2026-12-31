@@ -118,7 +118,6 @@ func _buttons() -> Control:
 	menu.pressed.connect(_leave.bind(RunSession.MENU_SCENE))
 	for button: Button in [again, menu]:
 		button.mouse_entered.connect(button.grab_focus)
-		UiFx.press_on(button)
 		row.add_child(button)
 	row.ready.connect(func() -> void:
 		UiNav.keep_focus_row([again, menu])

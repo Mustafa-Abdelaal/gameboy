@@ -128,8 +128,9 @@ func test_one_press_leaves_for_a_new_run_or_the_menu() -> void:
 	_pad(JOY_BUTTON_DPAD_LEFT)
 	_pad(JOY_BUTTON_A)
 	expect.call(RunSession.DIFFICULTY_SCENE)
-	_key(KEY_ESCAPE)
-	expect.call(RunSession.MENU_SCENE)
+	_key(KEY_ESCAPE)  # the menu drops the run itself when it opens
+	assert_str(screen.went).is_equal(RunSession.MENU_SCENE)
+	screen.went = ""
 	await get_tree().create_timer(1.0).timeout  # the buttons have popped in
 	_click(screen, "MainMenu")
 	expect.call(RunSession.MENU_SCENE)
