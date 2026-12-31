@@ -293,6 +293,12 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | GW10 Body faults: Welt's coat and hand, Madara's fan and hair locks, Alice behind the result panel | READY | Sonnet | Waits for: nothing. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
 | GW11 Missing voice lines: Madara (weakness break, healed, revived), Alice (revived), with subtitles | READY | Sonnet | Waits for: nothing. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
 | GW12 Films of Welt's and Archer's basics, lights and heavies and Madara's basic: check faces and weapon trails, add what is missing | READY | Sonnet | Waits for: GW3. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| TX1 Team screen shows the real health and attack | READY | Sonnet | `game/run_ui/hub_hero_panel.gd:63` reads the hero file. Show the numbers `make_combatant` in `game/run/run_state.gd` uses (run row times rank bonus). This is a code change. Done when a test shows panel numbers equal battle numbers at rank 1 and rank 2. Check first: the run-faults work in `helper-16` (row R13) already adds `ranked_stats()` and uses it in this panel, so this may be done when that joins From `docs/research/2026-12-31/move-texts-against-data.md` |
+| TX2 Cut "Placeholder numbers." from 15 signature texts and rename Madara's signature | READY | Sonnet | Text only, so safe for owner-designed heroes. Add the slow to Welt's signature text From `docs/research/2026-12-31/move-texts-against-data.md` |
+| TX3 Real texts for Kiana, Phainon and Gilgamesh | READY | Sonnet | Text and names only. Write what the data does today; change no numbers From `docs/research/2026-12-31/move-texts-against-data.md` |
+| TX4 Fix the Shirou, Kenshiro, Welt light, Madara and Saber sentences | READY | Sonnet | Text only. `shirou.tres:24`, `kenshiro.tres:22`, `welt_light.tres:21`, `madara.tres:22`, `saber_ultimate.tres:20` From `docs/research/2026-12-31/move-texts-against-data.md` |
+| TX5 Make Saber's light attack hit several times | READY | Sonnet | Same total damage split over 2 or 3 hits, new text. Check the animation has that many swings From `docs/research/2026-12-31/move-texts-against-data.md` |
+| TX6 Should heavy attacks be one hit everywhere? | FOR OWNER | Sonnet | Archer, Mydei, Gilgamesh, Acheron, Kafka, Kiana, Gintoki, and Madara (your design). No change until you say From `docs/research/2026-12-31/move-texts-against-data.md` |
 
 ### Game polish
 
