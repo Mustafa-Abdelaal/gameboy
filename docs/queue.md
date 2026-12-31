@@ -94,7 +94,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2): one helper finishes Acheron and Kafka (first batch) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2): the last import steps, checks and pictures of Acheron and Kafka run as a background job. Their files are NOT saved in git yet: the automatic safety check refused the helper's save, so it waits for the owner's yes (morning page, question 4) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |

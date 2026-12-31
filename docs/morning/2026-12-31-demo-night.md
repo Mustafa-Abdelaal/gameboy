@@ -89,6 +89,11 @@
 
    Without the download she keeps the stand-in pistol. Her greatsword is being made in Blender now.
 
+4. **May I save Acheron and Kafka in git?** Both are Honkai: Star Rail heroes, and their files are nearly finished in the work folder
+   `~/gameboy-work/helper-2`. The automatic safety check refused the helper's save command, because it added every changed file at once and
+   put back an older copy of `pipeline/board.json` (the import tool's progress list). With your yes I save the two heroes' files by name and
+   put that progress list back as it was. My pick: yes. Without an answer nothing is lost, but the two heroes stay out of the game.
+
 ## 5. Lines about to run dry
 
 None yet. Two new jobs were added from a check of Welt and Archer: his light attack plays the same movement as his basic (the real two-sword throw sits unused), and both heroes keep one waiting pose whichever attack you pick.
