@@ -95,6 +95,8 @@
 
 - **Raiden Mei's four new moves** are set up with Acheron's sword animations, but the shift ended before anyone saw them. Not in the game; saved in
   `~/gameboy-work/helper-9`. Next: film them and check the blade's angle and the moment each hit lands.
+- **Four more Star Rail heroes** are begun. Himeko's body, shading and 25 animations are imported, but she has no kit yet and nobody has looked at her
+  since her last change. Jingliu, Blade and Silver Wolf are only copied out of the game's files. Not in the game; saved in `~/gameboy-work/helper-4`.
 - **Kiana's new moves** are only begun: 16 animations of Kafka (guns) and Himeko (greatsword) fit her body, but none is chosen or trimmed.
   Not in the game; saved in `~/gameboy-work/helper-7`.
 
@@ -143,3 +145,4 @@ None yet. Two new jobs were added from a check of Welt and Archer: his light att
 ## 6. Usage
 
 - Start: 82% of the week (read at 01:53). The week resets at 16:00. Until then only the cheaper models work, and no new job opens above 95%.
+- You ended the shift at 11:51, at 89% of the week: 7 points used.
