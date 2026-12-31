@@ -51,6 +51,18 @@ every character fight a headless battle against the sandbox encounter with a bot
 and back row or support zone when it has those). New characters are not added to the run roster
 or the endless config; that is the owner's decision.
 
+## A body no human rig fits (Kurama, `pipeline/kurama/`)
+
+- Give it its own script: bones as a table of positions, skin by closeness to each bone, then
+  spread over the surface to the points no bone is close to.
+- Try poses in plain numpy (`rig.skin`) before building; no Blender queue needed.
+- A file that shrinks its picture places in the material (KHR_texture_transform) looks patchy in
+  Blender's flat view; bake the scale into the places first.
+- A prop fused into a hand: don't cut the prop off and patch the holes (it leaves flat fans). Cut at the
+  wrist and copy the model's best whole hand there, with its paint (`geo.whole_hands`).
+- A simple prop (a ball) is better made new, as a sphere with a shader, than cut from the model.
+- The numpy pictures (`softrender.py`) eat memory: a whole body at 1 mm took 8.6 GB. Crop to the part in view.
+
 ## A ripped model whose face pieces are in the wrong place
 
 Some games (Sonic Forces) move face pieces with their face animation, so in the ripped file they sit unposed: two mouths at once,

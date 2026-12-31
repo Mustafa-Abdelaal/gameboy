@@ -73,6 +73,11 @@ extends Resource
 @export var banner_out_seconds: float
 @export var banner_drift: float
 @export var banner_sound: StringName
+## The second line of the wave sign: its size, the gap above it, and its words for the enemies of the wave.
+@export var banner_sub_font_size: int
+@export var banner_line_gap: int
+@export var one_enemy_text: String
+@export var enemies_text: String
 
 @export_group("Boss warning")
 @export var warning_text: String
@@ -108,6 +113,10 @@ extends Resource
 @export var wave_hud_delay: float
 
 
+func enemies_words(count: int) -> String:
+	return (one_enemy_text if count == 1 else enemies_text).format({"count": count})
+
+
 func banner_seconds() -> float:
 	return banner_in_seconds + banner_hold_seconds + banner_out_seconds
 
@@ -125,7 +134,7 @@ func validate() -> PackedStringArray:
 	if id.is_empty():
 		out.append("needs an id")
 	for field: StringName in [&"glass_rings", &"glass_spokes", &"glass_ring_power", &"crack_seconds", &"fall_seconds",
-			&"glass_edge_width", &"corner_font_size", &"banner_font_size", &"banner_in_seconds", &"banner_hold_seconds",
+			&"glass_edge_width", &"corner_font_size", &"banner_font_size", &"banner_sub_font_size", &"banner_in_seconds", &"banner_hold_seconds",
 			&"banner_out_seconds", &"warning_font_size", &"warning_name_font_size", &"warning_height", &"stripe_height",
 			&"stripe_width", &"warning_in_seconds", &"warning_hold_seconds", &"warning_out_seconds"]:
 		if not get(field) > 0:

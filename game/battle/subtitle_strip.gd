@@ -85,3 +85,11 @@ func _process(delta: float) -> void:
 	var bottom := _config.subtitle_bottom if bar else _config.subtitle_bottom_hud_hidden  # low during a move: it must not lie over a face
 	_box.offset_bottom = -bottom
 	_box.offset_top = -bottom
+	# while the buttons show, the line is narrower and ends left of the Swap button
+	var right := _config.subtitle_width / 2.0  # tune-ok
+	var left := -right
+	if bar:
+		right = minf(_config.subtitle_bar_width / 2.0, size.x / 2.0 - _config.subtitle_bar_right_margin)  # tune-ok
+		left = right - _config.subtitle_bar_width
+	_box.offset_left = left
+	_box.offset_right = right

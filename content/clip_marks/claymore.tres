@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_jdw7u"]
+
+[resource]
+script = ExtResource("1_jdw7u")
+id = &"claymore"
+character_id = &"claymore"
+marks = {
+"imported/Ani_Skill01": PackedFloat32Array(0.4, 1.367),
+"imported/Ani_Skill02": PackedFloat32Array(0.417, 1.217),
+"imported/Ani_Skill03": PackedFloat32Array(0.917, 2.15)
+}
+extra_hit_gap = 0.12

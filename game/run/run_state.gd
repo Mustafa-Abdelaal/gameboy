@@ -48,6 +48,9 @@ extends RefCounted
 ## Fights use the board: lineup_front() / lineup_back() / lineup_support(), run base stats from the
 ## character's RunCharacterRow times the rank bonus. HP is restored after each fight (placeholder).
 
+## The run is over: the boss fell (`run_won`) or the squad did.
+signal ended(run_won: bool, difficulty_id: StringName)
+
 var config: RunConfig
 var balance: BalanceConfig
 var difficulty: RunDifficulty
@@ -646,6 +649,7 @@ func finish_battle(sim: BattleSim) -> int:
 	if sim.outcome != BattleSim.Outcome.VICTORY:
 		over = true
 		_node_open = false
+		ended.emit(false, difficulty.id)
 		return 0
 	_save_hp(sim)
 	_drop_weapons()
@@ -659,6 +663,8 @@ func finish_battle(sim: BattleSim) -> int:
 	gold += reward
 	last_fight_gold = reward
 	finish_node()
+	if won:
+		ended.emit(true, difficulty.id)
 	return reward
 
 
