@@ -34,12 +34,12 @@ export HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports HSR_SKIP_VERIFY=1
 # 1. export (Windows memory; scanning the new map takes 8 minutes on a busy disk, the export 2 to 10 more). In the background.
 HEAVY_POOL=win HEAVY_MB=2000 HEAVY_ALONE=0 tools/heavy.sh python3 -I tools/pipeline/hsr_export_run.py export <name> --variant avatar_00 --out $HSR_DOWNLOADS
 # 2. import (30 to 40 minutes, in the background)
-HEAVY_POOL=wsl HEAVY_MB=4200 tools/heavy.sh tools/pipeline.sh hsr <name> --answer face_map=tall_woman
+HEAVY_POOL=wsl HEAVY_MB=4200 tools/heavy.sh tools/pipeline.sh hsr <name> --answer hsr.face_map=tall_woman
 git show HEAD:pipeline/board.json > pipeline/board.json      # 3. the run rewrites the board
 ```
 
-- `face_map` is the body type: `tall_woman`, `short_woman`, `girl`, `boy`. Leave the answer off for an adult man.
-- Exit code 3 is a question: answer with `--answer key=value` and run again (seen: `texture_map.Body=<..Body_Color..png>`).
+- `hsr.face_map` is the body type: `tall_woman`, `short_woman`, `girl`, `boy`. Leave the answer off for an adult man.
+- Exit code 3 is a question: answer with `--answer key=value` and run again (write the key it prints; `--answer` for a question not yet asked works only with the full key, like `hsr.face_map`).
 - Done per hero: `tools/heavy.sh tools/anim/ready_check.sh <id>` has 0 FAIL, the skin has `anim_hit`, `anim_defeat` and
   `anim_ultimate`, `pipeline/<id>/clips_all.md` exists, the character says `pending_roster = true` (leave it), and
   `docs/assets/<id>.md` has a row (copy `docs/assets/welt.md`'s shape).
