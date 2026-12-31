@@ -63,7 +63,7 @@ Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), 
 
 | Item | State | Needs |
 |---|---|---|
-| R12 Player levels 1 to 10 set the team size (replaces "the back row grows through upgrades") | RUNNING | Owner, 31 December 13:40. Details below |
+| R12 Player levels 1 to 10 set the team size (replaces "the back row grows through upgrades") | RUNNING (built in `helper-10`; code read 16:50: safe to join; waits for its tests, then joins) | Owner, 31 December 13:40. Details below |
 | F8 The film recorder runs at normal priority, not below-normal | READY | Owner, 14:05. The hidden Godot that records films is started at below-normal priority (`tools/capture/hidden_desktop.ps1`), the likely reason films crawl beside Linux jobs. Sonnet; done when a film's Godot shows normal priority in Windows and one real film passes. Pair it with proving F5 (branch `f5-build-films`) |
 | H50 Train Heartnet (from the manga Black Cat): find a good model and animations | ON HOLD (owner, 14:05: "leave him for now") | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
 | Run faults seen in the pictures | RUNNING (`helper-16`) | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
