@@ -45,8 +45,10 @@ func _init() -> void:
 ## owner the signature move, and weapons survive the save round trip.
 func _check_weapons(registry: ContentRegistry, problems: PackedStringArray) -> void:
 	var config := registry.run_config()
-	if config.weapons.size() != config.characters.size():
-		problems.append("weapons: %d weapons for %d characters" % [config.weapons.size(), config.characters.size()])
+	for row in config.characters:
+		var signatures := config.weapons.filter(func(w: WeaponData) -> bool: return w.signature_owner == row.character.id)
+		if signatures.size() != 1:
+			problems.append("weapons: %s has %d signature weapons, wanted 1" % [row.character.id, signatures.size()])
 	var run := RunState.new(config, registry.balance(), [], [], &"short", 3)
 	run.enter_item_shop()
 	run.gold = 1000

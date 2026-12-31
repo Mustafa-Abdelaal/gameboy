@@ -24,6 +24,7 @@ combat_type = &"physical"
 weapon_class = &"sword"
 display_name = "Kael Ashbrand"
 description = "A swordsman who fights with fire. Damage dealer: his skill hits every enemy."
+pending_roster = true
 max_hp = 950
 attack = 150
 defense = 60

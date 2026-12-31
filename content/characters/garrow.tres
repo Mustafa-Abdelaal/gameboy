@@ -18,6 +18,7 @@ combat_type = &"physical"
 weapon_class = &"shield_spear"
 display_name = "Garrow Thane"
 description = "A slow, heavily armoured bruiser."
+pending_roster = true
 max_hp = 1400
 attack = 90
 defense = 110
