@@ -94,6 +94,11 @@
    put back an older copy of `pipeline/board.json` (the import tool's progress list). With your yes I save the two heroes' files by name and
    put that progress list back as it was. My pick: yes. Without an answer nothing is lost, but the two heroes stay out of the game.
 
+5. **Should the GitHub repository be public?** Our notes call this a private project, but a line in Claude Code's own log lists the
+   repository `Mustafa-Abdelaal/gameboy` as public, which would mean anyone can see and download it. I couldn't confirm it from here.
+   To check (1 minute): open the repository on GitHub, then Settings, General, and "Change repository visibility" at the bottom.
+   My pick: private. Without an answer I change nothing and keep pushing as usual.
+
 ## 5. Lines about to run dry
 
 None yet. Two new jobs were added from a check of Welt and Archer: his light attack plays the same movement as his basic (the real two-sword throw sits unused), and both heroes keep one waiting pose whichever attack you pick.
