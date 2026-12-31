@@ -81,7 +81,7 @@ func show_hero(hero: OwnedHero, picked: OwnedHero = null) -> void:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 8)  # tune-ok: look only
 		_box.add_child(line)
-		line.add_child(_trimmed(move.display_name if move != null else HeroInfo.locked_text(who), _cfg.panel_font_size))
+		line.add_child(_trimmed(move.display_name.replace(" (placeholder)", "") if move != null else HeroInfo.locked_text(who), _cfg.panel_font_size))
 		line.add_child(_text(HeroInfo.cost_text(move) if move != null else "", _cfg.panel_font_size, dim))
 
 

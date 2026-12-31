@@ -116,12 +116,12 @@ batch those questions at the end.
   `describe-move`, `animate-moves`, `animate-ultimate`, `animate-character`, `author-animation`,
   `hsr-character-import` and `rig-humanoid` skills, and this skill.
 
-## Planning: wayfinder
+## Planning: the queue
 
-Big design questions are decided on a map before any code is written. The map lives in
-`docs/wayfinder/` (how it works: `docs/wayfinder/README.md`; closed tickets are archived in
-`docs/wayfinder/tickets/`). Chart it with `/wayfinder`, work its tickets one per
-session, then turn a cleared phase into a spec with `to-spec`. Never invent design the owner
-hasn't decided (run structure, original characters, the meaning of a skill or effect); raise it
-as a ticket instead. The planning skills (`wayfinder`, `grilling`, `domain-modeling`, `research`,
-`prototype`, `to-spec`, `to-tickets`, `handoff`) are unedited outside copies; don't edit them.
+Open work and open design questions live in `docs/queue.md`. The owner removed the three ticket
+skills (`wayfinder`, `to-spec`, `to-tickets`) on 31 December 2026; the old decision map in
+`docs/wayfinder/` (closed tickets in `docs/wayfinder/tickets/`) stays as a record of what was
+decided. Never invent design the owner hasn't decided (run structure, original characters, the
+meaning of a skill or effect); put it in the queue as a question for the owner instead. The
+planning skills (`grilling`, `domain-modeling`, `research`, `prototype`, `handoff`) are unedited
+outside copies; don't edit them.

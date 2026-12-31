@@ -20,6 +20,8 @@ static var auto := false
 ## The permanent profile (see get_profile) and the difficulty chosen for the squad pick screen.
 static var profile: MetaProfile
 static var pending_difficulty: StringName = &"short"
+## The reward node whose item shop was opened, so its Continue button no longer asks. -1 = none.
+static var shop_seen_node := -1
 
 
 ## The permanent profile, loaded from its file on first use. Under the smoke test it is a fresh
@@ -46,6 +48,7 @@ static func is_demo() -> bool:
 
 static func clear() -> void:
 	state = null
+	shop_seen_node = -1
 
 
 ## `squad_ids`: the starting heroes chosen on the squad pick screen (empty = random from the roster).
@@ -60,6 +63,7 @@ static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 			heroes.append(character)
 	state = RunState.new(config, registry.balance(), roster, registry.upgrades(), difficulty_id, randi(), heroes)
 	state.ended.connect(_on_run_ended)
+	shop_seen_node = -1
 	if auto:  # smoke test: a stronger start so it gets past a few fights
 		state.gold = 500  # tune-ok
 		for hero in state.owned:
@@ -74,6 +78,7 @@ static func save() -> void:
 
 ## Loads the saved run into `state`. False (and the save is dropped) when it cannot be restored.
 static func resume() -> bool:
+	shop_seen_node = -1
 	var data := SaveStore.load_run()
 	state = RunState.from_dict(data, Content.registry) if not data.is_empty() else null
 	if state == null:

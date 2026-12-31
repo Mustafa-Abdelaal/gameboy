@@ -15,6 +15,7 @@ const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
 const FULL_BUY_XP := ", or buy XP in the shop to level up"
 const FULL_BUY_SLOT := ", or buy an extra team slot in an item shop"
 const NO_FRONT := "Put at least one hero in the front row before a fight"
+const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
 var _cfg: HubPresentationConfig
 var _gold: Label
@@ -32,6 +33,7 @@ var _modal: ShopModal
 var _shop_button: Button
 var _weapon_modal: WeaponModal
 var _sell_modal: SellModal
+var _options: Control
 var _sel_place := -1  # RunTeam.Place of the selected hero, -1 = nothing selected
 var _sel_index := -1
 var _dragging := false
@@ -115,7 +117,7 @@ func _build() -> void:
 
 func _top_bar_row() -> Control:
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 20)  # tune-ok: look only
+	bar.add_theme_constant_override("separation", 14)  # tune-ok: look only, four buttons share the row
 	_gold = _label("", _cfg.title_font_size)
 	_gold.name = "Gold"
 	_gold.add_theme_color_override("font_color", _cfg.gold_color)
@@ -128,16 +130,20 @@ func _top_bar_row() -> Control:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(spacer)
-	_shop_button = _button("Shop", _cfg.body_font_size, Vector2(200, 56))  # tune-ok: look only
+	_shop_button = _button("Shop", _cfg.body_font_size, Vector2(170, 56))  # tune-ok: look only
 	_shop_button.name = "ShopButton"
 	_shop_button.pressed.connect(_open_shop)
 	_sells_on_drop(_shop_button)
 	bar.add_child(_shop_button)
-	var weapons := _button("Weapons", _cfg.body_font_size, Vector2(220, 56))  # tune-ok: look only
+	var weapons := _button("Weapons", _cfg.body_font_size, Vector2(180, 56))  # tune-ok: look only
 	weapons.name = "WeaponsButton"
 	weapons.pressed.connect(_open_weapons)
 	bar.add_child(weapons)
-	var menu := _button("Save and quit", _cfg.body_font_size, Vector2(240, 56))  # tune-ok: look only
+	var options := _button("Options", _cfg.body_font_size, Vector2(160, 56))  # tune-ok: look only
+	options.name = "OptionsButton"
+	options.pressed.connect(_open_options)
+	bar.add_child(options)
+	var menu := _button("Save and quit", _cfg.body_font_size, Vector2(230, 56))  # tune-ok: look only
 	menu.name = "Quit"
 	menu.pressed.connect(func() -> void:
 		RunSession.save()
@@ -528,7 +534,7 @@ func _close_sell(sold: bool) -> void:
 
 
 func _window_open() -> bool:
-	return _modal != null or _weapon_modal != null or _sell_modal != null
+	return _modal != null or _weapon_modal != null or _sell_modal != null or _options != null
 
 
 func _on_sell() -> void:
@@ -582,6 +588,18 @@ func _keep_focus_in(window: Control) -> void:
 func _give_focus_back(button_name: String) -> void:
 	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	(_root.find_child(button_name, true, false) as Control).grab_focus()
+
+
+## The main menu's Options window, over the hub.
+func _open_options() -> void:
+	if _window_open():
+		return
+	_options = OPTIONS_SCENE.instantiate()
+	_options.closed.connect(func() -> void:
+		_options = null
+		_give_focus_back("OptionsButton"))
+	add_child(_options)
+	_keep_focus_in(_options)
 
 
 func _open_weapons() -> void:
