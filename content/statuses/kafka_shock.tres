@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DamageOverTimeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/damage_over_time_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kafka_shock"
+display_name = "Shock"
+short_label = "SHOCK"
+pop_text = "Shocked"
+target = 0
+timing = 0
+good = false
+duration = 2
+max_stacks = 3
+needs_damage = true
+multiplier = 0.15

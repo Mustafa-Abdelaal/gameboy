@@ -14,11 +14,11 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"kafka_basic"
-display_name = "Jab"
-description = "Plain 1-hit basic."
+display_name = "Midnight Tumult"
+description = "A single shot on one enemy. Earns 1 skill point."
 kind = 0
 skill_point_change = 1
-energy_gain = 24
+energy_gain = 22
 energy_cost = 0
 pick = 1
 effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
