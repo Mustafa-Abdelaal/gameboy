@@ -210,7 +210,8 @@ func _show_selection() -> void:
 
 
 func _rebuild_bench() -> void:
-	var focused := _bench_cards.find(get_viewport().gui_get_focus_owner())
+	var owner := get_viewport().gui_get_focus_owner()
+	var focused := _bench_cards.find(owner) if owner is HubCard else -1
 	for c in _bench_row.get_children():
 		_bench_row.remove_child(c)
 		c.queue_free()

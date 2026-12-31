@@ -154,7 +154,7 @@ func _fit_camera() -> void:
 		points.append(at + Vector3.UP * _battle_cfg.capsule_height * _cfg.hero_scale)
 	for c in _captions:
 		points.append(c[1])
-	var most := [-INF, -INF, -INF, -INF]  # right, left, top, bottom
+	var most: Array[float] = [-INF, -INF, -INF, -INF]  # right, left, top, bottom
 	for point in points:
 		var depth := point.dot(back)
 		most[0] = maxf(most[0], depth + point.x / tan_x)
@@ -279,6 +279,7 @@ func refresh() -> void:
 			entry["rank"] = hero.weapon.rank if hero.weapon != null else 0
 			_show_weapon(entry["view"], hero)
 	for t in _tags:
+		_overlay.remove_child(t)  # so the new tags get the names
 		t.queue_free()
 	_tags.clear()
 	for i in _tile_pos.size():
