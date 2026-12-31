@@ -181,6 +181,7 @@ func _build() -> void:
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.add_child(hint)
+	_body.add_child(KeyHints.centred("Space  choose      Esc  close", "A  choose      B  close"))
 
 
 ## Why Unequip is switched off, or "" when it can be pressed.

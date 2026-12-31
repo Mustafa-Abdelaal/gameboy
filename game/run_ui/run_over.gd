@@ -36,6 +36,7 @@ func _build() -> void:
 		box.add_child(_faces("Bench", state.team.bench.heroes(), _cfg.over_bench_face_size))
 	box.add_child(_spoils())
 	_root.add_child(_buttons())
+	_root.add_child(KeyHints.centred("Space  choose      Esc  main menu", "A  choose      B  main menu"))
 	UiFx.stagger(box)
 
 

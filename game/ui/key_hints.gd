@@ -22,6 +22,16 @@ func _ready() -> void:
 	_build()
 
 
+## A centred hint line with these texts, to add to a screen.
+static func centred(keyboard: String, gamepad: String) -> KeyHints:
+	var hints := KeyHints.new()
+	hints.name = "KeyHints"
+	hints.keyboard_text = keyboard
+	hints.gamepad_text = gamepad
+	hints.alignment = BoxContainer.ALIGNMENT_CENTER
+	return hints
+
+
 ## Other hints from now on (another tab), for the device in use.
 func show_texts(keyboard: String, gamepad: String) -> void:
 	keyboard_text = keyboard

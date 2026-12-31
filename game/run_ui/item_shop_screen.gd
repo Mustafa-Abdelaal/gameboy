@@ -104,6 +104,7 @@ func _rebuild() -> void:
 	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	leave.pressed.connect(_on_leave)
 	_body.add_child(leave)
+	_body.add_child(KeyHints.centred("Space  choose      Esc  leave shop", "A  choose      B  leave shop"))
 
 
 ## The reason a button is switched off, beside it.
