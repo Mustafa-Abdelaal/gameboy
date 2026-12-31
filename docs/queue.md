@@ -34,13 +34,13 @@ most three on work that needs films, at most four imports or Blender jobs at onc
 | H1 Jingliu | `helper-5` | `model-onboarder`, Opus |
 | G1, then G5 | `helper-6` | `implementer-hard`, Fable |
 | F7 | `helper-8` | `implementer-hard`, Fable |
-| R12 | `helper-10` | `implementer-hard`, Opus |
+| R12 (since 13:41 the level rule, not the back-row purchase) | `helper-10` | `implementer-hard`, Opus |
 | P1 (pistol), then R11 | `helper-11` | `implementer-hard`, Opus |
-| H21 first half: Shisui, Minato (Edo Tensei), Hashirama, Kushina, Iruka | `helper-12` | `model-onboarder`, Opus |
-| H21 second half: Jiraiya (Sage Mode), Mecha-Naruto, Sasuke, Rin, Naruto (Hokage) as a skin | `helper-13` | `model-onboarder`, Opus |
+| H21 first half: Shisui, Minato (Edo Tensei), Hashirama, Kushina, Iruka | `helper-12` | `implementer-hard`, Opus (the `model-onboarder` helper may not commit or write `content/`, so it handed the job back) |
+| H21 second half: Jiraiya (Sage Mode), Mecha-Naruto, Naruto (Hokage) as a skin. Sasuke and Rin (folder "Lin Nohara") seem to have animation files but no body in the pack; the helper confirms, then skips them | `helper-13` | `implementer-hard`, Opus (same reason) |
 | The two-films experiment, then F5 | `helper-15` | `implementer-hard`, Fable |
 | Run faults seen in the pictures | `helper-16` | `implementer-hard`, Opus |
-| H50 search | none | `general-purpose`, Opus |
+| H50 search: DONE 13:45, no ready Train model exists online; the owner picks the way forward (below) | none | `general-purpose`, Opus |
 | G3, first step: open Madara's two packs | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
 
 Waiting for an import place: H1 Blade and Silver Wolf. Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden
@@ -50,23 +50,36 @@ Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), 
 
 | Item | State | Needs |
 |---|---|---|
-| R12 The back row grows through upgrades, up to 10 places | READY | The board stays 4 in front, 4 at the back, 1 support (owner, 31 December); upgrades bought in a run add back places up to 10. Details below |
+| R12 Player levels 1 to 10 set the team size (replaces "the back row grows through upgrades") | RUNNING | Owner, 31 December 13:40. Details below |
 | H50 Train Heartnet (from the manga Black Cat): find a good model and animations | READY | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
 | Run faults seen in the pictures | READY | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
 
-**R12.** Today the hub and the code hold 4 front, 4 back and 1 support. Keep that as the start of every run. Add an upgrade the player
-buys during a run that opens one more back place, up to 10. Every number (the start size, the top size, each price) is data in
-`content/`, never in a script. The hub's board must show 5 to 10 back places without covering the bench or the hero panel: stills at
-4, 7 and 10. The save file keeps the count; an old save loads with 4. Open question to the owner (ask in chat): where it is bought and
-the prices. Without an answer: in the hero shop, one place at a time, the price rising with each place. Done when a test buys places
-up to 10 and is refused the 11th, the stills are clean, and the scripted run (R10) still passes. The vision page's "5, 8 and 3" is
-replaced by this.
+**R12.** The owner replaced the back-row purchase at 13:40 on 31 December. Their words: "let's have levels from 1 to 10, at 1 you can
+have team limit of 3 and you get extra team slot for each level so now the max is 13 normally at max level with 2 you can get in
+special reward shops (where there's weapons also). And keep all slots available but you should have at least 1 character in front row
+(the team slots are max with min 1 in front so you can have just 1 character and it's fine). So now the gold you get can buy XP to
+increase your level or buy new heroes or refresh hero store, it's a mix of HSR currancy wars with TFT with some of my personal
+preferences". XP and heroes are bought in the same hero shop; the player moves heroes freely between front, back, support and bench;
+the bench holds 15. What is built: a player level per run (1 to 10) with XP (experience points, the counter that fills up to the next
+level); a team limit per level as a list of ten numbers in data (3 at level 1, one more per level); two bonus team slots from the
+special reward shop that also sells weapons; all board places open from the start (4 front, 10 back, 1 support, the counts are data);
+at least one hero in the front row to start a fight, and a one-hero team is allowed; a "Buy XP" entry in the hero shop (placeholder: 4
+gold for 4 XP); a bench of 15; the hub shows level, XP bar and "Team 3/5". An old save loads at the lowest level that holds its board.
+Open question to the owner: 3 at level 1 plus one per level is 12 at level 10, and they wrote 13. Built as 3 to 12 until they say; it
+is one line of data. Done when the tests pass (level-up to 10, the limit refusing one hero too many, bonus slots capped at 2, no
+front-row hero means no fight), the stills in `reports/morning/2026-12-31-day/back_row/` are clean and the scripted run (R10) passes.
 
 **H50.** Search the mod sites and model sites as H30 did (no login, nobody pretends to be a person, downloads behind a login are the
 owner's clicks). Wanted: a body with a skeleton, his coat and choker, and animations if any game has them (he is in the Jump games).
 Report as a page with a picture of every find and a link, in `reports/morning/2026-12-31-day/train_heartnet/`, so the owner can pick.
 His gun Hades is already here: `inbox/train heartnet/weapon/hades_2023_update.glb` and `hades_gun_black_cat_base.glb`. No kit yet:
 a helper writes a first one from the manga (a gunman; placeholder numbers), as the 30 December rule for heroes without a kit allows.
+The owner wants "The basic one from the series" (13:40). **Search result, 13:45:** no ready 3D Train was found on Sketchfab, Nexus Mods,
+GameBanana, DeviantArt, Niconi 3D or Booth; The Models Resource refused automated visits and BowlRoll and VRoid Hub could not be read.
+His only confirmed 3D game is the PlayStation 2 game "Black Cat: Kikai Shikake no Tenshi" (2006), and no copy of its model was found.
+The helper's pick is a stand-in: Caelus (Star Rail's male hero, `playerboy` in the local game files, 169 animations) re-dressed as
+Train, with Boothill's gun animations (89, about 30 for battle; nobody has tried them on Caelus yet). Page:
+`reports/morning/2026-12-31-day/train_heartnet/index.html`. Waits for the owner's choice.
 
 ## New on 31 December (planning session): the demo night
 
