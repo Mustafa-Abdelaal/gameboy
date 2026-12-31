@@ -22,6 +22,8 @@
 [ext_resource type="Resource" path="res://content/characters/mash.tres" id="c_mash"]
 [ext_resource type="Resource" path="res://content/characters/shirou.tres" id="c_shirou"]
 [ext_resource type="Resource" path="res://content/characters/sonic.tres" id="c_sonic"]
+[ext_resource type="Resource" path="res://content/characters/kafka.tres" id="c_kafka"]
+[ext_resource type="Resource" path="res://content/characters/acheron.tres" id="c_acheron"]
 [ext_resource type="Resource" path="res://content/enemies/aml_minion02.tres" id="e_aml_minion02"]
 [ext_resource type="Resource" path="res://content/enemies/aml_minion03.tres" id="e_aml_minion03"]
 [ext_resource type="Resource" path="res://content/enemies/silvermane_soldier.tres" id="e_silvermane_soldier"]
@@ -59,6 +61,8 @@
 [ext_resource type="Resource" path="res://content/weapons/mash_weapon.tres" id="w_mash"]
 [ext_resource type="Resource" path="res://content/weapons/shirou_weapon.tres" id="w_shirou"]
 [ext_resource type="Resource" path="res://content/weapons/sonic_weapon.tres" id="w_sonic"]
+[ext_resource type="Resource" path="res://content/weapons/kafka_weapon.tres" id="w_kafka"]
+[ext_resource type="Resource" path="res://content/weapons/acheron_weapon.tres" id="w_acheron"]
 [ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="weaponS"]
 
 [sub_resource type="Resource" id="d_short"]
@@ -257,6 +261,28 @@ defense = 45
 speed = 130
 max_energy = 120
 
+[sub_resource type="Resource" id="rc_kafka"]
+script = ExtResource("crowS")
+character = ExtResource("c_kafka")
+rarity = 1
+price = 1
+max_hp = 870
+attack = 145
+defense = 50
+speed = 106
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_acheron"]
+script = ExtResource("crowS")
+character = ExtResource("c_acheron")
+rarity = 1
+price = 1
+max_hp = 880
+attack = 162
+defense = 50
+speed = 101
+max_energy = 120
+
 [sub_resource type="Resource" id="row_aml_minion02"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_aml_minion02")
@@ -320,9 +346,9 @@ weight = 1.0
 [resource]
 script = ExtResource("cfg")
 id = &"run"
-roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt"), ExtResource("c_alice"), ExtResource("c_madara"), ExtResource("c_phainon"), ExtResource("c_raiden_mei"), ExtResource("c_gilgamesh"), ExtResource("c_gintoki"), ExtResource("c_jotaro"), ExtResource("c_kenshiro"), ExtResource("c_mash"), ExtResource("c_shirou"), ExtResource("c_sonic")])
+roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt"), ExtResource("c_alice"), ExtResource("c_madara"), ExtResource("c_phainon"), ExtResource("c_raiden_mei"), ExtResource("c_gilgamesh"), ExtResource("c_gintoki"), ExtResource("c_jotaro"), ExtResource("c_kenshiro"), ExtResource("c_mash"), ExtResource("c_shirou"), ExtResource("c_sonic"), ExtResource("c_acheron"), ExtResource("c_kafka")])
 difficulties = Array[ExtResource("diffS")]([SubResource("d_short"), SubResource("d_normal"), SubResource("d_long")])
-characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt"), SubResource("rc_alice"), SubResource("rc_madara"), SubResource("rc_phainon"), SubResource("rc_raiden_mei"), SubResource("rc_gilgamesh"), SubResource("rc_gintoki"), SubResource("rc_jotaro"), SubResource("rc_kenshiro"), SubResource("rc_mash"), SubResource("rc_shirou"), SubResource("rc_sonic")])
+characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt"), SubResource("rc_alice"), SubResource("rc_madara"), SubResource("rc_phainon"), SubResource("rc_raiden_mei"), SubResource("rc_gilgamesh"), SubResource("rc_gintoki"), SubResource("rc_jotaro"), SubResource("rc_kenshiro"), SubResource("rc_mash"), SubResource("rc_shirou"), SubResource("rc_sonic"), SubResource("rc_acheron"), SubResource("rc_kafka")])
 layer_min = 2
 layer_max = 3
 weight_easy = 4.0
@@ -368,7 +394,7 @@ boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_aml_minion02"), SubResource("row_aml_minion03"), SubResource("row_silvermane_soldier"), SubResource("row_silvermane_gunner"), SubResource("row_lycan"), SubResource("row_dream_figure"), SubResource("row_claymore"), SubResource("row_automaton_grizzly"), SubResource("row_aml_elite01"), SubResource("row_lycan_king")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
-weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_kiana"), ExtResource("w_mydei"), ExtResource("w_saber"), ExtResource("w_welt"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic")])
+weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_kiana"), ExtResource("w_mydei"), ExtResource("w_saber"), ExtResource("w_welt"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic"), ExtResource("w_acheron"), ExtResource("w_kafka")])
 weapon_drops_per_node = 1
 weapon_rarity_weights = Array[float]([60.0, 30.0, 10.0])
 weapon_prices = Array[int]([4, 8, 15])

@@ -20,7 +20,6 @@ combat_class = &"saber"
 combat_type = &"physical"
 tags = Array[StringName]([&"swordsman"])
 weapon_class = &"sword"
-pending_roster = true
 max_hp = 880
 attack = 162
 defense = 50
