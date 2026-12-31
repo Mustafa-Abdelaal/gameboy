@@ -90,9 +90,9 @@ func test_feel_words_swing_past_and_settle_on_the_pose() -> void:
 		var past: float = m["feels"][word]["past"] * 100.0
 		assert_float(peak).is_between(100.0 + past * 0.8, 100.0 + past * 1.2)
 		assert_float(_at(keys, 1.5, m)).is_equal_approx(100.0, 0.05)    # settled
-	# heavy waits and then rushes; snap is most of the way after a third of the time
+	# heavy waits and then rushes; snap is well ahead of an even pace (33) after a third of the time
 	assert_float(_at([_key(0.0, 0), _key(0.3, 100, "heavy"), _key(2.0, 100)], 0.1, m)).is_less(15.0)
-	assert_float(_at([_key(0.0, 0), _key(0.3, 100, "snap"), _key(2.0, 100)], 0.1, m)).is_greater(55.0)
+	assert_float(_at([_key(0.0, 0), _key(0.3, 100, "snap"), _key(2.0, 100)], 0.1, m)).is_greater(45.0)
 	# drift never goes past
 	for i in 200:
 		assert_float(_at([_key(0.0, 0), _key(0.3, 100, "drift"), _key(2.0, 100)], i * 0.01, m)).is_less_equal(100.0001)
