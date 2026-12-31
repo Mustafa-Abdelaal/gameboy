@@ -37,9 +37,14 @@ func can_place(character: CharacterData, slot: int) -> bool:
 	return true
 
 
-## The first slot where the character may stand and which is free, or -1. Front first.
+## Every slot in the order a board is filled when nobody chooses: front row, support, back row.
+func fill_order() -> Array:
+	return range(front_size) + range(front_size + back_size, slots.size()) + range(front_size, front_size + back_size)
+
+
+## The first slot in fill_order() where the character may stand and which is free, or -1.
 func free_slot_for(character: CharacterData) -> int:
-	for i in slots.size():
+	for i: int in fill_order():
 		if slots[i] == null and can_place(character, i):
 			return i
 	return -1

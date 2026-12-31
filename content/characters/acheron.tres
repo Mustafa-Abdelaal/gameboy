@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/acheron_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/acheron_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/acheron_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/acheron_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/acheron_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/acheron_assist.tres" id="assist"]
+[ext_resource type="Resource" path="res://content/moves/acheron_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"acheron"
+display_name = "Acheron"
+description = "A lightning swordswoman: her cuts lower enemy defense and fill her ultimate fast, then she cuts down every enemy."
+elements = Array[StringName]([&"lightning"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"swordsman"])
+weapon_class = &"sword"
+max_hp = 880
+attack = 162
+defense = 50
+speed = 101
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+assist = ExtResource("assist")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

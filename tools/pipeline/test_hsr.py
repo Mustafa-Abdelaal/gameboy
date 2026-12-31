@@ -208,6 +208,10 @@ class Cloth(unittest.TestCase):
         self.assertIn(["Hair_01_JNT", "Hair_02_JNT"], chains)
         self.assertNotIn(["Collar_01_JNT"], chains)  # a lone bone cannot be sprung
 
+    def test_one_digit_numbers_are_chains_too(self):
+        chains = cloth_propose.find_chains(["HairB1_JNT", "HairB2_JNT", "HairLB_1_JNT", "HairLB_2_JNT", "CoatA0_JNT", "CoatA1_JNT"], 2)
+        self.assertEqual(chains, [["HairB1_JNT", "HairB2_JNT"], ["HairLB_1_JNT", "HairLB_2_JNT"], ["CoatA0_JNT", "CoatA1_JNT"]])
+
     def test_no_chains_means_no_proposal(self):
         self.assertIsNone(cloth_propose.propose(["Hips", "Head"], 1.8, LIM))
 

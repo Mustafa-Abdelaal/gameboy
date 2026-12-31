@@ -1,0 +1,212 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-31 05:46:32",
+      "seconds": 229.8,
+      "outputs": [
+        "inbox/acheron/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/acheron/avatar_00",
+        "2 model files, 18 textures, 36 battle clips, 81 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-31 05:46:50",
+      "seconds": 17.1,
+      "outputs": [
+        "pipeline/acheron/work/inspect.json",
+        "pipeline/acheron/work/acheron_rigged.glb",
+        "pipeline/acheron/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "295 bones, 6 meshes (Body, Face, Face_Mask, Hair_00, Hair_01, Hair_Ultra)",
+        "look at pipeline/acheron/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-31 05:46:50",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/acheron/bonemap.json"
+      ],
+      "notes": [
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 05:46:51",
+      "seconds": 1.3,
+      "outputs": [
+        "pipeline/acheron/work/acheron_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Acheron_00_Body_Color_A_L.png",
+        "Face <- Avatar_Acheron_00_Face_Color.png",
+        "Face_Mask <- Avatar_Acheron_00_Face_Color.png",
+        "Hair_00 <- Avatar_Acheron_00_Hair_Color.png",
+        "Hair_01 <- Avatar_Acheron_00_Hair_Color.png",
+        "Hair_Ultra <- Avatar_Acheron_00_Hair_Color.png",
+        "6 mesh(es) textured in pipeline/acheron/work/acheron_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-31 05:50:12",
+      "seconds": 200.5,
+      "outputs": [
+        "assets/characters/acheron/acheron.glb",
+        "assets/characters/acheron/acheron_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0166 m -> 1.66 m",
+        "height 1.659 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 05:50:59",
+      "seconds": 47.7,
+      "outputs": [
+        "pipeline/acheron/cloth.json",
+        "content/presentation/acheron_cloth.tres"
+      ],
+      "notes": [
+        "kept the cloth.json that is already there",
+        "content/presentation/acheron_cloth.tres written; 139 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2026-12-31 05:57:40",
+      "seconds": 400.6,
+      "outputs": [
+        "assets/characters/acheron/acheron_imported.res",
+        "pipeline/acheron/clip_guess.json"
+      ],
+      "notes": [
+        "36 clips in assets/characters/acheron/acheron_imported.res, 7 loop",
+        "guess: 14 clips in place (the battle moves the hero): Ani_Empty, Ani_Hit_H, Ani_MazeAttack01, Ani_MazeSkill01, Ani_MazeSkill02, Ani_MazeSkill03, Ani_Skill01, Ani_Skill02, Ani_Skill03_01, Ani_Skill03_02, Ani_Skill03_03, Ani_Skill03_End, Ani_Skill03_Start, Ani_State_Stun",
+        "guess: 3 with a start trim, a cut or a long action to trim: Ani_Die 0.05,2, Ani_MazeAttack01 0.05,4, Ani_Skill03_01 0.05,0.95",
+        "QA of the import, as port_pack.sh counts it: 36 clips: 11 PASS, 18 WARN, 7 FAIL"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2026-12-31 05:57:40",
+      "seconds": 0.2,
+      "outputs": [
+        "content/skins/acheron_default.tres"
+      ],
+      "notes": [
+        "completed content/skins/acheron_default.tres",
+        "filled in: anim_ultimate = Ani_Skill03_End; anim_hit = Ani_Hit_L; anim_defeat = Ani_Die; moments.light_hit = Ani_Hit_L; moments.heavy_hit = Ani_Hit_H; moments.stagger_start = Ani_State_Stun; moments.stagger_loop = Ani_State_Stun_Loop; moments.stagger_recover = Ani_State_Stun_Recover; moments.revive = Ani_Revive; move_anims.acheron_ultimate = Ani_Skill03_End",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "21 imported clips no moment or move uses: Ani_Die_Loop, Ani_Empty, Ani_ExRank, Ani_Hit_Stun, Ani_MazeSkill02, Ani_MazeSkill03, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_01, Ani_Skill03_01_Slow, Ani_Skill03_02, Ani_Skill03_02_Ready, Ani_Skill03_02_Slow, Ani_Skill03_03, Ani_Skill03_03_Ready, Ani_Skill03_Ready, Ani_Skill03_Start, Ani_Skill03_Start_Slow, Ani_StandBy_01",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2026-12-31 06:54:35",
+      "seconds": 3414.7,
+      "outputs": [
+        "assets/weapons/acheron_weapon/acheron_weapon.tscn",
+        "content/skins/acheron_default.tres",
+        "pipeline/acheron/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Weapon: 1.85 m long (axis y), tip out at the thumb side",
+        "grip: offset [-0.002, 0.036, 0.092], rotation [2.4, -2.1, -82.5] (a first guess: look at the sheets)",
+        "sheet: pipeline/acheron/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2026-12-31 06:55:25",
+      "seconds": 49.2,
+      "outputs": [
+        "content/presentation/toon/acheron_toon.tres",
+        "content/skins/acheron_default.tres"
+      ],
+      "notes": [
+        "face shadow map: W_170_Lady_FaceMap_00.png",
+        "the skin already has a toon_preset: left alone"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-31 08:57:25",
+      "seconds": 0.3,
+      "outputs": [
+        "content/clip_marks/acheron.tres"
+      ],
+      "notes": [
+        "content/clip_marks/acheron.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 08:58:49",
+      "seconds": 84.0,
+      "outputs": [
+        "content/characters/acheron.tres",
+        "content/moves/acheron_basic.tres",
+        "content/moves/acheron_light.tres",
+        "content/moves/acheron_heavy.tres",
+        "content/moves/acheron_ultimate.tres",
+        "content/moves/acheron_assist.tres",
+        "content/moves/acheron_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, assist=assist_chip, support=support_attack_aura",
+        "the move numbers are placeholders rolled from those templates (the owner tunes them in content/moves/acheron_*.tres)"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 08:59:08",
+      "seconds": 19.1,
+      "outputs": [
+        "content/body_profiles/acheron.tres"
+      ],
+      "notes": [
+        "body profile written: | acheron | 1.659 | 0.985 | 0.985 | 0.128 | 0.858 | 0.450 | 0.137 | 0.194 | 0.133 | 0.399 | 0.277 | slim |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2026-12-31 08:59:29",
+      "seconds": 21.2,
+      "outputs": [
+        "pipeline/acheron/clips_all.md",
+        "content/presentation/camera/tracks/hsr/acheron_exrank.tres",
+        "content/presentation/camera/tracks/hsr/acheron_skill02.tres",
+        "content/presentation/camera/tracks/hsr/acheron_skill03_end.tres",
+        "content/presentation/camera/tracks/hsr/acheron_skill03_start.tres"
+      ],
+      "notes": [
+        "81 exported files listed, 4 camera tracks"
+      ]
+    },
+    "check": {
+      "status": "failed",
+      "at": "2026-12-31 10:54:58",
+      "seconds": 1.1,
+      "outputs": [],
+      "notes": [],
+      "error": "the skin points at clips that are not in the library: Ani_Skill03"
+    }
+  },
+  "args": {
+    "clips_library": "assets/characters/acheron/acheron_imported.res",
+    "toon_preset": "content/presentation/toon/acheron_toon.tres",
+    "data_file": "content/characters/acheron.tres"
+  },
+  "waiting": null
+}

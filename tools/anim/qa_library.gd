@@ -107,6 +107,14 @@ func _calibrate_elbows() -> void:
 		elbow_ref[s] = (g[up].basis.inverse() * u.cross(v)).normalized()
 
 
+## True when a bent knee folds the wrong way. The hinge is read in the thigh bone's own frame, where a natural bend always turns
+## about the rest pose's +X. The hips frame is no good for this: a raised or turned-out leg flips the sign there (Acheron's
+## Ani_Skill02 read "113 deg backwards" at 0.87 s while the thigh frame agrees with the natural hinge at 0.98).
+static func knee_backwards(thigh: Basis, thigh_rest: Basis, upper: Vector3, lower: Vector3) -> bool:
+	var axis := thigh.inverse() * upper.cross(lower)
+	return axis.dot(thigh_rest.inverse() * Vector3.RIGHT) < 0.0
+
+
 ## Global transforms (skeleton space) of every bone at time t.
 func _pose_at(anim: Animation, t: float, tracks: Dictionary) -> Array:
 	var n: int = rig.n_bones
@@ -239,7 +247,7 @@ func _check_clip(model: Node, cname: String, anim: Animation) -> void:
 			var u: Vector3 = hips_rot.inverse() * (g[kn].origin - g[hip].origin)
 			var v: Vector3 = hips_rot.inverse() * (g[an].origin - g[kn].origin)
 			var fk := rad_to_deg(u.angle_to(v))
-			if fk > BEND_MIN_DEG and u.cross(v).x < 0.0:
+			if fk > BEND_MIN_DEG and knee_backwards(g[hip].basis, rig.rest_g[hip].basis, g[kn].origin - g[hip].origin, g[an].origin - g[kn].origin):
 				var key := s + " knee bends backwards"
 				if fk > BEND_BACKWARD_FAIL_DEG:
 					fail_j[key] = "%.0f deg at %s" % [fk, tag]
