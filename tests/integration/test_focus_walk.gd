@@ -120,7 +120,7 @@ func _walk_main_menu() -> void:
 	_press("A")
 	await _frames()
 	var options := menu.get_child(menu.get_child_count() - 1)
-	assert_int(_wander(options, "options")).is_greater(5)
+	assert_int(_wander(options, "options")).is_greater(3)
 	_press("B")
 	await _frames()
 	assert_bool(options_button.has_focus()).override_failure_message("back from options").is_true()

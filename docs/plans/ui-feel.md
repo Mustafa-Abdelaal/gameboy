@@ -436,6 +436,18 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U6 run 1 (30 December), jobs 1 to 5. The numbers live in `content/options/options.tres` (not in `content/ui/`), because
+  `ui_style.gd` was being changed by another run. Differences: "Reset to defaults" and "Close" stand side by side under the
+  rows; the list of controls uses 20 px words so the tab fits; on that tab, which has no setting, "Close" is chosen. The
+  thin lines and small pictures the queue asked for are on the pause rows, the Options rows and the tabs (drawn by
+  `game/main/menu_glyph.gd`). A question gets its explaining line and side-by-side answers only when its text is listed in
+  `question_lines` in `options.tres`; "Abandon the saved run?" is listed too. The pause muffling is a filter on the music
+  itself (the muffled bus would follow the effects slider); its return time is `pause_release` in `audio.tres`. The music was
+  measured, not filmed with sound.
+  Still to be looked at: stills of the four options tabs and both questions, and closing pause (run 1 ran out of turns; `tools/capture/pause_film.gd`). Measured in a run without a window: music -30.4 dB before pause, -43.6 dB paused, -30.5 dB after.
+- U6 last look (31 December): the four Options tabs, both questions, pause and its closing looked at 1280x720, nothing
+  broken. Options opens on the first setting (Close only on the Controls tab, which has none), and rows have their thin
+  lines and pictures. The 1920x1080 film ran over its 600 second limit twice on a busy machine, so that size is not looked at.
 - U7 run 1 (30 December), jobs 1, 2, 3 and 9. Job 1: the word crosses the middle with a white line, then the sheet, rows from
   0.85 s, buttons from 1.25 s. Job 2: 0.8 s of grey (`LightingDirector.set_grey`), quiet music and a camera 0.6 m further back
   (`CameraDirector.stand_back`, new). Job 3: the rows under the word got lower (42 px) so four heroes of 84 px fit in 1080.

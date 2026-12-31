@@ -265,6 +265,20 @@ A recipe places them with a `weapons` block, `[time, place, metres the blade is 
   tracks, so it never overwrites them.
 - Curl the hand that holds a weapon (`R_curl` / `L_curl` 1.0). `sheet.sh` shows the props.
 
+## Our move against the game's own clip (elbows included)
+
+For a move built from a game's clip, don't judge it by eye alone. This prints, at matching moments, the angles of elbows, knees,
+head and trunk and the places of head, elbows, hands and feet in our clip and in the source clip, biggest difference first:
+
+    tools/heavy.sh tools/anim/clip_diff.sh archer Archer_Heavy_Shot <folder>/Avatar_Archer_00_Ani_Skill02_C01.anim --time 0-0.35=0-0.35
+
+- The source is a clip name of the hero (`imported/Ani_Skill02`) or a raw exported `.anim` that is not imported yet (converted in
+  `.godot/clip_diff/` and deleted again; no game file is written).
+- `--time A-B=C-D[,...]` matches our seconds A to B with the source's C to D (for a cut or retimed move). `--json out.json` keeps the numbers.
+- Elbow and knee: 180 = straight. Places are from the hips, along the way the hips face, in percent of body height, so where the
+  hero stands does not matter; how far he is turned is its own row, "body facing".
+- A clip against itself gives zero. Test of the maths: `python3 tools/anim/_test/test_clip_diff.py`.
+
 ## Craft tips
 
 - Anticipation: a small move the opposite way before the main move. Then the hit, then a settle.

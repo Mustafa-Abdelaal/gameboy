@@ -1242,6 +1242,7 @@ music_bus_db = -12.0
 sfx_bus_db = 0.0
 ui_bus_db = 0.0
 duck_release = 0.6
+pause_release = 0.4
 limiter_ceiling_db = -1.5
 limiter_release = 0.1
 duck_attack = 0.15

@@ -19,6 +19,7 @@ combat_type = &"physical"
 weapon_class = &"sword"
 display_name = "Vexa Ro"
 description = "A filler character made with tools/make_character.sh."
+pending_roster = true
 max_hp = 900
 attack = 140
 defense = 55
