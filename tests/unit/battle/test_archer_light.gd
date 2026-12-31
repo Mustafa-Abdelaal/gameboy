@@ -75,7 +75,7 @@ func test_the_energy_effects_are_on_time_and_keep_the_move_as_long_as_it_was() -
 		var start := timeline.contact_frame / float(timeline.fps) + picks.offset_of(entry.at, preset.lead_frames)
 		assert_float(start).is_greater_equal(0.0)
 		assert_float(start + preset.seconds() - preset.after_seconds).is_less_equal(end_seconds)
-	assert_array(used).contains_exactly_in_any_order([&"charge_snap", &"charge_snap", &"release_burst", &"release_burst", &"after_dots"])
+	assert_array(used).contains_exactly_in_any_order([&"charge_snap", &"charge_snap", &"release_burst", &"release_burst", &"load_glow", &"after_dots"])
 
 
 ## Blue light on Archer while the energy loads, and on the enemy at both hits.

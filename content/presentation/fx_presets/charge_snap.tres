@@ -219,7 +219,7 @@ soft = true
 size_start = 0.3
 size_end = 1.1
 strength_curve = ExtResource("grow_glow")
-tone_gain = Vector3(1, 0.25, 1)
+tone_gain = Vector3(1, 0.45, 1)
 draw_order = -1
 
 [sub_resource type="Resource" id="gleam"]
@@ -247,7 +247,7 @@ life = 0.46667
 size_start = 2
 size_end = 2
 strength_curve = ExtResource("grow_glow")
-lamp_energy = 1.1
+lamp_energy = 1.6
 additive = false
 
 [sub_resource type="Resource" id="the_look"]

@@ -141,7 +141,8 @@ ENTRIES = [("night", 0.42, CUT - 0.42, 0, "face_enemies = true"), ("swords_far",
 # --- ready-made presets (content/presentation/fx_presets): (preset, palette, size, at, bone or ""). "contact-80" = 80 frames before the first blow
 BOTH_HANDS = ("RightHand", "LeftHand")
 PRESETS = [("charge_snap", "azure", "S", "contact-80", hand) for hand in BOTH_HANDS]
-PRESETS += [("release_burst", "azure", "M", "contact-49", hand) for hand in BOTH_HANDS]  # the throw
+PRESETS += [("release_burst", "azure", "L", "contact-49", hand) for hand in BOTH_HANDS]  # the throw
+PRESETS += [("load_glow", "azure", "M", "contact-81", "Head")]  # his face turns bluer while the energy loads
 PRESETS += [("after_dots", "azure", "M", "contact+11", "")]  # thin dots that carry on after the second hit
 
 
@@ -181,11 +182,11 @@ CUES = [
     (0, "clip", 0, f'name = &"{CLIP}"'), (0, "blade", 0, 'name = &"trace"\nwho = 1\nframes = 2'), (0, "hide", 0, ""),
     (0, "camera_move", 0, 'name = &"archer_light"'), (0, "fx_schedule", 0, 'name = &"archer_light"'),
     # the air round him lights blue while the energy loads (place 1 = on him), and dies after the throw
-    (1 / FPS, "light", 0, 'name = &"azure"\namount = 0.7\nplace = 1\npath = PackedStringArray("in 30", "hold 4", "out 16")'),
+    (1 / FPS, "light", 0, 'name = &"azure"\namount = 1.4\nplace = 1\npath = PackedStringArray("in 30", "hold 4", "out 16")'),
     (THROW - 0.05, "sfx", 0, 'name = &"swing"'), (THROW + 1 / FPS, "blade", 0, 'name = &"leave"\nwho = 1\nframes = 1'),
     (CUT - 2 / FPS, "show", 0, ""), (HIT_1 - 0.1, "sfx", 0, 'name = &"swing"'), (HIT_1, "gust", 0, 'name = &"away"\namount = 0.6\nframes = 32\nwho = 1'),
     (HIT_1, "number", 1, ""),
-    (HIT_1, "light", 1, 'name = &"azure"\namount = 0.9\npath = PackedStringArray("in 3", "hold 6", "out 14")'), (HIT_1, "sfx", 1, ""), (HIT_1, "flash", 1, "amount = 0.45"), (HIT_1, "hitstop", 1, "amount = 0.7"), (HIT_1, "shake", 1, ""),
+    (HIT_1, "light", 1, 'name = &"azure"\namount = 0.9\npath = PackedStringArray("in 3", "hold 6", "out 14")'), (HIT_1, "sfx", 1, ""), (HIT_1, "flash", 1, "amount = 0.3"), (HIT_1, "hitstop", 1, "amount = 0.7"), (HIT_1, "shake", 1, ""),
     (END, "camera_shot", 2, 'name = &"idle"'),
 ]
 BEATS = [("face", 0, 0.45), ("throw", 0.45, THROW), ("flight", THROW, CUT), ("close", CUT, HIT_1), ("cross", HIT_1, HIT_2), ("burst", HIT_2, END)]
