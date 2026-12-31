@@ -10,6 +10,7 @@ Exit codes: 0 done, 3 a question is waiting, 1 a step failed (a broken tool: the
 
 Steps: 1 export, 2 model, 3 bonemap, 4 textures, 5 scale (session S1); 6 cloth, 7 clips, 8 moments (session S2);
 9 weapon, 10 toon, 12 marks, 13 data, 14 body, 15 check (session S3, tools/pipeline/hsr_late.py).
+The step before check, cameras, bakes the camera files and lists every exported file (tools/pipeline/hsr_cameras.py).
 Step 11 (face expressions) is optional, off by default and not built yet: the run skips it.
 It never runs pipeline.py wire, anims, all or stock: those write the generic stiff clips into the skin.
 
@@ -33,6 +34,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from glb_compare import glb_height, mesh_names, read_glb  # noqa: E402
+import hsr_cameras  # noqa: E402
 import propose_clip_options as pco  # noqa: E402
 import tres_data  # noqa: E402
 
@@ -58,6 +60,7 @@ STEPS = [
     ("marks", 3, "hit marks"),
     ("data", 3, "placeholder stats and moves"),
     ("body", 3, "body profile"),
+    ("cameras", 3, "camera files baked; pipeline/<id>/clips_all.md lists every exported file"),
     ("check", 3, "ready check, board, sheets, report"),
 ]
 STEP_NAMES = [s[0] for s in STEPS]
@@ -213,7 +216,7 @@ def parse_args(argv):
             else:
                 o[a[2:]] = v
             i += 2
-        elif a == "--all-anim":
+        elif a == "--all-anim":  # does nothing since the export step copies every .anim; still accepted
             o["all_anim"] = True
             i += 1
         elif a == "--verbose":
@@ -412,9 +415,8 @@ def step_export(ctx):
         notes.append("exported with the hsr-export skill")
     else:
         notes.append("copied from " + src)
-    keep_anim = (lambda f: f.endswith(".anim")) if ctx.opts["all_anim"] else is_battle_clip_file
     counts = {}
-    for sub, keep in (("model", lambda f: True), ("textures", lambda f: True), ("anim", keep_anim)):
+    for sub, keep in (("model", lambda f: True), ("textures", lambda f: True), ("anim", lambda f: f.endswith(".anim"))):  # story clips and cameras too
         sdir = os.path.join(src, sub)
         if not os.path.isdir(sdir):
             counts[sub] = (0, 0)
@@ -427,8 +429,8 @@ def step_export(ctx):
     clips = clip_list(os.path.join(dest, "anim"))
     if not clips:
         raise Failure("no Ani_*.anim clip in %s/anim" % dest, HINTS["export"])
-    notes.append("%d model files, %d textures, %d battle clips (%s)" % (counts["model"][0], counts["textures"][0], len(clips),
-                                                                       "all clips" if ctx.opts["all_anim"] else "Adv_Ani story clips left out; --all-anim copies them"))
+    notes.append("%d model files, %d textures, %d battle clips, %d .anim files in all (story clips and cameras included)" %
+                 (counts["model"][0], counts["textures"][0], len(clips), counts["anim"][0]))
     return {"outputs": [dest], "notes": notes}
 
 
@@ -764,8 +766,19 @@ def step_moments(ctx):
     return {"outputs": [r["skin"]], "notes": notes}
 
 
+def step_cameras(ctx):
+    anim_dir = os.path.join(ctx.export_dir, "anim")
+    if not hsr_cameras.exported_files(anim_dir):
+        raise Failure("no .anim file in %s" % anim_dir, "Run: %s --from export" % ctx.command())
+    path, tracks, n = hsr_cameras.write_list(".", ctx.id, anim_dir)
+    path = os.path.relpath(path)
+    bad = ["%s: %s" % (f, note) for f, (track, note) in sorted(tracks.items()) if not track]
+    notes = ["%d exported files listed, %d camera tracks" % (n, len(tracks) - len(bad))] + ["not baked: " + b for b in bad]
+    return {"outputs": [path] + [t for t, _ in tracks.values() if t], "notes": notes}
+
+
 STEP_FUNCS = {"export": step_export, "model": step_model, "bonemap": step_bonemap, "textures": step_textures, "scale": step_scale,
-              "cloth": step_cloth, "clips": step_clips, "moments": step_moments}
+              "cloth": step_cloth, "clips": step_clips, "moments": step_moments, "cameras": step_cameras}
 import hsr_late  # noqa: E402  (steps 9, 10, 12 to 15, session S3)
 hsr_late.register(sys.modules[__name__])
 

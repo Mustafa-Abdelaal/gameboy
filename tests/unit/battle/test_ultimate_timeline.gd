@@ -272,6 +272,7 @@ func test_autoplaying_fast_skips_the_waits_of_the_opening() -> void:
 func test_giving_up_in_the_middle_clears_the_screen() -> void:
 	for easing_in: bool in [true, false]:
 		RunSetup.rehearse_hero = &""
+		RunSetup.squad.assign([Content.registry.character(&"kiana")])  # a run hero with the plain opening (dim and banner)
 		var battle: Node3D = load(BATTLE_SCENE).instantiate()  # an endless fight
 		add_child(battle)
 		auto_free(battle)
@@ -315,6 +316,7 @@ func test_giving_up_in_the_middle_clears_the_screen() -> void:
 			if battle._choosing:
 				break
 		assert_bool(battle.hud.visible).override_failure_message("the next fight has no HUD").is_true()
+	RunSetup.squad.clear()
 
 
 func test_a_restart_in_the_middle_puts_everything_back() -> void:
