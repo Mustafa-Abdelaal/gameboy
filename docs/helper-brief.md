@@ -4,6 +4,7 @@
 > in your own folder. A "helper" is an agent the coordinator starts for one job.
 
 **Folder.** Work only in the folder your job names (`~/gameboy-work/helper-N`), never in `/mnt/f/Projects/gameboy`.
+One exception: the coordinator's brief may name the main folder for a docs-only job, and then you touch only the files it names.
 Never reset, stash, restore or check out files with git. Never merge main unless your job says so in plain
 words. Stage and commit only your own files, each named by its path, never "everything at once".
 Commit at every working step, so a crash loses little. Don't push.

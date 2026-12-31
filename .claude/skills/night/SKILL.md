@@ -50,8 +50,9 @@ polish, with the queue's fixes and setup rows first. Read that section's lane ta
 - A line with no READY item lends its place to another line. If nothing is READY anywhere, say so on the morning page. **Never invent
   work.**
 - READY means: the owner's own spec or approval (for a hero's kit or move), reference files that exist on disk, the files it touches, and a
-  "done when". Check the paths before handing it out. A hero with no kit from the owner gets one written by a helper first (owner, 30 December: the
-  queue's K rows say how). **Never rewrite or replace a design the owner wrote** (Shirou, Mash, Jotaro, Madara, Alice): theirs wins.
+  "done when". Check the paths before handing it out. A **kit** (a hero's moves and numbers) is written into the game only from a **kit plan** (the kit
+  on paper; heroes from outside Star Rail: `docs/research/2026-12-31/hero-kits/`): name the plan in the brief. A hero with neither an owner's
+  kit nor a plan is not READY for a building job (owner, 30 December: helpers write the missing kits, so that writing is its own job first). **Never rewrite or replace a design the owner wrote** (Shirou, Mash, Jotaro, Madara, Alice): theirs wins.
   Anything else with no spec is LOCKED, with one line on what the owner must give.
 - Nothing is frozen any more (owner, 31 December: the golden-run rule is gone). What gets built is what the queue lists.
 - **Real characters and enemies only** (owner, 31 December): no helper adds a mannequin, a shape-built enemy or an invented hero. Kit
@@ -68,6 +69,10 @@ polish, with the queue's fixes and setup rows first. Read that section's lane ta
 ## 3. Hand out
 
 Before each item: read the usage again (section 5), set the item to RUNNING in the queue, commit the queue.
+
+**Before handing out Godot work, run `tools/line.sh`.** It only looks: it shows every Godot and other heavy job running or waiting, the free
+memory and the disk. `tools/check_content_fast.py` (a content check meant to run without Godot) is an unfinished draft: nobody uses it yet,
+so don't put it in a brief.
 
 **Folder.** One work folder per helper (`~/gameboy-work/<name>`). A joined folder: `tools/worktree.sh next <name>`. One holding unfinished
 work that is behind main: `git -C ~/gameboy-work/<name> merge main` first (on a conflict, the helper's first job is to solve it).
@@ -88,7 +93,8 @@ Run helpers in the background. Don't poll; you are woken when one ends.
 ## 4. Limits per move
 
 A helper's own limits are in `docs/helper-brief.md`, "Limits": how long a run is, two runs a move, the shot table (the moment-by-moment
-plan of a move) before building, lessons written down, how many films and at what size, when tests run, and not waiting in line. Your part:
+plan of a move) before building, lessons written down, how many films and at what size, when tests run, and how a helper waits for its own job (inside its turn,
+never by stopping). Your part:
 
 - **Two runs**, a run being one fresh helper. After the second it goes to the owner as it is, with what is still wrong. No third run without
   the owner. A run spent fixing a failed test counts.
@@ -96,7 +102,8 @@ plan of a move) before building, lessons written down, how many films and at wha
   and look at the pictures at the times it names. No model free: go on without it and say so on the morning page.
 - **Learn, then apply:** a run is not finished until its lessons are written. Join `docs/animation/flow-and-impact.md` at once, before the
   next animation item starts.
-- When a helper reports a job's exact command instead of waiting for it, you run it in the background.
+- A helper does not hand back its report while its own Godot job waits in line: it waits with a done-file and `tools/wait_for.sh`. If a
+  report still names a command under "Still to run", you run it in the background.
 
 ## 5. Usage and crash safety
 
@@ -131,7 +138,9 @@ to date all night, so it exists even after a crash. Keep it to one page:
 one move at normal speed (1.0; the default is a quarter speed). It writes an AVI video, which Windows plays, and a small MP4 beside it that
 the owner can upload anywhere: link that one on the morning page. Add `--enemy=<enemy id>` to film against a real enemy that reacts
 (60 pictures a second). A boss's move: `... tools/move_video.sh <full path>.avi --boss=<move id>`. More in `docs/testing.md`, "Films of a
-move". If a video comes out wrong on the graphics card, add `CAPTURE_GPU=0` (slow). The reference is its own file: give both paths. Write into the
+move". A film is not drawn by the processor instead of the graphics card (that route refuses films, because it has crashed the PC): if a
+video comes out wrong, say so on the morning page. Measured 31 December 2026: one small 6-second film took about 200 seconds to record,
+plus its wait in line; the cause is not yet known. The reference is its own file: give both paths. Write into the
 main folder's `reports/`, also when filming from a work folder. `reports/` is not saved in git, so clips exist only on this PC.
 
 ## 7. Finish an item

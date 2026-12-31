@@ -36,6 +36,8 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
   Prefer this over one call per file: Godot loads the whole game once instead of once per file, and you stand in line once.
   Measured 31 Dec 2026 on three files: 30 seconds together, 60 seconds as three calls, and no more memory than one file.
   A failure in one file does not stop the others. A name that doesn't exist stops the call before it starts (exit code 2).
+  A Linux path inside the project is turned into a `res://` path (Godot's name for a path inside the project). If zero tests ran, the call
+  fails (exit code 3).
 - Balance simulator (headless, not in verify.sh): `tools/balance_sim.sh --mode=endless|run --runs=N --seed=S [--difficulty=short] [--max-waves=30]` plays many bot battles and prints win/wave stats.
 
 ## Running the tests in parts
@@ -135,13 +137,21 @@ A **film** is a recording of many pictures; a **still** is one screenshot.
 | `tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]` | Same move as full-size numbered PNGs (`frame_0000.png` ...) plus `sheet.png`; use if the video does not suit | about 30 s |
 | `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background. Add `--times=1` for every frame's milliseconds (software renderer: only compare runs with each other) | about 3 min |
 | `tools/check_pose_cover.sh [--wash] [hero] [move]` | The effects-cover-the-pose check (below). Default Ashbrand's basic hit; exit 0 passes, 1 fails | about 2 min |
-| `tools/screenshot.sh --windowed ...` | Old route: Windows `Godot.exe` in a real window (steals focus, avoid) | fast |
+| `tools/screenshot.sh --windowed ...` | For the owner only: Windows `Godot.exe` in a real window (steals focus). Refused (exit 2) without a real terminal, see below | fast |
 
+- **The times in this table are old.** Measured 31 December 2026: one small 6-second film took about 200 seconds to record, plus its wait
+  in line. The cause is not yet known.
+- **No picture, no success.** `tools/screenshot.sh` and `tools/capture_clip.sh` fail when no picture file was written.
+- **Windows on the owner's desktop.** `tools/godot.sh run`, `tools/godot.sh editor` and `tools/screenshot.sh --windowed` refuse (exit 2)
+  without a real terminal, and so does anything built on `run` (`tools/viewer.sh`, `tools/make_icons.sh`, `tools/anim_sheet.sh`). A helper
+  uses the invisible route instead: `tools/screenshot.sh` without `--windowed`; for face pictures
+  `tools/heavy.sh tools/capture_clip_script.sh tools/make_icons.gd --out=/abs/folder ...` (header of `tools/make_icons.sh`); for a sheet of
+  one animation clip `tools/anim/sheet.sh`. `OWNER_AT_KEYBOARD=1` is for the owner only: never set it.
 - One-time setup: the Linux binary `Godot_v4.8-stable_linux.x86_64` (same version as the Windows
   one) in `~/.local/opt/godot/`, or point `GODOT_CAPTURE_BIN` at it. Needs `xvfb` and
   `mesa-vulkan-drivers` installed.
 - Speed: the project sits on the Windows drive, which reads about 10 MB/s cold; a battle loads
-  600 MB, which was 50 s of the old 60 s. `tools/capture_mirror.sh` keeps a copy in RAM
+  600 MB, which was 50 s of the old 60 s. `tools/capture_mirror.sh` keeps a copy on the Linux disk
   (`~/.cache/gameboy-capture-mirror-<folder name>`, refreshed with rsync on every capture, 4 s; `CAPTURE_MIRROR=keep` skips the
   refresh, `=off` uses the real folder). Captures read the copy, so edit the real files as usual.
 - Same picture every time: `--fixed-fps 30` (game time, not wall time), `--seed=1` seeds the random numbers.
