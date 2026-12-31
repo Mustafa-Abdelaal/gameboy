@@ -94,7 +94,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2): Kafka and Acheron exported; the coordinator runs the import commands, then a helper finishes | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | RUNNING (helper-2): one helper finishes Acheron and Kafka (first batch) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
@@ -123,7 +123,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 |---|---|---|---|
 | P1 Kiana's placeholder sword and pistols replaced by real ones | FOR OWNER (greatsword joined 31 Dec; the pistol waits for the owner's download) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | RUNNING (helper-10: built, with U4b and Sonic's pictures; waits for tests and screen pictures, then join) | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
-| P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | RUNNING run 1 (helper-12) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
+| P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | DONE (joined 31 December: two presses into a run, Back on every screen) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
 ### Details for the 31 December rows
 

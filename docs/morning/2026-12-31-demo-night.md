@@ -49,6 +49,8 @@
 - **A search page for every animation we have:** 3,718 clips from all heroes and packs, 2,034 of them with small pictures. Open
   `F:\Projects\gameboy\reports\clip_index\index.html` and type words like "hook punch". Helpers use it to find real moves for heroes who only
   have borrowed ones; Kenshiro and Sonic are first. Nobody has opened the page in a real browser yet.
+- **Moving between screens is quicker:** a new run starts in two presses (Run, then "Start now"). Escape, or B on a gamepad, goes back
+  one screen everywhere, and the button you left from is still highlighted. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\navigation\`.
 
 ## 3. Not good enough yet
 
