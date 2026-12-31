@@ -34,7 +34,7 @@
   Claymore Guard, Lycan, Borisin Chieftain, Dream Figure and Grizzly. Three bosses: Flame Reaver, Cocolia and Voidranger: Overlord. The made-up monsters no
   longer appear there; the test battles still use them, and removing them is the next job. Pictures:
   `F:\Projects\gameboy\reports\morning\2026-12-31-demo\enemies\battle\`. Still to do: enemies show a letter instead of a face in the turn order.
-- **Kurama's body is ready:** he stands and breathes at full size. He has no moves yet, but the menus offer him by mistake; a helper is fixing that. From the front he hides both
+- **Kurama's body is ready:** he stands and breathes at full size. He has no moves yet, so no menu offers him. From the front he hides both
   enemies, so he will need his own camera. Film: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\kurama\kurama_standing.mp4`.
 - **The end of a run now has proper screens.** After a fight you see the gold you won and, when an item shop opens, what it sells. After the
   last fight you see how far you got, your team, your gold and your weapons, with buttons for a new run and the main menu. Pictures:
@@ -52,7 +52,6 @@
   health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
 - **Team select shows your squad as a line-up:** the four chosen heroes stand side by side at full size, only finished heroes are
   offered, and picking one makes them move and speak. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\team_select\`.
-  Still to do: Sonic shows as a letter because he has no portrait, and the row of small filter icons becomes one button.
 - **A plan for the run's screens,** with 38 pictures of how they look today (`F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_screens\`).
   The biggest faults: the keyboard and gamepad can't move a hero, a won weapon is never shown, and the shops are walls of small text.
   Seven jobs come out of it (`docs/plans/ui-run.md`); the first ones are being built.
