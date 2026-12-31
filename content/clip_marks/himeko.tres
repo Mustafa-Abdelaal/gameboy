@@ -7,6 +7,7 @@ script = ExtResource("1_w3dys")
 id = &"himeko"
 character_id = &"himeko"
 marks = {
+"imported/Ani_MazeAttack01": PackedFloat32Array(0.05, 0.383),
 "imported/Ani_MazeSkill01": PackedFloat32Array(0.433),
 "imported/Ani_PassiveSkill": PackedFloat32Array(0.683),
 "imported/Ani_Skill01": PackedFloat32Array(0.7),
