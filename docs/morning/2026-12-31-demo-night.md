@@ -1,0 +1,94 @@
+# Morning page, the demo night (31 December 2026)
+
+> The shift that started on 31 December at 02:00. It runs until you stop it. Films and pictures are in
+> `F:\Projects\gameboy\reports\morning\2026-12-31-demo\`. The page of the shift before this one: [2026-12-31.md](2026-12-31.md).
+
+## 1. Watch this
+
+- **Options and pause** (1 minute): open a battle, press Esc, then look through Options. Judge whether it feels like a finished game.
+  Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\options_pause\1280\` (start with `pause.png` and `options_1.png`). They
+  still show the coloured dummies, because the test battle uses them; replacing those is its own job.
+
+- **Waiting poses** (1 minute): start a battle with Welt or Archer and switch between the attacks before you confirm. They now stand
+  differently for each attack, as in Star Rail. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\ready_poses\`. The pink
+  capsules in two of them are the game's blood drips (the hero is bleeding there); they are too big and too pink, and a helper is fixing that.
+  No film was made of the change from one pose to the other. Known fault: Archer's head bends far down for a moment on the way.
+
+## 2. Joined the game
+
+- **Bringing in a Star Rail hero now keeps everything the hero comes with:** every animation file, and every camera movement the game
+  ships for them. Before, story animations and cameras were left behind. Archer has 97 animation files and 4 cameras, Welt has 84 and 1;
+  the lists are in `pipeline/archer/clips_all.md` and `pipeline/welt/clips_all.md`. No move looks different yet: the cameras are ready
+  to use, and Archer's heavy attack is the first that needs them.
+- **The guides the helpers follow now hold six lessons from last week,** among them: look for a hero's real animation files before making
+  a move, and hit effects come off the enemy where it was hit.
+- **A tool that measures our move against the original game's,** joint by joint. First result, Archer's heavy close-up: his left foot is off
+  by a fifth of his height, and one knee and one elbow are too straight. That shot should use Star Rail's own animation, which is
+  already a job in the queue.
+- **Options and pause look finished:** Options has four pages (picture, sound, comfort, controls). Pausing shows your squad with their
+  health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
+- **Team select shows your squad as a line-up:** the four chosen heroes stand side by side at full size, only finished heroes are
+  offered, and picking one makes them move and speak. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\team_select\`.
+  Still to do: Sonic shows as a letter because he has no portrait, and the row of small filter icons becomes one button.
+- **A plan for the run's screens,** with 38 pictures of how they look today (`F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_screens\`).
+  The biggest faults: the keyboard and gamepad can't move a hero, a won weapon is never shown, and the shops are walls of small text.
+  Seven jobs come out of it (`docs/plans/ui-run.md`); the first ones are being built.
+- **Only real heroes in the run, 16 of them, each with their own weapon:** Archer, Mydei, Saber, Welt, Kiana, Alice, Madara, Phainon,
+  Raiden Mei, Gilgamesh, Gintoki, Jotaro, Kenshiro, Mash, Shirou and Sonic. The ten made-up heroes are out. Kenshiro, Sonic and Kiana
+  have no animation of their own for their weapon's special move yet. An old saved run that holds a made-up hero is thrown away when the game loads.
+- **A way to bring in Genshin Impact heroes:** nine of Raiden Shogun's own animations are out of the game files (standing, three normal
+  attacks, charged attack, skill and burst). She can't move in our game yet: turning those files into our format is the next step.
+- **Sheets of still pictures work again.** The tool that guards against heavy films took them for films and refused them.
+- **Kiana's own greatsword**, made from pictures of the game's sword. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\kiana_weapons\`. Her pistol is still the stand-in (question below). In a few moves the tip dips up to 19 cm into the ground for a moment.
+- **A check for impossibly bent arms and legs.** It found one fault we could see: Shirou's left knee in his light attack, 1 second in (`...\2026-12-31-demo\joint_check\shirou_light_knee.png`). Not repaired yet. List: `docs/research/results/35-joint-limits-today.md`.
+- **A way to open Jujutsu Kaisen mod files.** Gojo's body comes out whole (`...\2026-12-31-demo\jjk_gojo\gojo.png`); he is not in the game yet. His eye and hair pictures and his moves are not in the mod files, so he would need borrowed moves. Yuji, Sukuna, Megumi and Toji are in the same files.
+- **Leaving a battle while a move still plays** no longer causes script errors.
+- **The run's team board works with mouse, keyboard and gamepad:** drag a hero between bench and board, or pick one up and put it down
+  with keys. After a fight a small panel says how much gold and which weapon you won. Picture: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_parts\hub.png`.
+  Please try dragging once with a real mouse; the test machine has none. Known fault: Jotaro's Stand covers the dots under Welt's name.
+- **A search page for every animation we have:** 3,718 clips from all heroes and packs, 2,034 of them with small pictures. Open
+  `F:\Projects\gameboy\reports\clip_index\index.html` and type words like "hook punch". Helpers use it to find real moves for heroes who only
+  have borrowed ones; Kenshiro and Sonic are first. Nobody has opened the page in a real browser yet.
+- **Moving between screens is quicker:** a new run starts in two presses (Run, then "Start now"). Escape, or B on a gamepad, goes back
+  one screen everywhere, and the button you left from is still highlighted. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\navigation\`.
+- **One Filter button in the Collection and on team select**, in place of about 20 small icons. It opens a panel where you pick element or role. Heroes
+  that have no body yet are no longer offered in any menu, so no mannequin shows up. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\filter_button\collection\`.
+- **Picking your squad and the run's length** each have a proper screen now: hero portraits on one side, the highlighted hero large in 3D with their
+  moves, and your picks. Not tried with a gamepad yet. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_squad\` (Long looks open in the
+  1920 picture because of old test data; in the game it unlocks after wins).
+
+## 3. Not good enough yet
+
+- **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
+  black. Not in the game; his helper is looking for the cause.
+
+## 4. Questions
+
+1. **How many heroes stand on the team board in a run?** The vision page says up to 5 in front, 8 at the back and 3 supports. The design of
+   the hub and the code say 4, 4 and 1. My pick: keep 4, 4 and 1, because it is built and fits the screen. Without an answer it stays so.
+
+2. **Can you download two free Madara packs?** (about 5 minutes) They are fan-made packs for the game Risk of Rain 2, and their pages say
+   they hold his Naruto Storm 4 body and animations. No login is needed. On each page click "Manual Download":
+   - https://thunderstore.io/package/Zerneas/MadaraMod/ (29.6 MB), save to `F:\Projects\gameboy\inbox\madara\zerneas_madara`
+   - https://thunderstore.io/package/Shedurr/Madara_Uchiha/ (15.4 MB), save to `F:\Projects\gameboy\inbox\madara\shedurr_madara`
+
+   Don't run anything from the zip files; they also hold program files (`.dll`) we don't need. Nobody has opened these packs yet, so
+   his bent-forward pose with the head thrust out is not confirmed. If they open well, the same site has Gojo, DIO, Sonic and 17 Naruto
+   characters. All finds per hero: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\mod_scout\index.html`. Without the download,
+   Madara's light attack keeps its hand-made movement until the Naruto Storm files we have are searched for it.
+
+3. **Can you download a pistol for Kiana?** (about 3 minutes) Her own game files hold no weapons, and every good pistol sits behind a
+   Sketchfab login. Save it to `F:\Projects\gameboy\inbox\kiana\weapons\`. My pick is the first:
+   - https://sketchfab.com/3d-models/none-7c3ffc96d6a7495c92df687a6c023c95 : a real Honkai Impact 3rd design ("Tranquil Arias / Rhapsody").
+     I haven't checked which outfit it belongs to, and it doesn't look like the guns in our reference picture.
+   - https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 : a plain pistol.
+
+   Without the download she keeps the stand-in pistol. Her greatsword is being made in Blender now.
+
+## 5. Lines about to run dry
+
+None yet. Two new jobs were added from a check of Welt and Archer: his light attack plays the same movement as his basic (the real two-sword throw sits unused), and both heroes keep one waiting pose whichever attack you pick.
+
+## 6. Usage
+
+- Start: 82% of the week (read at 01:53). The week resets at 16:00. Until then only the cheaper models work, and no new job opens above 95%.

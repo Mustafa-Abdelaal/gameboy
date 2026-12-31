@@ -18,10 +18,11 @@ const OLD_HITS := {
 const GAP_TOLERANCE := 0.05
 const GIVE_UP := 3000  # frames
 ## Ultimates that open without the dim and the name band, because the film they are rebuilt from has none
-## (docs/plans/archer-ultimate.md, "Ours before this work", shot A). Every other hero must show both.
-const NO_BANNER: Array[StringName] = [&"archer"]
-## Their ultimates bring their own darkness (a backdrop, Madara's grey sky, or Mash's castle night), so the general screen dim stays off.
-const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara", &"mash"]
+## (docs/plans/archer-ultimate.md, "Ours before this work", shot A), or because the design has none: Jotaro's only title
+## belongs to his splash picture (docs/plans/jotaro-moves.md, "Ultimate"). Every other hero must show both.
+const NO_BANNER: Array[StringName] = [&"archer", &"jotaro"]
+## Their ultimates bring their own darkness (a backdrop, Madara's grey sky, Mash's castle night, or Jotaro's stopped grey world), so the general screen dim stays off.
+const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara", &"mash", &"jotaro"]
 const SPEED := 2.0
 const SAVE_FILE := "user://test_ultimate_tmp.cfg"
 
@@ -271,6 +272,7 @@ func test_autoplaying_fast_skips_the_waits_of_the_opening() -> void:
 func test_giving_up_in_the_middle_clears_the_screen() -> void:
 	for easing_in: bool in [true, false]:
 		RunSetup.rehearse_hero = &""
+		RunSetup.squad.assign([Content.registry.character(&"kiana")])  # a run hero with the plain opening (dim and banner)
 		var battle: Node3D = load(BATTLE_SCENE).instantiate()  # an endless fight
 		add_child(battle)
 		auto_free(battle)
@@ -314,6 +316,7 @@ func test_giving_up_in_the_middle_clears_the_screen() -> void:
 			if battle._choosing:
 				break
 		assert_bool(battle.hud.visible).override_failure_message("the next fight has no HUD").is_true()
+	RunSetup.squad.clear()
 
 
 func test_a_restart_in_the_middle_puts_everything_back() -> void:

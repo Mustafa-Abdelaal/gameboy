@@ -5,7 +5,7 @@ Run from the repo with the voice tools' environments, each step through tools/he
     demucs:  separate.py htdemucs_ft <work>/voice <noisy wavs>   # only the lines marked True below
     measure: build.py finish <work folder>                       # trim, -17 LUFS, the .wav and .tres files
     then:    python3 tools/voice/mouth_from_files.py raiden_mei   # how far her mouth opens, per frame
-Sources: inbox/raiden_mei/references/clips/ (rows in docs/assets.md). Nobody has listened to any cut.
+Sources: inbox/raiden_mei/references/clips/ (rows in docs/assets/raiden_mei.md). Nobody has listened to any cut.
 """
 import json
 import os

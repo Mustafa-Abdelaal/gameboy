@@ -7,6 +7,7 @@
 script = ExtResource("1")
 id = &"mash_ult_splash"
 splash = ExtResource("2")
+has_title = true
 splash_start = 0.15
 splash_height = 1.04
 splash_centre = Vector2(0.5, 0.5)

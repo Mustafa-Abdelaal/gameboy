@@ -10,5 +10,5 @@ mkdir -p "$(dirname "$OUT")"; OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basena
 source "$ROOT/tools/lib_capture.sh"
 GAME_ROOT="$("$ROOT/tools/capture_mirror.sh")"
 F=(); [[ "$FAULT" != "none" ]] && F=("--fault=$FAULT")
-capture_run "$GAME_ROOT" "--fixed-fps 30 --write-movie $OUT_ABS --script res://tools/motion_test/render_clip.gd" -- \
+ALLOW_SOFTWARE_FILM=1 capture_run "$GAME_ROOT" "--fixed-fps 30 --write-movie $OUT_ABS --script res://tools/motion_test/render_clip.gd" -- \
   "--rehearse=$HERO" "--move=$MOVE" "${F[@]}" "$@"

@@ -181,3 +181,104 @@ func test_the_subtitle_stands_beside_the_sheet_and_goes_back(timeout := 36000000
 	assert_float(strip._box.get_global_rect().position.x).is_greater_equal(0.0)
 	panel.close()
 	assert_float(strip.offset_right).is_equal(0.0)
+
+
+func test_every_hero_is_listed_highest_damage_first(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(true)
+	var panel: ResultPanel = battle.get_node("%EndScreen")
+	var heroes: Array[Combatant] = battle._result_heroes()
+	heroes[1].hp = 0
+	panel.close()
+	panel.open(battle._hud, Color.GOLD, false, battle._tally, ResultPanel.Choice.WON, heroes)
+	var texts := _texts_in(panel)
+	var dealt: Array = []
+	for hero in heroes:
+		assert_array(texts).contains([hero.display_name])
+	for label: Label in panel.find_children("*", "Label", true, false):
+		for hero in heroes:
+			if label.text == hero.display_name:
+				dealt.append(battle._tally.damage_of(hero))
+	var sorted := dealt.duplicate()
+	sorted.sort()
+	sorted.reverse()
+	assert_array(dealt).is_equal(sorted)
+	assert_int(dealt.size()).is_equal(heroes.size())
+
+
+## A loss drains the colour and takes the music away; Retry gives both back.
+func test_retry_after_a_loss_brings_back_colour_and_music(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _ended_battle(false)
+	var style := UiStyle.get_style()
+	assert_float(battle.lighting._grey).is_equal_approx(style.defeat_grey, 0.001)
+	assert_float(battle._director.stand_back).is_equal_approx(style.defeat_back, 0.001)
+	assert_bool(battle._hub.is_music_silenced()).is_true()
+	battle._autoplay_left = 0
+	_press(battle, &"ui_accept")
+	assert_float(battle.lighting._grey).is_equal(0.0)
+	assert_float(battle._director.stand_back).is_equal(0.0)
+	assert_bool(battle._hub.is_music_silenced()).is_false()
+	assert_float(battle.hud.modulate.a).is_equal(1.0)
+
+
+func _key(battle: Node3D, keycode: Key) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = keycode
+		event.physical_keycode = keycode
+		event.pressed = down
+		battle.get_viewport().push_input(event)
+
+
+func _pad(battle: Node3D, button: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		battle.get_viewport().push_input(event)
+
+
+func test_the_reward_is_answered_with_keys_and_gamepad(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	for gamepad: bool in [false, true]:
+		battle._show_rewards()
+		var cards: Array[Node] = battle._cards_box.get_children()
+		await get_tree().process_frame
+		assert_bool((cards[0] as Button).has_focus()).is_true()
+		if gamepad:
+			_pad(battle, JOY_BUTTON_DPAD_RIGHT)
+		else:
+			_key(battle, KEY_RIGHT)
+		assert_bool((cards[1] as Button).has_focus()).is_true()
+		var picked := [false]
+		(cards[1] as Button).pressed.connect(func() -> void: picked[0] = true)
+		if gamepad:
+			_pad(battle, JOY_BUTTON_A)
+		else:
+			_key(battle, KEY_ENTER)
+		assert_bool(picked[0]).is_true()
+		assert_bool(battle.is_reward_visible()).is_false()
+
+
+func test_who_steps_in_is_answered_with_keys_and_gamepad(timeout := 36000000) -> void:  # tune-ok
+	for gamepad: bool in [false, true]:
+		var battle: Node3D = load(BATTLE_SCENE).instantiate()
+		add_child(battle)
+		auto_free(battle)
+		Engine.time_scale = TEST_TIME_SCALE
+		assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
+		var actor: Combatant = battle.sim.current_actor()
+		var fallen: Combatant = battle.sim.party.filter(func(u: Combatant) -> bool: return u != actor)[0]
+		fallen.hp = 0
+		battle._play(battle.sim.skip_turn())
+		assert_bool(await _wait_until(func() -> bool: return battle.is_replacement_prompt_visible())).is_true()
+		var back_hero: Combatant = battle.sim.back_row[0]
+		if gamepad:
+			_pad(battle, JOY_BUTTON_A)
+		else:
+			_key(battle, KEY_ENTER)
+		assert_bool(battle.is_replacement_prompt_visible()).is_false()
+		assert_bool(await _wait_until(func() -> bool: return not back_hero.in_back_row)).is_true()
+		battle.queue_free()
+		await get_tree().process_frame

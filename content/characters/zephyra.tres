@@ -18,6 +18,7 @@ combat_type = &"physical"
 weapon_class = &"gun"
 display_name = "Zephyra Quill"
 description = "A fast glass cannon."
+pending_roster = true
 max_hp = 620
 attack = 175
 defense = 30

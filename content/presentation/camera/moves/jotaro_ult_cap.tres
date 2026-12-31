@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CameraMove" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/camera_move.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/camera_key.gd" id="2"]
+
+[sub_resource type="Resource" id="key_0"]
+script = ExtResource("2")
+frame = 0
+anchor = 0
+look_at = 1
+back = -2.35
+side = 0.55
+height = 1.45
+look_height = 1.57
+look_share = 0.0
+look_ahead = -0.15
+roll_degrees = 0.0
+fov = 30.0
+path = 0
+ease = 0
+
+[sub_resource type="Resource" id="key_1"]
+script = ExtResource("2")
+frame = 40
+anchor = 0
+look_at = 1
+back = -1.75
+side = 0.35
+height = 1.4
+look_height = 1.6
+look_share = 0.0
+look_ahead = -0.15
+roll_degrees = 0.0
+fov = 29.0
+path = 0
+ease = 2
+
+[resource]
+script = ExtResource("1")
+id = &"jotaro_ult_cap"
+fps = 60
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
+return_shot = &""
+heroes_only = true
+hides_tags = false
+along_body = false
+numbers_follow = true
+fits_tall_targets = false

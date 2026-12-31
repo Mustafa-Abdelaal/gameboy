@@ -25,6 +25,10 @@ Run everything from the repo root, one step at a time.
 This was the hidden reason Welt's ultimate looked like a slideshow, and no command here checks it. Star Rail's long clip
 (`Ani_Skill03_Full`) holds the body still for seconds and acts after the picture has already cut away.
 
+- First list the hero's own animation files, so a real one is not passed over: `pipeline/<id>/clips_all.md` (Star Rail heroes), the
+  packs in `inbox/`, the index of all clips once it exists (`tools/anim/find_clip.sh`), and the mod-site scout's list once it exists
+  (`reports/morning/<date>/mod_scout/index.html`). Poses typed by hand only where no clip has the action, and only for Welt, Madara,
+  Archer and Alice (hand-made moves cost the most).
 - Measure first: play each clip headless and print how fast the hands and the head move, every tenth of a second.
 - A shot whose body speed is about zero needs another clip. The short ones (`Ani_Skill02`, `Ani_Skill03`,
   `Ani_Skill03_End`) are the same acting in pieces: one `clip` cue per shot puts each action where it is seen. A `clip` cue may
@@ -110,13 +114,20 @@ time, bars hidden and back, flashes safe for the eyes, arena the same as before.
 
 At the end it prints one `PICTURE shot N: <path> LOOK FOR: ...` line per shot and one `PICTURE blow:` line.
 Open those files **one by one** with Read. Each shows one shot (start, middle, end) under its own `LOOK FOR` sentence.
-Compare it with that sentence only. Write one line per file: `shot N: I see ..., as LOOK FOR says` or `shot N: doubt: ...`.
+Compare it with that sentence only (and, in the blow's picture, that hit effects come off the enemy where it was hit, not out of open
+air, which looks random). A sheet that puts ours beside a reference shows this hero's own body from a matching angle, with a body row
+(head, elbows, feet) at matching moments, or a wrong head or arm passes. Write one line per file: `shot N: I see ..., as LOOK FOR says` or `shot N: doubt: ...`.
 A doubt is anything odd: not what the sentence says, a stiff pose, arms straight out, a prop missing or upside down.
 After all files, write one line for each `MUST_READ_AS` point and each `MUST_NOT` of the card.
 **Doubts go into the report. They never change the result word and never start a fix round.**
 `SHEET` is the same pictures on one page, for people: skip it.
 
 Too small to judge: `tools/ult/ult.sh <id> watch --frames=-142,-30,2` saves those card frames bigger.
+
+**Film sizes.** `watch` already films small; run it as written. Any other film you make for a review round (for the video judge, or to
+check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for example
+`FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <abs>.avi <id> ultimate 1.0 16`. Only the final film for the owner in
+`reports/morning/<date>/` is full size: the same command without `FILM_SIZE=small`, made once, after the last round.
 
 ## Step 5. Fix, then film again (only after a `no`)
 

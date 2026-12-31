@@ -98,6 +98,8 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/archer_heavy.tres" id="archer_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/jotaro_ult.tres" id="jotaro_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/jotaro_ult_runs.tres" id="jotaro_ult_runs"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/jotaro_ult_fists.tres" id="jotaro_ult_fists"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/jotaro_ult_cap.tres" id="jotaro_ult_cap"]
 
 [resource]
 script = ExtResource("1")
@@ -115,6 +117,8 @@ shots = Dictionary[StringName, ExtResource("8")]({
 })
 moves = Dictionary[StringName, ExtResource("9")]({
 &"mash_ult_camelot": ExtResource("mash_ult_camelot"),
+&"jotaro_ult_cap": ExtResource("jotaro_ult_cap"),
+&"jotaro_ult_fists": ExtResource("jotaro_ult_fists"),
 &"jotaro_ult_runs": ExtResource("jotaro_ult_runs"),
 &"jotaro_ult": ExtResource("jotaro_ult"),
 &"mash_light": ExtResource("mash_light"),

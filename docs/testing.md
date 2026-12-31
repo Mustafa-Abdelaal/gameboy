@@ -31,12 +31,16 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
   the `battle_finished` signal; it plays a whole battle in about a second, headless. Combat tests are in `tests/unit/combat/`; they build
   their own data with `tests/helpers/combat_fixtures.gd` so shipped balance changes don't break them.
 - Run one file: `tools/test.sh res://tests/unit/test_smoke.gd`.
+- Run several files or folders in one call: `tools/test.sh res://tests/unit/test_smoke.gd res://tests/integration/test_battle_hud.gd`.
+  Prefer this over one call per file: Godot loads the whole game once instead of once per file, and you stand in line once.
+  Measured 31 Dec 2026 on three files: 30 seconds together, 60 seconds as three calls, and no more memory than one file.
+  A failure in one file does not stop the others. A name that doesn't exist stops the call before it starts (exit code 2).
 - Balance simulator (headless, not in verify.sh): `tools/balance_sim.sh --mode=endless|run --runs=N --seed=S [--difficulty=short] [--max-waves=30]` plays many bot battles and prints win/wave stats.
 
 ## Running the tests in parts
 
 `tools/test.sh` with no argument runs the test files in up to 4 Godot processes at the same time
-(`tools/test_parallel.py`). With a folder or file it runs one process, as before. On this PC on 23 Dec
+(`tools/test_parallel.py`). With folders or files (one or several) it runs one process. On this PC on 23 Dec
 2026 a full run took 7 to 9 minutes in 2 parts, against 14 in one process. After adding a new
 `class_name`, run `tools/godot.sh import` first (`tools/verify.sh` does).
 
@@ -64,7 +68,8 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
   the memory every 2 seconds. When Linux is nearly out, it stops the newest heavy job. Try that job again
   later, alone. What it did is in `~/.cache/gameboy-watchdog.log`.
 - **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
-  `tools/heavy.sh` from there; the 4500 MB for an import is still a guess.
+  `tools/heavy.sh` from there. The last two columns say when a job asked for its turn and how many seconds it waited.
+  Windows jobs have no peak there (a dash): only Linux memory is measured.
 - **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only small Linux jobs start, one at a time.
 
 ## Why GdUnit4 (and its version)
@@ -81,15 +86,27 @@ treated as failure), 105 script errors in tests.
 Agents look at the game with screenshots and contact sheets. Both run the Linux Godot 4.8 in a
 virtual display (`xvfb-run`, 1920x1080), so nothing appears on the owner's Windows desktop and no
 window steals keyboard focus. Rendering is the normal Forward+ renderer on mesa's software Vulkan
-(lavapipe): same look as the real game, just slow.
+(lavapipe): same look as the real game, just slow. That is the **software route** (the processor draws). Films use the **graphics-card
+route** instead ("Filming with the graphics card" below), and a film now refuses to start on the software route.
+
+### Film size: small for review rounds, full for the owner
+
+A **film** is a recording of many pictures; a **still** is one screenshot.
+
+- **Small:** put `FILM_SIZE=small` in front of the command. The film is 960x540, the `move_video` scripts record 30 pictures a second, and
+  anti-aliasing (the smoothing of jagged edges) is 2x instead of 4x. The move keeps its timing, only fewer pictures are saved. Use it for
+  every film that only the video judge (`tools/watch_film.sh`) or an "is anything broken" check looks at. Stills are not touched.
+  Example: `FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh /abs/a.avi archer heavy 1.0 8 --enemy=aml_minion02`
+- **Full (leave it out):** the final film for the owner in `reports/morning/`, and any check that reads small on-screen text (health bars
+  and buttons, subtitles, cut-off text).
 
 | Command | What it does | Time |
 |---|---|---|
 | `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | One 1920x1080 PNG. Same command twice gives a byte-identical file (fixed 30 fps, `--seed=1`, nothing drawn until the last 3 frames; add `--skipdraw=0` to draw every frame) | about 11 s with `CAPTURE_MIRROR=keep`, 15 s with the refresh (first run ever 1 min: it builds the copy) |
 | `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 30 s |
 | `tools/move_strip.sh <out.png> [hero] [move] [game_frames]` | One move (rehearsal: a hero against the training dummy) as ONE PNG of 12 numbered frames spread over `game_frames` (default 180), 4 wide; prints the game frame and second of each number. Example `tools/move_strip.sh /tmp/s.png ashbrand heavy 120` | about 20 s |
-| `tools/move_video.sh <out.avi> [hero] [move] [slow=0.25] [seconds=12]` | One move filmed with Godot's own movie writer: an AVI (MJPEG, 30 pictures a second) and a small MP4 beside it. `--enemy=<id>` puts a real enemy there instead of the training dummy, `--boss=<move>` films a boss's move; both film 60 pictures a second (`--fps=30` for 30). See "Films of a move" below | minutes |
-| `tools/capture_clip_script.sh <script.gd> [args]` | Runs your own film script (extends SceneTree) on the graphics card; start it through `tools/heavy.sh`. Never wrap `capture_run` yourself: that films on the processor and took over 18 minutes once | 1 to 2 min |
+| `tools/move_video.sh <out.avi> [hero] [move] [slow=0.25] [seconds=12]` | One move filmed with Godot's own movie writer: an AVI (MJPEG, 30 pictures a second) and a small MP4 beside it. `--enemy=<id>` puts a real enemy there instead of the training dummy, `--boss=<move>` films a boss's move; both film 60 pictures a second (`--fps=30` for 30; 30 with `FILM_SIZE=small`). See "Films of a move" below | minutes |
+| `tools/capture_clip_script.sh <script.gd> [args]` | Runs your own film script (extends SceneTree) on the graphics card; start it through `tools/heavy.sh`. Never wrap `capture_run` yourself: that is the software route, which now refuses films | 1 to 2 min |
 | `tools/capture_clip_script.sh tools/capture/menu_film.gd --scene=<res://menu.tscn> --out=<abs folder> --keys=40:right,70:tab --shots=60:hero --frames=120` | Films a menu while it presses the keys for you (frame:key), and saves single pictures. `--film=1` keeps every frame, `CAPTURE_RES=1280x720` in front of the command sets the window. Start it through `tools/heavy.sh` | about 65 s |
 | `tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]` | Same move as full-size numbered PNGs (`frame_0000.png` ...) plus `sheet.png`; use if the video does not suit | about 30 s |
 | `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background. Add `--times=1` for every frame's milliseconds (software renderer: only compare runs with each other) | about 3 min |
@@ -132,7 +149,7 @@ Any other `--x=y` is passed on to the game. `tools/capture_clip.sh` (a sheet of 
 
 For each move it writes `<hero>_<move>_clean` (the normal film without the developer's strip, key hints and "Rehearsal" chip),
 `<hero>_<move>_plain` (the body alone), both as MP4 (the much bigger AVI is removed) at 60
-pictures a second and normal speed, and `<hero>_<move>_sheet.png`: wind-up, peak, up to 4 hits, follow-through and last pose, with the
+pictures a second (30 with `FILM_SIZE=small`, which is what a review round uses) and normal speed, and `<hero>_<move>_sheet.png`: wind-up, peak, up to 4 hits, follow-through and last pose, with the
 time since the move began, first from the clean film, then from the plain one. Options of `move_video.sh` pass through (`--enemy=<id>`,
 `--fps=30`); `--plain-yaw=<deg>` (0 = from the side) and `--plain-zoom=<x>` change the plain film's camera.
 
@@ -154,7 +171,12 @@ Windows desktop that is never shown, so no window appears, nothing takes the key
 Example: `CAPTURE_GPU=1 HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh /tmp/s.png welt heavy 120`
 
 - Works for `screenshot.sh`, `capture_clip.sh`, `move_strip.sh`, `move_frames.sh`, `fx_bench.sh`, `fighter_fx_bench.sh`.
-  Same arguments, same output files. Without it the software route is used, as before.
+  Same arguments, same output files. `tools/heavy.sh` sets it by itself for scripts under `tools/`.
+- **A film never starts on the software route** (one needs 5.7 to 7.5 GB, which has crashed the PC). Without `CAPTURE_GPU=1`, which is what
+  you get when you run a film script without `tools/heavy.sh` or through a wrapper script of your own, `tools/lib_capture.sh` prints
+  `capture: NOT FILMED` and stops. `ALLOW_SOFTWARE_FILM=1` overrides it. It is already set where the software route is still needed:
+  `tools/check_capture_determinism.sh`, `tools/motion_test/render_clip.sh`, and the films inside `tools/anim/move.sh ... build` and
+  `tools/ult/ult.sh ... watch` (`tools/heavy.sh` has no graphics-card route for those two yet). Stills may use either route.
 - `check_pose_cover.sh`, `pipeline_probe.sh`, `face_sheet.sh`, tests and imports ignore it when started through `tools/heavy.sh`.
   `heavy.sh` looks at the command's name: start the film script itself, not a script of your own around it.
 - Measured 27 Dec 2026: a still or a 12-picture strip 20 to 25 s (the very first one 56 s). Windows memory at most

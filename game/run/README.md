@@ -2,11 +2,11 @@
 
 Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/architecture.md`.
 
-### The node-map run (`game/run/`, ticket: spec `docs/archive/specs/02-run.md`)
+### The node-map run (`game/run/`, ticket: spec `docs/specs/02-run.md`)
 Plain classes, no nodes; numbers in `content/run/run.tres` (`RunConfig`, `RunDifficulty`).
 `RunMap.generate()` makes a seeded map of `RunNode`s (easy fight, hard fight, reward, boss). `RunState` owns
 the run: gold, the position and the rules (`choose_node`, `start_battle`, `finish_battle`, `open_reward`),
-plus the hub economy of spec `docs/archive/specs/04-hub-and-shops.md`: `CharacterPool` (27 copies per character),
+plus the hub economy of spec `docs/specs/04-hub-and-shops.md`: `CharacterPool` (27 copies per character),
 `CharacterShop` (5 offers drawn by rarity weight), `RunTeam` = `Bench` (10 slots) + `Board` (4 front, 4 back,
 1 support) with move/swap and auto-merge (3 copies of a rank become one of the next rank, max rank 4).
 `RunState.buy_offer` / `refresh_shop` / `move_hero` are what a hub screen calls. Run mode has its own base
@@ -16,7 +16,7 @@ may open the item shop (flag only, spec 05) and boosts rarity-3 odds, both for t
 version 2 (older saves are discarded). API notes are in the header of `run_state.gd`;
 `tools/check_run.gd` is the headless check (part of `verify.sh`).
 
-Player profile (what is left of spec `docs/archive/specs/03-meta.md`; the Shards, Collection shop, slots and buffs were removed on 2026-12-12 because there is no account progression yet): `MetaProfile` (`game/meta/`, plain class) holds only which difficulties were won (`wins`, so Short -> Normal -> Long unlock via `unlock_requires`) and the last picked squad. `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`); extra keys from old profiles are ignored. The characters offered on the squad pick screen (`run_squad_pick.gd`) are the fixed list `starting_roster` in `content/meta/meta.tres` (`MetaConfig`). `run_over.gd` records a win. Run save version is 5.
+Player profile (what is left of spec `docs/specs/03-meta.md`; the Shards, Collection shop, slots and buffs were removed on 2026-12-12 because there is no account progression yet): `MetaProfile` (`game/meta/`, plain class) holds only which difficulties were won (`wins`, so Short -> Normal -> Long unlock via `unlock_requires`) and the last picked squad. `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`); extra keys from old profiles are ignored. The characters offered on the squad pick screen (`run_squad_pick.gd`) are the fixed list `starting_roster` in `content/meta/meta.tres` (`MetaConfig`). `run_over.gd` records a win. Run save version is 5.
 
 Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, reward,
 run over (the hub screen with shop and bench comes from spec 04). `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal

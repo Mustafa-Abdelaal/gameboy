@@ -24,6 +24,7 @@ combat_type = &"magical"
 weapon_class = &"catalyst"
 display_name = "Liora Fen"
 description = "A marsh healer. Support: her skill heals one ally."
+pending_roster = true
 max_hp = 1050
 attack = 100
 defense = 70

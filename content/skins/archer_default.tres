@@ -35,7 +35,7 @@ anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
-&"entrance": &"imported/Ani_Skill01_Ready",
+&"entrance": &"imported/Run_In",
 &"ready": &"imported/Ani_Skill01_Ready",
 &"ready_loop": &"imported/Ani_Skill01_Ready_Loop",
 &"light_hit": &"imported/Ani_Hit_L",
@@ -49,6 +49,11 @@ moments = {
 recover_clips = {
 &"custom/Archer_Heavy_Shot": &"imported/Ani_Skill02toStandby",
 &"imported/Ani_Skill02": &"imported/Ani_Skill02toStandby"
+}
+ready_poses = {
+&"archer_light": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"archer_heavy": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"archer_signature": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"]
 }
 move_anims = {
 &"archer_basic": [&"imported/Ani_Skill01"],

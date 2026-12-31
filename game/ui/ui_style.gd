@@ -190,5 +190,95 @@ static func get_style() -> UiStyle:
 @export var blur_spread: float  ## pixels between the nine points that are averaged
 @export var blur_mix: float  ## 0 to 1: how much of bg_top is mixed in
 
+@export_group("Main menu life")
+@export var menu_ghost_alpha: float  ## the big faint word on the main menu
+@export var menu_name_size: int  ## the leader's name, bottom right
+@export var menu_element_side: float
+@export var menu_developer_size: int  ## the developer buttons, bottom left
+@export var menu_developer_alpha: float
+@export var menu_fade_time: float  ## the lists fade while a question is open
+@export var squad_ready_wait: float  ## seconds on Battle before the squad's models are read
+@export var hero_alive_first: float  ## seconds without a press before the leader moves
+@export var hero_alive_every: float  ## and then again every so often
+@export var hero_alive_blend: float
+
+@export_group("Choice cards")
+@export var card_size: Vector2
+@export var card_gap: int
+@export var card_picture_height: float
+@export var card_name_size: int
+@export var card_line_size: int
+@export var card_frame_width: float
+@export var card_bright: float  ## the chosen card's picture
+@export var card_dim: float  ## how much darker the other is
+@export var card_grow: float  ## the chosen card
+@export var card_grow_time: float
+@export var card_in_delay: float
+@export var card_in_step: float
+@export var card_in_slide: float
+@export var card_in_time: float
+@export var card_bottom: float  ## pixels under the cards
+
 @export_group("Start of the game")
 @export var first_fade_time: float  ## the first picture comes up from black
+
+@export_group("Team select line-up")
+@export var lineup_wait: float  ## after the last pick, before the line-up opens
+@export var lineup_fade: float  ## the roster and panels go
+@export var lineup_roster_after: float  ## the roster comes back this long after a hero is chosen
+@export var lineup_name_size: int
+@export var lineup_name_gap: float  ## pixels from the feet down to the name
+@export var lineup_spot: Vector2  ## the part of the screen over each hero that can be pressed
+@export var lineup_line_time: float
+@export var lineup_line_size: Vector2  ## the gold line under the chosen hero's feet
+@export var lineup_battle_bottom: float  ## "Battle" button: from the foot of the screen
+@export var pick_flash_time: float  ## a picked hero lights up
+@export var pick_clip_blend: float
+@export var pick_leave_time: float  ## a removed hero turns to light and goes
+@export var stamp_scale: float  ## the number stamps onto the tile from this size
+@export var stamp_time: float
+@export var start_frame_width: float  ## the white frame of the chosen Start button
+@export var start_grow: float
+
+@export_group("A battle won and lost")
+@export var result_word_appear: float
+@export var result_word_grow: float  ## how big VICTORY starts
+@export var result_word_shrink_time: float
+@export var result_word_move_at: float  ## when it leaves the middle for its place
+@export var result_word_move_time: float
+@export var result_streak_run: float  ## the line of light has crossed the screen
+@export var result_streak_gone: float
+@export var result_streak_height: float
+@export var result_rows_at_won: float
+@export var result_row_step_won: float  ## between two rows, won or lost
+@export var result_buttons_at: float  ## the buttons of a won battle
+@export var result_rows_at_lost: float
+@export var result_defeat_fade: float  ## DEFEAT fading in
+@export var result_defeat_color: Color
+@export var result_defeat_echo: Color
+@export var result_echo_alpha: float
+@export var defeat_time: float  ## the colours drain before the panel
+@export var defeat_grey: float  ## the share of colour taken away
+@export var defeat_back: float  ## metres the camera steps back
+@export var defeat_hud_fade: float
+
+@export_group("Choices in battle")  ## "who steps in" and the wave's reward (BattleChoice)
+@export var choice_card_size: Vector2
+@export var choice_gap: int
+@export var choice_heading_size: int
+@export var choice_title_size: int
+@export var choice_text_size: int
+@export var choice_padding: int  ## inside the band, above and below; inside a card
+@export var choice_picture_size: float
+@export var choice_hp_size: Vector2  ## the HP bar on a hero's card
+@export var choice_hp_color: Color
+@export var choice_card_color: Color
+@export var choice_frame_width: int
+@export var choice_in_step: float
+@export var choice_in_time: float
+@export var choice_rise: float
+@export var choice_grow: float  ## the chosen card
+@export var choice_grow_time: float
+@export var choice_bright: float
+@export var choice_dim: float  ## the brightness of the cards not chosen
+@export var choice_reward_icons: Dictionary[String, Texture2D]  ## by what a reward changes

@@ -18,6 +18,7 @@ combat_type = &"magical"
 weapon_class = &"catalyst"
 display_name = "Orrin Vale"
 description = "A steady medic who heals from the support zone."
+pending_roster = true
 max_hp = 850
 attack = 100
 defense = 60

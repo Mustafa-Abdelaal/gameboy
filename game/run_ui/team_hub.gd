@@ -3,9 +3,12 @@ extends RunScreen
 ## The hub: where you stand between nodes of a run (TFT / Currency Wars style team builder).
 ## Top: the node map strip (pick the next node). Middle: your board seen from a high camera.
 ## Bottom: the bench. A Shop button opens the shop window. Click a hero, then a slot, to move or
-## swap it; Sell sells the selected hero. All rules are RunState methods (move_hero, sell_hero,
+## swap it, or drag it there; keys and gamepad move to a hero or tile and confirm, back drops the pick.
+## Sell sells the selected hero. All rules are RunState methods (move_hero, sell_hero,
 ## buy_offer, ...); this screen only shows them and saves the run after every action.
 ## Spec: docs/specs/04-hub-and-shops.md. Numbers: content/presentation/hub_presentation.tres.
+
+const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
 
 var _cfg: HubPresentationConfig
 var _gold: Label
@@ -22,6 +25,7 @@ var _shop_button: Button
 var _weapon_modal: WeaponModal
 var _sel_place := -1  # RunTeam.Place of the selected hero, -1 = nothing selected
 var _sel_index := -1
+var _dragging := false
 var _ranks: Dictionary = {}  # character id -> best rank owned, to notice merges
 
 
@@ -48,6 +52,8 @@ func _build() -> void:
 	stage.add_child(_board)
 	_board.setup(state, _cfg, Content.registry.presentation())
 	_board.slot_clicked.connect(func(i: int) -> void: _on_slot(RunTeam.Place.BOARD, i))
+	_board.drag_from = func(i: int) -> Variant: return _start_drag(RunTeam.Place.BOARD, i)
+	_board.dropped.connect(func(data: Variant, i: int) -> void: _drop_on(data, RunTeam.Place.BOARD, i))
 	_message = _label("", _cfg.message_font_size, HORIZONTAL_ALIGNMENT_CENTER)
 	_message.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_message.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -57,6 +63,11 @@ func _build() -> void:
 	_message.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message.modulate.a = 0.0
 	stage.add_child(_message)
+	if OS.get_cmdline_user_args().has("--hubreport"):  # screenshots: the hub as after a won fight that dropped a weapon
+		state.call("_drop_weapons")
+		state.last_fight_gold = state.gold
+	if state.last_fight_gold > 0:
+		stage.add_child(_fight_report())
 	_root.add_child(_action_row())
 	_bench_row = HBoxContainer.new()
 	_bench_row.add_theme_constant_override("separation", 8)  # tune-ok: look only
@@ -130,12 +141,34 @@ func _action_row() -> Control:
 	return row
 
 
+## What the fight just won gave: the gold, the weapon that dropped, and a drop lost to a full bag.
+func _fight_report() -> Control:
+	var lines := PackedStringArray(["Fight won: +%d gold" % state.last_fight_gold])
+	for w in state.last_weapon_drops:
+		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.class_label(w.data.weapon_class)])
+	for w in state.last_lost_drops:
+		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
+	var report := _strip(_label("\n".join(lines), _cfg.hint_font_size))
+	report.name = "FightReport"
+	report.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return report
+
+
 # --- showing the run ---------------------------------------------------------------------------
 
 func _refresh() -> void:
 	_gold.text = "Gold: %d" % state.gold
 	_cleared.text = "Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()]
 	_rebuild_bench()
+	_board.refresh()
+	_show_selection()
+
+
+## Marks the picked hero, the tiles it may go to and the Sell button. Rebuilds nothing, so it is safe
+## while a drag starts from one of the cards.
+func _show_selection() -> void:
+	for i in _bench_cards.size():
+		_bench_cards[i].set_selected(_sel_place == RunTeam.Place.BENCH and _sel_index == i)
 	var selected := _selected_hero()
 	var valid: Array[int] = []
 	if selected != null:
@@ -147,14 +180,13 @@ func _refresh() -> void:
 			var swap_back_ok := other == null or _sel_place != RunTeam.Place.BOARD or board.can_place(other.data, _sel_index)
 			if board.can_place(selected.data, i) and swap_back_ok:
 				valid.append(i)
-	_board.refresh()
 	_board.set_highlight(_sel_index if _sel_place == RunTeam.Place.BOARD else -1, valid)
 	if selected == null:
-		_selection_text.text = "Click a character, then a slot, to move it"
+		_selection_text.text = "Drag a character, or pick it and then a slot, to move it"
 		_sell.text = "Sell"
 		_sell.disabled = true
 	else:
-		_selection_text.text = "%s (rank %d) selected" % [selected.data.display_name, selected.rank]
+		_selection_text.text = "%s selected" % RunSession.hero_text(selected)
 		_sell.text = "Sell for %d gold" % state.sell_value(selected)
 		_sell.disabled = state.all_heroes().size() <= 1
 		if _sell.disabled:
@@ -162,6 +194,7 @@ func _refresh() -> void:
 
 
 func _rebuild_bench() -> void:
+	var focused := _bench_cards.find(get_viewport().gui_get_focus_owner())
 	for c in _bench_row.get_children():
 		_bench_row.remove_child(c)
 		c.queue_free()
@@ -172,17 +205,22 @@ func _rebuild_bench() -> void:
 		var card := HubCard.make(_cfg, _cfg.bench_card_size, hero.data if hero != null else null, hero.rank if hero != null else 0, _bench_lines(hero), state.config.max_rank)
 		card.name = "Bench_%d" % i
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.set_selected(_sel_place == RunTeam.Place.BENCH and _sel_index == i)
+		card.focus_mode = Control.FOCUS_ALL
+		card.set_drag_forwarding(func(_at: Vector2) -> Variant: return _start_drag(RunTeam.Place.BENCH, i),
+				func(_at: Vector2, data: Variant) -> bool: return data is Dictionary and data.has("hub_hero"),
+				func(_at: Vector2, data: Variant) -> void: _drop_on(data, RunTeam.Place.BENCH, i))
 		card.pressed.connect(_on_slot.bind(RunTeam.Place.BENCH, i))
 		_bench_row.add_child(card)
 		_bench_cards.append(card)
+	if focused >= 0:
+		_bench_cards[focused].grab_focus()
 
 
 func _bench_lines(hero: OwnedHero) -> Array:
 	if hero == null:
 		return ["Empty"]
 	if hero.weapon != null:
-		return ["%s %s" % [hero.weapon.data.display_name, HubCard.pips(hero.weapon.rank)]]
+		return ["%s %s" % [hero.weapon.data.display_name, HubCard.pips(hero.weapon.rank, state.config.weapon_max_rank)]]
 	return []
 
 
@@ -208,7 +246,7 @@ func _after_change() -> void:
 	for id in now:
 		if now[id] > 1 and now[id] > _ranks.get(id, 0):
 			var character := Content.registry.character(id)
-			_flash("Merged! %s is now rank %d" % [character.display_name if character != null else str(id), now[id]])
+			_flash("Merged! %s is now %s" % [character.display_name if character != null else str(id), HubCard.pips(now[id], state.config.max_rank)])
 	_ranks = now
 	if _selected_hero() == null:
 		_select(-1, -1)
@@ -243,10 +281,53 @@ func _on_slot(place: int, index: int) -> void:
 		_select(-1, -1)
 		_after_change()
 		return
-	_flash("Cannot go there: the back row needs an assist move, the support slot a support skill")
+	_flash(CANNOT_GO)
 	if hero != null:
 		_select(place, index)
 	_refresh()
+
+
+## Picks up the hero in a slot for a drag; null when the slot is empty.
+func _start_drag(place: int, index: int) -> Variant:
+	var hero := state.team.hero_at(place, index)
+	if hero == null:
+		return null
+	_dragging = true
+	_select(place, index)
+	_show_selection()
+	set_drag_preview(CharacterIcon.make(hero.data, _cfg.icon_size))
+	return {"hub_hero": [place, index]}
+
+
+## A dragged hero let go on a slot: the same move or swap as two clicks, or the reason why not.
+func _drop_on(data: Variant, place: int, index: int) -> void:
+	var from: Array = data["hub_hero"]
+	_select(-1, -1)
+	if from[0] == place and from[1] == index:
+		_show_selection()
+	elif state.move_hero(from[0], from[1], place, index):
+		_after_change()
+	else:
+		_flash(CANNOT_GO)
+		_show_selection()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END and _dragging:
+		_dragging = false
+		if not get_viewport().gui_is_drag_successful():  # let go on nothing
+			_select(-1, -1)
+			_show_selection()
+
+
+## Back first drops the picked hero.
+func _unhandled_input(event: InputEvent) -> void:
+	if _sel_place >= 0 and _modal == null and _weapon_modal == null and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_select(-1, -1)
+		_show_selection()
+		return
+	super(event)
 
 
 func _on_sell() -> void:
@@ -267,6 +348,26 @@ func _open_shop() -> void:
 	_modal.changed.connect(_after_change)
 	_modal.closed.connect(_close_shop)
 	add_child(_modal)
+	_keep_focus_in(_modal)
+
+
+## While a window is open the keys stay inside it: nothing behind it takes the highlight, and the
+## highlight goes to its Close button (again after the window rebuilt itself).
+func _keep_focus_in(window: Control) -> void:
+	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	var to_close := func() -> void:
+		var owner := get_viewport().gui_get_focus_owner()
+		var close := window.find_child("Close", true, false) as Button
+		if close != null and (owner == null or not window.is_ancestor_of(owner)):
+			close.grab_focus()
+	window.connect("changed", func() -> void: to_close.call_deferred())
+	to_close.call_deferred()
+
+
+## The window is gone: the screen takes the highlight again, on the button that opened it.
+func _give_focus_back(button_name: String) -> void:
+	_root.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	(_root.find_child(button_name, true, false) as Button).grab_focus()
 
 
 func _open_weapons() -> void:
@@ -277,6 +378,7 @@ func _open_weapons() -> void:
 	_weapon_modal.changed.connect(_after_change)
 	_weapon_modal.closed.connect(_close_weapons)
 	add_child(_weapon_modal)
+	_keep_focus_in(_weapon_modal)
 
 
 func _close_weapons() -> void:
@@ -285,6 +387,7 @@ func _close_weapons() -> void:
 		_weapon_modal.queue_free()
 		_weapon_modal = null
 		_after_change()
+		_give_focus_back("WeaponsButton")
 
 
 func _close_shop() -> void:
@@ -293,6 +396,7 @@ func _close_shop() -> void:
 		_modal.queue_free()
 		_modal = null
 		_after_change()
+		_give_focus_back("ShopButton")
 
 
 func _on_node_chosen(id: int) -> void:

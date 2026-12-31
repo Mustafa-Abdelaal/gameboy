@@ -97,7 +97,9 @@ func _paint() -> void:
 	add_theme_stylebox_override("hover", hover)
 	add_theme_stylebox_override("pressed", hover)
 	add_theme_stylebox_override("disabled", _box(_fill.darkened(0.2), 1, Color(1, 1, 1, 0.1)))  # tune-ok: look only
-	add_theme_stylebox_override("focus", normal)
+	var focus := _box(Color.TRANSPARENT, 5, Color.WHITE)  # tune-ok: the keyboard and gamepad highlight, drawn on top
+	focus.draw_center = false
+	add_theme_stylebox_override("focus", focus)
 
 
 func _box(color: Color, border: int, border_color: Color) -> StyleBoxFlat:

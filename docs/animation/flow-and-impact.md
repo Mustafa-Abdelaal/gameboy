@@ -82,6 +82,11 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Welt and Archer, run-in entrance (30 December)
+- The stock jog is really a fast run (about 5 m/s, feet on the floor for 0.1 s, hips bobbing 23 cm). For a calm hero take only the upper body, a third of the bob and the leg shapes; plan the footsteps from your own speed (`pipeline/welt/run_in.json`).
+- Feet do not slide when each planted foot is pinned to one floor spot and the leg is solved to reach it (`pipeline/welt/run_in.gd`, 0.4 cm at most).
+- A clip that starts away from the hero's spot must be cut to, not faded in, or the hero visibly slides back (`CombatantView.cut_to_clip`). Start it on the camera's cut to the party.
+
 **Alice's stun from Saber's clips (30 December).** Film: `reports/morning/2026-12-31/alice_stun/`; redo: `pipeline/alice/stun/build.sh`.
 - A woman's Star Rail clips fit her well, but the **recovery ends in the source hero's battle stance** (Saber holds her sword arm straight out). Ease its end into our hero's own idle pose, arms first (`pipeline/alice/stun/finish.gd`).
 - Saber's model already has our bone names: import its exported clips with `--source-profile saber` and **no** `--bonemap`.
@@ -123,6 +128,9 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **A fist aimed from the chest turns with the chest,** so a punch with a twisted chest goes past the enemy. Turn the target back by the same angle (`out_at()` in `pipeline/star_platinum/recipes/make_the_world.py`). The same for a hand at the head in a turned stance.
 - **A ring, a negative and a white flash over the whole picture** are one plate on a CanvasLayer at layer -1 (`assets/effects/jotaro/world.gdshader`): over the 3D, under the bars and words.
 - **When the stock shot after the hit is empty, look at where everybody is.** Hero and thrown enemy stand 13 m apart: one side view can't hold both. Look past the hero to the enemy, then cut to the hero.
+- **A barrage needs the camera to be hit too (round two).** Every fist throws it for one frame (0.25 to 0.4 m nearer, 1 to 2 degrees of tilt, 3 to 6 cm up or down, sides in turn, a little more each time) and it is half way back before the next. Work out `look_ahead` from the distance and the lens (`side_view()` in the script) and the enemy stays on one place of the picture through all of it. Spread the bursts sideways as well as up, or eight hits read as one column.
+- **A number of the last hit can stand on the hero for one frame after a cut:** it looks where the camera was one frame ago. Whip the camera from the enemy to the hero in the last 8 frames and land in the next shot's framing, so the number is already behind the camera and the cut is not seen.
+- **A white hero under a white cap** burns out with any lamp near his head (energy 1 to 2 is a lot at 0.6 m), and his eyes only show from below the brim: put the camera half a metre lower than his head.
 
 **Mash's heavy, Guardian's Protection (29 December): a calm move for the whole party.** One script writes it: `pipeline/mash/heavy/build.py`.
 - **Something that reaches each hero in turn:** an fx_schedule entry with `attach = 9` (each ally); its sound sits in the same scene. If it ends in a lasting shield mark, use `game/battle/mark_arrival.gd`: it hides the mark until the big line has shrunk onto it, so nobody ever wears two shapes.

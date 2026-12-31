@@ -163,6 +163,9 @@ extends Resource
 @export var defeat_fx: MomentFx
 ## Effect during the victory move. Null = none.
 @export var victory_fx: MomentFx
+## The waiting pose of an attack that does not use the `ready_loop` one: move id -> [its loop, the link from the
+## `ready_loop` pose to it, the link back]. A move not listed here waits in `ready_loop`.
+@export var ready_poses: Dictionary = {}
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 
@@ -171,8 +174,8 @@ extends Resource
 ## ready, ready_loop, light_hit, heavy_hit, hit_back, hit_left, hit_right, stagger_start, stagger_loop,
 ## stagger_recover, and for a boss charge_start, charge_loop (the held wind-up of a telegraphed
 ## move) and phase_change. light_hit and heavy_hit are blows from the front; the optional hit_back, hit_left and
-## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance,
-## revive and victory can be looked up with moment_clip() but nothing plays them yet.
+## hit_right replace them (any tier) when the blow comes from that side of the unit. entrance
+## plays as the unit arrives, victory when the battle is won; nothing plays revive yet.
 ## defeat_heavy is the death clip when a heavy hit or an ultimate kills.
 ## brace, launch, knockdown, knockdown_loop and get_up are played by a timeline's `react` cues; body_cues.tres says which
 ## other moment stands in when a skin has none.
@@ -326,6 +329,27 @@ func moment_problems(has_clip: Callable = Callable()) -> Array[String]:
 			out.append("moments[%s]: empty clip name (remove the entry instead)" % key)
 		elif has_clip.is_valid() and not has_clip.call(clip):
 			out.append("moments[%s]: the model has no clip '%s'" % [key, clip])
+	return out
+
+
+## The entry of `ready_poses` for `move_id` as [loop, link to it, link back], empty when it has none.
+func ready_pose(move_id: StringName) -> Array:
+	var pose = _entry(ready_poses, move_id)
+	return pose if pose is Array and pose.size() == 3 else []  # tune-ok
+
+
+## Problems with `ready_poses`: an entry that is not three clip names, and a clip `has_clip` says the model lacks.
+## `has_clip` as in moment_problems().
+func ready_pose_problems(has_clip: Callable = Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in ready_poses:
+		var pose = ready_poses[key]
+		if not (pose is Array) or pose.size() != 3:  # tune-ok
+			out.append("ready_poses[%s]: needs [loop, link to it, link back]" % key)
+			continue
+		for clip in pose:
+			if has_clip.is_valid() and not has_clip.call(StringName(clip)):
+				out.append("ready_poses[%s]: the model has no clip '%s'" % [key, clip])
 	return out
 
 

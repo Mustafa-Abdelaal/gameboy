@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/fx_schedule.gd" id="schedule"]
 [ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://assets/effects/jotaro/face_light.tscn" id="face_light"]
 [ext_resource type="PackedScene" path="res://assets/effects/jotaro/time_runs.tscn" id="time_runs"]
 
 [sub_resource type="Resource" id="e0"]
@@ -34,6 +35,14 @@ at = "contact+30"
 weight = &"heavy"
 on = &"floor"
 
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("entry")
+start = 0.7333
+scene = ExtResource("face_light")
+seconds = 0.6667
+attach = 0
+offset = Vector3(0, 0, 0)
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2")])
+entries = Array[ExtResource("entry")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3")])

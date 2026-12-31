@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paints the textures of the dirt_duel arena into assets/stages/dirt_duel/.
 
-The sources are free CC0 photos from Poly Haven (see docs/assets.md). A paint filter (Kuwahara: every pixel takes the
+The sources are free CC0 photos from Poly Haven (see docs/assets/shared-arenas.md). A paint filter (Kuwahara: every pixel takes the
 calmest neighbourhood beside it) turns photo grain into flat brush-like patches, and every colour comes from the
 palettes below, so nothing looks like a photo beside the anime characters.
 

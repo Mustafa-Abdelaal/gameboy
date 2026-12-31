@@ -53,7 +53,8 @@ move_anims = {
 &"madara_basic": [&"custom/Madara_Basic_GunbaiStrike"],
 &"madara_light": [&"custom/Madara_Light_GreatFire"],
 &"madara_heavy": [&"custom/Madara_Heavy_SusanooSweep"],
-&"madara_ultimate": [&"custom/Madara_Ultimate_TengaiShinsei"]
+&"madara_ultimate": [&"custom/Madara_Ultimate_TengaiShinsei"],
+&"madara_signature": [&"custom/Madara_Light_GreatFireAnnihilation"]
 }
 moments = {
 &"entrance": &"custom/Madara_Entrance",

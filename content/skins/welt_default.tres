@@ -34,7 +34,7 @@ anim_ultimate = &"imported/Ani_Skill03_Full"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
-&"entrance": &"imported/Ani_Skill01_Ready",
+&"entrance": &"imported/Run_In",
 &"ready": &"imported/Ani_Skill01_Ready",
 &"ready_loop": &"imported/Ani_Skill01_Ready_Loop",
 &"light_hit": &"imported/Ani_Hit_L",
@@ -44,6 +44,11 @@ moments = {
 &"stagger_recover": &"imported/Ani_State_Stun_Recover",
 &"revive": &"imported/Ani_Revive",
 &"victory": &"imported/Adv_Ani_Idle_Show_01"
+}
+ready_poses = {
+&"welt_light": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"welt_heavy": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"welt_signature": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"]
 }
 move_anims = {
 &"welt_basic": [&"imported/Ani_Skill01"],

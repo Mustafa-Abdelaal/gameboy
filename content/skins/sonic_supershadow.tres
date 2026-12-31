@@ -1,15 +1,19 @@
 [gd_resource type="Resource" script_class="SkinData" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
-[ext_resource type="PackedScene" path="res://assets/characters/sonic/skins/supershadow/sonic_supershadow_model.tscn" id="m"]
+[ext_resource type="PackedScene" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/skins/sonic_default.tres" id="base"]
+[ext_resource type="Resource" path="res://content/presentation/toon/sonic_supershadow_toon.tres" id="toon"]
 
 [resource]
 script = ExtResource("script")
 id = &"sonic_supershadow"
-display_name = "Sonic (Supershadow)"
+display_name = "Super Shadow"
+base = ExtResource("base")
 model_scene = ExtResource("m")
 tint_model = false
-anim_idle = &"custom/Idle"
+anim_idle = &"custom/Sonic_Idle_Bounce"
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
+toon_preset = ExtResource("toon")

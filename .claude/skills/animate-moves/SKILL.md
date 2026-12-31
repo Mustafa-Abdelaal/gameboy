@@ -40,6 +40,11 @@ tools/anim/ready_check.sh <id> --moves
 The last line ends in `READY`: go on. The only `MISSING  required` line names `move.sh <id> reindex` (it only measures the
 hero): run that, then check again. Else stop and report its lines.
 
+Then list the hero's own animation files, so a real one is not passed over: `pipeline/<id>/clips_all.md` (Star Rail heroes), the packs
+in `inbox/`, the index of every clip of every hero and pack (`tools/anim/find_clip.sh "hook punch"`, or with pictures in
+`reports/clip_index/index.html` of the main folder; rebuild with `tools/anim/clip_index.sh` when a hero or pack arrives), and the mod-site scout's list once it exists
+(`reports/morning/<date>/mod_scout/index.html`). One has the action and the form does not name it: report it.
+
 ## Step 2. Build
 
 ```
@@ -63,6 +68,14 @@ foot, camera): the form stays as it is, it costs no fix round, you do nothing. R
 Another clip for a beat (only when symptoms.md or a `Next:` says so): `tools/anim/move.sh <id> find <form>` lists them with
 numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
 
+A `recipe` beat is poses typed by hand. It is right only where no clip has the action, and only for Welt, Madara, Archer and Alice
+(hand-made moves cost the most). Any other hero with one: stop and report.
+
+**Film sizes.** The test film inside `build` is already small; run the command as written. Any other film you make for a review round
+(for the video judge, or to check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for
+example `FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <abs>.avi <id> basic 1.0 8`. Only the final film for the owner
+in `reports/morning/<date>/` is full size: the same command without `FILM_SIZE=small`, made once, at the end.
+
 ## Step 3. Look
 
 Open **every** `PICTURE` it lists with Read. Rows of the try pictures: front, side, what the player sees. The film strip
@@ -73,6 +86,10 @@ shows the real battle. A form `WEAPON` that no picture shows: stop and report. L
 2. Hair, cloth or a prop flying off.
 3. A T-pose (arms straight out).
 4. Each `MUST_READ_AS` and `MUST_NOT` point, one by one: "I see it in picture N" or "can't tell".
+5. Hit effects come off the enemy where it was hit, not out of open air (that looks random). If not, report it.
+
+A sheet that puts ours beside a reference: the reference shows this hero's own body from a matching angle, and a body row compares
+head, elbows and feet at matching moments (without it a wrong head passed on Madara).
 
 **The tool decides.** After a `PASS` only something plainly broken in the picture (points 1 to 3) uses a fix round: see
 [symptoms](references/symptoms.md), then `build` again. An `ANSWER` "no", a `NOTE` or a `LOOK` line goes in the report and

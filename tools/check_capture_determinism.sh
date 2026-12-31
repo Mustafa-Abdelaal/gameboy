@@ -6,6 +6,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 rc=0
+export ALLOW_SOFTWARE_FILM=1  # compares pictures byte by byte; run directly it uses the processor on purpose
 for kind in still strip; do
   for n in 1 2; do
     if [[ $kind == still ]]; then

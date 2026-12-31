@@ -1,0 +1,150 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_gold_warm.png" id="gold_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_gold_cool.png" id="gold_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_gold.png" id="gold"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_body_warm.png" id="body_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_body_cool.png" id="body_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_body.png" id="body"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_cloth_warm.png" id="cloth_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_cloth_cool.png" id="cloth_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_cloth.png" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_fur_warm.png" id="fur_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_fur_cool.png" id="fur_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_fur.png" id="fur"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_shoe_warm.png" id="shoe_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_shoe_cool.png" id="shoe_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_shoe.png" id="shoe"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_white_warm.png" id="white_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_white_cool.png" id="white_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_white.png" id="white"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_eye_warm.png" id="eye_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_eye_cool.png" id="eye_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/sonic/skins/supershadow_real/sonic_supershadow_real_eye.png" id="eye"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 0
+kind = 0
+base = ExtResource("gold")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("gold_warm")
+ramp_cool = ExtResource("gold_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3)
+spec_strength = PackedFloat32Array(0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4)
+rim_strength = 0.3
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 1
+kind = 0
+base = ExtResource("body")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("body_warm")
+ramp_cool = ExtResource("body_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.55
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 2
+kind = 0
+base = ExtResource("cloth")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("cloth_warm")
+ramp_cool = ExtResource("cloth_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.4
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 3
+kind = 0
+base = ExtResource("fur")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("fur_warm")
+ramp_cool = ExtResource("fur_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.5
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 4
+kind = 0
+base = ExtResource("shoe")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("shoe_warm")
+ramp_cool = ExtResource("shoe_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.4
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 5
+kind = 0
+base = ExtResource("white")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("white_warm")
+ramp_cool = ExtResource("white_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("s_surface")
+mesh_name = "Shadow"
+surface_index = 6
+kind = 0
+base = ExtResource("eye")
+light_map = ExtResource("light")
+ramp_warm = ExtResource("eye_warm")
+ramp_cool = ExtResource("eye_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = "sonic_supershadow_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+outline_width_px = 2
+outline_z_push = 0.004
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6")])
