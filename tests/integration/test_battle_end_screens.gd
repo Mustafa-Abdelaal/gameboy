@@ -160,6 +160,10 @@ func test_a_run_fight_keeps_the_gold_and_offers_continue() -> void:
 	assert_bool(drops.is_empty()).override_failure_message("a won fight dropped nothing").is_false()
 	for line in drops:
 		assert_str(stats).contains(line)
+	await await_idle_frame()
+	await await_idle_frame()
+	var rows: Control = battle.get_node("%EndScreen").get_node("Center/Panel/VBox")
+	assert_float(rows.size.x).override_failure_message("a long drop line widens the panel off the screen").is_less_equal(look.width)
 	assert_array(battle._team_ids()).is_not_empty()
 	assert_array(_shown_buttons(battle)).is_equal([look.continue_text, look.main_menu_text])
 	assert_bool(_button(battle, "RestartButton").has_focus()).is_true()

@@ -280,11 +280,13 @@ func _add_row(row: Control) -> void:
 func _add_line(cfg: ResultScreenConfig, text: String, value: Label) -> void:
 	var style := UiStyle.get_style()
 	var row := _strip(cfg.number_band_color, cfg.line_height, style.result_row_padding)
-	var line := HBoxContainer.new()
+	var line := HFlowContainer.new()  # a value too long to share the line drops under its name
 	var what := _label(text, cfg.number_name_font_size, style.text_dim if value != null else cfg.number_color)
 	what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(what)
 	if value != null:
+		value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		line.add_child(value)
 	row.add_child(line)
 	_add_row(row)
