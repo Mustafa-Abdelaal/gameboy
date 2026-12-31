@@ -41,7 +41,6 @@ job finish it. This replaces "the strongest model goes first" above and in the h
 
 | Row | Folder | Helper and model |
 |---|---|---|
-| R10, then the full check | `check` | `implementer-hard`, Opus; it only reports faults |
 | H1 first group: join Acheron and Kafka (main is merged in; the old unsaved `pipeline/board.json` is kept as `~/gameboy-work/helper-2-board.unsaved-copy.json`) | `helper-2` | `implementer-hard`, Opus |
 | H1 Himeko (main is merged in) | `helper-4` | `model-onboarder`, Opus |
 | H1 Jingliu: the first helper stopped at 14:03 after 2 of 16 import steps (its type, `model-onboarder`, may not commit and must stop when a model's bones have their own names). Restarted 14:10 with the same folder and the uncommitted `pipeline/jingliu/` | `helper-5` | `implementer`, Sonnet |
@@ -67,7 +66,23 @@ Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), 
 | R12 Player levels 1 to 10 set the team size (replaces "the back row grows through upgrades") | RUNNING | Owner, 31 December 13:40. Details below |
 | F8 The film recorder runs at normal priority, not below-normal | READY | Owner, 14:05. The hidden Godot that records films is started at below-normal priority (`tools/capture/hidden_desktop.ps1`), the likely reason films crawl beside Linux jobs. Sonnet; done when a film's Godot shows normal priority in Windows and one real film passes. Pair it with proving F5 (branch `f5-build-films`) |
 | H50 Train Heartnet (from the manga Black Cat): find a good model and animations | ON HOLD (owner, 14:05: "leave him for now") | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
-| Run faults seen in the pictures | READY | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
+| Run faults seen in the pictures | RUNNING (`helper-16`) | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
+| R13 Seven more run faults, found by the scripted run on 31 December | READY, after `helper-10` (levels) and `helper-16` (the five faults above) are joined, because all three edit the run's screens (`game/run_ui/`) | Sonnet. The list, with causes and stills, is under "R13" below |
+| R14 Run the script that clicks the run's real buttons | READY, when the PC's line of heavy jobs is short | Haiku. Written but never run; the file is unsaved in `~/gameboy-work/check`. Details under "R14" below |
+| F9b The memory guard counts Linux Blender as a Windows program | READY | Sonnet; `tools/heavy.sh` (one helper at a time). Any command line with `blender` in it waits for 3000 MB free on Windows, even the Linux Blender (`~/.local/opt/blender-linux/blender`) that uses none. On 31 December four Blender jobs stood about 30 minutes for that reason while a film ran. Done when a Linux Blender job is counted against Linux memory only, with a test in the guard's own test file |
+
+**R13. Seven more run faults (scripted run, 31 December).** Stills are the earlier shift's, in `reports/morning/2026-12-31-day/run_check/`. Most serious first:
+1. Merging looks like it does nothing. A rank 2 Gintoki shows Health 900 and Attack 150, the rank 1 numbers. Fights do add 30% per rank; the hub prints the plain numbers. Cause: `game/run_ui/hub_hero_panel.gd` line 63. Still `06_hub_full_1920x1080.png`.
+2. The stop counter can never fill. It counts every stop on the map, but the player walks one path ("6 / 12" at the win; the end screen counts right, "2 of 9"). Cause: `game/run_ui/team_hub.gd` line 176. Still `17_hub_later_1920x1080.png`.
+3. More weapons that are not swords show a sword picture: Bloodied Gauntlets, Gunbai (Madara's fan), Star Platinum. Stills `15_item_shop_1920x1080.png`, `12_weapons_1920x1080.png`.
+4. Gilgamesh has stand-in move names (Jab, Double Cut, Triple Smash, Sweeping Finisher), and Phainon's files share three of them. Still `07_hub_selected_1920x1080.png`.
+5. Gintoki's face is cut off below the eyes on the victory screen. Still `16_fight_won_1920x1080.png`.
+6. Map labels are too tight: "Hard fight (done)" and "Reward + shop" touch or cross their box edge. Still `17_hub_later_1920x1080.png`.
+7. Madara's shop face is hard to see: black hair on a near-black card, dimmed when gold is short. Still `05_shop_no_gold_1920x1080.png`.
+Done when each is fixed, a still shows it, and the run's tests pass. Not looked at by the scripted run: the main menu, a fight in progress, the boss.
+
+**R14. The click-through script.** `tools/capture/run_through.gd` (unsaved, with its `.uid`, in `~/gameboy-work/check`; keep that folder as it is) plays a run by pressing the real buttons and saves a picture of every screen, so it also covers save and continue, pause and back to the menu. It has never run, so it is not joined. It writes its settings to its own file (`user://run_through_tmp.cfg`), but check before the first run that it does not touch the owner's saved run (`user://run_save.json`): the run's end screen deletes the saved run. Command, with `GODOT_BIN` set, then once more with `--part=lose`:
+`cd ~/gameboy-work/check && HEAVY_WAIT=3000 tools/heavy.sh tools/capture_clip_script.sh tools/capture/run_through.gd --out=/mnt/f/Projects/gameboy/reports/morning/2026-12-31-day/run_check/clicks --part=win`
 
 **R12.** The owner replaced the back-row purchase at 13:40 on 31 December. Their words: "let's have levels from 1 to 10, at 1 you can
 have team limit of 3 and you get extra team slot for each level so now the max is 13 normally at max level with 2 you can get in
@@ -169,7 +184,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | DONE (31 December, f4f5c14d; dragging with a real mouse not tried) | Sonnet | after R5 and R3 |
 | R8 The character shop, the item shop and the weapons screen | DONE (31 December, f4f5c14d; selling by dropping on the shop not built) | Sonnet | after R5 and R4 |
 | R9 Reward, run over, and the way back to the main menu | DONE: joined 31 December (tests 22 of 22 before the join; run again on the joined game as a background job). Pictures: `reports/morning/2026-12-31-demo/run_end/`. Not tried: a real gamepad | Sonnet | after R5 |
-| R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
+| R10 A whole run played by a script and filmed | DONE for the rules (31 December 14:25: a scripted run went from the start through 6 fights, beat the boss and reached the end screen with no script errors; it cheats with 500 gold and top-rank heroes, and met no reward stop or item shop). No new pictures: its picture job ran out of time on the slow disk. Real button clicks: row R14. Faults: row R13 | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
 | R11 Remove every mannequin and placeholder hero and enemy | READY | Sonnet | after R1, R2, P1 and P2; one helper, it touches many tests. Details below |
 
 ### Heroes in bulk
