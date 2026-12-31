@@ -82,6 +82,17 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Archer, heavy: the close-up from Star Rail's own clip (31 December)
+
+- **Star Rail keeps a close-up as a clip of its own** (names ending in `_C01`, `_C02`: one clip a camera shot). Look for those before borrowing
+  another move's clip. Ours had 6 of 17 joint measures clearly off with the borrowed clip, none with the right one.
+- **Place a face camera by numbers, not by guess.** His face points 30 to 42 degrees to his right while he draws, so a camera straight in front
+  films the back of the bow. `pipeline/archer/heavy/joints.gd` writes the joints; work out where they land in the picture first.
+- **When the body changes clip at a camera cut, put the cut between two pictures.** With the cut on a picture, the film showed the
+  new pose through the old camera once: one key a picture lets him slide into the new clip before the cut, and rounding puts body and
+  camera on different sides of it. Fix: old pose held up to the cut, new pose at it (`overlay_clip.gd`), cut half a picture early
+  (`WIDE` and `CAMERA_FPS` in his `build.py`).
+
 ### Acheron, ultimate from the game's own clips (31 December)
 - With `hits_in_turn`, the first blow lands when the **last opening cue** is over, not at `contact_frame` (that number is waited for only with a prop, set or companion). Put an opening cue (a sound, a shake) at frame 0, or the damage comes early: hers came 0.75 s before the cut.
 - The clip's hit marks are not read in this mode: `contact_frame` and `fallback_hit_gap_frames` carry the times of the cuts (`tools/anim/detect_hits.sh`).
