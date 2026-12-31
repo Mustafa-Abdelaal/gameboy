@@ -57,6 +57,12 @@ static func is_finished(hero: CharacterData) -> bool:
 	return model != null and not TeamSelectConfig.get_config().dummy_models.has(model)
 
 
+## The heroes a menu may list: a hero without a body is offered nowhere, in developer mode too. Every
+## screen that lists heroes asks here (or is_finished).
+static func offered(heroes: Array[CharacterData]) -> Array[CharacterData]:
+	return heroes.filter(is_finished)
+
+
 ## The first word of the display name: what fits under a tile.
 static func short_name(hero: CharacterData) -> String:
 	return hero.display_name.get_slice(" ", 0)

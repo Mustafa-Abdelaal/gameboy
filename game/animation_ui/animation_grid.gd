@@ -14,6 +14,7 @@ func _ready() -> void:
 	var heroes: Array[CharacterData] = []
 	for res in Content.registry.all_of(&"CharacterData"):
 		heroes.append(res as CharacterData)
+	heroes = RosterGrid.offered(heroes)
 	heroes.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.id < b.id)
 	for hero in heroes:
 		var tile := Gallery.make_tile(hero)

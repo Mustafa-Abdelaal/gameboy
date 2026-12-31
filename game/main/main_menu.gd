@@ -204,7 +204,11 @@ func _explain(entry: Button) -> void:
 
 ## The saved squad's first hero stands in the place; with none saved, the first finished hero there is.
 func _show_leader() -> void:
-	var squad := SaveStore.load_squad()
+	var squad := PackedStringArray()  # the saved squad without any hero who has no body
+	for id in SaveStore.load_squad():
+		var saved := Content.registry.character(StringName(id))
+		if saved != null and RosterGrid.is_finished(saved):
+			squad.append(id)
 	var leader := Content.registry.character(StringName(squad[0])) if not squad.is_empty() else null
 	if leader == null:
 		var all: Array[CharacterData] = []

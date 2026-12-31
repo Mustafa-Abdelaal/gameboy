@@ -53,7 +53,6 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 @onready var _all_keys := _hints.keyboard_text
 @onready var _all_pad := _hints.gamepad_text
 @onready var _chips: FilterChips = %FilterChips
-@onready var _chip_name: Label = %FilterName
 
 
 func _ready() -> void:
@@ -83,12 +82,12 @@ func _ready() -> void:
 	var heroes: Array[CharacterData] = []
 	for res in registry.all_of(&"CharacterData"):
 		heroes.append(res as CharacterData)
-	if not AnimationMapStore.developer_mode():  # unfinished heroes stay out of the shop window
-		heroes = heroes.filter(RosterGrid.is_finished)
+	heroes = RosterGrid.offered(heroes)
 	_roster.set_heroes(heroes)
 	_chips.setup(heroes)
 	_chips.picked.connect(_on_filter)
-	_chips.named.connect(_on_chip_named)
+	_chips.named.connect(func(_id: StringName) -> void: _hover_sound())
+	_chips.toggled_sheet.connect(func(open: bool) -> void: _sfx(&"ui_click" if open else &"ui_back"))
 	_build_places()
 	_hub.warm(PICK_SOUNDS)
 	_load_squad(registry)
@@ -126,10 +125,9 @@ func _ready() -> void:
 		button.focus_entered.connect(_hover_sound)
 	get_viewport().gui_focus_changed.connect(_keep_details_focus)
 	_link_focus()
-	_show_filter_name(_chips.active)
 	_refresh()
 	_focus_first()
-	UiDrift.arrive([$Title, _back, _roster], [_chips, _chip_name, _battle, _info, _looks, $Places, _start],
+	UiDrift.arrive([$Title, _back, _roster], [_chips, _battle, _info, _looks, $Places, _start],
 			[_hints], Vector2(UiStyle.get_style().enter_slide, 0.0))
 	if _front_full():
 		_open_line_up(true)
@@ -177,7 +175,7 @@ func _load_squad(registry: ContentRegistry) -> void:
 		for id in groups[group]:
 			var hero := registry.character(StringName(id))
 			if at < from + sizes[group] and hero != null and not _slots.has(hero) and _fits(hero, at) \
-					and (AnimationMapStore.developer_mode() or RosterGrid.is_finished(hero)):  # no body, no place
+					and RosterGrid.is_finished(hero):  # no body, no place
 				_slots[at] = hero
 				_history.append(hero)
 				at += 1
@@ -429,7 +427,7 @@ func _celebrate(hero: CharacterData, at: int) -> void:
 
 ## What the pick view shows and the line-up does not.
 func _pick_parts() -> Array[Control]:
-	return [_roster, _chips, _chip_name, _info, _looks, _view, _ghost, _front_box, %SubtitleArea]
+	return [_roster, _chips, _info, _looks, _view, _ghost, _front_box, %SubtitleArea]
 
 
 func _open_line_up(at_once: bool) -> void:
@@ -467,7 +465,6 @@ func _close_line_up(at: int) -> void:
 	_fade_parts(1.0, style.lineup_fade, style.lineup_roster_after)
 	_move_battle(false)
 	_link_focus()
-	_show_filter_name(_chips.active)
 	_hints.show_texts(_all_keys, _all_pad)
 	_shown = null
 
@@ -574,8 +571,7 @@ func _on_highlighted(hero: CharacterData) -> void:
 ## Where "back to the grid" leads from the places, the side buttons and the chips.
 func _link_tile(hero: CharacterData) -> void:
 	var tile := _roster.tile(hero.id).get_path()
-	for chip in _chips.chips():
-		chip.focus_neighbor_bottom = tile
+	_chips.link_below(_roster.tile(hero.id))
 	_back.focus_neighbor_bottom = tile
 	for place in _places:
 		place.focus_neighbor_top = tile
@@ -587,19 +583,8 @@ func _link_tile(hero: CharacterData) -> void:
 func _on_filter(id: StringName) -> void:
 	_sfx(&"ui_click")
 	_roster.set_filter(id)
-	_show_filter_name(id)
 	var shown := _roster.shown_heroes()
 	_link_tile(_shown if shown.has(_shown) else shown[0])
-
-
-func _on_chip_named(id: StringName) -> void:
-	_show_filter_name(id)
-	_hover_sound()
-
-
-func _show_filter_name(id: StringName) -> void:
-	_chip_name.text = "All heroes" if id == &"" else AttributeIcons.get_icons().name_of(id)
-	_chip_name.visible = _chips.visible
 
 
 func _on_place_focused(at: int) -> void:
@@ -614,7 +599,7 @@ func _on_edge_left(side: Side) -> void:
 	elif side == SIDE_BOTTOM:
 		_places[maxi(_target(), 0)].grab_focus()
 	elif side == SIDE_TOP:
-		(_chips.chip(_chips.active) if _chips.visible else _battle).grab_focus()
+		(_chips.button() if _chips.visible else _battle).grab_focus()
 
 
 func _link_focus() -> void:
@@ -624,8 +609,8 @@ func _link_focus() -> void:
 		place.focus_neighbor_right = _places[i + 1].get_path() if i + 1 < _places.size() else _start.get_path()
 		place.focus_neighbor_bottom = place.get_path()
 	var details := _info.details_button()
-	var first_chip: Control = _chips.chips()[0] if _chips.visible else _battle
-	var last_chip: Control = _chips.chips().back() if _chips.visible else _back
+	var first_chip: Control = _chips.button() if _chips.visible else _battle
+	var last_chip: Control = _chips.button() if _chips.visible else _back
 	_chips.link(_back, _battle)
 	_neighbors(_back, _back, first_chip, _back, _roster.tile(_roster.heroes()[0].id))
 	_neighbors(_battle, last_chip, _battle, _battle, _roster.tile(_roster.heroes()[0].id))
@@ -710,7 +695,7 @@ func _open_looks() -> void:
 	if _picker != null or not HeroLooks.has_choice(hero):
 		return
 	var from := get_viewport().gui_get_focus_owner()
-	var dim: Array[Control] = [_roster, $Places, _start, _back, _battle, _chips, _chip_name, _hints, $Title]
+	var dim: Array[Control] = [_roster, $Places, _start, _back, _battle, _chips, _hints, $Title]
 	_picker = LookPicker.open(self, hero, _view, _info, dim, [_looks])
 	_picker.closed.connect(func() -> void:
 		_picker = null
@@ -789,6 +774,9 @@ func _input(event: InputEvent) -> void:
 		_step(WASD[code])
 	elif key != null and key.echo:
 		return
+	elif code == KEY_T:
+		if not _lined_up:
+			_chips.toggle()
 	elif code == KEY_BACKSPACE or button == JOY_BUTTON_X:
 		_undo()
 	elif code == KEY_F or button == JOY_BUTTON_Y:
