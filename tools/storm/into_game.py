@@ -8,6 +8,7 @@ Run after `tools/pipeline.sh character` finished (it writes the skin with borrow
 pipeline/<id>/source/, imports each clip (the import capitalizes the name: idle becomes imported/Idle), points content/skins/<id>_default.tres at them and reads the hit
 moments again. Needs GODOT_BIN; every Godot start goes through tools/heavy.sh.
 """
+import json
 import os
 import re
 import subprocess
@@ -35,8 +36,12 @@ s = open(imp, encoding="utf-8").read()
 if "animation/import=true" in s:
     open(imp, "w", encoding="utf-8").write(s.replace("animation/import=true", "animation/import=false"))
     run("tools/godot.sh", "headless", "--import")
-glb = "pipeline/%s/source/%s.glb" % (hero, hero)
+# Some Storm bodies come without an idle, hit or victory. pipeline/<id>/kit.json may say "borrow": {"idle": "shisui"}:
+# that clip is then taken from the other hero's .glb (all Storm skeletons share one bone map).
+kit = "pipeline/%s/kit.json" % hero
+borrow = json.load(open(kit, encoding="utf-8")).get("borrow", {}) if os.path.exists(kit) else {}
 for clip in CLIPS:
+    glb = "pipeline/{0}/source/{0}.glb".format(borrow.get(clip, hero))
     run("tools/anim/import_clip.sh", hero, glb, "--anim", clip, "--name", clip,
         "--bonemap", "tools/anim/bonemaps/storm.json", *(["--loop"] if clip == "idle" else []))
 

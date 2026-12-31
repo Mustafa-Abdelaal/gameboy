@@ -19,6 +19,11 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
   `heavy`, `ultimate`, `hit`, `stagger`, `defeat`, `victory`. First run it with no `out` to get `clips.tsv`
   (every clip with its length and how far the hips travel). Pick clips that travel little; most ultimate clips fly
   10 m or more and cannot play on a fixed battle stage. Naruto's list: `storm-clips-naruto_last.tsv`.
+- Storm cuts a combo into pieces (`cmb00`, `cmb01`, ...) and each piece starts in the pose where the one before struck.
+  Give a move several names (`'light': ['..cmb00', '..cmb01', '..cmb02']`) and `export.py` changes over at the frame
+  whose pose matches best. It prints the distance (JOIN lines): under 0.2 m is smooth, over 0.4 m is a visible jump.
+- `"count": 8, "size": 220` in the plan gives more, smaller stills per clip, good for comparing many clips.
+- No idle, hit or victory in the folder? `"borrow": {"idle": "shisui"}` in `kit.json` takes it from another Storm hero.
 - Export ONE clip first and look at the stills, then all: `tools/storm/blender.sh export.py <plan.json>`.
   It writes the `.glb` and five stills per clip. Blender runs in the background through `tools/heavy.sh`.
 - The script already handles three traps: doubled animation curves (the importer add-on fails on them), bone names

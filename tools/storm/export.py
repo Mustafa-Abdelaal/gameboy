@@ -77,7 +77,26 @@ arm.animation_data_create()
 arm.animation_data.action = None
 for t in list(arm.animation_data.nla_tracks):
     arm.animation_data.nla_tracks.remove(t)
+def shape(action, frame):
+    """Where every named joint is at this frame, to compare two poses."""
+    pose(action, frame)
+    return [pb.head.copy() for pb in arm.pose.bones]
+
+
+def join_frame(a, b):
+    """Storm cuts a combo into pieces: each starts in the pose where the one before struck. The frame of a closest to
+    the start of b is where to change over; without this he would walk back to standing between two blows."""
+    first, last = [int(f) for f in a.frame_range]
+    goal = shape(b, b.frame_range[0])
+    far = {f: sum((p - q).length for p, q in zip(shape(a, f), goal)) / len(goal) for f in range(first + 4, last + 1)}
+    best = min(far, key=far.get)
+    print('JOIN %s at frame %d of %d, %.3f m from %s' % (a.name, best, last, far[best], b.name))
+    return best
+
+
 for new, sources in plan['clips'].items():
+    cuts = [join_frame(actions[s], actions[n]) for s, n in zip(sources, sources[1:])]
+    arm.animation_data.action = None
     track = arm.animation_data.nla_tracks.new(); track.name = new
     start = 0
     for i, s in enumerate(sources):
@@ -85,6 +104,7 @@ for new, sources in plan['clips'].items():
         strip = track.strips.new('%s_%d' % (new, i), start, a)
         if a.slots: strip.action_slot = a.slots[0]
         strip.extrapolation = 'NOTHING'
+        if i < len(cuts): strip.action_frame_end = cuts[i]
         start = int(strip.frame_end)
     track.mute = True
 # eyes and teeth hang from a bone through a helper object, which the export drops (they then stay where
@@ -147,12 +167,13 @@ sc.collection.objects.link(bpy.data.objects.new('floor', floor))
 sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
 sh.light = 'FLAT'; sh.color_type = 'TEXTURE'; sh.background_type = 'VIEWPORT'; sh.background_color = (0.18, 0.2, 0.24)
 sc.view_settings.view_transform = 'Standard'
-sc.render.resolution_x = sc.render.resolution_y = 400
+sc.render.resolution_x = sc.render.resolution_y = plan.get('size', 400)
 for new in plan['clips']:
     act = next(a for a in bpy.data.actions if a.name.split('_Armature')[0] == new or a.name == new)
     first, last = act.frame_range
-    for k in range(5):
-        pose(act, first + (last - first) * k / 4.0)
+    count = plan.get('count', 5)   # stills per clip
+    for k in range(count):
+        pose(act, first + (last - first) * k / (count - 1.0))
         p = arm.matrix_world @ arm.pose.bones[hips].head
         cam.location = Vector((p.x, p.y, 1.1)) + d * 20
         sc.render.filepath = os.path.join(plan['stills'], '%s_%d.png' % (new, k))
