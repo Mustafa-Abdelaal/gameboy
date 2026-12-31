@@ -9,6 +9,8 @@ touch "pipeline/$id/source/.gdignore"
 python3 tools/storm/make_kit.py "$id"
 echo "== $(date +%T) pipeline"
 tools/pipeline.sh character "pipeline/$id/source/$id.glb" --id "$id" --answer drop=none --answer weapon=none
+glow=$(python3 -c "import json,sys; print(*json.load(open(sys.argv[1])).get('glow', []))" "pipeline/$id/kit.json")
+if [ -n "$glow" ]; then echo "== $(date +%T) glow"; tools/storm/glow.sh "$id" $glow; fi   # chakra-mode body
 echo "== $(date +%T) own clips"
 python3 tools/storm/into_game.py "$id" --inside
 echo "== $(date +%T) checks"

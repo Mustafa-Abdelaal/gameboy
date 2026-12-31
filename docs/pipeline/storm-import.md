@@ -79,6 +79,10 @@ Still by hand:
   (`git show HEAD:pipeline/board.json > pipeline/board.json`).
 
 ## A chakra-mode body: give it its glow
+Quick way: put `body.png` and `gradient.png` (the pack's `falloff00`), and `coat.png` if the coat has its own texture,
+in `pipeline/<id>/glow/` beside an empty `.gdignore`, and add `"glow": ["FF9800", "FFBE00"]` (body, hair) to `kit.json`.
+`hero.sh` then does all of this section through `tools/storm/glow.sh <id> <body hex> <hair hex>`. What it does:
+
 Naruto's `6kcm` body (Minato has one too) is pale cream with dark red lines in its own texture; Storm's shader lays
 the orange glow on top. We bake it in once, after step 3 (words: a **ramp** is the small picture that says what colour
 the shadow side takes; the **toon file** is `content/presentation/toon/<id>_toon.tres`):
