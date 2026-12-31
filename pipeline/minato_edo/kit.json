@@ -1,7 +1,7 @@
 {
  "id": "minato_edo",
  "name": "Minato Namikaze",
- "text": "The Fourth Hokage, brought back by the Edo Tensei and wrapped in the Nine-Tails' golden chakra. The fastest ninja of his time. Numbers are stand-ins.",
+ "text": "The Fourth Hokage, brought back by the Edo Tensei and wrapped in the Nine-Tails' golden chakra. The fastest ninja of his time.",
  "elements": [
   "lightning",
   "wind"
@@ -24,42 +24,48 @@
    "text": "One strike, over before the enemy sees it.",
    "multiplier": 0.95,
    "hits": 1,
-   "gain": 24
+   "gain": 20
   },
   "light": {
    "name": "Flying Raijin Combo",
-   "text": "He jumps from mark to mark around one enemy and strikes several times.",
+   "text": "He jumps from mark to mark around one enemy and strikes three times, then moves 20% faster for 2 turns.",
    "short": "Flying Raijin",
-   "multiplier": 1.68,
+   "multiplier": 1.56,
    "hits": 3,
    "weights": [
     1.0,
     1.0,
     2.0
    ],
-   "gain": 29
+   "gain": 28,
+   "statuses": [
+    "minato_flash"
+   ]
   },
   "heavy": {
    "name": "Rasengan",
    "text": "He drives the ball of spinning chakra he invented into one enemy.",
-   "multiplier": 1.68,
+   "multiplier": 1.7,
    "hits": 1,
-   "gain": 29
+   "gain": 28
   },
   "ultimate": {
    "name": "Nine-Tails Chakra Mode: Flying Raijin",
-   "text": "Golden chakra flares and he strikes every enemy before they can turn.",
+   "text": "Golden chakra flares and he strikes every enemy before they can turn. The whole squad moves 20% faster for 2 turns.",
    "short": "Flying Raijin",
-   "multiplier": 2.11,
+   "multiplier": 1.9,
    "hits": 4,
    "target": "all",
-   "cost": 101,
+   "cost": 115,
    "gain": 5,
    "weights": [
     1.0,
     1.0,
     1.0,
     2.0
+   ],
+   "statuses": [
+    "minato_relay"
    ]
   },
   "assist": {
@@ -87,7 +93,7 @@
   "text": "The signature weapon of Minato: the three-pronged kunai that carries his teleport mark. Class: sword.",
   "signature": {
    "name": "Spiraling Flash",
-   "text": "Signature: three heavy hits on one enemy. Placeholder numbers.",
+   "text": "Three heavy hits on one enemy.",
    "multiplier": 3.0,
    "hits": 3,
    "gain": 35

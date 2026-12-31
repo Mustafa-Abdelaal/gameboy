@@ -1,7 +1,7 @@
 {
  "id": "iruka",
  "name": "Iruka Umino",
- "text": "A teacher at the Ninja Academy of the Leaf, and the first to believe in Naruto. Numbers are stand-ins.",
+ "text": "A teacher at the Ninja Academy of the Leaf, and the first to believe in Naruto.",
  "elements": [
   "fire",
   "wind"
@@ -12,53 +12,63 @@
  ],
  "class": "assassin",
  "stats": {
-  "max_hp": 900,
-  "attack": 150,
-  "defense": 55,
-  "speed": 100,
+  "max_hp": 920,
+  "attack": 130,
+  "defense": 60,
+  "speed": 104,
   "max_energy": 120
  },
  "moves": {
   "basic": {
    "name": "Straight Punch",
    "text": "One clean punch, straight from the textbook.",
-   "multiplier": 0.95,
+   "multiplier": 0.9,
    "hits": 1,
    "gain": 24
   },
   "light": {
    "name": "Academy Drill",
-   "text": "A run of textbook blows on one enemy.",
-   "multiplier": 1.68,
+   "text": "Three textbook blows on one enemy. The squad has 15% more attack for 2 turns.",
+   "multiplier": 1.2,
    "hits": 3,
    "weights": [
     1.0,
     1.0,
     2.0
    ],
-   "gain": 29
+   "gain": 30,
+   "statuses": [
+    "iruka_drill"
+   ]
   },
   "heavy": {
    "name": "Leaf Rising Kick",
-   "text": "He drops low, plants his hands and kicks one enemy skyward.",
+   "text": "He drops low, plants his hands and kicks one enemy skyward, then shields every ally for 2 turns.",
    "short": "Rising Kick",
-   "multiplier": 1.68,
+   "multiplier": 1.4,
    "hits": 1,
-   "gain": 29
+   "gain": 30,
+   "statuses": [
+    "iruka_cover"
+   ]
   },
   "ultimate": {
    "name": "Teacher's Lecture",
-   "text": "He has had enough: the whole class gets it.",
+   "text": "A scolding for every enemy. The squad gets 2 skill points and 20% more attack for 2 turns.",
    "short": "Lecture",
-   "multiplier": 2.11,
+   "multiplier": 1.4,
    "hits": 3,
    "target": "all",
-   "cost": 101,
+   "cost": 110,
    "gain": 5,
    "weights": [
     1.0,
     1.0,
     2.0
+   ],
+   "statuses": [
+    "iruka_lesson",
+    "iruka_homework"
    ]
   },
   "assist": {
@@ -86,7 +96,7 @@
   "text": "The signature weapon of Iruka: a plain, well-kept Leaf kunai. Class: sword.",
   "signature": {
    "name": "Demon Wind Shuriken",
-   "text": "Signature: three heavy hits on one enemy. Placeholder numbers.",
+   "text": "Three heavy hits on one enemy.",
    "multiplier": 3.0,
    "hits": 3,
    "gain": 35
