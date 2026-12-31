@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"welt_weapon"
 display_name = "Gravity Cane"
-description = "The signature weapon of Welt: his gravity cane. Sword heroes can use it too."
+description = "The signature weapon of Welt: his gravity cane. Melee heroes can use it too."
 weapon_class = &"sword"
 kind_name = "Cane"
 picture = &"cane"

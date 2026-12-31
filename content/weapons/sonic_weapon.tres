@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"sonic_weapon"
 display_name = "Power Sneakers"
-description = "The signature weapon of Sonic: he fights with his feet and spin. Sword heroes can use them too."
+description = "The signature weapon of Sonic: he fights with his feet and spin. Melee heroes can use them too."
 weapon_class = &"sword"
 kind_name = "Sneakers"
 picture = &"sneaker"

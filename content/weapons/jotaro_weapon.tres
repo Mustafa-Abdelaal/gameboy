@@ -9,7 +9,7 @@
 script = ExtResource("1")
 id = &"jotaro_weapon"
 display_name = "Star Platinum"
-description = "The signature weapon of Jotaro: his Stand; he fights with its fists. Sword heroes can use it too."
+description = "The signature weapon of Jotaro: his Stand; he fights with its fists. Melee heroes can use it too."
 weapon_class = &"sword"
 kind_name = "Stand"
 picture = &"stand"
