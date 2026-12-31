@@ -160,7 +160,7 @@ func test_the_page_works_with_the_mouse_alone() -> void:
 	assert_array(_went).is_empty()
 
 
-func test_only_finished_heroes_stand_on_the_shelf_outside_developer_mode() -> void:
+func test_only_finished_heroes_stand_on_the_shelf() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("settings", "developer_mode", false)
 	cfg.save(SAVE)
@@ -173,8 +173,7 @@ func test_no_filter_button_lies_on_the_weapons_tab() -> void:
 	_open()
 	await get_tree().process_frame
 	var tab := (_screen.get_node("%WeaponsTab") as Control).get_global_rect()
-	for chip: Control in _screen._chips.chips():
-		assert_bool(tab.intersects(chip.get_global_rect())).is_false()
+	assert_bool(tab.intersects(_screen._chips.button().get_global_rect())).is_false()
 
 
 func test_the_weapons_tab_and_back_work_with_a_gamepad() -> void:

@@ -41,11 +41,14 @@ func _init(look: NumberLook) -> void:
 
 ## The start position (top-left corner) for a number of `size` that wants to start at `wanted`, first seen at
 ## `born`. `bounds` is the screen: spots that would leave it are skipped (an empty one switches that off).
-func place(wanted: Vector2, size: Vector2, drift: float, rise: float, born: float, time: float, bounds := Rect2()) -> Vector2:
+func place(wanted: Vector2, size: Vector2, drift: float, rise: float, born: float, time: float, bounds := Rect2(),
+		keep_off: Array[Rect2] = []) -> Vector2:
 	_live = _live.filter(func(f: Flight) -> bool: return f.born + f.time * _look.spread_readable_share > born)
 	var best: Flight = null
 	var least := INF
-	for spot in _spots(size):
+	# where two spots are as near, the one towards the side of the screen with more room comes first
+	var toward := -1.0 if not bounds.has_area() or wanted.x + size.x / 2.0 > bounds.get_center().x else 1.0  # tune-ok
+	for spot in _spots(size, toward):
 		var flight := Flight.new()
 		flight.from = wanted + spot
 		flight.size = size
@@ -56,6 +59,7 @@ func place(wanted: Vector2, size: Vector2, drift: float, rise: float, born: floa
 		var bad := _overlap(flight)
 		if bounds.has_area():
 			bad += _outside(flight.rect_at(born), bounds) + _outside(flight.rect_at(born + time), bounds)
+		bad += _covered(flight, keep_off)
 		if bad < least:
 			least = bad
 			best = flight
@@ -69,7 +73,7 @@ func place(wanted: Vector2, size: Vector2, drift: float, rise: float, born: floa
 
 ## Where to try, nearest first: the wanted spot, then a grid around it (a column is a number wide, a row a
 ## number high).
-func _spots(size: Vector2) -> Array[Vector2]:
+func _spots(size: Vector2, toward := -1.0) -> Array[Vector2]:
 	var step := size + _look.spread_gap
 	var out: Array[Vector2] = []
 	for row in range(-_look.spread_rows, _look.spread_rows + 1):
@@ -78,7 +82,7 @@ func _spots(size: Vector2) -> Array[Vector2]:
 	out.sort_custom(func(a: Vector2, b: Vector2) -> bool:
 		if not is_equal_approx(a.length_squared(), b.length_squared()):
 			return a.length_squared() < b.length_squared()
-		return a.x < b.x if a.y == b.y else a.y < b.y)
+		return a.x * toward > b.x * toward if a.y == b.y else a.y < b.y)
 	return out
 
 
@@ -91,6 +95,18 @@ func _overlap(flight: Flight) -> float:
 		for i in _look.spread_checks + 1:
 			var now := lerpf(flight.born, until, float(i) / _look.spread_checks)
 			worst = maxf(worst, flight.rect_at(now).intersection(other.rect_at(now)).get_area())
+		total += worst
+	return total
+
+
+## How much of the flight lies over a face or a panel: the largest shared area with each, at any checked moment.
+func _covered(flight: Flight, keep_off: Array[Rect2]) -> float:
+	var total := 0.0
+	for box in keep_off:
+		var worst := 0.0
+		for i in _look.spread_checks + 1:
+			var now := flight.born + flight.time * _look.spread_readable_share * i / _look.spread_checks
+			worst = maxf(worst, flight.rect_at(now).intersection(box).get_area())
 		total += worst
 	return total
 

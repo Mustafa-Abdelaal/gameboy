@@ -49,12 +49,19 @@ static func ordered(heroes: Array[CharacterData]) -> Array[CharacterData]:
 	return out
 
 
-## True when the hero's default look has a model of its own (not none, not a dummy).
+## True when the hero's default look has a model of its own (not none, not a dummy) and move animations.
 static func is_finished(hero: CharacterData) -> bool:
 	if hero.default_skin == null:
 		return false
-	var model := hero.default_skin.worn().model_scene
-	return model != null and not TeamSelectConfig.get_config().dummy_models.has(model)
+	var skin := hero.default_skin.worn()
+	var model := skin.model_scene
+	return model != null and not TeamSelectConfig.get_config().dummy_models.has(model) and not skin.move_anims.is_empty()
+
+
+## The heroes a menu may list: a hero without a body or without moves is offered nowhere, in developer
+## mode too. Every screen that lists heroes asks here (or is_finished).
+static func offered(heroes: Array[CharacterData]) -> Array[CharacterData]:
+	return heroes.filter(is_finished)
 
 
 ## The first word of the display name: what fits under a tile.
@@ -210,6 +217,7 @@ class Tile extends Control:
 	var _icon: CharacterIcon  # only for a hero without a picture
 	var _picture: Texture2D
 	var _over := Control.new()  # drawn above the portrait
+	var _stamp := 1.0  # the place number's size while it stamps on
 
 	func _init(who: CharacterData) -> void:
 		hero = who
@@ -244,6 +252,16 @@ class Tile extends Control:
 	func set_badge(text: String) -> void:
 		badge = text
 		_over.queue_redraw()
+
+	## The number lands on the tile from above its size.
+	func stamp() -> void:
+		if not is_inside_tree():
+			return
+		var style := UiStyle.get_style()
+		var step := func(value: float) -> void:
+			_stamp = value
+			_over.queue_redraw()
+		create_tween().tween_method(step, style.stamp_scale, 1.0, style.stamp_time)
 
 	func set_reason(text: String) -> void:
 		reason = text
@@ -330,4 +348,7 @@ class Tile extends Control:
 		Slant.frame(_over, rect, style.text_main if picked else _config.panel_border,
 				_config.picked_border_width if picked else _config.panel_border_width)
 		if picked:
+			var corner := Vector2(rect.end.x - _config.badge_side / 2.0, _config.badge_side / 2.0)  # tune-ok
+			_over.draw_set_transform(corner * (1.0 - _stamp), 0.0, Vector2.ONE * _stamp)
 			RosterGrid.draw_place_badge(_over, rect, badge, size_px)
+			_over.draw_set_transform(Vector2.ZERO)

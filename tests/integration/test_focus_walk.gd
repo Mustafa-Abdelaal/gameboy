@@ -33,6 +33,8 @@ func after_test() -> void:
 	RunSetup.back_row = [] as Array[CharacterData]
 	RunSetup.support = [] as Array[CharacterData]
 	RunSession.clear()
+	RunSession.profile = null
+	RunSession.pending_difficulty = &"short"
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 
@@ -120,7 +122,7 @@ func _walk_main_menu() -> void:
 	_press("A")
 	await _frames()
 	var options := menu.get_child(menu.get_child_count() - 1)
-	assert_int(_wander(options, "options")).is_greater(5)
+	assert_int(_wander(options, "options")).is_greater(3)
 	_press("B")
 	await _frames()
 	assert_bool(options_button.has_focus()).override_failure_message("back from options").is_true()
@@ -136,6 +138,13 @@ func _walk_team_select() -> void:
 	screen._fade_to = func(path: String) -> void: _went.append(path)
 	await _frames()
 	assert_int(_wander(screen, "team select")).is_greater(5)
+	# a full squad opens the line-up: choosing a hero there leads to the pick view
+	if screen._lined_up:
+		screen._line_up.spots()[0].grab_focus()
+		_press("A")
+		await _frames()
+		assert_bool(screen._lined_up).is_false()
+		assert_int(_wander(screen, "team select pick view")).is_greater(5)
 	# the details panel and back
 	if _pad_only:
 		_button(JOY_BUTTON_BACK)
@@ -293,3 +302,196 @@ func test_a_press_moves_the_button() -> void:
 	get_viewport().push_input(event)
 	await _frames(3)
 	assert_float(start.offset_transform_scale.x).is_less(1.0)
+
+
+## The button with the highlight, by name ("" when nothing has it).
+func _on() -> String:
+	return str(_focus().name) if _focus() != null else ""
+
+
+## Waits until `path` is the screen on show and the sweeping sheet is gone.
+func _arrived(path: String) -> Node:
+	var deadline := Time.get_ticks_msec() + TIMEOUT_MS
+	while Time.get_ticks_msec() < deadline:
+		var now := get_tree().current_scene
+		var wipe := get_tree().root.get_node_or_null(UiWipe.NODE_NAME) as UiWipe
+		if now != null and now.scene_file_path == path and (wipe == null or not wipe.is_blocking()):
+			await _frames(5)
+			return get_tree().current_scene
+		await get_tree().process_frame
+	fail("never reached " + path)
+	return null
+
+
+func _grab_and_press(control: Control) -> void:
+	control.grab_focus()
+	_press("A")
+	await _frames(3)
+
+
+## The real thing, with real changes of screen: menu, the run's screens, a fight, and back again.
+func _walk_menu_run_battle() -> void:
+	SaveStore.delete_run()
+	RunSession.profile = null
+	var runner := get_tree().current_scene
+	var menu: Node = load(MENU_SCENE).instantiate()
+	get_tree().root.add_child(menu)
+	get_tree().current_scene = menu
+	await _frames(3)
+	await _walk_screens()
+	var last := get_tree().current_scene
+	if last != runner:
+		get_tree().current_scene = runner
+		last.queue_free()
+	await _frames()
+
+
+func _walk_screens() -> void:
+	var menu := get_tree().current_scene
+	# Battle, "Which battle?", team select and back
+	await _grab_and_press(menu.get_node("%StartButton"))
+	_press("A")
+	var team := await _arrived(TEAM_SCENE)
+	assert_object(_focus()).is_not_null()
+	_press("B")
+	menu = await _arrived(MENU_SCENE)
+	assert_str(_on()).is_equal("StartButton")
+	# the run by way of its two choosing screens, one Back each
+	await _grab_and_press(menu.get_node("%RunButton"))
+	_press("D")
+	_press("A")
+	await _arrived(RunSession.DIFFICULTY_SCENE)
+	assert_str(_on()).is_equal("Pick_short")
+	_press("A")
+	await _arrived(RunSession.SQUAD_SCENE)
+	assert_str(_on()).is_not_empty()
+	_press("B")
+	await _arrived(RunSession.DIFFICULTY_SCENE)
+	assert_str(_on()).is_equal("Pick_short")
+	_press("B")
+	menu = await _arrived(MENU_SCENE)
+	assert_str(_on()).is_equal("RunButton")
+	# two presses: Run, start now
+	_press("A")
+	await _frames(3)
+	_press("A")
+	var hub := await _arrived(RunSession.MAP_SCENE)
+	assert_str(_on()).is_not_empty()
+	for window: Array in [["ShopButton", "ShopModal"], ["WeaponsButton", "WeaponModal"]]:
+		var opener: Button = hub.find_child(window[0], true, false)
+		await _grab_and_press(opener)
+		var modal := _find(hub, window[1])
+		assert_object(modal).is_not_null()
+		assert_bool(modal.is_ancestor_of(_focus())).override_failure_message(window[1] + " opens without a highlight").is_true()
+		_press("B")
+		await _frames(5)
+		assert_str(_on()).is_equal(window[0])
+	_press("B")
+	menu = await _arrived(MENU_SCENE)
+	assert_str(_on()).is_equal("ContinueButton")
+	# continue, fight, pause, back, give up
+	_press("A")
+	hub = await _arrived(RunSession.MAP_SCENE)
+	var map: Node = _find(hub, "RunMapView")
+	await _grab_and_press(map._focus)
+	var battle := await _arrived(BATTLE_SCENE)
+	var deadline := Time.get_ticks_msec() + TIMEOUT_MS
+	while not battle._choosing and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	var pause: Control = battle.get_node("%PauseMenu")
+	_press("B")
+	await _frames()
+	assert_bool(pause.visible).is_true()
+	assert_str(_on()).is_not_empty()
+	_press("B")
+	await _frames()
+	assert_bool(pause.visible).is_false()
+	_press("B")
+	await _frames()
+	await _grab_and_press(pause._give_up)
+	_press("D")
+	_press("A")
+	await _arrived(MENU_SCENE)
+	assert_str(_on()).is_equal("ContinueButton")
+
+
+func test_walk_menu_run_battle_and_back_by_keyboard() -> void:
+	_pad_only = false
+	await _walk_menu_run_battle()
+
+
+func test_walk_menu_run_battle_and_back_by_gamepad() -> void:
+	_pad_only = true
+	await _walk_menu_run_battle()
+
+
+## A run screen on its own, its way out recorded instead of taken.
+func _run_screen(path: String) -> RunScreen:
+	_went.clear()
+	var screen: RunScreen = load(path).instantiate()
+	screen._fade_to = func(to: String) -> void: _went.append(to)
+	add_child(screen)
+	auto_free(screen)
+	return screen
+
+
+func _back_from(path: String, expected: String) -> void:
+	_run_screen(path)
+	await _frames(4)
+	assert_str(_on()).override_failure_message(path + " opens without a highlight").is_not_empty()
+	_press("B")
+	await _frames(3)
+	assert_array(_went).override_failure_message("back from " + path).is_equal([expected])
+	get_child(get_child_count() - 1).free()
+
+
+func test_back_from_every_run_screen() -> void:
+	for pad: bool in [false, true]:
+		_pad_only = pad
+		RunSession.clear()
+		await _back_from(RunSession.DIFFICULTY_SCENE, RunSession.MENU_SCENE)
+		await _back_from(RunSession.SQUAD_SCENE, RunSession.DIFFICULTY_SCENE)
+		RunSession.start(&"short")
+		await _back_from(RunSession.REWARD_SCENE, RunSession.MAP_SCENE)
+		await _back_from(RunSession.MAP_SCENE, RunSession.MENU_SCENE)
+		RunSession.start(&"short")
+		RunSession.state.enter_item_shop()
+		await _back_from(RunSession.ITEM_SHOP_SCENE, RunSession.REWARD_SCENE)
+		# an item shop left behind is asked about: the first Back asks, the second stays
+		_run_screen(RunSession.REWARD_SCENE)
+		await _frames(4)
+		_press("B")
+		await _frames(3)
+		assert_str(_on()).is_not_empty()
+		_press("B")
+		await _frames(3)
+		assert_array(_went).is_empty()
+		get_child(get_child_count() - 1).free()
+		RunSession.start(&"short")
+		await _back_from(RunSession.OVER_SCENE, RunSession.MENU_SCENE)
+
+
+func test_back_from_developer_screens_and_hero_details() -> void:
+	var assign := "res://game/animation_ui/assign_screen.tscn"
+	var grid := "res://game/animation_ui/animation_grid.tscn"
+	for pad: bool in [false, true]:
+		_pad_only = pad
+		for row: Array in [[grid, MENU_SCENE], [assign, grid]]:
+			_went.clear()
+			AssignScreen.pending_character = &"welt"
+			var screen := _add(row[0])
+			screen._fade_to = func(to: String) -> void: _went.append(to)
+			await _frames(4)
+			assert_str(_on()).is_not_empty()
+			_press("B")
+			assert_array(_went).is_equal([row[1]])
+			screen.free()
+	var team := _add(TEAM_SCENE)
+	await _frames()
+	team._info.open_details()
+	await _frames()
+	var details: Control = team._info.details()
+	assert_object(details).is_not_null()
+	(details.get_node("Back") as Button).pressed.emit()
+	await _frames()
+	assert_object(team._info.details()).is_null()

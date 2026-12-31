@@ -41,11 +41,15 @@ extends RefCounted
 ##   can_refresh_weapon_shop() / refresh_weapon_shop()   costs item_shop_refresh_cost; free when all bought
 ##   weapon_sell_value(weapon) / sell_weapon(bag_index)  sell a bag weapon (works any time)
 ##   weapon_rank_factor(rank) -> float       multiplier of weapon stats and effect at that rank
-##   last_weapon_drops                       what the last won fight dropped (for the reward screen)
+##   last_weapon_drops                       what the last won fight dropped (the hub says it)
+##   last_lost_drops, last_fight_gold        drops lost to a full bag, and the gold that fight paid
 ## Three same-weapon same-rank copies (bag and held) merge by themselves into the next rank.
 ##
 ## Fights use the board: lineup_front() / lineup_back() / lineup_support(), run base stats from the
 ## character's RunCharacterRow times the rank bonus. HP is restored after each fight (placeholder).
+
+## The run is over: the boss fell (`run_won`) or the squad did.
+signal ended(run_won: bool, difficulty_id: StringName)
 
 var config: RunConfig
 var balance: BalanceConfig
@@ -68,6 +72,8 @@ var rarity_boost := 0.0
 var bag: WeaponBag
 var weapon_shop: WeaponShop
 var last_weapon_drops: Array[OwnedWeapon] = []
+var last_lost_drops: Array[OwnedWeapon] = []
+var last_fight_gold := 0  # 0 = no fight won since the last node was chosen
 
 var _rng := RandomNumberGenerator.new()
 ## Separate stream for weapon drops and item shop offers, so weapons never change the map or fights.
@@ -249,6 +255,9 @@ func choose_node(id: int) -> bool:
 			current_node = id
 			_node_open = true
 			leave_item_shop()
+			last_weapon_drops.clear()
+			last_lost_drops.clear()
+			last_fight_gold = 0
 			return true
 	return false
 
@@ -503,6 +512,7 @@ func sell_weapon(bag_index: int) -> bool:
 ## Rolls the drops of a won fight into the bag (the rarity-3 chance includes the reward-node boost).
 func _drop_weapons() -> void:
 	last_weapon_drops.clear()
+	last_lost_drops.clear()
 	for i in config.weapon_drops_per_node:
 		var dropped := WeaponShop.draw(config, _weapon_rng, rarity_boost)
 		if dropped == null:
@@ -510,6 +520,8 @@ func _drop_weapons() -> void:
 		var weapon := OwnedWeapon.make(dropped)
 		if _add_weapon(weapon):
 			last_weapon_drops.append(weapon)
+		else:
+			last_lost_drops.append(weapon)
 
 
 # --- the lineup of a fight ---------------------------------------------------------------
@@ -637,6 +649,7 @@ func finish_battle(sim: BattleSim) -> int:
 	if sim.outcome != BattleSim.Outcome.VICTORY:
 		over = true
 		_node_open = false
+		ended.emit(false, difficulty.id)
 		return 0
 	_save_hp(sim)
 	_drop_weapons()
@@ -648,7 +661,10 @@ func finish_battle(sim: BattleSim) -> int:
 		reward = config.gold_boss
 		won = true
 	gold += reward
+	last_fight_gold = reward
 	finish_node()
+	if won:
+		ended.emit(true, difficulty.id)
 	return reward
 
 

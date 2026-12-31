@@ -49,3 +49,29 @@ puts them back. Sounds: `ui_screen` (change of screen), `ui_open` (a question op
   its text and hit count, all read from the CharacterData. Used by team select and the gallery.
 - **Gallery** (`game/gallery/gallery.tscn`): main menu button "Characters". Grid of icons; the
   chosen one gets the turning 3D preview and the panel.
+
+## Screens and where Back goes (31 December 2026)
+Back is Escape, gamepad B, or the screen's own back button. `UiNav.go` remembers the button a screen was
+left from and highlights it again on the way back. On the run screens `FocusKeeper` (added by `RunScreen`)
+keeps something highlighted when a window opens, closes or redraws.
+
+| Screen | How you get there | Where Back goes |
+|---|---|---|
+| Main menu | start of the game | nowhere (the top; Quit asks) |
+| "Which battle?" | menu, Battle | menu |
+| "New run" / "Abandon the saved run?" | menu, Run | menu. "Start now" goes straight to the hub |
+| Options | menu or pause menu | where it was opened from |
+| Team select | "Which battle?"; battle end, Change squad | menu |
+| Look picker, hero details | team select or collection | the screen under it |
+| Collection (and a hero's page) | menu, Characters | hero page to the grid, grid to menu |
+| Animation grid, assign screen (developer) | menu | assign to grid, grid to menu |
+| Run length | "Choose length and squad" | menu |
+| Starting squad | run length | run length |
+| Hub | a new or continued run, or after a node | menu (saves first, so nothing is lost) |
+| Shop and Weapons windows | hub | hub |
+| Reward node | hub | hub, like Continue; asks first if an item shop would be left behind |
+| Item shop | reward node | reward node |
+| Run over | the last fight | menu |
+| Battle | team select or a run node | takes back the move pick, else opens the pause menu |
+| Pause menu | battle | battle. Give up asks first |
+| Battle end panel | end of a fight | Back only highlights "Main menu"; a second press leaves |

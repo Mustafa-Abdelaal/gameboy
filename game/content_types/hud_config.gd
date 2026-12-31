@@ -148,6 +148,7 @@ extends Resource
 @export var action_grow_time: float
 ## Widest a move's name under its button may be before it shrinks.
 @export var action_name_width: float
+@export var action_detail_pad: float  # side margin and corner of the dark plate behind "One enemy | 2 hits"
 ## Added between the two lines of a long move name (negative pulls them together).
 @export var action_name_line_gap: float
 ## The symbol's width as a share of the button's, how far below the middle the cost diamonds sit (share of the
@@ -356,6 +357,9 @@ extends Resource
 @export_group("Subtitles")
 ## Widest a subtitle line may be before it wraps (pixels).
 @export var subtitle_width: float
+## While the move buttons show: the line's width, and how far from the screen's right edge it must end.
+@export var subtitle_bar_width: float
+@export var subtitle_bar_right_margin: float
 ## Distance of the line's bottom edge from the screen's bottom, with the HUD up and hidden.
 @export var subtitle_bottom: float
 @export var subtitle_bottom_hud_hidden: float

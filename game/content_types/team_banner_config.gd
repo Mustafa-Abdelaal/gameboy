@@ -11,6 +11,7 @@ extends Resource
 @export var flash_time: float  ## the light on a strip that has just landed
 @export var hold_time: float  ## how long the banner stays when nothing is pressed
 @export var read_ahead_wait: float  ## team select stands this long before the battle is read from disk behind it
+@export var wait_limit: float  ## the banner never waits longer than this for a file: the battle starts anyway
 
 @export_group("Strips")
 @export var land_slide: float  ## how far along its own slant a strip comes in
@@ -33,6 +34,7 @@ extends Resource
 @export var name_side: float  ## space beside the name
 @export var name_font: Font
 @export var faces: Dictionary[StringName, Rect2]  ## hero -> the face's box, as shares of the big picture
+@export var still_path: String  ## the banner's own picture (%s = hero id), for a hero without a big one
 
 const PATH := "res://content/ui/team_banner.tres"
 static var _cached: TeamBannerConfig

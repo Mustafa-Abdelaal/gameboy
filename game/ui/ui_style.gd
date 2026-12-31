@@ -222,6 +222,24 @@ static func get_style() -> UiStyle:
 @export_group("Start of the game")
 @export var first_fade_time: float  ## the first picture comes up from black
 
+@export_group("Team select line-up")
+@export var lineup_wait: float  ## after the last pick, before the line-up opens
+@export var lineup_fade: float  ## the roster and panels go
+@export var lineup_roster_after: float  ## the roster comes back this long after a hero is chosen
+@export var lineup_name_size: int
+@export var lineup_name_gap: float  ## pixels from the feet down to the name
+@export var lineup_spot: Vector2  ## the part of the screen over each hero that can be pressed
+@export var lineup_line_time: float
+@export var lineup_line_size: Vector2  ## the gold line under the chosen hero's feet
+@export var lineup_battle_bottom: float  ## "Battle" button: from the foot of the screen
+@export var pick_flash_time: float  ## a picked hero lights up
+@export var pick_clip_blend: float
+@export var pick_leave_time: float  ## a removed hero turns to light and goes
+@export var stamp_scale: float  ## the number stamps onto the tile from this size
+@export var stamp_time: float
+@export var start_frame_width: float  ## the white frame of the chosen Start button
+@export var start_grow: float
+
 @export_group("A battle won and lost")
 @export var result_word_appear: float
 @export var result_word_grow: float  ## how big VICTORY starts

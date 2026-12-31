@@ -16,12 +16,15 @@ SKILL = os.path.expanduser("~/.claude/skills/hsr-export")
 ANIME = "/mnt/c/Users/Mustafa/Downloads/AnimeStudio-net10-76234e9f6f5a839504f41f9612719529fe2309a5"
 ASB_WIN = r"E:\Games\Star Rail\Games\StarRail_Data\StreamingAssets\Asb\Windows"
 
+# After a game update the old map names blocks that are gone: build a new one (tools/pipeline/hsr_map_build.sh) and name it here.
+MAP_NAME = os.environ.get("HSR_MAP_NAME", "hsr_map")
+
 def wpath(p):
     return subprocess.check_output(["wslpath", "-w", p], text=True).strip()
 
 def run(block, out, types, regex):
     cmd = [os.path.join(ANIME, "AnimeStudio.CLI.exe"), ASB_WIN + "\\" + block, wpath(out), "--game", "SR",
-           "--map_op", "Load", "--map_name", "hsr_map", "--map_type", "MessagePack",
+           "--map_op", "Load", "--map_name", MAP_NAME, "--map_type", "MessagePack",
            "--types", *types, "--containers", regex, "--export_type", "Convert", "--group_assets", "None"]
     r = subprocess.run(cmd, cwd=ANIME, capture_output=True, text=True)
     lines = [l for l in r.stdout.splitlines() if "Finished" in l or "Nothing" in l or "Exporting" in l]

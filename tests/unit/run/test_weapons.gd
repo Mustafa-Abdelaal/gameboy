@@ -78,18 +78,18 @@ func test_a_won_fight_drops_the_configured_number_of_weapons() -> void:
 func test_three_bag_copies_merge_into_one_of_the_next_rank() -> void:
 	var run := _run()
 	for i in 3:
-		run.bag.add(_weapon(&"dax_weapon"))
+		run.bag.add(_weapon(&"saber_weapon"))
 	assert_int(WeaponMerge.merge(run.bag, run.team, config)).is_equal(1)
 	assert_int(run.bag.items.size()).is_equal(1)
 	assert_int(run.bag.items[0].rank).is_equal(2)
 
 
 func test_an_equipped_copy_counts_and_stays_equipped() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"mydei")
 	var hero := run.team.board.slots[0]
-	hero.weapon = _weapon(&"dax_weapon")
-	run.bag.add(_weapon(&"dax_weapon"))
-	run.bag.add(_weapon(&"dax_weapon"))
+	hero.weapon = _weapon(&"saber_weapon")
+	run.bag.add(_weapon(&"saber_weapon"))
+	run.bag.add(_weapon(&"saber_weapon"))
 	WeaponMerge.merge(run.bag, run.team, config)
 	assert_int(run.bag.items.size()).is_equal(0)
 	assert_int(hero.weapon.rank).is_equal(2)
@@ -98,21 +98,21 @@ func test_an_equipped_copy_counts_and_stays_equipped() -> void:
 func test_merging_stops_at_the_max_rank() -> void:
 	var run := _run()
 	for i in 3:
-		run.bag.add(_weapon(&"dax_weapon", config.weapon_max_rank))
+		run.bag.add(_weapon(&"saber_weapon", config.weapon_max_rank))
 	assert_int(WeaponMerge.merge(run.bag, run.team, config)).is_equal(0)
 
 
 func test_merged_hero_keeps_the_board_copys_weapon_and_returns_the_others() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"mydei")
 	var board_hero := run.team.board.slots[0]
-	board_hero.weapon = _weapon(&"dax_weapon")
-	var b1 := OwnedHero.make(registry.character(&"dax"))
+	board_hero.weapon = _weapon(&"saber_weapon")
+	var b1 := OwnedHero.make(registry.character(&"mydei"))
 	b1.weapon = _weapon(&"kiana_weapon")
 	run.team.add_to_bench(b1)
-	run.team.add_to_bench(OwnedHero.make(registry.character(&"dax")))
+	run.team.add_to_bench(OwnedHero.make(registry.character(&"mydei")))
 	run._merge_all()
 	assert_int(run.team.all_heroes().size()).is_equal(1)
-	assert_str(board_hero.weapon.data.id).is_equal(&"dax_weapon")
+	assert_str(board_hero.weapon.data.id).is_equal(&"saber_weapon")
 	assert_int(run.bag.items.size()).is_equal(1)
 	assert_str(run.bag.items[0].data.id).is_equal(&"kiana_weapon")
 
@@ -120,7 +120,7 @@ func test_merged_hero_keeps_the_board_copys_weapon_and_returns_the_others() -> v
 func test_selling_a_hero_returns_its_weapon_to_the_bag() -> void:
 	var run := _run()
 	var hero := run.team.board.heroes()[0]
-	hero.weapon = _weapon(&"dax_weapon")
+	hero.weapon = _weapon(&"saber_weapon")
 	var place := RunTeam.Place.BOARD
 	var index := run.team.board.slots.find(hero)
 	assert_bool(run.sell_hero(place, index)).is_true()
@@ -130,7 +130,7 @@ func test_selling_a_hero_returns_its_weapon_to_the_bag() -> void:
 # --- equipping ---
 
 func test_any_hero_can_hold_any_weapon_and_equip_swaps() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"mydei")
 	run.bag.add(_weapon(&"ashbrand_weapon"))
 	run.bag.add(_weapon(&"liora_weapon"))
 	assert_bool(run.equip_weapon(0, RunTeam.Place.BOARD, 0)).is_true()
@@ -144,7 +144,7 @@ func test_any_hero_can_hold_any_weapon_and_equip_swaps() -> void:
 
 
 func test_unequip_needs_a_free_bag_slot() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"mydei")
 	run.team.board.slots[0].weapon = _weapon(&"dax_weapon")
 	assert_bool(run.unequip_weapon(RunTeam.Place.BOARD, 0)).is_true()
 	assert_int(run.bag.items.size()).is_equal(1)
@@ -156,7 +156,7 @@ func test_unequip_needs_a_free_bag_slot() -> void:
 
 
 func test_weapon_moves_with_the_hero_between_bench_and_board() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"mydei")
 	var hero := run.team.board.slots[0]
 	hero.weapon = _weapon(&"dax_weapon")
 	assert_bool(run.move_hero(RunTeam.Place.BOARD, 0, RunTeam.Place.BENCH, 2)).is_true()
@@ -166,7 +166,7 @@ func test_weapon_moves_with_the_hero_between_bench_and_board() -> void:
 # --- in a fight ---
 
 func test_stats_are_added_times_the_rank_factor() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"kiana")
 	var hero := run.team.board.slots[0]
 	var plain := _combatant(run, hero)
 	hero.weapon = _weapon(&"zephyra_weapon", 2)
@@ -179,7 +179,7 @@ func test_stats_are_added_times_the_rank_factor() -> void:
 
 
 func test_on_class_wielder_gets_the_normal_effect_scaled_by_rank() -> void:
-	var run := _run_with_hero(&"dax")  # a gun
+	var run := _run_with_hero(&"kiana")  # a gun
 	var hero := run.team.board.slots[0]
 	hero.weapon = _weapon(&"zephyra_weapon", 2)  # a gun: speed up
 	var unit := _combatant(run, hero)
@@ -189,16 +189,16 @@ func test_on_class_wielder_gets_the_normal_effect_scaled_by_rank() -> void:
 
 
 func test_off_class_wielder_gets_stats_only() -> void:
-	var run := _run_with_hero(&"dax")
+	var run := _run_with_hero(&"kiana")
 	var hero := run.team.board.slots[0]
 	hero.weapon = _weapon(&"ashbrand_weapon")  # a sword
 	var unit := _combatant(run, hero)
 	assert_array(unit.innate_statuses).is_empty()
-	assert_int(unit.attack).is_greater(_combatant(run, OwnedHero.make(registry.character(&"dax"))).attack)
+	assert_int(unit.attack).is_greater(_combatant(run, OwnedHero.make(registry.character(&"kiana"))).attack)
 
 
 func test_the_effect_is_a_permanent_status_in_the_fight() -> void:
-	var run := _run_with_hero(&"ashbrand")
+	var run := _run_with_hero(&"saber")
 	run.team.board.slots[0].weapon = _weapon(&"ashbrand_weapon")
 	run.choose_node(run.available_nodes()[0].id)
 	while run.current().kind == RunNode.Kind.REWARD:
@@ -224,9 +224,11 @@ func test_only_the_signature_owner_gets_the_signature_move_and_can_use_it() -> v
 	assert_array(moves).contains([signature])
 	assert_int(moves.size()).is_equal(registry.character(&"kiana").all_moves().size() + 1)
 	# another gun hero holding it gets the effect but no extra move
-	var dax := OwnedHero.make(registry.character(&"dax"))
-	dax.weapon = _weapon(&"kiana_weapon")
-	assert_array(_combatant(run, dax).moves).not_contains([signature])
+	var gunner := registry.character(&"saber").duplicate() as CharacterData  # no second gun hero in runs
+	gunner.weapon_class = &"gun"
+	var other := OwnedHero.make(gunner)
+	other.weapon = _weapon(&"kiana_weapon")
+	assert_array(_combatant(run, other).moves).not_contains([signature])
 	# the sim treats it as a normal turn move
 	var sim := BattleSim.new([], [registry.enemy(&"mire_gnawer")], registry.balance(), 1)
 	var unit := _combatant(run, kiana)
@@ -372,14 +374,14 @@ func test_save_mid_node_keeps_the_open_shop_and_its_offers() -> void:
 func test_save_round_trip_keeps_weapons_shop_and_equipment() -> void:
 	var a := _run(11)
 	a.enter_item_shop()
-	a.bag.add(_weapon(&"liora_weapon", 2))
-	a.team.board.heroes()[0].weapon = _weapon(&"dax_weapon", 3)
+	a.bag.add(_weapon(&"saber_weapon", 2))
+	a.team.board.heroes()[0].weapon = _weapon(&"madara_weapon", 3)
 	var b := RunState.from_dict(JSON.parse_string(JSON.stringify(a.to_dict())), registry)
 	assert_object(b).is_not_null()
-	assert_str(b.bag.items[0].data.id).is_equal(&"liora_weapon")
+	assert_str(b.bag.items[0].data.id).is_equal(&"saber_weapon")
 	assert_int(b.bag.items[0].rank).is_equal(2)
 	assert_array(b.weapon_shop.to_array()).is_equal(a.weapon_shop.to_array())
-	assert_str(b.team.board.heroes()[0].weapon.data.id).is_equal(&"dax_weapon")
+	assert_str(b.team.board.heroes()[0].weapon.data.id).is_equal(&"madara_weapon")
 	assert_int(b.team.board.heroes()[0].weapon.rank).is_equal(3)
 	# the weapon stream continues the same way
 	assert_str(WeaponShop.draw(config, a._weapon_rng, 0.0).id).is_equal(WeaponShop.draw(config, b._weapon_rng, 0.0).id)

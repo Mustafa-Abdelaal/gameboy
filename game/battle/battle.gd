@@ -483,6 +483,7 @@ func _sfx(key: StringName, muffled := false) -> void:
 
 
 func _exit_tree() -> void:
+	_generation += 1  # a move may still be playing: whatever waits on it ends here, as on a restart
 	if is_instance_valid(_hub):
 		_hub.set_ducked(false)
 		_hub.set_music_override(&"")
@@ -494,6 +495,8 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _move_banner_up:
+		_banner.self_modulate.a = 0.0 if _is_close_up(_face_boxes()) else 1.0  # tune-ok
 	for key: String in statuses:
 		var raise := 0.0
 		var unit: Combatant = _units_by_key[key]
@@ -1138,7 +1141,6 @@ func _start_wave() -> void:
 		_entry.glass.hold(_entry.look)
 	_impact.stop()  # before the fighters go
 	FlashLimiter.keep_room(false)
-	_sfx(&"wave_start")
 	_voices.rules = Content.registry.voice_rules() if _rehearse_id == &"" else null
 	_voices.reset()
 	_choosing = false
@@ -1202,6 +1204,9 @@ func _start_wave() -> void:
 	if not _keeps_stage():
 		_apply_stage()
 	_update_wave_label()
+	# with a wave sign the sound comes with the sign (TransitionsConfig.banner_sound), not before it
+	if not _presents() or run_state != null or WaveBanner.title(_entry.look, run) == "":
+		_sfx(&"wave_start")
 	for unit in sim.party + sim.back_row:
 		_add_view(unit, _home_for(unit), _look_for(unit))
 		if not unit.is_alive():
@@ -2683,7 +2688,17 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", config.number_outline_color)
 	label.add_theme_constant_override("outline_size", config.number_outline_size if outline < 0 else outline)
+	var look := config.vfx.number_look
+	var faces := _face_boxes()
+	if _is_close_up(faces):
+		label.free()
+		return
 	var anchor: Vector3 = views[unit.key].number_anchor()
+	var head: Vector3 = views[unit.key].head_position(Vector3.INF)
+	if head.is_finite():
+		anchor = head + Vector3.UP * look.above_head
+	fx.number_keep_off = faces
+	fx.number_keep_off.append_array(_panel_boxes())
 	var point := _camera.unproject_position(anchor)
 	if _director.numbers_follow():
 		_number_layer.add_child(FollowingNumber.new(label, _camera, anchor, config.vfx.number_look.area))
@@ -2693,6 +2708,41 @@ func _spawn_number(unit: Combatant, text: String, color: Color, font_size: int, 
 	label.position = start
 	fx.animate_number(label, start, pop, config.number_rise, config.number_float_time, drift)
 	_cap_numbers(unit.key, label)
+
+
+## Where every fighter's face is on screen now.
+func _face_boxes() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var radius := config.vfx.number_look.face_radius
+	for key: String in views:
+		var view: CombatantView = views[key]
+		var head := view.head_position(Vector3.INF)
+		if not view.is_visible_in_tree() or not head.is_finite() or _camera.is_position_behind(head):
+			continue
+		var at := _camera.unproject_position(head)
+		var half := _camera.unproject_position(head + _camera.global_basis.x * radius).distance_to(at)
+		out.append(Rect2(at - Vector2.ONE * half, Vector2.ONE * half * 2.0))  # tune-ok
+	return out
+
+
+## The target plate (with its gap) and the tags over the fighters.
+func _panel_boxes() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var plate := hud.plate_rect()
+	if plate.has_area():
+		out.append(plate.grow(config.vfx.number_look.panel_gap))
+	for key: String in statuses:
+		var tag: Control = statuses[key]
+		if tag.is_visible_in_tree():
+			out.append(tag.get_global_rect())
+	return out
+
+
+## A head on screen is so large that words would lie over the picture.
+func _is_close_up(faces: Array[Rect2]) -> bool:
+	var view := get_viewport().get_visible_rect()
+	var limit := view.size.y * config.vfx.number_look.close_up_share
+	return faces.any(func(box: Rect2) -> bool: return box.size.y > limit and view.has_point(box.get_center()))
 
 
 ## One unit keeps only so many numbers in the air: the oldest goes early.
@@ -3089,7 +3139,10 @@ func _select_skill(skill: MoveData) -> void:
 	var targets := sim.valid_targets(skill) if skill != null else ([] as Array[Combatant])
 	if not targets.has(_selected_target):
 		_selected_target = _default_target(skill, targets)
-	_show_buttons_for(sim.current_actor())
+	var actor := sim.current_actor()
+	if skill != null and actor != null and views.has(actor.key):
+		views[actor.key].ready_for(skill.id)
+	_show_buttons_for(actor)
 	_update_hint()
 	_refresh_rings()
 	_director.show_pick(_selected_target)
@@ -3258,6 +3311,7 @@ func _show_fixed_fight_end(won: bool) -> void:
 	_hub.set_ducked(true)
 	hide_hud()
 	_hide_banner(true)  # the last move's name plate
+	_entry.banner.finish()  # the wave sign never lies over the result's word
 	if not won:
 		_show_lost_world()
 	_end_screen.open(_hud, config.victory_color if won else config.defeat_color, not _fast, _tally,
@@ -3268,6 +3322,9 @@ func _show_fixed_fight_end(won: bool) -> void:
 func _open_pause() -> void:
 	if not _pause_menu.visible:
 		_before_pause = get_viewport().gui_get_focus_owner()
+		AudioHub.get_hub(get_tree()).set_paused(true)
+		_pause_menu.step_back(hide_hud, _hud_was_visible.is_empty(), sim.party if sim != null else [],
+				WaveBanner.title(_entry.look, run) if run_state == null else "")
 	_pause_menu.visible = true
 	get_tree().paused = true
 
@@ -3275,6 +3332,8 @@ func _open_pause() -> void:
 func _close_pause() -> void:
 	_pause_menu.visible = false
 	get_tree().paused = false
+	AudioHub.get_hub(get_tree()).set_paused(false)
+	_pause_menu.step_forward(show_hud)
 	# keys and gamepad go back to where they were: a reward card, the prompt's buttons
 	if is_instance_valid(_before_pause) and _before_pause.is_inside_tree() and _before_pause.is_visible_in_tree():
 		_before_pause.grab_focus()
@@ -3407,6 +3466,7 @@ func _show_toast(text: String) -> void:
 ## name is underlined in `underline`, its side's colour.
 func _show_banner(text: String, wave := false, underline := Color(0, 0, 0, 0)) -> void:
 	_move_banner_up = false
+	_banner.self_modulate.a = 1.0
 	_banner.text = text
 	_banner.add_theme_font_size_override("font_size", _hud.banner_font_size if wave else _hud.action_banner_font_size)
 	MoveBanner.dress(_banner, _hud, _banner_plate, underline)

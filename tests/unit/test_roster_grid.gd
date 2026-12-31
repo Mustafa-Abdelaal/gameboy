@@ -24,6 +24,7 @@ func _hero(id: String, model: PackedScene) -> CharacterData:
 	hero.display_name = "%s Surname" % id.to_upper()
 	hero.default_skin = SkinData.new()
 	hero.default_skin.model_scene = model
+	hero.default_skin.move_anims = {&"basic": ["swing"]}
 	return hero
 
 
@@ -46,6 +47,13 @@ func test_finished_heroes_come_before_dummies_and_heroes_without_a_model() -> vo
 	assert_array(_grid.heroes().map(func(h: CharacterData) -> String: return String(h.id))).contains_exactly(
 			["c_done", "z_done", "a_dummy", "b_bare"])
 	assert_str(RosterGrid.short_name(heroes[2])).is_equal("Z_DONE")
+
+
+func test_a_hero_with_a_body_but_no_moves_is_not_finished() -> void:
+	var hero := _hero("still", _real)
+	assert_bool(RosterGrid.is_finished(hero)).is_true()
+	hero.default_skin.move_anims = {}
+	assert_bool(RosterGrid.is_finished(hero)).is_false()
 
 
 func test_thirty_heroes_scroll_and_the_highlight_stays_in_view() -> void:

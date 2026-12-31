@@ -217,3 +217,14 @@ func test_a_track_measured_from_the_enemies_moves_camera_and_body_to_them_at_its
 	assert_vector(seen["body"]).is_equal_approx(Vector3.ZERO, V)
 	t.at_enemies_from = 1
 	assert_array(t.problems()).is_not_empty()
+
+
+## The cameras the Star Rail import bakes (tools/pipeline/hsr_cameras.py): loadable and sound, wired or not.
+func test_the_imported_star_rail_cameras_are_sound() -> void:
+	var dir := "res://content/presentation/camera/tracks/hsr/"
+	var files := DirAccess.get_files_at(dir)
+	assert_int(files.size()).is_greater(0)
+	for f in files:
+		var track := load(dir + f) as CameraTrack
+		assert_object(track).is_not_null()
+		assert_array(track.problems()).is_empty()

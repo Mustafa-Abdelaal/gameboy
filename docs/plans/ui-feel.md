@@ -436,6 +436,18 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   Job 7 done. Not checked at 1280x720 (the capture came out 1848x1040). Job 8 is coded (the result screen now leaves a battle
   through the same change as other screens) but not proven on film: the test film stayed on the team banner before the battle
   and never reached the result screen. Job 9 done (the picture fades up from black).
+- U6 run 1 (30 December), jobs 1 to 5. The numbers live in `content/options/options.tres` (not in `content/ui/`), because
+  `ui_style.gd` was being changed by another run. Differences: "Reset to defaults" and "Close" stand side by side under the
+  rows; the list of controls uses 20 px words so the tab fits; on that tab, which has no setting, "Close" is chosen. The
+  thin lines and small pictures the queue asked for are on the pause rows, the Options rows and the tabs (drawn by
+  `game/main/menu_glyph.gd`). A question gets its explaining line and side-by-side answers only when its text is listed in
+  `question_lines` in `options.tres`; "Abandon the saved run?" is listed too. The pause muffling is a filter on the music
+  itself (the muffled bus would follow the effects slider); its return time is `pause_release` in `audio.tres`. The music was
+  measured, not filmed with sound.
+  Still to be looked at: stills of the four options tabs and both questions, and closing pause (run 1 ran out of turns; `tools/capture/pause_film.gd`). Measured in a run without a window: music -30.4 dB before pause, -43.6 dB paused, -30.5 dB after.
+- U6 last look (31 December): the four Options tabs, both questions, pause and its closing looked at 1280x720, nothing
+  broken. Options opens on the first setting (Close only on the Controls tab, which has none), and rows have their thin
+  lines and pictures. The 1920x1080 film ran over its 600 second limit twice on a busy machine, so that size is not looked at.
 - U7 run 1 (30 December), jobs 1, 2, 3 and 9. Job 1: the word crosses the middle with a white line, then the sheet, rows from
   0.85 s, buttons from 1.25 s. Job 2: 0.8 s of grey (`LightingDirector.set_grey`), quiet music and a camera 0.6 m further back
   (`CameraDirector.stand_back`, new). Job 3: the rows under the word got lower (42 px) so four heroes of 84 px fit in 1080.
@@ -457,3 +469,19 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   clip. The quiet hum was skipped: there is no real game sound for it in `assets/`. The change from main menu to team
   select took at most 0.108 s on a calm film (0.856 s on one made while the machine was loaded); the limit is 0.10 s.
   Team select shows only the highlighted hero, so the other three squad heroes stay standing behind its panels (U4).
+- U4 run 1 (30 December), jobs 1 to 4, not yet looked at in any picture; job 6 only in part (no stills yet for Jotaro,
+  Kenshiro, Kiana; Mash's face box is a guess). `hero_place` changed from 1 to 0, so the squad stands 1, 2, 3, 4 from left
+  to right with the main menu's leader first. Heroes without a "ready" clip only flash when picked. The roster comes in
+  with the screen change's own numbers (`enter_slide`, 150 px), not 40 px. The team banner gives up waiting after 8 s
+  (`wait_limit`). Mash's victory clip moves exactly like her idle (same bone positions), so the main menu shows no change;
+  it needs a new movement, which the owner has to approve.
+- U4 run 2 (31 December): focus walk goes through the line-up and passes; Mash plays her victory clip when picked; a saved
+  hero with no body takes no place when developer mode is off. Still nobody has seen the screen: the films, the banner
+  pictures (`tools/make_icons.gd --banner`) and a last content check gave no output before their time limits (600 s for the
+  banner pictures, 140 s for the content check), cause not found.
+- U7c (31 December), jobs 7 and 8 and the leftovers. Numbers start 0.25 m above the head bone and keep off every face (0.28 m
+  round that bone), the target plate (24 px) and the tags over the fighters; with a head box over a quarter of the screen high
+  there are no numbers and no move name (`content/presentation/number_look.tres`). The wave sign sits at 14% of the height with
+  a second line (enemy count, or the boss's name in gold), sounds when it appears, and is taken away when the result opens.
+  While the buttons show, the subtitle is 760 px wide and ends at x 1180, left of Swap. Move names stay at 184 px
+  (at 170 the name of Madara's heavy was cut). "One enemy | 2 hits" has a dark plate. Blood drips are 8 cm dark red drops (`vfx.tres`, `bleed_drop_*`).

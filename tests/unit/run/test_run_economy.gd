@@ -31,9 +31,9 @@ func test_pool_starts_with_the_configured_copies_of_every_character() -> void:
 func test_pool_remove_stops_at_zero() -> void:
 	var pool := CharacterPool.new(config)
 	for i in config.pool_copies:
-		assert_bool(pool.remove(&"dax")).is_true()
-	assert_bool(pool.remove(&"dax")).is_false()
-	assert_int(pool.count(&"dax")).is_equal(0)
+		assert_bool(pool.remove(&"saber")).is_true()
+	assert_bool(pool.remove(&"saber")).is_false()
+	assert_int(pool.count(&"saber")).is_equal(0)
 
 
 func test_starting_squad_comes_out_of_the_pool() -> void:
@@ -61,7 +61,7 @@ func test_shop_shows_shop_size_offers_and_buying_takes_a_copy_to_the_bench() -> 
 func test_prices_follow_rarity() -> void:
 	assert_int(config.row_for(&"kiana").rarity).is_equal(3)
 	assert_int(config.row_for(&"kiana").price).is_equal(3)
-	assert_int(config.row_for(&"dax").price).is_equal(1)
+	assert_int(config.row_for(&"saber").price).is_equal(1)
 
 
 func test_refresh_costs_gold_and_fails_without_it() -> void:
@@ -103,7 +103,7 @@ func test_cannot_buy_with_a_full_bench_or_too_little_gold() -> void:
 	var run := _run()
 	run.gold = 1000
 	for i in config.bench_size:
-		run.team.bench.slots[i] = OwnedHero.make(_char(&"brann"))
+		run.team.bench.slots[i] = OwnedHero.make(_char(&"welt"))
 	assert_bool(run.can_buy_offer(0)).is_false()
 	assert_bool(run.buy_offer(0)).is_false()
 	run.team.bench.slots[0] = null
@@ -149,7 +149,7 @@ func test_rarity_boost_makes_rarity_3_more_likely() -> void:
 
 func test_move_and_swap_between_bench_and_board() -> void:
 	var run := _run()
-	var a := OwnedHero.make(_char(&"brann"))
+	var a := OwnedHero.make(_char(&"welt"))
 	run.team.bench.slots[0] = a
 	var on_board := run.team.board.slots[0]
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 0, RunTeam.Place.BOARD, 0)).is_true()
@@ -161,11 +161,13 @@ func test_back_row_needs_an_assist_and_support_needs_a_support_skill() -> void:
 	var run := _run()
 	var back_slot := config.front_size
 	var support_slot := config.front_size + config.back_size
-	var no_assist := OwnedHero.make(_char(&"orrin"))  # orrin has a support skill, no assist
+	var support_only := _char(&"archer").duplicate() as CharacterData  # every run hero has an assist, so take it off a copy
+	support_only.assist = null
+	var no_assist := OwnedHero.make(support_only)
 	run.team.bench.slots[0] = no_assist
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 0, RunTeam.Place.BOARD, back_slot)).is_false()
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 0, RunTeam.Place.BOARD, support_slot)).is_true()
-	var no_support := OwnedHero.make(_char(&"brann"))
+	var no_support := OwnedHero.make(_char(&"kiana"))
 	run.team.bench.slots[1] = no_support
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 1, RunTeam.Place.BOARD, support_slot)).is_false()
 
@@ -182,7 +184,7 @@ func test_move_inside_the_board() -> void:
 
 func test_three_copies_merge_into_one_of_the_next_rank_and_the_pool_is_not_refilled() -> void:
 	var run := _run()
-	var id := &"dax"
+	var id := &"saber"
 	var left := run.pool.count(id)
 	for i in 3:
 		run.team.add_to_bench(OwnedHero.make(_char(id)))
@@ -195,22 +197,22 @@ func test_three_copies_merge_into_one_of_the_next_rank_and_the_pool_is_not_refil
 func test_buying_the_third_copy_merges_at_once() -> void:
 	var run := _run()
 	run.gold = 1000
-	# empty the shop slot 0 with dax and force it
-	run.shop.offers[0] = _char(&"dax")
-	run.team.add_to_bench(OwnedHero.make(_char(&"dax")))
-	run.team.add_to_bench(OwnedHero.make(_char(&"dax")))
-	var before := run.pool.count(&"dax")
+	# empty the shop slot 0 with saber and force it
+	run.shop.offers[0] = _char(&"saber")
+	run.team.add_to_bench(OwnedHero.make(_char(&"saber")))
+	run.team.add_to_bench(OwnedHero.make(_char(&"saber")))
+	var before := run.pool.count(&"saber")
 	assert_bool(run.buy_offer(0)).is_true()
-	assert_int(run.team.count_of(&"dax", 1)).is_equal(0)
-	assert_int(run.team.count_of(&"dax", 2)).is_equal(1)
-	assert_int(run.pool.count(&"dax")).is_equal(before - 1)
+	assert_int(run.team.count_of(&"saber", 1)).is_equal(0)
+	assert_int(run.team.count_of(&"saber", 2)).is_equal(1)
+	assert_int(run.pool.count(&"saber")).is_equal(before - 1)
 
 
 func test_merge_keeps_the_copy_on_the_board_in_its_slot() -> void:
 	var team := RunTeam.new(config)
-	team.board.slots[2] = OwnedHero.make(_char(&"mora"))
-	team.add_to_bench(OwnedHero.make(_char(&"mora")))
-	team.add_to_bench(OwnedHero.make(_char(&"mora")))
+	team.board.slots[2] = OwnedHero.make(_char(&"mydei"))
+	team.add_to_bench(OwnedHero.make(_char(&"mydei")))
+	team.add_to_bench(OwnedHero.make(_char(&"mydei")))
 	team.merge()
 	assert_int(team.board.slots[2].rank).is_equal(2)
 	assert_int(team.bench.heroes().size()).is_equal(0)
@@ -222,13 +224,13 @@ func test_merges_chain_up_to_the_rank_cap() -> void:
 	var team := RunTeam.new(config)
 	team.bench = Bench.new(copies + 5)
 	for i in copies:
-		team.bench.add(OwnedHero.make(_char(&"garrow")))
+		team.bench.add(OwnedHero.make(_char(&"saber")))
 		team.merge()
-	assert_int(team.count_of(&"garrow", config.max_rank)).is_equal(1)
+	assert_int(team.count_of(&"saber", config.max_rank)).is_equal(1)
 	assert_int(team.all_heroes().size()).is_equal(1)
 	# at the cap nothing merges further
 	for i in config.merge_copies:
-		team.bench.add(OwnedHero.make(_char(&"garrow")))
+		team.bench.add(OwnedHero.make(_char(&"saber")))
 	for h in team.all_heroes():
 		h.rank = config.max_rank
 	assert_int(team.merge()).is_equal(0)
@@ -305,7 +307,7 @@ func test_cannot_sell_an_empty_slot_or_the_last_hero() -> void:
 
 func test_swapping_with_a_taken_board_slot_is_allowed() -> void:
 	var run := _run()
-	var a := OwnedHero.make(_char(&"brann"))
+	var a := OwnedHero.make(_char(&"welt"))
 	run.team.bench.slots[4] = a
 	var was := run.team.board.slots[1]
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 4, RunTeam.Place.BOARD, 1)).is_true()
@@ -324,6 +326,8 @@ func test_fights_use_run_base_stats_and_rank_bonus() -> void:
 
 func test_kiana_is_clearly_stronger_than_a_one_star_hero() -> void:
 	var kiana := config.row_for(&"kiana")
-	var other := config.row_for(&"tamsin")
-	assert_bool(kiana.max_hp >= other.max_hp * 2 - 1).is_true()
-	assert_bool(kiana.attack >= other.attack * 2 - 1).is_true()
+	var ones := config.characters.filter(func(r: RunCharacterRow) -> bool: return r.rarity == 1)
+	assert_array(ones).is_not_empty()
+	for other: RunCharacterRow in ones:
+		assert_bool(kiana.max_hp >= other.max_hp * 2 - 1).is_true()
+		assert_bool(kiana.attack >= other.attack * 2 - 1).is_true()
