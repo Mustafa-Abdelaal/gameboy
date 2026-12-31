@@ -1,0 +1,115 @@
+{
+ "id": "minato_edo",
+ "name": "Minato Namikaze",
+ "text": "The Fourth Hokage, brought back by the Edo Tensei and wrapped in the Nine-Tails' golden chakra. The fastest ninja of his time. Numbers are stand-ins.",
+ "elements": [
+  "lightning",
+  "wind"
+ ],
+ "type": "physical",
+ "tags": [
+  "ninja"
+ ],
+ "class": "assassin",
+ "stats": {
+  "max_hp": 800,
+  "attack": 150,
+  "defense": 45,
+  "speed": 130,
+  "max_energy": 120
+ },
+ "moves": {
+  "basic": {
+   "name": "Yellow Flash Strike",
+   "text": "One strike, over before the enemy sees it.",
+   "multiplier": 0.95,
+   "hits": 1,
+   "gain": 24
+  },
+  "light": {
+   "name": "Flying Raijin Combo",
+   "text": "He jumps from mark to mark around one enemy and strikes several times.",
+   "short": "Flying Raijin",
+   "multiplier": 1.68,
+   "hits": 3,
+   "weights": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "gain": 29
+  },
+  "heavy": {
+   "name": "Rasengan",
+   "text": "He drives the ball of spinning chakra he invented into one enemy.",
+   "multiplier": 1.68,
+   "hits": 1,
+   "gain": 29
+  },
+  "ultimate": {
+   "name": "Nine-Tails Chakra Mode: Flying Raijin",
+   "text": "Golden chakra flares and he strikes every enemy before they can turn.",
+   "short": "Flying Raijin",
+   "multiplier": 2.11,
+   "hits": 4,
+   "target": "all",
+   "cost": 101,
+   "gain": 5,
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  "assist": {
+   "name": "Marked Strike",
+   "text": "A quick strike on one enemy.",
+   "multiplier": 0.42,
+   "hits": 1,
+   "gain": 15
+  },
+  "support": {
+   "name": "Yellow Flash",
+   "text": "Permanent attack bonus for the squad.",
+   "stat": 0,
+   "share": 0.1
+  }
+ },
+ "weapon": {
+  "max_hp": 40,
+  "attack": 12,
+  "defense": 4,
+  "speed": 0,
+  "status": "weapon_attack_up",
+  "class": "sword",
+  "name": "Flying Raijin Kunai",
+  "text": "The signature weapon of Minato: the three-pronged kunai that carries his teleport mark. Class: sword.",
+  "signature": {
+   "name": "Spiraling Flash",
+   "text": "Signature: three heavy hits on one enemy. Placeholder numbers.",
+   "multiplier": 3.0,
+   "hits": 3,
+   "gain": 35
+  }
+ },
+ "run": {
+  "rarity": 1,
+  "price": 1
+ },
+ "glow": [
+  "FF9800",
+  "FFBE00"
+ ],
+ "joins": {
+  "light": [
+   0.23,
+   1.23
+  ],
+  "ultimate": [
+   0.8,
+   1.3,
+   2.33
+  ]
+ }
+}
