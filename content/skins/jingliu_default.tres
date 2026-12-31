@@ -28,11 +28,11 @@ moments = {
 }
 move_anims = {
 &"jingliu_basic": [&"imported/Ani_Skill01"],
-&"jingliu_light": [&"imported/Ani_MazeAttack01"],
-&"jingliu_heavy": [&"imported/Ani_Skill02"],
+&"jingliu_light": [&"imported/Ani_Skill02"],
+&"jingliu_heavy": [&"imported/Ani_Skill12"],
 &"jingliu_ultimate": [&"imported/Ani_Skill03"],
 &"jingliu_assist": [&"imported/Ani_MazeSkill01"],
-&"jingliu_signature": [&"imported/Ani_Skill02"],
+&"jingliu_signature": [&"imported/Ani_Skill12"],
 &"jingliu_support": [&"imported/Ani_Skill01_Ready"]
 }
 skirt_physics = ExtResource("cloth")
