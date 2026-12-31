@@ -75,3 +75,10 @@ Worth a listen:
 | `welt_basic_swing`, take 2 | 0.39 | Probably not. It builds slowly and peaks at 0.85 s, so it seems meant to swell. Take 1 is much quicker (0.16), so if the two feel different, replacing take 2 is an option. |
 | `swing_heavy`, take `danheng_01` | 0.36 | Maybe. It peaks at 1.3 s. Where a move plays it just before the blow (Gintoki and Jotaro heavy), the whoosh arrives after the hit; at the start of a long wind-up the swell may be wanted. |
 | `swing`, take `sushang_01` | 0.23 | Probably yes, by about 0.15 s. It is a short whoosh, and Archer's light attack starts it only 0.10 s before the hit. |
+
+## Part of the full check
+
+`tools/verify.sh` (the script that runs every check) now has a `sounds` step: `python3 -I tools/check_sound_onsets.py --strict-hits`.
+It fails only when a *hit* sound is late. Late swings are listed in the step's log but never fail it.
+If there is no decoder (the program that opens `.ogg` sound files), it prints a line starting with `SKIPPED:` and passes.
+`--strict` still fails on any late sound, swings included.

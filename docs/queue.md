@@ -331,7 +331,7 @@ Plan: `docs/plans/look-and-feel.md`; the number in brackets is its item heading.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| LF22 Late-sound check in the full check | IN PROGRESS (hits-only mode) | Sonnet | Add to `tools/verify.sh`: `python3 -I tools/check_sound_onsets.py --strict` |
+| LF22 Late-sound check in the full check | DONE 22:43 (not yet run inside a full check) | Sonnet | `tools/verify.sh` step "sounds" runs `python3 -I tools/check_sound_onsets.py --strict-hits`: fails only on a late hit sound, skips without the decoder. |
 | LF1 Benchmark picture set (2.1) | WRITTEN 22:34, first real run waits for Godot | Sonnet | `tools/look_set.sh`; two unchanged runs give the same stills, first `_before` set saved. Pairs share a name, ending `_before`, `_after`. |
 | LF2 Measure frame time (2.2) | READY, after LF1 | Sonnet | Four frame times written down. |
 | LF3 Rim light in run arenas (2.3) | READY, after LF1 | Sonnet | Madara's outline reads in all six. |
