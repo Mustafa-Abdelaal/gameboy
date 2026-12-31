@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/jingliu/jingliu_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/jingliu_cloth.tres" id="cloth"]
+
+[resource]
+script = ExtResource("script")
+id = &"jingliu_default"
+display_name = "Jingliu (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill03"
+anim_hit = &"imported/Ani_Hit_L"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Skill01_Ready",
+&"ready": &"imported/Ani_Skill01_Ready",
+&"light_hit": &"imported/Ani_Hit_L",
+&"heavy_hit": &"imported/Ani_Hit_H",
+&"stagger_start": &"imported/Ani_State_Stun",
+&"stagger_loop": &"imported/Ani_State_Stun_Loop",
+&"stagger_recover": &"imported/Ani_State_Stun_Recover",
+&"revive": &"imported/Ani_Revive",
+&"victory": &"imported/Ani_TeamStandBy"
+}
+move_anims = {
+&"jingliu_basic": [&"imported/Ani_Skill01"],
+&"jingliu_light": [&"imported/Ani_MazeAttack01"],
+&"jingliu_heavy": [&"imported/Ani_Skill02"],
+&"jingliu_ultimate": [&"imported/Ani_Skill03"],
+&"jingliu_assist": [&"imported/Ani_MazeSkill01"],
+&"jingliu_signature": [&"imported/Ani_Skill02"],
+&"jingliu_support": [&"imported/Ani_Skill01_Ready"]
+}
+skirt_physics = ExtResource("cloth")

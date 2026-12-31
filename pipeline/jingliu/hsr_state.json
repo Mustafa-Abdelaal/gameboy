@@ -1,0 +1,143 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-31 13:59:02",
+      "seconds": 1646.8,
+      "outputs": [
+        "inbox/jingliu/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/jingliu/avatar_00",
+        "2 model files, 17 textures, 42 battle clips, 101 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-31 14:01:26",
+      "seconds": 59.4,
+      "outputs": [
+        "pipeline/jingliu/work/inspect.json",
+        "pipeline/jingliu/work/jingliu_rigged.glb",
+        "pipeline/jingliu/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "292 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/jingliu/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-31 14:40:34",
+      "seconds": 1.1,
+      "outputs": [
+        "pipeline/jingliu/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-5/pipeline/jingliu/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 14:40:34",
+      "seconds": 0.6,
+      "outputs": [
+        "pipeline/jingliu/work/jingliu_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Jingliu_00_Body_Color_L.png",
+        "Face <- Avatar_Jingliu_00_Face_Color.png",
+        "Face_Mask <- Avatar_Jingliu_00_Face_Color.png",
+        "Hair <- Avatar_Jingliu_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/jingliu/work/jingliu_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-31 14:44:28",
+      "seconds": 233.7,
+      "outputs": [
+        "assets/characters/jingliu/jingliu.glb",
+        "assets/characters/jingliu/jingliu_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0164 m -> 1.64 m",
+        "height 1.638 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 14:46:14",
+      "seconds": 106.2,
+      "outputs": [
+        "pipeline/jingliu/cloth.json",
+        "content/presentation/jingliu_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/jingliu/cloth.json: skirt 11, ribbons 8, hair 14",
+        "content/presentation/jingliu_cloth.tres written; 120 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2026-12-31 15:02:28",
+      "seconds": 974.1,
+      "outputs": [
+        "assets/characters/jingliu/jingliu_imported.res",
+        "pipeline/jingliu/clip_guess.json"
+      ],
+      "notes": [
+        "38 clips in assets/characters/jingliu/jingliu_imported.res, 8 loop",
+        "guess: 10 clips in place (the battle moves the hero): Ani_Hit_H, Ani_Hit_H_01, Ani_MazeAttack01, Ani_Skill01, Ani_Skill03, Ani_Skill12, Ani_Skill12_Return, Ani_Skill12_Return_01, Ani_State_Stun, Ani_State_Stun_01",
+        "guess: 7 with a start trim, a cut or a long action to trim: Ani_Hit_H 0.05,2.17, Ani_Hit_H_01 0.05,2.17, Ani_MazeAttack01 0.05,3.5, Ani_Skill01 0.05,3, Ani_Skill01toSkill02 0.05,2, Ani_Skill03 0,2.87, Ani_Skill12 0.62,3.72",
+        "QA of the import, as port_pack.sh counts it: 38 clips: 12 PASS, 13 WARN, 13 FAIL",
+        "4 of the 42 wanted clips did not come out of the import (an empty clip is skipped): Ani_Eff_FullMoon, Ani_Eff_FullMoon_AS, Ani_Eff_FullMoon_BS, Ani_Eff_PhasingMoonSpeed"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2026-12-31 15:02:29",
+      "seconds": 0.5,
+      "outputs": [
+        "content/skins/jingliu_default.tres"
+      ],
+      "notes": [
+        "wrote content/skins/jingliu_default.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "23 imported clips no moment or move uses: Ani_Die_01, Ani_Die_Loop, Ani_GridFight_CloudKnights, Ani_Hit_H_01, Ani_Hit_L_01, Ani_Hit_Stun, Ani_Hit_Stun_01, Ani_PassiveSkill, Ani_Revive_01, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_Ready, Ani_Skill12, Ani_Skill12_Ready, Ani_Skill12_Ready_Loop, Ani_Skill12_Return, Ani_Skill12_Return_01, Ani_StandBy_01, Ani_State_Stun_01, Ani_State_Stun_Loop_01, Ani_State_Stun_Recover_01",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2026-12-31 15:02:44",
+      "seconds": 15.5,
+      "outputs": [],
+      "notes": [
+        "no weapon (hsr.weapon_mesh = none)"
+      ]
+    }
+  },
+  "waiting": {
+    "step": "toon",
+    "question": "He is 1.64 m tall, under the adult height of 1.75 m. Which face shadow map: short woman, tall woman, girl, boy?",
+    "options": [
+      "boy",
+      "girl",
+      "short_woman",
+      "tall_woman"
+    ],
+    "key": "hsr.face_map",
+    "path": [
+      "hsr",
+      "face_map"
+    ],
+    "kind": "choice",
+    "extra": {}
+  },
+  "args": {
+    "clips_library": "assets/characters/jingliu/jingliu_imported.res"
+  }
+}
