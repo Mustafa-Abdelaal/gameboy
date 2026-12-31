@@ -2,7 +2,7 @@
 """Writes Himeko's first kit (31 December 2026): seven moves, her burn, her weapon and her character file under content/.
 
 Run once to make the files; after that the .tres files are the truth and are edited by hand. It refuses to overwrite.
-The numbers are placeholders copied from Welt (impact numbers from Raiden Mei).
+The kit written here is the first one, copied from Welt; do not use --force, the .tres files now follow the kit spec.
 Usage: python3 -I pipeline/himeko/write_kit.py [--force]
 """
 import os
@@ -81,7 +81,7 @@ move("heavy", "Victory Rush", "She calls a shot from orbit: one blast that hits 
 move("ultimate", "Heavenly Flare", "The orbital cannon fires at full power, straight down on every enemy.", 3, 0, 5, 108, 0, "2.34", 1, 1,
      short="Flare", impact=45, delivery=2)
 move("assist", "Incomplete Combustion", "A small burst of fire on one enemy.", 4, 0, 15, 0, 1, "0.42", 1, 0)
-move("signature", "Trailblaze!", "Signature: three heavy saw hits on one enemy. Placeholder numbers.", 6, -2, 35, 0, 1, "3.0", 3, 0)
+move("signature", "Trailblaze!", "Signature: three heavy hits on one enemy.", 6, -2, 35, 0, 1, "3.0", 3, 0)
 write("content/moves/himeko_support.tres", MOVE.format(
     t=T, eff="support_buff_effect", ext="", body="stat = 0\nshare = 0.11\ntarget = 3\ntiming = 1", slot="support", name="Benchmark",
     short="", desc="Permanent attack bonus for the squad.", kind=5, sp=0, gain=0, cost=0, pick=0, anim="", more=""))

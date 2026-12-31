@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"himeko_signature"
-display_name = "Trailblaze!"
-description = "Signature: three heavy saw hits on one enemy. Placeholder numbers."
+display_name = "Orbital Barrage"
+description = "Signature: three heavy hits on one enemy."
 kind = 6
 skill_point_change = -2
 energy_gain = 35

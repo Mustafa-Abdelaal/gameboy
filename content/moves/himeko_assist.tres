@@ -14,7 +14,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"himeko_assist"
-display_name = "Incomplete Combustion"
+display_name = "Covering Shot"
 description = "A small burst of fire on one enemy."
 kind = 4
 skill_point_change = 0
