@@ -56,11 +56,20 @@
 - **Picking your squad and the run's length** each have a proper screen now: hero portraits on one side, the highlighted hero large in 3D with their
   moves, and your picks. Not tried with a gamepad yet. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_squad\` (Long looks open in the
   1920 picture because of old test data; in the game it unlocks after wins).
+- **A check that warns when a hand, forearm or weapon sinks into the hero's own body or clothes.** On today's four golden heroes: Alice's hand sinks 6 to
+  8 cm into her hip ornament in most moves (being repaired), Welt's left hand vanishes into his coat in four clips that come from his own game,
+  Madara's fan handle runs into his hip armour in one waiting clip, Archer has nothing. Weak below 7 cm and on loose clothes. Pictures, red dot = deepest
+  point: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\inside_body\`.
 
 ## 3. Not good enough yet
 
 - **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
   black. Not in the game; his helper is looking for the cause.
+
+- **Kenshiro's four new moves** play in a battle, but only the light attack (three kicks) reads well. The heavy lands beside the enemy, and
+  he is cut off at the bottom of the picture on the way back. The ultimate shows one hit from far away instead of a storm of punches. The
+  joint check also finds a twisted back and a knee bending backwards. Not in the game; a second round follows after the weekly reset.
+  Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\kenshiro\`
 
 ## 4. Questions
 
@@ -84,6 +93,16 @@
    - https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 : a plain pistol.
 
    Without the download she keeps the stand-in pistol. Her greatsword is being made in Blender now.
+
+4. **May I save Acheron and Kafka in git?** Both are Honkai: Star Rail heroes, and their files are nearly finished in the work folder
+   `~/gameboy-work/helper-2`. The automatic safety check refused the helper's save command, because it added every changed file at once and
+   put back an older copy of `pipeline/board.json` (the import tool's progress list). With your yes I save the two heroes' files by name and
+   put that progress list back as it was. My pick: yes. Without an answer nothing is lost, but the two heroes stay out of the game.
+
+5. **Should the GitHub repository be public?** Our notes call this a private project, but a line in Claude Code's own log lists the
+   repository `Mustafa-Abdelaal/gameboy` as public, which would mean anyone can see and download it. I couldn't confirm it from here.
+   To check (1 minute): open the repository on GitHub, then Settings, General, and "Change repository visibility" at the bottom.
+   My pick: private. Without an answer I change nothing and keep pushing as usual.
 
 ## 5. Lines about to run dry
 

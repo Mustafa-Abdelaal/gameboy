@@ -246,5 +246,12 @@
   "wrist_bent": [60, 80], "shoulder_turned": [40, 50], "upper_arm_behind": [55, 70],
   "back_forward": [60, 65], "back_back": [25, 30], "back_side": [25, 30], "back_twist": [35, 40],
   "neck_forward": [40, 45], "neck_back": [35, 40], "neck_side": [30, 35], "neck_twist": [75, 80]
- }
+ },
+  "inside": {
+    "about": "tools/anim/inside_check.gd: forearm, hand or held weapon inside the body or clothes. [warns past, fails past] is how many centimetres the middle of the limb (or a point of the weapon) is under the surface; it must stay so for min_seconds. grip_m: weapon points this close to the wrist belong to the fist. A game's own clip only warns.",
+    "arm_cm": [4.0, 8.0],
+    "weapon_cm": [4.0, 8.0],
+    "min_seconds": 0.15,
+    "grip_m": 0.14
+  }
 }
