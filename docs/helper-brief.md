@@ -15,7 +15,7 @@ your shot table, your notes) goes in your work folder and is committed, never on
 - Before building an animated move, read `docs/animation/flow-and-impact.md`, write its chain line and **shot table**, and commit them. Before
   you finish, add your lessons to that page. Also:
   - First list the hero's animation files, so a real one is not passed over: `pipeline/<id>/clips_all.md` (Star Rail), the packs in
-    `inbox/`, the clip index once it exists (`tools/anim/find_clip.sh`), the mod-site scout's list once it exists.
+    `inbox/`, the clip index (`tools/anim/find_clip.sh "words"`, rebuilt by `tools/anim/clip_index.sh`), the mod-site scout's list once it exists.
   - Type a pose by hand only where no clip has it, and only for Welt, Madara, Archer and Alice (hand-made moves cost the most).
   - A reference picture shows the hero's own body from a matching angle, and every comparison sheet has a body row (head, elbows,
     feet) at matching moments, or a wrong body passes.

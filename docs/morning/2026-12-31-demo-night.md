@@ -9,6 +9,11 @@
   Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\options_pause\1280\` (start with `pause.png` and `options_1.png`). They
   still show the coloured dummies, because the test battle uses them; replacing those is its own job.
 
+- **Waiting poses** (1 minute): start a battle with Welt or Archer and switch between the attacks before you confirm. They now stand
+  differently for each attack, as in Star Rail. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\ready_poses\`. The pink
+  capsules in two of them are the game's blood drips (the hero is bleeding there); they are too big and too pink, and a helper is fixing that.
+  No film was made of the change from one pose to the other. Known fault: Archer's head bends far down for a moment on the way.
+
 ## 2. Joined the game
 
 - **Bringing in a Star Rail hero now keeps everything the hero comes with:** every animation file, and every camera movement the game
@@ -34,10 +39,28 @@
 - **A way to bring in Genshin Impact heroes:** nine of Raiden Shogun's own animations are out of the game files (standing, three normal
   attacks, charged attack, skill and burst). She can't move in our game yet: turning those files into our format is the next step.
 - **Sheets of still pictures work again.** The tool that guards against heavy films took them for films and refused them.
+- **Kiana's own greatsword**, made from pictures of the game's sword. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\kiana_weapons\`. Her pistol is still the stand-in (question below). In a few moves the tip dips up to 19 cm into the ground for a moment.
+- **A check for impossibly bent arms and legs.** It found one fault we could see: Shirou's left knee in his light attack, 1 second in (`...\2026-12-31-demo\joint_check\shirou_light_knee.png`). Not repaired yet. List: `docs/research/results/35-joint-limits-today.md`.
+- **A way to open Jujutsu Kaisen mod files.** Gojo's body comes out whole (`...\2026-12-31-demo\jjk_gojo\gojo.png`); he is not in the game yet. His eye and hair pictures and his moves are not in the mod files, so he would need borrowed moves. Yuji, Sukuna, Megumi and Toji are in the same files.
+- **Leaving a battle while a move still plays** no longer causes script errors.
+- **The run's team board works with mouse, keyboard and gamepad:** drag a hero between bench and board, or pick one up and put it down
+  with keys. After a fight a small panel says how much gold and which weapon you won. Picture: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_parts\hub.png`.
+  Please try dragging once with a real mouse; the test machine has none. Known fault: Jotaro's Stand covers the dots under Welt's name.
+- **A search page for every animation we have:** 3,718 clips from all heroes and packs, 2,034 of them with small pictures. Open
+  `F:\Projects\gameboy\reports\clip_index\index.html` and type words like "hook punch". Helpers use it to find real moves for heroes who only
+  have borrowed ones; Kenshiro and Sonic are first. Nobody has opened the page in a real browser yet.
+- **Moving between screens is quicker:** a new run starts in two presses (Run, then "Start now"). Escape, or B on a gamepad, goes back
+  one screen everywhere, and the button you left from is still highlighted. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\navigation\`.
+- **One Filter button in the Collection and on team select**, in place of about 20 small icons. It opens a panel where you pick element or role. Heroes
+  that have no body yet are no longer offered in any menu, so no mannequin shows up. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\filter_button\collection\`.
+- **Picking your squad and the run's length** each have a proper screen now: hero portraits on one side, the highlighted hero large in 3D with their
+  moves, and your picks. Not tried with a gamepad yet. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_squad\` (Long looks open in the
+  1920 picture because of old test data; in the game it unlocks after wins).
 
 ## 3. Not good enough yet
 
-Nothing yet.
+- **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
+  black. Not in the game; his helper is looking for the cause.
 
 ## 4. Questions
 

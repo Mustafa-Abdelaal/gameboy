@@ -284,7 +284,10 @@ func test_filter_chips_hide_tiles_but_never_empty_the_squad() -> void:
 	assert_bool(chips.visible).is_true()
 	_tile(_ids()[0]).grab_focus()
 	_key(KEY_W)  # up from the top row
-	assert_object(_focus()).is_same(chips.chip(&""))
+	assert_object(_focus()).is_same(chips.button())
+	assert_bool(chips.is_open()).is_false()
+	_pad(JOY_BUTTON_A)  # the sheet opens on its first chip
+	assert_bool(chips.is_open()).is_true()
 	_key(KEY_D)
 	var id: StringName = (_focus() as FilterChips.Chip).id
 	_pad(JOY_BUTTON_A)
@@ -294,10 +297,61 @@ func test_filter_chips_hide_tiles_but_never_empty_the_squad() -> void:
 		return h.elements.has(id) or h.combat_class == id)).is_true()
 	assert_array(_placed().slice(0, 4)).contains_exactly(["mash", "mydei", "welt", ""])
 	assert_array(Array(SaveStore.load_squad())).contains_exactly(["mash", "mydei", "welt"])
+	assert_bool(chips.is_open()).is_false()
+	assert_object(_focus()).is_same(chips.button())
+	assert_bool(chips.clear_button().visible).is_true()
 	_key(KEY_S)  # back down to a tile that is still there
 	assert_bool(_focus() is RosterGrid.Tile and _focus().visible).is_true()
-	chips.chip(id).pressed.emit()  # the same chip again: everyone
+	chips.clear_button().pressed.emit()  # the icon with the x: everyone
 	assert_int(roster.shown_heroes().size()).is_equal(everyone)
+	assert_bool(chips.clear_button().visible).is_false()
+
+
+func test_the_filter_sheet_closes_with_back_and_leaves_the_screen_open() -> void:
+	_open()
+	var chips: FilterChips = _screen._chips
+	_key(KEY_T)
+	assert_bool(chips.is_open()).is_true()
+	_key(KEY_ESCAPE)
+	assert_bool(chips.is_open()).is_false()
+	assert_object(_focus()).is_same(chips.button())
+	_key(KEY_T)
+	_pad(JOY_BUTTON_B)
+	assert_bool(chips.is_open()).is_false()
+	_key(KEY_T)
+	_pad(JOY_BUTTON_Y)  # the screen's own buttons wait while the sheet is up
+	assert_bool(chips.is_open()).is_true()
+	_key(KEY_T)
+	assert_bool(chips.is_open()).is_false()
+	assert_array(_went).is_empty()
+
+
+func test_the_filter_sheet_works_with_the_mouse() -> void:
+	_open()
+	await get_tree().process_frame
+	var chips: FilterChips = _screen._chips
+	_click(chips.button().get_global_rect().get_center())
+	assert_bool(chips.is_open()).is_true()
+	await get_tree().process_frame
+	var first: FilterChips.Chip = chips.chips()[0]
+	_click(first.get_global_rect().get_center())
+	assert_bool(chips.is_open()).is_false()
+	assert_str(str(chips.active)).is_equal(str(first.id))
+	_click(chips.button().get_global_rect().get_center())
+	await get_tree().process_frame
+	_click(Vector2(20, 600))  # beside the sheet: only closes it
+	assert_bool(chips.is_open()).is_false()
+	assert_array(_went).is_empty()
+
+
+func _click(at: Vector2) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		event.position = at
+		event.global_position = at
+		_screen.get_viewport().push_input(event, true)
 
 
 func test_class_and_type_are_written_in_the_info_panel() -> void:
@@ -320,9 +374,9 @@ func test_the_full_squad_stands_together_and_the_second_can_be_swapped() -> void
 	assert_object(_focus()).is_same(_start())
 
 
-func test_unfinished_heroes_show_only_in_developer_mode() -> void:
+func test_heroes_without_a_body_are_hidden_in_developer_mode_too() -> void:
 	var was := AnimationMapStore.developer_mode()
-	AnimationMapStore.set_developer_mode(false)
+	AnimationMapStore.set_developer_mode(true)
 	_open()
 	for hero: CharacterData in (_screen._roster as RosterGrid).heroes():
 		assert_bool(RosterGrid.is_finished(hero)).is_true()

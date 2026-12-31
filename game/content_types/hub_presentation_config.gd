@@ -85,3 +85,33 @@ extends Resource
 @export var message_seconds: float
 @export var modal_dim_color: Color
 @export var modal_panel_color: Color
+
+@export_group("Squad pick")
+@export var pick_gap: int = 0
+## How close the focused hero stands (1 = the whole body).
+@export var pick_view_closeness: float = 1.0
+@export var pick_rarity_font_size: int = 0
+@export var pick_count_font_size: int = 0
+@export var pick_button_size: Vector2
+@export var pick_start_size: Vector2
+## Colour of the stars of rarity 1, 2 and 3.
+@export var pick_rarity_colors: Array[Color] = []
+
+@export_group("Run length screen")
+## Space left of the list of lengths.
+@export var length_margin: int = 0
+@export var length_entry_size: Vector2
+@export var length_locked_size: Vector2
+@export var length_title_size: int = 0
+@export var length_hint_size: int = 0
+@export var length_panel_padding: int = 0
+@export var length_map_height: float = 0.0
+@export var length_node_size: float = 0.0
+@export var length_boss_node_size: float = 0.0
+@export var length_link_width: float = 0.0
+@export var length_link_color: Color
+## The drawn map is one example made from this seed; every real run draws a new one.
+@export var length_map_seed: int = 0
+## Node colours of the drawn map: easy fight, hard fight, reward, boss.
+@export var length_kind_colors: Array[Color] = []
+@export var length_lock_side: float = 0.0
