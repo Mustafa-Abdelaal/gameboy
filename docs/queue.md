@@ -79,7 +79,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | Item | State | Model | Needs |
 |---|---|---|---|
 | R1 Real heroes in the run | DONE (joined 31 December; 5 real heroes, the rest come with R4) | Sonnet | first run row. Details below |
-| R2 Real enemies for the run, from Star Rail | RUNNING: four real enemies wired and checked (helper-6); the coordinator's own background job imports up to eight more, then joins | Sonnet | takes a models place; can start at once. Details below |
+| R2 Real enemies for the run, from Star Rail | RUNNING, run 2 (helper-6): nine real enemies wired and checked; a helper repairs two bosses (Cocolia not seen in her pictures, Voidranger: Overlord with scrambled colours, both held out of the run) and checks sizes in battle | Sonnet | takes a models place; can start at once. Details below |
 | R5 Run screens: film them all, compare, write the plan | DONE (joined 31 December: docs/plans/ui-run.md, 7 jobs in order of gain, 38 pictures) | Sonnet | can start at once; writes `docs/plans/ui-run.md` and the jobs for R6 to R9. Details below |
 | R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | DONE (joined 31 December) | Sonnet | can start at once with the list; building after R1. Details below |
 | R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | DONE (joined 31 December: 16 real heroes in the run with their own weapons) | Sonnet | after R1 and F1. Details below |
