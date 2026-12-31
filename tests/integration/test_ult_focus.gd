@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 ## A hero's ultimate used out of turn takes the view (card, camera, stage) and an extra entry on top of
-## the turn list; afterwards, or on cancel, both return to the unit whose turn it is.
+## the turn list; afterwards, or on cancel, both return to the unit whose turn it is. A back-row hero takes the view for every
+## move it makes.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TIMEOUT_MS := 30000  # tune-ok
@@ -139,14 +140,34 @@ func test_two_waiting_ultimates_stand_in_order() -> void:
 	assert_array(_ult_tokens(battle)).is_empty()
 
 
-func test_a_back_row_hero_comes_into_view_for_the_ultimate() -> void:
+func test_a_back_row_hero_comes_into_view_for_its_own_move() -> void:
+	var battle: Node3D = await _battle()
+	var hero: Combatant = battle.sim.back_row[0]
+	hero.energy = 0
+	battle._choosing = false
+	battle.sim._current = hero
+	battle._play(battle.sim.run_enemy_turn())
+	await _wait_until(func() -> bool: return battle._ult_focus == hero)
+	_assert_focus(battle, hero)
+	assert_array(_ult_tokens(battle)).is_empty()  # a light or heavy is no extra entry
+	await _wait_until(func() -> bool: return battle._choosing and battle._ult_focus == null)
+	assert_bool(battle.views[hero.key].visible).is_false()
+
+
+func test_a_back_row_ultimate_plays_by_itself_and_gives_the_view_back() -> void:
 	var battle: Node3D = await _battle()
 	var hero: Combatant = battle.sim.back_row[0]
 	_fill(battle, hero)
 	battle._on_card_pressed(hero)
+	assert_object(battle._ult_focus).is_null()  # a click does nothing: the computer plays the back row
+	var move: MoveData = battle.sim.usable_actions()[0]
+	battle._play(battle.sim.perform(move, battle.sim.valid_targets(move)[0]))
+	await _wait_until(func() -> bool: return battle._ult_focus == hero)
 	_assert_focus(battle, hero)
-	battle._take_back()
+	assert_array(_ult_tokens(battle)).contains_exactly(["ult:%s" % hero.key])
+	await _wait_until(func() -> bool: return battle._choosing and battle._ult_focus == null)
 	assert_bool(battle.views[hero.key].visible).is_false()
+	assert_array(_ult_tokens(battle)).is_empty()
 
 
 func test_the_mark_shows_after_a_small_window_hid_the_label() -> void:
