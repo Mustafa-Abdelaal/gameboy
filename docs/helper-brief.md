@@ -10,10 +10,10 @@ End commit messages with the `Co-Authored-By` line your session gives you. Anyth
 your shot table, your notes) goes in your work folder and is committed, never only in the temporary folder.
 
 **Limits.**
-- One run is at most about 60 turns (a turn is one step: a reply with its tool calls). A move or effect gets **two runs**, then the owner
-  sees it as it is, with what is still wrong. No third run without the owner.
+- Finish one run by about 60 turns (a turn is one step: a reply with its tool calls); the helper is cut off at 70. A move or effect gets
+  **two runs**, then the owner sees it as it is, with what is still wrong. No third run without the owner.
 - Before building an animated move, read `docs/animation/flow-and-impact.md`, write its chain line and **shot table**, and commit them. Before
-  you finish, add your lessons to that page. Also:
+  you finish, add your lessons to that page (and fix the skill you used, when a step there was wrong or missing). Also:
   - First list the hero's animation files, so a real one is not passed over: `pipeline/<id>/clips_all.md` (Star Rail), the packs in
     `inbox/`, the clip index (`tools/anim/find_clip.sh "words"`, rebuilt by `tools/anim/clip_index.sh`), the mod-site scout's list once it exists.
   - Type a pose by hand only where no clip has it, and only for Welt, Madara, Archer and Alice (hand-made moves cost the most).
@@ -29,10 +29,9 @@ your shot table, your notes) goes in your work folder and is committed, never on
   (`tools/heavy.sh tools/test.sh res://tests/a.gd res://tests/b.gd`): the game loads once and you stand in line once.
 - **Don't sit waiting on a queue.** Waiting over 5 minutes makes your saved conversation expire, and loading it again costs money. While a
   job runs, do other work of your item. If there is none, finish and report the job's exact command; the coordinator runs it.
+  (`HEAVY_WAIT=3000` below is how long a job may stand in line, not how long you may sit and wait.)
 
-**Never edit a file that holds the owner's unsaved edits** (your job lists them; on 27 December: `docs/STATE.md`,
-`docs/plans/golden-stage.md`, `docs/handoffs/2026-12-26-mega/START.md`, `.claude/skills/hsr-character-import/SKILL.md`,
-`pipeline/board.json`): a job that touches one can't be joined. If a tool rewrites `pipeline/board.json` in your
+**Never edit a file that holds the owner's unsaved edits** (your job lists them): a job that touches one can't be joined. If a tool rewrites `pipeline/board.json` in your
 folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/board.json`) before you finish, and say which row is missing. `inbox/` is shared: read it, and write only into a new folder your job names.
 
 **Heavy programs** (Godot, Blender, the voice model, films, tests):
@@ -50,7 +49,8 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 - Don't wrap a long chain of Godot or Blender starts in ONE `tools/heavy.sh` call (your own script that starts them one after
   another). The guard sees one job, the starts inside it jump the line, and the jobs of other helpers wait for memory they never get.
   Send each start through `tools/heavy.sh` by itself, and never call `tools/heavy.sh` from inside a script that already runs under it.
-- **Films and stills run on the graphics card** (about 25 seconds each, since 27 December): start the project's own script directly, for
+- **Films and stills run on the graphics card** (since 27 December; a film job ran about a minute on the afternoon of 31 December, plus its
+  time in line): start the project's own script directly, for
   example `HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh <out.png> welt heavy 120`; `--plan` then says `pool=win`. Your own wrapper
   scripts stay on the slow software route (the processor draws), where a film now refuses to start. Import new files first. If
   `/mnt/f/Caches/gameboy-gpu/_lists/<your folder>.txt` is missing, the first film spends 8 minutes or more copying the project; it
@@ -69,6 +69,9 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 
 **Checks.** After touching a `.gd` file run `tools/check_magic_numbers.sh` (seconds). Run only the tests of what you changed, plus `tools/godot.sh headless --script res://tools/validate_content.gd`. Report what
 failed, with the output. A picture must be looked at (Read the PNG at reduced size) before you say it is right.
+**Pictures for the owner that show a change come in pairs with the same file name, ending in `_before` and `_after`** (owner rule,
+31 December: `archer_heavy_hit_before.png`, `archer_heavy_hit_after.png`), in one folder, same camera and same size. The owner flips
+between the two in an image viewer, which only works when they sit next to each other. Make the "before" picture before you change anything.
 
 **Rules of the game.** Gameplay numbers live in `content/`, never in `.gd`. New moves are readable at normal speed; light attacks have
 several hits and end fast, straight back to idle; the heavy is one big blow; the bar is Honkai: Star Rail. A character with established
@@ -88,3 +91,5 @@ line. Don't start your own subagents. Never design a hero's kit or move that the
 
 **Report** (at most 25 lines, plain words): done and how it was checked, commits, picture paths, decided, not done and why, traps for the
 next helper, and the exact command of any job still to run.
+Before you send it, save the same report as `reports/HANDBACK.txt` in your work folder (make `reports/` if it isn't there; replace an
+old one). Git ignores that folder: never commit the file.

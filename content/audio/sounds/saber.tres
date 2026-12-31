@@ -25,7 +25,6 @@ key = &"saber_layer_light_slash"
 path = "res://assets/audio/saber/sfx/Ev_sfx_avatar_saber_Skill01_01.ogg"
 volume_db = -11.5
 cooldown = 0.1
-delay = 0.05
 
 [sub_resource type="Resource" id="saber_heavy_hit"]
 script = ExtResource("2_ent")

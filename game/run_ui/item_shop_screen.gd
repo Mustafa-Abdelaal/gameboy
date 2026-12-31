@@ -87,7 +87,7 @@ func _rebuild() -> void:
 	var msg := _label(_message, _cfg.hint_font_size)
 	msg.add_theme_color_override("font_color", Color(1, 0.6, 0.5))  # tune-ok: look only
 	footer.add_child(msg)
-	var hint := _label("This shop is only here at this reward node. When you leave, it is gone.", _cfg.hint_font_size,
+	var hint := _label("This shop is only here at this stop. When you leave, it is gone.", _cfg.hint_font_size,
 			HORIZONTAL_ALIGNMENT_CENTER)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
 	_body.add_child(hint)

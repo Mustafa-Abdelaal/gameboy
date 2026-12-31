@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3]
+
+; Settings of tools/check_sound_onsets.py (the check for late sounds). The game itself does not load this file.
+
+[resource]
+metadata/onset_limit_seconds = 0.05
+metadata/loud_share_of_peak = 0.25

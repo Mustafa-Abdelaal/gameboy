@@ -12,7 +12,7 @@ target = 1
 [resource]
 script = ExtResource("2")
 id = &"time_eater_lash"
-display_name = "Time Lash (placeholder)"
+display_name = "Time Lash"
 description = "A lash of stopped seconds over every hero."
 kind = 1
 pick = 0

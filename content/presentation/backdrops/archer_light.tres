@@ -47,7 +47,7 @@ light = SubResource("light")
 [resource]
 script = ExtResource("1")
 start = 0.0
-end = 2.06
+end = 2.000
 in_seconds = 0.0
 out_seconds = 0.0
 keys = Array[ExtResource("key")]([SubResource("k0")])

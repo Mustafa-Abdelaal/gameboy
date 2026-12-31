@@ -48,8 +48,8 @@ Status values: **done**, **in progress**, **next**, **planned**.
 | 0 Foundation (was M0 and M1) | Godot project, `tools/`, verify, tests, the data-driven battle core (speed order, skill points, energy, damage, win and lose) and a 3D battle scene with capsules | done |
 | 1 Demo | Main menu (Start, Options/Settings, Exit), team select (6 offered, pick 4), endless mode with 4 front-row characters, Basic, Light, Heavy and ultimate, hit counts, damage numbers on every hit, free humanoid models with animations | next (being planned) |
 | 2 Back row | Assist moves, ultimates from the back row, swapping rows, buffs and debuffs | built but unplayed (everything is in, the owner has not played it yet; not 'done') |
-| 3 Support zone | Permanent-buff and charging supports, supports that reward Light or Heavy moves, slot limits reach 5 front, 8 back, 3 support | built but unplayed (rules and screens are in with placeholder skills; the owner has not played it yet; not 'done') |
-| 4 The run | Node map, shop to buy and upgrade characters, random starters, account progression that unlocks slots, saving a run | built, unplayed (see below) |
+| 3 Support zone | Permanent-buff and charging supports, supports that reward Light or Heavy moves, the run has 4 front, 10 back and 1 support places | built but unplayed (rules and screens are in with placeholder skills; the owner has not played it yet; not 'done') |
+| 4 The run | Node map, hero shop (buy, sell, merge copies), player levels 1 to 10 that set the team limit, weapons, squad pick before a run (with a Random button), saving a run | built, unplayed (see below) |
 | 5 Roster and content pipeline | The tools to design a character and add it to the game, stock moves with random multipliers, tuning tools | planned |
 | 6 Original characters and polish | The owner's own models, art and sound | planned |
 | 7 Friend trial by code | A limited multiplayer: a friend joins with a code to try the game | planned |
@@ -79,9 +79,9 @@ Phase 4 (the node-map run: rules in `game/run/`, screens in `game/run_ui/`) is b
 - Main menu: "Start (endless)" still works as before; "Run" opens the length pick (Short / Normal / Long), then the map.
 - Map: layers read left to right, lines link the right nodes, the pickable nodes are clearly highlighted, cleared ones dimmed, long maps scroll sideways (seen at 1280x720 only, mid-run view of a Long map).
 - A fight node opens the normal battle (the top-right label shows the node kind), then a Victory panel with the gold won and Continue; a defeat goes to the run-over screen.
-- Shop: buying a new hero or a duplicate (star goes up), the heal item, greyed-out cards when you are short on gold or at max star. Rest: the 3 cards.
+- Shop: buying a hero (three copies merge into a higher rank), buying XP, a refresh, greyed-out cards when you are short on gold. There is no heal item and no rest node: HP is full again after every fight.
 - Escape in a run fight, then Give up: should go straight to the main menu.
-- Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop and rest cards have a very faint outline.
+- Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop cards have a very faint outline.
 - Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
 - Balance (gold, prices, enemy growth, boss) is all placeholder in `content/run/run.tres`.
 
