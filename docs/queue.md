@@ -68,7 +68,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
 | F3 Joint limits checked on the finished clip, whatever made it | RUNNING (helper-4) | Sonnet | can start at once. Details below |
 | F4 A check for arms and hands inside the body | READY | Sonnet | after F3 (same tool). Details below |
-| F6 Measure our move against the game's own clip, elbows included | READY | Sonnet | after F1. Details below |
+| F6 Measure our move against the game's own clip, elbows included | RUNNING (helper-14) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | READY | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
