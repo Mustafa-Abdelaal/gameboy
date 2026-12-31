@@ -13,6 +13,10 @@
   differently for each attack, as in Star Rail. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\ready_poses\`. The pink
   capsules in two of them are the game's blood drips (the hero is bleeding there); they are too big and too pink, and a helper is fixing that.
   No film was made of the change from one pose to the other. Known fault: Archer's head bends far down for a moment on the way.
+- **Madara's light attack, with and without moving cloth** (1 minute). The game moves hair and cloth with "springs": small calculations that make
+  them lag behind the body. Without: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\madara_cloth\light_springs_off.mp4`. With:
+  `F:\Projects\gameboy\reports\morning\2026-12-31\madara_cloth_after2.mp4`, from about 18 seconds. The whole move in a battle:
+  `F:\Projects\gameboy\reports\morning\2026-12-31\madara_light_in_battle.mp4`. Judge: do the hair and robe look alive, or do they distract?
 
 ## 2. Joined the game
 
