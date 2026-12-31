@@ -363,7 +363,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | TX5 Saber's light hits | ON HOLD (until Saber's kit is worked on) | Sonnet | Saber's light hits several times. Owner: "both can be changed later when working on characters' kits so whatever". Notes: `docs/queue-notes/TX5.md` |
 | TX8 Texts state no false limit | READY | Sonnet | No move text states a stacking limit the game lacks. Owner: no caps. |
 | TX9 Filler description | READY | Sonnet | `tools/make_character.gd` gives a new hero the description "A filler character made with tools/make_character.sh." when none is passed. Replace it. |
-| TX10 Placeholder text, Kiana | READY | Sonnet | After `helper-11` joins: check no hero shows "PLACEHOLDER" text, and apply Kiana's 11 text fixes (`docs/research/2026-12-31/move-text-fixes-ready-to-apply.md`). |
+| TX10 Placeholder text, Kiana | RUNNING (`helper-11`, since 01:02 on 1 January; one content check at the end) | Sonnet | After `helper-11` joins: check no hero shows "PLACEHOLDER" text, and apply Kiana's 11 text fixes (`docs/research/2026-12-31/move-text-fixes-ready-to-apply.md`). |
 
 ### Game polish
 
