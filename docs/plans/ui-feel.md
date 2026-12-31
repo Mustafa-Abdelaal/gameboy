@@ -463,3 +463,7 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   with the screen change's own numbers (`enter_slide`, 150 px), not 40 px. The team banner gives up waiting after 8 s
   (`wait_limit`). Mash's victory clip moves exactly like her idle (same bone positions), so the main menu shows no change;
   it needs a new movement, which the owner has to approve.
+- U4 run 2 (31 December): focus walk goes through the line-up and passes; Mash plays her victory clip when picked; a saved
+  hero with no body takes no place when developer mode is off. Still nobody has seen the screen: the films, the banner
+  pictures (`tools/make_icons.gd --banner`) and a last content check gave no output before their time limits (600 s for the
+  banner pictures, 140 s for the content check), cause not found.
