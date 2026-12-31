@@ -64,8 +64,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| F1 The Star Rail import keeps every clip and the camera files | RUNNING (helper-2) | Sonnet | first of all; H1 and G1 wait for it. Details below |
-| F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | READY | Sonnet | no films; can start at once. Details below |
+| F1 The Star Rail import keeps every clip and the camera files | DONE, joined (the full one-command import has not been run since the change; H1's first hero proves it) | Sonnet | first of all; H1 and G1 wait for it. Details below |
+| F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | RUNNING (helper-2) | Sonnet | no films; can start at once. Details below |
 | F3 Joint limits checked on the finished clip, whatever made it | RUNNING (helper-4) | Sonnet | can start at once. Details below |
 | F4 A check for arms and hands inside the body | READY | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | READY | Sonnet | after F1. Details below |
@@ -103,14 +103,14 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H21 Storm heroes in bulk | READY | Sonnet | after H20. Details below |
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | READY | Sonnet | can start at once; a new format. Details below |
-| H30 Mod-site scout: the best models, skins and animations for every hero | RUNNING (no folder, writes only the report) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
+| H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
 | H40 Real moves for heroes that have a body but only stock or borrowed moves | READY | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| G2 Welt and Archer: which moves use a look-alike where the game's own clip or camera exists | READY | Sonnet | after F1; a list, no building. Details below |
+| G2 Welt and Archer: which moves use a look-alike where the game's own clip or camera exists | RUNNING (no folder, writes only a list) | Sonnet | after F1; a list, no building. Details below |
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
 | G4 Alice: her arms against her wide dress, and the braids left over from MO7 | READY | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
