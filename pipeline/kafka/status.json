@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 07:48:45",
+      "seconds": 210.1,
+      "outputs": [
+        "pipeline/kafka/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 07:50:02",
+      "seconds": 286.6,
+      "outputs": [
+        "pipeline/kafka/work/inspect.json",
+        "pipeline/kafka/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 07:50:53",
+      "seconds": 337.8,
+      "outputs": [
+        "pipeline/kafka/work/kafka_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 07:50:54",
+      "seconds": 339.0,
+      "outputs": [
+        "pipeline/kafka/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 07:53:57",
+      "seconds": 181.2,
+      "outputs": [
+        "assets/characters/kafka/kafka.glb",
+        "assets/characters/kafka/kafka.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 09:04:08",
+      "seconds": 70.7,
+      "outputs": [
+        "assets/characters/kafka/kafka_model.tscn"
+      ]
+    }
+  }
+}

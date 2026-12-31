@@ -70,6 +70,8 @@ extends Resource
 @export var standard_moments: Dictionary[StringName, StringName] = {}
 ## Moments the game exports no clip for, so the standard clip is a borrow and is listed in the manifest's
 ## borrowed_moments (Star Rail has no entrance or victory clip).
+## Other clip names a moment may take when the standard one is missing, in order of preference.
+@export var moment_fallbacks: Dictionary[StringName, PackedStringArray] = {}
 @export var borrowed_moment_keys: PackedStringArray = PackedStringArray()
 
 
