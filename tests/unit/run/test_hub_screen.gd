@@ -378,6 +378,32 @@ func test_a_hero_dropped_on_the_shop_is_only_sold_after_a_yes() -> void:
 	assert_int(run.gold).is_equal(gold + run.sell_value(hero))
 
 
+func test_the_sell_key_does_nothing_while_a_hero_is_being_dragged() -> void:
+	var run := _squad_run()
+	var hub := await _hub(run)
+	var hero := run.team.bench.slots[0]
+	var gold := run.gold
+	var from := _middle(_control(hub, "Bench_0"))
+	_mouse(from, true)
+	for step in 3:
+		var event := InputEventMouseMotion.new()
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT
+		event.relative = Vector2(0, -20)
+		event.position = from + event.relative * (step + 1)
+		event.global_position = event.position
+		get_viewport().push_input(event, true)
+	assert_bool(get_viewport().gui_is_dragging()).is_true()
+	_key(KEY_BACKSPACE)
+	await _frames(3)
+	assert_object(hub._sell_modal).is_null()
+	_mouse(Vector2(2, 2), false)
+	await _frames(3)
+	assert_object(hub._sell_modal).is_null()
+	hub._on_sell()  # nothing is picked any more: a late yes sells nothing
+	assert_object(run.team.bench.slots[0]).is_same(hero)
+	assert_int(run.gold).is_equal(gold)
+
+
 func test_the_sell_key_asks_and_only_a_second_other_press_sells() -> void:
 	for on_pad: bool in [false, true]:
 		var run := _squad_run(true)

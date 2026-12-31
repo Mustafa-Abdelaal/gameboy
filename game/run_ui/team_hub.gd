@@ -445,7 +445,7 @@ func _notification(what: int) -> void:
 
 ## The sell key asks to sell the picked hero, else the highlighted one. Back first drops the picked hero.
 func _unhandled_input(event: InputEvent) -> void:
-	if not _window_open() and _is_sell_key(event):
+	if not _window_open() and not _dragging and _is_sell_key(event):
 		get_viewport().set_input_as_handled()
 		var spot := [_sel_place, _sel_index] if _sel_place >= 0 else _highlighted_slot()
 		if not spot.is_empty():
@@ -523,6 +523,8 @@ func _window_open() -> bool:
 
 
 func _on_sell() -> void:
+	if _sel_place < 0 or _selected_hero() == null:
+		return
 	var value := state.sell_value(_selected_hero())
 	var before := state.gold
 	if state.sell_hero(_sel_place, _sel_index):
