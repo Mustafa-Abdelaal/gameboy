@@ -13,7 +13,7 @@ clip a move's timeline plays to the camera's .tres.
 | Ani_Hit_Stun | battle clip | not used: in the clip library |
 | Ani_MazeAttack01 | battle clip | not used: in the clip library |
 | Ani_MazeSkill01 | battle clip | USED |
-| Ani_PassiveSkill | battle clip | not used: not imported |
+| Ani_PassiveSkill | battle clip | USED: the light attack |
 | Ani_PassiveSkill_Combo | battle clip | not used: not imported |
 | Ani_PassiveSkill_Combo_Empty | battle clip | not used: not imported |
 | Ani_Revive | battle clip | USED |
@@ -99,7 +99,7 @@ clip a move's timeline plays to the camera's .tres.
 | Adv_Ani_Walk | story clip | not used: not imported |
 | Adv_Ani_WalkStop_L | story clip | not used: not imported |
 | Adv_Ani_WalkStop_R | story clip | not used: not imported |
-| Ani_PassiveSkill_Camera | camera | not used: baked, ready to wire: content/presentation/camera/tracks/hsr/archer_passiveskill.tres |
+| Ani_PassiveSkill_Camera | camera | USED: content/presentation/camera/tracks/hsr/archer_passiveskill.tres |
 | Ani_Skill02_C01andC02_Camera | camera | not used: baked, ready to wire: content/presentation/camera/tracks/hsr/archer_skill02_c01andc02.tres |
 | Ani_Skill02_C02_Camera | camera | not used: baked, ready to wire: content/presentation/camera/tracks/hsr/archer_skill02_c02.tres |
 | Ani_Skill03_Camera | camera | USED: content/presentation/camera/tracks/archer_ultimate.tres (plain bake: content/presentation/camera/tracks/hsr/archer_skill03.tres) |

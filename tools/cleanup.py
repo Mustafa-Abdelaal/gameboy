@@ -510,6 +510,9 @@ def cmd_restore(args):
 
 
 def cmd_empty(args):
+    # Only the owner empties trash/: an agent has no real terminal, so it is refused, with or without --yes.
+    if not sys.stdin.isatty():
+        die("REFUSED: only the owner empties trash/, by typing this in their own terminal (stdin is not a terminal here).")
     if not os.path.isdir(TRASH):
         say("trash/ does not exist. Nothing to empty.")
         return

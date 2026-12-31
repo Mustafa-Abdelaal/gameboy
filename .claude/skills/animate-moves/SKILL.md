@@ -71,6 +71,13 @@ numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
 A `recipe` beat is poses typed by hand. It is right only where no clip has the action, and only for Welt, Madara, Archer and Alice
 (hand-made moves cost the most). Any other hero with one: stop and report.
 
+**Fluid in-betweens ("motion").** A hand-made move looks like a robot when every joint goes from pose to pose at the same time. It
+asks for the code-made in-betweens with `"motion": true` in its recipe (or in its `.move.json`), and a key may then end in one word for
+how the change into it feels: `snap`, `drift` or `heavy`. A move that does not ask stays exactly as it was. The table of words and
+what you get: `docs/pipeline/authoring-animations.md`, "Motion". Its numbers: `tools/anim/motion.json`, never a script.
+**The one exception to "never edit a recipe" and "`build` writes it":** for a hand-made move of Welt, Madara, Archer or Alice you may add
+`"motion"` to its recipe or `.move.json`, and one feel word at the end of a key. Change nothing else in the recipe.
+
 **Film sizes.** Look at stills (pictures taken from a clip, `tools/anim/sheet.sh`) for review rounds; film once, at the end of the run.
 The test film inside `build` is already small; run the command as written. Any other film you make for a review round
 (for the video judge, or to check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for

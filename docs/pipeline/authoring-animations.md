@@ -174,6 +174,43 @@ Example: wind up, freeze, strike with a little overshoot, settle.
 The arm eases into the wind-up, stays frozen from 0.20 to 0.35 seconds, whips to the strike and
 passes it slightly, then settles.
 
+## Motion (in-between movement made by code, only when a move asks)
+
+Without it, every joint goes from one key pose to the next at the same time. A move that asks for "motion" gets:
+a pose that is only passed through is not stopped at; a pose he rests on is eased into and out of; the body moves in
+order (hips, then chest, shoulder, elbow, wrist, the head a few frames late); a fast stop swings a little past its
+pose and settles; a wrist typed as arm angles travels on a curve round the shoulder, not on a straight line.
+
+**How a move asks.** A move that does not ask is built exactly as before (`tests/unit/animation/test_motion_unchanged.gd`).
+
+- A recipe: add `"motion": true`. Leave out `"interp"` and the old ease words where you want the new in-betweens.
+- A joined move (`.move.json`): add `"motion": true` next to `"parts"`. The changes between its parts then start in
+  body order. The recipe named in `"over"` asks for itself, in its own file.
+- A hero's own script: `Motion.load_data()`, then `Motion.eval(keys, t - Motion.delay(m, "Head", t, length), m, PoseLib.ease_amount)`.
+- Other numbers for one move only: `"motion": {"order_frames": {"Head": 8}, "hand_curves": false}`.
+- **A blow (punch, kick, swing): write `"motion": {"on_time": "LowerArm"}`.** The part named in `on_time` keeps the typed times. With the
+  usual `"Chest"` the fist lands 4 frames (0.07 s) after the hit time you typed; with `"LowerArm"` the body leads and the fist is on time.
+  Write the part with no `R_` or `L_` in front: an unknown name is refused, and the checker warns about an attack left on `"Chest"`.
+- **Two joined-move cases ignore "motion" without any message:** a move made of one single whole clip (there is no change between parts),
+  and a change between two parts that stand on the same footprints where one of them borrowed its legs (`"legs"`).
+
+**One word on a key** says how the change INTO that key feels: `[0.9, 0, 88, 0, "heavy"]`.
+
+| Word | What it does | Use for |
+|---|---|---|
+| (none) | slow out of a rest, slow into a rest, straight through a pose that is only passed | most keys |
+| `snap` | leaves at once, arrives fast, swings about 10 percent past and settles in 3 frames | a head turn, a flick |
+| `drift` | fast first, then floats in and stops softly | winding back, settling down |
+| `heavy` | starts slowly, lands at full speed, a small deep swing past, settles slowly | the blow of a heavy hit |
+
+`drift` and `heavy` are refused on hands placed by position and on blades (`R_HandPos`, `L_HandPos`, `R_Blade`, `L_Blade`); the old
+words work there. For a recipe with "motion" the recipe checker skips its speed, sudden-jump, wind-up and hold checks, and says so.
+
+The old words (`linear`, `in`, `out`, `inout`, `over`, `hold`) keep their old shape. Every number (the frames each
+body part is late, how far a swing goes past, what counts as fast) is in `tools/anim/motion.json`: change it there,
+never in a script. To see what it does to a recipe, `tools/anim/motion_demo.gd` builds it twice (old way, new way)
+into one library; make a sheet of each with `tools/anim/sheet.sh`.
+
 ## Axis cheat sheet (model space, from real tests)
 
 Model space: x = character's left (+) / right (-), y = up, z = forward. Rotation order is z, then y, then x.

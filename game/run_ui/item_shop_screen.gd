@@ -82,12 +82,15 @@ func _rebuild() -> void:
 	bonus.disabled = not state.can_buy_bonus_slot()
 	bonus.pressed.connect(_on_bonus_slot)
 	footer.add_child(bonus)
+	var team := _label("Team %d/%d" % [state.team.board.heroes().size(), state.team_limit()], _cfg.body_font_size)
+	team.name = "TeamSize"
+	footer.add_child(team)
 	var bag_text := "Weapon bag: %d / %d" % [state.weapon_bag().size(), state.config.weapon_bag_size]
 	footer.add_child(_label(bag_text, _cfg.body_font_size))
 	var msg := _label(_message, _cfg.hint_font_size)
 	msg.add_theme_color_override("font_color", Color(1, 0.6, 0.5))  # tune-ok: look only
 	footer.add_child(msg)
-	var hint := _label("This shop is only here at this reward node. When you leave, it is gone.", _cfg.hint_font_size,
+	var hint := _label("This shop is only here at this stop. When you leave, it is gone.", _cfg.hint_font_size,
 			HORIZONTAL_ALIGNMENT_CENTER)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
 	_body.add_child(hint)
