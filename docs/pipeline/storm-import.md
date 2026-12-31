@@ -8,6 +8,9 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
 - A `.nsc` mod is a zip. Unpack it into its own new folder under `inbox/storm_<hero>/files/` (never run anything in it).
 - Each character has a 4-letter code (`6kcm`). `<code>bod1.xfbin` is the model. `<code>bod1c`, `bod1l` (combos),
   `bod1s`, `skl1`, `skl2` (jutsu), `spl1` (ultimate) hold the clips. A folder with only `prm` or sound files has no model.
+- Many folders are incomplete. "(Original)" folders often hold only parameters or only moves (Kushina and the plain
+  Edo Tensei Minato have clips but no body anywhere in the pack). List every file with its model count before planning,
+  and take body and clips from different folders of the same character code when needed.
 - Look before choosing, because mods swap outfits: `tools/storm/blender.sh look.py <out.png> <model.xfbin>`
   writes front and side pictures and the textures.
 
@@ -35,6 +38,14 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
    writes its own.
 6. The content check, `python3 tools/anim/ready_check.py <id>`, and `tools/move_strip.sh <out.png> <id> <move> <frames>`
    for each move to see him in a battle.
+
+### Several heroes: the quick way
+- `tools/storm/blender.sh batch.py look.py a.png a.xfbin + export.py plan.json + ...` runs many steps in one Blender
+  start, so they wait in the heavy-job line only once. Failed steps are named at the end.
+- Write `pipeline/<id>/kit.json` (copy Shisui's). `tools/storm/make_kit.py <id>` writes the hero and his six moves, still hidden.
+- `HEAVY_POOL=wsl HEAVY_MB=2400 tools/heavy.sh tools/storm/hero.sh <id>` does steps 3 to 6 above as one job.
+- After looking at the battle strips: `tools/storm/make_kit.py <id> --join` adds the signature move, the weapon and
+  the run row, and takes the hero out of hiding.
 
 ## Traps (all met on Naruto)
 Solved in the scripts, nothing to do:
