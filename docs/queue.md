@@ -69,7 +69,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F3 Joint limits checked on the finished clip, whatever made it | DONE (joined 31 Dec; list in docs/research/results/35-joint-limits-today.md) | Sonnet | can start at once. Details below |
 | F4 A check for arms and hands inside the body | RUNNING run 1 (helper-4) | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
-| F8 One searchable index of every clip of every hero and pack, with pictures | RUNNING: finished (helper-14), the coordinator joins it once two id files are made | Sonnet | after F1; H40 waits for it. Details below |
+| F8 One searchable index of every clip of every hero and pack, with pictures | DONE (joined 31 December: page `F:\Projects\gameboy\reports\clip_index\index.html`, search `tools/anim/find_clip.sh "hook punch"`) | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
 | F9 Each hero's own list of camera moves and sounds | READY | Opus | after the reset; shared battle code, one helper at a time. Until it is joined, join hero work one hero at a time. Details below |
@@ -104,7 +104,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
 | H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
-| H40 Real moves for heroes that have a body but only stock or borrowed moves | READY | Sonnet | after F8. Details below |
+| H40 Real moves for heroes that have a body but only stock or borrowed moves | RUNNING run 1 (helper-14): Kenshiro and Sonic first | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
