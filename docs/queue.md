@@ -45,10 +45,10 @@ job finish it. This replaces "the strongest model goes first" above and in the h
 | P1 (pistol), then R11 | `helper-11` | `implementer-hard`, Opus |
 | H21 first half: Shisui, Minato (Edo Tensei), Hashirama, Kushina, Iruka | `helper-12` | `implementer-hard`, Opus (the `model-onboarder` helper may not commit or write `content/`, so it handed the job back) |
 | H21 second half: Jiraiya (Sage Mode), Mecha-Naruto, Naruto (Hokage) as a skin. Sasuke and Rin (folder "Lin Nohara") seem to have animation files but no body in the pack; the helper confirms, then skips them | `helper-13` | `implementer-hard`, Opus (same reason) |
-| The two-films experiment, then F5 | `helper-15` | `implementer-hard`, Fable |
+| The two-films experiment, then F5: DONE 13:53. Two films at once was not tried and the limit stays at one (the reasons are in `docs/testing.md`). Its fix for the long first film of a new work folder is in main (`25439dd2`). F5 is written but not proven, see the F5 row | `helper-15` (free again; its branch still holds the F5 commit `297cdd28`, so run F5's two proving films there before `tools/worktree.sh next`) | `implementer-hard`, Fable |
 | Run faults seen in the pictures | `helper-16` | `implementer-hard`, Opus |
 | H50 search: DONE 13:45, no ready Train model exists online; the owner picks the way forward (below) | none | `general-purpose`, Opus |
-| G3, first step: open Madara's two packs | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
+| G3, first step: open Madara's two packs: DONE 13:53. The page with every command is `reports/morning/2026-12-31-day/madara_packs/index.html`; the full list is `inbox/madara_packs_open/contents.md`. Nobody has looked at an animation yet. Second step, for a Sonnet helper (`animator`) after the 16:00 reset: put `FireSeal.anim` and `FireHold.anim` on the pack's model (command 8 on the page), make the stills (command 9), compare with `inbox/madara/footage/b1_fire_signs_and_blow.jpg`, and only then port them onto our Madara for his light attack. The `.dll` files are never run | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
 
 Waiting for an import place: H1 Blade and Silver Wolf. Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden
 Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
@@ -144,7 +144,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F4 A check for arms and hands inside the body | DONE | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | DONE (joined 31 December: page `F:\Projects\gameboy\reports\clip_index\index.html`, search `tools/anim/find_clip.sh "hook punch"`) | Sonnet | after F1; H40 waits for it. Details below |
-| F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
+| F5 The two build commands film on the graphics card | WRITTEN, NOT PROVEN | Sonnet | Commit `297cdd28` on branch `work/helper-15`. It joins only after two real films pass. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
 | F9 Each hero's own list of camera moves and sounds | READY | Opus | after the reset; shared battle code, one helper at a time. Until it is joined, join hero work one hero at a time. Details below |
 
@@ -239,6 +239,16 @@ the frames; no automatic fix yet. Done when a clip broken on purpose fails and t
 size; they run at 640x360 with `ALLOW_SOFTWARE_FILM=1` set in `tools/anim/watch_move.py` and `tools/ult/watch_ult.py`). The queue
 sorts them as processor jobs, and `ult.sh watch` writes Linux file paths into a list the Windows Godot reads. Done when both film on
 the graphics card at the small size, the override is gone from the two programs, and `~/.cache/gameboy-heavy-peaks.tsv` shows it.
+**31 December, 13:53:** written in `helper-15` (commit `297cdd28`: new `tools/capture_watch.sh`, the override gone from both programs, 6
+tests pass) but no real film was made with it. Before it joins, run in `helper-15`, one after the other:
+`tools/heavy.sh tools/ult/ult.sh alice watch` and
+`tools/heavy.sh tools/anim/move.sh alice build pipeline/alice/forms/Alice_Basic_TinySpark.form.md --from watch`
+(about 40 minutes for the first one in a new folder). Both must give a film. Known and not this row's fault: 1 of 70 tests in
+`tools/ult/_test/test_ult.py` fails (`test_after_a_charge_comes_silence_and_then_force_in_steps` looks for a line in a card another
+helper changed). What the helper measured about last night's 16 cut-off films: the first film of a new work folder copied 3.2 GB
+inside the one film place (fixed, `25439dd2`); films crawl when Linux jobs run beside them, so `HEAVY_MAX=360` cut films that were
+only slow; 7 films stopped at exactly 600 seconds, cause unknown. Open for the owner: the film's Godot starts at below-normal
+priority (`tools/capture/hidden_desktop.ps1`), the likely reason films crawl.
 
 **F6.** For a move built from a game's own clip: print, at matching times, the angles of elbows, knees and head and the places of
 hands and feet in our move and in the source clip, with the biggest differences first. Start from `pipeline/archer/heavy/measure.gd`
