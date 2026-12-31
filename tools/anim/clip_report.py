@@ -31,16 +31,24 @@ elbows, knees, neck, back, wrists and shoulders may go. Angles are in degrees, t
 
 
 def heroes():
-    found = glob.glob(os.path.join(ROOT, "assets", "characters", "*", "*_model.tscn"))
-    return sorted(os.path.basename(p)[:-len("_model.tscn")] for p in found)
+    """Every <id>_model.tscn in assets/characters or in its own folder (the stand-in mannequin is not a hero)."""
+    base = os.path.join(ROOT, "assets", "characters")
+    found = []
+    for path in glob.glob(os.path.join(base, "*_model.tscn")) + glob.glob(os.path.join(base, "*", "*_model.tscn")):
+        cid = os.path.basename(path)[:-len("_model.tscn")]
+        if os.path.basename(os.path.dirname(path)) in (cid, "characters"):
+            found.append(cid)
+    return sorted(found)
 
 
 def played(cid):
-    """The clips any of the hero's skins names."""
+    """The clips named by any skin that wears this model (one hero's skins can use several models)."""
     out = set()
-    for path in glob.glob(os.path.join(ROOT, "content", "skins", cid + "_*.tres")):
+    for path in glob.glob(os.path.join(ROOT, "content", "skins", "*.tres")):
         with open(path, encoding="utf-8") as f:
-            out |= set(re.findall(r'&"((?:imported|custom|stock)/[^"]+)"', f.read()))
+            said = f.read()
+        if "/%s_model.tscn\"" % cid in said:
+            out |= set(re.findall(r'&"((?:imported|custom|stock)/[^"]+)"', said))
     return out
 
 
