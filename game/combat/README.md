@@ -67,10 +67,15 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 ## Back row (phase 2 chunk A, simulation only)
 - `BattleSim.party` is the front row, `BattleSim.back_row` the back row (`Combatant.in_back_row`). Enemies only
   ever see the front row; `allies_of()` for a hero is the front row too. Defeat needs both rows empty of living heroes.
-- Move kind `ASSIST` (`CharacterData.assist`). A back-row hero with an assist is on the timeline (`timeline_units()`)
-  and its turn plays itself (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): no skill
-  points, energy from the move, target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
-  Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`. No assist = no turns.
+- The computer plays every back-row hero. It is on the timeline like the others and its turn plays itself
+  (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): light and heavy in turn, light first
+  (`Combatant.back_row_move()`; a locked one gives way to the other, both locked = the basic). Energy from the move,
+  target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
+  Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`.
+- Its ultimate fires by itself (`_fire_back_row_ultimates()`, called by `_after_action()`): right after any action, when
+  its energy is full, before the next turn, in slot order, once each per action. A stunned hero waits until it is free;
+  with no enemy left the energy is kept. `can_ultimate()` is false for the back row, so a click never fires it.
+- Nothing a back-row hero does spends or earns skill points, effects inside its moves included.
 - Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both). A stunned hero cannot swap, nor fire its ultimate.
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.

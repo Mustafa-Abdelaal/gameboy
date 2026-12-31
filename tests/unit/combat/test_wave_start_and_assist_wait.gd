@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## The first fighter of a new wave gets its healing or damage over time, and the turn strip knows that
-## back-row heroes may wait longer after they help.
+## back-row heroes wait longer after their turn.
 
 const F := preload("res://tests/helpers/combat_fixtures.gd")
 
@@ -42,11 +42,11 @@ func test_damage_over_time_can_end_the_fight_at_the_first_turn() -> void:
 	assert_int(sim.outcome).is_equal(BattleSim.Outcome.DEFEAT)
 
 
-func test_the_turn_strip_counts_the_longer_wait_after_an_assist() -> void:
+func test_the_turn_strip_counts_the_longer_wait_of_the_back_row() -> void:
 	var balance := F.balance()
 	balance.assist_turn_delay_multiplier = 1.5
 	var sim := BattleSim.new([F.hero(&"h", 1000000, 1, 50, 95)], [F.enemy(&"e", 1000000, 1, 50, 80)], balance, 1,
-			[F.with_assist(F.hero(&"b", 1000000, 1, 50, 100))])
+			[F.hero(&"b", 1000000, 1, 50, 100)])
 	var preview := sim.preview_turns(12)
 	for i in 12:
 		assert_object(sim.current_actor()).override_failure_message("turn %d" % (i + 1)).is_same(preview[i])

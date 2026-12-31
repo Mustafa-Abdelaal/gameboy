@@ -17,8 +17,8 @@ extends Resource
 ## then resets to that value.
 @export var action_value_base: float = 0.0
 
-## After a back-row character's assist turn, its next wait is the normal wait
-## times this. 1.0 = the back row acts exactly as often as the front row.
+## After a back-row character's own turn (light and heavy in turn, played by the computer), its next wait is
+## the normal wait times this. 1.0 = the back row acts exactly as often as the front row.
 @export var assist_turn_delay_multiplier: float = 1.0
 
 @export_group("Damage")

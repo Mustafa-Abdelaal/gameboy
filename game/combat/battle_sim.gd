@@ -20,9 +20,10 @@ extends RefCounted
 ## An ultimate can be queued at any time (queue_ultimate) and does not use up a turn.
 ##
 ## Back row (docs/adr/0003, tickets 09 and 10): `party` is the FRONT row, `back_row`
-## the back row. Enemies only ever see the front row. A back-row hero with an
-## assist move takes turns on the same timeline; its turn plays itself (the
-## scene calls run_enemy_turn(), which also runs assist turns, or run_auto_turn()).
+## the back row. Enemies only ever see the front row. The computer plays the back-row heroes: they
+## take turns on the same timeline with light and heavy in turn (the scene calls run_enemy_turn(),
+## which also runs back-row turns, or run_auto_turn()), and use their ultimate by themselves right after
+## the action that filled their energy. Nothing they do spends or earns skill points.
 ## On a front-row hero's turn the player may queue_swap(back_hero). When a front
 ## hero falls and a back hero lives, needs_replacement() is true and the battle
 ## waits until the player calls queue_replacement(back_hero); the REPLACEMENT_NEEDED
@@ -64,7 +65,7 @@ var outcome: Outcome = Outcome.ONGOING
 var turn_number: int = 1
 
 var _current: Combatant
-## The enemy the squad attacked most recently (assists aim at it).
+## The enemy the squad attacked most recently (moves that aim by themselves go for it).
 var _last_attacked: Combatant
 ## A turn that ended while the battle waits for a replacement choice.
 var _end_deferred := false
@@ -170,11 +171,6 @@ func all_units() -> Array[Combatant]:
 	return result
 
 
-## The units that take turns: front row, back-row heroes that have an assist, enemies.
-func timeline_units() -> Array[Combatant]:
-	return all_units().filter(func(u: Combatant) -> bool: return not u.in_back_row or u.assist_move() != null)
-
-
 func living(units: Array[Combatant]) -> Array[Combatant]:
 	return units.filter(func(u: Combatant) -> bool: return u.is_alive())
 
@@ -203,7 +199,7 @@ func is_player_turn() -> bool:
 	return current_actor() != null and _current.is_party() and not _current.in_back_row
 
 
-## True when the current turn plays itself: an enemy turn or a back-row assist turn.
+## True when the current turn plays itself: an enemy turn or a back-row turn.
 func is_auto_turn() -> bool:
 	return current_actor() != null and not is_player_turn()
 
@@ -235,7 +231,7 @@ func preview_turns(count: int) -> Array[Combatant]:
 	if is_over():
 		return result
 	var values := {}
-	for unit in living(timeline_units()):
+	for unit in living(all_units()):
 		values[unit] = unit.action_value
 	var actor := _current
 	for i in count:
@@ -311,14 +307,19 @@ func ultimate_of(unit: Combatant) -> MoveData:
 	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
 
 
-## True when `unit` is a living hero, not stunned, whose energy is enough for its ultimate, the squad has the
-## skill points it costs (most cost none) and the battle is still on.
-## This is also the check when a queued ultimate reaches the front.
+## True when the player may fire `unit`'s ultimate: a living hero, not stunned, with the energy for it, the
+## squad has the skill points it costs (most cost none) and the battle is still on. Never for the back row,
+## which fires by itself. This is also the check when a queued ultimate reaches the front.
 func can_ultimate(unit: Combatant) -> bool:
-	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or unit.is_stunned() or not unit.is_party():
+	if is_over() or needs_replacement() or unit == null or not unit.is_party() or unit.in_back_row:
 		return false
+	return _ultimate_charged(unit) and skill_points + ultimate_of(unit).skill_point_change >= 0
+
+
+## Alive, not stunned, with the energy for its ultimate and somebody to use it on.
+func _ultimate_charged(unit: Combatant) -> bool:
 	var ult := ultimate_of(unit)
-	return ult != null and unit.energy >= ult.energy_cost and skill_points + ult.skill_point_change >= 0 \
+	return ult != null and unit.is_alive() and not unit.is_stunned() and unit.energy >= ult.energy_cost \
 			and not valid_targets_for(unit, ult).is_empty()
 
 
@@ -367,7 +368,7 @@ func queue_ultimate(unit: Combatant, target: Combatant = null) -> bool:
 
 
 ## Queues the current enemy's turn (it picks move and target when it is resolved).
-## On a back-row hero's turn it queues the assist turn instead.
+## On a back-row hero's turn it queues that turn instead.
 func queue_enemy_turn() -> bool:
 	var actor := current_actor()
 	if actor == null or needs_replacement():
@@ -560,19 +561,32 @@ func _swap_rows(front_unit: Combatant, back_unit: Combatant, reason: int, events
 	events.append(ev)
 
 
-## The back-row hero's assist: aims by the fixed rules (docs/adr/0003), costs
-## and earns no skill points. With no valid target the turn is skipped.
+## The back-row hero's own turn: light or heavy (Combatant.back_row_move), aimed by the fixed rules
+## (docs/adr/0003). With no valid target the turn is skipped.
 func _resolve_assist_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
-	var move := actor.assist_move()
+	var move := actor.back_row_move()
 	if actor.is_stunned() or move == null or valid_targets_for(actor, move).is_empty():
 		_skip(actor, events)
 		return
+	actor.back_row_heavy_next = move.kind != MoveData.Kind.HEAVY
 	_execute_move(actor, move, _auto_target(actor, move), events)
 	_finish_turn(events, balance.assist_turn_delay_multiplier)
 
 
-## The target an assist or a support skill picks by itself: the enemy the squad
+## Every back-row hero whose energy is full uses its ultimate, in slot order, once each per action.
+## True if the battle ended.
+func _fire_back_row_ultimates(events: Array[BattleEvent]) -> bool:
+	for unit in back_row:
+		if _ultimate_charged(unit):
+			var ult := ultimate_of(unit)
+			_execute_move(unit, ult, _auto_target(unit, ult), events)
+			if _settle(events):
+				return true
+	return false
+
+
+## The target a back-row hero's move or a support skill picks by itself: the enemy the squad
 ## attacked last, else a seeded random living enemy; for allies, the lowest HP percentage.
 ## Only call when valid_targets_for(actor, move) is not empty.
 func _auto_target(actor: Combatant, move: MoveData) -> Combatant:
@@ -655,9 +669,10 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 
 	var ctx := EffectContext.new(actor, move, balance, rng, events, allies_of(actor), opponents_of(actor), picked)
 	ctx.hit_bands = hit_bands
-	ctx.skill_points_giver = func(amount: int) -> void: _change_skill_points(amount, events)
-	if actor.is_party() and move.kind != MoveData.Kind.ASSIST and move.kind != MoveData.Kind.SUPPORT:
-		_change_skill_points(move.skill_point_change, events)
+	if not actor.in_back_row:  # nothing the back row does touches the squad's skill points
+		ctx.skill_points_giver = func(amount: int) -> void: _change_skill_points(amount, events)
+		if actor.is_party() and not actor.in_support:
+			_change_skill_points(move.skill_point_change, events)
 	if actor.is_party() and not actor.in_support and picked != null and move.pick == MoveData.Pick.OPPONENT:
 		_last_attacked = picked
 	ctx.turn_number = turn_number
@@ -985,9 +1000,19 @@ func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
 		events.append(ev)
 
 
+## Everything that follows an action straight away: what it caused, then the full back-row ultimates, and last
+## the question who steps in for a fallen hero. True if the battle ended.
+func _after_action(events: Array[BattleEvent]) -> bool:
+	if _settle(events) or _fire_back_row_ultimates(events):
+		return true
+	if needs_replacement():
+		_announce_replacement(events)
+	return false
+
+
 ## Checks for victory or defeat (BATTLE_ENDED) and otherwise lets queued
 ## enemies step into the places of defeated ones. True if the battle ended.
-func _after_action(events: Array[BattleEvent]) -> bool:
+func _settle(events: Array[BattleEvent]) -> bool:
 	if living(enemies).is_empty() and enemy_queue.is_empty():
 		outcome = Outcome.VICTORY
 	elif living(party).is_empty() and living(back_row).is_empty():
@@ -1011,10 +1036,7 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 			var ev := BattleEvent.new(BattleEvent.Type.ENEMY_ENTERED)
 			ev.target = entrant
 			events.append(ev)
-	if needs_replacement():
-		_announce_replacement(events)
 	return false
-
 
 
 func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
@@ -1059,7 +1081,8 @@ func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
 	# A follow-up turn is extra: no status countdown, and the hero keeps the wait set by the normal turn.
 	if not _in_follow_up:
 		_count_down_statuses(_current, events)
-		_current.action_value = _base_action_value(_current) * wait_multiplier
+		# Broken during its own turn (by an ultimate from the back row): the new wait keeps the break's delay.
+		_current.action_value = _base_action_value(_current) * (wait_multiplier + (balance.break_delay if _current.broken else 0.0))
 	if _follow_ups_left > 0 and _current.is_alive() and _current.is_party() and not _current.in_back_row:
 		_follow_ups_left -= 1
 		_follow_chain += 1
@@ -1201,7 +1224,7 @@ const TIE_EPSILON := 1e-6  # tune-ok
 ## reaches 0, and returns it.
 func _advance_time() -> Combatant:
 	var values := {}
-	for unit in living(timeline_units()):
+	for unit in living(all_units()):
 		values[unit] = unit.action_value
 	var next := _lowest(values)
 	for unit: Combatant in values:

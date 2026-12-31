@@ -40,8 +40,7 @@ extends Resource
 @export var light: MoveData
 @export var heavy: MoveData
 @export var ultimate: MoveData
-## Optional. Used automatically on this character's turns while it stands in the back row.
-## No assist means no turns in the back row.
+## No longer used: the back row plays the light and heavy above (BattleSim).
 @export var assist: MoveData
 ## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
 ## character stands in the support zone. No support skill means it cannot stand there.
@@ -69,10 +68,10 @@ func can_be_support() -> bool:
 	return support_skill != null
 
 
-## basic, light, heavy, ultimate, assist in that order, leaving out any that are missing.
+## basic, light, heavy, ultimate in that order, leaving out any that are missing.
 func all_moves() -> Array[MoveData]:
 	var result: Array[MoveData] = []
-	for m in [basic, light, heavy, ultimate, assist]:
+	for m in [basic, light, heavy, ultimate]:
 		if m != null:
 			result.append(m)
 	return result
@@ -83,7 +82,7 @@ func changed_moves() -> Array[MoveData]:
 	var out: Array[MoveData] = []
 	for move: MoveData in [
 			changed_basic if changed_basic != null else basic, changed_light if changed_light != null else light,
-			changed_heavy if changed_heavy != null else heavy, changed_ultimate if changed_ultimate != null else ultimate, assist]:
+			changed_heavy if changed_heavy != null else heavy, changed_ultimate if changed_ultimate != null else ultimate]:
 		if move != null:
 			out.append(move)
 	return out
