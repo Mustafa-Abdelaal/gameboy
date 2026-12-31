@@ -288,20 +288,6 @@ def joints(cid, name, lib, spans, problems):
         problems.append(("FAIL" if broken else "WARN", "%s.  Fix: %s" % (clip_check.line(f), fix)))
 
 
-def joints(cid, name, lib, spans, problems):
-    """Every picture of the built clip against the joint limits. A game's own part, as it is, only warns."""
-    _, out = godot("clip_check.gd", "--id=" + cid, "--lib=" + res(lib), "--clips=" + name)
-    clips, err = clip_check.parse(out)
-    if not clips:
-        raise Stop("the joint check did not finish: %s" % err)
-    real = [(a, b) for a, b, _, is_real, _ in spans if is_real]
-    for f in clips[0]["faults"]:
-        ours = [r for r in f["ranges"] if not any(a - 0.005 <= r[0] and r[1] <= b + 1 / move_checks.F for a, b in real)]
-        broken = any(r[2] > f["broken"] for r in ours)
-        fix = "turn that bone less at that moment." if ours else "it is inside a real clip as made; change it only if the pictures look wrong."
-        problems.append(("FAIL" if broken else "WARN", "%s.  Fix: %s" % (clip_check.line(f), fix)))
-
-
 def hand_span(recipes, spans, fastest):
     """-> (bone, from, to) for the close-up of the hand, or None when no recipe shapes the fingers. The recipe with the strike goes first."""
     for a, b, _, _, clip in sorted(spans, key=lambda s: not s[0] - 0.1 <= fastest <= s[1]):
@@ -748,7 +734,6 @@ def do_try(cid, name, moment, work, said=None):
         *idle_and_weapon(cid, name), cameras=stands)
     problems += found
     qa(cid, name, lib, spans, problems, {{"R": "Right", "L": "Left"}[s] for path in recipes.values() for s in read_json(path).get("touch", {})})
-    joints(cid, name, lib, spans, problems)
     joints(cid, name, lib, spans, problems)
     said_length = length_line(where, length, len(move["parts"]))
     if said_length and said_length[0] == "FAIL":
