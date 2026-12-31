@@ -1,0 +1,84 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 16:14:42",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/shisui/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 16:14:52",
+      "seconds": 10.1,
+      "outputs": [
+        "pipeline/shisui/work/inspect.json",
+        "pipeline/shisui/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 16:14:52",
+      "seconds": 10.1,
+      "outputs": [
+        "pipeline/shisui/work/shisui_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 16:14:52",
+      "seconds": 10.2,
+      "outputs": [
+        "pipeline/shisui/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-31 16:14:58",
+      "seconds": 6.1,
+      "outputs": [
+        "pipeline/shisui/work/shisui_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 16:16:19",
+      "seconds": 81.2,
+      "outputs": [
+        "assets/characters/shisui/shisui.glb",
+        "assets/characters/shisui/shisui.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 16:16:19",
+      "seconds": 97.9,
+      "outputs": [
+        "assets/characters/shisui/shisui_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-31 16:16:37",
+      "seconds": 17.6,
+      "outputs": [
+        "assets/characters/shisui/shisui_anims.res",
+        "assets/characters/shisui/shisui_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-31 16:16:52",
+      "seconds": 130.1,
+      "outputs": [
+        "pipeline/shisui/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-31 16:17:07",
+      "seconds": 145.1,
+      "outputs": [
+        "content/skins/shisui_default.tres"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-31 16:29:24",
+      "seconds": 882.7,
+      "outputs": [
+        "assets/characters/shisui/shisui_stock.res"
+      ]
+    }
+  }
+}

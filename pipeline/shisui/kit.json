@@ -1,0 +1,136 @@
+{
+ "id": "shisui",
+ "name": "Shisui Uchiha",
+ "text": "Shisui of the Body Flicker, the fastest of the Uchiha clan, with a short sword and a genjutsu that rewrites a mind. Numbers are stand-ins.",
+ "elements": [
+  "fire",
+  "dark"
+ ],
+ "type": "physical",
+ "tags": [
+  "ninja"
+ ],
+ "class": "assassin",
+ "stats": {
+  "max_hp": 940,
+  "attack": 145,
+  "defense": 60,
+  "speed": 100,
+  "max_energy": 120
+ },
+ "moves": {
+  "basic": {
+   "name": "Uchiha Strike",
+   "text": "One quick blow on one enemy.",
+   "multiplier": 0.95,
+   "hits": 1,
+   "gain": 24
+  },
+  "light": {
+   "name": "Body Flicker Technique",
+   "text": "He flickers around one enemy with a run of fast blows and ends with a flying kick.",
+   "short": "Body Flicker",
+   "multiplier": 1.68,
+   "hits": 4,
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ],
+   "gain": 29
+  },
+  "heavy": {
+   "name": "Flicker Lunge",
+   "text": "He crouches, vanishes, and comes down on one enemy with all his weight.",
+   "short": "Flicker Lunge",
+   "multiplier": 1.68,
+   "hits": 1,
+   "gain": 29
+  },
+  "ultimate": {
+   "name": "Kotoamatsukami",
+   "text": "His Mangekyō Sharingan opens. Four blows land on one enemy, and the last holds their mind: the enemy misses a turn.",
+   "multiplier": 2.11,
+   "hits": 4,
+   "target": "one",
+   "cost": 101,
+   "gain": 5,
+   "statuses": [
+    "shisui_kotoamatsukami"
+   ],
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  "assist": {
+   "name": "Flicker Strike",
+   "text": "A quick cut on one enemy.",
+   "multiplier": 0.42,
+   "hits": 1,
+   "gain": 15
+  },
+  "support": {
+   "name": "The Village's Shadow",
+   "text": "Permanent attack bonus for the squad.",
+   "stat": 0,
+   "share": 0.1
+  }
+ },
+ "weapon": {
+  "max_hp": 40,
+  "attack": 12,
+  "defense": 4,
+  "speed": 0,
+  "status": "weapon_attack_up",
+  "class": "sword",
+  "name": "Shisui's Tantō",
+  "text": "The signature weapon of Shisui: the short sword he carries on his back. Class: sword.",
+  "signature": {
+   "name": "Halo Dance",
+   "text": "Signature: three heavy cuts on one enemy. Placeholder numbers.",
+   "multiplier": 3.0,
+   "hits": 3,
+   "gain": 35
+  }
+ },
+ "run": {
+  "rarity": 1,
+  "price": 1
+ },
+ "joins": {
+  "light": [
+   0.4,
+   0.67,
+   1.23
+  ],
+  "ultimate": [
+   0.53,
+   1.27,
+   2.03
+  ]
+ },
+ "marks": {
+  "light": [
+   0.2,
+   0.633,
+   1.067,
+   1.533
+  ],
+  "ultimate": [
+   0.367,
+   0.9,
+   1.517,
+   2.483
+  ],
+  "basic": [
+   0.2
+  ],
+  "heavy": [
+   0.767
+  ]
+ }
+}

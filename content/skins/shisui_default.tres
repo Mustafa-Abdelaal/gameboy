@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/shisui/shisui_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/shisui_toon.tres" id="style_toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"shisui_default"
+display_name = "Shisui (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"shisui_basic": [&"imported/Basic"],
+&"shisui_light": [&"imported/Light"],
+&"shisui_heavy": [&"imported/Heavy"],
+&"shisui_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}

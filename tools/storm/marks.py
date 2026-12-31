@@ -3,7 +3,9 @@
     python3 tools/storm/marks.py <id>       tools/storm/into_game.py runs it; run it again after changing "marks" in kit.json
 
 The finder (tools/anim/detect_hits.sh) lists moments where a fast hand or foot suddenly slows down. We keep as many as
-the move has hits in kit.json, the strongest ones. When a picture strip shows that a time is wrong, write the right
+the move has hits in kit.json, the strongest ones. A move joined from several combo pieces has one blow in each piece:
+"joins": {"light": [0.4, 0.67]} in kit.json (seconds where a next piece begins, export.py prints them as JOIN) gives
+the strongest moment inside each piece, so a landing is not taken for a blow. When a picture strip shows that a time is wrong, write the right
 seconds in kit.json: "marks": {"heavy": [0.77]}. (The pipeline's own marks step counts the hits of ANOTHER hero, Mydei.)
 """
 import json
@@ -36,6 +38,10 @@ rows = []
 for m in MOVES:
     want = kit["moves"][m].get("hits", 1)
     best = sorted(found.get(m, []), key=lambda h: (h[1], h[0]), reverse=True)[:want]
+    cuts = [0, *kit.get("joins", {}).get(m, []), 999]
+    pieces = [max([h for h in found.get(m, []) if a <= h[0] < b], key=lambda h: h[1], default=None) for a, b in zip(cuts, cuts[1:])]
+    if len(pieces) == want and all(pieces):
+        best = pieces
     times = given.get(m) or sorted(t for t, _ in best)
     print("marks: %-8s %d hits: %s   (%s; all found: %s)" % (m, want, times, "from kit.json" if m in given else "strongest",
           " ".join("%.2f/%.2f" % h for h in found.get(m, []))))
