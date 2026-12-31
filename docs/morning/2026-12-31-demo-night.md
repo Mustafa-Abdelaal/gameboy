@@ -5,7 +5,9 @@
 
 ## 1. Watch this
 
-Nothing yet.
+- **Options and pause** (1 minute): open a battle, press Esc, then look through Options. Judge whether it feels like a finished game.
+  Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\options_pause\1280\` (start with `pause.png` and `options_1.png`). They
+  still show the coloured dummies, because the test battle uses them; replacing those is its own job.
 
 ## 2. Joined the game
 
@@ -18,6 +20,10 @@ Nothing yet.
 - **A tool that measures our move against the original game's,** joint by joint. First result, Archer's heavy close-up: his left foot is off
   by a fifth of his height, and one knee and one elbow are too straight. That shot should use Star Rail's own animation, which is
   already a job in the queue.
+- **Options and pause look finished:** Options has four pages (picture, sound, comfort, controls). Pausing shows your squad with their
+  health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
+- **Only real heroes in the run:** Welt, Archer, Saber, Mydei and Kiana. The ten made-up heroes are out. Alice, Madara and the other
+  hidden heroes are being added now. An old saved run that holds a made-up hero is thrown away when the game loads.
 
 ## 3. Not good enough yet
 
