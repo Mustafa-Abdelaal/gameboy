@@ -77,6 +77,41 @@ class FullCheck(Guard):
             self.assertEqual(self.heavy("--plan", *words, here=self.helper).returncode, 0, words)
 
 
+class Asks(Guard):
+    """What each kind of job asks for (docs/research/2026-12-31/workflow-audit.md, "Right-sized memory asks")."""
+
+    def asks(self, needs, *words, **extra):
+        self.env.pop("HEAVY_POOL", None)
+        out = self.heavy("--plan", *words, **extra).stdout
+        self.assertTrue(out.startswith(needs + " alone"), (words, extra, out))
+
+    def test_on_the_linux_godot(self):
+        blender = "/x/blender-linux/blender"
+        sheet = ("tools/anim/sheet.sh", "assets/a/a_model.tscn", "assets/a/a_imported.res", "Slash", "/x.png")
+        for mb, words in ((5500, ("tools/verify.sh",)), (5500, ("tools/test.sh",)), (2400, ("tools/test.sh", "res://tests/a.gd")),
+                          (2400, ("tools/test.sh", "res://tests/integration/test_battle_scene.gd")), (3100, ("tools/test.sh", "res://a.gd", "res://b.gd")),
+                          (2800, ("tools/godot.sh", "headless", "--script", "res://tools/validate_content.gd")), (2500, ("tools/godot.sh", "import")),
+                          (1700, (blender, "-b", "--python", "x.py")), (4200, sheet), (3000, ("bash", "my_job.sh")),
+                          (3000, ("bash", "-c", blender + " -b x; tools/godot.sh import")), (3000, ("tools/anim/move.sh", "alice", "build", "x.form.md")),
+                          (3100, ("bash", "-c", "tools/godot.sh import && tools/test.sh res://a.gd res://b.gd"))):
+            self.asks("pool=wsl needs=%d+1000 MB" % mb, *words, GODOT_BIN=LINUX_GODOT)
+
+    def test_what_running_programs_still_grow_is_not_counted_as_free(self):
+        godot = "1024000 Godot_v4.8-stab " + LINUX_GODOT + " --path /x --headless "   # each holds 1000 MB now
+        for full_size, words in ((2400, "-s Tool.gd -a res://a.gd"), (3100, "-s Tool.gd -a res://a.gd -a res://b.gd"), (2500, "--import"),
+                                 (2700, "-s Tool.gd -c -rd /r -rc 1 -a a.gd -a b.gd"), (2800, "--script res://tools/validate_content.gd")):
+            with open(os.path.join(self.box, "bin", "ps"), "w") as f:
+                f.write("#!/usr/bin/env bash\necho '%s'\n" % (godot + words))
+            self.assertIn("WSL %d MB" % (12000 - full_size + 1000), self.heavy("--plan", "true").stdout, words)
+
+    def test_without_the_linux_godot(self):
+        for needs, words in (("pool=win needs=7000+1000 MB", ("tools/verify.sh",)), ("pool=win needs=2500+1000 MB", ("tools/test.sh", "res://tests/a.gd")),
+                             ("pool=both needs=2500+1000 MB", ("tools/godot.sh", "import")), ("pool=both needs=3000+1000 MB", ("bash", "my_job.sh")),
+                             ("pool=both needs=2000+1000 MB", ("/mnt/f/DevTools/Blender/blender.exe", "-b")),
+                             ("pool=wsl needs=4200+1000 MB", ("tools/anim/sheet.sh", "a.tscn", "a_imported.res", "Slash", "/x.png"))):
+            self.asks(needs, *words)
+
+
 class OldBigJob(Guard):
     """Turns of 20 seconds instead of 5 minutes. A turn with an even number holds younger jobs back, the next one lets them past."""
     HOLD = 20

@@ -3,10 +3,11 @@
 # Follows "Memory on the owner's Windows PC" in ~/.claude/CLAUDE.md: two pools, what the command needs plus 1000 MB free,
 # starts about a minute apart, nothing new while the machine struggles, one full test run always allowed.
 #   captures that film a copy of the project (screenshot, capture_clip, watch, ...)  WSL pool, 4200 MB; may run beside a test run of the same folder
-#   face_sheet, style_compare (Linux Godot in the folder itself)                     WSL pool, 4200 MB; alone in the folder
-#   verify.sh, test.sh without a path                                               Windows pool, 7000 MB; alone in the folder
+#   face_sheet, style_compare, tools/anim/sheet.sh (stills, Linux Godot)             WSL pool, 4200 MB; sheet.sh and style_compare alone in the folder
+#   verify.sh, test.sh without a path                                               Windows pool, 7000 MB (Linux Godot: WSL pool, FULL_LINUX_MB); alone in the folder
 #   an import (Godot reading in new models, pictures, scripts), Linux Godot          WSL pool, IMPORT_MB; alone in the folder
-#   anything else                                                                    both pools, 2000 MB; alone in the folder
+#   Blender                                                                          Windows one: both pools, 2000 MB; Linux one: WSL pool, BLENDER_MB; alone in the folder
+#   anything else                                                                    both pools, OTHER_MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
 # Exit 77 = refused: the full check was started from a helper's work folder (~/gameboy-work/...). Trying again does not help.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
@@ -16,7 +17,7 @@
 # A graphics-card film's copy of the project is brought up to date BEFORE the job takes the one film place (see "copy first" below).
 # tools/capture_watch.sh is the film inside `tools/anim/move.sh <id> build`; `move.sh <id> watch` and `tools/ult/ult.sh <id> watch` are films themselves.
 # Waiting is first come, first served per folder; export HEAVY_SINCE=$(date +%s) once so retries keep their place.
-# Several test files in one call (tools/test.sh res://a.gd res://b.gd) are one job with one Godot start: CHECK_MB plus TEST_FILE_MB for each further file.
+# Several test files in one call (tools/test.sh res://a.gd res://b.gd) are one job with one Godot start: TESTS_MAX_MB on Linux.
 # While a job runs, tools/heavy_watch.sh (the watchdog) looks at the memory every 2 seconds. When Linux is nearly out, it stops the
 # newest heavy job: that heavy.sh says STOPPED and ends with exit 76. Try it again later, alone. HEAVY_WATCH_MB=<n> changes the limit (900).
 # What each job really used goes to ~/.cache/gameboy-heavy-peaks.tsv; use it to correct the numbers in this file.
@@ -46,16 +47,20 @@ full_check="${before}(verify\\.sh($after|\$)|test\\.sh[[:blank:]]*([0-9]*[;&|)<>
 case "$here/" in "$HOME"/gameboy-work/*) if [[ "$*" =~ $full_check ]]; then
   echo "REFUSED: no full check in a helper's work folder ($here), because it needs most of the PC's memory and holds up every other helper. Run tools/test.sh with the res:// test files you changed; the coordinator runs the full check in the main folder." >&2; exit 77
 fi ;; esac
-# An import on the Linux Godot. 346 of them measured up to 30 Dec 2026: half stayed under 784 MB, 95 of 100 under 1126 (1261 on 29 and 30 Dec).
-# The biggest, 2062 MB, read in a whole new character model (Kurama) with its pictures, so the number stays above that. It was 2500.
-IMPORT_MB=2100
-CONTENT_MB=1900   # the content check: 1842 MB, measured by the watchdog on 27 Dec 2026 (it was counted as 1500)
-CHECK_MB=2400   # what a --headless check or test file grows to: 95 of 100 stayed under 2424 MB on 30 Dec 2026 (since noon), most needed 2100 to 2300
+# These numbers were set again on 31 Dec 2026 from that day's measured peaks (docs/research/2026-12-31/workflow-audit.md, "Right-sized memory
+# asks"): most jobs used more than they asked for, and the watchdog had to stop 27 of them.
+IMPORT_MB=2500     # an import on the Linux Godot: 9 of 10 stayed under 2489 MB, the biggest took 3102 (it was 2100)
+CONTENT_MB=2800    # the content check: half stayed under 2303 MB, 9 of 10 under 3042 (it was 1900; the game grew)
+FULL_LINUX_MB=5500 # the full check on the Linux Godot: 4500 to 4990 MB, one reached 6633 (it was 7000, which never came free)
+BLENDER_MB=1700    # the Linux Blender: 9 of 10 stayed under 1702 MB (it was 2000)
+OTHER_MB=3000      # anything not named here, mostly helpers' own scripts: half stayed under 2486 MB, 9 of 10 under 4258 (it was 2000)
+CHECK_MB=2400   # one test file asks this. Also what a --headless check or test file grows to: 95 of 100 stayed under 2424 MB on 30 Dec 2026 (since noon), most needed 2100 to 2300
                 # (it was 2000, from 27 Dec; the game grew). The empty smoke test alone takes 2285: nearly all of it is loading the game.
-TEST_FILE_MB=50    # each further file in one tools/test.sh call. Measured 31 Dec 2026: 1 file 2365 MB, 3 files 2358, the 8 biggest battle files 2483
-TESTS_MAX_MB=2700  # and never more than this: two folders with 94 files reached 2564 MB
+TEST_FILE_MB=50    # each further file in one tools/test.sh call, on the Windows Godot. Measured 31 Dec 2026: 1 file 2365 MB, 3 files 2358, the 8 biggest battle files 2483
+TESTS_MAX_MB=3100  # and never more than this. On the Linux Godot several files ask this at once: 9 of 10 calls stayed under 3197 MB (it was at most 2700)
+PART_MB=2700       # one part of a full test run (tools/test_parallel.py): 2200 to 2350 MB each
 GPU_MB=2100   # one graphics-card film: 1360 to 2051 MB of Windows memory (golden battle), measured 27 Dec 2026; its 1.9 GB on the card is not counted
-line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0
+line="$*"; pool=both; mb=2000; linux_mb=""; alone=1; full=0; film=0; other=0
 case "$line" in
   *verify.sh*) pool=win; mb=7000; full=1 ;;
   *test.sh*test_battle_scene*) pool=win; mb=2100 ;;
@@ -63,10 +68,11 @@ case "$line" in
   *test.sh*res://*) pool=win; mb=2500 ;;
   *test.sh*) pool=win; mb=7000; full=1 ;;
   *face_sheet*) pool=wsl; mb=4200; alone=0 ;;   # only reads the project: may run beside a test run or import of the same folder
-  *style_compare*) pool=wsl; mb=4200 ;;
+  *style_compare*|*anim/sheet.sh*) pool=wsl; mb=4200 ;;   # a sheet draws stills on the processor: one held 4004 MB on 31 Dec 2026
   *menu_film*battle.tscn*) pool=wsl; mb=7000; alone=0; film=1 ;;   # a menu film of a battle peaked at 7457 MB, 30 Dec 2026
   *cloth_film*--table*) pool=wsl; mb=2000 ;;   # no picture, only numbers
   *capture_clip*|*screenshot.sh*|*move_strip*|*move_frames*|*move_video*|*cloth_film*|*pipeline_probe*|*check_pose_cover*|*"move.sh "*" watch"*|*"ult.sh "*" watch"*|*capture_watch.sh*) pool=wsl; mb=4200; alone=0; film=1 ;;
+  *) other=1 ;;
 esac
 # a command that also builds or imports is not a plain capture
 case "$line" in *" build "*|*import*|*blender*) [ $full = 1 ] || { pool=both; alone=1; film=0; [ $mb -lt 2700 ] || { linux_mb=$mb; mb=2700; }; } ;; esac
@@ -80,16 +86,28 @@ case "$line" in
 esac
 to_wsl() { [ $pool = wsl ] || { pool=wsl; mb=${linux_mb:-$mb}; linux_mb=""; }; }
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *blender*|*pipeline.sh*) [ $linux_blender = 0 ] || to_wsl ;; *) to_wsl ;; esac ;; esac
-# the Linux Blender started directly needs no Windows memory, whichever Godot is set
-case "$1" in *blender-linux/blender) to_wsl ;; esac
-# One small test file or the content check on the Linux Godot: 1.0 to 1.3 GB, measured 26 and 27 Dec 2026 (2500 is the Windows number).
-[ $pool = wsl ] && case "$line" in *test_battle_scene*|*test_content_registry*) ;; *validate_content.gd*) mb=$CONTENT_MB ;; *test.sh*res://*) mb=2000 ;; esac
+# the Linux Blender started directly and a sheet of stills need no Windows memory, whichever Godot is set
+case "$1" in *blender-linux/blender|*anim/sheet.sh) to_wsl ;; esac
+[ $full = 1 ] && [ $pool = wsl ] && mb=$FULL_LINUX_MB
+# Not named above. Blender on Windows keeps its 2000 (only the Linux one was measured); a script that starts Godot or a build beside Blender counts as "other".
+[ $other = 1 ] && case "$line" in
+  *blender*godot*|*godot*blender*|*blender*" build "*|*" build "*blender*) mb=$OTHER_MB ;;
+  *blender*|*pipeline.sh*) [ $pool = wsl ] && mb=$BLENDER_MB ;;
+  *) mb=$OTHER_MB ;;
+esac
+# One test file or the content check.
+check=0
+[ $pool = wsl ] || [ $other = 1 ] && case "$line" in *test_battle_scene*|*test_content_registry*) [ $pool = wsl ] && mb=$CHECK_MB ;; *validate_content.gd*) mb=$CONTENT_MB; check=1 ;; *test.sh*res://*) mb=$CHECK_MB ;; esac
 # Several test files or folders in one tools/test.sh call. A folder counts as one, as it always did.
 tests=0; [ $full = 1 ] || case "$line" in *test.sh*res://*) t=${line//res:/}; tests=$(((${#line} - ${#t}) / 4)) ;; esac
-[ $tests -gt 1 ] && [ $pool = wsl ] && mb=$CHECK_MB
+[ $tests -gt 1 ] && [ $pool = wsl ] && mb=$TESTS_MAX_MB
 [ $tests -gt 1 ] && { mb=$((mb + (tests - 1) * TEST_FILE_MB)); [ $mb -gt $TESTS_MAX_MB ] && mb=$TESTS_MAX_MB; }
 import=0; [ $full = 1 ] || case "$line" in *"godot.sh import"*|*" --import"*|*make_icons.sh*) import=1 ;; esac
-[ $import = 1 ] && [ $pool = wsl ] && mb=$IMPORT_MB
+# an import together with something bigger in one command keeps the bigger number
+[ $import = 1 ] && { [ $pool = wsl ] || [ $other = 1 ]; } && case "$other$check$line" in
+  10*blender*|0*|11*) [ $mb -ge $IMPORT_MB ] || mb=$IMPORT_MB ;;
+  *) mb=$IMPORT_MB ;;
+esac
 # these bring a model into the game and run an import on the way
 case "${GODOT_BIN:-}" in *linux*) case "$line" in *pipeline.sh*|*toon_setup.py*|*weapon_setup.py*|*style_fit.py*) if [ $pool = both ]; then linux_mb=$IMPORT_MB; else mb=$IMPORT_MB; fi ;; esac ;; esac
 # CAPTURE_GPU=1: Windows Godot films with the graphics card (tools/lib_capture.sh). It needs Windows memory, and the card's 6 GB take one film.
@@ -111,7 +129,7 @@ case "$line" in *capture_clip_script.sh*) [ $film = 1 ] && max=600 ;; esac
 max=${HEAVY_MAX:-$max}
 # How long nobody else may start after this job. A film copies the project before its Godot shows up, so it needs the full minute.
 # A small Linux check is running within seconds, and wsl_growing counts what it still has to grow (27 Dec 2026: 22 jobs stood in line behind this).
-settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $mb -le $CONTENT_MB ] && settle=15
+settle=60; [ $pool = wsl ] && [ $film = 0 ] && [ $check = 1 ] && [ $mb = $CONTENT_MB ] && settle=15   # only the content check asks this
 # Since 30 Dec 2026 tools/test.sh with files too: about 250 of them a day each held the line for a minute. Only when it is started directly: in someone's own
 # script a film or Blender may come first, and wsl_growing does not see those (such "other" jobs reached 4482 MB).
 case "$1" in tools/test.sh|./tools/test.sh|"$here"/tools/test.sh) [ $pool = wsl ] && [ $tests -gt 0 ] && [ -z "${HEAVY_MB:-}" ] && settle=15 ;; esac
@@ -129,7 +147,7 @@ BATTLE_TEST_MB=2450   # tests/integration/test_battle_scene.gd alone, at most 24
 REGISTRY_TEST_MB=2400   # tests/integration/test_content_registry.gd alone, at most 2304 MB on 30 Dec 2026 (it was 2000)
 # These, CHECK_MB and IMPORT_MB say how far a running one still grows, so they must not be too low now that the next job may start 15 seconds later.
 # Several test files in one Godot are seen by their " -a " words; the parts of a full test run too (2200 to 2350 MB each).
-wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB -v imp=$IMPORT_MB -v more=$TEST_FILE_MB -v most=$TESTS_MAX_MB '$2 ~ /^Godot_v4/ && /linux/ {n=gsub(/ -a /, " -a "); m=small+(n-1)*more; g=(/ --import( |$)/ ? imp : n>1 ? (m<most ? m : most) : /test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
+wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_MB -v all=$REGISTRY_TEST_MB -v small=$CHECK_MB -v imp=$IMPORT_MB -v content=$CONTENT_MB -v part=$PART_MB -v most=$TESTS_MAX_MB '$2 ~ /^Godot_v4/ && /linux/ {n=gsub(/ -a /, " -a "); g=(/ --import( |$)/ ? imp : n>1 ? (/ -rd / ? part : most) : /validate_content/ ? content : /test_battle_scene/ ? big : /test_content_registry/ ? all : / --headless/ ? small : full)-$1/1024; if (g>0) s+=g} END {print int(s)}'; }
 films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
 wsl_free() { echo $(( $(awk '/^MemAvailable:/{print int($2/1024)}' "$meminfo") - $(wsl_growing) )); }   # may go below zero
 swap_extra() { awk '/^SwapFree:/{print ($2 < 1000*1024 ? 1000 : 0)}' "$meminfo"; }

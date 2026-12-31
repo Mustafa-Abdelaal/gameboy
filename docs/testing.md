@@ -76,7 +76,22 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
 - **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
   `tools/heavy.sh` from there. The last two columns say when a job asked for its turn and how many seconds it waited.
   Windows jobs have no peak there (a dash): only Linux memory is measured.
-- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only small Linux jobs start, one at a time.
+- **While a big game runs on Windows** (names in `tools/heavy_games.txt`) only Linux jobs that ask 2000 MB or less start, one at a time.
+  Since the asks were raised on 31 December that is the Linux Blender, not tests, checks or imports.
+- **What each kind of job asks for** (set on 31 December 2026 from measured peaks). It starts when this much and 1000 MB more is free.
+  The numbers are at the top of `tools/heavy.sh`; `tools/heavy.sh --plan <command>` says what a command would ask.
+
+| Job | Asks, on the Linux Godot |
+|---|---|
+| One test file | 2400 MB |
+| Several test files or folders in one call | 3100 MB |
+| Content check (`validate_content.gd`) | 2800 MB |
+| Import | 2500 MB |
+| Full check, or all tests | 5500 MB (Windows Godot: 7000 MB of Windows memory) |
+| Linux Blender | 1700 MB (Windows Blender: 2000 MB in both memories) |
+| Sheet of stills (`tools/anim/sheet.sh`), face sheet, film on the processor | 4200 MB |
+| Film on the graphics card | 2100 MB of Windows memory |
+| Anything else, such as your own script | 3000 MB |
 
 ## Why GdUnit4 (and its version)
 GdUnit4 6.2.3, the newest release, officially lists Godot up to 4.7.1. It was tried on
