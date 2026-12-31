@@ -24,6 +24,12 @@ until there's no more usage". Every row is open now, the Opus rows too; "after t
 back. The strongest model goes first (the Model column below is last night's; the handoff's table replaces it). Up to 16 helpers; at
 most three on work that needs films, at most four imports or Blender jobs at once.
 
+**Owner, 14:05: no usage stop.** "Not needed since I'll just continue after reset." So new work starts whenever a helper place is
+free, on the cheapest model that does the job well (the 13:47 rule below still holds). If helpers fail on the week's limit, set one
+background wait until 16:00 and carry on. The owner's other answers at 14:05: the team is 12 heroes at level 10 plus the 2 bonus
+slots; Train Heartnet waits ("leave him for now"); the film recorder's priority: "do what's best for the run and makes our work
+finish faster", so it goes to normal priority (row F8 below).
+
 **Owner, 13:47: the cheapest model that does the job well, not the strongest.** Usage was going too fast (the week at 93% with the
 reset at 16:00; the 5-hour window, which resets at 18:40, filling by about 1.6 points a minute). The owner wants the most work for the
 usage. So every new helper starts on the cheapest model that can do its job competently: Sonnet (`implementer`) for hero imports that
@@ -38,17 +44,18 @@ job finish it. This replaces "the strongest model goes first" above and in the h
 | R10, then the full check | `check` | `implementer-hard`, Opus; it only reports faults |
 | H1 first group: join Acheron and Kafka (main is merged in; the old unsaved `pipeline/board.json` is kept as `~/gameboy-work/helper-2-board.unsaved-copy.json`) | `helper-2` | `implementer-hard`, Opus |
 | H1 Himeko (main is merged in) | `helper-4` | `model-onboarder`, Opus |
-| H1 Jingliu | `helper-5` | `model-onboarder`, Opus |
-| G1, then G5 | `helper-6` | `implementer-hard`, Fable |
+| H1 Jingliu: the first helper stopped at 14:03 after 2 of 16 import steps (its type, `model-onboarder`, may not commit and must stop when a model's bones have their own names). Restarted 14:10 with the same folder and the uncommitted `pipeline/jingliu/` | `helper-5` | `implementer`, Sonnet |
+| G1 only (G5, his light attack, goes to a later helper). The first helper stopped at its turn limit at 14:05 with the shot table committed (`782d98e9`) and the build script edited but never run. Restarted 14:10 to run the build, look at stills and tune the face camera | `helper-6` | `implementer-hard`, Opus |
 | F7 | `helper-8` | `implementer-hard`, Fable |
 | R12 (since 13:41 the level rule, not the back-row purchase) | `helper-10` | `implementer-hard`, Opus |
 | P1 (pistol), then R11 | `helper-11` | `implementer-hard`, Opus |
 | H21 first half: Shisui, Minato (Edo Tensei), Hashirama, Kushina, Iruka | `helper-12` | `implementer-hard`, Opus (the `model-onboarder` helper may not commit or write `content/`, so it handed the job back) |
 | H21 second half: Jiraiya (Sage Mode), Mecha-Naruto, Naruto (Hokage) as a skin. Sasuke and Rin (folder "Lin Nohara") seem to have animation files but no body in the pack; the helper confirms, then skips them | `helper-13` | `implementer-hard`, Opus (same reason) |
-| The two-films experiment, then F5: DONE 13:53. Two films at once was not tried and the limit stays at one (the reasons are in `docs/testing.md`). Its fix for the long first film of a new work folder is in main (`25439dd2`). F5 is written but not proven, see the F5 row | `helper-15` (free again; its branch still holds the F5 commit `297cdd28`, so run F5's two proving films there before `tools/worktree.sh next`) | `implementer-hard`, Fable |
+| The two-films experiment, then F5: DONE 13:53. Two films at once was not tried and the limit stays at one (the reasons are in `docs/testing.md`). Its fix for the long first film of a new work folder is in main (`25439dd2`). F5 is written but not proven, see the F5 row | `helper-15` (reused at 14:10 for Madara; the F5 commit `297cdd28` is kept on branch `f5-build-films`) | `implementer-hard`, Fable |
 | Run faults seen in the pictures | `helper-16` | `implementer-hard`, Opus |
 | H50 search: DONE 13:45, no ready Train model exists online; the owner picks the way forward (below) | none | `general-purpose`, Opus |
 | G3, first step: open Madara's two packs: DONE 13:53. The page with every command is `reports/morning/2026-12-31-day/madara_packs/index.html`; the full list is `inbox/madara_packs_open/contents.md`. Nobody has looked at an animation yet. Second step, for a Sonnet helper (`animator`) after the 16:00 reset: put `FireSeal.anim` and `FireHold.anim` on the pack's model (command 8 on the page), make the stills (command 9), compare with `inbox/madara/footage/b1_fire_signs_and_blow.jpg`, and only then port them onto our Madara for his light attack. The `.dll` files are never run | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
+| G3, second step: Madara's light attack from the pack's `FireSeal` and `FireHold` clips, started 14:10 | `helper-15` (reset to main; the unproven F5 commit is kept on branch `f5-build-films`) | `implementer`, Sonnet |
 
 Waiting for an import place: H1 Blade and Silver Wolf. Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden
 Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
@@ -58,7 +65,8 @@ Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), 
 | Item | State | Needs |
 |---|---|---|
 | R12 Player levels 1 to 10 set the team size (replaces "the back row grows through upgrades") | RUNNING | Owner, 31 December 13:40. Details below |
-| H50 Train Heartnet (from the manga Black Cat): find a good model and animations | READY | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
+| F8 The film recorder runs at normal priority, not below-normal | READY | Owner, 14:05. The hidden Godot that records films is started at below-normal priority (`tools/capture/hidden_desktop.ps1`), the likely reason films crawl beside Linux jobs. Sonnet; done when a film's Godot shows normal priority in Windows and one real film passes. Pair it with proving F5 (branch `f5-build-films`) |
+| H50 Train Heartnet (from the manga Black Cat): find a good model and animations | ON HOLD (owner, 14:05: "leave him for now") | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
 | Run faults seen in the pictures | READY | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
 
 **R12.** The owner replaced the back-row purchase at 13:40 on 31 December. Their words: "let's have levels from 1 to 10, at 1 you can
@@ -144,7 +152,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F4 A check for arms and hands inside the body | DONE | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | DONE (joined 31 December: page `F:\Projects\gameboy\reports\clip_index\index.html`, search `tools/anim/find_clip.sh "hook punch"`) | Sonnet | after F1; H40 waits for it. Details below |
-| F5 The two build commands film on the graphics card | WRITTEN, NOT PROVEN | Sonnet | Commit `297cdd28` on branch `work/helper-15`. It joins only after two real films pass. Details below |
+| F5 The two build commands film on the graphics card | WRITTEN, NOT PROVEN | Sonnet | Commit `297cdd28` on branch `f5-build-films` (cherry-pick it into a free work folder). It joins only after two real films pass. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
 | F9 Each hero's own list of camera moves and sounds | READY | Opus | after the reset; shared battle code, one helper at a time. Until it is joined, join hero work one hero at a time. Details below |
 
