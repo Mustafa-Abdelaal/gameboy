@@ -7,14 +7,27 @@ extends Node
 ## Call Content.reload() (e.g. from a debug key) to re-read edited .tres files
 ## while the game runs; listen to `reloaded` to rebuild anything that holds
 ## the old resources.
+##
+## A windowless run (tests, checks, tools) loads the content the first time
+## something asks for `registry` instead: all of it takes about 1.8 GB, and many
+## of those jobs never look at it. With a window nothing is put off, so that no
+## screen stops to load in the middle of the game.
 
 signal reloaded
 
-var registry := ContentRegistry.new()
+var registry := ContentRegistry.new():
+	get:
+		if _load_when_asked:
+			_load_when_asked = false  # first: a file that is being loaded may ask for the registry too
+			registry.load_all()
+		return registry
+
+var _load_when_asked := DisplayServer.get_name() == "headless"
 
 
 func _ready() -> void:
-	registry.load_all()
+	if DisplayServer.get_name() != "headless":
+		registry.load_all()
 
 
 func reload() -> void:

@@ -31,6 +31,10 @@ var _all: Array[Resource] = []
 var _maps := {}  # character id -> AnimationMap or null
 var _joined := {}  # type name -> the list joined from the shared file and the hero files
 
+## Windowless runs only: what the last load_all() of the game's content read, kept until the program ends. `Content` does not
+## hold it from the start there, so a test file that makes a new registry for every test would read it all from disk each time.
+static var _kept: Array[Resource] = []
+
 
 func _init(content_root: String = DEFAULT_ROOT) -> void:
 	root = content_root
@@ -56,6 +60,8 @@ func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_R
 		if not _by_type.has(type):
 			_by_type[type] = {}
 		_by_type[type][id] = res
+	if root == DEFAULT_ROOT and cache_mode == ResourceLoader.CACHE_MODE_REUSE and DisplayServer.get_name() == "headless":
+		_kept = _all.duplicate()
 
 
 ## Loads everything again from disk, so edits made while the game runs show up.
