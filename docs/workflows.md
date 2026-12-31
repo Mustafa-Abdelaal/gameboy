@@ -10,8 +10,10 @@ the queue (`docs/queue.md`).
 Open a session on Opus at high effort (`/model opus`, then `/effort high`). Talk, decide, write specs. It fills the queue and builds
 nothing itself; anything that must be built now goes to a helper (an agent it starts).
 
-A hero with your own kit is built from it, and your design always wins. A hero without one gets a kit written by a helper first (your order
-of 30 December), in the fan's spirit of your Shirou, Madara and Mash designs; you can change any of it afterwards.
+A **kit** is a hero's set of moves and their numbers. A hero with your own kit is built from it, and your design always wins. A hero without
+one needs a written **kit plan** first (the kit on paper; the ones for heroes from outside Star Rail are in
+`docs/research/2026-12-31/hero-kits/`). A helper writes a kit into the game only from such a plan, never from its own ideas. Plans follow your
+order of 30 December (in the fan's spirit of your Shirou, Madara and Mash designs), and you can change any of it afterwards.
 
 ### 2. Night shift (you're away)
 
@@ -115,7 +117,7 @@ Type:
 ```
 Ready check mira and show me the slots picture.
 ```
-`tools/anim/ready_check.sh mira` prints PASS / WARN / FAIL per item and draws one picture with a frame of each slot (idle, attack, hit...). If it says `READY`, the character is done. Look at `reports/ready_check/mira/slots_1.png` yourself, or open `tools/viewer.sh mira` to play the clips.
+`tools/anim/ready_check.sh mira` prints PASS / WARN / FAIL per item and draws one picture with a frame of each slot (idle, attack, hit...). If it says `READY`, the character is done. Look at `reports/ready_check/mira/slots_1.png` yourself, or open `tools/viewer.sh mira` in your own terminal to play the clips (it opens a window, so Claude is refused).
 
 ### When something is wrong
 Tell the session what looks wrong in plain words ("her left arm twists in the hit clip"). It has 3 fix rounds per clip, then reports what's still off. A clip that won't fix gets replaced from another source; that's usually cheaper than fixing it.
@@ -140,7 +142,8 @@ For a basic, light or heavy attack, a follow-up (an extra hit that triggers by i
    ```
    Haiku (the small, cheap model) builds the movement, effects and sound, and reports. A move that must match a reference video or a
    scene now goes to Opus instead: put it in the queue.
-4. **Watch it in the game.** Run `tools/godot.sh run`. To see only the movement, run `tools/viewer.sh alice` and open the Animations tab. Say what feels off in plain words.
+4. **Watch it in the game.** You run `tools/godot.sh run` in your own terminal. To see only the movement, run `tools/viewer.sh alice` and open the Animations tab. Say what feels off in plain words.
+   (Both open a window, so only you run them: a helper or other Claude session is refused with exit code 2.)
 
 An ultimate (the big 5 to 8 second move) is different: ask Claude to "fill a shot card for Alice's ultimate" on Opus or Sonnet, then "animate this ultimate". It only builds once the pieces it needs in `docs/animation/cinematic-build-list.md` are marked done.
 
@@ -159,7 +162,7 @@ step in, the cane slams down, the enemy staggers, the screen shakes.
 It lists every piece the goal needs (animation, camera move, effects, sound, hit reaction, UI), builds each piece with a cheap agent, records the moment invisibly as a frame strip (`tools/capture_clip.sh`, no window on your screen), and the visual reviewer (`visual-qa`) rates the problems P0 (broken) to P3 (small). It fixes P0 and P1 and repeats, at most 3 rounds.
 
 ### Step 3. You play it
-At the end you get a short list: what to play, how to get there, what to judge. Run `tools/godot.sh run` yourself when you're ready (or `tools/godot.sh run -- --autoplay=6` to watch it play itself). Tell Claude what feels off, in plain words.
+At the end you get a short list: what to play, how to get there, what to judge. Run `tools/godot.sh run` yourself, in your own terminal, when you're ready (or `tools/godot.sh run -- --autoplay=6` to watch it play itself). Claude cannot run either: they open a window and refuse without a real terminal. Tell Claude what feels off, in plain words.
 
 ### Step 4. Commit
 Claude commits its own files after each verified piece.

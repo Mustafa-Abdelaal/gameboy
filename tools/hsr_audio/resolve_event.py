@@ -4,10 +4,11 @@
   (names may also be given as @file, one per line)
 
 Event id = FNV-1 32-bit of the lowercase name. Walk: event (HIRC type 4) -> play actions (type 3, action
-type 0x04xx) -> target = sound (type 2) or container (5 random/sequence, 6 switch) -> child sounds ->
+type 0x04xx) -> target = sound (type 2) or container (5 random/sequence, 6 switch, 9 blend) -> child sounds ->
 source id -> embedded in the bank (DIDX/DATA) or in Streamed*.pck.
 Container children are found by scanning the container body for ids of known sounds/containers
 (not a full parser; a parent id is skipped because actor-mixers (type 7) are never entered).
+If a run dies with 'Cannot allocate memory', use pull_sounds.py (same arguments).
 Writes <out>/<event name>_NN.wem and prints one line per event. Output is untrusted data; nothing is executed."""
 import struct,sys,os,glob,collections
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -42,7 +43,7 @@ def main():
             p=hirc[0]+4;n=struct.unpack('<I',b[hirc[0]:p])[0]
             for _ in range(n):
                 ty=b[p];sz=struct.unpack('<I',b[p+1:p+5])[0]
-                if ty in (2,3,4,5,6):
+                if ty in (2,3,4,5,6,9):
                     oid=struct.unpack('<I',b[p+5:p+9])[0]
                     objs.setdefault(oid,[]).append((ty,b[p+9:p+5+sz],bi))
                 p+=5+sz
@@ -57,10 +58,10 @@ def main():
         for ty,body,bi in objs[i]:
             if ty==2:
                 st=body[4];src,sz=struct.unpack("<II",body[5:13]);res.append((src,st,bi))
-            elif ty in (5,6):
+            elif ty in (5,6,9):
                 for k in range(len(body)-3):
                     c=struct.unpack('<I',body[k:k+4])[0]
-                    if c!=i and c in objs and any(x[0] in (2,5,6) for x in objs[c]): collect(c,seen,res)
+                    if c!=i and c in objs and any(x[0] in (2,5,6,9) for x in objs[c]): collect(c,seen,res)
     for nm in names:
         eid=fnv(nm);ev=[x for x in objs.get(eid,[]) if x[0]==4]
         if not ev: print(nm,'NOT FOUND');continue
