@@ -41,6 +41,7 @@ faces = Dictionary[StringName, Rect2]({
 &"madara": Rect2(0.535, 0.305, 0.06, 0.06),
 &"mash": Rect2(0.475, 0.37, 0.065, 0.065),
 &"mydei": Rect2(0.52, 0.45, 0.05, 0.05),
+&"naruto_last": Rect2(0.43, 0.175, 0.08, 0.06),
 &"phainon": Rect2(0.5475, 0.2075, 0.055, 0.055),
 &"raiden_mei": Rect2(0.445, 0.14, 0.075, 0.056),
 &"saber": Rect2(0.455, 0.262, 0.05, 0.055),
