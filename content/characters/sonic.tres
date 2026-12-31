@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
 [ext_resource type="Resource" path="res://content/skins/sonic_default.tres" id="skin"]
 [ext_resource type="Resource" path="res://content/skins/sonic_supersonic.tres" id="skin_super"]
+[ext_resource type="Resource" path="res://content/skins/sonic_shadow.tres" id="skin_shadow"]
+[ext_resource type="Resource" path="res://content/skins/sonic_supershadow.tres" id="skin_supershadow"]
 [ext_resource type="Resource" path="res://content/moves/sonic_basic.tres" id="basic"]
 [ext_resource type="Resource" path="res://content/moves/sonic_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/sonic_heavy.tres" id="heavy"]
@@ -28,4 +30,4 @@ light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
 default_skin = ExtResource("skin")
-skins = Array[ExtResource("skin_type")]([ExtResource("skin"), ExtResource("skin_super")])
+skins = Array[ExtResource("skin_type")]([ExtResource("skin"), ExtResource("skin_super"), ExtResource("skin_shadow"), ExtResource("skin_supershadow")])
