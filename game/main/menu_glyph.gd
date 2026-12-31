@@ -13,6 +13,8 @@ const SHAPES := {
 	"sound": '<path d="M3 9 H7 L12 4 V20 L7 15 H3 Z"/><path d="M15 9 A4 4 0 0 1 15 15 M18 6 A8 8 0 0 1 18 18"/>',
 	"comfort": '<path d="M12 21 C-3 11 5 -1 12 7 C19 -1 27 11 12 21 Z"/>',
 	"close": '<path d="M5 5 L19 19 M19 5 L5 19"/>',
+	"coin": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5 V15.5"/>',
+	"sword": '<path d="M20 4 L19 9 L10 18 L6 14 L15 5 Z M5 13 L11 19 M7.5 16.5 L4 20"/>',
 }
 const BOX := 24.0  # the shapes' own size
 

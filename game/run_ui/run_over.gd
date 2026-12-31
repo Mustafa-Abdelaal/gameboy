@@ -1,41 +1,138 @@
 class_name RunOverScreen
 extends RunScreen
-## The run is finished: victory (boss beaten) or defeat, with nodes cleared and gold.
+## The run is finished: victory (boss beaten) or defeat. Shows how far the run got, the squad as faces
+## (board first, then the bench smaller), the gold and weapons, and after a win what the last boss gave.
+## The run's save is gone and a win is recorded already (RunSession, when the run ended).
+
+var _cfg: HubPresentationConfig
 
 
 func _build() -> void:
 	SaveStore.delete_run()
-	if state.won:  # a win unlocks the next difficulty;
-		RunSession.get_profile().record_win(state.difficulty.id)
-		RunSession.save_profile()
+	_cfg = Content.registry.hub_presentation()
+	var color := UiStyle.get_style().success if state.won else UiStyle.get_style().danger
+	_wash(color)
+	AudioHub.play(get_tree(), _cfg.over_won_sound if state.won else _cfg.over_lost_sound)
 	var box := VBoxContainer.new()
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 24)  # tune-ok
+	box.add_theme_constant_override("separation", _cfg.section_gap * 2)
 	_root.add_child(box)
-	var title := _label("Run complete" if state.won else "Run over", 72, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
-	title.add_theme_color_override("font_color", UiStyle.get_style().success if state.won else UiStyle.get_style().danger)
+	var title := _label("Run complete" if state.won else "Run over", _cfg.over_title_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+	title.name = "Title"
+	title.add_theme_color_override("font_color", color)
 	box.add_child(title)
-	var panel := PanelContainer.new()
-	panel.theme_type_variation = &"RunStrip"
-	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	panel.custom_minimum_size = Vector2(700, 0)  # tune-ok: look only
-	var summary := _label("Nodes cleared: %d / %d\nGold: %d\nSquad: %s" % [state.nodes_cleared, state.map.nodes.size(), state.gold, ",  ".join(state.owned.map(RunSession.hero_text))], 30, HORIZONTAL_ALIGNMENT_CENTER)  # tune-ok
-	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	panel.add_child(summary)
-	box.add_child(panel)
-	var b := _button("Main menu", 32, Vector2(360, 72))  # tune-ok
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	b.pressed.connect(_menu)
-	box.add_child(b)
-	b.grab_focus()
+	box.add_child(_label("The boss is beaten." if state.won else "Your squad fell.", _cfg.body_font_size, HORIZONTAL_ALIGNMENT_CENTER))
+	box.add_child(_progress(color))
+	box.add_child(_faces("Board", state.team.board.heroes(), _cfg.over_face_size))
+	if not state.team.bench.heroes().is_empty():
+		box.add_child(_faces("Bench", state.team.bench.heroes(), _cfg.over_bench_face_size))
+	box.add_child(_spoils())
+	box.add_child(_buttons())
 	UiFx.stagger(box)
 
 
-func _menu() -> void:
-	SaveStore.delete_run()
+## A soft wash of the outcome colour over the backdrop, so won and lost look different at a glance.
+func _wash(color: Color) -> void:
+	var wash := ColorRect.new()
+	wash.color = Color(color, _cfg.over_wash_alpha)
+	wash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wash)
+	move_child(wash, 1)  # above the backdrop, under everything written
+
+
+## The run's road as one bar: a piece per stop, the boss wider. Cleared stops are gold, the one the squad
+## fell at is red.
+func _progress(color: Color) -> Control:
+	var stops := state.map.layers.size()
+	var cleared := mini(state.nodes_cleared, stops)
+	var box := VBoxContainer.new()
+	var bar := HBoxContainer.new()
+	bar.name = "Progress"
+	bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	for i in stops:
+		var piece := ColorRect.new()
+		piece.custom_minimum_size = _cfg.over_stop_size
+		if i == stops - 1:
+			piece.custom_minimum_size.x *= _cfg.over_boss_widen
+		piece.color = _cfg.gold_color if i < cleared else (color if i == cleared and not state.won else _cfg.over_stop_color)
+		bar.add_child(piece)
+	box.add_child(bar)
+	var text := _label("Stops cleared: %d of %d (the last one is the boss)" % [cleared, stops], _cfg.hint_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+	text.name = "Stops"
+	box.add_child(text)
+	return box
+
+
+func _faces(caption: String, heroes: Array[OwnedHero], side: float) -> Control:
+	var box := VBoxContainer.new()
+	box.name = caption
+	box.add_child(_label(caption, _cfg.hint_font_size, HORIZONTAL_ALIGNMENT_CENTER))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", _cfg.section_gap)
+	for hero in heroes:
+		row.add_child(_face(hero, side, _cfg.over_name_width))
+	box.add_child(row)
+	return box
+
+
+## Gold, the weapons the run ends with, and the last boss's reward and drop (the hub never gets to say it).
+func _spoils() -> Control:
+	var box := VBoxContainer.new()
+	var gold := _label("Gold: %d" % state.gold, _cfg.title_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+	gold.name = "Gold"
+	gold.add_theme_color_override("font_color", _cfg.gold_color)
+	box.add_child(gold)
+	if state.won and state.last_fight_gold > 0:
+		var lines := PackedStringArray(["Boss reward: +%d gold" % state.last_fight_gold])
+		lines.append_array(_drop_lines())
+		var boss := _label("\n".join(lines), _cfg.body_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+		boss.name = "BossDrop"
+		box.add_child(boss)
+	var held: Array[OwnedWeapon] = state.weapon_bag()
+	for hero in state.owned:
+		if hero.weapon != null:
+			held.append(hero.weapon)
+	var list := HFlowContainer.new()  # wraps between weapons, never inside a name
+	list.name = "Weapons"
+	list.alignment = FlowContainer.ALIGNMENT_CENTER
+	list.add_theme_constant_override("h_separation", _cfg.section_gap * 3)
+	list.add_child(_label("Weapons: %d" % held.size(), _cfg.hint_font_size))
+	for weapon in held:
+		list.add_child(_label("%s %s" % [WeaponText.short_name(weapon.data, 40), WeaponText.stars(weapon.data)], _cfg.hint_font_size))  # tune-ok: letters
+	box.add_child(list)
+	return _strip(box)
+
+
+func _buttons() -> Control:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", _cfg.section_gap * 3)
+	var again := _button("New run", _cfg.title_font_size, _cfg.over_button_size)
+	again.name = "NewRun"
+	again.pressed.connect(_leave.bind(RunSession.DIFFICULTY_SCENE))
+	var menu := _button("Main menu", _cfg.title_font_size, _cfg.over_button_size)
+	menu.name = "MainMenu"
+	menu.pressed.connect(_leave.bind(RunSession.MENU_SCENE))
+	for button: Button in [again, menu]:
+		button.mouse_entered.connect(button.grab_focus)
+		UiFx.press_on(button)
+		row.add_child(button)
+	row.ready.connect(func() -> void:
+		UiNav.keep_focus_row([again, menu])
+		again.grab_focus())
+	return row
+
+
+func _back_scene() -> String:
+	return RunSession.MENU_SCENE
+
+
+func _leave(path: String) -> void:
 	RunSession.clear()
-	_go(RunSession.MENU_SCENE)
+	_go(path)
 
 
 func _auto_step() -> void:
