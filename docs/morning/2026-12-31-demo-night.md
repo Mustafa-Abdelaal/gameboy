@@ -107,6 +107,12 @@
 
 ## 4. Questions
 
+**All six were answered by the owner on 31 December at 13:00.** (1) The board stays 4, 4 and 1, and the back row grows through upgrades up
+to 10 places. (2) Both Madara packs are downloaded: `inbox/zerneas_madara/` and `inbox/shedurr_madara/`. (3) Kiana's pistol is
+downloaded: `inbox/kiana/weapons/`. (4) Yes: Acheron and Kafka are saved (3f453f04 in `~/gameboy-work/helper-2`), not joined yet.
+(5) The owner deals with the GitHub settings. (6) No third try for Sonic's ultimate; he is low priority. What happens next:
+`docs/handoffs/2026-12-31-day-shift.md`. The questions as they were asked:
+
 1. **How many heroes stand on the team board in a run?** The vision page says up to 5 in front, 8 at the back and 3 supports. The design of
    the hub and the code say 4, 4 and 1. My pick: keep 4, 4 and 1, because it is built and fits the screen. Without an answer it stays so.
 

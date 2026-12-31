@@ -1,6 +1,6 @@
 # The queue
 
-The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 31 December, in a planning session (new rows at the top). Before that: 30 December and 28 December, the second from the owner's
+The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 31 December at 13:15, after the owner's answers to the demo night (new section at the top). Before that: 30 December and 28 December, the second from the owner's
 review of the night of 27 December. Older rows and their details: `git show a280f7bc:docs/queue.md`.
 
 **The owner's review comes first:** `docs/handoffs/2026-12-28-owner-review/README.md` (called "the review" below) says for every move what is wrong
@@ -14,7 +14,39 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Folder:** the work folder under `~/gameboy-work/`. "any" means any free one.
 - Your answers from the morning page go in here: a new item, a changed state, or a line under "Details".
 
-## New on 31 December (planning session): the demo night. Start here
+## New on 31 December, 13:15: the demo day shift. Start here
+
+**Read `docs/handoffs/2026-12-31-day-shift.md` first.** It holds the order of work, the models, and what slowed the night down.
+The owner is online and answers in chat.
+
+**Usage rule for this shift (owner, 31 December, 13:00): there is no usage stop.** "Spare no expenses", "remove the 95% limit, work
+until there's no more usage". Every row is open now, the Opus rows too; "after the reset" in the tables below no longer holds anything
+back. The strongest model goes first (the Model column below is last night's; the handoff's table replaces it). Up to 16 helpers; at
+most three on work that needs films, at most four imports or Blender jobs at once.
+
+**The owner's answers and the rows they change.**
+
+| Item | State | Needs |
+|---|---|---|
+| R12 The back row grows through upgrades, up to 10 places | READY | The board stays 4 in front, 4 at the back, 1 support (owner, 31 December); upgrades bought in a run add back places up to 10. Details below |
+| H50 Train Heartnet (from the manga Black Cat): find a good model and animations | READY | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
+| Run faults seen in the pictures | READY | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
+
+**R12.** Today the hub and the code hold 4 front, 4 back and 1 support. Keep that as the start of every run. Add an upgrade the player
+buys during a run that opens one more back place, up to 10. Every number (the start size, the top size, each price) is data in
+`content/`, never in a script. The hub's board must show 5 to 10 back places without covering the bench or the hero panel: stills at
+4, 7 and 10. The save file keeps the count; an old save loads with 4. Open question to the owner (ask in chat): where it is bought and
+the prices. Without an answer: in the hero shop, one place at a time, the price rising with each place. Done when a test buys places
+up to 10 and is refused the 11th, the stills are clean, and the scripted run (R10) still passes. The vision page's "5, 8 and 3" is
+replaced by this.
+
+**H50.** Search the mod sites and model sites as H30 did (no login, nobody pretends to be a person, downloads behind a login are the
+owner's clicks). Wanted: a body with a skeleton, his coat and choker, and animations if any game has them (he is in the Jump games).
+Report as a page with a picture of every find and a link, in `reports/morning/2026-12-31-day/train_heartnet/`, so the owner can pick.
+His gun Hades is already here: `inbox/train heartnet/weapon/hades_2023_update.glb` and `hades_gun_black_cat_base.glb`. No kit yet:
+a helper writes a first one from the manga (a gunman; placeholder numbers), as the 30 December rule for heroes without a kit allows.
+
+## New on 31 December (planning session): the demo night
 
 **What the owner decided (30 and 31 December).** "Golden battle first" is dropped. A presentable demo is due by the end of 31 December,
 and a game that is fun to play counts for more than polished animation. Four lines of work run side by side: the run (the roguelike
@@ -94,7 +126,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | READY (stopped by the owner on 31 December; carry on from these folders). First four in helper-2: Acheron's and Kafka's files wait for the owner's yes. Second group in helper-4 (cf0e0e94, NOT joined): Himeko's model, 25 clips and shading are in; next `tools/pipeline.sh hsr himeko --from marks` with `HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports HSR_SKIP_VERIFY=1`, then kit, ready check, strips; her only weapon piece is a 10 m cannon, left out. Jingliu, Blade (`ren`) and Silver Wolf (`silwolf`) are only exported to `inbox/hsr_exports/`; run `--only export`, then `--only model`, before giving any `--answer`. Looked at: both lights and basics read well. Acheron's rebuilt ultimate: the damage shows in the first second, before her big sword swings, and she is gone from the last picture; move the hits onto the swings once her files are saved | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | READY (stopped by the owner on 31 December; carry on from these folders). First four in helper-2: Acheron's and Kafka's files are saved there (3f453f04, the owner's yes on 31 December), NOT joined; `pipeline/board.json` is left unsaved on purpose, build it again with the tool at the join. Second group in helper-4 (cf0e0e94, NOT joined): Himeko's model, 25 clips and shading are in; next `tools/pipeline.sh hsr himeko --from marks` with `HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports HSR_SKIP_VERIFY=1`, then kit, ready check, strips; her only weapon piece is a 10 m cannon, left out. Jingliu, Blade (`ren`) and Silver Wolf (`silwolf`) are only exported to `inbox/hsr_exports/`; run `--only export`, then `--only model`, before giving any `--answer`. Looked at: both lights and basics read well. Acheron's rebuilt ultimate: the damage shows in the first second, before her big sword swings, and she is gone from the last picture; move the hits onto the swings once her files are saved | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
@@ -103,8 +135,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H21 Storm heroes in bulk | READY | Sonnet | after H20. Details below |
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
-| H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
-| H40 Real moves for heroes that have a body but only stock or borrowed moves | READY (stopped by the owner on 31 December, 11:51; carry on from the folders named here). Sonic: joined bee51b20 (his ultimate is weak: hits from far away, the close-up misses his face; two runs used, the owner decides). Raiden Mei: run 1 stopped half way by the owner's wrap-up, committed in helper-9 (50478059), NOT joined: four moves wired from Acheron's clips, nobody has seen them; next: content check, `pipeline/raiden_mei/h40/films.sh`, look (blade angle, hits, feet), ready check, tests. Kiana: run 1 stopped half way, committed in helper-7 (d7cc0e96), NOT joined: 16 clips of Kafka and Himeko fitted to her, no move chosen or wired; next: sheets of the candidates, pick, shot table, wire. A converted Star Rail body that comes out 100 times too small: `python3 -I tools/pipeline/rescale_mesh.py <glb> 100` first. Jolyne: open (needs her model built first, H22). Kenshiro: run 1 NOT joined (in helper-14, pictures in `reports/morning/2026-12-31-demo/h40/kenshiro/`); run 2 on Opus after the reset. To fix: heavy lands crouched beside the enemy and he is cut off at the bottom of the picture on the way back; ultimate shows one hit from far away, no storm of punches; joints: back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light, elbows backwards up to 20 in the ultimate. The light reads well | Sonnet | after F8. Details below |
+| H30 Mod-site scout: the best models, skins and animations for every hero | DONE for Madara (the owner downloaded both packs on 31 December: `inbox/zerneas_madara/` and `inbox/shedurr_madara/`; G3 opens them). The page's other links are still the owner's clicks | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
+| H40 Real moves for heroes that have a body but only stock or borrowed moves | READY (stopped by the owner on 31 December, 11:51; carry on from the folders named here). Sonic: joined bee51b20 (his ultimate is weak: hits from far away, the close-up misses his face; two runs used; owner, 31 December: no third run, Sonic is low priority, move to other heroes). Raiden Mei: run 1 stopped half way by the owner's wrap-up, committed in helper-9 (50478059), NOT joined: four moves wired from Acheron's clips, nobody has seen them; next: content check, `pipeline/raiden_mei/h40/films.sh`, look (blade angle, hits, feet), ready check, tests. Kiana: run 1 stopped half way, committed in helper-7 (d7cc0e96), NOT joined: 16 clips of Kafka and Himeko fitted to her, no move chosen or wired; next: sheets of the candidates, pick, shot table, wire. A converted Star Rail body that comes out 100 times too small: `python3 -I tools/pipeline/rescale_mesh.py <glb> 100` first. Jolyne: open (needs her model built first, H22). Kenshiro: run 1 NOT joined (in helper-14, pictures in `reports/morning/2026-12-31-demo/h40/kenshiro/`); run 2 on Opus after the reset. To fix: heavy lands crouched beside the enemy and he is cut off at the bottom of the picture on the way back; ultimate shows one hit from far away, no storm of punches; joints: back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light, elbows backwards up to 20 in the ultimate. The light reads well | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
@@ -121,7 +153,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| P1 Kiana's placeholder sword and pistols replaced by real ones | FOR OWNER (greatsword joined 31 Dec; the pistol waits for the owner's download) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
+| P1 Kiana's placeholder sword and pistols replaced by real ones | READY (greatsword joined 31 Dec; the owner downloaded the pistol on 31 December: `inbox/kiana/weapons/tranquil_arias__rhapsody.glb`, 80 MB, shrink it first) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | DONE | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | DONE (joined 31 December: two presses into a run, Back on every screen) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
