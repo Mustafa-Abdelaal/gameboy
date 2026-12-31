@@ -30,7 +30,7 @@ your shot table, your notes) goes in your work folder and is committed, never on
   (`tools/heavy.sh tools/test.sh res://tests/a.gd res://tests/b.gd`): the game loads once and you stand in line once.
 - **Wait inside your turn, never by stopping.** A helper that stops for over 5 minutes pays to have its whole conversation read in again.
   Start the job so that it leaves a done-file (a small file that appears when the job ends), with N = your folder's number:
-  `rm -f ~/.cache/helper-N-job.done; (tools/heavy.sh <command> > ~/.cache/helper-N-job.log 2>&1; echo $? > ~/.cache/helper-N-job.done) &`
+  `rm -f ~/.cache/helper-N-job.done ~/.cache/helper-N-job.pid; (echo $BASHPID > ~/.cache/helper-N-job.pid; tools/heavy.sh <command> > ~/.cache/helper-N-job.log 2>&1; echo $? > ~/.cache/helper-N-job.done) &`
   Do other work of your job. When none is left, run `tools/wait_for.sh ~/.cache/helper-N-job.done 270` (Bash time limit `290000`), again
   and again until it prints DONE and the job's exit code. (`HEAVY_WAIT=3000` below is how long a job may stand in line.)
 

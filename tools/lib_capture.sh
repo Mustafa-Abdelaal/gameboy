@@ -69,7 +69,7 @@ capture_run() {
   if [[ ! -x "$bin" ]]; then
     echo "capture: Linux Godot not found at $bin. Download Godot_v4.8-stable_linux.x86_64.zip from" >&2
     echo "  https://github.com/godotengine/godot-builds/releases/tag/4.8-stable, unzip into ~/.local/opt/godot/," >&2
-    echo "  or set GODOT_CAPTURE_BIN. (Use --windowed for the old route.)" >&2
+    echo "  or set GODOT_CAPTURE_BIN." >&2
     return 127
   fi
   if ! command -v xvfb-run >/dev/null 2>&1; then

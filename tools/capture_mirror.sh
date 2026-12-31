@@ -18,7 +18,8 @@ if [[ "$GPU" == 1 ]]; then
   DEST="$(capture_gpu_dir "$(basename "$ROOT")")/$(basename "$ROOT")"
 else
   if [[ "${CAPTURE_MIRROR:-on}" == "off" ]] || ! command -v rsync >/dev/null 2>&1; then echo "$ROOT"; exit 0; fi
-  DEST="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
+  # One copy per work folder: with a shared one, two helpers' "rsync --delete" wiped each other's files.
+  DEST="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror-$(basename "$ROOT")}"
 fi
 mkdir -p "$DEST"
 # CAPTURE_MIRROR=keep: reuse the copy as it is (saves the 4 s check; use in a batch of captures after one sync).
