@@ -34,32 +34,32 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Welt | HSR | 4 moves, voice, camera; polish hero | Model, own clips, cane, voice | Ready-made | Light attack text promises bounces that don't happen |  |
-| Archer | HSR (Fate crossover) | 4 moves, voice, camera; polish hero | Model, own clips, bow, voice | Ready-made | Basic and light share one clip |  |
-| Saber | HSR (Fate crossover) | 4 moves, voice; basic has no camera | Model, own clips, sword, voice | Ready-made | Light is one hit |  |
-| Mydei | HSR | 4 moves, voice, camera | Model, own clips, voice | Ready-made | Takes too much damage (fix under way) |  |
-| Phainon | HSR | 4 moves, voice; camera on 2 | Model, own clips, weapon, voice | Ready-made | No move sounds; developer notes as move text |  |
-| Gilgamesh | HSR (Fate crossover) | 4 moves, voice; camera on 1 | Model, own clips, weapon, voice | Ready-made | No move sounds; stand-in move names |  |
-| Acheron | HSR | Real kit in; no icon, voice or sounds | Model, own clips, weapon; no voice yet | Ready-made | Body parts bend or turn too far in some moves |  |
-| Kafka | HSR | Real kit in; no icon, voice or sounds | Model, own clips, weapon; no voice yet | Ready-made | Same; her damage shows before the big slash |  |
-| Himeko | HSR | Joined tonight; hit times being fixed; no voice | Model, own clips; her big cannon left out; no voice yet | Ready-made | Damage numbers out of time with some hits |  |
+| Welt | HSR | 4 moves, voice, camera; polish hero | Model, own clips, cane, voice | Ready-made | Light attack text promises bounces that don't happen | W |
+| Archer | HSR (Fate crossover) | 4 moves, voice, camera; polish hero | Model, own clips, bow, voice | Ready-made | Basic and light share one clip | W |
+| Saber | HSR (Fate crossover) | 4 moves, voice; basic has no camera | Model, own clips, sword, voice | Ready-made | Light is one hit | W |
+| Mydei | HSR | 4 moves, voice, camera | Model, own clips, voice | Ready-made | Takes too much damage (fix under way) | W |
+| Phainon | HSR | 4 moves, voice; camera on 2 | Model, own clips, weapon, voice | Ready-made | No move sounds; developer notes as move text | W |
+| Gilgamesh | HSR (Fate crossover) | 4 moves, voice; camera on 1 | Model, own clips, weapon, voice | Ready-made | No move sounds; stand-in move names | W |
+| Acheron | HSR | Real kit in; no icon, voice or sounds | Model, own clips, weapon; no voice yet | Ready-made | Body parts bend or turn too far in some moves | W |
+| Kafka | HSR | Real kit in; no icon, voice or sounds | Model, own clips, weapon; no voice yet | Ready-made | Same; her damage shows before the big slash | W |
+| Himeko | HSR | Joined tonight; hit times being fixed; no voice | Model, own clips; her big cannon left out; no voice yet | Ready-made | Damage numbers out of time with some hits | W |
 
 ### Other games and series
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Naruto (The Last) | Naruto Storm | Plays his own moves; no voice, sounds or camera | Model, own clips, icon | Ready-made | Reads as one flat orange shape |  |
-| Kurama | Naruto | Body and voice lines in; no moves yet (on hold) | Model, voice cuts; no move clips | Stitching | Every move must be built by hand |  |
-| Madara | Naruto | 4 moves, voice, camera; polish hero | Model, fan weapon, voice; hand-built and borrowed moves, some from a mod pack | Stitching | Light attack's fire not checked against the body |  |
-| Jotaro | JoJo | 4 moves and his Stand; voice on ultimate only | Model, Stand, hand-made moves. Real JoJo clips and costumes downloaded, not used | Some fitting | New clips not tried on his skeleton |  |
-| Alice | Genshin Impact | 4 moves, voice, camera; polish hero | Model, hand-made moves, voice | Stitching | Every new move is made by hand |  |
-| Mash | Fate/Grand Order | 4 moves, voice, camera, 4 skins | Model, shield, voice; hand-made and borrowed moves | Stitching | Never draws enemy attacks to herself |  |
-| Shirou | Fate | All moves, voice on ultimate, camera | Model, hand-made and borrowed moves, voice | Stitching | Basic and light have no spoken line |  |
-| Gintoki | Gintama | 4 moves, voice, camera | Model, voice; moves built from HSR clips | Stitching | No move sounds of his own; no assist or support skill |  |
-| Kiana | Honkai Impact | 4 very simple moves; no camera | Model, 3 looks, some voice; simple script-made moves | Stitching | Every move is a placeholder |  |
-| Raiden Mei | Honkai Impact | 1 of 4 moves is hers; no camera | Model, 3 looks, voice; free stock clips | Stitching | Better moves half done, not in the game |  |
-| Sonic | Sonic | Playable with 4 skins; moves are stand-ins | Model, recordings (not connected); no own moves | Stitching | Ultimate is weak; you set him to low priority |  |
-| Kenshiro | Fist of the North Star | Playable with borrowed moves; no voice or camera | Model, a better one downloaded; voice picked, not in | Stitching | Borrowed moves look wrong in places (joints, floor) |  |
+| Naruto (The Last) | Naruto Storm | Plays his own moves; no voice, sounds or camera | Model, own clips, icon | Ready-made | Reads as one flat orange shape | W/S (I don't really like his "The Last" look but I really love his shippuden EOS look which is basically him at the beginning of his final fight with Sasuke before losing the arm) |
+| Kurama | Naruto | Body and voice lines in; no moves yet (on hold) | Model, voice cuts; no move clips | Stitching | Every move must be built by hand | W |
+| Madara | Naruto | 4 moves, voice, camera; polish hero | Model, fan weapon, voice; hand-built and borrowed moves, some from a mod pack | Stitching | Light attack's fire not checked against the body | W |
+| Jotaro | JoJo | 4 moves and his Stand; voice on ultimate only | Model, Stand, hand-made moves. Real JoJo clips and costumes downloaded, not used | Some fitting | New clips not tried on his skeleton | W |
+| Alice | Genshin Impact | 4 moves, voice, camera; polish hero | Model, hand-made moves, voice | Stitching | Every new move is made by hand | S |
+| Mash | Fate/Grand Order | 4 moves, voice, camera, 4 skins | Model, shield, voice; hand-made and borrowed moves | Stitching | Never draws enemy attacks to herself | S |
+| Shirou | Fate | All moves, voice on ultimate, camera | Model, hand-made and borrowed moves, voice | Stitching | Basic and light have no spoken line | W |
+| Gintoki | Gintama | 4 moves, voice, camera | Model, voice; moves built from HSR clips | Stitching | No move sounds of his own; no assist or support skill | S |
+| Kiana | Honkai Impact | 4 very simple moves; no camera | Model, 3 looks, some voice; simple script-made moves | Stitching | Every move is a placeholder | W |
+| Raiden Mei | Honkai Impact | 1 of 4 moves is hers; no camera | Model, 3 looks, voice; free stock clips | Stitching | Better moves half done, not in the game | W |
+| Sonic | Sonic | Playable with 4 skins; moves are stand-ins | Model, recordings (not connected); no own moves | Stitching | Ultimate is weak; you set him to low priority | S |
+| Kenshiro | Fist of the North Star | Playable with borrowed moves; no voice or camera | Model, a better one downloaded; voice picked, not in | Stitching | Borrowed moves look wrong in places (joints, floor) | S |
 
 ## Being built now
 
@@ -85,40 +85,40 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Minato (Edo Tensei) | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known |  |
-| Hashirama | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known |  |
-| Iruka | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known |  |
-| Sasuke | Naruto Storm | Not started | Own clips; seems to have no body | not checked | Body may be missing from the pack |  |
-| Rin | Naruto Storm | Not started | Own clips; seems to have no body | not checked | Body may be missing from the pack |  |
+| Minato (Edo Tensei) | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known | W |
+| Hashirama | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known | W |
+| Iruka | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known | X |
+| Sasuke | Naruto Storm | Not started | Own clips; seems to have no body | not checked | Body may be missing from the pack | W |
+| Rin | Naruto Storm | Not started | Own clips; seems to have no body | not checked | Body may be missing from the pack | X |
 | Kushina | Naruto Storm | Skipped | Combo clips; no body model | From scratch | No body model | X |
-| Tobirama | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Hiruzen | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Tsunade | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Kakashi (teen) | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Kurenai | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Hanabi | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Danzo | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Konohamaru | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
-| Obito (teen) | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at |  |
+| Tobirama | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Hiruzen | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Tsunade | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | S |
+| Kakashi (teen) | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | S |
+| Kurenai | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Hanabi | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | S |
+| Danzo | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Konohamaru | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Obito (teen) | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | S |
 
 ### Honkai: Star Rail
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Blade | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit needs new battle rules |  |
-| Silver Wolf | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit needs new battle rules |  |
-| Blade, second version | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Silver Wolf, second version | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Anaxa | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Black Swan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Bronya | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Cyrene | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Feixiao | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Fu Xuan | HSR | Not started | In the installed game: model, own clips | Ready-made | none known |  |
-| Himeko, Nova form | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Jing Yuan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Rin Tohsaka | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules |  |
-| Lancer | HSR | Not started | In the installed game: model, own clips | Ready-made | none known |  |
+| Blade | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit needs new battle rules | S |
+| Silver Wolf | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit needs new battle rules | W |
+| Blade, second version | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | S |
+| Silver Wolf, second version | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Anaxa | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Black Swan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | S |
+| Bronya | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Cyrene | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Feixiao | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | S |
+| Fu Xuan | HSR | Not started | In the installed game: model, own clips | Ready-made | none known | W |
+| Himeko, Nova form | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Jing Yuan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Rin Tohsaka | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Lancer | HSR | Not started | In the installed game: model, own clips | Ready-made | none known | W |
 
 - "New battle rules" are things the game cannot do yet, such as "this enemy takes more damage". A stand-in works until they are built (`H56`).
 - HSR export gives models and clips only. Voices, icons and effects are a second step.
@@ -127,36 +127,36 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Jolyne with Stone Free | JoJo | Not started | Model, Stand, own clips | Some fitting | Waits for the Josuke test to prove the route |  |
-| DIO with The World | JoJo | Not started | Model, Stand, own clips | Some fitting | Same |  |
-| Giorno with Gold Experience | JoJo | Not started | Model, Stand, own clips | Some fitting | Same |  |
-| Joseph (young) | JoJo | Not started | Model, own clips; he has no Stand | Some fitting | Same |  |
+| Jolyne with Stone Free | JoJo | Not started | Model, Stand, own clips | Some fitting | Waits for the Josuke test to prove the route | W |
+| DIO with The World | JoJo | Not started | Model, Stand, own clips | Some fitting | Same | W |
+| Giorno with Gold Experience | JoJo | Not started | Model, Stand, own clips | Some fitting | Same | S |
+| Joseph (young) | JoJo | Not started | Model, own clips; he has no Stand | Some fitting | Same | S |
 
 ### Jujutsu Kaisen
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Gojo | Jujutsu Kaisen | Body test done | Model converts; no moves, no face movement | Stitching | No animations; colours partly missing |  |
-| Yuji Itadori | Jujutsu Kaisen | Not started | Model; a few tag-move clips we can't read yet | Stitching | Model not looked at |  |
-| Sukuna | Jujutsu Kaisen | Not started | Model; same | Stitching | Model not looked at |  |
-| Megumi | Jujutsu Kaisen | Not started | Model; same | Stitching | Model not looked at |  |
-| Toji | Jujutsu Kaisen | Not started | Model; same | Stitching | Model not looked at |  |
+| Gojo | Jujutsu Kaisen | Body test done | Model converts; no moves, no face movement | Stitching | No animations; colours partly missing | W |
+| Yuji Itadori | Jujutsu Kaisen | Not started | Model; a few tag-move clips we can't read yet | Stitching | Model not looked at | W |
+| Sukuna | Jujutsu Kaisen | Not started | Model; same | Stitching | Model not looked at | W |
+| Megumi | Jujutsu Kaisen | Not started | Model; same | Stitching | Model not looked at | S |
+| Toji | Jujutsu Kaisen | Not started | Model; same | Stitching | Model not looked at | W |
 
 ### Genshin Impact
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Raiden Shogun | Genshin Impact | First test half done (on hold) | Model, own clips taken out, voice cuts | Some fitting | Clips need a converter we still have to write |  |
-| La Signora | Genshin Impact | Planned, on hold | Model, voice cuts; no move clips | Stitching | Every move built by hand |  |
+| Raiden Shogun | Genshin Impact | First test half done (on hold) | Model, own clips taken out, voice cuts | Some fitting | Clips need a converter we still have to write | W |
+| La Signora | Genshin Impact | Planned, on hold | Model, voice cuts; no move clips | Stitching | Every move built by hand | W |
 
 ### Other downloads
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Endou | Inazuma Eleven | Not started | Model files; clips unknown | not checked | Nobody has opened them |  |
-| Gouenji (Axel Blaze) | Inazuma Eleven | Not started | One model file; clips unknown | not checked | Nobody has opened it |  |
-| Berserker (Heracles) | Fate | Not started | One model file; clips unknown | not checked | Nobody has opened it |  |
-| Muramasa | Fate/Grand Order | Not started | Pictures and a packed archive | not checked | No 3D model seen; archive not opened |  |
+| Endou | Inazuma Eleven | Not started | Model files; clips unknown | not checked | Nobody has opened them | W |
+| Gouenji (Axel Blaze) | Inazuma Eleven | Not started | One model file; clips unknown | not checked | Nobody has opened it | W |
+| Berserker (Heracles) | Fate | Not started | One model file; clips unknown | not checked | Nobody has opened it | W |
+| Muramasa | Fate/Grand Order | Not started | Pictures and a packed archive | not checked | No 3D model seen; archive not opened | W |
 
 ## Wished for, no files yet
 
@@ -166,43 +166,43 @@ The Genshin names are the ones you listed (`H11`). The game is installed, but no
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Albedo | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Alhaitham | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Arlecchino | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Bennett | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Candace | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Cyno | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Diluc | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Durin | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Eula | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Furina | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Hu Tao | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Kazuha | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Kaveh | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Klee | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Lisa | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Mavuika | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Nahida | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Navia | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Neuvillette | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Sethos | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Skirk | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Tartaglia | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Thoma | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Xiao | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Varka | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Yae Miko | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Zhongli | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Anastasya | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Mitya | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
-| Nicole | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter |  |
+| Albedo | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Alhaitham | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Arlecchino | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Bennett | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Candace | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Cyno | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Diluc | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Durin | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Eula | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Furina | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Hu Tao | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Kazuha | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Kaveh | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Klee | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Lisa | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Mavuika | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Nahida | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Navia | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Neuvillette | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Sethos | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Skirk | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Tartaglia | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Thoma | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Xiao | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Varka | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Yae Miko | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Zhongli | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Anastasya | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | W |
+| Mitya | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
+| Nicole | Genshin Impact | Not started | Nothing exported; game installed | not checked | Waits for the converter | S |
 
 ### Others
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Durga | Fate/Grand Order | Not started | A saved web page only | From scratch | No model |  |
-| Hiroto | Inazuma Eleven | Not started | An empty folder | From scratch | No model |  |
+| Durga | Fate/Grand Order | Not started | A saved web page only | From scratch | No model | S |
+| Hiroto | Inazuma Eleven | Not started | An empty folder | From scratch | No model | s |
 
 ## Cheapest wins
 
