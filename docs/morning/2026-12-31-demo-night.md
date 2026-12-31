@@ -34,6 +34,9 @@
 - **A way to bring in Genshin Impact heroes:** nine of Raiden Shogun's own animations are out of the game files (standing, three normal
   attacks, charged attack, skill and burst). She can't move in our game yet: turning those files into our format is the next step.
 - **Sheets of still pictures work again.** The tool that guards against heavy films took them for films and refused them.
+- **Kiana's own greatsword**, made from pictures of the game's sword. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\kiana_weapons\`. Her pistol is still the stand-in (question below). In a few moves the tip dips up to 19 cm into the ground for a moment.
+- **A check for impossibly bent arms and legs.** It found one fault we could see: Shirou's left knee in his light attack, 1 second in (`...\2026-12-31-demo\joint_check\shirou_light_knee.png`). Not repaired yet. List: `docs/research/results/35-joint-limits-today.md`.
+- **A way to open Jujutsu Kaisen mod files.** Gojo's body comes out whole (`...\2026-12-31-demo\jjk_gojo\gojo.png`); he is not in the game yet. His eye and hair pictures and his moves are not in the mod files, so he would need borrowed moves. Yuji, Sukuna, Megumi and Toji are in the same files.
 
 ## 3. Not good enough yet
 

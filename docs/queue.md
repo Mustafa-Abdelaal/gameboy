@@ -102,7 +102,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H20 The Naruto Storm route, proved on one hero | RUNNING (helper-13, second helper) | Sonnet | can start at once; the pack already plays in Blender. Details below |
 | H21 Storm heroes in bulk | READY | Sonnet | after H20. Details below |
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
-| H23 The Jujutsu Kaisen route, a trial on Gojo | RUNNING (helper-12) | Sonnet | can start at once; a new format. Details below |
+| H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
 | H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
 | H40 Real moves for heroes that have a body but only stock or borrowed moves | READY | Sonnet | after F8. Details below |
 
@@ -123,7 +123,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 |---|---|---|---|
 | P1 Kiana's placeholder sword and pistols replaced by real ones | FOR OWNER (greatsword joined 31 Dec; the pistol waits for the owner's download) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | RUNNING (helper-10), with U4b | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
-| P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | READY | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
+| P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | RUNNING run 1 (helper-12) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
 ### Details for the 31 December rows
 
