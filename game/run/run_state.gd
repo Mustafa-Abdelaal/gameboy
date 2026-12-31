@@ -345,7 +345,7 @@ func rank_stat_factor(rank: int) -> float:
 	return 1.0 + config.stat_bonus_per_rank * (rank - 1)
 
 
-## `hero`'s health, attack and defense at their rank, without the weapon: what a fight and the hub both use.
+## `hero`'s health, attack and defense at their rank, before the weapon is added (make_combatant adds it).
 func ranked_stats(hero: OwnedHero) -> Dictionary:
 	var row := config.row_for(hero.data.id)
 	var factor := rank_stat_factor(hero.rank)

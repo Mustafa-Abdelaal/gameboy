@@ -83,5 +83,5 @@ func load_dict(data: Dictionary) -> bool:
 		if _config.row_for(StringName(str(k))) == null:
 			return false
 	for k in counts:
-		counts[k] = clampi(int(data.get(k, 0)), 0, _config.pool_copies)
+		counts[k] = clampi(int(data.get(k, _config.pool_copies)), 0, _config.pool_copies)
 	return true

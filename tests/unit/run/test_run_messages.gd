@@ -41,15 +41,26 @@ func _texts(root: Node) -> String:
 	return "\n".join(out)
 
 
-func test_a_merged_hero_shows_the_numbers_a_fight_uses() -> void:
+func test_a_merged_hero_with_a_weapon_shows_the_numbers_a_fight_uses() -> void:
 	var run := _run()
 	var hero := OwnedHero.make(config.characters[0].character)
 	hero.rank = 2  # tune-ok: one merge
+	hero.weapon = OwnedWeapon.make(registry.all_of(&"WeaponData")[0])
 	var fight := run.make_combatant(hero, 0, Board.Zone.FRONT)
-	var ranked := run.ranked_stats(hero)
-	assert_int(ranked["max_hp"]).is_equal(fight.max_hp)
-	assert_int(ranked["attack"]).is_equal(fight.attack)
-	assert_int(ranked["max_hp"]).is_greater(config.row_for(hero.data.id).max_hp)
+	var hub := await _open("res://game/run_ui/team_hub.tscn", run)
+	var panel := hub.find_child("HeroPanel", true, false)
+	panel.call("show_hero", hero)
+	assert_str(_texts(panel)).contains("Health %d    Attack %d" % [fight.max_hp, fight.attack])
+	assert_int(fight.max_hp).is_greater(run.ranked_stats(hero)["max_hp"])
+
+
+func test_an_old_save_offers_a_hero_added_since() -> void:
+	var pool := CharacterPool.new(config)
+	var saved := pool.to_dict()
+	var added := config.characters[0].character.id
+	saved.erase(str(added))
+	assert_bool(pool.load_dict(saved)).is_true()
+	assert_int(pool.count(added)).is_equal(config.pool_copies)
 
 
 func test_the_hub_counts_stops_on_the_path_not_every_node() -> void:
