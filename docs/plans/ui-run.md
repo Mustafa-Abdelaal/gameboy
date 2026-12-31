@@ -5,7 +5,8 @@
 
 Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_screens\`. The names below are the file
 names. The heroes and enemies in them are often placeholders; that is being fixed elsewhere and is not
-judged here.
+judged here. The film is `walk_through_a_run.avi` (49 seconds) in the same folder. At 1280x720 the whole
+screen is shrunk evenly: nothing new is cut off, but the weapon cards' text gets very small.
 
 ## The one big difference
 
