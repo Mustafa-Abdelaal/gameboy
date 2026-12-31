@@ -1,0 +1,288 @@
+{
+ "silvermane_soldier": {
+  "name": "Silvermane Soldier",
+  "stats_from": "hollow_sentinel",
+  "class": "shielder",
+  "type": "physical",
+  "weak": [
+   "lightning",
+   "arcane",
+   "cosmic"
+  ],
+  "moves": {
+   "basic": "Halberd Cut",
+   "heavy": "Guard Breaker",
+   "special": "Rallying Charge"
+  }
+ },
+ "silvermane_gunner": {
+  "name": "Silvermane Cannoneer",
+  "stats_from": "bog_spitter",
+  "class": "archer",
+  "type": "magical",
+  "weak": [
+   "fire",
+   "lightning"
+  ],
+  "moves": {
+   "basic": "Shot",
+   "heavy": "Heavy Shell",
+   "special": "Volley"
+  }
+ },
+ "silvermane_lieutenant": {
+  "name": "Silvermane Lieutenant",
+  "stats_from": "hollow_sentinel",
+  "class": "lancer",
+  "type": "physical",
+  "weak": [
+   "lightning",
+   "fire"
+  ],
+  "moves": {
+   "basic": "Thrust",
+   "heavy": "Command Strike",
+   "special": "Advance"
+  }
+ },
+ "automaton_beetle": {
+  "name": "Automaton Beetle",
+  "stats_from": "mire_gnawer",
+  "class": "assassin",
+  "type": "physical",
+  "weak": [
+   "fire",
+   "light"
+  ],
+  "moves": {
+   "basic": "Claw",
+   "heavy": "Drill",
+   "special": "Overload"
+  }
+ },
+ "automaton_spider": {
+  "name": "Automaton Spider",
+  "stats_from": "mire_gnawer",
+  "class": "assassin",
+  "type": "physical",
+  "weak": [
+   "lightning",
+   "earth"
+  ],
+  "moves": {
+   "basic": "Stab",
+   "heavy": "Pounce",
+   "special": "Overload"
+  }
+ },
+ "aml_minion01": {
+  "name": "Voidranger: Eliminator",
+  "stats_from": "mire_gnawer",
+  "class": "rider",
+  "type": "physical",
+  "weak": [
+   "light",
+   "arcane"
+  ],
+  "moves": {
+   "basic": "Slash",
+   "heavy": "Rend",
+   "special": "Frenzy"
+  }
+ },
+ "sw_minion01": {
+  "name": "Mara Spawn",
+  "stats_from": "mire_gnawer",
+  "class": "assassin",
+  "type": "physical",
+  "weak": [
+   "fire",
+   "wind"
+  ],
+  "moves": {
+   "basic": "Gnaw",
+   "heavy": "Lunge",
+   "special": "Sting"
+  }
+ },
+ "claymore": {
+  "name": "Claymore Guard",
+  "stats_from": "hollow_sentinel",
+  "class": "berserker",
+  "type": "physical",
+  "weak": [
+   "ice",
+   "cosmic"
+  ],
+  "moves": {
+   "basic": "Cleave",
+   "heavy": "Great Cleave",
+   "special": "Whirl"
+  }
+ },
+ "lycan": {
+  "name": "Borisin Hunter",
+  "stats_from": "bog_spitter",
+  "class": "assassin",
+  "type": "physical",
+  "weak": [
+   "fire",
+   "light"
+  ],
+  "moves": {
+   "basic": "Rake",
+   "heavy": "Pounce",
+   "special": "Howl"
+  }
+ },
+ "dream_figure": {
+  "name": "Dreamland Figure",
+  "stats_from": "bog_spitter",
+  "class": "caster",
+  "type": "magical",
+  "weak": [
+   "arcane",
+   "wind"
+  ],
+  "moves": {
+   "basic": "Flick",
+   "heavy": "Burst",
+   "special": "Trick"
+  }
+ },
+ "xp_minion01": {
+  "name": "Stray Construct",
+  "stats_from": "mire_gnawer",
+  "class": "assassin",
+  "type": "physical",
+  "weak": [
+   "fire",
+   "ice"
+  ],
+  "moves": {
+   "basic": "Bite",
+   "heavy": "Ram",
+   "special": "Charge"
+  }
+ },
+ "snakeman": {
+  "name": "Snake Warrior",
+  "stats_from": "hollow_sentinel",
+  "class": "lancer",
+  "type": "physical",
+  "weak": [
+   "ice",
+   "earth"
+  ],
+  "moves": {
+   "basic": "Fang",
+   "heavy": "Coil Strike",
+   "special": "Venom"
+  }
+ },
+ "automaton_grizzly": {
+  "name": "Automaton Grizzly",
+  "stats_from": "marsh_brute",
+  "class": "rider",
+  "type": "physical",
+  "weak": [
+   "fire",
+   "ice",
+   "wind"
+  ],
+  "moves": {
+   "basic": "Claw Swing",
+   "heavy": "Crushing Blow",
+   "special": "Missile Burst"
+  }
+ },
+ "aml_elite01": {
+  "name": "Voidranger: Trampler",
+  "stats_from": "marsh_brute",
+  "class": "lancer",
+  "type": "physical",
+  "weak": [
+   "ice",
+   "wind",
+   "light"
+  ],
+  "moves": {
+   "basic": "Lance",
+   "heavy": "Trample",
+   "special": "Void Charge"
+  }
+ },
+ "lycan_king": {
+  "name": "Borisin Chieftain",
+  "stats_from": "marsh_brute",
+  "class": "berserker",
+  "type": "physical",
+  "weak": [
+   "fire",
+   "wind",
+   "light"
+  ],
+  "moves": {
+   "basic": "Maul",
+   "heavy": "Rending Leap",
+   "special": "Blood Howl"
+  }
+ },
+ "cocolia": {
+  "name": "Cocolia, Mother of Deception",
+  "stats_from": "hollow_tyrant",
+  "class": "caster",
+  "type": "magical",
+  "weak": [
+   "fire",
+   "lightning",
+   "wind"
+  ],
+  "moves": {
+   "basic": "Ice Lance",
+   "heavy": "Frost Judgement",
+   "special": "Eternal Winter"
+  },
+  "boss": true,
+  "huge": true,
+  "phase": "Mother of Deception"
+ },
+ "sam": {
+  "name": "SAM",
+  "stats_from": "hollow_tyrant",
+  "class": "berserker",
+  "type": "magical",
+  "weak": [
+   "ice",
+   "wind",
+   "cosmic"
+  ],
+  "moves": {
+   "basic": "Flame Strike",
+   "heavy": "Fire Dive",
+   "special": "Overload"
+  },
+  "boss": true,
+  "huge": true,
+  "phase": "Full Burn"
+ },
+ "aml_boss": {
+  "name": "Voidranger: Overlord",
+  "stats_from": "hollow_tyrant",
+  "class": "berserker",
+  "type": "physical",
+  "weak": [
+   "light",
+   "arcane",
+   "ice"
+  ],
+  "moves": {
+   "basic": "Cleave",
+   "heavy": "Ruin",
+   "special": "Cataclysm"
+  },
+  "boss": true,
+  "huge": true,
+  "phase": "Unbound"
+ }
+}
