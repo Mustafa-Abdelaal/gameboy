@@ -144,10 +144,7 @@ func _action_row() -> Control:
 ## What the fight just won gave: the gold, the weapon that dropped, and a drop lost to a full bag.
 func _fight_report() -> Control:
 	var lines := PackedStringArray(["Fight won: +%d gold" % state.last_fight_gold])
-	for w in state.last_weapon_drops:
-		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.class_label(w.data.weapon_class)])
-	for w in state.last_lost_drops:
-		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
+	lines.append_array(_drop_lines())
 	var report := _strip(_label("\n".join(lines), _cfg.hint_font_size))
 	report.name = "FightReport"
 	report.mouse_filter = Control.MOUSE_FILTER_IGNORE

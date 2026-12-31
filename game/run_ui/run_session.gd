@@ -52,13 +52,14 @@ static func clear() -> void:
 static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 	var registry := Content.registry
 	var config := registry.run_config()
-	var roster: Array = config.roster.duplicate()
+	var roster: Array = RosterGrid.offered(config.roster)
 	var heroes: Array = []
 	for id in squad_ids:
 		var character := registry.character(StringName(str(id)))
 		if character != null:
 			heroes.append(character)
 	state = RunState.new(config, registry.balance(), roster, registry.upgrades(), difficulty_id, randi(), heroes)
+	state.ended.connect(_on_run_ended)
 	if auto:  # smoke test: a stronger start so it gets past a few fights
 		state.gold = 500  # tune-ok
 		for hero in state.owned:
@@ -79,7 +80,18 @@ static func resume() -> bool:
 		push_warning("Run save could not be restored (missing content or damaged file); discarded.")
 		SaveStore.delete_run()
 		return false
+	state.ended.connect(_on_run_ended)
 	return true
+
+
+## At the moment a run ends, whichever screen is up: its save goes (so it is never offered as Continue,
+## even when the battle's result panel leads straight to the menu) and a win unlocks the next difficulty.
+static func _on_run_ended(won: bool, difficulty_id: StringName) -> void:
+	if not auto and not is_demo():
+		SaveStore.delete_run()
+	if won:
+		get_profile().record_win(difficulty_id)
+		save_profile()
 
 
 ## The scene to show after resuming: an open reward node (or one whose item shop you are in), else the map.

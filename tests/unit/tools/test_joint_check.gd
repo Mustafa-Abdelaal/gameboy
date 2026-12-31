@@ -30,9 +30,14 @@ func _bend(runner: RefCounted, human: String, axis: Vector3, degrees: float, ani
 
 func _joints(faults: Array) -> Dictionary:
 	var out := {}
-	for f: Dictionary in faults:
+	for f: Dictionary in _angles(faults):
 		out[f["joint"]] = f
 	return out
+
+
+## The faults of the joint check alone (the runner also reports what is inside the body).
+func _angles(faults: Array) -> Array:
+	return faults.filter(func(f: Dictionary) -> bool: return not f.has("check"))
 
 
 func test_the_rest_pose_has_no_fault() -> void:

@@ -5,6 +5,8 @@ extends Control
 
 var state: RunState
 var _root: VBoxContainer
+## How this screen goes to another (tests replace it).
+var _fade_to: Callable = func(path: String) -> void: UiNav.go(get_tree(), path)
 
 
 func _ready() -> void:
@@ -26,6 +28,7 @@ func _ready() -> void:
 		UiNav.go.call_deferred(get_tree(), RunSession.MENU_SCENE)
 		return
 	_build()
+	add_child(FocusKeeper.new())
 	if RunSession.auto:
 		_auto_wait.call_deferred()
 
@@ -51,18 +54,29 @@ func _auto_step() -> void:
 
 
 func _go(path: String) -> void:
-	UiNav.go.call_deferred(get_tree(), path)
+	_fade_to.call_deferred(path)
 
 
-## Override: the scene Escape goes back to ("" = Escape does nothing).
+## Override: the scene Back (Escape, gamepad B) goes to ("" = see _on_back).
 func _back_scene() -> String:
 	return ""
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not _back_scene().is_empty():
+	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		_on_back()
+
+
+## What Back does. A screen with no scene behind it presses its own "Quit" button (the hub's Save and quit).
+func _on_back() -> void:
+	if not _back_scene().is_empty():
+		AudioHub.play(get_tree(), &"ui_back")
 		_go(_back_scene())
+		return
+	var leave := find_child("Quit", true, false) as Button
+	if leave != null:
+		leave.pressed.emit()
 
 
 func _label(text: String, size: int = 28, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:  # tune-ok
@@ -83,6 +97,16 @@ func _button(text: String, size: int = 28, min_size := Vector2(0, 64)) -> Button
 	b.custom_minimum_size = min_size
 	b.add_theme_font_size_override("font_size", maxi(size - 4, 20))  # tune-ok: buttons read a bit smaller than headings
 	return b
+
+
+## One of MenuGlyph's drawn pictures, `side` pixels, in `color`.
+func _picture(shape: String, side: int, color: Color) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.texture = MenuGlyph.texture(shape, side)
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.modulate = color
+	return picture
 
 
 ## A heading in the shared title lettering.
@@ -108,9 +132,53 @@ func _top_bar() -> Control:
 	bar.add_theme_constant_override("separation", 40)  # tune-ok
 	bar.add_child(_label("Gold: %d" % state.gold, 32))  # tune-ok
 	bar.add_child(_label("Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()], 32))  # tune-ok
-	var squad := _label("Squad: " + ",  ".join(state.owned.map(RunSession.hero_text)), 24)  # tune-ok
+	var squad := HFlowContainer.new()  # a full board and bench wraps to a second row
 	squad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	squad.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	squad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	squad.alignment = FlowContainer.ALIGNMENT_END
+	for hero in state.owned:
+		squad.add_child(_face(hero, Content.registry.hub_presentation().top_face_size))
 	bar.add_child(squad)
 	return _strip(bar)
+
+
+## A hero as a face with rank dots under it; with a `name_width` also the name, shortened to fit.
+func _face(hero: OwnedHero, side: float, name_width := 0.0) -> Control:
+	var cfg := Content.registry.hub_presentation()
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	var icon := CharacterIcon.make(hero.data, side)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(icon)
+	if name_width > 0.0:
+		var who := _label(hero.data.display_name, cfg.card_small_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+		who.custom_minimum_size.x = name_width
+		who.clip_text = true
+		who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		box.add_child(who)
+	var dots := _label(HubCard.pips(hero.rank, state.config.max_rank), cfg.hint_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+	dots.add_theme_color_override("font_color", cfg.gold_color)
+	box.add_child(dots)
+	return box
+
+
+## One line for each weapon the last won fight dropped, and for each one a full bag lost.
+func _drop_lines() -> PackedStringArray:
+	var lines := PackedStringArray()
+	for w in state.last_weapon_drops:
+		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.class_label(w.data.weapon_class)])
+	for w in state.last_lost_drops:
+		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
+	return lines
+
+
+## Counts `label` up from nothing to `to`, ticking. `format` holds one %d.
+func _count_up(label: Label, format: String, to: int) -> void:
+	var cfg := Content.registry.hub_presentation()
+	var shown := [0]
+	label.text = format % 0
+	label.create_tween().tween_method(func(value: float) -> void:
+		if roundi(value) == shown[0]:
+			return
+		shown[0] = roundi(value)
+		label.text = format % shown[0]
+		AudioHub.play(get_tree(), cfg.count_up_sound), 0.0, float(to), cfg.count_up_seconds)

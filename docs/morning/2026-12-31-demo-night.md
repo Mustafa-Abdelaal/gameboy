@@ -13,9 +13,16 @@
   differently for each attack, as in Star Rail. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\ready_poses\`. The pink
   capsules in two of them are the game's blood drips (the hero is bleeding there); they are too big and too pink, and a helper is fixing that.
   No film was made of the change from one pose to the other. Known fault: Archer's head bends far down for a moment on the way.
+- **Madara's light attack, with and without moving cloth** (1 minute). The game moves hair and cloth with "springs": small calculations that make
+  them lag behind the body. Without: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\madara_cloth\light_springs_off.mp4`. With:
+  `F:\Projects\gameboy\reports\morning\2026-12-31\madara_cloth_after2.mp4`, from about 18 seconds. The whole move in a battle:
+  `F:\Projects\gameboy\reports\morning\2026-12-31\madara_light_in_battle.mp4`. Judge: do the hair and robe look alive, or do they distract?
 
 ## 2. Joined the game
 
+- **The end of a run now has proper screens.** After a fight you see the gold you won and, when an item shop opens, what it sells. After the
+  last fight you see how far you got, your team, your gold and your weapons, with buttons for a new run and the main menu. Pictures:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_end\`. Not tried with a real gamepad.
 - **Bringing in a Star Rail hero now keeps everything the hero comes with:** every animation file, and every camera movement the game
   ships for them. Before, story animations and cameras were left behind. Archer has 97 animation files and 4 cameras, Welt has 84 and 1;
   the lists are in `pipeline/archer/clips_all.md` and `pipeline/welt/clips_all.md`. No move looks different yet: the cameras are ready
@@ -49,11 +56,27 @@
 - **A search page for every animation we have:** 3,718 clips from all heroes and packs, 2,034 of them with small pictures. Open
   `F:\Projects\gameboy\reports\clip_index\index.html` and type words like "hook punch". Helpers use it to find real moves for heroes who only
   have borrowed ones; Kenshiro and Sonic are first. Nobody has opened the page in a real browser yet.
+- **Moving between screens is quicker:** a new run starts in two presses (Run, then "Start now"). Escape, or B on a gamepad, goes back
+  one screen everywhere, and the button you left from is still highlighted. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\navigation\`.
+- **One Filter button in the Collection and on team select**, in place of about 20 small icons. It opens a panel where you pick element or role. Heroes
+  that have no body yet are no longer offered in any menu, so no mannequin shows up. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\filter_button\collection\`.
+- **Picking your squad and the run's length** each have a proper screen now: hero portraits on one side, the highlighted hero large in 3D with their
+  moves, and your picks. Not tried with a gamepad yet. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_squad\` (Long looks open in the
+  1920 picture because of old test data; in the game it unlocks after wins).
+- **A check that warns when a hand, forearm or weapon sinks into the hero's own body or clothes.** On today's four golden heroes: Alice's hand sinks 6 to
+  8 cm into her hip ornament in most moves (being repaired), Welt's left hand vanishes into his coat in four clips that come from his own game,
+  Madara's fan handle runs into his hip armour in one waiting clip, Archer has nothing. Weak below 7 cm and on loose clothes. Pictures, red dot = deepest
+  point: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\inside_body\`.
 
 ## 3. Not good enough yet
 
 - **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
   black. Not in the game; his helper is looking for the cause.
+
+- **Kenshiro's four new moves** play in a battle, but only the light attack (three kicks) reads well. The heavy lands beside the enemy, and
+  he is cut off at the bottom of the picture on the way back. The ultimate shows one hit from far away instead of a storm of punches. The
+  joint check also finds a twisted back and a knee bending backwards. Not in the game; a second round follows after the weekly reset.
+  Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\kenshiro\`
 
 ## 4. Questions
 
@@ -77,6 +100,16 @@
    - https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 : a plain pistol.
 
    Without the download she keeps the stand-in pistol. Her greatsword is being made in Blender now.
+
+4. **May I save Acheron and Kafka in git?** Both are Honkai: Star Rail heroes, and their files are nearly finished in the work folder
+   `~/gameboy-work/helper-2`. The automatic safety check refused the helper's save command, because it added every changed file at once and
+   put back an older copy of `pipeline/board.json` (the import tool's progress list). With your yes I save the two heroes' files by name and
+   put that progress list back as it was. My pick: yes. Without an answer nothing is lost, but the two heroes stay out of the game.
+
+5. **Should the GitHub repository be public?** Our notes call this a private project, but a line in Claude Code's own log lists the
+   repository `Mustafa-Abdelaal/gameboy` as public, which would mean anyone can see and download it. I couldn't confirm it from here.
+   To check (1 minute): open the repository on GitHub, then Settings, General, and "Change repository visibility" at the bottom.
+   My pick: private. Without an answer I change nothing and keep pushing as usual.
 
 ## 5. Lines about to run dry
 
