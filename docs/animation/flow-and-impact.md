@@ -82,6 +82,11 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Alice, hand in the hip ornament and braids like wings (31 December)
+- The idle was clean; the fault was the "same" arm pose typed by hand into the move recipes. `pipeline/alice/arm_off_hip.gd` moves only the frames that are too deep (at most 6 cm, eased over 0.15 s), wrist bend unchanged. Run it again after rebuilding one of her moves.
+- Turning the forearm while keeping the hand's angle bends the wrist (61 degrees on her light). Let the hand go with the forearm.
+- Long hair that sticks out standing: the springs' stiffness holds the model's own shape. Lower it and raise gravity (braids: 2.2 / 0.12 to 1.0 / 1.3; they went from 30 to 10 degrees off straight down, and swing less).
+
 ### Welt and Archer, run-in entrance (30 December)
 - The stock jog is really a fast run (about 5 m/s, feet on the floor for 0.1 s, hips bobbing 23 cm). For a calm hero take only the upper body, a third of the bob and the leg shapes; plan the footsteps from your own speed (`pipeline/welt/run_in.json`).
 - Feet do not slide when each planted foot is pinned to one floor spot and the leg is solved to reach it (`pipeline/welt/run_in.gd`, 0.4 cm at most).
@@ -293,3 +298,11 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Put ours beside the reference at matching moments, not equal seconds** (`pipeline/welt/ultimate/sheet.py pair`). It showed at once what the single sheets hid: colours too pale, arena too bright, camera too far away at the end.
 
 - **Star Rail map clips (`Adv_Ani_*`), 30 December.** `Run` and `RunStop_L/R` hold no body motion in our exports (hair, coat and face only; checked on Welt and Archer). `Idle_Show` does hold the body, but importing it today keys the extra bones' positions in the wrong axes (bent thin limbs, a beam out of the head): drop every position and scale track except the hips' (`pipeline/welt/victory_clip.gd`).
+
+**Sonic's moves from a fan game, 31 December.** Table: `pipeline/sonic/moves_h40.md`.
+- **Clips from a creature with the same body beat human clips.** Human clips on Sonic's short body gave knees and elbows bending backwards. A Sonic-style rig's own animations did not.
+- **Old Blitz3D `.b3d` model files can hold animations.** The `SEQS` chunks are named ranges on one long timeline (`pipeline/sonic/h40/b3d_sequences.md`). Clips of 0.3 s are too short for a move: chain several in the converter (`h40/moves.json`).
+- **Choose clips from a stick-figure sheet first.** A plain Python script that draws the bones of each range costs seconds and no Godot.
+- **Run the joint check straight after the import, before wiring.** A clip chained before the import counts as "the game's own", so it only warns: read the warnings, don't count FAILs alone. A clip joined after the import (`joins.json`) counts as ours, so twists that came from the source fail.
+- **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
+- **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.

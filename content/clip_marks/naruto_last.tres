@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_rj5n6"]
+
+[resource]
+script = ExtResource("1_rj5n6")
+id = &"naruto_last"
+character_id = &"naruto_last"
+marks = {
+"imported/Basic": PackedFloat32Array(0.183),
+"imported/Heavy": PackedFloat32Array(0.167, 0.567, 1.433),
+"imported/Light": PackedFloat32Array(0.183, 0.583),
+"imported/Ultimate": PackedFloat32Array(0.817, 2.467)
+}
+extra_hit_gap = 0.12

@@ -2,6 +2,7 @@
 """Shadow and Super Shadow from the Sonic World DX .b3d files to the two skins of Sonic (M17).
 
     python3 -I pipeline/sonic/shadow_b3d.py <folder with model.b3d, super.b3d and the textures> [--report]
+    python3 -I pipeline/sonic/shadow_b3d.py <that folder> --anims <out.glb> h40/moves.json   (moves of super.b3d, H40)
 
 Writes for each look, under assets/characters/sonic/skins/<look>_real/: the .glb (skeleton with blue Sonic's bone
 names, so his bone map and every one of his clips fit), its .import file, the model scene, the colour pictures, the
@@ -205,7 +206,63 @@ def read(source):
     return m, nodes, world, mesh, weights
 
 
-def build(look, folder):
+def key_at(keys, frames, frame, what):
+    """The key value at `frame`: the keys on both sides of it, mixed."""
+    if frame in frames:
+        return keys[frame][what]
+    before = [f for f in frames if f < frame]
+    after = [f for f in frames if f > frame]
+    a, b = (before or after)[-1 if before else 0], (after or before)[0 if after else -1]
+    u = (frame - a) / (b - a) if b != a else 0.0
+    va, vb = keys[a][what], keys[b][what]
+    if what == "rot" and sum(x * y for x, y in zip(va, vb)) < 0:
+        vb = [-x for x in vb]
+    mixed = [x + (y - x) * u for x, y in zip(va, vb)]
+    if what == "rot":
+        size = math.sqrt(sum(x * x for x in mixed)) or 1.0
+        mixed = [x / size for x in mixed]
+    return mixed
+
+
+def world_at(nodes, frame):
+    """World matrices of every node at one frame of the file's single timeline."""
+    world = []
+    for n in nodes:
+        posed = dict(n)
+        for what in ("pos", "rot"):
+            frames = sorted(f for f, k in n.get("values", {}).items() if what in k)
+            if frames:
+                posed[what] = key_at(n["values"], frames, frame, what)
+        world.append(local(posed) if n["parent"] < 0 else mul(world[n["parent"]], local(posed)))
+    return world
+
+
+def bone_places(nodes, world, mirror, move):
+    """(rotation 3x3, place) of every node, world, without scale, in the .glb's axes and size."""
+    bones = []
+    for w in world:
+        cols = [[w[r][c] for r in range(3)] for c in range(3)]
+        cols = [[v / math.sqrt(sum(x * x for x in col)) for v in col] for col in cols]
+        rot = [[mirror[r] * cols[c][r] * mirror[c] for c in range(3)] for r in range(3)]
+        bones.append((rot, move([w[r][3] for r in range(3)])))
+    return bones
+
+
+def node_local(nodes, bones, i):
+    """(translation, rotation) of node i inside its parent. Node 0 holds the mesh and is left out."""
+    rot, place = bones[i]
+    parent = nodes[i]["parent"]
+    if parent > 0:
+        prot, pplace = bones[parent]
+        d = [place[j] - pplace[j] for j in range(3)]
+        place = [sum(prot[r][c] * d[r] for r in range(3)) for c in range(3)]
+        rot = [[sum(prot[x][r] * rot[x][c] for x in range(3)) for c in range(3)] for r in range(3)]
+    return place, quat(rot)
+
+
+def build(look, folder, anims=None, anim_path=None):
+    """The skin files of one look. With `anims` [(name, [(seconds, frame)])] instead: only one .glb at `anim_path`
+    holding the skeleton, the mesh without pictures and those animations."""
     source, parts = LOOKS[look]
     m, nodes, world, mesh, weights = read(os.path.join(folder, source))
     names = [NAMES.get(n["name"], n["name"].replace("MouthReference_L", "MouthReference")) for n in nodes]
@@ -237,12 +294,7 @@ def build(look, folder):
     for v in nose:
         pos[v][2] -= push
 
-    bones = []  # (rotation 3x3, place), world, without scale
-    for i, w in enumerate(world):
-        cols = [[w[r][c] for r in range(3)] for c in range(3)]
-        cols = [[v / math.sqrt(sum(x * x for x in col)) for v in col] for col in cols]
-        rot = [[mirror[r] * cols[c][r] * mirror[c] for c in range(3)] for r in range(3)]
-        bones.append((rot, move([w[r][3] for r in range(3)])))
+    bones = bone_places(nodes, world, mirror, move)
 
     normals = {v: [0.0, 0.0, 0.0] for v in used}
     shared = {}  # seam copies of a vertex share their normal
@@ -269,10 +321,11 @@ def build(look, folder):
             tris[:] = [(a, c, b) for a, b, c in tris]
 
     dest = os.path.join(ROOT, "assets", "characters", "sonic", "skins", look + "_real")
-    os.makedirs(dest, exist_ok=True)
+    if anims is None:
+        os.makedirs(dest, exist_ok=True)
     stem = "sonic_%s_real" % look
     pictures = {}
-    for part in faces:
+    for part in ([] if anims else faces):
         path = os.path.join(dest, "%s_%s.png" % (stem, part))
         if part in FLAT:
             pictures[part] = write_png(path, 4, 4, bytearray(FLAT[part]) * 16)
@@ -299,14 +352,8 @@ def build(look, folder):
     n_nodes = len(nodes) - 1  # node 0 is the mesh holder; bones are nodes 1.. -> gltf 0..
     gl = []
     for i in range(1, len(nodes)):
-        rot, place = bones[i]
-        parent = nodes[i]["parent"]
-        if parent > 0:
-            prot, pplace = bones[parent]
-            d = [place[j] - pplace[j] for j in range(3)]
-            place = [sum(prot[r][c] * d[r] for r in range(3)) for c in range(3)]
-            rot = [[sum(prot[x][r] * rot[x][c] for x in range(3)) for c in range(3)] for r in range(3)]
-        node = {"name": names[i], "translation": place, "rotation": quat(rot)}
+        place, turn = node_local(nodes, bones, i)
+        node = {"name": names[i], "translation": place, "rotation": turn}
         kids = [j - 1 for j, n in enumerate(nodes) if n["parent"] == i]
         if kids:
             node["children"] = kids
@@ -334,6 +381,9 @@ def build(look, folder):
                                  for v in ids], "VEC4")}
         index = accessor(b"".join(struct.pack("<3H", *(new[v] for v in t)) for t in tris), 5123, "SCALAR",
                          len(tris) * 3)
+        if anims:
+            primitives.append({"attributes": attributes, "indices": index})
+            continue
         while len(blob) % 4:
             blob.append(0)
         views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(pictures[part])})
@@ -353,10 +403,29 @@ def build(look, folder):
          "skins": [{"joints": list(range(n_nodes)), "inverseBindMatrices": ibm, "skeleton": 0}],
          "materials": materials, "textures": textures, "images": images, "accessors": accessors,
          "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
+    if anims:
+        del g["materials"], g["textures"], g["images"]
+        g["animations"] = []
+        for name, keys in anims:
+            frames = [f for _, f in keys]
+            poses = [bone_places(nodes, world_at(nodes, f), mirror, move) for f in frames]
+            times = accessor(b"".join(struct.pack("<f", t) for t, _ in keys), 5126, "SCALAR",
+                             len(keys), min=[0.0], max=[keys[-1][0]])
+            samplers, channels = [], []
+            for i in range(1, len(nodes)):
+                track = [node_local(nodes, p, i) for p in poses]
+                for t in range(1, len(track)):  # keep each turn on the short way
+                    if sum(x * y for x, y in zip(track[t - 1][1], track[t][1])) < 0:
+                        track[t] = (track[t][0], [-x for x in track[t][1]])
+                for path, column, kind in (("translation", 0, "VEC3"), ("rotation", 1, "VEC4")):
+                    samplers.append({"input": times, "output": floats([row[column] for row in track], kind)})
+                    channels.append({"sampler": len(samplers) - 1, "target": {"node": i - 1, "path": path}})
+            g["animations"].append({"name": name, "samplers": samplers, "channels": channels})
+        g["buffers"] = [{"byteLength": len(blob)}]
     text = json.dumps(g, separators=(",", ":")).encode()
     text += b" " * (-len(text) % 4)
     blob += b"\0" * (-len(blob) % 4)
-    glb = os.path.join(dest, stem + ".glb")
+    glb = anim_path or os.path.join(dest, stem + ".glb")
     with open(glb, "wb") as f:
         f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(blob)))
         f.write(struct.pack("<I4s", len(text), b"JSON") + text)
@@ -373,7 +442,8 @@ def build(look, folder):
     print("  Hand_L x %.3f, Toe_L z - Foot_L z %.3f, nose pushed %.3f, mean bone distance %.3f"
           % (bones[at["handL"]][1][0], bones[at["toeL"]][1][2] - bones[at["footL"]][1][2], push,
              sum(math.dist(pos[v], bones[weights[v][0][1]][1]) for v in used) / len(used)))
-    project_files(look, dest, stem, glb, mesh_name, list(faces))
+    if anims is None:
+        project_files(look, dest, stem, glb, mesh_name, list(faces))
 
 
 def project_files(look, dest, stem, glb, mesh_name, parts):
@@ -427,7 +497,46 @@ def project_files(look, dest, stem, glb, mesh_name, parts):
         f.write("\n".join(head) + "\n\n" + "\n\n".join(subs) + "\n\n" + "\n".join(body) + "\n")
 
 
+def sequences(path):
+    """(frames a second, {name: (first, last)}) from the file's ANIM and SEQS blocks."""
+    d = open(path, "rb").read()
+    fps = struct.unpack_from("<f", d, d.index(b"ANIM\x0c\0\0\0") + 16)[0]
+    found, at = {}, d.find(b"SEQS")
+    while at >= 0:
+        end = d.index(b"\0", at + 8)
+        found[d[at + 8:end].decode("latin1")] = struct.unpack_from("<2i", d, end + 1)
+        at = d.find(b"SEQS", end)
+    return fps, found
+
+
+def chains(spec, fps, seqs):
+    """h40/moves.json -> [(clip name, [(seconds, frame)])]; prints each clip's length and hit times."""
+    out = []
+    for name, clip in spec["clips"].items():
+        keys, starts, at = [], [], 0.0
+        for seq, speed, hold in clip["parts"]:
+            first, last = seqs[seq]
+            at += spec["gap"] if keys else 0.0
+            starts.append((at, speed))
+            keys += [(at + (f - first) / fps / speed, f) for f in range(first, last + 1)]
+            at = keys[-1][0]
+            if hold:
+                at += hold
+                keys.append((at, last))
+        hits = [round(starts[i][0] + t / starts[i][1], 2) for i, t in clip.get("hits", [])]
+        print("  %-24s %.2f s  hits %s" % (name, at, hits))
+        out.append((name, keys))
+    return out
+
+
 if __name__ == "__main__":
     src_folder = os.path.abspath(sys.argv[1])
+    if "--anims" in sys.argv:  # --anims out.glb moves.json
+        at = sys.argv.index("--anims")
+        with open(sys.argv[at + 2]) as f:
+            spec = json.load(f)
+        clips = chains(spec, *sequences(os.path.join(src_folder, LOOKS["supershadow"][0])))
+        build("supershadow", src_folder, clips, os.path.abspath(sys.argv[at + 1]))
+        sys.exit(0)
     for name in LOOKS:
         build(name, src_folder)

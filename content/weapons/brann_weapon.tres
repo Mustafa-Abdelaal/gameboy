@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1")
 id = &"brann_weapon"
-display_name = "Oakbreaker (placeholder)"
+display_name = "Oakbreaker"
 description = "The signature weapon of Brann. Class: sword."
 weapon_class = &"sword"
 rarity = 1

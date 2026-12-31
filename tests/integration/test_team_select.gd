@@ -374,7 +374,7 @@ func test_the_full_squad_stands_together_and_the_second_can_be_swapped() -> void
 	assert_object(_focus()).is_same(_start())
 
 
-func test_heroes_without_a_body_are_hidden_in_developer_mode_too() -> void:
+func test_heroes_without_a_body_or_moves_are_hidden_in_developer_mode_too() -> void:
 	var was := AnimationMapStore.developer_mode()
 	AnimationMapStore.set_developer_mode(true)
 	_open()

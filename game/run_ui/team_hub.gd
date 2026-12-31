@@ -27,6 +27,9 @@ var _sel_place := -1  # RunTeam.Place of the selected hero, -1 = nothing selecte
 var _sel_index := -1
 var _dragging := false
 var _ranks: Dictionary = {}  # character id -> best rank owned, to notice merges
+var _panel: HubHeroPanel
+var _looked: OwnedHero  # the hero under the mouse or the keyboard highlight
+var _gold_tween: Tween
 
 
 func _build() -> void:
@@ -43,10 +46,21 @@ func _build() -> void:
 	_root.add_child(map)
 	map.setup(state, _cfg)
 	map.node_chosen.connect(_on_node_chosen)
+	var middle := HBoxContainer.new()
+	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	middle.add_theme_constant_override("separation", _cfg.section_gap)
+	_root.add_child(middle)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", _cfg.section_gap)
+	middle.add_child(left)
+	_panel = HubHeroPanel.new()
+	middle.add_child(_panel)
+	_panel.setup(state, _cfg)
 	var stage := Control.new()
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stage.custom_minimum_size = Vector2(0, 200)  # tune-ok: layout floor
-	_root.add_child(stage)
+	left.add_child(stage)
 	_board = HubBoardView.new()
 	_board.set_anchors_preset(Control.PRESET_FULL_RECT)
 	stage.add_child(_board)
@@ -54,9 +68,8 @@ func _build() -> void:
 	_board.slot_clicked.connect(func(i: int) -> void: _on_slot(RunTeam.Place.BOARD, i))
 	_board.drag_from = func(i: int) -> Variant: return _start_drag(RunTeam.Place.BOARD, i)
 	_board.dropped.connect(func(data: Variant, i: int) -> void: _drop_on(data, RunTeam.Place.BOARD, i))
+	_board.looked_at.connect(func(i: int) -> void: _look(RunTeam.Place.BOARD, i))
 	_message = _label("", _cfg.message_font_size, HORIZONTAL_ALIGNMENT_CENTER)
-	_message.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_message.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_message.add_theme_color_override("font_color", _cfg.gold_color)
 	_message.add_theme_color_override("font_outline_color", Color.BLACK)
 	_message.add_theme_constant_override("outline_size", 10)  # tune-ok: look only
@@ -66,9 +79,7 @@ func _build() -> void:
 	if OS.get_cmdline_user_args().has("--hubreport"):  # screenshots: the hub as after a won fight that dropped a weapon
 		state.call("_drop_weapons")
 		state.last_fight_gold = state.gold
-	if state.last_fight_gold > 0:
-		stage.add_child(_fight_report())
-	_root.add_child(_action_row())
+	left.add_child(_action_row())
 	_bench_row = HBoxContainer.new()
 	_bench_row.add_theme_constant_override("separation", 8)  # tune-ok: look only
 	_root.add_child(_bench_row)
@@ -127,10 +138,15 @@ func _top_bar_row() -> Control:
 func _action_row() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 20)  # tune-ok: look only
-	var hint := _label("Merging: %d copies of the same character at the same rank (bench or board) make one copy of the next rank." % state.config.merge_copies, _cfg.hint_font_size)
-	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
+	var hint: Control
+	if state.last_fight_gold > 0:
+		hint = _fight_report()
+	else:
+		var merging := _label("Merging: %d copies of the same character at the same rank (bench or board) make one copy of the next rank." % state.config.merge_copies, _cfg.hint_font_size)
+		merging.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))  # tune-ok: look only
+		merging.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hint = merging
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(hint)
 	_selection_text = _label("", _cfg.hint_font_size)
 	row.add_child(_selection_text)
@@ -154,6 +170,8 @@ func _fight_report() -> Control:
 # --- showing the run ---------------------------------------------------------------------------
 
 func _refresh() -> void:
+	if _gold_tween != null:
+		_gold_tween.kill()
 	_gold.text = "Gold: %d" % state.gold
 	_cleared.text = "Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()]
 	_rebuild_bench()
@@ -177,13 +195,14 @@ func _show_selection() -> void:
 			var swap_back_ok := other == null or _sel_place != RunTeam.Place.BOARD or board.can_place(other.data, _sel_index)
 			if board.can_place(selected.data, i) and swap_back_ok:
 				valid.append(i)
-	_board.set_highlight(_sel_index if _sel_place == RunTeam.Place.BOARD else -1, valid)
+	_board.set_highlight(_sel_index if _sel_place == RunTeam.Place.BOARD else -1, valid, selected != null)
+	_show_panel()
 	if selected == null:
-		_selection_text.text = "Drag a character, or pick it and then a slot, to move it"
+		_selection_text.text = "Drag, or pick and place"
 		_sell.text = "Sell"
 		_sell.disabled = true
 	else:
-		_selection_text.text = "%s selected" % RunSession.hero_text(selected)
+		_selection_text.text = "%s picked up" % selected.data.display_name
 		_sell.text = "Sell for %d gold" % state.sell_value(selected)
 		_sell.disabled = state.all_heroes().size() <= 1
 		if _sell.disabled:
@@ -191,7 +210,8 @@ func _show_selection() -> void:
 
 
 func _rebuild_bench() -> void:
-	var focused := _bench_cards.find(get_viewport().gui_get_focus_owner())
+	var owner := get_viewport().gui_get_focus_owner()
+	var focused := _bench_cards.find(owner) if owner is HubCard else -1
 	for c in _bench_row.get_children():
 		_bench_row.remove_child(c)
 		c.queue_free()
@@ -199,7 +219,13 @@ func _rebuild_bench() -> void:
 	var bench := state.team.bench
 	for i in bench.slots.size():
 		var hero := bench.slots[i]
-		var card := HubCard.make(_cfg, _cfg.bench_card_size, hero.data if hero != null else null, hero.rank if hero != null else 0, _bench_lines(hero), state.config.max_rank)
+		var card := HubCard.make(_cfg, _cfg.bench_card_size, hero.data if hero != null else null, hero.rank if hero != null else 0, [] if hero != null else ["Empty"], state.config.max_rank)
+		if hero != null:
+			_mark_card(card, hero)
+		card.focus_entered.connect(_look.bind(RunTeam.Place.BENCH, i))
+		card.mouse_entered.connect(_look.bind(RunTeam.Place.BENCH, i))
+		card.focus_exited.connect(_look.bind(RunTeam.Place.BENCH, -1))
+		card.mouse_exited.connect(_look.bind(RunTeam.Place.BENCH, -1))
 		card.name = "Bench_%d" % i
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.focus_mode = Control.FOCUS_ALL
@@ -213,12 +239,38 @@ func _rebuild_bench() -> void:
 		_bench_cards[focused].grab_focus()
 
 
-func _bench_lines(hero: OwnedHero) -> Array:
-	if hero == null:
-		return ["Empty"]
+## The small pictures in a bench card's corners: its weapon, and a mark when one more copy would merge.
+func _mark_card(card: HubCard, hero: OwnedHero) -> void:
+	var marks: Array = []
 	if hero.weapon != null:
-		return ["%s %s" % [hero.weapon.data.display_name, HubCard.pips(hero.weapon.rank, state.config.weapon_max_rank)]]
-	return []
+		marks.append([str(hero.weapon.data.weapon_class), Color.WHITE, Control.PRESET_TOP_RIGHT])
+	if HubBoardView.can_merge(state, hero):
+		marks.append(["merge", _cfg.tile_valid_color, Control.PRESET_TOP_LEFT])
+	for mark: Array in marks:
+		var picture := HubBoardView.picture(mark[0], _cfg.tag_icon_size, mark[1])
+		card.add_child(picture)
+		var inset := 26 if mark[2] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
+		picture.set_anchors_and_offsets_preset(mark[2], Control.PRESET_MODE_MINSIZE)
+		picture.position += Vector2(inset, 8)  # tune-ok: look only
+
+
+func _look(place: int, index: int) -> void:
+	var hero := state.team.hero_at(place, index) if index >= 0 else null
+	if hero == null:
+		hero = _selected_hero()  # nothing under the pointer: back to the picked one
+	if hero != null:
+		_looked = hero
+		_show_panel()
+
+
+## The panel is about the hero last pointed at, else the picked one, else the first one owned.
+func _show_panel() -> void:
+	var all := state.all_heroes()
+	if _looked == null or not all.has(_looked):
+		_looked = _selected_hero()
+	if _looked == null and not all.is_empty():
+		_looked = all[0]
+	_panel.show_hero(_looked, _selected_hero())
 
 
 func _selected_hero() -> OwnedHero:
@@ -228,6 +280,8 @@ func _selected_hero() -> OwnedHero:
 func _select(place: int, index: int) -> void:
 	_sel_place = place
 	_sel_index = index
+	if place >= 0:
+		_looked = state.team.hero_at(place, index)
 
 
 func _best_ranks() -> Dictionary:
@@ -237,22 +291,54 @@ func _best_ranks() -> Dictionary:
 	return result
 
 
-## Called after every change: saves the run, shows a "merged!" message when a rank went up, redraws.
+## Called after every change: saves the run, redraws, and shows a merge when a rank went up.
 func _after_change() -> void:
 	var now := _best_ranks()
-	for id in now:
+	var merged: Array[StringName] = []
+	for id: StringName in now:
 		if now[id] > 1 and now[id] > _ranks.get(id, 0):
-			var character := Content.registry.character(id)
-			_flash("Merged! %s is now %s" % [character.display_name if character != null else str(id), HubCard.pips(now[id], state.config.max_rank)])
+			merged.append(id)
 	_ranks = now
 	if _selected_hero() == null:
 		_select(-1, -1)
 	RunSession.save()
 	_refresh()
+	for id in merged:
+		_show_merge(id, now[id])
 
 
-func _flash(text: String) -> void:
+func _show_merge(id: StringName, rank: int) -> void:
+	var character := Content.registry.character(id)
+	_flash("Merged! %s is now %s" % [character.display_name if character != null else str(id), HubCard.pips(rank, state.config.max_rank)])
+	AudioHub.play(get_tree(), _cfg.merge_sound)
+	for i in state.team.board.slots.size():
+		var hero := state.team.board.slots[i]
+		if hero != null and hero.data.id == id and hero.rank == rank:
+			_board.flash(i)
+			return
+	for i in state.team.bench.slots.size():
+		var hero := state.team.bench.slots[i]
+		if hero != null and hero.data.id == id and hero.rank == rank:
+			var card := _bench_cards[i]
+			card.modulate = _cfg.flash_color
+			card.create_tween().tween_property(card, "modulate", Color.WHITE, _cfg.flash_seconds)
+			return
+
+
+## The big line over the board; with a `slot` it is a smaller one right above that tile.
+func _flash(text: String, slot := -1) -> void:
+	var area := _message.get_parent() as Control
 	_message.text = text
+	_message.add_theme_font_size_override("font_size", _cfg.message_font_size if slot < 0 else _cfg.body_font_size)
+	_message.autowrap_mode = TextServer.AUTOWRAP_OFF if slot < 0 else TextServer.AUTOWRAP_WORD_SMART
+	_message.custom_minimum_size.x = 0.0 if slot < 0 else _cfg.panel_width
+	_message.size = Vector2.ZERO
+	_message.reset_size()
+	var at := Vector2((area.size.x - _message.size.x) / 2.0, 0.0)
+	if slot >= 0:
+		var tile := _board.tile_rect(slot)
+		at = Vector2(tile.get_center().x - _message.size.x / 2.0, tile.position.y - _message.size.y)
+	_message.position = at.clamp(Vector2.ZERO, (area.size - _message.size).max(Vector2.ZERO))
 	if _message_tween != null:
 		_message_tween.kill()
 	_message.modulate.a = 1.0
@@ -261,12 +347,25 @@ func _flash(text: String) -> void:
 	_message_tween.tween_property(_message, "modulate:a", 0.0, 0.5)  # tune-ok: fade time, look only
 
 
+## A hero was put on `index`: the sound, and on the board a small hop.
+func _landed(place: int, index: int) -> void:
+	AudioHub.play(get_tree(), _cfg.drop_sound)
+	if place == RunTeam.Place.BOARD:
+		_board.bounce(index)
+
+
+func _refused(place: int, index: int) -> void:
+	AudioHub.play(get_tree(), _cfg.denied_sound)
+	_flash(CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
+
+
 # --- actions -----------------------------------------------------------------------------------
 
 func _on_slot(place: int, index: int) -> void:
 	var hero := state.team.hero_at(place, index)
 	if _sel_place < 0:
 		if hero != null:
+			AudioHub.play(get_tree(), _cfg.pick_sound)
 			_select(place, index)
 			_refresh()
 		return
@@ -276,9 +375,11 @@ func _on_slot(place: int, index: int) -> void:
 		return
 	if state.move_hero(_sel_place, _sel_index, place, index):
 		_select(-1, -1)
+		_looked = state.team.hero_at(place, index)
 		_after_change()
+		_landed(place, index)
 		return
-	_flash(CANNOT_GO)
+	_refused(place, index)
 	if hero != null:
 		_select(place, index)
 	_refresh()
@@ -290,6 +391,7 @@ func _start_drag(place: int, index: int) -> Variant:
 	if hero == null:
 		return null
 	_dragging = true
+	AudioHub.play(get_tree(), _cfg.pick_sound)
 	_select(place, index)
 	_show_selection()
 	set_drag_preview(CharacterIcon.make(hero.data, _cfg.icon_size))
@@ -304,8 +406,9 @@ func _drop_on(data: Variant, place: int, index: int) -> void:
 		_show_selection()
 	elif state.move_hero(from[0], from[1], place, index):
 		_after_change()
+		_landed(place, index)
 	else:
-		_flash(CANNOT_GO)
+		_refused(place, index)
 		_show_selection()
 
 
@@ -331,10 +434,22 @@ func _on_sell() -> void:
 	if _sel_place < 0:
 		return
 	var value := state.sell_value(_selected_hero())
+	var before := state.gold
 	if state.sell_hero(_sel_place, _sel_index):
 		_select(-1, -1)
 		_after_change()
 		_flash("Sold for %d gold" % value)
+		AudioHub.play(get_tree(), _cfg.sell_sound)
+		_count_gold(before)
+
+
+## The gold in the top bar climbs from `from` to what the run has now.
+func _count_gold(from: int) -> void:
+	if _gold_tween != null:
+		_gold_tween.kill()
+	_gold.text = "Gold: %d" % from
+	_gold_tween = create_tween()
+	_gold_tween.tween_method(func(value: float) -> void: _gold.text = "Gold: %d" % roundi(value), float(from), float(state.gold), _cfg.count_up_seconds)
 
 
 func _open_shop() -> void:

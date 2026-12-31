@@ -21,12 +21,7 @@ extends Resource
 @export_group("Board camera and light")
 ## 0 looks straight along the ground, 90 straight down. The hub looks down at 55 to 70.
 @export var camera_pitch_degrees: float
-@export var camera_distance: float
 @export var camera_fov: float
-## Width over height of the board below which the view keeps its width instead of its height.
-@export var board_min_aspect: float
-## Added to the middle of the board to get the point the camera looks at.
-@export var camera_target: Vector3
 @export var sun_energy: float
 @export var sun_angle_degrees: Vector3
 @export var ambient_color: Color
@@ -62,11 +57,6 @@ extends Resource
 @export_group("Cards")
 @export var bench_card_size: Vector2
 @export var shop_card_size: Vector2
-## A weapon card in the equip window's bag list, and a hero row beside it.
-@export var weapon_card_size: Vector2 = Vector2(400, 200)  # tune-ok
-@export var hero_row_size: Vector2 = Vector2(300, 120)  # tune-ok
-## Height of the two scroll lists in the equip window.
-@export var weapon_list_height: float = 600.0  # tune-ok
 @export var icon_size: float
 @export var card_font_size: int
 @export var card_small_font_size: int
@@ -142,3 +132,90 @@ extends Resource
 ## Node colours of the drawn map: easy fight, hard fight, reward, boss.
 @export var length_kind_colors: Array[Color] = []
 @export var length_lock_side: float = 0.0
+
+@export_group("Hub map marks")
+@export var map_easy_color: Color
+@export var map_hard_color: Color
+@export var map_reward_color: Color
+@export var map_boss_color: Color
+## The boss node's size as a multiple of the other nodes.
+@export var map_boss_scale: Vector2
+@export var map_icon_size: int
+## The arrow beside a node you can fight now, its size, and the seconds of one pulse.
+@export var map_ready_color: Color
+@export var map_ready_arrow: Vector2
+@export var map_pulse_seconds: float
+
+@export_group("Hub board")
+## A tile's length towards the camera (tile_size is its width).
+@export var tile_depth: float
+## How far a tile's darker base sticks out around it, and its colour.
+@export var tile_rim: float
+@export var tile_rim_color: Color
+## Width and length of the floor, which fades out towards its edge.
+@export var floor_size: Vector2
+## Pixels kept free left and right of the board for the row names, and below it for the name tags.
+@export var board_side_pad: float
+@export var board_top_pad: float  # pixels kept above the front heads for their tags
+@export var board_head_margin: float  # the camera leaves this much over a model's measured height
+@export var board_tag_pad: float
+@export var tag_plate_color: Color
+@export var tag_icon_size: int
+## How much the tiles a carried hero cannot go to are darkened (0 to 1).
+@export var tile_carry_dim: float
+
+@export_group("Hub hero panel")
+@export var panel_slant: float
+@export var panel_pad: float
+@export var panel_width: float
+@export var panel_face_size: float
+@export var panel_font_size: int
+
+@export_group("Hub feedback")
+@export var bounce_scale: float
+@export var bounce_seconds: float
+@export var flash_color: Color
+@export var flash_seconds: float
+@export var pick_sound: StringName
+@export var drop_sound: StringName
+@export var denied_sound: StringName
+@export var merge_sound: StringName
+@export var sell_sound: StringName
+
+@export_group("Shop and weapon cards")
+## Frame colour of rarity 1, 2 and 3.
+@export var rarity_colors: Array[Color]
+## How much of the frame colour tints a card's background (0 to 1).
+@export var rarity_tint: float
+## Height of the portrait on a shop card.
+@export var shop_art_height: float
+## Height of the words under the shop cards.
+@export var shop_detail_height: float
+## A weapon in the equip window's bag, one in the item shop, and a hero beside the bag.
+@export var weapon_card_size: Vector2
+@export var item_card_size: Vector2
+@export var hero_tile_size: Vector2
+## Columns and whole visible rows of the two lists in the equip window, and the space between tiles.
+@export var bag_columns: int
+@export var weapon_rows_shown: int
+@export var hero_columns: int
+@export var hero_rows_shown: int
+@export var tile_spacing: int
+@export var weapon_detail_height: float
+## The weapon picture's side as a share of its card's height.
+@export var glyph_share: float
+## The signature owner's face on a weapon card, and the held weapon on a hero.
+@export var owner_face_size: float
+## The price coin and the attribute badge.
+@export var coin_size: float
+@export var stat_change_font_size: int
+## What a card you can't buy is multiplied with.
+@export var dim_modulate: Color
+@export var merge_glow_color: Color
+## Seconds: half a pulse of the merge glow, a card turning over, the wait between cards, the face
+## flying to the bench, the gold counting down.
+@export var pulse_time: float
+@export var flip_time: float
+@export var flip_stagger: float
+@export var fly_time: float
+@export var count_time: float

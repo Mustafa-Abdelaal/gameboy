@@ -1,6 +1,6 @@
 # The queue
 
-The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 31 December, in a planning session (new rows at the top). Before that: 30 December and 28 December, the second from the owner's
+The one list of work. The night shift (`/night`) takes from it; planning sessions add to it. Last filled: 31 December at 13:15, after the owner's answers to the demo night (new section at the top). Before that: 30 December and 28 December, the second from the owner's
 review of the night of 27 December. Older rows and their details: `git show a280f7bc:docs/queue.md`.
 
 **The owner's review comes first:** `docs/handoffs/2026-12-28-owner-review/README.md` (called "the review" below) says for every move what is wrong
@@ -14,7 +14,39 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Folder:** the work folder under `~/gameboy-work/`. "any" means any free one.
 - Your answers from the morning page go in here: a new item, a changed state, or a line under "Details".
 
-## New on 31 December (planning session): the demo night. Start here
+## New on 31 December, 13:15: the demo day shift. Start here
+
+**Read `docs/handoffs/2026-12-31-day-shift.md` first.** It holds the order of work, the models, and what slowed the night down.
+The owner is online and answers in chat.
+
+**Usage rule for this shift (owner, 31 December, 13:00): there is no usage stop.** "Spare no expenses", "remove the 95% limit, work
+until there's no more usage". Every row is open now, the Opus rows too; "after the reset" in the tables below no longer holds anything
+back. The strongest model goes first (the Model column below is last night's; the handoff's table replaces it). Up to 16 helpers; at
+most three on work that needs films, at most four imports or Blender jobs at once.
+
+**The owner's answers and the rows they change.**
+
+| Item | State | Needs |
+|---|---|---|
+| R12 The back row grows through upgrades, up to 10 places | READY | The board stays 4 in front, 4 at the back, 1 support (owner, 31 December); upgrades bought in a run add back places up to 10. Details below |
+| H50 Train Heartnet (from the manga Black Cat): find a good model and animations | READY | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
+| Run faults seen in the pictures | READY | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
+
+**R12.** Today the hub and the code hold 4 front, 4 back and 1 support. Keep that as the start of every run. Add an upgrade the player
+buys during a run that opens one more back place, up to 10. Every number (the start size, the top size, each price) is data in
+`content/`, never in a script. The hub's board must show 5 to 10 back places without covering the bench or the hero panel: stills at
+4, 7 and 10. The save file keeps the count; an old save loads with 4. Open question to the owner (ask in chat): where it is bought and
+the prices. Without an answer: in the hero shop, one place at a time, the price rising with each place. Done when a test buys places
+up to 10 and is refused the 11th, the stills are clean, and the scripted run (R10) still passes. The vision page's "5, 8 and 3" is
+replaced by this.
+
+**H50.** Search the mod sites and model sites as H30 did (no login, nobody pretends to be a person, downloads behind a login are the
+owner's clicks). Wanted: a body with a skeleton, his coat and choker, and animations if any game has them (he is in the Jump games).
+Report as a page with a picture of every find and a link, in `reports/morning/2026-12-31-day/train_heartnet/`, so the owner can pick.
+His gun Hades is already here: `inbox/train heartnet/weapon/hades_2023_update.glb` and `hades_gun_black_cat_base.glb`. No kit yet:
+a helper writes a first one from the manga (a gunman; placeholder numbers), as the 30 December rule for heroes without a kit allows.
+
+## New on 31 December (planning session): the demo night
 
 **What the owner decided (30 and 31 December).** "Golden battle first" is dropped. A presentable demo is due by the end of 31 December,
 and a game that is fun to play counts for more than polished animation. Four lines of work run side by side: the run (the roguelike
@@ -84,8 +116,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | DONE (joined 31 December) | Sonnet | can start at once with the list; building after R1. Details below |
 | R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | DONE (joined 31 December: 16 real heroes in the run with their own weapons) | Sonnet | after R1 and F1. Details below |
 | R6 Picking the squad and the difficulty for a run | DONE | Sonnet | after R5 |
-| R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | RUNNING (helper-5): finished, being put together with R8 and L40 by one helper | Sonnet | after R5 and R3 |
-| R8 The character shop, the item shop and the weapons screen | RUNNING (work/check): finished, being joined inside helper-5 | Sonnet | after R5 and R4 |
+| R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | DONE (31 December, f4f5c14d; dragging with a real mouse not tried) | Sonnet | after R5 and R3 |
+| R8 The character shop, the item shop and the weapons screen | DONE (31 December, f4f5c14d; selling by dropping on the shop not built) | Sonnet | after R5 and R4 |
 | R9 Reward, run over, and the way back to the main menu | DONE: joined 31 December (tests 22 of 22 before the join; run again on the joined game as a background job). Pictures: `reports/morning/2026-12-31-demo/run_end/`. Not tried: a real gamepad | Sonnet | after R5 |
 | R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
 | R11 Remove every mannequin and placeholder hero and enemy | READY | Sonnet | after R1, R2, P1 and P2; one helper, it touches many tests. Details below |
@@ -94,17 +126,17 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | RUNNING (first four in helper-2, Acheron's and Kafka's files wait for the owner's yes; second group in helper-4) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | READY (stopped by the owner on 31 December; carry on from these folders). First four in helper-2: Acheron's and Kafka's files are saved there (3f453f04, the owner's yes on 31 December), NOT joined; `pipeline/board.json` is left unsaved on purpose, build it again with the tool at the join. Second group in helper-4 (cf0e0e94, NOT joined): Himeko's model, 25 clips and shading are in; next `tools/pipeline.sh hsr himeko --from marks` with `HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports HSR_SKIP_VERIFY=1`, then kit, ready check, strips; her only weapon piece is a 10 m cannon, left out. Jingliu, Blade (`ren`) and Silver Wolf (`silwolf`) are only exported to `inbox/hsr_exports/`; run `--only export`, then `--only model`, before giving any `--answer`. Looked at: both lights and basics read well. Acheron's rebuilt ultimate: the damage shows in the first second, before her big sword swings, and she is gone from the last picture; move the hits onto the swings once her files are saved | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
 | H11 Genshin heroes, 30 names | READY | Sonnet for the first, then Haiku | after H10. Details below |
-| H20 The Naruto Storm route, proved on one hero | RUNNING (helper-13, run 2: he plays his own clips in battle but was flat pale gold; adding chakra mode's orange glow, then strips and join) | Sonnet | can start at once; the pack already plays in Blender. Details below |
+| H20 The Naruto Storm route, proved on one hero | FOR OWNER (joined 31 December): Naruto (The Last) plays his own Storm clips with an orange glow; flat colour, no halo, no black markings. The route works for the next Storm heroes | Sonnet | can start at once; the pack already plays in Blender. Details below |
 | H21 Storm heroes in bulk | READY | Sonnet | after H20. Details below |
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
-| H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
-| H40 Real moves for heroes that have a body but only stock or borrowed moves | RUNNING (helper-14). Sonic run 2 is built from real clips and saved in his folder (`8d0a25d9`); tests, the full joint check and pictures run as a background job, then the coordinator looks and joins or sends him to the owner. Kenshiro run 1 looked at, NOT joined; run 2 on Opus after the reset, in the same folder after Sonic. To fix: heavy lands crouched beside the enemy instead of on it, and on the way back he is cut off at the bottom of the picture; ultimate shows one hit from far away, no storm of punches; joints: back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light, elbows backwards up to 20 in the ultimate. The light reads well (three kicks). Pictures: `reports/morning/2026-12-31-demo/h40/kenshiro/` | Sonnet | after F8. Details below |
+| H30 Mod-site scout: the best models, skins and animations for every hero | DONE for Madara (the owner downloaded both packs on 31 December: `inbox/zerneas_madara/` and `inbox/shedurr_madara/`; G3 opens them). The page's other links are still the owner's clicks | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
+| H40 Real moves for heroes that have a body but only stock or borrowed moves | READY (stopped by the owner on 31 December, 11:51; carry on from the folders named here). Sonic: joined bee51b20 (his ultimate is weak: hits from far away, the close-up misses his face; two runs used; owner, 31 December: no third run, Sonic is low priority, move to other heroes). Raiden Mei: run 1 stopped half way by the owner's wrap-up, committed in helper-9 (50478059), NOT joined: four moves wired from Acheron's clips, nobody has seen them; next: content check, `pipeline/raiden_mei/h40/films.sh`, look (blade angle, hits, feet), ready check, tests. Kiana: run 1 stopped half way, committed in helper-7 (d7cc0e96), NOT joined: 16 clips of Kafka and Himeko fitted to her, no move chosen or wired; next: sheets of the candidates, pick, shot table, wire. A converted Star Rail body that comes out 100 times too small: `python3 -I tools/pipeline/rescale_mesh.py <glb> 100` first. Jolyne: open (needs her model built first, H22). Kenshiro: run 1 NOT joined (in helper-14, pictures in `reports/morning/2026-12-31-demo/h40/kenshiro/`); run 2 on Opus after the reset. To fix: heavy lands crouched beside the enemy and he is cut off at the bottom of the picture on the way back; ultimate shows one hit from far away, no storm of punches; joints: back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light, elbows backwards up to 20 in the ultimate. The light reads well | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
@@ -114,14 +146,14 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
 | G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
 | G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | FOR OWNER: joined. Pictures in `reports/morning/2026-12-31-demo/ready_poses/`. Left over: an enemy hit that lands after the hero's turn starts replaces the waiting pose; Archer's step into the pose bends his head 62 degrees for a moment | Sonnet | shared battle code: one helper at a time. Details below |
-| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | RUNNING | Sonnet | after F4. Details below |
+| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | DONE (joined b4834f26; not yet watched in a real battle) | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
 
 ### Game polish
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| P1 Kiana's placeholder sword and pistols replaced by real ones | FOR OWNER (greatsword joined 31 Dec; the pistol waits for the owner's download) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
+| P1 Kiana's placeholder sword and pistols replaced by real ones | READY (greatsword joined 31 Dec; the owner downloaded the pistol on 31 December: `inbox/kiana/weapons/tranquil_arias__rhapsody.glb`, 80 MB, shrink it first) | Sonnet | takes a models place; R11 waits for it. Real models from her game, free sources; `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` |
 | P2 A hero without a body is hidden from the menus instead of shown as a mannequin | DONE | Sonnet | R11 waits for it. `content/ui/team_select.tres:5,10`; Kurama until M15 is joined. Done when a test shows such a hero is not offered anywhere |
 | P3 Easier navigation: the run in two presses from the main menu, one press back from any screen, the battle display out of the way | DONE (joined 31 December: two presses into a run, Back on every screen) | Sonnet | after U4 and U6 are joined. Done when `test_focus_walk` walks main menu, run, battle and back without losing focus, and stills show it |
 
@@ -385,7 +417,7 @@ is FOR OWNER, DONE or LOCKED.
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | FOR OWNER (joined, watch the cloth films) | Opus | after MO2; leftover for MO7: Welt's coat rises for 0.2 s in his fast spin |
 | MO4 Breathing and posture layer with an off switch per move | FOR OWNER (joined 30 Dec; on for Welt's and Gintoki's light, Kenshiro's idle and victory; the other idles already breathe) | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | FOR OWNER | Haiku | All films are there. Springs off: `reports/morning/2026-12-31-demo/madara_cloth/light_springs_off.mp4`. Springs on: `madara_cloth_after2.mp4` from about 18 s. Full move: `madara_light_in_battle.mp4`. Breathing: no film, he has no breath row, so it would look the same. The others are in `reports/morning/2026-12-31/` |
-| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY (Alice: run 1 done in helper-11, not joined; the other heroes are open) | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed`. **Alice, what remains:** her long braids now stick out sideways like wings, even standing (`alice_cloth_after.mp4`, before: `alice_cloth_before.mp4`). Give the long hair more gravity (`HairF`, `HairG`, `HairJ`, `HairL`, maybe `RibbonA`) in `content/presentation/alice_cloth.tres`, film again, then join. Commits `99ef158e`, `3cf93c65`; the rest of it is good (tests and content check pass) |
+| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY (Alice is done, through G4; the other heroes are open) | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed`. **Alice, what remains:** her long braids now stick out sideways like wings, even standing (`alice_cloth_after.mp4`, before: `alice_cloth_before.mp4`). Give the long hair more gravity (`HairF`, `HairG`, `HairJ`, `HairL`, maybe `RibbonA`) in `content/presentation/alice_cloth.tres`, film again, then join. Commits `99ef158e`, `3cf93c65`; the rest of it is good (tests and content check pass) |
 
 ### Animation (two places beside the motion system, different heroes)
 
@@ -518,7 +550,7 @@ the owner. The owner's own designs (Shirou, Mash, Jotaro, Madara, Alice) still w
 | L32 Sonic: cut his voice lines, find real game sounds | FOR OWNER | Sonnet | plan `docs/plans/sonic-moves.md`, slice 5; joined 30 December: 16 voice lines and 27 effect sounds; listen to them; still missing: rising ring chimes, emerald notes, repeated cross rushes |
 | L36 Raiden Mei: cut her voice lines (six of nine not found yet, most have music under them), subtitles, small touches | FOR OWNER (listen) | Sonnet | plan `docs/plans/raiden-mei-moves.md`, slice 9; the line for Kiana is L40 |
 | L39 Kurama: cut his voice lines, subtitles, sounds, menu picture | FOR OWNER (30 December): listen to `assets/audio/kurama/voice/` | Sonnet | plan `docs/plans/kurama-moves.md`, slice 8; nobody has listened to the cuts; no clean snort, growl or roar found yet |
-| L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | RUNNING (helper-16, built, commit `9fd43221`, tests and content check pass): join after R9 (helper-15), R7 (helper-5) and U7c (helper-9, already inside this folder). At the join, make `_drop_lines()` in `run_screen.gd` return `drop_lines(state)` and use it in `team_hub.gd` too, so there is one copy. Not seen yet: the longer end panel and the pause button text; nobody has listened to the three lines | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time. Also from R9 (31 December): the fight's end panel should name the dropped weapon (`_show_run_end` in `battle.gd`, text from `RunScreen._drop_lines()`), and "Give up" in a run fight only goes to the menu while Continue brings the run back |
+| L40 A line that plays only when a certain hero is in the team (Kurama about Madara, Raiden Mei about Kiana) | FOR OWNER (joined 31 December, f4f5c14d): listen to the three lines | Sonnet | slice 9 of both plans; `game/content_types/voice_rules.gd`; done when: a test shows the line plays with that hero there and never without; shared battle code, one helper at a time. Also from R9 (31 December): the fight's end panel should name the dropped weapon (`_show_run_end` in `battle.gd`, text from `RunScreen._drop_lines()`), and "Give up" in a run fight only goes to the menu while Continue brings the run back |
 | L41 Kiana: cut her voice lines ("Kiana's turn!" and the heavy's line not found yet), subtitles, small moments, look for move sounds | FOR OWNER (joined; listen to the five lines) | Sonnet | plan `docs/plans/kiana-moves.md`, slice 9; nobody has listened to the cuts, music lies behind them |
 | L42 Raiden Shogun: cut her voice lines, subtitles, small touches | LOCKED (on hold since 31 December, see the top of the queue; it was READY) | Sonnet | plan `docs/plans/raiden-shogun-moves.md`, slice 10; after A72 |
 | L30 Go through `docs/plans/golden-stage.md` and say which unticked rows are truly open | DONE | Sonnet | result: `docs/research/results/33-golden-stage-open-rows.md`; the rows worth building became L33 to L35 |

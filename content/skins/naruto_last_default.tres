@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/naruto_last/naruto_last_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/naruto_last_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/naruto_last_cloth.tres" id="cloth"]
+
+[ext_resource type="Texture2D" path="res://assets/icons/skins/naruto_last_default.png" id="portrait"]
+
+[resource]
+script = ExtResource("script")
+id = &"naruto_last_default"
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.2, 0.2, 0.6, 0.55)
+display_name = "Naruto (The Last) (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"naruto_last_basic": [&"imported/Basic"],
+&"naruto_last_light": [&"imported/Light"],
+&"naruto_last_heavy": [&"imported/Heavy"],
+&"naruto_last_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+skirt_physics = ExtResource("cloth")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}

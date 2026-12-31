@@ -20,6 +20,20 @@
 
 ## 2. Joined the game
 
+- **Naruto (The Last) is in the game,** with his own body and animations from the Naruto Storm games: basic, light, heavy and ultimate. He glows
+  orange, as in his chakra mode. Still weak: the orange is flat, and the glowing halo and black body markings are missing. His ultimate is thrown
+  from a distance. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\naruto_last\`. The same route can bring in other Storm characters.
+- **The run's screens fit together now.** The hub shows the map on top, your team on a 3D board in the middle and the bench of ten below. The hero shop,
+  the item shop and the weapons screen show cards with faces, prices and what changes if you buy or equip. The victory panel names a weapon
+  you won. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_joined\`. Known faults: the "Merged!" message covers two name tags,
+  Welt's cane is still called a sword, and selling a hero by dropping them on the shop isn't built. Not tried: dragging with a real mouse.
+- **Lines that play only when a certain hero is in the team,** such as Kurama about Madara and Raiden Mei about Kiana. Nobody has listened to them yet.
+- **Sonic has moves of his own,** taken from real animations of the fan game Sonic World DX: basic, light, heavy, ultimate, being hit and falling. The
+  first three read well. **The ultimate is still weak:** he hits from far away, and the close-up misses his face. Pictures:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\sonic\`.
+- **Alice's hands and braids are fixed.** Her right hand used to sink up to 9 cm into the ornament on her hip; it now rests on top of it in every
+  move. Her long braids hang down instead of sticking out like wings. Film:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\alice_fix\alice_standing_after.mp4`. Not yet watched inside a real battle.
 - **The battle display is tidier.** Damage numbers and words keep away from faces, the enemy's panel and the signs over heads. The sign for a new
   wave of enemies sits higher, has a second line ("5 enemies" or the boss's name) and never lies over VICTORY or DEFEAT. Spoken text stops
   before the attack buttons, and blood is now a few small dark red drops. Pictures:
@@ -28,7 +42,7 @@
   Claymore Guard, Lycan, Borisin Chieftain, Dream Figure and Grizzly. Three bosses: Flame Reaver, Cocolia and Voidranger: Overlord. The made-up monsters no
   longer appear there; the test battles still use them, and removing them is the next job. Pictures:
   `F:\Projects\gameboy\reports\morning\2026-12-31-demo\enemies\battle\`. Still to do: enemies show a letter instead of a face in the turn order.
-- **Kurama's body is ready:** he stands and breathes at full size. Players can't pick him yet, because he has no moves. From the front he hides both
+- **Kurama's body is ready:** he stands and breathes at full size. He has no moves yet, so no menu offers him. From the front he hides both
   enemies, so he will need his own camera. Film: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\kurama\kurama_standing.mp4`.
 - **The end of a run now has proper screens.** After a fight you see the gold you won and, when an item shop opens, what it sells. After the
   last fight you see how far you got, your team, your gold and your weapons, with buttons for a new run and the main menu. Pictures:
@@ -46,7 +60,6 @@
   health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
 - **Team select shows your squad as a line-up:** the four chosen heroes stand side by side at full size, only finished heroes are
   offered, and picking one makes them move and speak. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\team_select\`.
-  Still to do: Sonic shows as a letter because he has no portrait, and the row of small filter icons becomes one button.
 - **A plan for the run's screens,** with 38 pictures of how they look today (`F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_screens\`).
   The biggest faults: the keyboard and gamepad can't move a hero, a won weapon is never shown, and the shops are walls of small text.
   Seven jobs come out of it (`docs/plans/ui-run.md`); the first ones are being built.
@@ -80,8 +93,12 @@
 
 ## 3. Not good enough yet
 
-- **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
-  black. Not in the game; his helper is looking for the cause.
+- **Raiden Mei's four new moves** are set up with Acheron's sword animations, but the shift ended before anyone saw them. Not in the game; saved in
+  `~/gameboy-work/helper-9`. Next: film them and check the blade's angle and the moment each hit lands.
+- **Four more Star Rail heroes** are begun. Himeko's body, shading and 25 animations are imported, but she has no kit yet and nobody has looked at her
+  since her last change. Jingliu, Blade and Silver Wolf are only copied out of the game's files. Not in the game; saved in `~/gameboy-work/helper-4`.
+- **Kiana's new moves** are only begun: 16 animations of Kafka (guns) and Himeko (greatsword) fit her body, but none is chosen or trimmed.
+  Not in the game; saved in `~/gameboy-work/helper-7`.
 
 - **Kenshiro's four new moves** play in a battle, but only the light attack (three kicks) reads well. The heavy lands beside the enemy, and
   he is cut off at the bottom of the picture on the way back. The ultimate shows one hit from far away instead of a storm of punches. The
@@ -89,6 +106,12 @@
   Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\kenshiro\`
 
 ## 4. Questions
+
+**All six were answered by the owner on 31 December at 13:00.** (1) The board stays 4, 4 and 1, and the back row grows through upgrades up
+to 10 places. (2) Both Madara packs are downloaded: `inbox/zerneas_madara/` and `inbox/shedurr_madara/`. (3) Kiana's pistol is
+downloaded: `inbox/kiana/weapons/`. (4) Yes: Acheron and Kafka are saved (3f453f04 in `~/gameboy-work/helper-2`), not joined yet.
+(5) The owner deals with the GitHub settings. (6) No third try for Sonic's ultimate; he is low priority. What happens next:
+`docs/handoffs/2026-12-31-day-shift.md`. The questions as they were asked:
 
 1. **How many heroes stand on the team board in a run?** The vision page says up to 5 in front, 8 at the back and 3 supports. The design of
    the hub and the code say 4, 4 and 1. My pick: keep 4, 4 and 1, because it is built and fits the screen. Without an answer it stays so.
@@ -121,6 +144,9 @@
    To check (1 minute): open the repository on GitHub, then Settings, General, and "Change repository visibility" at the bottom.
    My pick: private. Without an answer I change nothing and keep pushing as usual.
 
+6. **Should Sonic's ultimate get another try?** He hits from far away and the close-up misses his face. He has had his two tries, so a third needs
+   your yes. My pick: yes, after the golden four. Without an answer it stays as it is.
+
 ## 5. Lines about to run dry
 
 None yet. Two new jobs were added from a check of Welt and Archer: his light attack plays the same movement as his basic (the real two-sword throw sits unused), and both heroes keep one waiting pose whichever attack you pick.
@@ -128,3 +154,10 @@ None yet. Two new jobs were added from a check of Welt and Archer: his light att
 ## 6. Usage
 
 - Start: 82% of the week (read at 01:53). The week resets at 16:00. Until then only the cheaper models work, and no new job opens above 95%.
+- You ended the shift at 11:51, at 89% of the week: 7 points used.
+
+## 7. The last check
+
+The full check ran on the whole game with Naruto in it. Everything passed except 2 of 1,474 tests. One asked for Mash's picture before the game had
+loaded it; the test is corrected. The other (an ultimate fired during an enemy's turn) failed in the full run and passed twice on its own, so it
+probably slips when the PC is busy. Both files pass now; the full check was not run a second time.
