@@ -18,3 +18,6 @@ them there, then `python3 pipeline/archer/light/build.py`. Seconds of the clip =
 
 **Weight chain:** wind-up 0-0.45, release 0.5, flight 0.55-1.217, hit 1.367 (freeze, flash, shake, wind on the enemy), cross and second hit
 1.55, shards until 2.0.
+
+**Seen in the battle strip (31 December):** the body gets its hip travel back through the camera track, so the face sits in the middle. Still
+open: at 1.2 s the first sword's trail ends in a hard corner for a moment, and the mist behind him is fainter and more patchy than wanted.

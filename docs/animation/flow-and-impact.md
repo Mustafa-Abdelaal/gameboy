@@ -82,6 +82,12 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Archer, light: a recorded camera very close to the face (31 December)
+- The importer's `--no-root-motion` takes out the hips' slide. With the lens 1 m away, 0.3 m of it puts the face out of the picture. Put it back as `body_offsets` on the camera track (`travel()` in `pipeline/archer/light/build.py`).
+- Thrown things seen by a far recorded camera hang on the camera, not on a path to the enemy: that distance changes with the place he stands in.
+- Copies of a spinning blade 17 degrees apart read as petals; 7 degrees apart they read as one smear.
+- At a cut, bring the enemy back two frames early and start the flying sword's path before it, or the first picture is empty and unlit.
+
 ### Archer, heavy: the close-up from Star Rail's own clip (31 December)
 
 - **Star Rail keeps a close-up as a clip of its own** (names ending in `_C01`, `_C02`: one clip a camera shot). Look for those before borrowing
