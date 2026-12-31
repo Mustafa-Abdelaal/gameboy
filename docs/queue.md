@@ -54,7 +54,7 @@ job finish it. This replaces "the strongest model goes first" above and in the h
 | Run faults seen in the pictures | `helper-16` | `implementer-hard`, Opus |
 | H50 search: DONE 13:45, no ready Train model exists online; the owner picks the way forward (below) | none | `general-purpose`, Opus |
 | G3, first step: open Madara's two packs: DONE 13:53. The page with every command is `reports/morning/2026-12-31-day/madara_packs/index.html`; the full list is `inbox/madara_packs_open/contents.md`. Nobody has looked at an animation yet. Second step, for a Sonnet helper (`animator`) after the 16:00 reset: put `FireSeal.anim` and `FireHold.anim` on the pack's model (command 8 on the page), make the stills (command 9), compare with `inbox/madara/footage/b1_fire_signs_and_blow.jpg`, and only then port them onto our Madara for his light attack. The `.dll` files are never run | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
-| G3, second step: Madara's light attack from the pack's `FireSeal` and `FireHold` clips, started 14:10 | `helper-15` (reset to main; the unproven F5 commit is kept on branch `f5-build-films`) | `implementer`, Sonnet |
+| G3, second step: Madara's light attack now plays the pack's `FireSeal` and `FireHold` clips: JOINED 16:15 (`0237a1e4`), checked by stills of the body only. Still open: nobody has seen the fire against the new pose, he is very still during the held breath, the robe hem may dip into the floor. A helper started on the fire and camera check at 16:20 (stills in the real battle, data fixes only) | `helper-15` | `implementer`, Sonnet |
 
 Waiting for an import place: H1 Blade and Silver Wolf. Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden
 Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
@@ -213,7 +213,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
 | G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | FOR OWNER: joined. Pictures in `reports/morning/2026-12-31-demo/ready_poses/`. Left over: an enemy hit that lands after the hero's turn starts replaces the waiting pose; Archer's step into the pose bends his head 62 degrees for a moment | Sonnet | shared battle code: one helper at a time. Details below |
 | G4 Alice: her arms against her wide dress, and the braids left over from MO7 | DONE (joined b4834f26; not yet watched in a real battle) | Sonnet | after F4. Details below |
-| G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
+| G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | FOR OWNER (body joined 31 December 16:15, `0237a1e4`: Naruto Storm's own hand seal and held fire breath; the fire and camera check is running; play one light attack and judge) | Opus | after the reset; after H30's first list and F7. Details below |
 
 ### Game polish
 
