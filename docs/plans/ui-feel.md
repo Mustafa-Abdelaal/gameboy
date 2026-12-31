@@ -483,5 +483,5 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   round that bone), the target plate (24 px) and the tags over the fighters; with a head box over a quarter of the screen high
   there are no numbers and no move name (`content/presentation/number_look.tres`). The wave sign sits at 14% of the height with
   a second line (enemy count, or the boss's name in gold), sounds when it appears, and is taken away when the result opens.
-  While the buttons show, the subtitle is 760 px wide and ends at x 1180, left of Swap. Move names are 170 px wide at most
-  (was 184). "One enemy | 2 hits" has a dark plate. Blood drips are 7 cm dark red drops (`vfx.tres`, `bleed_drop_*`).
+  While the buttons show, the subtitle is 760 px wide and ends at x 1180, left of Swap. Move names stay at 184 px
+  (at 170 the name of Madara's heavy was cut). "One enemy | 2 hits" has a dark plate. Blood drips are 8 cm dark red drops (`vfx.tres`, `bleed_drop_*`).
