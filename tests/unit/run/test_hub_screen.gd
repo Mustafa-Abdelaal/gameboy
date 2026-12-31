@@ -271,3 +271,38 @@ func test_a_drag_let_go_on_nothing_changes_nothing_and_a_click_still_works() -> 
 		_mouse(at, false)
 		await _frames()
 	assert_object(run.team.board.slots[2]).is_same(benched)
+
+
+# --- a map and a board you can read ---
+
+func test_only_nodes_you_can_fight_take_the_highlight_and_none_overlap() -> void:
+	var run := _run()
+	var hub := await _hub(run)
+	var open: Array[int] = []
+	for node in run.available_nodes():
+		open.append(node.id)
+	var rects: Array[Rect2] = []
+	for node in run.map.nodes:
+		var button := _control(hub, "Node_%d" % node.id) as Button
+		assert_int(button.focus_mode).is_equal(Control.FOCUS_ALL if open.has(node.id) else Control.FOCUS_NONE)
+		for other in rects:
+			assert_bool(other.intersects(button.get_global_rect())).override_failure_message("node %d" % node.id).is_false()
+		rects.append(button.get_global_rect())
+
+
+func test_the_board_and_the_panel_fit_the_screen() -> void:
+	var run := _squad_run(true)
+	for i in run.team.board.slots.size():
+		run.team.board.slots[i] = OwnedHero.make(config.roster[i])
+	var hub := await _hub(run)
+	var screen := Rect2(Vector2.ZERO, hub.get_viewport_rect().size)
+	var board: HubBoardView = hub._board
+	var tags: Array[Rect2] = []
+	for i in run.team.board.slots.size():
+		var tag := board.find_child("Tag_%d" % i, true, false) as Control
+		assert_bool(board.get_global_rect().grow(1.0).encloses(tag.get_global_rect())).override_failure_message("tag %d %s" % [i, tag.get_global_rect()]).is_true()
+		for other in tags:
+			assert_bool(other.intersects(tag.get_global_rect())).override_failure_message("tag %d" % i).is_false()
+		tags.append(tag.get_global_rect())
+	assert_bool(screen.grow(1.0).encloses(_control(hub, "HeroPanel").get_global_rect())).is_true()
+	assert_bool(screen.grow(1.0).encloses(_control(hub, "Bench_9").get_global_rect())).is_true()

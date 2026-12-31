@@ -21,12 +21,7 @@ extends Resource
 @export_group("Board camera and light")
 ## 0 looks straight along the ground, 90 straight down. The hub looks down at 55 to 70.
 @export var camera_pitch_degrees: float
-@export var camera_distance: float
 @export var camera_fov: float
-## Width over height of the board below which the view keeps its width instead of its height.
-@export var board_min_aspect: float
-## Added to the middle of the board to get the point the camera looks at.
-@export var camera_target: Vector3
 @export var sun_energy: float
 @export var sun_angle_degrees: Vector3
 @export var ambient_color: Color
@@ -110,3 +105,48 @@ extends Resource
 ## Seconds a gold number takes to count up, and the tick it makes.
 @export var count_up_seconds: float
 @export var count_up_sound: StringName
+
+@export_group("Hub map marks")
+@export var map_easy_color: Color
+@export var map_hard_color: Color
+@export var map_reward_color: Color
+@export var map_boss_color: Color
+## The boss node's size as a multiple of the other nodes.
+@export var map_boss_scale: Vector2
+@export var map_icon_size: int
+## The arrow beside a node you can fight now, its size, and the seconds of one pulse.
+@export var map_ready_color: Color
+@export var map_ready_arrow: Vector2
+@export var map_pulse_seconds: float
+
+@export_group("Hub board")
+## A tile's length towards the camera (tile_size is its width).
+@export var tile_depth: float
+## How far a tile's darker base sticks out around it, and its colour.
+@export var tile_rim: float
+@export var tile_rim_color: Color
+## Width and length of the floor, which fades out towards its edge.
+@export var floor_size: Vector2
+## Pixels kept free left and right of the board for the row names, and below it for the name tags.
+@export var board_side_pad: float
+@export var board_tag_pad: float
+@export var tag_plate_color: Color
+@export var tag_icon_size: int
+## How much the tiles a carried hero cannot go to are darkened (0 to 1).
+@export var tile_carry_dim: float
+
+@export_group("Hub hero panel")
+@export var panel_width: float
+@export var panel_face_size: float
+@export var panel_font_size: int
+
+@export_group("Hub feedback")
+@export var bounce_scale: float
+@export var bounce_seconds: float
+@export var flash_color: Color
+@export var flash_seconds: float
+@export var pick_sound: StringName
+@export var drop_sound: StringName
+@export var denied_sound: StringName
+@export var merge_sound: StringName
+@export var sell_sound: StringName

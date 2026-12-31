@@ -1315,7 +1315,7 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"map_strip_height": p.map_strip_height, "map_column_width": p.map_column_width,
 		"map_row_height": p.map_row_height, "map_button_size.x": p.map_button_size.x,
 		"map_button_size.y": p.map_button_size.y, "map_font_size": p.map_font_size,
-		"camera_distance": p.camera_distance, "camera_fov": p.camera_fov, "tile_size": p.tile_size,
+		"camera_fov": p.camera_fov, "tile_size": p.tile_size,
 		"tile_thickness": p.tile_thickness, "row_gap": p.row_gap, "hero_scale": p.hero_scale,
 		"tag_font_size": p.tag_font_size, "caption_font_size": p.caption_font_size,
 		"bench_card_size.x": p.bench_card_size.x, "bench_card_size.y": p.bench_card_size.y,
@@ -1326,6 +1326,11 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"card_small_font_size": p.card_small_font_size, "title_font_size": p.title_font_size,
 		"body_font_size": p.body_font_size, "hint_font_size": p.hint_font_size,
 		"message_font_size": p.message_font_size, "message_seconds": p.message_seconds,
+		"map_boss_scale.x": p.map_boss_scale.x, "map_boss_scale.y": p.map_boss_scale.y, "map_icon_size": p.map_icon_size,
+		"map_pulse_seconds": p.map_pulse_seconds, "tile_depth": p.tile_depth, "floor_size.x": p.floor_size.x,
+		"floor_size.y": p.floor_size.y, "tag_icon_size": p.tag_icon_size, "panel_width": p.panel_width,
+		"panel_face_size": p.panel_face_size, "panel_font_size": p.panel_font_size, "bounce_scale": p.bounce_scale,
+		"bounce_seconds": p.bounce_seconds, "flash_seconds": p.flash_seconds,
 	}
 	for field in must_be_positive:
 		if must_be_positive[field] <= 0:
