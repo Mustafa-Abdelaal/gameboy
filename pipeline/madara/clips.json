@@ -1,5 +1,33 @@
 {
   "clips": {
+    "FireHold": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "FireHold",
+        "bonemap": "res://reports/port_pack/madara/MdlMadara_fire_m_bonemap.json",
+        "exclude-bones": "L_frontcape_bone1,L_frontcape_bone2,L_frontcape_bone3,L_frontcape_bone4,L_sidecape_bone1,L_sidecape_bone2,L_backcape_bone1,L_backcape_bone2,R_frontcape_bone1,R_frontcape_bone2,R_frontcape_bone3,R_sidecape_bone1,R_sidecape_bone2,R_backcape_bone1,R_backcape_bone2",
+        "fingers": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh madara \"reports/port_pack/madara/mdlMadara_fire_m.glb\" --name FireHold --library imported --bonemap res://reports/port_pack/madara/MdlMadara_fire_m_bonemap.json --anim FireHold --fingers --exclude-bones L_frontcape_bone1,L_frontcape_bone2,L_frontcape_bone3,L_frontcape_bone4,L_sidecape_bone1,L_sidecape_bone2,L_backcape_bone1,L_backcape_bone2,R_frontcape_bone1,R_frontcape_bone2,R_frontcape_bone3,R_sidecape_bone1,R_sidecape_bone2,R_backcape_bone1,R_backcape_bone2",
+      "source_animation": "FireHold",
+      "source_file": "reports/port_pack/madara/mdlMadara_fire_m.glb"
+    },
+    "FireSeal": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "FireSeal",
+        "bonemap": "res://reports/port_pack/madara/MdlMadara_fire_m_bonemap.json",
+        "exclude-bones": "L_frontcape_bone1,L_frontcape_bone2,L_frontcape_bone3,L_frontcape_bone4,L_sidecape_bone1,L_sidecape_bone2,L_backcape_bone1,L_backcape_bone2,R_frontcape_bone1,R_frontcape_bone2,R_frontcape_bone3,R_sidecape_bone1,R_sidecape_bone2,R_backcape_bone1,R_backcape_bone2",
+        "fingers": "1",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh madara \"reports/port_pack/madara/mdlMadara_fire_m.glb\" --name FireSeal --library imported --bonemap res://reports/port_pack/madara/MdlMadara_fire_m_bonemap.json --anim FireSeal --fingers --exclude-bones L_frontcape_bone1,L_frontcape_bone2,L_frontcape_bone3,L_frontcape_bone4,L_sidecape_bone1,L_sidecape_bone2,L_backcape_bone1,L_backcape_bone2,R_frontcape_bone1,R_frontcape_bone2,R_frontcape_bone3,R_sidecape_bone1,R_sidecape_bone2,R_backcape_bone1,R_backcape_bone2",
+      "source_animation": "FireSeal",
+      "source_file": "reports/port_pack/madara/mdlMadara_fire_m.glb"
+    },
     "Shared_mar_7th_Ani_Skill11_Alt": {
       "imported": "2026-12-25",
       "library": "imported",

@@ -493,7 +493,7 @@ func _build_weapon(box: VBoxContainer) -> void:
 		return
 	var style := UiStyle.get_style()
 	_say(box, weapon.display_name, _config.word_font_size, style.text_main)
-	_say(box, "%s  %s" % [WeaponText.stars(weapon), WeaponText.class_label(weapon.weapon_class)],
+	_say(box, "%s  %s" % [WeaponText.stars(weapon), WeaponText.kind(weapon)],
 			_config.small_font_size, style.accent)
 	_line(box)
 	for stat: Array in [["HP", weapon.max_hp], ["Attack", weapon.attack], ["Defense", weapon.defense],

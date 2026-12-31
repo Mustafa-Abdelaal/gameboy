@@ -12,7 +12,7 @@ An original turn-based roguelike RPG with a very large roster of characters. Wor
 - **Ultimate.** Fills with energy, is clicked on the character's icon, can be used at any time, and does not use up the turn.
 - **Shared skill points.** The squad shares one pool.
 - **Three roles per character:** front row (fights), back row (assist moves, ultimate), support zone (permanent buffs or a charging skill). A character can lack back-row or support moves.
-- **Squad limits:** up to 5 front row, 8 back row and 3 support. A new account starts with 3 front-row characters; slots unlock through progression. Swapping rows works like FGO's order change.
+- **Squad limits (owner, 31 December 2026):** the board always has 4 front-row places, 10 back-row places and 1 support place. The player level (1 to 10 in each run) says how many heroes may stand on it in total: 3 at level 1, one more per level, plus up to 2 bonus team slots from special reward shops. At least one hero stands in the front row. Swapping rows works like FGO's order change.
 - **Enemies:** 5 on the field at once, more queued behind them in waves.
 - All numbers live in `content/` data files.
 

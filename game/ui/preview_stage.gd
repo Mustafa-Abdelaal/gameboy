@@ -21,6 +21,8 @@ const CAMERA_DISTANCE_SHARE := 4.0
 @export var turn_speed_degrees := 25.0
 
 var has_model := false
+## False when the look has no idle clip: the model then shows its rest pose, arms straight out.
+var has_pose := false
 ## The head shot's frame; the icon tool tightens it for models whose arms stick out in the rest pose.
 var head_center_share := HEAD_CENTER_SHARE
 var head_view_share := HEAD_VIEW_SHARE
@@ -59,8 +61,13 @@ func setup(skin: SkinData, head_shot: bool, spin: bool, prepared: Node3D = null)
 	has_model = true
 	_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var frame := _frame(model, head_shot)  # before the idle clip moves the bones
-	if not head_shot:  # icons use the rest pose: the idle poses of some skins hunch or raise the arms
-		play_idle(model, skin)
+	has_pose = play_idle(model, skin)
+	var side := 0.0
+	if head_shot:  # the standing pose moves the head: the camera follows it
+		var head: Variant = _posed_head(model)
+		if head != null:
+			side = head.x
+			frame.x = head.y + frame.z * (head_center_share - 1.0)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = frame.y
@@ -69,7 +76,7 @@ func setup(skin: SkinData, head_shot: bool, spin: bool, prepared: Node3D = null)
 	cam.near = 0.05  # tune-ok
 	cam.far = height * CAMERA_DISTANCE_SHARE * 3.0  # tune-ok
 	add_child(cam)
-	cam.position = Vector3(0, center_y, height * CAMERA_DISTANCE_SHARE)
+	cam.position = Vector3(side, center_y, height * CAMERA_DISTANCE_SHARE)
 	cam.current = true
 	_cam = cam
 	_base_cam_size = cam.size
@@ -123,7 +130,7 @@ func _frame(model: Node3D, head_shot: bool) -> Vector3:
 	var skeletons := model.find_children("*", "Skeleton3D", true, false)
 	if not skeletons.is_empty():
 		var skeleton := skeletons[0] as Skeleton3D
-		var bone := skeleton.find_bone(&"Head")
+		var bone := _head_bone(skeleton) if head_shot else skeleton.find_bone(&"Head")
 		if bone >= 0:
 			var head_y := (model.global_transform.affine_inverse() * skeleton.global_transform * skeleton.get_bone_global_pose(bone)).origin.y
 			head_y = (model.transform * Vector3(0, head_y, 0)).y
@@ -139,6 +146,30 @@ func _frame(model: Node3D, head_shot: bool) -> Vector3:
 	return Vector3(box.position.y + height * 0.5, height * BODY_VIEW_SHARE, height)  # tune-ok
 
 
+## Where the head bone is in the pose the model has now, in the pivot's space; null without one.
+func _posed_head(model: Node3D) -> Variant:
+	for node in model.find_children("*", "Skeleton3D", true, false):
+		var skeleton := node as Skeleton3D
+		var bone := _head_bone(skeleton)
+		if bone >= 0:
+			var local := model.global_transform.affine_inverse() * skeleton.global_transform
+			return model.transform * (local * skeleton.get_bone_global_pose(bone).origin)
+	return null
+
+
+## "Head", or the bone Star Rail's enemies call Head_M, or else the shortest name with "head" in it.
+static func _head_bone(skeleton: Skeleton3D) -> int:
+	for wanted: StringName in [&"Head", &"Head_M"]:
+		if skeleton.find_bone(wanted) >= 0:
+			return skeleton.find_bone(wanted)
+	var best := -1
+	for i in skeleton.get_bone_count():
+		var bone_name := skeleton.get_bone_name(i)
+		if bone_name.containsn("head") and (best < 0 or bone_name.length() < skeleton.get_bone_name(best).length()):
+			best = i
+	return best
+
+
 ## The box around all meshes of `model`, in the pivot's space (the pivot sits at the origin).
 func _bounds(model: Node3D) -> AABB:
 	var box := AABB()
@@ -152,11 +183,11 @@ func _bounds(model: Node3D) -> AABB:
 	return box
 
 
-## Starts the look's idle clip and takes its first pose at once. Also used by MenuPlace.
-static func play_idle(model: Node3D, skin: SkinData) -> void:
+## Starts the look's idle clip and takes its first pose at once; false when there is none. Also used by MenuPlace.
+static func play_idle(model: Node3D, skin: SkinData) -> bool:
 	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if player == null:
-		return
+		return false
 	var names: Array[StringName] = [skin.anim_idle]
 	names.append_array(IDLE_ALIASES)
 	for clip in names:
@@ -164,7 +195,8 @@ static func play_idle(model: Node3D, skin: SkinData) -> void:
 			player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 			player.play(clip)
 			player.advance(0.0)  # take the pose now, or the first frame shows the arms stretched out
-			return
+			return true
+	return false
 
 
 # --- Controls for the animation assign screen (spec 06). The gallery and icon tool never call these.

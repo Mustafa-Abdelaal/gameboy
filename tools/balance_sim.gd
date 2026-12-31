@@ -227,7 +227,7 @@ func _smart_node(run: RunState, avail: Array[RunNode]) -> RunNode:
 
 
 ## Bot hub visit: buy the cheapest offers it can afford (copies it already owns first on a tie),
-## refresh while it has gold to spare, then arrange the board. Merging is automatic. Returns gold spent.
+## buy XP once it owns more heroes than the team may hold, refresh while it has gold to spare, then arrange the board. Merging is automatic. Returns gold spent.
 func _hub(run: RunState) -> int:
 	var spent := 0
 	for round_index in HUB_ROUNDS:
@@ -244,6 +244,9 @@ func _hub(run: RunState) -> int:
 				if key < pick_key:
 					pick_key = key
 					pick = slot
+			if run.all_heroes().size() >= run.team_limit() and run.buy_xp():
+				spent += run.config.xp_buy_cost
+				bought = true
 			if pick >= 0:
 				var price := run.offer_price(pick)
 				if run.buy_offer(pick):
@@ -333,7 +336,7 @@ func _arrange(run: RunState) -> void:
 		run.team.bench.slots[i] = null
 	for zone in [Board.Zone.FRONT, Board.Zone.SUPPORT, Board.Zone.BACK]:
 		for i in board.slots.size():
-			if board.zone_of(i) != zone or board.slots[i] != null:
+			if board.zone_of(i) != zone or board.slots[i] != null or run.team.is_full():
 				continue
 			for h in heroes:
 				if board.can_place(h.data, i):
