@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hsr_cameras  # noqa: E402
 import hsr  # noqa: E402
 import cloth_propose  # noqa: E402
 import compare_library  # noqa: E402
@@ -122,6 +123,58 @@ class Clips(unittest.TestCase):
             self.assertEqual(hsr.clip_list(d), ["Ani_Die_Loop", "Ani_Skill03", "Ani_StandBy"])
         self.assertTrue(hsr.is_battle_clip_file("Avatar_A_00_Ani_StandBy.anim"))
         self.assertFalse(hsr.is_battle_clip_file("Avatar_A_00_Adv_Ani_StandBy.anim"))
+
+
+class ExportList(unittest.TestCase):
+    """clips_all.md: every exported file, and whether the game uses it (tools/pipeline/hsr_cameras.py)."""
+    CAMERA = """%YAML 1.1
+AnimationClip:
+  m_RotationCurves:
+  - curve:
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: {x: 0, y: 0, z: 0, w: 1}
+      - serializedVersion: 3
+        time: 0.1
+        value: {x: 0, y: 0, z: 0, w: 1}
+    path: 
+  m_PositionCurves:
+  - curve:
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: {x: 0, y: 1, z: 2}
+      - serializedVersion: 3
+        time: 0.1
+        value: {x: 0, y: 1, z: 3}
+    path: 
+"""
+
+    def test_every_file_is_listed_with_its_use(self):
+        with tempfile.TemporaryDirectory() as root:
+            anim = os.path.join(root, "anim")
+            os.makedirs(anim)
+            os.makedirs(os.path.join(root, "content", "skins"))
+            for f in ("Ani_Skill01", "Ani_Skill02_C01", "Adv_Ani_Talk01"):
+                open(os.path.join(anim, "Avatar_A_00_%s.anim" % f), "w").close()
+            for f in ("Ani_Skill03_Camera", "Ani_Skill02_C01andC02_Camera", "Ani_Skill02_C02_Camera"):
+                with open(os.path.join(anim, "Avatar_A_00_%s.anim" % f), "w") as out:
+                    out.write(self.CAMERA)
+            with open(os.path.join(root, "content", "skins", "a.tres"), "w") as out:
+                out.write('path="res://assets/characters/a/a_model.tscn"\nanim_attack = &"imported/Ani_Skill01"\n')
+            path, tracks, n = hsr_cameras.write_list(root, "a", anim)
+            text = hsr_cameras.read(path)
+            self.assertEqual(n, 6)
+            self.assertIn("| Ani_Skill01 | battle clip | USED |", text)
+            self.assertIn("| Ani_Skill02_C01 | battle clip | not used: not imported |", text)
+            self.assertIn("| Adv_Ani_Talk01 | story clip | not used", text)
+            for cam in ("Ani_Skill03_Camera", "Ani_Skill02_C01andC02_Camera", "Ani_Skill02_C02_Camera"):
+                self.assertIn("| %s | camera | not used: baked" % cam, text)
+            track = hsr_cameras.read(os.path.join(root, hsr_cameras.TRACKS, "a_skill03.tres"))
+            self.assertIn('script_class="CameraTrack"', track)
+            # a second run leaves the track (and any hand edit) alone
+            self.assertEqual({note for _, note in hsr_cameras.bake_cameras(root, "a", anim).values()}, {"kept"})
 
 
 LIM = tres_data.load_limits()

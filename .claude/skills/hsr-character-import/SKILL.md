@@ -12,8 +12,8 @@ Welt's files are the worked example: `pipeline/welt/manifest.json`, `content/ski
 
 ## One command (since 2026-12-18)
 
-`tools/pipeline.sh hsr <name>` does the whole import below in 15 steps (export, model, bonemap, textures, scale, cloth,
-clips, moments, weapon, toon, marks, data, body, check; face expressions are off). Design: `docs/pipeline/hsr-one-command-design.md`.
+`tools/pipeline.sh hsr <name>` does the whole import below in 16 steps (export, model, bonemap, textures, scale, cloth,
+clips, moments, weapon, toon, marks, data, body, cameras, check; face expressions are off). Design: `docs/pipeline/hsr-one-command-design.md`.
 Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 - It skips finished steps. `--from <step>` redoes a step and all after, `--only <step>` runs one, `--id <id>` uses another id.
 - When it needs a choice it prints ONE question, saves its place in `pipeline/<id>/hsr_state.json` and exits 3. Answer with
@@ -22,6 +22,19 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 - Step 15 writes `pipeline/<id>/work/hsr_report.md` (stylised FAILs, guessed hit marks, sheets): read it, it is the owner's list.
 - `python3 tools/pipeline/compare_hero.py <a> <b>` compares two heroes (bone map, choices, clips, skin, marks, cloth, toon, board row).
 - The parts below stay the manual route and the explanation of what each step does.
+
+## Every file of the export is kept and listed (since 2026-12-31)
+
+- The export step copies **every** `.anim`: battle clips, story clips (`Adv_Ani_*`) and camera files (`*_Camera`). Only
+  battle clips go into the clip library, as before (`--all-anim` is no longer needed).
+- Step `cameras` bakes each camera file into a CameraTrack (a recorded camera, one position per frame) in
+  `content/presentation/camera/tracks/hsr/<id>_<name>.tres` and writes `pipeline/<id>/clips_all.md`: one line per exported
+  file saying whether the game uses it. By hand, for any hero with an export:
+  `python3 -I tools/pipeline/hsr_cameras.py <id>` (no Godot; a long body clip takes a few minutes to read).
+- **Before building a move, read the hero's `clips_all.md`** and use his real clip and camera where one exists.
+- Playing a baked camera: map the clip the timeline's `clip` cue plays to the track in the skin's `clip_cameras`
+  (`&"imported/Ani_Skill03": ExtResource(...)`). The import never wires it. A track already there is never rebaked,
+  so hand edits (`end_frame`, `skips`) stay; delete the file to bake it again.
 
 ## Hard rules
 1. Short repo-relative paths. Never commit or push unless told.
@@ -60,7 +73,7 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 ## Part 2: the battle clips
 
 Use only the `Ani_*` clips (the battle set: StandBy, Hit, Die, Skill01..03, MazeAttack01, MazeSkill01, ...).
-Drop the `Adv_Ani_*` story clips: they key only cloth and hair, not the body, and nothing uses them.
+Leave the `Adv_Ani_*` story clips out of the library unless a moment needs one (Archer's victory plays `Adv_Ani_Idle_Show_01`, imported by hand); they stay in the export folder and in `clips_all.md`.
 The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
 
 5. **Write the options in `pipeline/<id>/manifest.json`** (copy Welt's file as the template):
