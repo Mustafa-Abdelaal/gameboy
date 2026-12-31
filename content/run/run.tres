@@ -91,7 +91,7 @@ unlock_requires = &"normal"
 script = ExtResource("crowS")
 character = ExtResource("c_kiana")
 rarity = 3
-price = 3
+price = 9
 max_hp = 2000
 attack = 300
 defense = 45
@@ -125,7 +125,7 @@ script = ExtResource("crowS")
 character = ExtResource("c_mydei")
 rarity = 1
 price = 1
-max_hp = 1000
+max_hp = 1400
 attack = 140
 defense = 65
 speed = 98
@@ -335,25 +335,25 @@ weight = 1.0
 [sub_resource type="Resource" id="row_claymore"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_claymore")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [sub_resource type="Resource" id="row_automaton_grizzly"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_automaton_grizzly")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [sub_resource type="Resource" id="row_aml_elite01"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_aml_elite01")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [sub_resource type="Resource" id="row_lycan_king"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_lycan_king")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [resource]
@@ -395,7 +395,7 @@ weight_rarity_1 = 90.0
 weight_rarity_3 = 10.0
 rarity_3_boost = 10.0
 rarity_3_boost_cap = 40.0
-reward_gold = 15
+reward_gold = 25
 reward_item_shop_chance = 1.0
 max_rank = 4
 merge_copies = 3
