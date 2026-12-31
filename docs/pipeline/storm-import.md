@@ -66,12 +66,12 @@ Still by hand:
 Naruto's `6kcm` body (Minato has one too) is pale cream with dark red lines in its own texture; Storm's shader lays
 the orange glow on top. We bake it in once, after step 3 (words: a **ramp** is the small picture that says what colour
 the shadow side takes; the **toon file** is `content/presentation/toon/<id>_toon.tres`):
-1. `tools/storm/blender.sh chakra.py <look folder> <code>_tex_<code>body_0.png <code>_tex_<code>_falloff00_0.png FFA81C
-   assets/characters/<id>/toon <id>` writes a golden body texture with dark markings and two ramps tinted by the
-   pack's orange gradient (`falloff00`). `FFA81C` is Naruto's gold.
-2. In the toon file, point every surface except the eyes at `<id>_chakra_base.png`, `_chakra_warm` and `_chakra_cool`.
-3. Make it glow with `glow_key` (colours near this one glow): set it to the same gold, `glow_key_range` 0.3 and
-   `glow_key_strength` about 0.3 on body and hair, lower on the face so it stays readable. Dark lines do not glow.
+1. `tools/storm/blender.sh chakra.py <look folder> <code>_tex_<code>body_0.png <code>_tex_<code>_falloff00_0.png FF9800
+   assets/characters/<id>/toon <id> FFBE00` writes a golden body texture, a yellower hair texture with dark markings and two ramps tinted by the
+   pack's orange gradient (`falloff00`). `FF9800` is Naruto's gold, `FFBE00` his hair.
+2. In the toon file, point every surface except the eyes at `<id>_chakra_base.png` (hair: `_chakra_hair.png`), `_chakra_warm` and `_chakra_cool`.
+3. Make it glow with `glow_key` (colours near this one glow): set it to the same colour as that surface's texture, `glow_key_range` 0.3 and
+   `glow_key_strength` about 0.2 on body and hair, lower on the face so it stays readable. Dark lines do not glow.
    A brighter edge is `rim_strength`. No shader change is needed.
 4. The pipeline's style step rewrites the toon file: run it again only if you redo these lines afterwards.
 

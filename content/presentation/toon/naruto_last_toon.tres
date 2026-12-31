@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmeye_0_cloth_warm.png" id="t10"]
 [ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/6kcmeye_0_cloth_cool.png" id="t11"]
 
+[ext_resource type="Texture2D" path="res://assets/characters/naruto_last/toon/naruto_last_chakra_hair.png" id="h0"]
+
 [sub_resource type="Resource" id="s0"]
 script = ExtResource("s_surface")
 mesh_name = "body (1) [6kcmbody1]"
@@ -23,9 +25,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 1
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.596, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.3
+glow_key_strength = 0.2
 outline_width = 1
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -41,9 +43,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 1
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.596, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.3
+glow_key_strength = 0.2
 outline_width = 1
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -59,9 +61,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 1
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.596, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.3
+glow_key_strength = 0.2
 outline_width = 1
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -69,7 +71,7 @@ outline_color = Color(0.2, 0.05, 0.02, 1)
 script = ExtResource("s_surface")
 mesh_name = "kami (1) [6kcmbody3]"
 kind = 1
-base = ExtResource("t0")
+base = ExtResource("h0")
 light_map = ExtResource("t1")
 ramp_warm = ExtResource("t2")
 ramp_cool = ExtResource("t3")
@@ -77,9 +79,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 0.7
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.745, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.3
+glow_key_strength = 0.2
 outline_width = 0.6
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -87,7 +89,7 @@ outline_color = Color(0.2, 0.05, 0.02, 1)
 script = ExtResource("s_surface")
 mesh_name = "kami (2) [6kcmbody1]"
 kind = 1
-base = ExtResource("t0")
+base = ExtResource("h0")
 light_map = ExtResource("t1")
 ramp_warm = ExtResource("t2")
 ramp_cool = ExtResource("t3")
@@ -95,9 +97,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 0.7
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.745, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.3
+glow_key_strength = 0.2
 outline_width = 0.6
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -105,7 +107,7 @@ outline_color = Color(0.2, 0.05, 0.02, 1)
 script = ExtResource("s_surface")
 mesh_name = "kami (3) [6kcmbody2]"
 kind = 1
-base = ExtResource("t0")
+base = ExtResource("h0")
 light_map = ExtResource("t1")
 ramp_warm = ExtResource("t2")
 ramp_cool = ExtResource("t3")
@@ -113,9 +115,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 0.7
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.745, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.3
+glow_key_strength = 0.2
 outline_width = 0.6
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -131,9 +133,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 0.4
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.596, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.18
+glow_key_strength = 0.1
 outline_width = 0.3
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -149,9 +151,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 0.4
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.596, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.18
+glow_key_strength = 0.1
 outline_width = 0.3
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
@@ -167,9 +169,9 @@ spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 rim_strength = 0.4
-glow_key = Color(1, 0.659, 0.11, 1)
+glow_key = Color(1, 0.596, 0, 1)
 glow_key_range = 0.3
-glow_key_strength = 0.18
+glow_key_strength = 0.1
 outline_width = 0.3
 outline_color = Color(0.2, 0.05, 0.02, 1)
 
