@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/acheron/acheron_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/acheron_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/acheron_weapon/acheron_weapon.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/acheron_toon.tres" id="toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"acheron_default"
+display_name = "Acheron (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+moments = {
+&"entrance": &"imported/Ani_Skill01_Ready",
+&"ready": &"imported/Ani_Skill01_Ready",
+&"victory": &"imported/Ani_TeamStandBy"
+}
+move_anims = {
+&"acheron_basic": [&"imported/Ani_Skill01"],
+&"acheron_light": [&"imported/Ani_MazeAttack01"],
+&"acheron_heavy": [&"imported/Ani_Skill02"],
+&"acheron_assist": [&"imported/Ani_MazeSkill01"],
+&"acheron_signature": [&"imported/Ani_Skill02"],
+&"acheron_support": [&"imported/Ani_Skill01_Ready"]
+}
+skirt_physics = ExtResource("cloth")
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(-0.0025, 0.0357, 0.0921)
+weapon_rotation_degrees = Vector3(2.3523, -2.0633, -82.5084)
+toon_preset = ExtResource("toon")

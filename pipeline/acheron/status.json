@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 02:44:52",
+      "seconds": 15.7,
+      "outputs": [
+        "pipeline/acheron/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 02:45:59",
+      "seconds": 83.4,
+      "outputs": [
+        "pipeline/acheron/work/inspect.json",
+        "pipeline/acheron/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 02:46:03",
+      "seconds": 86.6,
+      "outputs": [
+        "pipeline/acheron/work/acheron_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 02:46:04",
+      "seconds": 87.9,
+      "outputs": [
+        "pipeline/acheron/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 02:54:26",
+      "seconds": 314.8,
+      "outputs": [
+        "assets/characters/acheron/acheron.glb",
+        "assets/characters/acheron/acheron.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 02:54:26",
+      "seconds": 315.7,
+      "outputs": [
+        "assets/characters/acheron/acheron_model.tscn"
+      ]
+    }
+  }
+}
