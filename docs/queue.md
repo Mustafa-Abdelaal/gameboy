@@ -66,8 +66,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 |---|---|---|---|
 | F1 The Star Rail import keeps every clip and the camera files | DONE, joined (the full one-command import has not been run since the change; H1's first hero proves it) | Sonnet | first of all; H1 and G1 wait for it. Details below |
 | F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
-| F3 Joint limits checked on the finished clip, whatever made it | RUNNING (helper-4, pictures of the worst faults) | Sonnet | can start at once. Details below |
-| F4 A check for arms and hands inside the body | READY | Sonnet | after F3 (same tool). Details below |
+| F3 Joint limits checked on the finished clip, whatever made it | DONE (joined 31 Dec; list in docs/research/results/35-joint-limits-today.md) | Sonnet | can start at once. Details below |
+| F4 A check for arms and hands inside the body | RUNNING run 1 (helper-4) | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | RUNNING (helper-14) | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
