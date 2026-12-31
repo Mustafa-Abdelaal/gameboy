@@ -37,6 +37,7 @@ if any(m not in given for m in MOVES):
         sys.exit("marks: the finder failed (exit %d)\n%s" % (r.returncode, (r.stdout + r.stderr)[-800:]))
 rows = []
 ultimate = []
+missing = []
 for m in MOVES:
     want = kit["moves"][m].get("hits", 1)
     best = sorted(found.get(m, []), key=lambda h: (h[1], h[0]), reverse=True)[:want]
@@ -48,9 +49,12 @@ for m in MOVES:
     print("marks: %-8s %d hits: %s   (%s; all found: %s)" % (m, want, times, "from kit.json" if m in given else "strongest",
           " ".join("%.2f/%.2f" % h for h in found.get(m, []))))
     if len(times) != want:
-        print("marks: WARNING %s has %d hits but %d times: look at the clip and write them in kit.json" % (m, want, len(times)))
+        missing.append("%s has %d hits but %d blows were found" % (m, want, len(times)))
     ultimate = times   # the last one in MOVES
     rows.append('"imported/%s": PackedFloat32Array(%s)' % (m.capitalize(), ", ".join("%g" % t for t in times)))
+if missing:   # nothing is written: a made-up time would show damage while nobody strikes
+    sys.exit('marks: STOPPED, %s. Look at the clip and write the seconds in pipeline/%s/kit.json, like "marks": {"heavy": [0.77]}, then run this again'
+             % ("; ".join(missing), hero))
 open("content/clip_marks/%s.tres" % hero, "w", encoding="utf-8").write("""[gd_resource type="Resource" script_class="ClipMarks" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
@@ -73,6 +77,16 @@ gap = sum((i - mid) * (t - avg) for i, t in enumerate(ultimate)) / max(sum((i - 
 first = avg - gap * mid
 t = open("content/presentation/timelines/ultimate_template.tres", encoding="utf-8").read()
 fps = int(re.search(r"^fps = (\d+)", t, re.M).group(1))
+contact = int(re.search(r"^contact_frame = (\d+)", t, re.M).group(1))
+dash = -int(re.search(r"^frame = (-\d+)\nkind = &\"travel\"", t, re.M).group(1))
+# An early blow: the clip can start no later than the dash to the enemy, which must be the last step of the opening.
+lead = max(round(first * fps), dash)
+# A late blow: the opening gets longer at its front. The charge step lasts longer, everything after it keeps its distance to the contact.
+extra = max(lead - contact, 0)
+if extra:
+    t = re.sub(r"^(start_frame|end_frame) = (\d+)$", lambda f: f[0] if f[2] == "0" else "%s = %d" % (f[1], int(f[2]) + extra), t, flags=re.M)
+    t = re.sub(r"^frame = -%d$" % contact, "frame = -%d" % (contact + extra), t, flags=re.M)
+    t = re.sub(r"^contact_frame = \d+$", "contact_frame = %d" % (contact + extra), t, flags=re.M)
 t = t.replace("\n[resource]\n", """
 [sub_resource type="Resource" id="cue_clip"]
 script = ExtResource("3")
@@ -82,14 +96,16 @@ scope = 0
 name = &"imported/Ultimate"
 
 [resource]
-""" % -round(max(first, 0.01) * fps), 1)
+""" % -lead, 1)
 t = t.replace('id = &"ultimate"', 'id = &"%s_ultimate"' % hero, 1)
 t = t.replace("hits_in_turn = true", "hits_in_turn = true\nhits_in_rounds = true\nfallback_hit_gap_frames = %d" % max(round(gap * fps), 1), 1)
 t = t.replace('SubResource("cue_7"),', 'SubResource("cue_clip"), SubResource("cue_7"),', 1)
 path = "content/presentation/timelines/%s_ultimate.tres" % hero
 open(path, "w", encoding="utf-8").write(t)
-off = max(abs(first + gap * i - x) for i, x in enumerate(ultimate))
-print("marks: ultimate schedule: first blow %.2f s into the clip, then every %.2f s, at most %.2f s away from the real blows" % (first, gap, off))
+off = max(abs(lead / fps + gap * i - x) for i, x in enumerate(ultimate))
+print("marks: ultimate schedule: first blow %.2f s into the clip, then every %.2f s, at most %.2f s away from the real blows" % (lead / fps, gap, off))
+if off > 0.2:
+    print("marks: WARNING that is far enough to see: look at the ultimate's strip")
 
 skin = "content/skins/%s_default.tres" % hero
 s = open(skin, encoding="utf-8").read()

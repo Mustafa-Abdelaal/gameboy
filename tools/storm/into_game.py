@@ -22,7 +22,7 @@ QUEUE = [] if os.environ.get("REAL_GODOT") else ["tools/heavy.sh"]
 def run(*cmd, queue=QUEUE):
     r = subprocess.run([*queue, *cmd], capture_output=True, text=True)
     print("\n".join(line for line in (r.stdout + r.stderr).splitlines() if line.strip())[-1200:], flush=True)
-    if r.returncode:
+    if r.returncode or "SCRIPT ERROR" in r.stdout + r.stderr:   # Godot can print an error and still end with 0
         sys.exit("into_game: failed (exit %d): %s" % (r.returncode, " ".join(cmd)))
 
 

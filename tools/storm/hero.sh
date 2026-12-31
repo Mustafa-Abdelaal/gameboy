@@ -24,6 +24,10 @@ if [ "$FROM" = model ]; then
 fi
 if [ "$FROM" != checks ]; then say "own clips"; python3 tools/storm/into_game.py "$id"; fi
 say checks
-tools/godot.sh headless --script res://tools/validate_content.gd | grep -v "guideline note" || echo "hero.sh: the content check found problems (above)"
-python3 tools/anim/ready_check.py "$id" --no-overview --no-rehearsal || true
+log="pipeline/$id/work/hero_content.log"; mkdir -p "pipeline/$id/work"; bad=""
+tools/godot.sh headless --script res://tools/validate_content.gd > "$log" 2>&1 || bad="the content check found problems, see $log"
+if grep -q "SCRIPT ERROR" "$log"; then bad="the content check printed a SCRIPT ERROR, see $log"; fi
+grep -v "guideline note" "$log" | tail -30 || true
+python3 tools/anim/ready_check.py "$id" --no-overview --no-rehearsal || bad="${bad:+$bad; }the ready check says NOT READY (above)"
+if [ -n "$bad" ]; then say "NOT DONE: $bad"; exit 1; fi
 say done

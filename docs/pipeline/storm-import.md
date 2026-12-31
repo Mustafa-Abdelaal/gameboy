@@ -55,10 +55,18 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
   set by hand there (`"marks": {"heavy": [0.77]}`). It used to count Mydei's hits, so a 4-hit light got 2 moments.
   The same script writes the ultimate's own schedule (`content/presentation/timelines/<id>_ultimate.tres`). The shared one
   lands every blow at once, 1.7 s in, and the hero went on punching on his way home. His own one starts the clip
-  just before the first contact and spaces the blows evenly, as close to the real ones as it can.
+  just before the first contact and spaces the blows evenly, as close to the real ones as it can. A late first blow makes the
+  opening longer; an early one cannot come before the dash (0.22 s). When it finds fewer blows than hits it stops and writes
+  nothing: look at the clip and write the `"marks"` by hand.
+  `hero.sh` ends with "NOT DONE" and an error when a check fails. The ready check's motion limits also fail on many of the
+  games' own clips: list those in the report, they are not a reason to change a finished clip.
   `FROM=clips` in front skips the model steps, `FROM=checks` runs only the checks.
 - After looking at the battle strips: `tools/storm/make_kit.py <id> --join` adds the signature move, the weapon and
-  the run row, and takes the hero out of hiding.
+  the run row, puts the head picture into the skin, and takes the hero out of hiding. Make the head picture first
+  (`tools/capture_clip_script.sh tools/make_icons.gd <id>`, copy `assets/icons/<id>.png` to `assets/icons/skins/<id>_default.png`).
+  Run it again after changing the numbers in `kit.json`: it brings the run row up to date.
+  Then add the hero to `FINISHED` in `tests/integration/test_hidden_heroes.gd`.
+- Limits: a one-star hero has at most 1000 health and 150 attack (`tests/unit/run/test_run_economy.gd`).
 
 ## Traps (all met on Naruto)
 Solved in the scripts, nothing to do:

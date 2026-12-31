@@ -2,7 +2,7 @@
 """Writes a Storm hero's kit files from pipeline/<id>/kit.json, and adds a finished hero to the run.
 
     python3 tools/storm/make_kit.py <id>           character, seven moves (hidden: pending_roster = true)
-    python3 tools/storm/make_kit.py <id> --join    signature weapon, run row, squad pick; no longer hidden
+    python3 tools/storm/make_kit.py <id> --join    signature weapon, run row (or its new numbers), squad pick, head picture; no longer hidden
 
 Run the first form BEFORE `tools/pipeline.sh character` (docs/pipeline/storm-import.md, section 3), the second when all
 checks passed. Shared files (content/run/run.tres, content/meta/meta.tres) only get this hero's lines added.
@@ -118,11 +118,22 @@ def join(hero, k):
         s = s[:last.end()] + "\n" + "\n".join(row) + "\n" + s[last.end():]
         for field, item in (("roster", 'ExtResource("c_%s")'), ("characters", 'SubResource("rc_%s")'), ("weapons", 'ExtResource("w_%s")')):
             s = add_to_list(s, field, item % hero)
-        write(path, s)
+    else:   # already there: bring the numbers up to date
+        for n, v in [*k["run"].items(), *((n, k["stats"][n]) for n in ("max_hp", "attack", "defense", "speed", "max_energy"))]:
+            s = re.sub(r'(id="rc_%s"\]\n(?:[^\[\n].*\n)*?%s = )\d+' % (hero, n), lambda f: f[1] + str(v), s, count=1)
+    write(path, s)
     path = "content/meta/meta.tres"
     s = open(path, encoding="utf-8").read()
     s = add_line(s, '[ext_resource type="Resource" path="res://content/characters/%s.tres" id="h_%s"]' % (hero, hero), "\n[resource]")
     write(path, add_to_list(s, "starting_roster", 'ExtResource("h_%s")' % hero))
+    face = "assets/icons/skins/%s_default.png" % hero
+    path = "content/skins/%s_default.tres" % hero
+    s = open(path, encoding="utf-8").read()
+    if not os.path.exists(face):
+        print("make_kit: NOTE no %s yet: make the head picture (tools/make_icons.gd), then run --join again" % face)
+    elif "\nportrait = " not in s:
+        s = add_line(s, '[ext_resource type="Texture2D" path="res://%s" id="portrait"]' % face, "\n[resource]")
+        write(path, s.rstrip("\n") + '\nportrait = ExtResource("portrait")\nportrait_face = Rect2(0.25, 0.25, 0.5, 0.5)\n')
     path = "content/characters/%s.tres" % hero
     s = open(path, encoding="utf-8").read()
     write(path, s.replace("pending_roster = true\n", ""))
