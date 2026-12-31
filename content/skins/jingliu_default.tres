@@ -55,3 +55,29 @@ move_effect_styles = {
 &"jingliu_assist": ExtResource("st_slash"),
 &"jingliu_signature": ExtResource("st_slash")
 }
+move_swing_sounds = {
+&"jingliu_basic": &"jingliu_basic_swing",
+&"jingliu_light": &"jingliu_basic_swing",
+&"jingliu_heavy": &"jingliu_heavy_swing",
+&"jingliu_ultimate": &"jingliu_ult_cast"
+}
+move_hit_sounds = {
+&"jingliu_basic": &"jingliu_basic_hit",
+&"jingliu_light": &"jingliu_basic_hit",
+&"jingliu_heavy": &"jingliu_heavy_hit",
+&"jingliu_ultimate": &"jingliu_ult_hit"
+}
+defeat_sound = &"jingliu_vo_die"
+move_voice_sounds = {
+&"jingliu_basic": &"jingliu_vo_attack",
+&"jingliu_light": &"jingliu_vo_light",
+&"jingliu_heavy": &"jingliu_vo_heavy",
+&"jingliu_ultimate": &"jingliu_vo_ult"
+}
+hurt_sound = &"jingliu_vo_hurt"
+hurt_heavy_sound = &"jingliu_vo_hurt_heavy"
+moment_voice_sounds = {
+&"turn_start": &"jingliu_vo_turn_start",
+&"ultimate_ready": &"jingliu_vo_ultimate_ready",
+&"battle_won": &"jingliu_vo_battle_won"
+}
