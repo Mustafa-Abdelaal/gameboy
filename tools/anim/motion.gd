@@ -7,7 +7,7 @@ extends RefCounted
 ##   - the body moves in order: hips first, then chest, shoulder, elbow and wrist, the head a few frames late (delay),
 ##   - a fast stop swings a little past the pose and settles (a spring, so the speed never jumps),
 ##   - a key may carry one word for the feel of the change into it: snap, drift, heavy,
-##   - a wrist follows a curve through the places the key poses put it (hand_on_curve, hermite_path).
+##   - a wrist follows a curve through the places the key poses put it (hand_on_curve).
 ## Every number is in tools/anim/motion.json. How to use it: docs/pipeline/authoring-animations.md, "Motion".
 
 const DATA_FILE := "res://tools/anim/motion.json"
@@ -191,18 +191,7 @@ static func blend_share(m: Dictionary, kind: String, x: float, seconds: float) -
 	return smoothstep(0.0, 1.0, clampf((x - late) / (1.0 - spread), 0.0, 1.0))
 
 
-## A place on the curve from `a` to `b` at share x: it leaves with speed `va` and arrives with speed `vb` (both per
-## second, the change lasts `seconds`), and keeps its distance from the origin (the shoulder) the way m["arc"] says.
-static func hermite_path(m: Dictionary, a: Vector3, va: Vector3, b: Vector3, vb: Vector3, x: float, seconds: float) -> Vector3:
-	var most := a.distance_to(b) * float(m["carry"])
-	var ta := (va * seconds).limit_length(most)
-	var tb := (vb * seconds).limit_length(most)
-	var x2 := x * x
-	var x3 := x2 * x
-	var p := a * (2.0 * x3 - 3.0 * x2 + 1.0) + ta * (x3 - 2.0 * x2 + x) + b * (-2.0 * x3 + 3.0 * x2) + tb * (x3 - x2)
-	return _on_arc(m, p, lerpf(a.length(), b.length(), smoothstep(0.0, 1.0, x)))
-
-
+## `p` moved out or in towards `far` from the origin (the shoulder), as much as m["arc"] says.
 static func _on_arc(m: Dictionary, p: Vector3, far: float) -> Vector3:
 	if p.length() < 0.0001:
 		return p

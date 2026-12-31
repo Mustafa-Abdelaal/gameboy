@@ -26,10 +26,9 @@
  "settle_keys": 3,
  "settle_fade_frames": 12,
 
- "hands_from": "hands on curves. In a recipe an arm that is typed as joint angles has its wrist led along a curve through the places the key poses put it (hand_curves: false switches that off). arc: 1 keeps the wrist's distance from the shoulder between two poses, so the hand swings round the shoulder; 0 lets it cut straight across. In a joined move (.move.json) the wrist leaves one part and enters the next at the speed it has there; carry caps that speed, as a multiple of the straight way between the two places.",
+ "hands_from": "hands on curves. In a recipe an arm that is typed as joint angles has its wrist led along a curve through the places the key poses put it (hand_curves: false switches that off). arc: 1 keeps the wrist's distance from the shoulder between two poses, so the hand swings round the shoulder; 0 lets it cut straight across.",
  "hand_curves": true,
  "arc": 1.0,
- "carry": 1.5,
 
  "blend_from": "in a joined move, how much of the change between two parts may go to the body order above (0.4 = the hand starts at most 40 % into the change).",
  "blend_spread": 0.4
