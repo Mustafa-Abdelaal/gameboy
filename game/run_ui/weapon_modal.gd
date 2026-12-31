@@ -90,7 +90,6 @@ func _button(text: String, size: int, min_size: Vector2) -> Button:
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
 	b.focus_mode = Control.FOCUS_ALL
-	UiFx.press_on(b)
 	UiFx.focus_on_hover(b)
 	return b
 
@@ -193,7 +192,7 @@ func _list(cell: Vector2, columns: int, rows: int, grid: GridContainer) -> Scrol
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
-	scroll.custom_minimum_size = Vector2((cell.x + gap) * columns + gap * 2, (cell.y + gap) * rows + gap)  # tune-ok: room for the bar and the highlight
+	scroll.custom_minimum_size = Vector2((cell.x + gap) * columns + gap * 2, (cell.y + gap) * rows)  # tune-ok: room for the bar and the highlight
 	var margin := MarginContainer.new()
 	for side in ["left", "top", "right", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, gap / 2)  # tune-ok: the highlight stands outside its tile

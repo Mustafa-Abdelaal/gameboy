@@ -162,7 +162,7 @@ func _shop_stills() -> void:
 	await _click("Close")
 	await _wait(20)
 	var drops := _state().config.weapons
-	for i in _state().config.weapon_bag_size:
+	for i in _state().config.weapon_bag_size - _state().weapon_bag().size():
 		_state().bag.add(OwnedWeapon.make(drops[i % drops.size()], 1))
 	await _click("WeaponsButton")
 	await _wait(SETTLE)
@@ -174,6 +174,7 @@ func _shop_stills() -> void:
 	await _wait(20)
 	_state().gold = 14
 	_reward_node()
+	_state().enter_item_shop()
 	await _open("res://game/run_ui/item_shop_screen.tscn")
 	await _still("15_item_shop")
 

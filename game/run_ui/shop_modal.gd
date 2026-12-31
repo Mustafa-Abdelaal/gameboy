@@ -81,7 +81,6 @@ func _button(text: String, size: int, min_size: Vector2) -> Button:
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
 	b.focus_mode = Control.FOCUS_ALL
-	UiFx.press_on(b)
 	UiFx.focus_on_hover(b)
 	return b
 

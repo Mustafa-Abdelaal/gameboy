@@ -22,6 +22,7 @@ func setup_frame(config: HubPresentationConfig, card_size: Vector2, rarity: int)
 	set_meta("no_fx", true)  # its border answers instead of a straight accent bar
 	custom_minimum_size = card_size
 	focus_mode = Control.FOCUS_ALL
+	set_meta("ui_fx", true)  # a card answers itself: the theme must not decorate it again
 	UiFx.press_on(self)
 	UiFx.focus_on_hover(self)
 	_paint()

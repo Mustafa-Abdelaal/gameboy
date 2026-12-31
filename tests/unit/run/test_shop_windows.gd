@@ -184,3 +184,52 @@ func test_keys_buy_and_refresh_in_the_item_shop() -> void:
 	var gold := run.gold
 	await _press(screen, "RefreshWeapons")
 	assert_int(run.gold).is_equal(gold - config.item_shop_refresh_cost)
+
+
+## Every line of every card ends above the card's bottom edge.
+func _assert_lines_inside(screen: Node, prefix: String) -> void:
+	var cards := screen.find_children(prefix + "*", "Button", true, false)
+	assert_int(cards.size()).is_greater(0)
+	for card: Control in cards:
+		var bottom := card.get_global_rect().end.y - 3.0  # the frame's border
+		for label: Label in card.find_children("*", "Label", true, false):
+			if label.is_visible_in_tree() and not label.text.is_empty():
+				assert_float(label.get_global_rect().end.y) \
+						.override_failure_message("%s cuts '%s'" % [card.name, label.text]) \
+						.is_less_equal(bottom)
+
+
+func test_the_longest_card_fits_every_line() -> void:
+	var longest: WeaponData = config.weapons[0]
+	for weapon in config.weapons:
+		if weapon.display_name.length() > longest.display_name.length():
+			longest = weapon
+	var run := _run(0, config.weapons.size())
+	var data := config.characters[0].character
+	run.team.board.slots[0] = OwnedHero.make(data, 2)
+	run.team.bench.slots[0] = OwnedHero.make(data)
+	run.team.bench.slots[1] = OwnedHero.make(data)
+	run.shop.offers[0] = data  # merge note
+	run.shop.offers[1] = data
+	var hub := await _open(HUB)
+	(_control(hub, "ShopButton") as Button).pressed.emit()
+	await _frames(6)
+	_assert_lines_inside(hub, "Offer_")
+	run.gold = 99  # affordable: "Buy to merge!" and "Yours" instead of the reason
+	(_control(hub, "Close") as Button).pressed.emit()
+	await _frames(4)
+	(_control(hub, "ShopButton") as Button).pressed.emit()
+	await _frames(6)
+	_assert_lines_inside(hub, "Offer_")
+	(_control(hub, "Close") as Button).pressed.emit()
+	await _frames(4)
+	(_control(hub, "WeaponsButton") as Button).pressed.emit()
+	await _frames(6)
+	_assert_lines_inside(hub, "Weapon_")
+	hub.queue_free()
+	await _frames(2)
+	run.gold = 0
+	run.enter_item_shop()
+	run.weapon_shop.offers[0] = longest
+	var item_shop := await _open(ITEM_SHOP)
+	_assert_lines_inside(item_shop, "WeaponOffer_")

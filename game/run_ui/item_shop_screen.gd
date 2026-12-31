@@ -120,7 +120,6 @@ func _show_detail(offer: WeaponData) -> void:
 
 func _feel(button: Button) -> void:
 	button.focus_mode = Control.FOCUS_ALL
-	UiFx.press_on(button)
 	UiFx.focus_on_hover(button)
 
 
