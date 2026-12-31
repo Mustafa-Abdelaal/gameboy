@@ -69,6 +69,9 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 
 **Checks.** After touching a `.gd` file run `tools/check_magic_numbers.sh` (seconds). Run only the tests of what you changed, plus `tools/godot.sh headless --script res://tools/validate_content.gd`. Report what
 failed, with the output. A picture must be looked at (Read the PNG at reduced size) before you say it is right.
+**Pictures for the owner that show a change come in pairs with the same file name, ending in `_before` and `_after`** (owner rule,
+31 December: `archer_heavy_hit_before.png`, `archer_heavy_hit_after.png`), in one folder, same camera and same size. The owner flips
+between the two in an image viewer, which only works when they sit next to each other. Make the "before" picture before you change anything.
 
 **Rules of the game.** Gameplay numbers live in `content/`, never in `.gd`. New moves are readable at normal speed; light attacks have
 several hits and end fast, straight back to idle; the heavy is one big blow; the bar is Honkai: Star Rail. A character with established
