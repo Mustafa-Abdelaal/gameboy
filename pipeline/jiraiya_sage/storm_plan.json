@@ -1,3 +1,42 @@
-{"dir": "/home/mustafa/.cache/gameboy-storm-h13/jiraiya", "model": "jrv2bod1.xfbin",
- "anims": ["jrv2bod1l.xfbin","jrv2bod1c.xfbin","jrv2bod1s.xfbin","jrv2skl1.xfbin","jrv2skl2.xfbin","jrv2spl1.xfbin","jrv2aws.xfbin"],
- "list": "/home/mustafa/gameboy-work/helper-13/docs/pipeline/storm-clips-jiraiya_sage.tsv", "stills": "/home/mustafa/.cache/gameboy-storm-h13/jiraiya/stills", "out": "", "clips": {}}
+{
+ "dir": "/home/mustafa/.cache/gameboy-storm-h13/jiraiya",
+ "model": "jrv2bod1.xfbin",
+ "anims": [
+  "jrv2bod1l.xfbin",
+  "jrv2bod1c.xfbin",
+  "jrv2bod1s.xfbin",
+  "jrv2skl1.xfbin",
+  "jrv2skl2.xfbin",
+  "jrv2spl1.xfbin",
+  "jrv2aws.xfbin"
+ ],
+ "list": "/home/mustafa/gameboy-work/helper-13/docs/pipeline/storm-clips-jiraiya_sage.tsv",
+ "stills": "/home/mustafa/.cache/gameboy-storm-h13/jiraiya/stills",
+ "out": "/home/mustafa/gameboy-work/helper-13/pipeline/jiraiya_sage/source/jiraiya_sage.glb",
+ "clips": {
+  "idle": [
+   "jrv2nut0"
+  ],
+  "basic": [
+   "jrv2cmb01"
+  ],
+  "light": [
+   "jrv2cmb11"
+  ],
+  "heavy": [
+   "jrv2cmb06"
+  ],
+  "ultimate": [
+   "b08_2jrv_skl_s"
+  ],
+  "hit": [
+   "jrv2ght1"
+  ],
+  "stagger": [
+   "jrv2ghf0"
+  ],
+  "victory": [
+   "jrv2win10"
+  ]
+ }
+}

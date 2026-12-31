@@ -1,0 +1,84 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 15:04:55",
+      "seconds": 0.6,
+      "outputs": [
+        "pipeline/jiraiya_sage/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 15:05:01",
+      "seconds": 6.8,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/inspect.json",
+        "pipeline/jiraiya_sage/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 15:52:54",
+      "seconds": 0.8,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/jiraiya_sage_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 15:52:54",
+      "seconds": 0.8,
+      "outputs": [
+        "pipeline/jiraiya_sage/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-31 15:54:05",
+      "seconds": 70.4,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/jiraiya_sage_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 15:56:38",
+      "seconds": 153.6,
+      "outputs": [
+        "assets/characters/jiraiya_sage/jiraiya_sage.glb",
+        "assets/characters/jiraiya_sage/jiraiya_sage.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 15:56:39",
+      "seconds": 225.2,
+      "outputs": [
+        "assets/characters/jiraiya_sage/jiraiya_sage_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2026-12-31 15:58:28",
+      "seconds": 109.2,
+      "outputs": [
+        "assets/characters/jiraiya_sage/jiraiya_sage_anims.res",
+        "assets/characters/jiraiya_sage/jiraiya_sage_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2026-12-31 15:59:19",
+      "seconds": 385.6,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2026-12-31 15:59:19",
+      "seconds": 385.7,
+      "outputs": [
+        "content/skins/jiraiya_sage_default.tres"
+      ]
+    },
+    "stock": {
+      "done_at": "2026-12-31 15:59:20",
+      "seconds": 386.8,
+      "outputs": [
+        "assets/characters/jiraiya_sage/jiraiya_sage_stock.res"
+      ]
+    }
+  }
+}

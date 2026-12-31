@@ -28,6 +28,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 - [Mash](assets/mash.md)
 - [Mydei](assets/mydei.md)
 - [Naruto (The Last)](assets/naruto_last.md)
+- [Jiraiya (Sage Mode)](assets/jiraiya_sage.md)
 - [Phainon](assets/phainon.md)
 - [Raiden Mei](assets/raiden_mei.md)
 - [Raiden Shogun](assets/raiden_shogun.md)

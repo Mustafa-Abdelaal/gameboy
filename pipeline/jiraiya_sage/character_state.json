@@ -1,0 +1,177 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-31 15:05:01",
+      "seconds": 6.2,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/inspect.json",
+        "pipeline/jiraiya_sage/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/jiraiya_sage/source/jiraiya_sage.glb",
+        "verdict already_rigged; 231 bones, height 1.71 m; textures: 3",
+        "warning: 6 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 4 piece(s) float below the feet",
+        "warning: head is very wide for the body (1.59 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/jiraiya_sage/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-31 15:52:54",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/jiraiya_sage_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/jiraiya_sage/bonemap.json",
+        "231 bones, 19 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2026-12-31 15:54:05",
+      "seconds": 70.4,
+      "outputs": [
+        "content/presentation/toon/jiraiya_sage_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh jiraiya_sage compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-31 15:56:39",
+      "seconds": 153.9,
+      "outputs": [
+        "assets/characters/jiraiya_sage/jiraiya_sage.glb",
+        "assets/characters/jiraiya_sage/jiraiya_sage_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 15:56:39",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "19 of 19 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-31 15:59:19",
+      "seconds": 160.3,
+      "outputs": [
+        "content/skins/jiraiya_sage_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-31 15:59:20",
+      "seconds": 1.1,
+      "outputs": [
+        "assets/characters/jiraiya_sage/jiraiya_sage_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 16:00:06",
+      "seconds": 45.5,
+      "outputs": [
+        "content/body_profiles/jiraiya_sage.tres"
+      ],
+      "notes": [
+        "body profile written: | jiraiya_sage | 1.875 | 0.939 | 0.939 | 0.161 | 0.791 | 0.544 | 0.172 | 0.533 | 0.280 | 0.674 | 0.263 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 16:00:30",
+      "seconds": 24.4,
+      "outputs": [
+        "pipeline/jiraiya_sage/cloth.json",
+        "content/presentation/jiraiya_sage_cloth.tres"
+      ],
+      "notes": [
+        "kept the cloth.json that is already there",
+        "content/presentation/jiraiya_sage_cloth.tres written and linked in the skin"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-31 16:43:27",
+      "seconds": 421.0,
+      "outputs": [
+        "content/skins/jiraiya_sage_default.tres",
+        "assets/characters/jiraiya_sage/jiraiya_sage_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/jiraiya_sage_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on broad yet (mydei_idle, mydei_basic, mydei_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-31 16:44:22",
+      "seconds": 54.6,
+      "outputs": [
+        "content/clip_marks/jiraiya_sage.tres"
+      ],
+      "notes": [
+        "basic (Shared_mydei_basic): 1 marks at 0.467",
+        "light (Shared_mydei_light): 2 marks at 0.133, 0.300",
+        "heavy (Shared_mydei_heavy): 3 marks at 0.700, 1.417, 2.167",
+        "ultimate (Shared_mydei_ultimate): 2 marks at 6.067, 6.267",
+        "no clip for the assist move: no marks",
+        "guess: light (Shared_mydei_light) at 0.300 s scores 0.33: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 1.417 s scores 0.49: a guess",
+        "guess: heavy (Shared_mydei_heavy) at 2.167 s scores 0.42: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 16:44:22",
+      "seconds": 0.0,
+      "outputs": [
+        "content/characters/jiraiya_sage.tres"
+      ],
+      "notes": [
+        "content/characters/jiraiya_sage.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-31 17:02:47",
+      "seconds": 1105.5,
+      "outputs": [
+        "pipeline/jiraiya_sage/work/character_report.md",
+        "pipeline/jiraiya_sage/work/sheets/basic.png",
+        "pipeline/jiraiya_sage/work/sheets/heavy.png",
+        "pipeline/jiraiya_sage/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 2 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? TC.... 38 38 unused clip(s)",
+        "report: pipeline/jiraiya_sage/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/jiraiya_sage/source/jiraiya_sage.glb",
+    "marks_file": "content/clip_marks/jiraiya_sage.tres"
+  }
+}

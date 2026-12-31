@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Resource" path="res://content/statuses/jiraiya_oil.tres" id="st_0"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("damage_effect")
+multiplier = 1.6
+hits = 3
+hit_weights = Array[float]([1, 1, 2])
+target = 0
+timing = 0
+
+[resource]
+script = ExtResource("move_data")
+id = &"jiraiya_sage_light"
+display_name = "Frog Kata"
+description = "A quick run of three blows in the toads' own fighting style. Leaves toad oil on the enemy, which lowers its defense."
+kind = 1
+skill_point_change = -1
+energy_gain = 29
+energy_cost = 0
+pick = 1
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("st_0")])
