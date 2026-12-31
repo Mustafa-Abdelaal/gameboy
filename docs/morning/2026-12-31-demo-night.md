@@ -37,7 +37,7 @@ Nothing yet.
 
 ## 5. Lines about to run dry
 
-None yet.
+None yet. Two new jobs were added from a check of Welt and Archer: his light attack plays the same movement as his basic (the real two-sword throw sits unused), and both heroes keep one waiting pose whichever attack you pick.
 
 ## 6. Usage
 

@@ -110,8 +110,10 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| G2 Welt and Archer: which moves use a look-alike where the game's own clip or camera exists | RUNNING (no folder, writes only a list) | Sonnet | after F1; a list, no building. Details below |
+| G2 Welt and Archer: which moves use a look-alike where the game's own clip or camera exists | DONE (31 December: two finds became G5 and G6, one went into G1) | Sonnet | after F1; a list, no building. Details below |
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
+| G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
+| G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | READY | Sonnet | shared battle code: one helper at a time. Details below |
 | G4 Alice: her arms against her wide dress, and the braids left over from MO7 | READY | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
 
@@ -337,6 +339,23 @@ the shot, `Ani_Skill02_C01`, its link `Ani_Skill02_C01toC02` and the camera file
 `Ani_Skill02_C02_Camera` sit unused in `inbox/archer/hsr_export/avatar_00/anim/`. Play the unused clip first and confirm it is the one
 in the footage. Then rebuild the close-up from it and its camera. He stays calm and practised, with no trembling and no big recoil
 (owner, 29 December). F6's numbers and a film beside the reference go on the morning page; the lesson goes into the skill.
+Also look at the aim and the release: after the close-up, `pipeline/archer/heavy/build.py:36` types the whole camera by hand, while
+`content/presentation/camera/tracks/hsr/archer_skill02_c02.tres` (1.25 s, the game's own) may be the real one. View it first.
+
+**G5.** (Found by G2.) His light is meant to copy Star Rail's follow-up attack, two thrown swords (`docs/plans/welt-archer-effects.md:25`),
+but `content/skins/archer_default.tres:55` plays `imported/Ani_Skill01`, the same clip as his basic. The follow-up's own files,
+`Ani_PassiveSkill` and its Combo version, are in `inbox/archer/hsr_export/avatar_00/anim/`; its camera is ready as
+`content/presentation/camera/tracks/hsr/archer_passiveskill.tres` (1.23 s). Play the clip first and confirm it is the two-sword throw.
+Then import it, point the skin at it, map the camera in the skin's `clip_cameras`, and re-time
+`content/presentation/timelines/archer_light.tres` and its effects to the new release and hit times. Still two hits, back in place quickly.
+If it fits, his assist (`archer_default.tres:58`, now his walking-about technique) uses the same clip. Done when the light no longer
+looks like the basic and a film beside the Star Rail clip is on the morning page.
+
+**G6.** (Found by G2.) Both heroes stand in one waiting pose whichever attack is picked. Star Rail ships a pose for the second skill and
+the links to it and back (`Ani_Skill01toSkill02`, `Ani_Skill02_Ready_Loop`, `Ani_Skill02toSkill01`): imported for Welt, only in his export
+folder for Archer. `begin_ready()` in `game/battle/combatant_view.gd:1312` only knows one pose. Let a skin name a pose per attack (data in
+the skin); picking another attack in `game/battle/battle.gd` (about lines 1829 and 2748) plays the link and then the new loop. A hero
+without these clips behaves as now. Done when a test covers both cases and stills of both heroes in both poses are on the morning page.
 
 **G3.** The owner asked several times for the head movement of the anime in Madara's light; it is 24 hand-typed values over 5.2 s
 with no sideways tilt (`pipeline/madara/make_light.gd:36-39,121-123`), and the comparison sheet has no row for his head. In the anime
