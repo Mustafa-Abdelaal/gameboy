@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/acheron_cloth.tres" id="cloth"]
 [ext_resource type="PackedScene" path="res://assets/weapons/acheron_weapon/acheron_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/acheron_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/acheron_ultimate.tres" id="tl_ultimate"]
 
 [resource]
 script = ExtResource("script")
@@ -33,6 +34,12 @@ move_anims = {
 &"acheron_signature": [&"imported/Ani_Skill02"],
 &"acheron_support": [&"imported/Ani_Skill01_Ready"],
 &"acheron_ultimate": [&"imported/Ani_Skill03"]
+}
+clip_ends = {
+&"imported/Ani_Skill03": 6.0
+}
+timelines = {
+&"acheron_ultimate": ExtResource("tl_ultimate")
 }
 skirt_physics = ExtResource("cloth")
 weapon_scene = ExtResource("w_weapon")

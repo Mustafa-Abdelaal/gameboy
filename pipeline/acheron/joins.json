@@ -3,8 +3,8 @@
   "Ani_Skill03": {"blend": 0.05, "parts": [
    {"clip": "Ani_Skill03_Start", "from": 2.0},
    {"clip": "Ani_Skill03_01"},
-   {"clip": "Ani_Skill03_02"},
-   {"clip": "Ani_Skill03_03"}
+   {"clip": "Ani_Skill03_02", "to": 0.6},
+   {"clip": "Ani_Skill03_End", "to": 3.0}
   ]}
  }
 }
