@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/josuke_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/josuke_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/josuke_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/josuke_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/josuke_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/josuke_assist.tres" id="assist"]
+[ext_resource type="Resource" path="res://content/moves/josuke_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"josuke"
+display_name = "Josuke Higashikata"
+description = "A brawler who fights beside his Stand, Crazy Diamond: quick punch rushes that also mend the squad, and one crushing blow."
+elements = Array[StringName]([&"earth"])
+combat_class = &"alter_ego"
+combat_type = &"physical"
+tags = Array[StringName]([&"stand_user"])
+pending_roster = true
+max_hp = 940
+attack = 145
+defense = 58
+speed = 100
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+assist = ExtResource("assist")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
