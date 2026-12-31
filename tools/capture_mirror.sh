@@ -42,7 +42,8 @@ if [[ -f "$LIST" && -f "$DEST/project.godot" ]]; then
   (cd "$DEST" && tr '\n' '\0' < "$NEW.gone" | xargs -0 -r rm -f --) || exit 1
   rsync -t --files-from="$NEW.send" "$ROOT/" "$DEST/" >&2 || exit 1
 else
-  full_copy || exit 1
+  # One retry: on 31 Dec 2026 a write to C: failed partway ("Cannot allocate memory"). The second go sends only what is missing.
+  full_copy || full_copy || exit 1
 fi
 cp "$NEW" "$LIST"
 echo "$DEST"
