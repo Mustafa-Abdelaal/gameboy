@@ -1,0 +1,13 @@
+{
+ "about": "Each new clip is a chain of sequences of super.b3d: [sequence, speed, seconds held on its last pose]. gap = seconds of blend between two parts. hit = [part number from 0, seconds into that sequence].",
+ "gap": 0.07,
+ "clips": {
+  "Shared_shadow_Idle": {"parts": [["SuperShadowIdle", 0.5, 0]]},
+  "Shared_shadow_Hit": {"parts": [["Damage", 0.7, 0]]},
+  "Shared_shadow_Defeat": {"parts": [["Damage", 0.7, 0], ["Dead", 1, 0.8]]},
+  "Shared_shadow_Basic": {"parts": [["Spring", 1, 0.1], ["Spin", 1, 0], ["Spin", 1, 0], ["Kick1", 0.8, 0.15], ["Landing", 1, 0]], "hits": [[3, 0.1]]},
+  "Shared_shadow_Light": {"parts": [["PunchR", 0.8, 0], ["PunchL", 0.8, 0], ["CombatKick", 0.8, 0.12]], "hits": [[0, 0.1], [1, 0.1], [2, 0.13]]},
+  "Shared_shadow_Heavy": {"parts": [["Landing", 0.8, 0.1], ["Spin", 1.2, 0], ["Spin", 1.2, 0], ["Spin", 1.2, 0], ["Spin", 1.2, 0], ["Kick", 0.7, 0.25], ["Landing", 1, 0]], "hits": [[5, 0.1]]},
+  "Shared_shadow_Ultimate": {"parts": [["RingTrick", 1, 0], ["SuperShadowRun", 1.6, 0], ["Spin", 1.2, 0], ["Spin", 1.2, 0], ["BattleKick", 0.7, 0.35], ["Landing", 1, 0.1]], "hits": [[1, 0.35], [4, 0.1]]}
+ }
+}

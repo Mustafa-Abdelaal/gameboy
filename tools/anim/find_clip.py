@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+import sys
 
 import clip_tags
 import gesture_words
@@ -602,3 +603,62 @@ def say(rows, cid, weapon="none", entries=None, sentence=""):
             if not c["clip"]:
                 out += ["      " + x for x in bring(cid, c["source"])]
     return out
+
+
+# ---- Search by words over pipeline/clip_index.json (tools/anim/find_clip.sh "hook punch") ----
+SAME = {"punch": ("punch", "jab", "fist"), "sword": ("sword", "slash", "blade", "katana"), "slash": ("slash", "sword cut"), "hurt": ("hurt", "hit", "stagger"),
+        "death": ("death", "die", "defeat"), "run": ("run", "sprint", "dash", "jog"), "idle": ("idle", "standby", "stand by", "waiting"),
+        "cast": ("cast", "magic", "spell", "summon"), "uppercut": ("uppercut", "upper cut")}
+FIELD_POINTS = (("name", 5), ("hero", 4), ("kind", 3), ("words", 2), ("skeleton", 1))    # where a word was found: the name counts most
+
+
+def word_search(rows, query, hero=None, kind=None):
+    """-> (rows that match, best first; True when only some words matched). A word matches at the start of a word ("hook" finds "hooks")."""
+    terms = re.findall(r"[a-z0-9_]+", query.lower())
+    hits = []
+    for r in rows:
+        if hero and r["hero"] != hero or kind and r["kind"] != kind:
+            continue
+        text = {f: clip_tags.name_words(r.get(f) or "") + " " + str(r.get(f) or "").lower() for f, _ in FIELD_POINTS}
+        found, points = 0, 0
+        for t in terms:
+            best = max((p for f, p in FIELD_POINTS for w in SAME.get(t, (t,)) if re.search(r"(?<![a-z])" + re.escape(w), text[f])), default=0)
+            found += bool(best)
+            points += best
+        if found or not terms:
+            hits.append((-found, -points, not r["in_game"], r["hero"], r["name"], r))
+    hits.sort(key=lambda h: h[:5])
+    partial = bool(hits) and -hits[0][0] < len(terms)
+    return [h[5] for h in hits if h[0] == hits[0][0]], partial
+
+
+def main(argv):
+    import argparse
+    a = argparse.ArgumentParser(description="Search every clip of every hero and pack by words.")
+    a.add_argument("query", nargs="*")
+    a.add_argument("--hero")
+    a.add_argument("--kind", choices=clip_tags.KINDS)
+    a.add_argument("-n", type=int, default=25, help="how many to print")
+    args = a.parse_args(argv)
+    path = os.path.join(ROOT, "pipeline", "clip_index.json")
+    if not os.path.isfile(path):
+        sys.exit("no %s yet: build it with tools/anim/clip_index.sh" % path)
+    with open(path, encoding="utf-8") as f:
+        rows, partial = word_search(json.load(f)["clips"], " ".join(args.query), args.hero, args.kind)
+    if partial:
+        print("No clip has all the words; these have the most of them.")
+    # the same clip carried by many heroes is one line
+    same = {}
+    for r in rows:
+        same.setdefault((r["name"], r["length"]), []).append(r)
+    for group in list(same.values())[:args.n]:
+        r = group[0]
+        length = "%5.2fs" % r["length"] if r["length"] is not None else "    ? "
+        also = sorted({x["hero"] for x in group} - {r["hero"]})
+        print("%-18s %-44s %s %-6s %-7s %s%s" % (r["hero"], r["name"], length, r["kind"], "in game" if r["in_game"] else "pack", r["file"],
+                                                "  (also: %s)" % ", ".join(also) if also else ""))
+    print("%d different clips, %d places%s" % (len(same), len(rows), " (first %d shown, -n for more)" % args.n if len(same) > args.n else ""))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

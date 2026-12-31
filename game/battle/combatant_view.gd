@@ -91,6 +91,8 @@ var _warp_clip := ""  # the clip `_warp_keys` maps
 var _warp_keys := PackedVector2Array()  # see warp_clip(); empty = the clip plays at its own pace
 var _warp_t := 0.0  # seconds since the warped move began, on this fighter's clock
 var _readying := false  # in the ready pose or its loop (begin_ready)
+var _pose_loop: StringName  # the attack's own waiting loop (SkinData.ready_poses), &"" = the ready_loop one
+var _pose_back: StringName  # its link back to the ready_loop one
 var _stagger_loop: StringName = &""  # set while the unit is down (begin_stagger): other clips come back to it
 var _charge_loop: StringName = &""  # set while a boss holds its wind-up (begin_charge)
 var _charge_start: StringName = &""  # the clip that leads into it
@@ -1324,8 +1326,30 @@ func begin_ready() -> bool:
 	_anim.get_animation(loop).loop_mode = Animation.LOOP_LINEAR
 	_play_clip(start, &"attack", loop)
 	_readying = true
+	_pose_loop = &""
 	_release_look()
 	return true
+
+
+## The player picked `move_id`: in the ready pose, goes through the link clip to that attack's own waiting loop
+## (SkinData.ready_poses), or back to the ready_loop one. No-op outside the ready pose or when the pose stays.
+func ready_for(move_id: StringName) -> void:
+	if not _readying or _skin == null:
+		return
+	var pose := _skin.ready_pose(move_id).map(func(clip) -> StringName: return _existing_clip(StringName(clip)))
+	if pose.has(&""):
+		pose = []  # the model lacks one of them: this attack waits in ready_loop
+	var loop: StringName = pose[0] if not pose.is_empty() else &""
+	if loop == _pose_loop:
+		return
+	var link: StringName = pose[1] if not pose.is_empty() else _pose_back
+	var next := loop if loop != &"" else moment_clip(&"ready_loop")
+	_anim.get_animation(link).loop_mode = Animation.LOOP_NONE
+	_anim.get_animation(next).loop_mode = Animation.LOOP_LINEAR
+	_pose_back = pose[2] if not pose.is_empty() else &""  # tune-ok
+	_play_clip(link, &"attack", next)
+	_readying = true
+	_pose_loop = loop
 
 
 ## The turn passed without a move (skipped, swapped out): from the ready pose back to idle.

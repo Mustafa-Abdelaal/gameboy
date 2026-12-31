@@ -452,14 +452,14 @@ static func _radius(s: Dictionary, d: Vector2) -> float:
 # ------------------------------------------------------------------ the inside test
 
 ## How deep point p (skeleton space, pose g) is inside the layer grown by clear. The head parts
-## (big heads only) count only when with_head is true.
+## (big heads only) count only when with_head is true. only: test that one part instead of all (inside_check.gd).
 ## Returns [depth (negative = outside), outward direction in skeleton space, deepest in the head].
-func _depth(p: Vector3, g: Array, clear: float, with_head := false) -> Array:
+func _depth(p: Vector3, g: Array, clear: float, with_head := false, only := {}) -> Array:
 	var best := -INF
 	var best_n := Vector3.ZERO
 	var best_head := false
 	var step := SLICE_M * k
-	for part in parts:
+	for part in (parts if only.is_empty() else [only]):
 		if part["head"] and not with_head:
 			continue
 		var c: int = part["bone"]

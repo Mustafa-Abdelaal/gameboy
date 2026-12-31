@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/sonic/sonic_model.tscn" id="m"]
 
 [ext_resource type="Script" path="res://game/content_types/idle_variation.gd" id="idle_var"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/sonic_default.png" id="portrait"]
 
 [sub_resource type="Resource" id="idle_impatient"]
 script = ExtResource("idle_var")
@@ -15,19 +16,22 @@ id = &"sonic_default"
 display_name = "Sonic (Default)"
 model_scene = ExtResource("m")
 tint_model = false
-anim_idle = &"custom/Sonic_Idle_Bounce"
+anim_idle = &"imported/Shared_shadow_Idle"
 idle_variations = Array[ExtResource("idle_var")]([SubResource("idle_impatient")])
 idle_variation_every = Vector2(7, 14)
-anim_attack = &"custom/Slash"
-anim_hit = &"custom/Hit"
-anim_defeat = &"custom/Defeat"
-anim_ultimate = &"custom/SonicVictory"
+anim_attack = &"imported/Shared_shadow_Basic"
+anim_hit = &"imported/Shared_shadow_Hit"
+anim_defeat = &"imported/Shared_shadow_Defeat"
+anim_ultimate = &"imported/Shared_shadow_Ultimate"
 moments = {
 &"victory": &"custom/SonicVictory"
 }
 move_anims = {
-&"sonic_basic": [&"custom/HomingAttack"],
-&"sonic_light": [&"custom/BoostRun"],
-&"sonic_heavy": [&"custom/SpinDash"],
-&"sonic_ultimate": [&"custom/SonicVictory"]
+&"sonic_basic": [&"imported/Shared_shadow_Basic"],
+&"sonic_light": [&"imported/Shared_shadow_Light"],
+&"sonic_heavy": [&"imported/Shared_shadow_Heavy"],
+&"sonic_ultimate": [&"imported/Shared_shadow_Ultimate"],
+&"sonic_signature": [&"custom/BoostRun"]
 }
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.2, 0.2, 0.6, 0.55)

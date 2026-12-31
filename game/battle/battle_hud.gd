@@ -471,6 +471,11 @@ func set_points(value: int, max_points: int, animate := true) -> void:
 	_pip_number.text = str(value)
 
 
+## Where the target plate is on screen, empty while it is not shown.
+func plate_rect() -> Rect2:
+	return _plate.get_global_rect() if _plate != null and _plate.is_visible_in_tree() and _plate.modulate.a > 0.0 else Rect2()
+
+
 ## Two enemies with one name: the letter each wears in the turn order (unit key -> "A").
 func set_letters(letters: Dictionary) -> void:
 	_turn_rail.set_letters(letters)

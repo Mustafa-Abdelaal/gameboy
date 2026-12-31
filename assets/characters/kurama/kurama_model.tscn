@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/kurama/kurama.glb" id="1_glb"]
+
+[node name="KuramaModel" type="Node3D"]
+
+[node name="Wrap" type="Node3D" parent="."]
+
+[node name="Rig" parent="Wrap" instance=ExtResource("1_glb")]

@@ -30,6 +30,10 @@ moment_voice_sounds = {
 &"turn_start": &"raiden_mei_vo_turn_start",
 &"ultimate_ready": &"raiden_mei_vo_ultimate_ready"
 }
+team_voice_sounds = {
+&"battle_start": {&"kiana": &"raiden_mei_vo_kiana_safe"},
+&"battle_won": {&"kiana": &"raiden_mei_vo_idle_food"}
+}
 moments = {
 &"victory": &"custom/Victory"
 }
@@ -37,5 +41,6 @@ move_anims = {
 &"raiden_mei_basic": [&"imported/Set_Attack"],
 &"raiden_mei_light": [&"stock/Stock_Magic_Spell_Casting"],
 &"raiden_mei_heavy": [&"custom/HeavySlash"],
-&"raiden_mei_ultimate": [&"stock/Stock_Sword_And_Shield_Casting"]
+&"raiden_mei_ultimate": [&"stock/Stock_Sword_And_Shield_Casting"],
+&"raiden_mei_signature": [&"imported/Set_Heavy"]
 }

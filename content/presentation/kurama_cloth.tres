@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"collide": false, "drag": 0.4, "end": &"Tail1_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail1_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail2_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail2_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail3_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail3_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail4_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail4_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail5_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail5_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail6_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail6_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail7_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail7_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail8_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail8_1", "stiffness": 1.6
+}, {
+"collide": false, "drag": 0.4, "end": &"Tail9_3", "gravity": 0.05, "radius": 0.1, "root": &"Tail9_1", "stiffness": 1.6
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.4
+end_bone_direction = &"from_parent"
+center = &"character"
+reference_rate = 60.0
+max_turn_speed = 900.0
+travel_share = 0.25
+top_speed = 3.0

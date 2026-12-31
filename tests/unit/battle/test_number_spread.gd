@@ -46,3 +46,13 @@ func test_numbers_near_the_edge_stay_on_the_screen() -> void:
 	for number: Array in _burst(5, 0.05, Vector2(1770, 130)):
 		assert_bool(SCREEN.encloses(_rect(number, number[1]))).override_failure_message("starts off screen: %s" % number[0]).is_true()
 		assert_bool(SCREEN.encloses(_rect(number, number[1] + TIME))).override_failure_message("ends off screen: %s" % number[0]).is_true()
+
+
+func test_a_number_keeps_off_a_face() -> void:
+	var spread := NumberSpread.new(Content.registry.presentation().vfx.number_look)
+	var face := Rect2(880, 320, 180, 180)
+	var keep: Array[Rect2] = [face]
+	var at := spread.place(Vector2(900, 400), SIZE, 0.0, RISE, 0.0, TIME, SCREEN, keep)
+	for i in 11:
+		var now := TIME * i / 11.0
+		assert_bool(Rect2(at + NumberSpread.travelled(now / TIME, 0.0, RISE), SIZE).intersects(face)).is_false()

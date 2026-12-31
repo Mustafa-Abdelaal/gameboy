@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_dtifr"]
+
+[resource]
+script = ExtResource("1_dtifr")
+id = &"dream_figure"
+character_id = &"dream_figure"
+marks = {
+"imported/Ani_Skill01": PackedFloat32Array(0.567, 1.65),
+"imported/Ani_Skill02": PackedFloat32Array(0.65, 4.117),
+"imported/Ani_Skill03": PackedFloat32Array(1.517, 1.75)
+}
+extra_hit_gap = 0.12

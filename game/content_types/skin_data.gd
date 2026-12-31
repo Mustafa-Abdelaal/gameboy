@@ -122,6 +122,9 @@ extends Resource
 @export var move_voice_sounds: Dictionary = {}
 ## Lines at battle moments: moment name (one of VoiceRules.MOMENTS) -> sound key. A moment not listed stays quiet.
 @export var moment_voice_sounds: Dictionary = {}
+## Lines only said when a named hero is in the team: moment name -> {character id -> sound key}. With that hero
+## there, the line stands in for the moment's ordinary one and this hero gets the word first.
+@export var team_voice_sounds: Dictionary = {}
 ## Sound keys played when this unit takes a hit it survives: a light one, and a heavy one (anything above
 ## the light feedback tier). Empty = no grunt.
 @export var hurt_sound: StringName
@@ -163,6 +166,9 @@ extends Resource
 @export var defeat_fx: MomentFx
 ## Effect during the victory move. Null = none.
 @export var victory_fx: MomentFx
+## The waiting pose of an attack that does not use the `ready_loop` one: move id -> [its loop, the link from the
+## `ready_loop` pose to it, the link back]. A move not listed here waits in `ready_loop`.
+@export var ready_poses: Dictionary = {}
 ## Procedural motion for models without a skeleton.
 @export var motion_style: MotionStyle
 
@@ -326,6 +332,27 @@ func moment_problems(has_clip: Callable = Callable()) -> Array[String]:
 			out.append("moments[%s]: empty clip name (remove the entry instead)" % key)
 		elif has_clip.is_valid() and not has_clip.call(clip):
 			out.append("moments[%s]: the model has no clip '%s'" % [key, clip])
+	return out
+
+
+## The entry of `ready_poses` for `move_id` as [loop, link to it, link back], empty when it has none.
+func ready_pose(move_id: StringName) -> Array:
+	var pose = _entry(ready_poses, move_id)
+	return pose if pose is Array and pose.size() == 3 else []  # tune-ok
+
+
+## Problems with `ready_poses`: an entry that is not three clip names, and a clip `has_clip` says the model lacks.
+## `has_clip` as in moment_problems().
+func ready_pose_problems(has_clip: Callable = Callable()) -> Array[String]:
+	var out: Array[String] = []
+	for key in ready_poses:
+		var pose = ready_poses[key]
+		if not (pose is Array) or pose.size() != 3:  # tune-ok
+			out.append("ready_poses[%s]: needs [loop, link to it, link back]" % key)
+			continue
+		for clip in pose:
+			if has_clip.is_valid() and not has_clip.call(StringName(clip)):
+				out.append("ready_poses[%s]: the model has no clip '%s'" % [key, clip])
 	return out
 
 

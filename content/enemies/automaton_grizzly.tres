@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/automaton_grizzly_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/automaton_grizzly_basic.tres" id="mv_basic"]
+[ext_resource type="Resource" path="res://content/moves/automaton_grizzly_heavy.tres" id="mv_heavy"]
+[ext_resource type="Resource" path="res://content/moves/automaton_grizzly_special.tres" id="mv_special"]
+
+[sub_resource type="Resource" id="row_basic"]
+script = ExtResource("er")
+move = ExtResource("mv_basic")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_heavy"]
+script = ExtResource("er")
+move = ExtResource("mv_heavy")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_special"]
+script = ExtResource("er")
+move = ExtResource("mv_special")
+weight = 1.5
+target_rule = 0
+
+[resource]
+script = ExtResource("1")
+id = &"automaton_grizzly"
+weaknesses = Array[StringName]([&"fire", &"ice", &"wind"])
+combat_class = &"rider"
+combat_type = &"physical"
+display_name = "Automaton Grizzly"
+max_hp = 1400
+shield_layers = 2
+attack = 140
+defense = 60
+speed = 70
+moves = Array[ExtResource("er")]([SubResource("row_basic"), SubResource("row_heavy"), SubResource("row_special")])
+skin = ExtResource("sk")

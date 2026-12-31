@@ -40,6 +40,19 @@ static func ask(parent: Node, question: String, answers: PackedStringArray, focu
 	return box
 
 
+## A visible way out for the mouse, for a question whose answers have none. Returns the box.
+func with_back() -> ChoiceBox:
+	var back := Button.new()
+	back.name = "Back"
+	back.text = "< Back"
+	back.theme_type_variation = &"SlantButton"
+	back.focus_mode = Control.FOCUS_NONE  # keys and gamepad have Escape and B
+	back.position = Vector2(32, 32)  # tune-ok: layout
+	back.pressed.connect(answer.bind(-1))
+	add_child(back)
+	return self
+
+
 func answer(index: int) -> void:
 	if is_queued_for_deletion():
 		return

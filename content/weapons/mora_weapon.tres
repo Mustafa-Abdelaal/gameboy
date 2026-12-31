@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1")
 id = &"mora_weapon"
-display_name = "Thistle Grimoire (placeholder)"
+display_name = "Thistle Grimoire"
 description = "The signature weapon of Mora. Class: catalyst."
 weapon_class = &"catalyst"
 rarity = 1

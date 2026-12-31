@@ -40,7 +40,15 @@ func _enter() -> void:
 
 func test_every_chosen_hero_gets_a_strip_with_a_picture() -> void:
 	var ids := ["archer", "saber", "welt", "mash"]
+	TeamBanner.read_ahead(NEXT, _heroes(ids))  # as the game does: the pictures arrive a few frames later
 	var banner := _open(ids)
+	for i in 600:  # tune-ok
+		if banner._strips.all(func(s: TeamBanner.Strip) -> bool: return s.picture != null):
+			break
+		await get_tree().process_frame
+	TeamBanner.stop_reading()  # the next test starts with nothing on its way
+	while TeamBanner._reading != "":
+		await get_tree().process_frame
 	assert_array(banner._strips.map(func(s: TeamBanner.Strip) -> String: return str(s.hero.id))).is_equal(ids)
 	for strip in banner._strips:
 		assert_object(strip.picture).override_failure_message("%s has no picture" % strip.hero.id).is_not_null()

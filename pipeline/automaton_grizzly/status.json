@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 04:41:09",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/automaton_grizzly/manifest.json"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 05:52:38",
+      "seconds": 2.2,
+      "outputs": [
+        "pipeline/automaton_grizzly/work/automaton_grizzly_rigged.glb"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 05:52:35",
+      "seconds": 50.9,
+      "outputs": [
+        "pipeline/automaton_grizzly/work/inspect.json",
+        "pipeline/automaton_grizzly/work/inspect_renders"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 08:28:33",
+      "seconds": 21.8,
+      "outputs": [
+        "assets/characters/automaton_grizzly/automaton_grizzly.glb",
+        "assets/characters/automaton_grizzly/automaton_grizzly.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 08:28:46",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/automaton_grizzly/automaton_grizzly_model.tscn"
+      ]
+    }
+  }
+}

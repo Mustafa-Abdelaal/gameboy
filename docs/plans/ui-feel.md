@@ -469,3 +469,19 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   clip. The quiet hum was skipped: there is no real game sound for it in `assets/`. The change from main menu to team
   select took at most 0.108 s on a calm film (0.856 s on one made while the machine was loaded); the limit is 0.10 s.
   Team select shows only the highlighted hero, so the other three squad heroes stay standing behind its panels (U4).
+- U4 run 1 (30 December), jobs 1 to 4, not yet looked at in any picture; job 6 only in part (no stills yet for Jotaro,
+  Kenshiro, Kiana; Mash's face box is a guess). `hero_place` changed from 1 to 0, so the squad stands 1, 2, 3, 4 from left
+  to right with the main menu's leader first. Heroes without a "ready" clip only flash when picked. The roster comes in
+  with the screen change's own numbers (`enter_slide`, 150 px), not 40 px. The team banner gives up waiting after 8 s
+  (`wait_limit`). Mash's victory clip moves exactly like her idle (same bone positions), so the main menu shows no change;
+  it needs a new movement, which the owner has to approve.
+- U4 run 2 (31 December): focus walk goes through the line-up and passes; Mash plays her victory clip when picked; a saved
+  hero with no body takes no place when developer mode is off. Still nobody has seen the screen: the films, the banner
+  pictures (`tools/make_icons.gd --banner`) and a last content check gave no output before their time limits (600 s for the
+  banner pictures, 140 s for the content check), cause not found.
+- U7c (31 December), jobs 7 and 8 and the leftovers. Numbers start 0.25 m above the head bone and keep off every face (0.28 m
+  round that bone), the target plate (24 px) and the tags over the fighters; with a head box over a quarter of the screen high
+  there are no numbers and no move name (`content/presentation/number_look.tres`). The wave sign sits at 14% of the height with
+  a second line (enemy count, or the boss's name in gold), sounds when it appears, and is taken away when the result opens.
+  While the buttons show, the subtitle is 760 px wide and ends at x 1180, left of Swap. Move names stay at 184 px
+  (at 170 the name of Madara's heavy was cut). "One enemy | 2 hits" has a dark plate. Blood drips are 8 cm dark red drops (`vfx.tres`, `bleed_drop_*`).
