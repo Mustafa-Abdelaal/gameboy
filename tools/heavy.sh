@@ -8,6 +8,7 @@
 #   an import (Godot reading in new models, pictures, scripts), Linux Godot          WSL pool, IMPORT_MB; alone in the folder
 #   anything else                                                                    both pools, 2000 MB; alone in the folder
 # HEAVY_POOL=wsl|win|both, HEAVY_MB=<n> override the guess; HEAVY_ALONE=0 for read-only commands; HEAVY_WAIT=<seconds>. Waits up to 9 minutes; exit 75 = still busy, try later.
+# Exit 77 = refused: the full check was started from a helper's work folder (~/gameboy-work/...). Trying again does not help.
 # `heavy.sh --who` lists what runs, `heavy.sh --plan <command...>` says what it would need and starts nothing.
 #   the same films, and the fx benches, with CAPTURE_GPU=1 (graphics card, Windows)   Windows pool, GPU_MB; one at a time on the whole PC
 # A film that runs too long is stopped (exit 124): a still after 6 minutes, a film made by its own script after 10, any other film after 20. HEAVY_MAX=<seconds> changes it.
@@ -38,6 +39,13 @@ running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '
 [ "$1" = --who ] && { running | cut -c1-200; exit 0; }
 plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+# The full check (tools/verify.sh, or tools/test.sh with no path) is refused in a helper's work folder. On 31 Dec 2026 one stood in line there
+# for memory that never came free, and nine younger jobs stood still behind it for half an hour. The main folder may still run it.
+q=$'"\''; before="(^|[[:space:]/;&|($q])"; after="[[:space:];&|)<>$q]"; nl=$'\n'
+full_check="${before}(verify\\.sh($after|\$)|test\\.sh[[:blank:]]*([0-9]*[;&|)<>$q$nl]|\$))"
+case "$here/" in "$HOME"/gameboy-work/*) if [[ "$*" =~ $full_check ]]; then
+  echo "REFUSED: no full check in a helper's work folder ($here), because it needs most of the PC's memory and holds up every other helper. Run tools/test.sh with the res:// test files you changed; the coordinator runs the full check in the main folder." >&2; exit 77
+fi ;; esac
 # An import on the Linux Godot. 346 of them measured up to 30 Dec 2026: half stayed under 784 MB, 95 of 100 under 1126 (1261 on 29 and 30 Dec).
 # The biggest, 2062 MB, read in a whole new character model (Kurama) with its pictures, so the number stays above that. It was 2500.
 IMPORT_MB=2100
@@ -240,7 +248,7 @@ while :; do
   why=""
   # someone outside this queue works in the same folder (a verify.sh, for example)
   if [ $alone = 1 ] && running | sed 's/$/ /' | grep -F -e "$here " -e "$win " >/dev/null; then why="Godot already runs in $here"; fi
-  press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' /proc/pressure/memory 2>/dev/null); press=${press:-0}
+  press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' "${HEAVY_PRESSURE:-/proc/pressure/memory}" 2>/dev/null); press=${press:-0}
   [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
   # these start with "Windows", so a job that waits for a game holds no younger Linux job up (see below)
   g=""; [ -z "$why" ] && g=$(game)
