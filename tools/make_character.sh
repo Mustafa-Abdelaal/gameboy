@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Makes a new character from stock move templates (numbers rolled once, then baked into files).
-# Usage: tools/make_character.sh --id=vexa --name="Vexa Ro" --hp=900 --attack=140 --defense=55 --speed=108 \
+# Usage: tools/make_character.sh --id=hero_id --name="Hero Name" --hp=900 --attack=140 --defense=55 --speed=108 \
 #          --basic=basic_jab --light=light_flurry --heavy=heavy_crusher --ultimate=ult_sweep \
 #          [--assist=assist_chip] [--support=support_attack_aura] [--energy=110] [--skin=<skin id>] \
 #          [--seed=7] [--spec=file.json] [--force]

@@ -1,17 +1,14 @@
 extends GdUnitTestSuite
 ## The roster grid of team select: order, 30 heroes scrolling, moving the highlight, picking and marks.
 
-const DUMMY_PATH := "res://assets/characters/mannequin/hero_model.tscn"
 const REAL_PATH := "res://assets/characters/mash/mash_model.tscn"
 
 var _grid: RosterGrid
 # Loaded per test, not preloaded: a content reload in an earlier test makes these scenes new objects.
-var _dummy: PackedScene
 var _real: PackedScene
 
 
 func before_test() -> void:
-	_dummy = load(DUMMY_PATH)
 	_real = load(REAL_PATH)
 	_grid = auto_free(RosterGrid.new())
 	add_child(_grid)
@@ -41,11 +38,12 @@ func _focused() -> String:
 	return String(_grid.highlighted_hero().id)
 
 
-func test_finished_heroes_come_before_dummies_and_heroes_without_a_model() -> void:
-	var heroes: Array[CharacterData] = [_hero("a_dummy", _dummy), _hero("b_bare", null), _hero("z_done", _real), _hero("c_done", _real)]
+func test_finished_heroes_come_before_heroes_without_moves_or_a_model() -> void:
+	var heroes: Array[CharacterData] = [_hero("a_still", _real), _hero("b_bare", null), _hero("z_done", _real), _hero("c_done", _real)]
+	heroes[0].default_skin.move_anims = {}
 	_grid.set_heroes(heroes)
 	assert_array(_grid.heroes().map(func(h: CharacterData) -> String: return String(h.id))).contains_exactly(
-			["c_done", "z_done", "a_dummy", "b_bare"])
+			["c_done", "z_done", "a_still", "b_bare"])
 	assert_str(RosterGrid.short_name(heroes[2])).is_equal("Z_DONE")
 
 

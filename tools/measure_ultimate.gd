@@ -1,7 +1,7 @@
 extends Node
 ## Logs what one hero's ultimate does, frame by frame, in the rehearsal battle (D02 proof that the
 ## move changed nothing). Run it at a fixed 30 fps so every run counts the same frames:
-##   tools/godot.sh headless --fixed-fps 30 res://tools/measure_ultimate.tscn -- --hero=ashbrand > out.txt
+##   tools/godot.sh headless --fixed-fps 30 res://tools/measure_ultimate.tscn -- --hero=kiana > out.txt
 ##   python3 -I tools/compare_ultimate.py before.txt after.txt
 ## `--fast` plays it the way autoplay does (no opening, no hit-stop), at normal speed so frames still count.
 ## `--targets=3` puts that many training dummies in the battle.
@@ -36,7 +36,7 @@ var _crossed: Dictionary = {}  # name -> highest threshold index reached
 
 
 func _ready() -> void:
-	var hero := &"ashbrand"
+	var hero := &"kiana"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--hero="):
 			hero = StringName(arg.trim_prefix("--hero="))

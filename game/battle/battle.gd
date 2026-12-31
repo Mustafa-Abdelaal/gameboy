@@ -1067,9 +1067,9 @@ func _golden_encounter(flag_given := GOLDEN_ARG in OS.get_cmdline_user_args()) -
 ## Debug for screenshots: `--fullsquad` starts with 4 front, 4 back and 1 support hero.
 func _debug_full_squad() -> void:
 	var content := Content.registry
-	RunSetup.squad = _heroes_by_id(content, ["brann", "dax", "garrow", "kiana"])
-	RunSetup.back_row = _heroes_by_id(content, ["mora", "zephyra", "ashbrand", "liora"])
-	RunSetup.support = _heroes_by_id(content, ["orrin"])
+	RunSetup.squad = _heroes_by_id(content, ["welt", "madara", "archer", "kiana"])
+	RunSetup.back_row = _heroes_by_id(content, ["alice", "saber", "mydei", "phainon"])
+	RunSetup.support = _heroes_by_id(content, ["mash"])
 
 
 func _heroes_by_id(content: ContentRegistry, ids: Array) -> Array[CharacterData]:

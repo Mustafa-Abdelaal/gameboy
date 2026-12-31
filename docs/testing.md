@@ -104,13 +104,13 @@ A **film** is a recording of many pictures; a **still** is one screenshot.
 |---|---|---|
 | `tools/screenshot.sh <out.png> [res://scene.tscn] [frames] [--autoplay=<n>]` | One 1920x1080 PNG. Same command twice gives a byte-identical file (fixed 30 fps, `--seed=1`, nothing drawn until the last 3 frames; add `--skipdraw=0` to draw every frame) | about 11 s with `CAPTURE_MIRROR=keep`, 15 s with the refresh (first run ever 1 min: it builds the copy) |
 | `tools/capture_clip.sh <sheet.png> [action] [cells]` | Plays the battle by itself, records action number `action` from the moment it starts until it ends (cap 180 game frames, 30 per second), saves ONE grid PNG of `cells` numbered frames (default 16, 4 wide, 1920x1080). Prints which game frame and second each number is | about 30 s |
-| `tools/move_strip.sh <out.png> [hero] [move] [game_frames]` | One move (rehearsal: a hero against the training dummy) as ONE PNG of 12 numbered frames spread over `game_frames` (default 180), 4 wide; prints the game frame and second of each number. Example `tools/move_strip.sh /tmp/s.png ashbrand heavy 120` | about 20 s |
+| `tools/move_strip.sh <out.png> [hero] [move] [game_frames]` | One move (rehearsal: a hero against the training dummy) as ONE PNG of 12 numbered frames spread over `game_frames` (default 180), 4 wide; prints the game frame and second of each number. Example `tools/move_strip.sh /tmp/s.png saber heavy 120` | about 20 s |
 | `tools/move_video.sh <out.avi> [hero] [move] [slow=0.25] [seconds=12]` | One move filmed with Godot's own movie writer: an AVI (MJPEG, 30 pictures a second) and a small MP4 beside it. `--enemy=<id>` puts a real enemy there instead of the training dummy, `--boss=<move>` films a boss's move; both film 60 pictures a second (`--fps=30` for 30; 30 with `FILM_SIZE=small`). See "Films of a move" below | minutes |
 | `tools/capture_clip_script.sh <script.gd> [args]` | Runs your own film script (extends SceneTree) on the graphics card; start it through `tools/heavy.sh`. Never wrap `capture_run` yourself: that is the software route, which now refuses films | 1 to 2 min |
 | `tools/capture_clip_script.sh tools/capture/menu_film.gd --scene=<res://menu.tscn> --out=<abs folder> --keys=40:right,70:tab --shots=60:hero --frames=120` | Films a menu while it presses the keys for you (frame:key), and saves single pictures. `--film=1` keeps every frame, `CAPTURE_RES=1280x720` in front of the command sets the window. Start it through `tools/heavy.sh` | about 65 s |
 | `tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]` | Same move as full-size numbered PNGs (`frame_0000.png` ...) plus `sheet.png`; use if the video does not suit | about 30 s |
 | `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background. Add `--times=1` for every frame's milliseconds (software renderer: only compare runs with each other) | about 3 min |
-| `tools/check_pose_cover.sh [--wash] [hero] [move]` | The effects-cover-the-pose check (below). Default Ashbrand's basic hit; exit 0 passes, 1 fails | about 2 min |
+| `tools/check_pose_cover.sh [--wash] [hero] [move]` | The effects-cover-the-pose check (below). Default Saber's basic hit; exit 0 passes, 1 fails | about 2 min |
 | `tools/screenshot.sh --windowed ...` | Old route: Windows `Godot.exe` in a real window (steals focus, avoid) | fast |
 
 - One-time setup: the Linux binary `Godot_v4.8-stable_linux.x86_64` (same version as the Windows
@@ -211,7 +211,7 @@ Headless cannot render, so it is a tool script (invisible capture, with a timeou
 - `--wash` adds a deliberately washed-out effect (`tests/fixtures/pose_cover_wash.tres`, a huge
   bright white quad in front of the camera) to prove the check can fail. Expected: exit 1.
 - `CHECK_POSE_COVER_DUMP=<folder>` keeps the three PNGs of every sample.
-- Measured 2026-12-17, Ashbrand basic hit: worst 7.9% at 0.50 s, PASSED. With `--wash`: worst
+- Measured 2026-12-17 on a practice hero who has since been removed, basic hit: worst 7.9% at 0.50 s, PASSED. With `--wash`: worst
   98% at 0.10 s, FAILED.
 
 ## Balance log (Run mode, 2026-12-12)

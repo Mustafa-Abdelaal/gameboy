@@ -6,6 +6,7 @@ extends GdUnitTestSuite
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 const CONFIG_PATH := "res://content/presentation/battle_presentation.tres"
 const TIMELINE_PATH := "res://content/presentation/timelines/basic_melee.tres"
+const TRAIL_PATH := "res://content/presentation/weapon_trails/blade_ember.tres"
 const STEP := 1.0 / 60.0
 
 
@@ -16,8 +17,11 @@ class FakeBattle:
 	var _generation := 0
 
 
-func _view(hero_id: String) -> CombatantView:
-	var data := load("res://content/characters/%s.tres" % hero_id) as CharacterData
+## The hero with this ribbon behind the weapon. No hero has trail data today, so a copy of the look gets it.
+func _view(hero_id: String, trail: WeaponTrailLook = load(TRAIL_PATH)) -> CombatantView:
+	var data := (load("res://content/characters/%s.tres" % hero_id) as CharacterData).duplicate() as CharacterData
+	data.default_skin = data.default_skin.worn().duplicate() as SkinData
+	data.default_skin.weapon_trail = trail
 	var view: CombatantView = VIEW_SCENE.instantiate()
 	view.auto_tick = false
 	add_child(view)
@@ -79,8 +83,8 @@ func test_the_basic_attack_timeline_turns_the_trail_on_at_frame_6_and_off_at_the
 
 
 func test_the_cues_switch_the_trail_on_and_off() -> void:
-	var hero := await _ready_view("ashbrand")
-	var foe := _view("ashbrand")
+	var hero := await _ready_view("saber")
+	var foe := _view("saber")
 	assert_bool(hero.has_trail()).is_true()
 	await _fire(&"trail_on", hero, foe)
 	assert_bool(hero._trail.is_emitting()).is_true()
@@ -92,8 +96,8 @@ func test_the_cues_switch_the_trail_on_and_off() -> void:
 
 
 func test_a_hero_without_trail_data_ignores_the_cues() -> void:
-	var hero := _view("dax")
-	var foe := _view("ashbrand")
+	var hero := _view("mydei", null)
+	var foe := _view("saber")
 	assert_bool(hero.has_trail()).is_false()
 	await _fire(&"trail_on", hero, foe)
 	await _frame(hero)
@@ -102,7 +106,7 @@ func test_a_hero_without_trail_data_ignores_the_cues() -> void:
 
 
 func test_the_ribbon_freezes_in_hit_stop() -> void:
-	var hero := await _ready_view("ashbrand")
+	var hero := await _ready_view("saber")
 	hero.set_trail(true)
 	for i in 4:
 		await _frame(hero)
@@ -118,7 +122,7 @@ func test_the_ribbon_freezes_in_hit_stop() -> void:
 
 
 func test_a_jump_drops_the_old_slices() -> void:
-	var hero := await _ready_view("ashbrand")
+	var hero := await _ready_view("saber")
 	hero.set_trail(true)
 	for i in 5:
 		await _frame(hero)
@@ -132,7 +136,7 @@ func test_a_jump_drops_the_old_slices() -> void:
 
 
 func test_slices_age_out_after_the_lifetime() -> void:
-	var hero := await _ready_view("ashbrand")
+	var hero := await _ready_view("saber")
 	hero.set_trail(true)
 	for i in 4:
 		await _frame(hero)
@@ -144,13 +148,13 @@ func test_slices_age_out_after_the_lifetime() -> void:
 
 
 func test_the_material_is_shared_by_every_ribbon_of_a_look() -> void:
-	var a := _view("ashbrand")
-	var b := _view("ashbrand")
+	var a := _view("saber")
+	var b := _view("saber")
 	assert_object(a._trail.material_override).is_same(b._trail.material_override)
 
 
 func test_the_shipped_trail_data_is_valid() -> void:
-	var look := load("res://content/presentation/weapon_trails/blade_ember.tres") as WeaponTrailLook
+	var look := load(TRAIL_PATH) as WeaponTrailLook
 	assert_array(look.validate()).is_empty()
 
 
@@ -177,7 +181,7 @@ func test_the_validator_rejects_bad_trail_data() -> void:
 ## The cause of the old gap: the move tween and the skeleton update after the fighter's tick, so the
 ## newest slice sat one frame behind the blade. Before the frame is drawn it is rewritten.
 func test_the_newest_slice_is_joined_to_the_blade_at_draw_time() -> void:
-	var hero := await _ready_view("ashbrand")
+	var hero := await _ready_view("saber")
 	hero.set_trail(true)
 	for i in 4:
 		await _frame(hero)
@@ -191,7 +195,7 @@ func test_the_newest_slice_is_joined_to_the_blade_at_draw_time() -> void:
 
 
 func test_the_ribbon_narrows_to_nothing_at_the_old_end() -> void:
-	var hero := await _ready_view("ashbrand")
+	var hero := await _ready_view("saber")
 	hero.set_trail(true)
 	for i in 6:
 		await _frame(hero)

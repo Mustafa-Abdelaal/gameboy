@@ -1,8 +1,7 @@
-# Shared: weapons, face pictures, placeholders and model pieces used by more than one hero
+# Shared: weapons, face pictures and model pieces used by more than one hero
 
 | File or folder | What it is | Source URL | Author | License | Added |
 |---|---|---|---|---|---|
-| `assets/props/placeholder_sword.tscn`, `placeholder_pistol.tscn` | Placeholder sword and pistol, original primitive boxes and a cylinder | n/a (made here) | this project | own work | 2026-12-12 |
 | `pipeline/mouth_source/raiden_face.glb` | Raiden Shogun's face only: the source of the mouth shapes copied onto Saber, Welt, Phainon, Mydei, Archer and Gilgamesh (`tools/pipeline/mouth_shapes.sh`) | Genshin Impact asset rip supplied by the owner (`inbox/Raiden Shogun`) | HoYoverse | game asset, personal project | 2026-12-25 |
 | `assets/characters/gintoki/toon/`, `assets/characters/kenshiro/toon/`, `assets/characters/madara/toon/` | Pictures made here by the style step (`tools/pipeline.sh style <id>`) from each model's own colour textures: a calmed base colour plus a warm and a cool shadow strip per material, for the toon shader | made from the files in those models' own rows | this project (derived from the model's textures) | same as the source model | 2026-12-24 |
 | `assets/weapons/twin_blades/` (`kanshou.glb`, `bakuya.glb`, their scenes, `twin_blades_color.png`) | The twin short swords Kanshou (black) and Bakuya (white), shared by Archer and Shirou: `Weapon1` of Archer's own model, cut into two weapons by `tools/pipeline/pack_weapon.py` | Honkai: Star Rail game files (`inbox/archer/hsr_export/avatar_00/`) | HoYoverse (game owner) | game art, private local project, not for redistribution | 2026-12-26 |
