@@ -99,7 +99,7 @@ Phase 2 is built (back row, swapping, assists, five statuses, all on screen) but
 - Every number and move listed under "Placeholders to design" in `docs/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
 
 Character pipeline (a new 3D model to a playable skin, one command per step): `docs/pipeline/README.md`.
-Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`; four proof characters (vexa, garrow, zephyra, orrin) exist but are not in the run roster.
+Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`. The four proof characters it made were taken out on 31 December 2026 with the other placeholders.
 
 Battle stages: six placeholder environments (marsh, ruins, cave, forest, ember wastes, boss arena) in `content/stages/`, picked per wave or per run node. See `docs/architecture.md`, "Stages".
 

@@ -13,7 +13,7 @@ game?". Tests prove the rules; only captures prove the look.
 ## The loop
 
 1. **Experience goal.** One or two sentences: what the player should see and feel.
-   Example: "Ashbrand's basic attack: a fast step in, a heavy two-hand slash with a fire
+   Example: "Saber's basic attack: a fast step in, a heavy two-hand slash with a fire
    trail, the enemy staggers back, a short freeze on impact, a big crit number."
 2. **Shot list of deliverables.** Write down every piece the goal needs, and where each
    comes from (existing, made by a script, imported, still missing):

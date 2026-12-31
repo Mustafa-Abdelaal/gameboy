@@ -5,8 +5,8 @@ Make the prop:         tools/blender/run_blender.sh tools/blender/make_kiana_pis
 
 The raw file is 81 MB: 23 materials with 56 pictures. The build joins it, thins it to about TRIANGLES, paints the 23 materials
 onto one set of pictures (colour, metal and roughness, glow) and drops the bump pictures, which nobody can see on a hand prop.
-Placing: the fist is at (0, 0, 0), the barrels point along Godot -Z (Blender +Y), up is up. The same placing as the stand-in
-pistol had, so the skin's hand rotation still fits.
+Placing: the fist is at (0, 0, 0), the barrels point along Godot -Z (Blender +Y), up is up. The hand offset and
+rotation that put the handle in her palm are in content/skins/kiana_default.tres (offhand_weapon_offset, offhand_weapon_rotation_degrees).
 """
 import math
 import os
