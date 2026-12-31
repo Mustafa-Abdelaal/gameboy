@@ -23,6 +23,33 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 - `python3 tools/pipeline/compare_hero.py <a> <b>` compares two heroes (bone map, choices, clips, skin, marks, cloth, toon, board row).
 - The parts below stay the manual route and the explanation of what each step does.
 
+## The next hero, step by step (proven 2026-12-31)
+
+Run these in your work folder. The export goes to F:, never to C: (C: is nearly full, one hero is up to 2 GB).
+
+```
+export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 BLENDER_BIN=~/.local/opt/blender-linux/blender HEAVY_WAIT=3000
+export HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports
+export HSR_SKIP_VERIFY=1          # no full test run per hero; run the content check and your tests once at the end
+HEAVY_POOL=both HEAVY_MB=4200 tools/heavy.sh tools/pipeline.sh hsr <name>   # in the background; 30 to 40 minutes
+```
+
+- Export needs Windows memory. To export alone first (short wait, then `HEAVY_POOL=wsl` for the rest):
+  `HEAVY_POOL=win HEAVY_MB=2000 HEAVY_ALONE=0 tools/heavy.sh python3 -I tools/pipeline/hsr_export_run.py export <name> --out $HSR_DOWNLOADS`.
+- The run rewrites `pipeline/board.json`: put it back with `git show HEAD:pipeline/board.json > pipeline/board.json`.
+- Questions so far (answer with `--answer`): `texture_map.Body=<..Body_Color..png>`, `face_map=tall_woman|short_woman|girl|boy`.
+- The check step's sheets are refused by the film guard in `tools/lib_capture.sh`; the run goes on. Look at a strip of each move.
+- Not automatic: the second outfit (`avatar_01`) as a skin, clips split in parts (an ultimate in `Ani_Skill03_01..03` is not wired),
+  and the rows in `docs/assets/<id>.md`.
+
+- `HSR_DOWNLOADS` is where the export is written AND looked for. A hero already in `Downloads\hsr` is not seen with it set
+  (unset it to copy that old export; it may lack story clips and cameras).
+- **After a game update** the export loses pieces: "the *_Model_Chara.fbx is missing or under 1 MB" and
+  `System.IO.Directory.GetFiles` lines in `pipeline/<id>/work/logs/hsr_export.log`. Build a new map once for everyone:
+  `tools/heavy.sh tools/pipeline/hsr_map_build.sh hsr_map_<mmdd>`. The export step picks the newest map by itself
+  (`tools/pipeline/hsr_export_run.py`; use it instead of `hsr_export.py` for `list` and `export` by hand).
+- A new hero is written with `pending_roster = true` (hidden). Leave it until the hero's kit is in.
+
 ## Every file of the export is kept and listed (since 2026-12-31)
 
 - The export step copies **every** `.anim`: battle clips, story clips (`Adv_Ani_*`) and camera files (`*_Camera`). Only
