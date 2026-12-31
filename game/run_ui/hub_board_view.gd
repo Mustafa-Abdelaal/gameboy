@@ -2,10 +2,17 @@ class_name HubBoardView
 extends Control
 ## The team board seen from a high camera: 9 tiles (front row, back row, support) with each hero's 3D
 ## model standing on its tile, a name tag with rank pips under it, and the tile highlights for the
-## selection. Clicking a tile emits slot_clicked(index). Look only: the screen decides what a click does.
+## selection. Clicking a tile emits slot_clicked(index); so does pressing confirm while the tile has the
+## keyboard or gamepad focus (each tile has an invisible button over it, "Tile_<index>"). Dragging from a
+## tile and dropping on one is handed to the screen through `drag_from` and `dropped`.
+## Look only: the screen decides what a click or a drop does.
 ## Tile and camera numbers come from the HubPresentationConfig.
 
 signal slot_clicked(index: int)
+signal dropped(data: Variant, index: int)
+
+## Set by the screen: func(slot: int) -> Variant, the drag data for that slot (null = nothing to drag).
+var drag_from: Callable
 
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
 
@@ -25,6 +32,9 @@ var _tags: Array[Label] = []
 var _captions: Array = []  # [Label, Vector3]
 var _hover := -1
 var _selected := -1
+var _focused := -1
+var _pressed_slot := -1
+var _proxies: Array[Button] = []
 var _valid: Array[int] = []
 var _heroes_by_slot: Array[OwnedHero] = []
 
@@ -107,6 +117,8 @@ func _build_world() -> void:
 	_views.resize(_tile_pos.size())
 	_heroes_by_slot.resize(_tile_pos.size())
 	_captions_for(rows, support_x, pitch)
+	for i in _tile_pos.size():
+		_add_proxy(i)
 
 
 ## A board narrower than the config's shape (a tall window) keeps the width it shows at that shape,
@@ -138,6 +150,31 @@ func _add_tile(zone: Board.Zone, at: Vector3) -> void:
 	_tile_pos.append(at)
 	_tile_mats.append(mat)
 	_tile_base.append(base)
+
+
+## The button over a tile that the keyboard and gamepad move to. The mouse goes through it.
+func _add_proxy(index: int) -> void:
+	var b := Button.new()
+	b.name = "Tile_%d" % index
+	b.set_meta("no_fx", true)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for style in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+	var frame := StyleBoxFlat.new()
+	frame.draw_center = false
+	frame.set_border_width_all(4)  # tune-ok: look only
+	frame.border_color = Color.WHITE
+	b.add_theme_stylebox_override("focus", frame)
+	b.pressed.connect(func() -> void: slot_clicked.emit(index))
+	b.focus_entered.connect(func() -> void:
+		_focused = index
+		_recolor())
+	b.focus_exited.connect(func() -> void:
+		if _focused == index:
+			_focused = -1
+			_recolor())
+	_overlay.add_child(b)
+	_proxies.append(b)
 
 
 func _captions_for(rows: Array, support_x: float, pitch: float) -> void:
@@ -236,7 +273,7 @@ func _recolor() -> void:
 			color = color.darkened(1.0 - _cfg.tile_empty_dim)
 		if _valid.has(i):
 			color = color.lerp(_cfg.tile_valid_color, 0.55)  # tune-ok: look only
-		if i == _hover:
+		if i == _hover or i == _focused:
 			color = color.lerp(_cfg.tile_hover_color, 0.4)  # tune-ok: look only
 		if i == _selected:
 			color = _cfg.tile_selected_color
@@ -255,6 +292,13 @@ func _layout_overlay() -> void:
 	if not _tile_pos.is_empty():
 		var z := _tile_pos[0].z
 		tag_width = _camera.unproject_position(Vector3(_cfg.tile_size + _cfg.tile_gap, 0.0, z)).distance_to(_camera.unproject_position(Vector3(0.0, 0.0, z)))
+	var half := _cfg.tile_size / 2.0
+	for i in _proxies.size():
+		var rect := Rect2(_camera.unproject_position(_tile_pos[i] + Vector3(-half, 0.0, -half)), Vector2.ZERO)
+		for corner: Vector3 in [Vector3(half, 0.0, -half), Vector3(-half, 0.0, half), Vector3(half, 0.0, half)]:
+			rect = rect.expand(_camera.unproject_position(_tile_pos[i] + corner))
+		_proxies[i].position = rect.position
+		_proxies[i].size = rect.size
 	for i in _tags.size():
 		var l := _tags[i]
 		l.custom_minimum_size.x = maxf(tag_width * 0.94, 0.0)  # tune-ok: look only
@@ -274,15 +318,33 @@ func _gui_input(event: InputEvent) -> void:
 		if slot != _hover:
 			_hover = slot
 			_recolor()
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		var slot := _slot_at(event.position)
-		if slot >= 0:
+		if event.pressed:
+			_pressed_slot = slot
+		elif slot >= 0 and slot == _pressed_slot:  # a click is press and release on one tile; else it is a drag
+			_pressed_slot = -1
 			slot_clicked.emit(slot)
 			accept_event()
 
 
+func _get_drag_data(at_position: Vector2) -> Variant:
+	var slot := _slot_at(at_position)
+	return drag_from.call(slot) if slot >= 0 and drag_from.is_valid() else null
+
+
+func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+	return data is Dictionary and data.has("hub_hero") and _slot_at(at_position) >= 0
+
+
+func _drop_data(at_position: Vector2, data: Variant) -> void:
+	dropped.emit(data, _slot_at(at_position))
+
+
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_MOUSE_EXIT and _hover != -1:
+	if what == NOTIFICATION_DRAG_BEGIN:
+		_pressed_slot = -1
+	elif what == NOTIFICATION_MOUSE_EXIT and _hover != -1:
 		_hover = -1
 		_recolor()
 
