@@ -68,8 +68,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
 | F3 Joint limits checked on the finished clip, whatever made it | RUNNING (helper-4) | Sonnet | can start at once. Details below |
 | F4 A check for arms and hands inside the body | READY | Sonnet | after F3 (same tool). Details below |
-| F6 Measure our move against the game's own clip, elbows included | RUNNING (helper-14) | Sonnet | after F1. Details below |
-| F8 One searchable index of every clip of every hero and pack, with pictures | READY | Sonnet | after F1; H40 waits for it. Details below |
+| F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
+| F8 One searchable index of every clip of every hero and pack, with pictures | RUNNING (helper-14) | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
 | F9 Each hero's own list of camera moves and sounds | READY | Opus | after the reset; shared battle code, one helper at a time. Until it is joined, join hero work one hero at a time. Details below |
@@ -341,6 +341,10 @@ in the footage. Then rebuild the close-up from it and its camera. He stays calm 
 (owner, 29 December). F6's numbers and a film beside the reference go on the morning page; the lesson goes into the skill.
 Also look at the aim and the release: after the close-up, `pipeline/archer/heavy/build.py:36` types the whole camera by hand, while
 `content/presentation/camera/tracks/hsr/archer_skill02_c02.tres` (1.25 s, the game's own) may be the real one. View it first.
+Measured by F6 (`tools/anim/clip_diff.sh`, how to use it: `docs/pipeline/authoring-animations.md`): in the close-up the left foot is
+off by 20% of his height, the left knee is 19 degrees too straight and the right elbow 17 degrees too straight; by 0.80 s his right hand
+is off by 22%. Correcting single joints won't do; use the game's clip for the whole shot. Whether that clip is the one in the
+footage is still to be confirmed by eye.
 
 **G5.** (Found by G2.) His light is meant to copy Star Rail's follow-up attack, two thrown swords (`docs/plans/welt-archer-effects.md:25`),
 but `content/skins/archer_default.tres:55` plays `imported/Ani_Skill01`, the same clip as his basic. The follow-up's own files,

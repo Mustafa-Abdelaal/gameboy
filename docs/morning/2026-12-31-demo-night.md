@@ -15,6 +15,9 @@ Nothing yet.
   to use, and Archer's heavy attack is the first that needs them.
 - **The guides the helpers follow now hold six lessons from last week,** among them: look for a hero's real animation files before making
   a move, and hit effects come off the enemy where it was hit.
+- **A tool that measures our move against the original game's,** joint by joint. First result, Archer's heavy close-up: his left foot is off
+  by a fifth of his height, and one knee and one elbow are too straight. That shot should use Star Rail's own animation, which is
+  already a job in the queue.
 
 ## 3. Not good enough yet
 
