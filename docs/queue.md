@@ -24,27 +24,93 @@ until there's no more usage". Every row is open now, the Opus rows too; "after t
 back. The strongest model goes first (the Model column below is last night's; the handoff's table replaces it). Up to 16 helpers; at
 most three on work that needs films, at most four imports or Blender jobs at once.
 
+**Owner, 14:05: no usage stop.** "Not needed since I'll just continue after reset." So new work starts whenever a helper place is
+free, on the cheapest model that does the job well (the 13:47 rule below still holds). If helpers fail on the week's limit, set one
+background wait until 16:00 and carry on. The owner's other answers at 14:05: the team is 12 heroes at level 10 plus the 2 bonus
+slots; Train Heartnet waits ("leave him for now"); the film recorder's priority: "do what's best for the run and makes our work
+finish faster", so it goes to normal priority (row F8 below).
+
+**Owner, 13:47: the cheapest model that does the job well, not the strongest.** Usage was going too fast (the week at 93% with the
+reset at 16:00; the 5-hour window, which resets at 18:40, filling by about 1.6 points a minute). The owner wants the most work for the
+usage. So every new helper starts on the cheapest model that can do its job competently: Sonnet (`implementer`) for hero imports that
+have a one-command route, kits, data, docs, web searches and clean-ups; Haiku (`test-runner`) to run checks; Opus (`implementer-hard`)
+only for run rules, shared battle code and a move that must match a reference; Fable only if Opus failed. Helpers already deep in a
+job finish it. This replaces "the strongest model goes first" above and in the handoff.
+
+**RUNNING since 13:25 (the day shift's first wave).** After a crash, look in each folder (commits and unsaved files) and carry on.
+
+| Row | Folder | Helper and model |
+|---|---|---|
+| H1 first group: join Acheron and Kafka (main is merged in; the old unsaved `pipeline/board.json` is kept as `~/gameboy-work/helper-2-board.unsaved-copy.json`) | `helper-2` | `implementer-hard`, Opus |
+| H1 Himeko (main is merged in) | `helper-4` | `model-onboarder`, Opus |
+| H1 Jingliu: the first helper stopped at 14:03 after 2 of 16 import steps (its type, `model-onboarder`, may not commit and must stop when a model's bones have their own names). Restarted 14:10 with the same folder and the uncommitted `pipeline/jingliu/` | `helper-5` | `implementer`, Sonnet |
+| G1 only (G5, his light attack, goes to a later helper). The first helper stopped at its turn limit at 14:05 with the shot table committed (`782d98e9`) and the build script edited but never run. Restarted 14:10 to run the build, look at stills and tune the face camera | `helper-6` | `implementer-hard`, Opus |
+| F7 | `helper-8` | `implementer-hard`, Fable |
+| R12 (since 13:41 the level rule, not the back-row purchase) | `helper-10` | `implementer-hard`, Opus |
+| P1 (pistol), then R11 | `helper-11` | `implementer-hard`, Opus |
+| H21 first half: Shisui, Minato (Edo Tensei), Hashirama, Kushina, Iruka | `helper-12` | `implementer-hard`, Opus (the `model-onboarder` helper may not commit or write `content/`, so it handed the job back) |
+| H21 second half: Jiraiya (Sage Mode), Mecha-Naruto, Naruto (Hokage) as a skin. Sasuke and Rin (folder "Lin Nohara") seem to have animation files but no body in the pack; the helper confirms, then skips them | `helper-13` | `implementer-hard`, Opus (same reason) |
+| The two-films experiment, then F5: DONE 13:53. Two films at once was not tried and the limit stays at one (the reasons are in `docs/testing.md`). Its fix for the long first film of a new work folder is in main (`25439dd2`). F5 is written but not proven, see the F5 row | `helper-15` (reused at 14:10 for Madara; the F5 commit `297cdd28` is kept on branch `f5-build-films`) | `implementer-hard`, Fable |
+| Run faults seen in the pictures | `helper-16` | `implementer-hard`, Opus |
+| H50 search: DONE 13:45, no ready Train model exists online; the owner picks the way forward (below) | none | `general-purpose`, Opus |
+| G3, first step: open Madara's two packs: DONE 13:53. The page with every command is `reports/morning/2026-12-31-day/madara_packs/index.html`; the full list is `inbox/madara_packs_open/contents.md`. Nobody has looked at an animation yet. Second step, for a Sonnet helper (`animator`) after the 16:00 reset: put `FireSeal.anim` and `FireHold.anim` on the pack's model (command 8 on the page), make the stills (command 9), compare with `inbox/madara/footage/b1_fire_signs_and_blow.jpg`, and only then port them onto our Madara for his light attack. The `.dll` files are never run | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
+| G3, second step: Madara's light attack from the pack's `FireSeal` and `FireHold` clips, started 14:10 | `helper-15` (reset to main; the unproven F5 commit is kept on branch `f5-build-films`) | `implementer`, Sonnet |
+
+Waiting for an import place: H1 Blade and Silver Wolf. Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden
+Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
+
 **The owner's answers and the rows they change.**
 
 | Item | State | Needs |
 |---|---|---|
-| R12 The back row grows through upgrades, up to 10 places | READY | The board stays 4 in front, 4 at the back, 1 support (owner, 31 December); upgrades bought in a run add back places up to 10. Details below |
-| H50 Train Heartnet (from the manga Black Cat): find a good model and animations | READY | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
-| Run faults seen in the pictures | READY | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
+| R12 Player levels 1 to 10 set the team size (replaces "the back row grows through upgrades") | RUNNING | Owner, 31 December 13:40. Details below |
+| F8 The film recorder runs at normal priority, not below-normal | READY | Owner, 14:05. The hidden Godot that records films is started at below-normal priority (`tools/capture/hidden_desktop.ps1`), the likely reason films crawl beside Linux jobs. Sonnet; done when a film's Godot shows normal priority in Windows and one real film passes. Pair it with proving F5 (branch `f5-build-films`) |
+| H50 Train Heartnet (from the manga Black Cat): find a good model and animations | ON HOLD (owner, 14:05: "leave him for now") | His gun is in `inbox/train heartnet/weapon/`. A helper with web search; the owner picks from pictures. Details below |
+| Run faults seen in the pictures | RUNNING (`helper-16`) | Enemy faces in the turn order; the "Merged!" message over two name tags; Welt's cane called a sword; Sonic's shop card with his arms straight out; selling by dropping on the shop |
+| R13 Seven more run faults, found by the scripted run on 31 December | READY, after `helper-10` (levels) and `helper-16` (the five faults above) are joined, because all three edit the run's screens (`game/run_ui/`) | Sonnet. The list, with causes and stills, is under "R13" below |
+| R14 Run the script that clicks the run's real buttons | READY, when the PC's line of heavy jobs is short | Haiku. Written but never run; the file is unsaved in `~/gameboy-work/check`. Details under "R14" below |
+| F10 Try vork for effect clips (owner asked 31 December 14:50 whether it helps) | READY, after the demo | Sonnet, about 30 minutes, one helper, while no film runs. vork (github.com/voyager-so/vork, free, MIT or Apache licence, runs on this PC only) is a program that draws pictures and video of a 3D scene written as a text file, on the graphics card. Read from its own pages on 31 December: it loads glTF/GLB models, has smoke, particles, soft and rigid bodies, and saves PNG, video with a see-through background and GLB. It does not convert FBX or Collada models, add a skeleton or move an animation from one skeleton to another, so it replaces none of our Blender steps, and its pictures are not the game's own, so it replaces no check. The one use worth a try: ready-drawn effect clips (smoke, debris, an explosion) for ultimates, saved as video with a see-through background and played in the battle. Needs the Windows install (`irm https://vork.world/install.ps1 | iex`, a script from the internet: read it before running it) and the RTX 2060. It shares the one graphics card with films. Done when one effect clip plays over a battle still, with the time it took, or a note saying why it is not worth it |
+| F9b The memory guard counts Linux Blender as a Windows program | DONE (31 December 15:21, joined `3c0fb64a`): a job whose Blender is the Linux one (`BLENDER_BIN` set to it, or the command names `blender-linux/blender`) is counted against Linux memory only; `tools/pipeline.sh` too when both `GODOT_BIN` and `BLENDER_BIN` are the Linux ones; `HEAVY_POOL=wsl` is no longer needed. A work folder gets the fix when it takes newest main. The guard's 3 tests pass | Sonnet; `tools/heavy.sh` (one helper at a time). Any command line with `blender` in it waits for 3000 MB free on Windows, even the Linux Blender (`~/.local/opt/blender-linux/blender`) that uses none. On 31 December four Blender jobs stood about 30 minutes for that reason while a film ran. Done when a Linux Blender job is counted against Linux memory only, with a test in the guard's own test file |
 
-**R12.** Today the hub and the code hold 4 front, 4 back and 1 support. Keep that as the start of every run. Add an upgrade the player
-buys during a run that opens one more back place, up to 10. Every number (the start size, the top size, each price) is data in
-`content/`, never in a script. The hub's board must show 5 to 10 back places without covering the bench or the hero panel: stills at
-4, 7 and 10. The save file keeps the count; an old save loads with 4. Open question to the owner (ask in chat): where it is bought and
-the prices. Without an answer: in the hero shop, one place at a time, the price rising with each place. Done when a test buys places
-up to 10 and is refused the 11th, the stills are clean, and the scripted run (R10) still passes. The vision page's "5, 8 and 3" is
-replaced by this.
+**R13. Seven more run faults (scripted run, 31 December).** Stills are the earlier shift's, in `reports/morning/2026-12-31-day/run_check/`. Most serious first:
+1. Merging looks like it does nothing. A rank 2 Gintoki shows Health 900 and Attack 150, the rank 1 numbers. Fights do add 30% per rank; the hub prints the plain numbers. Cause: `game/run_ui/hub_hero_panel.gd` line 63. Still `06_hub_full_1920x1080.png`.
+2. The stop counter can never fill. It counts every stop on the map, but the player walks one path ("6 / 12" at the win; the end screen counts right, "2 of 9"). Cause: `game/run_ui/team_hub.gd` line 176. Still `17_hub_later_1920x1080.png`.
+3. More weapons that are not swords show a sword picture: Bloodied Gauntlets, Gunbai (Madara's fan), Star Platinum. Stills `15_item_shop_1920x1080.png`, `12_weapons_1920x1080.png`.
+4. Gilgamesh has stand-in move names (Jab, Double Cut, Triple Smash, Sweeping Finisher), and Phainon's files share three of them. Still `07_hub_selected_1920x1080.png`.
+5. Gintoki's face is cut off below the eyes on the victory screen. Still `16_fight_won_1920x1080.png`.
+6. Map labels are too tight: "Hard fight (done)" and "Reward + shop" touch or cross their box edge. Still `17_hub_later_1920x1080.png`.
+7. Madara's shop face is hard to see: black hair on a near-black card, dimmed when gold is short. Still `05_shop_no_gold_1920x1080.png`.
+Done when each is fixed, a still shows it, and the run's tests pass. Not looked at by the scripted run: the main menu, a fight in progress, the boss.
+
+**R14. The click-through script.** `tools/capture/run_through.gd` (unsaved, with its `.uid`, in `~/gameboy-work/check`; keep that folder as it is) plays a run by pressing the real buttons and saves a picture of every screen, so it also covers save and continue, pause and back to the menu. It has never run, so it is not joined. It writes its settings to its own file (`user://run_through_tmp.cfg`), but check before the first run that it does not touch the owner's saved run (`user://run_save.json`): the run's end screen deletes the saved run. Command, with `GODOT_BIN` set, then once more with `--part=lose`:
+`cd ~/gameboy-work/check && HEAVY_WAIT=3000 tools/heavy.sh tools/capture_clip_script.sh tools/capture/run_through.gd --out=/mnt/f/Projects/gameboy/reports/morning/2026-12-31-day/run_check/clicks --part=win`
+
+**R12.** The owner replaced the back-row purchase at 13:40 on 31 December. Their words: "let's have levels from 1 to 10, at 1 you can
+have team limit of 3 and you get extra team slot for each level so now the max is 13 normally at max level with 2 you can get in
+special reward shops (where there's weapons also). And keep all slots available but you should have at least 1 character in front row
+(the team slots are max with min 1 in front so you can have just 1 character and it's fine). So now the gold you get can buy XP to
+increase your level or buy new heroes or refresh hero store, it's a mix of HSR currancy wars with TFT with some of my personal
+preferences". XP and heroes are bought in the same hero shop; the player moves heroes freely between front, back, support and bench;
+the bench holds 15. What is built: a player level per run (1 to 10) with XP (experience points, the counter that fills up to the next
+level); a team limit per level as a list of ten numbers in data (3 at level 1, one more per level); two bonus team slots from the
+special reward shop that also sells weapons; all board places open from the start (4 front, 10 back, 1 support, the counts are data);
+at least one hero in the front row to start a fight, and a one-hero team is allowed; a "Buy XP" entry in the hero shop (placeholder: 4
+gold for 4 XP); a bench of 15; the hub shows level, XP bar and "Team 3/5". An old save loads at the lowest level that holds its board.
+Open question to the owner: 3 at level 1 plus one per level is 12 at level 10, and they wrote 13. Built as 3 to 12 until they say; it
+is one line of data. Done when the tests pass (level-up to 10, the limit refusing one hero too many, bonus slots capped at 2, no
+front-row hero means no fight), the stills in `reports/morning/2026-12-31-day/back_row/` are clean and the scripted run (R10) passes.
 
 **H50.** Search the mod sites and model sites as H30 did (no login, nobody pretends to be a person, downloads behind a login are the
 owner's clicks). Wanted: a body with a skeleton, his coat and choker, and animations if any game has them (he is in the Jump games).
 Report as a page with a picture of every find and a link, in `reports/morning/2026-12-31-day/train_heartnet/`, so the owner can pick.
 His gun Hades is already here: `inbox/train heartnet/weapon/hades_2023_update.glb` and `hades_gun_black_cat_base.glb`. No kit yet:
 a helper writes a first one from the manga (a gunman; placeholder numbers), as the 30 December rule for heroes without a kit allows.
+The owner wants "The basic one from the series" (13:40). **Search result, 13:45:** no ready 3D Train was found on Sketchfab, Nexus Mods,
+GameBanana, DeviantArt, Niconi 3D or Booth; The Models Resource refused automated visits and BowlRoll and VRoid Hub could not be read.
+His only confirmed 3D game is the PlayStation 2 game "Black Cat: Kikai Shikake no Tenshi" (2006), and no copy of its model was found.
+The helper's pick is a stand-in: Caelus (Star Rail's male hero, `playerboy` in the local game files, 169 animations) re-dressed as
+Train, with Boothill's gun animations (89, about 30 for battle; nobody has tried them on Caelus yet). Page:
+`reports/morning/2026-12-31-day/train_heartnet/index.html`. Waits for the owner's choice.
 
 ## New on 31 December (planning session): the demo night
 
@@ -102,7 +168,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F4 A check for arms and hands inside the body | DONE | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | DONE (joined 31 December: page `F:\Projects\gameboy\reports\clip_index\index.html`, search `tools/anim/find_clip.sh "hook punch"`) | Sonnet | after F1; H40 waits for it. Details below |
-| F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
+| F5 The two build commands film on the graphics card | WRITTEN, NOT PROVEN | Sonnet | Commit `297cdd28` on branch `f5-build-films` (cherry-pick it into a free work folder). It joins only after two real films pass. Details below |
 | F7 In-between movement made by code (curves, slow in and out, offsets, overshoot) | READY | Opus | after the reset, after F3. Details below |
 | F9 Each hero's own list of camera moves and sounds | READY | Opus | after the reset; shared battle code, one helper at a time. Until it is joined, join hero work one hero at a time. Details below |
 
@@ -119,7 +185,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | DONE (31 December, f4f5c14d; dragging with a real mouse not tried) | Sonnet | after R5 and R3 |
 | R8 The character shop, the item shop and the weapons screen | DONE (31 December, f4f5c14d; selling by dropping on the shop not built) | Sonnet | after R5 and R4 |
 | R9 Reward, run over, and the way back to the main menu | DONE: joined 31 December (tests 22 of 22 before the join; run again on the joined game as a background job). Pictures: `reports/morning/2026-12-31-demo/run_end/`. Not tried: a real gamepad | Sonnet | after R5 |
-| R10 A whole run played by a script and filmed | READY | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
+| R10 A whole run played by a script and filmed | DONE for the rules (31 December 14:25: a scripted run went from the start through 6 fights, beat the boss and reached the end screen with no script errors; it cheats with 500 gold and top-rank heroes, and met no reward stop or item shop). No new pictures: its picture job ran out of time on the slow disk. Real button clicks: row R14. Faults: row R13 | Haiku | after R1 and R2, and again after every run row that is joined. Details below |
 | R11 Remove every mannequin and placeholder hero and enemy | READY | Sonnet | after R1, R2, P1 and P2; one helper, it touches many tests. Details below |
 
 ### Heroes in bulk
@@ -197,6 +263,16 @@ the frames; no automatic fix yet. Done when a clip broken on purpose fails and t
 size; they run at 640x360 with `ALLOW_SOFTWARE_FILM=1` set in `tools/anim/watch_move.py` and `tools/ult/watch_ult.py`). The queue
 sorts them as processor jobs, and `ult.sh watch` writes Linux file paths into a list the Windows Godot reads. Done when both film on
 the graphics card at the small size, the override is gone from the two programs, and `~/.cache/gameboy-heavy-peaks.tsv` shows it.
+**31 December, 13:53:** written in `helper-15` (commit `297cdd28`: new `tools/capture_watch.sh`, the override gone from both programs, 6
+tests pass) but no real film was made with it. Before it joins, run in `helper-15`, one after the other:
+`tools/heavy.sh tools/ult/ult.sh alice watch` and
+`tools/heavy.sh tools/anim/move.sh alice build pipeline/alice/forms/Alice_Basic_TinySpark.form.md --from watch`
+(about 40 minutes for the first one in a new folder). Both must give a film. Known and not this row's fault: 1 of 70 tests in
+`tools/ult/_test/test_ult.py` fails (`test_after_a_charge_comes_silence_and_then_force_in_steps` looks for a line in a card another
+helper changed). What the helper measured about last night's 16 cut-off films: the first film of a new work folder copied 3.2 GB
+inside the one film place (fixed, `25439dd2`); films crawl when Linux jobs run beside them, so `HEAVY_MAX=360` cut films that were
+only slow; 7 films stopped at exactly 600 seconds, cause unknown. Open for the owner: the film's Godot starts at below-normal
+priority (`tools/capture/hidden_desktop.ps1`), the likely reason films crawl.
 
 **F6.** For a move built from a game's own clip: print, at matching times, the angles of elbows, knees and head and the places of
 hands and feet in our move and in the source clip, with the biggest differences first. Start from `pipeline/archer/heavy/measure.gd`
