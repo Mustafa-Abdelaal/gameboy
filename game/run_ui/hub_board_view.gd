@@ -471,13 +471,18 @@ func _layout_overlay() -> void:
 	for i in _tags.size():
 		var tag := _tags[i]
 		tag.reset_size()
-		if _views[i] != null and _tile_pos[i].z < _tile_pos[board.front_size + board.back_size - 1].z - _cfg.tile_depth and board.zone_of(i) != Board.Zone.SUPPORT:
-			# Every line but the nearest: above the head, so it never lies over the faces of the line in front of it.
+		if board.zone_of(i) == Board.Zone.FRONT and _views[i] != null:
+			# Above the head, so it never lies over the faces of the row in front of it.
 			var above := _camera.unproject_position(_tile_pos[i] + Vector3.UP * _views[i]["top"])
 			tag.position = above - Vector2(tag.size.x / 2.0, tag.size.y)
 			continue
 		var p := _camera.unproject_position(_tile_pos[i] + Vector3(0.0, 0.0, _cfg.tile_depth / 2.0 + _cfg.tag_front_offset))
 		tag.position = p - Vector2(tag.size.x / 2.0, 0.0)
+		var below := i + _cfg.back_line_size
+		if board.zone_of(i) == Board.Zone.BACK and below < board.front_size + board.back_size and _views[below] != null:
+			# A hero stands right in front: end above their head, over this hero's own feet.
+			var heads := _camera.unproject_position(_tile_pos[below] + Vector3.UP * _views[below]["top"])
+			tag.position.y = minf(p.y, heads.y - tag.size.y)
 
 
 # --- mouse -------------------------------------------------------------------------------------

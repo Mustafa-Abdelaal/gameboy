@@ -1467,7 +1467,7 @@ static func _check_presentation(p: BattlePresentationConfig, problems: PackedStr
 		"defeat_duration": p.defeat_duration, "toast_duration": p.toast_duration,
 		"dissolve_duration": p.dissolve_duration, "dissolve_cell_size": p.dissolve_cell_size,
 		"number_font_size": p.number_font_size, "crit_font_size": p.crit_font_size,
-		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale,
+		"turn_preview_count": p.turn_preview_count, "back_row_scale": p.back_row_scale, "back_row_room": p.back_row_room,
 		"hud.card_status_size": p.hud.card_status_size if p.hud != null else 0.0,
 		"hud.card_status_max": p.hud.card_status_max if p.hud != null else 0,
 		"hud.back_card_status_max": p.hud.back_card_status_max if p.hud != null else 0,

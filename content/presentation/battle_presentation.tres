@@ -112,6 +112,7 @@ back_row_offset = Vector3(2.3, 0, -2.0)
 back_row_scale = 0.9
 swap_duration = 0.4
 back_card_size = Vector2(132, 48)
+back_row_room = 1110.0
 back_card_face = Rect2(4, 4, 40, 40)
 back_card_bar = Rect2(48, 34, 80, 6)
 back_card_chips_at = Vector2(48, 4)

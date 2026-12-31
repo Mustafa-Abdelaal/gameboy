@@ -26,6 +26,8 @@ extends Resource
 @export var swap_duration: float
 ## Card size of a back-row hero in the strip under the front-row cards.
 @export var back_card_size: Vector2
+## Width the whole strip may take before it meets the action buttons: more heroes than fit get narrower cards.
+@export var back_row_room: float
 ## A back-row hero's chip: inside it, the face, the HP bar and where the status chips start.
 @export var back_card_face: Rect2
 @export var back_card_bar: Rect2
