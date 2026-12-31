@@ -81,8 +81,8 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R1 Real heroes in the run | DONE (joined 31 December; 5 real heroes, the rest come with R4) | Sonnet | first run row. Details below |
 | R2 Real enemies for the run, from Star Rail | RUNNING run 2 (helper-6): the new game map and five raw enemies are ready; now they get imported and put in fights | Sonnet | takes a models place; can start at once. Details below |
 | R5 Run screens: film them all, compare, write the plan | RUNNING (helper-8) | Sonnet | can start at once; writes `docs/plans/ui-run.md` and the jobs for R6 to R9. Details below |
-| R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | READY | Sonnet | can start at once with the list; building after R1. Details below |
-| R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | RUNNING (helper-5) | Sonnet | after R1 and F1. Details below |
+| R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | RUNNING (helper-5): building the missing parts from docs/plans/run-gaps.md | Sonnet | can start at once with the list; building after R1. Details below |
+| R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | DONE (joined 31 December: 16 real heroes in the run with their own weapons) | Sonnet | after R1 and F1. Details below |
 | R6 Picking the squad and the difficulty for a run | READY | Sonnet | after R5 |
 | R7 Team hub: the map on top, the board in the middle, the bench of 10 below, with drag and drop | READY | Sonnet | after R5 and R3 |
 | R8 The character shop, the item shop and the weapons screen | READY | Sonnet | after R5 and R4 |

@@ -22,8 +22,9 @@
   already a job in the queue.
 - **Options and pause look finished:** Options has four pages (picture, sound, comfort, controls). Pausing shows your squad with their
   health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
-- **Only real heroes in the run:** Welt, Archer, Saber, Mydei and Kiana. The ten made-up heroes are out. Alice, Madara and the other
-  hidden heroes are being added now. An old saved run that holds a made-up hero is thrown away when the game loads.
+- **Only real heroes in the run, 16 of them, each with their own weapon:** Archer, Mydei, Saber, Welt, Kiana, Alice, Madara, Phainon,
+  Raiden Mei, Gilgamesh, Gintoki, Jotaro, Kenshiro, Mash, Shirou and Sonic. The ten made-up heroes are out. Kenshiro, Sonic and Kiana
+  have no animation of their own for their weapon's special move yet. An old saved run that holds a made-up hero is thrown away when the game loads.
 - **A way to bring in Genshin Impact heroes:** nine of Raiden Shogun's own animations are out of the game files (standing, three normal
   attacks, charged attack, skill and burst). She can't move in our game yet: turning those files into our format is the next step.
 - **Sheets of still pictures work again.** The tool that guards against heavy films took them for films and refused them.
