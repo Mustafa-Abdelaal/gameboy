@@ -31,7 +31,9 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
   `content/presentation/camera/tracks/hsr/<id>_<name>.tres` and writes `pipeline/<id>/clips_all.md`: one line per exported
   file saying whether the game uses it. By hand, for any hero with an export:
   `python3 -I tools/pipeline/hsr_cameras.py <id>` (no Godot; a long body clip takes a few minutes to read).
-- **Before building a move, read the hero's `clips_all.md`** and use his real clip and camera where one exists.
+- **Before building a move, list his animation files** and use his real clip and camera where one exists: `clips_all.md`, the packs
+  in `inbox/`, the index of all clips once it exists (`tools/anim/find_clip.sh`), and the mod-site scout's list once it exists
+  (`reports/morning/<date>/mod_scout/index.html`). A real one passed over means work done twice and a worse move.
 - Playing a baked camera: map the clip the timeline's `clip` cue plays to the track in the skin's `clip_cameras`
   (`&"imported/Ani_Skill03": ExtResource(...)`). The import never wires it. A track already there is never rebaked,
   so hand edits (`end_frame`, `skips`) stay; delete the file to bake it again.
@@ -110,6 +112,8 @@ The source `.anim` folder is `inbox/<id>/hsr_export/avatar_00/anim`.
    4. Tune quickly with `tools/anim/sheet.sh ... --skin --wofs x,y,z --wrot x,y,z` (renders invisibly). Check idle plus every strike: the shaft must stay in the fist and never swing across the body.
    5. Write the final values in the skin (`weapon_scene`, `weapon_offset`, `weapon_rotation_degrees`) and the manifest `weapons`.
 10. **Skin.** In `content/skins/<id>_default.tres` set `anim_idle/attack/ultimate/hit/defeat` and a `move_anims` entry for every move the character has, including signature and support (Welt: signature uses `Ani_Skill02`, support uses `Ani_Skill01_Ready`). Use `imported/Ani_<Name>` names.
+    An extra look (another skin) is a colour swap on the same skeleton (the bones that move the model), so no animation breaks.
+    `tools/pipeline.sh add-skin` only warns about another skeleton and still registers it: on that warning, don't use the skin.
 11. **Hit marks.** One mark per hit of each move, in the clip's own (trimmed) time, in `content/clip_marks/<id>.tres`. Get candidates with `tools/anim/detect_hits.sh res://assets/characters/<id>/<id>_model.tscn imported/Ani_Skill03 --lib=res://assets/characters/<id>/<id>_imported.res --hits=2`, then check by eye with `tools/anim/sheet.sh` (`--from/--to`) before trusting them. A move with 2 hits needs 2 marks.
     - **Hero ultimates ignore marks**: the timeline `content/presentation/timelines/ultimate_template.tres` shows the number at a fixed time, about 1.7 s after the clip starts. Trim the ultimate clip so its strike is near there (Saber's ended at about 1.3 s of the trimmed clip), then check the capture.
 12. **Data checklist** (`content/characters/<id>.tres` and the moves):
