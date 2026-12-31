@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/shisui/shisui_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/shisui_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/shisui_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/shisui_default.png" id="portrait"]
 
 [resource]
 script = ExtResource("script")
@@ -28,3 +30,8 @@ moments = {
 &"stagger_recover": &"imported/Idle",
 &"victory": &"imported/Victory"
 }
+timelines = {
+&"shisui_ultimate": ExtResource("tl_ultimate")
+}
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.25, 0.25, 0.5, 0.5)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Resource" path="res://content/statuses/shisui_dazed.tres" id="st_0"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -17,10 +18,10 @@ script = ExtResource("move_data")
 id = &"shisui_light"
 display_name = "Body Flicker Technique"
 short_name = "Body Flicker"
-description = "He flickers around one enemy with a run of fast blows and ends with a flying kick."
+description = "He flickers around one enemy with four fast blows. The enemy is dazed: 15% less attack for 2 turns."
 kind = 1
 skill_point_change = -1
 energy_gain = 29
 energy_cost = 0
 pick = 1
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("st_0")])
