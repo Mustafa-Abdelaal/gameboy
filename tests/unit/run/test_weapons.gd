@@ -391,3 +391,11 @@ func test_a_save_naming_an_unknown_weapon_is_discarded() -> void:
 	var data := _run().to_dict()
 	data["weapon_bag"] = [{"id": "no_such_weapon", "rank": 1}]
 	assert_object(RunState.from_dict(data, registry)).is_null()
+
+
+func test_every_map_has_a_weapon_shop() -> void:
+	for difficulty in config.difficulties:
+		for seed_value in 300:
+			var map := RunMap.generate(config, difficulty.node_count, seed_value)
+			assert_bool(map.nodes.any(func(n: RunNode) -> bool: return n.has_item_shop)).override_failure_message(
+				"%s map %d has no weapon shop" % [difficulty.id, seed_value]).is_true()
