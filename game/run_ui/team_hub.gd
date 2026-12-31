@@ -169,7 +169,7 @@ func _refresh() -> void:
 		_sell.text = "Sell"
 		_sell.disabled = true
 	else:
-		_selection_text.text = "%s (rank %d) selected" % [selected.data.display_name, selected.rank]
+		_selection_text.text = "%s selected" % RunSession.hero_text(selected)
 		_sell.text = "Sell for %d gold" % state.sell_value(selected)
 		_sell.disabled = state.all_heroes().size() <= 1
 		if _sell.disabled:
@@ -197,7 +197,7 @@ func _bench_lines(hero: OwnedHero) -> Array:
 	if hero == null:
 		return ["Empty"]
 	if hero.weapon != null:
-		return ["%s %s" % [hero.weapon.data.display_name, HubCard.pips(hero.weapon.rank)]]
+		return ["%s %s" % [hero.weapon.data.display_name, HubCard.pips(hero.weapon.rank, state.config.weapon_max_rank)]]
 	return []
 
 
@@ -223,7 +223,7 @@ func _after_change() -> void:
 	for id in now:
 		if now[id] > 1 and now[id] > _ranks.get(id, 0):
 			var character := Content.registry.character(id)
-			_flash("Merged! %s is now rank %d" % [character.display_name if character != null else str(id), now[id]])
+			_flash("Merged! %s is now %s" % [character.display_name if character != null else str(id), HubCard.pips(now[id], state.config.max_rank)])
 	_ranks = now
 	if _selected_hero() == null:
 		_select(-1, -1)

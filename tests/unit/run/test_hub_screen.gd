@@ -82,3 +82,12 @@ func test_a_drop_that_does_not_fit_is_said_and_stays_lost() -> void:
 	var text := _report(await _hub(run))
 	assert_str(text).contains("bag full")
 	assert_str(text).contains(run.last_lost_drops[0].data.display_name)
+
+
+# --- ranks are dots, stars are rarity ---
+
+func test_a_rank_is_written_with_dots() -> void:
+	var hero := OwnedHero.make(config.roster[0], 2)
+	var text := RunSession.hero_text(hero)
+	assert_str(text).contains("●●" + "○".repeat(config.max_rank - 2))
+	assert_str(text).not_contains("★")

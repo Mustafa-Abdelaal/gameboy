@@ -202,7 +202,7 @@ func refresh() -> void:
 		if hero != null:
 			l.text = "%s\n%s" % [hero.data.display_name, HubCard.pips(hero.rank, _state.config.max_rank)]
 			if hero.weapon != null:  # weapon name on its own line (it wraps), its pips below
-				l.text += "\n%s\n%s" % [WeaponText.short_name(hero.weapon.data), HubCard.pips(hero.weapon.rank)]
+				l.text += "\n%s\n%s" % [WeaponText.short_name(hero.weapon.data), HubCard.pips(hero.weapon.rank, _state.config.weapon_max_rank)]
 			l.add_theme_color_override("font_color", Color.WHITE)
 		_overlay.add_child(l)
 		_tags.append(l)
