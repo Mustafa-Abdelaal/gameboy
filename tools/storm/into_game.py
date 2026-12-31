@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Puts a Storm hero's own clips into the game (docs/pipeline/storm-import.md, section 3).
 
-    python3 tools/storm/into_game.py <id>
+    python3 tools/storm/into_game.py <id>            every Godot start waits in the heavy-program line
+    ... into_game.py <id> --inside                   no waiting: for tools/storm/hero.sh, which already holds a place there
 
 Run after `tools/pipeline.sh character` finished (it writes the skin with borrowed moves). Reads the .glb in
 pipeline/<id>/source/, imports each clip (the import capitalizes the name: idle becomes imported/Idle), points content/skins/<id>_default.tres at them and reads the hit
@@ -16,10 +17,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 os.chdir(ROOT)
 CLIPS = ["idle", "basic", "light", "heavy", "ultimate", "hit", "stagger", "victory"]
 # Defeat stays the shared one: the Storm "dow" clips keep him upright here (the game lays the body down itself).
+QUEUE = [] if "--inside" in sys.argv else ["tools/heavy.sh"]
 
 
 def run(*cmd):
-    r = subprocess.run(["tools/heavy.sh", *cmd], capture_output=True, text=True)
+    r = subprocess.run([*QUEUE, *cmd], capture_output=True, text=True)
     print("\n".join((r.stdout + r.stderr).strip().splitlines()[-4:]), flush=True)
     if r.returncode or "SCRIPT ERROR" in r.stdout + r.stderr:
         sys.exit("into_game: failed (exit %d): %s" % (r.returncode, " ".join(cmd)))
