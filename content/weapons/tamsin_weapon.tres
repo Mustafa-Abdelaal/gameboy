@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1")
 id = &"tamsin_weapon"
-display_name = "Valewing Spear (placeholder)"
+display_name = "Valewing Spear"
 description = "The signature weapon of Tamsin. Class: shield and spear."
 weapon_class = &"shield_spear"
 rarity = 1

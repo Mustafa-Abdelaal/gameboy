@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1")
 id = &"ashbrand_weapon"
-display_name = "Emberfang (placeholder)"
+display_name = "Emberfang"
 description = "The signature weapon of Ashbrand. Class: sword."
 weapon_class = &"sword"
 rarity = 1

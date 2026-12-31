@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"weapon_defense_up"
-display_name = "Defense up (weapon, placeholder)"
+display_name = "Defense up"
 short_label = "DEF+"
 pop_text = "Defense up"
 target = 3

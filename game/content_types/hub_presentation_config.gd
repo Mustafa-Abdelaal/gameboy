@@ -57,11 +57,6 @@ extends Resource
 @export_group("Cards")
 @export var bench_card_size: Vector2
 @export var shop_card_size: Vector2
-## A weapon card in the equip window's bag list, and a hero row beside it.
-@export var weapon_card_size: Vector2 = Vector2(400, 200)  # tune-ok
-@export var hero_row_size: Vector2 = Vector2(300, 120)  # tune-ok
-## Height of the two scroll lists in the equip window.
-@export var weapon_list_height: float = 600.0  # tune-ok
 @export var icon_size: float
 @export var card_font_size: int
 @export var card_small_font_size: int
@@ -186,3 +181,41 @@ extends Resource
 @export var denied_sound: StringName
 @export var merge_sound: StringName
 @export var sell_sound: StringName
+
+@export_group("Shop and weapon cards")
+## Frame colour of rarity 1, 2 and 3.
+@export var rarity_colors: Array[Color]
+## How much of the frame colour tints a card's background (0 to 1).
+@export var rarity_tint: float
+## Height of the portrait on a shop card.
+@export var shop_art_height: float
+## Height of the words under the shop cards.
+@export var shop_detail_height: float
+## A weapon in the equip window's bag, one in the item shop, and a hero beside the bag.
+@export var weapon_card_size: Vector2
+@export var item_card_size: Vector2
+@export var hero_tile_size: Vector2
+## Columns and whole visible rows of the two lists in the equip window, and the space between tiles.
+@export var bag_columns: int
+@export var weapon_rows_shown: int
+@export var hero_columns: int
+@export var hero_rows_shown: int
+@export var tile_spacing: int
+@export var weapon_detail_height: float
+## The weapon picture's side as a share of its card's height.
+@export var glyph_share: float
+## The signature owner's face on a weapon card, and the held weapon on a hero.
+@export var owner_face_size: float
+## The price coin and the attribute badge.
+@export var coin_size: float
+@export var stat_change_font_size: int
+## What a card you can't buy is multiplied with.
+@export var dim_modulate: Color
+@export var merge_glow_color: Color
+## Seconds: half a pulse of the merge glow, a card turning over, the wait between cards, the face
+## flying to the bench, the gold counting down.
+@export var pulse_time: float
+@export var flip_time: float
+@export var flip_stagger: float
+@export var fly_time: float
+@export var count_time: float
