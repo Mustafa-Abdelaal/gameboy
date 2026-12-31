@@ -528,7 +528,7 @@ static func validate_recipe(r: Dictionary) -> PackedStringArray:
 	var known := channel_names() + finger_channels()
 	var keys: Dictionary = r.get("keys", {})
 	var words := _words(r)
-	bad.append_array(HandIk.validate(r, words))
+	bad.append_array(HandIk.validate(r, EASES))
 	for ch in keys:
 		if HandIk.is_channel(ch):
 			continue
@@ -605,7 +605,7 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 				lst2.append(mirrored)
 			m[mirror_key(ch)] = lst2
 		chans = m
-	var hand_chans := HandIk.channels(r, _words(r), do_mirror)
+	var hand_chans := HandIk.channels(r, EASES, do_mirror)
 	var hints := HandIk.elbows(r, do_mirror)
 	for ch in hand_chans:
 		for kv in hand_chans[ch]:
@@ -669,7 +669,7 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 ## The words a key of this recipe may carry: the ease names, and the feel words when it asks for motion.
 static func _words(r: Dictionary) -> PackedStringArray:
 	var words := EASES.duplicate()
-	if r.has("motion"):
+	if not Motion.of_recipe(r).is_empty():
 		for w in Motion.feel_words():
 			if not words.has(w):
 				words.append(w)
