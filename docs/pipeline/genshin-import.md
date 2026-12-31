@@ -23,7 +23,7 @@ Raw folder: `inbox/genshin_<hero id>/` (never C:).
 5. **Model:** exporting the block that holds the `Animator` alone gives bones with no body (235 KB FBX). Its meshes live in
    other blocks. `tools/gi/gi_deps.py maps/streaming.bin <block>.blk` lists them. Copy the blocks of the hero's own file
    (the ones whose chain reaches the hero's texture block; about 20 blocks, 0.6 GB) into `<raw>/blocks_model/`.
-   exporter on that folder. `tools/gi/gi_model.sh <raw> <name>` does this from `<raw>/maps/model_blocks.txt`.
+   `tools/gi/gi_model.sh <raw> <name>` does this from `<raw>/maps/model_blocks.txt`.
    **Not yet run for Raiden**, so whether it gives a body with a skin is not proven.
 
 ## Raiden's moves (chosen clips, all `Ani_Avatar_Lady_Pole_Shougun_` + name)
