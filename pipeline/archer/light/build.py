@@ -139,6 +139,7 @@ ENTRIES = [("night", 0.42, CUT - 0.42, 0, "face_enemies = true"), ("swords_far",
 # --- ready-made presets (content/presentation/fx_presets): (preset, palette, size, at, bone or ""). "contact-80" = 80 frames before the first blow
 BOTH_HANDS = ("RightHand", "LeftHand")
 PRESETS = [("charge_snap", "azure", "S", "contact-80", hand) for hand in BOTH_HANDS]
+PRESETS += [("release_burst", "azure", "M", "contact-49", hand) for hand in BOTH_HANDS]  # the throw
 
 
 def preset_entry(i, preset, palette, size, at, bone):
