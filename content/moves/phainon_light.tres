@@ -15,8 +15,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"phainon_light"
-display_name = "Double Cut"
-description = "2-hit, second a bit harder."
+display_name = "Let There Be Light"
+description = "Two quick cuts on one enemy, the second harder."
 kind = 1
 skill_point_change = -1
 energy_gain = 29
