@@ -272,6 +272,12 @@ The lines without a recording are written on the game's wiki, https://honkaiimpa
 | Greatsword | **make it in Blender** from `stills/sword_whole.jpg` | black hilt, narrow and long blade taller than she is, orange light lines. No free copy of hers found. The nearest, "Inferno Cleaver" by sontasy (Creative Commons Attribution, 1,680 faces, https://sketchfab.com/3d-models/none-f70c32c32d304c4f8d3b5a7a215f4656), is too small and too plain |
 | Void lance, giant boot | make them | see "What the game cannot do today" |
 
+**Looked again on 31 December (queue row P1), nothing changed in the game.** Neither of her two model files (nor the two `.fbx`) holds
+a gun or a sword. No free copy without a login was found: Sketchfab needs a login to download, models.spriters-resource.com refuses
+automated visits, GitHub searches showed none. One real Honkai Impact 3rd pistol, for the owner to download (logged in; fan remake,
+Creative Commons Attribution, 36,000 faces; not checked which of her outfits it belongs to): "Tranquil Arias / Rhapsody" by Yuniesque,
+https://sketchfab.com/3d-models/none-7c3ffc96d6a7495c92df687a6c023c95 . Put the download in `inbox/kiana/weapons/`.
+
 ## Build order (one helper each, about 60 turns)
 
 | Slice | What | Main files | Done when |
