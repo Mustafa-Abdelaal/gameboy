@@ -66,6 +66,11 @@
 - **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
   black. Not in the game; his helper is looking for the cause.
 
+- **Kenshiro's four new moves** play in a battle, but only the light attack (three kicks) reads well. The heavy lands beside the enemy, and
+  he is cut off at the bottom of the picture on the way back. The ultimate shows one hit from far away instead of a storm of punches. The
+  joint check also finds a twisted back and a knee bending backwards. Not in the game; a second round follows after the weekly reset.
+  Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\kenshiro\`
+
 ## 4. Questions
 
 1. **How many heroes stand on the team board in a run?** The vision page says up to 5 in front, 8 at the back and 3 supports. The design of
