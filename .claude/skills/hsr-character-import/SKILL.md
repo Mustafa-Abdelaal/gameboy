@@ -23,32 +23,42 @@ Proof and the Phainon test: `docs/pipeline/hsr-rebuild-report.md`.
 - `python3 tools/pipeline/compare_hero.py <a> <b>` compares two heroes (bone map, choices, clips, skin, marks, cloth, toon, board row).
 - The parts below stay the manual route and the explanation of what each step does.
 
-## The next hero, step by step (proven 2026-12-31)
+## The next hero, step by step (updated 2026-12-31, run 2)
 
-Run these in your work folder. The export goes to F:, never to C: (C: is nearly full, one hero is up to 2 GB).
+Run in your work folder. One hero at a time; a batch of four is four rounds of this. Set the variables again in every command.
+The export goes to F:, never to C: (C: is nearly full). `<name>` is the game's internal name (`kafka`, `blackswan`, `ren`).
 
 ```
 export GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 BLENDER_BIN=~/.local/opt/blender-linux/blender HEAVY_WAIT=3000
-export HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports
-export HSR_SKIP_VERIFY=1          # no full test run per hero; run the content check and your tests once at the end
-HEAVY_POOL=both HEAVY_MB=4200 tools/heavy.sh tools/pipeline.sh hsr <name>   # in the background; 30 to 40 minutes
+export HSR_DOWNLOADS=/mnt/f/Projects/gameboy/inbox/hsr_exports HSR_SKIP_VERIFY=1 HEAVY_SINCE=$(date +%s)
+# 1. export (Windows memory; scanning the new map takes 8 minutes on a busy disk, the export 2 to 10 more). In the background.
+HEAVY_POOL=win HEAVY_MB=2000 HEAVY_ALONE=0 tools/heavy.sh python3 -I tools/pipeline/hsr_export_run.py export <name> --variant avatar_00 --out $HSR_DOWNLOADS
+# 2. import (30 to 40 minutes, in the background)
+HEAVY_POOL=wsl HEAVY_MB=4200 tools/heavy.sh tools/pipeline.sh hsr <name> --answer face_map=tall_woman
+git show HEAD:pipeline/board.json > pipeline/board.json      # 3. the run rewrites the board
 ```
 
-- Export needs Windows memory. To export alone first (short wait, then `HEAVY_POOL=wsl` for the rest):
-  `HEAVY_POOL=win HEAVY_MB=2000 HEAVY_ALONE=0 tools/heavy.sh python3 -I tools/pipeline/hsr_export_run.py export <name> --out $HSR_DOWNLOADS`.
-- The run rewrites `pipeline/board.json`: put it back with `git show HEAD:pipeline/board.json > pipeline/board.json`.
-- Questions so far (answer with `--answer`): `texture_map.Body=<..Body_Color..png>`, `face_map=tall_woman|short_woman|girl|boy`.
-- The check step's sheets are refused by the film guard in `tools/lib_capture.sh`; the run goes on. Look at a strip of each move.
-- Not automatic: the second outfit (`avatar_01`) as a skin, clips split in parts (an ultimate in `Ani_Skill03_01..03` is not wired),
-  and the rows in `docs/assets/<id>.md`.
+- `face_map` is the body type: `tall_woman`, `short_woman`, `girl`, `boy`. Leave the answer off for an adult man.
+- Exit code 3 is a question: answer with `--answer key=value` and run again (seen: `texture_map.Body=<..Body_Color..png>`).
+- Done per hero: `tools/heavy.sh tools/anim/ready_check.sh <id>` has 0 FAIL, the skin has `anim_hit`, `anim_defeat` and
+  `anim_ultimate`, `pipeline/<id>/clips_all.md` exists, the character says `pending_roster = true` (leave it), and
+  `docs/assets/<id>.md` has a row (copy `docs/assets/welt.md`'s shape).
 
-- `HSR_DOWNLOADS` is where the export is written AND looked for. A hero already in `Downloads\hsr` is not seen with it set
-  (unset it to copy that old export; it may lack story clips and cameras).
-- **After a game update** the export loses pieces: "the *_Model_Chara.fbx is missing or under 1 MB" and
-  `System.IO.Directory.GetFiles` lines in `pipeline/<id>/work/logs/hsr_export.log`. Build a new map once for everyone:
-  `tools/heavy.sh tools/pipeline/hsr_map_build.sh hsr_map_<mmdd>`. The export step picks the newest map by itself
-  (`tools/pipeline/hsr_export_run.py`; use it instead of `hsr_export.py` for `list` and `export` by hand).
-- A new hero is written with `pending_roster = true` (hidden). Leave it until the hero's kit is in.
+Traps:
+- **Game map.** The newest one is `inbox/hsr_enemies_run/_map_out/hsr_map_1231.map` (2 GB, stays on F:).
+  `hsr_export_run.py` scans it by itself and remembers which map a scan cache came from. Never call `hsr_export.py` directly:
+  it scans the old map, and pieces go missing. After a game update make a new map in that folder.
+- **Old export in `Downloads\hsr`** is not seen while `HSR_DOWNLOADS` is set. Good: export again.
+- **A hero imported before** must be redone with `--from export`. His `pipeline/<id>/cloth.json` is never rewritten: after a
+  change to the cloth families move it away first (`tools/cleanup.sh`).
+- **Cloth.** Chains named skirt, belt, pendant, ribbon, hair, cloak, cape, cloth go to physics
+  (`cloth_families` in `content/clip_marks/hsr_guess_limits.tres`). A "pop" FAIL on a `..._JNT` bone means a family is missing.
+- **Split ultimate** (`Skill03_01..03`, `_Start`, `_End`): the skin takes one part (`moment_fallbacks` in the same file).
+  H2 (the kit job) picks the right part or joins them; report which one plays.
+- **Knee or elbow "bends backwards" FAIL**: do not edit the clips or the limits. Report it, with the clip and the second.
+- The check step's sheets are refused by the film guard; the run goes on. Make a still sheet yourself:
+  `tools/heavy.sh tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res <Clip> <out.png> 8 front,side`.
+- Not automatic: the second outfit (`avatar_01`) as a skin.
 
 ## Every file of the export is kept and listed (since 2026-12-31)
 
