@@ -1,0 +1,250 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/bakuya.tscn" id="bakuya"]
+[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/kanshou.tscn" id="kanshou"]
+[ext_resource type="Script" path="res://game/battle/gravity_fx.gd" id="fx"]
+[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_light.tres" id="light"]
+
+[sub_resource type="StandardMaterial3D" id="ghost_0"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0660, 0.3300, 0.7150, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_1"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0502, 0.2510, 0.5439, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_2"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0359, 0.1796, 0.3892, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_3"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0233, 0.1167, 0.2528, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_4"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0127, 0.0635, 0.1376, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_5"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0045, 0.0225, 0.0486, 1)
+
+[sub_resource type="StandardMaterial3D" id="shine"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.03, 0.26, 0.85, 1)
+
+[sub_resource type="Animation" id="play"]
+resource_name = "play"
+length = 0.6690
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0000, 0.0160, 0.0490, 0.0820, 0.1160, 0.1490, 0.2160, 0.3160, 0.4160, 0.5160, 0.5830, 0.6160, 0.6500, 0.6690),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.740, 0.251, -12.620), Vector3(-1.400, 0.238, -13.378), Vector3(-2.380, 0.350, -13.378), Vector3(-2.908, 0.417, -12.863), Vector3(-3.000, 0.487, -11.944), Vector3(-2.927, 0.562, -10.135), Vector3(-2.692, 0.655, -8.575), Vector3(-2.474, 0.627, -7.778), Vector3(-2.158, 0.664, -6.967), Vector3(-1.546, 0.588, -5.351), Vector3(-1.054, 0.482, -3.935), Vector3(-0.649, 0.360, -3.040), Vector3(-0.210, 0.121, -1.672), Vector3(-0.052, 0.031, -0.836)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Left/Tilt/Spin:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0000, 0.6690),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 15.1324)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Right:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0000, 0.0160, 0.0490, 0.0820, 0.1160, 0.1490, 0.2160, 0.3160, 0.4160, 0.5160, 0.5830, 0.6160, 0.6500, 0.6690),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.687, 0.013, -12.620), Vector3(1.260, -0.154, -13.378), Vector3(2.016, -0.294, -13.378), Vector3(2.423, -0.417, -12.863), Vector3(2.575, -0.512, -11.944), Vector3(2.545, -0.647, -10.135), Vector3(2.477, -0.619, -8.575), Vector3(2.474, -0.594, -7.778), Vector3(2.188, -0.561, -6.967), Vector3(1.613, -0.476, -5.351), Vector3(0.873, -0.325, -3.935), Vector3(0.611, -0.226, -3.040), Vector3(0.252, -0.110, -1.672), Vector3(0.070, -0.039, -0.836)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Right/Tilt/Spin:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0000, 0.6690),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -15.1324)]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"play": SubResource("play")
+}
+
+[node name="ArcherLightSwordsFar" type="Node3D"]
+metadata/warm_up = true
+
+[node name="Left" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000)
+
+[node name="Tilt" type="Node3D" parent="Left"]
+rotation_degrees = Vector3(-62, 0, -14)
+
+[node name="Spin" type="Node3D" parent="Left/Tilt"]
+
+[node name="Sword" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 0.0000, 1.6000, 0.0000, 1.6000, 0.0000, -1.6000, 0.0000, 0.0000, -0.0336, -0.4224, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Sword/Blade" index="0"]
+material_overlay = SubResource("shine")
+cast_shadow = 0
+
+[node name="Ghost0" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 0.4678, 1.5301, 0.0000, 1.5301, -0.4678, -1.6000, 0.0000, 0.0000, -0.1556, -0.3941, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost0/Blade" index="0"]
+material_override = SubResource("ghost_0")
+cast_shadow = 0
+
+[node name="Ghost1" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 0.8947, 1.3265, 0.0000, 1.3265, -0.8947, -1.6000, 0.0000, 0.0000, -0.2641, -0.3314, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost1/Blade" index="0"]
+material_override = SubResource("ghost_1")
+cast_shadow = 0
+
+[node name="Ghost2" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.2434, 1.0069, 0.0000, 1.0069, -1.2434, -1.6000, 0.0000, 0.0000, -0.3494, -0.2397, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost2/Blade" index="0"]
+material_override = SubResource("ghost_2")
+cast_shadow = 0
+
+[node name="Ghost3" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.4835, 0.5994, 0.0000, 0.5994, -1.4835, -1.6000, 0.0000, 0.0000, -0.4042, -0.1271, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost3/Blade" index="0"]
+material_override = SubResource("ghost_3")
+cast_shadow = 0
+
+[node name="Ghost4" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5939, 0.1394, 0.0000, 0.1394, -1.5939, -1.6000, 0.0000, 0.0000, -0.4237, -0.0033, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost4/Blade" index="0"]
+material_override = SubResource("ghost_4")
+cast_shadow = 0
+
+[node name="Ghost5" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5650, -0.3327, -0.0000, -0.3327, -1.5650, -1.6000, 0.0000, 0.0000, -0.4062, 0.1207, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost5/Blade" index="0"]
+material_override = SubResource("ghost_5")
+cast_shadow = 0
+
+[node name="Light" type="Node3D" parent="Left"]
+transform = Transform3D(-0.9205, 0.2378, -0.3100, 0.2501, 0.9682, 0.0000, 0.3002, -0.0775, -0.9507, 0.0000, 0.0000, 0.0000)
+script = ExtResource("fx")
+look = ExtResource("light")
+
+[node name="Right" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000)
+
+[node name="Tilt" type="Node3D" parent="Right"]
+rotation_degrees = Vector3(-62, 0, -14)
+
+[node name="Spin" type="Node3D" parent="Right/Tilt"]
+
+[node name="Sword" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, 0.0000, 1.6000, 0.0000, 1.6000, 0.0000, -1.6000, 0.0000, 0.0000, -0.0336, -0.4224, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Sword/Blade" index="0"]
+material_overlay = SubResource("shine")
+cast_shadow = 0
+
+[node name="Ghost0" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -0.4678, 1.5301, 0.0000, 1.5301, 0.4678, -1.6000, 0.0000, 0.0000, 0.0914, -0.4138, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost0/Blade" index="0"]
+material_override = SubResource("ghost_0")
+cast_shadow = 0
+
+[node name="Ghost1" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -0.8947, 1.3265, 0.0000, 1.3265, 0.8947, -1.6000, 0.0000, 0.0000, 0.2083, -0.3690, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost1/Blade" index="0"]
+material_override = SubResource("ghost_1")
+cast_shadow = 0
+
+[node name="Ghost2" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.2434, 1.0069, 0.0000, 1.0069, 1.2434, -1.6000, 0.0000, 0.0000, 0.3071, -0.2919, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost2/Blade" index="0"]
+material_override = SubResource("ghost_2")
+cast_shadow = 0
+
+[node name="Ghost3" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.4835, 0.5994, 0.0000, 0.5994, 1.4835, -1.6000, 0.0000, 0.0000, 0.3791, -0.1894, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost3/Blade" index="0"]
+material_override = SubResource("ghost_3")
+cast_shadow = 0
+
+[node name="Ghost4" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.5939, 0.1394, 0.0000, 0.1394, 1.5939, -1.6000, 0.0000, 0.0000, 0.4179, -0.0703, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost4/Blade" index="0"]
+material_override = SubResource("ghost_4")
+cast_shadow = 0
+
+[node name="Ghost5" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(-0.0000, -1.5650, -0.3327, 0.0000, -0.3327, 1.5650, -1.6000, 0.0000, 0.0000, 0.4202, 0.0550, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost5/Blade" index="0"]
+material_override = SubResource("ghost_5")
+cast_shadow = 0
+
+[node name="Light" type="Node3D" parent="Right"]
+transform = Transform3D(0.9205, 0.2378, -0.3100, -0.2501, 0.9682, 0.0000, 0.3002, 0.0775, 0.9507, 0.0000, 0.0000, 0.0000)
+script = ExtResource("fx")
+look = ExtResource("light")
+
+[node name="Player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = &"play"
