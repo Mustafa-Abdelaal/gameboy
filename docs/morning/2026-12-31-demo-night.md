@@ -23,6 +23,16 @@ Nothing yet.
 1. **How many heroes stand on the team board in a run?** The vision page says up to 5 in front, 8 at the back and 3 supports. The design of
    the hub and the code say 4, 4 and 1. My pick: keep 4, 4 and 1, because it is built and fits the screen. Without an answer it stays so.
 
+2. **Can you download two free Madara packs?** (about 5 minutes) They are fan-made packs for the game Risk of Rain 2, and their pages say
+   they hold his Naruto Storm 4 body and animations. No login is needed. On each page click "Manual Download":
+   - https://thunderstore.io/package/Zerneas/MadaraMod/ (29.6 MB), save to `F:\Projects\gameboy\inbox\madara\zerneas_madara`
+   - https://thunderstore.io/package/Shedurr/Madara_Uchiha/ (15.4 MB), save to `F:\Projects\gameboy\inbox\madara\shedurr_madara`
+
+   Don't run anything from the zip files; they also hold program files (`.dll`) we don't need. Nobody has opened these packs yet, so
+   his bent-forward pose with the head thrust out is not confirmed. If they open well, the same site has Gojo, DIO, Sonic and 17 Naruto
+   characters. All finds per hero: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\mod_scout\index.html`. Without the download,
+   Madara's light attack keeps its hand-made movement until the Naruto Storm files we have are searched for it.
+
 ## 5. Lines about to run dry
 
 None yet.
