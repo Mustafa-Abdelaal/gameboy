@@ -11,7 +11,7 @@ multiplier = 1.2
 [resource]
 script = ExtResource("2")
 id = &"time_eater_swipe"
-display_name = "Chrono Swipe (placeholder)"
+display_name = "Chrono Swipe"
 description = "A heavy swipe at one hero."
 kind = 0
 pick = 1
