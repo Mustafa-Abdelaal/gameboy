@@ -1,0 +1,3 @@
+# TX2: long notes (moved word for word from docs/queue.md)
+
+| TX2 Cut "Placeholder numbers." from 15 signature texts and rename Madara's signature | READY (covered by TX7, do not start separately) | Sonnet | Text only, so safe for owner-designed heroes. Add the slow to Welt's signature text From `docs/research/2026-12-31/move-texts-against-data.md` The TX7 helper (`check` folder, since 18:55) covers this row's text part. Madara's signature name waits for the owner's pick. **Owner, 31 December 19:50:** Madara's signature move name is still open: you asked what a signature move is, and the coordinator is explaining. The name is picked (20:20): "Limbo: Border Jail". |
