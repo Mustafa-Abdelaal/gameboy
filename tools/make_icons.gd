@@ -5,15 +5,21 @@ extends SceneTree
 ## Characters whose skin or model is missing are skipped with a note, never an error.
 ## `--looks` instead renders assets/icons/skins/<skin_id>.png for every look of the heroes with more
 ## than one (set it as that skin's `portrait`); ids after it narrow it to those heroes.
+## `--banner <ids>` renders each hero's full figure into assets/ui/<id>_banner.png (768x1024), the
+## team banner's picture for a hero without an ultimate splash. `--out=<folder>` writes them there instead.
 ## `--view=<share>` and `--center=<share>` (of the head's height) crop tighter than PreviewStage does.
 
 const CHARACTER_DIR := "res://content/characters/"
 const OUT_DIR := "res://assets/icons/"
 const SIDE := 256
 const FRAMES := 6
+const BANNER_SIZE := Vector2i(768, 1024)
+const BANNER_PATH := "res://assets/ui/%s_banner.png"
 
 var _view := PreviewStage.HEAD_VIEW_SHARE
 var _center := PreviewStage.HEAD_CENTER_SHARE
+var _banner := false
+var _out := ""
 
 
 func _initialize() -> void:
@@ -34,6 +40,13 @@ func _run() -> void:
 	if looks:
 		only.remove_at(only.find("--looks"))
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR + "skins/"))
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--out="):
+			_out = arg.substr(arg.find("=") + 1)
+			only.remove_at(only.find(arg))
+	_banner = only.has("--banner")
+	if _banner:
+		only.remove_at(only.find("--banner"))
 	var made := 0
 	for file in DirAccess.get_files_at(CHARACTER_DIR):
 		if not file.ends_with(".tres"):
@@ -61,7 +74,7 @@ func _render(written: SkinData, id: String) -> bool:
 		print("make_icons: %s has no model, skipped (the game draws a letter square)" % id)
 		return false
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(SIDE, SIDE)
+	viewport.size = BANNER_SIZE if _banner else Vector2i(SIDE, SIDE)
 	viewport.transparent_bg = true
 	viewport.own_world_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -70,7 +83,7 @@ func _render(written: SkinData, id: String) -> bool:
 	viewport.add_child(stage)
 	stage.head_view_share = _view
 	stage.head_center_share = _center
-	if not stage.setup(skin, true, false):
+	if not stage.setup(skin, not _banner, false):
 		print("make_icons: %s model did not load, skipped" % id)
 		viewport.queue_free()
 		return false
@@ -82,6 +95,9 @@ func _render(written: SkinData, id: String) -> bool:
 	if image == null or image.is_empty():
 		printerr("make_icons: empty image for %s (no display?)" % id)
 		return false
-	image.save_png(ProjectSettings.globalize_path("%s%s.png" % [OUT_DIR, id]))
+	var path := BANNER_PATH % id if _banner else "%s%s.png" % [OUT_DIR, id]
+	if not _out.is_empty():
+		path = _out.path_join(path.get_file())
+	image.save_png(ProjectSettings.globalize_path(path))
 	print("make_icons: %s" % id)
 	return true
