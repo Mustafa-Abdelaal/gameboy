@@ -15,7 +15,8 @@ Eight ready-made recipes (a recipe is one small JSON file that describes one ani
 tools/anim/move.sh <id> try <Name> --moment <moment>
 ```
 
-Never run `build_library.gd` by hand: on a character that already has clips it can delete them.
+Run `build_library.gd` (the script that makes a hero's animation file) only as `animate-character` shows; never with
+`--drop-other-clips`, which deletes the clips it did not rebuild.
 
 Speed numbers (compare with `docs/research/animation/first-pass/our-clips-measured.md`):
 `tools/godot.sh headless --script res://tools/anim/measure_clips.gd -- --model=<scene> --lib=<library.res>`

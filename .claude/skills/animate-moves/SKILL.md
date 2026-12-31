@@ -26,8 +26,8 @@ Idle or victory pose, no form: [idle](references/idle.md).
 - Never build or save except with `tools/anim/move.sh`. `join_clips.gd` deletes clips.
   A command that a `Next:` line tells you to run is allowed, also when this list names it.
 - Never run two `move.sh` or Godot commands at once. One moves to the background: wait for its notice.
-- Never touch anything named `kiana`, a template, `tools/anim/recipes/` or another character's files.
-  Never commit or push. Never edit a recipe, the skin or what `build` wrote for effects.
+- Never touch another hero's files (only the hero your brief names). Never touch a template or `tools/anim/recipes/`.
+  In a work folder, commit as `docs/helper-brief.md` says; in the main folder, do not commit unless told. Never push. Never edit a recipe, the skin or what `build` wrote for effects.
 - Change the form or the join file only where a `STOP` line, a `FIX` line or [symptoms](references/symptoms.md) says so.
 - Never type an effect size, colour or strength. Never decide left or right from a picture.
 
@@ -71,7 +71,15 @@ numbers; then `build` with `--pick 2=3` (beat 2, its clip 3). It remembers this.
 A `recipe` beat is poses typed by hand. It is right only where no clip has the action, and only for Welt, Madara, Archer and Alice
 (hand-made moves cost the most). Any other hero with one: stop and report.
 
-**Film sizes.** The test film inside `build` is already small; run the command as written. Any other film you make for a review round
+**Fluid in-betweens ("motion").** A hand-made move looks like a robot when every joint goes from pose to pose at the same time. It
+asks for the code-made in-betweens with `"motion": true` in its recipe (or in its `.move.json`), and a key may then end in one word for
+how the change into it feels: `snap`, `drift` or `heavy`. A move that does not ask stays exactly as it was. The table of words and
+what you get: `docs/pipeline/authoring-animations.md`, "Motion". Its numbers: `tools/anim/motion.json`, never a script.
+**The one exception to "never edit a recipe" and "`build` writes it":** for a hand-made move of Welt, Madara, Archer or Alice you may add
+`"motion"` to its recipe or `.move.json`, and one feel word at the end of a key. Change nothing else in the recipe.
+
+**Film sizes.** Look at stills (pictures taken from a clip, `tools/anim/sheet.sh`) for review rounds; film once, at the end of the run.
+The test film inside `build` is already small; run the command as written. Any other film you make for a review round
 (for the video judge, or to check nothing is broken) is small too: put `FILM_SIZE=small` in front (960x540, 30 pictures a second), for
 example `FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video.sh <abs>.avi <id> basic 1.0 8`. Only the final film for the owner
 in `reports/morning/<date>/` is full size: the same command without `FILM_SIZE=small`, made once, at the end.

@@ -51,6 +51,8 @@ the pipeline doesn't call the new bone-map matcher by itself yet (see the end).
 
 ## The short version (since 2026-12-17)
 
+The `/route` lines are optional: they still work from the old stage and pipeline plans. What gets built is what `docs/queue.md` lists.
+
 | You type | What happens |
 |---|---|
 | `/route golden` | Builds the next slice of the battle (`docs/plans/golden-stage.md`), commits it, tells you what to look at, stops |
@@ -173,7 +175,7 @@ Claude commits its own files after each verified piece.
 | Art direction (once) | Pick the look from a few options |
 
 ## Not wired yet
-These wait until the session that is fixing Welt has committed its pipeline changes, because they touch the same files:
+These are still to do:
 - `tools/pipeline/pipeline.py`'s bone-map step should call `tools/anim/match_bonemap.py` by itself (today the prompt in step 2 asks for it).
 - The `stock` and `shared` steps should also read `content/animation_catalog/shared_clips.json`.
 - The `character-pipeline`, `animate-character` and `hsr-character-import` skills should point to `port_pack.sh`, `ready_check.sh` and `docs/pipeline/porting.md`, and stop asking the owner about bone maps and junk pieces.
