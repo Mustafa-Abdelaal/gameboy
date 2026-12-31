@@ -25,6 +25,8 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Owner, 13:00 and 14:05: no usage stop** ("remove the 95% limit, work until there's no more usage"). New work starts whenever a helper place is free. Up to 16 helpers; at most three on film work, at most four imports or Blender jobs at once. If helpers fail on the week's limit, wait until 16:00 and carry on.
 - **Owner, 13:47: the cheapest model that does the job well, not the strongest.** Sonnet (`implementer`) for one-command imports, kits, data, docs, searches, clean-ups; Haiku (`test-runner`) for checks; Opus (`implementer-hard`) only for run rules, shared battle code and reference-matching moves; Fable only if Opus failed.
 
+**Since 22:40 (written 22:55):** the battle-rule fixes are done in `helper-2` and an Opus review of them runs (started 22:49). New: web searches for Lancer's Fate/Extella Link assets and Fate/Grand Order clips, and for a ready Madara Limbo animation; the hit-weight effects plan (Opus). Finished: arena model search, cache measurement, kit plans.
+
 **RUNNING at 22:40.** After a crash, look in each folder (commits and unsaved files) and carry on.
 - **In line for Godot:** Train Heartnet on Boothill's moves (`helper-19`); boss balance (`helper-10`); run faults plus the review's fixes (`helper-16`); battle-rule fixes (`helper-2`); Himeko fixes (`helper-4`); Jingliu (`helper-5`); Silver Wolf (`helper-17`); Josuke (`helper-8`); Shisui (`helper-12`); Jiraiya, Mecha-Naruto, Naruto's Hokage skin (`helper-13`); Acheron and Kafka hit colours and faces, Sonic's two skins (`helper-18`); placeholder removal test (`helper-11`); films' working copy onto C: (`helper-6`); less test memory, last fix (`helper-15`).
 - **No Godot needed:** Star Rail asset map rebuild, re-export of eight heroes plus Dan Heng, Lancer retry; Japanese voices for Acheron, Kafka, Himeko, Jingliu; kit plans for Blade, Berserker and other wanted heroes lacking one; measure whether Godot's caches on the C: SSD speed jobs; record update; late-sound check's hits-only mode; early review of the run-fault fixes; search for ready-made arena models.
@@ -40,7 +42,7 @@ Blade waits to be built (the owner marked it "sure"). Folders not to reuse: `hel
 | F22 Film recorder at normal priority | READY | Film recorder at normal priority in Windows; one real film passes. Notes: `docs/queue-notes/F22.md` |
 | H50 Train Heartnet as a hero | IN PROGRESS | Sonnet | Base hero with Boothill's kit, Boothill a skin (`helper-19`). Clips (`docs/research/2026-12-31/train-gun-clips.md`): `Skill11` light, `Skill02` heavy, check stills. Notes: `docs/queue-notes/H50.md`, `H50-2155.md`, `H50-clips.md` |
 | Run faults seen in the pictures | FOR OWNER (joined 31 December 17:41, `3f858ff9`) | Enemy faces in turn order, "Merged!" over name tags, Welt's cane called a sword, Sonic's shop card, sell by dropping. Selling now pays full price. Notes: `docs/queue-notes/run-faults-seen.md` |
-| R13 Seven run faults | RUNNING (`helper-16`) | Fix seven faults the scripted run found (numbers, icons, names, faces, labels), with TX1 and R20, plus 2 review faults (hero panel numbers, old saves). Done: stills, run tests pass. Notes: `docs/queue-notes/R13.md`, `R13-review.md` |
+| R13 Seven run faults | RUNNING (`helper-16`) | Fix seven faults the scripted run found (numbers, icons, names, faces, labels), with TX1 and R20, plus 2 review faults (hero panel numbers, old saves). Early review 22:45: "fix first, 2 findings" (`docs/research/2026-12-31/review-run-faults-2245.md`), both sent to the helper at 22:46. Done: stills, run tests pass. Notes: `docs/queue-notes/R13.md`, `R13-review.md` |
 | R14 Click-through run script | READY, when heavy jobs are few | Haiku. Scripted run of the game. First check it does not touch the owner's saved run (`user://run_save.json`); keep `~/gameboy-work/check` as it is. |
 | F10 Try vork for effect clips | READY, after the demo | Try vork (3D program) for smoke clips. Read its install script before running it. Notes: `docs/queue-notes/F10.md` |
 
@@ -88,7 +90,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F5 Build commands film on graphics card | WRITTEN, NOT PROVEN | Sonnet | Build commands film on the graphics card; joins after two real films pass. |
 | F7 In-between movement made by code | JOINED about 19:42, NOT DONE (no films, no hero uses it) | Opus | Smoother in-between movement; NOT done until before and after films. Notes: `docs/queue-notes/F7.md` |
 | F9 Per-hero camera and sound lists | READY | Opus | One camera and sound file per hero. Until joined, join hero work one at a time. Notes: `docs/queue-notes/F9.md` |
-| F12 Work folders share game files | READY | Opus | Two work folders share game files; write down before and after times. Notes: `docs/queue-notes/F12.md` |
+| F12 Work folders share game files | READY, start when the Godot line is shorter | Opus | Measured 31 December (`docs/research/2026-12-31/godot-cache-on-ssd.md`): all of Linux sits on the slow hard disk (`F:\WSL\Ubuntu\ext4.vhdx`); reading the same 301 MB took 75 to 183 s from it and 6 to 8 s from C:; one helper's Godot cache is 2.8 GB, nearly all identical in every folder. Pick: all folders share one copy by hard links (one file on disk that shows up in several folders), after a 10-minute safety test. Trap: `tools/capture_mirror.sh` and `tools/worktree.sh` copy with `rsync -rt`, which silently skips a linked `.godot/imported` folder. Write down before and after times. Notes: `docs/queue-notes/F12.md` |
 | F13 One command to join and push | IN PROGRESS (written, needs one real join) | Sonnet | `tools/join.sh`, committed; a dry run on `check` printed "WOULD JOIN check". Done: one real join. Notes: `docs/queue-notes/F13.md` |
 | F14 Memory guard watches the disk | READY, after F11 | Opus | Memory guard waits on a stuck disk; limit in `tools/heavy.sh`. Notes: `docs/queue-notes/F14.md` |
 | F16 Scripts set their own settings | READY, after F11 | Sonnet | Scripts set their own settings and guard each Godot start. |
@@ -112,11 +114,14 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | T3 Tests: run enemy strength | READY | Sonnet | Boss, hard fights, map layer, enemy count, summons. |
 | T4 Tests: run money and saves | READY | Sonnet | Money, map refusals, damaged saves (load as "no save"). |
 | T5 Tests: remaining battle rules | READY, after T2 | Haiku | Re-aim, swap refusals, shields, enemy aim, stunned assist. |
-| BR1 Damage over time breaks boss charge | RUNNING (`helper-2`, since 18:55) | Opus | It counts toward breaking a boss's charge and next phase. Test each. |
-| BR2 Status ticks once per turn | RUNNING (`helper-2`, since 18:55) | Opus | A status ticks once per turn, even when an ultimate delays it. |
-| BR3 One-turn stun | RUNNING (`helper-2`, since 18:55) | Opus | Costs one turn; no swapping while stunned. Owner: "no, same rule for enemies". Notes: `docs/queue-notes/BR3.md` |
-| BR4 Rules refuse wrong requests | RUNNING (`helper-2`, since 18:55) | Opus | The rules refuse wrong requests themselves (four small checks). |
-| BR5 New wave's first fighter | RUNNING (`helper-2`, since 18:55) | Opus | New wave's first fighter gets healing and damage over time; assist delay shown. |
+| BR1 Damage over time breaks boss charge | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | It counts toward breaking a boss's charge and next phase. Test each. |
+| BR2 Status ticks once per turn | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | A status ticks once per turn, even when an ultimate delays it. |
+| BR3 One-turn stun | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | Costs one turn; no swapping while stunned; a stunned hero can no longer fire its ultimate or swap with the back row. Owner: "no, same rule for enemies". Notes: `docs/queue-notes/BR3.md` |
+| BR4 Rules refuse wrong requests | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | The rules refuse wrong requests themselves (four small checks). |
+| BR5 New wave's first fighter | DONE (in the game since 22:55, join `36a76993`; an Opus review said safe to join) | Opus | New wave's first fighter gets healing and damage over time; assist delay shown. All five (BR1 to BR5) are fixed, each with a test, 143 of 143 tests passed in the helper's folder; joined 22:55. |
+| BR11 Turn list ignores the back-row wait | RUNNING (with R15, `helper-2`, since 23:02) | Opus | `game/battle/turn_times.gd` ignores the back-row wait setting. Only matters once the setting stops being 1.0 (R15 makes it 1.5). |
+| BR12 Balance tester skips the fight's start | READY, after the boss-balance join (that helper is using the tester now) | Sonnet | `tools/balance_sim.gd` (the automatic balance tester) never calls `start()`, so its fights miss first-turn healing and damage. |
+| BR13 Stunned hero's ultimate button still glows | RUNNING (with R15, `helper-2`, since 23:02) | Opus | `game/battle/hero_card.gd:200` (the hero's card at the bottom of the battle screen) checks only health and energy, so a stunned hero's ultimate still looks ready and a click does nothing. Fix: also require "not stunned" and refresh the card when a stun lands or ends. Found by the Opus review of BR1 to BR5. |
 | BR7 Boss speed-up timing | FOR OWNER | Opus | Also shortens the current wait? Pick: yes. Waits for an answer. |
 | BR8 Energy per hit or attack | FOR OWNER | Opus | Per hit taken or per attack? Pick: per hit. Waits for an answer. |
 | BR9 Supporter's full bar | FOR OWNER | Opus | Keep a full bar with nobody to hit? Pick: yes. Waits for an answer. |
@@ -146,7 +151,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | Item | State | Model | Needs |
 |---|---|---|---|
 | R11 Remove placeholders | RUNNING (`helper-11`) | Sonnet | Remove every mannequin and placeholder hero and enemy. At the join: `pipeline/board.json` keeps only Kafka from the conflict; copy `helper-11/trash/2026-12-31` into main `trash/` before reusing that folder. Notes: `docs/queue-notes/R11.md` |
-| R15 Back-row heroes' moves | READY, after BR1-BR5 and C0 | Opus | Owner: "only support can have special additional moves, backrow characters use moves from their normal kit, either basic/light/heavy/ultimate." With H56: `docs/plans/follow-ups-and-back-row.md`. Notes: `docs/queue-notes/R15.md` |
+| R15 Back-row heroes' moves | RUNNING (`helper-2`, since 23:02, after C0 in the same folder) | Opus | Owner: "only support can have special additional moves, backrow characters use moves from their normal kit, either basic/light/heavy/ultimate." Owner 22:50 (wins): "the computer plays them. they use either light or heavy attack (without consuming SP) and have their own energy and use ultimate when it's fully charged" (SP = skill points). My default, the owner can change it: alternate, light first. With H56: `docs/plans/follow-ups-and-back-row.md`. Notes: `docs/queue-notes/R15.md` |
 | R16 Weapon shop every run | RUNNING (`helper-10`) | Haiku | In every run (`run.tres`); tests pass. |
 | R17 Balance bot and levels | READY | Sonnet | The balance bot (simple computer player) plays the level rules (`tools/balance_sim.gd`). |
 | R18 Enemies grow with the run | READY, after R17 and `helper-10` | Opus | Enemies grow with the run; before and after numbers on the morning page. |
@@ -155,7 +160,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | R22 Hub asks the run rules | READY, after R13 (same screens) | Sonnet | Merge and weapon-bonus rules live only in `game/run`, with a test. |
 | R23 Key hints outside small windows | READY | Sonnet | Squad-pick key hints stick out of small windows; `test_run_screens_fit_every_window` passes. Notes: `docs/queue-notes/R23.md` |
 | R24 Item shop error line | READY | Sonnet | Item shop prints `p_pattern.is_empty()` (in `_focus`). Check R13 first. Notes: `docs/queue-notes/R24.md` |
-| R25 Back-row questions | FOR OWNER | none | Who picks a back-row move? Pick: it plays itself, one fixed move per hero. Does it touch shared skill points? Pick: no. Unanswered, the picks are built. Also: no self-trigger through another hero; wait after a back-row turn 1.5x. |
+| R25 Back-row questions | CLOSED (answered 22:50, built by R15) | none | Who picks a back-row move? The computer: light or heavy, ultimate when full. Shared skill points? Not touched. Also my picks: no self-trigger through another hero; wait after a back-row turn 1.5x. |
 | E1 New enemy | READY | Sonnet | "Present Inebriated in Revelry" (already exported). |
 | E2 Tough enemies earlier | RUNNING (approved by the owner) | Haiku | Tough enemies from depth 3. Owner: two stops earlier: "sure". On the boss-balance branch, not joined. Notes: `docs/queue-notes/E2.md` |
 | E3 Enemies of any body shape | READY | Opus | Import any body shape; five enemies, four clips each. Notes: `docs/queue-notes/E3.md` |
@@ -210,7 +215,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | H2 H1 kits and data | LOCKED | Sonnet | Silver Wolf is wanted; Blade is "sure", so it waits. Notes: `docs/queue-notes/H2.md` |
 | H3 H1 effects, sounds, voices | READY | Sonnet | Effects, real sounds, Japanese voices, after each hero joins. |
 | H10 Genshin export route | Run 1 joined; READY for run 2 | Sonnet | Turn Genshin body movement into bone turns (Raiden Shogun). Run 2: Opus. Notes: `docs/queue-notes/H10.md` |
-| H11 Genshin heroes | READY | Sonnet for the first, then Haiku | Genshin heroes (30 names), after H10. All 19 wanted have kit plans: `docs/research/2026-12-31/genshin-kits/`. |
+| H11 Genshin heroes | READY | Sonnet for the first, then Haiku | Genshin heroes (30 names), after H10. All 19 wanted have kit plans: `docs/research/2026-12-31/genshin-kits/`. Anastasya (the Tsaritsa): support role confirmed by the owner, 22:50, as her plan has it. |
 | H20 Naruto Storm route | FOR OWNER (joined) | Sonnet | Naruto (The Last) plays his own Storm clips. Notes: `docs/queue-notes/H20.md` |
 | H21 Storm heroes in bulk | RUNNING (`helper-12`, `helper-13`) | Sonnet | Minato (Edo Tensei), Hashirama, Sasuke wanted; Iruka and Rin are dropped, so do not build them. Notes: `docs/queue-notes/H21.md` |
 | H22 JoJo route | READY | Sonnet | JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro. Owner: the downloads are "done (both jotaro part 3 & 4 are together)". Notes: `docs/queue-notes/H22.md` |
@@ -220,8 +225,9 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | H53 DIO, Giorno, Joseph | READY, after H51 | Sonnet | DIO, Giorno, Joseph, one hero a helper. DIO is wanted; Giorno and Joseph are "sure", so they wait. Notes: `docs/queue-notes/H53.md` |
 | H54 Jotaro animations | READY, after H51 | Sonnet | Real clips for Jotaro and Star Platinum; keep present moves until seen. Notes: `docs/queue-notes/H54.md` |
 | H55 Genshin name list | READY | Haiku | One Genshin name list (`gi_export.py map`, `tools/heavy.sh`, ~85 min). Notes: `docs/queue-notes/H55.md` |
-| H56 New battle rules for kits | READY, after BR1-BR5 and C0 | Opus | Battle rules new kits need. Follow-ups with R15, ten steps: `docs/plans/follow-ups-and-back-row.md`. One Opus helper, Opus review before joining. Owner: a follow-up fires straight after its trigger, "makes sense! to give more control over the turn order". Notes: `docs/queue-notes/H56.md` |
-| C0 Record today's fights | READY | Sonnet | Record a fight that proves new rules change nothing old. Notes: `docs/queue-notes/C0.md` |
+| H56 New battle rules for kits | RUNNING (`helper-2`, since 23:02, after C0 in the same folder) | Opus | Battle rules new kits need. Follow-ups with R15, ten steps: `docs/plans/follow-ups-and-back-row.md`. One Opus helper, Opus review before joining. Owner: a follow-up fires straight after its trigger, "makes sense! to give more control over the turn order". Notes: `docs/queue-notes/H56.md` |
+| H60 Next battle rules after follow-ups | READY, after H56 joins | Opus | Order from the count of which missing rules block the most wanted heroes (`docs/plans/rules-new-kits-need.md`): first "deals or takes more damage" (16 heroes), then damage, shields and heals that grow with health or defense (7), then a hero's own counter (15). One helper at a time on `game/combat/`, Opus review before joining. |
+| C0 Record today's fights | RUNNING (`helper-2`, since 23:02, first step of the follow-ups build) | Opus | Record a fight that proves new rules change nothing old. Notes: `docs/queue-notes/C0.md` |
 | C1a Damage status rule | READY, after C0 | Opus | Rule: deals or takes more damage; bonuses add up ("ofc"). Notes: `docs/queue-notes/C1a.md` |
 | C1b Damage status pictures | READY, after C1a | Sonnet | Screen: pictures for damage dealt and taken. Shared battle code, one helper. |
 | C2a Critical buff rule | READY, after C1a | Opus | Rule: critical chance and strength may be raised ("ofc"). Notes: `docs/queue-notes/C2a.md` |
@@ -231,7 +237,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | H59 Naruto's default look | READY, with the Storm heroes (H21) | Sonnet | Owner wants Naruto's Shippuden end look as default: "I don't really like his "The Last" look". Notes: `docs/queue-notes/H59.md` |
 | H62 Minato, Hashirama numbers | READY, at their import (`helper-12`) | Sonnet | No limit on Minato's speed boosts or Hashirama's slow (owner: no caps). Minato gets the usual energy: 22 basic, 29 light and heavy. |
 | H63 Check Yuji and Sukuna models | READY, at their import | Sonnet | Show the owner pictures: Yuji's model is from the later story, maybe not school-uniform Yuji; the Sukuna model is labelled "Gojo Vessel". |
-| H67 Lancer: two things | FOR OWNER | none | (1) Open https://katboi01.github.io/FateViewer/ : do Cu Chulainn's Fate/Grand Order model and animations show? (2) Do you own Fate/Extella Link? No answer: Star Rail body, Dan Heng's spear attacks. |
+| H67 Lancer: two things | RUNNING (web search, since about 22:55) | Sonnet | Owner 22:50: (1) FateViewer (https://katboi01.github.io/FateViewer/) shows him and his attacks play there. (2) He owns Fate/Extella Link but has not downloaded it: "it'll take a while so look online for their assets easier". Searching for those assets and how to get the Fate/Grand Order clips. Nothing found: Star Rail body, Dan Heng's spear attacks. |
 | H68 Build Endou and Gouenji from their kit plans | BLOCKED (models have no clips) | Sonnet | Need borrowed moves. Plans: `docs/research/2026-12-31/hero-kits/endou.md`, `gouenji.md` |
 | H65 Train's long black coat | READY, after H50 | Sonnet | A later skin (another look). Owner: "later we'll add the long black coat as skin". |
 | SV1 Acheron and Kafka icons | READY | Haiku | Download from StarRailRes (public Star Rail pictures); check the hero is right. |
@@ -260,8 +266,11 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | PW5 Saber's light | ON HOLD (until Saber's kit is worked on) | Sonnet | Saber's light three hits (same fix as TX5). Owner: "both can be changed later when working on characters' kits so whatever". Notes: `docs/queue-notes/PW5.md` |
 | PW6 Mydei's health | RUNNING (approved by the owner) | Sonnet | Mydei health 1000 to 1400: "sure". On the boss-balance branch. Notes: `docs/queue-notes/PW6.md` |
 | PW7 Mash draws no attacks | ON HOLD (until her kit is worked on) | Sonnet | Mash never draws attacks. Owner: "both can be changed later when working on characters' kits so whatever". |
+| PW8 No caps on stacking | READY, after the boss-balance join | Sonnet | Data only. Shock (3), Crimson Knot (2) and Scorch (2) are still limited by `max_stacks` in `content/statuses/`. Owner: "I don't like capping things as I really love wacky combos". Remove or greatly raise these, then re-run the boss balance numbers. |
 
 ### Golden four polish
+
+**Owner, 31 December 22:50:** Alice no longer holds a polish place ("She was my demo character but not exactly my favorite, hence my choice"). Polish goes to Welt, Madara and Archer first; Alice's polish is LATER.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
@@ -282,12 +291,12 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 | MC11 Madara hand movements | READY, after MC1 and MC3 | Opus | Madara's own hand movements in the heavy. |
 | MC12 Madara idle | READY, after MC1 | Opus | Idle: Storm stance, only if pictures beat today's; do before other rebuilds. |
 | MC13 Meteor and fire | READY | Sonnet | Compare meteor and fire pictures; change nothing without a clear win. |
-| MC14 Madara "Limbo: Border Jail" | READY, after MC1 | Opus | No ready Limbo clip: see-through copy of Madara plays his fan swings (`docs/research/2026-12-31/madara-limbo.md`). Owner: "sure, especially if we have ready animations for it then I accept". Notes: `docs/queue-notes/MC14.md`, `MC14-limbo.md` |
+| MC14 Madara "Limbo: Border Jail" | READY, after MC1 | Opus | No ready Limbo clip: see-through copy of Madara plays his fan swings (`docs/research/2026-12-31/madara-limbo.md`). Owner: "sure, especially if we have ready animations for it then I accept". Notes: `docs/queue-notes/MC14.md`, `MC14-limbo.md`. Owner 22:50: "don't we already have animations ready for it? if not then just pick something from what we actually have animations for or find a mod or link that has the animation we need". A web search for one runs; until it reports, build from his ready fan clips `Swing1`, `Swing3`, `Finisher` on a see-through copy. |
 | GW6 Archer heavy finish | FOR OWNER | Opus | Archer's heavy beam and face need your film verdict; one hit (G7). Notes: `docs/queue-notes/GW6.md` |
-| GW8 Alice, Madara sounds | READY | Sonnet | Own sounds for Alice and Madara. |
-| GW9 Assist moves | READY | Sonnet | Own assist and support movements for Madara and Alice. |
-| GW10 Body faults | READY | Sonnet | Body faults: Welt's coat and hand, Madara's fan and hair, Alice behind the result panel. |
-| GW11 Voice lines | READY | Sonnet | Missing voice lines for Madara and Alice, subtitled. |
+| GW8 Alice, Madara sounds | READY (Madara); Alice's part LATER | Sonnet | Own sounds for Alice and Madara. Alice waits: no polish place (owner, 22:50). |
+| GW9 Assist moves | READY (Madara); Alice's part LATER | Sonnet | Own assist and support movements for Madara and Alice. Alice waits: no polish place (owner, 22:50). |
+| GW10 Body faults | READY (Welt, Madara); Alice's part LATER | Sonnet | Body faults: Welt's coat and hand, Madara's fan and hair, Alice behind the result panel. Alice waits: no polish place (owner, 22:50). |
+| GW11 Voice lines | READY (Madara); Alice's part LATER | Sonnet | Missing voice lines for Madara and Alice, subtitled. Alice waits: no polish place (owner, 22:50). |
 | GW12 Faces and trails | READY | Sonnet | Films of Welt, Archer and Madara basics: check faces and trails. |
 | TX2 Signature texts | RUNNING (`helper-10`, name only) | Sonnet | Texts done in TX7. Left: Madara's "Limbo: Border Jail", on the boss-balance branch, not joined. Notes: `docs/queue-notes/TX2.md` |
 | TX5 Saber's light hits | ON HOLD (until Saber's kit is worked on) | Sonnet | Saber's light hits several times. Owner: "both can be changed later when working on characters' kits so whatever". Notes: `docs/queue-notes/TX5.md` |
@@ -331,15 +340,16 @@ Plan: `docs/plans/look-and-feel.md`; the number in brackets is its item heading.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
+| LF23 Hit weight: effects that show energy loading and firing | RUNNING (plan being written, since about 22:55) | Opus | Owner 22:50: "particles and effects that give weight to hits" are a bigger priority than arenas; Star Rail's "really gives it the feeling of energy being loaded and fired". Plan: `docs/plans/hit-weight-effects.md`. Archer's light attack gets it first. |
 | LF22 Late-sound check in the full check | DONE 22:41 (not yet run inside a full check) | Sonnet | `tools/verify.sh` step "sounds" runs `python3 -I tools/check_sound_onsets.py --strict-hits`: fails only on a late hit sound, skips without the decoder. |
 | LF1 Benchmark picture set (2.1) | WRITTEN 22:34, first real run waits for Godot | Sonnet | `tools/look_set.sh`; two unchanged runs give the same stills, first `_before` set saved. Pairs share a name, ending `_before`, `_after`. |
 | LF2 Measure frame time (2.2) | READY, after LF1 | Sonnet | Four frame times written down. |
-| LF3 Rim light in run arenas (2.3) | READY, after LF1 | Sonnet | Madara's outline reads in all six. |
+| LF3 Rim light in run arenas (2.3) | LATER (arenas are low priority, owner 22:50) | Sonnet | Madara's outline reads in all six. |
 | LF4 Obsidian floor dims in ultimates (2.4) | READY, after LF1; one `game/battle/` helper at a time | Opus | Test: lines fall, then return. |
-| LF5 Ground for run arenas (2.5) | READY, after LF3; one `game/battle/` helper at a time | Opus marsh, Sonnet rest | No checkerboard left. |
-| LF6 Shadows reach enemies (2.6) | READY, after LF5; one `game/battle/` helper at a time | Opus | Every enemy has a visible shadow. |
+| LF5 Ground for run arenas (2.5) | LATER (arenas are low priority, owner 22:50) | Opus marsh, Sonnet rest | No checkerboard left. |
+| LF6 Shadows reach enemies (2.6) | READY, after LF1 (no longer waits for the arenas); one `game/battle/` helper at a time | Opus | Every enemy has a visible shadow. |
 | LF7 Feet on the floor (2.7) | READY, after LF6; one `game/battle/` helper at a time | Opus | Feet visibly touch the black floor. |
-| LF8 Air and sky in run arenas (2.8) | READY, after LF7 | Sonnet | Each arena recognisable from a still. |
+| LF8 Air and sky in run arenas (2.8) | LATER (arenas are low priority, owner 22:50) | Sonnet | Each arena recognisable from a still. |
 | LF9 Enemies match hero style (2.9) | READY, after LF7 | Opus | Worst enemy sits near Welt's style. |
 | LF11 Trails in shared moves (3.1) | READY, after LF7 | Sonnet | Trail on the swing; none without a weapon. |
 | LF12 After the hit (3.2) | READY, after LF11 | Opus | Coat push and fading dust; one film. |
@@ -347,10 +357,10 @@ Plan: `docs/plans/look-and-feel.md`; the number in brackets is its item heading.
 | LF14 Swing sound on the swing (3.5) | READY, after LF7; one `game/battle/` helper at a time | Opus | One swing sound, before contact. |
 | LF15 Golden four small gaps (3.6) | READY, after LF7 | Opus | Welt's basic freezes; soft hit star. |
 | LF16 Obsidian floor reflections (4.1) | READY, later: after LF2, LF7; one `game/battle/` helper at a time | Opus | Faint; under 16.7 ms a frame. |
-| LF17 Blurred background close-ups (4.2) | READY, later: after LF2; one `game/battle/` helper at a time | Opus | Trial on Alice's ultimate. |
+| LF17 Blurred background close-ups (4.2) | LATER (trial was on Alice, who has no polish place; owner 22:50) | Opus | Trial on Alice's ultimate. |
 | LF18 Shockwave on biggest hits (4.3) | READY, later: after LF2 | Opus | Under half a second, covers no face. |
 | LF19 Lessons into checks and skills | READY, each after its item | Sonnet | The plan's table "What goes into a skill or a check". |
-| LF20 Three look questions | FOR OWNER | none | Arenas now? Pick: yes, marsh first. Black floor? Pick: keep, add light. Low/High graphics? Pick: not yet. Unanswered, picks are built. Notes: `docs/queue-notes/LF20.md` |
+| LF20 Three look questions | CLOSED (answered 22:50) | none | Arenas: low priority for now. Black floor: "do what you think looks best", so keep it black with a faint pool of light (LF7). Low/High graphics: not yet. Notes: `docs/queue-notes/LF20.md` |
 
 ### Details for the 31 December rows
 
@@ -531,7 +541,7 @@ Steps: `docs/queue-notes/learn-then-apply.md`.
 |---|---|---|---|---|
 | M9 Shirou flower shield | FOR OWNER (both runs joined) | joined | Opus | after M8 |
 | M10 Mash wall and gate | FOR OWNER (both runs joined) | joined | Opus | after M9 |
-| M5 Arenas | LOCKED | | | Files in `inbox/arenas/`, one folder each, with a line on the mood |
+| M5 Arenas | LATER (low priority, owner 22:50: hit effects come first) | | | Files in `inbox/arenas/`, one folder each, with a line on the mood. Free downloads found for all six: `docs/research/2026-12-31/arena-models.md` (you would click each) |
 | M6 Dragon or other creatures | LOCKED | | | A written spec |
 | M7 Shirou's Heaven's Feel arm, Jotaro's Part 3 look | LOCKED | | | Your go-ahead (and a model) |
 

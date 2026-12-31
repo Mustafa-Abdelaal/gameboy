@@ -5,6 +5,15 @@
 > 2. Do the "First five" in part 2 before anything else, because they lift nearly every hero.
 > 3. Three questions for you are at the end. Work can start without the answers.
 
+## New order, 31 December about 22:50 (the owner's answers; this wins over the order below)
+
+- **First priority now: hit weight.** Owner: "particles and effects that give weight to hits. I noticed when comparing Archer's light attack to HSR and HSR animation have a lot of effects and particles which really gives it the feeling of energy being loaded and fired". HSR is Honkai: Star Rail, our quality bar. A particle is one of many tiny moving pictures that together make sparks or smoke. Queue row LF23; its plan is being written into `docs/plans/hit-weight-effects.md`. Archer's light attack gets it first.
+- **The run's six arenas are low priority** ("I'd say they're low priority for now"). That parks items 2.3, 2.5 and 2.8 (queue rows LF3, LF5, LF8). Item 2.6 (shadows) no longer waits for them.
+- **Obsidian floor:** "do what you think looks best". The plan's pick stands: pure black with a faint pool of light under the fighters.
+- **Low and High graphics setting:** not yet.
+- **Arena models:** a search was done, `docs/research/2026-12-31/arena-models.md`. It found free downloads for all six arenas; you would have to click each download. Parked with the arenas.
+- The three questions in part 3 are answered by this.
+
 This is stage 1 (look and plan, change nothing), written 31 December 2026. It comes from reading the code and data and from looking at about ten pictures we already had. Nothing was run. Where a verdict needs a fresh picture or a film, it says so.
 
 **The goal in one line:** a hero stands on the ground, a hit has weight, the camera knows where to look, an effect grows and fades, and the sound lands with the hit. More things on screen is not the goal.

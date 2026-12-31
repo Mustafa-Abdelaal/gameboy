@@ -124,3 +124,89 @@ not show Limbo. **My pick:** MC14 replaces MC10; close MC10. Its aim (drop the o
 **Size:** medium. It is not a simple clip swap, because a ready Limbo does not exist: porting is small, while the copy, its
 look and the cue file are most of the work. One helper, likely two runs. By its difficulty I would give it to Opus, not the
 Sonnet the queue names.
+
+## Update, 31 December, late evening: is there a ready Limbo anywhere?
+
+**Short answer:** not on this PC, and no free pack online that I could find. The real one is inside the Naruto Storm games
+themselves. **Pick: build it now from his own `Swing1`, `Swing3` and `Finisher`; do not wait for a download.**
+
+### Words used here
+
+- **Storm:** the Naruto Ultimate Ninja Storm fighting games. "Storm 4" and "Storm Connections" are the two newest.
+- **Six Paths Madara:** his later, white-haired form. It is the form that uses Limbo in those games.
+- **Character code:** the four-letter short name Storm gives each character's files.
+- **`.xfbin`:** Storm's own file type for models and animations. Our scripts in `tools/storm/` can read it.
+- **Mod:** a fan-made add-on for a game. **Nexus Mods** is a large site for mods.
+
+### On this PC
+
+- **The one Storm mod pack** (`inbox/Side Combo Pack #02 by littledamien/`) has **no Madara**: none of its 41 folders is him,
+  and a search of its file names for his code found nothing.
+- **No installed Storm game found.** I checked only the usual Steam folders, so it could be somewhere else.
+- **Our Storm heroes' clips** hold no Limbo. Only Naruto (The Last) is a Storm hero in the main folder, and his clips are
+  Naruto's own moves.
+
+### Which Madara to look for
+
+A fan's list of codes ([ChakraWarrior2012 on DeviantArt](https://www.deviantart.com/chakrawarrior2012/journal/Naruto-Storm-Model-ripping-guide-%2B-codes-1102398675),
+not checked against game files):
+
+| Code | Who |
+|---|---|
+| `3mdr` | Madara, war-fan look |
+| `4mdd` | Madara, battle damaged |
+| **`5mdr`** | **Madara, Six Paths (the Limbo one)** |
+| `8mda`, `8mdb`, `dmdr`, `omdk` | other Madara looks |
+
+Search summaries of the game's fan wiki and of a GameFAQs guide say his powered-up state makes Limbo copies attack, and one
+combo ends with him blowing them up. The wiki refused my visit, so I did not read it myself. **So no clip names are known
+yet.** Going by Storm's naming (see above), the places to look would be `5mdr`'s awakening, combo and jutsu files. That is a
+guess until someone lists them.
+
+### Online
+
+| Where | What it holds | File type | Account | Does it give us Limbo? |
+|---|---|---|---|---|
+| Your own copy of Storm 4 or Connections, if you have one | All of `5mdr`, inside large packed game files | `.cpk` box file holding `.xfbin` | Steam, and owning the game | **Most likely yes.** Not tried |
+| [Lore Accurate Madara Moveset](https://www.nexusmods.com/narutoultimateninjastorm4/mods/440) (Storm 4) | A changed set of moves for Madara; contents not listed | probably `.xfbin` or a packed mod | free Nexus account | Unknown. The page refused my visit |
+| [True Sage of Six Paths look](https://www.nexusmods.com/narutoxborutoultimateninjastormconnections/mods/111) (Connections) | New looks, including for the Limbo copies | probably `.xfbin` | free Nexus account | No sign of new animation. Summary only |
+| [Six Paths Madara moveset, fan blog](http://ultimateombustorm.weebly.com/blog/nuns4-madara-six-paths-moveset-mod) | A `.zip` on MediaFire | `.zip` | none | Page never mentions Limbo; a 2023 comment says the file is gone |
+| [Madara on The Models Resource](https://models.spriters-resource.com/pc_computer/narutotoborutoshinobistriker/asset/316077/) (another Naruto game, Shinobi Striker) | A model; that site is for models, not animations | not seen | not seen | No. The page refused my visit |
+| [Free Madara models on Sketchfab](https://sketchfab.com/tags/madara) | Models; none found labelled Limbo | various | free account to download | No |
+
+I found **no** ready Limbo animation as a loose file (on DeviantArt, Sketchfab, Open3DLab, VG-Resource or GitHub searches).
+Jump Force has a Madara, but nothing I found says he has Limbo there.
+
+### If you do get the game later
+
+1. Someone unpacks the `5mdr` files from the game's `.cpk` (needs an unpacking program; I did not check which one works).
+2. Put them in a new folder under `inbox/`, then write a small plan file like the ones `tools/storm/plans.py` writes,
+   with `5mdrbod1.xfbin` as the model and an empty `out`.
+3. `tools/storm/blender.sh export.py <plan.json>` lists every clip in `clips.tsv`. Run it again with the picked clips to
+   get a `.glb`.
+4. `tools/anim/port_pack.sh madara <that.glb> --only <names> --bonemap tools/anim/bonemaps/storm.json` puts them on our
+   Madara.
+
+This is how the tools are meant to work; it has **not** been tried on `5mdr`. His Six Paths moves use a black staff and
+black orbs, not our war fan, so some may look odd on our hero. Effects do not come across with the clips.
+
+### The best three ready clips we have
+
+| # | Clip | Why |
+|---|---|---|
+| 1 | `Swing1` (0.47 s) | His own fan swing from his own pack; short and clear for hit one |
+| 2 | `Swing3` (0.60 s) | Same combo, so hit two follows on naturally; check in pictures whether he spins right round |
+| 3 | `Finisher` (0.60 s) | Made to end that combo; the heavy third hit |
+
+They beat other heroes' clips because they are already Madara moving, with his fan. They have still **never been looked at
+as pictures** (queue item MC1 does that).
+
+**One-line pick:** keep the plan (see-through copy playing `Swing1`, `Swing3`, `Finisher`); swap in the real Limbo clips
+later only if the game files ever turn up.
+
+### What I did not open or check
+
+- No download, no Blender, no Godot, and no look inside the mod pack's `.nsc` zips or Shedurr's locked files.
+- Refused to automated visits, so not read: the fan wiki, one Nexus mod page (I tried no more Nexus pages after that) and
+  The Models Resource page. What the table says about those comes from search result summaries.
+- No YouTube video watched. No other drives or folders searched for an installed Storm game.

@@ -25,19 +25,30 @@ A **follow-up attack** is an extra attack that a hero makes by itself when somet
 
 ### Rule 2: the back row
 
-A back-row hero acts with a move from its normal kit: basic, light, heavy or ultimate. Only a hero in the support place has a special extra move.
+> **Owner's answer, 31 December 22:50** (this wins over anything older):
+> "the computer plays them. they use either light or heavy attack (without consuming SP) and have their own energy and use ultimate when it's fully charged".
+> SP means skill points, the team's shared pool that moves cost. So:
+> - The player clicks nothing for a back-row hero.
+> - On its turn the computer picks light or heavy. The basic attack is not used.
+> - No skill points are spent or earned (also confirmed: yes).
+> - Each hero fills its own energy, and its ultimate fires by itself when full.
+>
+> **My defaults, the owner can change them:**
+> - The hero alternates, light first, starting again each fight. This replaces the `back_row_move` data field, which is not built.
+> - If light or heavy is still locked, it uses the other one; if both are, the basic.
+> - A full ultimate fires as soon as the action that filled it ends, before the next turn. A stunned hero waits until it is free. With no enemy left, the energy is kept. Several at once fire in back-row slot order.
+
+A back-row hero acts with its light or heavy move, and its ultimate. Only a hero in the support place has a special extra move.
 
 **Example: Welt in the back row against Cocolia (defense 40).**
 
 | | Today | After |
 |---|---|---|
-| Move he uses by himself | "Pull Chip", 0.42 times attack | His basic "Gravity Suppression", 1.0 times attack |
-| Damage | 150 x 0.42 x 200/240 = about 53 | 150 x 200/240 = 125 |
-| Energy he gains | 15 | 22 |
+| Move he uses by himself | "Pull Chip", 0.42 times attack | His light and heavy attacks in turn (numbers in his move files) |
+| Energy he gains | 15 | What that light or heavy gives |
 | Wait until his next turn | 1.0 of his normal wait | 1.5 of his normal wait |
-| Per normal wait | 53 damage, 15 energy | about 83 damage, 14.7 energy |
 
-The longer wait is my pick, so the back row doesn't outrun the front row. His ultimate stays the player's click when his energy is full. Raiden Mei, Gintoki and Sonic, who have no assist, can now stand there too.
+The longer wait is my pick, so the back row doesn't outrun the front row. His ultimate fires by itself when his energy is full. Raiden Mei, Gintoki and Sonic, who have no assist, can now stand there too.
 
 **Also part of the rules:** a stunned hero or enemy can't fire its ultimate. Helper-2's change already does this.
 
@@ -129,7 +140,7 @@ extends Resource
 - `game/content_types/move_data.gd`: add `FOLLOW_UP` at the end of `Kind`, so it is 7. Keep `ASSIST` in the list forever: removing it would shift every saved number after it.
 - `game/content_types/character_data.gd`:
   - `@export var follow_ups: Array[FollowUpAttack] = []`. Keep it **out of** `all_moves()`, or it becomes a button.
-  - `@export var back_row_move: MoveData.Kind = MoveData.Kind.BASIC`. The normal move the hero uses by itself in the back row. Only BASIC, LIGHT or HEAVY. The default means no hero file needs an edit.
+  - No `back_row_move` field (owner's answer, 22:50): the back row alternates light and heavy, light first, so no hero file needs an edit.
 
 ### Sample: Himeko
 
@@ -175,7 +186,7 @@ follow_ups = Array[ExtResource("follow_up_type")]([SubResource("victory_rush")])
 | No enemy left | Doesn't fire, points stay for the next wave | Nothing wasted |
 | Supporters' bars | Follow-up hits fill them | Same as ultimates |
 | Extra turn for breaking a boss's big attack | Never from a follow-up | It wasn't that hero's turn |
-| Locked back-row move (an empty slot until the hero changes) | Uses the first it has of basic, light, heavy | The hero always has something to do |
+| Locked back-row move (an empty slot until the hero changes) | Uses the other of light or heavy; if both are locked, the basic | The hero always has something to do |
 
 ### What stops endless chains without a cap?
 
@@ -200,12 +211,12 @@ Each step ends with its tests green and its own commit. Helpers don't run `tools
 
 | Test | Setup | Assert |
 |---|---|---|
-| `test_back_row_turn_plays_the_basic` (replaces `test_assist_turn_plays_itself_...`) | Front speed 50, back speed 200, no assist, enemy 100000 HP; `run_enemy_turn()` | One `ACTION_USED` by the back hero, kind BASIC; energy 20; skill points unchanged; no `SKILL_POINTS_CHANGED` |
-| `test_back_row_uses_the_chosen_move` | `back_row_move = LIGHT`, then `HEAVY`; skill points at 0 | That kind is used, points stay 0, energy 30 |
+| `test_back_row_turn_plays_the_light` (replaces `test_assist_turn_plays_itself_...`) | Front speed 50, back speed 200, no assist, enemy 100000 HP, skill points 0; `run_enemy_turn()` | One `ACTION_USED` by the back hero, kind LIGHT; the light's energy; skill points stay 0; no `SKILL_POINTS_CHANGED` |
+| `test_back_row_alternates_light_and_heavy` | Three back-row turns, skill points 0 | LIGHT, HEAVY, LIGHT; points stay 0 |
 | `test_every_back_row_hero_takes_turns` (replaces `test_back_row_hero_without_assist_takes_no_turns`) | Back speed 500, no assist | `preview_turns(8)` contains the hero |
 | `test_changed_move_is_used_from_the_back_row` | A hero with `changed_basic`; call `transform()` | The changed basic is used |
-| `test_locked_choice_falls_back_to_the_basic` | `heavy = null`, `back_row_move = HEAVY` | The basic is used |
-| `test_back_row_ultimate_stays_a_click` | Energy full, back-row turn | The basic is used; `can_ultimate` is still true |
+| `test_locked_move_falls_back` | `heavy = null`, two back-row turns; then `light = null` too | LIGHT both times; then BASIC |
+| `test_back_row_ultimate_fires_by_itself` | Energy full after a back-row turn; then the same with a stun | The ultimate is used before the next turn, without `use_ultimate` being called; stunned, it waits |
 | `test_stunned_back_row_hero_skips` | Stun on the back hero | `TURN_SKIPPED`, no `ACTION_USED` |
 
 Also change `test_enemies_never_hit_the_back_row` so it uses a plain hero.
@@ -214,11 +225,12 @@ Also change `test_enemies_never_hit_the_back_row` so it uses a plain hero.
 
 | File, function | Today | Must do |
 |---|---|---|
-| `combatant.gd`, new `back_row_move() -> MoveData` | - | For a hero: `move_of_kind(data.back_row_move)`. If that slot is locked, the first one it has of basic, light, heavy. Reads `moves`, so changed moves count. Null for non-heroes |
+| `combatant.gd`, new `back_row_move() -> MoveData` | - | For a hero: light and heavy in turn, light first. If one is locked, the other; if both, the basic. Reads `moves`, so changed moves count. Null for non-heroes |
+| `battle_sim.gd`, after each action | A back-row ultimate waits for a click | A back-row hero with full energy, not stunned, uses its ultimate by itself (the computer picks the target) |
 | `battle_sim.gd`, `timeline_units` | Back row only with an assist | Returns `all_units()`: everyone in the front row, back row and enemy row |
 | `battle_sim.gd`, `_resolve_assist_turn` | Uses `actor.assist_move()` | Uses `actor.back_row_move()`. The skip rules and the wait multiplier stay |
-| `battle_sim.gd`, `_execute_move`, the skill-point line | Skips kinds ASSIST and SUPPORT | Skip when the actor is in the support place, or in the back row with any move but its ultimate. An effect inside a move that gives skill points still works |
-| `character_data.gd` | `all_moves()` and `changed_moves()` include the assist | Add `back_row_move`; take the assist out of both lists. The `assist` field stays until step 4 |
+| `battle_sim.gd`, `_execute_move`, the skill-point line | Skips kinds ASSIST and SUPPORT | Skip when the actor is in the support place or the back row. An effect inside a move that gives skill points still works |
+| `character_data.gd` | `all_moves()` and `changed_moves()` include the assist | Take the assist out of both lists. The `assist` field stays until step 4 |
 | `content/balance/balance.tres` | `assist_turn_delay_multiplier = 1.0` | `1.5` |
 
 Keep the names `assist_turn_delay_multiplier` and `ASSIST_TURN`: renaming them touches many files for no gain. Correct the comments in `balance_config.gd:20` and `game/combat/README.md`.
@@ -236,7 +248,7 @@ Keep the names `assist_turn_delay_multiplier` and `ASSIST_TURN`: renaming them t
 | `game/run_ui/team_hub.gd:13` | Text: "Cannot go there: the support slot needs a support skill" |
 | `tools/check_roster.gd:3,21` | Always fight the back-row case too |
 | `tools/balance_sim.gd`, `_arrange`, about 328 | Comment only: it asks `can_place`, so it follows by itself |
-| `tools/check_boss.gd:308,349-355` | Its back-row hero now breaks the charge with a basic. The result must stay "no extra turn". Fix the wording |
+| `tools/check_boss.gd:308,349-355` | Its back-row hero now breaks the charge with a light or heavy. The result must stay "no extra turn". Fix the wording |
 | `tests/unit/run/test_run_economy.gd:160` | Rename to `test_any_hero_may_stand_in_the_back_row_and_support_needs_a_support_skill`; the hero without an assist is now accepted |
 | `tests/unit/run/test_player_level.gd:36` | `_all_round()` only asks `can_be_support()` |
 
@@ -265,8 +277,8 @@ Do this in one commit, because a hero file that points to a missing move file wo
 |---|---|
 | `character_data.gd` | The `assist` field |
 | `combatant.gd` | `assist_move()`. `turn_moves()` can keep its ASSIST test |
-| `content_validator.gd` | The `if c.assist != null` block and the slots row. Add: a hero move of kind ASSIST is an error; `back_row_move` must be BASIC, LIGHT or HEAVY, and that slot must hold a move before or after the hero's change |
-| `character_panel.gd:61`, `hero_info.gd:13,80,87` (both `game/ui/`) | The assist row becomes one line: "Back row: uses <move name>" |
+| `content_validator.gd` | The `if c.assist != null` block and the slots row. Add: a hero move of kind ASSIST is an error |
+| `character_panel.gd:61`, `hero_info.gd:13,80,87` (both `game/ui/`) | The assist row becomes one line: "Back row: light and heavy in turn, ultimate by itself" |
 | `move_template.gd:9,73`, `hsr_guess_limits.gd:69,164`, `animation_rule.gd:15` (all `game/content_types/`) | The assist entries |
 | `run_config.gd:28`, `battle_presentation_config.gd:119` (both `game/content_types/`) | Comments: "back-row turn" |
 | `animation_resolver.gd:7,74` (`game/battle/`) | The `&"assist"` line |
@@ -291,7 +303,7 @@ Add the two classes, `Kind.FOLLOW_UP` and `follow_ups` (see "The data"). In `gam
 - An `ATTACK_USED` or `HIT_LANDED` trigger that fills the bar in one go (`points >= points_needed`).
 - The move does more than 1.5 times the damage of the hero's heavy. This is the guideline support skills already have.
 
-**Tests**, in `tests/unit/test_content_validator.gd`: `test_a_correct_follow_up_passes`, one test per error above, and `test_back_row_move_must_be_a_turn_move` (the check from step 4).
+**Tests**, in `tests/unit/test_content_validator.gd`: `test_a_correct_follow_up_passes`, one test per error above.
 
 ### Step 6. Follow-up rules
 
@@ -408,10 +420,10 @@ A points display on the hero card is **not** in this plan. It is design page row
 
 | Entry | New text |
 |---|---|
-| Back row (22) | "Characters waiting behind the front row, who can be swapped in. They take their own turns and use a move from their normal kit: basic, light or heavy by themselves, and their ultimate when the player clicks it. 10 places in a run." |
+| Back row (22) | "Characters waiting behind the front row, who can be swapped in. The computer plays them: they take their own turns with light or heavy, and fire their ultimate when their energy is full. 10 places in a run." |
 | Role (33) | Replace "Every character has a move set for each role" with "The front and back row use the same normal moves; only the support zone has a special move" |
 | Move (39) | "...ultimate, support skill or follow-up attack" |
-| Assist (48-49) becomes **Back-row turn** | "A back-row character's turn. It plays itself: the character uses its back-row move (basic, unless its data says light or heavy) and picks its own target. It gives the move's energy, never costs or earns skill points, and is followed by a longer wait than a front-row turn. _Avoid_: assist" |
+| Assist (48-49) becomes **Back-row turn** | "A back-row character's turn. It plays itself: the character uses its light or heavy move in turn and picks its own target. It gives the move's energy, never costs or earns skill points, and is followed by a longer wait than a front-row turn. _Avoid_: assist" |
 | Ultimate (126) | After "at any time": "except while the character is stunned" |
 | Action queue (129-131) | Replace "and later follow-up attacks and counters" with "a back-row turn or a swap". Replace the sentence "An action that triggers another puts it at the back of the queue." with "Follow-up attacks don't wait in it: they fire straight after the action that triggered them." |
 | Animation slot (205) | "assist" becomes "follow-up" |
@@ -460,19 +472,13 @@ Replace "once per hero per turn" with "no limit; it can't trigger itself". "Then
 
 - The numbers are first tries. All of them are data.
 - Each move gets `energy_gain = 5` and no skill points.
-- No kit gets a back-row move. Set `back_row_move` only when the basic is a poor choice.
+- No kit gets a back-row move: the back row uses the kit's light, heavy and ultimate.
 
 ## Questions for the owner
 
-Neither stops the build. Without an answer, my pick is built.
-
-**1. Who picks the back-row hero's move?** A back-row hero now has three normal moves to choose from.
-- **A. It plays by itself, with one fixed move per hero (my pick).** A run has up to 10 back-row places. Clicking each of them would add up to 10 choices per round.
-- **B. You click a move on each back-row turn.** More control, but much slower fights.
-
-**2. Does a back-row move touch the shared skill points?** In front, a basic earns 1 point, and a light or heavy costs 1.
-- **A. No, neither way (my pick).** It works like this today. Otherwise, a back row full of basics would fill the pool by itself, and saving points would stop mattering.
-- **B. Yes, the same as in front.** One rule for everyone, but back-row lights and heavies could spend the points you were saving.
+Both were answered on 31 December at 22:50 (the block under "Rule 2: the back row").
+1. **Who picks the move?** The computer: light or heavy, plus the ultimate when full.
+2. **Does a back-row move touch the shared skill points?** No.
 
 ## How do I know it is finished?
 

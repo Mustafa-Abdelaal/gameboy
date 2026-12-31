@@ -167,13 +167,13 @@ None has clips, so all are hand work with borrowed clips (Sonnet). Model facts: 
 
 ### 24 to 26. Endou, Gouenji, Berserker
 
-None has clips or a kit plan, so a kit is written first. Route: hand work, Sonnet. None is running.
+None has clips. All three now have a kit plan (a hero's moves and numbers, first guesses): `docs/research/2026-12-31/hero-kits/endou.md`, `gouenji.md`, `berserker.md`. Route: hand work, Sonnet. None is running.
 
 | No. | Hero | Id | Model | Weapon | Blocked by | Done when |
 |---|---|---|---|---|---|---|
-| 24 | Endou (Inazuma Eleven) | `endou` | yes, 28 bones (`inbox/endou/`) | none | kit; texture file names differ in capitals | as above |
-| 25 | Gouenji (Inazuma Eleven) | `gouenji` | yes, 35 bones, must be shrunk (`inbox/Gouenji/`) | none | kit | as above |
-| 26 | Berserker (Fate) | `berserker` | yes, 234 bones (`inbox/berserker/`) | not checked | kit; source game of the file not noted | as above |
+| 24 | Endou (Inazuma Eleven) | `endou` | yes, 28 bones (`inbox/endou/`) | none | no clips; texture file names differ in capitals | as above |
+| 25 | Gouenji (Inazuma Eleven) | `gouenji` | yes, 35 bones, must be shrunk (`inbox/Gouenji/`) | none | no clips | as above |
+| 26 | Berserker (Fate) | `berserker` | yes, 234 bones (`inbox/berserker/`) | not checked | no clips; source game of the file not noted | as above |
 
 ### 27. Sasuke (Naruto Storm), `sasuke`
 
