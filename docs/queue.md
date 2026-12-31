@@ -67,7 +67,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | F1 The Star Rail import keeps every clip and the camera files | DONE, joined (the full one-command import has not been run since the change; H1's first hero proves it) | Sonnet | first of all; H1 and G1 wait for it. Details below |
 | F2 The rule "real animation files first", and three lessons that live only in one hero's plan, written into the skills | DONE, joined. Found on the way: the add-skin step only warns about another skeleton and registers the skin anyway (`tools/pipeline/pipeline.py:1144`); making it refuse is still to do | Sonnet | no films; can start at once. Details below |
 | F3 Joint limits checked on the finished clip, whatever made it | DONE (joined 31 Dec; list in docs/research/results/35-joint-limits-today.md) | Sonnet | can start at once. Details below |
-| F4 A check for arms and hands inside the body | RUNNING run 1 (helper-4) | Sonnet | after F3 (same tool). Details below |
+| F4 A check for arms and hands inside the body | DONE | Sonnet | after F3 (same tool). Details below |
 | F6 Measure our move against the game's own clip, elbows included | DONE (31 December) | Sonnet | after F1. Details below |
 | F8 One searchable index of every clip of every hero and pack, with pictures | DONE (joined 31 December: page `F:\Projects\gameboy\reports\clip_index\index.html`, search `tools/anim/find_clip.sh "hook punch"`) | Sonnet | after F1; H40 waits for it. Details below |
 | F5 The two build commands film on the graphics card | READY | Opus | after the reset; `tools/heavy.sh` is the memory guard, one helper at a time on it. Details below |
@@ -114,7 +114,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
 | G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
 | G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | FOR OWNER: joined. Pictures in `reports/morning/2026-12-31-demo/ready_poses/`. Left over: an enemy hit that lands after the hero's turn starts replaces the waiting pose; Archer's step into the pose bends his head 62 degrees for a moment | Sonnet | shared battle code: one helper at a time. Details below |
-| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | READY | Sonnet | after F4. Details below |
+| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | RUNNING | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
 
 ### Game polish

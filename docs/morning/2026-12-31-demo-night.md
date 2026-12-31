@@ -56,6 +56,10 @@
 - **Picking your squad and the run's length** each have a proper screen now: hero portraits on one side, the highlighted hero large in 3D with their
   moves, and your picks. Not tried with a gamepad yet. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_squad\` (Long looks open in the
   1920 picture because of old test data; in the game it unlocks after wins).
+- **A check that warns when a hand, forearm or weapon sinks into the hero's own body or clothes.** On today's four golden heroes: Alice's hand sinks 6 to
+  8 cm into her hip ornament in most moves (being repaired), Welt's left hand vanishes into his coat in four clips that come from his own game,
+  Madara's fan handle runs into his hip armour in one waiting clip, Archer has nothing. Weak below 7 cm and on loose clothes. Pictures, red dot = deepest
+  point: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\inside_body\`.
 
 ## 3. Not good enough yet
 
