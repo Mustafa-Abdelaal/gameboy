@@ -172,7 +172,7 @@ Give each of these pairs to one helper: BH2 with RD1, BH4 with F21, BH5 with RD6
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| R11 Remove placeholders | DONE 01:10 on 1 January (joined as `671e6fd2`: every mannequin and placeholder hero and enemy is out, tests and tools use real heroes; helper's checks after merging main: content check 1298 files 0 problems, battle-rule tests 107 and run tests 127 with 0 failures, boss check OK; the last merge with the run fixes and Jingliu was not re-tested; removed files are in main's `trash/2026-12-31`, 171 files) | Sonnet | Remove every mannequin and placeholder hero and enemy. At the join: `pipeline/board.json` keeps only Kafka from the conflict; copy `helper-11/trash/2026-12-31` into main `trash/` before reusing that folder. Notes: `docs/queue-notes/R11.md` |
+| R11 Remove placeholders | DONE 01:00 on 1 January (joined as `671e6fd2`: every mannequin and placeholder hero and enemy is out, tests and tools use real heroes; helper's checks after merging main: content check 1298 files 0 problems, battle-rule tests 107 and run tests 127 with 0 failures, boss check OK; the last merge with the run fixes and Jingliu was not re-tested; removed files are in main's `trash/2026-12-31`, 171 files) | Sonnet | Remove every mannequin and placeholder hero and enemy. At the join: `pipeline/board.json` keeps only Kafka from the conflict; copy `helper-11/trash/2026-12-31` into main `trash/` before reusing that folder. Notes: `docs/queue-notes/R11.md` |
 | R15 Back-row heroes' moves | RUNNING (`helper-2`, since 23:02, after C0 in the same folder) | Opus | Owner: "only support can have special additional moves, backrow characters use moves from their normal kit, either basic/light/heavy/ultimate." Owner 22:50 (wins): "the computer plays them. they use either light or heavy attack (without consuming SP) and have their own energy and use ultimate when it's fully charged" (SP = skill points). My default, the owner can change it: alternate, light first. With H56: `docs/plans/follow-ups-and-back-row.md`. Notes: `docs/queue-notes/R15.md` |
 | R16 Weapon shop every run | RUNNING (`helper-10`) | Haiku | In every run (`run.tres`); tests pass. |
 | R17 Balance bot and levels | READY | Sonnet | The balance bot (simple computer player) plays the level rules (`tools/balance_sim.gd`). |
@@ -369,7 +369,7 @@ ones. All the other heroes in the game are marked `W` (Naruto as "W/S", with the
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| P1 Kiana's weapons | DONE 01:10 on 1 January (pistol joined with R11 as `671e6fd2`; nobody has looked at how she holds it in a fight) | Sonnet | Real sword and pistols for Kiana (greatsword joined; pistol at `inbox/kiana/weapons/`, shrink first). R11 waits. Notes: `docs/queue-notes/P1.md` |
+| P1 Kiana's weapons | DONE 01:00 on 1 January (pistol joined with R11 as `671e6fd2`; nobody has looked at how she holds it in a fight) | Sonnet | Real sword and pistols for Kiana (greatsword joined; pistol at `inbox/kiana/weapons/`, shrink first). R11 waits. Notes: `docs/queue-notes/P1.md` |
 | P13 Skin picker error | READY | Sonnet | Skin picker prints an error when the game closes; write down the cause and remove it. |
 | UX1 Battle boxes overlap | READY | Sonnet | Battle boxes stop covering each other. |
 | UX2 Hub main action | READY | Opus | Run team screen has one main thing. |
