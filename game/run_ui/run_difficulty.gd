@@ -126,7 +126,7 @@ func _build_panel(into: Control, config: RunConfig) -> void:
 func _show(d: RunDifficulty) -> void:
 	var config := Content.registry.run_config()
 	var open := RunSession.get_profile().difficulty_unlocked(d)
-	_name.text = "%s run - %d nodes" % [d.display_name, d.node_count]
+	_name.text = "%s run - about %d stops" % [d.display_name, RunMap.expected_stops(config, d.node_count)]
 	_lock_row.visible = not open
 	if not open:
 		_lock_text.text = "Locked: win a %s run first" % config.difficulty(d.unlock_requires).display_name

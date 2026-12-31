@@ -266,14 +266,14 @@ func _rebuild_bench() -> void:
 func _mark_card(card: HubCard, hero: OwnedHero) -> void:
 	var marks: Array = []
 	if hero.weapon != null:
-		marks.append([str(hero.weapon.data.weapon_class), Color.WHITE, Control.PRESET_TOP_RIGHT])
+		marks.append([WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size), Control.PRESET_TOP_RIGHT])
 	if HubBoardView.can_merge(state, hero):
-		marks.append(["merge", _cfg.tile_valid_color, Control.PRESET_TOP_LEFT])
+		marks.append([HubBoardView.picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color), Control.PRESET_TOP_LEFT])
 	for mark: Array in marks:
-		var picture := HubBoardView.picture(mark[0], _cfg.tag_icon_size, mark[1])
+		var picture: Control = mark[0]
 		card.add_child(picture)
-		var inset := 26 if mark[2] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
-		picture.set_anchors_and_offsets_preset(mark[2], Control.PRESET_MODE_MINSIZE)
+		var inset := 26 if mark[1] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
+		picture.set_anchors_and_offsets_preset(mark[1], Control.PRESET_MODE_MINSIZE)
 		picture.position += Vector2(inset, 8)  # tune-ok: look only
 
 
@@ -627,7 +627,6 @@ func _on_node_chosen(id: int) -> void:
 			UiNav.cut.call_deferred(get_tree(), RunSession.BATTLE_SCENE)
 
 
-## Smoke test: buy what it can pay (XP too once it owns more heroes than the team may hold), put the bench on the
 ## Says only the ways to get one more slot that are still open.
 func _team_full_text() -> String:
 	var text := TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()]
@@ -638,6 +637,7 @@ func _team_full_text() -> String:
 	return text
 
 
+## Smoke test: buy what it can pay (XP too once it owns more heroes than the team may hold), put the bench on the
 ## board, then take the first node.
 func _auto_step() -> void:
 	for slot in state.shop_offers().size():

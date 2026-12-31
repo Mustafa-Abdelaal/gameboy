@@ -90,3 +90,26 @@ func test_a_weapon_that_is_no_sword_does_not_draw_one() -> void:
 				found = true
 				assert_str(str(weapon.picture_id())).is_not_equal("sword")
 		assert_bool(found).is_true()
+
+
+func test_the_length_panel_names_stops_like_its_buttons() -> void:
+	var screen := await _open("res://game/run_ui/run_difficulty.tscn", _run())
+	var chosen := config.difficulties[0]
+	screen.call("_show", chosen)
+	var stops := "about %d stops" % RunMap.expected_stops(config, chosen.node_count)
+	assert_str((screen.get("_name") as Label).text).contains(stops)
+	assert_str(_texts(screen)).not_contains("nodes")
+
+
+func test_a_bench_card_shows_the_weapon_s_own_picture() -> void:
+	var run := _run()
+	var fan: WeaponData = registry.all_of(&"WeaponData").filter(
+			func(w: WeaponData) -> bool: return w.signature_owner == &"madara")[0]
+	var hero := OwnedHero.make(config.characters[0].character)
+	hero.weapon = OwnedWeapon.make(fan)
+	run.team.bench.slots[0] = hero
+	var hub := await _open("res://game/run_ui/team_hub.tscn", run)
+	var card := hub.find_child("Bench_0", true, false)
+	var glyphs := card.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is WeaponGlyph)
+	assert_int(glyphs.size()).is_equal(1)
+	assert_str(str((glyphs[0] as WeaponGlyph).weapon_class)).is_equal(str(fan.picture_id()))
