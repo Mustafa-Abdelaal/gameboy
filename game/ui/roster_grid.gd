@@ -49,16 +49,17 @@ static func ordered(heroes: Array[CharacterData]) -> Array[CharacterData]:
 	return out
 
 
-## True when the hero's default look has a model of its own (not none, not a dummy).
+## True when the hero's default look has a model of its own (not none, not a dummy) and move animations.
 static func is_finished(hero: CharacterData) -> bool:
 	if hero.default_skin == null:
 		return false
-	var model := hero.default_skin.worn().model_scene
-	return model != null and not TeamSelectConfig.get_config().dummy_models.has(model)
+	var skin := hero.default_skin.worn()
+	var model := skin.model_scene
+	return model != null and not TeamSelectConfig.get_config().dummy_models.has(model) and not skin.move_anims.is_empty()
 
 
-## The heroes a menu may list: a hero without a body is offered nowhere, in developer mode too. Every
-## screen that lists heroes asks here (or is_finished).
+## The heroes a menu may list: a hero without a body or without moves is offered nowhere, in developer
+## mode too. Every screen that lists heroes asks here (or is_finished).
 static func offered(heroes: Array[CharacterData]) -> Array[CharacterData]:
 	return heroes.filter(is_finished)
 

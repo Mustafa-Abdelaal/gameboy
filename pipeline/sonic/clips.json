@@ -29,6 +29,98 @@
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Idle.fbx"
     },
+    "Shared_shadow_Basic": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Basic",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Basic --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Basic --no-clearance",
+      "source_animation": "Shared_shadow_Basic",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
+    "Shared_shadow_Defeat": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Defeat",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Defeat --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Defeat --no-clearance",
+      "source_animation": "Shared_shadow_Defeat",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
+    "Shared_shadow_Heavy": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Heavy",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Heavy --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Heavy --no-clearance",
+      "source_animation": "Shared_shadow_Heavy",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
+    "Shared_shadow_Hit": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Hit",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Hit --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Hit --no-clearance",
+      "source_animation": "Shared_shadow_Hit",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
+    "Shared_shadow_Idle": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Idle",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "loop": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Idle --loop --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Idle --no-clearance",
+      "source_animation": "Shared_shadow_Idle",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
+    "Shared_shadow_Light": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Light",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Light --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Light --no-clearance",
+      "source_animation": "Shared_shadow_Light",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
+    "Shared_shadow_Ultimate": {
+      "imported": "2026-12-31",
+      "library": "imported",
+      "options": {
+        "anim": "Shared_shadow_Ultimate",
+        "bonemap": "res://pipeline/sonic/bonemap.json",
+        "in-place": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh sonic \"pipeline/sonic/work/imports/shadow_anims.glb\" --name Shared_shadow_Ultimate --in-place --bonemap res://pipeline/sonic/bonemap.json --anim Shared_shadow_Ultimate --no-clearance",
+      "source_animation": "Shared_shadow_Ultimate",
+      "source_file": "pipeline/sonic/work/imports/shadow_anims.glb"
+    },
     "Stock_Block": {
       "imported": "2026-12-12",
       "library": "stock",
