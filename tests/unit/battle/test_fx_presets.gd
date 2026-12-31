@@ -109,8 +109,7 @@ func test_shipped_presets_and_words_are_sound() -> void:
 
 
 func test_the_battle_start_warms_every_preset() -> void:
-	var registry := ContentRegistry.new()  # ShaderWarmup draws every FxPreset the registry holds
-	registry.load_all()
+	var registry := Content.registry  # ShaderWarmup draws every FxPreset the registry holds
 	for id in SHELF:
 		assert_array(registry.ids_of(&"FxPreset")).contains([id])
 

@@ -162,8 +162,7 @@ func test_catches_bad_waves_and_energy_share() -> void:
 
 
 func test_shipped_golden_encounter_is_valid() -> void:
-	var registry := ContentRegistry.new()
-	registry.load_all()
+	var registry := Content.registry
 	var golden := registry.encounter(&"golden")
 	assert_array(Array(ContentValidator.validate([golden]))).is_empty()
 

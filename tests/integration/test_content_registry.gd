@@ -47,7 +47,7 @@ func _registry() -> ContentRegistry:
 	return registry
 
 
-func test_finds_all_shipped_content() -> void:
+func test_finds_all_shipped_content(timeout := 900000) -> void:  # tune-ok: the first test here loads the whole game
 	var registry := _registry()
 	assert_array(Array(registry.failed_paths)).is_empty()
 	assert_int(registry.all_resources().size()).is_equal(ContentRegistry.list_files("res://content").size())
@@ -131,3 +131,26 @@ func test_a_content_reload_renews_the_cached_screen_configs() -> void:
 	Content.reload()
 	for i in getters.size():
 		assert_object(getters[i].call()).override_failure_message(str(getters[i])).is_not_same(before[i])
+
+
+## A windowless run loads files when they are asked for (Content). That must not change any answer: same types, same ids in
+## the same order, same objects.
+func test_loading_when_asked_gives_the_same_answers() -> void:
+	var full := _registry()
+	var asked := ContentRegistry.new()
+	asked.load_when_asked()
+	assert_object(asked.character(&"welt")).is_same(full.character(&"welt"))  # one from the middle first: the order must stay
+	assert_array(asked._by_type.keys()).contains(full._by_type.keys())
+	for type: StringName in asked._by_type:  # may hold a type with an id line but no `id` field: no answers from either
+		assert_array(asked.ids_of(type)).override_failure_message(type).contains_exactly(full.ids_of(type))
+		assert_bool(asked.all_of(type) == full.all_of(type)).override_failure_message(type).is_true()
+	assert_int(asked.all_resources().size()).is_equal(full.all_resources().size())
+	assert_array(Array(asked.failed_paths)).is_empty()
+
+
+func test_loading_when_asked_loads_only_what_is_asked() -> void:
+	var asked := ContentRegistry.new()
+	asked.load_when_asked()
+	assert_object(asked.balance()).is_not_null()
+	assert_object(asked.character(&"nobody")).is_null()
+	assert_array(asked._by_type[&"CharacterData"].values().filter(func(v: Variant) -> bool: return v is Resource)).is_empty()

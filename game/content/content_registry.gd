@@ -11,6 +11,8 @@ extends RefCounted
 ##   var hero := registry.character(&"ashbrand")
 ##
 ## The game shares one registry through the `Content` autoload.
+##
+## load_when_asked() instead of load_all() gives the same answers but loads each file at the first lookup that needs it.
 
 const DEFAULT_ROOT := "res://content"
 const RESOURCE_EXTENSIONS := ["tres", "res"]
@@ -26,7 +28,7 @@ var root: String
 ## Paths that failed to load during the last load_all().
 var failed_paths: PackedStringArray = []
 
-var _by_type: Dictionary = {}  # type name -> { id -> Resource }
+var _by_type: Dictionary = {}  # type name -> { id -> Resource, or the path of a file still to be loaded (load_when_asked) }
 var _all: Array[Resource] = []
 var _maps := {}  # character id -> AnimationMap or null
 var _joined := {}  # type name -> the list joined from the shared file and the hero files
@@ -35,6 +37,8 @@ var _joined := {}  # type name -> the list joined from the shared file and the h
 ## hold it from the start there, so a test file that makes a new registry for every test would read it all from disk each time.
 static var _kept: Array[Resource] = []
 
+var _noted_only := false  # load_when_asked() was used, and nothing has needed every file since
+
 
 func _init(content_root: String = DEFAULT_ROOT) -> void:
 	root = content_root
@@ -42,11 +46,7 @@ func _init(content_root: String = DEFAULT_ROOT) -> void:
 
 ## Loads everything, using Godot's resource cache.
 func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_REUSE) -> void:
-	_by_type.clear()
-	_all.clear()
-	_maps.clear()
-	_joined.clear()
-	failed_paths.clear()
+	_clear()
 	for path in list_files(root):
 		var res := ResourceLoader.load(path, "", cache_mode)
 		if res == null:
@@ -64,6 +64,52 @@ func load_all(cache_mode: ResourceLoader.CacheMode = ResourceLoader.CACHE_MODE_R
 		_kept = _all.duplicate()
 
 
+func _clear() -> void:
+	_by_type.clear()
+	_all.clear()
+	_maps.clear()
+	_joined.clear()
+	failed_paths.clear()
+	_noted_only = false
+
+
+## For windowless runs, which are short of memory (see content.gd). Reads only the type and id written in each file, which takes
+## next to nothing, and leaves the loading (with every model and picture the file points to) to the first lookup.
+func load_when_asked() -> void:
+	_clear()
+	var type_words := RegEx.create_from_string(' script_class="(\\w+)"| type="(\\w+)"')
+	var id_line := RegEx.create_from_string('(?m)^id = &?"([^"]+)"')
+	for path in list_files(root):
+		var text := FileAccess.get_file_as_string(path)
+		var types := type_words.search_all(text.get_slice("\n", 0))
+		if types.is_empty():  # not a text file (an exported game has none): its type and id can't be read this way
+			load_all()
+			return
+		var found := id_line.search(text, maxi(text.rfind("\n[resource]"), 0))
+		if found == null:
+			continue
+		var type := StringName(types[-1].get_string(1) + types[-1].get_string(2))  # the script's name comes after the built-in one
+		if not _by_type.has(type):
+			_by_type[type] = {}
+		_by_type[type][StringName(found.get_string(1))] = path
+	_noted_only = true
+
+
+## Loads the file noted for `id` in `ids` (one type's part of `_by_type`).
+func _load_noted(ids: Dictionary, id: StringName) -> void:
+	var path: String = ids[id]
+	ids[id] = null  # first: a file that is being loaded may ask for itself
+	var res := ResourceLoader.load(path)
+	if res == null:
+		failed_paths.append(path)
+		ids.erase(id)
+		return
+	if id_of(res) != id:  # the file has an id line but its type has no `id` field (some camera moves), so load_all() lists no id either
+		ids.erase(id)
+		return
+	ids[id] = res
+
+
 ## Loads everything again from disk, so edits made while the game runs show up.
 ## The returned resources are new objects: fetch them from the registry again
 ## afterwards. Only text files (content, scenes, resources, shaders) are read
@@ -76,7 +122,7 @@ func reload() -> void:
 			push_error("reload stopped, the old content stays: %s" % problem)
 		return
 	var seen := {}
-	for res in _all:
+	for res in all_resources():
 		_forget(res, seen)
 	load_all()
 
@@ -110,24 +156,39 @@ func skin_files() -> Array:
 
 ## The resource of `type` with `id`, or null.
 func find(type: StringName, id: StringName) -> Resource:
-	return _by_type.get(type, {}).get(id)
+	var ids: Dictionary = _by_type.get(type, {})
+	if ids.get(id) is String:
+		_load_noted(ids, id)
+	return ids.get(id)
 
 
 ## Every indexed resource of `type`.
 func all_of(type: StringName) -> Array[Resource]:
 	var result: Array[Resource] = []
+	_load_type(type)
 	result.assign(_by_type.get(type, {}).values())
 	return result
 
 
 func ids_of(type: StringName) -> Array[StringName]:
 	var result: Array[StringName] = []
+	_load_type(type)  # a file that does not load has no id here
 	result.assign(_by_type.get(type, {}).keys())
 	return result
 
 
+## After load_when_asked(): loads the files of `type` that nothing asked for yet.
+func _load_type(type: StringName) -> void:
+	if _noted_only:
+		for id: StringName in _by_type.get(type, {}).keys():
+			find(type, id)
+
+
 ## Every resource that loaded, including ones without an id (for the validator).
 func all_resources() -> Array[Resource]:
+	if _noted_only:
+		var _held := _by_type.duplicate()  # keeps what is loaded alive, so load_all() finds the same objects again
+		load_all()
 	return _all.duplicate()
 
 

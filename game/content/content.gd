@@ -8,10 +8,10 @@ extends Node
 ## while the game runs; listen to `reloaded` to rebuild anything that holds
 ## the old resources.
 ##
-## A windowless run (tests, checks, tools) loads the content the first time
-## something asks for `registry` instead: all of it takes about 1.8 GB, and many
-## of those jobs never look at it. With a window nothing is put off, so that no
-## screen stops to load in the middle of the game.
+## A windowless run (tests, checks, tools) loads each file when something first
+## asks for it instead: everything together takes about 1.8 GB, and most of those
+## jobs need little of it. With a window nothing is put off, so that no screen
+## stops to load in the middle of the game.
 
 signal reloaded
 
@@ -19,7 +19,7 @@ var registry := ContentRegistry.new():
 	get:
 		if _load_when_asked:
 			_load_when_asked = false  # first: a file that is being loaded may ask for the registry too
-			registry.load_all()
+			registry.load_when_asked()
 		return registry
 
 var _load_when_asked := DisplayServer.get_name() == "headless"
