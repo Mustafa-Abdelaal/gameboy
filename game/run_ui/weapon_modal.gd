@@ -167,15 +167,31 @@ func _build() -> void:
 	footer.add_child(sell)
 	var unequip := _button("Unequip", _cfg.body_font_size, Vector2(280, 56))  # tune-ok: look only
 	unequip.name = "Unequip"
-	unequip.disabled = _sel_hero == null or _sel_hero.weapon == null or _state.weapon_bag().size() >= _state.config.weapon_bag_size
+	var block := _unequip_block()
+	unequip.disabled = not block.is_empty()
 	if _sel_hero != null:
 		unequip.text = "Unequip %s" % _sel_hero.data.display_name
 	unequip.pressed.connect(_on_unequip)
 	footer.add_child(unequip)
+	if unequip.disabled:
+		var why := _label(block, _cfg.hint_font_size, Color(1, 0.6, 0.5))  # tune-ok: look only
+		why.name = "UnequipWhy"
+		footer.add_child(why)
 	var hint := _label(_hint_text(), _cfg.hint_font_size, Color(1, 0.85, 0.5))  # tune-ok: look only
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.add_child(hint)
+
+
+## Why Unequip is switched off, or "" when it can be pressed.
+func _unequip_block() -> String:
+	if _sel_hero == null:
+		return "Pick a hero first"
+	if _sel_hero.weapon == null:
+		return "Holds no weapon"
+	if _state.weapon_bag().size() >= _state.config.weapon_bag_size:
+		return "Bag full"
+	return ""
 
 
 func _hint_text() -> String:
