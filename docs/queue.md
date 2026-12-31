@@ -104,7 +104,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | H22 The JoJo route: Josuke, Jotaro's real model and costumes, Star Platinum, Jolyne, Kenshiro | READY | Sonnet | after H20 (same file format). Details below |
 | H23 The Jujutsu Kaisen route, a trial on Gojo | DONE (route works for bodies, docs/pipeline/jjk-import.md; faces and moves are not in the mod files) | Sonnet | can start at once; a new format. Details below |
 | H30 Mod-site scout: the best models, skins and animations for every hero | FOR OWNER (page ready; the downloads are the owner's clicks, Madara first) | Haiku (a helper with web search) | can start at once; no heavy programs. Details below |
-| H40 Real moves for heroes that have a body but only stock or borrowed moves | RUNNING run 1 (helper-14): Kenshiro and Sonic first | Sonnet | after F8. Details below |
+| H40 Real moves for heroes that have a body but only stock or borrowed moves | RUNNING (helper-14): Kenshiro run 1 done but not joined, pictures are being taken, joint check fails (back twisted 74 degrees in the basic, a knee backwards in the heavy, a foot 14 cm in the floor in the light). Sonic run 2: human clips break on his short body, so he gets the 63 to 74 real sequences found in `inbox/sonic/shadow_candidates/sonic_world_dx/model/*.b3d` | Sonnet | after F8. Details below |
 
 ### Golden four polish
 
