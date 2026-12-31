@@ -36,21 +36,11 @@
 [ext_resource type="Resource" path="res://content/stages/ember_wastes.tres" id="st_ember_wastes"]
 [ext_resource type="Resource" path="res://content/stages/boss_arena.tres" id="st_boss_arena"]
 
-[ext_resource type="Resource" path="res://content/weapons/ashbrand_weapon.tres" id="w_ashbrand"]
-[ext_resource type="Resource" path="res://content/weapons/brann_weapon.tres" id="w_brann"]
-[ext_resource type="Resource" path="res://content/weapons/dax_weapon.tres" id="w_dax"]
-[ext_resource type="Resource" path="res://content/weapons/garrow_weapon.tres" id="w_garrow"]
 [ext_resource type="Resource" path="res://content/weapons/kiana_weapon.tres" id="w_kiana"]
 [ext_resource type="Resource" path="res://content/weapons/welt_weapon.tres" id="w_welt"]
 [ext_resource type="Resource" path="res://content/weapons/archer_weapon.tres" id="w_archer"]
 [ext_resource type="Resource" path="res://content/weapons/mydei_weapon.tres" id="w_mydei"]
 [ext_resource type="Resource" path="res://content/weapons/saber_weapon.tres" id="w_saber"]
-[ext_resource type="Resource" path="res://content/weapons/liora_weapon.tres" id="w_liora"]
-[ext_resource type="Resource" path="res://content/weapons/mora_weapon.tres" id="w_mora"]
-[ext_resource type="Resource" path="res://content/weapons/orrin_weapon.tres" id="w_orrin"]
-[ext_resource type="Resource" path="res://content/weapons/tamsin_weapon.tres" id="w_tamsin"]
-[ext_resource type="Resource" path="res://content/weapons/vexa_weapon.tres" id="w_vexa"]
-[ext_resource type="Resource" path="res://content/weapons/zephyra_weapon.tres" id="w_zephyra"]
 [ext_resource type="Resource" path="res://content/weapons/alice_weapon.tres" id="w_alice"]
 [ext_resource type="Resource" path="res://content/weapons/madara_weapon.tres" id="w_madara"]
 [ext_resource type="Resource" path="res://content/weapons/phainon_weapon.tres" id="w_phainon"]
@@ -335,7 +325,7 @@ boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_mire_gnawer"), SubResource("row_hollow_sentinel"), SubResource("row_bog_spitter"), SubResource("row_marsh_brute")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
-weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_mydei"), ExtResource("w_orrin"), ExtResource("w_saber"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic")])
+weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_kiana"), ExtResource("w_mydei"), ExtResource("w_saber"), ExtResource("w_welt"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic")])
 weapon_drops_per_node = 1
 weapon_rarity_weights = Array[float]([60.0, 30.0, 10.0])
 weapon_prices = Array[int]([4, 8, 15])

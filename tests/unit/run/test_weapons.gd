@@ -78,7 +78,7 @@ func test_a_won_fight_drops_the_configured_number_of_weapons() -> void:
 func test_three_bag_copies_merge_into_one_of_the_next_rank() -> void:
 	var run := _run()
 	for i in 3:
-		run.bag.add(_weapon(&"dax_weapon"))
+		run.bag.add(_weapon(&"saber_weapon"))
 	assert_int(WeaponMerge.merge(run.bag, run.team, config)).is_equal(1)
 	assert_int(run.bag.items.size()).is_equal(1)
 	assert_int(run.bag.items[0].rank).is_equal(2)
@@ -87,9 +87,9 @@ func test_three_bag_copies_merge_into_one_of_the_next_rank() -> void:
 func test_an_equipped_copy_counts_and_stays_equipped() -> void:
 	var run := _run_with_hero(&"mydei")
 	var hero := run.team.board.slots[0]
-	hero.weapon = _weapon(&"dax_weapon")
-	run.bag.add(_weapon(&"dax_weapon"))
-	run.bag.add(_weapon(&"dax_weapon"))
+	hero.weapon = _weapon(&"saber_weapon")
+	run.bag.add(_weapon(&"saber_weapon"))
+	run.bag.add(_weapon(&"saber_weapon"))
 	WeaponMerge.merge(run.bag, run.team, config)
 	assert_int(run.bag.items.size()).is_equal(0)
 	assert_int(hero.weapon.rank).is_equal(2)
@@ -98,21 +98,21 @@ func test_an_equipped_copy_counts_and_stays_equipped() -> void:
 func test_merging_stops_at_the_max_rank() -> void:
 	var run := _run()
 	for i in 3:
-		run.bag.add(_weapon(&"dax_weapon", config.weapon_max_rank))
+		run.bag.add(_weapon(&"saber_weapon", config.weapon_max_rank))
 	assert_int(WeaponMerge.merge(run.bag, run.team, config)).is_equal(0)
 
 
 func test_merged_hero_keeps_the_board_copys_weapon_and_returns_the_others() -> void:
 	var run := _run_with_hero(&"mydei")
 	var board_hero := run.team.board.slots[0]
-	board_hero.weapon = _weapon(&"dax_weapon")
+	board_hero.weapon = _weapon(&"saber_weapon")
 	var b1 := OwnedHero.make(registry.character(&"mydei"))
 	b1.weapon = _weapon(&"kiana_weapon")
 	run.team.add_to_bench(b1)
 	run.team.add_to_bench(OwnedHero.make(registry.character(&"mydei")))
 	run._merge_all()
 	assert_int(run.team.all_heroes().size()).is_equal(1)
-	assert_str(board_hero.weapon.data.id).is_equal(&"dax_weapon")
+	assert_str(board_hero.weapon.data.id).is_equal(&"saber_weapon")
 	assert_int(run.bag.items.size()).is_equal(1)
 	assert_str(run.bag.items[0].data.id).is_equal(&"kiana_weapon")
 
@@ -120,7 +120,7 @@ func test_merged_hero_keeps_the_board_copys_weapon_and_returns_the_others() -> v
 func test_selling_a_hero_returns_its_weapon_to_the_bag() -> void:
 	var run := _run()
 	var hero := run.team.board.heroes()[0]
-	hero.weapon = _weapon(&"dax_weapon")
+	hero.weapon = _weapon(&"saber_weapon")
 	var place := RunTeam.Place.BOARD
 	var index := run.team.board.slots.find(hero)
 	assert_bool(run.sell_hero(place, index)).is_true()
