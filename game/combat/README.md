@@ -70,7 +70,7 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   and its turn plays itself (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): no skill
   points, energy from the move, target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
   Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`. No assist = no turns.
-- Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both).
+- Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both). A stunned hero cannot swap, nor fire its ultimate.
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
 

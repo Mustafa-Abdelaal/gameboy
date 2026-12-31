@@ -221,7 +221,7 @@ func replacement_choices() -> Array[Combatant]:
 
 ## True when the current hero may swap with a back-row hero right now.
 func can_swap() -> bool:
-	return is_player_turn() and not needs_replacement() and not living(back_row).is_empty()
+	return is_player_turn() and not _current.is_stunned() and not needs_replacement() and not living(back_row).is_empty()
 
 
 func is_over() -> bool:
@@ -311,10 +311,10 @@ func ultimate_of(unit: Combatant) -> MoveData:
 	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
 
 
-## True when `unit` is a living hero whose energy is enough for its ultimate and
+## True when `unit` is a living hero, not stunned, whose energy is enough for its ultimate and
 ## the battle is still on. This is also the check when a queued ultimate reaches the front.
 func can_ultimate(unit: Combatant) -> bool:
-	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or not unit.is_party():
+	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or unit.is_stunned() or not unit.is_party():
 		return false
 	var ult := ultimate_of(unit)
 	return ult != null and unit.energy >= ult.energy_cost and not valid_targets_for(unit, ult).is_empty()
@@ -1002,6 +1002,10 @@ func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
 	skipped.source = actor
 	skipped.amount = 1 if actor.is_stunned() else 0
 	events.append(skipped)
+	# The stun has cost this turn, so the turn counts for it, also when the stun landed during this very turn.
+	for status in actor.statuses:
+		if status.effect is StunEffect:
+			status.applied_turn = 0
 	_finish_turn(events)
 
 
