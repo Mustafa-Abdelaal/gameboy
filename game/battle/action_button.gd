@@ -49,6 +49,12 @@ func setup(hud: HudConfig, glyph: Glyph, title: String, hotkey: String, center: 
 	add_child(_name)
 	_detail = HudKit.label(hud, "", hud.action_small_font_size, hud.dim_text_color)
 	_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var plate := StyleBoxFlat.new()  # the arena's floor lines must not shine through the words
+	plate.bg_color = hud.action_normal_color
+	plate.set_corner_radius_all(int(hud.action_detail_pad))
+	plate.content_margin_left = hud.action_detail_pad
+	plate.content_margin_right = hud.action_detail_pad
+	_detail.add_theme_stylebox_override("normal", plate)
 	_detail.add_to_group(CompactHud.HIDE_GROUP)
 	add_child(_detail)
 	_badge = HudKit.label(hud, hotkey, hud.hotkey_font_size, hud.key_cap_text_color)

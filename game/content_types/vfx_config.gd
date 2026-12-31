@@ -87,7 +87,11 @@ extends Resource
 @export_group("Bleed")
 @export var bleed_color: Color
 @export var bleed_count: int
-@export var bleed_size: float
+## A falling drop of blood: its own darker colour, its size in metres, and how far round the chest drops start.
+@export var bleed_drop_color: Color
+@export var bleed_drop_radius: float
+@export var bleed_drop_length: float
+@export var bleed_drop_spread: float
 @export var bleed_time: float
 @export var bleed_tick_size: float
 @export var bleed_tick_time: float

@@ -54,8 +54,10 @@ func write_corner(label: Label, text: String) -> void:
 ## Only the banner, over whatever is going on.
 func announce() -> void:
 	var text: String = WaveBanner.title(look, _battle.run) if _battle.run_state == null else ""
-	if text != "":
-		banner.present(look, text)
+	if text != "" and not _battle._end_screen.visible:  # never over the result's word
+		var boss: Combatant = _battle._boss
+		var count: int = _battle.sim.enemies.size() + _battle.run.enemies_queued()
+		banner.present(look, text, boss.display_name if boss != null else look.enemies_words(count), boss != null)
 
 
 ## Writes the start of the wave on `plan` (a parallel tween). The plan ends when the HUD is in place.

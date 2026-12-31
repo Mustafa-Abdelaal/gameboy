@@ -33,6 +33,7 @@ var _banner_label: Label
 var _banner_fill: ColorRect  # the coloured part of a caption card's bar
 var _cine_chest := Vector3.ZERO
 var _spread: NumberSpread  # keeps the floating numbers off each other
+var number_keep_off: Array[Rect2] = []  # faces and panels the next number must not cover (the battle fills it)
 var _game_time := 0.0  # seconds of game time since the battle started (not the wall clock, so captures repeat exactly)
 var _num_times: Array[float] = []  # when the last damage numbers started, for staggering
 var _marker: Node3D  # the red ring under the hero a boss attack is aimed at
@@ -1287,7 +1288,7 @@ func animate_number(label: Label, start: Vector2, pop: float, rise: float, time:
 	if _vfx.number_look != null:
 		if _spread == null:
 			_spread = NumberSpread.new(_vfx.number_look)
-		start = _spread.place(start, label.get_combined_minimum_size(), drift, rise, now + delay, time, _vfx.number_look.area.intersection(get_viewport().get_visible_rect()) if is_inside_tree() else Rect2())
+		start = _spread.place(start, label.get_combined_minimum_size(), drift, rise, now + delay, time, _vfx.number_look.area.intersection(get_viewport().get_visible_rect()) if is_inside_tree() else Rect2(), number_keep_off)
 	var final_color := label.get_theme_color("font_color")
 	label.add_theme_color_override("font_shadow_color", _vfx.number_shadow_color)
 	label.add_theme_constant_override("shadow_offset_x", int(_vfx.number_shadow_offset.x))
@@ -1520,11 +1521,11 @@ func _drip_particles(count: int, loop: bool) -> CPUParticles3D:
 	p.initial_velocity_max = 0.6  # tune-ok
 	p.gravity = Vector3(0, -5, 0)  # tune-ok
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	p.emission_sphere_radius = 0.4  # tune-ok
+	p.emission_sphere_radius = _vfx.bleed_drop_spread
 	# A thin falling drop (capsule pointing along its fall), not a blob: reads as blood, not a polygon.
 	var mesh := CapsuleMesh.new()
-	mesh.radius = _vfx.bleed_size * 0.22  # tune-ok
-	mesh.height = _vfx.bleed_size * 2.2  # tune-ok
+	mesh.radius = _vfx.bleed_drop_radius
+	mesh.height = _vfx.bleed_drop_length
 	mesh.radial_segments = 10  # tune-ok
 	mesh.rings = 3  # tune-ok
 	p.mesh = mesh
@@ -1536,7 +1537,7 @@ func _drip_particles(count: int, loop: bool) -> CPUParticles3D:
 	var mat := _mat(Color.WHITE, null, false)  # tune-ok
 	mat.vertex_color_use_as_albedo = true
 	p.material_override = mat
-	p.color = _vfx.bleed_color
+	p.color = _vfx.bleed_drop_color
 	return p
 
 
