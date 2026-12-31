@@ -141,8 +141,9 @@ func _buttons() -> Control:
 	return row
 
 
-func _back_scene() -> String:
-	return RunSession.MENU_SCENE
+## Back is the main menu button.
+func _on_back() -> void:
+	_leave(RunSession.MENU_SCENE)
 
 
 func _leave(path: String) -> void:

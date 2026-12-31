@@ -55,6 +55,11 @@ static var _cached: TeamSelectConfig
 @export var chip_icon_side: float = 0.0
 ## How light the chip in use is behind its icon (0 to 1).
 @export var chip_on_light: float = 0.0
+@export var filter_button_size: Vector2  ## the "Filter" button
+@export var filter_tag_size: Vector2  ## the chosen filter's icon with its x, beside the button
+@export var filter_tag_icon_side: float = 0.0
+@export var filter_sheet_drop: float = 0.0  ## gap between the button and the sheet under it
+@export var filter_caption_width: float = 0.0  ## room for "Element" and "Class" before the chips
 
 @export_group("Looks panel")
 ## How much the rest of the screen darkens while the looks panel is open (0 to 1).

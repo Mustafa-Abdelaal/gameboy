@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/sonic/skins/supersonic/sonic_supersonic_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/skins/sonic_default.tres" id="base"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/sonic_supersonic.png" id="portrait"]
 
 [resource]
 script = ExtResource("script")
@@ -15,3 +16,5 @@ anim_idle = &"custom/Sonic_Idle_Bounce"
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.2, 0.25, 0.62, 0.53)

@@ -20,7 +20,7 @@ func _back_scene() -> String:
 func _build() -> void:
 	_profile = RunSession.get_profile()
 	var config := Content.registry.run_config()
-	var roster := Content.registry.meta().starting_roster
+	var roster := RosterGrid.offered(Content.registry.meta().starting_roster)
 	_size = mini(config.starting_squad_size, roster.size())
 	var diff := config.difficulty(RunSession.pending_difficulty)
 	_root.add_child(_label("Choose your starting squad (%s run)" % diff.display_name, 48, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
