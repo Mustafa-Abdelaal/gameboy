@@ -48,6 +48,8 @@ extends Resource
 @export var shop_size: int = 0
 ## Gold for the optional extra refresh. New offers also come free after every node and after buying every offer.
 @export var refresh_cost: int = 0
+## Share of what its copies cost that selling a hero or a weapon pays back (1 = all of it, 0.5 = half).
+@export_range(0.0, 1.0) var sell_share: float = 0.0
 ## Shop draw weights of a rarity-1 and a rarity-3 offer (a rarity is picked first, then a character).
 @export var weight_rarity_1: float = 0.0
 @export var weight_rarity_3: float = 0.0

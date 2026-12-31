@@ -350,3 +350,93 @@ func test_the_panel_goes_back_to_the_picked_hero_and_says_so() -> void:
 	assert_str((hub.find_child("PickState", true, false) as Label).text).contains("Looking only")
 	hub._look(RunTeam.Place.BOARD, -1)
 	assert_str((hub.find_child("PickState", true, false) as Label).text).is_equal("Picked up")
+
+
+# --- selling ---
+
+func test_a_hero_dropped_on_the_shop_is_only_sold_after_a_yes() -> void:
+	var run := _squad_run()
+	var hub := await _hub(run)
+	var hero := run.team.bench.slots[0]
+	var gold := run.gold
+	await _drag(_middle(_control(hub, "Bench_0")), _middle(_control(hub, "ShopButton")))
+	await _frames(3)
+	assert_object(hub._sell_modal).is_not_null()
+	assert_str((_control(hub, "ShopButton") as Button).text).is_equal("Shop")
+	assert_object(run.team.bench.slots[0]).is_same(hero)
+	assert_str(str(get_viewport().gui_get_focus_owner().name)).is_equal("Close")  # Keep has the highlight
+	_key(KEY_ENTER)
+	await _frames(3)
+	assert_object(hub._sell_modal).is_null()
+	assert_object(run.team.bench.slots[0]).is_same(hero)
+	assert_int(run.gold).is_equal(gold)
+	await _drag(_middle(_control(hub, "Bench_0")), _middle(_control(hub, "ShopButton")))
+	await _frames(3)
+	(_control(hub, "ConfirmSell") as Button).pressed.emit()
+	await _frames(3)
+	assert_object(run.team.bench.slots[0]).is_null()
+	assert_int(run.gold).is_equal(gold + run.sell_value(hero))
+
+
+func test_the_sell_key_asks_and_only_a_second_other_press_sells() -> void:
+	for on_pad: bool in [false, true]:
+		var run := _squad_run(true)
+		var hub := await _hub(run)
+		var ask := func() -> void: _pad(JOY_BUTTON_X) if on_pad else _key(KEY_BACKSPACE)
+		var hero := run.team.board.slots[1]
+		var gold := run.gold
+		_control(hub, "Tile_1").grab_focus()
+		ask.call()
+		await _frames(3)
+		assert_object(hub._sell_modal).is_not_null()
+		ask.call()  # the same key again does nothing
+		await _frames(3)
+		assert_object(run.team.board.slots[1]).is_same(hero)
+		if on_pad:
+			_pad(JOY_BUTTON_B)
+		else:
+			_key(KEY_ESCAPE)
+		await _frames(3)
+		assert_object(hub._sell_modal).is_null()
+		assert_str(str(get_viewport().gui_get_focus_owner().name)).is_equal("Tile_1")
+		ask.call()
+		await _frames(3)
+		_key(KEY_RIGHT)
+		assert_str(str(get_viewport().gui_get_focus_owner().name)).is_equal("ConfirmSell")
+		if on_pad:
+			_pad(JOY_BUTTON_A)
+		else:
+			_key(KEY_ENTER)
+		await _frames(3)
+		assert_object(run.team.board.slots[1]).is_null()
+		assert_int(run.gold).is_equal(gold + run.sell_value(hero))
+		hub.queue_free()
+		await _frames()
+
+
+func test_the_last_hero_and_an_empty_place_are_never_offered_for_sale() -> void:
+	var run := _squad_run()
+	run.team.bench.slots[0] = null
+	var hub := await _hub(run)
+	for spot in ["Tile_0", "Bench_0"]:
+		_control(hub, spot).grab_focus()
+		_key(KEY_BACKSPACE)
+		await _frames(3)
+		assert_object(hub._sell_modal).is_null()
+	assert_int(run.all_heroes().size()).is_equal(1)
+
+
+func test_a_message_covers_no_name_tag_and_no_button() -> void:
+	var run := _squad_run(true)
+	for i in run.team.board.slots.size():
+		run.team.board.slots[i] = OwnedHero.make(config.roster[i])
+	var hub := await _hub(run)
+	for text in ["Merged! Raiden Mei is now ●●●●", RunTeamHub.CANNOT_GO, "Sold for 27 gold"]:
+		hub._flash(text)
+		await _frames()
+		var over := hub._message.get_global_rect()
+		for i in run.team.board.slots.size():
+			var tag := (hub._board.find_child("Tag_%d" % i, true, false) as Control).get_global_rect()
+			assert_bool(over.intersects(tag)).override_failure_message("%s on tag %d" % [text, i]).is_false()
+		assert_bool(over.intersects(_control(hub, "Sell").get_global_rect())).override_failure_message(text).is_false()
+		assert_bool(over.intersects(_control(hub, "Bench_0").get_global_rect().grow(-2.0))).override_failure_message("%s %s" % [text, over]).is_false()
