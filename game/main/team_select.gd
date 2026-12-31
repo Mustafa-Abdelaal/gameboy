@@ -176,7 +176,8 @@ func _load_squad(registry: ContentRegistry) -> void:
 		var at := from
 		for id in groups[group]:
 			var hero := registry.character(StringName(id))
-			if at < from + sizes[group] and hero != null and not _slots.has(hero) and _fits(hero, at):
+			if at < from + sizes[group] and hero != null and not _slots.has(hero) and _fits(hero, at) \
+					and (AnimationMapStore.developer_mode() or RosterGrid.is_finished(hero)):  # no body, no place
 				_slots[at] = hero
 				_history.append(hero)
 				at += 1

@@ -136,6 +136,13 @@ func _walk_team_select() -> void:
 	screen._fade_to = func(path: String) -> void: _went.append(path)
 	await _frames()
 	assert_int(_wander(screen, "team select")).is_greater(5)
+	# a full squad opens the line-up: choosing a hero there leads to the pick view
+	if screen._lined_up:
+		screen._line_up.spots()[0].grab_focus()
+		_press("A")
+		await _frames()
+		assert_bool(screen._lined_up).is_false()
+		assert_int(_wander(screen, "team select pick view")).is_greater(5)
 	# the details panel and back
 	if _pad_only:
 		_button(JOY_BUTTON_BACK)
