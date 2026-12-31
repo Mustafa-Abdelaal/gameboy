@@ -29,9 +29,10 @@ def color_parts(folder):
     """part name -> path of its colour picture: Body -> .../Avatar_X_00_Body_Color_L.png (plain *_Color.png first)."""
     colors = {}
     for p in sorted(glob.glob(os.path.join(folder, "*_Color*.png")), key=len):
-        m = re.match(r".*_\d+_(.+?)_Color(?:_[A-Za-z])?\.png$", p)  # monsters: Body_Color_A.png; heroes: Body_Color_L.png
+        # monsters: Body_Color_A.png, Color_A_L.png or plain Color.png (no part: the body); heroes: Body_Color_L.png
+        m = re.match(r".*_\d+(?:_(.+?))?_Color(?:_[A-Za-z])*\.png$", os.path.basename(p))
         if m:
-            colors.setdefault(m.group(1), p)
+            colors.setdefault(m.group(1) or "Body", p)
     return colors
 
 

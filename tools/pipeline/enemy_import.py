@@ -13,8 +13,8 @@ import json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 INBOX = "/mnt/f/Projects/gameboy/inbox/hsr_enemies_run"
 TABLE = os.path.join(ROOT, "tools/pipeline/enemy_table.json")
-WANTED = ["StandBy", "Appear", "Skill01", "Skill02", "Skill03", "Hit_HF", "Hit_HB", "Die", "Die_Fly",
-          "Break_Occur", "Break_Loop", "Break_Recover"]
+WANTED = ["StandBy", "Standby", "Appear", "Skill01", "Skill02", "Skill03", "Hit_HF", "Hit_HB", "Die", "die", "Die_Fly",
+          "Hit_Break", "Break_Occur", "Break_Loop", "Break_Recover"]
 
 
 def sh(*cmd):
@@ -47,11 +47,10 @@ def clip_names(anim_dir):
 
 def pick_clips(anim_dir):
     have = clip_names(anim_dir)
-    clips = [c for c in ("Ani_" + w for w in WANTED) if c in have]
-    skills = [c for c in clips if "Skill" in c]
-    if not skills:  # some monsters name their attacks Skill01_1 and so on
-        skills = sorted(c for c in have if c.startswith("Ani_Skill"))[:3]
-        clips += skills
+    clips = [c for c in ("Ani_" + w for w in WANTED) if c in have and "Skill" not in c]
+    # the first three attacks there are (some monsters skip numbers or split them into parts)
+    skills = sorted(c for c in have if re.match(r"Ani_Skill\d\d(_\d\d)?$", c))[:3]
+    clips += skills
     return clips, skills
 
 
@@ -93,8 +92,8 @@ def model(cid, entry):
     man = json.load(open(man_path))
     man.update(display_name=entry["name"], deterministic=True,
                in_place=[c for c in clips if "Skill" in c or "Break_Occur" in c or "Break_Recover" in c],
-               root_motion={c: True for c in clips if "Die" in c},
-               trim={c: "0.05,99" for c in clips if c.endswith(("Die", "Hit_HF", "Hit_HB"))})
+               root_motion={c: True for c in clips if "die" in c.lower()},
+               trim={c: "0.05,99" for c in clips if c.endswith(("Die", "die", "Hit_HF", "Hit_HB"))})
     json.dump(man, open(man_path, "w"), indent=2)
     must("tools/pipeline.sh", "import", cid)
     must("tools/pipeline.sh", "model", cid)
@@ -172,7 +171,7 @@ def content(cid, entry):
     # skin
     def clip(n, fallback=None):
         return "Ani_" + n if "Ani_" + n in clips else fallback
-    idle, defeat, hit = clip("StandBy"), clip("Die"), clip("Hit_HF")
+    idle, defeat, hit = clip("StandBy", clip("Standby")), clip("Die", clip("die")), clip("Hit_HF", clip("Hit_Break"))
     if not (idle and defeat and hit):
         raise RuntimeError("%s lacks a waiting, hurt or defeat clip: %s" % (cid, clips))
     moments = {"entrance": clip("Appear"), "light_hit": hit, "heavy_hit": clip("Hit_HB", hit),
