@@ -53,6 +53,9 @@
   one screen everywhere, and the button you left from is still highlighted. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\navigation\`.
 - **One Filter button in the Collection and on team select**, in place of about 20 small icons. It opens a panel where you pick element or role. Heroes
   that have no body yet are no longer offered in any menu, so no mannequin shows up. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\filter_button\collection\`.
+- **Picking your squad and the run's length** each have a proper screen now: hero portraits on one side, the highlighted hero large in 3D with their
+  moves, and your picks. Not tried with a gamepad yet. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_squad\` (Long looks open in the
+  1920 picture because of old test data; in the game it unlocks after wins).
 
 ## 3. Not good enough yet
 
