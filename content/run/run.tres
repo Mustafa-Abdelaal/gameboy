@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://content/characters/archer.tres" id="c_archer"]
 [ext_resource type="Resource" path="res://content/characters/mydei.tres" id="c_mydei"]
 [ext_resource type="Resource" path="res://content/characters/saber.tres" id="c_saber"]
+[ext_resource type="Resource" path="res://content/characters/alice.tres" id="c_alice"]
+[ext_resource type="Resource" path="res://content/characters/madara.tres" id="c_madara"]
 [ext_resource type="Resource" path="res://content/enemies/mire_gnawer.tres" id="e_mire_gnawer"]
 [ext_resource type="Resource" path="res://content/enemies/hollow_sentinel.tres" id="e_hollow_sentinel"]
 [ext_resource type="Resource" path="res://content/enemies/bog_spitter.tres" id="e_bog_spitter"]
@@ -40,6 +42,8 @@
 [ext_resource type="Resource" path="res://content/weapons/tamsin_weapon.tres" id="w_tamsin"]
 [ext_resource type="Resource" path="res://content/weapons/vexa_weapon.tres" id="w_vexa"]
 [ext_resource type="Resource" path="res://content/weapons/zephyra_weapon.tres" id="w_zephyra"]
+[ext_resource type="Resource" path="res://content/weapons/alice_weapon.tres" id="w_alice"]
+[ext_resource type="Resource" path="res://content/weapons/madara_weapon.tres" id="w_madara"]
 [ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="weaponS"]
 
 [sub_resource type="Resource" id="d_short"]
@@ -117,6 +121,28 @@ defense = 55
 speed = 100
 max_energy = 120
 
+[sub_resource type="Resource" id="rc_alice"]
+script = ExtResource("crowS")
+character = ExtResource("c_alice")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
+[sub_resource type="Resource" id="rc_madara"]
+script = ExtResource("crowS")
+character = ExtResource("c_madara")
+rarity = 1
+price = 1
+max_hp = 900
+attack = 150
+defense = 55
+speed = 100
+max_energy = 120
+
 [sub_resource type="Resource" id="row_mire_gnawer"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_mire_gnawer")
@@ -144,9 +170,9 @@ weight = 1.0
 [resource]
 script = ExtResource("cfg")
 id = &"run"
-roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt")])
+roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt"), ExtResource("c_alice"), ExtResource("c_madara")])
 difficulties = Array[ExtResource("diffS")]([SubResource("d_short"), SubResource("d_normal"), SubResource("d_long")])
-characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt")])
+characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt"), SubResource("rc_alice"), SubResource("rc_madara")])
 layer_min = 2
 layer_max = 3
 weight_easy = 4.0
@@ -192,7 +218,7 @@ boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_mire_gnawer"), SubResource("row_hollow_sentinel"), SubResource("row_bog_spitter"), SubResource("row_marsh_brute")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
-weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_mydei"), ExtResource("w_orrin"), ExtResource("w_saber"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra")])
+weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_ashbrand"), ExtResource("w_brann"), ExtResource("w_dax"), ExtResource("w_garrow"), ExtResource("w_kiana"), ExtResource("w_liora"), ExtResource("w_mora"), ExtResource("w_mydei"), ExtResource("w_orrin"), ExtResource("w_saber"), ExtResource("w_tamsin"), ExtResource("w_vexa"), ExtResource("w_welt"), ExtResource("w_zephyra"), ExtResource("w_alice"), ExtResource("w_madara")])
 weapon_drops_per_node = 1
 weapon_rarity_weights = Array[float]([60.0, 30.0, 10.0])
 weapon_prices = Array[int]([4, 8, 15])

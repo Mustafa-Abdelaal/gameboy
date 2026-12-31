@@ -7,8 +7,10 @@
 [ext_resource type="Resource" path="res://content/characters/mydei.tres" id="h_mydei"]
 [ext_resource type="Resource" path="res://content/characters/saber.tres" id="h_saber"]
 [ext_resource type="Resource" path="res://content/characters/welt.tres" id="h_welt"]
+[ext_resource type="Resource" path="res://content/characters/alice.tres" id="h_alice"]
+[ext_resource type="Resource" path="res://content/characters/madara.tres" id="h_madara"]
 
 [resource]
 script = ExtResource("cfg")
 id = &"meta"
-starting_roster = Array[ExtResource("charS")]([ExtResource("h_archer"), ExtResource("h_kiana"), ExtResource("h_mydei"), ExtResource("h_saber"), ExtResource("h_welt")])
+starting_roster = Array[ExtResource("charS")]([ExtResource("h_welt"), ExtResource("h_madara"), ExtResource("h_archer"), ExtResource("h_alice"), ExtResource("h_kiana"), ExtResource("h_mydei"), ExtResource("h_saber")])
