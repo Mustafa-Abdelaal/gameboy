@@ -130,6 +130,7 @@ rest = data[20 + size:]
 open(plan['out'], 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(text) + len(rest))
                               + struct.pack('<I4s', len(text), b'JSON') + text + rest)
 print('SAVED', plan['out'], os.path.getsize(plan['out']))
+if not plan['clips']: sys.exit(0)  # a body for a skin has no clips of its own, so there is nothing to take stills of
 
 # stills from the saved file, so they show what the game will get
 bpy.ops.wm.read_homefile(use_empty=True)

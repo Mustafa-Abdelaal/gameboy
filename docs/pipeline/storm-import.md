@@ -26,6 +26,7 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
 - The script already handles three traps: doubled animation curves (the importer add-on fails on them), bone names
   with a model prefix (`6kcm00t0 pelvis` becomes `pelvis`), and eyes and teeth that hang from a bone and would float
   beside the hero.
+- A body for a skin: leave `clips` empty and set `out`; `export.py` saves the `.glb` and stops (no stills).
 
 ## 3. Into the game
 1. `pipeline/<id>/bonemap.json`: copy `tools/anim/bonemaps/storm.json`, keep `name`, `about`, `map`, add `"checked": true`.
@@ -42,6 +43,10 @@ animation; a **bone map** is a list saying which of the file's bones is the hips
    for each move to see him in a battle.
 
 ## Traps (all met on Naruto)
+- **Memory (31 December):** one clip import needs up to 3.0 GB and the pipeline command 3.1 GB, more than the queue's guess of 2.0 to 2.4.
+  When the PC is full the guard then stops the job. Set `HEAVY_MB=3200` for both.
+- **Picking up a stopped pipeline command:** run `tools/pipeline.sh character <id>` with the id only. Giving `--answer drop=none` again
+  makes it forget everything from the rig step on and start over.
 Solved in the scripts, nothing to do:
 - Doubled animation curves break the Blender importer add-on (`common.py` skips them).
 - Bone names carry a model prefix (`6kcm00t0 pelvis`); `export.py` cuts it, so one bone map serves every hero.
