@@ -106,7 +106,10 @@ func test_a_won_fight_gives_xp() -> void:
 	var sim := run.start_battle()
 	sim.outcome = BattleSim.Outcome.VICTORY
 	run.finish_battle(sim)
-	assert_int(run.xp).is_equal(config.xp_per_win)
+	var gained := run.xp  # plus what the levels it filled took
+	for i in run.level - 1:
+		gained += config.xp_to_next[i]
+	assert_int(gained).is_equal(config.xp_per_win)
 
 
 func test_the_team_limit_refuses_one_hero_too_many() -> void:
