@@ -420,6 +420,9 @@ def step_data(ctx):
         pm.say(pm.tail(log))
         raise H.Failure("make_character.sh exit code %d" % code, "Read " + log)
     ctx.state["args"]["data_file"] = out_path
+    # hidden until her real kit is written: no run row or signature weapon yet (CharacterData.pending_roster)
+    made = open(out_path).read()
+    open(out_path, "w").write(made.replace("\nmax_hp = ", "\npending_roster = true\nmax_hp = ", 1))
     notes = ["stats copied from %s: %s" % (tpl, ", ".join("%s %s" % (k, v) for k, v in stats.items())),
              "moves from templates: " + ", ".join("%s=%s" % kv for kv in chosen.items()),
              "the move numbers are placeholders rolled from those templates (the owner tunes them in content/moves/%s_*.tres)" % ctx.id]
@@ -470,6 +473,8 @@ def run_verify(pm, id_):
     """Runs tools/verify.sh; returns {"result": "PASSED"|"OPEN ITEMS ONLY"|"FAILED"|"unknown", "lines": [...]}.
 
     OPEN ITEMS ONLY: the content check found nothing but the new hero's missing run row and signature weapon."""
+    if os.environ.get("HSR_SKIP_VERIFY"):  # a batch of heroes: the helper runs the content check and tests once at the end
+        return {"result": "SKIPPED", "code": 0, "lines": []}
     code, text = run_text(["tools/verify.sh"], pm.work(id_, "logs", "hsr_verify.log"))
     res = re.findall(r"RESULT:?\s*(\w+)", text)
     result = res[-1] if res else "unknown"
@@ -528,7 +533,11 @@ def step_check(ctx):
                          lim["check_sheet_views"], "--skin=res://" + sp], pm.work(ctx.id, "logs", "hsr_sheet_%s.log" % clip))
         if c == 0 and os.path.exists(out):
             sheets.append(rel(out))
-    if not sheets:
+    refused = any("NOT FILMED" in open(pm.work(ctx.id, "logs", "hsr_sheet_%s.log" % c), errors="replace").read()
+                  for c in lim["check_sheet_clips"])  # tools/lib_capture.sh takes a sheet for a film and refuses it: not the hero's fault
+    if refused and not sheets:
+        pm.say("  no sheets: the capture tool refuses them here (see logs/hsr_sheet_*.log); look at the four-move strip instead")
+    if not sheets and not refused:
         raise H.Failure("no sheet could be drawn: the model does not load in the capture", "Read pipeline/%s/work/logs/hsr_sheet_*.log" % ctx.id)
     verify = run_verify(pm, ctx.id)
     marks = pm.read_json(pm.work(ctx.id, "hsr_marks.json")) or {}

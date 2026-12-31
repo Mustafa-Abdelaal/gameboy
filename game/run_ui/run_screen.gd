@@ -83,7 +83,7 @@ func _on_back() -> void:
 static func drop_lines(run: RunState) -> PackedStringArray:
 	var lines := PackedStringArray()
 	for w in run.last_weapon_drops:
-		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.class_label(w.data.weapon_class)])
+		lines.append("Weapon dropped: %s %s (%s)" % [w.data.display_name, WeaponText.stars(w.data), WeaponText.kind(w.data)])
 	for w in run.last_lost_drops:
 		lines.append("Weapon bag full: %s %s was lost" % [w.data.display_name, WeaponText.stars(w.data)])
 	return lines

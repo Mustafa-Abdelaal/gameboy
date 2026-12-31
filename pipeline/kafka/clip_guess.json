@@ -1,0 +1,82 @@
+{
+  "in_place": [
+    "Ani_Hit_H",
+    "Ani_MazeAttack01",
+    "Ani_Skill01",
+    "Ani_Skill02",
+    "Ani_Skill03"
+  ],
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_Loop": true,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_Hit_Stun": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_PassiveSkill": false,
+    "Ani_Revive": false,
+    "Ani_Skill01": false,
+    "Ani_Skill01_Loop": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Skill01toSkill02": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02_Loop": false,
+    "Ani_Skill02toSkill01": false,
+    "Ani_Skill03": false,
+    "Ani_Skill03_Ready": false,
+    "Ani_StandBy": false,
+    "Ani_State_Stun": false,
+    "Ani_State_Stun_Loop": false,
+    "Ani_State_Stun_Recover": false,
+    "Ani_TeamStandBy": false
+  },
+  "trim": {
+    "Ani_Die": "0.05,2.8",
+    "Ani_Hit_H": "0.05,2.1",
+    "Ani_MazeSkill01": "0,1.82",
+    "Ani_Skill03": "1.68,4.62"
+  },
+  "cuts": {},
+  "notes": {
+    "Ani_Die": [
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Die_Loop": [],
+    "Ani_Hit_H": [
+      "hips leave the straight line from start to end by 0.50 m (start to end 0.00 m)",
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Hit_L": [],
+    "Ani_Hit_Stun": [],
+    "Ani_MazeAttack01": [
+      "hips leave the straight line from start to end by 1.40 m (start to end 1.35 m)"
+    ],
+    "Ani_MazeSkill01": [
+      "long clip (6.2 s): kept the action around the blows at 0.05, 0.42 s"
+    ],
+    "Ani_PassiveSkill": [],
+    "Ani_Revive": [],
+    "Ani_Skill01": [
+      "hips leave the straight line from start to end by 4.60 m (start to end 0.01 m)"
+    ],
+    "Ani_Skill01_Loop": [],
+    "Ani_Skill01_Ready": [],
+    "Ani_Skill01toSkill02": [],
+    "Ani_Skill02": [
+      "hips leave the straight line from start to end by 2.64 m (start to end 0.01 m)"
+    ],
+    "Ani_Skill02_Loop": [],
+    "Ani_Skill02toSkill01": [],
+    "Ani_Skill03": [
+      "hips leave the straight line from start to end by 1.75 m (start to end 1.57 m)",
+      "long clip (8.0 s): kept the action around the blows at 0.75, 0.93, 1.25, 1.97, 3.08, 3.22, 4.33, 5.50 s"
+    ],
+    "Ani_Skill03_Ready": [],
+    "Ani_StandBy": [],
+    "Ani_State_Stun": [],
+    "Ani_State_Stun_Loop": [],
+    "Ani_State_Stun_Recover": [],
+    "Ani_TeamStandBy": []
+  }
+}

@@ -48,10 +48,10 @@ static func detail(run: RunState, config: HubPresentationConfig, weapon: OwnedWe
 	var data := weapon.data
 	var tint := colour_of(config, data.rarity).lightened(0.45)  # tune-ok: look only
 	box.add_child(line("%s  %s   %s   %s" % [data.display_name, WeaponText.stars(data),
-			WeaponText.class_label(data.weapon_class), HubCard.pips(weapon.rank, run.config.weapon_max_rank)],
+			WeaponText.kind(data), HubCard.pips(weapon.rank, run.config.weapon_max_rank)],
 			config.body_font_size, tint))
 	box.add_child(line(WeaponText.stats(data, weapon.rank, run), config.card_font_size, Color(0.8, 0.95, 1.0)))  # tune-ok
-	box.add_child(line("%s heroes also get: %s" % [WeaponText.class_label(data.weapon_class), WeaponText.effects(data)],
+	box.add_child(line("%s-class heroes also get: %s" % [WeaponText.class_label(data.weapon_class), WeaponText.effects(data)],
 			config.card_small_font_size, Color(1, 1, 1, 0.85)))  # tune-ok: look only
 	box.add_child(line(WeaponText.signature(data), config.card_small_font_size, config.gold_color))
 	return box

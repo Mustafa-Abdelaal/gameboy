@@ -15,6 +15,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 
 ## Heroes
 
+- [Acheron](assets/acheron.md)
 - [Alice](assets/alice.md)
 - [Archer](assets/archer.md)
 - [Gilgamesh](assets/gilgamesh.md)
@@ -22,6 +23,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 - [Hashirama](assets/hashirama.md)
 - [Iruka](assets/iruka.md)
 - [Jotaro (and his stand, Star Platinum)](assets/jotaro.md)
+- [Kafka](assets/kafka.md)
 - [Kenshiro](assets/kenshiro.md)
 - [Kiana](assets/kiana.md)
 - [Kurama](assets/kurama.md)

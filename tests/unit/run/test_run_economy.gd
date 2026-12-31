@@ -93,7 +93,7 @@ func test_buying_every_offer_refreshes_for_free() -> void:
 		assert_bool(run.buy_offer(slot)).is_true()
 		if run.team.bench.is_full():
 			break
-	# five buys fit on the bench (10 slots); the shop must be full again and not cost extra
+	# five buys fit on the bench; the shop must be full again and not cost extra
 	assert_bool(run.shop.all_taken()).is_false()
 	assert_int(run.shop_offers().size()).is_equal(config.shop_size)
 	assert_array(run.shop.to_array()).is_not_equal(first)
@@ -159,6 +159,7 @@ func test_move_and_swap_between_bench_and_board() -> void:
 
 func test_back_row_needs_an_assist_and_support_needs_a_support_skill() -> void:
 	var run := _run()
+	run.level = 5  # tune-ok: room on the board
 	var back_slot := config.front_size
 	var support_slot := config.front_size + config.back_size
 	var support_only := _char(&"archer").duplicate() as CharacterData  # every run hero has an assist, so take it off a copy
@@ -295,6 +296,14 @@ func test_selling_pays_price_times_base_copies_and_does_not_refill_the_pool() ->
 	assert_int(run.gold).is_equal(gold + config.row_for(id).price * 9)
 	assert_object(run.team.bench.slots[0]).is_null()
 	assert_int(run.pool.count(id)).is_equal(pool_before)
+
+
+func test_the_share_a_sale_pays_back_is_data() -> void:
+	config = config.duplicate()
+	config.sell_share = 0.5
+	var run := _run()
+	var hero := OwnedHero.make(_char(&"kiana"), 2)
+	assert_int(run.sell_value(hero)).is_equal(roundi(config.row_for(&"kiana").price * config.merge_copies * 0.5))
 
 
 func test_cannot_sell_an_empty_slot_or_the_last_hero() -> void:

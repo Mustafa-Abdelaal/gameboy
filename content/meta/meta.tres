@@ -18,9 +18,11 @@
 [ext_resource type="Resource" path="res://content/characters/mash.tres" id="h_mash"]
 [ext_resource type="Resource" path="res://content/characters/shirou.tres" id="h_shirou"]
 [ext_resource type="Resource" path="res://content/characters/sonic.tres" id="h_sonic"]
+[ext_resource type="Resource" path="res://content/characters/kafka.tres" id="h_kafka"]
+[ext_resource type="Resource" path="res://content/characters/acheron.tres" id="h_acheron"]
 [ext_resource type="Resource" path="res://content/characters/shisui.tres" id="h_shisui"]
 
 [resource]
 script = ExtResource("cfg")
 id = &"meta"
-starting_roster = Array[ExtResource("charS")]([ExtResource("h_welt"), ExtResource("h_madara"), ExtResource("h_archer"), ExtResource("h_alice"), ExtResource("h_kiana"), ExtResource("h_mydei"), ExtResource("h_saber"), ExtResource("h_phainon"), ExtResource("h_raiden_mei"), ExtResource("h_gilgamesh"), ExtResource("h_gintoki"), ExtResource("h_jotaro"), ExtResource("h_kenshiro"), ExtResource("h_mash"), ExtResource("h_shirou"), ExtResource("h_sonic"), ExtResource("h_shisui")])
+starting_roster = Array[ExtResource("charS")]([ExtResource("h_welt"), ExtResource("h_madara"), ExtResource("h_archer"), ExtResource("h_alice"), ExtResource("h_kiana"), ExtResource("h_mydei"), ExtResource("h_saber"), ExtResource("h_phainon"), ExtResource("h_raiden_mei"), ExtResource("h_gilgamesh"), ExtResource("h_gintoki"), ExtResource("h_jotaro"), ExtResource("h_kenshiro"), ExtResource("h_mash"), ExtResource("h_shirou"), ExtResource("h_sonic"), ExtResource("h_acheron"), ExtResource("h_kafka"), ExtResource("h_shisui")])

@@ -4,7 +4,7 @@
 
 ## The idea in one paragraph
 
-Between fights you stand in a **hub**. At the top is the node map, where you pick the next node whenever you are ready. In the middle is your team seen from above. At the bottom is your **bench** of 10 slots, where bought characters wait. A **shop** button opens and closes a modal (a window on top of the hub) that sells characters for gold. Merging three copies of a character makes one stronger copy.
+Between fights you stand in a **hub**. At the top is the node map, where you pick the next node whenever you are ready. In the middle is your team seen from above. At the bottom is your **bench** of 15 slots, where bought characters wait. A **shop** button opens and closes a modal (a window on top of the hub) that sells characters for gold. Merging three copies of a character makes one stronger copy.
 
 ## Words used here
 
@@ -13,8 +13,8 @@ Between fights you stand in a **hub**. At the top is the node map, where you pic
 | Rarity | A character's tier, shown as stars: 1-star or 3-star. It sets the shop price and how strong the character is. Fixed per character. |
 | Rank | How many times a character has been merged: rank 1 (base) to rank 4. The code calls this `star` today; the docs and screens say rank. |
 | Pool | The shared stock the shop draws from. 27 copies of every character at the start of a run. |
-| Bench | 10 slots below the team where bought characters wait. Characters on the bench do not fight. |
-| Board | The team positions: 4 front row, 4 back row, 1 support. Same as the battle layout. |
+| Bench | 15 slots below the team where bought characters wait. Characters on the bench do not fight. |
+| Board | The team positions: 4 front row, 10 back row, 1 support, all open from the start. The team limit says how many may be filled (see "Player level and team limit"). |
 
 ## Economy
 
@@ -57,15 +57,37 @@ The old shop node goes away, because the character shop is always open.
 
 - Top: the node map with the next choices highlighted. Picking one starts that node.
 - Middle: the team on the board, seen from a higher camera, front row, back row and support.
-- Bottom: the bench of 10 slots. Drag a character between bench and board, or between board slots.
+- Bottom: the bench of 15 slots. Drag a character between bench and board, or between board slots.
 - A shop button opens the shop modal. A gold counter is always visible.
 
 ## Decided (owner, 2026-12-12)
 
-1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies do not return to the pool. You cannot sell your last character.
+1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies do not return to the pool. You cannot sell your last character. How (built 2026-12-31): drop the character on the Shop button (or on Sell), press Backspace or the gamepad's X while it is highlighted, or pick it and press Sell; a window then asks "Sell ... for N gold?" with the highlight on Keep. The share of the price that comes back is `sell_share` in `content/run/run.tres` (1 = all of it).
 2. **The rarity boost is permanent** for the rest of the run (each reward node adds an amount, up to a cap, both in `content/run/`); it is not cleared when a fight starts. **The item shop is not permanent**: it exists only at the reward nodes marked with it, only while you stand in that node, with fresh offers each visit. The character shop modal has no item tab any more.
 3. Merged-away copies do **not** return to the pool.
 4. A bench character can swap with a character in a full board slot.
+
+## Player level and team limit (owner, 31 December 2026)
+
+The owner's words: "let's have levels from 1 to 10, at 1 you can have team limit of 3 and you get extra team slot for each level so now the max is 13 normally at max level with 2 you can get in special reward shops (where there's weapons also). And keep all slots available but you should have at least 1 character in front row (the team slots are max with min 1 in front so you can have just 1 character and it's fine). So now the gold you get can buy XP to increase your level or buy new heroes or refresh hero store, it's a mix of HSR currancy wars with TFT with some of my personal preferences". XP and heroes are bought in the same hero shop. The bench holds 15.
+
+- **Player level:** every run starts at level 1 and can reach level 10. It belongs to the run and is kept in its save.
+- **Team limit:** how many heroes may stand on the board in total. One hero too many is refused with a message; swapping with a hero on the board always works. A full team never loses a hero.
+- **XP:** the hero shop sells it (the button beside Refresh), and every won fight gives a little. XP left over after a level counts towards the next.
+- **Bonus team slots:** the item shop of a reward node sells them, 2 at most in a run.
+- **Front row:** a fight starts only with at least one hero in front. One hero alone may fight. Reward nodes open either way.
+- **Old saves:** a save from before levels gets the lowest level whose limit holds the heroes on its board.
+
+The numbers are in `content/run/run.tres`:
+
+| Field | Now | Meaning |
+|---|---|---|
+| `team_limits` | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | Heroes allowed at each level. **Open:** 3 plus one per level gives 12 at level 10, the owner wrote 13. Changing this line is the whole change. |
+| `xp_to_next` | 4, 8, 12, ... 36 | XP from each level to the next (placeholder) |
+| `xp_buy_cost`, `xp_buy_amount` | 4 and 4 | Gold for one press of Buy XP, and the XP it gives (placeholder) |
+| `xp_per_win` | 2 | XP for a won fight, 0 turns it off (placeholder) |
+| `bonus_team_slots_max`, `bonus_team_slot_price` | 2 and 20 | Bonus slots in a run, and gold for each (price is a placeholder) |
+| `front_size`, `back_size`, `support_size`, `bench_size` | 4, 10, 1, 15 | Places |
 
 ## Build order
 

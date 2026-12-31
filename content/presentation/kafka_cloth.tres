@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"BeltC2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"BeltC1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"BeltD2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"BeltD1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"BeltE2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"BeltE1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"BeltF2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"BeltF1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"BeltB3_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"BeltB1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"BeltA4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"BeltA1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"HairA2_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairA1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairB4_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairB1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairLB_3_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairLB_1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairRB_3_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairRB_1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairC3_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairC1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairD2_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairD1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairE2_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairE1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairG2_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairG1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairH3_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairH1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairI2_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairI1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairJ3_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairJ1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairJ6_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairJ5_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairLF4_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairLF1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairRF4_JNT", "gravity": 0.3, "radius": 0.0107, "root": &"HairRF1_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"CoatA4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"CoatA0_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"CoatB4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"CoatB1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"CoatC4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"CoatC1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"CoatD4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"CoatD0_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"CoatM4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"CoatM1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"SleeveLA2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"SleeveLA1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"SleeveLE2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"SleeveLE1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"sleeveL4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"sleeveL1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"SleeveRA2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"SleeveRA1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"SleeveRE2_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"SleeveRE1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"sleeveR4_JNT", "gravity": 0.3, "radius": 0.0179, "root": &"sleeveR1_JNT", "stiffness": 0.6
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.05
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.293, "offset": Vector3(0, 0.0518, 0), "radius": 0.0733
+}, {
+"bone": &"Spine", "height": 0.293, "offset": Vector3(0, 0.042, 0), "radius": 0.084
+}, {
+"bone": &"LeftUpperLeg", "height": 0.47, "offset": Vector3(0, 0.209, 0), "radius": 0.0679
+}, {
+"bone": &"RightUpperLeg", "height": 0.47, "offset": Vector3(0, 0.209, 0), "radius": 0.0679
+}, {
+"bone": &"LeftUpperArm", "height": 0.293, "offset": Vector3(0, 0.121, 0), "radius": 0.0474
+}, {
+"bone": &"RightUpperArm", "height": 0.293, "offset": Vector3(0, 0.121, 0), "radius": 0.0474
+}, {
+"bone": &"Head", "height": 0.209, "offset": Vector3(0, 0.105, 0.0313), "radius": 0.0572
+}])

@@ -35,6 +35,8 @@ extends Resource
 @export var tile_thickness: float
 ## Distance between the middles of the front row and the back row.
 @export var row_gap: float
+## The back row stands in lines of this many tiles.
+@export var back_line_size: int
 ## Free space between the end of the rows and the support tile.
 @export var support_gap: float
 @export var hero_scale: float
@@ -56,6 +58,9 @@ extends Resource
 
 @export_group("Cards")
 @export var bench_card_size: Vector2
+## The bar with the player level and its XP.
+@export var level_bar_size: Vector2
+@export var level_bar_color: Color
 @export var shop_card_size: Vector2
 @export var icon_size: float
 @export var card_font_size: int

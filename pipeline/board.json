@@ -13,6 +13,133 @@
   ],
   "skins": [
     {
+      "id": "acheron_default",
+      "character": "acheron",
+      "model": "assets/characters/acheron/acheron_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move acheron_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move acheron_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move acheron_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move acheron_ultimate",
+          "note": "clip not in pipeline/acheron/clips.json",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "acheron_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "acheron_signature": [
+          "imported/Ani_Skill02"
+        ],
+        "acheron_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 36,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Empty",
+        "imported/Ani_ExRank",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill02",
+        "imported/Ani_MazeSkill03",
+        "imported/Ani_Skill01_Ready_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_01",
+        "imported/Ani_Skill03_01_Slow",
+        "imported/Ani_Skill03_02",
+        "imported/Ani_Skill03_02_Ready",
+        "imported/Ani_Skill03_02_Slow",
+        "imported/Ani_Skill03_03",
+        "imported/Ani_Skill03_03_Ready",
+        "imported/Ani_Skill03_End",
+        "imported/Ani_Skill03_Ready",
+        "imported/Ani_Skill03_Start",
+        "imported/Ani_Skill03_Start_Slow",
+        "imported/Ani_StandBy_01"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 7
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "ultimate: clip not in pipeline/acheron/clips.json",
+        "Ani_Skill02 shared by heavy, signature",
+        "22 unused clip(s)"
+      ]
+    },
+    {
       "id": "alice_default",
       "character": "alice",
       "model": "assets/characters/alice/alice_model.tscn",
@@ -1613,6 +1740,117 @@
       },
       "problems": [
         "no clip: basic,light,heavy,ultimate"
+      ]
+    },
+    {
+      "id": "kafka_default",
+      "character": "kafka",
+      "model": "assets/characters/kafka/kafka_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move kafka_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move kafka_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move kafka_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move kafka_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "kafka_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "kafka_signature": [
+          "imported/Ani_Skill02"
+        ],
+        "kafka_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 23,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_PassiveSkill",
+        "imported/Ani_Skill01_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_Ready"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 5
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "Ani_Skill02 shared by heavy, signature",
+        "8 unused clip(s)"
       ]
     },
     {
