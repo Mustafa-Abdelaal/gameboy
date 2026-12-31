@@ -203,11 +203,18 @@ take_folder() {
 # Fair between folders too: a job that has waited FAIR seconds for memory goes before every younger job. Without this,
 # small tests kept eating the memory a film was waiting for (two films waited over 25 minutes on 26 Dec 2026).
 # A job that could never fit in this machine's memory holds nobody up.
-FAIR=${HEAVY_FAIR:-480}; since="${HEAVY_SINCE:-$(date +%s)}"; needs="$S/needs"; mkdir -p "$needs"
+# But never for longer than HOLD seconds at a stretch (on 31 Dec 2026 nine jobs stood still for half an hour behind one big one). The clock is cut
+# into turns of HOLD seconds, the same for every folder: in one turn old jobs hold younger ones back, in the next one whatever fits may start past
+# them, and so on. One clock for all, so that several old jobs cannot take over from each other and hold the line without a break.
+# How the big job still starts one day: it keeps its place (its note below, with the time it first asked), and the holding turns keep coming back
+# for as long as it waits. In a holding turn no younger Linux job starts, so memory only comes free, and most jobs end within 5 minutes. A job that
+# runs longer can spoil one turn, not all of them: it ends too, and at the latest when the younger jobs run out the big one has the PC to itself.
+FAIR=${HEAVY_FAIR:-480}; HOLD=${HEAVY_HOLD:-300}; since="${HEAVY_SINCE:-$(date +%s)}"; needs="$S/needs"; mkdir -p "$needs"
 note="$needs/$(printf '%012d' "$since").$me.${linux_mb:-$mb}"
 trap 'rm -f "$ticket" "$note"' EXIT
 older_waits() {   # prints the process number of an older job that is owed the memory
-  local t s p b n total; total=$(free -m | awk '/^Mem:/{print $2}')
+  local t s p b n total; [ $(($(date +%s) / HOLD % 2)) = 0 ] || return 0   # an open turn: nobody is held back
+  total=$(free -m | awk '/^Mem:/{print $2}')
   for t in $(ls "$needs" 2>/dev/null | sort); do
     IFS=. read -r s p b n <<< "$t"
     [ "$p" = $$ ] && return

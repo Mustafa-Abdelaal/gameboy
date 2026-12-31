@@ -69,7 +69,10 @@ job that has waited longest go first. `tools/heavy.sh --who` lists what runs now
   later, alone. What it did is in `~/.cache/gameboy-watchdog.log`.
 - **Exit code 77 means "refused".** A full check (`tools/verify.sh`, or `tools/test.sh` with no path) may not start from a helper's work
   folder (`~/gameboy-work/...`): it needs most of the PC's memory. The coordinator runs it in the main folder. Trying again does not help.
-- **The guard's own tests:** `python3 tools/_test/test_heavy.py` (about a minute). They use a waiting line of their own and never start Godot.
+- **The guard's own tests:** `python3 tools/_test/test_heavy.py` (about 2 minutes). They use a waiting line of their own and never start Godot.
+- **A big job that waits long holds the others back for 5 minutes at a stretch, no longer.** A job that has waited 8 minutes for Linux
+  memory goes before every younger one. The clock is cut into turns of 5 minutes: in one turn younger jobs wait for it, in the next one
+  whatever fits may start past it, and so on. The big job keeps its place. Why it still starts one day: see `FAIR` and `HOLD` in the script.
 - **What each job really used** is in `~/.cache/gameboy-heavy-peaks.tsv`. Correct the numbers in
   `tools/heavy.sh` from there. The last two columns say when a job asked for its turn and how many seconds it waited.
   Windows jobs have no peak there (a dash): only Linux memory is measured.

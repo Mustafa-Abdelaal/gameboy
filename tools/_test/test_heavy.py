@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The guard (tools/heavy.sh) and its waiting line. Run: python3 tools/_test/test_heavy.py (about 1 minute).
+"""The guard (tools/heavy.sh) and its waiting line. Run: python3 tools/_test/test_heavy.py (about 2 minutes).
 No Godot, no Blender, and never the real line: every test has a line of its own in a temporary folder, its jobs are `date` and `true`,
 and the memory numbers, Windows and the list of running programs are stand-ins."""
 import os
@@ -75,6 +75,75 @@ class FullCheck(Guard):
         for words in (("tools/test.sh", "res://tests/unit/a.gd"), ("tools/test.sh", "tests/unit/a.gd"), ("bash", "-c", "tools/test.sh res://tests/unit 2>&1"),
                       ("tools/godot.sh", "import"), ("bash", "my_test.sh"), ("true",)):
             self.assertEqual(self.heavy("--plan", *words, here=self.helper).returncode, 0, words)
+
+
+class OldBigJob(Guard):
+    """Turns of 20 seconds instead of 5 minutes. A turn with an even number holds younger jobs back, the next one lets them past."""
+    HOLD = 20
+
+    def setUp(self):
+        super().setUp()
+        self.env.update(HEAVY_FAIR="1", HEAVY_HOLD=str(self.HOLD), HEAVY_ALONE="0")
+
+    def old_big_job(self, name, needs):
+        """It has waited 100 seconds already. Every job has a folder of its own, so that only memory decides who goes first."""
+        here = os.path.join(self.box, name)
+        os.makedirs(here)
+        return self.start("bash", "-c", "date +%s > started", here=here, HEAVY_MB=str(needs), HEAVY_SINCE=str(int(time.time()) - 100))
+
+    def started(self, name, wait):
+        """The second at which this job started, or None when it did not within `wait` seconds."""
+        path, end = os.path.join(self.box, name, "started"), time.time() + wait
+        while time.time() < end:
+            if os.path.exists(path) and os.path.getsize(path):
+                with open(path) as f:
+                    return int(f.read())
+            time.sleep(0.2)
+        return None
+
+    def small_job(self, name):
+        here = os.path.join(self.box, name)
+        os.makedirs(here)
+        self.start("bash", "-c", "date +%s > started", here=here, HEAVY_MB="1000")
+
+    def wait_for_a_holding_turn(self):
+        while int(time.time()) // self.HOLD % 2 or time.time() % self.HOLD > 2:
+            time.sleep(0.2)
+
+    def notes(self):
+        return os.listdir(os.path.join(self.queue, "needs"))
+
+    def test_it_holds_younger_jobs_for_one_turn_keeps_its_place_and_goes_when_it_fits(self):
+        self.free_memory(5000)
+        big = self.old_big_job("big", 8000)
+        # a second old job, so that the two together do not hold the line without a break either
+        self.old_big_job("big2", 7000)
+        time.sleep(2)
+        self.assertEqual(len(self.notes()), 2)
+        self.wait_for_a_holding_turn()
+        turn = int(time.time()) // self.HOLD
+        self.small_job("small")
+        at = self.started("small", 2.5 * self.HOLD)
+        self.assertIsNotNone(at, "the small job fits and must get past the big ones")
+        self.assertEqual(at // self.HOLD, turn + 1, "held back in the holding turn, past the big ones in the very next one")
+        self.assertIsNone(self.started("big", 0.5))
+        self.assertEqual(len(self.notes()), 2, "the big jobs keep their places")
+        self.assertIsNone(big.poll())
+        self.free_memory(9500)
+        self.assertIsNotNone(self.started("big", 30), "it starts as soon as its memory is there")
+
+    def test_in_a_holding_turn_memory_that_comes_free_goes_to_the_old_job_first(self):
+        self.free_memory(5000)
+        self.wait_for_a_holding_turn()
+        self.old_big_job("big", 8000)
+        time.sleep(1)
+        self.small_job("small")
+        time.sleep(1)
+        self.free_memory(9500)
+        big, small = self.started("big", 40), self.started("small", 40)
+        self.assertIsNotNone(big)
+        self.assertIsNotNone(small)
+        self.assertLessEqual(big, small)
 
 
 if __name__ == "__main__":
