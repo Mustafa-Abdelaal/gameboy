@@ -1,0 +1,190 @@
+[gd_resource type="Resource" script_class="MoveTimeline" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/move_timeline.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/timeline_beat.gd" id="2"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="3"]
+
+[sub_resource type="Resource" id="beat_windup"]
+script = ExtResource("2")
+name = &"windup"
+start_frame = 0
+end_frame = 27
+color = Color(0.9, 0.55, 0.2, 1)
+
+[sub_resource type="Resource" id="beat_call"]
+script = ExtResource("2")
+name = &"call"
+start_frame = 27
+end_frame = 69
+color = Color(0.6, 0.35, 0.8, 1)
+
+[sub_resource type="Resource" id="beat_aim"]
+script = ExtResource("2")
+name = &"aim"
+start_frame = 69
+end_frame = 84
+color = Color(0.35, 0.75, 0.4, 1)
+
+[sub_resource type="Resource" id="beat_hits"]
+script = ExtResource("2")
+name = &"hits"
+start_frame = 84
+end_frame = 159
+color = Color(0.9, 0.25, 0.25, 1)
+
+[sub_resource type="Resource" id="beat_follow"]
+script = ExtResource("2")
+name = &"follow"
+start_frame = 159
+end_frame = 222
+color = Color(0.9, 0.8, 0.3, 1)
+
+[sub_resource type="Resource" id="cue_charge"]
+script = ExtResource("3")
+frame = -84
+kind = &"charge"
+scope = 0
+
+[sub_resource type="Resource" id="cue_takeover"]
+script = ExtResource("3")
+frame = -84
+kind = &"takeover"
+scope = 0
+
+[sub_resource type="Resource" id="cue_face"]
+script = ExtResource("3")
+frame = -84
+kind = &"camera_move"
+scope = 0
+name = &"ult_face"
+
+[sub_resource type="Resource" id="cue_clip"]
+script = ExtResource("3")
+frame = -84
+kind = &"clip"
+scope = 0
+name = &"imported/Ani_Skill03"
+
+[sub_resource type="Resource" id="cue_sweep"]
+script = ExtResource("3")
+frame = -57
+kind = &"camera_move"
+scope = 0
+name = &"ult_sweep"
+
+[sub_resource type="Resource" id="cue_burst"]
+script = ExtResource("3")
+frame = -57
+kind = &"burst"
+scope = 0
+
+[sub_resource type="Resource" id="cue_dim_in"]
+script = ExtResource("3")
+frame = -57
+kind = &"overlay"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="cue_band_in"]
+script = ExtResource("3")
+frame = -57
+kind = &"banner"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="cue_dim_out"]
+script = ExtResource("3")
+frame = -18
+kind = &"overlay"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_band_out"]
+script = ExtResource("3")
+frame = -18
+kind = &"banner"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="cue_cuts"]
+script = ExtResource("3")
+frame = -15
+kind = &"camera_move"
+scope = 0
+name = &"kafka_ult"
+
+[sub_resource type="Resource" id="cue_swing"]
+script = ExtResource("3")
+frame = -7
+kind = &"swing"
+scope = 0
+
+[sub_resource type="Resource" id="cue_swing_2"]
+script = ExtResource("3")
+frame = 0
+kind = &"swing"
+scope = 0
+
+[sub_resource type="Resource" id="cue_number"]
+script = ExtResource("3")
+frame = 0
+kind = &"number"
+scope = 1
+
+[sub_resource type="Resource" id="cue_stop"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 3
+frames = 3
+amount = 1.0
+
+[sub_resource type="Resource" id="cue_stop_last"]
+script = ExtResource("3")
+frame = 0
+kind = &"hitstop"
+scope = 2
+frames = 6
+
+[sub_resource type="Resource" id="cue_sound"]
+script = ExtResource("3")
+frame = 0
+kind = &"sfx"
+scope = 1
+
+[sub_resource type="Resource" id="cue_spark"]
+script = ExtResource("3")
+frame = 0
+kind = &"vfx"
+scope = 1
+own_shake = true
+
+[sub_resource type="Resource" id="cue_flash"]
+script = ExtResource("3")
+frame = 0
+kind = &"flash"
+scope = 1
+
+[sub_resource type="Resource" id="cue_return"]
+script = ExtResource("3")
+frame = 63
+kind = &"return"
+scope = 2
+
+[sub_resource type="Resource" id="cue_idle"]
+script = ExtResource("3")
+frame = 63
+kind = &"camera_shot"
+scope = 2
+name = &"idle"
+
+[resource]
+script = ExtResource("1")
+id = &"kafka_ultimate"
+fps = 60
+contact_frame = 84
+fallback_hit_gap_frames = 75
+hits_in_turn = true
+hits_in_rounds = true
+beats = Array[ExtResource("2")]([SubResource("beat_windup"), SubResource("beat_call"), SubResource("beat_aim"), SubResource("beat_hits"), SubResource("beat_follow")])
+cues = Array[ExtResource("3")]([SubResource("cue_charge"), SubResource("cue_takeover"), SubResource("cue_face"), SubResource("cue_clip"), SubResource("cue_sweep"), SubResource("cue_burst"), SubResource("cue_dim_in"), SubResource("cue_band_in"), SubResource("cue_dim_out"), SubResource("cue_band_out"), SubResource("cue_cuts"), SubResource("cue_swing"), SubResource("cue_swing_2"), SubResource("cue_number"), SubResource("cue_stop"), SubResource("cue_stop_last"), SubResource("cue_sound"), SubResource("cue_spark"), SubResource("cue_flash"), SubResource("cue_return"), SubResource("cue_idle")])

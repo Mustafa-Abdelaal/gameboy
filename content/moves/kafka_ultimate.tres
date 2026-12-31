@@ -4,21 +4,24 @@
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 
+[ext_resource type="Resource" path="res://content/statuses/kafka_shock_all.tres" id="st"]
+
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 2.11
+multiplier = 1.7
 hits = 2
+hit_weights = Array[float]([2.0, 3.0])
 target = 1
 timing = 0
 
 [resource]
 script = ExtResource("move_data")
 id = &"kafka_ultimate"
-display_name = "Sweeping Finisher"
-description = "2 hits on every enemy."
+display_name = "Twilight Trill"
+description = "Two hits on every enemy, then Shock on all of them."
 kind = 3
 skill_point_change = 0
 energy_gain = 5
-energy_cost = 101
+energy_cost = 108
 pick = 0
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("st")])

@@ -62,7 +62,7 @@ The old shop node goes away, because the character shop is always open.
 
 ## Decided (owner, 2026-12-12)
 
-1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies do not return to the pool. You cannot sell your last character.
+1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies do not return to the pool. You cannot sell your last character. How (built 2026-12-31): drop the character on the Shop button (or on Sell), press Backspace or the gamepad's X while it is highlighted, or pick it and press Sell; a window then asks "Sell ... for N gold?" with the highlight on Keep. The share of the price that comes back is `sell_share` in `content/run/run.tres` (1 = all of it).
 2. **The rarity boost is permanent** for the rest of the run (each reward node adds an amount, up to a cap, both in `content/run/`); it is not cleared when a fight starts. **The item shop is not permanent**: it exists only at the reward nodes marked with it, only while you stand in that node, with fresh offers each visit. The character shop modal has no item tab any more.
 3. Merged-away copies do **not** return to the pool.
 4. A bench character can swap with a character in a full board slot.

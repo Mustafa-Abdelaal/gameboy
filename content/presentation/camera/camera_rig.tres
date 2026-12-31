@@ -101,6 +101,7 @@
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/jotaro_ult_fists.tres" id="jotaro_ult_fists"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/jotaro_ult_cap.tres" id="jotaro_ult_cap"]
 [ext_resource type="Resource" path="res://content/presentation/camera/moves/acheron_ult.tres" id="acheron_ult"]
+[ext_resource type="Resource" path="res://content/presentation/camera/moves/kafka_ult.tres" id="kafka_ult"]
 
 [resource]
 script = ExtResource("1")
@@ -120,6 +121,7 @@ moves = Dictionary[StringName, ExtResource("9")]({
 &"mash_ult_camelot": ExtResource("mash_ult_camelot"),
 &"jotaro_ult_cap": ExtResource("jotaro_ult_cap"),
 &"acheron_ult": ExtResource("acheron_ult"),
+&"kafka_ult": ExtResource("kafka_ult"),
 &"jotaro_ult_fists": ExtResource("jotaro_ult_fists"),
 &"jotaro_ult_runs": ExtResource("jotaro_ult_runs"),
 &"jotaro_ult": ExtResource("jotaro_ult"),

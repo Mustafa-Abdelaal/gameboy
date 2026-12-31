@@ -469,10 +469,10 @@ func buy_bonus_slot() -> bool:
 	return true
 
 
-## What selling a hero pays: the price of one copy times the base copies inside it (merge_copies
+## What selling a hero pays: config.sell_share of the price of one copy times the base copies inside it (merge_copies
 ## to the power rank - 1: rank 2 = 3 copies, rank 3 = 9, rank 4 = 27).
 func sell_value(hero: OwnedHero) -> int:
-	return maxi(config.row_for(hero.data.id).price, 1) * roundi(pow(config.merge_copies, hero.rank - 1))
+	return roundi(maxi(config.row_for(hero.data.id).price, 1) * pow(config.merge_copies, hero.rank - 1) * config.sell_share)
 
 
 ## Sells the hero in a bench or board slot for sell_value. The copy does not go back to the pool.
@@ -592,9 +592,9 @@ func refresh_weapon_shop() -> bool:
 	return true
 
 
-## What selling a weapon pays: the price of one copy times the base copies in it (same rule as heroes).
+## What selling a weapon pays: config.sell_share of the price of one copy times the base copies in it (same rule as heroes).
 func weapon_sell_value(weapon: OwnedWeapon) -> int:
-	return maxi(config.weapon_price(weapon.data.rarity), 1) * roundi(pow(config.weapon_merge_copies, weapon.rank - 1))
+	return roundi(maxi(config.weapon_price(weapon.data.rarity), 1) * pow(config.weapon_merge_copies, weapon.rank - 1) * config.sell_share)
 
 
 ## Sells the bag weapon at bag_index. False when there is none.
