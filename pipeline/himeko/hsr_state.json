@@ -1,0 +1,178 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-31 11:13:22",
+      "seconds": 798.8,
+      "outputs": [
+        "inbox/himeko/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/himeko/avatar_00",
+        "2 model files, 33 textures, 26 battle clips, 112 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-31 11:13:45",
+      "seconds": 18.9,
+      "outputs": [
+        "pipeline/himeko/work/inspect.json",
+        "pipeline/himeko/work/himeko_rigged.glb",
+        "pipeline/himeko/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "260 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/himeko/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-31 11:13:45",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/himeko/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-4/pipeline/himeko/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 11:13:46",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/himeko/work/himeko_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Himeko_00_Body1_Color.png",
+        "Face <- Avatar_Himeko_00_Face_Color.png",
+        "Face_Mask <- Avatar_Himeko_00_Face_Color.png",
+        "Hair <- Avatar_Himeko_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/himeko/work/himeko_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-31 11:19:49",
+      "seconds": 363.6,
+      "outputs": [
+        "assets/characters/himeko/himeko.glb",
+        "assets/characters/himeko/himeko_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0165 m -> 1.65 m",
+        "height 1.651 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 11:20:38",
+      "seconds": 48.8,
+      "outputs": [
+        "pipeline/himeko/cloth.json",
+        "content/presentation/himeko_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/himeko/cloth.json: pendants 2, hair 8, cloak 12",
+        "content/presentation/himeko_cloth.tres written; 67 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2026-12-31 11:38:42",
+      "seconds": 1083.7,
+      "outputs": [
+        "assets/characters/himeko/himeko_imported.res",
+        "pipeline/himeko/clip_guess.json"
+      ],
+      "notes": [
+        "25 clips in assets/characters/himeko/himeko_imported.res, 6 loop",
+        "guess: 6 clips in place (the battle moves the hero): Ani_Hit_H, Ani_MazeAttack01, Ani_MazeSkill01, Ani_PassiveSkill, Ani_Skill01, Ani_Skill02",
+        "guess: 1 with a start trim, a cut or a long action to trim: Ani_Skill03 2.3,5.1",
+        "QA of the import, as port_pack.sh counts it: 25 clips: 2 PASS, 13 WARN, 10 FAIL",
+        "1 of the 26 wanted clips did not come out of the import (an empty clip is skipped): Ani_Skill03_FxRailgun"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2026-12-31 11:50:35",
+      "seconds": 0.5,
+      "outputs": [
+        "content/skins/himeko_default.tres"
+      ],
+      "notes": [
+        "completed content/skins/himeko_default.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "10 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_PassiveSkill, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_Railgun, Ani_Skill03_Ready",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2026-12-31 11:50:35",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "no weapon (hsr.weapon_mesh = none)"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2026-12-31 11:51:09",
+      "seconds": 33.8,
+      "outputs": [
+        "content/presentation/toon/himeko_toon.tres",
+        "content/skins/himeko_default.tres"
+      ],
+      "notes": [
+        "face shadow map: W_170_Lady_FaceMap_00.png",
+        "toon_setup: texture set Railgun matches no mesh and the body has no second UV set: left out",
+        "linked toon_preset in content/skins/himeko_default.tres"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 15:20:52",
+      "seconds": 0.1,
+      "outputs": [
+        "content/characters/himeko.tres"
+      ],
+      "notes": [
+        "content/characters/himeko.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 15:23:09",
+      "seconds": 137.1,
+      "outputs": [
+        "content/body_profiles/himeko.tres"
+      ],
+      "notes": [
+        "body profile written: | himeko | 1.651 | 0.984 | 0.984 | 0.128 | 0.858 | 0.450 | 0.137 | 0.194 | 0.133 | 0.399 | 0.269 | slim |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2026-12-31 15:23:28",
+      "seconds": 19.2,
+      "outputs": [
+        "pipeline/himeko/clips_all.md",
+        "content/presentation/camera/tracks/hsr/himeko_passiveskill.tres",
+        "content/presentation/camera/tracks/hsr/himeko_skill03.tres"
+      ],
+      "notes": [
+        "112 exported files listed, 2 camera tracks"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/himeko/himeko_imported.res",
+    "toon_preset": "content/presentation/toon/himeko_toon.tres",
+    "marks_file": "content/clip_marks/himeko.tres"
+  }
+}

@@ -19,7 +19,7 @@ No line is **missing**. 1 **differs**, on purpose (the squad pick).
 | 2 | A signature move has its own animation | built for every hero with a spare or fitting clip | Kenshiro, Sonic and Kiana now point at a clip they already had. It is shared with another of their moves, because they have no unused one. |
 | 3 | A won fight shows which weapon dropped | built | The hub says the gold and the weapon that dropped. The last boss goes straight to the run over screen, which does not. |
 | 4 | Real weapon models in the hand | built | Done by queue row R4. |
-| 5 | Every hero has run stats | built | Done by queue row R4: 16 real heroes. |
+| 5 | Every hero has run stats | built | Done by queue row R4: 19 real heroes. |
 | 6 | A run starts with a random squad | differs, **kept on purpose** | A squad pick screen chooses, with a Random button. Kept from spec 03. |
 | 7 | Moving heroes by keyboard or gamepad | built | Hero cards and board places take focus; confirm picks and places, back drops the pick. |
 | 8 | Ranks on screen | built | Dots everywhere. Stars mean rarity only. |
@@ -57,11 +57,14 @@ Still not reachable by keyboard or gamepad: the cards inside the shop window and
 | Some reward nodes hold an item shop, marked "+ Item shop" | built: chance 0.5 | `run.tres` (`reward_item_shop_chance`), `RunNode.map_label` |
 | Item shop on its own screen behind a button, gone on leaving, fresh offers | built | `game/run_ui/item_shop_screen.gd`, `run_reward.gd` |
 | Reward nodes raise the odds of rare offers, permanent, capped | built: +10, cap 40 | `run.tres`, `run_state.gd` |
-| Boss from a pool (Hollow Tyrant, Time Eater) | built (placeholder bosses, queue row R2) | `run.tres` |
+| Boss from a pool (Flame Reaver, Cocolia, Voidranger: Overlord) | built (placeholder bosses, queue row R2) | `run.tres` |
 | The old shop node is gone | built | `game/run/` |
+| Player levels 1 to 10; team limit 3 at level 1, one more per level (12 at level 10) | built | `run.tres` (`team_limits`) |
+| Gold buys XP, heroes or a shop refresh; a won fight gives a little XP | built | `run.tres` (`xp_buy_cost`, `xp_per_win`), `shop_modal.gd` |
+| Item shop sells 2 bonus team slots (14 heroes at most) | built | `run.tres` (`bonus_team_slots_max`), `item_shop_screen.gd` |
 | Hub: map on top with next choices highlighted | built | `game/run_ui/run_map_view.gd` |
 | Hub: team seen from a higher camera, front, back, support | built | `game/run_ui/hub_board_view.gd` |
-| Hub: bench of 10 | built | `team_hub.gd` |
+| Hub: bench of 15 | built | `team_hub.gd` |
 | Drag between bench and board, or board slots | built (row 1) | `team_hub.gd`, `hub_board_view.gd` |
 | Shop button opens a window on top; gold always visible | built | `team_hub.gd`, `shop_modal.gd` |
 | A bench hero can swap with a full board slot | built (row 7) | `run_team.gd`, `team_hub.gd`, `hub_board_view.gd` |
@@ -69,8 +72,8 @@ Still not reachable by keyboard or gamepad: the cards inside the shop window and
 | Play test with the balance bot | built as a tool that drives a run; not run for this list | `tools/balance_sim.gd` |
 
 Two rules in the code that the spec does not say: the back row needs a hero with an assist move and the
-support slot a hero with a support skill (`RunTeam.can_place`), and an empty front row is filled from
-the bench by itself (`ensure_front_fighter`).
+support slot a hero with a support skill (`Board.can_place`). The front row is not filled by itself: a fight starts only with at least
+one hero in it.
 
 ## Spec 05: weapons
 
@@ -78,7 +81,7 @@ the bench by itself (`ensure_front_fighter`).
 |---|---|---|
 | Every hero has a weapon class | built | `content/characters/`, `content/run/` |
 | Classes of the first ten heroes as in the table | built | `content/characters/` |
-| Each weapon is one hero's signature weapon | built: 15 weapons, each with an owner | `content/weapons/` |
+| Each weapon is one hero's signature weapon | built: 19 weapons, each with an owner | `content/weapons/` |
 | Anyone can equip anything: class gets the normal effect, owner the signature move | built | `game/run/run_state.gd` (`_apply_weapon`) |
 | Stat bonuses for every wielder | built | `content/weapons/`, `run_state.gd` |
 | Signature move is an extra battle button | built | `game/battle/` HUD |
@@ -122,7 +125,7 @@ the bench by itself (`ensure_front_fighter`).
 | Saved profile with wins per difficulty; Long and Normal unlock in turn | built | `user://profile.json`, `run_difficulty.gd` |
 | Locked difficulties greyed with a hint | built | `run_difficulty.gd` |
 | Last picked squad remembered | built | `run_squad_pick.gd` |
-| Squad pick from the fixed roster, with Random | built (16 real heroes) | `content/meta/meta.tres` |
+| Squad pick from the fixed roster, with Random | built (19 real heroes) | `content/meta/meta.tres` |
 | Exactly the starting squad size is picked | built | `run_squad_pick.gd` |
 | The run shop sells the whole run roster | built | `run_state.gd` |
 | The smoke test uses a fresh profile that is not saved | built | `game/run_ui/run_session.gd` |

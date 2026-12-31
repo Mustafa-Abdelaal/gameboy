@@ -379,6 +379,9 @@ func _on_battle_chosen(index: int) -> void:
 ## through the length and squad screens. A saved run is only thrown away by an answer that says so.
 func _on_run_pressed() -> void:
 	var saved := SaveStore.has_run()
+	var last := StringName(RunSession.get_profile().last_length)  # kept across restarts
+	if Content.registry.run_config().difficulty(last) != null:
+		RunSession.pending_difficulty = last
 	var difficulty := Content.registry.run_config().difficulty(RunSession.pending_difficulty)
 	var now := "start now (%s)" % difficulty.display_name
 	var answers: PackedStringArray = ["Cancel", "Abandon and " + now, "Abandon and choose"] if saved \

@@ -8,11 +8,14 @@ description: Get a 3D model game-ready with the stock moves (inspect, rig, Godot
 Goal: model file in, character with the 9 standard animations out (Idle, Hit, Defeat, Slash, Shoot,
 HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One command per step:
 `tools/pipeline.sh <command> <id> [...]`. Background for you: `docs/pipeline/README.md`.
+Every step that starts Godot or Blender goes through `tools/heavy.sh` (the memory guard, which makes heavy programs wait until the
+PC has memory); set the variables from `docs/helper-brief.md` ("Heavy programs") in every command.
 
 ## Hard rules
 1. Always use SHORT paths relative to the repo folder (`assets/characters/mira.glb`). Never absolute Windows paths.
 2. Never edit `.gd` files, recipes, or anything under `content/` (except by running `wire`). Never invent stats or moves.
-3. Never commit or push. Never touch `assets/characters/kiana_*`. Never empty `trash/` (only the owner does).
+3. In a work folder, commit as `docs/helper-brief.md` says; in the main folder, do not commit unless told. Never push.
+   Never touch another hero's files (only the hero your brief names). Never empty `trash/` (only the owner does).
    Downloads and originals go in `inbox/<id>/`, not in `assets/`. `all` ends with `finish`, which moves the original
    to `inbox/` and the big leftovers to `trash/` by itself.
 4. If a step FAILS: read the last 40 lines of `pipeline/<id>/work/logs/<step>.log`, do what the printed "hint" says,
@@ -26,21 +29,21 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
 
 ## Steps
 1. `<id>` = short lowercase name (the owner's, or the file name). Run `tools/pipeline.sh status <id>`.
-   If it says the character does not exist: `tools/pipeline.sh init <id> <model file>`, then `status` again.
+   If it says the character does not exist: `tools/heavy.sh tools/pipeline.sh init <id> <model file>`, then `status` again.
    `.obj` files are fine: `init` converts them to a `.glb` in `inbox/<id>/` and keeps the colors (textures).
    A `.dae` file (an older 3D format) must be made into a `.glb` first: `init` can't read it, and going through Godot put the bones
    in the wrong places. Converters to copy: `inbox/madara/dae_to_glb.py` (one mesh) and `pipeline/kenshiro/convert_source_model.py`.
-2. Run `tools/pipeline.sh all <id>`. Read the output. It runs every scripted step and prints "Next:" or "STOP".
+2. Run `tools/heavy.sh tools/pipeline.sh all <id>`. Read the output. It runs every scripted step and prints "Next:" or "STOP".
 3. Look at what `inspect` found: read the PNGs in `pipeline/<id>/work/inspect_renders/` (Read tool) and
    `pipeline/<id>/work/inspect.json` field `verdict`. Warnings like "pieces stick out behind the body" are normal for hair/cloaks.
    **Facing check (do it every time):** Read `inspect_renders/front.png`. A face is visible = fine. The back of the character
    (hair, back plates, no face) = he faces away: set `"turn_y_degrees": 180` in `pipeline/<id>/manifest.json` yourself,
-   run `tools/pipeline.sh prep <id> --redo`, then do the Mixamo stop below as usual (the upload must be the turned model).
+   run `tools/heavy.sh tools/pipeline.sh prep <id> --redo`, then do the Mixamo stop below as usual (the upload must be the turned model).
    This is NOT an owner decision. If you cannot tell, ask the owner and give the picture path.
    **Colors check:** if `inspect` says "no textures found" for a model that should have colors, tell the owner before the Mixamo stop.
 4. **If the verdict is `ok_for_mixamo`, `needs_body_only` or `risky` (model without bones): the Mixamo stop.**
    Run `tools/pipeline.sh mixamo <id>`, show the owner its output word for word, and STOP. When they say it is
-   downloaded: `tools/pipeline.sh mixamo-done <id>` (add the file path if they give one), then `tools/pipeline.sh all <id>`.
+   downloaded: `tools/heavy.sh tools/pipeline.sh mixamo-done <id>` (add the file path if they give one), then `tools/heavy.sh tools/pipeline.sh all <id>`.
    If Mixamo shows "Unknown error while generating motion" (the owner tried the upload, even the no-textures one), tell the owner
    to rig it on meshy.ai instead (upload the same `pipeline/<id>/work/<id>_prep.fbx`, rig with the Mixamo skeleton) and download the
    character FBX (the file ending `_character_mixamo.fbx`, not the animated one). Copy it to `inbox/<id>/` and run `mixamo-done`
@@ -57,11 +60,11 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
       writes `pipeline/<id>/work/<id>_rigged.glb` (the 65 Mixamo bone names, true size in metres, at most 4 bones per point) and
       pictures in test poses (arms down and up, punch, crouch, kick). Look at `close.png` first: shoulders, waist, skirt, knees.
       It takes half a minute, so change the recipe and run it again until the poses are clean.
-   c. Then go on as if Mixamo had answered: `tools/pipeline.sh style <id>`, `import`, `model` and so on (`attach` is not needed).
-      For one more look of a hero who is in the game: `tools/pipeline.sh add-skin <hero> <name> pipeline/<id>/work/<id>_styled.glb`.
+   c. Then go on as if Mixamo had answered: `tools/heavy.sh tools/pipeline.sh style <id>`, `import`, `model` and so on (`attach` is not needed).
+      For one more look of a hero who is in the game: `tools/heavy.sh tools/pipeline.sh add-skin <hero> <name> pipeline/<id>/work/<id>_styled.glb`.
    d. Cloth: `pipeline/<id>/cloth.json` (copy Kiana's), then `python3 -I tools/pipeline/cloth_setup.py <id>`. The chain bones are
       named `<chain>_01_JNT`, `_02_JNT` and so on, which is what that script looks for.
-   e. Look at it in the game: `tools/anim/skin_poses.sh <out folder> <skin id>[,<old skin id>]` takes pictures of a skin from the
+   e. Look at it in the game: `tools/heavy.sh tools/anim/skin_poses.sh <out folder> <skin id>[,<old skin id>]` takes pictures of a skin from the
       front, side and back, with arms up, in a deep crouch and in one clip (and the skins beside each other).
       A hand that rested on the old body's hip can sink into the new one: `tools/anim/fit_clip.gd` makes a copy of a clip with
       the arms moved out, for this body only.
@@ -78,32 +81,36 @@ HeavySlash, HeavyHeadshot, Victory, Block), checked, with a skin file. One comma
    `inspect.json` (`below_feet_pieces`, `far_pieces`, with names like `|model|arm:S_SKIN.023`). Verdict warnings
    "pieces float below the feet" or "stick out" point at candidates. Tell the owner the piece names and what you think they are
    (size and place from the json) and ask which to drop. Only after a yes: add them to `drop_nodes` in `pipeline/<id>/manifest.json`
-   and run `tools/pipeline.sh all <id> --redo`. Never drop body, hair, face, glasses, clothes or the character's own weapon.
+   and run `tools/heavy.sh tools/pipeline.sh all <id> --redo`. Never drop body, hair, face, glasses, clothes or the character's own weapon.
    If the model faces away from the camera, see step 3 (facing check): you set `"turn_y_degrees": 180` yourself.
-   For an already-rigged model (no Mixamo) the same setting works, then `all <id> --redo`.
+   For an already-rigged model (no Mixamo) the same setting works, then `all <id> --redo` (through `tools/heavy.sh`).
 7. After the Mixamo stop, `attach` writes `pipeline/<id>/work/attach_report.json`. Read it: every outfit piece has a `mode`
    (`rigid` = stuck to one bone, `skinned` = bends with the body). A piece with more than 1000 vertices and mode `rigid`, or a piece
    that is clothing that should bend with the arms, needs `"overrides": {"<part of the piece name>": "skin"}` in the manifest.
-   Then run `tools/pipeline.sh attach <id> --redo` and the later steps with `--redo` (`tools/pipeline.sh all <id> --redo`).
+   Then run `tools/heavy.sh tools/pipeline.sh attach <id> --redo` and the later steps with `--redo` (`tools/heavy.sh tools/pipeline.sh all <id> --redo`).
 8. After `all` says "All steps done": look at the pictures with the Read tool: `pipeline/<id>/work/sheets/*.png` (Idle, Slash, Shoot, Defeat, Block, Shrug).
    Good = character faces the camera, textures on, feet on the floor, arms and legs bend like a person, no limb stretched into a spike.
    Bad in Block.png or Shrug.png: textured parts stay in a T-pose while a white ghost moves = outfit not skinned (step 7, use `skin`).
    Character faces away = step 3 (facing check). Anything else bad = tell the owner exactly what, with the file name.
    Also read the `qa` lines: FAIL is a problem (report it), WARN on Defeat is normal.
    A `qa` FAIL "bends backwards" most often means the model was rigged facing away: check the facing first (step 3). Do NOT edit recipes.
-9. Run `tools/verify.sh`. It must print `RESULT: PASSED`. If it fails once with a Godot flake, run it once more.
+9. Run the tests of what you changed, in one call:
+   `tools/heavy.sh tools/test.sh res://tests/...`, plus the content check
+   `tools/heavy.sh tools/godot.sh headless --script res://tools/validate_content.gd`. Never the full check from a work folder (the guard, `tools/heavy.sh`,
+   refuses it, exit code 77); the coordinator runs it in the main folder.
+   If it fails once with a Godot flake (a failure that goes away on a second run), run it once more.
 10. Report in plain words: what is done, what looks wrong, warnings. End with:
    `Open it:  tools/viewer.sh <id>` and `Next for the owner: design stats and moves in content/characters/<id>.tres, then run tools/pipeline.sh wire <id>`.
 
 11. Several looks of one character in one inbox folder (e.g. `Sonic.FBX`, `SuperSonic.FBX`, `SonicShadow.FBX`): run the whole
-   pipeline once for the base look, then `tools/pipeline.sh add-skin <id> <skin_name> <file>` for each other look (see
+   pipeline once for the base look, then `tools/heavy.sh tools/pipeline.sh add-skin <id> <skin_name> <file>` for each other look (see
    docs/pipeline/README.md "Adding another look"). A skin is a colour swap on the same skeleton (the bones that move the model), so no
    animation breaks. `add-skin` does not refuse another skeleton, it only warns and still registers it: on that warning, never make the
    game use that skin, and tell the owner. Ball forms and face-part files are NOT skins: do not add them.
 
 ## One command for any model
 
-`tools/pipeline.sh character <model file>` (P20) runs this whole skill plus the shared moves, the body profile, cloth and
+`tools/heavy.sh tools/pipeline.sh character <model file>` (P20) runs this whole skill plus the shared moves, the body profile, cloth and
 the placeholder game data in one go, for any humanoid model that is NOT from Star Rail (Star Rail heroes: `tools/pipeline.sh hsr`).
 It stops with exit code 3 and ONE question when it needs a person, and you run the same command again with `--answer key=value`:
 `drop` (junk pieces), `facing` (front or back, look at `pipeline/<id>/work/inspect_renders/front.png`), `bonemap` (yes, after reading
@@ -115,18 +122,18 @@ Steps, questions, timing and the known gaps (no cloth for numbered helper bones,
 ## The look: the `style` step
 
 Models that are not from Star Rail get restyled once, before `import` (both `pipeline.sh all` and `pipeline.sh character`). The toon preset is the settings file for our cartoon-style shader (the program that lights the model).
-- Redo or restyle an existing hero: `tools/pipeline.sh style <id>`. Off: `"style": {"enabled": false}` in the manifest, then run it again.
-- Check: `tools/pipeline/style_compare.sh <id> compare`, then give the owner `F:\Projects\gameboy\reports\style\<id>_compare.png` (original, styled, Welt). The owner judges the look.
+- Redo or restyle an existing hero: `tools/heavy.sh tools/pipeline.sh style <id>`. Off: `"style": {"enabled": false}` in the manifest, then run it again.
+- Check: `tools/heavy.sh tools/pipeline/style_compare.sh <id> compare`, then give the owner `F:\Projects\gameboy\reports\style\<id>_compare.png` (original, styled, Welt). The owner judges the look.
 - What to change for which complaint: the table in `docs/pipeline/README.md`, "Making a model fit the Star Rail look".
 
 ## Done means
-`status` shows every step `[done]` or `[skip]`, sheets looked at, `verify.sh` says PASSED, report written.
+`status` shows every step `[done]` or `[skip]`, sheets looked at, your tests and the content check pass, report written.
 
 ## Next: his own moves
 
 For a finished model (also a Star Rail one), in this order:
 
-1. `tools/anim/ready_check.sh <id> --moves`. Every `MISSING required` line prints its own fix. Set the choices in
+1. `tools/heavy.sh tools/anim/ready_check.sh <id> --moves`. Every `MISSING required` line prints its own fix. Set the choices in
    `pipeline/<id>/hero.json` (look at the head before `face_can_show`).
 2. Before any move is built, list the hero's animation files (step 1 of `animate-moves`), so a real one is not passed over.
 3. The skills `describe-move` (strong model), `animate-moves`, `animate-ultimate`, then `voice-lines`.

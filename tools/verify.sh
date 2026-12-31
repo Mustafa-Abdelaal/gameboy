@@ -4,7 +4,8 @@
 #   2. scripts    load every .gd script and .tscn scene (parse errors, broken references)
 #   3. content    validate the gameplay data in content/
 #   4. numbers    no gameplay numbers in combat code (tools/check_magic_numbers.sh)
-#   5. tests      the GdUnit4 test suite
+#   5. lint       the recipe checker's own tests (tools/anim/_test/test_lint_recipe.py)
+#   6. tests      the GdUnit4 test suite
 #
 # Godot often exits 0 even when a script has errors, so each step's output is
 # also scanned for "SCRIPT ERROR", "Parse Error" and "ERROR:".
@@ -77,6 +78,7 @@ for name in "${SIDE[@]}"; do
   [[ $line == PASS* ]] || FAILED=1
   SUMMARY+=("${line:-FAIL  $name (no result)}")
 done
+run_step lint    python3 "$ROOT/tools/anim/_test/test_lint_recipe.py"
 run_step tests   "$ROOT/tools/test.sh"
 
 echo "Full logs: $LOG_DIR"

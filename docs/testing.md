@@ -1,6 +1,7 @@
 # Testing
 
-One command runs every automated check: `tools/verify.sh`. It must end with `RESULT: PASSED`.
+One command runs every automated check: `tools/verify.sh`, run in the main folder only (a work folder runs chosen test files). It must end
+with `RESULT: PASSED`.
 
 ## Four levels
 
@@ -39,7 +40,7 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
 
 ## Running the tests in parts
 
-`tools/test.sh` with no argument runs the test files in up to 4 Godot processes at the same time
+`tools/test.sh` with no argument (main folder only) runs the test files in up to 4 Godot processes at the same time
 (`tools/test_parallel.py`). With folders or files (one or several) it runs one process. On this PC on 23 Dec
 2026 a full run took 7 to 9 minutes in 2 parts, against 14 in one process. After adding a new
 `class_name`, run `tools/godot.sh import` first (`tools/verify.sh` does).
