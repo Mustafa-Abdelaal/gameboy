@@ -20,6 +20,11 @@
 
 ## 2. Joined the game
 
+- **The run's screens fit together now.** The hub shows the map on top, your team on a 3D board in the middle and the bench of ten below. The hero shop,
+  the item shop and the weapons screen show cards with faces, prices and what changes if you buy or equip. The victory panel names a weapon
+  you won. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_joined\`. Known faults: the "Merged!" message covers two name tags,
+  Welt's cane is still called a sword, and selling a hero by dropping them on the shop isn't built. Not tried: dragging with a real mouse.
+- **Lines that play only when a certain hero is in the team,** such as Kurama about Madara and Raiden Mei about Kiana. Nobody has listened to them yet.
 - **Sonic has moves of his own,** taken from real animations of the fan game Sonic World DX: basic, light, heavy, ultimate, being hit and falling. The
   first three read well. **The ultimate is still weak:** he hits from far away, and the close-up misses his face. Pictures:
   `F:\Projects\gameboy\reports\morning\2026-12-31-demo\h40\sonic\`.
@@ -87,6 +92,11 @@
 
 - **Naruto (The Last)** is built from the Naruto Storm files, but he stands frozen in one pose and is cream all over instead of orange and
   black. Not in the game; his helper is looking for the cause.
+
+- **Raiden Mei's four new moves** are set up with Acheron's sword animations, but the shift ended before anyone saw them. Not in the game; saved in
+  `~/gameboy-work/helper-9`. Next: film them and check the blade's angle and the moment each hit lands.
+- **Kiana's new moves** are only begun: 16 animations of Kafka (guns) and Himeko (greatsword) fit her body, but none is chosen or trimmed.
+  Not in the game; saved in `~/gameboy-work/helper-7`.
 
 - **Kenshiro's four new moves** play in a battle, but only the light attack (three kicks) reads well. The heavy lands beside the enemy, and
   he is cut off at the bottom of the picture on the way back. The ultimate shows one hit from far away instead of a storm of punches. The
