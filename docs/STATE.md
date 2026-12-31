@@ -21,7 +21,7 @@ The owner's full plan (2026-12-19), in `docs/plans/golden-stage.md`, worked one 
 - Archer, Mydei and Saber: the toon look is done for all three; the rest of what Welt got is in the pipeline plan, part B.
 
 ## What works today
-- **Rules:** turn order, skill points, energy, damage, statuses, layers and breaking, boss, back row, support zone, the node-map run. Frozen; the owner hasn't played the run, back row or support zone.
+- **Rules:** turn order, skill points, energy, damage, statuses, layers and breaking, boss, back row, support zone, the node-map run. Nothing is frozen (owner, 31 December); the owner hasn't played the run, back row or support zone.
 - **Battle tools:** rehearsal (`tools/godot.sh run -- --rehearse=welt`, keys 1 to 4, R replays), slow motion F6, pause F7, step F8, tuning panel F10, hot reload F9.
 - **Feel:** one hit-stop, one clock per fighter (clip and cloth stop together), one capped shake, white hit flash, victim shake, squash and knockback, impact frame on crits and kills, one safety limit for large flashes.
 - **Look:** Welt has the full toon look (ramps, face shadow, ink outline). AgX colours, lighting presets per stage, layered hit effects (`SceneFx`), weapon trails.

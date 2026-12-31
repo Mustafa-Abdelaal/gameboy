@@ -1,0 +1,3 @@
+# TX1: long notes (moved word for word from docs/queue.md)
+
+| TX1 Team screen shows the real health and attack | CLOSED (merged into R13, already built in `helper-16`) | Sonnet | `game/run_ui/hub_hero_panel.gd:63` reads the hero file. Show the numbers `make_combatant` in `game/run/run_state.gd` uses (run row times rank bonus). This is a code change. Done when a test shows panel numbers equal battle numbers at rank 1 and rank 2. Check first: the run-faults work in `helper-16` (row R13) already adds `ranked_stats()` and uses it in this panel, so this may be done when that joins From `docs/research/2026-12-31/move-texts-against-data.md` |

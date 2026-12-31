@@ -39,7 +39,7 @@ func _build() -> void:
 	_build_panel(split, config)
 	var entries: Array[Button] = []
 	box.add_child(_label("Choose the run length", _cfg.length_title_size))
-	var hint := _label("A longer run has more nodes before the boss.", _cfg.length_hint_size)
+	var hint := _label("A longer run has more stops before the boss.", _cfg.length_hint_size)
 	hint.theme_type_variation = &"CaptionLabel"
 	box.add_child(hint)
 	var first: Button
