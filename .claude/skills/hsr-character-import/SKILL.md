@@ -58,6 +58,11 @@ Traps:
 - **Knee or elbow "bends backwards" FAIL**: do not edit the clips or the limits. Report it, with the clip and the second.
 - The check step's sheets are refused by the film guard; the run goes on. Make a still sheet yourself:
   `tools/heavy.sh tools/anim/sheet.sh assets/characters/<id>/<id>_model.tscn assets/characters/<id>/<id>_imported.res <Clip> <out.png> 8 front,side`.
+- **`--answer` on a new hero** fails ("no question is waiting") because no manifest exists yet. Run `--only export`, then
+  `--only model`, then the full command with the answers.
+- **Extra mesh that is not a held weapon** (Himeko: `Weapon` in the Others file is her 10 m orbital cannon): answer
+  `hsr.weapon_mesh=none`, then delete the `weapon_*` lines an earlier run left in the skin. Her suitcase is part of the body mesh.
+- **`Lightmap` spelt with a small m** (Himeko's body and weapon textures): `toon_setup.py` accepts both since 2026-12-31.
 - Not automatic: the second outfit (`avatar_01`) as a skin.
 
 ## Every file of the export is kept and listed (since 2026-12-31)
