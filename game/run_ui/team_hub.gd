@@ -202,7 +202,7 @@ func _show_selection() -> void:
 		_sell.text = "Sell"
 		_sell.disabled = true
 	else:
-		_selection_text.text = "%s selected" % selected.data.display_name
+		_selection_text.text = "%s picked up" % selected.data.display_name
 		_sell.text = "Sell for %d gold" % state.sell_value(selected)
 		_sell.disabled = state.all_heroes().size() <= 1
 		if _sell.disabled:
@@ -224,6 +224,8 @@ func _rebuild_bench() -> void:
 			_mark_card(card, hero)
 		card.focus_entered.connect(_look.bind(RunTeam.Place.BENCH, i))
 		card.mouse_entered.connect(_look.bind(RunTeam.Place.BENCH, i))
+		card.focus_exited.connect(_look.bind(RunTeam.Place.BENCH, -1))
+		card.mouse_exited.connect(_look.bind(RunTeam.Place.BENCH, -1))
 		card.name = "Bench_%d" % i
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.focus_mode = Control.FOCUS_ALL
@@ -253,7 +255,9 @@ func _mark_card(card: HubCard, hero: OwnedHero) -> void:
 
 
 func _look(place: int, index: int) -> void:
-	var hero := state.team.hero_at(place, index)
+	var hero := state.team.hero_at(place, index) if index >= 0 else null
+	if hero == null:
+		hero = _selected_hero()  # nothing under the pointer: back to the picked one
 	if hero != null:
 		_looked = hero
 		_show_panel()
@@ -266,7 +270,7 @@ func _show_panel() -> void:
 		_looked = _selected_hero()
 	if _looked == null and not all.is_empty():
 		_looked = all[0]
-	_panel.show_hero(_looked)
+	_panel.show_hero(_looked, _selected_hero())
 
 
 func _selected_hero() -> OwnedHero:

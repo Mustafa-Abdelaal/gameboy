@@ -1329,6 +1329,7 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"map_boss_scale.x": p.map_boss_scale.x, "map_boss_scale.y": p.map_boss_scale.y, "map_icon_size": p.map_icon_size,
 		"map_pulse_seconds": p.map_pulse_seconds, "tile_depth": p.tile_depth, "floor_size.x": p.floor_size.x,
 		"floor_size.y": p.floor_size.y, "tag_icon_size": p.tag_icon_size, "panel_width": p.panel_width,
+		"board_top_pad": p.board_top_pad, "board_head_margin": p.board_head_margin, "panel_slant": p.panel_slant, "panel_pad": p.panel_pad,
 		"panel_face_size": p.panel_face_size, "panel_font_size": p.panel_font_size, "bounce_scale": p.bounce_scale,
 		"bounce_seconds": p.bounce_seconds, "flash_seconds": p.flash_seconds,
 	}

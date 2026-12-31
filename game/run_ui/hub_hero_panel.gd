@@ -6,6 +6,7 @@ extends PanelContainer
 var _state: RunState
 var _cfg: HubPresentationConfig
 var _box := VBoxContainer.new()
+var _strip: StyleBoxFlat
 
 
 func setup(run: RunState, config: HubPresentationConfig) -> void:
@@ -16,9 +17,25 @@ func setup(run: RunState, config: HubPresentationConfig) -> void:
 	theme_type_variation = &"RunStrip"
 	_box.add_theme_constant_override("separation", 4)  # tune-ok: look only
 	add_child(_box)
+	_strip = get_theme_stylebox("panel").duplicate()
+	_strip.skew.x = config.panel_slant
+	add_theme_stylebox_override("panel", _strip)
+	resized.connect(_fit_slant)
 
 
-func show_hero(hero: OwnedHero) -> void:
+## The strip leans by slant x height; the shape is drawn inside this panel's own rect, and the text
+## inside the part of the shape that every height shares.
+func _fit_slant() -> void:
+	var lean := _cfg.panel_slant * size.y / 2.0
+	_strip.expand_margin_left = -lean
+	_strip.expand_margin_right = -lean
+	var margin := _strip.border_width_left + _cfg.panel_pad + lean * 2.0
+	_strip.content_margin_left = margin
+	_strip.content_margin_right = margin
+
+
+## `picked` is the hero in the player's hand (null = none); the panel says when it shows another.
+func show_hero(hero: OwnedHero, picked: OwnedHero = null) -> void:
 	for child in _box.get_children():
 		_box.remove_child(child)
 		child.queue_free()
@@ -26,6 +43,12 @@ func show_hero(hero: OwnedHero) -> void:
 		return
 	var who := hero.data
 	var dim := UiStyle.get_style().text_dim
+	if picked != null:
+		# One line, never wrapped: a wrapping label would make the panel taller, its slant wider and it wrap again.
+		var state_line := _trimmed("Picked up" if picked == hero else "Looking only. %s is picked up" % picked.data.display_name, _cfg.panel_font_size)
+		state_line.name = "PickState"
+		state_line.add_theme_color_override("font_color", _cfg.tile_selected_color)
+		_box.add_child(state_line)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)  # tune-ok: look only
 	_box.add_child(head)
@@ -44,7 +67,9 @@ func show_hero(hero: OwnedHero) -> void:
 		row.add_child(HubBoardView.picture(str(data.weapon_class), _cfg.tag_icon_size, Color.WHITE))
 		row.add_child(_trimmed("%s %s" % [data.display_name.replace(" (placeholder)", ""), HubCard.pips(hero.weapon.rank, _state.config.weapon_max_rank)], _cfg.panel_font_size))
 		_box.add_child(row)
-		_box.add_child(_text(WeaponText.stats(data, hero.weapon.rank, _state), _cfg.panel_font_size, dim))
+		var stats := _trimmed(WeaponText.stats(data, hero.weapon.rank, _state), _cfg.panel_font_size)
+		stats.add_theme_color_override("font_color", dim)
+		_box.add_child(stats)
 	else:
 		_box.add_child(_text("No weapon", _cfg.panel_font_size, dim))
 	_box.add_child(HSeparator.new())

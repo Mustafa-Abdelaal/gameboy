@@ -11,7 +11,7 @@ extends Control
 
 signal slot_clicked(index: int)
 signal dropped(data: Variant, index: int)
-## The mouse or the keyboard highlight has come to a slot.
+## The mouse or the keyboard highlight has come to a slot with a hero, or gone from one (-1).
 signal looked_at(index: int)
 
 ## Set by the screen: func(slot: int) -> Variant, the drag data for that slot (null = nothing to drag).
@@ -41,6 +41,7 @@ var _pressed_slot := -1
 var _proxies: Array[Button] = []
 var _valid: Array[int] = []
 var _heroes_by_slot: Array[OwnedHero] = []
+var _head_top := 0.0  # the tallest hero on the board, metres above its tile
 
 
 func setup(run: RunState, config: HubPresentationConfig, battle_config: BattlePresentationConfig) -> void:
@@ -145,13 +146,14 @@ func _fit_camera() -> void:
 	var up := Vector3(0.0, cos(angle), -sin(angle))
 	var half_fov := tan(deg_to_rad(_cfg.camera_fov) / 2.0)
 	var tan_x := half_fov * view.x / view.y * (view.x - _cfg.board_side_pad * 2.0) / view.x
-	var tan_y := half_fov * (view.y - _cfg.board_tag_pad) / view.y
+	var tan_y := half_fov * (view.y - _cfg.board_top_pad - _cfg.board_tag_pad) / view.y
 	var half := Vector3(_cfg.tile_size / 2.0, 0.0, _cfg.tile_depth / 2.0)
 	var points: Array[Vector3] = []
 	for at in _tile_pos:
 		for side: Vector3 in [Vector3(1, 0, 1), Vector3(-1, 0, 1), Vector3(1, 0, -1), Vector3(-1, 0, -1)]:
 			points.append(at + half * side)
-		points.append(at + Vector3.UP * _battle_cfg.capsule_height * _cfg.hero_scale)
+		points.append(at + Vector3.UP * _head_top)
+		points.append(at + Vector3.BACK * (_cfg.tile_depth / 2.0 + _cfg.tag_front_offset))  # a tag hangs here
 	for c in _captions:
 		points.append(c[1])
 	var most: Array[float] = [-INF, -INF, -INF, -INF]  # right, left, top, bottom
@@ -163,7 +165,7 @@ func _fit_camera() -> void:
 		most[3] = maxf(most[3], depth - point.dot(up) / tan_y)
 	var distance := maxf(most[0] + most[1], most[2] + most[3]) / 2.0
 	var target := Vector3.RIGHT * (most[0] - most[1]) * tan_x / 2.0
-	target += up * ((most[2] - most[3]) * tan_y / 2.0 - distance * half_fov * _cfg.board_tag_pad / view.y)
+	target += up * ((most[2] - most[3]) * tan_y / 2.0 - distance * half_fov * (_cfg.board_tag_pad - _cfg.board_top_pad) / view.y)
 	_camera.transform = Transform3D(Basis.looking_at(-back, Vector3.UP), target + back * distance)
 
 
@@ -220,8 +222,7 @@ func _add_proxy(index: int) -> void:
 	b.focus_entered.connect(func() -> void:
 		_focused = index
 		_recolor()
-		if _heroes_by_slot[index] != null:
-			looked_at.emit(index))
+		looked_at.emit(index if _heroes_by_slot[index] != null else -1))
 	b.focus_exited.connect(func() -> void:
 		if _focused == index:
 			_focused = -1
@@ -235,7 +236,8 @@ func _captions_for(rows: Array, support_x: float, pitch: float) -> void:
 	for row in rows:
 		var x: float = -(row[1] - 1) * pitch / 2.0 - _cfg.tile_size / 2.0 - 0.25
 		_add_caption(names[row[0]], Vector3(x, 0.0, row[2]), true)
-	_add_caption("SUPPORT", Vector3(support_x, 0.0, _cfg.row_gap / 2.0 - _cfg.tile_depth / 2.0 - 0.9), false)
+	# Right of its tile, where no hero stands in front of it.
+	_add_caption("SUPPORT", Vector3(support_x + _cfg.tile_size / 2.0 + 0.25, 0.0, _cfg.row_gap / 2.0), false)
 
 
 func _add_caption(text: String, at: Vector3, align_right: bool) -> void:
@@ -274,10 +276,12 @@ func refresh() -> void:
 		if hero != null and entry == null:
 			_views[i] = {"id": hero.data.id, "view": _make_view(hero, i), "weapon": hero.weapon, "rank": hero.weapon.rank if hero.weapon != null else 0}
 			_show_weapon(_views[i]["view"], hero)
+			_views[i]["top"] = _top_of(_views[i]["view"])
 		elif hero != null and (entry["weapon"] != hero.weapon or entry["rank"] != (hero.weapon.rank if hero.weapon != null else 0)):
 			entry["weapon"] = hero.weapon
 			entry["rank"] = hero.weapon.rank if hero.weapon != null else 0
 			_show_weapon(entry["view"], hero)
+			entry["top"] = _top_of(entry["view"])
 	for t in _tags:
 		_overlay.remove_child(t)  # so the new tags get the names
 		t.queue_free()
@@ -287,8 +291,12 @@ func refresh() -> void:
 		tag.name = "Tag_%d" % i
 		_overlay.add_child(tag)
 		_tags.append(tag)
+	_head_top = _battle_cfg.capsule_height * _cfg.hero_scale
+	for entry in _views:
+		if entry != null:
+			_head_top = maxf(_head_top, entry["top"])
 	_recolor()
-	_layout_overlay.call_deferred()
+	_on_resized.call_deferred()
 
 
 ## Name, then rank dots, the weapon's picture and a mark when one more copy would merge.
@@ -398,6 +406,27 @@ func _make_view(hero: OwnedHero, slot: int) -> CombatantView:
 	return view
 
 
+## How high a hero reaches above its tile: hats, wings, shields and held weapons count.
+func _top_of(view: CombatantView) -> float:
+	var top := BodyMeasure.height_of(view, _battle_cfg, Content.registry)
+	var to_view := view.global_transform.affine_inverse()
+	for mesh: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
+		if mesh.mesh != null and mesh.is_visible_in_tree():
+			top = maxf(top, ((to_view * mesh.global_transform) * mesh.get_aabb()).end.y)
+	return top * _cfg.hero_scale * _cfg.board_head_margin
+
+
+## Where a slot's hero has its head on this Control (the top of the model and the face under it).
+func head_rect(index: int) -> Rect2:
+	var entry = _views[index]
+	if entry == null:
+		return Rect2()
+	var crown := _camera.unproject_position(_tile_pos[index] + Vector3.UP * entry["top"] / _cfg.board_head_margin)
+	var chin := _camera.unproject_position(_tile_pos[index] + Vector3.UP * entry["top"] * 0.75)  # tune-ok: the top quarter
+	var side := chin.y - crown.y
+	return Rect2(crown.x - side / 2.0, crown.y, side, side)
+
+
 func _recolor() -> void:
 	for i in _tile_mats.size():
 		var color := _tile_base[i]
@@ -423,7 +452,7 @@ func _layout_overlay() -> void:
 		var l: Label = c[0]
 		l.reset_size()
 		var p := _camera.unproject_position(c[1])
-		l.position = p - Vector2(l.size.x if l.get_meta("right") else l.size.x / 2.0, l.size.y / 2.0)
+		l.position = p - Vector2(l.size.x if l.get_meta("right") else 0.0, l.size.y / 2.0)
 	var half := Vector3(_cfg.tile_size / 2.0, 0.0, _cfg.tile_depth / 2.0)
 	for i in _proxies.size():
 		var rect := Rect2(_camera.unproject_position(_tile_pos[i] - half), Vector2.ZERO)
@@ -434,6 +463,11 @@ func _layout_overlay() -> void:
 	for i in _tags.size():
 		var tag := _tags[i]
 		tag.reset_size()
+		if _state.team.board.zone_of(i) == Board.Zone.FRONT and _views[i] != null:
+			# Above the head, so it never lies over the faces of the row in front of it.
+			var above := _camera.unproject_position(_tile_pos[i] + Vector3.UP * _views[i]["top"])
+			tag.position = above - Vector2(tag.size.x / 2.0, tag.size.y)
+			continue
 		var p := _camera.unproject_position(_tile_pos[i] + Vector3(0.0, 0.0, _cfg.tile_depth / 2.0 + _cfg.tag_front_offset))
 		tag.position = p - Vector2(tag.size.x / 2.0, 0.0)
 
@@ -479,13 +513,13 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_MOUSE_EXIT and _hover != -1:
 		_hover = -1
 		_recolor()
+		looked_at.emit(-1)
 
 
 func _look(slot: int) -> void:
 	_hover = slot
 	_recolor()
-	if slot >= 0 and _heroes_by_slot[slot] != null:
-		looked_at.emit(slot)
+	looked_at.emit(slot if slot >= 0 and _heroes_by_slot[slot] != null else -1)
 
 
 ## The tile under a mouse position: a hero's body first (the ray against a plane at chest height),

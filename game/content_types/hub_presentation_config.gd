@@ -129,6 +129,8 @@ extends Resource
 @export var floor_size: Vector2
 ## Pixels kept free left and right of the board for the row names, and below it for the name tags.
 @export var board_side_pad: float
+@export var board_top_pad: float  # pixels kept above the front heads for their tags
+@export var board_head_margin: float  # the camera leaves this much over a model's measured height
 @export var board_tag_pad: float
 @export var tag_plate_color: Color
 @export var tag_icon_size: int
@@ -136,6 +138,8 @@ extends Resource
 @export var tile_carry_dim: float
 
 @export_group("Hub hero panel")
+@export var panel_slant: float
+@export var panel_pad: float
 @export var panel_width: float
 @export var panel_face_size: float
 @export var panel_font_size: int
