@@ -51,7 +51,23 @@ offset = Vector3(0, 1.15, 0)
 fly_seconds = 0.001
 fly_to = Vector3(0, 1.15, 0)
 
+[sub_resource type="Resource" id="p_0"]
+script = ExtResource("entry")
+preset = &"charge_snap"
+palette = &"azure"
+size = &"S"
+at = "contact-80"
+bone = &"RightHand"
+
+[sub_resource type="Resource" id="p_1"]
+script = ExtResource("entry")
+preset = &"charge_snap"
+palette = &"azure"
+size = &"S"
+at = "contact-80"
+bone = &"LeftHand"
+
 [resource]
 script = ExtResource("schedule")
-entries = Array[ExtResource("entry")]([SubResource("e_0"), SubResource("e_1"), SubResource("e_2"), SubResource("e_3"), SubResource("e_4")])
+entries = Array[ExtResource("entry")]([SubResource("e_0"), SubResource("e_1"), SubResource("e_2"), SubResource("e_3"), SubResource("e_4"), SubResource("p_0"), SubResource("p_1")])
 backdrop = ExtResource("backdrop")

@@ -136,6 +136,15 @@ AT_ENEMY = "offset = Vector3(0, 1.15, 0)\nfly_seconds = 0.001\nfly_to = Vector3(
 ENTRIES = [("night", 0.42, CUT - 0.42, 0, "face_enemies = true"), ("swords_far", THROW - 1 / FPS, CUT - THROW + 1 / FPS, 5, ""), ("swords", 0, HIT_2 + 0.2, 0, ""),
            ("cut", HIT_1, 0.4, 0, AT_ENEMY), ("cross", HIT_2 - 0.055, 0.6, 0, AT_ENEMY)]
 
+# --- ready-made presets (content/presentation/fx_presets): (preset, palette, size, at, bone or ""). "contact-80" = 80 frames before the first blow
+BOTH_HANDS = ("RightHand", "LeftHand")
+PRESETS = [("charge_snap", "azure", "S", "contact-80", hand) for hand in BOTH_HANDS]
+
+
+def preset_entry(i, preset, palette, size, at, bone):
+    return (f'[sub_resource type="Resource" id="p_{i}"]\nscript = ExtResource("entry")\npreset = &"{preset}"\npalette = &"{palette}"\nsize = &"{size}"\n'
+            f'at = "{at}"\n' + (f'bone = &"{bone}"\n' if bone else "") + "\n")
+
 
 def schedule():
     ext = [script("fx_schedule", "schedule"), script("fx_schedule_entry", "entry")]
@@ -143,7 +152,8 @@ def schedule():
     ext += ['[ext_resource type="Resource" path="res://content/presentation/backdrops/archer_light.tres" id="backdrop"]\n']
     subs = [f'[sub_resource type="Resource" id="e_{i}"]\nscript = ExtResource("entry")\nscene = ExtResource("{n}")\nstart = {at:.3f}\nseconds = {s:.3f}\nattach = {a}\n' + (x + "\n" if x else "") + "\n"
             for i, (n, at, s, a, x) in enumerate(ENTRIES)]
-    tail = f'script = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([{refs("e", len(ENTRIES))}])\nbackdrop = ExtResource("backdrop")\n'
+    subs += [preset_entry(i, *p) for i, p in enumerate(PRESETS)]
+    tail = f'script = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([{refs("e", len(ENTRIES))}, {refs("p", len(PRESETS))}])\nbackdrop = ExtResource("backdrop")\n'
     (P / "fx_schedules/archer_light.tres").write_text(resource("FxSchedule", ext, subs, tail))
     path = P / "backdrops/archer_light.tres"
     path.write_text(re.sub(r"\nend = [\d.]+", f"\nend = {END:.3f}", path.read_text()))
@@ -166,6 +176,8 @@ CLIP = "imported/Ani_PassiveSkill"
 CUES = [
     (0, "clip", 0, f'name = &"{CLIP}"'), (0, "blade", 0, 'name = &"trace"\nwho = 1\nframes = 2'), (0, "hide", 0, ""),
     (0, "camera_move", 0, 'name = &"archer_light"'), (0, "fx_schedule", 0, 'name = &"archer_light"'),
+    # the air round him lights blue while the energy loads (place 1 = on him), and dies after the throw
+    (1 / FPS, "light", 0, 'name = &"azure"\namount = 0.7\nplace = 1\npath = PackedStringArray("in 30", "hold 4", "out 16")'),
     (THROW - 0.05, "sfx", 0, 'name = &"swing"'), (THROW + 1 / FPS, "blade", 0, 'name = &"leave"\nwho = 1\nframes = 1'),
     (CUT - 2 / FPS, "show", 0, ""), (HIT_1 - 0.1, "sfx", 0, 'name = &"swing"'), (HIT_1, "gust", 0, 'name = &"away"\namount = 0.6\nframes = 32\nwho = 1'),
     (HIT_1, "number", 1, ""), (HIT_1, "sfx", 1, ""), (HIT_1, "flash", 1, "amount = 0.45"), (HIT_1, "hitstop", 1, "amount = 0.7"), (HIT_1, "shake", 1, ""),
