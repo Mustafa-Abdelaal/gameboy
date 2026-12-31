@@ -1,7 +1,7 @@
 class_name ShopModal
 extends Control
-## The shop window on top of the hub: the character offers as cards (icon, name, rarity stars,
-## price, your own copies) and a Refresh button. (The item shop is a separate screen, ItemShopScreen.)
+## The shop window on top of the hub: the character offers as big cards (ShopCard), one detail panel
+## for the highlighted hero and a Refresh button. (The item shop is a separate screen, ItemShopScreen.)
 ## It only calls RunState methods (buy_offer, refresh_shop); the hub reacts to `changed`.
 
 signal changed
@@ -14,6 +14,8 @@ var _sheet: PopSheet
 var _gold: Label
 var _message: Label
 var _refresh: Button
+var _detail: VBoxContainer
+var _bench_label: Label
 
 
 func setup(run: RunState, config: HubPresentationConfig) -> void:
@@ -38,6 +40,19 @@ func setup(run: RunState, config: HubPresentationConfig) -> void:
 	_body.add_theme_constant_override("separation", 16)  # tune-ok: look only
 	panel.add_child(_body)
 	_build()
+
+
+func _ready() -> void:
+	_focus.call_deferred([])
+
+
+## Puts the highlight on `wanted`, else the first hero you can buy, else Refresh, else Close.
+func _focus(wanted: Array) -> void:
+	var names := wanted.duplicate()
+	for slot in _state.shop_offers().size():
+		names.append("Offer_%d" % slot)
+	names.append_array(["Refresh", "Close"])
+	RarityCard.focus_first(self, names)
 
 
 ## The sheet shuts over `screen` after the window is gone.
@@ -65,6 +80,9 @@ func _button(text: String, size: int, min_size: Vector2) -> Button:
 	b.text = text
 	b.add_theme_font_size_override("font_size", size)
 	b.custom_minimum_size = min_size
+	b.focus_mode = Control.FOCUS_ALL
+	UiFx.press_on(b)
+	UiFx.focus_on_hover(b)
 	return b
 
 
@@ -93,9 +111,18 @@ func _build() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)  # tune-ok: look only
 	_body.add_child(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_detail = VBoxContainer.new()
+	_detail.name = "Detail"
+	_detail.custom_minimum_size = Vector2(0, _cfg.shop_detail_height)
 	var offers := _state.shop_offers()
 	for slot in offers.size():
 		row.add_child(_offer_card(slot, offers[slot]))
+	_body.add_child(_detail)
+	for slot in offers.size():
+		if offers[slot] != null:
+			_show_detail(offers[slot])
+			break
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 20)  # tune-ok: look only
 	_body.add_child(footer)
@@ -106,7 +133,8 @@ func _build() -> void:
 	footer.add_child(_refresh)
 	var bench_used := _state.team.bench.heroes().size()
 	var bench_text := "Bench: %d / %d" % [bench_used, _state.team.bench.slots.size()]
-	footer.add_child(_label(bench_text, _cfg.body_font_size, Color(1, 1, 1, 0.8)))  # tune-ok: look only
+	_bench_label = _label(bench_text, _cfg.body_font_size, Color(1, 1, 1, 0.8))  # tune-ok: look only
+	footer.add_child(_bench_label)
 	_message = _label("", _cfg.hint_font_size, Color(1, 0.6, 0.5))  # tune-ok: look only
 	footer.add_child(_message)
 	if not _state.can_refresh():
@@ -119,28 +147,43 @@ func _refresh_text() -> String:
 
 func _offer_card(slot: int, offer: CharacterData) -> Control:
 	if offer == null:
-		var empty := HubCard.make(_cfg, _cfg.shop_card_size, null, 0, ["Sold"])
+		var empty := RarityCard.make_frame(_cfg, _cfg.shop_card_size, 0)
+		empty.name = "Offer_%d" % slot
 		empty.disabled = true
+		var sold := RarityCard.column(empty)
+		sold.alignment = BoxContainer.ALIGNMENT_CENTER
+		sold.add_child(RarityCard.line("Sold", _cfg.title_font_size, Color(1, 1, 1, 0.45)))  # tune-ok: look only
 		return empty
 	var row := _state.config.row_for(offer.id)
-	var owned := 0
 	var best := 0
 	for h in _state.all_heroes():
 		if h.data.id == offer.id:
-			owned += 1
 			best = maxi(best, h.rank)
-	var lines: Array[String] = ["Rarity " + "★".repeat(row.rarity)]  # the star glyph is the rarity; rank uses dots
-	lines.append("Price: %d gold" % _state.offer_price(slot))
-	if owned > 0:
-		lines.append("You own: %d" % owned)
-	var reason := _buy_block(slot)
-	if not reason.is_empty():
-		lines.append(reason)
-	var card := HubCard.make(_cfg, _cfg.shop_card_size, offer, best, lines, _state.config.max_rank if best > 0 else 0)
+	var card := ShopCard.make(_cfg, offer, row.rarity, _state.offer_price(slot), _state.team.count_of(offer.id, 1),
+			_state.config.merge_copies, best, _state.config.max_rank, _buy_block(slot))
 	card.name = "Offer_%d" % slot
-	card.disabled = not reason.is_empty()
+	card.focus_entered.connect(_show_detail.bind(offer))
+	card.mouse_entered.connect(_show_detail.bind(offer))
 	card.pressed.connect(_on_buy.bind(slot))
 	return card
+
+
+## The highlighted hero in words: stars, role, run stats and the four moves.
+func _show_detail(hero: CharacterData) -> void:
+	for c in _detail.get_children():
+		_detail.remove_child(c)
+		c.queue_free()
+	var row := _state.config.row_for(hero.id)
+	_detail.add_child(RarityCard.line("%s  %s   %s" % [hero.display_name, "★".repeat(row.rarity), ShopCard.role_of(hero)],
+			_cfg.body_font_size, RarityCard.colour_of(_cfg, row.rarity).lightened(0.45)))  # tune-ok: look only
+	_detail.add_child(RarityCard.line("HP %d   Attack %d   Defense %d   Speed %d" % [row.max_hp, row.attack, row.defense, row.speed],
+			_cfg.card_font_size, Color(0.8, 0.95, 1.0)))  # tune-ok: look only
+	var moves := PackedStringArray()
+	for pair: Array in [["Basic", hero.basic], ["Light", hero.light], ["Heavy", hero.heavy], ["Ultimate", hero.ultimate]]:
+		var move := pair[1] as MoveData
+		if move != null:
+			moves.append("%s: %s" % [pair[0], move.display_name])
+	_detail.add_child(RarityCard.line("    ".join(moves), _cfg.card_small_font_size, Color(1, 1, 1, 0.85)))  # tune-ok: look only
 
 
 ## Why an offer cannot be bought right now, or "" when it can.
@@ -155,13 +198,60 @@ func _buy_block(slot: int) -> String:
 
 
 func _on_buy(slot: int) -> void:
-	if _state.buy_offer(slot):
-		AudioHub.play(get_tree(), &"shop_buy")
-		changed.emit()
-		_build()
+	var hero := _state.shop_offers()[slot]
+	var card := find_child("Offer_%d" % slot, true, false) as ShopCard
+	var from := card.art.get_global_rect() if card != null else Rect2()
+	var gold_before := _state.gold
+	if not _state.buy_offer(slot):
+		AudioHub.play(get_tree(), &"ui_denied")
+		return
+	AudioHub.play(get_tree(), &"shop_buy")
+	changed.emit()
+	_build()
+	_focus(["Offer_%d" % slot])
+	_count_gold(gold_before)
+	_fly_to_bench(hero, from)
+	if not _state.shop_offers().has(null):  # the last one was bought: a new set came
+		_turn_over()
 
 
 func _on_refresh() -> void:
+	var gold_before := _state.gold
 	if _state.refresh_shop():
+		AudioHub.play(get_tree(), &"ui_open")
 		changed.emit()
 		_build()
+		_focus(["Refresh"])
+		_count_gold(gold_before)
+		_turn_over()
+
+
+func _turn_over() -> void:
+	var slot := 0
+	for card in find_children("Offer_*", "Button", true, false):
+		if card is ShopCard:
+			(card as ShopCard).turn_over(slot * _cfg.flip_stagger)
+		slot += 1
+
+
+## The gold number runs down from what it was.
+func _count_gold(before: int) -> void:
+	var label := _gold
+	label.text = "Gold: %d" % before
+	label.create_tween().tween_method(func(v: float) -> void: label.text = "Gold: %d" % roundi(v),
+			float(before), float(_state.gold), _cfg.count_time)
+
+
+## The bought hero's face flies from the card to the bench count.
+func _fly_to_bench(hero: CharacterData, from: Rect2) -> void:
+	if not from.has_area():
+		return
+	var face := CharacterIcon.make(hero, _cfg.icon_size)
+	face.name = "FlyingFace"
+	add_child(face)
+	face.size = Vector2.ONE * _cfg.icon_size
+	face.global_position = from.get_center() - face.size / 2.0  # tune-ok: its middle
+	var t := face.create_tween()
+	t.tween_property(face, "global_position", _bench_label.global_position, _cfg.fly_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(face, "modulate:a", 0.3, _cfg.fly_time)  # tune-ok: fades as it lands
+	t.tween_callback(face.queue_free)

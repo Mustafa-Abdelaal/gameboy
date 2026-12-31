@@ -1321,7 +1321,14 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		"bench_card_size.x": p.bench_card_size.x, "bench_card_size.y": p.bench_card_size.y,
 		"shop_card_size.x": p.shop_card_size.x, "shop_card_size.y": p.shop_card_size.y,
 		"weapon_card_size.x": p.weapon_card_size.x, "weapon_card_size.y": p.weapon_card_size.y,
-		"hero_row_size.x": p.hero_row_size.x, "hero_row_size.y": p.hero_row_size.y, "weapon_list_height": p.weapon_list_height,
+		"item_card_size.x": p.item_card_size.x, "item_card_size.y": p.item_card_size.y,
+		"hero_tile_size.x": p.hero_tile_size.x, "hero_tile_size.y": p.hero_tile_size.y,
+		"bag_columns": p.bag_columns, "hero_columns": p.hero_columns, "weapon_rows_shown": p.weapon_rows_shown,
+		"hero_rows_shown": p.hero_rows_shown, "shop_art_height": p.shop_art_height,
+		"shop_detail_height": p.shop_detail_height, "weapon_detail_height": p.weapon_detail_height,
+		"glyph_share": p.glyph_share, "owner_face_size": p.owner_face_size, "coin_size": p.coin_size,
+		"stat_change_font_size": p.stat_change_font_size, "pulse_time": p.pulse_time, "flip_time": p.flip_time,
+		"fly_time": p.fly_time, "count_time": p.count_time,
 		"icon_size": p.icon_size, "card_font_size": p.card_font_size,
 		"card_small_font_size": p.card_small_font_size, "title_font_size": p.title_font_size,
 		"body_font_size": p.body_font_size, "hint_font_size": p.hint_font_size,
@@ -1336,6 +1343,8 @@ static func _check_hub_presentation(p: HubPresentationConfig, problems: PackedSt
 		problems.append("%s: tile_gap and support_gap must not be negative" % _label(p))
 	if p.tile_empty_dim < 0 or p.tile_empty_dim > 1:
 		problems.append("%s: tile_empty_dim must be between 0 and 1" % _label(p))
+	if p.rarity_colors.size() < WeaponData.MAX_RARITY:
+		problems.append("%s: rarity_colors needs one colour per rarity" % _label(p))
 
 
 static func _check_team_select(p: TeamSelectConfig, problems: PackedStringArray) -> void:
