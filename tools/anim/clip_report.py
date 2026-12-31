@@ -24,8 +24,11 @@ elbows, knees, neck, back, wrists and shoulders may go. Angles are in degrees, t
 - **FAIL** means something of ours made or changed the clip and a joint is well past its limit.
 - **Warn** means only a little past, or the clip is the game's own, unchanged. Real game animators go past these limits in
   falls, deaths and big swings, so those are not mistakes of ours.
-- The check reads bones only. It does not see the body mesh, so it can't say how bad a fault looks. Nobody has looked at
-  these clips one by one.
+- **Bent the wrong way, limb twisted** means the upper arm or thigh is twisted further than a real one turns; the number is
+  that twist. **Folds across the upper bone's twist** is milder (the number is how far off the fold is): the pose itself is
+  possible, and under clothes it usually looks right.
+- The check reads bones only. It does not see the body mesh, so it can't say how bad a fault looks. Only a few faults have
+  been looked at in a picture.
 """
 
 

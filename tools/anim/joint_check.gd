@@ -109,10 +109,25 @@ func _fold(t: float, g: Array, name: String, kind: String, a: int, b: int, c: in
 	if bend <= BEND_MIN_DEG:
 		return
 	var axis: Vector3 = (g[a] as Transform3D).basis.orthonormalized() * (hinge[a] as Vector3)
-	if u.cross(v).normalized().dot(axis) < BACKWARDS_DOT:
-		_over(t, name + " bent the wrong way", kind + "_backwards", bend)
+	var need := u.cross(v).normalized()
+	_over(t, name + " bent too far", kind + "_bent", bend)
+	if need.dot(axis) >= BACKWARDS_DOT or bend <= float(lim[kind + "_backwards"][0]):
+		return
+	# The joint folds against the way the upper bone faces. By itself that proves nothing: a hand on the hip looks right
+	# with the upper arm bone left unturned. It is wrong when the whole limb would have to turn further than it can,
+	# either to make this bend or the way the clip has turned the bone (that wrings the skin).
+	var from := _turn(g, chest if kind == "elbow" else rig.hips_idx)
+	var limb := u.normalized()
+	var rest_limb: Vector3 = (rig.rest_g[b].origin - rig.rest_g[a].origin).normalized()
+	var rest_axis: Vector3 = (rig.rest_g[a] as Transform3D).basis.orthonormalized() * (hinge[a] as Vector3)
+	var plain := from * (Basis(Quaternion(rest_limb, from.inverse() * limb)) * rest_axis)    # the limb aimed there, not turned
+	var turned := rad_to_deg(maxf(absf(plain.signed_angle_to(need, limb)), absf(plain.signed_angle_to(axis - limb * axis.dot(limb), limb))))
+	if turned > float(lim[kind + "_turned"][0]) and bend <= float(lim[kind + "_backwards"][1]):
+		_over(t, name + " bent a little the wrong way", kind + "_backwards", bend)    # barely past straight: a warning
+	elif turned > float(lim[kind + "_turned"][0]):
+		_over(t, name + " bent the wrong way, limb twisted", kind + "_turned", turned)
 	else:
-		_over(t, name + " bent too far", kind + "_bent", bend)
+		_over(t, name + " folds across the upper bone's twist", kind + "_across", rad_to_deg(need.angle_to(axis)))
 
 
 ## The back or the neck: a lean forward or back, a bend to the side and a twist.
