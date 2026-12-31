@@ -141,7 +141,7 @@ main folder's `reports/`, also when filming from a work folder. `reports/` is no
 2. Run the test files its changes touch (in its folder, through `tools/heavy.sh`; never a full check there). A change to hero data (a
    hero's files in `content/`, `content/run/run.tres`, `content/meta/meta.tres`) also runs the run's tests, `tools/test.sh
    res://tests/unit/run`, even when no run file changed: a new hero has broken one before.
-3. Join: `tools/worktree.sh join <name>` from the main folder, then `git push`.
+3. Join: `tools/join.sh <name>` (checks, then `tools/worktree.sh join`, then push; `--dry-run` only checks).
 4. Film the clip, set the queue state (FOR OWNER when the owner must look, else DONE), write the morning page, commit both by path.
 
 Not good after two runs: don't join it if it would make the game worse; mark it FOR OWNER, say where it is and what is wrong. A move is
