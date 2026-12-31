@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"jingliu_signature"
-display_name = "I Shall Be My Own Sword"
-description = "Signature: three heavy cuts on one enemy."
+display_name = "Moonlit Severance"
+description = "Signature: three moonlit cuts on one enemy."
 kind = 6
 skill_point_change = -2
 energy_gain = 35

@@ -7,16 +7,16 @@
   "tint_model": false,
   "weapons": {
     "right": {
-      "scene": "",
+      "scene": "res://assets/weapons/jingliu_weapon/jingliu_weapon.tscn",
       "offset": [
-        0,
-        0,
-        0
+        0.0012,
+        0.0553,
+        0.0806
       ],
       "rotation": [
-        0,
-        0,
-        0
+        0.22,
+        -0.17,
+        -76.27
       ]
     },
     "left": {
@@ -47,7 +47,8 @@
     "root_motion": "auto: guessed from where the hips go (tools/pipeline/propose_clip_options.py)",
     "trim": "auto: guessed from where the hips go (tools/pipeline/propose_clip_options.py)",
     "borrowed_moments": "auto: no Star Rail entrance or victory clip: borrowed from the standard table",
-    "hsr.weapon_mesh": "auto: the Others file has no mesh (or there is none): no weapon"
+    "hsr.weapon_mesh": "owner 2026-12-31",
+    "hsr.face_map": "owner 2026-12-31"
   },
   "hsr": {
     "name": "jingliu",
@@ -102,10 +103,10 @@
     "hide_meshes": [],
     "moves": {},
     "moments": {},
-    "face_map": "default",
+    "face_map": "tall_woman",
     "data_template": "archer",
     "face": false,
-    "weapon_mesh": "none"
+    "weapon_mesh": "Weapon02"
   },
   "exclude_bones": [
     "SkirtIBL_00a_00_JNT",

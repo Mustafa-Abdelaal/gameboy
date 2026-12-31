@@ -112,32 +112,91 @@
     },
     "weapon": {
       "status": "done",
-      "at": "2026-12-31 15:02:44",
-      "seconds": 15.5,
-      "outputs": [],
+      "at": "2026-12-31 17:53:06",
+      "seconds": 748.9,
+      "outputs": [
+        "assets/weapons/jingliu_weapon/jingliu_weapon.tscn",
+        "content/skins/jingliu_default.tres",
+        "pipeline/jingliu/work/sheets/weapon_idle.png",
+        "pipeline/jingliu/work/sheets/weapon_strike.png"
+      ],
       "notes": [
-        "no weapon (hsr.weapon_mesh = none)"
+        "weapon Weapon02: 1.23 m long (axis y), tip out at the thumb side",
+        "grip: offset [0.001, 0.055, 0.081], rotation [0.2, -0.2, -76.3] (a first guess: look at the sheets)",
+        "sheet: pipeline/jingliu/work/sheets/weapon_idle.png",
+        "sheet: pipeline/jingliu/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2026-12-31 17:54:39",
+      "seconds": 92.3,
+      "outputs": [
+        "content/presentation/toon/jingliu_toon.tres",
+        "content/skins/jingliu_default.tres"
+      ],
+      "notes": [
+        "face shadow map: W_170_Lady_FaceMap_00.png",
+        "linked toon_preset in content/skins/jingliu_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-31 18:05:42",
+      "seconds": 662.6,
+      "outputs": [
+        "content/clip_marks/jingliu.tres",
+        "pipeline/jingliu/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 0.400",
+        "light (Ani_Skill02): 2 marks at 0.550, 1.067",
+        "heavy (Ani_Skill12): 3 marks at 0.733, 1.567, 2.483",
+        "ultimate (Ani_Skill03): 2 marks at 1.067, 1.467",
+        "assist (Ani_MazeSkill01): 1 marks at 1.667",
+        "guess: ultimate (Ani_Skill03) at 1.467 s scores 0.31, under 0.50: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 18:05:43",
+      "seconds": 0.6,
+      "outputs": [
+        "content/characters/jingliu.tres"
+      ],
+      "notes": [
+        "content/characters/jingliu.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 18:10:21",
+      "seconds": 277.6,
+      "outputs": [
+        "content/body_profiles/jingliu.tres"
+      ],
+      "notes": [
+        "body profile written: | jingliu | 1.638 | 0.945 | 0.946 | 0.116 | 0.832 | 0.419 | 0.136 | 0.197 | 0.137 | 0.386 | 0.310 | slim |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2026-12-31 18:10:40",
+      "seconds": 19.2,
+      "outputs": [
+        "pipeline/jingliu/clips_all.md",
+        "content/presentation/camera/tracks/hsr/jingliu_passiveskill.tres",
+        "content/presentation/camera/tracks/hsr/jingliu_skill03.tres"
+      ],
+      "notes": [
+        "101 exported files listed, 2 camera tracks"
       ]
     }
   },
-  "waiting": {
-    "step": "toon",
-    "question": "He is 1.64 m tall, under the adult height of 1.75 m. Which face shadow map: short woman, tall woman, girl, boy?",
-    "options": [
-      "boy",
-      "girl",
-      "short_woman",
-      "tall_woman"
-    ],
-    "key": "hsr.face_map",
-    "path": [
-      "hsr",
-      "face_map"
-    ],
-    "kind": "choice",
-    "extra": {}
-  },
+  "waiting": null,
   "args": {
-    "clips_library": "assets/characters/jingliu/jingliu_imported.res"
+    "clips_library": "assets/characters/jingliu/jingliu_imported.res",
+    "toon_preset": "content/presentation/toon/jingliu_toon.tres",
+    "marks_file": "content/clip_marks/jingliu.tres"
   }
 }

@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/jingliu/jingliu_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/jingliu_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/jingliu_weapon/jingliu_weapon.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/jingliu_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/jingliu_slash.tres" id="st_slash"]
 
 [resource]
 script = ExtResource("script")
@@ -12,7 +15,7 @@ model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
-anim_ultimate = &"imported/Ani_Skill03"
+anim_ultimate = &"imported/Ani_MazeSkill01"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
 moments = {
@@ -29,10 +32,26 @@ moments = {
 move_anims = {
 &"jingliu_basic": [&"imported/Ani_Skill01"],
 &"jingliu_light": [&"imported/Ani_Skill02"],
-&"jingliu_heavy": [&"imported/Ani_Skill12"],
-&"jingliu_ultimate": [&"imported/Ani_Skill03"],
-&"jingliu_assist": [&"imported/Ani_MazeSkill01"],
-&"jingliu_signature": [&"imported/Ani_Skill12"],
+&"jingliu_heavy": [&"imported/Ani_MazeAttack01"],
+&"jingliu_ultimate": [&"imported/Ani_MazeSkill01"],
+&"jingliu_assist": [&"imported/Ani_Skill01"],
+&"jingliu_signature": [&"imported/Ani_Skill02"],
 &"jingliu_support": [&"imported/Ani_Skill01_Ready"]
 }
 skirt_physics = ExtResource("cloth")
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(0.0012, 0.0553, 0.0806)
+weapon_rotation_degrees = Vector3(0.219, -0.172, -76.2748)
+toon_preset = ExtResource("toon")
+clip_ends = {
+&"imported/Ani_MazeAttack01": 2.0,
+&"imported/Ani_MazeSkill01": 2.6
+}
+move_effect_styles = {
+&"jingliu_basic": ExtResource("st_slash"),
+&"jingliu_light": ExtResource("st_slash"),
+&"jingliu_heavy": ExtResource("st_slash"),
+&"jingliu_ultimate": ExtResource("st_slash"),
+&"jingliu_assist": ExtResource("st_slash"),
+&"jingliu_signature": ExtResource("st_slash")
+}

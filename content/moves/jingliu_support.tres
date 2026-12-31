@@ -7,15 +7,15 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("support_buff_effect")
 stat = 0
-share = 0.11
+share = 0.1
 target = 3
 timing = 1
 
 [resource]
 script = ExtResource("move_data")
 id = &"jingliu_support"
-display_name = "Crescent Transmigration"
-description = "Permanent attack bonus for the squad."
+display_name = "Sword Champion"
+description = "Raises the whole squad's attack for the rest of the battle."
 kind = 5
 skill_point_change = 0
 energy_gain = 0

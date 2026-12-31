@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"jingliu_assist"
-display_name = "Sword Master's Guard"
-description = "A small cut on one enemy."
+display_name = "Frost Cut"
+description = "A small frost cut on one enemy."
 kind = 4
 skill_point_change = 0
 energy_gain = 15

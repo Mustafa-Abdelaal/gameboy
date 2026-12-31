@@ -264,10 +264,10 @@ script = ExtResource("crowS")
 character = ExtResource("c_jingliu")
 rarity = 1
 price = 1
-max_hp = 900
+max_hp = 880
 attack = 150
 defense = 50
-speed = 101
+speed = 99
 max_energy = 120
 
 [sub_resource type="Resource" id="row_aml_minion02"]

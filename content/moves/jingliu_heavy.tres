@@ -6,9 +6,16 @@
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
-multiplier = 2.0
+multiplier = 1.06
 hits = 1
 target = 0
+timing = 0
+
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("damage_effect")
+multiplier = 0.5
+hits = 1
+target = 1
 timing = 0
 
 [resource]
@@ -16,10 +23,10 @@ script = ExtResource("move_data")
 id = &"jingliu_heavy"
 display_name = "Moon On Glacial River"
 short_name = "Glacial River"
-description = "One huge moonlit slash on the picked enemy."
+description = "One huge crescent: hits the picked enemy hard and splashes every enemy."
 kind = 2
 skill_point_change = -1
-energy_gain = 30
+energy_gain = 29
 energy_cost = 0
 pick = 1
-effects = Array[ExtResource("effect_data")]([SubResource("eff_0")])
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), SubResource("eff_1")])
