@@ -60,7 +60,7 @@ func _run() -> void:
 		var model := (load("res://assets/characters/%s/%s_model.tscn" % [cid, cid]) as PackedScene).instantiate() as Node3D
 		vp.add_child(model)
 		var skel: Skeleton3D = PoseLib.find_skeleton(model)
-		_weapons(cid, String(c["clip"]), skel)
+		_weapons(cid, String(c["clip"]), float(c["time"]), skel)
 		for ap: AnimationPlayer in model.find_children("*", "AnimationPlayer", true, false):
 			if ap.has_animation(String(c["clip"])):
 				ap.play(String(c["clip"]))
@@ -96,7 +96,7 @@ func _run() -> void:
 
 
 ## The skin's weapons, hung in the hands as inside_check.gd measures them.
-func _weapons(cid: String, clip: String, skel: Skeleton3D) -> void:
+func _weapons(cid: String, clip: String, time: float, skel: Skeleton3D) -> void:
 	var skin: Resource = load("res://content/skins/%s_default.tres" % cid)
 	var only: Array = skin.get("weapon_shown_in")
 	if not only.is_empty() and not StringName(clip) in only:
@@ -113,3 +113,11 @@ func _weapons(cid: String, clip: String, skel: Skeleton3D) -> void:
 		holder.add_child(node)
 		node.position = skin.get(row[1])
 		node.rotation_degrees = skin.get(row[2])
+		# an idle variation that puts the right weapon away (on the back) for this moment
+		for v: Resource in skin.get("idle_variations"):
+			if row[3] != "RightHand" or String(v.get("clip")) != clip or v.get("weapon_bone") == &"":
+				continue
+			if time >= float(v.get("weapon_from")) and time < float(v.get("weapon_until")):
+				holder.bone_name = v.get("weapon_bone")
+				node.position = v.get("weapon_offset")
+				node.rotation_degrees = v.get("weapon_rotation_degrees")

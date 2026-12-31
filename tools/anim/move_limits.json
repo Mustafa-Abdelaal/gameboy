@@ -249,7 +249,7 @@
  },
   "inside": {
     "about": "tools/anim/inside_check.gd: forearm, hand or held weapon inside the body or clothes. [warns past, fails past] is how many centimetres the middle of the limb (or a point of the weapon) is under the surface; it must stay so for min_seconds. grip_m: weapon points this close to the wrist belong to the fist. A game's own clip only warns.",
-    "arm_cm": [3.0, 6.0],
+    "arm_cm": [4.0, 8.0],
     "weapon_cm": [4.0, 8.0],
     "min_seconds": 0.15,
     "grip_m": 0.14

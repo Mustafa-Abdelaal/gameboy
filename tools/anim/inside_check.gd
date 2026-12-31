@@ -7,7 +7,8 @@ extends RefCounted
 ##   They are only read: hair and cloth physics are not touched.
 ## Depth = how far the middle of the limb (the bone line) is under that surface. Limits: move_limits.json "inside".
 ## Cloth that swings in the game is taken at its rest shape, and a weapon is taken as it hangs in the hand (not
-## as a move's cues steer or draw it).
+## as a move's cues steer or draw it): in a clip whose move steers the weapon by cues the weapon is not judged at
+## all, and in an idle variation that puts it away on the back it is judged there.
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const BodyClearance := preload("res://tools/anim/body_clearance.gd")
@@ -15,6 +16,7 @@ const BodyExempt := preload("res://tools/anim/body_exempt.gd")
 const LIMITS := "res://tools/anim/move_limits.json"
 const CLOTH := "res://content/presentation/%s_cloth.tres"
 const SKIN := "res://content/skins/%s_default.tres"
+const TIMELINE := "res://content/presentation/timelines/%s.tres"
 ## Points taken on one weapon mesh (how finely it is sampled, not a gameplay number).
 const WEAPON_POINTS := 40
 
@@ -25,6 +27,8 @@ var body: RefCounted
 var capsules: Array = []       # [bone, offset, half length, radius]
 var weapons: Array = []        # [hand bone, name, points in the hand bone's frame]
 var shown_in: Array = []       # weapon_shown_in: empty = the weapons are always in the hands
+var steered := {}              # clip -> true: the move's cues place the weapon, so where it is can't be read here
+var stowed := {}               # idle clip -> [bone, place, from, until]: the right weapon is put away for a while
 var deepest := {}              # fault name -> the point (skeleton space) at its worst moment, for stills
 var _found := {}
 var _open := {}                # fault name -> [from, to, peak, peak time, peak point]
@@ -47,10 +51,27 @@ func setup(pose_rig: RefCounted, model: Node) -> String:
 	if ResourceLoader.exists(SKIN % cid):
 		var skin: Resource = load(SKIN % cid)
 		shown_in = (skin.get("weapon_shown_in") as Array)
+		_read_moves(skin)
 		_add_weapon(skin.get("weapon_scene"), "RightHand", skin.get("weapon_offset"), skin.get("weapon_rotation_degrees"))
 		_add_weapon(skin.get("offhand_weapon_scene"), "LeftHand", skin.get("offhand_weapon_offset"),
 			skin.get("offhand_weapon_rotation_degrees"))
 	return ""
+
+
+func _read_moves(skin: Resource) -> void:
+	var moves: Dictionary = skin.get("move_anims")
+	for move: StringName in moves:
+		if not ResourceLoader.exists(TIMELINE % move):
+			continue
+		if (load(TIMELINE % move).get("cues") as Array).any(func(c: Resource) -> bool: return c.get("kind") == &"steer"):
+			for c: StringName in moves[move]:
+				steered[String(c)] = true
+	for v: Resource in skin.get("idle_variations"):
+		var bone: int = rig.sk.find_bone(v.get("weapon_bone"))
+		if bone >= 0:
+			var turn: Vector3 = v.get("weapon_rotation_degrees")
+			stowed[String(v.get("clip"))] = [bone, Transform3D(Basis.from_euler(turn * (PI / 180.0)), v.get("weapon_offset")),
+				v.get("weapon_from"), v.get("weapon_until")]
 
 
 func _add_capsules(list: Array) -> void:
@@ -83,10 +104,10 @@ func _add_weapon(scene: PackedScene, hand: String, offset: Vector3, degrees: Vec
 		var faces := mi.mesh.get_faces()
 		var every := maxi(faces.size() / WEAPON_POINTS, 1)
 		for i in range(0, faces.size(), every):
-			points.append(place * (root.transform * (to_root * faces[i])))
+			points.append(root.transform * (to_root * faces[i]))
 	root.free()
 	if not points.is_empty():
-		weapons.append([rig.hmap[hand], hand.trim_suffix("Hand").to_lower() + " weapon", points])
+		weapons.append([rig.hmap[hand], hand.trim_suffix("Hand").to_lower() + " weapon", points, place])
 
 
 func start(_anim: Animation) -> void:
@@ -109,12 +130,16 @@ func sample(t: float, g: Array) -> void:
 		_test(now, name + "hand", knuckle, g)
 		if rig.hmap.has(side + "MiddleDistal"):
 			_test(now, name + "hand", g[rig.hmap[side + "MiddleDistal"]].origin, g)
-	if shown_in.is_empty() or StringName(clip) in shown_in:
+	if (shown_in.is_empty() or StringName(clip) in shown_in) and not steered.has(clip):
 		for w: Array in weapons:
-			var at: Transform3D = g[w[0]]
+			var at: Transform3D = (g[w[0]] as Transform3D) * (w[3] as Transform3D)
+			var away: Array = stowed.get(clip, [])
+			var put_away: bool = not away.is_empty() and w[1] == "right weapon" and t >= away[2] and t < away[3]
+			if put_away:
+				at = (g[away[0]] as Transform3D) * (away[1] as Transform3D)
 			for p: Vector3 in w[2]:
 				# the part in the fist is the hand's business
-				if p.length() > float(lim["grip_m"]):
+				if put_away or ((w[3] as Transform3D) * p).length() > float(lim["grip_m"]):
 					_test(now, w[1], at * p, g)
 	for key: String in now:
 		if _open.has(key) and t - _open[key][1] > _step_of(t) * 1.5:
