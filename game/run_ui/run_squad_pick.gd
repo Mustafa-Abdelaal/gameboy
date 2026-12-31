@@ -45,10 +45,7 @@ func _build() -> void:
 	_hub = AudioHub.get_hub(get_tree())
 	_profile = RunSession.get_profile()
 	var config := Content.registry.run_config()
-	var heroes: Array[CharacterData] = []
-	heroes.assign(Content.registry.meta().starting_roster)
-	if not AnimationMapStore.developer_mode():  # unfinished heroes stay out of the shop window
-		heroes = heroes.filter(RosterGrid.is_finished)
+	var heroes := RosterGrid.offered(Content.registry.meta().starting_roster)
 	_size = mini(config.starting_squad_size, heroes.size())
 	_slots.resize(_size)
 	_root.add_theme_constant_override("separation", _cfg.pick_gap)

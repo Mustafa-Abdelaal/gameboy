@@ -269,7 +269,7 @@ The lines without a recording are written on the game's wiki, https://honkaiimpa
 | What | Pick | Note |
 |---|---|---|
 | Two pistols | "Cyberpunk Stylized Pistol" by Homewarriors, Creative Commons Attribution-NonCommercial, 7,236 faces: https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 | page data opened, picture `stills/candidate_pistol_cyberpunk.jpg`; repaint white, black and orange. Not downloaded: that needs a login. Until then `assets/weapons/pistol.tscn`, once in each hand |
-| Greatsword | **make it in Blender** from `stills/sword_whole.jpg` | black hilt, narrow and long blade taller than she is, orange light lines. No free copy of hers found. The nearest, "Inferno Cleaver" by sontasy (Creative Commons Attribution, 1,680 faces, https://sketchfab.com/3d-models/none-f70c32c32d304c4f8d3b5a7a215f4656), is too small and too plain |
+| Greatsword | **made in Blender** (31 December) | `assets/weapons/kiana_greatsword.tscn`, built by `tools/blender/make_kiana_greatsword.py` from `stills/sword_whole.jpg` (black hilt with the long curved end piece, three gems, white-edged orange blade with glowing lines). In her right hand on all three looks, 1.88 m long (she is about 1.75 m). In some clips the point dips up to 0.19 m into the floor for a moment (most in the heavy swing and the pistol shot); left so, to keep it taller than her. No free copy of hers was found |
 | Void lance, giant boot | make them | see "What the game cannot do today" |
 
 **Looked again on 31 December (queue row P1), nothing changed in the game.** Neither of her two model files (nor the two `.fbx`) holds

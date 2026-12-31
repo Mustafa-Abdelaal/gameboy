@@ -32,6 +32,10 @@ func _build() -> void:
 	UiFx.stagger(box)
 
 
+func _on_back() -> void:
+	_menu()
+
+
 func _menu() -> void:
 	SaveStore.delete_run()
 	RunSession.clear()

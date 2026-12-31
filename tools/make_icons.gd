@@ -8,6 +8,7 @@ extends SceneTree
 ## `--banner <ids>` renders each hero's full figure into assets/ui/<id>_banner.png (768x1024), the
 ## team banner's picture for a hero without an ultimate splash. `--out=<folder>` writes them there instead.
 ## `--view=<share>` and `--center=<share>` (of the head's height) crop tighter than PreviewStage does.
+## `--headroom=<share>` (of the picture) moves a banner's frame up, for a head that leaves the picture.
 
 const CHARACTER_DIR := "res://content/characters/"
 const OUT_DIR := "res://assets/icons/"
@@ -19,6 +20,7 @@ const BANNER_PATH := "res://assets/ui/%s_banner.png"
 var _view := PreviewStage.HEAD_VIEW_SHARE
 var _center := PreviewStage.HEAD_CENTER_SHARE
 var _banner := false
+var _headroom := 0.0
 var _out := ""
 
 
@@ -35,6 +37,9 @@ func _run() -> void:
 			only.remove_at(only.find(arg))
 		elif arg.begins_with("--center="):
 			_center = arg.get_slice("=", 1).to_float()
+			only.remove_at(only.find(arg))
+		elif arg.begins_with("--headroom="):
+			_headroom = arg.get_slice("=", 1).to_float()
 			only.remove_at(only.find(arg))
 	var looks := only.has("--looks")
 	if looks:
@@ -87,6 +92,8 @@ func _render(written: SkinData, id: String) -> bool:
 		print("make_icons: %s model did not load, skipped" % id)
 		viewport.queue_free()
 		return false
+	if _banner and _headroom > 0.0:
+		stage.look_closer(1.0, _headroom)
 	for i in FRAMES:
 		await process_frame
 	await RenderingServer.frame_post_draw

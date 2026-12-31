@@ -14,6 +14,8 @@ const GRID_SCENE := "res://game/animation_ui/animation_grid.tscn"
 ## Set by the characters grid before it opens this scene.
 static var pending_character: StringName = &""
 
+## How Back leaves (tests replace it).
+var _fade_to: Callable = func(path: String) -> void: UiNav.go(get_tree(), path)
 var model := AssignModel.new()
 var extension_bar := HFlowContainer.new()
 var _hero: CharacterData
@@ -59,6 +61,12 @@ func _ready() -> void:
 	_clips.assign_pressed.connect(_on_assign)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_fade_to.call(GRID_SCENE)
+
+
 func _build() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color(0.08, 0.09, 0.13)  # tune-ok
@@ -74,7 +82,8 @@ func _build() -> void:
 	var top := HBoxContainer.new()
 	var back := Button.new()
 	back.text = "Back"
-	back.pressed.connect(func() -> void: get_tree().change_scene_to_file(GRID_SCENE))
+	back.pressed.connect(func() -> void: _fade_to.call(GRID_SCENE))
+	back.grab_focus.call_deferred()
 	top.add_child(back)
 	_title.add_theme_font_size_override("font_size", 32)  # tune-ok
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
