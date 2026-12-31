@@ -73,7 +73,7 @@ func _draw_face() -> void:
 	var width := rect.size.x - _config.slant_box_side
 	var top := strip_top + (_config.weapon_strip_height - line * 3.0) / 2.0  # tune-ok: three lines of text
 	var stars := WeaponText.stars(weapon) + " "
-	var kind := WeaponText.class_label(weapon.weapon_class)
+	var kind := WeaponText.kind(weapon)
 	var stars_width := font.get_string_size(stars, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
 	var both := stars_width + font.get_string_size(kind, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
 	var at := Vector2(_text_left(rect, width, top + line / 2.0) + (width - both) / 2.0, top + font.get_ascent(size_px))  # tune-ok

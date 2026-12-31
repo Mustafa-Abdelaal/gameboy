@@ -8,7 +8,9 @@ from pathlib import Path
 P = Path("content/presentation")
 FX = Path("assets/effects/archer/heavy")
 FPS = 60
-SIDE, WIDE = 0.80, 1.20            # cuts while he draws
+CAMERA_FPS = 120                   # the camera counts in halves of a picture, so a cut can fall between two
+SIDE, WIDE = 0.70, 1.00 - 0.5 / FPS  # cuts while he draws: inside the pull, and to Star Rail's own low wide camera
+# WIDE sits between two pictures on purpose: his body changes clip there, and on a picture the body could change one early.
 R = 1.95                           # the string is let go
 RIDE = 2.37                        # cut to the flying arrow
 C = round(2.78 * FPS) / FPS        # it goes into the enemy
@@ -20,26 +22,32 @@ HOME = 4.05                        # camera starts home
 END = 4.55                         # the freeze and slow time add about 0.5 s on the clock: 5 s in all
 
 # --- body: Star Rail's own clips, only re-timed (see overlay_clip.gd). Nothing is laid on top but a breath. ------------
-# The technique's clip has the hands overhead and the calm pull down, as in the face shot of the reference; the skill's
-# clip has the aim, the release and the rest. The camera cut at SIDE hides the change. After the release he plays at
-# Star Rail's own speed.
+# Star Rail's close-up clip (Ani_Skill02_C01) has the hands overhead and the calm pull down, at its own speed; the skill's
+# clip has the aim, the release and the rest. It starts at 0.97, where its drawing hand is where the close-up leaves it.
+# The camera cut at WIDE hides the change (the hips of the two stand 8 cm apart). After the release he plays at Star
+# Rail's own speed.
+PULL = 0.60                        # the hands start down, in the close-up clip and in the move
 PARTS = [
-    {"clip": "Ani_MazeSkill01", "at": 0, "time": [(0, 0.04, ""), (0.40, 0.20, ""), (0.60, 0.36, ""), (SIDE, 0.42, "")]},
-    {"clip": "Ani_Skill02", "at": SIDE, "time": [(SIDE, 1.06, ""), (R, 1.235, ""), (R + 0.05, 1.30, ""), (RIDE, 1.60, ""), (B, 2.30, ""), (END, 3.77, "")]},
+    {"clip": "Ani_Skill02_C01", "at": 0, "time": [(0, 0.0, ""), (0.883, 0.883, ""), (WIDE, 0.883, "")]},
+    {"clip": "Ani_Skill02", "at": WIDE, "time": [(WIDE, 0.97, ""), (WIDE + 0.10, 1.06, ""), (R, 1.235, ""), (R + 0.05, 1.30, ""), (RIDE, 1.60, ""), (B, 2.30, ""), (END, 3.77, "")]},
 ]
-BREATH = [(0, 0, ""), (0.45, 1.0, "in_out"), (1.10, 0.2, "in_out"), (R, 0.0, "in_out"), (B, 0, ""), (B + 0.75, 1.2, "in_out"), (B + 1.55, 0, "in_out")]
+BREATH = [(0, 0, ""), (0.88, 0, ""), (1.30, 0.6, "in_out"), (R, 0.0, "in_out"), (B, 0, ""), (B + 0.75, 1.2, "in_out"), (B + 1.55, 0, "in_out")]
 CLIP = {"model": "res://assets/characters/archer/archer_model.tscn", "from": "res://assets/characters/archer/archer_imported.res",
         "into": "res://assets/characters/archer/archer_anims.res", "name": "Archer_Heavy_Shot", "seconds": 4.30, "parts": PARTS, "breath": BREATH}
 
 # --- camera: (second, back, side, height, look height, share, fov, roll, place x, place y); a cut = the same second twice ---
 FACE, BODY_, FAR = dict(from_head=True), {}, {}
+GAME = (-0.27, 1.90, 0.04, 0.99, 0, 61.6, -2.3, -0.34, 0.0, BODY_)
 CAMERA = [
-    # face shot: from the side his chest faces, a little below, as in Star Rail; the bow arm leaves the picture on the right
-    (0.00, -0.68, 0.92, -0.28, 0.06, 0, 33, -5, -0.24, 0.08, FACE), (0.44, -0.66, 0.98, -0.26, 0.05, 0, 33, -4, -0.26, 0.10, FACE), (SIDE, -0.60, 1.10, -0.20, 0.02, 0, 34, -2, -0.30, 0.14, FACE),
-    (SIDE, -1.42, 1.27, 0.02, -0.16, 0, 36, -3, -0.40, 0.20, FACE), (WIDE, -1.15, 1.00, 0.00, -0.14, 0, 30, -4, -0.40, 0.20, FACE),
-    (WIDE, -2.35, 3.50, 1.05, 1.35, 0, 38, -3, -0.45, 0.30, BODY_), (R - 0.12, -1.80, 2.60, 1.05, 1.38, 0, 29, -5, -0.42, 0.24, BODY_), (R, -1.75, 2.52, 1.05, 1.38, 0, 27, -5, -0.42, 0.24, BODY_),
-    (R, -2.05, 1.95, 0.75, 1.10, 0, 58, 4, -0.36, 0.06, BODY_), (R + 0.06, -2.45, 2.25, 0.62, 1.15, 0, 66, 9, -0.38, 0.02, BODY_), (R + 0.18, -2.35, 2.20, 0.70, 1.10, 0, 60, 4, -0.36, 0.06, BODY_),
-    (RIDE, -2.20, 2.10, 0.72, 1.08, 0, 56, 5, -0.34, 0.06, BODY_),
+    # face shot: 47 degrees to his right, where his face points in this clip, and a little below, as in Star Rail; both hands
+    # stay in the picture and the bow stands on its right. Placed by numbers (joints.gd): from straight in front the bow hides him.
+    (0.00, -0.87, 0.94, -0.34, 0.09, 0, 36, -3, -0.22, 0.16, FACE), (SIDE, -0.80, 0.86, -0.32, 0.09, 0, 36, -3, -0.22, 0.20, FACE),
+    (SIDE, -1.42, 1.27, 0.02, -0.16, 0, 36, -3, -0.40, 0.20, FACE), (WIDE, -1.22, 1.08, 0.00, -0.14, 0, 31, -4, -0.40, 0.20, FACE),
+    # the aim: Star Rail's own camera for it (archer_skill02_c02.tres: at -1.90 0.04 0.27 in his space, 61.6 degrees, rolled
+    # -2.3, and it stands still). The release has no cut there either: the lens kicks out and comes back.
+    (WIDE,) + GAME, (R, -0.27, 1.90, 0.04, 0.99, 0, 61.9, -2.3, -0.34, 0.0, BODY_),
+    (R + 0.06, -0.40, 2.05, 0.04, 1.02, 0, 68, 1.5, -0.35, -0.02, BODY_), (R + 0.20, -0.33, 1.97, 0.04, 1.0, 0, 63.5, -1.5, -0.34, 0.0, BODY_),
+    (RIDE, -0.30, 1.93, 0.04, 0.99, 0, 62.5, -2, -0.34, 0.0, BODY_),
     (RIDE, -0.60, 1.55, 0.95, 1.10, 1, 58, 12, 0.34, -0.05, FAR), (C - 0.14, -3.90, 1.95, 0.85, 1.10, 1, 47, 10, 0.32, -0.05, FAR), (C, -4.80, 2.20, 0.75, 1.10, 1, 33, 8, 0.24, -0.05, FAR),
     (C + 0.10, -4.95, 2.25, 0.75, 1.10, 1, 36, 8, 0.24, -0.05, FAR), (B, -5.05, 2.30, 0.75, 1.10, 1, 40, 7, 0.22, -0.05, FAR),
     (B, 4.20, 3.75, 0.85, 0.70, 1, 30, 10, 0.40, 0.00, FAR), (W, 5.10, 4.25, 1.05, 0.62, 1, 31, 5, 0.40, 0.02, FAR), (3.52, 4.85, 4.10, 0.85, 0.60, 1, 29, 9, 0.40, -0.01, FAR),
@@ -66,7 +74,7 @@ def camera():
     for i, (t, back, side, height, look, share, fov, roll, x, y, more) in enumerate(CAMERA):
         subs.append(f'''[sub_resource type="Resource" id="key_{i}"]
 script = ExtResource("2")
-frame = {round(t * FPS)}
+frame = {round(t * CAMERA_FPS)}
 anchor = 0
 look_at = {more.get("look_at", 1)}
 back = {back}
@@ -84,7 +92,7 @@ screen_place = Vector2({x}, {y})
 
 ''')
     tail = f'''script = ExtResource("1")
-fps = {FPS}
+fps = {CAMERA_FPS}
 keys = Array[ExtResource("2")]([{refs("key", len(CAMERA))}])
 return_shot = &""
 heroes_only = true
@@ -194,9 +202,9 @@ def layers(file, times):
 
 
 # --- sky, ground and light: key -> second ----------------------------------------------------------------------------
-SKY = {"k0": 0.0, "k1": SIDE, "k2": SIDE, "k3": WIDE + 0.06, "k4": WIDE + 0.26, "k5": RIDE, "k6": RIDE, "k7": B, "k8": B, "k8b": B + 0.35, "k9": NIGHT_ENDS}
-BOW = {"bow_at": 0.04, "arrow_at": 0.46, "draw_from": 0.42, "draw_seconds": 0.18, "release_at": R, "break_at": 4.00, "heat_from": 0.54, "heat_full": 0.74, "cool_from": WIDE, "cool_full": WIDE + 0.2,
-       "arrow_fx_at": 0.60}
+SKY = {"k0": 0.0, "k1": SIDE, "k2": SIDE, "k3": WIDE + 0.20, "k4": WIDE + 0.45, "k5": RIDE, "k6": RIDE, "k7": B, "k8": B, "k8b": B + 0.35, "k9": NIGHT_ENDS}
+BOW = {"bow_at": 0.04, "arrow_at": PULL + 0.02, "draw_from": PULL, "draw_seconds": 0.22, "release_at": R, "break_at": 4.00, "heat_from": PULL + 0.08, "heat_full": PULL + 0.28,
+       "cool_from": WIDE + 0.20, "cool_full": WIDE + 0.45, "arrow_fx_at": PULL + 0.16}
 
 
 def sky_and_bow():
@@ -231,7 +239,7 @@ CUES = [
     (0.0, "camera_move", 0, 'name = &"archer_heavy"'), (0.0, "fx_schedule", 0, 'name = &"archer_heavy"'), (C - 0.2, "travel", 0, ""),
     (0.0, "sfx", 0, 'name = &"archer_heavy_draw"'), (C, "sfx", 3, 'name = &"archer_heavy_pierce"'), (B, "sfx", 2, ""),
     (2.62, "music", 0, 'name = &"out"\nframes = 40'),
-    gust(0.10, "up", 0.35, 0.8), gust(0.85, "away", 0.5, 0.6), gust(1.2, "away", 0.9, 0.5), gust(1.55, "away", 1.2, 0.4),
+    gust(0.10, "up", 0.35, 0.8), gust(SIDE + 0.05, "away", 0.5, 0.5), gust(WIDE, "away", 0.9, 0.5), gust(1.5, "away", 1.2, 0.45),
     gust(R, "away", 2.0, 0.45), gust(W, "away", 2.6, 0.5), gust(W + 0.35, "away", 1.5, 0.5), gust(3.65, "away", 0.6, 0.6),
     (R, "light", 0, 'name = &"azure"\namount = 0.35\nplace = 1\npath = PackedStringArray("in 2", "hold 5", "out 20")'),
     (R, "jolt", 0, "amount = 0.7\nframes = 14"), (C, "jolt", 3, "amount = 0.5\nframes = 5"), (B, "jolt", 2, "amount = 1.5\nframes = 66"),
@@ -241,7 +249,7 @@ CUES = [
     (B + 0.05, "number", 1, 'name = &"one"'),  # the three hits read as one blow: one number, their sum
     (HOME + 0.1, "return", 2, ""), (END - 0.05, "camera_shot", 2, 'name = &"idle"'),
 ]
-BEATS = [("raise", 0, 0.46), ("pull", 0.46, SIDE), ("hold", SIDE, R), ("release", R, RIDE), ("travel", RIDE, C), ("contact", C, B), ("blast", B, CALM), ("aftermath", CALM, HOME), ("return", HOME, END)]
+BEATS = [("raise", 0, PULL), ("pull", PULL, WIDE), ("hold", WIDE, R), ("release", R, RIDE), ("travel", RIDE, C), ("contact", C, B), ("blast", B, CALM), ("aftermath", CALM, HOME), ("return", HOME, END)]
 
 
 def timeline():

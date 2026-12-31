@@ -130,6 +130,44 @@ func test_keys_buy_refresh_and_close_the_shop() -> void:
 	assert_object(_focused()).is_same(_control(hub, "ShopButton"))
 
 
+func test_keys_buy_xp_until_the_highest_level() -> void:
+	var run := _run(config.xp_buy_cost)
+	var hub := await _open(HUB)
+	(_control(hub, "ShopButton") as Button).grab_focus()
+	_key(KEY_ENTER)
+	await _frames(4)
+	assert_str((_control(hub, "BuyXP") as Button).text).contains("%d gold" % config.xp_buy_cost)
+	await _press(hub, "BuyXP")
+	assert_int(run.gold).is_equal(0)
+	assert_int(run.level).is_equal(2)  # the first purchase is exactly the XP of level 1
+	var shop := (hub as RunTeamHub)._modal
+	assert_str((_control(shop, "LevelText") as Label).text).contains("Level 2")
+	assert_str((_control(shop, "TeamCount") as Label).text).is_equal("Team 1/%d" % config.team_limits[1])
+	assert_bool((_control(hub, "BuyXP") as Button).disabled).is_true()  # no gold left
+	assert_object(_focused()).is_not_null()
+	_key(KEY_ESCAPE)
+	await _frames()
+	run.gold = 100000
+	run.level = run.max_level()
+	(_control(hub, "ShopButton") as Button).grab_focus()
+	_key(KEY_ENTER)
+	await _frames(4)
+	assert_bool((_control(hub, "BuyXP") as Button).disabled).is_true()
+	assert_str((_control(hub, "BuyXP") as Button).text).contains("Highest")
+
+
+func test_the_item_shop_sells_the_two_bonus_team_slots() -> void:
+	var run := _run(config.bonus_team_slot_price * 3)
+	run.enter_item_shop()
+	var shop := await _open("res://game/run_ui/item_shop_screen.tscn")
+	for n: int in [1, 2]:
+		assert_bool(_walk_to(shop, "BonusSlot")).is_true()
+		await _press(shop, "BonusSlot")
+		assert_int(run.bonus_team_slots).is_equal(n)
+	assert_int(run.gold).is_equal(config.bonus_team_slot_price)
+	assert_bool((_control(shop, "BonusSlot") as Button).disabled).is_true()
+
+
 func test_a_shop_with_no_gold_dims_the_cards_and_back_closes_it() -> void:
 	_run(0)
 	var hub := await _open(HUB)

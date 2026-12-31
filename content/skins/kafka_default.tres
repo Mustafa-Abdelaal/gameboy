@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/kafka_weapon/kafka_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/kafka_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/kafka_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/kafka_ultimate.tres" id="tl_ultimate"]
 
 [resource]
 script = ExtResource("script")
@@ -36,6 +37,9 @@ move_anims = {
 &"kafka_assist": [&"imported/Ani_MazeSkill01"],
 &"kafka_signature": [&"imported/Ani_Skill02"],
 &"kafka_support": [&"imported/Ani_Skill01_Ready"]
+}
+timelines = {
+&"kafka_ultimate": ExtResource("tl_ultimate")
 }
 weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.0008, 0.02, 0.0781)

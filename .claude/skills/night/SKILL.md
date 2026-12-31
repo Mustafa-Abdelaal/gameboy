@@ -108,6 +108,7 @@ Run helpers in the background. Don't poll; you are woken when one ends.
   `/proc/pressure/memory` is above 10, hand out no new animation or model item until both are quiet again, and go on with light work.
 - Heavy programs (Godot, Blender, films, tests) only through `tools/heavy.sh`. Exit 75: busy, try later. Exit 76: the watchdog stopped the
   job because memory ran low; run it again later, alone. Exit 124: a film ran too long; find out why first.
+  Exit 77: refused, a full check may not start in a helper's folder; run only the changed tests there, and the full check in the main folder.
 - The queue is the memory: update and commit it at every change. After a crash, `/night` again carries on from it.
 - Nothing you need later stays only in the session's temporary folder.
 

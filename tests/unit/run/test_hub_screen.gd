@@ -101,6 +101,7 @@ func _squad_run(full_front := false) -> RunState:
 	var heroes: Array[CharacterData] = []
 	for row in config.characters:
 		heroes.append(row.character)
+	run.level = 7  # tune-ok: room for the moves
 	run.team.board.slots.fill(null)
 	run.team.bench.slots.fill(null)
 	for i in (config.front_size if full_front else 1):
@@ -290,11 +291,52 @@ func test_only_nodes_you_can_fight_take_the_highlight_and_none_overlap() -> void
 		rects.append(button.get_global_rect())
 
 
+func test_every_place_of_the_board_takes_the_highlight() -> void:
+	var run := _squad_run(true)
+	var hub := await _hub(run)
+	(_control(hub, "Bench_0") as Control).grab_focus()
+	for i in run.team.board.slots.size():
+		assert_bool(_walk_to(hub, "Tile_%d" % i)).override_failure_message("tile %d" % i).is_true()
+
+
+func test_the_hub_shows_the_level_and_refuses_one_hero_too_many() -> void:
+	var run := _squad_run(true)
+	run.level = 2
+	var hub := await _hub(run)
+	assert_str((_control(hub, "LevelText") as Label).text).contains("Level 2")
+	assert_str((_control(hub, "TeamCount") as Label).text).is_equal("Team 4/4")
+	hub._on_slot(RunTeam.Place.BENCH, 0)
+	assert_bool(hub._board._valid.has(config.front_size)).is_false()
+	assert_bool(hub._board._valid.has(0)).is_true()  # swapping is fine
+	hub._on_slot(RunTeam.Place.BOARD, config.front_size)
+	assert_object(run.team.board.slots[config.front_size]).is_null()
+	assert_str(hub._message.text).contains("Team full: 4 of 4")
+
+
+func test_the_hub_says_why_a_fight_without_a_front_row_cannot_start() -> void:
+	var run := _squad_run()
+	for node in run.available_nodes():
+		node.kind = RunNode.Kind.EASY_FIGHT
+	var hub := await _hub(run)
+	run.move_hero(RunTeam.Place.BOARD, 0, RunTeam.Place.BENCH, 5)
+	hub._after_change()
+	hub._on_node_chosen(run.available_nodes()[0].id)
+	assert_bool(run.is_open()).is_false()
+	assert_str(hub._message.text).contains("front row")
+
+
 func test_the_board_and_the_panel_fit_the_screen() -> void:
 	for window: Vector2 in [Vector2(1920, 1080), Vector2(1280, 720)]:  # tune-ok: the two checked sizes
 		var run := _squad_run(true)
+		run.level = run.max_level()
 		for i in run.team.board.slots.size():
 			run.team.board.slots[i] = OwnedHero.make(config.roster[i])
+		for i in run.team.bench.slots.size():
+			run.team.bench.slots[i] = OwnedHero.make(config.roster[i])
+		var by_name := config.roster.duplicate()  # the longest names side by side, the widest tags there can be
+		by_name.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.display_name.length() > b.display_name.length())
+		for i in run.team.board.front_size:
+			run.team.board.slots[i] = OwnedHero.make(by_name[i])
 		RunSession.state = run
 		var view: SubViewport = auto_free(SubViewport.new())
 		var base := Vector2(1920, 1080)  # tune-ok: the design size
@@ -338,7 +380,7 @@ func _check_layout(hub: RunTeamHub, run: RunState, at: String) -> void:
 		assert_bool(inner.position.x >= left and inner.end.x <= right + 1.0).override_failure_message("%s panel %s outside %s..%s" % [at, inner, left, right]).is_true()
 	# The shape is drawn inside the panel's rect, so the Sell button only has to stay out of the rect.
 	assert_bool(_control(hub, "Sell").get_global_rect().intersects(rect)).override_failure_message("%s Sell under the panel" % at).is_false()
-	assert_bool(screen.grow(1.0).encloses(_control(hub, "Bench_9").get_global_rect())).is_true()
+	assert_bool(screen.grow(1.0).encloses(_control(hub, "Bench_%d" % (run.team.bench.slots.size() - 1)).get_global_rect())).is_true()
 
 
 func test_the_panel_goes_back_to_the_picked_hero_and_says_so() -> void:
@@ -350,3 +392,119 @@ func test_the_panel_goes_back_to_the_picked_hero_and_says_so() -> void:
 	assert_str((hub.find_child("PickState", true, false) as Label).text).contains("Looking only")
 	hub._look(RunTeam.Place.BOARD, -1)
 	assert_str((hub.find_child("PickState", true, false) as Label).text).is_equal("Picked up")
+
+
+# --- selling ---
+
+func test_a_hero_dropped_on_the_shop_is_only_sold_after_a_yes() -> void:
+	var run := _squad_run()
+	var hub := await _hub(run)
+	var hero := run.team.bench.slots[0]
+	var gold := run.gold
+	await _drag(_middle(_control(hub, "Bench_0")), _middle(_control(hub, "ShopButton")))
+	await _frames(3)
+	assert_object(hub._sell_modal).is_not_null()
+	assert_str((_control(hub, "ShopButton") as Button).text).is_equal("Shop")
+	assert_object(run.team.bench.slots[0]).is_same(hero)
+	assert_str(str(get_viewport().gui_get_focus_owner().name)).is_equal("Close")  # Keep has the highlight
+	_key(KEY_ENTER)
+	await _frames(3)
+	assert_object(hub._sell_modal).is_null()
+	assert_object(run.team.bench.slots[0]).is_same(hero)
+	assert_int(run.gold).is_equal(gold)
+	await _drag(_middle(_control(hub, "Bench_0")), _middle(_control(hub, "ShopButton")))
+	await _frames(3)
+	(_control(hub, "ConfirmSell") as Button).pressed.emit()
+	await _frames(3)
+	assert_object(run.team.bench.slots[0]).is_null()
+	assert_int(run.gold).is_equal(gold + run.sell_value(hero))
+
+
+func test_the_sell_key_does_nothing_while_a_hero_is_being_dragged() -> void:
+	var run := _squad_run()
+	var hub := await _hub(run)
+	var hero := run.team.bench.slots[0]
+	var gold := run.gold
+	var from := _middle(_control(hub, "Bench_0"))
+	_mouse(from, true)
+	for step in 3:
+		var event := InputEventMouseMotion.new()
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT
+		event.relative = Vector2(0, -20)
+		event.position = from + event.relative * (step + 1)
+		event.global_position = event.position
+		get_viewport().push_input(event, true)
+	assert_bool(get_viewport().gui_is_dragging()).is_true()
+	_key(KEY_BACKSPACE)
+	await _frames(3)
+	assert_object(hub._sell_modal).is_null()
+	_mouse(Vector2(2, 2), false)
+	await _frames(3)
+	assert_object(hub._sell_modal).is_null()
+	hub._on_sell()  # nothing is picked any more: a late yes sells nothing
+	assert_object(run.team.bench.slots[0]).is_same(hero)
+	assert_int(run.gold).is_equal(gold)
+
+
+func test_the_sell_key_asks_and_only_a_second_other_press_sells() -> void:
+	for on_pad: bool in [false, true]:
+		var run := _squad_run(true)
+		var hub := await _hub(run)
+		var ask := func() -> void: _pad(JOY_BUTTON_X) if on_pad else _key(KEY_BACKSPACE)
+		var hero := run.team.board.slots[1]
+		var gold := run.gold
+		_control(hub, "Tile_1").grab_focus()
+		ask.call()
+		await _frames(3)
+		assert_object(hub._sell_modal).is_not_null()
+		ask.call()  # the same key again does nothing
+		await _frames(3)
+		assert_object(run.team.board.slots[1]).is_same(hero)
+		if on_pad:
+			_pad(JOY_BUTTON_B)
+		else:
+			_key(KEY_ESCAPE)
+		await _frames(3)
+		assert_object(hub._sell_modal).is_null()
+		assert_str(str(get_viewport().gui_get_focus_owner().name)).is_equal("Tile_1")
+		ask.call()
+		await _frames(3)
+		_key(KEY_RIGHT)
+		assert_str(str(get_viewport().gui_get_focus_owner().name)).is_equal("ConfirmSell")
+		if on_pad:
+			_pad(JOY_BUTTON_A)
+		else:
+			_key(KEY_ENTER)
+		await _frames(3)
+		assert_object(run.team.board.slots[1]).is_null()
+		assert_int(run.gold).is_equal(gold + run.sell_value(hero))
+		hub.queue_free()
+		await _frames()
+
+
+func test_the_last_hero_and_an_empty_place_are_never_offered_for_sale() -> void:
+	var run := _squad_run()
+	run.team.bench.slots[0] = null
+	var hub := await _hub(run)
+	for spot in ["Tile_0", "Bench_0"]:
+		_control(hub, spot).grab_focus()
+		_key(KEY_BACKSPACE)
+		await _frames(3)
+		assert_object(hub._sell_modal).is_null()
+	assert_int(run.all_heroes().size()).is_equal(1)
+
+
+func test_a_message_covers_no_name_tag_and_no_button() -> void:
+	var run := _squad_run(true)
+	for i in run.team.board.slots.size():
+		run.team.board.slots[i] = OwnedHero.make(config.roster[i])
+	var hub := await _hub(run)
+	for text in ["Merged! Raiden Mei is now ●●●●", RunTeamHub.CANNOT_GO, "Sold for 27 gold"]:
+		hub._flash(text)
+		await _frames()
+		var over := hub._message.get_global_rect()
+		for i in run.team.board.slots.size():
+			var tag := (hub._board.find_child("Tag_%d" % i, true, false) as Control).get_global_rect()
+			assert_bool(over.intersects(tag)).override_failure_message("%s on tag %d" % [text, i]).is_false()
+		assert_bool(over.intersects(_control(hub, "Sell").get_global_rect())).override_failure_message(text).is_false()
+		assert_bool(over.intersects(_control(hub, "Bench_0").get_global_rect().grow(-2.0))).override_failure_message("%s %s" % [text, over]).is_false()

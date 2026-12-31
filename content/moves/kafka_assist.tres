@@ -14,7 +14,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"kafka_assist"
-display_name = "Chip Shot"
+display_name = "Web Shot"
 description = "A small hit on one enemy."
 kind = 4
 skill_point_change = 0

@@ -5,12 +5,17 @@ extends SceneTree
 ## Characters whose skin or model is missing are skipped with a note, never an error.
 ## `--looks` instead renders assets/icons/skins/<skin_id>.png for every look of the heroes with more
 ## than one (set it as that skin's `portrait`); ids after it narrow it to those heroes.
+## `--enemies <ids>` renders assets/icons/enemies/<enemy_id>.png instead: the face in the turn order
+## (set it as the `portrait` of that enemy's skin).
+## Every picture shows the look's idle (standing) pose. A look without an idle clip gets no picture,
+## because its model would stand with the arms straight out.
 ## `--banner <ids>` renders each hero's full figure into assets/ui/<id>_banner.png (768x1024), the
 ## team banner's picture for a hero without an ultimate splash. `--out=<folder>` writes them there instead.
 ## `--view=<share>` and `--center=<share>` (of the head's height) crop tighter than PreviewStage does.
 ## `--headroom=<share>` (of the picture) moves a banner's frame up, for a head that leaves the picture.
 
 const CHARACTER_DIR := "res://content/characters/"
+const ENEMY_DIR := "res://content/enemies/"
 const OUT_DIR := "res://assets/icons/"
 const SIDE := 256
 const FRAMES := 6
@@ -53,6 +58,18 @@ func _run() -> void:
 	if _banner:
 		only.remove_at(only.find("--banner"))
 	var made := 0
+	if only.has("--enemies"):
+		only.remove_at(only.find("--enemies"))
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR + "enemies/"))
+		for id in only:
+			if id.begins_with("--"):  # the capture route adds its own
+				continue
+			var enemy := load(ENEMY_DIR + id + ".tres") as EnemyData
+			if enemy != null and await _render(enemy.skin, "enemies/%s" % id):
+				made += 1
+		print("make_icons: %d enemy icon(s)" % made)
+		quit(0)
+		return
 	for file in DirAccess.get_files_at(CHARACTER_DIR):
 		if not file.ends_with(".tres"):
 			continue
@@ -90,6 +107,10 @@ func _render(written: SkinData, id: String) -> bool:
 	stage.head_center_share = _center
 	if not stage.setup(skin, not _banner, false):
 		print("make_icons: %s model did not load, skipped" % id)
+		viewport.queue_free()
+		return false
+	if not stage.has_pose:
+		printerr("make_icons: %s has no idle clip, skipped (it would show the arms straight out)" % id)
 		viewport.queue_free()
 		return false
 	if _banner and _headroom > 0.0:
