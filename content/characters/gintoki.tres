@@ -22,7 +22,6 @@ max_hp = 900
 attack = 150
 defense = 55
 speed = 100
-pending_roster = true
 max_energy = 120
 basic = ExtResource("basic")
 light = ExtResource("light")

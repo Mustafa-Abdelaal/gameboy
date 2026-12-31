@@ -21,7 +21,6 @@ combat_class = &"shielder"
 combat_type = &"physical"
 tags = Array[StringName]([&"servant"])
 weapon_class = &"shield_spear"
-pending_roster = true
 display_name = "Mash"
 description = "A shield bearer who takes the hits and keeps the squad behind her safe."
 max_hp = 1300

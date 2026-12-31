@@ -22,8 +22,12 @@
   already a job in the queue.
 - **Options and pause look finished:** Options has four pages (picture, sound, comfort, controls). Pausing shows your squad with their
   health and makes the music quieter and duller, as if heard through a wall. Checked at 1280x720; the full-size film never finished.
-- **Only real heroes in the run:** Welt, Archer, Saber, Mydei and Kiana. The ten made-up heroes are out. Alice, Madara and the other
-  hidden heroes are being added now. An old saved run that holds a made-up hero is thrown away when the game loads.
+- **Only real heroes in the run, 16 of them, each with their own weapon:** Archer, Mydei, Saber, Welt, Kiana, Alice, Madara, Phainon,
+  Raiden Mei, Gilgamesh, Gintoki, Jotaro, Kenshiro, Mash, Shirou and Sonic. The ten made-up heroes are out. Kenshiro, Sonic and Kiana
+  have no animation of their own for their weapon's special move yet. An old saved run that holds a made-up hero is thrown away when the game loads.
+- **A way to bring in Genshin Impact heroes:** nine of Raiden Shogun's own animations are out of the game files (standing, three normal
+  attacks, charged attack, skill and burst). She can't move in our game yet: turning those files into our format is the next step.
+- **Sheets of still pictures work again.** The tool that guards against heavy films took them for films and refused them.
 
 ## 3. Not good enough yet
 
@@ -43,6 +47,14 @@ Nothing yet.
    his bent-forward pose with the head thrust out is not confirmed. If they open well, the same site has Gojo, DIO, Sonic and 17 Naruto
    characters. All finds per hero: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\mod_scout\index.html`. Without the download,
    Madara's light attack keeps its hand-made movement until the Naruto Storm files we have are searched for it.
+
+3. **Can you download a pistol for Kiana?** (about 3 minutes) Her own game files hold no weapons, and every good pistol sits behind a
+   Sketchfab login. Save it to `F:\Projects\gameboy\inbox\kiana\weapons\`. My pick is the first:
+   - https://sketchfab.com/3d-models/none-7c3ffc96d6a7495c92df687a6c023c95 : a real Honkai Impact 3rd design ("Tranquil Arias / Rhapsody").
+     I haven't checked which outfit it belongs to, and it doesn't look like the guns in our reference picture.
+   - https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 : a plain pistol.
+
+   Without the download she keeps the stand-in pistol. Her greatsword is being made in Blender now.
 
 ## 5. Lines about to run dry
 
