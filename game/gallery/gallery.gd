@@ -48,7 +48,6 @@ var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
 @onready var _weapon_owner: Label = %WeaponOwner
 @onready var _weapon_panel: CharacterPanel = %WeaponPanel
 @onready var _chips: FilterChips = %FilterChips
-@onready var _chip_name: Label = %FilterName
 @onready var _hints: KeyHints = %KeyHints
 @onready var _hero_keys := _hints.keyboard_text
 @onready var _hero_pad := _hints.gamepad_text
@@ -70,14 +69,13 @@ func _ready() -> void:
 	_hub.play_music(&"menu_loop")
 	for res in Content.registry.all_of(&"CharacterData"):
 		_all.append(res as CharacterData)
-	var shown: Array[CharacterData] = _all
-	if not AnimationMapStore.developer_mode():
-		shown = _all.filter(func(h: CharacterData) -> bool: return RosterGrid.is_finished(h))
+	var shown := RosterGrid.offered(_all)
 	_roster.set_heroes(shown)
 	_heroes = _roster.heroes()
 	_chips.setup(shown)
 	_chips.picked.connect(_on_filter)
-	_chips.named.connect(_on_chip_named)
+	_chips.named.connect(func(_id: StringName) -> void: _hover_sound())
+	_chips.toggled_sheet.connect(func(open: bool) -> void: _sfx(&"ui_click" if open else &"ui_back"))
 	_weapon_grid.columns = WEAPON_COLUMNS
 	for gap in ["h_separation", "v_separation"]:
 		_weapon_grid.add_theme_constant_override(gap, _config.tile_gap)
@@ -111,7 +109,6 @@ func _ready() -> void:
 	for button: Button in [_back, _characters_tab, _weapons_tab]:
 		button.focus_entered.connect(_hover_sound)
 	_link_focus()
-	_show_filter_name(_chips.active)
 	_show_tab("--gallerytab=weapons" in OS.get_cmdline_user_args())  # screenshots: open on the Weapons tab
 	if _roster.tile(standing) != null and not _weapons_open:  # the hero who stands in the place stays
 		_quiet = true
@@ -120,7 +117,7 @@ func _ready() -> void:
 		if arg.begins_with(HOVER_ARG):
 			_roster.focus_hero(StringName(arg.trim_prefix(HOVER_ARG)))
 	UiDrift.arrive([$Title, _back, _characters_tab, _weapons_tab, _roster, _weapon_scroll],
-			[_chips, _chip_name, _shelf_name, _weapon_panel], [_hints],
+			[_chips, _shelf_name, _weapon_panel], [_hints],
 			Vector2(UiStyle.get_style().enter_slide, 0.0))
 	for i in _heroes.size():
 		UiFx.pop_in(_roster.tile(_heroes[i].id), minf(i * _config.pop_stagger, _config.pop_total))
@@ -149,7 +146,6 @@ func _show_tab(weapons: bool) -> void:
 		_show_hero_hints()
 	var filters := not weapons and not _chips.chips().is_empty()
 	_chips.visible = filters
-	_chip_name.visible = filters
 	$GhostWord.visible = weapons  # on the heroes' shelf the name stands at the right
 	_place.go_to(&"page" if weapons else &"pick", _view.place_index)
 	if weapons:
@@ -259,7 +255,7 @@ func open_page(part := HeroPage.Part.OVERVIEW) -> void:
 	if _weapons_open or _page.visible or _shown == null:
 		return
 	_sfx(&"ui_click")
-	for control: Control in [_characters_tab, _weapons_tab, _chips, _chip_name, _shelf_name, $Title]:
+	for control: Control in [_characters_tab, _weapons_tab, _chips, _shelf_name, $Title]:
 		control.visible = false
 	_leaving = _roster.create_tween()
 	_leaving.tween_property(_roster, "modulate:a", 0.0, _collection.grid_leave_time)
@@ -281,7 +277,6 @@ func close_page() -> void:
 	for control: Control in [_characters_tab, _weapons_tab, _shelf_name, $Title, _roster]:
 		control.visible = true
 	_chips.visible = not _chips.chips().is_empty()
-	_chip_name.visible = _chips.visible
 	_roster.create_tween().tween_property(_roster, "modulate:a", 1.0, _collection.fade_time)
 	_back.text = "< Menu"
 	_back.focus_neighbor_right = _characters_tab.get_path()
@@ -319,15 +314,15 @@ func _on_hero_clicked(event: InputEvent) -> void:
 ## Where "back to the grid" leads from the side buttons, the tabs and the chips.
 func _link_tile(hero: CharacterData) -> void:
 	var tile := _roster.tile(hero.id).get_path()
-	for chip in _chips.chips():
-		chip.focus_neighbor_bottom = tile
+	_chips.link_below(_roster.tile(hero.id))
 	for button: Button in [_back, _characters_tab, _weapons_tab]:
 		button.focus_neighbor_bottom = tile
 
 
 func _link_focus() -> void:
-	var first_chip: Control = _chips.chips()[0] if _chips.visible else _weapons_tab
-	_chips.link(_weapons_tab, _chips.chips().back() if _chips.visible else _weapons_tab)
+	var first_chip: Control = _chips.button() if _chips.visible else _weapons_tab
+	if _chips.visible:
+		_chips.link(_weapons_tab, _chips.button())
 	_back.focus_neighbor_right = _characters_tab.get_path()
 	_characters_tab.focus_neighbor_left = _back.get_path()
 	_characters_tab.focus_neighbor_right = _weapons_tab.get_path()
@@ -337,24 +332,14 @@ func _link_focus() -> void:
 
 func _on_edge_left(side: Side) -> void:
 	if side == SIDE_TOP:
-		(_chips.chip(_chips.active) if _chips.visible else _characters_tab).grab_focus()
+		(_chips.button() if _chips.visible else _characters_tab).grab_focus()
 
 
 func _on_filter(id: StringName) -> void:
 	_sfx(&"ui_click")
 	_roster.set_filter(id)
-	_show_filter_name(id)
 	var shown := _roster.shown_heroes()
 	_link_tile(_shown if shown.has(_shown) else shown[0])
-
-
-func _on_chip_named(id: StringName) -> void:
-	_show_filter_name(id)
-	_hover_sound()
-
-
-func _show_filter_name(id: StringName) -> void:
-	_chip_name.text = "All heroes" if id == &"" else AttributeIcons.get_icons().name_of(id)
 
 
 func _sfx(key: StringName) -> void:
@@ -414,6 +399,8 @@ func _input(event: InputEvent) -> void:
 		_step(WASD[code])
 	elif key != null and key.echo:
 		return
+	elif code == KEY_T:
+		_chips.toggle()
 	elif code == KEY_F or button == JOY_BUTTON_Y:
 		_open_looks()
 	elif code == KEY_Q or button == JOY_BUTTON_LEFT_SHOULDER:

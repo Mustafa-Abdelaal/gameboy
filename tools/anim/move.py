@@ -285,6 +285,8 @@ def joints(cid, name, lib, spans, problems):
         ours = [r for r in f["ranges"] if not any(a - 0.005 <= r[0] and r[1] <= b + 1 / move_checks.F for a, b in real)]
         broken = any(r[2] > f["broken"] for r in ours)
         fix = "turn that bone less at that moment." if ours else "it is inside a real clip as made; change it only if the pictures look wrong."
+        if clip_check.inside(f):
+            broken, fix = False, "move that arm out of the body at that moment (a warning for now)."
         problems.append(("FAIL" if broken else "WARN", "%s.  Fix: %s" % (clip_check.line(f), fix)))
 
 

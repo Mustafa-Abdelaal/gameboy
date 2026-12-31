@@ -46,6 +46,13 @@ class Verdicts(unittest.TestCase):
         self.assertEqual([(r[0], r[1]) for r in rows], [("FAIL", "joints custom/Played"), ("WARN", "joints, clips not played")])
         self.assertIn("right elbow bent the wrong way 40 deg (limit 12) at 0.50s", rows[0][2])
 
+    def test_something_inside_the_body_only_warns_in_the_ready_check(self):
+        sunk = {"check": "inside", "joint": "left hand in the hips or skirt", "level": "FAIL", "value": 9.0, "limit": 3.0,
+                "broken": 6.0, "time": 0.5, "ranges": [[0.3, 0.7, 9.0]]}
+        rows = clip_check.ready_rows("nobody", {"custom/Mine"}, [{"clip": "custom/Mine", "length": 1.0, "faults": [sunk]}])
+        self.assertEqual([(r[0], r[1]) for r in rows], [("PASS", "joint limits"), ("WARN", "inside body custom/Mine")])
+        self.assertIn("left hand in the hips or skirt 9 cm deep (limit 3) at 0.50s", rows[1][2])
+
     def test_a_run_that_did_not_finish_is_not_a_pass(self):
         self.assertIsNone(clip_check.parse("SCRIPT ERROR: x\nCC_DONE 0")[0])
         self.assertIsNone(clip_check.parse("nothing")[0])

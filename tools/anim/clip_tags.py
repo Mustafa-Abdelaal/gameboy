@@ -16,6 +16,39 @@ NAMES = [("walk", r"walk(?!ie|.*stop)|crouch_fwd"), ("dash", r"fastrun(?!stop|_t
 FREE = {"walk", "run", "dash", "start", "stop", "walk_stop", "turn", "launch", "get_up", "hit", "fall", "jump"}      # the hands do nothing a weapon would change
 
 
+KINDS = ("punch", "kick", "sword", "cast", "bow", "run", "hurt", "idle", "death", "other")
+# Tried in this order on the clip name alone, so "Hit_L" is a reaction before anything else looks at it.
+KIND_NAMES = (
+    ("death", r"\bdie\b|death|defeat|dying|\bdead\b"),
+    ("hurt", r"\bhit\b(?! combo)|hit react|be ?hit|hurt|\bstun|react|stagger|knock|smashed|\bdamage|\bdmg"),
+    ("idle", r"stand ?by|idle|waiting|stance|\bready\b|breathing"),
+    ("run", r"run|walk|sprint|\bdash|\bdsh|\bjog"),
+    ("bow", r"\bbow\b|arrow|shoot"),
+    ("kick", r"kick|chapa|giratoria|roundhouse"),
+    ("punch", r"punch|\bhook|\bjab|upper ?cut|fist|elbow"),
+    ("sword", r"sword|slash|blade|katana|iaido|\bstab|sheath|\bdraw"),
+    ("cast", r"\bcast|magic|spell|summon|\bbuff"),
+)
+ATTACK = r"attack|skill|\batk|combo|ultra|\bult\b"
+HELD_KIND = {"one_hand": "sword", "two_hand": "sword", "big": "sword", "bare": "punch", "caster": "cast", "bow": "bow"}
+
+
+def name_words(name):
+    """"Ani_Skill01_HitL" -> "ani skill 01 hit l": a clip name as separate small words."""
+    s = re.sub(r"([a-z])([A-Z])", r"\1 \2", name)
+    s = re.sub(r"([A-Za-z])(\d)", r"\1 \2", s)
+    return re.sub(r"[^A-Za-z0-9]+", " ", s).strip().lower()
+
+
+def kind(name, held=None):
+    """What a clip most likely is, guessed from its name. held: what the hero holds, which only decides for a plain attack or skill."""
+    words = name_words(name)
+    for k, rx in KIND_NAMES:
+        if re.search(rx, words):
+            return k
+    return HELD_KIND.get(held, "other") if re.search(ATTACK, words) else "other"
+
+
 def tags(e):
     """The kinds one index entry belongs to, most telling first."""
     name = e["id"].split("/")[-1].lower(); out = [t for t, rx in NAMES if re.search(rx, name)]

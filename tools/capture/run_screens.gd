@@ -11,6 +11,7 @@ const SETTLE := 60  # frames: a sweep between screens, the cards flying in
 
 var _out := ""
 var _walk := false
+var _ends := false
 var _frame := 0
 var _saving: Array[int] = []
 var _session: GDScript
@@ -20,6 +21,8 @@ func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			_out = arg.substr(6)
+		elif arg.begins_with("--ends"):
+			_ends = true
 		elif arg.begins_with("--walk"):
 			_walk = true
 	_trace("start")
@@ -40,11 +43,14 @@ func _run() -> void:
 	var store: GDScript = load("res://game/run/save_store.gd")
 	store.set("path_override", "user://run_screens_tmp.cfg")
 	DirAccess.remove_absolute("user://run_screens_tmp.cfg")
+	DirAccess.remove_absolute("user://run_screens_tmp_profile.json")  # the last squad and wins of an earlier run
 	_trace("store ready")
 	_session = load("res://game/run_ui/run_session.gd")
 	_trace("session loaded")
 	await process_frame
-	if _walk:
+	if _ends:
+		await _end_stills()
+	elif _walk:
 		await _film_walk()
 	else:
 		await _stills()
@@ -128,6 +134,30 @@ func _stills() -> void:
 	_state().nodes_cleared = _state().map.nodes.size()
 	await _open("res://game/run_ui/run_over.tscn")
 	await _still("19_run_won")
+
+
+## Only what follows a fight: a reward node, then a run won (15 heroes, the boss's drop) and a run lost.
+func _end_stills() -> void:
+	_session.call("start_demo", 10)
+	_session.call("give_demo_weapons")
+	_state().leave_item_shop()
+	_reward_node()
+	await _open("res://game/run_ui/run_reward.tscn")
+	await _still("01_reward")
+	_state().leave_item_shop()
+	_state().won = true
+	_state().nodes_cleared = _state().map.layers.size()
+	_state().call("_drop_weapons")
+	_state().last_fight_gold = 50
+	_state().gold += 50
+	await _open("res://game/run_ui/run_over.tscn")
+	await _still("02_won")
+	_session.call("clear")
+	_session.call("start_demo", 5)
+	_state().over = true
+	_state().nodes_cleared = 3
+	await _open("res://game/run_ui/run_over.tscn")
+	await _still("03_lost")
 
 
 func _film_walk() -> void:

@@ -1,0 +1,41 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 06:42:54",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/aml_elite01/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 08:49:05",
+      "seconds": 24.5,
+      "outputs": [
+        "pipeline/aml_elite01/work/inspect.json",
+        "pipeline/aml_elite01/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 08:49:07",
+      "seconds": 2.1,
+      "outputs": [
+        "pipeline/aml_elite01/work/aml_elite01_rigged.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 08:50:48",
+      "seconds": 100.2,
+      "outputs": [
+        "assets/characters/aml_elite01/aml_elite01.glb",
+        "assets/characters/aml_elite01/aml_elite01.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 08:51:58",
+      "seconds": 0.0,
+      "outputs": [
+        "assets/characters/aml_elite01/aml_elite01_model.tscn"
+      ]
+    }
+  }
+}

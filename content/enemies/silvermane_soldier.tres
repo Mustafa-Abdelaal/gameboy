@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://content/skins/silvermane_soldier_default.tres" id="sk"]
+[ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
+[ext_resource type="Resource" path="res://content/moves/silvermane_soldier_basic.tres" id="mv_basic"]
+[ext_resource type="Resource" path="res://content/moves/silvermane_soldier_heavy.tres" id="mv_heavy"]
+[ext_resource type="Resource" path="res://content/moves/silvermane_soldier_special.tres" id="mv_special"]
+
+[sub_resource type="Resource" id="row_basic"]
+script = ExtResource("er")
+move = ExtResource("mv_basic")
+weight = 3.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_heavy"]
+script = ExtResource("er")
+move = ExtResource("mv_heavy")
+weight = 2.0
+target_rule = 0
+
+[sub_resource type="Resource" id="row_special"]
+script = ExtResource("er")
+move = ExtResource("mv_special")
+weight = 1.5
+target_rule = 0
+
+[resource]
+script = ExtResource("1")
+id = &"silvermane_soldier"
+weaknesses = Array[StringName]([&"lightning", &"arcane", &"cosmic"])
+combat_class = &"shielder"
+combat_type = &"physical"
+display_name = "Silvermane Soldier"
+max_hp = 900
+shield_layers = 3
+attack = 110
+defense = 80
+speed = 80
+flat_damage_cut = 25
+moves = Array[ExtResource("er")]([SubResource("row_basic"), SubResource("row_heavy"), SubResource("row_special")])
+skin = ExtResource("sk")

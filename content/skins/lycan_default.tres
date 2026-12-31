@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/lycan/lycan_model.tscn" id="m"]
+
+[resource]
+script = ExtResource("script")
+id = &"lycan_default"
+display_name = "Borisin Hunter"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill02"
+anim_hit = &"imported/Ani_Hit_HF"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Appear",
+&"light_hit": &"imported/Ani_Hit_HF",
+&"heavy_hit": &"imported/Ani_Hit_HB",
+&"stagger_start": &"imported/Ani_Break_Occur",
+&"stagger_loop": &"imported/Ani_Break_Loop",
+&"stagger_recover": &"imported/Ani_Break_Recover",
+&"defeat_heavy": &"imported/Ani_Die_Fly"
+}
+move_anims = {
+&"lycan_basic": [&"imported/Ani_Skill01"],
+&"lycan_light": [&"imported/Ani_Skill01"],
+&"lycan_heavy": [&"imported/Ani_Skill02"],
+&"lycan_special": [&"imported/Ani_Skill02"],
+&"lycan_ultimate": [&"imported/Ani_Skill02"]
+}
+defeat_sound = &"m2_die"
+hurt_sound = &"minion02_hurt"
+hurt_heavy_sound = &"minion02_hurt_heavy"
+move_hit_sounds = {
+&"lycan_basic": &"m2_hit_slash",
+&"lycan_light": &"m2_hit_slash",
+&"lycan_heavy": &"m2_hit_rend",
+&"lycan_special": &"m2_hit_rend",
+&"lycan_ultimate": &"m2_hit_rend"
+}
