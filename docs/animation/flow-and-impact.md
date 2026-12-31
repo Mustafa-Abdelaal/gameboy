@@ -82,6 +82,12 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### In-between movement by code, tried on a plain punch on the test mannequin (31 December)
+- Easing into every key makes closely typed keys stop and go. Slow down only at a rest or a turning point; pass straight through the rest.
+- Same key poses, old way against `"motion": true` (`tools/anim/motion_demo.gd`): the wrist's way from wind-back to hit grew from 1.23 to 1.48 times the straight line, because it now goes round the shoulder. Still strips on Welt, made with the chest on time: the two look almost the same, only the arm between wind-up and hit takes another path; no film was looked at.
+- A word on a key shapes the change INTO it. `heavy` on the blow, `drift` on the wind-back before it, nothing on the keys in between.
+- A hand-set lateness per body part and this tool's `order_frames` do the same job: use one, never both.
+
 ### Archer, heavy: the close-up from Star Rail's own clip (31 December)
 
 - **Star Rail keeps a close-up as a clip of its own** (names ending in `_C01`, `_C02`: one clip a camera shot). Look for those before borrowing
