@@ -42,6 +42,7 @@ timelines = {
 }
 skirt_physics = ExtResource("cloth")
 moments = {
+&"ready": &"imported/Shared_mydei_victory",
 &"heavy_hit": &"imported/Shared_mydei_heavy_hit",
 &"stagger_start": &"imported/Shared_mydei_stagger_start",
 &"stagger_loop": &"imported/Shared_mydei_stagger_loop",

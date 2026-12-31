@@ -45,6 +45,11 @@ moments = {
 &"revive": &"imported/Ani_Revive",
 &"victory": &"imported/Adv_Ani_Idle_Show_01"
 }
+ready_poses = {
+&"welt_light": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"welt_heavy": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"welt_signature": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"]
+}
 move_anims = {
 &"welt_basic": [&"imported/Ani_Skill01"],
 &"welt_light": [&"imported/Ani_Skill02"],

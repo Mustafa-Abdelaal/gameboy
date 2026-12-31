@@ -94,7 +94,8 @@ static func _has_picture(hero: CharacterData) -> bool:
 
 
 static func _picture_path(hero: CharacterData) -> String:
-	return TeamSelectConfig.get_config().splash_path % hero.id
+	var still: String = TeamBannerConfig.get_config().still_path % hero.id
+	return still if ResourceLoader.exists(still) else TeamSelectConfig.get_config().splash_path % hero.id
 
 
 func _init() -> void:
@@ -142,14 +143,18 @@ func _process(delta: float) -> void:
 			strip.picture = _ready_files[strip.picture_path] as Texture2D
 	if _gone or _drawn < 2:  # the glass needs one drawn picture of the banner  # tune-ok
 		return
-	if _pressed and _reading != _path or _time >= _config.hold_time and not _is_waiting_for(_path):
+	if _pressed and _reading != _path or _time >= _config.hold_time and not _is_waiting_for(_path) \
+			or _time >= _config.wait_limit:
 		_go()
 
 
 func _go() -> void:
 	stop_reading()
 	if _reading != "":
-		return  # the battle's own loading must not run into it; next frame again
+		if _time < _config.wait_limit:
+			return  # the battle's own loading must not run into it; next frame again
+		push_warning("TeamBanner: gave up after %.1f s waiting for %s to be read; starting the battle anyway."
+				% [_time, _reading])
 	_gone = true
 	_held.assign(_ready_files.values())
 	_ready_files.clear()

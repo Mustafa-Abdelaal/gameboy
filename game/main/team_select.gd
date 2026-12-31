@@ -28,6 +28,12 @@ var _place: MenuPlace
 var _quiet := true  # focus set by the screen itself makes no sound
 var _leaving := false
 var _read_ahead_at := Timer.new()
+var _line_up := SquadLineUp.new()
+var _lined_up := false
+var _line_up_at := Timer.new()
+var _view_tween: Tween
+var _battle_home := Vector4.ZERO  # the "Battle" button's offsets in the pick view
+var _put_away: Array[Control] = []  # what the line-up hid
 ## The two ways out (tests replace them so no scene changes).
 var _cut_to := func(path: String) -> void: TeamBanner.open(self, path, RunSetup.squad, RunSetup.back_row + RunSetup.support)
 var _fade_to := func(path: String) -> void: UiNav.go(get_tree(), path)
@@ -55,9 +61,11 @@ func _ready() -> void:
 	_place = UiTheme.swap_place(self)
 	_view.place = _place
 	_view.place_index = MenuPlaceConfig.get_config().hero_place
-	_place.claim(self, &"pick", _view.place_index)
 	_view.swaps = true
 	_view.closeness = _config.stage_closeness
+	_line_up_at.one_shot = true
+	_line_up_at.timeout.connect(_open_line_up.bind(false))
+	add_child(_line_up_at)
 	_read_ahead_at.one_shot = true
 	_read_ahead_at.timeout.connect(_read_ahead)
 	add_child(_read_ahead_at)
@@ -75,6 +83,8 @@ func _ready() -> void:
 	var heroes: Array[CharacterData] = []
 	for res in registry.all_of(&"CharacterData"):
 		heroes.append(res as CharacterData)
+	if not AnimationMapStore.developer_mode():  # unfinished heroes stay out of the shop window
+		heroes = heroes.filter(RosterGrid.is_finished)
 	_roster.set_heroes(heroes)
 	_chips.setup(heroes)
 	_chips.picked.connect(_on_filter)
@@ -82,6 +92,20 @@ func _ready() -> void:
 	_build_places()
 	_hub.warm(PICK_SOUNDS)
 	_load_squad(registry)
+	if _front_full():
+		_view.place_index = 0
+		_place.claim(self, &"line_up", _view.place_index)
+	else:
+		_view.place_index = maxi(_target(), 0)
+		_place.claim(self, &"pick", _view.place_index)
+		_place.solo(_view.place_index)
+	_view.model_shown.connect(_on_model_shown)
+	add_child(_line_up)
+	move_child(_line_up, _view.get_index() + 1)
+	_line_up.setup(_place, _front_size)
+	_line_up.chosen.connect(_swap_hero)
+	_line_up.moved.connect(_hover_sound)
+	_battle_home = Vector4(_battle.offset_left, _battle.offset_top, _battle.offset_right, _battle.offset_bottom)
 	_info.details_host = %DetailsArea
 	_add_subtitles()
 	_roster.highlighted.connect(_on_highlighted)
@@ -92,6 +116,9 @@ func _ready() -> void:
 	_info.details_opened.connect(func() -> void: UiFx.panel_in(_info.details()))
 	_info.details_closed.connect(_sfx.bind(&"ui_back"))
 	_start.pressed.connect(_on_start)
+	_start.draw.connect(_draw_start)
+	_start.focus_entered.connect(_grow_start.bind(true))
+	_start.focus_exited.connect(_grow_start.bind(false))
 	_back.pressed.connect(_leave)
 	_looks.pressed.connect(_open_looks)
 	_battle.pressed.connect(_switch_battle)
@@ -102,10 +129,10 @@ func _ready() -> void:
 	_show_filter_name(_chips.active)
 	_refresh()
 	_focus_first()
-	for i in _roster.heroes().size():
-		UiFx.pop_in(_roster.tile(_roster.heroes()[i].id), minf(i * _config.pop_stagger, _config.pop_total))
 	UiDrift.arrive([$Title, _back, _roster], [_chips, _chip_name, _battle, _info, _looks, $Places, _start],
 			[_hints], Vector2(UiStyle.get_style().enter_slide, 0.0))
+	if _front_full():
+		_open_line_up(true)
 	_quiet = false
 
 
@@ -149,7 +176,8 @@ func _load_squad(registry: ContentRegistry) -> void:
 		var at := from
 		for id in groups[group]:
 			var hero := registry.character(StringName(id))
-			if at < from + sizes[group] and hero != null and not _slots.has(hero) and _fits(hero, at):
+			if at < from + sizes[group] and hero != null and not _slots.has(hero) and _fits(hero, at) \
+					and (AnimationMapStore.developer_mode() or RosterGrid.is_finished(hero)):  # no body, no place
 				_slots[at] = hero
 				_history.append(hero)
 				at += 1
@@ -205,20 +233,30 @@ func _on_chosen(hero: CharacterData) -> void:
 		_refuse(NO_SUPPORT)
 		return
 	var was_full := _front_full()
+	_history.erase(_slots[to])
 	_slots[to] = hero
 	_history.append(hero)
 	_chosen_place = -1
-	_sfx(&"ui_click")
+	_sfx(&"ui_confirm")
 	_say_battle_line(hero)
 	_changed()
 	_places[to].pop()
-	if _front_full() and not was_full:
-		_sfx(&"ui_confirm")
+	_roster.tile(hero.id).stamp()
+	_celebrate(hero, to)
+	if _front_full():
 		_focus_quietly(_start)
-		_flash_start()
+		if not was_full:
+			_flash_start()
+		if is_inside_tree():
+			_line_up_at.start(UiStyle.get_style().lineup_wait)
 
 
 func _on_place_pressed(at: int) -> void:
+	if _lined_up:  # back row and support are filled from the roster
+		_close_line_up(0)
+		_chosen_place = at
+		_refresh()
+		_to_roster()
 	if _slots[at] != null:
 		_remove(at)
 	else:
@@ -237,10 +275,12 @@ func _remove(at: int) -> void:
 	var hero := _slots[at]
 	if hero == null:
 		return
+	if at < _front_size and hero.id == _place.standing(at):
+		_place.dismiss(at, UiStyle.get_style().pick_leave_time)
 	_slots[at] = null
 	_history.erase(hero)
 	_chosen_place = -1
-	_sfx(&"ui_back")
+	_sfx(&"ui_denied")
 	_changed()
 
 
@@ -260,6 +300,11 @@ func _changed() -> void:
 	RunSetup.support.clear()
 	_save()
 	_refresh()
+	if not _front_full():
+		_line_up_at.stop()
+		if _lined_up:
+			_close_line_up(maxi(_target(), 0))
+			_to_roster()
 
 
 func _heroes_in(from: int, count: int) -> Array[CharacterData]:
@@ -313,7 +358,7 @@ func _exit_tree() -> void:
 
 
 func _show_note() -> void:
-	var blocked := _shown != null and not _roster.tile(_shown.id).reason.is_empty()
+	var blocked := _shown != null and _roster.tile(_shown.id) != null and not _roster.tile(_shown.id).reason.is_empty()
 	_view.set_note(NO_SUPPORT if blocked else "")
 
 
@@ -321,7 +366,8 @@ func _show(hero: CharacterData) -> void:
 	if hero != _shown:
 		_set_place(hero)
 	_shown = hero
-	_view.show_hero(hero)
+	if not _lined_up:
+		_show_model(hero)
 	_info.show_hero(hero)
 	_hub.warm([_battle_line(hero)])  # read before the pick needs it
 	_looks.visible = HeroLooks.has_choice(hero)
@@ -329,6 +375,180 @@ func _show(hero: CharacterData) -> void:
 		_looks.text = "Looks %d" % hero.skins.size()
 	_hints.show_texts(LookPicker.hints_for(hero, _all_keys), LookPicker.hints_for(hero, _all_pad))
 	_show_note()
+
+
+## The hero stands on the place being filled, or on their own when they are in the squad.
+func _show_model(hero: CharacterData) -> void:
+	var at := _slots.find(hero)
+	if at < 0 or at >= _front_size:
+		var to := _target()
+		at = to if to >= 0 and to < _front_size else _view.place_index
+	if at != _view.place_index:
+		_view.place_index = at
+		if _place.standing(at) != hero.id:
+			_view.show_hero(null)  # whoever was left there goes, and the view makes this one anew
+	elif _view.hero() == hero and _place.standing(at) != hero.id:
+		_view.show_hero(null)  # taken out of the squad and highlighted again
+	_view.show_hero(hero)
+	if _place.standing(at) == hero.id:
+		_on_model_shown(hero)
+
+
+## The camera goes to the hero once they are there; until then the one before stays.
+func _on_model_shown(_hero: CharacterData) -> void:
+	if _lined_up:
+		return
+	_place.solo(_view.place_index)
+	_place.go_to(&"pick", _view.place_index)
+	for i in _front_size:
+		_place.set_ring(i, _slots[i] == null and i != _view.place_index)
+
+
+## A picked hero lights up and plays their ready clip once.
+func _celebrate(hero: CharacterData, at: int) -> void:
+	if at >= _front_size or _view.place_index != at:
+		return
+	if _place.standing(at) != hero.id:
+		_view.show_hero(null)
+		_view.show_hero(hero)
+		return
+	var style := UiStyle.get_style()
+	_place.flash(at, style.pick_flash_time)
+	var model := _place.model_at(at)
+	var player: AnimationPlayer = null
+	if model != null:
+		player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var skin := HeroLooks.chosen(hero).worn()
+	var clip: StringName = skin.moments.get(&"ready", &"")
+	if player == null or clip == &"" or not player.has_animation(clip):
+		return
+	var idle := player.current_animation
+	player.play(clip, style.pick_clip_blend)
+	player.queue(idle)
+
+
+## What the pick view shows and the line-up does not.
+func _pick_parts() -> Array[Control]:
+	return [_roster, _chips, _chip_name, _info, _looks, _view, _ghost, _front_box, %SubtitleArea]
+
+
+func _open_line_up(at_once: bool) -> void:
+	if _lined_up or _leaving or not _front_full() or _picker != null:
+		return
+	if _info.details() != null:
+		_info.details().close()
+	_lined_up = true
+	_view.set_process(false)  # nothing of the roster's loads lands on a place now
+	_put_away = _pick_parts().filter(func(part: Control) -> bool: return part.visible)
+	_fade_parts(0.0, 0.0 if at_once else UiStyle.get_style().lineup_fade, 0.0)
+	_place.solo(-1)
+	for i in _front_size:
+		_place.set_ring(i, false)
+	_place.go_to(&"line_up", _view.place_index)
+	var squad: Array[CharacterData] = []
+	squad.assign(_slots.slice(0, _front_size))
+	_line_up.open(squad)
+	_move_battle(true)
+	_hints.show_texts("Left / Right  choose a hero      Space  swap them      Backspace  undo      Esc  back",
+			"A  swap them      X  undo      Menu  start      B  back")
+	_link_line_up()
+	_focus_quietly(_start)
+
+
+## Back to the roster, at front place `at`.
+func _close_line_up(at: int) -> void:
+	_lined_up = false
+	var style := UiStyle.get_style()
+	_line_up.close()
+	_view.set_process(true)
+	_view.place_index = at
+	_place.solo(at)
+	_place.go_to(&"pick", at)
+	_fade_parts(1.0, style.lineup_fade, style.lineup_roster_after)
+	_move_battle(false)
+	_link_focus()
+	_show_filter_name(_chips.active)
+	_hints.show_texts(_all_keys, _all_pad)
+	_shown = null
+
+
+## Bottom left in the line-up, top right beside the filters otherwise.
+func _move_battle(down: bool) -> void:
+	_battle.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if down else Control.PRESET_TOP_RIGHT)
+	var at := _battle_home
+	if down:
+		var left: float = $Places.offset_left
+		var top := -UiStyle.get_style().lineup_battle_bottom
+		at = Vector4(left, top, left + _battle_home.z - _battle_home.x, top + _battle_home.w - _battle_home.y)
+	_battle.offset_left = at.x
+	_battle.offset_top = at.y
+	_battle.offset_right = at.z
+	_battle.offset_bottom = at.w
+
+
+func _swap_hero(at: int) -> void:
+	var hero := _slots[at]
+	_sfx(&"ui_click")
+	_close_line_up(at)
+	_chosen_place = at
+	_refresh()
+	if hero != null and _roster.tile(hero.id) != null:
+		_roster.focus_hero(hero.id)
+	else:
+		_roster.focus_hero()
+
+
+func _fade_parts(to: float, time: float, delay: float) -> void:
+	if _view_tween != null:
+		_view_tween.kill()
+	var parts := _put_away
+	for part in parts:
+		if to > 0.0:
+			part.visible = true
+	if not is_inside_tree() or time <= 0.0:
+		for part in parts:
+			part.modulate.a = to
+			part.visible = to > 0.0
+		return
+	_view_tween = create_tween().set_parallel()
+	for part in parts:
+		_view_tween.tween_property(part, "modulate:a", to, time).set_delay(delay)
+	if to <= 0.0:
+		_view_tween.chain().tween_callback(func() -> void:
+			for part in parts:
+				part.visible = false)
+
+
+func _link_line_up() -> void:
+	var spots := _line_up.spots()
+	for i in spots.size():
+		var bottom := _start.get_path()
+		_neighbors(spots[i], spots[wrapi(i - 1, 0, spots.size())], spots[(i + 1) % spots.size()], _back, _start)
+		spots[i].focus_neighbor_bottom = bottom
+	_neighbors(_start, spots.back(), spots.front(), spots.back(), _start)
+	var extras := _places.slice(_front_size)
+	var under: Control = extras[0] if not extras.is_empty() else _start
+	_neighbors(_battle, _battle, spots.front(), _back, under)
+	_neighbors(_back, _back, spots.front(), _back, spots.front())
+	for i in extras.size():
+		var left: Control = extras[i - 1] if i > 0 else _battle
+		var right: Control = extras[i + 1] if i + 1 < extras.size() else _start
+		_neighbors(extras[i], left, right, _battle, extras[i])
+	if not extras.is_empty():
+		_start.focus_neighbor_bottom = extras.back().get_path()
+
+
+func _draw_start() -> void:
+	if not _start.has_focus() or _start.disabled:
+		return
+	Slant.frame(_start, Rect2(Vector2.ZERO, _start.size), Color.WHITE, UiStyle.get_style().start_frame_width)
+
+
+func _grow_start(on: bool) -> void:
+	var style := UiStyle.get_style()
+	_start.offset_transform_enabled = true
+	_start.offset_transform_scale = Vector2.ONE * (style.start_grow if on else 1.0)
+	_start.queue_redraw()
 
 
 ## The place around the hero follows at once, before the model does: name, colour, and the way it all moves.
@@ -572,7 +792,11 @@ func _input(event: InputEvent) -> void:
 	elif code == KEY_BACKSPACE or button == JOY_BUTTON_X:
 		_undo()
 	elif code == KEY_F or button == JOY_BUTTON_Y:
-		_open_looks()
+		if not _lined_up:
+			_open_looks()
+	elif (code == KEY_Q or button == JOY_BUTTON_LEFT_SHOULDER or code == KEY_E or button == JOY_BUTTON_RIGHT_SHOULDER
+			or button == JOY_BUTTON_BACK) and _lined_up:
+		return
 	elif code == KEY_Q or button == JOY_BUTTON_LEFT_SHOULDER:
 		_to_roster()
 	elif code == KEY_E or button == JOY_BUTTON_RIGHT_SHOULDER:
@@ -584,6 +808,8 @@ func _input(event: InputEvent) -> void:
 			_refuse(_start.text)
 	elif button == JOY_BUTTON_BACK or event.is_action_pressed(&"ui_focus_next") \
 			or event.is_action_pressed(&"ui_focus_prev"):
+		if _lined_up:
+			return
 		_open_details()
 	elif event.is_action_pressed(&"ui_accept") and _start.has_focus() and _start.disabled:
 		_refuse(_start.text)

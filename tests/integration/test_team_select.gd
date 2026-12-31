@@ -142,7 +142,9 @@ func test_menu_button_starts_from_anywhere_and_b_goes_back() -> void:
 	SaveStore.save_squad(PackedStringArray(["mash", "mydei", "welt", "shirou"]))
 	_open()
 	assert_object(_focus()).is_same(_start())  # a full saved squad
-	_pad(JOY_BUTTON_LEFT_SHOULDER)
+	_pad(JOY_BUTTON_DPAD_LEFT)  # the line-up: left chooses a hero, A swaps them
+	assert_bool(_focus() is SquadLineUp.Spot).is_true()
+	_pad(JOY_BUTTON_A)
 	assert_bool(_focus() is RosterGrid.Tile).is_true()
 	_pad(JOY_BUTTON_B)
 	assert_array(_went).contains_exactly([_screen.MENU_SCENE])
@@ -302,3 +304,26 @@ func test_class_and_type_are_written_in_the_info_panel() -> void:
 	_open()
 	_tile("mash").grab_focus()
 	assert_str((_screen._info as HeroInfo).class_line()).is_equal("Shielder · Physical")
+
+
+func test_the_full_squad_stands_together_and_the_second_can_be_swapped() -> void:
+	SaveStore.save_squad(PackedStringArray(["mash", "mydei", "welt", "shirou"]))
+	_open()
+	assert_bool(_screen._lined_up).is_true()
+	(_screen._line_up.spots()[1] as Control).grab_focus()
+	_key(KEY_ENTER)
+	assert_bool(_screen._lined_up).is_false()
+	assert_str(str((_focus() as RosterGrid.Tile).hero.id)).is_equal("mydei")
+	(_screen._roster as RosterGrid).focus_hero(&"saber")
+	_key(KEY_ENTER)
+	assert_array(Array(SaveStore.load_squad())).contains_exactly(["mash", "saber", "welt", "shirou"])
+	assert_object(_focus()).is_same(_start())
+
+
+func test_unfinished_heroes_show_only_in_developer_mode() -> void:
+	var was := AnimationMapStore.developer_mode()
+	AnimationMapStore.set_developer_mode(false)
+	_open()
+	for hero: CharacterData in (_screen._roster as RosterGrid).heroes():
+		assert_bool(RosterGrid.is_finished(hero)).is_true()
+	AnimationMapStore.set_developer_mode(was)
