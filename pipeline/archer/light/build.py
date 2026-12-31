@@ -1,6 +1,7 @@
 """Archer's light attack: every time of the move in one place. Run from the repo root: python3 pipeline/archer/light/build.py
 Writes the timeline, the enemy shot of the camera, the effect schedule, the sky's end and the paths of the thrown swords.
-The body (Ani_PassiveSkill) and the camera up to CUT (archer_passiveskill.tres) are Star Rail's own and are not touched."""
+The body (Ani_PassiveSkill) and the camera up to CUT (archer_passiveskill.tres) are Star Rail's own; the track only gets back the way his
+hips travel, which our import leaves out (see TRAVEL)."""
 import math
 import re
 from pathlib import Path
@@ -25,8 +26,8 @@ LEFT = [(0.684, 172, 103, 53), (0.701, 150, 104, 50), (0.734, 115, 100, 50), (0.
         (0.901, 50, 76, 78), (1.001, 48, 74, 86), (1.101, 52, 67, 96), (1.201, 62, 60, 125), (1.268, 72, 54, 170), (1.301, 98, 56, 220), (1.335, 140, 78, 400), (1.354, 170, 95, 800)]
 RIGHT = [(0.684, 226, 112, 53), (0.701, 245, 118, 50), (0.734, 272, 123, 50), (0.767, 290, 128, 52), (0.801, 303, 133, 56), (0.834, 320, 143, 66),
          (0.901, 338, 147, 78), (1.001, 352, 149, 86), (1.101, 350, 151, 96), (1.201, 344, 155, 125), (1.268, 306, 152, 170), (1.301, 296, 148, 220), (1.335, 272, 144, 400), (1.354, 240, 135, 800)]
-GHOSTS = 6      # copies of the sword itself behind it, each fainter: its afterimage
-GHOST_STEP = 17.0
+GHOSTS = 14     # copies of the sword itself behind it, each fainter: its afterimage
+GHOST_STEP = 7.0  # degrees between them: wider and the copies read as petals
 
 
 def script(path, i):
@@ -58,7 +59,7 @@ def far_swords():
     out = "[gd_scene format=3]\n\n" + "".join(f'[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/{w}.tscn" id="{w}"]\n' for w in ("bakuya", "kanshou"))
     out += '[ext_resource type="Script" path="res://game/battle/gravity_fx.gd" id="fx"]\n[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_light.tres" id="light"]\n\n'
     for g in range(GHOSTS):
-        k = 0.55 * (1 - g / GHOSTS) ** 1.5
+        k = 0.3 * (1 - g / GHOSTS) ** 1.3
         out += (f'[sub_resource type="StandardMaterial3D" id="ghost_{g}"]\ntransparency = 1\nblend_mode = 1\nshading_mode = 0\ncull_mode = 2\ndepth_draw_mode = 2\n'
                 f"albedo_color = Color({0.12 * k:.4f}, {0.6 * k:.4f}, {1.3 * k:.4f}, 1)\n\n")
     out += '[sub_resource type="StandardMaterial3D" id="shine"]\ntransparency = 1\nblend_mode = 1\nshading_mode = 0\nalbedo_color = Color(0.03, 0.26, 0.85, 1)\n\n'
@@ -96,9 +97,24 @@ def far_swords():
     (FX / "swords_far.tscn").write_text(out)
 
 
+# --- where his hips stand in Star Rail's clip, metres to the side and forward, at its start and its end. The import (--no-root-motion)
+# takes out the straight slide between the two, which put his face 0.3 m too close to the lens ---
+TRAVEL = ((-0.0127, -0.295), (-0.1096, -0.0061))
+CLIP_SECONDS = 2.7167
+
+
+def travel():
+    path = P / "camera/tracks/hsr/archer_passiveskill.tres"
+    t = path.read_text()
+    frames = len(re.search(r"rolls = PackedFloat32Array\((.*?)\)", t).group(1).split(","))
+    at = [[a + (b - a) * i / FPS / CLIP_SECONDS for a, b in zip(*TRAVEL)] for i in range(frames)]
+    line = "body_offsets = PackedVector3Array(" + ", ".join(f"{x:.5f}, 0, {z:.5f}" for x, z in at) + ")\nbody_cuts = true\n"
+    path.write_text(re.sub(r"body_offsets = .*\n|body_cuts = .*\n", "", t).rstrip("\n") + "\n" + line)
+
+
 # --- the same swords in the enemy shot: (second, share of the way to the enemy, metres to the right, height) ---
 RUSH = {
-    "rush_first": [(CUT, 0.7, -1.5, 2.2), (HIT_1 - 0.06, 0.85, -0.9, 1.75), (HIT_1, 1, 0, 1.2), (HIT_1 + 0.09, 1.16, 1.7, 0.5), (HIT_1 + 0.18, 1.27, 3.2, 0.1)],
+    "rush_first": [(CUT - 0.08, 0.56, -2.3, 2.7), (CUT, 0.7, -1.5, 2.2), (HIT_1 - 0.06, 0.85, -0.9, 1.75), (HIT_1, 1, 0, 1.2), (HIT_1 + 0.09, 1.16, 1.7, 0.5), (HIT_1 + 0.18, 1.27, 3.2, 0.1)],
     "rush_second": [(HIT_1 + 0.01, 0.67, 0.1, 2.3), (HIT_1 + 0.07, 0.8, 0.35, 2), (HIT_2 - 0.05, 1, 0, 1.2), (HIT_2 + 0.03, 1.14, -1.6, 0.5), (HIT_2 + 0.11, 1.25, -3, 0.1)],
 }
 
@@ -117,7 +133,7 @@ def rush_swords():
 
 # --- effects: (scene, start, seconds, attach, extra lines). Attach 0 = him, 5 = the camera ---
 AT_ENEMY = "offset = Vector3(0, 1.15, 0)\nfly_seconds = 0.001\nfly_to = Vector3(0, 1.15, 0)"
-ENTRIES = [("night", 0.42, CUT - 0.42, 0, "face_enemies = true"), ("swords_far", THROW, CUT - THROW, 5, ""), ("swords", 0, HIT_2 + 0.2, 0, ""),
+ENTRIES = [("night", 0.42, CUT - 0.42, 0, "face_enemies = true"), ("swords_far", THROW - 1 / FPS, CUT - THROW + 1 / FPS, 5, ""), ("swords", 0, HIT_2 + 0.2, 0, ""),
            ("cut", HIT_1, 0.4, 0, AT_ENEMY), ("cross", HIT_2 - 0.055, 0.6, 0, AT_ENEMY)]
 
 
@@ -150,8 +166,8 @@ CLIP = "imported/Ani_PassiveSkill"
 CUES = [
     (0, "clip", 0, f'name = &"{CLIP}"'), (0, "blade", 0, 'name = &"trace"\nwho = 1\nframes = 2'), (0, "hide", 0, ""),
     (0, "camera_move", 0, 'name = &"archer_light"'), (0, "fx_schedule", 0, 'name = &"archer_light"'),
-    (THROW - 0.05, "sfx", 0, 'name = &"swing"'), (THROW, "blade", 0, 'name = &"leave"\nwho = 1\nframes = 1'),
-    (CUT, "show", 0, ""), (HIT_1 - 0.1, "sfx", 0, 'name = &"swing"'), (HIT_1, "gust", 0, 'name = &"away"\namount = 0.6\nframes = 32\nwho = 1'),
+    (THROW - 0.05, "sfx", 0, 'name = &"swing"'), (THROW + 1 / FPS, "blade", 0, 'name = &"leave"\nwho = 1\nframes = 1'),
+    (CUT - 2 / FPS, "show", 0, ""), (HIT_1 - 0.1, "sfx", 0, 'name = &"swing"'), (HIT_1, "gust", 0, 'name = &"away"\namount = 0.6\nframes = 32\nwho = 1'),
     (HIT_1, "number", 1, ""), (HIT_1, "sfx", 1, ""), (HIT_1, "flash", 1, "amount = 0.45"), (HIT_1, "hitstop", 1, "amount = 0.7"), (HIT_1, "shake", 1, ""),
     (END, "camera_shot", 2, 'name = &"idle"'),
 ]
@@ -169,6 +185,7 @@ def timeline():
 
 
 if __name__ == "__main__":
+    travel()
     far_swords()
     rush_swords()
     schedule()

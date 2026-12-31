@@ -31,7 +31,7 @@ func test_the_enemies_are_back_when_the_far_camera_ends() -> void:
 	var timeline := _timeline()
 	var track := (load("res://content/skins/archer_default.tres") as SkinData).clip_cameras[CLIP] as CameraTrack
 	var back := (timeline.contact_frame + _cue(&"show").frame) / float(timeline.fps)
-	assert_float(back).is_equal_approx((track.frame_count() - 1) / float(track.fps), 0.02)
+	assert_float(back).is_equal_approx((track.frame_count() - 1) / float(track.fps), 0.05)  # two frames early, while the swords fill the picture
 	assert_int(_cue(&"hide").frame).is_equal(-timeline.contact_frame)
 	assert_int(_cue(&"show").frame).is_less(0)
 
@@ -52,4 +52,4 @@ func test_every_sword_in_the_air_is_found_and_painted() -> void:
 		assert_object(mesh.mesh).is_not_null()
 		if mesh.material_override != null or mesh.material_overlay != null:
 			painted += 1
-	assert_int(painted).is_equal(14)  # two swords, each with six fainter copies behind it
+	assert_int(painted).is_equal(30)  # two swords, each with 14 fainter copies behind it

@@ -11,7 +11,7 @@ blend_mode = 1
 shading_mode = 0
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(0.0660, 0.3300, 0.7150, 1)
+albedo_color = Color(0.0360, 0.1800, 0.3900, 1)
 
 [sub_resource type="StandardMaterial3D" id="ghost_1"]
 transparency = 1
@@ -19,7 +19,7 @@ blend_mode = 1
 shading_mode = 0
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(0.0502, 0.2510, 0.5439, 1)
+albedo_color = Color(0.0327, 0.1635, 0.3542, 1)
 
 [sub_resource type="StandardMaterial3D" id="ghost_2"]
 transparency = 1
@@ -27,7 +27,7 @@ blend_mode = 1
 shading_mode = 0
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(0.0359, 0.1796, 0.3892, 1)
+albedo_color = Color(0.0295, 0.1473, 0.3192, 1)
 
 [sub_resource type="StandardMaterial3D" id="ghost_3"]
 transparency = 1
@@ -35,7 +35,7 @@ blend_mode = 1
 shading_mode = 0
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(0.0233, 0.1167, 0.2528, 1)
+albedo_color = Color(0.0263, 0.1316, 0.2850, 1)
 
 [sub_resource type="StandardMaterial3D" id="ghost_4"]
 transparency = 1
@@ -43,7 +43,7 @@ blend_mode = 1
 shading_mode = 0
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(0.0127, 0.0635, 0.1376, 1)
+albedo_color = Color(0.0232, 0.1162, 0.2518, 1)
 
 [sub_resource type="StandardMaterial3D" id="ghost_5"]
 transparency = 1
@@ -51,7 +51,71 @@ blend_mode = 1
 shading_mode = 0
 cull_mode = 2
 depth_draw_mode = 2
-albedo_color = Color(0.0045, 0.0225, 0.0486, 1)
+albedo_color = Color(0.0203, 0.1013, 0.2196, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_6"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0174, 0.0870, 0.1884, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_7"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0146, 0.0731, 0.1584, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_8"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0120, 0.0598, 0.1296, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_9"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0094, 0.0472, 0.1023, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_10"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0071, 0.0353, 0.0765, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_11"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0049, 0.0243, 0.0526, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_12"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0029, 0.0143, 0.0311, 1)
+
+[sub_resource type="StandardMaterial3D" id="ghost_13"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+depth_draw_mode = 2
+albedo_color = Color(0.0012, 0.0058, 0.0126, 1)
 
 [sub_resource type="StandardMaterial3D" id="shine"]
 transparency = 1
@@ -135,45 +199,101 @@ material_overlay = SubResource("shine")
 cast_shadow = 0
 
 [node name="Ghost0" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
-transform = Transform3D(0.0000, 0.4678, 1.5301, 0.0000, 1.5301, -0.4678, -1.6000, 0.0000, 0.0000, -0.1556, -0.3941, -0.0000)
+transform = Transform3D(0.0000, 0.1950, 1.5881, 0.0000, 1.5881, -0.1950, -1.6000, 0.0000, 0.0000, -0.0848, -0.4152, -0.0000)
 
 [node name="bakuya" parent="Left/Tilt/Spin/Ghost0/Blade" index="0"]
 material_override = SubResource("ghost_0")
 cast_shadow = 0
 
 [node name="Ghost1" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
-transform = Transform3D(0.0000, 0.8947, 1.3265, 0.0000, 1.3265, -0.8947, -1.6000, 0.0000, 0.0000, -0.2641, -0.3314, -0.0000)
+transform = Transform3D(0.0000, 0.3871, 1.5525, 0.0000, 1.5525, -0.3871, -1.6000, 0.0000, 0.0000, -0.1348, -0.4017, -0.0000)
 
 [node name="bakuya" parent="Left/Tilt/Spin/Ghost1/Blade" index="0"]
 material_override = SubResource("ghost_1")
 cast_shadow = 0
 
 [node name="Ghost2" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
-transform = Transform3D(0.0000, 1.2434, 1.0069, 0.0000, 1.0069, -1.2434, -1.6000, 0.0000, 0.0000, -0.3494, -0.2397, -0.0000)
+transform = Transform3D(0.0000, 0.5734, 1.4937, 0.0000, 1.4937, -0.5734, -1.6000, 0.0000, 0.0000, -0.1827, -0.3823, -0.0000)
 
 [node name="bakuya" parent="Left/Tilt/Spin/Ghost2/Blade" index="0"]
 material_override = SubResource("ghost_2")
 cast_shadow = 0
 
 [node name="Ghost3" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
-transform = Transform3D(0.0000, 1.4835, 0.5994, 0.0000, 0.5994, -1.4835, -1.6000, 0.0000, 0.0000, -0.4042, -0.1271, -0.0000)
+transform = Transform3D(0.0000, 0.7512, 1.4127, 0.0000, 1.4127, -0.7512, -1.6000, 0.0000, 0.0000, -0.2280, -0.3572, -0.0000)
 
 [node name="bakuya" parent="Left/Tilt/Spin/Ghost3/Blade" index="0"]
 material_override = SubResource("ghost_3")
 cast_shadow = 0
 
 [node name="Ghost4" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
-transform = Transform3D(0.0000, 1.5939, 0.1394, 0.0000, 0.1394, -1.5939, -1.6000, 0.0000, 0.0000, -0.4237, -0.0033, -0.0000)
+transform = Transform3D(0.0000, 0.9177, 1.3106, 0.0000, 1.3106, -0.9177, -1.6000, 0.0000, 0.0000, -0.2698, -0.3267, -0.0000)
 
 [node name="bakuya" parent="Left/Tilt/Spin/Ghost4/Blade" index="0"]
 material_override = SubResource("ghost_4")
 cast_shadow = 0
 
 [node name="Ghost5" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
-transform = Transform3D(0.0000, 1.5650, -0.3327, -0.0000, -0.3327, -1.5650, -1.6000, 0.0000, 0.0000, -0.4062, 0.1207, -0.0000)
+transform = Transform3D(0.0000, 1.0706, 1.1890, 0.0000, 1.1890, -1.0706, -1.6000, 0.0000, 0.0000, -0.3076, -0.2914, -0.0000)
 
 [node name="bakuya" parent="Left/Tilt/Spin/Ghost5/Blade" index="0"]
 material_override = SubResource("ghost_5")
+cast_shadow = 0
+
+[node name="Ghost6" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.2075, 1.0497, 0.0000, 1.0497, -1.2075, -1.6000, 0.0000, 0.0000, -0.3408, -0.2518, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost6/Blade" index="0"]
+material_override = SubResource("ghost_6")
+cast_shadow = 0
+
+[node name="Ghost7" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.3265, 0.8947, 0.0000, 0.8947, -1.3265, -1.6000, 0.0000, 0.0000, -0.3690, -0.2083, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost7/Blade" index="0"]
+material_override = SubResource("ghost_7")
+cast_shadow = 0
+
+[node name="Ghost8" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.4256, 0.7264, 0.0000, 0.7264, -1.4256, -1.6000, 0.0000, 0.0000, -0.3916, -0.1618, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost8/Blade" index="0"]
+material_override = SubResource("ghost_8")
+cast_shadow = 0
+
+[node name="Ghost9" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5035, 0.5472, 0.0000, 0.5472, -1.5035, -1.6000, 0.0000, 0.0000, -0.4084, -0.1129, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost9/Blade" index="0"]
+material_override = SubResource("ghost_9")
+cast_shadow = 0
+
+[node name="Ghost10" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5590, 0.3599, 0.0000, 0.3599, -1.5590, -1.6000, 0.0000, 0.0000, -0.4191, -0.0623, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost10/Blade" index="0"]
+material_override = SubResource("ghost_10")
+cast_shadow = 0
+
+[node name="Ghost11" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5912, 0.1672, 0.0000, 0.1672, -1.5912, -1.6000, 0.0000, 0.0000, -0.4236, -0.0107, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost11/Blade" index="0"]
+material_override = SubResource("ghost_11")
+cast_shadow = 0
+
+[node name="Ghost12" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5998, -0.0279, -0.0000, -0.0279, -1.5998, -1.6000, 0.0000, 0.0000, -0.4217, 0.0410, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost12/Blade" index="0"]
+material_override = SubResource("ghost_12")
+cast_shadow = 0
+
+[node name="Ghost13" parent="Left/Tilt/Spin" instance=ExtResource("bakuya")]
+transform = Transform3D(0.0000, 1.5844, -0.2227, -0.0000, -0.2227, -1.5844, -1.6000, 0.0000, 0.0000, -0.4136, 0.0921, -0.0000)
+
+[node name="bakuya" parent="Left/Tilt/Spin/Ghost13/Blade" index="0"]
+material_override = SubResource("ghost_13")
 cast_shadow = 0
 
 [node name="Light" type="Node3D" parent="Left"]
@@ -197,45 +317,101 @@ material_overlay = SubResource("shine")
 cast_shadow = 0
 
 [node name="Ghost0" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
-transform = Transform3D(0.0000, -0.4678, 1.5301, 0.0000, 1.5301, 0.4678, -1.6000, 0.0000, 0.0000, 0.0914, -0.4138, -0.0000)
+transform = Transform3D(0.0000, -0.1950, 1.5881, 0.0000, 1.5881, 0.1950, -1.6000, 0.0000, 0.0000, 0.0181, -0.4233, -0.0000)
 
 [node name="kanshou" parent="Right/Tilt/Spin/Ghost0/Blade" index="0"]
 material_override = SubResource("ghost_0")
 cast_shadow = 0
 
 [node name="Ghost1" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
-transform = Transform3D(0.0000, -0.8947, 1.3265, 0.0000, 1.3265, 0.8947, -1.6000, 0.0000, 0.0000, 0.2083, -0.3690, -0.0000)
+transform = Transform3D(0.0000, -0.3871, 1.5525, 0.0000, 1.5525, 0.3871, -1.6000, 0.0000, 0.0000, 0.0696, -0.4180, -0.0000)
 
 [node name="kanshou" parent="Right/Tilt/Spin/Ghost1/Blade" index="0"]
 material_override = SubResource("ghost_1")
 cast_shadow = 0
 
 [node name="Ghost2" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
-transform = Transform3D(0.0000, -1.2434, 1.0069, 0.0000, 1.0069, 1.2434, -1.6000, 0.0000, 0.0000, 0.3071, -0.2919, -0.0000)
+transform = Transform3D(0.0000, -0.5734, 1.4937, 0.0000, 1.4937, 0.5734, -1.6000, 0.0000, 0.0000, 0.1200, -0.4064, -0.0000)
 
 [node name="kanshou" parent="Right/Tilt/Spin/Ghost2/Blade" index="0"]
 material_override = SubResource("ghost_2")
 cast_shadow = 0
 
 [node name="Ghost3" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
-transform = Transform3D(0.0000, -1.4835, 0.5994, 0.0000, 0.5994, 1.4835, -1.6000, 0.0000, 0.0000, 0.3791, -0.1894, -0.0000)
+transform = Transform3D(0.0000, -0.7512, 1.4127, 0.0000, 1.4127, 0.7512, -1.6000, 0.0000, 0.0000, 0.1686, -0.3887, -0.0000)
 
 [node name="kanshou" parent="Right/Tilt/Spin/Ghost3/Blade" index="0"]
 material_override = SubResource("ghost_3")
 cast_shadow = 0
 
 [node name="Ghost4" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
-transform = Transform3D(0.0000, -1.5939, 0.1394, 0.0000, 0.1394, 1.5939, -1.6000, 0.0000, 0.0000, 0.4179, -0.0703, -0.0000)
+transform = Transform3D(0.0000, -0.9177, 1.3106, 0.0000, 1.3106, 0.9177, -1.6000, 0.0000, 0.0000, 0.2148, -0.3653, -0.0000)
 
 [node name="kanshou" parent="Right/Tilt/Spin/Ghost4/Blade" index="0"]
 material_override = SubResource("ghost_4")
 cast_shadow = 0
 
 [node name="Ghost5" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
-transform = Transform3D(-0.0000, -1.5650, -0.3327, 0.0000, -0.3327, 1.5650, -1.6000, 0.0000, 0.0000, 0.4202, 0.0550, -0.0000)
+transform = Transform3D(0.0000, -1.0706, 1.1890, 0.0000, 1.1890, 1.0706, -1.6000, 0.0000, 0.0000, 0.2577, -0.3364, -0.0000)
 
 [node name="kanshou" parent="Right/Tilt/Spin/Ghost5/Blade" index="0"]
 material_override = SubResource("ghost_5")
+cast_shadow = 0
+
+[node name="Ghost6" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.2075, 1.0497, 0.0000, 1.0497, 1.2075, -1.6000, 0.0000, 0.0000, 0.2967, -0.3025, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost6/Blade" index="0"]
+material_override = SubResource("ghost_6")
+cast_shadow = 0
+
+[node name="Ghost7" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.3265, 0.8947, 0.0000, 0.8947, 1.3265, -1.6000, 0.0000, 0.0000, 0.3314, -0.2641, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost7/Blade" index="0"]
+material_override = SubResource("ghost_7")
+cast_shadow = 0
+
+[node name="Ghost8" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.4256, 0.7264, 0.0000, 0.7264, 1.4256, -1.6000, 0.0000, 0.0000, 0.3611, -0.2217, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost8/Blade" index="0"]
+material_override = SubResource("ghost_8")
+cast_shadow = 0
+
+[node name="Ghost9" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.5035, 0.5472, 0.0000, 0.5472, 1.5035, -1.6000, 0.0000, 0.0000, 0.3854, -0.1760, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost9/Blade" index="0"]
+material_override = SubResource("ghost_9")
+cast_shadow = 0
+
+[node name="Ghost10" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.5590, 0.3599, 0.0000, 0.3599, 1.5590, -1.6000, 0.0000, 0.0000, 0.4040, -0.1278, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost10/Blade" index="0"]
+material_override = SubResource("ghost_10")
+cast_shadow = 0
+
+[node name="Ghost11" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(0.0000, -1.5912, 0.1672, 0.0000, 0.1672, 1.5912, -1.6000, 0.0000, 0.0000, 0.4166, -0.0776, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost11/Blade" index="0"]
+material_override = SubResource("ghost_11")
+cast_shadow = 0
+
+[node name="Ghost12" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(-0.0000, -1.5998, -0.0279, 0.0000, -0.0279, 1.5998, -1.6000, 0.0000, 0.0000, 0.4229, -0.0262, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost12/Blade" index="0"]
+material_override = SubResource("ghost_12")
+cast_shadow = 0
+
+[node name="Ghost13" parent="Right/Tilt/Spin" instance=ExtResource("kanshou")]
+transform = Transform3D(-0.0000, -1.5844, -0.2227, 0.0000, -0.2227, 1.5844, -1.6000, 0.0000, 0.0000, 0.4230, 0.0255, -0.0000)
+
+[node name="kanshou" parent="Right/Tilt/Spin/Ghost13/Blade" index="0"]
+material_override = SubResource("ghost_13")
 cast_shadow = 0
 
 [node name="Light" type="Node3D" parent="Right"]

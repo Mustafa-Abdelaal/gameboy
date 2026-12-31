@@ -20,8 +20,8 @@ face_enemies = true
 [sub_resource type="Resource" id="e_1"]
 script = ExtResource("entry")
 scene = ExtResource("swords_far")
-start = 0.550
-seconds = 0.667
+start = 0.533
+seconds = 0.684
 attach = 5
 
 [sub_resource type="Resource" id="e_2"]

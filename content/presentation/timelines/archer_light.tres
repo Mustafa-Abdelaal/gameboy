@@ -85,7 +85,7 @@ name = &"swing"
 
 [sub_resource type="Resource" id="cue_6"]
 script = ExtResource("3")
-frame = -49
+frame = -48
 kind = &"blade"
 scope = 0
 name = &"leave"
@@ -94,7 +94,7 @@ frames = 1
 
 [sub_resource type="Resource" id="cue_7"]
 script = ExtResource("3")
-frame = -9
+frame = -11
 kind = &"show"
 scope = 0
 
