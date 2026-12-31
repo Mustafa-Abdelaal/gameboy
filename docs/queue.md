@@ -24,6 +24,28 @@ until there's no more usage". Every row is open now, the Opus rows too; "after t
 back. The strongest model goes first (the Model column below is last night's; the handoff's table replaces it). Up to 16 helpers; at
 most three on work that needs films, at most four imports or Blender jobs at once.
 
+**RUNNING since 13:25 (the day shift's first wave).** After a crash, look in each folder (commits and unsaved files) and carry on.
+
+| Row | Folder | Helper and model |
+|---|---|---|
+| R10, then the full check | `check` | `implementer-hard`, Opus; it only reports faults |
+| H1 first group: join Acheron and Kafka (main is merged in; the old unsaved `pipeline/board.json` is kept as `~/gameboy-work/helper-2-board.unsaved-copy.json`) | `helper-2` | `implementer-hard`, Opus |
+| H1 Himeko (main is merged in) | `helper-4` | `model-onboarder`, Opus |
+| H1 Jingliu | `helper-5` | `model-onboarder`, Opus |
+| G1, then G5 | `helper-6` | `implementer-hard`, Fable |
+| F7 | `helper-8` | `implementer-hard`, Fable |
+| R12 | `helper-10` | `implementer-hard`, Opus |
+| P1 (pistol), then R11 | `helper-11` | `implementer-hard`, Opus |
+| H21 first half: Shisui, Minato (Edo Tensei), Hashirama, Kushina, Iruka | `helper-12` | `model-onboarder`, Opus |
+| H21 second half: Jiraiya (Sage Mode), Mecha-Naruto, Sasuke, Rin, Naruto (Hokage) as a skin | `helper-13` | `model-onboarder`, Opus |
+| The two-films experiment, then F5 | `helper-15` | `implementer-hard`, Fable |
+| Run faults seen in the pictures | `helper-16` | `implementer-hard`, Opus |
+| H50 search | none | `general-purpose`, Opus |
+| G3, first step: open Madara's two packs | none; writes `inbox/madara_packs_open/` | `implementer-hard`, Fable |
+
+Waiting for an import place: H1 Blade and Silver Wolf. Folders not to reuse: `helper-1` (Shirou's heavy, on hold), `helper-3` (Raiden
+Shogun's body, on hold), `helper-7` (Kiana, H40), `helper-9` (Raiden Mei, H40), `helper-14` (Kenshiro, H40).
+
 **The owner's answers and the rows they change.**
 
 | Item | State | Needs |
