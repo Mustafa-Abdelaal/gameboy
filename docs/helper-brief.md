@@ -46,16 +46,16 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
 - **Films and stills run on the graphics card** (about 25 seconds each, since 27 December): start the project's own script directly, for
   example `HEAVY_WAIT=3000 tools/heavy.sh tools/move_strip.sh <out.png> welt heavy 120`; `--plan` then says `pool=win`. Your own wrapper
   scripts stay on the slow software route (the processor draws), where a film now refuses to start. Import new files first. If
-  `/mnt/f/Caches/gameboy-gpu/_lists/<your folder>.txt` is missing, the first film spends about 8 minutes copying the project. More:
-  "Filming with the graphics card" in `docs/testing.md`.
+  `/mnt/f/Caches/gameboy-gpu/_lists/<your folder>.txt` is missing, the first film spends 8 minutes or more copying the project; it
+  does that while it waits in line, so start that first film early. More: "Filming with the graphics card" in `docs/testing.md`.
 - **Film small, except the owner's final film.** A review round (for the video judge or an "is anything broken" check) puts
   `FILM_SIZE=small` in front: `FILM_SIZE=small HEAVY_WAIT=3000 tools/heavy.sh tools/move_video_review.sh ...` (960x540, 30 pictures a
   second). The final film for the owner in `reports/morning/`, and any check that reads small on-screen text, leave it out (full size).
 - All helpers share one scratch folder. Put your scripts, logs and pictures in your own subfolder there, named after your job:
   on 27 Dec 2026 one helper overwrote another's `run_tests.sh`, and the waiting job would have run the wrong tests.
 - "Tests pass" also means no `SCRIPT ERROR` in the log. The totals do not count those.
-- Blender: also set `BLENDER_BIN=~/.local/opt/blender-linux/blender HEAVY_POOL=wsl` (same version as the Windows one). The Windows one
-  waits for Windows memory, which is nearly always full. `HEAVY_POOL=wsl` is for Blender commands only. Put steps that belong together in one run.
+- Blender: also set `BLENDER_BIN=~/.local/opt/blender-linux/blender` (same version as the Windows one); `--plan` then says `pool=wsl`. The
+  Windows one waits for Windows memory, which is nearly always full. Put steps that belong together in one run.
 - Checks that don't depend on each other (one call with all your test files, the content check) go out together in one message, each
   through `tools/heavy.sh` (with `HEAVY_ALONE=0` when it only reads the project). It lets in what fits.
 - Stop only processes you started yourself. Clean up your own files in `/tmp`.

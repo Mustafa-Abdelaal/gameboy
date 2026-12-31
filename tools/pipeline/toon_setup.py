@@ -201,7 +201,7 @@ def main():
         "body_warm": find(r"_\d+_(Body_)?Warm_Ramp\.png$"),
         "body_cool": find(r"_\d+_(Body_)?Cool_Ramp\.png$"),
         # One body set (Body or Body_..._L) or two (Body1 + Body2, picked by UV x above 1).
-        "body_color": find(r"_\d+_Body1?(_L)?_Color(_L)?(_[A-Z])?\.png$"),
+        "body_color": find(r"_\d+_Body1?(_L)?_Color(_[A-Z])?(_L)?\.png$"),
         "body_light": find(r"_\d+_Body1?(_L)?_LightMap(_L)?\.png$"),
         "body2_color": find(r"_\d+_Body2(_L)?_Color(_L)?\.png$"),
         "body2_light": find(r"_\d+_Body2(_L)?_LightMap(_L)?\.png$"),
@@ -228,7 +228,7 @@ def main():
             print("toon_setup: texture set %s matches no mesh and the body has no second UV set: left out" % part)
     if args.weapon:
         files.update({
-            "weapon_color": find(r"_\d+_Weapon(_Color)?\.png$"),
+            "weapon_color": find(r"_\d+_Weapon(_Color(_A)?)?\.png$"),
             "weapon_light": find(r"_\d+_Weapon_LightMap\.png$"),
             "weapon_warm": find(r"_\d+_Weapon(_Warm)?_Ramp\.png$"),
             "weapon_cool": find(r"_\d+_(Cool_)?Weapon(_Cool)?_Ramp\.png$"),

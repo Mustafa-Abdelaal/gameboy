@@ -1,0 +1,132 @@
+{
+  "in_place": [
+    "Ani_Empty",
+    "Ani_Hit_H",
+    "Ani_MazeAttack01",
+    "Ani_MazeSkill01",
+    "Ani_MazeSkill02",
+    "Ani_MazeSkill03",
+    "Ani_Skill01",
+    "Ani_Skill02",
+    "Ani_Skill03_01",
+    "Ani_Skill03_02",
+    "Ani_Skill03_03",
+    "Ani_Skill03_End",
+    "Ani_Skill03_Start",
+    "Ani_State_Stun"
+  ],
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_Loop": true,
+    "Ani_Empty": false,
+    "Ani_ExRank": false,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_Hit_Stun": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_MazeSkill02": false,
+    "Ani_MazeSkill03": false,
+    "Ani_Revive": false,
+    "Ani_Skill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Skill01_Ready_Loop": false,
+    "Ani_Skill01toSkill02": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02_Ready_Loop": false,
+    "Ani_Skill02toSkill01": false,
+    "Ani_Skill03_01": false,
+    "Ani_Skill03_01_Slow": false,
+    "Ani_Skill03_02": false,
+    "Ani_Skill03_02_Ready": false,
+    "Ani_Skill03_02_Slow": false,
+    "Ani_Skill03_03": false,
+    "Ani_Skill03_03_Ready": false,
+    "Ani_Skill03_End": false,
+    "Ani_Skill03_Ready": false,
+    "Ani_Skill03_Start": false,
+    "Ani_Skill03_Start_Slow": false,
+    "Ani_StandBy": false,
+    "Ani_StandBy_01": false,
+    "Ani_State_Stun": false,
+    "Ani_State_Stun_Loop": false,
+    "Ani_State_Stun_Recover": false,
+    "Ani_TeamStandBy": false
+  },
+  "trim": {
+    "Ani_Die": "0.05,2",
+    "Ani_MazeAttack01": "0.05,4",
+    "Ani_Skill03_01": "0.05,0.95"
+  },
+  "cuts": {},
+  "notes": {
+    "Ani_Die": [
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Die_Loop": [],
+    "Ani_Empty": [
+      "hips leave the straight line from start to end by 1.46 m (start to end 6.67 m)"
+    ],
+    "Ani_ExRank": [],
+    "Ani_Hit_H": [
+      "hips leave the straight line from start to end by 0.36 m (start to end 0.00 m)"
+    ],
+    "Ani_Hit_L": [],
+    "Ani_Hit_Stun": [],
+    "Ani_MazeAttack01": [
+      "hips leave the straight line from start to end by 1.78 m (start to end 2.19 m)",
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_MazeSkill01": [
+      "hips leave the straight line from start to end by 2.88 m (start to end 3.80 m)"
+    ],
+    "Ani_MazeSkill02": [
+      "hips leave the straight line from start to end by 2.74 m (start to end 3.80 m)"
+    ],
+    "Ani_MazeSkill03": [
+      "hips leave the straight line from start to end by 3.15 m (start to end 3.95 m)"
+    ],
+    "Ani_Revive": [],
+    "Ani_Skill01": [
+      "hips leave the straight line from start to end by 6.36 m (start to end 0.02 m)"
+    ],
+    "Ani_Skill01_Ready": [],
+    "Ani_Skill01_Ready_Loop": [],
+    "Ani_Skill01toSkill02": [],
+    "Ani_Skill02": [
+      "hips leave the straight line from start to end by 12.01 m (start to end 3.15 m)"
+    ],
+    "Ani_Skill02_Ready_Loop": [],
+    "Ani_Skill02toSkill01": [],
+    "Ani_Skill03_01": [
+      "hips leave the straight line from start to end by 1.90 m (start to end 5.21 m)",
+      "hips yaw jumps at 0.10 s"
+    ],
+    "Ani_Skill03_01_Slow": [],
+    "Ani_Skill03_02": [
+      "hips leave the straight line from start to end by 11.79 m (start to end 6.52 m)"
+    ],
+    "Ani_Skill03_02_Ready": [],
+    "Ani_Skill03_02_Slow": [],
+    "Ani_Skill03_03": [
+      "hips leave the straight line from start to end by 1.46 m (start to end 6.67 m)"
+    ],
+    "Ani_Skill03_03_Ready": [],
+    "Ani_Skill03_End": [
+      "hips leave the straight line from start to end by 4.14 m (start to end 6.69 m)"
+    ],
+    "Ani_Skill03_Ready": [],
+    "Ani_Skill03_Start": [
+      "hips leave the straight line from start to end by 0.37 m (start to end 0.12 m)"
+    ],
+    "Ani_Skill03_Start_Slow": [],
+    "Ani_StandBy": [],
+    "Ani_StandBy_01": [],
+    "Ani_State_Stun": [
+      "hips leave the straight line from start to end by 0.31 m (start to end 0.25 m)"
+    ],
+    "Ani_State_Stun_Loop": [],
+    "Ani_State_Stun_Recover": [],
+    "Ani_TeamStandBy": []
+  }
+}
