@@ -54,8 +54,8 @@ run_step() {
 }
 
 run_step import  "$ROOT/tools/godot.sh" import
-# These only read the project, so they run side by side, three at a time (about 1.3 GB each, inside the 7000 MB
-# that tools/heavy.sh keeps free for a full check). Each one reports into its own files, shown in order afterwards.
+# These only read the project, so they run side by side, three at a time (inside what tools/heavy.sh keeps
+# free for a full check: 7000 MB on the Windows Godot, 5500 on the Linux one). Each one reports into its own files, shown in order afterwards.
 side_step() {
   FAILED=0; SUMMARY=()
   run_step "$@" >"$LOG_DIR/$1.report"

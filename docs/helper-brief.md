@@ -43,10 +43,10 @@ folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/b
   memory runs low) stopped your job: run it again later, alone. Exit 124 means a film ran too long: find out why before running it again.
 - Set those variables again in EVERY command: they do not survive to the next one. Without `GODOT_BIN` a job asks for Windows
   memory and never starts. `tools/heavy.sh --plan <command>` must say `pool=wsl` for tests, checks and imports.
-- **Never queue the full check in a helper folder** (`tools/verify.sh`, or `tools/test.sh` with no path) while other helpers work. The
-  guard asks 8000 MB of free Linux memory for it, which never comes while others run, and after 8 minutes of waiting it holds every
-  younger job in line (31 December: nine jobs stood still for half an hour behind one). Run an import, the content check, and
-  `tools/test.sh` with the folders or files your change touches, about 8 files per call at most. The coordinator runs the full check.
+- **The full check does not run in a helper folder** (`tools/verify.sh`, or `tools/test.sh` with no path): the guard refuses it with exit
+  code 77, because it needs most of the PC's memory (31 December: nine jobs stood still for half an hour behind one). Run an import, the
+  content check, and `tools/test.sh` with the folders or files your change touches, about 8 files per call at most. The coordinator runs
+  the full check.
 - Don't wrap a long chain of Godot or Blender starts in ONE `tools/heavy.sh` call (your own script that starts them one after
   another). The guard sees one job, the starts inside it jump the line, and the jobs of other helpers wait for memory they never get.
   Send each start through `tools/heavy.sh` by itself, and never call `tools/heavy.sh` from inside a script that already runs under it.
