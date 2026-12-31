@@ -25,6 +25,9 @@
 - **Team select shows your squad as a line-up:** the four chosen heroes stand side by side at full size, only finished heroes are
   offered, and picking one makes them move and speak. Pictures: `F:\Projects\gameboy\reports\morning\2026-12-31-demo\team_select\`.
   Still to do: Sonic shows as a letter because he has no portrait, and the row of small filter icons becomes one button.
+- **A plan for the run's screens,** with 38 pictures of how they look today (`F:\Projects\gameboy\reports\morning\2026-12-31-demo\run_screens\`).
+  The biggest faults: the keyboard and gamepad can't move a hero, a won weapon is never shown, and the shops are walls of small text.
+  Seven jobs come out of it (`docs/plans/ui-run.md`); the first ones are being built.
 - **Only real heroes in the run, 16 of them, each with their own weapon:** Archer, Mydei, Saber, Welt, Kiana, Alice, Madara, Phainon,
   Raiden Mei, Gilgamesh, Gintoki, Jotaro, Kenshiro, Mash, Shirou and Sonic. The ten made-up heroes are out. Kenshiro, Sonic and Kiana
   have no animation of their own for their weapon's special move yet. An old saved run that holds a made-up hero is thrown away when the game loads.
