@@ -84,7 +84,7 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ### In-between movement by code, tried on a plain punch on the test mannequin (31 December)
 - Easing into every key makes closely typed keys stop and go. Slow down only at a rest or a turning point; pass straight through the rest.
-- Same key poses, old way against `"motion": true` (`tools/anim/motion_demo.gd`): the wrist's way from wind-back to hit grew from 1.23 to 1.48 times the straight line, because it now goes round the shoulder. Numbers only: no sheet or film was looked at yet.
+- Same key poses, old way against `"motion": true` (`tools/anim/motion_demo.gd`): the wrist's way from wind-back to hit grew from 1.23 to 1.48 times the straight line, because it now goes round the shoulder. Still strips on Welt, made with the chest on time: the two look almost the same, only the arm between wind-up and hit takes another path; no film was looked at.
 - A word on a key shapes the change INTO it. `heavy` on the blow, `drift` on the wind-back before it, nothing on the keys in between.
 - A hand-set lateness per body part and this tool's `order_frames` do the same job: use one, never both.
 
