@@ -20,6 +20,9 @@
 
 ## 2. Joined the game
 
+- **Alice's hands and braids are fixed.** Her right hand used to sink up to 9 cm into the ornament on her hip; it now rests on top of it in every
+  move. Her long braids hang down instead of sticking out like wings. Film:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\alice_fix\alice_standing_after.mp4`. Not yet watched inside a real battle.
 - **The battle display is tidier.** Damage numbers and words keep away from faces, the enemy's panel and the signs over heads. The sign for a new
   wave of enemies sits higher, has a second line ("5 enemies" or the boss's name) and never lies over VICTORY or DEFEAT. Spoken text stops
   before the attack buttons, and blood is now a few small dark red drops. Pictures:

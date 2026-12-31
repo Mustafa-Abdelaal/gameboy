@@ -114,7 +114,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | G1 Archer's heavy: the close-up from Star Rail's own clip and camera | READY | Opus | after F1 and F6. Details below |
 | G5 Archer's light: throw the two swords with Star Rail's own follow-up clip and camera | READY | Opus | after the reset; after G1. Details below |
 | G6 Welt's and Archer's waiting pose changes with the attack you pick, as in Star Rail | FOR OWNER: joined. Pictures in `reports/morning/2026-12-31-demo/ready_poses/`. Left over: an enemy hit that lands after the hero's turn starts replaces the waiting pose; Archer's step into the pose bends his head 62 degrees for a moment | Sonnet | shared battle code: one helper at a time. Details below |
-| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | RUNNING | Sonnet | after F4. Details below |
+| G4 Alice: her arms against her wide dress, and the braids left over from MO7 | DONE (joined b4834f26; not yet watched in a real battle) | Sonnet | after F4. Details below |
 | G3 Madara's light: his head and body, from his real animation if one is found, else with F7 | READY | Opus | after the reset; after H30's first list and F7. Details below |
 
 ### Game polish
@@ -385,7 +385,7 @@ is FOR OWNER, DONE or LOCKED.
 | MO3 The shared part (settling between moves, a push from blasts, no flipping hair), then Welt's coat and hair as the second hero | FOR OWNER (joined, watch the cloth films) | Opus | after MO2; leftover for MO7: Welt's coat rises for 0.2 s in his fast spin |
 | MO4 Breathing and posture layer with an off switch per move | FOR OWNER (joined 30 Dec; on for Welt's and Gintoki's light, Kenshiro's idle and victory; the other idles already breathe) | Opus | after MO3 |
 | MO6 Madara's light in four films (clip, plus springs, plus breathing, full move) | FOR OWNER | Haiku | All films are there. Springs off: `reports/morning/2026-12-31-demo/madara_cloth/light_springs_off.mp4`. Springs on: `madara_cloth_after2.mp4` from about 18 s. Full move: `madara_light_in_battle.mp4`. Breathing: no film, he has no breath row, so it would look the same. The others are in `reports/morning/2026-12-31/` |
-| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY (Alice: run 1 done in helper-11, not joined; the other heroes are open) | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed`. **Alice, what remains:** her long braids now stick out sideways like wings, even standing (`alice_cloth_after.mp4`, before: `alice_cloth_before.mp4`). Give the long hair more gravity (`HairF`, `HairG`, `HairJ`, `HairL`, maybe `RibbonA`) in `content/presentation/alice_cloth.tres`, film again, then join. Commits `99ef158e`, `3cf93c65`; the rest of it is good (tests and content check pass) |
+| MO7 Roll out to every other hero, one helper per hero, golden battle heroes first | READY (Alice is done, through G4; the other heroes are open) | Sonnet | after MO3 (springs) and MO4 (breathing); Kenshiro: his hair has springs, give them `top_speed`. **Alice, what remains:** her long braids now stick out sideways like wings, even standing (`alice_cloth_after.mp4`, before: `alice_cloth_before.mp4`). Give the long hair more gravity (`HairF`, `HairG`, `HairJ`, `HairL`, maybe `RibbonA`) in `content/presentation/alice_cloth.tres`, film again, then join. Commits `99ef158e`, `3cf93c65`; the rest of it is good (tests and content check pass) |
 
 ### Animation (two places beside the motion system, different heroes)
 
