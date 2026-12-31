@@ -385,8 +385,8 @@ Plan: `docs/plans/look-and-feel.md`; the number in brackets is its item heading.
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| LF21 Late hit sounds land on time | IN PROGRESS (main folder, no Godot) | Sonnet | The 9 late hit sounds; worst: gun `pistol_shot` 0.27 s, spit `enemy_spit` 0.22 s. |
-| LF22 Late-sound check in the full check | READY, after LF21 | Sonnet | Add to `tools/verify.sh`: `python3 -I tools/check_sound_onsets.py --strict` |
+| LF21 Late hit sounds land on time | DONE 22:25 (shows after the next main import) | Sonnet | All 9 fixed: 8 trimmed copies, Saber 0.05 s wait removed. 23 late swings left for your ears. |
+| LF22 Late-sound check in the full check | READY | Sonnet | Add to `tools/verify.sh`: `python3 -I tools/check_sound_onsets.py --strict` |
 | LF1 Benchmark picture set (2.1) | READY, first; needs Godot stills | Sonnet | `tools/look_set.sh`; two unchanged runs give the same stills, first `_before` set saved. Pairs share a name, ending `_before`, `_after`. |
 | LF2 Measure frame time (2.2) | READY, after LF1 | Sonnet | Four frame times written down. |
 | LF3 Rim light in run arenas (2.3) | READY, after LF1 | Sonnet | Madara's outline reads in all six. |

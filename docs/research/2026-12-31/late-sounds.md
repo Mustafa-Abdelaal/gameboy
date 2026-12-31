@@ -44,3 +44,34 @@ The limit and the 25% are in `content/presentation/sound_check.tres`. Voice line
 | 0.06 | `Ev_sfx_avatar_skill_cast_welt_02.wav` | `welt_skill_swing` (2 of 2) | swing | welt_light |
 | 0.06 | `Ev_sfx_monster_skill04_w4_fireprowler_00_02.wav` | `fr_cast_hour` (2 of 2) | swing | flame_reaver_ultimate |
 | 0.05 | `Ev_sfx_avatar_atk_cast_danheng_02.ogg` | `slash` (3 of 3) | hit | every slash-style hit without an own sound |
+
+## Fixed on 31 December
+
+All 9 late hit sounds are now on time. The check lists 23 late files, all swings. A *trimmed copy* is a new `.wav` file next to the original with the quiet start cut off (`_trim` in its name; a 0.002 s fade-in stops a click). The originals are unchanged.
+
+| Sound file | What was done | Late by before (s) | after (s) |
+|---|---|---|---|
+| `Ev_sfx_monster_skill_01_soldiergun_02.ogg` (every gun hit) | trimmed copy, 0.26 s cut | 0.27 | 0.005 |
+| `Ev_sfx_avatar_atk_cast_serval_01.ogg` (every spit hit) | trimmed copy, 0.21 s cut | 0.22 | 0.005 |
+| `nuns1_hugebtl.ogg` (Madara heavy, low boom) | trimmed copy, 0.11 s cut | 0.11 | 0.005 |
+| `Ev_sfx_avatar_saber_Skill01_02.ogg` (slash hit, take 2) | trimmed copy, 0.09 s cut | 0.10 | 0.005 |
+| `Ev_sfx_avatar_saber_Skill01_01.ogg` (Saber's extra slash layer, also Gintoki light) | data only: its wait of 0.05 s (`delay`) removed in `content/audio/sounds/saber.tres` | 0.09 | 0.041 |
+| `light_rumble.ogg` (Madara heavy) | trimmed copy, 0.08 s cut | 0.08 | 0.006 |
+| `Ev_sfx_boss_hit_w2_xuanlu_01_common_03.ogg` (stomp and slam hits) | trimmed copy, 0.05 s cut | 0.06 | 0.005 |
+| `..._fireprowler_01_03.wav` (Flame Reaver slam, take 1) | trimmed copy, 0.05 s cut | 0.06 | 0.005 |
+| `Ev_sfx_avatar_atk_cast_danheng_02.ogg` (slash hit, take 3) | trimmed copy, 0.05 s cut | 0.05 | 0.005 |
+
+Worth a listen:
+- Saber's light hit: the extra slash now lands together with the main hit instead of 0.05 s after it.
+- The gun and spit sounds did not start with true silence but with a quiet build-up (about a fifth of a second). That build-up is gone, so they start sharper.
+- If `tools/hsr_audio/real_sounds.py` or Madara's `make_sounds.py` is ever run again, check that the game data still points at the `_trim` copies.
+
+### The five worst swings (nothing changed; for your ears)
+
+| Swing sound | Late by (s) | Would trimming be right? |
+|---|---|---|
+| `fr_cast_wheel`, take 1 (Flame Reaver light) | 0.51 | No. 0.4 s of it is a wait set on purpose in the data (`delay`). If it sounds late, shorten that wait. |
+| `fr_cast_wheel`, take 2 | 0.44 | No, same reason. |
+| `welt_basic_swing`, take 2 | 0.39 | Probably not. It builds slowly and peaks at 0.85 s, so it seems meant to swell. Take 1 is much quicker (0.16), so if the two feel different, replacing take 2 is an option. |
+| `swing_heavy`, take `danheng_01` | 0.36 | Maybe. It peaks at 1.3 s. Where a move plays it just before the blow (Gintoki and Jotaro heavy), the whoosh arrives after the hit; at the start of a long wind-up the swell may be wanted. |
+| `swing`, take `sushang_01` | 0.23 | Probably yes, by about 0.15 s. It is a short whoosh, and Archer's light attack starts it only 0.10 s before the hit. |
