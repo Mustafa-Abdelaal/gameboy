@@ -1,5 +1,5 @@
 {
-  "about": "Proposed by tools/pipeline/cloth_propose.py from content/clip_marks/hsr_guess_limits.tres (chains of the families skirt, ribbons, hair, numbers scaled by height 1.66 m over 1.85 m). Read by tools/pipeline/cloth_setup.py. Edit by hand freely: an existing file is never rewritten.",
+  "about": "Proposed by tools/pipeline/cloth_propose.py from content/clip_marks/hsr_guess_limits.tres (chains of the families skirt, ribbons, hair, cloak, numbers scaled by height 1.66 m over 1.85 m). Read by tools/pipeline/cloth_setup.py. Edit by hand freely: an existing file is never rewritten.",
   "shared": {
     "gravity_direction": [
       0,
@@ -34,6 +34,14 @@
       "drag": 0.4,
       "gravity": 0.3,
       "radius": 0.0108
+    },
+    {
+      "name": "cloak",
+      "roots": "^(ClothL_a_00_JNT|ClothL_b_00_JNT|ClothSecDL_00_JNT|ClothSecUL_00_JNT|ClothL_End_00_JNT)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0179
     }
   ],
   "colliders": [

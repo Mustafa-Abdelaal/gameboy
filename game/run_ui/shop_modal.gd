@@ -1,8 +1,8 @@
 class_name ShopModal
 extends Control
 ## The shop window on top of the hub: the character offers as big cards (ShopCard), one detail panel
-## for the highlighted hero and a Refresh button. (The item shop is a separate screen, ItemShopScreen.)
-## It only calls RunState methods (buy_offer, refresh_shop); the hub reacts to `changed`.
+## for the highlighted hero, a Refresh button and Buy XP for the player level. (The item shop is a separate screen, ItemShopScreen.)
+## It only calls RunState methods (buy_offer, refresh_shop, buy_xp); the hub reacts to `changed`.
 
 signal changed
 signal closed
@@ -100,6 +100,7 @@ func _build() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
+	header.add_child(LevelBar.make(_state, _cfg))
 	_gold = _label("Gold: %d" % _state.gold, _cfg.title_font_size, _cfg.gold_color)
 	_gold.name = "Gold"
 	header.add_child(_gold)
@@ -130,6 +131,11 @@ func _build() -> void:
 	_refresh.disabled = not _state.can_refresh()
 	_refresh.pressed.connect(_on_refresh)
 	footer.add_child(_refresh)
+	var xp := _button(_buy_xp_text(), _cfg.body_font_size, Vector2(300, 56))  # tune-ok: look only
+	xp.name = "BuyXP"
+	xp.disabled = not _state.can_buy_xp()
+	xp.pressed.connect(_on_buy_xp)
+	footer.add_child(xp)
 	var bench_used := _state.team.bench.heroes().size()
 	var bench_text := "Bench: %d / %d" % [bench_used, _state.team.bench.slots.size()]
 	_bench_label = _label(bench_text, _cfg.body_font_size, Color(1, 1, 1, 0.8))  # tune-ok: look only
@@ -223,6 +229,25 @@ func _on_refresh() -> void:
 		_focus(["Refresh"])
 		_count_gold(gold_before)
 		_turn_over()
+
+
+func _buy_xp_text() -> String:
+	if _state.level >= _state.max_level():
+		return "Highest level"
+	return "Buy %d XP (%d gold)" % [_state.config.xp_buy_amount, _state.config.xp_buy_cost]
+
+
+func _on_buy_xp() -> void:
+	var gold_before := _state.gold
+	var level_before := _state.level
+	if not _state.buy_xp():
+		AudioHub.play(get_tree(), &"ui_denied")
+		return
+	AudioHub.play(get_tree(), &"shop_buy" if _state.level == level_before else _cfg.merge_sound)
+	changed.emit()
+	_build()
+	_focus(["BuyXP"])
+	_count_gold(gold_before)
 
 
 func _turn_over() -> void:

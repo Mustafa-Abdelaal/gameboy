@@ -41,6 +41,14 @@ func _clip(id: String, cname: String, rig: RefCounted, skel: Skeleton3D, anim: A
 			d["pos"] = ti
 		tracks[bi] = d
 	var knee := {}
+	var elbow := {}
+	var ref := {}  # the check's own elbow hinge, from the relaxed stance
+	var stance: Array = rig.solve(PoseLib.load_stance("stance_relaxed"))["g"]
+	for s: String in PoseLib.SIDES:
+		var a0: Vector3 = stance[rig.hmap[s + "UpperArm"]].origin
+		var a1: Vector3 = stance[rig.hmap[s + "LowerArm"]].origin
+		var a2: Vector3 = stance[rig.hmap[s + "Hand"]].origin
+		ref[s] = (stance[rig.hmap[s + "UpperArm"]].basis.inverse() * (a1 - a0).cross(a2 - a1)).normalized()
 	var t := 0.0
 	while t <= anim.length:
 		var g: Array = []
@@ -56,6 +64,19 @@ func _clip(id: String, cname: String, rig: RefCounted, skel: Skeleton3D, anim: A
 			g.append(local if rig.parent[i] < 0 else g[rig.parent[i]] * local)
 		var hips: Basis = g[rig.hips_idx].basis * rig.rest_g[rig.hips_idx].basis.inverse()
 		for s: String in PoseLib.SIDES:
+			var ua: int = rig.hmap[s + "UpperArm"]
+			var a: Vector3 = g[rig.hmap[s + "LowerArm"]].origin - g[ua].origin
+			var h: Vector3 = g[rig.hmap[s + "Hand"]].origin - g[rig.hmap[s + "LowerArm"]].origin
+			var fe := rad_to_deg(a.angle_to(h))
+			var dot: float = (g[ua].basis.inverse() * a.cross(h)).normalized().dot(ref[s])
+			if fe > 8.0 and dot < -0.3:
+				var w: Array = elbow.get(s, [0, 1.0, 0.0, 0.0])
+				w[0] += 1
+				w[1] = minf(float(w[1]), dot)
+				if fe > float(w[2]):
+					w[2] = fe
+					w[3] = t
+				elbow[s] = w
 			var up: int = rig.hmap[s + "UpperLeg"]
 			var kn: int = rig.hmap[s + "LowerLeg"]
 			var an: int = rig.hmap[s + "Foot"]
@@ -83,3 +104,6 @@ func _clip(id: String, cname: String, rig: RefCounted, skel: Skeleton3D, anim: A
 	for s: String in knee:
 		var e: Array = knee[s]
 		print("PROBE   %s knee: check says backwards in %d frames, thigh-frame agrees in %d, min thigh dot %.2f, max bend %.0f at %.2fs" % [s, e[0], e[1], e[2], e[3], e[4]])
+	for s: String in elbow:
+		var w: Array = elbow[s]
+		print("PROBE   %s elbow: %d frames of 30 a second against the hinge, min dot %.2f, most bend %.0f at %.2fs" % [s, w[0], w[1], w[2], w[3]])
