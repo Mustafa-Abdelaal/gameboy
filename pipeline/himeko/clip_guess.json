@@ -1,0 +1,82 @@
+{
+  "in_place": [
+    "Ani_Hit_H",
+    "Ani_MazeAttack01",
+    "Ani_MazeSkill01",
+    "Ani_PassiveSkill",
+    "Ani_Skill01",
+    "Ani_Skill02"
+  ],
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_Loop": true,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_Hit_Stun": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_PassiveSkill": false,
+    "Ani_Revive": false,
+    "Ani_Skill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Skill01_Ready_Loop": false,
+    "Ani_Skill01toSkill02": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02_Ready": false,
+    "Ani_Skill02_Ready_Loop": false,
+    "Ani_Skill02toSkill01": false,
+    "Ani_Skill03": false,
+    "Ani_Skill03_Railgun": false,
+    "Ani_Skill03_Ready": false,
+    "Ani_StandBy": false,
+    "Ani_State_Stun": false,
+    "Ani_State_Stun_Loop": false,
+    "Ani_State_Stun_Recover": false,
+    "Ani_TeamStandBy": false
+  },
+  "trim": {
+    "Ani_Skill03": "2.3,5.1"
+  },
+  "cuts": {},
+  "notes": {
+    "Ani_Die": [],
+    "Ani_Die_Loop": [],
+    "Ani_Hit_H": [
+      "hips leave the straight line from start to end by 0.49 m (start to end 0.17 m)"
+    ],
+    "Ani_Hit_L": [],
+    "Ani_Hit_Stun": [],
+    "Ani_MazeAttack01": [
+      "hips leave the straight line from start to end by 1.83 m (start to end 2.50 m)"
+    ],
+    "Ani_MazeSkill01": [
+      "hips leave the straight line from start to end by 0.36 m (start to end 0.44 m)"
+    ],
+    "Ani_PassiveSkill": [
+      "hips leave the straight line from start to end by 0.96 m (start to end 1.22 m)"
+    ],
+    "Ani_Revive": [],
+    "Ani_Skill01": [
+      "hips leave the straight line from start to end by 2.57 m (start to end 0.10 m)"
+    ],
+    "Ani_Skill01_Ready": [],
+    "Ani_Skill01_Ready_Loop": [],
+    "Ani_Skill01toSkill02": [],
+    "Ani_Skill02": [
+      "hips leave the straight line from start to end by 2.34 m (start to end 0.08 m)"
+    ],
+    "Ani_Skill02_Ready": [],
+    "Ani_Skill02_Ready_Loop": [],
+    "Ani_Skill02toSkill01": [],
+    "Ani_Skill03": [
+      "long clip (8.0 s): kept the action around the blows at 0.37, 2.22, 3.70, 5.37 s"
+    ],
+    "Ani_Skill03_Railgun": [],
+    "Ani_Skill03_Ready": [],
+    "Ani_StandBy": [],
+    "Ani_State_Stun": [],
+    "Ani_State_Stun_Loop": [],
+    "Ani_State_Stun_Recover": [],
+    "Ani_TeamStandBy": []
+  }
+}

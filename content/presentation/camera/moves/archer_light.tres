@@ -6,101 +6,6 @@
 [sub_resource type="Resource" id="key_0"]
 script = ExtResource("2")
 frame = 0
-anchor = 0
-look_at = 0
-back = -1.28
-side = 0.13
-height = -0.21
-look_height = 0.005
-fov = 13.0
-ease = 5
-size_from = 1
-roll_degrees = 15.0
-from_head = true
-
-[sub_resource type="Resource" id="key_1"]
-script = ExtResource("2")
-frame = 7
-anchor = 0
-look_at = 0
-back = -1.06
-side = 0.08
-height = -0.19
-look_height = 0.005
-fov = 13.0
-ease = 5
-size_from = 1
-roll_degrees = 15.0
-from_head = true
-
-[sub_resource type="Resource" id="key_2"]
-script = ExtResource("2")
-frame = 7
-anchor = 0
-look_at = 3
-back = -3.2
-side = 0.5
-height = 1.25
-look_height = 1.05
-fov = 46.0
-ease = 5
-size_from = 1
-
-[sub_resource type="Resource" id="key_3"]
-script = ExtResource("2")
-frame = 11
-anchor = 0
-look_at = 3
-back = -5.159
-side = 0.679
-height = 1.446
-look_height = 1.177
-fov = 46.688
-ease = 5
-size_from = 1
-
-[sub_resource type="Resource" id="key_4"]
-script = ExtResource("2")
-frame = 15
-anchor = 0
-look_at = 3
-back = -6.763
-side = 0.825
-height = 1.606
-look_height = 1.281
-fov = 47.25
-ease = 5
-size_from = 1
-
-[sub_resource type="Resource" id="key_5"]
-script = ExtResource("2")
-frame = 19
-anchor = 0
-look_at = 3
-back = -8.009
-side = 0.939
-height = 1.731
-look_height = 1.362
-fov = 47.688
-ease = 5
-size_from = 1
-
-[sub_resource type="Resource" id="key_6"]
-script = ExtResource("2")
-frame = 23
-anchor = 0
-look_at = 3
-back = -8.9
-side = 1.02
-height = 1.82
-look_height = 1.42
-fov = 48.0
-ease = 5
-size_from = 1
-
-[sub_resource type="Resource" id="key_7"]
-script = ExtResource("2")
-frame = 23
 anchor = 1
 look_at = 0
 back = -5.1
@@ -111,9 +16,9 @@ fov = 48.0
 ease = 5
 size_from = 1
 
-[sub_resource type="Resource" id="key_8"]
+[sub_resource type="Resource" id="key_1"]
 script = ExtResource("2")
-frame = 33
+frame = 9
 anchor = 1
 look_at = 0
 back = -4.65
@@ -124,9 +29,9 @@ fov = 48.0
 ease = 5
 size_from = 1
 
-[sub_resource type="Resource" id="key_9"]
+[sub_resource type="Resource" id="key_2"]
 script = ExtResource("2")
-frame = 76
+frame = 71
 anchor = 1
 look_at = 0
 back = -4.15
@@ -139,8 +44,8 @@ size_from = 1
 
 [resource]
 script = ExtResource("1")
-fps = 30
-keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9")])
+fps = 60
+keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2")])
 heroes_only = true
 hides_tags = true
 flows = true
