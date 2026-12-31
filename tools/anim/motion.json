@@ -1,0 +1,36 @@
+{
+ "about": "The numbers behind in-between movement made by code (tools/anim/motion.gd). A move uses them only when it asks: \"motion\": true in a recipe or a .move.json, or a hero script that calls Motion.eval. Change a number here, never in a script. A move can replace any of them for itself: \"motion\": {\"on_time\": \"Head\", \"order_frames\": {\"Head\": 8}}.",
+
+ "fps": 60,
+
+ "order_from": "how many frames after the hips each part starts and arrives, so the body moves in order. The part named in on_time keeps the times that were typed (the hit stays on its frame); parts before it in the list go that much early, parts after it late. A part that is not listed keeps its typed times.",
+ "on_time": "Chest",
+ "order_frames": {"Hips": 0, "Hips_pos": 0, "Spine": 1, "Chest": 2, "UpperChest": 3, "Shoulder": 3, "Neck": 4, "UpperArm": 4, "Head": 5, "LowerArm": 6, "Hand": 8},
+ "order_fade_frames": 24,
+
+ "feels_from": "one word on a key pose says how the change INTO that pose feels. start: speed at the first frame (0 = from still, 1 = the even speed, more = a jump start). in: above 1 it waits and then rushes. out: above 1 it arrives long and soft. stop: the pose is a rest even when the next one goes the same way. past: how far beyond the pose it swings, as a share of the change (0.1 = a tenth). peak_frames: how many frames after the pose the swing is at its widest. damp: 0.3 swings back and forth a few times, 0.7 comes back once and stays.",
+ "feels": {
+  "plain": {"start": 0, "in": 1, "out": 1, "past": 0},
+  "quick": {"start": 0, "in": 1, "out": 1, "past": 0.04, "peak_frames": 4, "damp": 0.6},
+  "snap":  {"start": 2.4, "in": 1, "out": 1, "past": 0.1, "peak_frames": 3, "damp": 0.45},
+  "drift": {"start": 0, "in": 1, "out": 1.8, "past": 0, "stop": true},
+  "heavy": {"start": 0, "in": 2.2, "out": 1, "past": 0.06, "peak_frames": 5, "damp": 0.6}
+ },
+
+ "fast_from": "a pose with no word that the body reaches faster than fast_deg_s (degrees a second) and then rests on gets the feel named in fast_feel, so a quick stop never ends dead. still_deg: poses closer than this count as the same pose (a rest).",
+ "fast_deg_s": 220,
+ "fast_feel": "quick",
+ "still_deg": 0.5,
+
+ "max_arrive": 2.5,
+ "settle_keys": 3,
+ "settle_fade_frames": 12,
+
+ "hands_from": "hands on curves. In a recipe an arm that is typed as joint angles has its wrist led along a curve through the places the key poses put it (hand_curves: false switches that off). arc: 1 keeps the wrist's distance from the shoulder between two poses, so the hand swings round the shoulder; 0 lets it cut straight across. In a joined move (.move.json) the wrist leaves one part and enters the next at the speed it has there; carry caps that speed, as a multiple of the straight way between the two places.",
+ "hand_curves": true,
+ "arc": 1.0,
+ "carry": 1.5,
+
+ "blend_from": "in a joined move, how much of the change between two parts may go to the body order above (0.4 = the hand starts at most 40 % into the change).",
+ "blend_spread": 0.4
+}

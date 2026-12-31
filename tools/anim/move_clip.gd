@@ -26,6 +26,7 @@ extends SceneTree
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const WeaponTracks := preload("res://tools/anim/weapon_tracks.gd")
+const Motion := preload("res://tools/anim/motion.gd")
 const STEP := 1.0 / 60.0
 const LIMITS := "res://content/clip_marks/motion_limits.tres"
 const BODY := ["Hips", "Spine", "Chest", "UpperChest", "Neck", "Head", "Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot"]
@@ -237,7 +238,7 @@ func _make() -> int:
 		out = parts[0]["anim"]
 		spans = [[0.0, out.length, out.length]]
 	else:
-		out = _join(parts, spans, spec.get("flow", {}))
+		out = _join(parts, spans, spec.get("flow", {}), Motion.load_data(spec["motion"]) if spec.get("motion") else {})
 		if bool(spec.get("loop", false)):
 			out.loop_mode = Animation.LOOP_LINEAR
 	if spec.has("over"):
@@ -483,7 +484,17 @@ func _keep_feet(anim: Animation, span: Array) -> void:
 				_put(anim, track, Animation.TYPE_ROTATION_3D, x[1], x[3][side][i])
 
 
-func _join(parts: Array, spans: Array, flow: Dictionary) -> Animation:
+## The kind of body part a track turns ("Chest", "UpperArm"...); "" for hair, cloth and fingers.
+func _kind(path: NodePath) -> String:
+	var bone := String(path.get_concatenated_subnames())
+	for h: String in dumped:
+		if skel.get_bone_name(dumped[h]) == bone:
+			return h.trim_prefix("Left").trim_prefix("Right")
+	return ""
+
+
+## `motion`: the numbers of tools/anim/motion.json when the move asked for "motion", else empty and nothing changes.
+func _join(parts: Array, spans: Array, flow: Dictionary, motion: Dictionary = {}) -> Animation:
 	var out := Animation.new()
 	var tracks := {}    # "path|type" -> [path, type, first source part, its track]
 	for p: Dictionary in parts:
@@ -510,6 +521,7 @@ func _join(parts: Array, spans: Array, flow: Dictionary) -> Animation:
 			out.value_track_set_update_mode(t, first.value_track_get_update_mode(tracks[key][3]))
 			out.track_set_interpolation_type(t, first.track_get_interpolation_type(tracks[key][3]))
 		var ids: Array = parts.map(func(p: Dictionary) -> int: return (p["anim"] as Animation).find_track(path, type))
+		var kind := _kind(path) if not motion.is_empty() and type == Animation.TYPE_ROTATION_3D else ""
 		for pi in parts.size():
 			var p: Dictionary = parts[pi]
 			var span: Array = spans[pi]
@@ -535,6 +547,8 @@ func _join(parts: Array, spans: Array, flow: Dictionary) -> Animation:
 					var u := smoothstep(0.0, 1.0, (time - span[1]) / (span[2] - span[1]))
 					if flows:
 						u = _flow(flow, path, (time - span[1]) / (span[2] - span[1]), pi == parts.size() - 2)
+					elif kind != "":    # the move asked for "motion": the body starts the change in order
+						u = Motion.blend_share(motion, kind, (time - span[1]) / (span[2] - span[1]), span[2] - span[1])
 					var v: Variant = (last as Quaternion).slerp(next, u) if type == Animation.TYPE_ROTATION_3D else (last as Vector3).lerp(next, u)
 					if type == Animation.TYPE_ROTATION_3D and not (p["wave"] as Dictionary).is_empty():
 						v = _wave(p["wave"], path, (time - span[1]) / (span[2] - span[1])) * (v as Quaternion)

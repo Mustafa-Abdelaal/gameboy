@@ -12,6 +12,7 @@ extends RefCounted
 ## Children inherit the parent's delta, so a triple on the lower arm is "extra on top of the arm".
 
 const HandIk := preload("res://tools/anim/hand_ik.gd")
+const Motion := preload("res://tools/anim/motion.gd")    # in-between movement, only for a recipe that has "motion"
 const RECIPE_DIR := "res://tools/anim/recipes/"
 const CHARACTER_DIR := "res://assets/characters/"
 const OWN_RECIPE_DIR := "res://pipeline/%s/recipes/"
@@ -526,7 +527,8 @@ static func validate_recipe(r: Dictionary) -> PackedStringArray:
 	var length := float(r["length"])
 	var known := channel_names() + finger_channels()
 	var keys: Dictionary = r.get("keys", {})
-	bad.append_array(HandIk.validate(r, EASES))
+	var words := _words(r)
+	bad.append_array(HandIk.validate(r, words))
 	for ch in keys:
 		if HandIk.is_channel(ch):
 			continue
@@ -539,8 +541,8 @@ static func validate_recipe(r: Dictionary) -> PackedStringArray:
 			if not (k is Array) or (k.size() != want and not (k.size() == want + 1 and k[want] is String)):
 				bad.append("%s.%s: each key needs %d numbers (time%s), plus an optional ease name" % [nm, ch, want, "" if want == 2 else ", x, y, z"])
 				break
-			if k.size() > want and not EASES.has(k[want]):
-				bad.append("%s.%s: unknown ease '%s' (valid: %s)" % [nm, ch, k[want], ", ".join(EASES)])
+			if k.size() > want and not words.has(k[want]):
+				bad.append("%s.%s: unknown ease '%s' (valid: %s)" % [nm, ch, k[want], ", ".join(words)])
 				break
 			var t := float(k[0])
 			if t < 0.0 or t > length + 0.0001 or t <= last_t:
@@ -569,7 +571,8 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 	for ch: String in keys:    # a single finger starts and ends like the rest of its hand
 		if ch.ends_with("_curl") and not base.has(ch) and base.has(ch.left(2) + "curl"):
 			base[ch] = base[ch.left(2) + "curl"]
-	if _has_eases(keys):
+	var motion := Motion.of_recipe(r)    # empty unless the recipe asks for it ("motion"): then nothing below changes
+	if _has_eases(keys) or not motion.is_empty():
 		interp = "eased"
 	var eased := interp == "eased"
 	# per channel: sorted key list [[t, Vector3, ease (optional)]], with implicit base keys at both ends
@@ -602,7 +605,7 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 				lst2.append(mirrored)
 			m[mirror_key(ch)] = lst2
 		chans = m
-	var hand_chans := HandIk.channels(r, EASES, do_mirror)
+	var hand_chans := HandIk.channels(r, _words(r), do_mirror)
 	var hints := HandIk.elbows(r, do_mirror)
 	for ch in hand_chans:
 		for kv in hand_chans[ch]:
@@ -642,9 +645,16 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 	var solved: Array = []
 	for t in tlist:
 		var pose := {}
-		for ch in chans:
-			pose[ch] = eval_channel(chans[ch], t, interp)
+		for ch: String in chans:
+			if motion.is_empty():
+				pose[ch] = eval_channel(chans[ch], t, interp)
+			else:    # each part of the body a little behind or ahead of the typed times, and the feel of each change
+				pose[ch] = Motion.eval(chans[ch], t - Motion.delay(motion, ch, t, length), motion, ease_amount, Motion.is_turn(ch))
 		solved.append(solve(pose))
+	if not motion.is_empty() and bool(motion.get("hand_curves", true)):
+		for s: String in SIDES:    # an arm typed as angles: its wrist goes along a curve through its key places
+			if not (hand_chans.has(s.left(1) + "_HandPos") or hand_chans.has(s.left(1) + "_Blade")):
+				Motion.hand_on_curve(self, solved, tlist, chans, s, motion, length, ease_amount)
 	if not hand_chans.is_empty():
 		HandIk.apply(self, solved, tlist, hand_chans, hints, interp, ease_amount)
 	var track_interp := interp if hand_chans.is_empty() else "eased"
@@ -654,6 +664,16 @@ func build(r: Dictionary, skel_path: String, mirror: bool = false) -> Dictionary
 			sides.append(s)
 	return {"anim": _to_animation(tlist, solved, length, loop, track_interp, skel_path),
 		"warnings": warnings.values(), "hand_sides": sides}
+
+
+## The words a key of this recipe may carry: the ease names, and the feel words when it asks for motion.
+static func _words(r: Dictionary) -> PackedStringArray:
+	var words := EASES.duplicate()
+	if r.has("motion"):
+		for w in Motion.feel_words():
+			if not words.has(w):
+				words.append(w)
+	return words
 
 
 static func _has_eases(keys: Dictionary) -> bool:
