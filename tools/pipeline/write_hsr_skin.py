@@ -29,7 +29,7 @@ MOVE_KEYS = ("basic", "light", "heavy", "ultimate", "assist", "signature", "supp
 MOMENT_KEYS = ("entrance", "ready", "light_hit", "heavy_hit", "stagger_start", "stagger_loop", "stagger_recover", "revive", "victory")
 
 
-def plan(table, overrides_moves, overrides_moments, clips, borrowed_keys):
+def plan(table, overrides_moves, overrides_moments, clips, borrowed_keys, fallbacks=None):
     """Work out what the skin should say. table: standard key -> clip name (no 'Ani_' needed to match: full names).
     Returns {"anims": {field: clip}, "moments": {key: clip}, "moves": {key: clip}, "missing": [(key, clip)], "borrowed": {key: clip}}."""
     have = set(clips)
@@ -40,6 +40,10 @@ def plan(table, overrides_moves, overrides_moments, clips, borrowed_keys):
     for key, clip in merged.items():
         clip = str(clip)
         clip = clip if clip.startswith("Ani_") else "Ani_" + clip
+        if clip not in have and key not in (overrides_moves or {}) and key not in (overrides_moments or {}):
+            # some heroes have the move only under another name (an ultimate split in parts, no light hit)
+            other = ["Ani_" + str(c) for c in (fallbacks or {}).get(key, []) if "Ani_" + str(c) in have]
+            clip = other[0] if other else clip
         if clip not in have:
             out["missing"].append((key, clip))
             continue
@@ -231,7 +235,7 @@ def main(argv):
         return 2
     lim = tres_data.load_limits()
     hsr = m.get("hsr", {})
-    want = plan(lim["standard_moments"], hsr.get("moves"), hsr.get("moments"), clips, lim["borrowed_moment_keys"])
+    want = plan(lim["standard_moments"], hsr.get("moves"), hsr.get("moments"), clips, lim["borrowed_moment_keys"], lim.get("moment_fallbacks"))
     want["move_prefix"] = cid
     name = hsr.get("name") or cid
     portrait = "res://assets/icons/hsr/heroes/%s.png" % name

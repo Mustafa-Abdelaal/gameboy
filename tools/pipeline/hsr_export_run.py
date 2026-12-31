@@ -4,8 +4,9 @@
   python3 -I tools/pipeline/hsr_export_run.py list|export <name> [skill options]
 
 After a Star Rail update the old map names game files that no longer exist, so an export comes out with pieces missing
-(AnimeStudio prints "System.IO.Directory.GetFiles" for each). Build a new map (tools/pipeline/hsr_map_build.sh hsr_map_<date>,
-30+ minutes, about 2 GB on C:); this script then picks the newest Maps/hsr_map*.map and rescans a name whose cache is older.
+(AnimeStudio prints "System.IO.Directory.GetFiles" for each). The fix is a newer map for the SCAN, which supplies the block
+names. The newest hsr_map*.map wins, from AnimeStudio's Maps folder (C:), from EXTRA_MAPS (F:, C: is nearly full) or the
+one file in HSR_MAP. AnimeStudio itself only reads maps from its own folder, and it exports fine with its old one.
 The skill itself (in the home folder) is not edited.
 """
 import glob
@@ -16,11 +17,13 @@ import sys
 import time
 
 SKILL = os.path.expanduser("~/.claude/skills/hsr-export")
+# a map that must not be copied to C:
+EXTRA_MAPS = ["/mnt/f/Projects/gameboy/inbox/hsr_enemies_run/_map_out"]
 
 
-def newest_map(maps_dir):
+def newest_map(*maps_dirs):
     # a map touched in the last two minutes may still be being written
-    maps = [p for p in glob.glob(os.path.join(maps_dir, "hsr_map*.map")) if time.time() - os.path.getmtime(p) > 120]
+    maps = [p for d in maps_dirs for p in glob.glob(os.path.join(d, "hsr_map*.map")) if time.time() - os.path.getmtime(p) > 120]
     return max(maps, key=os.path.getmtime) if maps else None
 
 
@@ -28,15 +31,23 @@ def main(argv):
     spec = importlib.util.spec_from_file_location("hsr_export", os.path.join(SKILL, "hsr_export.py"))
     skill = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(skill)
-    path = newest_map(os.path.join(skill.ANIME, "Maps"))
+    own = os.path.join(skill.ANIME, "Maps")
+    path = os.environ.get("HSR_MAP") or newest_map(own, *EXTRA_MAPS)
+    anime_map = newest_map(own)
     if path and len(argv) >= 2:
         name = argv[1].lower()
         cache = os.path.expanduser("~/.cache/hsr-export/%s.json" % name)
-        if not os.path.exists(cache) or os.path.getmtime(cache) < os.path.getmtime(path):
-            print("scanning %s for %s (about 70 s)" % (os.path.basename(path), name), flush=True)
+        # the note beside the cache says which map it was scanned from: a cache can be newer than a map and still be old
+        note = cache + ".map"
+        scanned_from = open(note).read() if os.path.exists(note) else ""
+        if not os.path.exists(cache) or scanned_from != path or os.path.getmtime(cache) < os.path.getmtime(path):
+            print("scanning %s for %s (1 to 3 minutes)" % (os.path.basename(path), name), flush=True)
             os.makedirs(os.path.dirname(cache), exist_ok=True)
             subprocess.check_call([sys.executable, "-I", os.path.join(SKILL, "hsr_scan.py"), name, "--map", path, "--out", cache])
-        map_name = os.path.basename(path)[:-4]
+            with open(note, "w") as f:
+                f.write(path)
+    if anime_map and len(argv) >= 2:
+        map_name = os.path.basename(anime_map)[:-4]
         real_run = subprocess.run
 
         def run_with_map(cmd, *a, **k):
