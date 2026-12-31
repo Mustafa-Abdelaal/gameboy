@@ -157,20 +157,22 @@ func test_move_and_swap_between_bench_and_board() -> void:
 	assert_object(run.team.bench.slots[0]).is_same(on_board)  # swapped
 
 
-func test_back_row_needs_an_assist_and_support_needs_a_support_skill() -> void:
+func test_any_hero_may_stand_in_the_back_row_and_support_needs_a_support_skill() -> void:
 	var run := _run()
 	run.level = 5  # tune-ok: room on the board
 	var back_slot := config.front_size
 	var support_slot := config.front_size + config.back_size
-	var support_only := _char(&"archer").duplicate() as CharacterData  # every run hero has an assist, so take it off a copy
-	support_only.assist = null
-	var no_assist := OwnedHero.make(support_only)
-	run.team.bench.slots[0] = no_assist
-	assert_bool(run.move_hero(RunTeam.Place.BENCH, 0, RunTeam.Place.BOARD, back_slot)).is_false()
+	run.team.bench.slots[0] = OwnedHero.make(_char(&"archer"))
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 0, RunTeam.Place.BOARD, support_slot)).is_true()
 	var no_support := OwnedHero.make(_char(&"kiana"))
 	run.team.bench.slots[1] = no_support
 	assert_bool(run.move_hero(RunTeam.Place.BENCH, 1, RunTeam.Place.BOARD, support_slot)).is_false()
+	assert_bool(run.move_hero(RunTeam.Place.BENCH, 1, RunTeam.Place.BOARD, back_slot)).is_true()
+	assert_object(run.team.board.slots[back_slot]).is_same(no_support)
+	var bare := _char(&"kiana").duplicate() as CharacterData
+	bare.support_skill = null
+	bare.set("assist", null)  # the old back-row move, no longer needed to stand there
+	assert_bool(run.team.board.can_place(bare, back_slot)).is_true()
 
 
 func test_move_inside_the_board() -> void:

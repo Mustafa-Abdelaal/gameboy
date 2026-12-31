@@ -33,7 +33,7 @@ func _full_team(level: int, bonus := 0) -> RunState:
 ## A hero who can stand in the front row, the back row and the support zone.
 func _all_round() -> CharacterData:
 	for row in config.characters:
-		if row.character.assist != null and row.character.can_be_support():
+		if row.character.can_be_support():
 			return row.character
 	return null
 

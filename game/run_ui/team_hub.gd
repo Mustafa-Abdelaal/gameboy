@@ -10,7 +10,7 @@ extends RunScreen
 ## Spec: docs/specs/04-hub-and-shops.md. Numbers: content/presentation/hub_presentation.tres.
 
 const LAST_HERO := "Your last character cannot be sold"
-const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
+const CANNOT_GO := "Cannot go there: the support slot needs a support skill"
 const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board, or buy XP in the shop to level up"
 const NO_FRONT := "Put at least one hero in the front row before a fight"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
