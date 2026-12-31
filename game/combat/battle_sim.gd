@@ -240,7 +240,7 @@ func preview_turns(count: int) -> Array[Combatant]:
 	var actor := _current
 	for i in count:
 		result.append(actor)
-		values[actor] = _base_action_value(actor)
+		values[actor] = _base_action_value(actor) * (balance.assist_turn_delay_multiplier if actor.in_back_row else 1.0)
 		actor = _lowest(values)
 	return result
 
@@ -336,12 +336,15 @@ func matchup(actor: Combatant, move: MoveData, target: Combatant) -> Dictionary:
 
 # --- Acting ------------------------------------------------------------------
 
-## The first TURN_STARTED event. Call once when the battle scene opens.
+## The first TURN_STARTED event, with the first fighter's damage and healing over time (statuses can come
+## from the wave before). Call once when the battle scene opens.
 func start() -> Array[BattleEvent]:
 	var events: Array[BattleEvent] = []
 	if not is_over():
 		events.append(_turn_started_event())
-		if needs_replacement():
+		_start_of_turn_ticks(events)
+		# A tick that felled a front-row hero has asked for the replacement already.
+		if needs_replacement() and events[-1].type != BattleEvent.Type.REPLACEMENT_NEEDED:
 			_announce_replacement(events)
 	return events
 
