@@ -445,6 +445,9 @@ Done when: stills of the same turn after a key press and after a gamepad press.
   itself (the muffled bus would follow the effects slider); its return time is `pause_release` in `audio.tres`. The music was
   measured, not filmed with sound.
   Still to be looked at: stills of the four options tabs and both questions, and closing pause (run 1 ran out of turns; `tools/capture/pause_film.gd`). Measured in a run without a window: music -30.4 dB before pause, -43.6 dB paused, -30.5 dB after.
+- U6 last look (31 December): the four Options tabs, both questions, pause and its closing looked at 1280x720, nothing
+  broken. Options opens on the first setting (Close only on the Controls tab, which has none), and rows have their thin
+  lines and pictures. The 1920x1080 film ran over its 600 second limit twice on a busy machine, so that size is not looked at.
 - U7 run 1 (30 December), jobs 1, 2, 3 and 9. Job 1: the word crosses the middle with a white line, then the sheet, rows from
   0.85 s, buttons from 1.25 s. Job 2: 0.8 s of grey (`LightingDirector.set_grey`), quiet music and a camera 0.6 m further back
   (`CameraDirector.stand_back`, new). Job 3: the rows under the word got lower (42 px) so four heroes of 84 px fit in 1080.
