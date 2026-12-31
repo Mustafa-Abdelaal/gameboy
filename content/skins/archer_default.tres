@@ -50,6 +50,11 @@ recover_clips = {
 &"custom/Archer_Heavy_Shot": &"imported/Ani_Skill02toStandby",
 &"imported/Ani_Skill02": &"imported/Ani_Skill02toStandby"
 }
+ready_poses = {
+&"archer_light": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"archer_heavy": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"],
+&"archer_signature": [&"imported/Ani_Skill02_Ready_Loop", &"imported/Ani_Skill01toSkill02", &"imported/Ani_Skill02toSkill01"]
+}
 move_anims = {
 &"archer_basic": [&"imported/Ani_Skill01"],
 &"archer_light": [&"imported/Ani_Skill01"],

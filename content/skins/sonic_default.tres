@@ -30,7 +30,8 @@ move_anims = {
 &"sonic_basic": [&"custom/HomingAttack"],
 &"sonic_light": [&"custom/BoostRun"],
 &"sonic_heavy": [&"custom/SpinDash"],
-&"sonic_ultimate": [&"custom/SonicVictory"]
+&"sonic_ultimate": [&"custom/SonicVictory"],
+&"sonic_signature": [&"custom/BoostRun"]
 }
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.2, 0.2, 0.6, 0.55)

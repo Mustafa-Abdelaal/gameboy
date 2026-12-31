@@ -322,7 +322,7 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			var clips := _model_clips(skin)
 			var has_clip := (func(clip: StringName) -> bool: return clips.has(clip)) if skin.model_scene != null else Callable()
 			for p in skin.moment_problems(has_clip) + skin.recover_problems(has_clip) + skin.clip_camera_problems(has_clip) \
-					+ skin.clip_end_problems(has_clip):
+					+ skin.clip_end_problems(has_clip) + skin.ready_pose_problems(has_clip):
 				out.append("skin %s: %s" % [skin.id, p])
 			if has_clip.is_valid():
 				for clip in timeline_clips:

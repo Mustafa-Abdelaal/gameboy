@@ -41,7 +41,8 @@ The last line ends in `READY`: go on. The only `MISSING  required` line names `m
 hero): run that, then check again. Else stop and report its lines.
 
 Then list the hero's own animation files, so a real one is not passed over: `pipeline/<id>/clips_all.md` (Star Rail heroes), the packs
-in `inbox/`, the index of all clips once it exists (`tools/anim/find_clip.sh`), and the mod-site scout's list once it exists
+in `inbox/`, the index of every clip of every hero and pack (`tools/anim/find_clip.sh "hook punch"`, or with pictures in
+`reports/clip_index/index.html` of the main folder; rebuild with `tools/anim/clip_index.sh` when a hero or pack arrives), and the mod-site scout's list once it exists
 (`reports/morning/<date>/mod_scout/index.html`). One has the action and the form does not name it: report it.
 
 ## Step 2. Build
