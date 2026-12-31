@@ -281,6 +281,18 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | MC11 Madara's own hand movements in the heavy (`HalfReach`, `ArmSwing`) | READY, after MC1 and MC3 | Opus | From `docs/research/2026-12-31/madara-pack-clips-plan.md` |
 | MC12 Idle: Naruto Storm's stance with our fan arm, only if the pictures beat today's | READY, after MC1; if chosen, do it before other rebuilds | Opus | His other clips are rebuilt afterwards. From `docs/research/2026-12-31/madara-pack-clips-plan.md` |
 | MC13 Meteor and fire pictures from the pack compared with ours | READY | Sonnet | Stills only, change nothing without a clear win. From `docs/research/2026-12-31/madara-pack-clips-plan.md` |
+| GW1 Madara's ultimate, third round: cracks, seen hits, freeze on impact, longer dust, hair and coat lift | FOR OWNER | Opus | Waits for: your word (two runs are used). From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW2 Welt's ultimate, third round: upright cane, coat flies, head stays in, smeared magenta blast | FOR OWNER | Opus | Waits for: your word. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW3 Archer's light throws the two swords with Star Rail's clip and camera | RUNNING | Opus | Waits for: `helper-6` to finish and be joined. Same ground as G5. This is the work already running as G5 in `helper-6`; close both together. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW4 Madara's basic and entrance use the pack's real animations | READY | Opus for the basic, Sonnet for the entrance | Waits for: pictures of the pack's clips. Same ground as MC1, MC4, MC7. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW5 Watch Madara's light and Alice's fixed arms in a real battle, fix the fire, stillness and hem | READY | Sonnet | Waits for: nothing. Same ground as G3 second step, MC8. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW6 Archer's heavy: clean beam end at the bow, face like Star Rail's, decide one hit or three | FOR OWNER | Opus | Waits for: your film verdict and your answer on hits. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW7 Madara's heavy: try the real half-body Susanoo, lighter dust, enemy visible at each hit | FOR OWNER | Opus | Waits for: your side-by-side picture. Same ground as MC3. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW8 Own sounds for Alice and Madara: replace borrowed and shared hit sounds | READY | Sonnet | Waits for: Madara's pack sounds unpacked; your ears. Same ground as MC2, MC9 (Alice: none). From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW9 Own assist and support movements for Madara and Alice | READY | Sonnet | Waits for: pictures of the pack's clips (Madara). Same ground as MC6 (Alice: none). From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW10 Body faults: Welt's coat and hand, Madara's fan and hair locks, Alice behind the result panel | READY | Sonnet | Waits for: nothing. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW11 Missing voice lines: Madara (weakness break, healed, revived), Alice (revived), with subtitles | READY | Sonnet | Waits for: nothing. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
+| GW12 Films of Welt's and Archer's basics, lights and heavies and Madara's basic: check faces and weapon trails, add what is missing | READY | Sonnet | Waits for: GW3. From `docs/research/2026-12-31/golden-four-wishes-audit.md` |
 
 ### Game polish
 
