@@ -79,7 +79,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 | Item | State | Model | Needs |
 |---|---|---|---|
 | R1 Real heroes in the run | DONE (joined 31 December; 5 real heroes, the rest come with R4) | Sonnet | first run row. Details below |
-| R2 Real enemies for the run, from Star Rail | RUNNING (helper-6) | Sonnet | takes a models place; can start at once. Details below |
+| R2 Real enemies for the run, from Star Rail | RUNNING run 2 (helper-6): the new game map and five raw enemies are ready; now they get imported and put in fights | Sonnet | takes a models place; can start at once. Details below |
 | R5 Run screens: film them all, compare, write the plan | RUNNING (helper-8) | Sonnet | can start at once; writes `docs/plans/ui-run.md` and the jobs for R6 to R9. Details below |
 | R3 The run against the owner's design, line by line: list what is built, what differs, what is missing, then build the missing parts | READY | Sonnet | can start at once with the list; building after R1. Details below |
 | R4 Weapons for real heroes: a class, a signature weapon with its real model, a signature move | RUNNING (helper-5) | Sonnet | after R1 and F1. Details below |
@@ -94,7 +94,7 @@ says to resume. Unjoined work in their folders stays where it is. Heroes without
 
 | Item | State | Model | Needs |
 |---|---|---|---|
-| H1 Star Rail heroes, 19 bodies | READY for run 2, waits for the new game map that helper-6 is building (Acheron is half done in helper-2, not joined; Kafka is not in the old map) | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
+| H1 Star Rail heroes, 19 bodies | RUNNING run 2 (helper-2): Kafka, then Acheron's three faults | Sonnet for the first hero, then Haiku (`model-onboarder`) | after F1; batches of four heroes a helper. Details below |
 | H2 Kits and data for the H1 heroes | READY | Sonnet | light place, no films; one helper per batch, as each batch is joined. Details below |
 | H3 Effects, sounds and voices of the H1 heroes | READY | Sonnet | after the hero is joined; last in this line. Details below |
 | H10 The Genshin export route, proved on Raiden Shogun | Run 1 joined (tools and page). READY for run 2 on Opus, after the reset: her clips are out, but body movement is stored as muscle values and must be turned into bone turns (docs/pipeline/genshin-import.md) | Sonnet | can start at once. Details below |
