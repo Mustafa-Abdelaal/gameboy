@@ -32,16 +32,13 @@ game?". Tests prove the rules; only captures prove the look.
    things only (T-pose, missing material, overlap, cut-off text, nothing on screen). It cannot
    judge timing, hit-stop, easing or sound sync.
 7. **Fix what is broken**, one pass, no 3-round loops. **The owner judges FEEL by playing.**
-8. **Done means:** `tools/verify.sh` passes, visual-qa found nothing broken, one line is
+8. **Done means:** your tests and the content check pass (the coordinator runs the full check after the join), visual-qa found nothing broken, one line is
    updated in `docs/STATE.md`, and the owner gets a short "play this, judge this" list.
 
-## Picture first (rule since 2026-12-17)
+## What gets built
 
-Work goes in the order of `docs/plans/golden-stage.md` and `docs/plans/character-pipeline.md`, one
-slice at a time through the `route` skill. What fills the screen
-(stage, enemies, camera, HUD) comes before what fine-tunes it. An item that can't say what the
-owner will see or hear differently waits. Looks get one capture and one broken-thing check, no
-new tests. A session builds one slice and stops, unless the owner asked for more.
+Build what `docs/queue.md` (the one list of all work) lists. Nothing is frozen (owner, 31 December); the four lines of work are in
+`CLAUDE.md`, "Current priority". Looks get one capture and one broken-thing check, no new tests.
 
 ## Session shape (the new workflow)
 
@@ -62,7 +59,10 @@ new tests. A session builds one slice and stops, unless the owner asked for more
    criteria describe the look and feel, not only the behaviour.
 3. Tests only for rules (the sim, content checks). Don't write tests for visuals.
 4. Implement. Numbers go in `content/`, logic in plain classes, visuals in scenes.
-5. Run `tools/verify.sh`. It must say `RESULT: PASSED`.
+5. Run the tests of what you changed, in one call:
+   `tools/heavy.sh tools/test.sh res://tests/...`, plus the content check
+   `tools/heavy.sh tools/godot.sh headless --script res://tools/validate_content.gd`. Never the full check from a work folder (the guard, `tools/heavy.sh`,
+   refuses it, exit code 77); the coordinator runs it in the main folder.
 6. For visual changes, one `visual-qa` still check (broken things only); fix what it finds.
 7. For risky changes only, get an independent review (the owner's global `code-reviewer`).
 8. Fix the findings.
@@ -79,7 +79,8 @@ data-only tweak is a quick win and skips the digest.
 
 ## Who does what (cheapest first)
 
-The `route` skill has the full table with effort levels and wins where the two differ.
+The `route` skill has the full table with effort levels and wins where the two differ. The running handoff (the newest page in
+`docs/handoffs/`) or `/night` overrules this table.
 
 | Job | Agent or tool | Model |
 |---|---|---|
@@ -105,11 +106,6 @@ Decide reversible things yourself and note them in `docs/STATE.md`: timing, colo
 palette, camera angles, VFX shapes, naming, file layout. Ask the owner only about art
 direction, the game's identity, money, deleting their assets, or core combat rules, and
 batch those questions at the end.
-
-## Scope guard
-
-While the golden battle is not finished (`docs/roadmap.md`, top section), don't add new
-gameplay systems or modes. If a task drifts into one, park it as a line in `docs/STATE.md`.
 
 ## Agents and skills in this repo
 

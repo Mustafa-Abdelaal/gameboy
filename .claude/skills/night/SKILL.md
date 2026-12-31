@@ -136,7 +136,7 @@ main folder's `reports/`, also when filming from a work folder. `reports/` is no
 
 1. Read `git diff --stat`, then only the parts that could break something (shared code, content other heroes use), and look at the pictures.
    Never print a whole diff or log: that is what filled the coordinator's memory. After an item is joined, forget it; the queue remembers.
-2. Run its tests (in its folder, through `tools/heavy.sh`).
+2. Run the test files its changes touch (in its folder, through `tools/heavy.sh`; never a full check there).
 3. Join: `tools/worktree.sh join <name>` from the main folder, then `git push`.
 4. Film the clip, set the queue state (FOR OWNER when the owner must look, else DONE), write the morning page, commit both by path.
 
@@ -145,6 +145,6 @@ judged against its reference; "nothing is broken" is not enough.
 
 ## 8. End of the night
 
-One full check, `tools/verify.sh`, through `tools/heavy.sh`. If it fails, find the cause, or take that item out again with `git revert` of
+One full check, `tools/heavy.sh tools/verify.sh`, from the main folder. If it fails, find the cause, or take that item out again with `git revert` of
 its own commits (newest first; never reset) and say so. Then finish the morning page, commit, push, and reply with where the page is. The
 reply starts with **DONE!** when nothing of yours is still running.
