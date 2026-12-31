@@ -20,6 +20,10 @@
 
 ## 2. Joined the game
 
+- **The battle display is tidier.** Damage numbers and words keep away from faces, the enemy's panel and the signs over heads. The sign for a new
+  wave of enemies sits higher, has a second line ("5 enemies" or the boss's name) and never lies over VICTORY or DEFEAT. Spoken text stops
+  before the attack buttons, and blood is now a few small dark red drops. Pictures:
+  `F:\Projects\gameboy\reports\morning\2026-12-31-demo\battle_display\`. Not seen in a picture: the DEFEAT screen, and spoken text beside a Swap button.
 - **Real enemies in the run and in endless mode,** from Star Rail. Ten normal ones: Silvermane Soldier and Gunner, two Voidrangers, Voidranger Trampler,
   Claymore Guard, Lycan, Borisin Chieftain, Dream Figure and Grizzly. Three bosses: Flame Reaver, Cocolia and Voidranger: Overlord. The made-up monsters no
   longer appear there; the test battles still use them, and removing them is the next job. Pictures:
