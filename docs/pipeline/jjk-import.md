@@ -18,6 +18,10 @@ Raw folder: `inbox/jjk_<hero>/`.
 3. **Texture:** `python3 -I tools/jjk/texture.py <T_...>.uasset <out>.dds`, then Blender
    `-b --python tools/jjk/dds_to_png.py -- <in>.dds <out>.png 2048` (through `tools/heavy.sh`).
 4. **Look:** `tools/screenshot.sh <out>.png res://tools/viewer/viewer.tscn 30 --model=<out>.glb`.
+   In a new work folder run `CAPTURE_GPU=1 tools/capture_mirror.sh` once first: the first copy of the project takes longer
+   than the 6 minutes a still is allowed.
+
+Result: `reports/morning/2026-12-31-demo/jjk_gojo/gojo.png`, Gojo standing in the character viewer (1.94 m tall).
 
 ## What the two packs hold
 | Pack | Character | Holds |
