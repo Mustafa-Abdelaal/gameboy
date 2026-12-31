@@ -2,20 +2,20 @@
   "steps": {
     "export": {
       "status": "done",
-      "at": "2026-12-31 02:44:52",
-      "seconds": 14.0,
+      "at": "2026-12-31 05:46:32",
+      "seconds": 229.8,
       "outputs": [
         "inbox/acheron/hsr_export/avatar_00"
       ],
       "notes": [
-        "copied from /mnt/c/Users/Mustafa/Downloads/hsr/acheron/avatar_00",
-        "2 model files, 18 textures, 16 battle clips, 16 .anim files in all (story clips and cameras included)"
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/acheron/avatar_00",
+        "2 model files, 18 textures, 36 battle clips, 81 .anim files in all (story clips and cameras included)"
       ]
     },
     "model": {
       "status": "done",
-      "at": "2026-12-31 02:46:03",
-      "seconds": 70.9,
+      "at": "2026-12-31 05:46:50",
+      "seconds": 17.1,
       "outputs": [
         "pipeline/acheron/work/inspect.json",
         "pipeline/acheron/work/acheron_rigged.glb",
@@ -28,20 +28,19 @@
     },
     "bonemap": {
       "status": "done",
-      "at": "2026-12-31 02:46:04",
-      "seconds": 1.3,
+      "at": "2026-12-31 05:46:50",
+      "seconds": 0.0,
       "outputs": [
         "pipeline/acheron/bonemap.json"
       ],
       "notes": [
-        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-2/pipeline/acheron/bonemap.json (checked: true)",
         "52 humanoid bones mapped (template:hsr_unity)"
       ]
     },
     "textures": {
       "status": "done",
-      "at": "2026-12-31 02:49:11",
-      "seconds": 0.5,
+      "at": "2026-12-31 05:46:51",
+      "seconds": 1.3,
       "outputs": [
         "pipeline/acheron/work/acheron_rigged.glb"
       ],
@@ -57,8 +56,8 @@
     },
     "scale": {
       "status": "done",
-      "at": "2026-12-31 02:54:26",
-      "seconds": 315.2,
+      "at": "2026-12-31 05:50:12",
+      "seconds": 200.5,
       "outputs": [
         "assets/characters/acheron/acheron.glb",
         "assets/characters/acheron/acheron_model.tscn"
@@ -70,105 +69,90 @@
     },
     "cloth": {
       "status": "done",
-      "at": "2026-12-31 02:54:47",
-      "seconds": 20.6,
+      "at": "2026-12-31 05:50:59",
+      "seconds": 47.7,
       "outputs": [
         "pipeline/acheron/cloth.json",
         "content/presentation/acheron_cloth.tres"
       ],
       "notes": [
-        "cloth_propose: wrote pipeline/acheron/cloth.json: skirt 7, ribbons 4, hair 22",
-        "content/presentation/acheron_cloth.tres written; 107 bones leave the clips to the physics"
+        "kept the cloth.json that is already there",
+        "content/presentation/acheron_cloth.tres written; 139 bones leave the clips to the physics"
       ]
     },
     "clips": {
       "status": "done",
-      "at": "2026-12-31 03:08:20",
-      "seconds": 813.6,
+      "at": "2026-12-31 05:57:40",
+      "seconds": 400.6,
       "outputs": [
         "assets/characters/acheron/acheron_imported.res",
         "pipeline/acheron/clip_guess.json"
       ],
       "notes": [
-        "16 clips in assets/characters/acheron/acheron_imported.res, 5 loop",
-        "guess: 9 clips in place (the battle moves the hero): Ani_MazeAttack01, Ani_MazeSkill01, Ani_Skill01, Ani_Skill02, Ani_Skill03_01, Ani_Skill03_02, Ani_Skill03_03, Ani_Skill03_End, Ani_Skill03_Start",
-        "guess: 2 with a start trim, a cut or a long action to trim: Ani_MazeAttack01 0.05,4, Ani_Skill03_01 0.05,0.95",
-        "QA of the import, as port_pack.sh counts it: 16 clips: 6 PASS, 3 WARN, 7 FAIL"
+        "36 clips in assets/characters/acheron/acheron_imported.res, 7 loop",
+        "guess: 14 clips in place (the battle moves the hero): Ani_Empty, Ani_Hit_H, Ani_MazeAttack01, Ani_MazeSkill01, Ani_MazeSkill02, Ani_MazeSkill03, Ani_Skill01, Ani_Skill02, Ani_Skill03_01, Ani_Skill03_02, Ani_Skill03_03, Ani_Skill03_End, Ani_Skill03_Start, Ani_State_Stun",
+        "guess: 3 with a start trim, a cut or a long action to trim: Ani_Die 0.05,2, Ani_MazeAttack01 0.05,4, Ani_Skill03_01 0.05,0.95",
+        "QA of the import, as port_pack.sh counts it: 36 clips: 11 PASS, 18 WARN, 7 FAIL"
       ]
     },
     "moments": {
       "status": "done",
-      "at": "2026-12-31 03:08:21",
-      "seconds": 0.6,
+      "at": "2026-12-31 05:57:40",
+      "seconds": 0.2,
       "outputs": [
         "content/skins/acheron_default.tres"
       ],
       "notes": [
-        "wrote content/skins/acheron_default.tres",
-        "no clip for 'ultimate' (the table says Ani_Skill03): that moment plays the default",
-        "no clip for 'hit' (the table says Ani_Hit_L): that moment plays the default",
-        "no clip for 'defeat' (the table says Ani_Die): that moment plays the default",
-        "no clip for 'light_hit' (the table says Ani_Hit_L): that moment plays the default",
-        "no clip for 'heavy_hit' (the table says Ani_Hit_H): that moment plays the default",
-        "no clip for 'stagger_start' (the table says Ani_State_Stun): that moment plays the default",
-        "no clip for 'stagger_loop' (the table says Ani_State_Stun_Loop): that moment plays the default",
-        "no clip for 'stagger_recover' (the table says Ani_State_Stun_Recover): that moment plays the default",
-        "no clip for 'revive' (the table says Ani_Revive): that moment plays the default",
+        "completed content/skins/acheron_default.tres",
+        "filled in: anim_ultimate = Ani_Skill03_End; anim_hit = Ani_Hit_L; anim_defeat = Ani_Die; moments.light_hit = Ani_Hit_L; moments.heavy_hit = Ani_Hit_H; moments.stagger_start = Ani_State_Stun; moments.stagger_loop = Ani_State_Stun_Loop; moments.stagger_recover = Ani_State_Stun_Recover; moments.revive = Ani_Revive; move_anims.acheron_ultimate = Ani_Skill03_End",
         "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
-        "9 imported clips no moment or move uses: Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready_Loop, Ani_Skill03_01, Ani_Skill03_02, Ani_Skill03_03, Ani_Skill03_End, Ani_Skill03_Start, Ani_StandBy_01",
-        "no toon look yet (the toon step adds it)",
+        "21 imported clips no moment or move uses: Ani_Die_Loop, Ani_Empty, Ani_ExRank, Ani_Hit_Stun, Ani_MazeSkill02, Ani_MazeSkill03, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_01, Ani_Skill03_01_Slow, Ani_Skill03_02, Ani_Skill03_02_Ready, Ani_Skill03_02_Slow, Ani_Skill03_03, Ani_Skill03_03_Ready, Ani_Skill03_Ready, Ani_Skill03_Start, Ani_Skill03_Start_Slow, Ani_StandBy_01",
         "no portrait picture in assets/icons/hsr/heroes"
       ]
     },
     "weapon": {
       "status": "done",
-      "at": "2026-12-31 03:13:27",
-      "seconds": 305.8,
+      "at": "2026-12-31 06:54:35",
+      "seconds": 3414.7,
       "outputs": [
         "assets/weapons/acheron_weapon/acheron_weapon.tscn",
-        "content/skins/acheron_default.tres"
+        "content/skins/acheron_default.tres",
+        "pipeline/acheron/work/sheets/weapon_strike.png"
       ],
       "notes": [
         "weapon Weapon: 1.85 m long (axis y), tip out at the thumb side",
-        "grip: offset [-0.002, 0.036, 0.092], rotation [2.4, -2.1, -82.5] (a first guess: look at the sheets)"
+        "grip: offset [-0.002, 0.036, 0.092], rotation [2.4, -2.1, -82.5] (a first guess: look at the sheets)",
+        "sheet: pipeline/acheron/work/sheets/weapon_strike.png"
       ]
     },
     "toon": {
       "status": "done",
-      "at": "2026-12-31 03:20:18",
-      "seconds": 14.7,
+      "at": "2026-12-31 06:55:25",
+      "seconds": 49.2,
       "outputs": [
         "content/presentation/toon/acheron_toon.tres",
         "content/skins/acheron_default.tres"
       ],
       "notes": [
         "face shadow map: W_170_Lady_FaceMap_00.png",
-        "linked toon_preset in content/skins/acheron_default.tres"
+        "the skin already has a toon_preset: left alone"
       ]
     },
     "marks": {
       "status": "done",
-      "at": "2026-12-31 03:21:12",
-      "seconds": 54.7,
+      "at": "2026-12-31 08:57:25",
+      "seconds": 0.3,
       "outputs": [
-        "content/clip_marks/acheron.tres",
-        "pipeline/acheron/work/hsr_marks.json"
+        "content/clip_marks/acheron.tres"
       ],
       "notes": [
-        "basic (Ani_Skill01): 1 marks at 0.617",
-        "light (Ani_MazeAttack01): 2 marks at 0.117, 0.267",
-        "heavy (Ani_Skill02): 3 marks at 0.383, 0.883, 1.267",
-        "no clip for the ultimate move: no marks",
-        "assist (Ani_MazeSkill01): 1 marks at 0.233",
-        "guess: light (Ani_MazeAttack01) at 0.117 s scores 0.49, under 0.50: a guess",
-        "guess: heavy (Ani_Skill02) at 0.383 s scores 0.43, under 0.50: a guess",
-        "guess: heavy (Ani_Skill02) at 1.267 s scores 0.21, under 0.50: a guess"
+        "content/clip_marks/acheron.tres exists and was not made by this command: left alone"
       ]
     },
     "data": {
       "status": "done",
-      "at": "2026-12-31 03:21:24",
-      "seconds": 12.0,
+      "at": "2026-12-31 08:58:49",
+      "seconds": 84.0,
       "outputs": [
         "content/characters/acheron.tres",
         "content/moves/acheron_basic.tres",
@@ -186,8 +170,8 @@
     },
     "body": {
       "status": "done",
-      "at": "2026-12-31 03:21:36",
-      "seconds": 12.0,
+      "at": "2026-12-31 08:59:08",
+      "seconds": 19.1,
       "outputs": [
         "content/body_profiles/acheron.tres"
       ],
@@ -197,36 +181,32 @@
     },
     "cameras": {
       "status": "done",
-      "at": "2026-12-31 03:21:36",
-      "seconds": 0.0,
+      "at": "2026-12-31 08:59:29",
+      "seconds": 21.2,
       "outputs": [
-        "pipeline/acheron/clips_all.md"
+        "pipeline/acheron/clips_all.md",
+        "content/presentation/camera/tracks/hsr/acheron_exrank.tres",
+        "content/presentation/camera/tracks/hsr/acheron_skill02.tres",
+        "content/presentation/camera/tracks/hsr/acheron_skill03_end.tres",
+        "content/presentation/camera/tracks/hsr/acheron_skill03_start.tres"
       ],
       "notes": [
-        "16 exported files listed, 0 camera tracks"
+        "81 exported files listed, 4 camera tracks"
       ]
     },
     "check": {
-      "status": "done",
-      "at": "2026-12-31 03:29:29",
-      "seconds": 74.5,
-      "outputs": [
-        "pipeline/acheron/work/hsr_report.md",
-        "pipeline/acheron/work/hsr_check.json"
-      ],
-      "notes": [
-        "ready check: 2 FAIL, 4 WARN, 4 PASS",
-        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
-        "tools/verify.sh: SKIPPED",
-        "report: pipeline/acheron/work/hsr_report.md"
-      ]
+      "status": "failed",
+      "at": "2026-12-31 10:54:58",
+      "seconds": 1.1,
+      "outputs": [],
+      "notes": [],
+      "error": "the skin points at clips that are not in the library: Ani_Skill03"
     }
   },
-  "waiting": null,
   "args": {
     "clips_library": "assets/characters/acheron/acheron_imported.res",
     "toon_preset": "content/presentation/toon/acheron_toon.tres",
-    "marks_file": "content/clip_marks/acheron.tres",
     "data_file": "content/characters/acheron.tres"
-  }
+  },
+  "waiting": null
 }

@@ -1,0 +1,10 @@
+{"library": "res://assets/characters/acheron/acheron_imported.res",
+ "joins": {
+  "Ani_Skill03": {"blend": 0.05, "parts": [
+   {"clip": "Ani_Skill03_Start", "from": 2.0},
+   {"clip": "Ani_Skill03_01"},
+   {"clip": "Ani_Skill03_02"},
+   {"clip": "Ani_Skill03_03"}
+  ]}
+ }
+}
