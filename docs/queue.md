@@ -222,7 +222,7 @@ Give each of these pairs to one helper: BH2 with RD1, BH4 with F21, BH5 with RD6
 | EN3 Enemy move descriptions | DONE (joined 13:43 on 1 January as `83c54347`) | Haiku | **Done:** only Flame Reaver's five move texts still named animation files; the rest were already rewritten. Left: the Time Eater's "Stopped Clock" text starts with the word "Telegraphed". Plain descriptions for 35 enemy moves that hold developer notes. |
 | EN4 Ashen Sweep text | DONE (joined 13:43 on 1 January as `83c54347`) | Haiku | **Done:** the text now says it hits the hero with the least health twice, which is what the data does (the note's "random target" was wrong). Ashen Sweep's text matches what it does (random single target in phase one). Notes: `docs/queue-notes/EN4.md` |
 | EN5 New boss phase moves | FOR OWNER | Opus | New boss second-phase attacks? Changes how boss fights play. Notes: `docs/queue-notes/EN5.md` |
-| EN6 Enemy sounds | READY | Sonnet | Own real game sounds for the ten enemies that borrow them. |
+| EN6 Enemy sounds | RUNNING (`helper-10`, handed out 16:10 on 1 January) | Sonnet | Handed out 16:10: first a table of which enemy plays whose sounds, then own Star Rail sounds for each enemy that borrows (Cocolia, both Silvermane soldiers and the Grizzly were done at 13:56). Own real game sounds for the ten enemies that borrow them. |
 | EN7 Overlord hit clip | READY | Sonnet | Overlord gets an ordinary hit clip if his library has one, else say none. Notes: `docs/queue-notes/EN7.md` |
 | EN8 Unused boss and fight | FOR OWNER | Haiku | Remove unused boss Time Eater and fight `bog_ambush`, or give them a use. Notes: `docs/queue-notes/EN8.md` |
 
