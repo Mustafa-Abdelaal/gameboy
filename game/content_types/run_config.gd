@@ -111,7 +111,8 @@ extends Resource
 @export var item_shop_refresh_cost: int = 0
 
 @export_group("Enemies")
-## Enemy max HP and attack are multiplied by these once per layer (compounding).
+## Enemy max HP and attack are multiplied by these once per layer (compounding). Each run length adds its own
+## table on top: RunDifficulty.enemy_growth.
 @export var hp_growth: float = 1.0
 @export var attack_growth: float = 1.0
 @export var easy_enemies: int = 0

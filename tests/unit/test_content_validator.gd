@@ -420,6 +420,29 @@ func test_catches_bad_player_level_values() -> void:
 		_problems_contain([bad], case[2])
 
 
+func test_catches_a_bad_enemy_growth_table() -> void:
+	var row := func(from_stop: int, mult: float) -> EnemyGrowthRow:
+		var r := EnemyGrowthRow.new()
+		r.from_stop = from_stop
+		r.hp_mult = mult
+		return r
+	var shipped: RunConfig = load("res://content/run/run.tres")
+	var cases := [
+		[[], "needs at least one row"],
+		[[row.call(1, 1.0), null], "no empty entry"],
+		[[row.call(2, 1.0)], "must be from_stop 1"],
+		[[row.call(1, 0.5)], "a multiplier below 1"],
+		[[row.call(1, 1.0), row.call(1, 2.0)], "must go up in from_stop"],
+		[[row.call(1, 2.0), row.call(2, 1.5)], "weaker than the row before it"],
+	]
+	for case: Array in cases:
+		var bad: RunConfig = shipped.duplicate()
+		var length: RunDifficulty = shipped.difficulties[0].duplicate()
+		length.enemy_growth.assign(case[0])
+		bad.difficulties = [length, shipped.difficulties[1], shipped.difficulties[2]] as Array[RunDifficulty]
+		_problems_contain([bad], case[1])
+
+
 func _sound_file(id: StringName, keys: Array) -> AudioMap:
 	var map := AudioMap.new()
 	map.id = id

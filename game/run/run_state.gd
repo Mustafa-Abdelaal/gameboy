@@ -838,7 +838,8 @@ func _apply_weapon(hero: OwnedHero, unit: Combatant) -> void:
 
 # --- fights ------------------------------------------------------------------------------
 
-## Builds the fight of the open fight/boss node. Enemies come from the pool, scaled by layer.
+## Builds the fight of the open fight/boss node. Enemies come from the pool, scaled by layer: the steady growth of
+## RunConfig times the run length's own table (RunDifficulty.enemy_growth).
 ## Null (nothing changes) when the run is over, no fight node is open or nobody stands in front.
 func start_battle() -> BattleSim:
 	var node := current()
@@ -863,6 +864,14 @@ func start_battle() -> BattleSim:
 	var sim := BattleSim.new([], picks, balance, _rng.randi())
 	var hp_factor := EndlessRun.growth_factor(config.hp_growth, depth)
 	var attack_factor := EndlessRun.growth_factor(config.attack_growth, depth)
+	var boss_hp_factor := hp_factor * config.boss_hp_mult
+	var boss_attack_factor := attack_factor * config.boss_attack_mult
+	var extra := difficulty.growth_row(depth)
+	if extra != null:
+		hp_factor *= extra.hp_mult
+		attack_factor *= extra.attack_mult
+		boss_hp_factor *= extra.boss_hp_mult
+		boss_attack_factor *= extra.boss_attack_mult
 	if node.kind == RunNode.Kind.HARD_FIGHT:
 		hp_factor *= config.hard_hp_mult
 		attack_factor *= config.hard_attack_mult
@@ -878,8 +887,8 @@ func start_battle() -> BattleSim:
 		var hp_mult := hp_factor
 		var attack_mult := attack_factor
 		if node.kind == RunNode.Kind.BOSS and i == 0:
-			hp_mult *= config.boss_hp_mult
-			attack_mult *= config.boss_attack_mult
+			hp_mult = boss_hp_factor
+			attack_mult = boss_attack_factor
 		unit.max_hp = maxi(roundi(unit.max_hp * hp_mult), 1)
 		unit.hp = unit.max_hp
 		unit.attack = maxi(roundi(unit.attack * attack_mult), 1)
