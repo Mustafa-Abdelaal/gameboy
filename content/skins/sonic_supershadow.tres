@@ -20,3 +20,16 @@ anim_defeat = &"imported/Shared_shadow_Defeat"
 toon_preset = ExtResource("toon")
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.21, 0.26, 0.58, 0.37)
+move_voice_sounds = {
+&"sonic_basic": &"shadow_vo_basic",
+&"sonic_light": &"shadow_vo_light",
+&"sonic_heavy": &"shadow_vo_heavy",
+&"sonic_ultimate": &"shadow_vo_ult_rings"
+}
+moment_voice_sounds = {
+&"battle_start": null,
+&"turn_start": null,
+&"ultimate_ready": &"shadow_vo_ult_gold",
+&"battle_won": &"shadow_vo_won"
+}
+keep_own = Array[StringName]([&"hurt_sound", &"hurt_heavy_sound"])
