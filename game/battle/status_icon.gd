@@ -1,7 +1,7 @@
 class_name StatusIcon
 extends Control
 ## One square of the status row: green for a good status, red for a bad one, its kind's picture, an arrow
-## for a stat going up or down, the turns left bottom right and the stacks top left. With no effect it is
+## up for a stat change that helps its holder and down for one that doesn't, the turns left bottom right and the stacks top left. With no effect it is
 ## the "+2" square.
 
 var effect: StatusEffect
@@ -39,7 +39,7 @@ func _draw() -> void:
 		draw_texture_rect(picture, Rect2(size * _icons.picture_at - Vector2.ONE * side / 2.0, Vector2.ONE * side), false)  # tune-ok
 	var stat := effect as StatChangeEffect
 	if stat != null:
-		_draw_arrow(stat.share > 0.0)
+		_draw_arrow(stat.helps_holder())
 	if turns > 0:
 		_write(str(turns), Vector2.ONE)
 	if stacks > 1:
