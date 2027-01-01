@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/joseph_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/joseph_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/joseph.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/joseph_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -35,3 +36,4 @@ timelines = {
 }
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.34, 0.5, 0.24, 0.24)
+skirt_physics = ExtResource("cloth")

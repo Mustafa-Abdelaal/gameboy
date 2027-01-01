@@ -1,0 +1,149 @@
+{
+ "about": "Joseph's scarf end and his headband ends. The game pack models the scarf flying straight back from the shoulder and no clip moves it, so the numbers let gravity win: nearly no stiffness (the pull back to the modelled pose), strong gravity. The first scarf bone (muffler01) stays on the shoulder. Two capsules side by side make his broad chest. Read by tools/pipeline/cloth_setup.py.",
+ "shared": {
+  "gravity_direction": [
+   0,
+   -1,
+   0
+  ],
+  "end_bone_length": 0.05,
+  "end_bone_direction": "from_parent",
+  "center": "character",
+  "reference_rate": 60,
+  "max_turn_speed": 900,
+  "travel_share": 0.25,
+  "top_speed": 3.0
+ },
+ "groups": [
+  {
+   "name": "scarf",
+   "roots": "^muffler02$",
+   "stiffness": 0.05,
+   "drag": 0.2,
+   "gravity": 1.0,
+   "radius": 0.03,
+   "length": 0.18
+  },
+  {
+   "name": "headband",
+   "roots": "^[lr] headband01$",
+   "stiffness": 0.1,
+   "drag": 0.3,
+   "gravity": 0.8,
+   "radius": 0.01,
+   "length": 0.045
+  }
+ ],
+ "colliders": [
+  {
+   "bone": "Chest",
+   "radius": 0.12,
+   "height": 0.48,
+   "offset": [
+    -0.09,
+    0.15,
+    -0.02
+   ]
+  },
+  {
+   "bone": "Chest",
+   "radius": 0.12,
+   "height": 0.48,
+   "offset": [
+    0.09,
+    0.15,
+    -0.02
+   ]
+  },
+  {
+   "bone": "Spine",
+   "radius": 0.11,
+   "height": 0.36,
+   "offset": [
+    -0.07,
+    0.05,
+    -0.01
+   ]
+  },
+  {
+   "bone": "Spine",
+   "radius": 0.11,
+   "height": 0.36,
+   "offset": [
+    0.07,
+    0.05,
+    -0.01
+   ]
+  },
+  {
+   "bone": "Hips",
+   "radius": 0.12,
+   "height": 0.36,
+   "offset": [
+    -0.08,
+    -0.02,
+    0.0
+   ]
+  },
+  {
+   "bone": "Hips",
+   "radius": 0.12,
+   "height": 0.36,
+   "offset": [
+    0.08,
+    -0.02,
+    0.0
+   ]
+  },
+  {
+   "bone": "LeftUpperLeg",
+   "radius": 0.09,
+   "height": 0.55,
+   "offset": [
+    0,
+    0.235,
+    0
+   ]
+  },
+  {
+   "bone": "RightUpperLeg",
+   "radius": 0.09,
+   "height": 0.55,
+   "offset": [
+    0,
+    0.235,
+    0
+   ]
+  },
+  {
+   "bone": "LeftUpperArm",
+   "radius": 0.065,
+   "height": 0.345,
+   "offset": [
+    0,
+    0.136,
+    0
+   ]
+  },
+  {
+   "bone": "RightUpperArm",
+   "radius": 0.065,
+   "height": 0.345,
+   "offset": [
+    0,
+    0.136,
+    0
+   ]
+  },
+  {
+   "bone": "Head",
+   "radius": 0.095,
+   "height": 0.26,
+   "offset": [
+    0,
+    0.11,
+    0.03
+   ]
+  }
+ ]
+}

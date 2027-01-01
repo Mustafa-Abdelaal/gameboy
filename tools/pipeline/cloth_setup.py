@@ -12,6 +12,8 @@ first bone, shared settings, body colliders) and the bone names of assets/charac
   3. Links the resource as skirt_physics in content/skins/<id>_default.tres (skipped with --no-skin or if set).
 A group with its own "length" (metres, how far the cloth reaches past the last bone) and "direction" (the way it hangs
 from that bone: from_parent, +x, -x, ...) may hold single loose bones too, like the panels of a sleeve.
+"collide": false in a group: the body shapes do not push it. "shared" may also hold reference_rate, max_turn_speed, travel_share
+and top_speed (what they do: game/content_types/skirt_physics_data.gd).
 A chain is the first bone plus its children named with the next number (_00_ -> _01_ -> ...). Safe to re-run.
 Stdlib only.
 """
@@ -80,6 +82,8 @@ def write_tres(path, shared, chains, colliders):
     rows = []
     for c in chains:
         own = ('"direction": &"%s", ' % c["direction"] if c.get("direction") else "", '"length": %g, ' % c["length"] if c.get("length") else "")
+        if c.get("collide") is False:
+            own = ('"collide": false, ' + own[0], own[1])
         rows.append('{\n%s"drag": %g, "end": &"%s", "gravity": %g, %s"radius": %g, "root": &"%s", "stiffness": %g\n}'
                     % (own[0], c["drag"], c["end"], c["gravity"], own[1], c["radius"], c["root"], c["stiffness"]))
     lines.append("chains = Array[Dictionary]([%s])" % ", ".join(rows))
@@ -89,6 +93,9 @@ def write_tres(path, shared, chains, colliders):
     lines.append('center = &"%s"' % shared.get("center", "character"))
     lines.append("wind = " + vec(shared.get("wind", [0, 0, 0])))
     lines.append("wind_sway_hz = %g" % shared.get("wind_sway_hz", 0.0))
+    for key in ("reference_rate", "max_turn_speed", "travel_share", "top_speed"):  # only when cloth.json names them
+        if key in shared:
+            lines.append("%s = %g" % (key, shared[key]))
     rows = ['{\n"bone": &"%s", "height": %g, "offset": %s, "radius": %g\n}' % (c["bone"], c["height"], vec(c["offset"]), c["radius"])
             for c in colliders]
     lines.append("colliders = Array[Dictionary]([%s])" % ", ".join(rows))
@@ -135,7 +142,7 @@ def main():
             seen.update(chain)
             chains.append({"root": chain[0], "end": chain[-1], "stiffness": g["stiffness"], "drag": g["drag"],
                            "gravity": g["gravity"], "radius": g["radius"], "bones": chain,
-                           "length": g.get("length"), "direction": g.get("direction")})
+                           "length": g.get("length"), "direction": g.get("direction"), "collide": g.get("collide")})
             found += 1
         print("cloth_setup: group %s: %d chains" % (g["name"], found))
         if found == 0:
