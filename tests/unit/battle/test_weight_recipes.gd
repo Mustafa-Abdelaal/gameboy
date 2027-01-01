@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 ## colours, a wind-up that ends on the blow, effects nobody waits for, and the content check.
 
 const SHEETS: Array[StringName] = [&"basic_melee", &"light_melee", &"heavy_melee", &"light_projectile", &"heavy_projectile",
-		&"ultimate_template", &"sonic_basic", &"sonic_light", &"sonic_heavy", &"sonic_ultimate"]
+		&"ultimate", &"sonic_basic", &"sonic_light", &"sonic_heavy", &"sonic_ultimate"]
 const FAR := 1000.0
 
 
