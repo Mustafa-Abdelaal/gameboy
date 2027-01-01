@@ -9,9 +9,12 @@ extends RunScreen
 ## buy_offer, ...); this screen only shows them and saves the run after every action.
 ## Spec: docs/specs/04-hub-and-shops.md. Numbers: content/presentation/hub_presentation.tres.
 
+const QUIT_QUESTION := "Save and quit?"
 const LAST_HERO := "Your last character cannot be sold"
 const CANNOT_GO := "Cannot go there: the support slot needs a support skill"
-const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board, or buy XP in the shop to level up"
+const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
+const FULL_BUY_XP := ", or buy XP in the shop to level up"
+const FULL_BUY_SLOT := ", or buy an extra team slot in an item shop"
 const NO_FRONT := "Put at least one hero in the front row before a fight"
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
@@ -32,6 +35,7 @@ var _shop_button: Button
 var _weapon_modal: WeaponModal
 var _sell_modal: SellModal
 var _options: Control
+var _quit_box: ChoiceBox
 var _sel_place := -1  # RunTeam.Place of the selected hero, -1 = nothing selected
 var _sel_index := -1
 var _dragging := false
@@ -84,6 +88,7 @@ func _build() -> void:
 	_message.add_theme_constant_override("outline_size", 10)  # tune-ok: look only
 	_message.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message.modulate.a = 0.0
+	_message.z_index = 100  # tune-ok: drawn in front of the shop windows
 	stage.add_child(_message)
 	if OS.get_cmdline_user_args().has("--hubreport"):  # screenshots: the hub as after a won fight that dropped a weapon
 		state.call("_drop_weapons")
@@ -143,12 +148,26 @@ func _top_bar_row() -> Control:
 	bar.add_child(options)
 	var menu := _button("Save and quit", _cfg.body_font_size, Vector2(230, 56))  # tune-ok: look only
 	menu.name = "Quit"
-	menu.pressed.connect(func() -> void:
-		RunSession.save()
-		RunSession.clear()
-		_go(RunSession.MENU_SCENE))
+	menu.pressed.connect(_save_and_quit)
 	bar.add_child(menu)
 	return _strip(bar)
+
+
+func _save_and_quit() -> void:
+	RunSession.save()
+	RunSession.clear()
+	_go(RunSession.MENU_SCENE)
+
+
+## Back (Escape, gamepad B) asks before it leaves, with "No" highlighted. The top bar button leaves at once.
+func _on_back() -> void:
+	if _window_open():
+		return
+	_quit_box = ChoiceBox.ask(self, QUIT_QUESTION, ["No", "Yes"])
+	_quit_box.answered.connect(func(index: int) -> void:
+		_quit_box = null
+		if index == 1:
+			_save_and_quit())
 
 
 func _action_row() -> Control:
@@ -198,7 +217,7 @@ func _refresh() -> void:
 	if _gold_tween != null:
 		_gold_tween.kill()
 	_gold.text = "Gold: %d" % state.gold
-	_cleared.text = "Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()]
+	_cleared.text = _stops_text()
 	_level.refresh()
 	_rebuild_bench()
 	_board.refresh()
@@ -270,14 +289,14 @@ func _rebuild_bench() -> void:
 func _mark_card(card: HubCard, hero: OwnedHero) -> void:
 	var marks: Array = []
 	if hero.weapon != null:
-		marks.append([str(hero.weapon.data.weapon_class), Color.WHITE, Control.PRESET_TOP_RIGHT])
+		marks.append([WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size), Control.PRESET_TOP_RIGHT])
 	if HubBoardView.can_merge(state, hero):
-		marks.append(["merge", _cfg.tile_valid_color, Control.PRESET_TOP_LEFT])
+		marks.append([HubBoardView.picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color), Control.PRESET_TOP_LEFT])
 	for mark: Array in marks:
-		var picture := HubBoardView.picture(mark[0], _cfg.tag_icon_size, mark[1])
+		var picture: Control = mark[0]
 		card.add_child(picture)
-		var inset := 26 if mark[2] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
-		picture.set_anchors_and_offsets_preset(mark[2], Control.PRESET_MODE_MINSIZE)
+		var inset := 26 if mark[1] == Control.PRESET_TOP_LEFT else -26  # tune-ok: inside the leaning edge
+		picture.set_anchors_and_offsets_preset(mark[1], Control.PRESET_MODE_MINSIZE)
 		picture.position += Vector2(inset, 8)  # tune-ok: look only
 
 
@@ -353,6 +372,7 @@ func _show_merge(id: StringName, rank: int) -> void:
 
 
 ## The big line under the board, in the place of the hints; with a `slot` it is a smaller one right above that tile.
+## While a window is open it stands at the top of the screen, in front, clear of the window's cards.
 func _flash(text: String, slot := -1) -> void:
 	var area := _message.get_parent() as Control
 	_message.text = text
@@ -369,6 +389,8 @@ func _flash(text: String, slot := -1) -> void:
 		var tile := _board.tile_rect(slot)
 		var at := Vector2(tile.get_center().x - _message.size.x / 2.0, tile.position.y - _message.size.y)
 		_message.position = at.clamp(Vector2.ZERO, (area.size - _message.size).max(Vector2.ZERO))
+	elif _window_open():
+		_message.global_position = Vector2((size.x - _message.size.x) / 2.0, 40)  # tune-ok: above the window
 	else:
 		_message.global_position = _words.global_position + (_words.size - _message.size) / 2.0
 	if _message_tween != null:
@@ -391,7 +413,7 @@ func _landed(place: int, index: int) -> void:
 func _refused(from_place: int, place: int, index: int) -> void:
 	AudioHub.play(get_tree(), _cfg.denied_sound)
 	var full := state.team.one_too_many(from_place, place, index)
-	_flash(TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()] if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
+	_flash(_team_full_text() if full else CANNOT_GO, index if place == RunTeam.Place.BOARD else -1)
 
 
 # --- actions -----------------------------------------------------------------------------------
@@ -532,7 +554,7 @@ func _close_sell(sold: bool) -> void:
 
 
 func _window_open() -> bool:
-	return _modal != null or _weapon_modal != null or _sell_modal != null or _options != null
+	return _modal != null or _weapon_modal != null or _sell_modal != null or _options != null or _quit_box != null
 
 
 func _on_sell() -> void:
@@ -641,6 +663,16 @@ func _on_node_chosen(id: int) -> void:
 			_go(RunSession.REWARD_SCENE)
 		_:
 			UiNav.cut.call_deferred(get_tree(), RunSession.BATTLE_SCENE)
+
+
+## Says only the ways to get one more slot that are still open.
+func _team_full_text() -> String:
+	var text := TEAM_FULL % [state.team.board.heroes().size(), state.team_limit()]
+	if state.level < state.max_level():
+		return text + FULL_BUY_XP
+	if state.bonus_team_slots < state.config.bonus_team_slots_max:
+		return text + FULL_BUY_SLOT
+	return text
 
 
 ## Smoke test: buy what it can pay (XP too once it owns more heroes than the team may hold), put the bench on the

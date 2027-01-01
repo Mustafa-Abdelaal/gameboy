@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const HEAVY := "res://content/presentation/timelines/heavy_melee.tres"
 const ULTIMATE := "res://content/presentation/timelines/ultimate_template.tres"
-const HERO := &"ashbrand"
+const HERO := &"mydei"
 const SAVE := "user://test_body_cues.cfg"
 const LAST := TimelineCue.Scope.LAST_HIT
 const TARGET := TimelineCue.Who.TARGET

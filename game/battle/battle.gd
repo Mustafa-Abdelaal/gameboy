@@ -1068,9 +1068,9 @@ func _golden_encounter(flag_given := GOLDEN_ARG in OS.get_cmdline_user_args()) -
 ## Debug for screenshots: `--fullsquad` starts with 4 front, 4 back and 1 support hero.
 func _debug_full_squad() -> void:
 	var content := Content.registry
-	RunSetup.squad = _heroes_by_id(content, ["brann", "dax", "garrow", "kiana"])
-	RunSetup.back_row = _heroes_by_id(content, ["mora", "zephyra", "ashbrand", "liora"])
-	RunSetup.support = _heroes_by_id(content, ["orrin"])
+	RunSetup.squad = _heroes_by_id(content, ["welt", "madara", "archer", "kiana"])
+	RunSetup.back_row = _heroes_by_id(content, ["alice", "saber", "mydei", "phainon"])
+	RunSetup.support = _heroes_by_id(content, ["mash"])
 
 
 func _heroes_by_id(content: ContentRegistry, ids: Array) -> Array[CharacterData]:
@@ -3450,7 +3450,7 @@ func _continue_run() -> void:
 func _update_wave_label() -> void:
 	var text := "Rehearsal"
 	if _rehearse_id == &"" and run_state != null:
-		text = "%s\nNode %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.nodes.size()]
+		text = "%s\nStop %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.layers.size()]
 	elif _rehearse_id == &"":
 		text = WaveBanner.corner_words(_entry.look, run)
 	_entry.write_corner(_wave_label, text)

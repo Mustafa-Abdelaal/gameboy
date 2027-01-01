@@ -139,7 +139,7 @@ func test_keys_buy_xp_until_the_highest_level() -> void:
 	assert_str((_control(hub, "BuyXP") as Button).text).contains("%d gold" % config.xp_buy_cost)
 	await _press(hub, "BuyXP")
 	assert_int(run.gold).is_equal(0)
-	assert_int(run.level).is_equal(2)  # the first purchase is exactly the XP of level 1
+	assert_int(run.level).is_equal(2)  # one purchase pays level 1 and part of level 2
 	var shop := (hub as RunTeamHub)._modal
 	assert_str((_control(shop, "LevelText") as Label).text).contains("Level 2")
 	assert_str((_control(shop, "TeamCount") as Label).text).is_equal("Team 1/%d" % config.team_limits[1])

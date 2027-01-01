@@ -38,3 +38,29 @@ move_anims = {
 }
 skirt_physics = ExtResource("cloth")
 toon_preset = ExtResource("toon")
+move_swing_sounds = {
+&"himeko_basic": &"himeko_basic_swing",
+&"himeko_light": &"himeko_basic_swing",
+&"himeko_heavy": &"himeko_heavy_swing",
+&"himeko_ultimate": &"himeko_ult_cast"
+}
+move_hit_sounds = {
+&"himeko_basic": &"himeko_heavy_hit",
+&"himeko_light": &"himeko_heavy_hit",
+&"himeko_heavy": &"himeko_heavy_hit_strong",
+&"himeko_ultimate": &"himeko_heavy_hit_strong"
+}
+defeat_sound = &"himeko_vo_die"
+move_voice_sounds = {
+&"himeko_basic": &"himeko_vo_attack",
+&"himeko_light": &"himeko_vo_light",
+&"himeko_heavy": &"himeko_vo_heavy",
+&"himeko_ultimate": &"himeko_vo_ult"
+}
+hurt_sound = &"himeko_vo_hurt"
+hurt_heavy_sound = &"himeko_vo_hurt_heavy"
+moment_voice_sounds = {
+&"turn_start": &"himeko_vo_turn_start",
+&"ultimate_ready": &"himeko_vo_ultimate_ready",
+&"battle_won": &"himeko_vo_battle_won"
+}

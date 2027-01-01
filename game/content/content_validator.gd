@@ -326,8 +326,7 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 		problems.append("%s: no enemy in the pool is allowed in layer 1" % label)
 
 
-## Every character of content/characters/ needs exactly one run row with rarity 1 or 3, a price above 0
-## and positive run stats.
+## The player level of a run: the team limit per level, the XP table and price, and the bonus team slots.
 static func _check_player_levels(c: RunConfig, label: String, problems: PackedStringArray) -> void:
 	if c.team_limits.is_empty() or c.xp_to_next.size() != c.team_limits.size() - 1:
 		problems.append("%s: team_limits needs one number per level and xp_to_next one fewer" % label)
@@ -348,6 +347,8 @@ static func _check_player_levels(c: RunConfig, label: String, problems: PackedSt
 		problems.append("%s: bonus_team_slots_max must not be negative and its price at least 1" % label)
 
 
+## Every character of content/characters/ needs exactly one run row with rarity 1 or 3, a price above 0
+## and positive run stats.
 static func _check_run_characters(c: RunConfig, label: String, problems: PackedStringArray) -> void:
 	var seen := {}
 	for row in c.characters:
@@ -883,6 +884,8 @@ static func _check_weapon(w: WeaponData, problems: PackedStringArray, checked: D
 	var label := _label(w)
 	if not WeaponData.CLASSES.has(w.weapon_class):
 		problems.append("%s: weapon_class '%s' is not one of %s" % [label, w.weapon_class, WeaponData.CLASSES])
+	if w.picture != &"" and not WeaponData.PICTURES.has(w.picture):
+		problems.append("%s: picture '%s' is not one of %s" % [label, w.picture, WeaponData.PICTURES])
 	if w.rarity < 1 or w.rarity > WeaponData.MAX_RARITY:
 		problems.append("%s: rarity must be 1 to %d" % [label, WeaponData.MAX_RARITY])
 	if w.max_hp < 0 or w.attack < 0 or w.defense < 0 or w.speed < 0:

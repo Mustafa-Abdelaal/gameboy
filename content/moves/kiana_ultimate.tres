@@ -12,8 +12,8 @@ hits = 10
 [resource]
 script = ExtResource("2")
 id = &"kiana_ultimate"
-display_name = "Ultimate (placeholder)"
-description = "PLACEHOLDER, not designed yet."
+display_name = "All Out"
+description = "Ten hits on one enemy."
 kind = 3
 energy_gain = 5
 energy_cost = 100

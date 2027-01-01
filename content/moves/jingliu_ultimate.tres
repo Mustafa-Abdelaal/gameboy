@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Resource" path="res://content/statuses/jingliu_syzygy.tres" id="st_syz"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("damage_effect")
+multiplier = 2.2
+hits = 1
+target = 0
+timing = 0
+
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("damage_effect")
+multiplier = 0.7
+hits = 1
+target = 1
+timing = 0
+
+[resource]
+script = ExtResource("move_data")
+id = &"jingliu_ultimate"
+display_name = "Florephemeral Dreamflux"
+short_name = "Dreamflux"
+description = "A frozen moon falls on the picked enemy and splashes every enemy. Her attack rises for 2 turns."
+kind = 3
+skill_point_change = 0
+energy_gain = 5
+energy_cost = 115
+pick = 1
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), SubResource("eff_1"), ExtResource("st_syz")])

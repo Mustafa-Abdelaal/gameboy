@@ -4,7 +4,7 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
 
 ### Battle simulation (`game/combat/`)
 - `Combatant`: one unit in a battle with its own copy of the stats (the data is never changed).
-  `key` is unique per battle (e.g. `party_0_ashbrand`) so the scene can map units to models.
+  `key` is unique per battle (e.g. `party_0_saber`) so the scene can map units to models.
 - `BattleSim`: the rules. Built from party, enemies, a `BalanceConfig` and a seed, or with
   `BattleSim.from_sandbox(sandbox, balance)`.
   - Turn order: each unit's action value starts at `action_value_base / speed`; the lowest acts,
@@ -94,7 +94,7 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 
 ## Bosses (rules, and how the screen plays them)
 
-The run's boss node uses one boss of `RunConfig.bosses` (the Hollow Tyrant, `content/enemies/hollow_tyrant.tres`, and the Time Eater, `content/enemies/time_eater.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater's moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
+The run's boss node uses one boss of `RunConfig.bosses` (the list is in `content/run/run.tres`, for example the Flame Reaver, `content/enemies/flame_reaver.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater (`content/enemies/time_eater.tres`) is not in that list yet; its moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
 - Phases start inside `BattleSim._after_action`, right after the action that dropped the HP, in order (a big hit can start two). Damage over time at the start of the boss's turn starts them too, before the boss acts. Summons use the free enemy slots and the normal `ENEMY_ENTERED`; `RunState` sets `sim.summon_scaler` so they get the layer scaling.
 - A telegraphed move: the boss spends its turn marking a random living front-row hero, then fires on its next turn through the normal damage path (shield and taunt work; taunt wins over the mark). Damage that reaches the break threshold first cancels it; damage over time counts. A marked hero who is no longer in the front row means the attack is skipped. A defeated marked hero is replaced by another random front-row hero.
 - New `BattleEvent` types (fields in `battle_event.gd`):

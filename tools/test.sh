@@ -21,6 +21,13 @@ for target in "$@"; do
   if [[ -z "$target" || ! ( -e "$ROOT/${target#res://}" || -e "$target" ) ]]; then
     echo "tools/test.sh: no such test file or folder: '$target'. Nothing was run." >&2; exit 2
   fi
+  # GdUnit4 only finds res:// paths: given a Linux path the Windows Godot ran zero tests and still passed.
+  if [[ "$target" != res://* ]]; then
+    full="$target"; [[ -e "$full" ]] || full="$ROOT/$target"
+    full="$(realpath "$full")"; top="$(realpath "$ROOT")"
+    [[ "$full" == "$top"/* ]] || { echo "tools/test.sh: '$target' is outside this project ($top). Nothing was run." >&2; exit 2; }
+    target="res://${full#"$top"/}"
+  fi
   TARGETS+=(-a "$target")
 done
 # GdUnit4 stops at the first failure. With several files, -c makes it go on, so that one failure does not hide the other files.
@@ -37,6 +44,11 @@ code=$?
 CLEAN="$(sed 's/\x1b\[[0-9;]*m//g; s/\r$//' "$LOG")"
 if [[ $code -eq 0 ]]; then
   grep -aE '^(Overall Summary|Executed test)' <<<"$CLEAN"
+  # Zero tests is never a pass.
+  if ! grep -qaE '^Overall Summary: *[1-9][0-9]* test cases' <<<"$CLEAN"; then
+    echo "tools/test.sh: no test ran (no test count above zero in the output). Full log: $LOG" >&2
+    code=3
+  fi
 else
   # Drop passed and started lines, passing suites' headers and statistics, and blank lines;
   # cut long lines; keep at most 60 lines.

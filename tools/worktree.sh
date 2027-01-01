@@ -40,7 +40,7 @@ new)
   for hero in "$@"; do [ -d "$MAIN/pipeline/$hero/work" ] && rsync -r "$MAIN/pipeline/$hero/work" "$dest/pipeline/$hero/"; done
   # Godot's cache: from a copy on the Linux drive when there is one (much faster than /mnt/f).
   cache="$MAIN/.godot"
-  for c in "$BASE"/*/.godot "$HOME/.cache/gameboy-mirror-main/.godot" "$HOME/.cache/gameboy-capture-mirror/.godot"; do
+  for c in "$BASE"/*/.godot "$HOME/.cache/gameboy-mirror-main/.godot" "$HOME/.cache/gameboy-capture-mirror-gameboy/.godot"; do
     [ "$c" != "$dest/.godot" ] && [ -d "$c/imported" ] && { cache="$c"; break; }
   done
   rsync -rt --exclude=/editor "$cache/" "$dest/.godot/"

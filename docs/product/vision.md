@@ -23,7 +23,7 @@ An original turn-based roguelike RPG with a very large roster of characters. Wor
 
 ## How it looks
 - 3D characters on a fixed third-person camera, at set battle positions.
-- Anime-style characters with skins (one gameplay definition, many looks). The mannequins and shape-built enemies are being replaced, one battle at a time, starting with the golden battle (`docs/roadmap.md`).
+- Anime-style characters with skins (one gameplay definition, many looks). Only real characters and real enemies: the practice mannequins and shape-built enemies were taken out on 31 December 2026.
 - The bar: a player should feel they are playing a finished game, not testing a prototype. Star Rail is the reference for presentation quality (camera, timing, effects, UI), with a much smaller original game.
 - Damage numbers appear on every hit.
 

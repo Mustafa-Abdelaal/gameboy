@@ -60,12 +60,12 @@ func test_move_condition_and_missing_context_key() -> void:
 func test_weapon_class_and_weapon_id_conditions() -> void:
 	var map := _map(&"h", [
 		_rule(&"idle", &"lib/GunIdle", [_cond(&"weapon_class", "gun")]),
-		_rule(&"idle", &"lib/AshIdle", [_cond(&"weapon", "ashbrand")]),
+		_rule(&"idle", &"lib/WeltIdle", [_cond(&"weapon", "welt_weapon")]),
 		_rule(&"idle", &"lib/Plain"),
 	])
 	assert_str(String(AnimationResolver.resolve(map, &"idle", {&"weapon_class": &"gun"}))).is_equal("lib/GunIdle")
 	assert_str(String(AnimationResolver.resolve(map, &"idle", {&"weapon_class": &"sword"}))).is_equal("lib/Plain")
-	assert_str(String(AnimationResolver.resolve(map, &"idle", {&"weapon_class": &"sword", &"weapon_id": &"ashbrand"}))).is_equal("lib/AshIdle")
+	assert_str(String(AnimationResolver.resolve(map, &"idle", {&"weapon_class": &"sword", &"weapon_id": &"welt_weapon"}))).is_equal("lib/WeltIdle")
 	assert_str(String(AnimationResolver.resolve(map, &"idle", {}))).is_equal("lib/Plain")
 	assert_int(_cond(&"weapon_class", "bow").validate().size()).is_equal(1)
 	assert_int(_cond(&"weapon_class", "sword").validate().size()).is_equal(0)
