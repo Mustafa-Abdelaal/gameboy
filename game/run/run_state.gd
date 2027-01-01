@@ -26,7 +26,7 @@ extends RefCounted
 ##   offer_price(slot) -> int                price with the permanent discount
 ##   can_buy_offer(slot) -> bool             slot has an offer, enough gold, bench has room (or it merges at once), copy in pool
 ##   buy_offer(slot) -> bool                 pays, moves the copy pool -> bench, merges, auto-refreshes
-##                                           (free) when every offer is bought
+##                                           (free) when every offer is bought, free_refreshes_per_stop times a stop
 ##   can_refresh() / refresh_shop() -> bool  optional extra refresh, costs refresh_cost gold (offers also refresh free after every node)
 ##   level, xp, bonus_team_slots             the player level of this run (1 up to max_level()), XP towards the next one
 ##   team_limit() -> int                     heroes allowed on the board in total: the level's limit plus the bonus slots
@@ -72,6 +72,8 @@ var over := false
 var won := false
 var pool: CharacterPool
 var shop: CharacterShop
+## Free new sets already given at this stop for buying every offer (a finished node starts the count again).
+var free_refreshes_used := 0
 var team: RunTeam
 ## Player level of this run (it decides team_limit()), the XP gained towards the next one, and extra slots bought in item shops.
 var level := 1:
@@ -148,7 +150,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 6
+const SAVE_VERSION := 6  # tune-ok: save format version
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.
@@ -161,7 +163,7 @@ func to_dict() -> Dictionary:
 		"version": SAVE_VERSION, "difficulty": str(difficulty.id), "seed": str(rng_seed), "rng_state": str(_rng.state),
 		"gold": gold, "current_node": current_node, "nodes_cleared": nodes_cleared,
 		"node_open": _node_open and current() != null and current().kind == RunNode.Kind.REWARD,
-		"pool": pool.to_dict(), "shop": shop.to_array(),
+		"pool": pool.to_dict(), "shop": shop.to_array(), "free_refreshes_used": free_refreshes_used,
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
 		"level": level, "xp": xp, "bonus_team_slots": bonus_team_slots,
 		"rarity_boost": rarity_boost, "shop_here": _shop_here,
@@ -226,6 +228,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	run.nodes_cleared = int(data.get("nodes_cleared", 0))
 	run._node_open = bool(data.get("node_open", false))
 	run.rarity_boost = float(data.get("rarity_boost", 0.0))
+	run.free_refreshes_used = int(data.get("free_refreshes_used", 0))  # saves from before the limit have none
 	run._shop_here = bool(data.get("shop_here", false))
 	run._rng.state = int(str(data["rng_state"]))
 	run._weapon_rng.state = int(str(data["weapon_rng_state"]))
@@ -235,7 +238,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 ## False when a saved value is the wrong kind (a number where a hero should be, text for a list), which
 ## would raise a script error further down. A missing key is fine here.
 static func _kinds_ok(data: Dictionary) -> bool:
-	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost"]:
+	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost", "free_refreshes_used"]:
 		if not _is_number(data.get(key, 0)):
 			return false
 	for key: String in ["node_open", "shop_here"]:
@@ -344,6 +347,7 @@ func finish_node() -> void:
 	_node_open = false
 	nodes_cleared += 1
 	shop.refresh(pool, _rng, rarity_boost)  # free new offers after every node
+	free_refreshes_used = 0
 
 
 ## The open reward node: pays reward_gold, adds rarity_3_boost to rarity_boost (capped; lasts the rest of
@@ -429,7 +433,8 @@ func can_buy_offer(slot: int) -> bool:
 
 
 ## Buys the offer: pays, takes one copy from the pool to the bench, empties the slot, merges any
-## complete group of copies. When that was the last offer the shop refreshes for free.
+## complete group of copies. When that was the last offer the shop refreshes for free, at most
+## config.free_refreshes_per_stop times a stop; after that the slots stay empty until a paid refresh or the next node.
 func buy_offer(slot: int) -> bool:
 	if not can_buy_offer(slot):
 		return false
@@ -442,7 +447,8 @@ func buy_offer(slot: int) -> bool:
 		team.bench.slots.append(hero)  # one over: the merge below takes it at once
 	_merge_all()
 	team.bench.slots.resize(config.bench_size)
-	if shop.all_taken():
+	if shop.all_taken() and free_refreshes_used < config.free_refreshes_per_stop:
+		free_refreshes_used += 1
 		shop.refresh(pool, _rng, rarity_boost)
 	return true
 
@@ -532,7 +538,7 @@ func sell_value(hero: OwnedHero) -> int:
 	return roundi(maxi(config.row_for(hero.data.id).price, 1) * pow(config.merge_copies, hero.rank - 1) * config.sell_share)
 
 
-## Sells the hero in a bench or board slot for sell_value. The copy does not go back to the pool.
+## Sells the hero in a bench or board slot for sell_value. Its base copies go back to the pool (the shop's stock).
 ## Its weapon goes back to the bag.
 ## False when the slot is empty or it is your last hero (a fight needs someone).
 func sell_hero(place: RunTeam.Place, index: int) -> bool:
@@ -540,6 +546,7 @@ func sell_hero(place: RunTeam.Place, index: int) -> bool:
 	if hero == null or team.all_heroes().size() <= 1:
 		return false
 	gold += sell_value(hero)
+	pool.put_back(hero.data.id, roundi(pow(config.merge_copies, hero.rank - 1)))
 	team.remove_at(place, index)
 	if hero.weapon != null:
 		bag.add(hero.weapon)

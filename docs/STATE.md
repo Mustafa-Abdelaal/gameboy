@@ -1,56 +1,54 @@
 # State (one page: keep it under 60 lines)
 
-> **Read this first.** Where the project stands and what to do next. One short line per finished item here; the details go at the bottom of `docs/state-log.md` (search it by item code, don't read it whole).
+> **Read this first.** Where the project stands. The run is built and playable on paper; checked against code and data, not played for this page.
+> **Next step:** the owner plays a Short run (`docs/morning/2026-12-31-play-guide.md`) and says what bothers them.
 
-Last updated: 2026-12-20. Setup on a new PC: `docs/handoffs/START-HERE.md`.
+Last updated: 2027-01-01. The list of all work is `docs/queue.md`. Setup on a new PC: `docs/handoffs/START-HERE.md`.
+Older history is at the bottom of `docs/state-log.md` (search it, don't read it whole).
 
-## Next
-- 2026-12-25: faces move for Saber, Welt, Phainon, Mydei, Archer, Gilgamesh, Gintoki and Mash, and the Star Rail ones open their mouths. Left: `docs/handoffs/2026-12-26-mega/faces-and-style.md`.
-- 2026-12-25: Welt, Saber, Archer, Mydei, Alice, Gintoki, Phainon and Gilgamesh have an ultimate splash screen (not yet Madara or Mash), Welt's black hole draws at full size, Mydei's light and heavy are redone. Owner to play.
-- 2026-12-25: the battle's screens are in (`G60`, `G64`, `G65`, `G66`, `G68`): opening and wave plates, new on-screen display, win and defeat screens, moving arenas, the boss's swooping big move. Left: second-phase music (`G67`). Owner to play.
-- 2026-12-25: living faces: each part of a face moves at its own pace, eyes look at things, close-ups get a face light and brows through the fringe (`docs/plans/living-faces.md`, slices 1 to 3). Left: mouths for Saber, Welt, Phainon and Mydei (slice 4), then the other heroes (`docs/research/faces/hero-face-inventory.md`).
-- 2026-12-24: style fit: `tools/pipeline.sh style <id>` makes an outside model match the Star Rail look; Gintoki, Kenshiro and Madara are restyled (`docs/plans/style-fit.md`).
-- 2026-12-20: Archer's heavy move has a bow, flying arrows and impact bursts (`G47c2`, original effect).
-- 2026-12-20: removed the unused exported Star Rail effect files (about 150 MB) and the old ultimate effects (`G47-8`).
-- 2026-12-20: the golden battle has our own effects for all four ultimates, the boss, both small enemies and hits, plus subtitles. Next in `docs/plans/golden-stage.md`: HUD (`G64`), transitions (`G65`), results screen (`G66`). Gintoki and Alice not started.
-The owner's full plan (2026-12-19), in `docs/plans/golden-stage.md`, worked one slice at a time by `/route golden` and `/route pipeline`:
-- Finish the Star Rail ultimate effects (`G47`), then Milestone 6: the golden battle at Star Rail's polish in everything, with voice and subtitles (`G48` to `G71`).
-- Milestone 7: Gintoki in Saber's place, on her clips, looking good (`G72` to `G78`). Milestone 8: Alice, our own model, kit and animations (`G80` to `G89`).
+## Now
 
-## In progress (other sessions, 2026-12-17)
-- Archer, Mydei and Saber: the toon look is done for all three; the rest of what Welt got is in the pipeline plan, part B.
+Four lines of work run side by side for a playable demo: the run, more heroes, polish of Welt, Madara, Archer and Alice, and
+menus and screens (`CLAUDE.md`). Nothing is frozen.
 
-## What works today
-- **Rules:** turn order, skill points, energy, damage, statuses, layers and breaking, boss, back row, support zone, the node-map run. Nothing is frozen (owner, 31 December); the owner hasn't played the run, back row or support zone.
-- **Battle tools:** rehearsal (`tools/godot.sh run -- --rehearse=welt`, keys 1 to 4, R replays), slow motion F6, pause F7, step F8, tuning panel F10, hot reload F9.
-- **Feel:** one hit-stop, one clock per fighter (clip and cloth stop together), one capped shake, white hit flash, victim shake, squash and knockback, impact frame on crits and kills, one safety limit for large flashes.
-- **Look:** Welt has the full toon look (ramps, face shadow, ink outline). AgX colours, lighting presets per stage, layered hit effects (`SceneFx`), weapon trails.
-- **Camera:** named shots, keyed camera moves, whip-pan on the basic attack, a framing test against the HUD.
-- **Pipeline:** a Star Rail hero goes from game files to a playable skin (`docs/workflows.md`). Enemies export too (`docs/research/results/16b-monster-export-test.md`), not yet in the game.
-- **Saber:** playable hero with her own clips, sword and toon look (`tools/godot.sh run -- --rehearse=saber`; notes in `docs/pipeline/saber-journey.md`).
+## The run (the main mode: a map with fights, shops and a boss)
 
-## What still looks unfinished
-- Welt's light and heavy moves use copies of the basic attack's timing.
+- Short, Normal and Long have 12, 20 and 30 stops on the map; you walk one path through them. Each opens by winning the one before.
+- Start with 3 heroes and 0 gold. Levels 1 to 10 raise the team limit from 3 to 12, plus 2 places you can buy.
+- Hero shop, experience, merging three copies, weapons, a weapon shop at reward stops, selling, and saving are in.
+- The numbers are in `content/run/run.tres` and are first guesses. The plan is `docs/specs/04-hub-and-shops.md`.
 
-## Freeze
-Owner, 2026-12-31: nothing is frozen any more. Four lines of work run side by side (see `CLAUDE.md`), and the run's design docs are back in `docs/specs/` (02 to 05). The golden battle itself has two waves and one Star Rail boss.
+## Battle rules added on 31 December and 1 January
 
-## Waiting for the owner
-- Owner, 2026-12-18: the camera moves, Welt's light and heavy moves and Mydei's signature strike look good.
-- Phainon's weapon grip: looks good (owner, 2026-12-18). Nothing to do.
-- Run balance numbers (`content/run/run.tres`) are placeholders. The old 47% boss win rate came from a bot that never uses ultimates, so it means little.
+- A follow-up attack (a free extra attack set off by something else) fires straight after the action that set it off.
+- Back-row heroes are played by the computer with light or heavy attacks and their own energy (the charge for an ultimate).
+- A stunned fighter can't fire its ultimate (a hero's big move).
+- Status effects (timed buffs and harms on a fighter) have no stacking limit where they stack. Some don't stack at all.
+- Three new rule types are built (`docs/plans/next-battle-rules.md`): a status that changes damage dealt or taken, a number that
+  grows from health or defence, and a counter attack. No hero uses the first or the last yet.
 
-## Done, newest first
+## Heroes
 
-- 2026-12-20: Welt's heavy has its own effects and camera (`welt-polish.md` slice 3, G54 done). Not seen against the golden enemy group.
-- 2026-12-20: Welt's ultimate re-staged around a bigger purple black hole (`welt-polish.md` slice 2). Only seen against one dummy.
-- 2026-12-20: Welt's basic and light are ranged casts with our own effects (`docs/plans/welt-polish.md` slice 1).
-- 2026-12-20: Welt's effect pictures and shapes (111 PNG, 46 OBJ) are imported into `assets/effects/welt/`, ready for our own effects; nothing uses the new ones yet.
-- 2026-12-19 Battle freezes gone on the graphics card (G43): worst frame 43 ms, was 195 ms.
-- 2026-12-19: shader warm-up at battle load (G43, stalls not re-measured) and the timed effect player `fx_schedule` (G47-7).
-- 2026-12-19: boss holds his sword; floating deaths, F6 slow motion and sound levels fixed; Welt and Saber ultimate effect files exported (G47-1); speed measured (median 140 fps, only first-time stalls left, G43). Next: `/route golden` (G47-2, -4, -7, then the G43 stalls). Owner plays only when effects are done.
-- 2026-12-19: live face close-up (G28) and fixes: turn list on enemy turns, break text, close-up aim, Archer camera, victory panel. Left: gates 2-4 (owner), G43 (needs the owner), G40 (skipped).
-- 2026-12-19: Mydei's and Saber's effects and ultimates (G36, G37, no voice). Owner to play.
-- 2026-12-19: ultimate slow motion and skip (G30), boss turns (G34), Archer's effects and ultimate (G35, no voice). Owner to play.
-- 2026-12-19: Welt's ultimate effect (G29), boss entrance (G33), battle opening (G38). Owner to play.
-- 2026-12-18: ultimate camera moves (G27) and the victory moment (G39). Owner to play.
+- **Playable (23):** Welt, Madara, Archer, Alice, Saber, Mydei, Phainon, Gilgamesh, Acheron, Kafka, Himeko, Jingliu, Jotaro,
+  Mash, Shirou, Gintoki, Sonic, Kenshiro, Raiden Mei, Kiana, Shisui, Minato Namikaze, Hashirama Senju.
+- **Hidden (10), marked not finished** (`pending_roster = true` in `content/characters/`): DIO, Giorno, Jiraiya, Jolyne, Joseph,
+  Josuke, Kurama, Naruto, Silver Wolf, Train Heartnet.
+
+## Known to be missing or rough
+
+- Buying all five shop offers brings a free new set only once per stop, and sold heroes go back into the shop's stock (fixed 1 January 2027). Nobody has looked at the shop on screen with all five cards sold and no free set left.
+- A saved run's map is rebuilt from today's numbers, so a balance change can alter it. A save that names a removed hero or
+  weapon is thrown away.
+- Abandoning a saved run deletes it before the new one is set up.
+- Several newer heroes have no moving face and no full-screen picture for their ultimate.
+- Voice and sound: from the day-shift notes, not checked here. Jotaro, Kurama and Kiana miss some voice lines, and nobody has
+  listened to the new sounds.
+- From the same notes, not checked here (no Godot was run): two menu test files fail on main, and no full run of all checks was
+  made that shift.
+
+Open warnings and what waits for the owner: `docs/morning/2026-12-31-day-shift.md`.
+
+## Tools for looking at a battle
+
+Rehearsal (`tools/godot.sh run -- --rehearse=welt`, keys 1 to 4, R replays), slow motion F6, pause F7, step F8, tuning panel
+F10, reload of the data F9. These are for developers.

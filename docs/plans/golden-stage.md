@@ -1,8 +1,8 @@
 # Plan: the golden stage
 
-> **Read this first**
-> One complete battle, as polished as a Star Rail battle, cut into slices a fresh session can finish. Nothing here is built yet; the groundwork (B01 to B25, D01, D02) is in `docs/research/BUILD-ORDER.md`.
-> Next step: open a session and type `/route golden`. It builds the first open slice and stops.
+> **Read this first.** The plan for one showcase fight, the golden battle, cut into small slices. Most of it is built; ticks are
+> as of the 30 December check (`docs/research/results/33-golden-stage-open-rows.md`: code and data read, nothing played).
+> Next step: take open work from `docs/queue.md`, not from this page.
 
 Written 2026-12-17 from the owner's answers of that day. Slice codes (`G01`) are defined here, `P01` codes in `docs/plans/character-pipeline.md`. Older codes (`M1.1`, `D03`) are in `BUILD-ORDER.md`, kept only because the research digests use them.
 
@@ -310,7 +310,8 @@ Owner, 2026-12-19: the Star Rail heroes are finished assets to build the game ar
 - Who: sonnet/high. Size: medium.
 - Done when: Saber's ultimate is "Excalibur" again, her move names and icons match Star Rail, Archer, Mydei and Saber speak, and the battle plays Star Rail's music.
 
-**[ ] G47. The Star Rail ultimate effects** (Welt's black hole, Saber's light, Archer's bow, arrows and Unlimited Blade Works, Mydei's throne)
+**[x] G47. The Star Rail ultimate effects** (Welt's black hole, Saber's light, Archer's bow, arrows and Unlimited Blade Works, Mydei's throne)
+- Checked 30 December: Built for the four heroes of this battle (its other sub-rows are done).
 - Next session (2026-12-19): `G47-1` done; `G47-2`, `G47-4`, `G47-7` can start now; `G47-3` has its video timings, the timeline decode is left. Star Rail's hits land much later than ours (Welt 9.5 s against 5.2, Archer 9.5 against 5.8, Saber 9.5 against 4.3), so hero slices lengthen our timelines. Skins don't play the new `<hero>_ult_cast` sounds yet (hero slices do that).
 - Slices written 2026-12-19. The background, the "how close can we get" table and the longer reasoning are in `docs/plans/hsr-ultimate-effects.md`; its numbered slices 1 to 13 are replaced by the codes below. Shared groundwork is `G47-1` to `G47-7`; the hero slices `G47a` to `G47d` (plus `G47c2` for Archer's bow) come after it and can run side by side.
 
@@ -359,12 +360,14 @@ All four have a timeline file (`camera/timeline/avatar/character_<hero>_00_skill
 - Done when: every shader compiles, the capture shows each visibly working, `tools/verify.sh` passes.
 
 **[ ] G47-5. The generator, part one: layers and basic particles** (details: slice 4)
+- Checked 30 December: No longer wanted: effects are our own.
 - Who: sonnet/high, then an opus review. Size: large. Heavy. Needs: G47-1, G47-4.
 - Do: `tools/hsr/prefab_to_godot.py <dump_dir> <decoded_dir> <prefab> <out.tscn>`: layer tree, positions, still single-particle meshes, sprites, main particle numbers, materials onto the G47-4 shaders. Anything unsupported is logged in a `.txt` next to the scene, never dropped silently. Test on Welt's `skill03_start08` (the ball) and `skill03_ready`.
 - Files: `tools/hsr/prefab_to_godot.py`, `assets/effects/welt/hsr/` (the two test scenes only).
 - Done when: both scenes open, a capture shows the ball and the ready glow, the unsupported list is short and written down.
 
 **[ ] G47-6. The generator, part two: curves, clips and the sword field** (details: slice 5)
+- Checked 30 December: No longer wanted: effects are our own.
 - Who: sonnet/high. Size: large. Heavy. Needs: G47-5, and G47-2 for the sword-field part.
 - Do: size, colour and rotation over lifetime, velocity and force, flipbooks, trails. Effect `.anim` clips (position, scale, material values, on/off) into an `AnimationPlayer` in the generated scene; reuse the curve evaluation in `tools/anim/hsr_camera_bake.py`. Read Archer's three `.exr` pattern textures into a `MultiMeshInstance3D` of `Sword_01` to `06`. Prefabs ending in `_cam` attach to the camera.
 - Files: `tools/hsr/prefab_to_godot.py`, `tools/hsr/` helpers.
@@ -532,16 +535,19 @@ Goal: every second of the golden battle could sit next to Star Rail footage. Sli
 - Done when: strip `docs/art/captures/g54-welt.png` shows each move next to the reference frame; visual-qa finds nothing broken; `tools/verify.sh` passes.
 
 **[ ] G55. Saber: the same, with her Star Rail skill cameras**
+- Checked 30 December: No longer wanted for this battle: Saber left the golden team.
 - Who: sonnet/high. Size: large. Heavy. Needs: as G54. Better after: G47b.
 - Do: `skill01`, `mazeskill01`, `skill02`, `hit` prefabs; her basic, light and heavy schedules and timelines; her `Skill02` and `Skill01_V2` camera clips baked with `tools/anim/hsr_camera_bake.py` on the moves that play those clips (heavy, signature). Swing and hit sounds from G49 in her skin.
 - Done when: as G54, strip `g55-saber.png`.
 
-**[ ] G56. Archer: basic and light, with his skill cameras**
+**[x] G56. Archer: basic and light, with his skill cameras**
+- Checked 30 December: Built another way: our own effects and cameras, not Star Rail's recorded ones.
 - Who: sonnet/high. Size: medium. Heavy. Needs: as G54, and G47c2 (his heavy).
 - Do: `skill01`, `mazeattack` (trail, weapon, hit), `hit` prefabs; basic and light schedules; his two `Skill02` camera clips on the heavy (only the timeline's camera lines, not G47c2's effect lines).
 - Done when: as G54, strip `g56-archer.png`.
 
-**[ ] G57. Mydei: the same**
+**[x] G57. Mydei: the same**
+- Checked 30 December: Built. He has since left the golden team.
 - Who: sonnet/high. Size: large. Heavy. Needs: as G54. Better after: G47d.
 - Do: `skill01`, `mazeattack01`, `skill02`, `hit` prefabs; basic, light and heavy schedules; his `Skill21` camera clip only if his heavy plays `Ani_Skill21` (check his skin).
 - Done when: as G54, strip `g57-mydei.png`.
@@ -647,6 +653,7 @@ Goal: Gintoki (a non Star Rail model, `assets/characters/gintoki/`) fights in th
 Known from P16 to P19 (`docs/pipeline/shared-moves-faults.md`): his shoulders are 0.35 m wide against Saber's 0.20 m, both hands drift apart on two-handed grips (0.15 m gap against Saber's 0.02 m), `saber_basic` on him has a wrist jump and foot slide. His model has 240 bones in its own naming and no Star Rail face rig; the skin has no toon look and only `Shared_saber_basic` from Saber.
 
 **[ ] G72. Baseline: every Saber move on Gintoki today**
+- Checked 30 December: No longer wanted: Gintoki got his own moves.
 - Who: sonnet/high. Size: medium. Heavy. Needs: nothing.
 - Read: `docs/pipeline/shared-moves-faults.md`, `body-profiles.md`, `fit-body.md`, `motion-meter.md`, `pipeline/gintoki/manifest.json`, `bonemap.json`.
 - Do: import every clip Saber's skin uses (`move_anims` and `moments`) onto Gintoki with `--use-profile --fit-body`, run the motion meter on each, capture a strip of each beside Saber's. Write the ranked faults and a fix plan into `docs/pipeline/gintoki-as-saber.md`.
@@ -654,11 +661,13 @@ Known from P16 to P19 (`docs/pipeline/shared-moves-faults.md`): his shoulders ar
 - Done when: the doc lists every clip with its meter numbers and the top faults; strips in `docs/art/captures/g72-*.png`.
 
 **[ ] G73. His skeleton and proportions on her clips**
+- Checked 30 December: No longer wanted, as G72.
 - Who: opus/high. Size: large. Heavy. Review: yes. Needs: G72.
 - Do: fix the faults G72 ranks highest in the shared route: shoulder width (arms through the chest), hip height and stride (foot slide), spine and neck lean. Her feminine stance (knees in, hip sway) toned down for him through per-bone offsets in his profile, so the moves read as his.
 - Done when: the motion meter passes on every Saber clip on Gintoki, and the strips show no arm or hand inside the body.
 
-**[ ] G74. His sword and her grip**
+**[x] G74. His sword and her grip**
+- Checked 30 December: Built: a wooden sword. His grip was not checked in every frame.
 - Who: sonnet/high. Size: medium. Heavy. Needs: G73.
 - Do: use his own wooden sword if the model has one; otherwise model a simple wooden sword in Blender by script (`tools/blender/`), toon-shaded. Fix it to the bone Saber's sword hangs from, so her swings carry it. Two-handed grips close on the hilt in every frame (fit limits).
 - Done when: stills at the hit frame of every move show both hands on the hilt; G47b's blade glow sits on his sword.
@@ -668,17 +677,20 @@ Known from P16 to P19 (`docs/pipeline/shared-moves-faults.md`): his shoulders ar
 - Do: `tools/pipeline/toon_setup.py` for Gintoki (ramps, face shadow, outline), matched to Saber's look in the same arena light; spring bones for his hair and the kimono sleeve from `cloth_setup.py`, with colliders so nothing passes through his body during her ultimate.
 - Done when: a still beside Saber in the obsidian arena shows the same shading style; a strip of her ultimate on him shows the sleeve moving and nothing poking through.
 
-**[ ] G76. His face**
+**[x] G76. His face**
+- Checked 30 December: Built.
 - Who: sonnet/medium. Size: small. Heavy. Needs: G72.
 - Do: if the model has blend shapes, map blink, shout, focused, hurt and smile into `face_expressions.tres` like Welt; if not, eye and mouth texture swaps. The ultimate close-up (G28) aims at his head bone.
 - Done when: a close-up strip shows a blink and a shout.
 
 **[ ] G77. Gintoki joins the golden battle**
+- Checked 30 December: No longer wanted: the golden team changed.
 - Who: sonnet/medium. Size: medium. Heavy. Needs: G73 to G76.
 - Do: `content/characters/gintoki.tres` with Saber's numbers and her moves' timelines, effects and sounds, his own move names (one plain Gintama-flavoured name per move, picked by us) and Saber's icons until he has his own. No voice: no Gintoki lines exist in the repo (check `inbox/gintoki/` first), so his voice keys stay empty and no subtitle shows. Swap him into Saber's slot in `content/encounters/golden.tres`; keep Saber's version as `content/encounters/golden_saber.tres` for comparison.
 - Done when: `tools/godot.sh run -- --golden` plays to victory with Gintoki; the autoplay log has no errors.
 
 **[ ] G78. Check: Gintoki next to Saber and Star Rail**
+- Checked 30 December: No longer wanted, as G77.
 - Who: opus/medium. Size: medium. Heavy. Needs: G77.
 - Do: stills of every Saber move (basic, light, heavy, ultimate, hits, stun, death, entrance, victory) on Gintoki next to Saber's own, plus the Star Rail reference frames for her ultimate. visual-qa looks for anything broken; we compare shape and timing.
 - Done when: `docs/art/captures/g78-gintoki-vs-saber.png` shows nothing broken next to Saber's; every gap is filed as `G78a`… here.
@@ -687,13 +699,15 @@ Known from P16 to P19 (`docs/pipeline/shared-moves-faults.md`): his shoulders ar
 
 Goal: Alice is our first character with real work on both model and animations, not just importing. Today (`content/characters/alice.tres`, `pending_roster`): a Genshin model that "doesn't look quite right yet" (P22), four cast clips made from recipes (`tools/anim/recipes/AliceCast*.json`, stiff), and Welt's male idle, hit and death clips on her body. Her moves are placeholders ("Chip Shot", "Spark Hex"…). Pipeline-session files, except the kit (`content/moves/`, `content/characters/`) and effects.
 
-**[ ] G80. Her kit, in Star Rail's shape**
+**[x] G80. Her kit, in Star Rail's shape**
+- Checked 30 December: Built. The planned design note and the balance comparison were not done.
 - Who: opus/medium for the design, then sonnet/medium for the data. Size: medium. Light (balance bot is heavy).
 - Read: `docs/research/results/17-power-and-skill-design.md` (summary), `content/moves/alice_*.tres`, Welt's and Archer's kits for shape.
 - Do: one clear identity (a mage whose spells and ultimate read as one theme), a Star Rail path and element as look data, basic (one target), light and heavy as the two halves of a Star Rail skill (one target and a spread to neighbours if the sim already has that target shape), ultimate on all enemies, names in Star Rail's style. Only effects the sim already has. Numbers in her `.tres` files.
 - Done when: `docs/design/alice-kit.md` lists each move with its look and sound in one line; the validator passes; the balance bot wins the golden battle with her in Mydei's place about as often as with Mydei.
 
-**[ ] G81. Her model looks right**
+**[x] G81. Her model looks right**
+- Checked 30 December: Built.
 - Who: sonnet/high. Size: medium. Heavy. Needs: nothing.
 - Check first: `git status` for her texture files (another session may be on them).
 - Do: list what looks wrong on a still beside a Genshin reference picture (proportions, face, hair colour, outline, shading), fix it with the toon setup and her materials (`assets/characters/alice/alice_*_mat.tres`).
@@ -704,33 +718,39 @@ Goal: Alice is our first character with real work on both model and animations, 
 - Do: replace Welt's male idle, hits, stun, death with female ones: Saber's Star Rail hits, stun, death and revive through `--fit-body` (they don't depend on her sword), a light-footed caster idle (from `Stock_Female_Idle` or Saber's idle with arms free), entrance and victory from the shared library.
 - Done when: the workshop shows every moment filled and the motion meter passes.
 
-**[ ] G83. Her basic and light cast, animated properly**
+**[x] G83. Her basic and light cast, animated properly**
+- Checked 30 December: Built.
 - Who: opus/high. Size: large. Heavy. Needs: G82, G80.
 - Read: `docs/pipeline/authoring-animations.md`, `tools/anim/recipes/`, a Star Rail caster's basic and skill reference video (fetch as G47-3; pick an Erudition or Nihility mage).
 - Do: rebuild both clips with anticipation, overshoot, follow-through, arcs, hand poses and a held pose at the cast; at 60 fps; times close to the Star Rail reference.
 - Done when: strips next to the reference; the motion meter passes.
 
-**[ ] G84. Her heavy cast and ultimate body clip**
+**[x] G84. Her heavy cast and ultimate body clip**
+- Checked 30 December: Built.
 - Who: opus/high. Size: large. Heavy. Needs: G83.
 - Do: the same for the heavy and the ultimate (wind-up, rise, release, aftermath, long enough for the takeover).
 - Done when: as G83.
 
-**[ ] G85. Hair, dress and face**
+**[x] G85. Hair, dress and face**
+- Checked 30 December: Built.
 - Who: sonnet/medium. Size: medium. Heavy. Needs: G82.
 - Do: tune `pipeline/alice/cloth.json` for hair and dress against her new clips, face blink and expressions like G76.
 - Done when: a strip of her ultimate shows hair and dress moving with nothing through the body; a close-up blinks.
 
-**[ ] G86. Her effects for basic, light and heavy**
+**[x] G86. Her effects for basic, light and heavy**
+- Checked 30 December: Built.
 - Who: sonnet/high. Size: large. Heavy. Needs: G80, G83, G84, G47-4.
 - Do: Star Rail-style effects built from `hsr_common` pieces and the G47-4 shaders (Alice has no Star Rail effects of her own), one dominant colour, schedules and timelines like G54.
 - Done when: a strip of each move; visual-qa finds nothing broken.
 
-**[ ] G87. Her ultimate**
+**[x] G87. Her ultimate**
+- Checked 30 December: Built.
 - Who: sonnet/high. Size: large. Heavy. Needs: G84, G86.
 - Do: takeover, our own camera moves in Star Rail's pattern (`reports/hsr_ref/NOTES.md`, "What all four share"), the face close-up, the effect schedule, an impact frame.
 - Done when: a strip beside one Star Rail ultimate at the same beats.
 
-**[ ] G88. Her sounds**
+**[x] G88. Her sounds**
+- Checked 30 December: Built. Loudness not measured.
 - Who: sonnet/medium. Size: medium. Light.
 - Do: casts, hits and the ultimate from Star Rail's shared spell sounds (G49 pulls them). Voice only if Alice lines exist on disk (check `inbox/alice/`); none otherwise, so no subtitles.
 - Done when: every move has a swing and hit sound in her skin; `measure_mix.sh` is clean.

@@ -9,14 +9,23 @@
 > 3. **No castle standing between the sides.** The wall and gate belong to the ultimate's own shots, in the FGO order: shield over her head, planted, round blue circle, walls form, the look down the gate, white-out. When the battle view comes back the castle is gone. What stays is small: a thin shield mark on each hero while the shield lasts.
 > 4. Every picture is checked for clutter: heroes, enemies and their bars stay readable.
 
-> **Built, 27 December: points 1 and 2 above (queue item M3).** Her shield is in her right hand again (`content/presentation/weapon_holds/mash.tres`, "hand" back to right) and she holds no sword. Only the full armour look has a scabbard at her hip (part of its model); the default, gauntlets and ringmaster looks have none and were left without. The new moves (slices 7 to 9) are not built.
+> **Built, 27 December: points 1 and 2 above (queue item M3).** Her shield is in her right hand again (`content/presentation/weapon_holds/mash.tres`, "hand" back to right) and she holds no sword. Only the full armour look has a scabbard at her hip (part of its model); the default, gauntlets and ringmaster looks have none and were left without. (The moves have been built since.)
 
-> **Read this first.**
-> - This is a plan. Nothing is built yet, nothing was run in the game, and no picture of her was filmed for it.
-> - The moves come from the owner's design (`docs/handoffs/2026-12-26-owner-review/mash-output.md`). Where it differs from our game's rules, our game wins and it says so here.
-> - The big change: **shield in her LEFT hand, a slender sword in her RIGHT**. Today the shield is in the right hand and the game has no sword for her.
-> - **Why "Lord Camelot" is silent:** in the move rehearsal she stands alone, and the game then throws away every sound and camera cue of the ultimate (details below). It is a code fault, not a missing file.
-> - **Her other three outfits share every move, but have no facial expressions, blinking or mouth movement** (read from the data, not seen on screen).
+> **Read this first.** The plan for Mash's moves. Most of it is built (checked in the data on 1 January 2027, not watched).
+> Next step: the owner watches her four moves and says what looks wrong.
+
+- Basic, light, heavy and ultimate have their own clips (recorded body movements) and timelines (move scripts), used by her
+  default look (`content/skins/mash_default.tres`).
+- The shield is on her right arm and she draws no sword.
+- The kit is in: light is two shield strikes and a defence boost for herself; heavy shields the team; the ultimate shields the
+  team and cuts damage taken by 20% while the shield holds (`content/moves/mash_*.tres`).
+- The ultimate has her splash picture (a full-screen still) and a wall effect.
+- All four outfits have her face.
+- Sounds and camera moves no longer need a target, so the silent-voice fault described below should be gone. Not heard.
+- Below this box, "What the game cannot do today" and "The silent voice line" describe the game before the build. The owner's
+  answers above win where they differ. Not checked: the reference pictures, and whether the build matches them.
+
+The design is in `docs/handoffs/2026-12-26-owner-review/mash-output.md`. Where it differs from our game's rules, our game wins.
 
 Frames are 60 a second. "Frame 0" is the main moment of a move (the hit, or the shields landing). The filled move forms (the table the clip-building tool reads) are in `pipeline/mash/forms/`: `Mash_Basic_ShieldStrike`, `Mash_Light_CombatTechnique`, `Mash_Heavy_GuardiansProtection`, `Mash_Ultimate_LordCamelot`. All four pass the form check (`check_form.py`) with no FAIL; a few warnings are meant (a party buff in the heavy slot) or harmless (no pause before the strike).
 

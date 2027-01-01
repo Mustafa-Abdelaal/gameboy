@@ -224,6 +224,58 @@ func test_a_won_run_fight_is_saved_before_the_ending_plays(timeout := 36000000) 
 	assert_int(state.nodes_cleared).is_equal(1)
 
 
+## A run fight on the screen, waiting: `outcome` other than ONGOING decides and books it with no ending played.
+func _run_fight(outcome: BattleSim.Outcome) -> Node3D:
+	RunSession.start_demo(5)  # tune-ok
+	RunSession.state.choose_node(RunSession.state.available_nodes()[0].id)
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	if outcome != BattleSim.Outcome.ONGOING:
+		battle.sim.outcome = outcome
+		battle._settle_if_decided()
+	return battle
+
+
+func test_the_pause_box_says_what_leaving_a_run_fight_keeps() -> void:
+	var cases := [
+		[BattleSim.Outcome.ONGOING, "Leave (run is saved)", "To the menu. Continue brings the run back; this fight starts over.",
+				"Leave? Your run is saved; this fight starts over."],
+		[BattleSim.Outcome.VICTORY, "Leave (run is saved)", "To the menu. Continue brings the run back; this fight is already won.",
+				"Leave? This fight is won and saved."],
+		[BattleSim.Outcome.DEFEAT, "Leave", "To the menu. This run is over.", "Leave? This run is over."],
+	]
+	for case: Array in cases:
+		var battle := _run_fight(case[0])
+		var pause: Control = battle._pause_menu
+		pause.visible = true
+		var leave: Button = pause.get_node("%GiveUpButton")
+		leave.grab_focus()
+		assert_str(leave.text).is_equal(case[1])
+		assert_str(pause._explain.text).is_equal(case[2])
+		leave.pressed.emit()
+		assert_array(_texts_in(pause)).contains([case[3]])
+		battle.free()
+		RunSession.clear()
+
+
+## F9 after a decided run fight goes back to the map instead of fighting it twice.
+func test_f9_after_a_decided_run_fight_goes_to_the_map() -> void:
+	var runner := get_tree().current_scene
+	AnimationMapStore.set_developer_mode(true)
+	var battle := _run_fight(BattleSim.Outcome.VICTORY)
+	battle.reparent(get_tree().root)
+	get_tree().current_scene = battle  # the change of scene must not take the test runner with it
+	_key(battle, KEY_F9)
+	for i in 3:
+		await get_tree().process_frame
+	var landed := get_tree().current_scene
+	var path: String = landed.scene_file_path if landed != null else ""
+	get_tree().current_scene = runner
+	if landed != null and landed != runner:
+		landed.free()
+	assert_str(path).is_equal(RunSession.MAP_SCENE)
+
+
 ## The first press while the lines come in shows the finished panel and chooses nothing; the next one answers.
 func test_the_first_press_finishes_the_panel_and_the_next_one_answers(timeout := 36000000) -> void:  # tune-ok
 	var battle: Node3D = await _ended_battle(true)
