@@ -140,4 +140,4 @@ func test_josephs_scarf_is_heavier_than_its_pull_back() -> void:
 	var data := load("res://content/presentation/joseph_cloth.tres") as SkirtPhysicsData
 	var scarf := data.chains.filter(func(c: Dictionary) -> bool: return c["root"] == &"muffler02")
 	assert_int(scarf.size()).is_equal(1)
-	assert_float(scarf[0]["gravity"]).is_greater(scarf[0]["stiffness"] * 5.0)
+	assert_float(float(scarf[0]["gravity"])).is_greater(float(scarf[0]["stiffness"]) * 5.0)
