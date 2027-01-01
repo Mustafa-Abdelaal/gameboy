@@ -267,7 +267,7 @@ volume_db = -3.4
 [sub_resource type="Resource" id="sonic_crack"]
 script = ExtResource("2_ent")
 key = &"sonic_crack"
-path = "res://assets/audio/sonic/sfx/sonic_crack.wav"
+path = "res://assets/audio/sonic/sfx/sonic_crack_trim.wav"
 volume_db = -10.2
 
 [sub_resource type="Resource" id="sonic_rising"]
