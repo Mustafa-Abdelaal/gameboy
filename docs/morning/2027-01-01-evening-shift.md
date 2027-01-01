@@ -1,12 +1,23 @@
 # Results page, the evening shift (1 January 2027)
 
-> **Read this first** (started 18:43 on 1 January; the demo is at about 22:00): this shift checks the whole game once, finishes the
-> three jobs the last shift paused, and adds what a person playing tonight would notice. Nothing is joined yet.
+> **Read this first** (18:43 to 22:45 on 1 January): seventeen things joined the game, among them effects for every move that had
+> none, cloth physics (Joseph's scarf hangs), enemies that grow along the run, a fitting hit effect and hit sound per hero, and your
+> small items. Hit physics and the new effect layers for Welt, Madara, Alice and Archer are built but NOT joined: see section 2c.
 > The record of 31 December 13:15 to 1 January 17:40 is `docs/morning/2026-12-31-day-shift.md`.
 
 ## 1. Watch this
 
-Nothing yet.
+Nothing to watch as a film: the graphics card could not be used tonight (Windows had under 1 GB of memory free all evening).
+Still pictures to open, all under `F:\Projects\gameboy\reports\morning\2027-01-01-evening\`:
+- `cloth\joseph_scarf_idle_before.png` next to `cloth\joseph_scarf_idle_after.png`: the scarf sticking out, then hanging. Also
+  `cloth\joseph_scarf_after.png` (3 seconds into a practice fight) and an `attack` pair.
+- `hsr_particles\`: single effects on a grey dummy (`release_burst.png`, `hit_burst.png`, `after_dots.png`, `impact_burst.png`).
+
+Two plans written for the next sessions (joined as documents):
+- `docs/plans/effects-audit-2027-01-01.md`: which hero's which move has which effects. On main before tonight, 98 of 136 hero
+  moves had no effects of their own and 23 of 34 heroes had none on any move. Ends in 15 jobs for three sessions.
+- `docs/plans/animation-audit-2027-01-01.md`: which move plays which animation and where it came from, which loose parts are
+  still stiff, and a job list.
 
 ## 2. Joined the game this shift
 
@@ -64,14 +75,47 @@ Nothing yet.
   Jiraiya uses Naruto Storm hits; Saber's basic uses her own sword hit; Train's spur kick a punch. Dio's sword-cut effect was on
   his punch rush by mistake and is now on his wall of knives. Same checks; nobody has listened.
 
-## 2a. The full check of main: stopped at 19:55, to run alone at the end
+- **Effects for every move that had none (joined 22:06, Opus review, 21 of 21 tests).** Step 5 of
+  `docs/plans/hit-weight-effects.md`. A move on a shared timeline (the file saying when things happen in a move) now gets ready-made
+  effects by its weight: energy gathering before the blow, a burst on it, a coloured light on the bodies, a floor ring and embers
+  after, in the hero's colour (`content/presentation/weight_recipes.tres`; the playing code is in `game/battle/cue_player.gd`).
+  Moves with their own effects, and all moves of Welt, Madara, Archer and Alice, are untouched. The review's two fixes are in (a
+  wrong name in a test; F9 now re-reads the recipe file). **Nobody has seen it in a picture.** Things to look for: enemies on shared
+  timelines get the effects too; a heavy that hits everyone bursts on each enemy and may look crowded; a shared ultimate's flash
+  lights all enemies at the first blow; the short burst at release can be squeezed when the blow comes early. Still bare after
+  this: 27 moves (all of Dio, Giorno and Jolyne, Josuke except his ultimate, Jotaro's and Kurama's basics, nine ultimates),
+  because they have their own timeline file: the effects audit says how to switch them on.
+- **Enemies grow along the run (joined 22:07, Opus review clean, 269 of 269 tests, Godot data check 0 problems).** Each run length
+  has a table in `content/run/run.tres` (rows `grow_1` to `grow_11`) saying how much extra health and attack enemies get from a
+  stop on, on top of the steady growth that existed. Example, Borisin Hunter on a Normal run: stop 2 has 454 health (was 378);
+  stop 8 has 1020 health and 162 attack (was 600 and 120). The save format stays 6 and old saved runs open, because nothing new is
+  saved. Whether runs are now too hard is not measured: to soften, lower the `grow_` rows.
+- **Cloth physics: Joseph's scarf and headband hang and swing (joined 22:09, Opus review, pictures looked at).** The scarf stuck
+  out because the model has it flying straight back, no animation moves it, and the import did not know the bone name "muffler".
+  Also on physics now: Jotaro's coat tails and collar chain (Part 3 look), Jiraiya's vest, Shisui's vest, Hashirama's side plates,
+  Gintoki's kimono and belt end, Mydei's back belt, Jingliu's back strap. All eight were seen standing and in their basic attack
+  with nothing broken; no heavy or ultimate and no real motion was seen. Switched off again after a look: Jiraiya's ponytail (it
+  went through his chest) and Himeko's long dress (her foot pokes through; she needs two shin shapes in
+  `pipeline/himeko/cloth.json`). Known gaps: the menus show the bare model, so the scarf still sticks out there
+  (`game/ui/preview_stage.gd:121`); Hokage Naruto's cape is still stiff; Himeko's coat shows torn-looking texture patches with or
+  without physics. Table: `docs/research/2027-01-01/cloth-physics-coverage.md`.
+- **Two sound fixes from the data audit (22:03).** Phainon's new 3.9-second heavy swing was started twice, by his skin and by the
+  move's timeline; the skin's entry is back to the shared swing, so it plays once. Kenshiro's "You are already dead" waited 6.4
+  seconds, which lands in a later turn once his ultimate is shortened or skipped; it now follows his shout (`delay = 1.6` in
+  `content/audio/sounds/kenshiro.tres`). For it to come after the last hit every time, he needs his own ultimate timeline.
+- **The 37 import files for tonight's new pictures and sounds (22:10)**, made by Godot's import and committed.
 
-Started 18:54. Passed: import, every script loads, the Godot data check, the run check, the boss check, the roster check, no
-gameplay numbers in code. The test step then crawled: in 27 minutes its two halves finished about three test files, and the only two
-failures were time-outs in `tests/integration/test_battle_end_screens.gd` ("the battle never reached its end screen" after 7 minutes).
-The cause was the PC, not the game: the two Windows Godot programs held 8.4 GB and Linux 10.3 GB on a 16 GB machine, Windows had
-664 MB free, and seven helper jobs waited in line behind it. I stopped it to let the helpers work. It runs again alone, on the final
-main, when the helpers are done.
+## 2a. The full check
+
+**The first try, on the main folder with the Windows Godot (18:54 to 19:55): stopped.** It passed import, every script loading,
+the data check, the run, boss and roster checks and the no-numbers check. The test step then crawled (about three test files in
+27 minutes, two time-outs) because Windows was out of memory, so I stopped it.
+
+**The final check (started 22:10) runs in the work folder `helper-5`, which holds exactly main, with the Linux Godot**, because
+the Windows Godot still cannot get memory. It runs the same steps as `tools/verify.sh` one after another: import, every script
+loads, the Godot data check, the run check, the boss check, the roster check, the recipe checker's tests, then every test.
+
+Result so far (22:12): import passed with 0 script errors; every script loads (870 files and 222 shaders, 0 failed). The other steps were still running.
 
 ## 2b. Read and found clean
 
@@ -97,6 +141,34 @@ main, when the helpers are done.
   Battle lists hidden heroes, left so on purpose. The new test has not been run in its final form, so it is not joined. To run:
   `tools/heavy.sh tools/test.sh res://tests/integration/test_hidden_heroes.gd` in that folder after an import.
 
+- **Hit physics (`helper-2`, five commits, Opus review: join after two fixes).** When a blow lands the body is driven back,
+  leans away, slides to a stop and springs home; its hair and cloth are kicked; the attacker of a close blow goes on into it; dust
+  under the sliding feet. All numbers are in `content/presentation/feedback.tres`. The review found no crash and nobody left out of
+  place, but two things to fix first: a body already thrown through the air by its move gets the full push on top (Alice's and
+  Archer's heavies, the last blow of Madara's heavy, many other heavies), and a killed fighter slides back home while dying. The
+  helper was fixing both when the shift ended; see section 5 for where it stands. Later: the round shadow and floor ring do not
+  follow the push.
+- **New effect layers for Welt, Madara and Alice (`helper-18` commit `0ab4b937`, `helper-12` `df6165f4`, `helper-19` `65fe5f65`),
+  data only, NOT joined because nobody has seen them.** They are three of the golden four, and no picture could be made: the
+  graphics card was starved of memory all evening. Welt: lights, a hand flash, a floor ring, cracks and flakes on his light and
+  heavy. Madara: a fire light on each of the heavy's three blows, blue light while the Susanoo rises, gathering dots, lights on
+  the meteor hits. Alice: a charge and burst in her hand on basic and light, and a bigger heavy blast (gathering motes, ring,
+  shockwave, dust, more embers). To look, in each folder after an import:
+  `tools/heavy.sh tools/move_strip.sh <out.png> welt heavy 108 --cellw=640`, `... madara heavy 144 --cellw=640`,
+  `... alice heavy 204 --cellw=640`. What looks wrong gets deleted from the data, not tuned.
+- **Star Rail's real particle numbers (`check` folder, four commits, 24 of 24 tests, not joined).** UnityPy 1.26.3 is installed in
+  `~/.local/share/gameboy-unitypy`; `tools/hsr/particle_table.py` prints an effect's numbers. The findings
+  (`docs/research/2027-01-01/hsr-particle-numbers.md` in that folder): their sparks start at 15 to 35 metres a second and nearly
+  stop within a fifth of a second, ours start at 3 to 6.5 and drift; their smoke and dots stay 1 to 2 seconds, ours 0.6; most of
+  their layers hide what is behind them, with a dark beat before the white flash. Archer's light was changed to those numbers,
+  unseen in his move, so the branch waits for a picture:
+  `tools/heavy.sh tools/capture_clip.sh <out.png> 1 25 --rehearse=archer --rehearse-move=light --maxframes=75 --step=3 --sync-hit=0 --cols=5 --stage=obsidian_duel`.
+  A new shared impact burst exists but no move uses it yet.
+- **Himeko's shorter moves (`helper-4`, commits `144c3cc6`, `9a939948`, not joined because unseen).** Light 4.75 to 3.6 seconds,
+  heavy 4.0 to 1.6, the ultimate's second strike back in (2.8 to 4.1 seconds, second hit at 3.15, an estimate). Judged from bone
+  positions only: the ultimate may end with an arm still raised. To look:
+  `tools/heavy.sh tools/move_strip.sh <out.png> himeko ultimate 300`, and `himeko light 180`, `himeko heavy 150`.
+
 ## 2d. Searched for you
 
 - **Naruto's end-of-Shippuden look: found on Nexus Mods, but the download is your click.** The site's official interface refuses
@@ -119,6 +191,19 @@ main, when the helpers are done.
 
 ## 3. Not good enough yet, and open warnings
 
+- **The Claude program died at about 20:22 and every helper with it; nothing ran until 21:45.** Linux itself stayed up. The likely
+  cause: the C: drive was 100% full at 20:26 (a helper saw it). The graphics-card film tool keeps a copy of the project per work
+  folder under `C:\Caches\gameboy-gpu\`; four old copies hold about 18 GB there. Nothing was deleted (the C: drive is yours): see
+  question 3 in section 4.
+- **Windows had under 1 GB of memory free all evening**, so nothing could use the Windows Godot or the graphics card: the full
+  check of main, every film and most pictures. Linux (WSL) keeps its 10 GB even when its programs have ended. Question 4.
+- **The main folder's own Godot cache is stale.** Tonight's joins add new data types (`WeightRecipe`, `EnemyGrowthRow`). Godot
+  learns such names during an import, and the import on main never got Windows memory. Opening the editor does the import by
+  itself; before running the game any other way, run `tools/godot.sh headless --import` in the main folder once.
+- Six data joins (sounds, button pictures, hit effects, small items, punch sounds) were read by an Opus audit with scripts: 84
+  changed files parse, all 757 sounds and 309 subtitles resolve, every field exists with the right type. Nobody has listened.
+- Train's basic is a spur kick but shows the cyan gun spark. Saber's light is one hit, against your rule that lights hit several
+  times. Gintoki's basic and heavy start their swing sound twice (older than tonight).
 - The open warnings of the last shift still stand: section 3 of `docs/morning/2026-12-31-day-shift.md`.
 
 ## 4. Questions for you
@@ -135,22 +220,12 @@ You answered the eight handoff questions at 19:25; the answers and what follows 
    To remove it again: `schtasks /Delete /TN "gameboy fast disk" /F`. It does not cover `wsl --shutdown` without signing out; the
    coordinator checks `mountpoint -q /mnt/wsl/gbfast` before using the disk either way.
 
-## 5. What is running (as of 19:00)
+## 5. What is running
 
-| Where | Job | Model |
-|---|---|---|
-| main folder | The full check (import, scripts, data, every test). The first one, started 18:47, was killed when Linux restarted at 18:49; started again 18:54 | none (a script) |
-| `helper-2` (read only) | Review of the memory guard change before it joins | Opus |
-| `helper-10` | Enemies grow stronger along the run: run its checks, fix, review (started 19:11) | Opus |
-| `helper-15` | Hit-weight effects for every shared move: first Godot run, fix, before and after pictures (started 19:11) | Opus |
-| `helper-17` | Hidden heroes (Silver Wolf, Train and the others) no longer offered when picking a run's team; three owed menu pictures | Sonnet |
-| `helper-12` | Madara's voice list matches the game; Phainon's heavy and ultimate sounds; Lancer's first sounds | Sonnet |
-| `helper-19` | Sounds for the heroes that are silent in a fight | Sonnet |
-| `helper-16` | Sasuke as a new hero with his own Naruto Storm animations | Sonnet |
-| `helper-4` | Himeko: shorter light and heavy, the ultimate's second strike back in | Sonnet |
-| `helper-5` | Real skill pictures on the move buttons, Star Rail heroes first | Sonnet |
-| `helper-11` | Tool scripts set their own Godot path and guard each Godot start; right memory figures for hero imports (no Godot) | Sonnet |
-| read only | Two reads of today's 14:08 to 17:36 joins (nineteen of twenty had no Godot check): one of the run and menus, one of the battle | Opus |
+As of 22:12: the final check (section 2a) is running in the `helper-5` folder, and the hit physics helper is making its two
+review fixes in `helper-2`. Everything else has stopped. If this line is still here in the morning, the session ended before the
+check did: its step results are in `/tmp/claude-1000/s/343578586776/scratchpad/final/summary.txt` (a scratch folder that a restart
+may clear).
 
 ## 6. The fast disk
 
