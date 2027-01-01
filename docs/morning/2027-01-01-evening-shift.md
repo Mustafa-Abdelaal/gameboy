@@ -27,8 +27,8 @@ will answer them in another message.
 |---|---|---|
 | main folder | The full check (import, scripts, data, every test). The first one, started 18:47, was killed when Linux restarted at 18:49; started again 18:54 | none (a script) |
 | `helper-2` (read only) | Review of the memory guard change before it joins | Opus |
-| `helper-10` | Enemies grow stronger along the run: run its checks, fix, review (waits for the folder's move to the fast disk) | Opus |
-| `helper-15` | Hit-weight effects for every shared move: first Godot run, fix, before and after pictures (waits for the same move) | Opus |
+| `helper-10` | Enemies grow stronger along the run: run its checks, fix, review (started 19:11) | Opus |
+| `helper-15` | Hit-weight effects for every shared move: first Godot run, fix, before and after pictures (started 19:11) | Opus |
 | `helper-17` | Hidden heroes (Silver Wolf, Train and the others) no longer offered when picking a run's team; three owed menu pictures | Sonnet |
 | `helper-12` | Madara's voice list matches the game; Phainon's heavy and ultimate sounds; Lancer's first sounds | Sonnet |
 | `helper-19` | Sounds for the heroes that are silent in a fight | Sonnet |
@@ -40,10 +40,12 @@ will answer them in another message.
 
 ## 6. The fast disk
 
-You ran the six commands of `docs/plans/disk-speed.md` at about 18:50: a 16 GB Linux disk on the C: SSD, at `/mnt/wsl/gbfast`.
-Three work folders are being copied onto it (`helper-15`, `helper-10`, `helper-8`); the old paths stay valid through links, and the
-old copies are kept in `~/gameboy-work-old/`, not deleted. After a Windows restart the disk must be attached again with the one
-command in that plan, or those three links lead nowhere.
+You ran the six commands of `docs/plans/disk-speed.md` at about 18:50: a 16 GB Linux disk on the C: SSD, at `/mnt/wsl/gbfast`. It
+is attached and empty. **Nothing uses it yet.** I started copying three work folders onto it at 18:55 and stopped at 19:10: with
+eleven helpers reading the same hard disk, the copy moved 75 MB in nine minutes and stalled everything else (98% of the time lost
+waiting for the disk). The half-made copy is removed and the three folders are where they were. The move needs a quiet disk: the
+first job after the demo, before any helper starts. After a Windows restart the disk must be attached again with the one command
+in that plan.
 
 ## 7. Usage
 
