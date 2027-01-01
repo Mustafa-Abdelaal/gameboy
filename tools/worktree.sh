@@ -4,6 +4,7 @@
 #                                             [hero ...]: also copies those heroes' pipeline/<hero>/work folders (not in git).
 #                                             Takes about 8 minutes (/mnt/f is slow), so reuse folders:
 #   tools/worktree.sh next <name>             a joined folder, ready for the next job: newest main, Godot's cache kept (seconds)
+#   tools/worktree.sh catchup <name>          takes the newest main into a folder in use; on a clash it stops and changes nothing
 #   tools/worktree.sh join <name>             merges the finished branch into main (run it in the main folder, nobody else merging)
 #   tools/worktree.sh remove <name>           deletes the folder; refuses while something in it is not committed or not merged
 #   tools/worktree.sh list
@@ -15,7 +16,7 @@ MAIN="$(git -C "$(dirname "${BASH_SOURCE[0]}")" worktree list --porcelain | sed 
 BASE="${WORKTREES:-$HOME/gameboy-work}"
 what="${1:-}"; name="${2:-}"
 [ "$what" = list ] && exec git -C "$MAIN" worktree list
-[[ "$what" =~ ^(new|next|join|remove)$ && "$name" =~ ^[a-z0-9-]+$ ]] || { sed -n '2,12p' "$0"; exit 2; }
+[[ "$what" =~ ^(new|next|catchup|join|remove)$ && "$name" =~ ^[a-z0-9-]+$ ]] || { sed -n '2,13p' "$0"; exit 2; }
 dest="$BASE/$name"; branch="work/$name"
 link_inbox() {
   mkdir -p "$dest/inbox"; [ -f "$MAIN/inbox/.gdignore" ] && cp "$MAIN/inbox/.gdignore" "$dest/inbox/"
@@ -32,6 +33,26 @@ next)
   git -C "$dest" merge -q --ff-only main
   runnable; link_inbox
   echo "READY $dest (branch $branch) at $(git -C "$dest" log --oneline -1)" ;;
+catchup)
+  [ -d "$dest" ] || { echo "PROBLEM: there is no folder $dest"; exit 1; }
+  git -C "$MAIN" rev-parse -q --verify "refs/heads/$branch" >/dev/null || { echo "PROBLEM: there is no branch $branch"; exit 1; }
+  [ "$(git -C "$dest" symbolic-ref -q HEAD)" = "refs/heads/$branch" ] || { echo "PROBLEM: $dest is not on branch $branch"; exit 1; }
+  # A merge somebody started and has not committed can look clean; leave it alone.
+  ! git -C "$dest" rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "PROBLEM: $dest is in the middle of a merge; finish it first"; exit 1; }
+  changed="$(git -C "$dest" status --porcelain --untracked-files=no)"
+  [ -z "$changed" ] || { echo "PROBLEM: $dest has uncommitted changes; commit them first:"; echo "$changed"; exit 1; }
+  if git -C "$dest" merge-base --is-ancestor refs/heads/main HEAD; then echo "NOTHING TO DO $dest already has all of main"; exit 0; fi
+  # Try the merge without touching the folder: merge-tree ends with 1 on a clash and names the files after its first line.
+  code=0; tried="$(git -C "$dest" merge-tree --write-tree --name-only --no-messages HEAD refs/heads/main)" || code=$?
+  [ $code != 1 ] || { echo "CLASH: $dest is unchanged. These files clash with main:"; echo "$tried" | sed 1d; exit 1; }
+  [ $code = 0 ] || { echo "PROBLEM: could not try the merge (git code $code)"; exit 1; }
+  if ! git -C "$dest" merge -q -m "Catch up $branch with main" refs/heads/main; then
+    git -C "$dest" rev-parse -q --verify MERGE_HEAD >/dev/null && git -C "$dest" merge --abort
+    echo "PROBLEM: git did not merge (its message is above); $dest is unchanged"; exit 1
+  fi
+  runnable; link_inbox
+  echo "CAUGHT UP $dest (branch $branch) at $(git -C "$dest" log --oneline -1)"
+  echo "Files changed under this folder: run a Godot import before any Godot check or test." ;;
 new)
   [ -e "$dest" ] && { echo "PROBLEM: $dest is already there"; exit 1; }
   mkdir -p "$BASE"
