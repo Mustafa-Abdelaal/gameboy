@@ -543,6 +543,29 @@ func test_the_reward_is_answered_with_keys_and_gamepad(timeout := 36000000) -> v
 		assert_bool(battle.is_reward_visible()).is_false()
 
 
+func test_who_steps_in_names_the_hero_whose_place_is_taken(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	Engine.time_scale = TEST_TIME_SCALE
+	assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
+	var actor: Combatant = battle.sim.current_actor()
+	var fallen: Array = battle.sim.party.filter(func(u: Combatant) -> bool: return u != actor)
+	assert_int(fallen.size()).is_greater_equal(2)
+	var first: Combatant = fallen[0]
+	var second: Combatant = fallen[1]
+	first.hp = 0
+	second.hp = 0
+	battle._play(battle.sim.skip_turn())
+	assert_bool(await _wait_until(func() -> bool: return battle.is_replacement_prompt_visible())).is_true()
+	var question := "%s has fallen: who steps in?"
+	assert_array(_texts_in(battle._replace_prompt)).contains([question % first.display_name])
+	var back_hero: Combatant = battle.sim.back_row[0]
+	var place: int = battle.sim.party.find(first)
+	battle._answer_replacement(back_hero)
+	assert_bool(await _wait_until(func() -> bool: return battle.sim.party[place] == back_hero)).is_true()
+
+
 func test_who_steps_in_is_answered_with_keys_and_gamepad(timeout := 36000000) -> void:  # tune-ok
 	for gamepad: bool in [false, true]:
 		var battle: Node3D = load(BATTLE_SCENE).instantiate()
