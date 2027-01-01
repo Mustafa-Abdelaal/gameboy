@@ -244,11 +244,10 @@ func _buy_xp_text() -> String:
 
 func _on_buy_xp() -> void:
 	var gold_before := _state.gold
-	var level_before := _state.level
 	if not _state.buy_xp():
 		AudioHub.play(get_tree(), &"ui_denied")
 		return
-	AudioHub.play(get_tree(), &"shop_buy" if _state.level == level_before else _cfg.merge_sound)
+	AudioHub.play(get_tree(), &"shop_buy")  # a level gained has its own sound (LevelBar)
 	changed.emit()
 	_build()
 	_focus(["BuyXP"])

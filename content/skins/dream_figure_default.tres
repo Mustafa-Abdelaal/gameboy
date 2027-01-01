@@ -25,19 +25,15 @@ moments = {
 }
 move_anims = {
 &"dream_figure_basic": [&"imported/Ani_Skill01"],
-&"dream_figure_light": [&"imported/Ani_Skill01"],
 &"dream_figure_heavy": [&"imported/Ani_Skill02"],
-&"dream_figure_special": [&"imported/Ani_Skill03"],
-&"dream_figure_ultimate": [&"imported/Ani_Skill03"]
+&"dream_figure_special": [&"imported/Ani_Skill03"]
 }
 defeat_sound = &"m2_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
 move_hit_sounds = {
 &"dream_figure_basic": &"m2_hit_slash",
-&"dream_figure_light": &"m2_hit_slash",
 &"dream_figure_heavy": &"m2_hit_rend",
-&"dream_figure_special": &"m2_hit_rend",
-&"dream_figure_ultimate": &"m2_hit_rend"
+&"dream_figure_special": &"m2_hit_rend"
 }
 portrait = ExtResource("portrait_tex")

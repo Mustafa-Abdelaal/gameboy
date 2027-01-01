@@ -3,7 +3,11 @@ extends HBoxContainer
 ## The player level of the run: a bar with the level and the XP towards the next one, then how many heroes stand on the
 ## board out of the team limit. The hub's top bar and the hero shop show it. Look only; the rules are in RunState.
 
+static var _heard_run := 0  # instance id of the run whose level was last seen
+static var _heard_level := 0
+
 var _run: RunState
+var _level_up_sound: StringName
 var _bar: ProgressBar
 var _text: Label
 var _team: Label
@@ -13,6 +17,8 @@ static func make(run: RunState, cfg: HubPresentationConfig) -> LevelBar:
 	var result := LevelBar.new()
 	result.name = "LevelBar"
 	result._run = run
+	result._level_up_sound = cfg.level_up_sound
+	result.ready.connect(result._hear_level)
 	result._build(cfg)
 	result.refresh()
 	return result
@@ -58,3 +64,16 @@ func refresh() -> void:
 	_bar.value = _run.xp if needed > 0 else 1
 	_text.text = "Level %d    XP %d/%d" % [_run.level, _run.xp, needed] if needed > 0 else "Level %d (highest)" % _run.level
 	_team.text = "Team %d/%d" % [_run.team.board.heroes().size(), _run.team_limit()]
+	_hear_level()
+
+
+## Plays the level-up sound once, on whichever bar first sees the higher level (the hub after a won fight,
+## or after XP bought in the shop). A run seen for the first time (a loaded save) is silent.
+func _hear_level() -> void:
+	if not is_inside_tree():
+		return
+	var run_id := _run.get_instance_id()
+	if run_id == _heard_run and _run.level > _heard_level:
+		AudioHub.play(get_tree(), _level_up_sound)
+	_heard_run = run_id
+	_heard_level = _run.level

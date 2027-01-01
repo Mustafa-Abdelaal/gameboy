@@ -84,7 +84,7 @@ failed, with the output. A picture must be looked at (Read the PNG at reduced si
 31 December: `archer_heavy_hit_before.png`, `archer_heavy_hit_after.png`), in one folder, same camera and same size. The owner flips
 between the two in an image viewer, which only works when they sit next to each other. Make the "before" picture before you change anything.
 
-**Rules of the game.** Gameplay numbers live in `content/`, never in `.gd`. New moves are readable at normal speed; light attacks have
+**Rules of the game.** Gameplay numbers live in `content/`, never in `.gd`. After editing `content/`, run `python3 -I tools/check_content_fast.py` and fix every ERROR before queueing any Godot job. New moves are readable at normal speed; light attacks have
 several hits and end fast, straight back to idle; the heavy is best as one big blow; the bar is Honkai: Star Rail. A character with established
 lore uses its real weapons, effects and names, looked up and not made up. **All voices are Japanese** (owner, 26 December), with English
 subtitles that translate what is really said. **No made-up sounds** (owner, 28 December: "beep and boop stock sounds are horrible"): every

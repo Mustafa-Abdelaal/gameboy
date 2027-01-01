@@ -150,7 +150,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 6
+const SAVE_VERSION := 6  # tune-ok: save format version
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.

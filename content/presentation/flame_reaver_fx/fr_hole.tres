@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_slash.gdshader" id="slash"]
-[ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/flame_wave.png" id="t_flame_wave"]
 [ext_resource type="Mesh" path="res://assets/effects/flame_reaver/disc_full.obj" id="o_disc_full"]
 [ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/streaks_dark.png" id="t_streaks_dark"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]

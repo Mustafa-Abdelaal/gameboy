@@ -9,8 +9,6 @@
 [ext_resource type="Curve" path="res://content/presentation/fx_curves/smoke_life.tres" id="smoke_life"]
 [ext_resource type="Texture2D" path="res://assets/effects/library/flame_cloud.png" id="flame_cloud"]
 [ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
-[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
-[ext_resource type="Curve" path="res://content/presentation/fx_curves/hold_shrink.tres" id="hold_shrink"]
 
 [sub_resource type="Resource" id="lumps"]
 script = ExtResource("ramp")

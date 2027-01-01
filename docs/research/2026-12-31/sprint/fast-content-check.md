@@ -1,5 +1,8 @@
 # Fast content check (a quick Python check before queueing for Godot)
 
+> **Update, 1 January 2027: fixed and proven** (joined as `d05feb80`). It reads 16 files at once and checks 1499 files in
+> 2 to 25 seconds. It catches a missing linked file, a duplicate id and a misspelt hero name. The note below is out of date.
+
 > **Read this first.** `tools/check_content_fast.py` is written but **not proven**: on the real `content/` folder it
 > did not finish within 100 seconds on tonight's overloaded disk, so it has never produced a result.
 > Next step: one helper runs it when the disk is quiet, finds out why it is slow, and studies its first report. Do not tell helpers to rely on it yet.

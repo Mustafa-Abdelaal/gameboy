@@ -37,7 +37,6 @@ ease = 2
 
 [resource]
 script = ExtResource("1")
-id = &"jotaro_ult_cap"
 fps = 60
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
 return_shot = &""

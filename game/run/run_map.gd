@@ -20,7 +20,7 @@ var layers: Array = []
 ## How many stops one path through a map of `node_count` nodes has, near enough: the layers of
 ## layer_min..layer_max nodes, plus the boss.
 static func expected_stops(config: RunConfig, node_count: int) -> int:
-	return roundi((node_count - 1) * 2.0 / (config.layer_min + config.layer_max)) + 1
+	return roundi((node_count - 1) * 2.0 / (config.layer_min + config.layer_max)) + 1  # tune-ok: average of two
 
 
 static func generate(config: RunConfig, node_count: int, rng_seed: int) -> RunMap:
