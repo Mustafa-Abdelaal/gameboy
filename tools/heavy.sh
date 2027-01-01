@@ -22,7 +22,7 @@
 # newest heavy job: that heavy.sh says STOPPED and ends with exit 76. Try it again later, alone. HEAVY_WATCH_MB=<n> changes the limit (900).
 # What each job really used goes to ~/.cache/gameboy-heavy-peaks.tsv; use it to correct the numbers in this file.
 # Its last three columns: when the job asked for a turn (this call, not HEAVY_SINCE), how many seconds it waited before it started, and the command
-# (its first 300 letters, on one line). Lines from before 31 Dec 2026, and lines from older copies of this script, end earlier. HEAVY_LOG_DIR=<folder> moves it.
+# (its first 300 letters, on one line). A job that gave up waiting is there too: exit 75, a dash for both memory numbers. Lines from before 31 Dec 2026, and lines from older copies of this script, end earlier. HEAVY_LOG_DIR=<folder> moves it.
 # Swap (disk space Linux uses when memory is full) counts too: with under 1000 MB of it left, a Linux job must find 1000 MB more.
 # While a big game from tools/heavy_games.txt runs on Windows, films on the graphics card and all Windows jobs wait. Linux jobs start
 # only at GAME_JOB_MB or less (one test file, the content check, Blender; never an import), one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
@@ -223,6 +223,17 @@ case "$line" in
   *face_sheet*) what=face_sheet ;; *style_compare*) what=style_compare ;; *anim/sheet.sh*) what=sheet ;; *blender*) what=blender ;;
 esac
 [ $full = 1 ] && [ $what != verify ] && what=all_tests; [ $film = 1 ] && what=film; [ $gpu = 1 ] && what=film_graphics_card; [ $import = 1 ] && what=import
+write_down() {   # <exit code> <peak> <lowest available> <seconds waited>: one line in the list of what each job used. New columns go at the end, so that whatever reads this list keeps working.
+  local peaks="$logs/gameboy-heavy-peaks.tsv" had_columns command_text
+  mkdir -p "$logs"
+  [ -s "$peaks" ] || printf 'time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool\tasked\twaited_s\tcommand\n' >> "$peaks"
+  read -r had_columns < "$peaks"; case "$had_columns" in time*waited_s*) ;; time*) sed -i '1s/$/\tasked\twaited_s/' "$peaks" ;; esac   # a list from before 30 Dec 2026
+  case "$had_columns" in *command*) ;; time*) sed -i '1{/\tcommand/!s/$/\tcommand/}' "$peaks" ;; esac   # a list from before 31 Dec 2026
+  command_text=${said:0:300}; command_text=${command_text//[$'\t\r\n']/ }
+  printf '%(%F %T)T\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' -1 "$what" "$here" "${linux_mb:-$mb}" "$2" "$3" "$1" "$pool" "$asked" "$4" "$command_text" >> "$peaks"
+}
+# The waiting time is over and the job never started: let the others go on, say why, write it down, exit 75.
+busy() { exec 7>&- 9>&-; echo "BUSY: $1"; write_down 75 - - $(($(date +%s) - asked_s)); exit 75; }
 end=$((SECONDS + ${HEAVY_WAIT:-540}))   # HEAVY_WAIT=<seconds>: wait longer, for a background job
 left() { local t=$((end - SECONDS)); [ $t -gt 0 ] && echo $t || echo 0; }
 # Which lock: a film works on a COPY of the project (tools/capture_mirror.sh), so films wait for each other per copy.
@@ -251,7 +262,7 @@ exec 8>"$lock"
 take_folder() {
   : > "$ticket"
   until first && flock -n 8; do
-    [ "$(left)" -eq 0 ] && { echo "BUSY: another heavy job runs in $key${why:+; before that: $why}"; exit 75; }
+    [ "$(left)" -eq 0 ] && busy "another heavy job runs in $key${why:+; before that: $why}"
     sleep 3
   done
   rm -f "$ticket"
@@ -291,7 +302,7 @@ older_waits() {   # prints the process number of an older job that is owed the m
 # an earlier film of the same folder still reads the copy: this lock is held until the job ends.
 if [ $gpu = 1 ] && [ "${CAPTURE_MIRROR:-on}" != keep ] && [ -x "$here/tools/capture_mirror.sh" ]; then
   exec 6>"$S/copy$(echo "$here" | tr '/ ' '__').lock"
-  flock -w "$(left)" 6 || { echo "BUSY: an earlier film of $here still runs"; exit 75; }
+  flock -w "$(left)" 6 || busy "an earlier film of $here still runs"
   t=$(left)
   if [ "$t" -gt 0 ]; then
     CAPTURE_GPU=1 timeout "$t" "$here/tools/capture_mirror.sh" >/dev/null || echo "heavy.sh: the film's copy of the project is not up to date yet; the film script goes on with it" >&2
@@ -303,10 +314,10 @@ while :; do
   # Films on the graphics card line up apart from the Linux jobs: they use other memory. In one line, a film that found too little
   # memory once went behind 25 Linux jobs and lost ten minutes (27 Dec 2026). Every other Windows job takes both lines.
   if [ $gpu = 1 ]; then exec 9>"$S/start_card.lock"; else exec 9>"$S/start.lock"; fi
-  flock -w "$(left)" 9 || { echo "BUSY: others are starting"; exit 75; }
+  flock -w "$(left)" 9 || busy "others are starting"
   if [ $gpu = 0 ] && [ $pool != wsl ]; then
     exec 7>"$S/start_card.lock"
-    flock -w "$(left)" 7 || { echo "BUSY: others are starting"; exit 75; }
+    flock -w "$(left)" 7 || busy "others are starting"
   fi
   why=""
   # someone outside this queue works in the same folder (a verify.sh, for example)
@@ -372,21 +383,15 @@ while :; do
       # the watchdog takes this note away once every process of the job is gone; until then the folder stays ours
       [ -n "$had" ] && for _ in $(seq 15); do [ -f "$job.stopped" ] || break; sleep 1; done
       # Linux memory only: for a Windows job that says nothing, so it gets a dash. "both" shows its Linux half.
-      # New columns go at the end, so that whatever reads this list keeps working.
       peak=-; low=-; [ -f "$job.peak" ] && read -r peak low < "$job.peak"; [ $pool = win ] && peak=-
-      mkdir -p "$logs"; peaks="$logs/gameboy-heavy-peaks.tsv"
-      [ -s "$peaks" ] || printf 'time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool\tasked\twaited_s\tcommand\n' >> "$peaks"
-      read -r had_columns < "$peaks"; case "$had_columns" in time*waited_s*) ;; time*) sed -i '1s/$/\tasked\twaited_s/' "$peaks" ;; esac   # a list from before 30 Dec 2026
-      case "$had_columns" in *command*) ;; time*) sed -i '1{/\tcommand/!s/$/\tcommand/}' "$peaks" ;; esac   # a list from before 31 Dec 2026
-      command_text=${said:0:300}; command_text=${command_text//[$'\t\r\n']/ }
-      printf '%(%F %T)T\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' -1 "$what" "$here" "${linux_mb:-$mb}" "$peak" "$low" "$code" "$pool" "$asked" "${waited:--}" "$command_text" >> "$peaks"
+      write_down "$code" "$peak" "$low" "${waited:--}"
       [ -n "$had" ] && { echo "STOPPED: memory ran low ($had MB left), so this job, the newest heavy one, was stopped before Linux could freeze. Try again later, alone." >&2; exit 76; }
     fi
     [ "$max" -gt 0 ] && [ $code = 124 ] && echo "STOPPED: this film ran over $max seconds. Read its log for errors before trying again." >&2
     exit $code
   fi
   exec 7>&- 9>&-
-  [ "$(left)" -eq 0 ] && { echo "BUSY: $why. Do light work and try again."; exit 75; }
+  [ "$(left)" -eq 0 ] && busy "$why. Do light work and try again."
   # no room yet: step aside so a smaller job of this folder can go, then take the old place back
   flock -u 8; sleep 10; take_folder
 done

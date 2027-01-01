@@ -3,6 +3,7 @@
 No Godot, no Blender, and never the real line: every test has a line of its own in a temporary folder, its jobs are `date` and `true`,
 and the memory numbers, Windows and the list of running programs are stand-ins."""
 import os
+import signal
 import subprocess
 import tempfile
 import time
@@ -278,6 +279,28 @@ class PeaksList(Guard):
             last = lines[-2].split("\t")
             self.assertEqual(len(last), 11)
             self.assertEqual((last[1], last[6], last[7], last[10]), ("other", "0", "wsl", "bash -c true tab echo second line"))
+
+    def test_a_job_that_gives_up_is_written_down_with_the_time_it_waited(self):
+        other = os.path.join(self.box, "other")
+        os.makedirs(other)
+        lock = os.path.join(self.queue, "folder" + self.main.replace("/", "_") + ".lock")
+        for reason, here, words in (("memory", other, "WSL has 2000 MB free"), ("folder", self.main, "another heavy job runs in"), ("start", other, "others are starting")):
+            self.free_memory(2000 if reason == "memory" else 12000)
+            held = {"folder": lock, "start": os.path.join(self.queue, "start.lock")}.get(reason)
+            holder = held and subprocess.Popen(["flock", held, "sleep", "300"], start_new_session=True)
+            time.sleep(0.5)
+            try:
+                done = self.heavy("echo", reason, here=here, HEAVY_WAIT="2")
+            finally:
+                if holder:
+                    os.killpg(holder.pid, signal.SIGKILL)
+                    holder.wait()
+            self.assertEqual(done.returncode, 75, reason)
+            self.assertIn("BUSY: " + words, done.stdout)
+            with open(os.path.join(self.box, "gameboy-heavy-peaks.tsv")) as f:
+                last = f.read().split("\n")[-2].split("\t")
+            self.assertEqual((len(last), last[2], last[4:8], last[10]), (11, here, ["-", "-", "75", "wsl"], "echo " + reason))
+            self.assertIn(int(last[9]), range(2, 20), reason)
 
 
 class OldBigJob(Guard):
