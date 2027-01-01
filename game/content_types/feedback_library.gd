@@ -150,6 +150,20 @@ const FPS := 30  # tune-ok
 @export var kill_cloth_kick: float
 @export var ultimate_cloth_kick: float
 
+## The attacker of a close blow goes on into it for a moment and settles back (the push's own friction and spring).
+@export_group("Follow-through")
+## Frames the attacker takes forward, and to settle back.
+@export var follow_through_frames: int
+@export var follow_through_return_frames: int
+## The attacker's body must be this close to the target's (metres): whoever strikes from afar does not lunge.
+@export var follow_through_reach: float
+## How far the attacker goes on into a hit of this tier, in metres.
+@export var light_follow_through: float
+@export var heavy_follow_through: float
+@export var crit_follow_through: float
+@export var kill_follow_through: float
+@export var ultimate_follow_through: float
+
 ## Impact frame (B25): black fighters on white paper for a moment, on the biggest hits. ImpactFrame draws it.
 @export_group("Impact frame")
 @export var impact_on_crit: bool = true
@@ -399,6 +413,19 @@ func cloth_kick_seconds() -> float:
 	return float(cloth_kick_frames) / float(FPS)
 
 
+## How far the attacker goes on into the blow, in metres.
+func follow_through(tier: Tier) -> float:
+	return [light_follow_through, heavy_follow_through, crit_follow_through, kill_follow_through, ultimate_follow_through][tier]
+
+
+func follow_through_seconds() -> float:
+	return float(follow_through_frames) / float(FPS)
+
+
+func follow_through_return_seconds() -> float:
+	return float(follow_through_return_frames) / float(FPS)
+
+
 func squash_recover_seconds() -> float:
 	return float(squash_recover_frames) / float(FPS)
 
@@ -475,6 +502,11 @@ func validate() -> PackedStringArray:
 	for tier in Tier.values():
 		if cloth_kick(tier) < 0.0:
 			out.append("feedback: cloth kick of tier %s must not be negative" % Tier.keys()[tier])
+	if follow_through_frames < 1 or follow_through_return_frames < 1 or follow_through_reach < 0.0:
+		out.append("feedback: follow_through_frames and follow_through_return_frames must be at least 1, follow_through_reach not negative")
+	for tier in Tier.values():
+		if follow_through(tier) < 0.0:
+			out.append("feedback: follow-through of tier %s must not be negative" % Tier.keys()[tier])
 	if impact_frames < 1:
 		out.append("feedback: impact_frames must be at least 1")
 	if not flash_min_gap >= FlashLimiter.SAFE_GAP:

@@ -242,5 +242,18 @@ func test_a_blow_kicks_the_cloth_and_a_flurry_never_adds_up() -> void:
 	assert_vector(view._cloth_sim.external_force).is_equal_approx(calm, Vector3.ONE * SAME)
 
 
+func test_the_attacker_goes_on_into_the_blow_and_settles_at_home() -> void:
+	var view := _make_view()
+	var tier := FeedbackLibrary.Tier.HEAVY
+	assert_that(view.call(&"follow_through", _lib(), tier, BLOW, 1.0)).is_null()
+	var far := [0.0]
+	var watch := func() -> bool:
+		far[0] = maxf(far[0], (view.global_transform.basis * view._follow).dot(BLOW))
+		return not view._follow_tween.is_valid()
+	await _until(view, watch)
+	assert_float(far[0]).is_equal_approx(_lib().follow_through(tier), 0.01)
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+
+
 func test_feedback_library_reaction_numbers_are_valid() -> void:
 	assert_array(_lib().validate()).is_empty()

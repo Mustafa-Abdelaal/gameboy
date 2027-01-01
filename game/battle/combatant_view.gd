@@ -116,6 +116,8 @@ var _knock := Vector3.ZERO  # the push-back now, view space
 var _squash := 0.0  # the squash now (0 = none)
 var _tilt := Vector3.ZERO  # the lean away from the blow now: the axis in view space, its length the angle
 var _react_tweens: Array[Tween] = []
+var _follow := Vector3.ZERO  # how far the body went on into its own blow now, view space
+var _follow_tween: Tween
 var _gusts: Array[Dictionary] = []  # wind of gust cues on the cloth: {force, seconds, rise, t}
 var _brace := 0.0  # how far the body leans away from a coming blow, 0 to 1
 var _brace_axis := Vector3.RIGHT
@@ -1784,6 +1786,30 @@ func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: f
 	_apply_reaction()
 
 
+## The attacker's side of a close blow: once its hit-stop lets go the body goes on along `blow_dir` and settles back
+## to exactly where it was. Only the picture moves, on this fighter's own clock, and nobody waits for it.
+func follow_through(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, strength := 1.0) -> void:
+	var flat := Vector3(blow_dir.x, 0.0, blow_dir.z)
+	if lib == null or _model == null or not is_inside_tree() or flat.is_zero_approx():
+		return
+	if _follow_tween != null:
+		_follow_tween.kill()
+	var from := _follow
+	var to := global_transform.basis.inverse() * flat.normalized() * lib.follow_through(tier) * strength
+	var go := func(t: float) -> void:
+		_set_follow(from.lerp(to, FeedbackLibrary.slide_share(t, lib.push_drag)))
+	var settle := func(t: float) -> void:
+		_set_follow(to * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
+	_follow_tween = _track_move(create_tween())
+	_follow_tween.tween_method(go, 0.0, 1.0, lib.follow_through_seconds())
+	_follow_tween.tween_method(settle, 0.0, 1.0, lib.follow_through_return_seconds())
+
+
+func _set_follow(value: Vector3) -> void:
+	_follow = value
+	_apply_reaction()
+
+
 ## Smooth deterministic jitter (two sines that never line up) along the blow, shrinking to 0.
 func _tick_shake(dt: float) -> void:
 	if _shake_peak <= 0.0 or _shake_total <= 0.0:
@@ -1810,7 +1836,7 @@ func _set_tilt(value: Vector3) -> void:
 	_apply_reaction()
 
 
-## Writes the reaction node: position = push-back + jitter, scale = squash with the volume roughly held, turned
+## Writes the reaction node: position = push-back + follow-through + jitter, scale = squash with the volume roughly held, turned
 ## around the feet while the body braces or leans away from a blow.
 func _apply_reaction() -> void:
 	if _reaction == null:
@@ -1828,7 +1854,7 @@ func _apply_reaction() -> void:
 		tumble = Transform3D(over, middle - over * middle)
 	if _path_turn != 0.0:
 		form *= Basis(Vector3.UP, _path_turn)
-	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + path_offset_local()) * tumble * Transform3D(form, Vector3.ZERO)
+	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _follow + _shake_offset + path_offset_local()) * tumble * Transform3D(form, Vector3.ZERO)
 
 
 ## Drops any reaction at once (a teleport or a new battle position).
@@ -1839,6 +1865,9 @@ func _reset_reaction() -> void:
 	_react_tweens.clear()
 	if _brace_tween != null:
 		_brace_tween.kill()
+	if _follow_tween != null:
+		_follow_tween.kill()
+	_follow = Vector3.ZERO
 	_brace = 0.0
 	_knock = Vector3.ZERO
 	_tilt = Vector3.ZERO

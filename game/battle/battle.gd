@@ -2594,11 +2594,19 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_second
 	var blow_dir: Vector3 = target_view.global_position - views[ev.source.key].global_position
 	var is_basic := move != null and move.kind == MoveData.Kind.BASIC
 	var strength := lib.blow_share(tier, is_basic, ev.move == null or _cues.is_last_blow(ev))
+	if ev.source != ev.target and move != null and move.delivery == MoveData.Delivery.MELEE and _is_close(views[ev.source.key], target_view, lib.follow_through_reach):
+		views[ev.source.key].follow_through(lib, tier, blow_dir, strength)
 	var stagger := func() -> void:
 		target_view.freeze_body(seconds)
 		target_view.react(lib, tier, blow_dir, seconds, strength)
 	if not _cues.hold(&"hitstop", ev.target, stagger):
 		stagger.call()
+
+
+## True when the two bodies stand within `metres` of each other on the floor, wherever a move has brought them.
+func _is_close(one: CombatantView, other: CombatantView, metres: float) -> bool:
+	var between := (other.global_position + other.path_offset()) - (one.global_position + one.path_offset())
+	return Vector2(between.x, between.z).length() <= metres
 
 
 ## The feedback tier of one landed hit (kill, ultimate, crit, heavy or light).
