@@ -246,12 +246,12 @@ func test_the_attacker_goes_on_into_the_blow_and_settles_at_home() -> void:
 	var view := _make_view()
 	var tier := FeedbackLibrary.Tier.HEAVY
 	assert_that(view.call(&"follow_through", _lib(), tier, BLOW, 1.0)).is_null()
-	var far := [0.0]
-	var watch := func() -> bool:
-		far[0] = maxf(far[0], (view.global_transform.basis * view._follow).dot(BLOW))
-		return not view._follow_tween.is_valid()
-	await _until(view, watch)
-	assert_float(far[0]).is_equal_approx(_lib().follow_through(tier), 0.01)
+	# Stepped by hand: on a busy PC one long frame jumps over the furthest point, which lasts a single frame.
+	view._follow_tween.pause()
+	var far := 0.0
+	while view._follow_tween.custom_step(STEP):
+		far = maxf(far, (view.global_transform.basis * view._follow).dot(BLOW))
+	assert_float(far).is_equal_approx(_lib().follow_through(tier), 0.01)
 	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
 
 
@@ -273,10 +273,10 @@ func test_dust_rises_under_a_heavy_slide_only() -> void:
 	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 0.5)).is_equal(0)  # a blow with others after it
 
 
-## The first cue of `kind` on the enemy in a move's timeline.
+## The cue of `kind` at the first hit of a move, done to the enemy.
 func _cue(tl: MoveTimeline, kind: StringName) -> TimelineCue:
 	for cue in tl.cues:
-		if cue.kind == kind and cue.scope == TimelineCue.Scope.EACH_TARGET:
+		if cue.kind == kind and cue.scope == TimelineCue.Scope.FIRST_HIT:
 			return cue
 	return null
 
