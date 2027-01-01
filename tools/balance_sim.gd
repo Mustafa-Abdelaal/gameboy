@@ -70,6 +70,12 @@ func _init() -> void:
 	quit(0)
 
 
+## The first fighter's start-of-turn effects (damage and healing over time), as the battle screen does
+## (battle.gd calls sim.start() once per wave). Without it the first turn's effects are lost.
+func _start(sim: BattleSim) -> void:
+	sim.start()
+
+
 ## Plays the battle to its end with the bot, or only `limit` steps of it. Adds the bot turns to _turns.
 func _play(sim: BattleSim, limit: int = 0) -> void:
 	var steps := 0
@@ -376,6 +382,7 @@ func _endless(registry: ContentRegistry, runs: int, seed_value: int, max_waves: 
 		var run := EndlessRun.new(registry.endless(), registry.balance(), registry.upgrades(), seed_value + r)
 		while run.waves_cleared < max_waves:
 			var sim := run.start_wave()
+			_start(sim)
 			_play(sim)
 			run.record_wave_result()
 			if sim.outcome != BattleSim.Outcome.VICTORY:
@@ -437,6 +444,7 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 				_:
 					var sim := run.start_battle()
 					var hp_before := _party_hp(sim)
+					_start(sim)
 					_play(sim)
 					var won_fight := sim.outcome == BattleSim.Outcome.VICTORY
 					var lost := 1.0 if not won_fight else clampf(1.0 - _party_hp(sim) / maxf(hp_before, 1.0), 0.0, 1.0)
@@ -505,6 +513,7 @@ func _encounter_mode(registry: ContentRegistry, fixed: EncounterData, runs: int,
 		while not run.is_over():
 			sim = run.start_wave()
 			before = _turns
+			_start(sim)
 			var counted := _play_counting(sim)
 			started += counted.x
 			broken += counted.y
