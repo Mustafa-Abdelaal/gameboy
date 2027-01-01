@@ -204,22 +204,23 @@ func test_replacement_prompt_appears_when_a_front_hero_falls() -> void:
 	assert_bool(ok).is_true()
 
 
-func test_f9_restarts_only_in_developer_mode() -> void:
-	SaveStore.path_override = "user://test_f9_tmp.cfg"
+func test_a_back_row_card_never_glows_for_its_ultimate() -> void:
 	var battle := _battle(0)
 	await _wait_for_player(battle)
-	var sim: BattleSim = battle.sim
-	var press := InputEventKey.new()
-	press.keycode = KEY_F9
-	press.pressed = true
-	AnimationMapStore.set_developer_mode(false)
-	battle._unhandled_input(press)
-	assert_object(battle.sim).is_same(sim)
-	AnimationMapStore.set_developer_mode(true)
-	battle._unhandled_input(press)
-	assert_object(battle.sim).is_not_same(sim)
-	DirAccess.remove_absolute(SaveStore.path_override)
-	SaveStore.path_override = ""
+	var back_hero: Combatant = battle.sim.back_row[0]
+	back_hero.energy = back_hero.max_energy
+	battle.hud.set_card_energy(back_hero, back_hero.max_energy)
+	assert_bool(battle.hud.ult_ready(back_hero)).is_false()
+
+
+func test_the_card_glows_only_when_the_sim_allows_the_ultimate() -> void:
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var hero: Combatant = battle.sim.current_actor()
+	battle.hud.set_card_energy(hero, hero.max_energy)  # shown full, but the sim's energy is not
+	hero.energy = 0
+	battle.hud.refresh_cards()
+	assert_bool(battle.hud.ult_ready(hero)).is_false()
 
 
 func test_f9_restarts_only_in_developer_mode() -> void:

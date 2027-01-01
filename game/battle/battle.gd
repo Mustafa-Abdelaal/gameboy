@@ -1221,7 +1221,7 @@ func _start_wave() -> void:
 		_hub.warm([(unit.data as CharacterData).changed_theme])
 		_theme_on_field(unit, unit.is_alive() and not unit.in_back_row)
 	hud.set_points(sim.skill_points, sim.balance.skill_point_max, false)
-	hud.build_cards(sim.party, sim.back_row)
+	hud.build_cards(sim.party, sim.back_row, sim.can_ultimate)
 	_build_support_zone()
 	_show_buttons_for(null)
 	_stage_refresh()
@@ -1798,6 +1798,7 @@ func _fire_queued() -> bool:
 
 func _next_turn() -> void:
 	var gen := _generation
+	hud.refresh_cards()
 	if sim.is_player_turn() and not _autoplaying:
 		_begin_player_choice()
 		return
@@ -3290,6 +3291,7 @@ func _show_replacement_prompt() -> void:
 	root.move_child(prompt, _pause_menu.get_index())
 	_replace_prompt = prompt
 	prompt.start()
+	hud.refresh_cards()
 
 
 func _hide_replacement_prompt() -> void:
@@ -3384,9 +3386,9 @@ func _give_up() -> void:
 	_autoplaying = false
 	_choosing = false
 	_stop_aiming()
+	_hide_replacement_prompt()
 	_reward_screen.visible = false
 	_hide_banner(true)
-	_hide_replacement_prompt()
 	_show_buttons_for(null)
 	hud.clear_turn()
 	if run_state != null:
