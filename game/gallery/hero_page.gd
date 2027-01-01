@@ -365,18 +365,39 @@ func _build_overview(box: VBoxContainer) -> void:
 	_say(box, hero.description, _config.text_font_size, UiStyle.get_style().text_dim)
 
 
+## A hero who changes during the battle shows both sets under their own heading, and his support move after them
+## under a third one.
 func _build_moves(box: VBoxContainer) -> void:
+	var changer := CharacterPanel.changer_of(hero)
+	if changer != null:
+		_heading(box, "Before %s" % changer.display_name)
 	for slot: Array in HeroInfo.SLOTS:
-		var move := hero.get(slot[1]) as MoveData
-		if move != null:
-			_add_move(box, slot[0], move)
-		elif slot[2]:  # tune-ok
-			_say(box, HeroInfo.locked_text(hero), _config.text_font_size, UiStyle.get_style().text_dim)
-			_line(box)
+		if changer != null and slot[1] == &"support_skill":
+			continue
+		_add_slot(box, slot)
+	if changer != null:
+		_heading(box, "After %s" % changer.display_name)
 	var changed: Array[MoveData] = [hero.changed_basic, hero.changed_light, hero.changed_heavy, hero.changed_ultimate]
 	for i in changed.size():
 		if changed[i] != null:
 			_add_move(box, HeroInfo.SLOTS[i][0], changed[i])
+	if changer != null and hero.support_skill != null:
+		_heading(box, "Support")
+		_add_move(box, "Support", hero.support_skill)
+
+
+func _add_slot(box: VBoxContainer, slot: Array) -> void:
+	var move := hero.get(slot[1]) as MoveData
+	if move != null:
+		_add_move(box, slot[0], move)
+	elif slot[2]:  # tune-ok
+		_say(box, HeroInfo.locked_text(hero), _config.text_font_size, UiStyle.get_style().text_dim)
+		_line(box)
+
+
+func _heading(box: Control, text: String) -> void:
+	_say(box, text, _config.word_font_size, UiStyle.get_style().text_main)
+	_line(box)
 
 
 func _add_move(box: VBoxContainer, slot: String, move: MoveData) -> void:

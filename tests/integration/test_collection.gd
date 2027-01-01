@@ -190,3 +190,34 @@ func test_the_weapons_tab_and_back_work_with_a_gamepad() -> void:
 	assert_bool(_focus() is RosterGrid.Tile).is_true()
 	_pad(JOY_BUTTON_B)
 	assert_array(_went).contains_exactly([Gallery.MENU_SCENE])
+
+
+## The Moves part's column from top to bottom: each heading's words and each move's name.
+func _move_column() -> PackedStringArray:
+	var words := PackedStringArray()
+	for child in _page()._content.get_child(0).get_children():
+		if child is Label:
+			words.append((child as Label).text)
+		elif child is HeroPage.PartButton:
+			words.append((child as HeroPage.PartButton).word())
+	return words
+
+
+func _open_moves(id: StringName) -> void:
+	_page().show_hero(Content.registry.find(&"CharacterData", id) as CharacterData)
+	_page().set_part(HeroPage.Part.MOVES)
+
+
+func test_a_transforming_hero_has_a_heading_over_each_set_of_moves() -> void:
+	_open()
+	_key(KEY_ENTER)
+	_open_moves(&"shirou")
+	var shirou := _page().hero
+	assert_array(Array(_move_column())).contains_exactly([
+			"Before Trace On", shirou.basic.display_name, HeroInfo.locked_text(shirou), shirou.heavy.display_name,
+			HeroInfo.locked_text(shirou),
+			"After Trace On", shirou.changed_basic.display_name, shirou.changed_light.display_name,
+			shirou.changed_heavy.display_name, shirou.changed_ultimate.display_name,
+			"Support", shirou.support_skill.display_name])
+	_open_moves(&"welt")
+	assert_str(", ".join(_move_column())).not_contains("Before ")
