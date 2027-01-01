@@ -5,9 +5,20 @@ extends GdUnitTestSuite
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEST_TIME_SCALE := 60.0  # tune-ok
 const TIMEOUT_MS := 60000  # tune-ok
+const SAVE := "user://test_battle_end_tmp.cfg"  # never the player's own save
+
+
+func before_test() -> void:
+	SaveStore.path_override = SAVE
+	RunSession.profile = MetaProfile.new()
 
 
 func after_test() -> void:
+	SaveStore.delete_run()
+	SaveStore.delete_profile()
+	DirAccess.remove_absolute(SAVE)
+	SaveStore.path_override = ""
+	RunSession.profile = null
 	Engine.time_scale = 1.0
 	RunSetup.fixed_encounter = &""
 	RunSession.state = null
