@@ -262,6 +262,15 @@ func test_the_move_goes_on_while_the_embers_still_fall_and_a_restart_takes_them_
 	_player.sweep_floor()
 	assert_array(_player._recipe_players).is_empty()
 	assert_bool(settling.is_queued_for_deletion()).is_true()
+	assert_object(_player._recipes).is_null()  # read again after a restart, so an edit shows after F9
+
+
+func test_a_late_blow_after_the_floor_was_swept_plays_nothing() -> void:
+	var move := _move(MoveData.Kind.HEAVY)
+	_player.begin(_action(move, [_foes[0]]), _sheet(), &"")
+	_player.sweep_floor()
+	_player._recipe_blow(_blow(move, _foes[0]), 0)
+	assert_array(_player._recipe_players).is_empty()
 
 
 func test_a_blow_on_everyone_bursts_on_each_and_gathers_once() -> void:

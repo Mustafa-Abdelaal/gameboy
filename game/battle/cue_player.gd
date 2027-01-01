@@ -367,6 +367,9 @@ func sweep_floor() -> void:
 	if schedule_player != null:
 		schedule_player.sweep()
 	_sweep_recipes()
+	_recipe = null
+	_recipes = null  # read again, so an edit shows after F9
+	_picks = null
 
 
 ## Forgets the move (a restart, or a move without a timeline): the strip hides.
