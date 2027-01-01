@@ -43,6 +43,8 @@ extends Resource
 ## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
 ## character stands in the support zone. No support skill means it cannot stand there.
 @export var support_skill: MoveData
+## Attacks this hero makes by itself in the front row, when enough of their triggers happened. Not in all_moves(): there is no button for them.
+@export var follow_ups: Array[FollowUpAttack] = []
 ## The changed state (a TransformEffect switches to it, for the rest of the battle). While a hero has one,
 ## a slot above may be empty: it is locked until the change. An empty slot here keeps the one above.
 @export var changed_basic: MoveData

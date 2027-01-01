@@ -7,7 +7,8 @@ extends Resource
 ## ASSIST is retired: the back row plays the normal light and heavy. It stays in the list because files save
 ## a kind as its place in it. New kinds go at the end.
 ## SIGNATURE is the extra move a weapon gives its owner (spec 05); it is a normal turn move.
-enum Kind { BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT, SIGNATURE }
+## FOLLOW_UP is the move of a FollowUpAttack; nobody picks it.
+enum Kind { BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT, SIGNATURE, FOLLOW_UP }
 ## What fills a charging support skill's bar (docs/adr/0004). NONE = not a charging skill.
 ## Only front-row and back-row moves count, never enemy moves or support skills.
 ## HITS_LANDED: every hit (one DAMAGE_DEALT event). BASIC_USED, LIGHT_USED, HEAVY_USED: once per use,

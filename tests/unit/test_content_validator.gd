@@ -147,6 +147,66 @@ func test_catches_a_move_of_the_retired_assist_kind() -> void:
 	_problems_contain([F.damage_move(&"old", MoveData.Kind.ASSIST, 0, 15, 0, false, 0.5)], "ASSIST is retired")
 
 
+func _follower() -> CharacterData:
+	return F.with_follow_up(F.hero(&"h"), [F.trigger(KitTrigger.Event.ENEMY_LAYERS_BROKEN, KitTrigger.By.ANY_HERO)], 3, 1)
+
+
+func test_a_correct_follow_up_passes() -> void:
+	assert_array(Array(ContentValidator.validate([_follower()]))).is_empty()
+
+
+func test_catches_a_follow_up_with_missing_parts() -> void:
+	var nameless := _follower()
+	nameless.follow_ups[0].display_name = ""
+	_problems_contain([nameless], "needs an id and a display_name")
+	var no_move := _follower()
+	no_move.follow_ups[0].move = null
+	_problems_contain([no_move], "has no move")
+	var no_trigger := _follower()
+	no_trigger.follow_ups[0].triggers.clear()
+	_problems_contain([no_trigger], "has no trigger")
+	var twice := _follower()
+	twice.follow_ups.append(twice.follow_ups[0])
+	_problems_contain([twice], "is there twice")
+
+
+func test_catches_wrong_follow_up_points() -> void:
+	var free := _follower()
+	free.follow_ups[0].points_start = 0
+	free.follow_ups[0].points_needed = 0
+	_problems_contain([free], "points_needed must be above 0")
+	var full := _follower()
+	full.follow_ups[0].points_start = 3
+	_problems_contain([full], "points_start must be at least 0 and below points_needed")
+	var worthless := _follower()
+	worthless.follow_ups[0].triggers[0].points = 0
+	_problems_contain([worthless], "a trigger's points must be above 0")
+	var nobody := _follower()
+	nobody.follow_ups[0].triggers = [F.trigger(KitTrigger.Event.SKILL_POINTS_CHANGED, KitTrigger.By.SELF)] as Array[KitTrigger]
+	_problems_contain([nobody], "must be by ANY_HERO")
+
+
+func test_catches_a_wrong_follow_up_move() -> void:
+	var button := _follower()
+	button.follow_ups[0].move.kind = MoveData.Kind.LIGHT
+	_problems_contain([button], "is of kind LIGHT, not FOLLOW_UP")
+	var costly := _follower()
+	costly.follow_ups[0].move.skill_point_change = -1
+	_problems_contain([costly], "must not cost energy or change skill points")
+	var harmless := _follower()
+	harmless.follow_ups[0].move = F.heal_move(&"heal", MoveData.Kind.FOLLOW_UP, 0, 0, 0, true, HealEffect.ScaleWith.CASTER_ATTACK, 1.0)
+	_problems_contain([harmless], "does no damage")
+
+
+func test_catches_a_follow_up_move_in_another_place() -> void:
+	var hero := F.hero(&"h")
+	hero.light.kind = MoveData.Kind.FOLLOW_UP
+	_problems_contain([hero], "whose kind is FOLLOW_UP, not LIGHT")
+	var foe := F.enemy(&"e")
+	foe.moves[0].move.kind = MoveData.Kind.FOLLOW_UP
+	_problems_contain([foe], "is of kind FOLLOW_UP")
+
+
 func test_catches_free_ultimate() -> void:
 	var hero := F.hero(&"h")
 	hero.ultimate.energy_cost = 0
