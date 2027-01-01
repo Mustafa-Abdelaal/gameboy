@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("script")
 id = &"silvermane_gunner_default"
-display_name = "Silvermane Cannoneer"
+display_name = "Silvermane Lieutenant"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"

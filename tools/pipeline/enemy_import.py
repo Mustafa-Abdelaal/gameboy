@@ -178,13 +178,14 @@ hits = %d
 script = ExtResource("2")
 id = &"%s"
 display_name = "%s"
-description = "PLACEHOLDER enemy move. Plays the clip %s."
+description = "%s"
 kind = %d
 pick = 1
 impact = %d
 delivery = 0
 effects = Array[ExtResource("1")]([SubResource("eff_0")])
-''' % (mult, hits, mid, name, clip, kind, impact)
+''' % (mult, hits, mid, name,
+       "Hits one hero." if str(hits) == "1" else "Hits one hero %s times." % hits, kind, impact)
 
 
 def content(cid, entry):

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"placeholder_heal_over_time"
-display_name = "Heal Over Time (placeholder)"
+display_name = "Heal Over Time"
 short_label = "HoT"
 pop_text = "Regen"
 target = 2
