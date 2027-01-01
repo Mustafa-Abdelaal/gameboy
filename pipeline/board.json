@@ -2506,6 +2506,133 @@
       ]
     },
     {
+      "id": "joseph_default",
+      "character": "joseph",
+      "model": "assets/characters/joseph/joseph_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Basic",
+          "via": "move joseph_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Light",
+          "via": "move joseph_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Heavy",
+          "via": "move joseph_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Ultimate",
+          "via": "move joseph_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Hit",
+          "via": "moments.heavy_hit",
+          "status": "same",
+          "same_as": "hit"
+        },
+        "stun": {
+          "clip": "imported/Stagger",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": 47,
+      "unused_clips": [
+        "stock/Stock_Block",
+        "stock/Stock_Brutal_Assassination",
+        "stock/Stock_Butterfly_Twirl",
+        "stock/Stock_Chapa_Giratoria",
+        "stock/Stock_Defeated",
+        "stock/Stock_Dying",
+        "stock/Stock_Entry",
+        "stock/Stock_Female_Idle",
+        "stock/Stock_Flip_Kick",
+        "stock/Stock_Flying_Kick",
+        "stock/Stock_Getting_Smashed",
+        "stock/Stock_Hip_Hop_Dancing",
+        "stock/Stock_Hit_Reaction",
+        "stock/Stock_Hook_Punch",
+        "stock/Stock_Idle",
+        "stock/Stock_Kicking",
+        "stock/Stock_Magic_Spell_Casting",
+        "stock/Stock_Martelo_2",
+        "stock/Stock_Mma_Kick",
+        "stock/Stock_Sheathing_Sword",
+        "stock/Stock_Shooting_Arrow",
+        "stock/Stock_Shoulder_Hit_And_Fall",
+        "stock/Stock_Stable_Sword_Inward_Slash",
+        "stock/Stock_Stable_Sword_Outward_Slash",
+        "stock/Stock_Standing_Block_Start",
+        "stock/Stock_Standing_Death_Backward_01",
+        "stock/Stock_Standing_Death_Right_01",
+        "stock/Stock_Standing_Death_Right_02",
+        "stock/Stock_Standing_Melee_Attack_Horizontal",
+        "stock/Stock_Standing_React_Small_From_Right",
+        "stock/Stock_Sword_And_Shield_Block_Idle",
+        "stock/Stock_Sword_And_Shield_Casting",
+        "stock/Stock_Sword_Fight_One",
+        "stock/Stock_Taunt",
+        "stock/Stock_Victory_Idle",
+        "stock/Stock_Victory_Idle_1",
+        "stock/Stock_Victory_Idle_2",
+        "stock/Stock_Withdrawing_Sword"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 13
+      },
+      "face": false,
+      "cloth": false,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "38 unused clip(s)"
+      ]
+    },
+    {
       "id": "josuke_default",
       "character": "josuke",
       "model": "assets/characters/josuke/josuke_model.tscn",

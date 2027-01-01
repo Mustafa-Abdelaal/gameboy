@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 09:14:17",
+      "seconds": 0.8,
+      "outputs": [
+        "pipeline/joseph/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 09:14:53",
+      "seconds": 36.9,
+      "outputs": [
+        "pipeline/joseph/work/inspect.json",
+        "pipeline/joseph/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 09:14:53",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/joseph/work/joseph_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 09:14:53",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/joseph/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2027-01-01 09:16:12",
+      "seconds": 78.2,
+      "outputs": [
+        "pipeline/joseph/work/joseph_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 09:18:29",
+      "seconds": 137.9,
+      "outputs": [
+        "assets/characters/joseph/joseph.glb",
+        "assets/characters/joseph/joseph.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 09:18:30",
+      "seconds": 137.9,
+      "outputs": [
+        "assets/characters/joseph/joseph_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 09:18:35",
+      "seconds": 4.7,
+      "outputs": [
+        "assets/characters/joseph/joseph_anims.res",
+        "assets/characters/joseph/joseph_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2027-01-01 09:18:38",
+      "seconds": 8.3,
+      "outputs": [
+        "pipeline/joseph/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2027-01-01 09:18:42",
+      "seconds": 12.3,
+      "outputs": [
+        "content/skins/joseph_default.tres"
+      ]
+    }
+  }
+}

@@ -10,7 +10,7 @@ None of them hold a real default number: a missing value shows up as 0 and the v
 |---|---|
 | `BalanceConfig` | Global tuning: skill-point start and cap, the turn-order constant, the defense constant, crit chance and multiplier, energy per hit taken, minimum damage |
 | `MoveData` | One move: kind (BASIC, LIGHT, HEAVY, ULTIMATE), `pick` (NONE, OPPONENT, ALLY: at most one player pick), skill-point change, energy gain and cost, a list of effects (`hit_count()` is the most hits of any damage effect) |
-| `EffectData` | Base class. Each effect has a `target` (PICKED, ALL_ENEMIES, ALL_ALLIES, CASTER) and a `timing` (PER_HIT, ONCE). Subclasses: `DamageEffect` (total multiplier, `hits`, optional `hit_weights`), `HealEffect`, `HealFromDamageEffect` (share of the hit's damage dealt), `EnergyEffect` |
+| `EffectData` | Base class. Each effect has a `target` (PICKED, ALL_ENEMIES, ALL_ALLIES, CASTER) and a `timing` (PER_HIT, ONCE). Subclasses: `DamageEffect` (total multiplier, `hits`, optional `hit_weights`), `HealEffect`, `HealFromDamageEffect` (share of the hit's damage dealt), `EnergyEffect`. Damage, heals, shields and damage over time pick the stat they grow from with `scale_with` (`HealEffect.ScaleWith`: the caster's attack, max HP or defense; the target's max HP for heals and shields only) |
 | `CharacterData` | A hero: stats, `basic`, `light`, `heavy`, `ultimate`, optional `crit_chance` / `crit_damage` (negative = use BalanceConfig), skins |
 | `SkinData` | Looks only: placeholder color, optional model scene, optional portrait. Never stats. With a `base` it takes the rest from that skin: read it through `worn()` |
 | `ChangedLook` | How a hero looks after a move changed it for good (`SkinData.changed_look`): waiting clip, pictures of the lines of light by mesh name, their colours and strength, the glow on its own weapon. See "A look that stays" in `game/battle/README.md` |
@@ -35,7 +35,8 @@ effect. On a unit they are `ActiveStatus` objects in `Combatant.statuses`. `Effe
 puts them on; `BattleSim` ticks damage over time at the start of a unit's turn and counts durations
 down at the end of it. Stats read through `Combatant.effective_attack()` / `effective_defense()`.
 More statuses: `StunEffect` (the holder loses its turns, `TURN_SKIPPED` amount 1), speed up or down
-(`StatChangeEffect` with `Stat.SPEED`; `Combatant.rescale_wait` reorders the turn queue at once),
+(`StatChangeEffect` with `Stat.SPEED`; `Combatant.rescale_wait` reorders the turn queue at once), more or less damage dealt or
+taken (`Stat.DAMAGE_DEALT`, `Stat.DAMAGE_TAKEN`; how they combine: `game/combat/README.md`),
 `HealOverTimeEffect` (heals `share` of max HP at turn start) and `CleanseEffect` (an `EffectData`, not a
 status: removes bad statuses, `count` 0 = all). Their `.tres` files in `content/statuses/` are named
 `placeholder_*` (the name is about their numbers) and used by Kiana's and Welt's moves.

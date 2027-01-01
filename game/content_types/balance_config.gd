@@ -37,7 +37,8 @@ extends Resource
 ## slows it carries, its speed never drops below this share of its own base speed (0.1 = a tenth).
 @export_range(0.0, 1.0) var lowest_speed_share: float = 0.0
 ## The same for damage: its attack never drops below this share of its base attack, and a shield's damage
-## reduction always lets at least this share of a hit through.
+## reduction always lets at least this share of a hit through. The "damage dealt" and "damage taken" multipliers of statuses
+## never drop below it either.
 @export_range(0.0, 1.0) var lowest_damage_share: float = 0.0
 
 @export_group("Support zone")

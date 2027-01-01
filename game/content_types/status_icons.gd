@@ -6,7 +6,7 @@ extends Resource
 const PATH := "res://content/ui/status_icons.tres"
 ## The kinds a picture is needed for. A stat change uses the picture of its stat.
 const KINDS: Array[StringName] = [&"shield", &"heal_over_time", &"attack", &"defense", &"speed",
-		&"damage_over_time", &"taunt", &"stun"]
+		&"damage_dealt", &"damage_taken", &"damage_over_time", &"taunt", &"stun"]
 static var _cached: StatusIcons
 
 ## Kind (see KINDS) to a white picture.
@@ -38,8 +38,8 @@ static func get_icons() -> StatusIcons:
 
 
 static func kind_of(effect: StatusEffect) -> StringName:
-	if effect is StatChangeEffect:
-		return [&"attack", &"defense", &"speed"][(effect as StatChangeEffect).stat]
+	if effect is StatChangeEffect:  # in the order of StatChangeEffect.Stat
+		return [&"attack", &"defense", &"speed", &"damage_dealt", &"damage_taken"][(effect as StatChangeEffect).stat]
 	if effect is ShieldEffect:
 		return &"shield"
 	if effect is HealOverTimeEffect:

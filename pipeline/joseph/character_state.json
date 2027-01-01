@@ -1,0 +1,99 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2027-01-01 09:14:53",
+      "seconds": 36.2,
+      "outputs": [
+        "pipeline/joseph/work/inspect.json",
+        "pipeline/joseph/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/joseph/source/joseph.glb",
+        "verdict already_rigged; 182 bones, height 2.09 m; textures: 1",
+        "warning: 2 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "LOOK at pipeline/joseph/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 09:14:53",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/joseph/work/joseph_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/joseph/bonemap.json",
+        "182 bones, 13 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 09:16:12",
+      "seconds": 78.5,
+      "outputs": [
+        "content/presentation/toon/joseph_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh joseph compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 09:18:30",
+      "seconds": 137.9,
+      "outputs": [
+        "assets/characters/joseph/joseph.glb",
+        "assets/characters/joseph/joseph_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 09:18:30",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "13 of 13 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 09:18:42",
+      "seconds": 12.3,
+      "outputs": [
+        "content/skins/joseph_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 09:18:45",
+      "seconds": 2.8,
+      "outputs": [
+        "content/body_profiles/joseph.tres"
+      ],
+      "notes": [
+        "body profile written: | joseph | 1.889 | 1.076 | 1.076 | 0.143 | 0.941 | 0.561 | 0.235 | 0.471 | 0.233 | 0.570 | 0.245 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 09:19:04",
+      "seconds": 18.1,
+      "outputs": [],
+      "notes": [
+        "no hair, skirt, cape or ribbon bones found by name among 182 bones: no cloth physics (a known gap for models whose bones are numbered like OPTION_12)"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/joseph/source/joseph.glb"
+  }
+}

@@ -38,7 +38,7 @@ script = ExtResource("3")
 frame = -30
 kind = &"companion"
 scope = 0
-path = PackedStringArray("-30 rush front_of_target 1.0", "-20 stay front_of_target 1.0 clip ultimate hit 49 on 0", "30>48 go home")
+path = PackedStringArray("-30 rush front_of_target 1.0", "-20 stay front_of_target 1.0 clip ultimate hit 34 on 0", "24>40 go home")
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")

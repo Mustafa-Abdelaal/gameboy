@@ -1,7 +1,8 @@
 class_name ShieldEffect
 extends StatusEffect
 ## A pool of absorb points that soaks damage before HP (after defense and the flat
-## cut). Size: `multiplier` times the caster's attack or the target's max HP.
+## cut). Size: `multiplier` times the caster's attack, max HP or defense, or the target's max HP
+## (`scale_with`), fixed when it lands.
 ## Shields are told apart by status id: shields with different ids stand side by side, the same one again keeps
 ## the larger pool and resets the timer. Damage eats them oldest first (a refreshed one keeps its place).
 ## Once per move only.
@@ -16,8 +17,7 @@ extends StatusEffect
 
 
 func amount_for(ctx: EffectContext, target: Combatant) -> float:
-	var base: float = ctx.caster.effective_attack() if scale_with == HealEffect.ScaleWith.CASTER_ATTACK else target.max_hp
-	return base * multiplier
+	return HealEffect.base_of(scale_with, ctx.caster, target) * multiplier
 
 
 func scaled(factor: float) -> StatusEffect:
@@ -27,8 +27,7 @@ func scaled(factor: float) -> StatusEffect:
 
 
 func innate_amount(unit: Combatant) -> float:
-	var base: float = unit.effective_attack() if scale_with == HealEffect.ScaleWith.CASTER_ATTACK else unit.max_hp
-	return base * multiplier
+	return HealEffect.base_of(scale_with, unit, unit) * multiplier
 
 
 func matches(active: ActiveStatus) -> bool:
