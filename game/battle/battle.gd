@@ -2597,9 +2597,10 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_second
 	var strength := 1.0 if kills else lib.blow_share(tier, is_basic, ev.move == null or _cues.is_last_blow(ev))
 	if ev.source != ev.target and move != null and move.delivery == MoveData.Delivery.MELEE and _is_close(views[ev.source.key], target_view, lib.follow_through_reach):
 		views[ev.source.key].follow_through(lib, tier, blow_dir, strength)
+	var has_ring := _cues.plays_recipe(ev)
 	var stagger := func() -> void:
 		target_view.freeze_body(seconds)
-		target_view.react(lib, tier, blow_dir, seconds, strength, kills)
+		target_view.react(lib, tier, blow_dir, seconds, strength, kills, has_ring)
 	if not _cues.hold(&"hitstop", ev.target, stagger):
 		stagger.call()
 

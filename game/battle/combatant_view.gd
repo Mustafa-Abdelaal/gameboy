@@ -1732,7 +1732,8 @@ func _end_freeze() -> void:
 ## Nobody waits for any of it.
 ## `blow_dir` is the world direction of the blow (attacker to target). `kills` leaves the body where it was pushed (the
 ## defeat animation plays there and the body is hidden), no slide back; a timeline's own tier says nothing about that.
-func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float, strength := 1.0, kills := false) -> void:
+## `has_ring`: the move draws its own ring on the floor, so the slide raises only its dust.
+func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float, strength := 1.0, kills := false, has_ring := false) -> void:
 	if lib == null or not is_inside_tree():
 		return
 	_end_brace()
@@ -1779,7 +1780,7 @@ func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: f
 		aim.call()
 		_set_knock(push_from.lerp(push[0], FeedbackLibrary.slide_share(t, lib.push_drag)))
 		if raises_dust and push_from.distance_to(_knock) >= puffs[0] * lib.dust_every_metres * metres_per_unit:
-			_raise_dust(lib, tier, puffs[0] == 0)
+			_raise_dust(lib, tier, puffs[0] == 0 and not has_ring)
 			puffs[0] += 1
 	var spring := func(t: float) -> void:
 		_set_knock(push[0] * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
@@ -1845,16 +1846,17 @@ func _set_squash(value: float) -> void:
 func _set_knock(value: Vector3) -> void:
 	_knock = value
 	_apply_reaction()
+	_place_floor_parts()
 
 
-## A puff under the sliding feet, and with the `first` one the ring of a big hit. They play by themselves.
-func _raise_dust(lib: FeedbackLibrary, tier: int, first: bool) -> void:
+## A puff under the sliding feet, and `with_ring` the ring of a big hit. They play by themselves.
+func _raise_dust(lib: FeedbackLibrary, tier: int, with_ring: bool) -> void:
 	if fx == null or _path_offset.y > lib.dust_highest:
 		return
 	var feet := global_position + _path_offset + global_transform.basis * _knock
 	if lib.slide_dust != null and lib.dust_size(tier) > 0.0:
 		fx.element_burst(lib.slide_dust.look, lib.slide_dust.look.palette, feet, lib.dust_size(tier))
-	if first and lib.slide_ring != null and lib.ring_size(tier) > 0.0:
+	if with_ring and lib.slide_ring != null and lib.ring_size(tier) > 0.0:
 		fx.element_burst(lib.slide_ring.look, lib.slide_ring.look.palette, feet, lib.ring_size(tier))
 
 
@@ -1902,6 +1904,7 @@ func _reset_reaction() -> void:
 	_shake_peak = 0.0
 	_shake_offset = Vector3.ZERO
 	_apply_reaction()
+	_place_floor_parts()
 
 
 # --- Timeline cues on the body: path, hide and show, react ---------------------
@@ -1996,17 +1999,22 @@ func _forget_motion() -> void:
 func _set_path_offset(offset: Vector3) -> void:
 	_path_offset = offset
 	_apply_reaction()
-	var local := path_offset_local()
+	_place_floor_parts()
 	var shadow := _blob_shadow()
-	for part: Node3D in [_ring, shadow, _floor_mark]:  # they go along, but stay on the floor
+	var limits: BodyCueConfig = _config.body_cues
+	if shadow != null and limits != null:
+		shadow.scale = Vector3.ONE * lerpf(1.0, limits.shadow_smallest, clampf(offset.y / limits.shadow_shrink_height, 0.0, 1.0))
+
+
+## Puts what lies on the floor under the body: where its path has it, and where a blow pushed it from there.
+func _place_floor_parts() -> void:
+	var local := path_offset_local() + _knock
+	for part: Node3D in [_ring, _blob_shadow(), _floor_mark]:  # they go along, but stay on the floor
 		if part != null:
 			part.position = Vector3(local.x, part.position.y, local.z)
 	for child in get_children():  # a shield's thin mark (EffectsPlayer) stays round the body
 		if child.has_meta(&"mark"):
 			(child as Node3D).position = Vector3(local.x, (child as Node3D).position.y, local.z)
-	var limits: BodyCueConfig = _config.body_cues
-	if shadow != null and limits != null:
-		shadow.scale = Vector3.ONE * lerpf(1.0, limits.shadow_smallest, clampf(offset.y / limits.shadow_shrink_height, 0.0, 1.0))
 
 
 ## The skin's second model at this fighter's side, or null.

@@ -255,12 +255,12 @@ func test_the_attacker_goes_on_into_the_blow_and_settles_at_home() -> void:
 	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
 
 
-func _puffs(tier: int, strength: float) -> int:
+func _puffs(tier: int, strength: float, has_ring := false) -> int:
 	var view := _make_view()
 	var player: EffectsPlayer = auto_free(EffectsPlayer.new())
 	add_child(player)
 	view.fx = player
-	view.react(_lib(), tier, BLOW, 0.0, strength)
+	view.react(_lib(), tier, BLOW, 0.0, strength, false, has_ring)
 	var seen := [0]
 	player.child_entered_tree.connect(func(child: Node) -> void: seen[0] += 1 if child is SceneFx else 0)
 	await _until(view, _settled.bind(view))
@@ -271,6 +271,12 @@ func test_dust_rises_under_a_heavy_slide_only() -> void:
 	assert_int(await _puffs(FeedbackLibrary.Tier.LIGHT, 1.0)).is_equal(0)
 	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 1.0)).is_equal(2)  # where it stood and on its way
 	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 0.5)).is_equal(0)  # a blow with others after it
+
+
+func test_a_move_with_its_own_ring_raises_dust_without_a_second_one() -> void:
+	var tier := FeedbackLibrary.Tier.ULTIMATE
+	assert_float(_lib().ring_size(tier)).is_greater(0.0)
+	assert_int(await _puffs(tier, 1.0, true)).is_equal(await _puffs(tier, 1.0) - 1)
 
 
 ## The cue of `kind` at the first hit of a move, done to the enemy.
@@ -319,6 +325,70 @@ func test_only_a_blow_that_kills_leaves_the_body_where_it_was_pushed() -> void:
 	alive.react(lib, FeedbackLibrary.Tier.KILL, BLOW, 0.0)
 	await _until(alive, _settled.bind(alive))
 	assert_vector(alive._knock).is_equal(Vector3.ZERO)
+
+
+## A view with its shadow, turned and standing away from the middle, and a shield's mark at its feet.
+func _make_shadowed_view() -> CombatantView:
+	var view := _make_view()
+	view.position = Vector3(2, 0, 1)
+	view.rotation.y = 0.7
+	var player: EffectsPlayer = auto_free(EffectsPlayer.new())
+	player._vfx = view._config.vfx
+	player.add_blob_shadow(view)
+	var mark := MeshInstance3D.new()
+	mark.set_meta(&"mark", true)
+	view.add_child(mark)
+	return view
+
+
+## How far the worst of the floor parts lies from the point on the floor under the body.
+func _floor_gap(view: CombatantView) -> float:
+	var feet := view._reaction.global_position - view.global_transform.basis * (view._shake_offset + view._follow)
+	var gap := 0.0
+	var parts: Array = [view._blob_shadow(), view._ring]
+	parts.append_array(view.get_children().filter(func(c: Node) -> bool: return c.has_meta(&"mark")))
+	assert_int(parts.size()).is_equal(3)
+	for part: Node3D in parts:
+		gap = maxf(gap, Vector2(part.global_position.x - feet.x, part.global_position.z - feet.z).length())
+	return gap
+
+
+func test_the_shadow_and_the_rings_slide_with_the_body_and_come_home() -> void:
+	var view := _make_shadowed_view()
+	var lib := _lib()
+	var shadow := view._blob_shadow()
+	var home := shadow.position
+	var seen := [0.0, 0.0]  # the widest gap, the furthest push
+	var watch := func() -> bool:
+		seen[0] = maxf(seen[0], _floor_gap(view))
+		seen[1] = maxf(seen[1], Vector2(shadow.position.x, shadow.position.z).length())
+		return _settled(view)
+	view.react(lib, FeedbackLibrary.Tier.HEAVY, BLOW, 0.0)
+	await _until(view, func() -> bool: return watch.call() or seen[1] > lib.knockback_metres(FeedbackLibrary.Tier.HEAVY) * 0.5)
+	view.react(lib, FeedbackLibrary.Tier.CRIT, BLOW, 0.0)  # a new blow in the middle of the push
+	await _until(view, watch)
+	assert_float(seen[0]).is_less(SAME)
+	assert_float(seen[1]).is_greater(lib.knockback_metres(FeedbackLibrary.Tier.HEAVY) * 0.5)
+	assert_vector(shadow.position).is_equal(home)
+	assert_vector(shadow.scale).is_equal(Vector3.ONE)  # only height makes it smaller
+	assert_vector(view._ring.position * Vector3(1, 0, 1)).is_equal(Vector3.ZERO)
+
+
+func test_the_shadow_stays_with_a_killed_body_until_it_is_restored() -> void:
+	var view := _make_shadowed_view()
+	var home := view._blob_shadow().position
+	view.react(_lib(), FeedbackLibrary.Tier.KILL, BLOW, 0.0, 1.0, true)
+	await _until(view, _settled.bind(view))
+	assert_float(view._knock.length()).is_greater(0.5)
+	assert_float(_floor_gap(view)).is_less(SAME)
+	assert_vector(view._blob_shadow().position).is_not_equal(home)
+	view.restore_body()
+	assert_vector(view._blob_shadow().position).is_equal(home)
+	view.react(_lib(), FeedbackLibrary.Tier.KILL, BLOW, 0.0, 1.0, true)
+	await _until(view, _settled.bind(view))
+	view.place(Vector3.ZERO, Vector3.FORWARD)
+	assert_vector(view._blob_shadow().position).is_equal(home)
+	assert_float(_floor_gap(view)).is_less(SAME)
 
 
 func test_feedback_library_reaction_numbers_are_valid() -> void:

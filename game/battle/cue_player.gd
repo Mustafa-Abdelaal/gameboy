@@ -258,9 +258,16 @@ func timeline_for(ev: BattleEvent) -> MoveTimeline:
 	return Content.registry.timeline_for(ev.source.skin, ev.move, not ev.source.is_party(), repeat)
 
 
-## True when the move's own schedule has ready-made effects (`move.sh wire`): its hit effect is then in there,
-## and the shared element spark would only lie on top of it.
+## True while the move of this blow plays with a weight recipe; a hurried battle leaves the recipe out.
+func plays_recipe(ev: BattleEvent) -> bool:
+	return _recipe != null and _action != null and _action.source == ev.source and _action.move == ev.move and not _hurried()
+
+
+## True when the move's own schedule has ready-made effects (`move.sh wire`) or a weight recipe plays: its hit effect is
+## then in there, and the shared element spark would only lie on top of it.
 func brings_own_hit(ev: BattleEvent) -> bool:
+	if plays_recipe(ev):
+		return true
 	var timeline := timeline_for(ev)
 	if timeline == null:
 		return false

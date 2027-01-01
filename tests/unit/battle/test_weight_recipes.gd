@@ -162,10 +162,16 @@ func test_acherons_heavy_gathers_bursts_and_leaves_embers_in_violet() -> void:
 	assert_str(_recipes().palette_for(acheron.default_skin, acheron.heavy, acheron.elements)).is_equal("violet")
 
 
-func test_the_element_spark_stays() -> void:
+func test_the_element_spark_gives_way_only_while_the_recipe_plays() -> void:
 	var acheron := Content.registry.find(&"CharacterData", &"acheron") as CharacterData
 	_hero.skin = acheron.default_skin
-	assert_bool(_player.brings_own_hit(_blow(acheron.heavy, _foes[0]))).is_false()
+	var blow := _blow(acheron.heavy, _foes[0])
+	assert_bool(_player.brings_own_hit(blow)).is_false()  # no move has begun
+	_player.begin(_action(acheron.heavy, [_foes[0]]), _sheet(), &"")
+	assert_bool(_player.brings_own_hit(blow)).is_true()
+	assert_bool(_player.plays_recipe(_blow(acheron.light, _foes[0]))).is_false()  # another move's blow
+	_battle.fx.fast = true  # hurried: no recipe, so the spark is all there is
+	assert_bool(_player.brings_own_hit(blow)).is_false()
 
 
 func test_a_sheet_with_its_own_effects_plays_as_before() -> void:
