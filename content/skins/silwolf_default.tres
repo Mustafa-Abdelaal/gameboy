@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/silwolf_weapon/silwolf_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/silwolf_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/silwolf.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/gun_cyan.tres" id="hit_gun_cyan"]
 
 [resource]
 script = ExtResource("script")
@@ -13,6 +14,13 @@ id = &"silwolf_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.36, 0.45, 0.25, 0.22)
 display_name = "Silver Wolf (Default)"
+move_effect_styles = {
+&"silwolf_basic": ExtResource("hit_gun_cyan"),
+&"silwolf_light": ExtResource("hit_gun_cyan"),
+&"silwolf_heavy": ExtResource("hit_gun_cyan"),
+&"silwolf_ultimate": ExtResource("hit_gun_cyan"),
+&"silwolf_signature": ExtResource("hit_gun_cyan")
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
