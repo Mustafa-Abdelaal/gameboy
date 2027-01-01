@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/joseph/joseph_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/joseph_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/joseph_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/joseph_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/joseph.png" id="portrait_tex"]
-[ext_resource type="Resource" path="res://content/presentation/joseph_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -14,6 +14,7 @@ display_name = "Joseph Joestar (Default)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
+skirt_physics = ExtResource("cloth")
 anim_attack = &"imported/Basic"
 anim_hit = &"imported/Hit"
 anim_defeat = &"imported/Shared_mydei_defeat"
@@ -36,4 +37,3 @@ timelines = {
 }
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.34, 0.5, 0.24, 0.24)
-skirt_physics = ExtResource("cloth")
