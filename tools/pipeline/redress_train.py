@@ -4,7 +4,7 @@
     python3 -I tools/pipeline/redress_train.py [--preview FOLDER]
 
 Run it after tools/pipeline/graft_gun.py (H50-body.md has the order). It only deletes faces and moves the gun's
-texture spots; it builds no new shapes. It writes *_train.png copies of the body and hair textures (the originals stay)
+texture spots; it builds no new shapes. It writes *_train.png copies of the body, hair and body light map textures (the originals stay)
 and edits assets/characters/train_base/train_base.glb in place; on an already dressed model it only repaints.
 --preview FOLDER also draws front/back pictures of the result with no Godot, for a quick look. Stdlib only.
 """
@@ -39,6 +39,10 @@ HOOD_TOP = 1.46  # the one coat piece that rises this high
 
 # flat colours painted at these spots of the body texture, for the gun
 GUN_BLACK, GUN_STEEL, GUN_GOLD = (1000, 420), (1000, 440), (1000, 460)
+# The light map says which material a spot is (it picks the shading colours). These are the values under the
+# neck's bare skin. The former gloves keep their leather values otherwise, and look paler than the face.
+SKIN_LIGHT = (255, 100, 0, 5)
+BARE = ("hand", "wrist", "forearm")
 
 
 def png_read(path):
@@ -272,6 +276,20 @@ def paint(mesh, kind, original):
     return w, h, bpp, out
 
 
+def skin_light(mesh, kind, original):
+    """The light map with the skin material on the bare arms and hands."""
+    w, h, bpp, data = original
+    assert bpp == 4
+    out = bytearray(data)
+    for t, name in kind.items():
+        if name not in BARE:
+            continue
+        for x, y, a, b, c in raster([(mesh["U"][i][0] * w, mesh["U"][i][1] * h) for i in mesh["T"][t]]):
+            if min(a, b, c) >= -0.6 and 0 <= x < w and 0 <= y < h:
+                out[(y * w + x) * 4:(y * w + x) * 4 + 4] = bytes(SKIN_LIGHT)
+    return w, h, bpp, out
+
+
 def brown_hair(original):
     w, h, bpp, data = original
     out = bytearray(data)
@@ -333,6 +351,8 @@ def main(preview=""):
     for part, picture in textures.items():
         png_write(TEX % (part, "_train"), *picture)
         print("wrote", TEX % (part, "_train"))
+    png_write(TEX % ("Body_LightMap", "_train"), *skin_light(body, kind, png_read(TEX % ("Body_LightMap", ""))))
+    print("wrote", TEX % ("Body_LightMap", "_train"))
     embed(js, binary, textures)
     write_glb(GLB, js, bytes(binary))
     if preview:
