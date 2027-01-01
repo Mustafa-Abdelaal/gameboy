@@ -45,7 +45,6 @@ screen_place = Vector2(0.2, 0.0)
 
 [resource]
 script = ExtResource("1")
-id = &"madara_basic_smirk"
 fps = 30
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
 return_shot = &""

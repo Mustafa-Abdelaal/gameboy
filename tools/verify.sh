@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Runs every automated check. Exits non-zero if any step fails.
+#   0. quickdata  the quick data check that needs no Godot (tools/check_content_fast.py, a few seconds);
+#                 if it fails, the run stops here, before the slow import
 #   1. import     headless import of the whole project
 #   2. scripts    load every .gd script and .tscn scene (parse errors, broken references)
 #   3. content    validate the gameplay data in content/
@@ -56,6 +58,13 @@ run_step() {
   fi
 }
 
+run_step quickdata python3 -I "$ROOT/tools/check_content_fast.py"
+if [[ $FAILED -ne 0 ]]; then
+  echo "==== verify summary ===="
+  printf '%s\n' "${SUMMARY[@]}"
+  echo "RESULT: FAILED (the quick data check found errors, so the Godot steps were not run)"
+  exit 1
+fi
 run_step import  "$ROOT/tools/godot.sh" import
 # These only read the project, so they run side by side, three at a time (inside what tools/heavy.sh keeps
 # free for a full check: 7000 MB on the Windows Godot, 5500 on the Linux one). Each one reports into its own files, shown in order afterwards.
