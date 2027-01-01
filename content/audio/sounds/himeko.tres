@@ -179,7 +179,51 @@ cooldown = 0.0
 bus = &"Voice"
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="moment_himeko_battle_start"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_battle_start"
+path = "res://assets/audio/himeko/voice/Ev_archive_vo_avatar_high_threat_himeko_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_himeko_weakness_break"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_weakness_break"
+path = "res://assets/audio/himeko/voice/Ev_archive_vo_avatar_advantage_himeko_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_himeko_healed"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_healed"
+path = "res://assets/audio/himeko/voice/Ev_archive_vo_avatar_healing_himeko_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_himeko_revived"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_revived"
+path = "res://assets/audio/himeko/voice/Ev_archive_vo_avatar_revive_himeko_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"himeko"
-sounds = Array[ExtResource("2_ent")]([SubResource("himeko_basic_swing"), SubResource("himeko_heavy_swing"), SubResource("himeko_heavy_hit"), SubResource("himeko_heavy_hit_strong"), SubResource("himeko_ult_cast"), SubResource("himeko_die"), SubResource("himeko_turn_begin"), SubResource("vo_himeko_attack"), SubResource("vo_himeko_light"), SubResource("vo_himeko_heavy"), SubResource("vo_himeko_ult"), SubResource("vo_himeko_hurt"), SubResource("vo_himeko_hurt_heavy"), SubResource("vo_himeko_die"), SubResource("moment_himeko_turn_start"), SubResource("moment_himeko_ultimate_ready"), SubResource("moment_himeko_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("himeko_basic_swing"), SubResource("himeko_heavy_swing"), SubResource("himeko_heavy_hit"), SubResource("himeko_heavy_hit_strong"), SubResource("himeko_ult_cast"), SubResource("himeko_die"), SubResource("himeko_turn_begin"), SubResource("vo_himeko_attack"), SubResource("vo_himeko_light"), SubResource("vo_himeko_heavy"), SubResource("vo_himeko_ult"), SubResource("vo_himeko_hurt"), SubResource("vo_himeko_hurt_heavy"), SubResource("vo_himeko_die"), SubResource("moment_himeko_turn_start"), SubResource("moment_himeko_ultimate_ready"), SubResource("moment_himeko_battle_won"), SubResource("moment_himeko_battle_start"), SubResource("moment_himeko_weakness_break"), SubResource("moment_himeko_healed"), SubResource("moment_himeko_revived")])
