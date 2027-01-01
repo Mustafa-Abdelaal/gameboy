@@ -27,6 +27,8 @@ Source: a `.glb`/`.fbx` with one or many clips, a folder of them, or a folder of
 the model they were made for: `--rig pipeline/<model>/work/<model>_rigged.glb`). It matches the bone map, imports every clip in one
 Godot run per file, runs the number checks, and draws overviews (`reports/port_pack/<id>/overview_1.png`, ...: one row per clip,
 four frames, name, length and verdict). Then it prints a table: clip, length, loop, QA, notes.
+- The bone map each source was read with is saved as `pipeline/<id>/bonemaps/<source file>_bonemap.json` (git saves it; `reports/` is not saved).
+  Check all saved maps with `python3 -I tools/pipeline/check_bonemaps.py`.
 - `--only A,B` only these clips (animation name or final clip name). `--library NAME` imports into another library than `imported`.
 - `--loop-auto` makes clips loop when the name says so (`...Loop`, idle, standby, run, walk). Clips with run, walk, turn, step in the
   name are always imported without root motion (they stay in place).
