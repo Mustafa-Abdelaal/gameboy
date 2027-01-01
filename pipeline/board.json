@@ -2357,7 +2357,7 @@
       "toon": {
         "present": true,
         "face_surface": false,
-        "surfaces": 15
+        "surfaces": 16
       },
       "face": false,
       "cloth": true,
