@@ -74,6 +74,8 @@ var pool: CharacterPool
 var shop: CharacterShop
 ## Free new sets already given at this stop for buying every offer (a finished node starts the count again).
 var free_refreshes_used := 0
+## The same for the item shop's weapon sets.
+var free_weapon_refreshes_used := 0
 var team: RunTeam
 ## Player level of this run (it decides team_limit()), the XP gained towards the next one, and extra slots bought in item shops.
 var level := 1:
@@ -164,6 +166,7 @@ func to_dict() -> Dictionary:
 		"gold": gold, "current_node": current_node, "nodes_cleared": nodes_cleared,
 		"node_open": _node_open and current() != null and current().kind == RunNode.Kind.REWARD,
 		"pool": pool.to_dict(), "shop": shop.to_array(), "free_refreshes_used": free_refreshes_used,
+		"free_weapon_refreshes_used": free_weapon_refreshes_used,
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
 		"level": level, "xp": xp, "bonus_team_slots": bonus_team_slots,
 		"rarity_boost": rarity_boost, "shop_here": _shop_here,
@@ -229,6 +232,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	run._node_open = bool(data.get("node_open", false))
 	run.rarity_boost = float(data.get("rarity_boost", 0.0))
 	run.free_refreshes_used = int(data.get("free_refreshes_used", 0))  # saves from before the limit have none
+	run.free_weapon_refreshes_used = int(data.get("free_weapon_refreshes_used", 0))
 	run._shop_here = bool(data.get("shop_here", false))
 	run._rng.state = int(str(data["rng_state"]))
 	run._weapon_rng.state = int(str(data["weapon_rng_state"]))
@@ -238,7 +242,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 ## False when a saved value is the wrong kind (a number where a hero should be, text for a list), which
 ## would raise a script error further down. A missing key is fine here.
 static func _kinds_ok(data: Dictionary) -> bool:
-	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost", "free_refreshes_used"]:
+	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost", "free_refreshes_used", "free_weapon_refreshes_used"]:
 		if not _is_number(data.get(key, 0)):
 			return false
 	for key: String in ["node_open", "shop_here"]:
@@ -348,6 +352,7 @@ func finish_node() -> void:
 	nodes_cleared += 1
 	shop.refresh(pool, _rng, rarity_boost)  # free new offers after every node
 	free_refreshes_used = 0
+	free_weapon_refreshes_used = 0
 
 
 ## The open reward node: pays reward_gold, adds rarity_3_boost to rarity_boost (capped; lasts the rest of
@@ -630,7 +635,8 @@ func can_buy_weapon_offer(slot: int) -> bool:
 	return can_afford(weapon_offer_price(slot)) and not bag.is_full()
 
 
-## Buys the offer into the bag (merging if it completes a group). When that was the last offer the shop refreshes for free.
+## Buys the offer into the bag (merging if it completes a group). When that was the last offer the shop refreshes for free,
+## at most config.free_weapon_refreshes_per_stop times a stop; after that the slots stay empty until a paid refresh.
 func buy_weapon_offer(slot: int) -> bool:
 	if not can_buy_weapon_offer(slot):
 		return false
@@ -638,7 +644,8 @@ func buy_weapon_offer(slot: int) -> bool:
 	var weapon := weapon_shop.take(slot)
 	gold -= price
 	_add_weapon(OwnedWeapon.make(weapon))
-	if weapon_shop.all_taken():
+	if weapon_shop.all_taken() and free_weapon_refreshes_used < config.free_weapon_refreshes_per_stop:
+		free_weapon_refreshes_used += 1
 		weapon_shop.refresh(config, _weapon_rng, rarity_boost)
 	return true
 
