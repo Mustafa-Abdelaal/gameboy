@@ -255,5 +255,23 @@ func test_the_attacker_goes_on_into_the_blow_and_settles_at_home() -> void:
 	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
 
 
+func _puffs(tier: int, strength: float) -> int:
+	var view := _make_view()
+	var player: EffectsPlayer = auto_free(EffectsPlayer.new())
+	add_child(player)
+	view.fx = player
+	view.react(_lib(), tier, BLOW, 0.0, strength)
+	var seen := [0]
+	player.child_entered_tree.connect(func(child: Node) -> void: seen[0] += 1 if child is SceneFx else 0)
+	await _until(view, _settled.bind(view))
+	return seen[0]
+
+
+func test_dust_rises_under_a_heavy_slide_only() -> void:
+	assert_int(await _puffs(FeedbackLibrary.Tier.LIGHT, 1.0)).is_equal(0)
+	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 1.0)).is_equal(2)  # where it stood and on its way
+	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 0.5)).is_equal(0)  # a blow with others after it
+
+
 func test_feedback_library_reaction_numbers_are_valid() -> void:
 	assert_array(_lib().validate()).is_empty()

@@ -1762,8 +1762,13 @@ func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: f
 	var reach := maxf(lib.knockback_metres(tier) * share * metres_per_unit, _knock.dot(_shake_dir))
 	var push := _shake_dir * reach
 	var push_from := _knock
+	var puffs := [0]  # a list, so the slide's function can count in it
+	var raises_dust := strength >= 1.0
 	var slide := func(t: float) -> void:
 		_set_knock(push_from.lerp(push, FeedbackLibrary.slide_share(t, lib.push_drag)))
+		if raises_dust and push_from.distance_to(_knock) >= puffs[0] * lib.dust_every_metres * metres_per_unit:
+			_raise_dust(lib, tier, puffs[0] == 0)
+			puffs[0] += 1
 	var spring := func(t: float) -> void:
 		_set_knock(push * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
 	var knock_tween := _track_move(create_tween())
@@ -1829,6 +1834,17 @@ func _set_squash(value: float) -> void:
 func _set_knock(value: Vector3) -> void:
 	_knock = value
 	_apply_reaction()
+
+
+## A puff under the sliding feet, and with the `first` one the ring of a big hit. They play by themselves.
+func _raise_dust(lib: FeedbackLibrary, tier: int, first: bool) -> void:
+	if fx == null or _path_offset.y > lib.dust_highest:
+		return
+	var feet := global_position + _path_offset + global_transform.basis * _knock
+	if lib.slide_dust != null and lib.dust_size(tier) > 0.0:
+		fx.element_burst(lib.slide_dust.look, lib.slide_dust.look.palette, feet, lib.dust_size(tier))
+	if first and lib.slide_ring != null and lib.ring_size(tier) > 0.0:
+		fx.element_burst(lib.slide_ring.look, lib.slide_ring.look.palette, feet, lib.ring_size(tier))
 
 
 func _set_tilt(value: Vector3) -> void:

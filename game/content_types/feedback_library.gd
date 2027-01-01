@@ -164,6 +164,28 @@ const FPS := 30  # tune-ok
 @export var kill_follow_through: float
 @export var ultimate_follow_through: float
 
+## Dust under the feet of a body that slides, and a ring on the floor under the biggest hits. Only for the last blow of a
+## move and a body that stands on the floor. A size of 0 = none.
+@export_group("Slide dust")
+@export var slide_dust: FxPreset
+@export var slide_ring: FxPreset
+## A puff at the start and one for every this many metres of the slide.
+@export var dust_every_metres: float
+## A body this high above the floor or higher raises none.
+@export var dust_highest: float
+## How big the puffs of a hit of this tier are (1 = as the effect was made).
+@export var light_dust_size: float
+@export var heavy_dust_size: float
+@export var crit_dust_size: float
+@export var kill_dust_size: float
+@export var ultimate_dust_size: float
+## How big the ring on the floor is for a hit of this tier.
+@export var light_ring_size: float
+@export var heavy_ring_size: float
+@export var crit_ring_size: float
+@export var kill_ring_size: float
+@export var ultimate_ring_size: float
+
 ## Impact frame (B25): black fighters on white paper for a moment, on the biggest hits. ImpactFrame draws it.
 @export_group("Impact frame")
 @export var impact_on_crit: bool = true
@@ -426,6 +448,16 @@ func follow_through_return_seconds() -> float:
 	return float(follow_through_return_frames) / float(FPS)
 
 
+## How big the dust under the sliding feet is, 0 = none.
+func dust_size(tier: Tier) -> float:
+	return [light_dust_size, heavy_dust_size, crit_dust_size, kill_dust_size, ultimate_dust_size][tier]
+
+
+## How big the ring on the floor is, 0 = none.
+func ring_size(tier: Tier) -> float:
+	return [light_ring_size, heavy_ring_size, crit_ring_size, kill_ring_size, ultimate_ring_size][tier]
+
+
 func squash_recover_seconds() -> float:
 	return float(squash_recover_frames) / float(FPS)
 
@@ -507,6 +539,13 @@ func validate() -> PackedStringArray:
 	for tier in Tier.values():
 		if follow_through(tier) < 0.0:
 			out.append("feedback: follow-through of tier %s must not be negative" % Tier.keys()[tier])
+	if dust_every_metres <= 0.0 or dust_highest < 0.0:
+		out.append("feedback: dust_every_metres must be above 0 and dust_highest not negative")
+	for tier in Tier.values():
+		if dust_size(tier) < 0.0 or ring_size(tier) < 0.0:
+			out.append("feedback: dust and ring size of tier %s must not be negative" % Tier.keys()[tier])
+		if (dust_size(tier) > 0.0 and slide_dust == null) or (ring_size(tier) > 0.0 and slide_ring == null):
+			out.append("feedback: tier %s has a dust or ring size but there is no slide_dust or slide_ring" % Tier.keys()[tier])
 	if impact_frames < 1:
 		out.append("feedback: impact_frames must be at least 1")
 	if not flash_min_gap >= FlashLimiter.SAFE_GAP:

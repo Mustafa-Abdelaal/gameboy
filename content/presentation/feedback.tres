@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="FeedbackLibrary" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/feedback_library.gd" id="1"]
+[ext_resource type="Resource" path="res://content/presentation/fx_presets/dust_puff.tres" id="2"]
+[ext_resource type="Resource" path="res://content/presentation/fx_presets/shock_floor.tres" id="3"]
 
 [resource]
 script = ExtResource("1")
@@ -86,6 +88,20 @@ heavy_follow_through = 0.32
 crit_follow_through = 0.36
 kill_follow_through = 0.42
 ultimate_follow_through = 0.36
+slide_dust = ExtResource("2")
+slide_ring = ExtResource("3")
+dust_every_metres = 0.5
+dust_highest = 0.3
+light_dust_size = 0.0
+heavy_dust_size = 0.45
+crit_dust_size = 0.55
+kill_dust_size = 0.7
+ultimate_dust_size = 0.65
+light_ring_size = 0.0
+heavy_ring_size = 0.0
+crit_ring_size = 0.0
+kill_ring_size = 0.7
+ultimate_ring_size = 0.7
 impact_on_crit = true
 impact_on_kill = true
 impact_on_ultimate_finisher = true

@@ -20,6 +20,7 @@ by_field = {
 "*_lean_degrees": Vector3(0, 60, 1),
 "*_cloth_kick": Vector3(0, 8, 0.1),
 "follow_through_reach": Vector3(0, 10, 0.1),
+"dust_every_metres": Vector3(0.1, 3, 0.05),
 "push_drag": Vector3(0.5, 12, 0.1),
 "*_overshoot": Vector3(0.01, 0.9, 0.01),
 "spring_swings": Vector3(1, 6, 0.1),
