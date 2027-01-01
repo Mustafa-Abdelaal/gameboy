@@ -8,6 +8,25 @@
 [ext_resource type="Resource" path="res://content/moves/himeko_heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/himeko_ultimate.tres" id="ultimate"]
 [ext_resource type="Resource" path="res://content/moves/himeko_support.tres" id="support"]
+[ext_resource type="Script" path="res://game/content_types/follow_up_attack.gd" id="follow_up_type"]
+[ext_resource type="Script" path="res://game/content_types/kit_trigger.gd" id="trigger_type"]
+[ext_resource type="Resource" path="res://content/moves/himeko_follow_up.tres" id="follow_up_move"]
+
+[sub_resource type="Resource" id="on_break"]
+script = ExtResource("trigger_type")
+event = 6
+by = 2
+points = 1
+
+[sub_resource type="Resource" id="victory_rush"]
+script = ExtResource("follow_up_type")
+id = &"himeko_victory_rush"
+display_name = "Victory Rush"
+description = "After three broken shields, Himeko attacks by herself."
+triggers = Array[ExtResource("trigger_type")]([SubResource("on_break")])
+points_start = 1
+points_needed = 3
+move = ExtResource("follow_up_move")
 
 [resource]
 script = ExtResource("script")
@@ -29,5 +48,6 @@ light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
 support_skill = ExtResource("support")
+follow_ups = Array[ExtResource("follow_up_type")]([SubResource("victory_rush")])
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])
