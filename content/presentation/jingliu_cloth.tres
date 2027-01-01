@@ -9,13 +9,13 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.4, "end": &"SkirtIBR_00a_02_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBR_00a_00_JNT", "stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"SkirtIBL_04_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBL_00_JNT", "stiffness": 0.6
-}, {
 "drag": 0.4, "end": &"SkirtIBL_04b_01_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBL_04b_00_JNT", "stiffness": 0.6
 }, {
-"drag": 0.4, "end": &"SkirtIBR_04_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBR_00_JNT", "stiffness": 0.6
+"drag": 0.4, "end": &"SkirtIBL_04_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBL_00_JNT", "stiffness": 0.6
 }, {
 "drag": 0.4, "end": &"SkirtIBR_04b_01_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBR_04b_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"SkirtIBR_04_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIBR_00_JNT", "stiffness": 0.6
 }, {
 "drag": 0.4, "end": &"SkirtIF_02_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIF_00_JNT", "stiffness": 0.6
 }, {
@@ -27,9 +27,9 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.4, "end": &"SkirtIR_03_JNT", "gravity": 0.3, "radius": 0.0203, "root": &"SkirtIR_00_JNT", "stiffness": 0.6
 }, {
-"drag": 0.3, "end": &"RibbonBM_a_04_JNT", "gravity": 0.5, "radius": 0.0106, "root": &"RibbonBM_a_00_JNT", "stiffness": 0.2
-}, {
 "drag": 0.3, "end": &"RibbonBM_b_02_JNT", "gravity": 0.5, "radius": 0.0106, "root": &"RibbonBM_b_01_JNT", "stiffness": 0.2
+}, {
+"drag": 0.3, "end": &"RibbonBM_a_04_JNT", "gravity": 0.5, "radius": 0.0106, "root": &"RibbonBM_a_00_JNT", "stiffness": 0.2
 }, {
 "drag": 0.3, "end": &"RibbonL_c_04_JNT", "gravity": 0.5, "radius": 0.0106, "root": &"RibbonL_c_00_JNT", "stiffness": 0.2
 }, {
@@ -61,15 +61,17 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.4, "end": &"HairL_b_02_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairL_b_00_JNT", "stiffness": 0.4
 }, {
-"drag": 0.4, "end": &"HairR_a_03_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairR_a_00_JNT", "stiffness": 0.4
-}, {
 "drag": 0.4, "end": &"HairBR_00a_02_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairBR_00a_00_JNT", "stiffness": 0.4
 }, {
 "drag": 0.4, "end": &"HairBR_00b_02_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairBR_00b_00_JNT", "stiffness": 0.4
 }, {
+"drag": 0.4, "end": &"HairR_a_03_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairR_a_00_JNT", "stiffness": 0.4
+}, {
 "drag": 0.4, "end": &"HairR_b_01_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairR_b_00_JNT", "stiffness": 0.4
 }, {
 "drag": 0.4, "end": &"HairR_c_01_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairR_c_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.35, "end": &"Strap_03_L_JNT", "gravity": 0.5, "radius": 0.012, "root": &"Strap_00_L_JNT", "stiffness": 0.3
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05
@@ -77,6 +79,10 @@ end_bone_direction = &"from_parent"
 center = &"character"
 wind = Vector3(0, 0, 0)
 wind_sway_hz = 0
+reference_rate = 60
+max_turn_speed = 900
+travel_share = 0.25
+top_speed = 3
 colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.29, "offset": Vector3(0, 0.0513, 0), "radius": 0.0725
 }, {
