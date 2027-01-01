@@ -1378,7 +1378,7 @@ func _open(cue: TimelineCue, ev: BattleEvent, actor: CombatantView) -> void:
 				fx.ult_overlay_out()
 		&"banner":
 			if cue.name == &"in":
-				fx.ult_banner_in(style, ev.source.display_name)
+				fx.ult_banner_in(style, SkinData.banner_name(ev.source.skin, ev.source.display_name))
 			else:
 				fx.ult_banner_out()
 		&"hud":
