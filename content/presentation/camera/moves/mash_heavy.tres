@@ -69,7 +69,6 @@ ease = 2
 
 [resource]
 script = ExtResource("1")
-id = &"mash_heavy"
 fps = 60
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3")])
 return_shot = &"idle"

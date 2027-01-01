@@ -10,7 +10,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_04.obj" id="r5"]
 [ext_resource type="ArrayMesh" path="res://assets/effects/welt/meshes/Eff_Model_Lighting_03_03.obj" id="r6"]
 [ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Glow_25.png" id="r7"]
-[ext_resource type="Texture2D" path="res://assets/effects/welt/textures/Eff_Spark_07.png" id="r8"]
 
 [sub_resource type="Resource" id="l0"]
 script = ExtResource("2")

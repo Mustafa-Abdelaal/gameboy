@@ -43,7 +43,6 @@ follow = &"body"
 
 [resource]
 script = ExtResource("1")
-id = &"madara_basic_face"
 fps = 30
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1")])
 return_shot = &""

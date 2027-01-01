@@ -47,7 +47,6 @@ ease = 5
 
 [resource]
 script = ExtResource("1")
-id = &"mash_ult_wall"
 fps = 30
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2")])
 return_shot = &"idle"

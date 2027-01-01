@@ -5,7 +5,6 @@
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_textured.gdshader" id="tex"]
 [ext_resource type="Texture2D" path="res://assets/effects/flame_reaver/cloud_noise.png" id="t_cloud_noise"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_sprite.gdshader" id="sprite"]
-[ext_resource type="Shader" path="res://game/battle/gravity_fx_slash.gdshader" id="slash"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_streaks.gdshader" id="streaks"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_disk.gdshader" id="disk"]
 [ext_resource type="Shader" path="res://game/battle/gravity_fx_chunks.gdshader" id="chunks"]
