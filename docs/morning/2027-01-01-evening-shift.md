@@ -124,7 +124,10 @@ Eight plans and audits written for the next sessions (joined as documents; none 
   `content/presentation/feedback.tres`. **Nobody has seen it in a picture.** A second Opus review, of tonight's joins working
   together, found no crash and no stuck turn but three things you would see: the round shadow, selection ring and floor marks stay
   behind when the body is pushed (for good after a kill); two floor rings on the biggest blows (one from the slide, one from the
-  shared effects); and Saber's basic draws three hit effects at once. A helper was fixing these at the end of the shift: section 5.
+  shared effects); and Saber's basic draws three hit effects at once. **All three were fixed and joined at 22:37** (the floor
+  parts now follow the push, the slide leaves its ring out when the move's shared effects bring one, the extra spark gives way
+  while shared effects play; 59 of 59 tests in the three test files; unseen in a picture like the rest). Left: a killing basic or
+  light blow now has dust but no floor ring, and the attacker's short step into a close blow still leaves its shadow behind.
   Also open: every body is pushed the same, however big (the enemy audit suggests a share per enemy); a target killed inside an
   ultimate may still spring home; a pushed enemy may leave a tight camera shot (Welt's heavy, Archer's ultimate).
 - **Mouth timings for Shirou's two new "Hah!" shouts (22:15)**: the Godot data check asked for them.
@@ -298,16 +301,16 @@ Your answers at 19:25 and 22:10 are in `docs/queue.md` (its two top sections). W
 
 ## 5. What is running
 
-Nothing of the coordinator's runs after 22:45. Four last helpers were given until 22:43; whatever they finished is committed in
-their work folders, NOT joined, each with a report file the next shift reads first:
+Nothing of the coordinator's runs after 22:45. The last helpers' work is committed in their work folders, NOT joined (nobody ran
+Godot on it), each with a report file the next shift reads first:
 
 | Folder | What | Report file in that folder | Before it joins |
 |---|---|---|---|
-| `helper-2` | The shadow, selection ring and floor marks follow a pushed body; only one floor ring on big blows; no third hit effect on Saber's basic | `reports/HANDBACK_shadow.txt` | its three test files pass, then one strip of a heavy that kills |
-| `helper-6` | Small screen bugs from the screens audit (Back in team select, a reason for a refused move, no "+0" heal) | `reports/HANDBACK_screen_bugs.txt` | run the tests it names |
-| `helper-6` | A sentence for every status (commit `8348d4eb`) | `reports/HANDBACK_status_text.txt` | the Godot data check |
+| `helper-6` | All ten small screen bugs from the screens audit, one commit each: Back from a full squad goes to the hero grid; a refused move says why ("Not enough skill points", "This move is still locked"); no "+0" heal; "Pick 2 more" when a run is started too early; item shop sounds | `reports/HANDBACK_screen_bugs.txt` | the two test commands in it, then the Godot data check |
+| `helper-6` | A sentence for every status (commit `8348d4eb`) | `reports/HANDBACK_status_text.txt`, review in `reports/REVIEW_status_text.txt` | the Godot data check |
 | `helper-8` | Shared effects for enemies: the switch in the three enemy timelines and a colour set for ten enemies (commit `acd790fd`) | `reports/HANDBACK_enemy_effects.txt` | `tools/test.sh res://tests/unit/battle/test_weight_recipes.gd`, then a look |
-| `helper-8` | Five sound wiring fixes (spoken lines that restart, doubled swings, Kenshiro's mouth timings) | `reports/HANDBACK_sound_wiring.txt` | the Godot data check, then listen |
+| `helper-8` | Sound wiring, seven commits: Acheron's and Kafka's ultimate lines start once; one swing on Phainon's heavy, two on Dio's, Gintoki's doubles gone; Jotaro's light and heavy hit with his own punch sounds; Silver Wolf's ultimate hit; Kenshiro's mouth timings. Archer's unplayed lines are left for you to approve (the one-line fix is in the report) | `reports/HANDBACK_sound_wiring.txt` | the Godot data check, then listen (its list of nine things) |
+| `helper-15`, `helper-10` | The effects and data fixes of section 2c | reviews in `helper-15/reports/REVIEW_effects_on.txt` and `helper-10/reports/REVIEW_data_fixes.txt` (written at the very end; they may be incomplete) | a look |
 
 The main folder itself is clean and pushed.
 
