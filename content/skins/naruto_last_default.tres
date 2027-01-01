@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/naruto_last_cloth.tres" id="cloth"]
 
 [ext_resource type="Texture2D" path="res://assets/icons/skins/naruto_last_default.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
@@ -13,6 +14,8 @@ id = &"naruto_last_default"
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.2, 0.2, 0.6, 0.55)
 display_name = "Naruto (The Last) (Default)"
+recipe_palette = &"light"
+effect_style = ExtResource("hit_slam_mud")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

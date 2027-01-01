@@ -5,11 +5,14 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/shisui_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shisui_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/shisui_default.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="hit_slash_ember"]
 
 [resource]
 script = ExtResource("script")
 id = &"shisui_default"
 display_name = "Shisui (Default)"
+recipe_palette = &"teal"
+effect_style = ExtResource("hit_slash_ember")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
@@ -35,3 +38,18 @@ timelines = {
 }
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.25, 0.25, 0.5, 0.5)
+move_swing_sounds = {
+&"shisui_basic": &"naruto_last_basic_swing",
+&"shisui_light": &"naruto_last_light_swing",
+&"shisui_heavy": &"naruto_last_heavy_swing",
+&"shisui_ultimate": &"naruto_last_ult_cast"
+}
+move_hit_sounds = {
+&"shisui_basic": &"naruto_last_basic_hit",
+&"shisui_light": &"naruto_last_light_hit",
+&"shisui_heavy": &"naruto_last_heavy_hit",
+&"shisui_ultimate": &"naruto_last_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"

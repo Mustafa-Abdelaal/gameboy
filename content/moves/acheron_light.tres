@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 
 [ext_resource type="Resource" path="res://content/statuses/acheron_knot.tres" id="st"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/acheron/light.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -17,6 +18,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"acheron_light"
+icon = ExtResource("skill_icon")
 display_name = "Quadrivalent Ascendance"
 short_name = "Ascendance"
 description = "Two quick cuts on one enemy that leave a Crimson Knot: its defense drops."

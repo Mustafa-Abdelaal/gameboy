@@ -138,6 +138,9 @@ extends Resource
 ## A hero's effect colours. Its element colours (ElementFxLook.COLORS) tint the shared hit spark, the
 ## Weakness Break and the damage numbers of this unit's hits. Null = none of those.
 @export var fx_palette: SceneFxPalette
+## The colours of the ready-made effects this hero's shared moves play (WeightRecipes): a palette word of
+## content/presentation/fx_picks.tres, like fire or violet. Empty = by element.
+@export var recipe_palette: StringName
 ## Different styles for single moves: move id -> EffectStyle.
 @export var move_effect_styles: Dictionary = {}
 ## Own move timelines (spec 07 job 3): move id -> MoveTimeline. A move not listed here gets the

@@ -80,7 +80,9 @@ key = &"madara_vo_die"
 speaker = "Madara"
 color = Color(0.92, 0.36, 0.3, 1)
 lines = {
-"madara_die": "So this is as far as it goes."
+"madara_die": "So this is as far as it goes.",
+"madara_death_cry": "",
+"madara_death_cry_2": ""
 }
 
 [sub_resource type="Resource" id="moment_madara_battle_start"]

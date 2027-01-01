@@ -133,7 +133,7 @@ script = ExtResource("3")
 frame = -4
 kind = &"sfx"
 scope = 0
-name = &"shirou_effort"
+name = &"shirou_vo_basic"
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")

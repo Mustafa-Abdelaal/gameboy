@@ -84,3 +84,7 @@ Voice lines (Japanese). "Written" lines are named `Ev_archive_vo_avatar_..._silv
 | Battle won | `battle_victory_maze` found | found, 1 | written line |
 | Battle start, weakness broken, healed, revived | `high_threat`, `advantage`, `healing`, `revive` found | found | written lines |
 | Waiting | `waiting` found | found, 1 | not used (the game has no such moment) |
+| `assets/icons/hsr/skills/silwolf/basic.png` | Picture on the basic move button (`SkillIcon_1006_Normal` of SpriteOutput/SkillIcons/Avatar/1006) | Honkai: Star Rail game files (owner's own install, exported with AnimeStudio.CLI) | HoYoverse (game owner) | game asset, local use | 2027-01-01 |
+| `assets/icons/hsr/skills/silwolf/light.png` | Picture on the light move button (`SkillIcon_1006_Passive` of SpriteOutput/SkillIcons/Avatar/1006) | Honkai: Star Rail game files (owner's own install, exported with AnimeStudio.CLI) | HoYoverse (game owner) | game asset, local use | 2027-01-01 |
+| `assets/icons/hsr/skills/silwolf/heavy.png` | Picture on the heavy move button (`SkillIcon_1006_BP` of SpriteOutput/SkillIcons/Avatar/1006) | Honkai: Star Rail game files (owner's own install, exported with AnimeStudio.CLI) | HoYoverse (game owner) | game asset, local use | 2027-01-01 |
+| `assets/icons/hsr/skills/silwolf/ultimate.png` | Picture on the ultimate move button (`SkillIcon_1006_Ultra` of SpriteOutput/SkillIcons/Avatar/1006) | Honkai: Star Rail game files (owner's own install, exported with AnimeStudio.CLI) | HoYoverse (game owner) | game asset, local use | 2027-01-01 |

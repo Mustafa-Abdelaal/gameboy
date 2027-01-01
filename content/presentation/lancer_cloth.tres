@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"BeltLace_a_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"BeltLace_a_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"BeltRibbon_03_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"BeltRibbon_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.3, "end": &"NecklaceRibbon_03_JNT", "gravity": 0.5, "radius": 0.0119, "root": &"NecklaceRibbon_00_JNT", "stiffness": 0.2
+}, {
+"drag": 0.3, "end": &"ShoulderRibbon_a_01_JNT", "gravity": 0.5, "radius": 0.0119, "root": &"ShoulderRibbon_a_00_JNT", "stiffness": 0.2
+}, {
+"drag": 0.3, "end": &"ShoulderRibbon_b_01_JNT", "gravity": 0.5, "radius": 0.0119, "root": &"ShoulderRibbon_b_00_JNT", "stiffness": 0.2
+}, {
+"drag": 0.4, "end": &"HairBack_a_07_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairBack_a_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairBack_b_03_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairBack_b_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairBack_c_02_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairBack_c_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFDL_a_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFDL_a_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFDL_b_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFDL_b_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFDR_a_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFDR_a_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFDR_b_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFDR_b_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFL_a_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFL_a_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFL_b_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFL_b_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFR_a_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFR_a_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"HairFR_b_01_JNT", "gravity": 0.3, "radius": 0.0119, "root": &"HairFR_b_00_JNT", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"ClothL_a_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothL_a_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothL_b_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothL_b_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothL_c_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothL_c_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothL_d_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothL_d_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothM_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothM_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothR_a_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothR_a_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothR_b_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothR_b_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothR_c_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothR_c_00_JNT", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"ClothR_d_01_JNT", "gravity": 0.3, "radius": 0.0199, "root": &"ClothR_d_00_JNT", "stiffness": 0.6
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.05
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.326, "offset": Vector3(0, 0.0576, 0), "radius": 0.0814
+}, {
+"bone": &"Spine", "height": 0.326, "offset": Vector3(0, 0.0467, 0), "radius": 0.0933
+}, {
+"bone": &"LeftUpperLeg", "height": 0.522, "offset": Vector3(0, 0.232, 0), "radius": 0.0755
+}, {
+"bone": &"RightUpperLeg", "height": 0.522, "offset": Vector3(0, 0.232, 0), "radius": 0.0755
+}, {
+"bone": &"LeftUpperArm", "height": 0.326, "offset": Vector3(0, 0.134, 0), "radius": 0.0526
+}, {
+"bone": &"RightUpperArm", "height": 0.326, "offset": Vector3(0, 0.134, 0), "radius": 0.0526
+}, {
+"bone": &"Head", "height": 0.232, "offset": Vector3(0, 0.116, 0.0348), "radius": 0.0636
+}])

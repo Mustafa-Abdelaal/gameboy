@@ -19,6 +19,7 @@ tint_model = false
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.38, 0.53, 0.16, 0.17)
 effect_style = ExtResource("style")
+recipe_palette = &"violet"
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
 anim_ultimate = &"imported/Ani_Skill03"

@@ -7,11 +7,13 @@
 [ext_resource type="Resource" path="res://content/presentation/raidenmei2_cloth.tres" id="cloth"]
 [ext_resource type="PackedScene" path="res://assets/weapons/raiden_mei_katana/raiden_mei_katana_sheathed.tscn" id="katana"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/raiden_mei_thunder.png" id="look_icon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="hit_raiden_mei_thunder"]
 
 [resource]
 script = ExtResource("script")
 id = &"raiden_mei_thunder"
 display_name = "Raiden Mei (Thunder)"
+effect_style = ExtResource("hit_raiden_mei_thunder")
 portrait = ExtResource("look_icon")
 portrait_face = Rect2(0.41, 0.49, 0.2, 0.19)
 base = ExtResource("base")

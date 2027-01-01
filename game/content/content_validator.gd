@@ -148,6 +148,8 @@ static func validate(resources: Array) -> PackedStringArray:
 						problems.append("%s: %s" % [_label(res), p])
 		elif res is FxPicks:
 			problems.append_array(res.validate())
+		elif res is WeightRecipes:
+			problems.append_array(res.validate(picks, stage_cues))
 		elif res is FxPreset:
 			problems.append_array(res.validate(picks))
 		elif res is MadaraFireLook:

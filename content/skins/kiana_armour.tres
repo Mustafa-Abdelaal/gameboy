@@ -6,11 +6,19 @@
 [ext_resource type="Resource" path="res://content/presentation/kianahi2_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/kianahi2_toon.tres" id="skin_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/kiana_armour.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
+[ext_resource type="Resource" path="res://content/presentation/styles/gun_magenta.tres" id="hit_gun_magenta"]
 
 [resource]
 script = ExtResource("script")
 id = &"kiana_armour"
 display_name = "Kiana (Armour)"
+effect_style = ExtResource("hit_slash_steel")
+move_effect_styles = {
+&"kiana_light": ExtResource("hit_gun_magenta"),
+&"kiana_heavy": ExtResource("hit_gun_magenta"),
+&"kiana_signature": ExtResource("hit_gun_magenta")
+}
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.37, 0.5, 0.25, 0.21)
 base = ExtResource("base")
@@ -18,3 +26,14 @@ model_scene = ExtResource("m")
 anim_idle = &"fitted/Kiana_Idle"
 skirt_physics = ExtResource("cloth")
 toon_preset = ExtResource("skin_toon")
+move_swing_sounds = {
+&"kiana_basic": &"acheron_basic_swing",
+&"kiana_ultimate": &"welt_ult_cast"
+}
+move_hit_sounds = {
+&"kiana_basic": &"saber_light_hit",
+&"kiana_ultimate": &"saber_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"

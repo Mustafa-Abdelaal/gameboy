@@ -9,3 +9,7 @@ From JoJo's Bizarre Adventure: All-Star Battle R (game by CyberConnect2 / Bandai
 | His clips (5grn01mot1) and the Stand's clips (5gex01mot1), inside the two model files | `inbox/jojo_all_animations/` (the "UmaJoJo" animation pack) | Bandai Namco / CyberConnect2 | as above |
 | `assets/icons/giorno.png` | rendered from his model by `tools/make_icons.gd` | ours | as above |
 | His irises (painted into his pictures by `pipeline/giorno/iris.py`) | drawn by us: the game's iris picture is not in the download | ours | as above |
+
+## Hit sounds (2027-01-01, no new files, nobody has listened)
+
+Borrowed, as for Kenshiro: Jotaro's punch sounds (`content/audio/sounds/jotaro.tres`) on the basic and light hits, and Mydei's ultimate blow (`content/audio/sounds/mydei.tres`) on the ultimate hits. Before, they played the enemy stomp.

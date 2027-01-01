@@ -336,14 +336,14 @@ script = ExtResource("3")
 frame = 16
 kind = &"sfx"
 scope = 3
-name = &"hit_light"
+name = &"madara_fire_hit"
 
 [sub_resource type="Resource" id="cue_36"]
 script = ExtResource("3")
 frame = 32
 kind = &"sfx"
 scope = 3
-name = &"hit_light"
+name = &"madara_fire_hit"
 
 [sub_resource type="Resource" id="cue_37"]
 script = ExtResource("3")

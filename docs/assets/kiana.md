@@ -12,3 +12,7 @@
 | `assets/ui/kiana_banner.png` | Full-figure picture for the banner before a battle, a render of our own model by `tools/make_icons.gd --banner` | made in this project | this project | the model's own row | 2026-12-31 |
 | `assets/weapons/kiana_greatsword.{glb,tscn}` | Her own greatsword (the Flamescion one), made by us: `tools/blender/make_kiana_greatsword.py` builds it from the reference pictures; no third-party file in it | made here; looks copied from `inbox/kiana/references/stills/sword_whole.jpg` | ours (the design is miHoYo's) | private project | 2026-12-31 |
 | `assets/weapons/kiana_pistol.{glb,tscn}` | Her pistol, "Tranquil Arias / Rhapsody" from Honkai Impact 3rd: `tools/blender/make_kiana_pistol.py` shrinks the 81 MB download (`inbox/kiana/weapons/`) to one small body with one set of pictures | https://sketchfab.com/3d-models/none-7c3ffc96d6a7495c92df687a6c023c95 | Yuniesque (fan remake; the design is miHoYo's) | Creative Commons Attribution | 2026-12-31 |
+
+## Fight sounds (2027-01-01, no new files, nobody has listened)
+
+Borrowed, all already in the game: sword swing from Acheron and ultimate cast from Welt (Honkai: Star Rail), sword hits from Saber (Star Rail), hurt and defeat thuds from Naruto's Storm 1 effects. Her light and heavy gun moves keep the shared gunshot. Sources: the rows in those heroes' own lists.

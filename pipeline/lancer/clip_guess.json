@@ -1,0 +1,85 @@
+{
+  "in_place": [
+    "Ani_Hit_H",
+    "Ani_MazeAttack01",
+    "Ani_Skill01",
+    "Ani_Skill02",
+    "Ani_Skill03",
+    "Ani_State_Stun"
+  ],
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_Loop": true,
+    "Ani_Hit_H": false,
+    "Ani_Hit_L": false,
+    "Ani_Hit_Stun": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_MazeSkill01_Battle": false,
+    "Ani_Revive": false,
+    "Ani_Skill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Skill01_Ready_Loop": false,
+    "Ani_Skill01toSkill02": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02Buff": false,
+    "Ani_Skill02_Ready_Loop": false,
+    "Ani_Skill02toSkill01": false,
+    "Ani_Skill03": false,
+    "Ani_Skill03_Ready": false,
+    "Ani_StandBy": false,
+    "Ani_State_Stun": false,
+    "Ani_State_Stun_Loop": false,
+    "Ani_State_Stun_Recover": false,
+    "Ani_TeamStandBy": false
+  },
+  "trim": {
+    "Ani_Skill03": "0,4.58"
+  },
+  "cuts": {
+    "Ani_Skill03": [
+      4.633,
+      5.067
+    ]
+  },
+  "notes": {
+    "Ani_Die": [],
+    "Ani_Die_Loop": [],
+    "Ani_Hit_H": [
+      "hips leave the straight line from start to end by 0.49 m (start to end 0.00 m)"
+    ],
+    "Ani_Hit_L": [],
+    "Ani_Hit_Stun": [],
+    "Ani_MazeAttack01": [
+      "hips leave the straight line from start to end by 1.79 m (start to end 1.92 m)"
+    ],
+    "Ani_MazeSkill01": [],
+    "Ani_MazeSkill01_Battle": [],
+    "Ani_Revive": [],
+    "Ani_Skill01": [
+      "hips leave the straight line from start to end by 8.90 m (start to end 0.22 m)"
+    ],
+    "Ani_Skill01_Ready": [],
+    "Ani_Skill01_Ready_Loop": [],
+    "Ani_Skill01toSkill02": [],
+    "Ani_Skill02": [
+      "hips leave the straight line from start to end by 7.80 m (start to end 0.08 m)"
+    ],
+    "Ani_Skill02Buff": [],
+    "Ani_Skill02_Ready_Loop": [],
+    "Ani_Skill02toSkill01": [],
+    "Ani_Skill03": [
+      "hips leave the straight line from start to end by 9.68 m (start to end 0.24 m)",
+      "camera cut at 4.63, 5.07 s: parts A 0.00 to 4.58, B 4.68 to 5.02, C 5.12 to 8.00",
+      "only part A has blows"
+    ],
+    "Ani_Skill03_Ready": [],
+    "Ani_StandBy": [],
+    "Ani_State_Stun": [
+      "hips leave the straight line from start to end by 0.44 m (start to end 0.15 m)"
+    ],
+    "Ani_State_Stun_Loop": [],
+    "Ani_State_Stun_Recover": [],
+    "Ani_TeamStandBy": []
+  }
+}

@@ -8,6 +8,7 @@ music with demucs, then trimmed and levelled to -17 loudness by `tools/voice/sou
 | File (`assets/audio/shirou/voice/`) | Japanese | English subtitle | Source | When |
 |---|---|---|---|---|
 | shirou_heavy | (a shout) | Hah! | FGO Muramasa attack_B030 (same actor) | heavy |
+| shirou_hah_1, shirou_hah_2 | (a shout) | Hah! | cut from shirou_heavy: its third (1.09-1.48 s) and second (0.49-0.74 s) bursts | basic, light (1 January 2027) |
 | shirou_trace_on | トレース・オン | Trace, on. | anime UBW | Trace On |
 | shirou_hurt | (a grunt) | Ngh! | FGO Muramasa hit_B140 | hit |
 | shirou_hurt_heavy | (a cry) | Gwah! | Unlimited Codes mini game | hard hit |
