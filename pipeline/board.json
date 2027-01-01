@@ -2357,7 +2357,7 @@
       "toon": {
         "present": true,
         "face_surface": false,
-        "surfaces": 15
+        "surfaces": 16
       },
       "face": false,
       "cloth": true,
@@ -2518,38 +2518,37 @@
     },
     {
       "id": "jotaro_default",
-      "character": "jotaro",
-      "model": "assets/characters/jotaro/jotaro_model.tscn",
+      "character": "part3",
+      "model": "assets/characters/jotaro/skins/part3/jotaro_part3_model.tscn",
       "kind": "hero",
       "moments": {
         "idle": {
-          "clip": "imported/Idle_Calm",
+          "clip": "imported/Storm_Idle",
           "via": "anim_idle",
-          "status": "borrowed",
-          "from": "ual1 pack"
+          "status": "unknown"
         },
         "basic": {
-          "clip": "custom/Jotaro_Basic_Punch",
+          "clip": "imported/Storm_Basic",
           "via": "move jotaro_basic",
-          "status": "own"
+          "status": "unknown"
         },
         "light": {
-          "clip": "custom/Jotaro_Light_Ora",
+          "clip": "imported/Storm_Light",
           "via": "move jotaro_light",
-          "status": "own"
+          "status": "unknown"
         },
         "heavy": {
-          "clip": "custom/Jotaro_Heavy_OraUppercut",
+          "clip": "imported/Storm_Heavy",
           "via": "move jotaro_heavy",
-          "status": "own"
+          "status": "unknown"
         },
         "ultimate": {
-          "clip": "custom/Jotaro_Ultimate_TheWorld",
+          "clip": "imported/Storm_Ultimate",
           "via": "move jotaro_ultimate",
-          "status": "own"
+          "status": "unknown"
         },
         "hit": {
-          "clip": "imported/Shared_mydei_light_hit",
+          "clip": "imported/Storm_Hit",
           "via": "anim_hit",
           "status": "unknown"
         },
@@ -2581,15 +2580,113 @@
           "custom/Jotaro_Basic_StarPlatinum"
         ]
       },
-      "library_clips": 55,
+      "library_clips": null,
+      "unused_clips": [],
+      "clips_without_hit_marks": [
+        "imported/Storm_Basic",
+        "imported/Storm_Heavy",
+        "imported/Storm_Light",
+        "imported/Storm_Ultimate"
+      ],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 18
+      },
+      "face": false,
+      "cloth": false,
+      "weapon": false,
+      "sounds": {
+        "present": true,
+        "swing": 0,
+        "hit": 3,
+        "defeat": true,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "jotaro_part4",
+      "character": "jotaro",
+      "model": "assets/characters/jotaro/jotaro_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Storm_Idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Storm_Basic",
+          "via": "move jotaro_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Storm_Light",
+          "via": "move jotaro_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Storm_Heavy",
+          "via": "move jotaro_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Storm_Ultimate",
+          "via": "move jotaro_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Storm_Hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Shared_mydei_heavy_hit",
+          "via": "moments.heavy_hit",
+          "status": "unknown"
+        },
+        "stun": {
+          "clip": "imported/Shared_mydei_stagger_start",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {
+        "jotaro_signature": [
+          "custom/Jotaro_Basic_StarPlatinum"
+        ]
+      },
+      "library_clips": 63,
       "unused_clips": [
+        "imported/Idle_Calm",
         "imported/Idle_No",
         "imported/Shared_hsr_male_FastRun",
         "imported/Shared_mydei_basic",
         "imported/Shared_mydei_heavy",
         "imported/Shared_mydei_idle",
         "imported/Shared_mydei_light",
+        "imported/Shared_mydei_light_hit",
+        "imported/Shared_mydei_stagger_loop",
         "imported/Shared_mydei_ultimate",
+        "imported/Shared_mydei_victory",
         "imported/Shared_stock_Stock_Hook_Punch",
         "imported/Shared_ual1_Punch_Cross",
         "stock/Stock_Block",
@@ -2631,12 +2728,7 @@
         "stock/Stock_Victory_Idle_2",
         "stock/Stock_Withdrawing_Sword"
       ],
-      "clips_without_hit_marks": [
-        "custom/Jotaro_Basic_Punch",
-        "custom/Jotaro_Heavy_OraUppercut",
-        "custom/Jotaro_Light_Ora",
-        "custom/Jotaro_Ultimate_TheWorld"
-      ],
+      "clips_without_hit_marks": [],
       "toon": {
         "present": true,
         "face_surface": false,
@@ -2658,7 +2750,7 @@
         "move_styles": 0
       },
       "problems": [
-        "47 unused clip(s)"
+        "51 unused clip(s)"
       ]
     },
     {
@@ -6578,13 +6670,18 @@
         ]
       },
       "other_moves": {},
-      "library_clips": 43,
+      "library_clips": 48,
       "unused_clips": [
         "imported/Idle_FoldArms",
         "imported/Melee_Hook",
         "imported/Punch_Cross",
         "imported/Punch_Jab",
         "imported/Shared_mydei_Ani_Skill01",
+        "imported/Storm_Basic",
+        "imported/Storm_Heavy",
+        "imported/Storm_Idle",
+        "imported/Storm_Light",
+        "imported/Storm_Ultimate",
         "stock/Stock_Block",
         "stock/Stock_Brutal_Assassination",
         "stock/Stock_Butterfly_Twirl",
@@ -6650,7 +6747,7 @@
       "problems": [
         "Slash shared by basic, light, heavy",
         "no clip: ultimate",
-        "43 unused clip(s)"
+        "48 unused clip(s)"
       ]
     },
     {

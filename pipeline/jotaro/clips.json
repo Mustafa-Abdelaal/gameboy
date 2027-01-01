@@ -655,6 +655,103 @@
       "redo": "tools/anim/import_clip.sh jotaro \"assets/animations/stock/Withdrawing Sword.fbx\" --name Stock_Withdrawing_Sword --library stock --no-root-motion",
       "source_animation": "mixamo_com",
       "source_file": "assets/animations/stock/Withdrawing Sword.fbx"
+    },
+    "Storm_Basic": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "basic",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Basic --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim basic",
+      "source_animation": "basic",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Heavy": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "heavy",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Heavy --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim heavy",
+      "source_animation": "heavy",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Hit": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "hit",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Hit --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim hit",
+      "source_animation": "hit",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Idle": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "idle",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported",
+        "loop": "1"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Idle --library imported --loop --bonemap res://tools/anim/bonemaps/storm.json --anim idle",
+      "source_animation": "idle",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Light": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "light",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Light --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim light",
+      "source_animation": "light",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Stagger": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "stagger",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Stagger --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim stagger",
+      "source_animation": "stagger",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Ultimate": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "ultimate",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Ultimate --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim ultimate",
+      "source_animation": "ultimate",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
+    },
+    "Storm_Victory": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "victory",
+        "bonemap": "res://tools/anim/bonemaps/storm.json",
+        "library": "imported"
+      },
+      "redo": "tools/anim/import_clip.sh jotaro \"pipeline/jotaro/source/jotaro_part3_storm.glb\" --name Storm_Victory --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim victory",
+      "source_animation": "victory",
+      "source_file": "pipeline/jotaro/source/jotaro_part3_storm.glb"
     }
   }
 }
