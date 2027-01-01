@@ -763,11 +763,13 @@ func start_battle() -> BattleSim:
 
 
 ## Call when the battle is over. Victory: pays gold (returned) and XP, counts the node, wins the run on
-## the boss. Defeat: the run is over, returns 0.
-func finish_battle(sim: BattleSim) -> int:
+## the boss. Defeat: the run is over, returns 0. Statuses are cleared, unless the screen is still showing the
+## last action (`clear_statuses` false; they are never saved).
+func finish_battle(sim: BattleSim, clear_statuses := true) -> int:
 	if not _node_open or not sim.is_over():
 		return 0
-	sim.clear_all_statuses()
+	if clear_statuses:
+		sim.clear_all_statuses()
 	if sim.outcome != BattleSim.Outcome.VICTORY:
 		over = true
 		_node_open = false
