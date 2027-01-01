@@ -167,15 +167,31 @@ func _build() -> void:
 	footer.add_child(sell)
 	var unequip := _button("Unequip", _cfg.body_font_size, Vector2(280, 56))  # tune-ok: look only
 	unequip.name = "Unequip"
-	unequip.disabled = _sel_hero == null or _sel_hero.weapon == null or _state.weapon_bag().size() >= _state.config.weapon_bag_size
+	var block := _unequip_block()
+	unequip.disabled = not block.is_empty()
 	if _sel_hero != null:
 		unequip.text = "Unequip %s" % _sel_hero.data.display_name
 	unequip.pressed.connect(_on_unequip)
 	footer.add_child(unequip)
+	if unequip.disabled:
+		var why := _label(block, _cfg.hint_font_size, Color(1, 0.6, 0.5))  # tune-ok: look only
+		why.name = "UnequipWhy"
+		footer.add_child(why)
 	var hint := _label(_hint_text(), _cfg.hint_font_size, Color(1, 0.85, 0.5))  # tune-ok: look only
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.add_child(hint)
+
+
+## Why Unequip is switched off, or "" when it can be pressed.
+func _unequip_block() -> String:
+	if _sel_hero == null:
+		return "Pick a hero first"
+	if _sel_hero.weapon == null:
+		return "Holds no weapon"
+	if _state.weapon_bag().size() >= _state.config.weapon_bag_size:
+		return "Bag full"
+	return ""
 
 
 func _hint_text() -> String:
@@ -243,7 +259,7 @@ func _start_drag(_at: Vector2, index: int) -> Variant:
 	_sel_hero = null
 	_message = ""
 	_fill_heroes()
-	set_drag_preview(WeaponGlyph.make(weapon.data.weapon_class, _cfg.icon_size,
+	set_drag_preview(WeaponGlyph.make(weapon.data.picture_id(), _cfg.icon_size,
 			RarityCard.colour_of(_cfg, weapon.data.rarity)))
 	return {"weapon": index}
 
@@ -291,7 +307,7 @@ func _hero_tile(entry: Dictionary, picked: OwnedWeapon) -> RarityCard:
 	box.add_child(RarityCard.line(hero.data.display_name, _cfg.card_small_font_size, Color.WHITE, false))
 	box.add_child(RarityCard.line(HubCard.pips(hero.rank, _state.config.max_rank), _cfg.card_small_font_size, _cfg.gold_color))
 	if hero.weapon != null:  # what they hold, in the corner
-		var held := WeaponGlyph.make(hero.weapon.data.weapon_class, _cfg.owner_face_size,
+		var held := WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.owner_face_size,
 				RarityCard.colour_of(_cfg, hero.weapon.data.rarity).lightened(0.45))  # tune-ok: look only
 		held.position = Vector2(_cfg.hero_tile_size.x - _cfg.owner_face_size - 6, 6)  # tune-ok: top right corner
 		held.size = Vector2.ONE * _cfg.owner_face_size
@@ -362,9 +378,19 @@ func _on_unequip() -> void:
 	_rebuild()
 
 
+## Asks first: the highlight starts on Keep, so one press (or the same button twice) never sells.
 func _on_sell() -> void:
 	if _sel_weapon < 0:
 		return
+	var weapon := _state.weapon_bag()[_sel_weapon]
+	var box := ChoiceBox.ask(self, "Sell %s for %d gold?" % [weapon.data.display_name,
+			_state.weapon_sell_value(weapon)], ["Keep", "Sell"])
+	box.answered.connect(func(index: int) -> void:
+		if index == 1:
+			_sell_picked())
+
+
+func _sell_picked() -> void:
 	var value := _state.weapon_sell_value(_state.weapon_bag()[_sel_weapon])
 	if _state.sell_weapon(_sel_weapon):
 		_message = "Sold for %d gold" % value

@@ -152,10 +152,10 @@ _Avoid_: loot, drop, buff (a buff is a good status, a timed effect in battle, a 
 The simple first mode: choose your characters and fight enemy waves that keep coming. It is the first playable demo's game mode. It has no winning end: it stops when the whole squad is defeated, and the result is the number of waves cleared and the number of enemies defeated. The best result is saved on the computer.
 
 **Run**:
-The roguelike mode, added later: a path over a node map, with fights and a shop where the player buys and upgrades characters. The run starts with random starter characters.
+The roguelike mode: a path over a node map, with fights and a shop where the player buys and upgrades characters. The player picks the starting squad (or presses Random).
 
 **Node map**:
-The branching map of a run, where each node is a fight, shop or other stop and the player picks the route.
+The branching map of a run, where each node is a fight, a reward or the boss, and the player picks the route.
 
 **Shop**:
 Where a run's characters are bought and upgraded between fights.

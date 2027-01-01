@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fallback to tools/move_video.sh: one move as a numbered PNG sequence (full size, every Nth game frame).
 # Usage: tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]
-# Example: tools/move_frames.sh /tmp/seq ashbrand heavy 90 2   -> /tmp/seq/frame_0000.png, frame_0002.png ...
+# Example: tools/move_frames.sh /tmp/seq welt heavy 90 2   -> /tmp/seq/frame_0000.png, frame_0002.png ...
 # Also writes the usual contact sheet as <out_dir>/sheet.png. Play it back with any image viewer.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

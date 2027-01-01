@@ -38,8 +38,8 @@ func test_two_moves_back_to_back_both_start_and_end_at_home(timeout := 600000) -
 		_check_settled(battle)
 
 
-## The first of two blows is the only one that comes (it killed the last enemy): the target's flight belongs to it, and
-## the hero still blinks out and in at the planned second one and comes home.
+## The first blow is the only one that comes (it killed the last enemy): the target's flight belongs to it, and
+## the hero still blinks out and in at the planned later ones and comes home.
 func test_a_move_that_ends_early_still_ends_strongly_and_at_home(timeout := 600000) -> void:
 	var battle := _battle("heavy", _everything())
 	var move := _move(battle, "heavy")

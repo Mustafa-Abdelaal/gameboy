@@ -136,6 +136,10 @@ func _build() -> void:
 	xp.disabled = not _state.can_buy_xp()
 	xp.pressed.connect(_on_buy_xp)
 	footer.add_child(xp)
+	if xp.disabled and _state.level < _state.max_level():  # at the highest level the button says so itself
+		var why := _label("Not enough gold", _cfg.hint_font_size, Color(1, 0.6, 0.5))  # tune-ok: look only
+		why.name = "BuyXPWhy"
+		footer.add_child(why)
 	var bench_used := _state.team.bench.heroes().size()
 	var bench_text := "Bench: %d / %d" % [bench_used, _state.team.bench.slots.size()]
 	_bench_label = _label(bench_text, _cfg.body_font_size, Color(1, 1, 1, 0.8))  # tune-ok: look only
@@ -187,7 +191,7 @@ func _show_detail(hero: CharacterData) -> void:
 	for pair: Array in [["Basic", hero.basic], ["Light", hero.light], ["Heavy", hero.heavy], ["Ultimate", hero.ultimate]]:
 		var move := pair[1] as MoveData
 		if move != null:
-			moves.append("%s: %s" % [pair[0], move.display_name])
+			moves.append("%s: %s" % [pair[0], move.display_name.replace(" (placeholder)", "")])
 	_detail.add_child(RarityCard.line("    ".join(moves), _cfg.card_small_font_size, Color(1, 1, 1, 0.85)))  # tune-ok: look only
 
 
@@ -199,7 +203,7 @@ func _buy_block(slot: int) -> String:
 		return "Not enough gold"
 	if _state.team.bench.is_full():
 		return "Bench full"
-	return "Sold out in the pool"
+	return "Sold out"
 
 
 func _on_buy(slot: int) -> void:

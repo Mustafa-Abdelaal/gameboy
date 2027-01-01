@@ -384,6 +384,7 @@ func _begin() -> void:
 	_leaving = true
 	_sfx(&"ui_confirm")
 	_profile.last_squad = PackedStringArray(ids)
+	_profile.last_length = str(RunSession.pending_difficulty)
 	RunSession.save_profile()
 	RunSession.start(RunSession.pending_difficulty, ids)
 	_enter.call()

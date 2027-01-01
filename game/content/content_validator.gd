@@ -884,6 +884,8 @@ static func _check_weapon(w: WeaponData, problems: PackedStringArray, checked: D
 	var label := _label(w)
 	if not WeaponData.CLASSES.has(w.weapon_class):
 		problems.append("%s: weapon_class '%s' is not one of %s" % [label, w.weapon_class, WeaponData.CLASSES])
+	if w.picture != &"" and not WeaponData.PICTURES.has(w.picture):
+		problems.append("%s: picture '%s' is not one of %s" % [label, w.picture, WeaponData.PICTURES])
 	if w.rarity < 1 or w.rarity > WeaponData.MAX_RARITY:
 		problems.append("%s: rarity must be 1 to %d" % [label, WeaponData.MAX_RARITY])
 	if w.max_hp < 0 or w.attack < 0 or w.defense < 0 or w.speed < 0:

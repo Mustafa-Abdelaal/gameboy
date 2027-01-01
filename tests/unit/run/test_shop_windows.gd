@@ -198,7 +198,17 @@ func test_keys_equip_unequip_and_sell_a_weapon() -> void:
 	await _press(hub, "Unequip")
 	assert_object(run.team.board.slots[0].weapon).is_null()
 	await _press(hub, "Weapon_0")
+	await _press(hub, "SellWeapon")  # one press only asks, with the highlight on Keep
+	assert_int(run.weapon_bag().size()).is_equal(3)
+	assert_str((_focused() as Button).text).is_equal("Keep")
+	_key(KEY_ENTER)  # so the same button twice keeps the weapon
+	await _frames(3)
+	assert_int(run.weapon_bag().size()).is_equal(3)
+	assert_int(run.gold).is_equal(0)
 	await _press(hub, "SellWeapon")
+	_key(KEY_DOWN)
+	_key(KEY_ENTER)
+	await _frames(3)
 	assert_int(run.weapon_bag().size()).is_equal(2)
 	assert_int(run.gold).is_greater(0)
 	_key(KEY_ESCAPE)
