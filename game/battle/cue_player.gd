@@ -63,6 +63,9 @@ var _recipe: WeightRecipe
 var _recipe_pace := 1.0  # how fast its wind-up runs, to end on the first blow
 ## One player for each part of a recipe that is playing. Nothing waits for them: embers may fall into the next turn.
 var _recipe_players: Array[FxSchedulePlayer] = []
+## The two files a recipe is made from, held so that they are read from disk once and not in every fight's blow.
+var _recipes: WeightRecipes
+var _picks: FxPicks
 ## What those players already warned about (a missing effect or bone), shared, so each problem is told once a battle.
 var _recipe_warned := {}
 ## Schedule cues this move has started: an area hit plays its LAST_HIT cues once per enemy.
@@ -1334,18 +1337,19 @@ func _begin_recipe(ev: BattleEvent) -> void:
 	if not _tl.weight_recipe or _tl.has_schedule() or schedule_player == null or _hurried():
 		return
 	var enemies := _enemy_views(ev)
-	var recipes := load(WeightRecipes.PATH) as WeightRecipes if ResourceLoader.exists(WeightRecipes.PATH) else null
-	var recipe := recipes.recipe_for(_tl, ev.move) if recipes != null else null
+	if _recipes == null and ResourceLoader.exists(WeightRecipes.PATH):
+		_recipes = load(WeightRecipes.PATH) as WeightRecipes
+		_picks = load(FxPicks.PATH) as FxPicks
+	var recipe := _recipes.recipe_for(_tl, ev.move) if _recipes != null else null
 	if recipe == null or enemies.is_empty():
 		return
-	var picks := load(FxPicks.PATH) as FxPicks
 	var left := maxf(_contacts[0] - _clock(), 0.0)
-	_recipe = recipe.made_for(recipes.palette_for(ev.source.skin, ev.move, ev.source.elements), left, recipes.least_pace, picks)
-	_recipe_pace = _recipe.pace(left, picks)
+	_recipe = recipe.made_for(_recipes.palette_for(ev.source.skin, ev.move, ev.source.elements), left, _recipes.least_pace, _picks)
+	_recipe_pace = _recipe.pace(left, _picks)
 	_play_recipe(_recipe.windup, ev, enemies[0], left)
 	for cue in _recipe.lights:
 		if cue.scope == TimelineCue.Scope.MOVE:
-			_light_windup(cue, ev, left + cue.frame / picks.fps * _recipe_pace, picks.fps / _recipe_pace)
+			_light_windup(cue, ev, left + cue.frame / _picks.fps * _recipe_pace, _picks.fps / _recipe_pace)
 
 
 ## A glow of the recipe's wind-up, `wait` seconds from now.
@@ -1369,7 +1373,7 @@ func _recipe_blow(ev: BattleEvent, idx: int) -> void:
 		entries.append_array(_recipe.settle)
 	_play_recipe(entries, ev, target, 0.0)
 	for cue in due_cues(_recipe.lights, idx, last, idx >= _last_landing, true):
-		_light_stage(cue, ev, idx, _b.views[ev.source.key], target, (load(FxPicks.PATH) as FxPicks).fps)
+		_light_stage(cue, ev, idx, _b.views[ev.source.key], target, _picks.fps)
 
 
 ## Plays `entries` beside everything else; nothing waits for them.
