@@ -7,6 +7,7 @@
 #   tools/test.sh res://tests/unit     run one folder or one test file, in one process
 #   tools/test.sh res://a.gd res://b.gd  run several files or folders, one after another in one process
 #                                      (one Godot start and one place in the queue instead of several)
+#   tools/test.sh --fast               every test file except the ones in tools/test_slow.txt, in one process
 #
 # GdUnit4 exit codes: 0 pass, 100 test failures, 101 warnings (orphan nodes
 # or flaky tests, counted as a failure here), 105 a test script has errors.
@@ -15,6 +16,17 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 [[ $# -eq 0 ]] && exec python3 "$ROOT/tools/test_parallel.py"
+if [[ "$1" == "--fast" ]]; then
+  [[ $# -eq 1 ]] || { echo "tools/test.sh: --fast takes no other arguments. Nothing was run." >&2; exit 2; }
+  SLOW="$ROOT/tools/test_slow.txt"
+  # Without the list, --fast would quietly be the full run.
+  [[ -f "$SLOW" ]] || { echo "tools/test.sh: no tools/test_slow.txt. Nothing was run." >&2; exit 2; }
+  mapfile -t FAST < <(cd "$ROOT" && find tests -name 'test_*.gd' | sed 's|^|res://|' |
+    grep -vxFf <(sed 's/[[:space:]]*#.*//; s/[[:space:]]*$//; /^$/d' "$SLOW") | LC_ALL=C sort)
+  [[ ${#FAST[@]} -gt 0 ]] || { echo "tools/test.sh: --fast found no test file. Nothing was run." >&2; exit 3; }
+  echo "tools/test.sh --fast: ${#FAST[@]} test files"
+  set -- "${FAST[@]}"
+fi
 # GdUnit4 only logs a file that isn't there and runs the rest, so a typing mistake among several files would pass unseen.
 TARGETS=()
 for target in "$@"; do
