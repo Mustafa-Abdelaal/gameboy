@@ -1222,6 +1222,353 @@ cooldown = 0.5
 bus = &"Voice"
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="cocolia_appear"]
+script = ExtResource("2_ent")
+key = &"cocolia_appear"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_camera_phase_change_w1_cocoliap2_00_01.wav"
+volume_db = 1.5
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="cocolia_cast"]
+script = ExtResource("2_ent")
+key = &"cocolia_cast"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_01_cocolia_p2_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_01_cocolia_p2_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="cocolia_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"cocolia_cast_heavy"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_02_cocolia_p2_01.wav"
+volume_db = -2.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_02_cocolia_p2_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="cocolia_cast_special"]
+script = ExtResource("2_ent")
+key = &"cocolia_cast_special"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_04_cocolia_p2_01.wav"
+volume_db = -1.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_04_cocolia_p2_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="cocolia_hit"]
+script = ExtResource("2_ent")
+key = &"cocolia_hit"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_01_hit_cocolia_p2_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_01_hit_cocolia_p2_02.wav", "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_01_hit_cocolia_p2_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="cocolia_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"cocolia_hit_heavy"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_04_hit_cocolia_p2_01.wav"
+volume_db = 2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_04_hit_cocolia_p2_02.wav", "res://assets/audio/sfx/cocolia/Ev_sfx_boss_skill_04_hit_cocolia_p2_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="cocolia_die"]
+script = ExtResource("2_ent")
+key = &"cocolia_die"
+path = "res://assets/audio/sfx/cocolia/Ev_sfx_boss_die_cocolia_p2_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+layers = Array[StringName]([&"cocolia_vo_die"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="cocolia_vo_die"]
+script = ExtResource("2_ent")
+key = &"cocolia_vo_die"
+path = "res://assets/audio/cocolia/voice/Ev_vo_monster_die_w1_cocoliap2_00_01.wav"
+volume_db = -1.0
+pitch_random = 0.0
+priority = 4
+bus = &"Voice"
+
+[sub_resource type="Resource" id="cocolia_hurt"]
+script = ExtResource("2_ent")
+key = &"cocolia_hurt"
+path = "res://assets/audio/cocolia/voice/Ev_vo_monster_hit_light_w1_cocoliap2_00_01.wav"
+volume_db = 0.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/cocolia/voice/Ev_vo_monster_hit_light_w1_cocoliap2_00_02.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="cocolia_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"cocolia_hurt_heavy"
+path = "res://assets/audio/cocolia/voice/Ev_vo_monster_hit_heavy_w1_cocoliap2_00_01.wav"
+volume_db = -2.5
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/cocolia/voice/Ev_vo_monster_hit_heavy_w1_cocoliap2_00_02.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="silvermane_soldier_appear"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_appear"
+path = "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_appear_soldieraxe_01.wav"
+volume_db = 6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_appear_soldieraxe_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_soldier_cast"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_cast"
+path = "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_soldieraxe_01.wav"
+volume_db = 1.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_soldieraxe_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_soldier_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_cast_heavy"
+path = "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill01_w1_soldier01_04_01.wav"
+volume_db = -1.5
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_soldier_hit"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_hit"
+path = "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_hit_soldieraxe_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_hit_soldieraxe_02.wav", "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_hit_soldieraxe_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_soldier_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_hit_heavy"
+path = "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_hit_soldieraxe_01.wav"
+volume_db = -1.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_hit_soldieraxe_02.wav", "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_skill_01_hit_soldieraxe_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_soldier_die"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_die"
+path = "res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_die_soldieraxe_01.wav"
+volume_db = 2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_soldier/Ev_sfx_monster_die_soldieraxe_02.wav"])
+layers = Array[StringName]([&"silvermane_soldier_vo_die"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="silvermane_soldier_vo_die"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_vo_die"
+path = "res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_die_w1_soldier01_00_01.wav"
+volume_db = -1.0
+pitch_random = 0.0
+priority = 4
+bus = &"Voice"
+
+[sub_resource type="Resource" id="silvermane_soldier_hurt"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_hurt"
+path = "res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_hit_light_w1_soldier01_04_01.wav"
+volume_db = 2.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_hit_light_w1_soldier01_04_02.wav", "res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_hit_light_w1_soldier01_04_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="silvermane_soldier_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_hurt_heavy"
+path = "res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_hit_heavy_w1_soldier01_04_01.wav"
+volume_db = 2.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_hit_heavy_w1_soldier01_04_02.wav", "res://assets/audio/silvermane_soldier/voice/Ev_vo_monster_hit_heavy_w1_soldier01_04_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="silvermane_gunner_appear"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_appear"
+path = "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_appear_soldiergun_01.wav"
+volume_db = 6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_appear_soldiergun_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_gunner_cast"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_cast"
+path = "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_soldiergun_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_soldiergun_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_gunner_hit"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_hit"
+path = "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_hit_soldiergun_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_hit_soldiergun_02.wav", "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_hit_soldiergun_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_gunner_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_hit_heavy"
+path = "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_hit_soldiergun_04.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_hit_soldiergun_05.wav", "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_skill_01_hit_soldiergun_06.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="silvermane_gunner_die"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_die"
+path = "res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_die_soldiergun_01.wav"
+volume_db = 6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/silvermane_gunner/Ev_sfx_monster_die_soldiergun_02.wav"])
+layers = Array[StringName]([&"silvermane_gunner_vo_die"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="silvermane_gunner_vo_die"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_vo_die"
+path = "res://assets/audio/silvermane_gunner/voice/Ev_vo_monster_die_w1_soldier03_00_01.wav"
+volume_db = 0.5
+pitch_random = 0.0
+priority = 4
+bus = &"Voice"
+
+[sub_resource type="Resource" id="silvermane_gunner_hurt"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_hurt"
+path = "res://assets/audio/silvermane_gunner/voice/Ev_vo_monster_hit_light_w1_soldier03_00_01.wav"
+volume_db = -2.5
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/silvermane_gunner/voice/Ev_vo_monster_hit_light_w1_soldier03_00_02.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="silvermane_gunner_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_hurt_heavy"
+path = "res://assets/audio/silvermane_gunner/voice/Ev_vo_monster_hit_heavy_w1_soldier03_00_01.wav"
+volume_db = -2.5
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/silvermane_gunner/voice/Ev_vo_monster_hit_heavy_w1_soldier03_00_02.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="automaton_grizzly_appear"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_appear"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_appear_mechabear_01.wav"
+volume_db = -11.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_appear_mechabear_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="automaton_grizzly_cast"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_cast"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_01_mechabear_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_01_mechabear_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="automaton_grizzly_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_cast_heavy"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_02_mechabear_01.wav"
+volume_db = -8.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_02_mechabear_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="automaton_grizzly_cast_special"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_cast_special"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_03_mechabear_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_03_mechabear_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="automaton_grizzly_hit"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_hit"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_01_hit_mechabear_01.wav"
+volume_db = -6.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_01_hit_mechabear_02.wav", "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_01_hit_mechabear_03.wav", "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_01_hit_mechabear_04.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="automaton_grizzly_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_hit_heavy"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_03_hit_mechabear_01.wav"
+volume_db = -2.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_skill_03_hit_mechabear_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="automaton_grizzly_die"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_die"
+path = "res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_die_mechabear_01.wav"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/automaton_grizzly/Ev_sfx_monster_die_mechabear_02.wav"])
+
+[sub_resource type="Resource" id="automaton_grizzly_hurt"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_hurt"
+path = "res://assets/audio/automaton_grizzly/voice/Ev_vo_monster_hit_light_mechabear_01.wav"
+volume_db = -11.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/automaton_grizzly/voice/Ev_vo_monster_hit_light_mechabear_02.wav", "res://assets/audio/automaton_grizzly/voice/Ev_vo_monster_hit_light_mechabear_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="automaton_grizzly_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_hurt_heavy"
+path = "res://assets/audio/automaton_grizzly/voice/Ev_vo_monster_hit_heavy_mechabear_01.wav"
+volume_db = -7.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/automaton_grizzly/voice/Ev_vo_monster_hit_heavy_mechabear_02.wav", "res://assets/audio/automaton_grizzly/voice/Ev_vo_monster_hit_heavy_mechabear_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
 [sub_resource type="Resource" id="e_level_up"]
 script = ExtResource("2_ent")
 key = &"level_up"
@@ -1282,7 +1629,7 @@ muffled_cutoff_hz = 700.0
 hero_theme_fade_in = 1.0
 hero_theme_fade_out = 1.0
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e_layer_hit_light"), SubResource("e_layer_swing"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("theme_emiya"), SubResource("boss_arrive"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("layer_lattice_suck"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("e_ui_select"), SubResource("e_ui_tick"), SubResource("e_ui_denied"), SubResource("e_ult_ready"), SubResource("ui_open"), SubResource("ui_screen"), SubResource("ui_confirm_tail"), SubResource("e_fr_appear"), SubResource("e_fr_cast_wheel"), SubResource("e_fr_hit_slam"), SubResource("e_fr_swoop"), SubResource("e_fr_vo_basic"), SubResource("e_fr_vo_light"), SubResource("e_fr_vo_heavy"), SubResource("e_fr_drop_fall"), SubResource("e_fr_drop_bass"), SubResource("e_fr_vo_drop"), SubResource("e_fr_vo_special"), SubResource("e_fr_vo_ult"), SubResource("e_fr_vo_entrance"), SubResource("e_fr_vo_phase"), SubResource("e_fr_vo_break"), SubResource("e_fr_vo_die"), SubResource("e_fr_vo_hurt"), SubResource("e_fr_vo_hurt_heavy"), SubResource("e_level_up"), SubResource("e_run_reward"), SubResource("e_map_arrive"), SubResource("e_run_rest"), SubResource("e_run_won"), SubResource("e_run_lost")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e_layer_hit_light"), SubResource("e_layer_swing"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("theme_emiya"), SubResource("boss_arrive"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("layer_lattice_suck"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("e_ui_select"), SubResource("e_ui_tick"), SubResource("e_ui_denied"), SubResource("e_ult_ready"), SubResource("ui_open"), SubResource("ui_screen"), SubResource("ui_confirm_tail"), SubResource("e_fr_appear"), SubResource("e_fr_cast_wheel"), SubResource("e_fr_hit_slam"), SubResource("e_fr_swoop"), SubResource("e_fr_vo_basic"), SubResource("e_fr_vo_light"), SubResource("e_fr_vo_heavy"), SubResource("e_fr_drop_fall"), SubResource("e_fr_drop_bass"), SubResource("e_fr_vo_drop"), SubResource("e_fr_vo_special"), SubResource("e_fr_vo_ult"), SubResource("e_fr_vo_entrance"), SubResource("e_fr_vo_phase"), SubResource("e_fr_vo_break"), SubResource("e_fr_vo_die"), SubResource("e_fr_vo_hurt"), SubResource("e_fr_vo_hurt_heavy"), SubResource("e_level_up"), SubResource("e_run_reward"), SubResource("e_map_arrive"), SubResource("e_run_rest"), SubResource("e_run_won"), SubResource("e_run_lost"), SubResource("cocolia_appear"), SubResource("cocolia_cast"), SubResource("cocolia_cast_heavy"), SubResource("cocolia_cast_special"), SubResource("cocolia_hit"), SubResource("cocolia_hit_heavy"), SubResource("cocolia_die"), SubResource("cocolia_vo_die"), SubResource("cocolia_hurt"), SubResource("cocolia_hurt_heavy"), SubResource("silvermane_soldier_appear"), SubResource("silvermane_soldier_cast"), SubResource("silvermane_soldier_cast_heavy"), SubResource("silvermane_soldier_hit"), SubResource("silvermane_soldier_hit_heavy"), SubResource("silvermane_soldier_die"), SubResource("silvermane_soldier_vo_die"), SubResource("silvermane_soldier_hurt"), SubResource("silvermane_soldier_hurt_heavy"), SubResource("silvermane_gunner_appear"), SubResource("silvermane_gunner_cast"), SubResource("silvermane_gunner_hit"), SubResource("silvermane_gunner_hit_heavy"), SubResource("silvermane_gunner_die"), SubResource("silvermane_gunner_vo_die"), SubResource("silvermane_gunner_hurt"), SubResource("silvermane_gunner_hurt_heavy"), SubResource("automaton_grizzly_appear"), SubResource("automaton_grizzly_cast"), SubResource("automaton_grizzly_cast_heavy"), SubResource("automaton_grizzly_cast_special"), SubResource("automaton_grizzly_hit"), SubResource("automaton_grizzly_hit_heavy"), SubResource("automaton_grizzly_die"), SubResource("automaton_grizzly_hurt"), SubResource("automaton_grizzly_hurt_heavy")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",

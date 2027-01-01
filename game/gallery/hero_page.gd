@@ -241,8 +241,14 @@ func _build_portraits() -> void:
 		_top.remove_child(child)
 		child.queue_free()
 	_portraits.clear()
+	# all in one row inside the window: the more heroes, the smaller each one (the design width is the narrowest canvas)
+	var count := _heroes.size()
+	var room: float = float(ProjectSettings.get_setting("display/window/size/viewport_width")) - _config.portrait_clear * 2.0  # tune-ok: both ends
+	var side := minf(_config.portrait_side, floorf((room - _config.portrait_gap * (count - 1)) / count))
 	for who in _heroes:
 		var portrait := Portrait.new(who)
+		portrait.custom_minimum_size = Vector2.ONE * side
+		portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # stays round when smaller than the row
 		portrait.chosen = who == hero
 		_top.add_child(portrait)
 		_portraits.append(portrait)

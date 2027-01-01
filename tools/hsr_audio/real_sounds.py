@@ -306,7 +306,7 @@ def main():
     done = sum(c[2] for c in counts)
     head = ["# Real sounds in place of the fake ones", "",
             "Made by `tools/hsr_audio/real_sounds.py` (edit the list there, not this file).",
-            "A \"fake\" sound is one built by a script (`tools/make_*_sounds.py`, `pipeline/jotaro/make_sounds.py`) or a",
+            "A \"fake\" sound is one built by a script (the project's own sound generator scripts) or a",
             "free stock beep from `sfx/kenney/`. The entries are the sound list in `content/audio/audio.tres`.",
             "Wiring them in is a separate job (queue item S2); nothing in the game plays them yet.", "",
             "The Star Rail picks were made mostly from the game's own event names and lengths, the Naruto, JoJo and",
