@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/silwolf/silwolf_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/silwolf_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/silwolf_weapon/silwolf_weapon.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/silwolf_toon.tres" id="toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"silwolf_default"
+display_name = "Silver Wolf (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_Skill03_Ready"
+anim_hit = &"imported/Ani_Hit_L"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Skill01_Ready",
+&"ready": &"imported/Ani_Skill01_Ready",
+&"light_hit": &"imported/Ani_Hit_L",
+&"heavy_hit": &"imported/Ani_Hit_H",
+&"stagger_start": &"imported/Ani_State_Stun",
+&"stagger_loop": &"imported/Ani_State_Stun_Loop",
+&"stagger_recover": &"imported/Ani_State_Stun_Recover",
+&"revive": &"imported/Ani_Revive",
+&"victory": &"imported/Ani_TeamStandBy"
+}
+recover_clips = {
+&"imported/Ani_Skill02": &"imported/Ani_Skill02_Success"
+}
+move_anims = {
+&"silwolf_basic": [&"imported/Ani_Skill01"],
+&"silwolf_light": [&"imported/Ani_MazeAttack01"],
+&"silwolf_heavy": [&"imported/Ani_Skill02"],
+&"silwolf_ultimate": [&"imported/Ani_Skill03_Ready"],
+&"silwolf_assist": [&"imported/Ani_MazeSkill01"],
+&"silwolf_signature": [&"imported/Ani_Skill02"],
+&"silwolf_support": [&"imported/Ani_Skill01_Ready"]
+}
+skirt_physics = ExtResource("cloth")
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(-0.0042, 0.0537, 0.0621)
+weapon_rotation_degrees = Vector3(-0.1371, 0.1044, -74.5971)
+toon_preset = ExtResource("toon")

@@ -1,0 +1,223 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-31 21:49:20",
+      "seconds": 690.7,
+      "outputs": [
+        "inbox/silwolf/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/silwolf/avatar_00",
+        "2 model files, 18 textures, 24 battle clips, 110 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-31 22:27:27",
+      "seconds": 73.7,
+      "outputs": [
+        "pipeline/silwolf/work/inspect.json",
+        "pipeline/silwolf/work/silwolf_rigged.glb",
+        "pipeline/silwolf/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "232 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/silwolf/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-31 23:03:26",
+      "seconds": 0.9,
+      "outputs": [
+        "pipeline/silwolf/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-17/pipeline/silwolf/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 23:03:27",
+      "seconds": 0.8,
+      "outputs": [
+        "pipeline/silwolf/work/silwolf_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Silwolf_00_Body_Color_A_L.png",
+        "Face <- Avatar_Silwolf_00_Face_Color.png",
+        "Face_Mask <- Avatar_Silwolf_00_Face_Color.png",
+        "Hair <- Avatar_Silwolf_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/silwolf/work/silwolf_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-31 23:10:26",
+      "seconds": 418.6,
+      "outputs": [
+        "assets/characters/silwolf/silwolf.glb",
+        "assets/characters/silwolf/silwolf_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0147 m -> 1.47 m",
+        "height 1.467 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 23:34:37",
+      "seconds": 1451.6,
+      "outputs": [
+        "pipeline/silwolf/cloth.json",
+        "content/presentation/silwolf_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/silwolf/cloth.json: skirt 2, belts 4, hair 12, cloak 4",
+        "content/presentation/silwolf_cloth.tres written; 67 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2027-01-01 02:39:09",
+      "seconds": 535.0,
+      "outputs": [
+        "assets/characters/silwolf/silwolf_imported.res",
+        "pipeline/silwolf/clip_guess.json"
+      ],
+      "notes": [
+        "24 clips in assets/characters/silwolf/silwolf_imported.res, 6 loop",
+        "kept the hand values of: trim (the guesses are in pipeline/silwolf/clip_guess.json)",
+        "guess: 5 clips in place (the battle moves the hero): Ani_MazeAttack01, Ani_MazeSkill01, Ani_Skill01, Ani_Skill02_Success, Ani_Skill03",
+        "guess: 3 with a start trim, a cut or a long action to trim: Ani_MazeAttack01 0.05,4.48, Ani_Skill01 0.92,3.88, Ani_Skill03 2.65,6.17",
+        "QA of the import, as port_pack.sh counts it: 24 clips: 9 PASS, 10 WARN, 5 FAIL"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2027-01-01 01:20:43",
+      "seconds": 1.4,
+      "outputs": [
+        "content/skins/silwolf_default.tres"
+      ],
+      "notes": [
+        "wrote content/skins/silwolf_default.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "9 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Failed, Ani_Skill02_Ready_Loop, Ani_Skill02_Success, Ani_Skill02toSkill01, Ani_Skill03_Ready",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2027-01-01 01:36:20",
+      "seconds": 937.2,
+      "outputs": [
+        "assets/weapons/silwolf_weapon/silwolf_weapon.tscn",
+        "content/skins/silwolf_default.tres",
+        "pipeline/silwolf/work/sheets/weapon_idle.png",
+        "pipeline/silwolf/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Weapon: 0.78 m long (axis y), tip out at the thumb side",
+        "grip: offset [-0.004, 0.054, 0.062], rotation [-0.1, 0.1, -74.6] (a first guess: look at the sheets)",
+        "sheet: pipeline/silwolf/work/sheets/weapon_idle.png",
+        "sheet: pipeline/silwolf/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2027-01-01 01:36:46",
+      "seconds": 25.1,
+      "outputs": [
+        "content/presentation/toon/silwolf_toon.tres",
+        "content/skins/silwolf_default.tres"
+      ],
+      "notes": [
+        "face shadow map: W_140_Girl_FaceMap_00.png",
+        "linked toon_preset in content/skins/silwolf_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2027-01-01 01:39:33",
+      "seconds": 167.4,
+      "outputs": [
+        "content/clip_marks/silwolf.tres",
+        "pipeline/silwolf/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 0.083",
+        "light (Ani_MazeAttack01): 2 marks at 0.083, 0.267",
+        "heavy (Ani_Skill02): 3 marks at 0.717, 1.000, 1.383",
+        "ultimate (Ani_Skill03): 2 marks at 1.400, 2.117",
+        "assist (Ani_MazeSkill01): 1 marks at 0.067",
+        "guess: heavy (Ani_Skill02) at 0.717 s scores 0.13, under 0.50: a guess",
+        "guess: heavy (Ani_Skill02) at 1.383 s scores 0.49, under 0.50: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2027-01-01 01:39:33",
+      "seconds": 0.3,
+      "outputs": [
+        "content/characters/silwolf.tres"
+      ],
+      "notes": [
+        "content/characters/silwolf.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 01:40:30",
+      "seconds": 56.5,
+      "outputs": [
+        "content/body_profiles/silwolf.tres"
+      ],
+      "notes": [
+        "body profile written: | silwolf | 1.384 | 0.759 | 0.759 | 0.087 | 0.673 | 0.371 | 0.113 | 0.166 | 0.115 | 0.349 | 0.277 | slim |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2027-01-01 01:40:38",
+      "seconds": 8.1,
+      "outputs": [
+        "pipeline/silwolf/clips_all.md",
+        "content/presentation/camera/tracks/hsr/silwolf_skill03.tres"
+      ],
+      "notes": [
+        "110 exported files listed, 1 camera tracks"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2027-01-01 01:58:41",
+      "seconds": 1082.6,
+      "outputs": [
+        "pipeline/silwolf/work/hsr_report.md",
+        "pipeline/silwolf/work/hsr_check.json",
+        "pipeline/silwolf/work/sheets/StandBy.png",
+        "pipeline/silwolf/work/sheets/Hit_L.png",
+        "pipeline/silwolf/work/sheets/Skill01.png",
+        "pipeline/silwolf/work/sheets/Skill02.png",
+        "pipeline/silwolf/work/sheets/Skill03.png",
+        "pipeline/silwolf/work/sheets/Die.png"
+      ],
+      "notes": [
+        "ready check: 2 FAIL, 14 WARN, 4 PASS",
+        "motion meter: basic PASSED (0 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate PASSED (0 of 5 measures faulted)",
+        "tools/verify.sh: SKIPPED",
+        "report: pipeline/silwolf/work/hsr_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/silwolf/silwolf_imported.res",
+    "toon_preset": "content/presentation/toon/silwolf_toon.tres",
+    "marks_file": "content/clip_marks/silwolf.tres"
+  }
+}
