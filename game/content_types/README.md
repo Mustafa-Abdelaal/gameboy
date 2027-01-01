@@ -29,7 +29,7 @@ New kinds of effects are new `EffectData` subclasses that override `apply()` and
 Moves just list them; no existing code changes.
 
 **Statuses** (ticket 11, ADR 0002): `StatusEffect` (extends `EffectData`; id, name, good, duration,
-max_stacks, needs_damage) has four subclasses: `StatChangeEffect`, `DamageOverTimeEffect`,
+max_stacks (0 = no limit), needs_damage) has four subclasses: `StatChangeEffect`, `DamageOverTimeEffect`,
 `ShieldEffect`, `TauntEffect`. Status files live in `content/statuses/`; a move lists one like any
 effect. On a unit they are `ActiveStatus` objects in `Combatant.statuses`. `EffectContext.apply_status`
 puts them on; `BattleSim` ticks damage over time at the start of a unit's turn and counts durations

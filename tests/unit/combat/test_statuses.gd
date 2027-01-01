@@ -170,3 +170,15 @@ func test_defeat_and_a_new_wave_clear_statuses() -> void:
 	var next := BattleSim.new([], [F.enemy(&"e2")], F.balance(), 2)
 	next.adopt_party([keeper] as Array[Combatant])
 	assert_int(keeper.statuses.size()).is_equal(0)
+
+
+func test_zero_max_stacks_never_stops() -> void:
+	var sim := BattleSim.new([F.hero(&"h", 1000, 200, 50, 200)], [F.enemy(&"e")], F.balance(), 1)
+	var up := _attack_up(0.1, &"no_limit")
+	up.max_stacks = 0
+	assert_array(up.validate()).is_empty()
+	for i in 150:
+		_cast(sim, sim.party[0], up)
+	assert_int(sim.party[0].statuses[0].stacks).is_equal(150)
+	up.max_stacks = -1
+	assert_array(up.validate()).is_not_empty()
