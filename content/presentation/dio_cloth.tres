@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"l belt02", "gravity": 0.3, "radius": 0.0213, "root": &"l belt01", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l belt04", "gravity": 0.3, "radius": 0.0213, "root": &"l belt03", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r belt02", "gravity": 0.3, "radius": 0.0213, "root": &"r belt01", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r belt04", "gravity": 0.3, "radius": 0.0213, "root": &"r belt03", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"hair01 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair02 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair02", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair03 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair03", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair04 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair04", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair05 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair05", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair06 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair06", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair07 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair07", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair08 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair08", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair09 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair09", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair10 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair10", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair11 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair11", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair12 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair12", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair13 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair13", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair14 d", "gravity": 0.3, "radius": 0.0128, "root": &"hair14", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair16", "gravity": 0.3, "radius": 0.0128, "root": &"hair15", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"l cloth01 d", "gravity": 0.3, "radius": 0.0213, "root": &"l cloth01", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l cloth02 d", "gravity": 0.3, "radius": 0.0213, "root": &"l cloth02", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l cloth03 d", "gravity": 0.3, "radius": 0.0213, "root": &"l cloth03", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r cloth01 d", "gravity": 0.3, "radius": 0.0213, "root": &"r cloth01", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r cloth02 d", "gravity": 0.3, "radius": 0.0213, "root": &"r cloth02", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r cloth03 d", "gravity": 0.3, "radius": 0.0213, "root": &"r cloth03", "stiffness": 0.6
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.05
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.349, "offset": Vector3(0, 0.0617, 0), "radius": 0.0873
+}, {
+"bone": &"Spine", "height": 0.349, "offset": Vector3(0, 0.05, 0), "radius": 0.1
+}, {
+"bone": &"LeftUpperLeg", "height": 0.56, "offset": Vector3(0, 0.249, 0), "radius": 0.0809
+}, {
+"bone": &"RightUpperLeg", "height": 0.56, "offset": Vector3(0, 0.249, 0), "radius": 0.0809
+}, {
+"bone": &"LeftUpperArm", "height": 0.349, "offset": Vector3(0, 0.144, 0), "radius": 0.0564
+}, {
+"bone": &"RightUpperArm", "height": 0.349, "offset": Vector3(0, 0.144, 0), "radius": 0.0564
+}, {
+"bone": &"Head", "height": 0.249, "offset": Vector3(0, 0.125, 0.0372), "radius": 0.0681
+}])

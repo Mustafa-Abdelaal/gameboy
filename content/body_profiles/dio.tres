@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_y7yoa"]
+
+[resource]
+script = ExtResource("1_y7yoa")
+id = &"dio"
+model_scene = "res://assets/characters/dio/dio_model.tscn"
+height = 1.734
+hips_height = 1.077
+hip_joint_height = 1.077
+ankle_height = 0.135
+leg_length = 0.947
+arm_length = 0.5690000000000001
+hand_length = 0.182
+shoulder_width = 0.401
+hip_width = 0.233
+torso_length = 0.524
+head_height = 0.135
+floor_offset = -0.01
+body_type = &"broad"

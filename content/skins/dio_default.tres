@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/dio/dio_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/dio_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/dio_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/companions/the_world.tres" id="stand"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/dio_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/dio_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/dio_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/dio_ultimate.tres" id="tl_ultimate"]
+
+[resource]
+script = ExtResource("script")
+id = &"dio_default"
+display_name = "DIO (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"dio_basic": [&"imported/Basic"],
+&"dio_light": [&"imported/Light"],
+&"dio_heavy": [&"imported/Heavy"],
+&"dio_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+skirt_physics = ExtResource("cloth")
+companion = ExtResource("stand")
+timelines = {
+&"dio_basic": ExtResource("tl_basic"),
+&"dio_light": ExtResource("tl_light"),
+&"dio_heavy": ExtResource("tl_heavy"),
+&"dio_ultimate": ExtResource("tl_ultimate")
+}
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}
