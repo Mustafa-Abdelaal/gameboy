@@ -3,18 +3,20 @@
 # .tres file under content/ (see CLAUDE.md), so the owner can rebalance by
 # editing data only.
 #
-# Scans the .gd files in game/combat/, game/content_types/ and game/battle/
-# (the battle scene's presentation code) for number
+# Scans the .gd files in game/combat/, game/content_types/, game/battle/
+# (the battle scene's presentation code), game/run/ (the run's rules) and
+# game/meta/ (account-wide data) for number
 # literals other than 0, 1, 0.0 and 1.0 (-1 counts as 1, the minus is an
 # operator). Text inside "..." or '...' strings and after # comments is ignored.
-# A line ending with the comment "# tune-ok" is skipped: use it only for numbers
+# A line ending with the comment "# tune-ok" or "# tune-ok: why" is skipped: use it only for numbers
 # that are not gameplay (an array index, a UI count).
 #
 # In game/battle/ it also flags named colors such as Color.BLACK: look colors
 # belong in battle_presentation.tres. Color.TRANSPARENT is allowed (it means
 # "no color", e.g. a hidden ring), and so is any line ending with "# tune-ok".
 #
-# Usage: tools/check_magic_numbers.sh [folder ...]   (default: the three above)
+# Usage: tools/check_magic_numbers.sh [folder ...]   (default: the five above).
+# game/run_ui/ (the run's screens) is not covered yet.
 # Layout numbers (sizes, margins, font sizes) belong in the .tscn files; tweakable
 # presentation numbers in content/presentation/battle_presentation.tres.
 set -uo pipefail
@@ -24,7 +26,7 @@ cd "$ROOT" || exit 1
 if [[ $# -gt 0 ]]; then
   DIRS=("$@")
 else
-  DIRS=(game/combat game/content_types game/battle)
+  DIRS=(game/combat game/content_types game/battle game/run game/meta)
 fi
 
 files=()
@@ -39,7 +41,7 @@ if [[ ${#files[@]} -eq 0 ]]; then
 fi
 
 found="$(awk '
-  /#[[:space:]]*tune-ok[[:space:]]*$/ { next }
+  /#[[:space:]]*tune-ok[[:space:]]*(:.*)?$/ { next }
   {
     line = $0
     # Blank out string contents, then drop the comment.
@@ -75,4 +77,4 @@ if [[ -n "$found" ]]; then
   echo "$found"
   exit 1
 fi
-echo "check_magic_numbers: ${#files[@]} files checked, no numbers found"
+echo "check_magic_numbers: ${#files[@]} files checked in ${DIRS[*]}, no numbers found"
