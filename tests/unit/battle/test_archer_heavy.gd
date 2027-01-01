@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## Archer's heavy: one big shot. Its data holds together, he stays as calm as in Star Rail when he lets go (the weight
-## is in the shot and the world, never in his body), and its three hits read as one blow.
+## is in the shot and the world, never in his body), and it is one single big hit.
 
 const CLIP := &"Archer_Heavy_Shot"
 
@@ -37,8 +37,21 @@ func _hit(index: int, amount: int, left: int, crit: bool, move: MoveData) -> Bat
 	return ev
 
 
-func test_the_hits_of_one_blow_show_one_number() -> void:
+func test_the_heavy_is_one_hit_with_the_same_total() -> void:
 	var move := load("res://content/moves/archer_heavy.tres") as MoveData
+	assert_int(move.hit_count()).is_equal(1)
+	assert_float((move.effects[0] as DamageEffect).multiplier).is_equal_approx(1.56, 0.001)
+	assert_int(move.energy_gain).is_equal(28)
+	assert_int(move.skill_point_change).is_equal(-1)
+
+
+## His own heavy is one hit now, so the adding up is tried on a copy split into three.
+func test_the_hits_of_one_blow_show_one_number() -> void:
+	var move := (load("res://content/moves/archer_heavy.tres") as MoveData).duplicate() as MoveData
+	var split := move.effects[0].duplicate() as DamageEffect
+	split.hits = 3
+	var effects: Array[EffectData] = [split]
+	move.effects = effects
 	assert_int(move.hit_count()).is_equal(3)
 	var sum := BlowTotal.new()
 	assert_array(sum.add(_hit(0, 32, 200, false, move))).is_empty()
