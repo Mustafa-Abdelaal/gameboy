@@ -67,6 +67,11 @@ func all_heroes() -> Array[OwnedHero]:
 	return result
 
 
+## True when one more copy of this hero at its rank would merge it into the next rank.
+func can_merge(hero: OwnedHero) -> bool:
+	return hero.rank < _config.max_rank and count_of(hero.data.id, hero.rank) == _config.merge_copies - 1
+
+
 ## How many copies of this character at this rank you own (bench and board).
 func count_of(character_id: StringName, rank: int) -> int:
 	var n := 0
