@@ -346,6 +346,20 @@ func test_the_board_and_the_panel_fit_the_screen() -> void:
 		view.add_child(hub)
 		await _frames(6)
 		_check_layout(hub, run, "%dx%d" % [window.x, window.y])
+		# Then the longest name of any hero in content/, sold in the run or not, and one far past any real name: all the
+		# same run hero under that name, so the faces stay the same.
+		var longest := ""
+		for hero: CharacterData in registry.all_of(&"CharacterData"):
+			if hero.display_name.length() > longest.length():
+				longest = hero.display_name
+		for text: String in [longest, "W".repeat(40)]:  # tune-ok: far past any real name
+			var renamed: CharacterData = config.roster[0].duplicate()
+			renamed.display_name = text
+			for i in run.team.board.slots.size():
+				run.team.board.slots[i] = OwnedHero.make(renamed)
+			hub._board.refresh()
+			await _frames(6)
+			_check_layout(hub, run, "%dx%d %s" % [window.x, window.y, text])
 
 
 func _check_layout(hub: RunTeamHub, run: RunState, at: String) -> void:

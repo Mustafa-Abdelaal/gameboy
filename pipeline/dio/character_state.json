@@ -1,0 +1,105 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2027-01-01 06:49:17",
+      "seconds": 81.6,
+      "outputs": [
+        "pipeline/dio/work/inspect.json",
+        "pipeline/dio/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/dio/source/dio.glb",
+        "verdict already_rigged; 210 bones, height 1.76 m; textures: 1",
+        "warning: 4 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 4 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.62 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/dio/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 06:49:18",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/dio/work/dio_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/dio/bonemap.json",
+        "210 bones, 14 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 06:51:26",
+      "seconds": 128.1,
+      "outputs": [
+        "content/presentation/toon/dio_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh dio compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 06:57:56",
+      "seconds": 390.5,
+      "outputs": [
+        "assets/characters/dio/dio.glb",
+        "assets/characters/dio/dio_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 06:57:59",
+      "seconds": 0.2,
+      "outputs": [],
+      "notes": [
+        "14 of 14 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 07:03:46",
+      "seconds": 347.2,
+      "outputs": [
+        "content/skins/dio_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 07:05:50",
+      "seconds": 122.7,
+      "outputs": [
+        "content/body_profiles/dio.tres"
+      ],
+      "notes": [
+        "body profile written: | dio | 1.734 | 1.077 | 1.077 | 0.135 | 0.947 | 0.569 | 0.182 | 0.401 | 0.233 | 0.524 | 0.135 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 07:10:14",
+      "seconds": 262.7,
+      "outputs": [
+        "pipeline/dio/cloth.json",
+        "content/presentation/dio_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: belts: l belt01, l belt03, r belt01, r belt03; hair: hair01, hair02, hair03, hair04, hair05, hair06, hair07, hair08, hair09, hair10, hair11, hair12, hair13, hair14, hair15; cloak: l cloth01, l cloth02, l cloth03, r cloth01, r cloth02, r cloth03",
+        "content/presentation/dio_cloth.tres written and linked in the skin"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/dio/source/dio.glb"
+  }
+}

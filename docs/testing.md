@@ -38,6 +38,9 @@ character off screen or text overlapping. Visual changes need one visual-qa stil
   A failure in one file does not stop the others. A name that doesn't exist stops the call before it starts (exit code 2).
   A Linux path inside the project is turned into a `res://` path (Godot's name for a path inside the project). If zero tests ran, the call
   fails (exit code 3).
+- **Quick run:** `tools/test.sh --fast` runs every test file except those in `tools/test_slow.txt`, in one Godot process;
+  `VERIFY_TIER=fast tools/verify.sh` is the full check with this list as its test step. It does not replace the full run.
+  The list names the slow files, not the quick ones, so that a new test is never left out just because nobody listed it.
 - Balance simulator (headless, not in verify.sh): `tools/balance_sim.sh --mode=endless|run --runs=N --seed=S [--difficulty=short] [--max-waves=30]` plays many bot battles and prints win/wave stats.
 
 ## Running the tests in parts

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/dio_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/dio_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/dio_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/dio_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/dio_ultimate.tres" id="ultimate"]
+
+[resource]
+script = ExtResource("script")
+id = &"dio"
+weapon_class = &"sword"
+display_name = "DIO"
+description = "A vampire who fights beside his Stand, The World: he drinks blood, throws knives and stops time."
+elements = Array[StringName]([&"dark", &"cosmic"])
+combat_class = &"avenger"
+combat_type = &"physical"
+tags = Array[StringName]([&"stand_user"])
+pending_roster = true
+max_hp = 950
+attack = 150
+defense = 55
+speed = 102
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

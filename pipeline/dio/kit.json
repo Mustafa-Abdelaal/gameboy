@@ -1,0 +1,4 @@
+{
+  "moves": {"basic": {"hits": 1}, "light": {"hits": 5}, "heavy": {"hits": 1}, "ultimate": {"hits": 1}},
+  "marks": {"basic": [0.17], "light": [0.75, 0.95, 1.15, 1.35, 1.65], "heavy": [0.93], "ultimate": [1.4]}
+}

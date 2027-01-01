@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Resource" path="res://content/statuses/jolyne_string.tres" id="st"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("damage_effect")
+multiplier = 1.5
+hits = 1
+target = 0
+timing = 0
+
+[resource]
+script = ExtResource("move_data")
+id = &"jolyne_heavy"
+display_name = "I Gotcha Now!"
+short_name = "Gotcha"
+description = "String wraps one enemy and Stone Free punches: the enemy is slowed for 2 turns."
+kind = 2
+skill_point_change = -1
+energy_gain = 29
+energy_cost = 0
+pick = 1
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("st")])

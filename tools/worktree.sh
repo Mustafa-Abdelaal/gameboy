@@ -19,6 +19,8 @@ what="${1:-}"; name="${2:-}"
 dest="$BASE/$name"; branch="work/$name"
 link_inbox() {
   mkdir -p "$dest/inbox"; [ -f "$MAIN/inbox/.gdignore" ] && cp "$MAIN/inbox/.gdignore" "$dest/inbox/"
+  # reports/ holds thousands of pictures for people; without this marker Godot imports every one of them.
+  mkdir -p "$dest/reports"; : > "$dest/reports/.gdignore"
   for f in "$MAIN"/inbox/*; do [ -e "$dest/inbox/$(basename "$f")" ] || ln -s "$f" "$dest/inbox/$(basename "$f")"; done
 }
 saved() { [ -z "$(git -C "$dest" status --porcelain)" ] || { echo "PROBLEM: $dest has unsaved changes; commit them first"; exit 1; }; }

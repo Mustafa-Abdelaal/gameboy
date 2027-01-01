@@ -323,7 +323,9 @@ func _make_tag(hero: OwnedHero) -> PanelContainer:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_constant_override("separation", 0)  # tune-ok: look only
 	tag.add_child(box)
-	box.add_child(_tag_text(hero.data.display_name, Color.WHITE))
+	var title := _tag_text(hero.data.display_name, Color.WHITE)
+	box.add_child(title)
+	tag.set_meta("title", title)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -334,6 +336,31 @@ func _make_tag(hero: OwnedHero) -> PanelContainer:
 	if can_merge(_state, hero):
 		row.add_child(picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color))
 	return tag
+
+
+## Keeps a tag no wider than the room to the next tile: a long name gets smaller letters, then ends in "…".
+func _fit_name(index: int) -> void:
+	var tag := _tags[index]
+	if not tag.has_meta("title"):
+		return
+	var title: Label = tag.get_meta("title")
+	var at := _tile_pos[index] + Vector3(0.0, 0.0, _cfg.tile_depth / 2.0 + _cfg.tag_front_offset)
+	if _state.team.board.zone_of(index) == Board.Zone.FRONT:
+		at = _tile_pos[index] + Vector3.UP * _views[index]["top"]
+	var step := Vector3.RIGHT * (_cfg.tile_size + _cfg.tile_gap) / 2.0
+	var room := _camera.unproject_position(at + step).x - _camera.unproject_position(at - step).x
+	var plate := tag.get_theme_stylebox("panel")
+	room = floorf(room - plate.get_margin(SIDE_LEFT) - plate.get_margin(SIDE_RIGHT) - 4.0)  # tune-ok: air between tags
+	var font := title.get_theme_font("font")
+	var size := _cfg.tag_font_size
+	var width := font.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	while width > room and size > 14:  # tune-ok: the smallest letters that still read
+		size -= 1
+		width = font.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	title.add_theme_font_size_override("font_size", size)
+	# The label takes this width and no more: left to itself it can keep the width it had at the bigger size.
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.custom_minimum_size.x = minf(ceilf(width) + 2.0, room)  # tune-ok: rounding
 
 
 func _tag_text(text: String, color: Color) -> Label:
@@ -470,6 +497,7 @@ func _layout_overlay() -> void:
 		_proxies[i].size = rect.size
 	for i in _tags.size():
 		var tag := _tags[i]
+		_fit_name(i)
 		tag.reset_size()
 		if board.zone_of(i) == Board.Zone.FRONT and _views[i] != null:
 			# Above the head, so it never lies over the faces of the row in front of it.
