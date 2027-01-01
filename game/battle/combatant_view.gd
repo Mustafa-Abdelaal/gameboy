@@ -1145,7 +1145,7 @@ func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, m
 		_face.on_moment(&"ultimate" if ultimate else &"attack")
 	var clip := _play_attack_clip(ultimate, move_id, hit_index, move)
 	_swing_clip = String(clip)
-	_once_clip = String(clip) if clip != &"" and _anim.get_animation(clip).loop_mode != Animation.LOOP_NONE else ""
+	_once_clip = String(clip) if clip != &"" and _anim.has_animation(clip) and _anim.get_animation(clip).loop_mode != Animation.LOOP_NONE else ""
 	_ultimate_clip = String(clip) if ultimate else ""
 	if ultimate:
 		_release_look()
