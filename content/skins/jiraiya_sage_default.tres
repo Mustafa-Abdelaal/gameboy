@@ -13,6 +13,7 @@ id = &"jiraiya_sage_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.42, 0.57, 0.18, 0.17)
 display_name = "Jiraiya Sage (Default)"
+recipe_palette = &"fire"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

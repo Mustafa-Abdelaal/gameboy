@@ -36,6 +36,11 @@ var thing_config: PropCueConfig
 var lighting: LightingDirector
 ## Ready-made effects look the same every time (the test bench).
 var repeatable := false
+## How fast ready-made effects run up to the blow: 0.5 = in half the time, still ending on it. What starts on the blow or
+## after it keeps its own time.
+var windup_pace := 1.0
+## Plays one schedule and frees itself once that is over and nothing of it lies on the floor any more.
+var one_off := false
 
 var _schedule: FxSchedule
 var _t := 0.0
@@ -163,6 +168,8 @@ func _process(delta: float) -> void:
 			_remove(_lying[i]["holder"])
 			_lying.remove_at(i)
 	if _schedule == null:
+		if one_off and _lying.is_empty():
+			queue_free()
 		return
 	if skipped.is_valid() and skipped.call():
 		stop()
@@ -271,7 +278,11 @@ func _resolve(e: FxScheduleEntry, contact_in: float) -> FxScheduleEntry:
 	var tall := _height(_target, picks)
 	var out := FxScheduleEntry.new()
 	var life := 1.0 if preset.keeps_time() else weight.y
-	out.start = maxf(contact_in + picks.offset_of(e.at, preset.lead_frames), 0.0)
+	var offset := picks.offset_of(e.at, preset.lead_frames)
+	if offset < 0.0:
+		offset *= windup_pace
+		life *= windup_pace
+	out.start = maxf(contact_in + offset, 0.0)
 	var chest := Vector3.UP * tall * picks.chest_share
 	var place: FxPreset.Place = FxPreset.PLACES.get(e.on, preset.place)
 	var rides := false

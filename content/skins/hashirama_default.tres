@@ -11,6 +11,7 @@
 script = ExtResource("script")
 id = &"hashirama_default"
 display_name = "Hashirama (Default)"
+recipe_palette = &"teal"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

@@ -40,6 +40,9 @@ extends Resource
 @export var strike_max_rate: float
 ## Frames the clip plays on after a blow before it jumps ahead to the next one.
 @export var follow_through_frames: int
+## A move on this sheet also plays the ready-made effects of its kind (WeightRecipes): energy loads, lets go, hits and
+## settles. For the shared sheets; a sheet with an `fx_schedule` cue brings its own effects and can't have both.
+@export var weight_recipe: bool
 @export var beats: Array[TimelineBeat] = []
 @export var cues: Array[TimelineCue] = []
 
@@ -50,6 +53,11 @@ func beat(beat_name: StringName) -> TimelineBeat:
 		if b != null and b.name == beat_name:
 			return b
 	return null
+
+
+## True when this sheet starts effects of its own (an `fx_schedule` cue).
+func has_schedule() -> bool:
+	return cues.any(func(c: TimelineCue) -> bool: return c != null and c.kind == &"fx_schedule")
 
 
 ## Length of the beat called `beat_name` in seconds, or `fallback` when there is none.
@@ -80,6 +88,8 @@ static func in_order(list: Array[TimelineCue]) -> Array[TimelineCue]:
 ## Errors, one sentence each. Unknown cue kinds are not errors (see `warnings`).
 func validate() -> PackedStringArray:
 	var out := PackedStringArray()
+	if weight_recipe and has_schedule():
+		out.append("weight_recipe is on, but an fx_schedule cue brings this sheet's own effects: choose one")
 	if fps <= 0:
 		out.append("fps must be above 0")
 	if fit_clip and (windup_rate < 0.0 or strike_max_rate <= 0.0 or follow_through_frames < 0 or hits_in_turn):

@@ -13,6 +13,7 @@ id = &"naruto_last_default"
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.2, 0.2, 0.6, 0.55)
 display_name = "Naruto (The Last) (Default)"
+recipe_palette = &"light"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

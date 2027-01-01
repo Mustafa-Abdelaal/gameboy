@@ -13,6 +13,7 @@
 script = ExtResource("script")
 id = &"gilgamesh_default"
 display_name = "Gilgamesh (Default)"
+recipe_palette = &"light"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.4, 0.49, 0.2, 0.21)
 model_scene = ExtResource("m")

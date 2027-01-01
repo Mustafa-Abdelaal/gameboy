@@ -10,6 +10,7 @@
 script = ExtResource("script")
 id = &"kurama_default"
 display_name = "Kurama (Default)"
+recipe_palette = &"fire"
 placeholder_color = Color(1, 0.72, 0.12, 1)
 model_scene = ExtResource("model")
 model_scale = 1.0

@@ -15,6 +15,7 @@ id = &"jingliu_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.37, 0.5, 0.23, 0.21)
 display_name = "Jingliu (Default)"
+recipe_palette = &"azure"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"

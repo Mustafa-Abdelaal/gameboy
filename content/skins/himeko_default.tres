@@ -12,6 +12,7 @@ id = &"himeko_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.41, 0.52, 0.22, 0.2)
 display_name = "Himeko (Default)"
+recipe_palette = &"fire"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
