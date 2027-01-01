@@ -7,8 +7,7 @@ var config: RunConfig
 
 
 func before_test() -> void:
-	registry = ContentRegistry.new()
-	registry.load_all()
+	registry = Content.registry
 	config = registry.run_config()
 
 

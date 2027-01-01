@@ -27,6 +27,7 @@ func _build() -> void:
 	next.name = "Continue"
 	next.pressed.connect(_on_continue)
 	_root.add_child(next)
+	_root.add_child(KeyHints.centred("Space  choose      Esc  continue", "A  choose      B  continue"))
 	(visit if visit != null else next).grab_focus()
 	UiFx.stagger(_root)
 

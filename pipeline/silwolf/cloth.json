@@ -1,0 +1,119 @@
+{
+  "about": "Proposed by tools/pipeline/cloth_propose.py from content/clip_marks/hsr_guess_limits.tres (chains of the families skirt, belts, hair, cloak, numbers scaled by height 1.47 m over 1.85 m). Read by tools/pipeline/cloth_setup.py. Edit by hand freely: an existing file is never rewritten.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "skirt",
+      "roots": "^(SkirtB0_JNT|SkirtA1_JNT)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0182
+    },
+    {
+      "name": "belts",
+      "roots": "^(BeltLongA0_JNT|BeltFront1_JNT|BeltB1_JNT|BeltD1_JNT)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0158
+    },
+    {
+      "name": "hair",
+      "roots": "^(HairBack1_JNT|HairFA1_JNT|HairFB1_JNT|HairFC1_JNT|HairLA1_JNT|HairLB1_JNT|HairLC1_JNT|HairRA1_JNT|HairRB1_JNT|HairRC1_JNT|HairUA1_JNT|HairUB1_JNT)$",
+      "stiffness": 0.4,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0095
+    },
+    {
+      "name": "cloak",
+      "roots": "^(ClothA0_JNT|ClothB0_JNT|ClothC0_JNT|ClothD0_JNT)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0158
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.0649,
+      "height": 0.26,
+      "offset": [
+        0.0,
+        0.0459,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.0744,
+      "height": 0.26,
+      "offset": [
+        0.0,
+        0.0372,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0602,
+      "height": 0.417,
+      "offset": [
+        0.0,
+        0.185,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0602,
+      "height": 0.417,
+      "offset": [
+        0.0,
+        0.185,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.042,
+      "height": 0.26,
+      "offset": [
+        0.0,
+        0.107,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.042,
+      "height": 0.26,
+      "offset": [
+        0.0,
+        0.107,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.0507,
+      "height": 0.185,
+      "offset": [
+        0.0,
+        0.0926,
+        0.0277
+      ]
+    }
+  ]
+}

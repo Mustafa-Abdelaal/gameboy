@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 const SAVE := "user://test_hidden_heroes_tmp.cfg"
 const UNFINISHED: Array[StringName] = [&"kurama"]
 const FINISHED: Array[StringName] = [&"archer", &"mydei", &"saber", &"welt", &"kiana", &"alice", &"madara", &"phainon",
-		&"raiden_mei", &"gilgamesh", &"gintoki", &"jotaro", &"kenshiro", &"mash", &"shirou", &"sonic", &"acheron", &"kafka", &"himeko", &"jingliu", &"shisui"]
+		&"raiden_mei", &"gilgamesh", &"gintoki", &"jotaro", &"kenshiro", &"mash", &"shirou", &"sonic", &"acheron", &"kafka", &"himeko", &"jingliu", &"shisui", &"silwolf"]
 
 var _was_developer: bool
 

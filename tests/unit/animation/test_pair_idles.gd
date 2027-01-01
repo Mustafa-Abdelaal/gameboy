@@ -52,7 +52,6 @@ func test_content_validator_catches_bad_entry() -> void:
 
 
 func test_registry_loads_the_interactions_file() -> void:
-	var reg := ContentRegistry.new()
-	reg.load_all()
+	var reg := Content.registry
 	assert_that(reg.animation_interactions()).is_not_null()
 	assert_that(reg.animation_interactions().validate().size()).is_equal(0)

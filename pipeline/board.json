@@ -5321,6 +5321,118 @@
       ]
     },
     {
+      "id": "silwolf_default",
+      "character": "silwolf",
+      "model": "assets/characters/silwolf/silwolf_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move silwolf_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_MazeAttack01",
+          "via": "move silwolf_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move silwolf_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03_Ready",
+          "via": "move silwolf_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "heavy",
+          "signature"
+        ]
+      },
+      "other_moves": {
+        "silwolf_assist": [
+          "imported/Ani_MazeSkill01"
+        ],
+        "silwolf_signature": [
+          "imported/Ani_Skill02"
+        ],
+        "silwolf_support": [
+          "imported/Ani_Skill01_Ready"
+        ]
+      },
+      "library_clips": 24,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_Skill01_Ready_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Failed",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill02_Success",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 5
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": true,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "Ani_Skill02 shared by heavy, signature",
+        "9 unused clip(s)"
+      ]
+    },
+    {
       "id": "sonic_default",
       "character": "sonic",
       "model": "assets/characters/sonic/sonic_model.tscn",

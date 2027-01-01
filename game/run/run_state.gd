@@ -170,12 +170,21 @@ func to_dict() -> Dictionary:
 	}
 
 
+## Why the last from_dict() returned null, in words for the player.
+static var load_error := ""
+
+
 ## Rebuilds a run from to_dict() data. Returns null when the data is damaged, from an older save
 ## format (those are simply discarded) or names content that no longer exists. The caller drops the save.
 static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	var config := registry.run_config()
 	var diff_id := StringName(str(data.get("difficulty", "")))
-	if int(data.get("version", 0)) != SAVE_VERSION or config.difficulty(diff_id) == null:
+	load_error = "the file is damaged"
+	if int(data.get("version", 0)) != SAVE_VERSION:
+		load_error = "it is from a different version of the game"
+		return null
+	if config.difficulty(diff_id) == null:
+		load_error = "its run length is no longer in the game"
 		return null
 	if not str(data.get("seed", "")).is_valid_int() or not str(data.get("rng_state", "")).is_valid_int() \
 			or not str(data.get("weapon_rng_state", "")).is_valid_int():
@@ -192,11 +201,13 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	if run.team.all_heroes().is_empty():
 		return null
 	var pool_data: Variant = data.get("pool", {})
-	if not (pool_data is Dictionary) or not run.pool.load_dict(pool_data):
+	if not (pool_data is Dictionary):
 		return null
-	if not run.shop.load_array(data.get("shop", []), registry):
+	if not run.pool.load_dict(pool_data) or not run.shop.load_array(data.get("shop", []), registry):
+		load_error = "it names a hero that is no longer in the game"
 		return null
 	if not run.weapon_shop.load_array(data.get("weapon_shop", []), registry):
+		load_error = "it names a weapon that is no longer in the game"
 		return null
 	run.bag.items.clear()
 	for entry in data.get("weapon_bag", []):
@@ -226,6 +237,7 @@ func _load_weapon(entry: Variant, registry: ContentRegistry) -> OwnedWeapon:
 		return null
 	var weapon_data := registry.weapon(StringName(str(entry.get("id", ""))))
 	if weapon_data == null or config.weapon_for(weapon_data.id) == null:
+		load_error = "it names a weapon that is no longer in the game"
 		return null
 	return OwnedWeapon.make(weapon_data, clampi(int(entry.get("rank", 1)), 1, config.weapon_max_rank))
 
@@ -238,6 +250,7 @@ func _load_heroes(slots: Array[OwnedHero], entries: Array, registry: ContentRegi
 		var h: Dictionary = entries[i]
 		var character := registry.character(StringName(str(h.get("id", ""))))
 		if character == null or config.row_for(character.id) == null:
+			load_error = "it names a hero that is no longer in the game"
 			return false
 		var hero := OwnedHero.make(character, clampi(int(h.get("rank", 1)), 1, config.max_rank))
 		hero.hp_share = clampf(float(h.get("hp_share", 1.0)), 0.0, 1.0)

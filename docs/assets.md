@@ -43,6 +43,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 - [Saber](assets/saber.md)
 - [Shirou](assets/shirou.md)
 - [Shisui](assets/shisui.md)
+- [Silver Wolf](assets/silwolf.md)
 - [Sonic (and Shadow, his skin)](assets/sonic.md)
 - [Welt](assets/welt.md)
 

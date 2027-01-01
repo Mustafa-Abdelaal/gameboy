@@ -82,7 +82,7 @@ frame = -81
 kind = &"light"
 scope = 0
 name = &"azure"
-amount = 0.7
+amount = 1.4
 place = 1
 path = PackedStringArray("in 30", "hold 4", "out 16")
 
@@ -151,7 +151,7 @@ script = ExtResource("3")
 frame = 0
 kind = &"flash"
 scope = 1
-amount = 0.45
+amount = 0.3
 
 [sub_resource type="Resource" id="cue_15"]
 script = ExtResource("3")

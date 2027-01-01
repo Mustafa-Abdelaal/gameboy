@@ -6,8 +6,9 @@ extends RunScreen
 ## Built from team select's parts; sizes and colours: hub_presentation.tres and team_select.tres.
 
 const WASD := {KEY_W: SIDE_TOP, KEY_A: SIDE_LEFT, KEY_S: SIDE_BOTTOM, KEY_D: SIDE_RIGHT}
-const KEYS := "Space  add or remove      Backspace  undo      Tab  details      Esc  back"
-const PAD := "A  add or remove      X  undo      View  details      Menu  start      B  back"
+## Two short lines beside the places: one long line under them does not fit the window.
+const KEYS := ["Space  add or remove      Backspace  undo", "Tab  details      Esc  back"]
+const PAD := ["A  add or remove      X  undo", "View  details      Menu  start      B  back"]
 
 var _cfg: HubPresentationConfig
 var _select := TeamSelectConfig.get_config()
@@ -53,11 +54,6 @@ func _build() -> void:
 	_build_middle(heroes)
 	_build_bottom()
 	_add_subtitles()
-	var hints := KeyHints.new()
-	hints.keyboard_text = KEYS
-	hints.gamepad_text = PAD
-	hints.alignment = BoxContainer.ALIGNMENT_CENTER
-	_root.add_child(hints)
 	for id in _profile.last_squad:
 		var hero := Content.registry.character(StringName(id))
 		var at := _slots.find(null)
@@ -133,11 +129,15 @@ func _build_bottom() -> void:
 		place.focus_entered.connect(_on_place_focused.bind(i))
 		row.add_child(place)
 		_places.append(place)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(words)
 	_count = _label("", _cfg.pick_count_font_size, HORIZONTAL_ALIGNMENT_CENTER)
 	_count.theme_type_variation = &"HeadingLabel"
-	_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(_count)
+	words.add_child(_count)
+	for i in KEYS.size():
+		words.add_child(KeyHints.centred(KEYS[i], PAD[i]))
 	_start = _button("Start run", _cfg.message_font_size, _cfg.pick_start_size)
 	_start.name = "Start"
 	_start.pressed.connect(_begin)
