@@ -85,7 +85,17 @@ func _ready() -> void:
 		return
 	_start_button.pressed.connect(_on_start_pressed)
 	_run_button.pressed.connect(_on_run_pressed)
-	if SaveStore.has_run():
+	var problem := RunSession.load_problem()
+	if not problem.is_empty():  # stands where Continue would
+		var line := Label.new()
+		line.name = "LoadProblem"
+		line.text = problem
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.custom_minimum_size.x = _run_button.custom_minimum_size.x
+		line.add_theme_font_size_override("font_size", 20)  # tune-ok: look only
+		_run_button.get_parent().add_child(line)
+		_run_button.get_parent().move_child(line, _run_button.get_index())
+	elif SaveStore.has_run():
 		var cont := Button.new()
 		cont.name = "ContinueButton"
 		cont.text = "Continue"
