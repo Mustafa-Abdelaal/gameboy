@@ -225,5 +225,22 @@ func test_the_slide_starts_fast_and_the_spring_swings_past_home_and_stops_there(
 	assert_float(FeedbackLibrary.spring_back(1.0, lib.push_overshoot, lib.spring_swings)).is_equal(0.0)
 
 
+## Blow after blow kicks the loose parts once each: the pushes replace each other, and the wind is calm at the end.
+func test_a_blow_kicks_the_cloth_and_a_flurry_never_adds_up() -> void:
+	var view := _make_view()
+	assert_object(view._cloth_sim).is_not_null()
+	var calm := view._cloth_sim.external_force
+	for i in 4:
+		_hit(view, FeedbackLibrary.Tier.HEAVY, 1)
+	assert_int(view._gusts.size()).is_equal(1)
+	var most := [0.0]
+	var blown := func() -> bool:
+		most[0] = maxf(most[0], (view._cloth_sim.external_force - calm).length())
+		return view._gusts.is_empty() and most[0] > 0.0
+	await _until(view, blown)
+	assert_float(most[0]).is_between(0.1, _lib().cloth_kick(FeedbackLibrary.Tier.HEAVY) * 1.5)
+	assert_vector(view._cloth_sim.external_force).is_equal_approx(calm, Vector3.ONE * SAME)
+
+
 func test_feedback_library_reaction_numbers_are_valid() -> void:
 	assert_array(_lib().validate()).is_empty()

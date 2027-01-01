@@ -1648,6 +1648,14 @@ func gust(force: Vector3, seconds: float, rise: float) -> void:
 		_gusts.append({"force": force, "seconds": seconds, "rise": rise, "t": 0.0})
 
 
+## The blow pushes the loose parts along `force` (world) for a moment. One kick at a time, so a flurry never adds up.
+func _kick_cloth(force: Vector3, lib: FeedbackLibrary) -> void:
+	_gusts = _gusts.filter(func(g: Dictionary) -> bool: return not g.has("kick"))
+	gust(force + Vector3.UP * force.length() * lib.cloth_kick_lift, lib.cloth_kick_seconds(), lib.cloth_kick_rise_share)
+	if not _gusts.is_empty():
+		_gusts[-1]["kick"] = true
+
+
 ## How strong a gust blows at the share `t` of its time.
 static func gust_share(t: float, rise: float) -> float:
 	if t >= 1.0:
@@ -1772,6 +1780,7 @@ func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: f
 	lean_tween.tween_method(lean, 0.0, 1.0, lib.lean_seconds())
 	lean_tween.tween_method(upright, 0.0, 1.0, lib.lean_return_seconds())
 	_react_tweens.append(lean_tween)
+	_kick_cloth(flat.normalized() * lib.cloth_kick(tier) * strength, lib)
 	_apply_reaction()
 
 

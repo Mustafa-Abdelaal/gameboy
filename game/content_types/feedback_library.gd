@@ -137,6 +137,19 @@ const FPS := 30  # tune-ok
 @export var kill_lean_degrees: float
 @export var ultimate_lean_degrees: float
 
+## A short push on the hair, coat and scarf of the body that is hit, so they whip and settle: the strength along the
+## blow per tier, a lift as a share of it, how long it blows and the share of that time it swells.
+@export_group("Cloth kick")
+@export var cloth_kick_frames: int
+@export var cloth_kick_lift: float
+@export var cloth_kick_rise_share: float
+## How hard a hit of this tier pushes the loose parts.
+@export var light_cloth_kick: float
+@export var heavy_cloth_kick: float
+@export var crit_cloth_kick: float
+@export var kill_cloth_kick: float
+@export var ultimate_cloth_kick: float
+
 ## Impact frame (B25): black fighters on white paper for a moment, on the biggest hits. ImpactFrame draws it.
 @export_group("Impact frame")
 @export var impact_on_crit: bool = true
@@ -377,6 +390,15 @@ static func spring_back(t: float, overshoot: float, swings: float) -> float:
 	return exp(-damping * turned) * (cos(PI * turned) + damping / PI * sin(PI * turned))
 
 
+## How hard the blow pushes hair and cloth.
+func cloth_kick(tier: Tier) -> float:
+	return [light_cloth_kick, heavy_cloth_kick, crit_cloth_kick, kill_cloth_kick, ultimate_cloth_kick][tier]
+
+
+func cloth_kick_seconds() -> float:
+	return float(cloth_kick_frames) / float(FPS)
+
+
 func squash_recover_seconds() -> float:
 	return float(squash_recover_frames) / float(FPS)
 
@@ -448,6 +470,11 @@ func validate() -> PackedStringArray:
 	for tier in Tier.values():
 		if lean_degrees(tier) < 0.0 or lean_degrees(tier) > 60.0:  # tune-ok
 			out.append("feedback: lean of tier %s must be between 0 and 60 degrees" % Tier.keys()[tier])
+	if cloth_kick_frames < 1 or cloth_kick_lift < 0.0 or not (cloth_kick_rise_share > 0.0 and cloth_kick_rise_share < 1.0):
+		out.append("feedback: cloth_kick_frames must be at least 1, cloth_kick_lift not negative, cloth_kick_rise_share above 0 and below 1")
+	for tier in Tier.values():
+		if cloth_kick(tier) < 0.0:
+			out.append("feedback: cloth kick of tier %s must not be negative" % Tier.keys()[tier])
 	if impact_frames < 1:
 		out.append("feedback: impact_frames must be at least 1")
 	if not flash_min_gap >= FlashLimiter.SAFE_GAP:
