@@ -18,6 +18,12 @@ script = ExtResource("script")
 id = &"dio_default"
 display_name = "DIO (Default)"
 effect_style = ExtResource("hit_slam_stone")
+move_hit_sounds = {
+&"dio_basic": &"jotaro_punch_1",
+&"dio_light": &"jotaro_punch_2",
+&"dio_heavy": &"saber_heavy_hit",
+&"dio_ultimate": &"mydei_ult_hit"
+}
 move_effect_styles = {
 &"dio_light": ExtResource("hit_slash_steel")
 }
