@@ -1385,7 +1385,10 @@ func reload_content() -> void:
 	Content.reload()
 	ToonLook.clear_cache()  # reloaded presets are new objects; drop the old materials and textures
 	RunSetup.refresh(Content.registry)
-	restart()
+	if run_state != null and not run_state.is_open():
+		_continue_run()  # the fight is already booked: never fight it twice
+	else:
+		restart()
 	if _tuning != null:
 		_tuning.refresh(true)  # the old objects are gone, so unsaved edits too
 	_show_toast("Content reloaded")
@@ -1655,6 +1658,7 @@ func _clear_children(node: Node) -> void:
 ## Plays the events in order, then hands the next turn to the player, the
 ## enemy AI or the autoplayer.
 func _play(events: Array[BattleEvent]) -> void:
+	_settle_if_decided()  # before any wait: leaving during the ending must not lose the fight
 	_tally.count(events)
 	var gen := _generation
 	_choosing = false
@@ -3421,10 +3425,18 @@ func _show_defeat(title: String) -> void:
 	battle_finished.emit(BattleSim.Outcome.DEFEAT)
 
 
+## Books and saves a run fight the moment the sim has decided it, before the ending is shown.
+func _settle_if_decided() -> void:
+	if run_state == null or sim == null or not sim.is_over() or not run_state.is_open():
+		return
+	_run_gold = run_state.finish_battle(sim, false)
+	RunSession.save()
+
+
 ## End of a fight in a node-map run: pay the gold, then the one button goes to the map
 ## (or the run-over screen after a defeat or the boss).
 func _show_run_end(outcome: BattleSim.Outcome) -> void:
-	_run_gold = run_state.finish_battle(sim)
+	_settle_if_decided()  # already booked when a move decided it
 	var won := outcome == BattleSim.Outcome.VICTORY
 	_result_label.text = ResultPanel.look().victory_title if won else ResultPanel.look().defeat_title
 	_stats_label.text = "Gold won: %d\nGold: %d" % [_run_gold, run_state.gold] if won else "Your squad fell."
@@ -3455,7 +3467,7 @@ func _continue_run() -> void:
 func _update_wave_label() -> void:
 	var text := "Rehearsal"
 	if _rehearse_id == &"" and run_state != null:
-		text = "%s\nStop %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + 1, run_state.map.layers.size()]
+		text = "%s\nStop %d / %d" % [run_state.current().kind_label(), run_state.nodes_cleared + (1 if run_state.is_open() else 0), run_state.map.layers.size()]
 	elif _rehearse_id == &"":
 		text = WaveBanner.corner_words(_entry.look, run)
 	_entry.write_corner(_wave_label, text)

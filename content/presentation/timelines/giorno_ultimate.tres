@@ -8,21 +8,21 @@
 script = ExtResource("2")
 name = &"ready"
 start_frame = 0
-end_frame = 28
+end_frame = 51
 color = Color(0.35, 0.5, 0.9, 1)
 
 [sub_resource type="Resource" id="beat_1"]
 script = ExtResource("2")
 name = &"ready"
-start_frame = 28
-end_frame = 48
+start_frame = 51
+end_frame = 71
 color = Color(0.2, 0.75, 0.85, 1)
 
 [sub_resource type="Resource" id="beat_2"]
 script = ExtResource("2")
 name = &"settle"
-start_frame = 48
-end_frame = 66
+start_frame = 71
+end_frame = 89
 color = Color(1, 0.95, 0.5, 1)
 
 [sub_resource type="Resource" id="cue_1"]
@@ -52,7 +52,7 @@ path = PackedStringArray("-30 rush front_of_target 1.0", "-20 stay front_of_targ
 script = ExtResource("3")
 frame = -20
 kind = &"gust"
-scope = 3
+scope = 0
 name = &"toward"
 amount = 0.35
 who = 1
@@ -69,7 +69,7 @@ name = &"swing_heavy"
 script = ExtResource("3")
 frame = -12
 kind = &"react"
-scope = 3
+scope = 0
 name = &"brace"
 
 [sub_resource type="Resource" id="cue_8"]
@@ -162,12 +162,73 @@ kind = &"camera_shot"
 scope = 3
 name = &"idle"
 
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("3")
+frame = -51
+kind = &"charge"
+scope = 0
+
+[sub_resource type="Resource" id="takeover"]
+script = ExtResource("3")
+frame = -51
+kind = &"takeover"
+scope = 0
+
+[sub_resource type="Resource" id="burst"]
+script = ExtResource("3")
+frame = -36
+kind = &"burst"
+scope = 0
+
+[sub_resource type="Resource" id="overlay_in"]
+script = ExtResource("3")
+frame = -36
+kind = &"overlay"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="banner_in"]
+script = ExtResource("3")
+frame = -36
+kind = &"banner"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="clip"]
+script = ExtResource("3")
+frame = -21
+kind = &"clip"
+scope = 0
+name = &"imported/Ultimate"
+
+[sub_resource type="Resource" id="overlay_out"]
+script = ExtResource("3")
+frame = -7
+kind = &"overlay"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="banner_out"]
+script = ExtResource("3")
+frame = -7
+kind = &"banner"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="swing"]
+script = ExtResource("3")
+frame = -7
+kind = &"swing"
+scope = 0
+
 [resource]
 script = ExtResource("1")
 id = &"giorno_ultimate"
 fps = 30
-contact_frame = 28
-fallback_hit_gap_frames = 5
+contact_frame = 51
+fallback_hit_gap_frames = 7
+hits_in_turn = true
+hits_in_rounds = true
 one_clip = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2")])
-cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20")])
+cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("cue_18"), SubResource("cue_19"), SubResource("cue_20"), SubResource("charge"), SubResource("takeover"), SubResource("burst"), SubResource("overlay_in"), SubResource("banner_in"), SubResource("clip"), SubResource("overlay_out"), SubResource("banner_out"), SubResource("swing")])
