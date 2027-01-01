@@ -34,7 +34,7 @@ class Refusals(unittest.TestCase):
 
     def refused(self, message, script, *words, godot="stand_in_godot"):
         binary = godot if os.path.isabs(godot) else self.stand_in(godot)
-        done = subprocess.run([os.path.join(self.tools, script), *words], env=dict(self.env, GODOT_BIN=binary),
+        done = subprocess.run(["bash", os.path.join(self.tools, script), *words], env=dict(self.env, GODOT_BIN=binary),
                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
         self.assertFalse(os.path.exists(self.started), "Godot was started")
         self.assertIn(message, done.stderr)
