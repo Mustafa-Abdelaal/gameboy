@@ -20,8 +20,6 @@ chains = Array[Dictionary]([{
 "drag": 0.35, "end": &"r rearcloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"r rearcloth bone03", "stiffness": 0.6
 }, {
 "drag": 0.35, "end": &"r sidecloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"r sidecloth bone03", "stiffness": 0.6
-}, {
-"drag": 0.35, "end": &"ponynub", "gravity": 0.25, "radius": 0.04, "root": &"pony01", "stiffness": 0.7
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05

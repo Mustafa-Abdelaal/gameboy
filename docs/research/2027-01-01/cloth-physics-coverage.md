@@ -11,10 +11,11 @@ purpose). Raiden Mei and Sonic have no such bones in the model we use, so nothin
   part that was modelled sticking out hang down.
 - Refresh this table: `python3 -I tools/cloth_coverage.py --md docs/research/2027-01-01/cloth-physics-coverage.md`
 
-Added on this day: Joseph (scarf, headband), Jotaro part 3 (coat, collar chain), Jiraiya (vest panels, ponytail), Shisui (vest panels),
+Added on this day: Joseph (scarf, headband), Jotaro part 3 (coat, collar chain), Jiraiya (vest panels), Shisui (vest panels),
 Hashirama (side plates), Gintoki (kimono, belt end), Himeko (dress), Mydei (back belt), Jingliu (back strap).
 
-Still without, on purpose: Shisui's collar and Shirou's collar are stiff; Jiraiya's `rope` carries the scroll on his back;
+Still without, on purpose: Jiraiya's ponytail (tried: it hung through his chest and leg, so it keeps the movement of his clips);
+Shisui's collar and Shirou's collar are stiff; Jiraiya's `rope` carries the scroll on his back;
 Himeko's `dressOutE1_JNT` is the fixed top of two strips that do swing. Enemies and the other skins are not in the table.
 
 <!-- table: tools/cloth_coverage.py -->
@@ -30,7 +31,7 @@ Himeko's `dressOutE1_JNT` is the fixed top of two strips that do swing. Enemies 
 | hashirama | 7 | nothing found |
 | himeko | 32 | `dressOutE1_JNT` (2, 0.14 m) |
 | jingliu | 34 | nothing found |
-| jiraiya_sage | 9 | `rope` (2, 0.41 m) |
+| jiraiya_sage | 8 | `rope` (2, 0.41 m); `pony01` (6, 1.37 m) |
 | jolyne | 5 | nothing found |
 | joseph | 3 | nothing found |
 | josuke | 9 | nothing found |

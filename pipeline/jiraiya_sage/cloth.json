@@ -30,14 +30,6 @@
       "drag": 0.35,
       "gravity": 0.35,
       "radius": 0.012
-    },
-    {
-      "name": "ponytail",
-      "roots": "^pony01$",
-      "stiffness": 0.7,
-      "drag": 0.35,
-      "gravity": 0.25,
-      "radius": 0.04
     }
   ],
   "colliders": [
