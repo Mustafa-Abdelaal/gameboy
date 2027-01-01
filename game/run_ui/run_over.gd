@@ -80,12 +80,25 @@ func _faces(caption: String, heroes: Array[OwnedHero], side: float) -> Control:
 	var row := HFlowContainer.new()
 	row.alignment = FlowContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("h_separation", _cfg.section_gap)
-	# A big team gets narrower names, so it stays on one line. 64 is the screen's own margin, left and right.
-	var room := (get_viewport_rect().size.x - 64.0) / maxi(heroes.size(), 1) - _cfg.section_gap  # tune-ok: look only
+	# A big team gets narrower names, so it stays on one line. 64 is the screen's own margin, left and right,
+	# and 16 is kept free for a scroll bar (without it a full row wraps once the bar appears).
+	var room := floorf((get_viewport_rect().size.x - 64.0 - 16.0) / maxi(heroes.size(), 1) - _cfg.section_gap)  # tune-ok: look only
+	var width := clampf(room, side, _cfg.over_name_width)
 	for hero in heroes:
-		row.add_child(_face(hero, side, clampf(room, side, _cfg.over_name_width)))
+		var face := _face(hero, side, width)
+		_fit_name(face.get_child(1) as Label, width)
+		row.add_child(face)
 	box.add_child(row)
 	return box
+
+
+## A name wider than its column gets smaller letters, so that it is never cut off.
+func _fit_name(who: Label, width: float) -> void:
+	var font := get_theme_font("font", "Label")
+	var font_size := _cfg.card_small_font_size
+	while font_size > 1 and font.get_string_size(who.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > width:
+		font_size -= 1
+	who.add_theme_font_size_override("font_size", font_size)
 
 
 ## Gold, the weapons the run ends with, and the last boss's reward and drop (the hub never gets to say it).
@@ -98,8 +111,10 @@ func _spoils() -> Control:
 	if state.won and state.last_fight_gold > 0:
 		var lines := PackedStringArray(["Boss reward: +%d gold" % state.last_fight_gold])
 		lines.append_array(_drop_lines())
-		var boss := _label("\n".join(lines), _cfg.body_font_size, HORIZONTAL_ALIGNMENT_CENTER)
+		# Side by side, wrapping only when the screen is too narrow: one under another is too tall for a full run.
+		var boss := _label("      ".join(lines), _cfg.body_font_size, HORIZONTAL_ALIGNMENT_CENTER)
 		boss.name = "BossDrop"
+		boss.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		box.add_child(boss)
 	var held: Array[OwnedWeapon] = state.weapon_bag()
 	for hero in state.owned:

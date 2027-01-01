@@ -9,6 +9,7 @@ extends Button
 
 var unit: Combatant
 var ult_ready := false
+var _can_ultimate := Callable()  # the sim's can_ultimate for this hero
 var chips: StatusChips
 var _shown_hp := 0
 var _shown_energy := 0
@@ -34,8 +35,9 @@ func _ready() -> void:
 	set_process(false)
 
 
-func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey := "") -> void:
+func setup(combatant: Combatant, presentation: BattlePresentationConfig, hotkey := "", can_ultimate := Callable()) -> void:
 	unit = combatant
+	_can_ultimate = can_ultimate
 	_config = presentation
 	_hud = presentation.hud
 	_hotkey = hotkey
@@ -197,7 +199,9 @@ func refresh() -> void:
 
 func _refresh() -> void:
 	var ult := unit.move_of_kind(MoveData.Kind.ULTIMATE)
-	ult_ready = _shown_hp > 0 and ult != null and _shown_energy >= ult.energy_cost and not unit.is_stunned()
+	# The shown numbers keep the glow from lighting before the bars get there; the rules are the sim's.
+	ult_ready = _shown_hp > 0 and ult != null and _shown_energy >= ult.energy_cost and not unit.in_back_row \
+			and (not _can_ultimate.is_valid() or _can_ultimate.call(unit))
 	_art.set_ready(ult_ready)
 	_art.set_hotkey(_hotkey)
 	set_meta("silent_press", unit.is_locked(MoveData.Kind.ULTIMATE))  # a locked one only says "not allowed" (BattleHud)

@@ -86,11 +86,18 @@ func test_the_weapon_shop_shows_the_team_size() -> void:
 	assert_str(label.text).is_equal("Team %d/%d" % [run.team.board.heroes().size(), run.team_limit()])
 
 
+## The screen says "about N stops" while each map rolls its own layer sizes, so one map can be two off
+## (a long run has 11 to 14). The number must be close on average, and never further off than that.
 func test_the_length_screen_counts_stops() -> void:
+	const MAPS := 200  # tune-ok: seeds to average over
 	for difficulty in config.difficulties:
 		var stops := RunMap.expected_stops(config, difficulty.node_count)
-		var map := RunMap.generate(config, difficulty.node_count, 7)
-		assert_int(absi(map.layers.size() - stops)).is_less_equal(1)
+		var total := 0
+		for rng_seed in MAPS:
+			var length := RunMap.generate(config, difficulty.node_count, rng_seed).layers.size()
+			total += length
+			assert_int(absi(length - stops)).is_less_equal(2)
+		assert_float(absf(float(total) / MAPS - stops)).is_less_equal(1.0)
 
 
 func test_a_weapon_that_is_no_sword_does_not_draw_one() -> void:

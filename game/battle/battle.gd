@@ -594,7 +594,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if _voices != null and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
 		_voices.skip_exchange()  # the opening's skip key; the press is not used up, so it still does its own job
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9 and AnimationMapStore.developer_mode():
 		reload_content()
 		get_viewport().set_input_as_handled()
 	elif _opening_on and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
@@ -1221,7 +1221,7 @@ func _start_wave() -> void:
 		_hub.warm([(unit.data as CharacterData).changed_theme])
 		_theme_on_field(unit, unit.is_alive() and not unit.in_back_row)
 	hud.set_points(sim.skill_points, sim.balance.skill_point_max, false)
-	hud.build_cards(sim.party, sim.back_row)
+	hud.build_cards(sim.party, sim.back_row, sim.can_ultimate)
 	_build_support_zone()
 	_show_buttons_for(null)
 	_stage_refresh()
@@ -1798,6 +1798,7 @@ func _fire_queued() -> bool:
 
 func _next_turn() -> void:
 	var gen := _generation
+	hud.refresh_cards()
 	if sim.is_player_turn() and not _autoplaying:
 		_begin_player_choice()
 		return
@@ -3290,6 +3291,7 @@ func _show_replacement_prompt() -> void:
 	root.move_child(prompt, _pause_menu.get_index())
 	_replace_prompt = prompt
 	prompt.start()
+	hud.refresh_cards()
 
 
 func _hide_replacement_prompt() -> void:
@@ -3299,7 +3301,7 @@ func _hide_replacement_prompt() -> void:
 
 
 func _answer_replacement(back_unit: Combatant) -> void:
-	if _replace_prompt == null or not sim.needs_replacement():
+	if _replace_prompt == null or _end_screen.visible or not sim.needs_replacement():
 		return
 	_hide_replacement_prompt()
 	if sim.queue_replacement(back_unit):
@@ -3384,6 +3386,7 @@ func _give_up() -> void:
 	_autoplaying = false
 	_choosing = false
 	_stop_aiming()
+	_hide_replacement_prompt()
 	_reward_screen.visible = false
 	_hide_banner(true)
 	_show_buttons_for(null)
