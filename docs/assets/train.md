@@ -1,7 +1,7 @@
 # Train Heartnet: third-party and made asset files that belong only to this hero
 
 Train has no model of his own yet, so he is built on Star Rail's Boothill. Boothill's body, revolver and animations
-are the skin "Boothill" (`content/skins/train_boothill.tres`).
+are his second skin, "Boothill" (`content/skins/train_boothill.tres`). His default skin is the short blue jacket (`content/skins/train_base.tres`).
 
 | File or folder | What it is | Source URL | Author | License | Added |
 |---|---|---|---|---|---|

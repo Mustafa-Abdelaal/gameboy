@@ -2,7 +2,7 @@
 
 **Yes.** Caelus (Star Rail's male main character, plain base look, `avatar_00`) plays Boothill's battle animations
 with the same poses, and holds Train's gun Hades in his left hand. It is a new skin,
-`content/skins/train_base.tres`. Boothill is still the skin the game uses. Caelus has had a first re-dress pass (repaint and cuts, no new shapes): brown
+`content/skins/train_base.tres`. It is now the default skin; Boothill's body is the second one. Caelus has had a first re-dress pass (repaint and cuts, no new shapes): brown
 hair, short blue jacket, black trousers. The skin is shown as "Train (short blue jacket, first pass)".
 
 Pictures (Boothill = `before`, Caelus = `after`; top row from the front, bottom row from his right side):

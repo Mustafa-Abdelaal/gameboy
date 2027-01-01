@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfnn3syax4ugq"
-path="res://.godot/imported/train_base.png-ba79e5e99e2566782aabda1fb7393aa9.ctex"
+uid="uid://b0q5tidjrd6y"
+path="res://.godot/imported/train_boothill.png-cd6906f90f0d41fa324c20919084e741.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/skins/train_base.png"
-dest_files=["res://.godot/imported/train_base.png-ba79e5e99e2566782aabda1fb7393aa9.ctex"]
+source_file="res://assets/icons/skins/train_boothill.png"
+dest_files=["res://.godot/imported/train_boothill.png-cd6906f90f0d41fa324c20919084e741.ctex"]
 
 [params]
 
