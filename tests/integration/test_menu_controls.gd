@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## Menus work with a gamepad alone: A confirms, B goes back, one press does one thing in a battle. The
-## main menu's battle choice, pause's Give up question and Restart, and the Options controls list.
+## main menu's battle choice, pause's Give up and Restart questions, and the Options controls list.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const MENU_SCENE := "res://game/main/main_menu.tscn"
@@ -31,6 +31,15 @@ func _pad(node: Node, index: JoyButton) -> void:
 	for down: bool in [true, false]:
 		var event := InputEventJoypadButton.new()
 		event.button_index = index
+		event.pressed = down
+		node.get_viewport().push_input(event)
+
+
+func _key_press(node: Node, code: Key) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
 		event.pressed = down
 		node.get_viewport().push_input(event)
 
@@ -107,7 +116,7 @@ func test_one_gamepad_press_does_one_thing_in_a_battle() -> void:
 	assert_int(battle.sim.turn_number).is_less_equal(turn + 1)
 
 
-func test_give_up_asks_and_restart_starts_over() -> void:
+func test_give_up_and_restart_ask_first() -> void:
 	var battle: Node3D = await _battle()
 	var menu: Control = battle._pause_menu
 	_pad(battle, JOY_BUTTON_START)
@@ -123,7 +132,29 @@ func test_give_up_asks_and_restart_starts_over() -> void:
 	assert_bool(menu.visible).is_true()
 
 	var old_sim: BattleSim = battle.sim
-	(menu.get_node("%PauseRestartButton") as Button).pressed.emit()
+	var restart: Button = menu.get_node("%PauseRestartButton")
+	restart.grab_focus()
+	_pad(battle, JOY_BUTTON_A)
+	assert_str(_focus_text()).is_equal("No")
+	assert_array(menu.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)) \
+			.contains([menu.RESTART_QUESTION])
+	_pad(battle, JOY_BUTTON_A)  # No
+	assert_bool(menu.visible).is_true()
+	assert_object(_focus()).is_same(restart)
+	assert_object(battle.sim).is_same(old_sim)
+	restart.pressed.emit()
+	_pad(battle, JOY_BUTTON_B)  # B is No as well
+	assert_bool(menu.visible).is_true()
+	assert_object(_focus()).is_same(restart)
+	assert_object(battle.sim).is_same(old_sim)
+	restart.pressed.emit()
+	_key_press(battle, KEY_ESCAPE)  # and Escape
+	assert_bool(menu.visible).is_true()
+	assert_object(_focus()).is_same(restart)
+	assert_object(battle.sim).is_same(old_sim)
+	restart.pressed.emit()
+	_pad(battle, JOY_BUTTON_DPAD_DOWN)
+	_pad(battle, JOY_BUTTON_A)  # Yes
 	assert_bool(menu.visible).is_false()
 	assert_bool(get_tree().paused).is_false()
 	assert_object(battle.sim).is_not_same(old_sim)

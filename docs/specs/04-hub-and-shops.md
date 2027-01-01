@@ -35,7 +35,7 @@ All numbers below are in `content/run/run.tres`, quoted as field names. They are
 1. It always exists. You can open it in the hub at any time between nodes.
 2. It shows **5 random offers** drawn from the pool. Each offer is one copy of one character. Rarity 3 heroes show up less often: weight 10 against 90 for rarity 1 (`weight_rarity_3`, `weight_rarity_1`). The number of offers is `shop_size`.
 3. Buying an offer moves one copy from the pool to your bench and empties that offer slot.
-4. **Refresh**: the shop gets 5 new offers for free after every node, and also the first time at a stop that you buy all 5 (`free_refreshes_per_stop` in `content/run/run.tres`; after that the slots stay empty until you pay or finish a node). An extra refresh in between is optional and costs 1 gold (`refresh_cost`).
+4. **Refresh**: the shop gets 5 new offers for free after every node, and also the first time at a stop that you buy all 5 (`free_refreshes_per_stop` in `content/run/run.tres`; after that the slots stay empty until you pay or finish a node). An extra refresh in between is optional and costs 1 gold (`refresh_cost`). The item shop (weapons) follows the same rule with its own number, `free_weapon_refreshes_per_stop` (1): after that it stays empty until a paid refresh (`item_shop_refresh_cost`).
 5. A bought copy needs a free bench slot. With a full bench you can only buy a copy that merges straight away.
 
 ## Merging

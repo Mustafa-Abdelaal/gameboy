@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Why a saved run was dropped is said in words, and the run screens show their key hints inside the window.
+## Why a saved run cannot be loaded is said in words, and the run screens show their key hints inside the window.
 
 const SAVE := "user://test_run_hints_tmp.cfg"
 
@@ -14,29 +14,8 @@ func after_test() -> void:
 	SaveStore.delete_profile()
 	DirAccess.remove_absolute(SAVE)
 	SaveStore.path_override = ""
-	var tree := get_tree()
-	if tree.scene_changed.is_connected(RunSession.show_load_message):
-		tree.scene_changed.disconnect(RunSession.show_load_message)
-	RunSession.load_message = ""
 	RunSession.profile = null
 	RunSession.clear()
-
-
-func test_a_save_naming_a_missing_hero_says_why() -> void:
-	RunSession.start(&"short")
-	var data := RunSession.state.to_dict()
-	for row: Variant in data["board"]:
-		if row != null:
-			row["id"] = "nobody"
-	SaveStore.save_run(data)
-	assert_bool(RunSession.resume()).is_false()
-	assert_str(RunSession.load_message).contains("it names a hero that is no longer in the game")
-	assert_bool(get_tree().scene_changed.is_connected(RunSession.show_load_message)).is_true()
-	var screen: Control = auto_free(Control.new())
-	add_child(screen)
-	RunSession.show_load_message(screen)
-	assert_object(screen.find_child("ChoiceBox", true, false)).is_not_null()
-	assert_str(RunSession.load_message).is_empty()
 
 
 func test_squad_pick_hints_stay_inside_the_window_with_a_full_squad() -> void:

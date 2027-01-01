@@ -65,14 +65,12 @@ func to_array() -> Array:
 
 
 ## Restores offers from to_array(). False when an id is unknown.
-func load_array(ids: Array, registry: ContentRegistry) -> bool:
+func load_array(ids: Array, registry: ContentRegistry) -> void:
 	for i in offers.size():
 		offers[i] = null
 		var id := str(ids[i]) if i < ids.size() else ""
 		if id.is_empty():
 			continue
 		var weapon := registry.weapon(StringName(id))
-		if weapon == null:
-			return false
-		offers[i] = weapon
-	return true
+		if weapon != null:  # one that left the game leaves its place empty
+			offers[i] = weapon

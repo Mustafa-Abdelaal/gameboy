@@ -303,6 +303,8 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 		problems.append("%s: pool_copies and shop_size must be at least 1 and refresh_cost not negative" % label)
 	if c.free_refreshes_per_stop < 0:
 		problems.append("%s: free_refreshes_per_stop must not be negative" % label)
+	if c.free_weapon_refreshes_per_stop < 0:
+		problems.append("%s: free_weapon_refreshes_per_stop must not be negative" % label)
 	if c.sell_share <= 0.0 or c.sell_share > 1.0:
 		problems.append("%s: sell_share must be above 0 and at most 1 (else selling pays nothing, or more than it cost)" % label)
 	if c.weight_rarity_1 < 0.0 or c.weight_rarity_3 < 0.0 or c.rarity_3_boost < 0.0 or c.rarity_3_boost_cap < 0.0 or c.weight_rarity_1 + c.weight_rarity_3 <= 0.0:

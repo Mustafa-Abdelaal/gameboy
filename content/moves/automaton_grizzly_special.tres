@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="1"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="2"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="3"]
+[ext_resource type="Resource" path="res://content/statuses/himeko_burn.tres" id="st_status"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("3")
@@ -13,9 +14,9 @@ hits = 2
 script = ExtResource("2")
 id = &"automaton_grizzly_special"
 display_name = "Missile Burst"
-description = "A burst of missiles that hits one hero twice."
+description = "A burst of missiles that hits one hero twice and leaves them burning for 2 turns."
 kind = 2
 pick = 1
 impact = 30
 delivery = 0
-effects = Array[ExtResource("1")]([SubResource("eff_0")])
+effects = Array[ExtResource("1")]([SubResource("eff_0"), ExtResource("st_status")])

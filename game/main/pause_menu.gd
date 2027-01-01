@@ -1,8 +1,9 @@
 extends Control
 ## Pause overlay of the battle (the battle pauses the tree; this keeps running).
-## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up asks first. In a run's fight
-## that button leaves instead: the run is saved at the hub, so only this fight starts over. Once the fight is
-## decided it is already booked (or the run is over), and the words say that instead.
+## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up and Restart ask first. In a run's fight
+## Give up's button leaves instead: the run is saved at the hub, so only this fight starts over. Once the fight is
+## decided it is already booked (or the run is over), and the words say that instead. Outside a run, Give up
+## on a decided fight or wave says what it still does.
 ## The buttons stand on a dark leaning sheet that comes in from the left, with the battle in sight beside it.
 
 signal resume_requested
@@ -14,6 +15,16 @@ const LEAVE_EXPLAIN := "To the menu. Continue brings the run back; this fight st
 const LEAVE_WON_EXPLAIN := "To the menu. Continue brings the run back; this fight is already won."
 const LEAVE_OVER_TEXT := "Leave"
 const LEAVE_OVER_EXPLAIN := "To the menu. This run is over."
+const RESTART_QUESTION := "Restart this fight? Progress in it is lost."
+## Outside a run, once the sim has decided (`decided`): the line under the list, Give up's question and
+## Restart's question.
+const DECIDED_WORDS := {
+	&"won": ["This fight is already won. Giving up changes nothing.", "Give up? This fight is already won.",
+			"This fight is already won. Restarting throws the win away."],
+	&"lost": ["This fight is already lost. Giving up changes nothing.", "Give up? This fight is already lost.", RESTART_QUESTION],
+	&"wave": ["This wave is won and counted. Giving up ends the battle here.", "Give up? This wave is already won.",
+			"This wave is already won. Restarting goes back to wave 1."],
+}
 
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
@@ -42,6 +53,8 @@ const GLYPHS := {
 @onready var _center: Control = $Center
 @onready var _rows: VBoxContainer = $Center/Panel/VBox
 
+var decided := &""  # set by the battle as it opens this: a DECIDED_WORDS key, or empty while undecided
+
 var _sheet: PopSheet
 var _explain := Label.new()
 var _was_open := false
@@ -56,7 +69,7 @@ func _ready() -> void:
 	_build_look()
 	_resume.pressed.connect(resume_requested.emit)
 	_give_up.pressed.connect(_ask_give_up)
-	_restart.pressed.connect(restart_requested.emit)
+	_restart.pressed.connect(_ask_restart)
 	_controls.pressed.connect(func() -> void: ControlsTable.open_panel(self, _controls))
 	_options.pressed.connect(_on_options)
 	visibility_changed.connect(func() -> void:
@@ -143,7 +156,11 @@ func _build_look() -> void:
 			entry.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the title
 		entry.custom_minimum_size.y = style.pause_row_height
 		entry.focus_entered.connect(func() -> void:
-			_explain.text = _leave_words()[1] if entry == _give_up and RunSession.state != null else EXPLAIN[entry.name])
+			_explain.text = EXPLAIN[entry.name]
+			if entry == _give_up and RunSession.state != null:
+				_explain.text = _leave_words()[1]
+			elif entry == _give_up and decided != &"":
+				_explain.text = DECIDED_WORDS[decided][0])
 		MenuGlyph.dress(entry, GLYPHS[entry.name], Content.registry.options().icon_size)
 		MenuGlyph.line_under(entry)
 	UiTheme.apply(self, false)
@@ -185,13 +202,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ask_give_up() -> void:
-	var box := ChoiceBox.ask(self, "Give up this battle?", ["No", "Give up"]) if RunSession.state == null \
+	var question: String = "Give up this battle?" if decided == &"" else DECIDED_WORDS[decided][1]
+	var box := ChoiceBox.ask(self, question, ["No", "Give up"]) if RunSession.state == null \
 			else ChoiceBox.ask(self, _leave_words()[2], ["No", "Leave"])
 	box.answered.connect(func(index: int) -> void:
 		if index == 1:
 			give_up_requested.emit()
 		else:
 			_give_up.grab_focus())
+
+
+## Restart is only shown outside a run.
+func _ask_restart() -> void:
+	var question: String = RESTART_QUESTION if decided == &"" else DECIDED_WORDS[decided][2]
+	ChoiceBox.ask(self, question, ["No", "Yes"]).answered.connect(func(index: int) -> void:
+		if index == 1:
+			restart_requested.emit()
+		else:
+			_restart.grab_focus())
 
 
 ## In a run's fight: the leave button, its line under the list and the question it asks.

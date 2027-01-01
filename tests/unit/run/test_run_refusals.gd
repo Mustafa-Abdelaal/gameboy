@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 ## What a run refuses: moving to a node that is not allowed, and loading a damaged, half-written or old save.
-## A refused save means "no save": no run, the file removed, a message for the player.
+## A refused save means no run and a line for the menu; the file stays until a new run writes over it.
 
 ## A path of its own, so the owner's saved run (user://run_save.json) is never touched.
 const SAVE := "user://test_run_refusals_tmp.cfg"
@@ -18,10 +18,6 @@ func before_test() -> void:
 func after_test() -> void:
 	SaveStore.delete_run()
 	SaveStore.path_override = ""
-	var tree := get_tree()
-	if tree.scene_changed.is_connected(RunSession.show_load_message):
-		tree.scene_changed.disconnect(RunSession.show_load_message)
-	RunSession.load_message = ""
 	RunSession.clear()
 
 
@@ -68,17 +64,16 @@ func _saved_data() -> Dictionary:
 	return JSON.parse_string(JSON.stringify(_run().to_dict()))
 
 
-## Writes `text` as the run save and resumes: there must be no run and no save left, and a message.
+## Writes `text` as the run save and resumes: there must be no run, the file untouched, and a reason.
 func _assert_no_save(text: String, why: String) -> void:
 	assert_str(SaveStore._run_path()).is_not_equal(SaveStore.RUN_SAVE_PATH)
 	var file := FileAccess.open(SaveStore._run_path(), FileAccess.WRITE)
 	file.store_string(text)
 	file.close()
-	RunSession.load_message = ""
 	assert_bool(RunSession.resume()).override_failure_message("resumed from " + why).is_false()
 	assert_object(RunSession.state).is_null()
-	assert_bool(SaveStore.has_run()).override_failure_message("save kept: " + why).is_false()
-	assert_str(RunSession.load_message).is_not_empty()
+	assert_str(FileAccess.get_file_as_string(SaveStore._run_path())).override_failure_message("file changed: " + why).is_equal(text)
+	assert_str(RunSession.load_problem()).override_failure_message("no reason: " + why).is_not_empty()
 
 
 func test_an_untouched_save_does_resume() -> void:

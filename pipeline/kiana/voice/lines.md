@@ -13,5 +13,5 @@ Do not run `voice.sh kiana wire`: the data was written by hand, this file is onl
 | kiana_ultimate_ready | 今でもあの炎を覚えてる | I still remember that flame, even now. | i_still_remember_that_flame | ultimate ready (wired) |
 | kiana_ult | 私は夜空を燃やし尽くし、光を彼方へと届ける | I will burn away the night sky and carry the light far beyond. | flamescion_pv_jp 170.6 s on | start of the ultimate (wired) |
 | kiana_battle_won | 見てくれてるよね | You're watching, right? | you_are_watching_right | victory (wired) |
-| kiana_long_wait | お腹すいた、冷蔵庫に食べ物はあるかな | Ah, I'm hungry. I wonder if there's food in the fridge. | hungry_fridge | long wait (ready, not wired) |
-| kiana_with_mei | メイ先輩を信じてる。私たちは最高のパートナーだから | I believe in Mei. We're the best partners there are. | mei_best_partner, first 5.2 s | Raiden Mei in the team (ready, not wired) |
+| kiana_long_wait | お腹すいた、冷蔵庫に食べ物はあるかな | Ah, I'm hungry. I wonder if there's food in the fridge. | hungry_fridge | battle won, second take (connected 1 January) |
+| kiana_with_mei | メイ先輩を信じてる。私たちは最高のパートナーだから | I believe in Mei. We're the best partners there are. | mei_best_partner, first 5.2 s | battle start with Raiden Mei in the team (connected 1 January) |

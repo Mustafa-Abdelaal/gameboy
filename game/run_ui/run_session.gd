@@ -24,10 +24,6 @@ static var pending_difficulty: StringName = &"short"
 static var shop_seen_node := -1
 ## Tests set this to stand in for the command line in is_demo(); empty means the real one.
 static var args_override := PackedStringArray()
-## Why the saved run was just dropped, until a screen has shown it.
-static var load_message := ""
-
-
 ## The permanent profile, loaded from its file on first use. Under the smoke test it is a fresh
 ## profile that is never saved.
 static func get_profile() -> MetaProfile:
@@ -80,31 +76,26 @@ static func save() -> void:
 		SaveStore.save_run(state.to_dict())
 
 
-## Loads the saved run into `state`. False (and the save is dropped) when it cannot be restored.
+## Loads the saved run into `state`. False when it cannot be restored; the file stays until a new run.
 static func resume() -> bool:
 	shop_seen_node = -1
 	var data := SaveStore.load_run()
 	state = RunState.from_dict(data, Content.registry) if not data.is_empty() else null
 	if state == null:
-		var why := RunState.load_error if not data.is_empty() else "the file is damaged"
-		load_message = "Your saved run could not be loaded (%s), so it was removed and you need to start a new one." % why
-		push_warning("Run save could not be restored (%s); discarded." % why)
-		SaveStore.delete_run()
-		var tree := Engine.get_main_loop() as SceneTree
-		if not tree.scene_changed.is_connected(show_load_message):  # the menu loads again next
-			tree.scene_changed.connect(show_load_message, CONNECT_ONE_SHOT)
+		push_warning("Run save could not be restored.")
 		return false
 	state.ended.connect(_on_run_ended)
 	return true
 
 
-## Says why the save was dropped, on `screen` (default: the screen just landed on).
-static func show_load_message(screen: Node = null) -> void:
-	if screen == null:
-		screen = (Engine.get_main_loop() as SceneTree).current_scene
-	if screen != null and not load_message.is_empty():
-		ChoiceBox.ask(screen, load_message, ["OK"])
-		load_message = ""
+## The menu's line about a saved run that cannot be loaded; "" when there is none or it loads.
+static func load_problem() -> String:
+	if not SaveStore.has_run():
+		return ""
+	var data := SaveStore.load_run()
+	if not data.is_empty() and RunState.from_dict(data, Content.registry) != null:
+		return ""
+	return "Your saved run could not be loaded: %s." % ("the file is damaged" if data.is_empty() else RunState.load_error)
 
 
 ## At the moment a run ends, whichever screen is up: its save goes (so it is never offered as Continue,

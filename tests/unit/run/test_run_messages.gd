@@ -59,7 +59,7 @@ func test_an_old_save_offers_a_hero_added_since() -> void:
 	var saved := pool.to_dict()
 	var added := config.characters[0].character.id
 	saved.erase(str(added))
-	assert_bool(pool.load_dict(saved)).is_true()
+	pool.load_dict(saved)
 	assert_int(pool.count(added)).is_equal(config.pool_copies)
 
 

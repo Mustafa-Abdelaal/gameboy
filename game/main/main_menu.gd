@@ -85,7 +85,17 @@ func _ready() -> void:
 		return
 	_start_button.pressed.connect(_on_start_pressed)
 	_run_button.pressed.connect(_on_run_pressed)
-	if SaveStore.has_run():
+	var problem := RunSession.load_problem()
+	if not problem.is_empty():  # stands where Continue would
+		var line := Label.new()
+		line.name = "LoadProblem"
+		line.text = problem
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.custom_minimum_size.x = _run_button.custom_minimum_size.x
+		line.add_theme_font_size_override("font_size", 20)  # tune-ok: look only
+		_run_button.get_parent().add_child(line)
+		_run_button.get_parent().move_child(line, _run_button.get_index())
+	elif SaveStore.has_run():
 		var cont := Button.new()
 		cont.name = "ContinueButton"
 		cont.text = "Continue"
@@ -391,8 +401,7 @@ func _on_run_pressed() -> void:
 		var choice := index - 1 if saved else index  # 0 = start now, 1 = choose
 		if index < 0 or choice < 0:
 			return
-		if saved:
-			SaveStore.delete_run()
+		# The old save stays: the new run's first save (at the hub) writes over it.
 		if choice == 0:
 			_quick_run()
 		else:
