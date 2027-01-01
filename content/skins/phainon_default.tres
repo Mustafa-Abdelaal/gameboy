@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/phainon_ultimate.tres" id="tl_ult"]
 [ext_resource type="Texture2D" path="res://assets/icons/phainon.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_phainon.tres" id="trail"]
 
 [resource]
 script = ExtResource("script")
@@ -44,6 +45,7 @@ move_anims = {
 }
 skirt_physics = ExtResource("cloth")
 weapon_scene = ExtResource("w_weapon")
+weapon_trail = ExtResource("trail")
 weapon_offset = Vector3(-0.0006, 0.0235, 0.09)
 weapon_rotation_degrees = Vector3(-9.158, 135.023, 76.996)
 toon_preset = ExtResource("toon")

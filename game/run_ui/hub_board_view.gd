@@ -333,7 +333,7 @@ func _make_tag(hero: OwnedHero) -> PanelContainer:
 	row.add_child(_tag_text(HubCard.pips(hero.rank, _state.config.max_rank), _cfg.gold_color))
 	if hero.weapon != null:
 		row.add_child(WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size))
-	if can_merge(_state, hero):
+	if _state.team.can_merge(hero):
 		row.add_child(picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color))
 	return tag
 
@@ -371,17 +371,6 @@ func _tag_text(text: String, color: Color) -> Label:
 	l.add_theme_color_override("font_color", color)
 	l.text = text
 	return l
-
-
-## True when one more copy of this hero at this rank makes it merge.
-static func can_merge(run: RunState, hero: OwnedHero) -> bool:
-	if hero.rank >= run.config.max_rank:
-		return false
-	var copies := 0
-	for other in run.all_heroes():
-		if other.data.id == hero.data.id and other.rank == hero.rank:
-			copies += 1
-	return copies == run.config.merge_copies - 1
 
 
 ## One of MenuGlyph's small drawn pictures; an empty Control for a shape it does not have.

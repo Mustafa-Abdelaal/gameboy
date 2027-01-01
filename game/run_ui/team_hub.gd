@@ -185,6 +185,7 @@ func _action_row() -> Control:
 		hint = _strip(gone)
 		hint.name = "LoadNotes"
 		state.load_notes.clear()
+		RunSession.save()  # shown: the save forgets it
 	elif state.last_fight_gold > 0:
 		hint = _fight_report()
 	else:
@@ -297,7 +298,7 @@ func _mark_card(card: HubCard, hero: OwnedHero) -> void:
 	var marks: Array = []
 	if hero.weapon != null:
 		marks.append([WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size), Control.PRESET_TOP_RIGHT])
-	if HubBoardView.can_merge(state, hero):
+	if state.team.can_merge(hero):
 		marks.append([HubBoardView.picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color), Control.PRESET_TOP_LEFT])
 	for mark: Array in marks:
 		var picture: Control = mark[0]
