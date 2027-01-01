@@ -5,9 +5,20 @@ extends GdUnitTestSuite
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEST_TIME_SCALE := 60.0  # tune-ok
 const TIMEOUT_MS := 60000  # tune-ok
+const SAVE := "user://test_battle_end_tmp.cfg"  # never the player's own save
+
+
+func before_test() -> void:
+	SaveStore.path_override = SAVE
+	RunSession.profile = MetaProfile.new()
 
 
 func after_test() -> void:
+	SaveStore.delete_run()
+	SaveStore.delete_profile()
+	DirAccess.remove_absolute(SAVE)
+	SaveStore.path_override = ""
+	RunSession.profile = null
 	Engine.time_scale = 1.0
 	RunSetup.fixed_encounter = &""
 	RunSession.state = null
@@ -176,6 +187,41 @@ func test_a_run_fight_keeps_the_gold_and_offers_continue() -> void:
 	assert_array(battle._team_ids()).is_not_empty()
 	assert_array(_shown_buttons(battle)).is_equal([look.continue_text, look.main_menu_text])
 	assert_bool(_button(battle, "RestartButton").has_focus()).is_true()
+
+
+## A won fight is saved the moment the sim decides it: leaving before the victory screen loses nothing.
+func test_a_won_run_fight_is_saved_before_the_ending_plays(timeout := 36000000) -> void:  # tune-ok
+	RunSession.start_demo(5)  # tune-ok
+	var state := RunSession.state
+	state.choose_node(state.available_nodes()[0].id)
+	RunSession.save()  # as the map does before the fight
+	var gold_before := state.gold
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	Engine.time_scale = TEST_TIME_SCALE
+	assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
+	var target: Combatant = battle._selected_target
+	for unit: Combatant in battle.sim.enemies:
+		unit.hp = 1 if unit == target else 0  # tune-ok
+	battle.sim.enemy_queue.clear()
+	battle._confirm_selected()
+
+	assert_bool(battle.sim.is_over()).is_true()
+	assert_bool(battle.is_end_screen_visible()).is_false()
+	var saved := RunState.from_dict(SaveStore.load_run(), Content.registry)
+	assert_int(saved.nodes_cleared).is_equal(1)
+	assert_bool(saved.is_open()).is_false()
+	assert_int(state.last_fight_gold).is_greater(0)
+	assert_int(saved.gold).is_equal(gold_before + state.last_fight_gold)
+	var next := func(run: RunState) -> Array: return run.available_nodes().map(func(n: RunNode) -> int: return n.id)
+	assert_array(next.call(saved)).is_not_empty().is_equal(next.call(state))
+
+	assert_bool(await _wait_until(func() -> bool: return battle.is_end_screen_visible())).is_true()
+	assert_str((battle.get_node("%StatsLabel") as Label).text) \
+			.contains("Gold won: %d\nGold: %d" % [state.last_fight_gold, saved.gold])
+	assert_int(state.gold).is_equal(saved.gold)  # paid once
+	assert_int(state.nodes_cleared).is_equal(1)
 
 
 ## The first press while the lines come in shows the finished panel and chooses nothing; the next one answers.
