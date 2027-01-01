@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"bighair_l01nub", "gravity": 0.3, "radius": 0.0124, "root": &"bighair_l01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"bighair_r01nub", "gravity": 0.3, "radius": 0.0124, "root": &"bighair_r01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"l hair02", "gravity": 0.3, "radius": 0.0124, "root": &"l hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"r hair02", "gravity": 0.3, "radius": 0.0124, "root": &"r hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"l backcape bone2", "gravity": 0.3, "radius": 0.0207, "root": &"l backcape bone1", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l frontcape bone4", "gravity": 0.3, "radius": 0.0207, "root": &"l frontcape bone1", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l sidecape bone2", "gravity": 0.3, "radius": 0.0207, "root": &"l sidecape bone1", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r backcape bone2", "gravity": 0.3, "radius": 0.0207, "root": &"r backcape bone1", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r frontcape bone4", "gravity": 0.3, "radius": 0.0207, "root": &"r frontcape bone1", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r sidecape bone2", "gravity": 0.3, "radius": 0.0207, "root": &"r sidecape bone1", "stiffness": 0.6
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.05
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.339, "offset": Vector3(0, 0.06, 0), "radius": 0.0848
+}, {
+"bone": &"Spine", "height": 0.339, "offset": Vector3(0, 0.0486, 0), "radius": 0.0973
+}, {
+"bone": &"LeftUpperLeg", "height": 0.544, "offset": Vector3(0, 0.242, 0), "radius": 0.0786
+}, {
+"bone": &"RightUpperLeg", "height": 0.544, "offset": Vector3(0, 0.242, 0), "radius": 0.0786
+}, {
+"bone": &"LeftUpperArm", "height": 0.339, "offset": Vector3(0, 0.14, 0), "radius": 0.0548
+}, {
+"bone": &"RightUpperArm", "height": 0.339, "offset": Vector3(0, 0.14, 0), "radius": 0.0548
+}, {
+"bone": &"Head", "height": 0.242, "offset": Vector3(0, 0.121, 0.0362), "radius": 0.0662
+}])

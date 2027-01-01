@@ -34,7 +34,7 @@ Fast, fragile killer of one big target. Front row.
 | Heavy | Playful Cloud | One full-strength swing of the staff | -1 / +29 | 1.8x, 1 hit |
 | Ultimate | Split Soul Katana | A blur of cuts that leaves the soul open: defense -25% for 2 turns (`toji_soul_cut`) | costs 108, +5 back | 2.8x, 3 hits (the last much bigger) |
 
-`toji_soul_cut` piles up with no limit (set `max_stacks = 99`). The defense cut lands after the damage, so it helps the hits that follow. No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
+`toji_soul_cut` piles up with no limit (set `max_stacks = 0`). The defense cut lands after the damage, so it helps the hits that follow. No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 
 ## First numbers
 

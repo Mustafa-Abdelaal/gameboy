@@ -34,7 +34,7 @@ Genshin calls the in-between move the **elemental skill** and the ultimate the *
 | Heavy | Paramita Papilio | She dashes straight through the enemy in a trail of butterflies | -1 / +29 | 1.9x, 1 hit |
 | Ultimate | Spirit Soother | She swings a laughing fire ghost across the enemy line and heals herself for 30% of the damage dealt | costs 108, +5 back | 2.3x on every enemy, 1 hit |
 
-`hutao_blood_blossom` piles up with no limit (set `max_stacks = 99`). Later, with the missing rules: the light costs 30% of her current health and raises her attack from her max health for 2 turns, and the ultimate is 1.3 times bigger under half health. No passive, follow-up, support-place or special back-row move.
+`hutao_blood_blossom` piles up with no limit (set `max_stacks = 0`). Later, with the missing rules: the light costs 30% of her current health and raises her attack from her max health for 2 turns, and the ultimate is 1.3 times bigger under half health. No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

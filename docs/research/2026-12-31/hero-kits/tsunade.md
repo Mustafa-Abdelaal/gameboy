@@ -33,7 +33,7 @@ Healer for the whole squad who still hits hard. Front row.
 | Heavy | Heavenly Kick of Pain | She drops from above with one heel kick | -1 / +29 | 1.9x, 1 hit |
 | Ultimate | Strength of a Hundred | The seal opens; one ground-splitting punch, every ally heals 25% of max health and gets healing over time, 8% a turn for 3 turns (`tsunade_hundred_healings`) | costs 108, +5 back | 2.2x, 1 hit |
 
-The light is a heal, not a multi-hit attack, because healing is her main job. `tsunade_hundred_healings` piles up with no limit (set `max_stacks = 99`). No passive, follow-up, support-place or special back-row move.
+The light is a heal, not a multi-hit attack, because healing is her main job. `tsunade_hundred_healings` piles up with no limit (set `max_stacks = 0`). No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

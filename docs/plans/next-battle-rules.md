@@ -288,7 +288,7 @@ triggers = Array[ExtResource("kit_trigger")]([SubResource("t_light"), SubResourc
 
 | Question | Options | My pick and why |
 |---|---|---|
-| How does a hero file say a status piles up with no limit? | A large `max_stacks` such as 99, or a new "unlimited" switch | 99. It already works and the kit plans use it. |
+| How does a hero file say a status piles up with no limit? | `max_stacks = 0`, or a new "unlimited" switch | Settled and built: `max_stacks = 0` means no limit. The kit plans use it. |
 | Do heroes on the back row fill their counter? | Yes, or no as with follow-up points | Yes. Otherwise a counter ultimate is dead on the back row. |
 | What does a defeated hero keep? | Keep the points, or go back to the start number | Back to the start, the same as follow-ups. |
 | How should "extra hits per point" work (Yae, one bolt each)? | Real extra hits, or more damage spread over the set hits | More damage. Same total, far less screen work. Add real bolts later if it looks flat. |

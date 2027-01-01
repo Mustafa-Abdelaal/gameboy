@@ -36,7 +36,7 @@ Damage dealer who can freeze the whole enemy side once per full energy bar. Fron
 | Heavy | Scared, Are You? | A wall of knives: bleed of 0.15x a turn for 3 turns (`dio_knives`) | -1 / +29 | 1.4x, 1 hit |
 | Ultimate | It's a Steamroller! | Time stops (every enemy stunned 1 turn, `dio_time_stop`) and a road roller flattens one enemy | costs 115, +5 back | 2.6x, 1 hit |
 
-`dio_knives` piles up with no limit (set `max_stacks = 99`): every volley adds another bleed. The healing uses the game's existing "heal from the damage just dealt" effect. Stunning every enemy is very strong; if it plays too strong, the owner can raise the ultimate's cost or stun only the enemy under the road roller.
+`dio_knives` piles up with no limit (set `max_stacks = 0`): every volley adds another bleed. The healing uses the game's existing "heal from the damage just dealt" effect. Stunning every enemy is very strong; if it plays too strong, the owner can raise the ultimate's cost or stun only the enemy under the road roller.
 
 No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 

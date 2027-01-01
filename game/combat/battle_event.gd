@@ -34,15 +34,15 @@ extends RefCounted
 ## SUPPORT_CHARGED       source = supporter, amount = charge gained, value = its charge now. Right after the
 ##                       move that charged it (before any SUPPORT_FIRED). Never sent for permanent supporters.
 ## SUPPORT_FIRED         source = supporter, move = its support skill, amount = charge before spending,
-##                       value = charge after spending one bar, targets = who it affects (empty = no valid
-##                       target, the fire was skipped but the charge was spent). When targets is not empty,
-##                       a normal ACTION_USED (source = supporter) and the usual damage/heal events follow.
+##                       value = charge after spending one bar, targets = who it affects (never empty: with
+##                       nobody to use it on the bar stays full and there is no event). A normal ACTION_USED
+##                       (source = supporter) and the usual damage/heal events follow.
 ##                       Several in a row when the charge covers several bars.
 ## BOSS_PHASE_STARTED    source = boss, amount = index in EnemyData.phases (0 = first phase after the opening),
 ##                       value = hp_threshold percent, phase = the BossPhase (read its stat multipliers, summons,
 ##                       heal_share, shield). Then, in this order, the effects: ENEMY_ENTERED per summon (one each, like a wave),
 ##                       HEALED, STATUS_APPLIED (the shield; both have move = null). Stats and the move set have already changed.
-## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero, move = the big attack, amount = damage
+## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero (null when it hits everyone), move = the big attack, amount = damage
 ##                       that breaks it (HP), value = boss turns until it fires. The boss does nothing else that turn.
 ##                       Sent again with the new target when the marked hero is defeated.
 ## BOSS_BREAK            source = boss, move, amount = damage dealt since the telegraph, value = the break threshold (HP).

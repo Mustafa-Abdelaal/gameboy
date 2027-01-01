@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/josuke/josuke_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/josuke_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/josuke_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/companions/crazy_diamond.tres" id="stand"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/josuke_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/josuke_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/josuke_heavy.tres" id="tl_heavy"]
+
+[resource]
+script = ExtResource("script")
+id = &"josuke_default"
+display_name = "Josuke (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"josuke_basic": [&"imported/Basic"],
+&"josuke_light": [&"imported/Light"],
+&"josuke_heavy": [&"imported/Heavy"],
+&"josuke_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+companion = ExtResource("stand")
+skirt_physics = ExtResource("cloth")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}
+timelines = {
+&"josuke_basic": ExtResource("tl_basic"),
+&"josuke_light": ExtResource("tl_light"),
+&"josuke_heavy": ExtResource("tl_heavy")
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CompanionLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/companion_look.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/crazy_diamond/crazy_diamond_model.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model_scene = ExtResource("2")
+scale = 1.0
+place = Vector3(-0.85, 0.3, 0.75)
+turn_degrees = 0.0
+hover_height = 0.05
+hover_seconds = 3.2
+idle_clip = &"idle"
+appear_seconds = 0.6
+leave_seconds = 0.8
+only_in_moves = true
+edge_color = Color(0.55, 0.85, 1, 1)
+edge_width = 0.12
+edge_cell = 0.07
+glow_color = Color(0.5, 0.8, 1, 1)
+glow_strength = 0.9
+glow_narrowness = 2.5

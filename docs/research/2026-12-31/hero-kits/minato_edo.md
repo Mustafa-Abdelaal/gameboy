@@ -36,7 +36,7 @@ The fastest hero: takes more turns than anyone and drags the squad's speed up wi
 | Heavy | Rasengan | One big blow | -1 / +29 | 1.7x, 1 hit |
 | Ultimate | Nine-Tails Chakra Mode: Flying Raijin | Flashes through every enemy, then the whole squad speeds up 20% for 2 turns (`minato_relay`) | costs 115, +5 back | 1.9x on every enemy, 4 hits (the last twice as big) |
 
-Both speed boosts should pile up with no limit (owner rule), so set `max_stacks = 99` in both status files. The helper's files say 1, which only restarts the timer. The helper's file also gives 20 energy for the basic and 28 for light and heavy; change them to 22 and 29 to match every other plan.
+Both speed boosts should pile up with no limit (owner rule), so set `max_stacks = 0` in both status files. The helper's files say 1, which only restarts the timer. The helper's file also gives 20 energy for the basic and 28 for light and heavy; change them to 22 and 29 to match every other plan.
 
 **Back row:** a normal move from the table (the helper also wrote a small "Marked Strike" back-row move; leave it).
 **Support place:** the helper wrote "Yellow Flash", a permanent +10% squad attack. Keep it.

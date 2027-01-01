@@ -194,10 +194,15 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end(timeout := 900
 		var events: Array[BattleEvent] = battle.sim.resolve_all()
 		var want: Array[String] = []
 		var last := {}  # target -> its hit so far
+		var blows := {}  # [target, hit] -> blows so far: a move with two damage parts (a hit and a splash) gives one each
+		var parts := ult.effects.filter(func(e: EffectData) -> bool: return e is DamageEffect).size()
 		for ev in events:
 			if ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.move != ult or ev.source != unit:
 				continue
-			assert_int(ev.hit_index).override_failure_message("%s: a hit out of order" % hero).is_greater(last.get(ev.target.key, -1))
+			assert_int(ev.hit_index).override_failure_message("%s: a hit out of order" % hero).is_greater_equal(last.get(ev.target.key, 0))
+			var blow := [ev.target.key, ev.hit_index]
+			blows[blow] = blows.get(blow, 0) + 1
+			assert_int(blows[blow]).override_failure_message("%s: a hit played twice" % hero).is_less_equal(parts)
 			last[ev.target.key] = ev.hit_index
 			want.append("%s %d begins" % [ev.target.key, ev.hit_index])
 			want.append("%s %d ends" % [ev.target.key, ev.hit_index])

@@ -33,7 +33,7 @@ Summoner who hits the whole enemy line and slows it. Front row. He fits the owne
 | Heavy | Max Elephant | The elephant drops from above and floods the enemy line | -1 / +29 | 1.3x on every enemy, 1 hit |
 | Ultimate | Chimera Shadow Garden | Shadow covers the floor and every beast attacks at once; defense -20% for 2 turns (`megumi_shadow_garden`) | costs 108, +5 back | 2.2x on every enemy, 4 hits |
 
-`megumi_shock` and `megumi_shadow_garden` pile up with no limit (set `max_stacks = 99`). Later, when summons exist: the Divine Dog stays on the field with its own turns, and the basic sends it in. No passive, follow-up, support-place or special back-row move.
+`megumi_shock` and `megumi_shadow_garden` pile up with no limit (set `max_stacks = 0`). Later, when summons exist: the Divine Dog stays on the field with its own turns, and the basic sends it in. No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

@@ -40,7 +40,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Hellscape: Forest of Swords | He lets the curse loose: own attack +0.25 for 3 turns (`ren_hellscape`), and blades burst up under the enemies | -1 / +29 | 1.2x on one enemy plus 0.36x on the others, 1 hit |
 | Ultimate | Death Sentence | A giant execution cut that splashes everyone, then he knits back together: heals 0.25 of his max health | costs 115, +5 back | 2.2x on one enemy plus 0.7x on the others, 1 hit |
 
-`ren_hellscape` piles up with no limit (set `max_stacks = 99`). The light is named after his technique, because Star Rail gives him no light move.
+`ren_hellscape` piles up with no limit (set `max_stacks = 0`). The light is named after his technique, because Star Rail gives him no light move.
 
 **Follow-up (once the rule is built, not now):** Shuhu's Gift. Each time he is damaged he gains a charge; at 5 he fires a free cut on all enemies (first guess 0.9x), heals 0.2 of max health and starts counting again. It fires straight after the action that filled it, has no once-per-turn limit and can't trigger itself. No support buff (he is not a helper). In the back row he uses a normal move from the table.
 

@@ -34,7 +34,7 @@ Genshin calls the in-between move the **elemental skill** and the ultimate the *
 | Heavy | Blazing Cleave | One overhead cut with the burning sword | -1 / +29 | 1.9x, 1 hit |
 | Ultimate | Dawn | A blast of flame, then the phoenix flies through the whole enemy line; burn, 0.3x a turn for 2 turns (`diluc_dawn_burn`) | costs 108, +5 back | 2.4x on every enemy, 2 hits |
 
-"Blazing Cleave" is our name; Genshin has no single big hit for him, so it stands for the last swing of his normal attack with the sword on fire. `diluc_dawn_burn` piles up with no limit (set `max_stacks = 99`). No passive, follow-up, support-place or special back-row move.
+"Blazing Cleave" is our name; Genshin has no single big hit for him, so it stands for the last swing of his normal attack with the sword on fire. `diluc_dawn_burn` piles up with no limit (set `max_stacks = 0`). No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

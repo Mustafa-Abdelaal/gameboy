@@ -32,7 +32,7 @@ Fast, fragile killer of one target. Front row.
 | Heavy | Chidori | Lightning in the hand, one straight charge | -1 / +29 | 1.9x, 1 hit |
 | Ultimate | Sharingan Chidori | He opens the red eye, then a Chidori that cannot miss; attack +20% for 2 turns (`kakashi_teen_sharingan`) | costs 108, +5 back | 2.9x, 2 hits (the last much bigger) |
 
-`kakashi_teen_sharingan` piles up with no limit (set `max_stacks = 99`). The buff lands after the damage, so it helps the moves that follow. No passive, follow-up, support-place or special back-row move.
+`kakashi_teen_sharingan` piles up with no limit (set `max_stacks = 0`). The buff lands after the damage, so it helps the moves that follow. No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

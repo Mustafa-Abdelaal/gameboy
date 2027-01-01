@@ -67,6 +67,10 @@ var support_attack_share := 0.0
 var support_defense_share := 0.0
 ## Max HP currently added by support buffs (so the buff is never counted twice).
 var support_max_hp_bonus: int = 0
+## The least share of its base speed and attack that statuses can leave it, and of a hit that its shields let
+## through (from BalanceConfig, set by BattleSim).
+var lowest_speed_share := 0.0
+var lowest_damage_share := 0.0
 ## Statuses on this unit, oldest first. Removed on defeat and at the end of a wave.
 var statuses: Array[ActiveStatus] = []
 ## Weapon normal effects (already scaled by rank): BattleSim.adopt_party puts them on the unit as permanent statuses.
@@ -238,9 +242,9 @@ func entry_for(move: MoveData) -> EnemyMoveEntry:
 
 # --- Statuses ----------------------------------------------------------------
 
-## Attack after statuses: the base `attack` plus the summed stat-change shares of it.
+## Attack after statuses: the base `attack` plus the summed stat-change shares of it (never below its floor).
 func effective_attack() -> float:
-	return _stat_with_statuses(attack, StatChangeEffect.Stat.ATTACK, support_attack_share)
+	return maxf(_stat_with_statuses(attack, StatChangeEffect.Stat.ATTACK, support_attack_share), attack * lowest_damage_share)
 
 
 ## Defense after statuses (never below 0).
@@ -248,9 +252,9 @@ func effective_defense() -> float:
 	return _stat_with_statuses(defense, StatChangeEffect.Stat.DEFENSE, support_defense_share)
 
 
-## Speed after statuses (never below 1). Turn order uses this.
+## Speed after statuses (never below its floor, nor below 1). Turn order uses this.
 func effective_speed() -> float:
-	return maxf(_stat_with_statuses(speed, StatChangeEffect.Stat.SPEED), 1.0)  # tune-ok
+	return maxf(maxf(_stat_with_statuses(speed, StatChangeEffect.Stat.SPEED), speed * lowest_speed_share), 1.0)  # tune-ok
 
 
 ## After a speed change: the wait left on the timeline shrinks or grows in step,
@@ -312,14 +316,15 @@ func shield_pool() -> int:
 	return total
 
 
-## `amount` of damage after the strongest damage_reduction among the active shields. Call before soak().
+## `amount` of damage after the strongest damage_reduction among the active shields, which always lets
+## lowest_damage_share through. Call before soak().
 func reduced(amount: int) -> int:
 	var share := 0.0
 	for s in statuses:
 		var shield := s.effect as ShieldEffect
 		if shield != null:
 			share = maxf(share, shield.damage_reduction)
-	return roundi(amount * (1.0 - share))
+	return roundi(amount * maxf(1.0 - share, lowest_damage_share))
 
 
 ## Lets the shields, oldest first, soak up to `amount` damage. Records SHIELD_ABSORBED (and
