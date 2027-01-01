@@ -953,7 +953,7 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 		for unit in pool:
 			if unit.hp < target.hp:
 				target = unit
-	if chosen.telegraphed and target != null:
+	if chosen.telegraphed:
 		_start_charge(actor, chosen, events)
 		_finish_turn(events)
 		return
@@ -963,11 +963,13 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 
 # --- Bosses: telegraphed attacks and phases ---------------------------------------
 
-## The boss spends its turn marking a random living front-row hero (seeded rng).
+## The boss spends its turn marking a random living front-row hero (seeded rng). An attack that picks nobody
+## (it hits everyone) marks nobody.
 func _start_charge(boss: Combatant, entry: EnemyMoveEntry, events: Array[BattleEvent]) -> void:
 	var heroes := living(party)
 	boss.charge_entry = entry
-	boss.charge_marked = heroes[rng.randi_range(0, heroes.size() - 1)]
+	if entry.move.pick != MoveData.Pick.NONE:
+		boss.charge_marked = heroes[rng.randi_range(0, heroes.size() - 1)]
 	boss.charge_left = maxi(entry.delay_turns, 1)
 	boss.charge_damage = 0
 	boss.charge_broken = false
@@ -1001,8 +1003,9 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
 	var entry := boss.charge_entry
 	var marked := boss.charge_marked
 	boss.clear_charge()
+	var hits_everyone := entry.move.pick == MoveData.Pick.NONE
 	# Swapped out or gone: no target, the attack is lost. Taunt still wins over the mark.
-	if marked == null or not marked.is_alive() or not party.has(marked):
+	if not hits_everyone and (marked == null or not marked.is_alive() or not party.has(marked)):
 		_skip(boss, events)
 		return
 	var pool := valid_targets_for(boss, entry.move)
@@ -1010,7 +1013,7 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
 		_skip(boss, events)
 		return
 	var target := marked
-	if not pool.has(marked):
+	if not hits_everyone and not pool.has(marked):
 		target = pool[rng.randi_range(0, pool.size() - 1)]
 	_execute_move(boss, entry.move, target, events)
 	_finish_turn(events)
@@ -1046,6 +1049,8 @@ func _track_charge_damage(events: Array[BattleEvent], first_event: int) -> void:
 func _retarget_charges(events: Array[BattleEvent]) -> void:
 	for boss in enemies:
 		if not boss.is_alive() or not boss.is_charging() or boss.charge_broken:
+			continue
+		if boss.charge_entry.move.pick == MoveData.Pick.NONE:
 			continue
 		if boss.charge_marked != null and boss.charge_marked.is_alive():
 			continue

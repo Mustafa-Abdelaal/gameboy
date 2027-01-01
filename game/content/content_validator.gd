@@ -1279,8 +1279,10 @@ static func _check_telegraph(e: EnemyData, entry: EnemyMoveEntry, problems: Pack
 		problems.append("%s: telegraphed move '%s' needs a break_threshold above 0 and at most 1" % [label, entry.move.id])
 	if entry.delay_turns < 1:
 		problems.append("%s: telegraphed move '%s' needs delay_turns of at least 1" % [label, entry.move.id])
-	if entry.move.pick != MoveData.Pick.OPPONENT:
-		problems.append("%s: telegraphed move '%s' must pick one opponent" % [label, entry.move.id])
+	var hits_everyone := entry.move.pick == MoveData.Pick.NONE and entry.move.effects.any(
+			func(e: EffectData) -> bool: return e != null and e.target == EffectData.Target.ALL_ENEMIES)
+	if entry.move.pick != MoveData.Pick.OPPONENT and not hits_everyone:
+		problems.append("%s: telegraphed move '%s' must pick one opponent or hit all of them" % [label, entry.move.id])
 
 
 static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Dictionary) -> void:

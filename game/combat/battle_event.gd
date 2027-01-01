@@ -42,7 +42,7 @@ extends RefCounted
 ##                       value = hp_threshold percent, phase = the BossPhase (read its stat multipliers, summons,
 ##                       heal_share, shield). Then, in this order, the effects: ENEMY_ENTERED per summon (one each, like a wave),
 ##                       HEALED, STATUS_APPLIED (the shield; both have move = null). Stats and the move set have already changed.
-## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero, move = the big attack, amount = damage
+## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero (null when it hits everyone), move = the big attack, amount = damage
 ##                       that breaks it (HP), value = boss turns until it fires. The boss does nothing else that turn.
 ##                       Sent again with the new target when the marked hero is defeated.
 ## BOSS_BREAK            source = boss, move, amount = damage dealt since the telegraph, value = the break threshold (HP).
