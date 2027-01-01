@@ -28,9 +28,30 @@ def read_with_colours(imp, failed, path, anim_only):
             if img.size[0] > MOST:
                 img.scale(MOST, img.size[1] * MOST // img.size[0])
                 img.pack()
-        for o in list(bpy.data.objects):  # the game's black outline shell: it hides him, and our toon look draws its own
-            if o.type == 'MESH' and '[blackcloth]' in o.name:
-                bpy.data.objects.remove(o)
+        drop_outlines()
+
+
+def drop_outlines():
+    # The game's black outline shells hide the model, and our toon look draws its own. They are the pieces painted pure
+    # black. Emptied, not removed: the clip files fail to load without the object.
+    pixels = {}
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or not o.data.materials or not o.data.uv_layers:
+            continue
+        nodes = o.data.materials[0].node_tree.nodes
+        img = next((n.image for n in nodes if n.type == 'TEX_IMAGE' and n.image), None)
+        if not img:
+            continue
+        if img.name not in pixels:
+            pixels[img.name] = img.pixels[:]
+        w, h = img.size
+        brightest = 0.0
+        for d in o.data.uv_layers.active.data:
+            i = (int(d.uv.y % 1.0 * h) % h * w + int(d.uv.x % 1.0 * w) % w) * 4
+            brightest += max(pixels[img.name][i:i + 3])
+        if brightest < 0.02 * len(o.data.uv_layers.active.data):
+            print('OUTLINE', o.name)
+            o.data.clear_geometry()
 
 
 common.read = read_with_colours

@@ -1,0 +1,103 @@
+{
+  "about": "Proposed by tools/pipeline/character.py: chains found by bone NAME (families of content/clip_marks/hsr_guess_limits.tres), numbers scaled by height 1.99 m. Read by tools/pipeline/cloth_setup.py. Edit freely: an existing file is never rewritten.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "hair",
+      "roots": "^(c\\ hair01)$",
+      "stiffness": 0.4,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0129
+    },
+    {
+      "name": "cloak",
+      "roots": "^(l\\ cloth00|l\\ cloth10|l\\ cloth20|l\\ cloth31|r\\ cloth00|r\\ cloth10|r\\ cloth20|r\\ cloth31)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0215
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.088,
+      "height": 0.352,
+      "offset": [
+        0.0,
+        0.0623,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.101,
+      "height": 0.352,
+      "offset": [
+        0.0,
+        0.0505,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0816,
+      "height": 0.565,
+      "offset": [
+        0.0,
+        0.251,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0816,
+      "height": 0.565,
+      "offset": [
+        0.0,
+        0.251,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.0569,
+      "height": 0.352,
+      "offset": [
+        0.0,
+        0.145,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.0569,
+      "height": 0.352,
+      "offset": [
+        0.0,
+        0.145,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.0687,
+      "height": 0.251,
+      "offset": [
+        0.0,
+        0.126,
+        0.0376
+      ]
+    }
+  ]
+}
