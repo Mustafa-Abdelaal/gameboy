@@ -5,10 +5,13 @@
 [ext_resource type="Resource" path="res://content/presentation/silwolf_cloth.tres" id="cloth"]
 [ext_resource type="PackedScene" path="res://assets/weapons/silwolf_weapon/silwolf_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/silwolf_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/silwolf.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"silwolf_default"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.36, 0.45, 0.25, 0.22)
 display_name = "Silver Wolf (Default)"
 model_scene = ExtResource("m")
 tint_model = false

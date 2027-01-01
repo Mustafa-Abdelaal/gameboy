@@ -5,10 +5,13 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/jiraiya_sage_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/jiraiya_sage_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jiraiya_sage_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/jiraiya_sage.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"jiraiya_sage_default"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.42, 0.57, 0.18, 0.17)
 display_name = "Jiraiya Sage (Default)"
 model_scene = ExtResource("m")
 tint_model = false
