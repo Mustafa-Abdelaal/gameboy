@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/giorno_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/giorno_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/giorno_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/giorno_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/giorno_ultimate.tres" id="ultimate"]
+
+[resource]
+script = ExtResource("script")
+id = &"giorno"
+display_name = "Giorno"
+description = "A calm young gangster whose Stand, Gold Experience, gives life: it punches hard and heals his friends."
+elements = Array[StringName]([&"light"])
+combat_class = &"alter_ego"
+combat_type = &"physical"
+tags = Array[StringName]([&"stand_user"])
+pending_roster = true
+max_hp = 900
+attack = 148
+defense = 50
+speed = 106
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

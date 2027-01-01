@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_fuaxo"]
+
+[resource]
+script = ExtResource("1_fuaxo")
+id = &"giorno"
+model_scene = "res://assets/characters/giorno/giorno_model.tscn"
+height = 1.555
+hips_height = 0.936
+hip_joint_height = 0.936
+ankle_height = 0.111
+leg_length = 0.8280000000000001
+arm_length = 0.537
+hand_length = 0.159
+shoulder_width = 0.302
+hip_width = 0.168
+torso_length = 0.484
+head_height = 0.138
+floor_offset = -0.006
+body_type = &"broad"

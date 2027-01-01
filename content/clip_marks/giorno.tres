@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"giorno"
+character_id = &"giorno"
+marks = {
+"imported/Basic": PackedFloat32Array(0.2),
+"imported/Light": PackedFloat32Array(0.667, 0.867, 1, 1.133, 1.333, 1.5, 1.667, 2),
+"imported/Heavy": PackedFloat32Array(0.7),
+"imported/Ultimate": PackedFloat32Array(0.7, 0.93, 1.16, 1.39, 1.62, 1.85, 2.08, 2.31, 2.54, 3.1)
+}
+extra_hit_gap = 0.12

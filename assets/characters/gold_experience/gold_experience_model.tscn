@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/gold_experience/gold_experience.glb" id="1_glb"]
+
+[node name="GoldExperienceModel" type="Node3D"]
+
+[node name="Rig" parent="." instance=ExtResource("1_glb")]

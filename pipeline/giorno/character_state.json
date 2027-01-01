@@ -1,0 +1,105 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2027-01-01 08:44:40",
+      "seconds": 8.2,
+      "outputs": [
+        "pipeline/giorno/work/inspect.json",
+        "pipeline/giorno/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/giorno/source/giorno.glb",
+        "verdict already_rigged; 185 bones, height 1.49 m; textures: 2",
+        "warning: 4 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 4 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.43 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/giorno/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 08:44:40",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/giorno/work/giorno_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/giorno/bonemap.json",
+        "185 bones, 15 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 08:45:17",
+      "seconds": 36.9,
+      "outputs": [
+        "content/presentation/toon/giorno_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh giorno compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 08:47:47",
+      "seconds": 149.7,
+      "outputs": [
+        "assets/characters/giorno/giorno.glb",
+        "assets/characters/giorno/giorno_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 08:47:47",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "15 of 15 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 08:50:22",
+      "seconds": 154.3,
+      "outputs": [
+        "content/skins/giorno_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 08:50:26",
+      "seconds": 3.7,
+      "outputs": [
+        "content/body_profiles/giorno.tres"
+      ],
+      "notes": [
+        "body profile written: | giorno | 1.555 | 0.936 | 0.936 | 0.111 | 0.828 | 0.537 | 0.159 | 0.302 | 0.168 | 0.484 | 0.138 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 08:51:54",
+      "seconds": 88.3,
+      "outputs": [
+        "pipeline/giorno/cloth.json",
+        "content/presentation/giorno_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: skirt: l skirt01, l skirt02, l skirt03, r skirt01, r skirt02, r skirt03; hair: b hair01, c hair01, c hair02, l hair01, l hair02, r hair01, r hair02",
+        "content/presentation/giorno_cloth.tres written and linked in the skin"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/giorno/source/giorno.glb"
+  }
+}
