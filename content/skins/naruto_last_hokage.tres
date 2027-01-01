@@ -10,6 +10,7 @@
 script = ExtResource("script")
 id = &"naruto_last_hokage"
 display_name = "Hokage"
+hero_name = "Naruto (Hokage)"
 base = ExtResource("base")
 model_scene = ExtResource("model")
 toon_preset = ExtResource("style_toon")

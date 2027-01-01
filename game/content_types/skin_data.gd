@@ -4,6 +4,8 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String
+## The hero's name on the ultimate's name banner while this look is worn. Empty = the hero's own name.
+@export var hero_name: String
 ## The skin this one is a variant of. Every field left at its default here comes from the base; a table (moments,
 ## move_anims, timelines...) is joined entry by entry, this skin's own entry winning. Read a skin through worn().
 @export var base: SkinData
@@ -224,6 +226,11 @@ func lineage() -> Array[SkinData]:
 		out.append(at)
 		at = at.base
 	return out
+
+
+## The name for the ultimate's name banner: this look's `hero_name`, else `fallback` (the hero's own).
+static func banner_name(skin: SkinData, fallback: String) -> String:
+	return skin.hero_name if skin != null and not skin.hero_name.is_empty() else fallback
 
 
 ## The ids to look this skin up by in data kept per skin (faces, close-ups): its own first, then its bases'.
