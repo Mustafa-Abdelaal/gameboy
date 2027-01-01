@@ -26,11 +26,13 @@
 # Swap (disk space Linux uses when memory is full) counts too: with under 1000 MB of it left, a Linux job must find 1000 MB more.
 # While a big game from tools/heavy_games.txt runs on Windows, films on the graphics card and all Windows jobs wait. Linux jobs start
 # only at GAME_JOB_MB or less (one test file, the content check, Blender; never an import), one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
+# Windows gets HEAVY_WIN_LIMIT seconds (8) to answer a question, and its free memory is asked again only after HEAVY_WIN_KEEP seconds (5).
 # Replace this file with mv, never edit it in place.
 # The waiting line lives in /dev/shm (a folder held in memory) on purpose: a restart empties it, so no dead job can hold a place.
 # Process numbers are used again and again, so tickets and job notes also hold the start time of their process.
 S="${HEAVY_QUEUE_DIR:-/dev/shm/gameboy-queue}"; mkdir -p "$S/jobs"
 tools="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; logs="${HEAVY_LOG_DIR:-$HOME/.cache}"; meminfo="${HEAVY_MEMINFO:-/proc/meminfo}"
+WIN_LIMIT=${HEAVY_WIN_LIMIT:-8}; WIN_KEEP=${HEAVY_WIN_KEEP:-5}
 # started=<start time of process $1>; alive <process> <start time>: is it still that same process?
 start_of() { local l="" f; started=""; { read -r -d '' l < "/proc/$1/stat"; } 2>/dev/null; [ -n "$l" ] || return 1; f=(${l##*) }); [ "${f[0]}" != Z ] || return 1; started=${f[19]}; }
 alive() { [ -n "$2" ] && start_of "$1" && [ "$started" = "$2" ]; }
@@ -160,14 +162,27 @@ wsl_growing() { ps -eo rss,comm,args | awk -v full=$FULL_MB -v big=$BATTLE_TEST_
 films_running() { ps -eo comm,args | awk '$1 ~ /^Godot_v4/ && /linux/ && !/ --headless/ {n++} END {print n+0}'; }
 wsl_free() { echo $(( $(awk '/^MemAvailable:/{print int($2/1024)}' "$meminfo") - $(wsl_growing) )); }   # may go below zero
 swap_extra() { awk '/^SwapFree:/{print ($2 < 1000*1024 ? 1000 : 0)}' "$meminfo"; }
+# Asks Windows something: prints what the program answers, or nothing when it takes longer than WIN_LIMIT seconds. The guard asks while it holds
+# the lock that every other job needs, so one question without an end would stop them all. The answer goes into a file and not through a pipe,
+# and the program gets none of our locks (6 to 9): a part of it that outlives the stop can then neither keep us waiting nor keep a lock taken.
+ask_windows() {
+  local out="$S/answer.$BASHPID" code=0
+  timeout -k 1 "$WIN_LIMIT" "$@" > "$out" 2>/dev/null </dev/null 6>&- 7>&- 8>&- 9>&- || code=$?
+  case $code in 124|137) ;; *) cat "$out" ;; esac
+  rm -f "$out"
+}
+fresh() { local age=$(($(date +%s) - ${1:-0})); [ $age -ge 0 ] && [ $age -lt "$2" ]; }   # was this written (at second $1) less than $2 seconds ago?
 # The big game that runs on Windows now, or nothing. Asking Windows takes half a second, so the answer is kept for 20 seconds.
+# No answer in time: what Windows said last still counts. A game it saw then is taken to run on, which is the careful side. When it saw none,
+# this says "no game": a made-up game would stop every film, and the question about free memory still holds jobs back.
 game() {
-  local t="" g="" now; now=$(date +%s); { read -r t g < "$S/game"; } 2>/dev/null
-  if [ $((now - ${t:-0})) -ge 20 ]; then
-    g=$(tasklist.exe /FO CSV /NH 2>/dev/null </dev/null | awk -F'"' -v list="${HEAVY_GAMES_FILE:-$tools/heavy_games.txt}" '
+  local t="" g="" all; { read -r t g < "$S/game"; } 2>/dev/null
+  if ! fresh "$t" 20; then
+    all=$(ask_windows tasklist.exe /FO CSV /NH)
+    [ -n "$all" ] && g=$(printf '%s\n' "$all" | awk -F'"' -v list="${HEAVY_GAMES_FILE:-$tools/heavy_games.txt}" '
       BEGIN {while ((getline l < list) > 0) {gsub(/[ \t\r]/, "", l); if (l != "" && l !~ /^#/) want[tolower(l) ".exe"] = l}}
       !hit && (tolower($2) in want) {hit = want[tolower($2)]} END {print hit}')
-    echo "$now $g" > "$S/game.$$" && mv -f "$S/game.$$" "$S/game"
+    printf '%(%s)T %s\n' -1 "$g" > "$S/game.$$" && mv -f "$S/game.$$" "$S/game"   # the time now: the question may have taken a while
   fi
   echo "$g"
 }
@@ -176,7 +191,17 @@ linux_jobs() {   # how many jobs of this queue use Linux memory now
   for j in "$S"/jobs/*.job; do IFS=. read -r p s pool _ <<< "${j##*/}"; [ "$pool" != win ] && alive "$p" "$s" && n=$((n + 1)); done
   echo $n
 }
-win_free() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" 2>/dev/null </dev/null | tr -dc '0-9'; }
+# Free Windows memory in MB, or nothing when Windows did not say in time. Nothing means "not known", never "plenty": a Windows job waits, and a
+# Linux job starts only when no other Linux job of the line runs (one at a time, so a silent Windows cannot stop the line for good).
+# The answer, also "not known", is used again for WIN_KEEP seconds, so that six waiting jobs do not each start PowerShell.
+win_free() {
+  local t="" f=""; { read -r t f < "$S/winfree"; } 2>/dev/null
+  if ! fresh "$t" "$WIN_KEEP"; then
+    f=$(ask_windows powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -dc '0-9')
+    printf '%(%s)T %s\n' -1 "$f" > "$S/winfree.$$" && mv -f "$S/winfree.$$" "$S/winfree"
+  fi
+  echo "$f"
+}
 if [ $plan = 1 ]; then echo "pool=$pool needs=${mb}+1000 MB${linux_mb:+ (on Windows; $linux_mb+1000 MB on Linux)} alone_in_folder=$alone full_test_run=$full; free now (minus what running Godots still grow): WSL $(wsl_free) MB, Windows $(win_free) MB"
   [ $pool != win ] && [ "$(swap_extra)" -gt 0 ] && echo "swap is nearly full: needs 1000 MB more"
   g=$(game)
@@ -304,7 +329,9 @@ while :; do
   # WSL itself lives in Windows memory: a Linux job must leave Windows HOST_MB, or the whole of WSL (and every session) can go down
   if [ -z "$why" ] && [ $pool = wsl ]; then
     host=$HOST_MB; [ -n "$g" ] && host=$GAME_HOST_MB
-    f=$(win_free); [ -n "$f" ] && [ "$f" -lt $host ] && why="Windows itself has only $f MB free, it needs $host${g:+ while the game $g runs}"
+    f=$(win_free)
+    if [ -z "$f" ]; then [ "$(linux_jobs)" -gt 0 ] && why="Windows does not say how much memory is free: until it does, Linux jobs run one at a time, and one runs now"
+    elif [ "$f" -lt $host ]; then why="Windows itself has only $f MB free, it needs $host${g:+ while the game $g runs}"; fi
   fi
   if [ -z "$why" ] && [ $pool != wsl ]; then
     f=$(win_free)
@@ -316,7 +343,7 @@ while :; do
   # Waiting for Windows memory: free Linux memory does not help this job, so it holds no younger Linux job up.
   case "$why" in Windows*) rm -f "$note" ;; esac
   if [ -z "$why" ]; then
-    rm -f "$note"; waited=$(($(date +%s) - asked_s))
+    rm -f "$note" "$S/winfree"; waited=$(($(date +%s) - asked_s))
     # oom_score_adj: if Linux ever runs out of memory, it stops this job first and never a Claude session
     ( echo 900 > /proc/self/oom_score_adj 2>/dev/null; if [ "$max" -gt 0 ]; then exec timeout -k 15 "$max" "$@"; fi; exec "$@" ) 6>&- 7>&- 8>&- 9>&- &
     pid=$!
