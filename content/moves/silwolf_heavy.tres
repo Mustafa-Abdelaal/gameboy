@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 
 [ext_resource type="Resource" path="res://content/statuses/silwolf_hack.tres" id="st"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/silwolf/heavy.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -16,6 +17,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"silwolf_heavy"
+icon = ExtResource("skill_icon")
 display_name = "Allow Changes?"
 description = "One rewrite that cracks an enemy's armour: defense down for 2 turns."
 kind = 2
