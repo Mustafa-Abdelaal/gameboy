@@ -71,8 +71,8 @@ polish, with the queue's fixes and setup rows first. Read that section's lane ta
 Before each item: read the usage again (section 5), set the item to RUNNING in the queue, commit the queue.
 
 **Before handing out Godot work, run `tools/line.sh`.** It only looks: it shows every Godot and other heavy job running or waiting, the free
-memory and the disk. `tools/check_content_fast.py` (a content check meant to run without Godot) is an unfinished draft: nobody uses it yet,
-so don't put it in a brief.
+memory and the disk. `python3 -I tools/check_content_fast.py` is a quick data check that needs no Godot (a few seconds): helpers run it after
+editing `content/`, and the Godot content check still has the last word.
 
 **Folder.** One work folder per helper (`~/gameboy-work/<name>`). A joined folder: `tools/worktree.sh next <name>`. One holding unfinished
 work that is behind main: `tools/worktree.sh catchup <name>` first. It takes the newest main into the folder; on a clash it lists the clashing
