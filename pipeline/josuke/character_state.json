@@ -1,0 +1,177 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-31 20:55:25",
+      "seconds": 127.4,
+      "outputs": [
+        "pipeline/josuke/work/inspect.json",
+        "pipeline/josuke/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/josuke/source/josuke.glb",
+        "verdict already_rigged; 194 bones, height 1.93 m; textures: 1",
+        "warning: 2 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 2 piece(s) float below the feet",
+        "LOOK at pipeline/josuke/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 04:19:04",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/josuke/work/josuke_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/josuke/bonemap.json",
+        "194 bones, 14 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 04:20:57",
+      "seconds": 112.3,
+      "outputs": [
+        "content/presentation/toon/josuke_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh josuke compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 04:21:35",
+      "seconds": 38.5,
+      "outputs": [
+        "assets/characters/josuke/josuke.glb",
+        "assets/characters/josuke/josuke_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 04:21:35",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "14 of 14 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 04:24:50",
+      "seconds": 195.0,
+      "outputs": [
+        "content/skins/josuke_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2027-01-01 04:25:43",
+      "seconds": 53.3,
+      "outputs": [
+        "assets/characters/josuke/josuke_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 04:29:28",
+      "seconds": 224.2,
+      "outputs": [
+        "content/body_profiles/josuke.tres"
+      ],
+      "notes": [
+        "body profile written: | josuke | 1.675 | 1.028 | 1.028 | 0.120 | 0.912 | 0.527 | 0.176 | 0.411 | 0.228 | 0.534 | 0.116 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 04:31:08",
+      "seconds": 100.8,
+      "outputs": [
+        "pipeline/josuke/cloth.json",
+        "content/presentation/josuke_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: hair: c hair01; cloak: l cloth00, l cloth10, l cloth20, l cloth31, r cloth00, r cloth10, r cloth20, r cloth31",
+        "content/presentation/josuke_cloth.tres written and linked in the skin"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2027-01-01 04:40:39",
+      "seconds": 570.4,
+      "outputs": [
+        "content/skins/josuke_default.tres",
+        "assets/characters/josuke/josuke_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/josuke_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on broad yet (mydei_idle, mydei_basic, mydei_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2027-01-01 05:16:06",
+      "seconds": 140.3,
+      "outputs": [
+        "content/clip_marks/josuke.tres"
+      ],
+      "notes": [
+        "basic (Basic): 1 marks at 0.200",
+        "light (Light): 2 marks at 0.167, 0.633",
+        "heavy (Heavy): 3 marks at 0.100, 0.283, 0.833",
+        "ultimate (Ultimate): 2 marks at 0.067, 1.150",
+        "no clip for the assist move: no marks",
+        "guess: light (Light) at 0.167 s scores 0.30: a guess",
+        "guess: heavy (Heavy) at 0.100 s scores 0.40: a guess",
+        "guess: heavy (Heavy) at 0.833 s scores 0.28: a guess",
+        "guess: ultimate (Ultimate) at 0.067 s scores 0.28: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2027-01-01 04:41:44",
+      "seconds": 0.0,
+      "outputs": [
+        "content/characters/josuke.tres"
+      ],
+      "notes": [
+        "content/characters/josuke.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2027-01-01 04:56:02",
+      "seconds": 858.3,
+      "outputs": [
+        "pipeline/josuke/work/character_report.md",
+        "pipeline/josuke/work/sheets/basic.png",
+        "pipeline/josuke/work/sheets/heavy.png",
+        "pipeline/josuke/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 2 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (1 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? TC.... 38 38 unused clip(s)",
+        "report: pipeline/josuke/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/josuke/source/josuke.glb",
+    "marks_file": "content/clip_marks/josuke.tres"
+  }
+}

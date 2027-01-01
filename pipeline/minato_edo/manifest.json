@@ -1,0 +1,79 @@
+{
+  "id": "minato_edo",
+  "display_name": "Minato Edo",
+  "source": "pipeline/minato_edo/source/minato_edo.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2027-01-01",
+    "character.weapon": "owner 2027-01-01",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "bighair_l01",
+    "bighair_l01nub",
+    "bighair_r01",
+    "bighair_r01nub",
+    "l hair01",
+    "l hair02",
+    "r hair01",
+    "r hair02",
+    "l backcape bone1",
+    "l backcape bone2",
+    "l frontcape bone1",
+    "l frontcape bone2",
+    "l frontcape bone3",
+    "l frontcape bone4",
+    "l sidecape bone1",
+    "l sidecape bone2",
+    "r backcape bone1",
+    "r backcape bone2",
+    "r frontcape bone1",
+    "r frontcape bone2",
+    "r frontcape bone3",
+    "r frontcape bone4",
+    "r sidecape bone1",
+    "r sidecape bone2"
+  ]
+}

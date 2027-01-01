@@ -1,0 +1,80 @@
+{
+  "id": "josuke",
+  "display_name": "Josuke",
+  "source": "pipeline/josuke/source/josuke.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2027-01-01",
+    "character.weapon": "owner 2027-01-01",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "c hair01",
+    "c hair02",
+    "c hair d",
+    "l cloth00",
+    "l cloth01",
+    "l cloth02",
+    "l cloth10",
+    "l cloth11",
+    "l cloth12",
+    "l cloth20",
+    "l cloth21",
+    "l cloth22",
+    "l cloth31",
+    "l cloth32",
+    "r cloth00",
+    "r cloth01",
+    "r cloth02",
+    "r cloth10",
+    "r cloth11",
+    "r cloth12",
+    "r cloth20",
+    "r cloth21",
+    "r cloth22",
+    "r cloth31",
+    "r cloth32"
+  ]
+}

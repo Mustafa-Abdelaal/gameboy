@@ -24,7 +24,7 @@
    "text": "One strike, over before the enemy sees it.",
    "multiplier": 0.95,
    "hits": 1,
-   "gain": 20
+   "gain": 22
   },
   "light": {
    "name": "Flying Raijin Combo",
@@ -37,7 +37,7 @@
     1.0,
     2.0
    ],
-   "gain": 28,
+   "gain": 29,
    "statuses": [
     "minato_flash"
    ]
@@ -47,7 +47,7 @@
    "text": "He drives the ball of spinning chakra he invented into one enemy.",
    "multiplier": 1.7,
    "hits": 1,
-   "gain": 28
+   "gain": 29
   },
   "ultimate": {
    "name": "Nine-Tails Chakra Mode: Flying Raijin",

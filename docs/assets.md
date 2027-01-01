@@ -23,6 +23,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 - [Hashirama](assets/hashirama.md)
 - [Himeko](assets/himeko.md)
 - [Iruka](assets/iruka.md)
+- [Josuke (and his stand, Crazy Diamond)](assets/josuke.md)
 - [Jotaro (and his stand, Star Platinum)](assets/jotaro.md)
 - [Kafka](assets/kafka.md)
 - [Jingliu](assets/jingliu.md)

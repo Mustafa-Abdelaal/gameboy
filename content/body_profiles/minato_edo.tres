@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_ev643"]
+
+[resource]
+script = ExtResource("1_ev643")
+id = &"minato_edo"
+model_scene = "res://assets/characters/minato_edo/minato_edo_model.tscn"
+height = 1.678
+hips_height = 0.895
+hip_joint_height = 0.895
+ankle_height = 0.119
+leg_length = 0.789
+arm_length = 0.5660000000000001
+hand_length = 0.154
+shoulder_width = 0.371
+hip_width = 0.214
+torso_length = 0.631
+head_height = 0.153
+floor_offset = 0.012
+body_type = &"broad"

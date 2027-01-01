@@ -1,0 +1,84 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 20:53:17",
+      "seconds": 0.4,
+      "outputs": [
+        "pipeline/josuke/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 20:55:24",
+      "seconds": 127.7,
+      "outputs": [
+        "pipeline/josuke/work/inspect.json",
+        "pipeline/josuke/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 04:19:04",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/josuke/work/josuke_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 04:19:04",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/josuke/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2027-01-01 04:20:57",
+      "seconds": 112.3,
+      "outputs": [
+        "pipeline/josuke/work/josuke_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 04:21:35",
+      "seconds": 38.5,
+      "outputs": [
+        "assets/characters/josuke/josuke.glb",
+        "assets/characters/josuke/josuke.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 04:21:35",
+      "seconds": 151.3,
+      "outputs": [
+        "assets/characters/josuke/josuke_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 04:23:54",
+      "seconds": 139.1,
+      "outputs": [
+        "assets/characters/josuke/josuke_anims.res",
+        "assets/characters/josuke/josuke_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2027-01-01 04:24:50",
+      "seconds": 346.0,
+      "outputs": [
+        "pipeline/josuke/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2027-01-01 04:24:50",
+      "seconds": 346.3,
+      "outputs": [
+        "content/skins/josuke_default.tres"
+      ]
+    },
+    "stock": {
+      "done_at": "2027-01-01 04:25:43",
+      "seconds": 399.6,
+      "outputs": [
+        "assets/characters/josuke/josuke_stock.res"
+      ]
+    }
+  }
+}
