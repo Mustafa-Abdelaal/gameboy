@@ -438,7 +438,8 @@ func test_catches_a_bad_enemy_growth_table() -> void:
 	for case: Array in cases:
 		var bad: RunConfig = shipped.duplicate()
 		var length: RunDifficulty = shipped.difficulties[0].duplicate()
-		length.enemy_growth.assign(case[0])
+		# A new list: a shallow copy still shares the shipped one.
+		length.enemy_growth = Array(case[0], TYPE_OBJECT, &"Resource", EnemyGrowthRow)
 		bad.difficulties = [length, shipped.difficulties[1], shipped.difficulties[2]] as Array[RunDifficulty]
 		_problems_contain([bad], case[1])
 
