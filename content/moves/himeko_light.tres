@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 [ext_resource type="Resource" path="res://content/statuses/himeko_burn.tres" id="st_burn"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/himeko/light.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -15,6 +16,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"himeko_light"
+icon = ExtResource("skill_icon")
 display_name = "Victory Rush"
 short_name = "Rush"
 description = "A fast run of four fiery hits on one enemy. Leaves it burning for 2 turns."
