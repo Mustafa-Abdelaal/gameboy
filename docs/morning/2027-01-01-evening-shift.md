@@ -40,6 +40,16 @@ Nothing yet.
   game, no new files: Kenshiro punches like Jotaro, the three Naruto heroes share Naruto Storm effect sounds, none of them has a
   voice. Checked: the quick data check, the sound timing check, an import in the helper's folder. Nobody has listened.
 
+- **No hero shows the amber pistol spark on a hit any more (joined 20:12).** A "hit effect" is the spark, slash or burst drawn on
+  the enemy when a blow lands. 43 skin files changed, data only: punchers (Jotaro, Kenshiro, Jolyne, Minato, Sonic) get a pale-blue
+  burst, earth and body fighters (Giorno, Hashirama, Jiraiya, Joseph, Josuke, Kurama, Naruto) a brown burst, sword heroes a cut in
+  their colour, Madara an orange cut (pale on the Susanoo's blades, a brown burst on the meteors), Train and Silver Wolf a cyan
+  gun spark, and the golden four's signature moves their own looks. Checked: the quick data check, and a script that finds no
+  damaging move left on the amber spark. No Godot check, no pictures, nobody has seen or heard it.
+  **Side effect to listen for:** the hit sound follows the kind of effect, so heroes with a burst and no hit sound of their own
+  (Dio, Giorno, Hashirama, Jiraiya, Jolyne, Joseph, Josuke, Kenshiro, Minato, Naruto's Hokage outfit, three Sonic outfits) may now
+  play the enemy "stomp" where they played a pistol shot. A helper is giving them punch sounds.
+
 ## 2a. The full check of main: stopped at 19:55, to run alone at the end
 
 Started 18:54. Passed: import, every script loads, the Godot data check, the run check, the boss check, the roster check, no

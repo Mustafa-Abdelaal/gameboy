@@ -216,7 +216,27 @@ priority = 1
 cooldown = 0.0
 bus = &"Voice"
 
+[sub_resource type="Resource" id="vo_shirou_basic"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_basic"
+path = "res://assets/audio/shirou/voice/shirou_hah_1.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="vo_shirou_light"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_light"
+path = "res://assets/audio/shirou/voice/shirou_hah_2.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
 [resource]
 script = ExtResource("1_map")
 id = &"shirou"
-sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit"), SubResource("shirou_trace_chime"), SubResource("shirou_trace_chime_low"), SubResource("shirou_push"), SubResource("shirou_leap_air"), SubResource("shirou_land"), SubResource("shirou_blade_hit"), SubResource("shirou_blade_cross"), SubResource("shirou_blade_break"), SubResource("vo_shirou_heavy"), SubResource("vo_shirou_trace_on"), SubResource("vo_shirou_ult"), SubResource("vo_shirou_hurt"), SubResource("vo_shirou_hurt_heavy"), SubResource("vo_shirou_die"), SubResource("moment_shirou_turn_start"), SubResource("moment_shirou_battle_start"), SubResource("moment_shirou_ultimate_ready"), SubResource("moment_shirou_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("shirou_pipe_swing"), SubResource("shirou_effort"), SubResource("shirou_pipe_ring"), SubResource("shirou_pipe_thud"), SubResource("shirou_pipe_hit"), SubResource("shirou_magic_low"), SubResource("shirou_reinforced_hit"), SubResource("shirou_trace_chime"), SubResource("shirou_trace_chime_low"), SubResource("shirou_push"), SubResource("shirou_leap_air"), SubResource("shirou_land"), SubResource("shirou_blade_hit"), SubResource("shirou_blade_cross"), SubResource("shirou_blade_break"), SubResource("vo_shirou_heavy"), SubResource("vo_shirou_trace_on"), SubResource("vo_shirou_ult"), SubResource("vo_shirou_hurt"), SubResource("vo_shirou_hurt_heavy"), SubResource("vo_shirou_die"), SubResource("moment_shirou_turn_start"), SubResource("moment_shirou_battle_start"), SubResource("moment_shirou_ultimate_ready"), SubResource("moment_shirou_battle_won"), SubResource("vo_shirou_basic"), SubResource("vo_shirou_light")])
