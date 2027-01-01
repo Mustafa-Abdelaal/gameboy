@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" path="res://assets/icons/madara.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/weapon_holds/madara.tres" id="weapon_holds"]
 [ext_resource type="Script" path="res://game/content_types/idle_variation.gd" id="idle_var"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="hit_slash_ember"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [sub_resource type="Resource" id="idle_crossed"]
 script = ExtResource("idle_var")
@@ -34,6 +37,11 @@ faces = PackedStringArray("0.5 neutral down", "2.4 neutral target", "2.9 faint_s
 script = ExtResource("script")
 id = &"madara_default"
 display_name = "Madara (Default)"
+effect_style = ExtResource("hit_slash_ember")
+move_effect_styles = {
+&"madara_heavy": ExtResource("hit_slash_steel"),
+&"madara_ultimate": ExtResource("hit_slam_mud")
+}
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.36, 0.39, 0.28, 0.28)
 model_scene = ExtResource("m")

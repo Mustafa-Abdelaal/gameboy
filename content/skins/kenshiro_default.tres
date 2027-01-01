@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/kenshiro_toon.tres" id="style_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/kenshiro.png" id="look_icon"]
 [ext_resource type="Resource" path="res://content/presentation/kenshiro_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
@@ -12,6 +13,7 @@ portrait = ExtResource("look_icon")
 portrait_face = Rect2(0.32, 0.44, 0.36, 0.4)
 id = &"kenshiro_default"
 display_name = "Kenshiro (Default)"
+effect_style = ExtResource("hit_slam_stone")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_mydei_idle"

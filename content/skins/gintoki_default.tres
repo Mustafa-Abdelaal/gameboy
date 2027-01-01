@@ -9,11 +9,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/toon/gintoki_toon.tres" id="style_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/gintoki.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
 
 [resource]
 script = ExtResource("script")
 id = &"gintoki_default"
 display_name = "Gintoki (Default)"
+effect_style = ExtResource("hit_slash_steel")
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.3, 0.6, 0.4, 0.36)
 model_scene = ExtResource("m")

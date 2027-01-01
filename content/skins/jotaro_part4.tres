@@ -11,11 +11,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/jotaro_part4.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/jotaro_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
 id = &"jotaro_part4"
 display_name = "Jotaro (Part 4)"
+effect_style = ExtResource("hit_slam_stone")
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.38, 0.5, 0.24, 0.26)
 model_scene = ExtResource("m")

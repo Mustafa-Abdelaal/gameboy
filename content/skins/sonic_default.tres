@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/sonic_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/sonic_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/sonic_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [sub_resource type="Resource" id="idle_impatient"]
 script = ExtResource("idle_var")
@@ -18,6 +19,7 @@ clip = &"custom/Sonic_Idle_Impatient"
 script = ExtResource("script")
 id = &"sonic_default"
 display_name = "Sonic (Default)"
+effect_style = ExtResource("hit_slam_stone")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_shadow_Idle"
