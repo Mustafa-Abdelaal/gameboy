@@ -5,11 +5,13 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/shisui_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shisui_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/shisui_default.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="hit_slash_ember"]
 
 [resource]
 script = ExtResource("script")
 id = &"shisui_default"
 display_name = "Shisui (Default)"
+effect_style = ExtResource("hit_slash_ember")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

@@ -71,7 +71,9 @@ defeat_sound = &"saber_vo_die"
 move_effect_styles = {
 &"saber_light": ExtResource("st_light"),
 &"saber_heavy": ExtResource("st_heavy"),
-&"saber_ultimate": ExtResource("st_ultimate")
+&"saber_ultimate": ExtResource("st_ultimate"),
+&"saber_basic": ExtResource("st_light"),
+&"saber_signature": ExtResource("st_light")
 }
 clip_cameras = {
 &"imported/Ani_Skill03_Full": ExtResource("ult_cam")

@@ -7,11 +7,13 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/raiden_mei_katana/raiden_mei_katana_sheathed.tscn" id="katana"]
 [ext_resource type="Resource" path="res://content/presentation/toon/raiden_mei_acheron_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/raiden_mei_acheron.png" id="look_icon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="hit_raiden_mei_thunder"]
 
 [resource]
 script = ExtResource("script")
 id = &"raiden_mei_acheron"
 display_name = "Raiden Mei (Acheron)"
+effect_style = ExtResource("hit_raiden_mei_thunder")
 portrait = ExtResource("look_icon")
 portrait_face = Rect2(0.4, 0.46, 0.2, 0.18)
 base = ExtResource("base")
