@@ -1,0 +1,105 @@
+{
+  "id": "dio",
+  "display_name": "Dio",
+  "source": "pipeline/dio/source/dio.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2027-01-01",
+    "character.weapon": "owner 2027-01-01",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "l belt01",
+    "l belt02",
+    "l belt03",
+    "l belt04",
+    "r belt01",
+    "r belt02",
+    "r belt03",
+    "r belt04",
+    "hair01",
+    "hair01 d",
+    "hair02",
+    "hair02 d",
+    "hair03",
+    "hair03 d",
+    "hair04",
+    "hair04 d",
+    "hair05",
+    "hair05 d",
+    "hair06",
+    "hair06 d",
+    "hair07",
+    "hair07 d",
+    "hair08",
+    "hair08 d",
+    "hair09",
+    "hair09 d",
+    "hair10",
+    "hair10 d",
+    "hair11",
+    "hair11 d",
+    "hair12",
+    "hair12 d",
+    "hair13",
+    "hair13 d",
+    "hair14",
+    "hair14 d",
+    "hair15",
+    "hair16",
+    "l cloth01",
+    "l cloth01 d",
+    "l cloth02",
+    "l cloth02 d",
+    "l cloth03",
+    "l cloth03 d",
+    "r cloth01",
+    "r cloth01 d",
+    "r cloth02",
+    "r cloth02 d",
+    "r cloth03",
+    "r cloth03 d"
+  ]
+}

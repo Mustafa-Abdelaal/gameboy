@@ -11,6 +11,7 @@
 # Godot often exits 0 even when a script has errors, so each step's output is
 # also scanned for "SCRIPT ERROR", "Parse Error" and "ERROR:".
 # Usage: tools/verify.sh        (set GODOT_BIN first, see tools/godot.sh)
+#        VERIFY_TIER=fast tools/verify.sh   same steps, but step 7 runs only the quick files (tools/test.sh --fast)
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Logs of every step are kept here (path printed at the end). A passing run prints only the
@@ -82,7 +83,13 @@ done
 run_step lint    python3 "$ROOT/tools/anim/_test/test_lint_recipe.py"
 run_step sounds  python3 -I "$ROOT/tools/check_sound_onsets.py" --strict-hits
 grep -a "^SKIPPED:" "$LOG_DIR/sounds.log" || true   # a passing step prints nothing, so say it was skipped
-run_step tests   "$ROOT/tools/test.sh"
+TIER_NOTE=""
+if [[ "${VERIFY_TIER:-}" == fast ]]; then
+  TIER_NOTE=" (fast tier: the files in tools/test_slow.txt were not run)"
+  run_step tests "$ROOT/tools/test.sh" --fast
+else
+  run_step tests "$ROOT/tools/test.sh"
+fi
 
 echo "Full logs: $LOG_DIR"
 echo "==== verify summary ===="
@@ -91,4 +98,4 @@ if [[ $FAILED -ne 0 ]]; then
   echo "RESULT: FAILED"
   exit 1
 fi
-echo "RESULT: PASSED"
+echo "RESULT: PASSED$TIER_NOTE"

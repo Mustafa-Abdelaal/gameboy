@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/the_world/the_world.glb" id="1_glb"]
+
+[node name="TheWorldModel" type="Node3D"]
+
+[node name="Rig" parent="." instance=ExtResource("1_glb")]
