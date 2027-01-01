@@ -7,7 +7,7 @@
 
 ## Words used here
 
-- **Test suite**: all the automatic tests together. Today: 241 files, about 1,870 test cases.
+- **Test suite**: all the automatic tests together. Today: 241 files, about 1,850 test cases.
 - **Full check** (`tools/verify.sh`): reads in the project, loads every script, checks the data, then runs the test suite.
 - **Autoload**: a script Godot starts by itself every time, before anything else.
 - **Flaky test**: a test that sometimes fails although nothing is broken.
@@ -89,7 +89,7 @@ The top 5 are 40% of the time and the top 20 are 83%. Of 185 files, 127 took und
 - What fills the memory is pictures. Without a window, Godot keeps every loaded picture in ordinary memory. An earlier study counted about
   1 GB of pictures stored as plain pixels (`docs/research/2026-12-31/less-memory-per-godot-job.md`).
 - **It is growing fast.** The content check, which loads everything, needed about 1.8 GB on 27 December and 4.0 GB on 1 January.
-- 37 of the 241 files name the battle scene. Only the 27 files for rules, tools and small screen parts are truly light, and they take 4
+- 30 of the 241 files name the battle scene file directly; a few more reach it another way. Only the 27 files for rules, tools and small screen parts are truly light, and they take 4
   seconds together.
 
 ### Which tests depend on the real clock
@@ -166,7 +166,7 @@ together. They can still fail when sound or background loading is involved (my j
 | Split by measured time | done already | none left | done |
 
 **Waits that count frames too.** A shared wait gives up only when the seconds are over **and** the game has had, say, 3,000 frames to get
-there. One seven-minute load is one frame, so it can no longer eat the limit. A battle that is truly stuck still fails.
+there. A long load is only one or a few frames (I infer this from the logs), so it can no longer eat the limit. A battle that is truly stuck still fails.
 
 **A steady game clock.** Godot has a start option, `--fixed-fps 60`. Every frame then counts as exactly one sixtieth of a second, however
 long it really took, and Godot does not wait between frames. Our film scripts already use it.
@@ -206,7 +206,8 @@ keeps old scripts and growing memory.
 minutes, and nearly all the rest is Godot runs (a full run takes 12 minutes on a quiet PC) plus the line.
 
 1. **Waits that count frames, and the 17 MB log.** Saves a whole failed check, 30 to 60 minutes each time the PC is busy.
-   - Files: new `tests/helpers/waits.gd`; the files in group B; `test_battle_end_screens.gd` line 132 (compare with `is_same` in a loop).
+   - Files: new `tests/helpers/waits.gd`; the files in group B; `test_battle_end_screens.gd` line 132 (compare with `is_same` in a loop),
+     and the same pattern in `unit/battle/test_impact_frame.gd` line 556.
    - Proof: the files in two calls, all passing, no "is_inside_tree" line in the log, and `test_retry_gives_a_fresh_battle` under 5 seconds.
      Also a made-up wait that never comes true must still fail.
    - Model: Sonnet. About 0.75 hours.
