@@ -30,8 +30,9 @@ A skeleton is the set of hidden "bones" inside a model that animations move.
 
 - **No gun tricks.** Boothill's guns are partly built into his left arm, and his revolver rides in a holster. Hades has
   no moving parts or bones, so it is simply fixed in the left palm: it never spins, unfolds or goes into a holster.
-- **Gun through the waist.** In the ultimate (and a little in idle) the left hand rests on the hip, so Hades pokes
-  across his waist.
+- **Gun through the waist: fixed.** While his left hand is on or near his hip, Hades sits in a holster place on the
+  outside of his left thigh (barrel down); it is in his hand otherwise. The switch is a jump in one picture, with no
+  drawing movement. Stills tool: `tools/anim/gun_hands_stills.sh`.
 - **Fingers do not close round the grip** properly in every pose; they follow Boothill's hand shapes.
 - The automatic animation check says 9 clips pass, 14 warn and 4 fail on Caelus (11, 9 and 7 on Boothill's own body).
 - Not checked: in a real battle, and with the moving camera.
@@ -68,7 +69,7 @@ The gun and the face fix are lost if the model or animation steps are rerun. Ord
 2. `python3 -I tools/pipeline/graft_gun.py <rigged.glb> assets/characters/train/train.glb <hades.glb>` (the rigged
    model is `pipeline/train_base/work/train_base_rigged.glb`).
 3. Steps scale, cloth, clips.
-4. `tools/godot.sh headless --script res://tools/anim/hold_gun.gd -- --model=res://assets/characters/train_base/train_base_model.tscn --lib=res://assets/characters/train_base/train_base_imported.res`
+4. `tools/godot.sh headless --script res://tools/anim/hold_gun.gd -- --model=res://assets/characters/train_base/train_base_model.tscn --lib=res://assets/characters/train_base/train_base_imported.res --holster-near=0.26`
 5. `python3 -I tools/pipeline/redress_train.py` (cuts, repaint, gun colours; it edits
    `assets/characters/train_base/train_base.glb`), then `tools/godot.sh headless --import`. The two `*_train.png`
    textures must keep the import settings of the originals (`compress/mode=2`, `process/fix_alpha_border=false`).
