@@ -429,6 +429,7 @@ func _quit_from_hub(hub: Node) -> void:
 	assert_object(_focus()).is_same(box.buttons[1])
 	assert_str(box.buttons[1].text).is_equal("Yes")
 	_press("A")
+	await _frames(3)  # the screen changes one frame later
 
 
 func test_walk_menu_run_battle_and_back_by_keyboard() -> void:
