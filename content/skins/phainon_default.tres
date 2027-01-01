@@ -64,7 +64,7 @@ move_hit_sounds = {
 move_swing_sounds = {
 &"phainon_basic": &"phainon_basic_swing",
 &"phainon_light": &"phainon_light_swing",
-&"phainon_heavy": &"phainon_heavy_swing",
+&"phainon_heavy": &"swing_heavy",
 &"phainon_ultimate": &"phainon_ult_swing"
 }
 ultimate_takeover = ExtResource("takeover")
