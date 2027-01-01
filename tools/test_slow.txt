@@ -38,3 +38,17 @@ res://tests/integration/test_gamepad_battle.gd
 res://tests/integration/test_hero_looks.gd
 res://tests/unit/animation/test_animation_resolver.gd
 res://tests/unit/test_hero_view.gd
+
+# 5 seconds or more in a --fast run on 1 January 2027 (reports/report_*/results.xml), slowest first
+res://tests/unit/battle/test_face_mouth.gd
+res://tests/integration/test_collection.gd
+res://tests/integration/test_battle_hud_text.gd
+res://tests/unit/battle/test_shader_warmup.gd
+res://tests/unit/battle/test_face_motion.gd
+res://tests/integration/test_big_bodies.gd
+res://tests/integration/test_hud_sounds.gd
+res://tests/unit/run/test_hub_screen.gd
+res://tests/unit/battle/test_body_cues.gd
+res://tests/unit/battle/test_move_sound_cues.gd
+res://tests/integration/test_options_tabs.gd
+res://tests/unit/battle/test_lighting_director.gd
