@@ -20,8 +20,8 @@ const GIVE_UP := 3000  # frames
 ## (docs/plans/archer-ultimate.md, "Ours before this work", shot A), or because the design has none: Jotaro's only title
 ## belongs to his splash picture (docs/plans/jotaro-moves.md, "Ultimate"). Every other hero must show both.
 const NO_BANNER: Array[StringName] = [&"archer", &"jotaro"]
-## Their ultimates bring their own darkness (a backdrop, Madara's grey sky, Mash's castle night, or Jotaro's stopped grey world), so the general screen dim stays off.
-const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara", &"mash", &"jotaro"]
+## Their ultimates bring their own darkness (a backdrop, Madara's grey sky, Mash's castle night, or the stopped grey world of Jotaro and DIO), so the general screen dim stays off.
+const NO_DIM: Array[StringName] = [&"archer", &"welt", &"madara", &"mash", &"jotaro", &"dio"]
 const SPEED := 2.0
 const SAVE_FILE := "user://test_ultimate_tmp.cfg"
 

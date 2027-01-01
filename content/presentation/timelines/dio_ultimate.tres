@@ -138,6 +138,32 @@ kind = &"world_stop"
 scope = 2
 name = &"end"
 
+[sub_resource type="Resource" id="takeover"]
+script = ExtResource("3")
+frame = -42
+kind = &"takeover"
+scope = 0
+
+[sub_resource type="Resource" id="banner_in"]
+script = ExtResource("3")
+frame = -40
+kind = &"banner"
+scope = 0
+name = &"in"
+
+[sub_resource type="Resource" id="banner_out"]
+script = ExtResource("3")
+frame = -8
+kind = &"banner"
+scope = 0
+name = &"out"
+
+[sub_resource type="Resource" id="lights"]
+script = ExtResource("3")
+frame = 22
+kind = &"lights_up"
+scope = 3
+
 [resource]
 script = ExtResource("1")
 id = &"dio_ultimate"
@@ -147,4 +173,4 @@ contact_frame = 42
 fallback_hit_gap_frames = 9
 one_clip = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2")])
-cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_3"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("stop"), SubResource("runs")])
+cues = Array[ExtResource("3")]([SubResource("cue_1"), SubResource("cue_3"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_14"), SubResource("cue_15"), SubResource("cue_16"), SubResource("cue_17"), SubResource("stop"), SubResource("runs"), SubResource("takeover"), SubResource("banner_in"), SubResource("banner_out"), SubResource("lights")])
