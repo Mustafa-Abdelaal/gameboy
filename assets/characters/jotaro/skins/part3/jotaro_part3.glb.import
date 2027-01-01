@@ -42,7 +42,7 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "nodes": {
-"PATH:3jtr01bod1 [C]/Skeleton3D": {
+"PATH:Skeleton3D": {
 "retarget/bone_map": Object(BoneMap,
 "resource_local_to_scene": false,
 "resource_name": "",
