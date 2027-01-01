@@ -906,6 +906,7 @@ static func _check_weapon(w: WeaponData, problems: PackedStringArray, checked: D
 		else:
 			for p in effect.validate():
 				problems.append("%s: normal effect: %s" % [label, p])
+			_warn_huge_shield("%s: normal effect" % label, effect as ShieldEffect)
 
 
 ## Across all weapons (only when some are loaded): every character has a weapon class and exactly one
@@ -932,6 +933,7 @@ static func _check_weapon_set(resources: Array, problems: PackedStringArray) -> 
 			continue
 		if (characters[owner_id] as CharacterData).weapon_class != w.weapon_class:
 			problems.append("%s: class '%s' differs from its owner %s ('%s')" % [_label(w), w.weapon_class, owner_id, (characters[owner_id] as CharacterData).weapon_class])
+		_check_counter_use(characters[owner_id], w.signature_move, problems)
 		owned[owner_id] = int(owned.get(owner_id, 0)) + 1
 	for id in characters:
 		if (characters[id] as CharacterData).pending_roster and not owned.has(id):
@@ -975,10 +977,21 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 					_label(s), effect.get("multiplier")])
 	if s.energy_cost < 0 or s.energy_gain < 0:
 		problems.append("%s: energy cost and gain must not be negative" % _label(s))
+	if s.counter_cost < 0:
+		problems.append("%s: counter_cost must not be negative" % _label(s))
 	if s.uses_picked_target() and s.pick == MoveData.Pick.NONE:
 		problems.append("%s: an effect aims at the picked target but pick is NONE" % _label(s))
 	if not s.uses_picked_target() and s.pick != MoveData.Pick.NONE:
 		problems.append("%s: pick is set but no effect aims at the picked target" % _label(s))
+
+
+## For a shield outside a move (a weapon's or a boss phase's): 1 or more of a max HP is almost surely a mistake.
+static func _warn_huge_shield(label: String, shield: ShieldEffect) -> void:
+	if shield == null or shield.multiplier < 1.0:
+		return
+	if shield.scale_with in [HealEffect.ScaleWith.TARGET_MAX_HP, HealEffect.ScaleWith.CASTER_MAX_HP]:
+		warnings.append("%s: the shield is %s times a whole max HP, which looks like an attack number left unchanged (guideline)" % [
+				label, shield.multiplier])
 
 
 ## Guidelines and unrunnable setups for a status effect used in a move (ticket 11).
@@ -1085,20 +1098,27 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 			if s == null:
 				continue
 			_check_move(s, problems, checked)
+			_check_counter_use(c, s, problems)
 			if s.kind != kinds[slot_name]:
 				problems.append("%s: %s slot holds '%s', whose kind is %s, not %s" % [_label(c), pair[0], s.id,
 						MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
-	if transforms and not [c.basic, c.light, c.heavy].any(func(m: MoveData) -> bool: return m != null and m.skill_point_change >= 0):
-		problems.append("%s: needs a turn move that spends no skill points before the change" % _label(c))
+	if transforms and not [c.basic, c.light, c.heavy].any(func(m: MoveData) -> bool: return m != null and m.skill_point_change >= 0 and m.counter_cost <= 0):
+		problems.append("%s: needs a turn move that spends no skill points and no counter points before the change" % _label(c))
 	if c.support_skill != null:
 		_check_support_skill(c, problems, checked)
 	_check_follow_ups(c, problems, checked)
+	_check_counter(c, problems)
 	for basic: MoveData in [c.basic, c.changed_basic]:
 		if basic != null and basic.skill_point_change < 0:
 			problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
+		if basic != null and basic.counter_cost > 0:
+			problems.append("%s: basic must not need counter points (counter_cost), a basic must always be usable" % _label(c))
 	for ultimate: MoveData in [c.ultimate, c.changed_ultimate]:
-		if ultimate != null and ultimate.energy_cost <= 0:
-			problems.append("%s: ultimate energy_cost must be above 0" % _label(c))
+		if ultimate != null and ultimate.energy_cost <= 0 and ultimate.counter_cost <= 0:
+			problems.append("%s: ultimate energy_cost must be above 0 (or its counter_cost)" % _label(c))
+		if ultimate != null and ultimate.energy_cost <= 0 and ultimate.counter_cost > 0 and _counter_gain(c, ultimate) >= ultimate.counter_cost:
+			warnings.append("%s: ultimate '%s' earns back the counter points it costs, so it can be used again and again in one turn (guideline)" % [
+					_label(c), ultimate.id])
 		if ultimate != null and ultimate.energy_cost > c.max_energy:
 			problems.append("%s: ultimate costs more energy than max_energy, it can never be used" % _label(c))
 	if not c.weapon_class.is_empty() and not WeaponData.CLASSES.has(c.weapon_class):
@@ -1141,6 +1161,8 @@ static func _check_support_skill(c: CharacterData, problems: PackedStringArray, 
 		problems.append("%s: support_skill slot holds '%s', whose kind is %s, not SUPPORT" % [_label(c), s.id, MoveData.Kind.keys()[s.kind]])
 	if s.energy_cost > 0 or s.energy_gain > 0:
 		problems.append("%s: support skill must not cost or give its own energy (supporters have none)" % _label(c))
+	if s.uses_counter():
+		problems.append("%s: support skill must not spend counter points (supporters collect none)" % _label(c))
 	if s.skill_point_change != 0:
 		problems.append("%s: support skill must not change skill points through skill_point_change (use a SkillPointsEffect)" % _label(c))
 	var has_buff := false
@@ -1188,7 +1210,9 @@ static func _check_follow_ups(c: CharacterData, problems: PackedStringArray, che
 		if follow_up.triggers.is_empty():
 			problems.append("%s has no trigger" % label)
 		for trigger in follow_up.triggers:
-			_check_trigger(trigger, follow_up, label, problems)
+			_check_trigger(trigger, label, problems)
+			if trigger != null and trigger.event in [KitTrigger.Event.ATTACK_USED, KitTrigger.Event.HIT_LANDED] and trigger.points >= follow_up.points_needed:
+				warnings.append("%s fires after every single attack (guideline)" % label)
 		var move := follow_up.move
 		if move == null:
 			problems.append("%s has no move" % label)
@@ -1198,22 +1222,75 @@ static func _check_follow_ups(c: CharacterData, problems: PackedStringArray, che
 			problems.append("%s: its move '%s' is of kind %s, not FOLLOW_UP" % [label, move.id, MoveData.Kind.keys()[move.kind]])
 		if move.energy_cost > 0 or move.skill_point_change != 0:
 			problems.append("%s: its move must not cost energy or change skill points" % label)
+		if move.uses_counter():
+			problems.append("%s: its move must not spend counter points" % label)
 		if _total_damage(move, c) <= 0.0:
 			problems.append("%s: its move does no damage" % label)
 		if c.heavy != null and _total_damage(move, c) > _total_damage(c.heavy, c) * 1.5:  # tune-ok
 			warnings.append("%s is far stronger than the hero's Heavy move (guideline)" % label)
 
 
-static func _check_trigger(trigger: KitTrigger, follow_up: FollowUpAttack, label: String, problems: PackedStringArray) -> void:
+static func _check_counter(c: CharacterData, problems: PackedStringArray) -> void:
+	if c.counter == null:
+		return
+	var label := "%s: counter '%s'" % [_label(c), c.counter.id]
+	if c.counter.id.is_empty() or c.counter.display_name.is_empty():
+		problems.append("%s needs an id and a display_name" % label)
+	if c.counter.points_start < 0:
+		problems.append("%s: points_start must not be negative" % label)
+	if c.counter.triggers.is_empty():
+		problems.append("%s has no trigger" % label)
+	for trigger in c.counter.triggers:
+		_check_trigger(trigger, label, problems)
+
+
+## The counter points one ultimate by this hero gives it back: a hit on all enemies counts once per place on the
+## enemy's side (`enemy_field_size`), any other hit once.
+static func _counter_gain(c: CharacterData, ultimate: MoveData) -> int:
+	var gain := 0
+	if c.counter == null:
+		return gain
+	for trigger in c.counter.triggers:
+		if trigger == null or trigger.by == KitTrigger.By.TEAMMATE:
+			continue
+		match trigger.event:
+			KitTrigger.Event.ULTIMATE_USED:
+				gain += trigger.points
+			KitTrigger.Event.ATTACK_USED:
+				gain += trigger.points * mini(ultimate.hit_count(), 1)
+			KitTrigger.Event.HIT_LANDED:
+				gain += trigger.points * _most_hits_landed(ultimate)
+	return gain
+
+
+## The most hits the move can land (see MoveData.hit_count), counting every enemy for a move that hits them all.
+static func _most_hits_landed(move: MoveData) -> int:
+	var field := _balance.enemy_field_size if _balance != null else 1
+	var count := 0
+	for effect in move.effects:
+		if effect != null:
+			count = maxi(count, effect.hit_count() * (field if effect.target == EffectData.Target.ALL_ENEMIES else 1))
+	return count
+
+
+## Only a hero with a counter may have a move that spends counter points: nobody else can ever pay.
+static func _check_counter_use(c: CharacterData, move: MoveData, problems: PackedStringArray) -> void:
+	if move != null and move.uses_counter() and c.counter == null:
+		problems.append("%s: move '%s' spends counter points, but the hero has no counter" % [_label(c), move.id])
+
+
+static func _check_trigger(trigger: KitTrigger, label: String, problems: PackedStringArray) -> void:
 	if trigger == null:
 		problems.append("%s has an empty trigger" % label)
 		return
 	if trigger.points <= 0:
 		problems.append("%s: a trigger's points must be above 0" % label)
+	if not KitTrigger.Event.values().has(trigger.event):
+		problems.append("%s: a trigger's event %d is not in the list" % [label, trigger.event])
+	if not KitTrigger.By.values().has(trigger.by):
+		problems.append("%s: a trigger's by %d is not in the list" % [label, trigger.by])
 	if trigger.event == KitTrigger.Event.SKILL_POINTS_CHANGED and trigger.by != KitTrigger.By.ANY_HERO:
 		problems.append("%s: a SKILL_POINTS_CHANGED trigger must be by ANY_HERO" % label)
-	if trigger.event in [KitTrigger.Event.ATTACK_USED, KitTrigger.Event.HIT_LANDED] and trigger.points >= follow_up.points_needed:
-		warnings.append("%s fires after every single attack (guideline)" % label)
 
 
 static func _has_energy_effect_on_self(s: MoveData) -> bool:
@@ -1283,6 +1360,8 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 static func _check_enemy_kind(e: EnemyData, move: MoveData, problems: PackedStringArray) -> void:
 	if move.kind == MoveData.Kind.FOLLOW_UP:
 		problems.append("%s: enemy move '%s' is of kind FOLLOW_UP, which only a hero's follow-up attack may be" % [_label(e), move.id])
+	if move.uses_counter():
+		problems.append("%s: enemy move '%s' spends counter points, enemies have none" % [_label(e), move.id])
 
 
 static func _check_telegraph(e: EnemyData, entry: EnemyMoveEntry, problems: PackedStringArray) -> void:
@@ -1321,6 +1400,7 @@ static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Di
 		if phase.shield != null:
 			for p in phase.shield.validate():
 				problems.append("%s: phase shield: %s" % [label, p])
+			_warn_huge_shield("%s: phase shield" % label, phase.shield)
 		var does_something := not phase.moves.is_empty() or phase.summon_count > 0 or phase.changes_stats() \
 				or phase.heal_share > 0.0 or phase.shield != null
 		if not does_something:

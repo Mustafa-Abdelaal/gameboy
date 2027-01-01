@@ -271,7 +271,7 @@ func _debug_vfx(spec: String) -> void:
 			var weight := EffectsPlayer.Weight.HEAVY if parts[0] == "heavy" else EffectsPlayer.Weight.NORMAL
 			fx.hit(style, hero.muzzle_position(), foe.chest_position(), foe.global_position, weight, parts[0] == "crit", 0.3)  # tune-ok
 		"ult":
-			fx.ultimate_cinematic(style, sim.party[0].display_name, hero.global_position, hero.chest_position())
+			fx.ultimate_cinematic(style, SkinData.banner_name(sim.party[0].skin, sim.party[0].display_name), hero.global_position, hero.chest_position())
 		"heal":
 			fx.heal(hero.global_position, hero.chest_position())
 		"shield", "shieldhit":

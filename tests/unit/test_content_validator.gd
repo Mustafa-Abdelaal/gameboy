@@ -213,6 +213,139 @@ func test_catches_free_ultimate() -> void:
 	_problems_contain([hero], "ultimate energy_cost must be above 0")
 
 
+func _counting() -> CharacterData:
+	return F.with_counter(F.hero(&"h"), [F.trigger(KitTrigger.Event.LIGHT_USED)], 1)
+
+
+func test_a_correct_counter_passes() -> void:
+	var hero := _counting()
+	hero.light.empties_counter = true
+	hero.heavy.counter_cost = 2
+	assert_array(Array(ContentValidator.validate([hero]))).is_empty()
+
+
+func test_counter_needs_a_trigger() -> void:
+	var hero := _counting()
+	hero.counter.triggers.clear()
+	_problems_contain([hero], "counter 'h_counter' has no trigger")
+	hero.counter.triggers.assign([null])
+	_problems_contain([hero], "counter 'h_counter' has an empty trigger")
+	hero.counter.triggers.assign([F.trigger(KitTrigger.Event.LIGHT_USED, KitTrigger.By.SELF, 0)])
+	_problems_contain([hero], "a trigger's points must be above 0")
+	hero.counter.triggers.assign([F.trigger(KitTrigger.Event.SKILL_POINTS_CHANGED)])
+	_problems_contain([hero], "must be by ANY_HERO")
+
+
+func test_catches_wrong_counter_values() -> void:
+	var nameless := _counting()
+	nameless.counter.display_name = ""
+	_problems_contain([nameless], "needs an id and a display_name")
+	var below := _counting()
+	below.counter.points_start = -1
+	_problems_contain([below], "points_start must not be negative")
+	var earning := _counting()
+	earning.heavy.counter_cost = -1
+	_problems_contain([earning], "counter_cost must not be negative")
+
+
+func test_counter_cost_without_a_counter_is_a_problem() -> void:
+	var costly := F.hero(&"h")
+	costly.heavy.counter_cost = 1
+	_problems_contain([costly], "move 'h_heavy' spends counter points, but the hero has no counter")
+	var emptying := F.hero(&"h")
+	emptying.light.empties_counter = true
+	_problems_contain([emptying], "move 'h_light' spends counter points, but the hero has no counter")
+	var foe := F.enemy(&"e")
+	foe.moves[0].move.counter_cost = 1
+	_problems_contain([foe], "enemies have none")
+	var weapon := WeaponData.new()
+	weapon.id = &"blade"
+	weapon.signature_owner = &"h"
+	weapon.signature_move = F.damage_move(&"slash", MoveData.Kind.SIGNATURE, 0, 0, 0, false, 1.0)
+	weapon.signature_move.counter_cost = 1
+	_problems_contain([weapon, F.hero(&"h")], "move 'slash' spends counter points, but the hero has no counter")
+	assert_str(" | ".join(ContentValidator.validate([weapon, _counting()]))).not_contains("counter points")
+
+
+func test_support_skills_and_follow_ups_may_not_spend_counter_points() -> void:
+	var helper := _counting()
+	helper.support_skill = F.damage_move(&"aid", MoveData.Kind.SUPPORT, 0, 0, 0, false, 0.5)
+	helper.support_skill.counter_cost = 1
+	_problems_contain([helper], "support skill must not spend counter points")
+	var follower := F.with_counter(_follower(), [F.trigger(KitTrigger.Event.LIGHT_USED)])
+	follower.follow_ups[0].move.empties_counter = true
+	_problems_contain([follower], "its move must not spend counter points")
+
+
+func test_basic_may_not_need_points() -> void:
+	var hero := _counting()
+	hero.basic.counter_cost = 1
+	_problems_contain([hero], "basic must not need counter points")
+
+
+func test_ultimate_may_cost_counter_instead_of_energy() -> void:
+	var hero := _counting()
+	hero.ultimate.energy_cost = 0
+	_problems_contain([hero], "ultimate energy_cost must be above 0")
+	hero.ultimate.counter_cost = 3
+	assert_array(Array(ContentValidator.validate([hero]))).is_empty()
+
+
+func test_warns_about_an_ultimate_that_pays_for_itself() -> void:
+	var hero := F.with_counter(F.hero(&"h"), [F.trigger(KitTrigger.Event.ULTIMATE_USED, KitTrigger.By.SELF, 2)])
+	hero.ultimate.energy_cost = 0
+	hero.ultimate.counter_cost = 3
+	assert_str(_warnings_of([hero])).not_contains("again and again")
+	hero.ultimate.counter_cost = 2
+	assert_str(_warnings_of([hero])).contains("again and again")
+
+
+func test_all_enemy_counter_ultimate_counts_every_enemy() -> void:
+	var hero := F.with_counter(F.hero(&"h"), [F.trigger(KitTrigger.Event.HIT_LANDED)])
+	var balance := F.balance()
+	hero.ultimate.energy_cost = 0  # the test ultimate hits all enemies once
+	hero.ultimate.counter_cost = balance.enemy_field_size
+	assert_str(_warnings_of([balance, hero])).contains("again and again")
+	hero.ultimate.counter_cost = balance.enemy_field_size + 1
+	assert_str(_warnings_of([balance, hero])).not_contains("again and again")
+	hero.ultimate.counter_cost = 2
+	(hero.ultimate.effects[0] as DamageEffect).target = EffectData.Target.PICKED
+	hero.ultimate.pick = MoveData.Pick.OPPONENT
+	assert_str(_warnings_of([balance, hero])).not_contains("again and again")
+
+
+func test_catches_a_trigger_number_outside_its_list() -> void:
+	var hero := _counting()
+	hero.counter.triggers[0].event = KitTrigger.Event.size() as KitTrigger.Event
+	_problems_contain([hero], "a trigger's event %d is not in the list" % KitTrigger.Event.size())
+	hero = _counting()
+	hero.counter.triggers[0].by = -1 as KitTrigger.By
+	_problems_contain([hero], "a trigger's by -1 is not in the list")
+
+
+func test_warns_about_a_huge_health_shield_on_a_weapon_or_boss_phase() -> void:
+	var shield := ShieldEffect.new()
+	shield.id = &"ward"
+	var weapon := WeaponData.new()
+	weapon.id = &"w_weapon"
+	weapon.normal_effects.assign([shield])
+	var phase := BossPhase.new()
+	phase.hp_threshold = 50.0
+	phase.shield = shield
+	var boss := F.enemy(&"boss")
+	boss.phases.assign([phase])
+	for resource: Resource in [weapon, boss]:
+		for scale: HealEffect.ScaleWith in [HealEffect.ScaleWith.TARGET_MAX_HP, HealEffect.ScaleWith.CASTER_MAX_HP]:
+			shield.scale_with = scale
+			shield.multiplier = 1.0
+			assert_str(_warnings_of([resource])).contains("whole max HP")
+			shield.multiplier = 0.5
+			assert_str(_warnings_of([resource])).not_contains("whole max HP")
+		shield.scale_with = HealEffect.ScaleWith.CASTER_ATTACK
+		shield.multiplier = 2.0
+		assert_str(_warnings_of([resource])).not_contains("whole max HP")
+
+
 func test_catches_bad_waves_and_energy_share() -> void:
 	var enc := EncounterData.new()
 	enc.id = &"enc"

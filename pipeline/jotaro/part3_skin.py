@@ -23,7 +23,9 @@ glb = HERE + "/" + NAME + ".glb"
 os.makedirs(HERE, exist_ok=True)
 # style_fit.py works on hero ids: give it a passing id, then move what it made beside the skin (tools/storm/skin.sh)
 os.makedirs("pipeline/%s/work" % NAME, exist_ok=True)
-shutil.copy("pipeline/jotaro/source/jotaro_part3_storm.glb", "pipeline/%s/work/%s_rigged.glb" % (NAME, NAME))
+# one "Face" mesh with face shapes, and irises
+subprocess.run([sys.executable, "pipeline/jotaro/part3_face.py", "pipeline/jotaro/source/jotaro_part3_storm.glb",
+                "pipeline/%s/work/%s_rigged.glb" % (NAME, NAME)], check=True)
 open("pipeline/%s/manifest.json" % NAME, "w").write('{"style": {"enabled": true}}')
 subprocess.run([sys.executable, "tools/pipeline/style_fit.py", NAME, "--no-import"], check=True)
 shutil.rmtree(HERE + "/toon", ignore_errors=True)

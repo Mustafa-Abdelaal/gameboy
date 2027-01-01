@@ -39,6 +39,10 @@ extends RefCounted
 ## `Combatant.follow_up_points`, and a full one fires straight after the action that filled it, before the next
 ## turn (FOLLOW_UP_ATTACK). There is no limit on how many fire, but one can never set itself off again.
 ##
+## A hero's own counter (CharacterData.counter): points only that hero holds (`Combatant.counter_points`). Its triggers
+## fill it after every whole move, in the front row and the back row, and a move that costs points takes them before its
+## effects (COUNTER_CHANGED). No upper limit; kept between waves, back to its start value when the hero is defeated.
+##
 ## Every call returns the BattleEvents it caused, in order. All randomness goes
 ## through `rng`, seeded at the start, so the same seed and the same choices
 ## give the same battle.
@@ -273,7 +277,7 @@ func usable_actions() -> Array[MoveData]:
 
 
 ## True when the current actor has this turn move, can pay for it (skill
-## points) and it has at least one valid target.
+## points, its own counter) and it has at least one valid target.
 func can_use(move: MoveData) -> bool:
 	var actor := current_actor()
 	if actor == null or move == null or move.kind == MoveData.Kind.ULTIMATE or move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT \
@@ -282,7 +286,7 @@ func can_use(move: MoveData) -> bool:
 		return false
 	if actor.is_party() and skill_points + move.skill_point_change < 0:
 		return false
-	return not valid_targets(move).is_empty()
+	return actor.can_pay_counter(move) and not valid_targets(move).is_empty()
 
 
 ## Who the current actor may aim this move at (see valid_targets_for).
@@ -324,7 +328,7 @@ func ultimate_of(unit: Combatant) -> MoveData:
 	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
 
 
-## True when the player may fire `unit`'s ultimate: a living hero, not stunned, with the energy for it, the
+## True when the player may fire `unit`'s ultimate: a living hero, not stunned, with the energy and counter points for it, the
 ## squad has the skill points it costs (most cost none) and the battle is still on. Never for the back row,
 ## which fires by itself. This is also the check when a queued ultimate reaches the front.
 func can_ultimate(unit: Combatant) -> bool:
@@ -333,11 +337,11 @@ func can_ultimate(unit: Combatant) -> bool:
 	return _ultimate_charged(unit) and skill_points + ultimate_of(unit).skill_point_change >= 0
 
 
-## Alive, not stunned, with the energy for its ultimate and somebody to use it on.
+## Alive, not stunned, with the energy and counter points for its ultimate and somebody to use it on.
 func _ultimate_charged(unit: Combatant) -> bool:
 	var ult := ultimate_of(unit)
 	return ult != null and unit.is_alive() and not unit.is_stunned() and unit.energy >= ult.energy_cost \
-			and not valid_targets_for(unit, ult).is_empty()
+			and unit.can_pay_counter(ult) and not valid_targets_for(unit, ult).is_empty()
 
 
 ## What `move` by `actor` would do to `target`, without changing anything (for the screen):
@@ -592,7 +596,7 @@ func _resolve_assist_turn(events: Array[BattleEvent]) -> void:
 	_finish_turn(events, balance.assist_turn_delay_multiplier)
 
 
-## Every back-row hero whose energy is full uses its ultimate, in slot order, once each per action.
+## Every back-row hero who can pay for its ultimate uses it, in slot order, once each per action.
 ## True if the battle ended.
 func _fire_back_row_ultimates(events: Array[BattleEvent]) -> bool:
 	for unit in back_row:
@@ -674,8 +678,8 @@ func _affected(actor: Combatant, move: MoveData, picked: Combatant) -> Array[Com
 	return result
 
 
-## Pays for and plays one move: ACTION_USED, skill points, energy, then every
-## hit (per-hit effects), then the once-per-move effects.
+## Pays for and plays one move: ACTION_USED, skill points, energy, counter points, then every
+## hit (per-hit effects), then the once-per-move effects. What the move earns the counter comes last.
 func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: Array[BattleEvent]) -> void:
 	_move_depth += 1
 	var first_event := events.size()
@@ -695,6 +699,8 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 		_last_attacked = picked
 	ctx.turn_number = turn_number
 	ctx.change_energy(actor, move.energy_gain - move.energy_cost)
+	if actor.counter != null:
+		_change_counter(actor, -(actor.counter_points if move.empties_counter else move.counter_cost), move, events)
 	for hit in move.hit_count():
 		ctx.begin_hit()
 		for effect in move.effects:
@@ -709,6 +715,7 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 	if _move_depth == 0:
 		_track_charge_damage(events, first_event)
 		_add_follow_up_points(events, first_event)
+		_add_counter_points(events, first_event)
 
 
 # --- Follow-up attacks ----------------------------------------------------------
@@ -721,11 +728,17 @@ func _add_follow_up_points(events: Array[BattleEvent], first_event: int) -> void
 		for i in unit.follow_ups.size():
 			if _follow_up_chain.has(_follow_up_id(unit, i)):
 				continue
-			var gain := 0
-			for trigger in unit.follow_ups[i].triggers:
-				gain += trigger.points * _times_happened(trigger, unit, events, first_event, last_event)
+			var gain := _trigger_points(unit.follow_ups[i].triggers, unit, events, first_event, last_event)
 			if gain > 0:
 				_change_follow_up_points(unit, i, gain, events)
+
+
+## The points these triggers of `owner` give for one move (see _times_happened).
+func _trigger_points(triggers: Array[KitTrigger], owner: Combatant, events: Array[BattleEvent], first_event: int, last_event: int) -> int:
+	var gain := 0
+	for trigger in triggers:
+		gain += trigger.points * _times_happened(trigger, owner, events, first_event, last_event)
+	return gain
 
 
 ## How often the trigger of `owner` happened in one move, whose ACTION_USED is events[first_event]. A supporter's
@@ -788,6 +801,28 @@ func _change_follow_up_points(unit: Combatant, index: int, delta: int, events: A
 	ev.move = unit.follow_ups[index].move
 	ev.amount = delta
 	ev.value = unit.follow_up_points[index]
+	events.append(ev)
+
+
+## After a whole move: the counter of every living hero, front row and back row, collects the points of what happened
+## (events from `first_event` on).
+func _add_counter_points(events: Array[BattleEvent], first_event: int) -> void:
+	var last_event := events.size()  # its own events, added below, are not read
+	for unit in living(party + back_row):
+		if unit.counter != null:
+			_change_counter(unit, _trigger_points(unit.counter.triggers, unit, events, first_event, last_event), null, events)
+
+
+## `move` is the move that spent the points, null for any other change.
+func _change_counter(unit: Combatant, delta: int, move: MoveData, events: Array[BattleEvent]) -> void:
+	if delta == 0:
+		return
+	unit.counter_points += delta
+	var ev := BattleEvent.new(BattleEvent.Type.COUNTER_CHANGED)
+	ev.source = unit
+	ev.move = move
+	ev.amount = delta
+	ev.value = unit.counter_points
 	events.append(ev)
 
 
@@ -1153,6 +1188,9 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 ## Checks for victory or defeat (BATTLE_ENDED) and otherwise lets queued
 ## enemies step into the places of defeated ones. True if the battle ended.
 func _settle(events: Array[BattleEvent]) -> bool:
+	for unit in party + back_row:  # before the end of the battle: in a run the same hero may be revived for the next wave
+		if not unit.is_alive() and unit.counter != null:
+			_change_counter(unit, unit.counter.points_start - unit.counter_points, null, events)
 	if living(enemies).is_empty() and enemy_queue.is_empty():
 		outcome = Outcome.VICTORY
 	elif living(party).is_empty() and living(back_row).is_empty():

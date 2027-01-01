@@ -57,6 +57,10 @@ _Avoid_: counter-attack, extra turn
 What a follow-up attack collects from its triggers. They start again each fight, are kept between waves, and leftovers carry over.
 _Avoid_: charge (that is a supporter's bar)
 
+**Counter**:
+A pile of points only one character has, with its own name (Navia's shrapnel). Things that happen in the fight fill it, in the front row and the back row, and some of that character's moves spend it. It has no upper limit, starts again each fight, is kept between waves, and goes back to its start value when the character is defeated. Supporters collect none.
+_Avoid_: counter-attack (a counter is a number, not an attack), stacks (those belong to a status)
+
 **Extra turn**:
 The free turn a character gets for breaking a boss's big attack on its own turn.
 _Avoid_: follow-up
