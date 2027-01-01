@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("script")
 id = &"train_base"
-display_name = "Train (Caelus body, not re-dressed yet)"
+display_name = "Train (short blue jacket, first pass)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
