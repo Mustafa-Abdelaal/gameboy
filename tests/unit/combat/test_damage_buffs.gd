@@ -124,7 +124,7 @@ func test_stacks_count_each_time() -> void:
 	assert_int(_hit(sim, sim.party[0], sim.enemies[0])).is_equal(600)  # 50 stacks: nothing caps them
 
 
-func test_less_damage_never_goes_below_zero() -> void:
+func test_less_damage_always_lets_some_through() -> void:
 	for stat: StatChangeEffect.Stat in [TAKEN, DEALT]:
 		var sim := _sim()
 		sim.balance.minimum_damage = 0
@@ -135,8 +135,19 @@ func test_less_damage_never_goes_below_zero() -> void:
 		assert_int(_hit(sim, hero, foe)).is_equal(40)
 		_cast(sim, hero, _change(stat, -0.6, 5, &"less_b"), holder)
 		var hp := foe.hp
-		assert_int(_hit(sim, hero, foe)).is_equal(0)
-		assert_int(foe.hp).is_equal(hp)
+		assert_int(_hit(sim, hero, foe)).is_equal(10)  # the test balance's lowest_damage_share is 0.1
+		assert_int(foe.hp).is_equal(hp - 10)
+
+
+func test_damage_each_turn_also_stops_at_the_floor() -> void:
+	var sim := _sim()
+	var foe := sim.enemies[0]
+	_cast(sim, sim.party[0], _burn(), foe)
+	_cast(sim, sim.party[0], _change(TAKEN, -0.6, 5, &"less_a"), foe)
+	_cast(sim, sim.party[0], _change(TAKEN, -0.6, 5, &"less_b"), foe)
+	var ticks := _ticks(sim, 12)
+	assert_int(ticks.size()).is_greater_equal(1)
+	assert_int(ticks[0]).is_equal(10)
 
 
 func test_bonus_ends_after_its_turns() -> void:

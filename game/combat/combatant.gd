@@ -267,14 +267,16 @@ func status_share(stat: StatChangeEffect.Stat) -> float:
 	return total
 
 
-## What every hit this unit makes is multiplied by (1.0 = no status changes it, never below 0).
+## What every hit this unit makes is multiplied by (1.0 = no status changes it, never below
+## lowest_damage_share).
 func damage_dealt_multiplier() -> float:
-	return maxf(1.0 + status_share(StatChangeEffect.Stat.DAMAGE_DEALT), 0.0)
+	return maxf(1.0 + status_share(StatChangeEffect.Stat.DAMAGE_DEALT), lowest_damage_share)
 
 
-## What every hit on this unit, and every tick of damage each turn, is multiplied by (never below 0).
+## What every hit on this unit, and every tick of damage each turn, is multiplied by (never below
+## lowest_damage_share).
 func damage_taken_multiplier() -> float:
-	return maxf(1.0 + status_share(StatChangeEffect.Stat.DAMAGE_TAKEN), 0.0)
+	return maxf(1.0 + status_share(StatChangeEffect.Stat.DAMAGE_TAKEN), lowest_damage_share)
 
 
 ## After a speed change: the wait left on the timeline shrinks or grows in step,
