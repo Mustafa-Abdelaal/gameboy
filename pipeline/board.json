@@ -122,15 +122,15 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
-        "present": false,
-        "default_style": false,
+        "present": true,
+        "default_style": true,
         "move_styles": 0
       },
       "problems": [
@@ -1719,10 +1719,10 @@
       "cloth": true,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -1849,10 +1849,10 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -1864,6 +1864,144 @@
         "Ani_Skill01 shared by basic, assist",
         "Ani_Skill02 shared by light, signature",
         "24 unused clip(s)"
+      ]
+    },
+    {
+      "id": "jiraiya_sage_default",
+      "character": "jiraiya_sage",
+      "model": "assets/characters/jiraiya_sage/jiraiya_sage_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Basic",
+          "via": "move jiraiya_sage_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Light",
+          "via": "move jiraiya_sage_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Heavy",
+          "via": "move jiraiya_sage_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Ultimate",
+          "via": "move jiraiya_sage_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Hit",
+          "via": "moments.heavy_hit",
+          "status": "same",
+          "same_as": "hit"
+        },
+        "stun": {
+          "clip": "imported/Stagger",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": 58,
+      "unused_clips": [
+        "imported/Shared_mydei_basic",
+        "imported/Shared_mydei_heavy",
+        "imported/Shared_mydei_heavy_hit",
+        "imported/Shared_mydei_idle",
+        "imported/Shared_mydei_light",
+        "imported/Shared_mydei_light_hit",
+        "imported/Shared_mydei_stagger_loop",
+        "imported/Shared_mydei_stagger_recover",
+        "imported/Shared_mydei_stagger_start",
+        "imported/Shared_mydei_ultimate",
+        "imported/Shared_mydei_victory",
+        "stock/Stock_Block",
+        "stock/Stock_Brutal_Assassination",
+        "stock/Stock_Butterfly_Twirl",
+        "stock/Stock_Chapa_Giratoria",
+        "stock/Stock_Defeated",
+        "stock/Stock_Dying",
+        "stock/Stock_Entry",
+        "stock/Stock_Female_Idle",
+        "stock/Stock_Flip_Kick",
+        "stock/Stock_Flying_Kick",
+        "stock/Stock_Getting_Smashed",
+        "stock/Stock_Hip_Hop_Dancing",
+        "stock/Stock_Hit_Reaction",
+        "stock/Stock_Hook_Punch",
+        "stock/Stock_Idle",
+        "stock/Stock_Kicking",
+        "stock/Stock_Magic_Spell_Casting",
+        "stock/Stock_Martelo_2",
+        "stock/Stock_Mma_Kick",
+        "stock/Stock_Sheathing_Sword",
+        "stock/Stock_Shooting_Arrow",
+        "stock/Stock_Shoulder_Hit_And_Fall",
+        "stock/Stock_Stable_Sword_Inward_Slash",
+        "stock/Stock_Stable_Sword_Outward_Slash",
+        "stock/Stock_Standing_Block_Start",
+        "stock/Stock_Standing_Death_Backward_01",
+        "stock/Stock_Standing_Death_Right_01",
+        "stock/Stock_Standing_Death_Right_02",
+        "stock/Stock_Standing_Melee_Attack_Horizontal",
+        "stock/Stock_Standing_React_Small_From_Right",
+        "stock/Stock_Sword_And_Shield_Block_Idle",
+        "stock/Stock_Sword_And_Shield_Casting",
+        "stock/Stock_Sword_Fight_One",
+        "stock/Stock_Taunt",
+        "stock/Stock_Victory_Idle",
+        "stock/Stock_Victory_Idle_1",
+        "stock/Stock_Victory_Idle_2",
+        "stock/Stock_Withdrawing_Sword"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 19
+      },
+      "face": false,
+      "cloth": true,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "49 unused clip(s)"
       ]
     },
     {
@@ -2106,15 +2244,15 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
-        "present": false,
-        "default_style": false,
+        "present": true,
+        "default_style": true,
         "move_styles": 0
       },
       "problems": [
@@ -3937,6 +4075,97 @@
       ]
     },
     {
+      "id": "naruto_last_hokage",
+      "character": "hokage",
+      "model": "assets/characters/naruto_last/skins/hokage/naruto_last_hokage_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Basic",
+          "via": "move naruto_last_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Light",
+          "via": "move naruto_last_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Heavy",
+          "via": "move naruto_last_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Ultimate",
+          "via": "move naruto_last_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Hit",
+          "via": "moments.heavy_hit",
+          "status": "same",
+          "same_as": "hit"
+        },
+        "stun": {
+          "clip": "imported/Stagger",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": null,
+      "unused_clips": [],
+      "clips_without_hit_marks": [
+        "imported/Basic",
+        "imported/Heavy",
+        "imported/Light",
+        "imported/Ultimate"
+      ],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 12
+      },
+      "face": false,
+      "cloth": false,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": []
+    },
+    {
       "id": "phainon_default",
       "character": "phainon",
       "model": "assets/characters/phainon/phainon_model.tscn",
@@ -4783,6 +5012,144 @@
       "problems": [
         "Shirou_Basic_TraceOn shared by on, aias",
         "48 unused clip(s)"
+      ]
+    },
+    {
+      "id": "shisui_default",
+      "character": "shisui",
+      "model": "assets/characters/shisui/shisui_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Idle",
+          "via": "anim_idle",
+          "status": "unknown"
+        },
+        "basic": {
+          "clip": "imported/Basic",
+          "via": "move shisui_basic",
+          "status": "unknown"
+        },
+        "light": {
+          "clip": "imported/Light",
+          "via": "move shisui_light",
+          "status": "unknown"
+        },
+        "heavy": {
+          "clip": "imported/Heavy",
+          "via": "move shisui_heavy",
+          "status": "unknown"
+        },
+        "ultimate": {
+          "clip": "imported/Ultimate",
+          "via": "move shisui_ultimate",
+          "status": "unknown"
+        },
+        "hit": {
+          "clip": "imported/Hit",
+          "via": "anim_hit",
+          "status": "unknown"
+        },
+        "hit_heavy": {
+          "clip": "imported/Hit",
+          "via": "moments.heavy_hit",
+          "status": "same",
+          "same_as": "hit"
+        },
+        "stun": {
+          "clip": "imported/Stagger",
+          "via": "moments.stagger_start",
+          "status": "unknown"
+        },
+        "ready": {
+          "clip": "",
+          "via": "",
+          "status": "missing",
+          "note": "no slot, no clip"
+        },
+        "death": {
+          "clip": "imported/Shared_mydei_defeat",
+          "via": "anim_defeat",
+          "status": "unknown"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": 58,
+      "unused_clips": [
+        "imported/Shared_mydei_basic",
+        "imported/Shared_mydei_heavy",
+        "imported/Shared_mydei_heavy_hit",
+        "imported/Shared_mydei_idle",
+        "imported/Shared_mydei_light",
+        "imported/Shared_mydei_light_hit",
+        "imported/Shared_mydei_stagger_loop",
+        "imported/Shared_mydei_stagger_recover",
+        "imported/Shared_mydei_stagger_start",
+        "imported/Shared_mydei_ultimate",
+        "imported/Shared_mydei_victory",
+        "stock/Stock_Block",
+        "stock/Stock_Brutal_Assassination",
+        "stock/Stock_Butterfly_Twirl",
+        "stock/Stock_Chapa_Giratoria",
+        "stock/Stock_Defeated",
+        "stock/Stock_Dying",
+        "stock/Stock_Entry",
+        "stock/Stock_Female_Idle",
+        "stock/Stock_Flip_Kick",
+        "stock/Stock_Flying_Kick",
+        "stock/Stock_Getting_Smashed",
+        "stock/Stock_Hip_Hop_Dancing",
+        "stock/Stock_Hit_Reaction",
+        "stock/Stock_Hook_Punch",
+        "stock/Stock_Idle",
+        "stock/Stock_Kicking",
+        "stock/Stock_Magic_Spell_Casting",
+        "stock/Stock_Martelo_2",
+        "stock/Stock_Mma_Kick",
+        "stock/Stock_Sheathing_Sword",
+        "stock/Stock_Shooting_Arrow",
+        "stock/Stock_Shoulder_Hit_And_Fall",
+        "stock/Stock_Stable_Sword_Inward_Slash",
+        "stock/Stock_Stable_Sword_Outward_Slash",
+        "stock/Stock_Standing_Block_Start",
+        "stock/Stock_Standing_Death_Backward_01",
+        "stock/Stock_Standing_Death_Right_01",
+        "stock/Stock_Standing_Death_Right_02",
+        "stock/Stock_Standing_Melee_Attack_Horizontal",
+        "stock/Stock_Standing_React_Small_From_Right",
+        "stock/Stock_Sword_And_Shield_Block_Idle",
+        "stock/Stock_Sword_And_Shield_Casting",
+        "stock/Stock_Sword_Fight_One",
+        "stock/Stock_Taunt",
+        "stock/Stock_Victory_Idle",
+        "stock/Stock_Victory_Idle_1",
+        "stock/Stock_Victory_Idle_2",
+        "stock/Stock_Withdrawing_Sword"
+      ],
+      "clips_without_hit_marks": [],
+      "toon": {
+        "present": true,
+        "face_surface": false,
+        "surfaces": 13
+      },
+      "face": false,
+      "cloth": false,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "49 unused clip(s)"
       ]
     },
     {
