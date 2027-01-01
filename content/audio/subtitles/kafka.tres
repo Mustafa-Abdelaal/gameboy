@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_kafka_attack"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_attack"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_atk_cast_kafka_01_01": "This won't take long."
+}
+
+[sub_resource type="Resource" id="vo_kafka_light"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_light"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_maze_kafka_01": "Does that hurt?"
+}
+
+[sub_resource type="Resource" id="vo_kafka_heavy"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_heavy"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_vo_avatar_skill_cast_kafka_01": ""
+}
+
+[sub_resource type="Resource" id="vo_kafka_ult"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_ult"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_cast_kafka_01": "Time to say goodbye... Bang!"
+}
+
+[sub_resource type="Resource" id="vo_kafka_hurt"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_hurt"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_light_kafka_01_01": "That didn't hurt."
+}
+
+[sub_resource type="Resource" id="vo_kafka_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_hurt_heavy"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_heavy_kafka_01_01": "Interesting."
+}
+
+[sub_resource type="Resource" id="vo_kafka_die"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_die"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_die_kafka_01_01": "This... isn't the end."
+}
+
+[sub_resource type="Resource" id="moment_kafka_turn_start"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_turn_start"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_turn_begin_kafka_01_01": "I'll kill every last one of you.",
+"Ev_archive_vo_avatar_turn_begin_kafka_02_01": "Remember how it feels to breathe."
+}
+
+[sub_resource type="Resource" id="moment_kafka_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_ultimate_ready"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_select_kafka_01": "Wonderful times... always pass."
+}
+
+[sub_resource type="Resource" id="moment_kafka_battle_won"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_battle_won"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_battle_victory_maze_kafka_01": "Every human body is beautiful because it is so fragile."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"kafka"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_kafka_attack"), SubResource("vo_kafka_light"), SubResource("vo_kafka_heavy"), SubResource("vo_kafka_ult"), SubResource("vo_kafka_hurt"), SubResource("vo_kafka_hurt_heavy"), SubResource("vo_kafka_die"), SubResource("moment_kafka_turn_start"), SubResource("moment_kafka_ultimate_ready"), SubResource("moment_kafka_battle_won")])

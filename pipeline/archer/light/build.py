@@ -57,7 +57,8 @@ def far_swords():
     """The two swords from the hands to the lens. They hang on the camera, so they sit where Star Rail's film shows them whichever
     place Archer stands in (a path measured from him to the enemy changes by half with the places)."""
     out = "[gd_scene format=3]\n\n" + "".join(f'[ext_resource type="PackedScene" path="res://assets/weapons/twin_blades/{w}.tscn" id="{w}"]\n' for w in ("bakuya", "kanshou"))
-    out += '[ext_resource type="Script" path="res://game/battle/gravity_fx.gd" id="fx"]\n[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_light.tres" id="light"]\n\n'
+    out += '[ext_resource type="Script" path="res://game/battle/gravity_fx.gd" id="fx"]\n[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/sword_light.tres" id="light"]\n'
+    out += '[ext_resource type="Script" path="res://game/battle/scene_fx.gd" id="sparks_fx"]\n[ext_resource type="Resource" path="res://content/presentation/archer_light_fx/trail_sparks.tres" id="sparks"]\n\n'
     for g in range(GHOSTS):
         k = 0.3 * (1 - g / GHOSTS) ** 1.3
         out += (f'[sub_resource type="StandardMaterial3D" id="ghost_{g}"]\ntransparency = 1\nblend_mode = 1\nshading_mode = 0\ncull_mode = 2\ndepth_draw_mode = 2\n'
@@ -92,6 +93,7 @@ def far_swords():
         side = (-ahead[2] / math.hypot(ahead[0], ahead[2]), 0, ahead[0] / math.hypot(ahead[0], ahead[2]))
         up = (side[1] * ahead[2] - side[2] * ahead[1], side[2] * ahead[0] - side[0] * ahead[2], side[0] * ahead[1] - side[1] * ahead[0])
         nodes += f'[node name="Light" type="Node3D" parent="{name}"]\ntransform = {basis(ahead, up, side)}\nscript = ExtResource("fx")\nlook = ExtResource("light")\n\n'
+        nodes += f'[node name="Sparks" type="Node3D" parent="{name}"]\nscript = ExtResource("sparks_fx")\nlook = ExtResource("sparks")\n\n'
     out += f'[sub_resource type="Animation" id="play"]\nresource_name = "play"\nlength = {seconds:.4f}\n{tracks}\n[sub_resource type="AnimationLibrary" id="library"]\n_data = {{\n&"play": SubResource("play")\n}}\n\n'
     out += f'[node name="ArcherLightSwordsFar" type="Node3D"]\nmetadata/warm_up = true\n\n{nodes}[node name="Player" type="AnimationPlayer" parent="."]\nlibraries = {{\n&"": SubResource("library")\n}}\nautoplay = &"play"\n'
     (FX / "swords_far.tscn").write_text(out)
@@ -136,6 +138,17 @@ AT_ENEMY = "offset = Vector3(0, 1.15, 0)\nfly_seconds = 0.001\nfly_to = Vector3(
 ENTRIES = [("night", 0.42, CUT - 0.42, 0, "face_enemies = true"), ("swords_far", THROW - 1 / FPS, CUT - THROW + 1 / FPS, 5, ""), ("swords", 0, HIT_2 + 0.2, 0, ""),
            ("cut", HIT_1, 0.4, 0, AT_ENEMY), ("cross", HIT_2 - 0.055, 0.6, 0, AT_ENEMY)]
 
+# --- ready-made presets (content/presentation/fx_presets): (preset, palette, size, at, bone or ""). "contact-80" = 80 frames before the first blow
+BOTH_HANDS = ("RightHand", "LeftHand")
+PRESETS = [("charge_snap", "azure", "S", "contact-80", hand) for hand in BOTH_HANDS]
+PRESETS += [("release_burst", "azure", "M", "contact-49", hand) for hand in BOTH_HANDS]  # the throw
+PRESETS += [("after_dots", "azure", "M", "contact+11", "")]  # thin dots that carry on after the second hit
+
+
+def preset_entry(i, preset, palette, size, at, bone):
+    return (f'[sub_resource type="Resource" id="p_{i}"]\nscript = ExtResource("entry")\npreset = &"{preset}"\npalette = &"{palette}"\nsize = &"{size}"\n'
+            f'at = "{at}"\n' + (f'bone = &"{bone}"\n' if bone else "") + "\n")
+
 
 def schedule():
     ext = [script("fx_schedule", "schedule"), script("fx_schedule_entry", "entry")]
@@ -143,7 +156,8 @@ def schedule():
     ext += ['[ext_resource type="Resource" path="res://content/presentation/backdrops/archer_light.tres" id="backdrop"]\n']
     subs = [f'[sub_resource type="Resource" id="e_{i}"]\nscript = ExtResource("entry")\nscene = ExtResource("{n}")\nstart = {at:.3f}\nseconds = {s:.3f}\nattach = {a}\n' + (x + "\n" if x else "") + "\n"
             for i, (n, at, s, a, x) in enumerate(ENTRIES)]
-    tail = f'script = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([{refs("e", len(ENTRIES))}])\nbackdrop = ExtResource("backdrop")\n'
+    subs += [preset_entry(i, *p) for i, p in enumerate(PRESETS)]
+    tail = f'script = ExtResource("schedule")\nentries = Array[ExtResource("entry")]([{refs("e", len(ENTRIES))}, {refs("p", len(PRESETS))}])\nbackdrop = ExtResource("backdrop")\n'
     (P / "fx_schedules/archer_light.tres").write_text(resource("FxSchedule", ext, subs, tail))
     path = P / "backdrops/archer_light.tres"
     path.write_text(re.sub(r"\nend = [\d.]+", f"\nend = {END:.3f}", path.read_text()))
@@ -166,9 +180,12 @@ CLIP = "imported/Ani_PassiveSkill"
 CUES = [
     (0, "clip", 0, f'name = &"{CLIP}"'), (0, "blade", 0, 'name = &"trace"\nwho = 1\nframes = 2'), (0, "hide", 0, ""),
     (0, "camera_move", 0, 'name = &"archer_light"'), (0, "fx_schedule", 0, 'name = &"archer_light"'),
+    # the air round him lights blue while the energy loads (place 1 = on him), and dies after the throw
+    (1 / FPS, "light", 0, 'name = &"azure"\namount = 0.7\nplace = 1\npath = PackedStringArray("in 30", "hold 4", "out 16")'),
     (THROW - 0.05, "sfx", 0, 'name = &"swing"'), (THROW + 1 / FPS, "blade", 0, 'name = &"leave"\nwho = 1\nframes = 1'),
     (CUT - 2 / FPS, "show", 0, ""), (HIT_1 - 0.1, "sfx", 0, 'name = &"swing"'), (HIT_1, "gust", 0, 'name = &"away"\namount = 0.6\nframes = 32\nwho = 1'),
-    (HIT_1, "number", 1, ""), (HIT_1, "sfx", 1, ""), (HIT_1, "flash", 1, "amount = 0.45"), (HIT_1, "hitstop", 1, "amount = 0.7"), (HIT_1, "shake", 1, ""),
+    (HIT_1, "number", 1, ""),
+    (HIT_1, "light", 1, 'name = &"azure"\namount = 0.9\npath = PackedStringArray("in 3", "hold 6", "out 14")'), (HIT_1, "sfx", 1, ""), (HIT_1, "flash", 1, "amount = 0.45"), (HIT_1, "hitstop", 1, "amount = 0.7"), (HIT_1, "shake", 1, ""),
     (END, "camera_shot", 2, 'name = &"idle"'),
 ]
 BEATS = [("face", 0, 0.45), ("throw", 0.45, THROW), ("flight", THROW, CUT), ("close", CUT, HIT_1), ("cross", HIT_1, HIT_2), ("burst", HIT_2, END)]

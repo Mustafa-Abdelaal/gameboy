@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_himeko_attack"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_attack"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_atk_cast_himeko_01_01": "One at a time!"
+}
+
+[sub_resource type="Resource" id="vo_himeko_light"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_light"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_maze_himeko_01": "Burn it all to ash."
+}
+
+[sub_resource type="Resource" id="vo_himeko_heavy"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_heavy"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_cast_himeko_02_01": "Of course. I don't mind who it is."
+}
+
+[sub_resource type="Resource" id="vo_himeko_ult"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_ult"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_cast_himeko_01": "Humans never hide their hunger to seize the stars... and neither do I."
+}
+
+[sub_resource type="Resource" id="vo_himeko_hurt"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_hurt"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_light_himeko_01_01": "Just a scratch."
+}
+
+[sub_resource type="Resource" id="vo_himeko_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_hurt_heavy"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_heavy_himeko_01_01": "You've got some nerve."
+}
+
+[sub_resource type="Resource" id="vo_himeko_die"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_die"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_die_himeko_01_01": "And I was... only just getting started..."
+}
+
+[sub_resource type="Resource" id="moment_himeko_turn_start"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_turn_start"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_turn_begin_himeko_02_01": "Combat is a finely crafted design.",
+"Ev_archive_vo_avatar_turn_begin_himeko_03_01": "I'll have to fix this properly."
+}
+
+[sub_resource type="Resource" id="moment_himeko_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_ultimate_ready"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_select_himeko_01": "You still don't get it, do you..."
+}
+
+[sub_resource type="Resource" id="moment_himeko_battle_won"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_battle_won"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_battle_victory_maze_himeko_01": "That's one step closer to the stars."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"himeko"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_himeko_attack"), SubResource("vo_himeko_light"), SubResource("vo_himeko_heavy"), SubResource("vo_himeko_ult"), SubResource("vo_himeko_hurt"), SubResource("vo_himeko_hurt_heavy"), SubResource("vo_himeko_die"), SubResource("moment_himeko_turn_start"), SubResource("moment_himeko_ultimate_ready"), SubResource("moment_himeko_battle_won")])

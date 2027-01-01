@@ -24,7 +24,7 @@ extends RefCounted
 ## The hub (between nodes, any time no fight is running):
 ##   shop_offers() -> Array[CharacterData]   current offers; null = empty slot
 ##   offer_price(slot) -> int                price with the permanent discount
-##   can_buy_offer(slot) -> bool             slot has an offer, enough gold, bench has room, copy in pool
+##   can_buy_offer(slot) -> bool             slot has an offer, enough gold, bench has room (or it merges at once), copy in pool
 ##   buy_offer(slot) -> bool                 pays, moves the copy pool -> bench, merges, auto-refreshes
 ##                                           (free) when every offer is bought
 ##   can_refresh() / refresh_shop() -> bool  optional extra refresh, costs refresh_cost gold (offers also refresh free after every node)
@@ -148,7 +148,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 5
+const SAVE_VERSION := 6
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.
@@ -374,12 +374,14 @@ func offer_price(slot: int) -> int:
 	return maxi(config.row_for(shop.offers[slot].id).price, 1)
 
 
-## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot,
-## and a copy is left in the pool.
+## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot
+## (or the new copy merges at once, so the bench does not grow), and a copy is left in the pool.
 func can_buy_offer(slot: int) -> bool:
 	if slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
 		return false
-	return can_afford(offer_price(slot)) and not team.bench.is_full() and pool.count(shop.offers[slot].id) > 0
+	var id := shop.offers[slot].id
+	var room := not team.bench.is_full() or team.merges_at_once(id)
+	return can_afford(offer_price(slot)) and room and pool.count(id) > 0
 
 
 ## Buys the offer: pays, takes one copy from the pool to the bench, empties the slot, merges any
@@ -391,8 +393,11 @@ func buy_offer(slot: int) -> bool:
 	var character := shop.take(slot)
 	pool.remove(character.id)
 	gold -= price
-	team.add_to_bench(OwnedHero.make(character))
+	var hero := OwnedHero.make(character)
+	if not team.add_to_bench(hero):
+		team.bench.slots.append(hero)  # one over: the merge below takes it at once
 	_merge_all()
+	team.bench.slots.resize(config.bench_size)
 	if shop.all_taken():
 		shop.refresh(pool, _rng, rarity_boost)
 	return true

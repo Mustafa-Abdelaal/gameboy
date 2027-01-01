@@ -13,8 +13,8 @@ hits = 2
 [resource]
 script = ExtResource("2")
 id = &"kiana_heavy"
-display_name = "Heavy (placeholder)"
-description = "PLACEHOLDER, not designed yet. PLACEHOLDER status: also speeds up the user."
+display_name = "Double Shot"
+description = "Two shots at one enemy, then Kiana speeds up."
 kind = 2
 skill_point_change = -1
 energy_gain = 30

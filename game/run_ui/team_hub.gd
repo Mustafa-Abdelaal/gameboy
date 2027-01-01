@@ -9,6 +9,7 @@ extends RunScreen
 ## buy_offer, ...); this screen only shows them and saves the run after every action.
 ## Spec: docs/specs/04-hub-and-shops.md. Numbers: content/presentation/hub_presentation.tres.
 
+const QUIT_QUESTION := "Save and quit?"
 const LAST_HERO := "Your last character cannot be sold"
 const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
 const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
@@ -34,6 +35,7 @@ var _shop_button: Button
 var _weapon_modal: WeaponModal
 var _sell_modal: SellModal
 var _options: Control
+var _quit_box: ChoiceBox
 var _sel_place := -1  # RunTeam.Place of the selected hero, -1 = nothing selected
 var _sel_index := -1
 var _dragging := false
@@ -86,6 +88,7 @@ func _build() -> void:
 	_message.add_theme_constant_override("outline_size", 10)  # tune-ok: look only
 	_message.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_message.modulate.a = 0.0
+	_message.z_index = 100  # tune-ok: drawn in front of the shop windows
 	stage.add_child(_message)
 	if OS.get_cmdline_user_args().has("--hubreport"):  # screenshots: the hub as after a won fight that dropped a weapon
 		state.call("_drop_weapons")
@@ -145,12 +148,26 @@ func _top_bar_row() -> Control:
 	bar.add_child(options)
 	var menu := _button("Save and quit", _cfg.body_font_size, Vector2(230, 56))  # tune-ok: look only
 	menu.name = "Quit"
-	menu.pressed.connect(func() -> void:
-		RunSession.save()
-		RunSession.clear()
-		_go(RunSession.MENU_SCENE))
+	menu.pressed.connect(_save_and_quit)
 	bar.add_child(menu)
 	return _strip(bar)
+
+
+func _save_and_quit() -> void:
+	RunSession.save()
+	RunSession.clear()
+	_go(RunSession.MENU_SCENE)
+
+
+## Back (Escape, gamepad B) asks before it leaves, with "No" highlighted. The top bar button leaves at once.
+func _on_back() -> void:
+	if _window_open():
+		return
+	_quit_box = ChoiceBox.ask(self, QUIT_QUESTION, ["No", "Yes"])
+	_quit_box.answered.connect(func(index: int) -> void:
+		_quit_box = null
+		if index == 1:
+			_save_and_quit())
 
 
 func _action_row() -> Control:
@@ -355,6 +372,7 @@ func _show_merge(id: StringName, rank: int) -> void:
 
 
 ## The big line under the board, in the place of the hints; with a `slot` it is a smaller one right above that tile.
+## While a window is open it stands at the top of the screen, in front, clear of the window's cards.
 func _flash(text: String, slot := -1) -> void:
 	var area := _message.get_parent() as Control
 	_message.text = text
@@ -371,6 +389,8 @@ func _flash(text: String, slot := -1) -> void:
 		var tile := _board.tile_rect(slot)
 		var at := Vector2(tile.get_center().x - _message.size.x / 2.0, tile.position.y - _message.size.y)
 		_message.position = at.clamp(Vector2.ZERO, (area.size - _message.size).max(Vector2.ZERO))
+	elif _window_open():
+		_message.global_position = Vector2((size.x - _message.size.x) / 2.0, 40)  # tune-ok: above the window
 	else:
 		_message.global_position = _words.global_position + (_words.size - _message.size) / 2.0
 	if _message_tween != null:
@@ -534,7 +554,7 @@ func _close_sell(sold: bool) -> void:
 
 
 func _window_open() -> bool:
-	return _modal != null or _weapon_modal != null or _sell_modal != null or _options != null
+	return _modal != null or _weapon_modal != null or _sell_modal != null or _options != null or _quit_box != null
 
 
 func _on_sell() -> void:

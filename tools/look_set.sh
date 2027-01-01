@@ -18,6 +18,7 @@ SHOTS=(
   "idle_alice_dark | still | obsidian_duel | --rehearse=alice    | 90"
   "idle_team_bright| still | dirt_duel     | --golden            | 90"
   "idle_team_run   | still | marsh         | --golden            | 90"
+  "light_archer    | strip | obsidian_duel | archer:light        | 75"
   "basic_welt      | strip | dirt_duel     | welt:basic          | 90"
   "heavy_archer    | strip | obsidian_duel | archer:heavy        | 165"
   "ultimate_madara | strip | obsidian_duel | madara:ultimate     | 540"
