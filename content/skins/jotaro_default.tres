@@ -50,7 +50,9 @@ hurt_sound = &"jotaro_vo_hurt"
 hurt_heavy_sound = &"jotaro_vo_hurt_heavy"
 defeat_sound = &"jotaro_vo_die"
 move_voice_sounds = {
-&"jotaro_heavy": &"jotaro_vo_ora_hard"
+&"jotaro_heavy": &"jotaro_vo_ora_hard",
+&"jotaro_basic": &"jotaro_vo_ora",
+&"jotaro_light": &"jotaro_vo_ora_light"
 }
 moment_voice_sounds = {
 &"battle_start": &"jotaro_vo_battle_start",
