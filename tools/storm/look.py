@@ -12,7 +12,7 @@ sc = bpy.context.scene
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
 meshes = common.body_meshes(arm)
 print('ARM', arm.name, len(arm.data.bones), arm.scale[:])
-for b in arm.data.bones: print('BONE', b.name, '<', b.parent.name if b.parent else '-')
+for b in arm.data.bones: print('BONE', b.name, '<', b.parent.name if b.parent else '-', '@', *['%.4f' % c for c in b.head_local])
 for o in bpy.data.objects:
     if o.type == 'MESH':
         print('MESH', o.name, len(o.data.vertices), o in meshes, [m.name for m in o.data.materials if m])

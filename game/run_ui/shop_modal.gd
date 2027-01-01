@@ -136,6 +136,10 @@ func _build() -> void:
 	xp.disabled = not _state.can_buy_xp()
 	xp.pressed.connect(_on_buy_xp)
 	footer.add_child(xp)
+	if xp.disabled and _state.level < _state.max_level():  # at the highest level the button says so itself
+		var why := _label("Not enough gold", _cfg.hint_font_size, Color(1, 0.6, 0.5))  # tune-ok: look only
+		why.name = "BuyXPWhy"
+		footer.add_child(why)
 	var bench_used := _state.team.bench.heroes().size()
 	var bench_text := "Bench: %d / %d" % [bench_used, _state.team.bench.slots.size()]
 	_bench_label = _label(bench_text, _cfg.body_font_size, Color(1, 1, 1, 0.8))  # tune-ok: look only
@@ -144,6 +148,7 @@ func _build() -> void:
 	footer.add_child(_message)
 	if not _state.can_refresh():
 		_message.text = "Refresh needs %d gold" % _state.config.refresh_cost
+	_body.add_child(KeyHints.centred("Space  choose      Esc  close", "A  choose      B  close"))
 
 
 func _refresh_text() -> String:

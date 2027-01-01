@@ -212,7 +212,7 @@ calm is what differs from the other three moves.
 - **Neither body has movable face shapes** (checked in both `.glb` files). The black dress has separate mouth pieces (`kianahi_mouth_a`, `_b`, `_c`), brows and
   eyes; the armour has eyes and mouth in one piece. So today no grin, no closed eyes, no gold eyes: slice 1 must add them, or the ultimate's second shot
   turns her face away.
-- Today's default skin holds a stand-in sword and a stand-in pistol. The black dress takes them over from it (`base = kiana_default.tres`).
+- Today's default skin holds her own greatsword (right hand) and her own pistol (left hand). The black dress takes them over from it (`base = kiana_default.tres`).
 
 ## References
 
@@ -268,7 +268,7 @@ The lines without a recording are written on the game's wiki, https://honkaiimpa
 
 | What | Pick | Note |
 |---|---|---|
-| Two pistols | "Cyberpunk Stylized Pistol" by Homewarriors, Creative Commons Attribution-NonCommercial, 7,236 faces: https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 | page data opened, picture `stills/candidate_pistol_cyberpunk.jpg`; repaint white, black and orange. Not downloaded: that needs a login. Until then `assets/weapons/pistol.tscn`, once in each hand |
+| Two pistols | "Cyberpunk Stylized Pistol" by Homewarriors, Creative Commons Attribution-NonCommercial, 7,236 faces: https://sketchfab.com/3d-models/none-7d0313bd5bf74e5aaba9a8b9a07b3992 | page data opened, picture `stills/candidate_pistol_cyberpunk.jpg`; repaint white, black and orange. Not needed any more: since 31 December she holds `assets/weapons/kiana_pistol.tscn`, "Tranquil Arias / Rhapsody" (see below), in her left hand; the greatsword is in the right |
 | Greatsword | **made in Blender** (31 December) | `assets/weapons/kiana_greatsword.tscn`, built by `tools/blender/make_kiana_greatsword.py` from `stills/sword_whole.jpg` (black hilt with the long curved end piece, three gems, white-edged orange blade with glowing lines). In her right hand on all three looks, 1.88 m long (she is about 1.75 m). In some clips the point dips up to 0.19 m into the floor for a moment (most in the heavy swing and the pistol shot); left so, to keep it taller than her. No free copy of hers was found |
 | Void lance, giant boot | make them | see "What the game cannot do today" |
 
@@ -276,7 +276,7 @@ The lines without a recording are written on the game's wiki, https://honkaiimpa
 a gun or a sword. No free copy without a login was found: Sketchfab needs a login to download, models.spriters-resource.com refuses
 automated visits, GitHub searches showed none. One real Honkai Impact 3rd pistol, for the owner to download (logged in; fan remake,
 Creative Commons Attribution, 36,000 faces; not checked which of her outfits it belongs to): "Tranquil Arias / Rhapsody" by Yuniesque,
-https://sketchfab.com/3d-models/none-7c3ffc96d6a7495c92df687a6c023c95 . Put the download in `inbox/kiana/weapons/`.
+https://sketchfab.com/3d-models/none-7c3ffc96d6a7495c92df687a6c023c95 . The owner downloaded it the same day into `inbox/kiana/weapons/`, and `tools/blender/make_kiana_pistol.py` made the prop from it.
 
 ## Build order (one helper each, about 60 turns)
 

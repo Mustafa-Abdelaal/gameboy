@@ -3,7 +3,7 @@
 Run from the repo root:
     tools/blender/run_blender.sh tools/blender/make_kiana_greatsword.py assets/weapons/kiana_greatsword.glb [preview.png]
 Placing: the fist is at (0, 0, 0), the point is along Godot -Z (Blender +Y), the edges along X, the flat faces look along +-Y
-of Godot (Blender Z). The same placing as placeholder_sword.tscn, so the skin's hand rotation stays as it was.
+of Godot (Blender Z). The hand rotation that fits this placing is in content/skins/kiana_default.tres (weapon_rotation_degrees).
 
 In the flat drawing below s is the distance from the fist towards the point and a is the offset to the side that lies on
 the left in sword_whole.jpg (the side the long pommel piece bulges to). Metres.

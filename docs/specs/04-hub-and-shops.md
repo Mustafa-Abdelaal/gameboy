@@ -19,7 +19,7 @@ Between fights you stand in a **hub**. At the top is the node map, where you pic
 ## Economy
 
 - A run starts with **0 gold** and a **random squad of 3** characters (placed on the board).
-- Every node you win pays **10 gold** (number in `content/run/`).
+- Winning a fight pays gold: easy **10**, hard **20**, boss **50**. A reward node pays **15** (numbers in `content/run/`).
 - You can sell a character back (see Decided). A 1-star character costs **1 gold** per copy. A 3-star character costs **3 gold** per copy.
 - Reward nodes (see below) pay extra gold.
 - You keep full HP between fights (decided: full heal after every fight). So there is no heal item.
@@ -47,9 +47,9 @@ Run mode has its own base stats per character, because the Endless mode stats ar
 
 | Node | What it does |
 |---|---|
-| Easy fight / hard fight | A fight. Pays gold. Hard pays more. Later it also drops a weapon (spec 05). |
-| Reward node (replaces the old rest node) | No fight. Gives extra gold. Some reward nodes (decided when the map is made, chance `reward_item_shop_chance`, marked "+ Item shop" on the map) also hold a special item shop (weapons, spec 05) on its own screen, reached with a "Visit item shop" button. It is gone when you leave the node. Raises the chance of higher-rarity offers in both shops, for the rest of the run. |
-| Boss | The last node. One boss picked from a pool (Hollow Tyrant, Time Eater). |
+| Easy fight / hard fight | A fight. Pays gold. Hard pays more. It also drops a weapon (spec 05). |
+| Reward node (replaces the old rest node) | No fight. Gives extra gold. Reward nodes (decided when the map is made, chance `reward_item_shop_chance`, now 1.0 so every one; marked "+ Item shop" on the map) also hold a special item shop (weapons, spec 05) on its own screen, reached with a "Visit item shop" button. It is gone when you leave the node. Raises the chance of higher-rarity offers in both shops, for the rest of the run. |
+| Boss | The last node. One boss picked from a pool (Flame Reaver, Cocolia, Voidranger: Overlord). |
 
 The old shop node goes away, because the character shop is always open.
 
@@ -82,10 +82,10 @@ The numbers are in `content/run/run.tres`:
 
 | Field | Now | Meaning |
 |---|---|---|
-| `team_limits` | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | Heroes allowed at each level. **Open:** 3 plus one per level gives 12 at level 10, the owner wrote 13. Changing this line is the whole change. |
+| `team_limits` | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | Heroes allowed at each level. 3 plus one per level gives 12 at level 10, and 14 with both bonus slots (settled; the quote above says 13). |
 | `xp_to_next` | 4, 8, 12, ... 36 | XP from each level to the next (placeholder) |
-| `xp_buy_cost`, `xp_buy_amount` | 4 and 4 | Gold for one press of Buy XP, and the XP it gives (placeholder) |
-| `xp_per_win` | 2 | XP for a won fight, 0 turns it off (placeholder) |
+| `xp_buy_cost`, `xp_buy_amount` | 4 and 8 | Gold for one press of Buy XP, and the XP it gives (placeholder) |
+| `xp_per_win` | 4 | XP for a won fight, 0 turns it off (placeholder) |
 | `bonus_team_slots_max`, `bonus_team_slot_price` | 2 and 20 | Bonus slots in a run, and gold for each (price is a placeholder) |
 | `front_size`, `back_size`, `support_size`, `bench_size` | 4, 10, 1, 15 | Places |
 

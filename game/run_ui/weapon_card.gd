@@ -14,7 +14,7 @@ static func make(run: RunState, config: HubPresentationConfig, weapon: OwnedWeap
 	var box := column(card)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var tint := colour_of(config, data.rarity).lightened(0.45)  # tune-ok: look only
-	var glyph := WeaponGlyph.make(data.weapon_class, size.y * config.glyph_share, tint)
+	var glyph := WeaponGlyph.make(data.picture_id(), size.y * config.glyph_share, tint)
 	box.add_child(glyph)
 	var name_label := line(data.display_name, config.card_small_font_size)
 	name_label.max_lines_visible = 2  # tune-ok
@@ -51,7 +51,7 @@ static func detail(run: RunState, config: HubPresentationConfig, weapon: OwnedWe
 			WeaponText.kind(data), HubCard.pips(weapon.rank, run.config.weapon_max_rank)],
 			config.body_font_size, tint))
 	box.add_child(line(WeaponText.stats(data, weapon.rank, run), config.card_font_size, Color(0.8, 0.95, 1.0)))  # tune-ok
-	box.add_child(line("%s-class heroes also get: %s" % [WeaponText.class_label(data.weapon_class), WeaponText.effects(data)],
+	box.add_child(line("%s-class heroes also get: %s" % [WeaponText.group_label(data.weapon_class), WeaponText.effects(data)],
 			config.card_small_font_size, Color(1, 1, 1, 0.85)))  # tune-ok: look only
 	box.add_child(line(WeaponText.signature(data), config.card_small_font_size, config.gold_color))
 	return box

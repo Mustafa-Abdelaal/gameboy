@@ -38,7 +38,7 @@ func _init() -> void:
 	margin.add_child(_mark)  # after the grid: over the tiles, in the same box
 
 
-## Finished heroes first, the stand-in dummies after them; each group by id.
+## Finished heroes first, the unfinished ones after them; each group by id.
 static func ordered(heroes: Array[CharacterData]) -> Array[CharacterData]:
 	var out := heroes.duplicate()
 	out.sort_custom(func(a: CharacterData, b: CharacterData) -> bool:
@@ -49,13 +49,13 @@ static func ordered(heroes: Array[CharacterData]) -> Array[CharacterData]:
 	return out
 
 
-## True when the hero's default look has a model of its own (not none, not a dummy) and move animations.
+## True when the hero's default look has a model of its own and move animations.
 static func is_finished(hero: CharacterData) -> bool:
 	if hero.default_skin == null:
 		return false
 	var skin := hero.default_skin.worn()
 	var model := skin.model_scene
-	return model != null and not TeamSelectConfig.get_config().dummy_models.has(model) and not skin.move_anims.is_empty()
+	return model != null and not skin.move_anims.is_empty()
 
 
 ## The heroes a menu may list: a hero without a body or without moves is offered nowhere, in developer

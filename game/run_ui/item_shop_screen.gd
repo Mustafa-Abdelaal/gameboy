@@ -74,6 +74,8 @@ func _rebuild() -> void:
 	refresh.disabled = not state.can_refresh_weapon_shop()
 	refresh.pressed.connect(_on_refresh)
 	footer.add_child(refresh)
+	if refresh.disabled:
+		_add_why(footer, "RefreshWhy", "Not enough gold")
 	var slots := [state.bonus_team_slots, state.config.bonus_team_slots_max]
 	var bonus := _button("Extra team slot (%d gold)   %d / %d" % ([state.config.bonus_team_slot_price] + slots) if slots[0] < slots[1]
 			else "Extra team slots   %d / %d" % slots, _cfg.body_font_size, Vector2(480, 56))  # tune-ok: look only
@@ -82,6 +84,11 @@ func _rebuild() -> void:
 	bonus.disabled = not state.can_buy_bonus_slot()
 	bonus.pressed.connect(_on_bonus_slot)
 	footer.add_child(bonus)
+	if bonus.disabled:
+		_add_why(footer, "BonusWhy", "Not enough gold" if slots[0] < slots[1] else "All bought")
+	var team := _label("Team %d/%d" % [state.team.board.heroes().size(), state.team_limit()], _cfg.body_font_size)
+	team.name = "TeamSize"
+	footer.add_child(team)
 	var bag_text := "Weapon bag: %d / %d" % [state.weapon_bag().size(), state.config.weapon_bag_size]
 	footer.add_child(_label(bag_text, _cfg.body_font_size))
 	var msg := _label(_message, _cfg.hint_font_size)
@@ -97,6 +104,15 @@ func _rebuild() -> void:
 	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	leave.pressed.connect(_on_leave)
 	_body.add_child(leave)
+	_body.add_child(KeyHints.centred("Space  choose      Esc  leave shop", "A  choose      B  leave shop"))
+
+
+## The reason a button is switched off, beside it.
+func _add_why(footer: HBoxContainer, node_name: String, reason: String) -> void:
+	var why := _label(reason, _cfg.hint_font_size)
+	why.name = node_name
+	why.add_theme_color_override("font_color", Color(1, 0.6, 0.5))  # tune-ok: look only
+	footer.add_child(why)
 
 
 func _offer_card(slot: int, offer: WeaponData) -> Control:

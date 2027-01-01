@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/soft_glow.png" id="soft_glow"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/grow_glow.tres" id="grow_glow"]
+
+[sub_resource type="Resource" id="wide"]
+script = ExtResource("ramp")
+name = &"wide"
+kind = 0
+texture = ExtResource("soft_glow")
+additive = true
+soft = true
+delay = 0
+life = 0.56
+size_start = 0.9
+size_end = 1.1
+strength_curve = ExtResource("grow_glow")
+tone_gain = Vector3(1, 0.3, 1)
+draw_order = 3
+pull = 0.35
+
+[sub_resource type="Resource" id="near"]
+script = ExtResource("ramp")
+name = &"near"
+kind = 0
+texture = ExtResource("soft_glow")
+additive = true
+soft = true
+delay = 0.14
+life = 0.4
+size_start = 0.7
+size_end = 0.85
+strength_curve = ExtResource("grow_glow")
+tone_gain = Vector3(1, 0.3, 1)
+draw_order = 4
+pull = 0.35
+
+[sub_resource type="Resource" id="core"]
+script = ExtResource("ramp")
+name = &"core"
+kind = 0
+texture = ExtResource("soft_glow")
+additive = true
+soft = true
+delay = 0.28
+life = 0.24
+size_start = 0.45
+size_end = 0.6
+strength_curve = ExtResource("grow_glow")
+tone_gain = Vector3(1, 0.3, 1)
+draw_order = 5
+pull = 0.35
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"load_glow"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("wide"), SubResource("near"), SubResource("core")])
+
+[resource]
+script = ExtResource("preset")
+id = &"load_glow"
+use_for = "A soft light that grows on a body part (name the bone, such as Head) in three steps while a move loads, so a close-up turns that colour moment by moment."
+look = SubResource("the_look")
+place = 3
+lead_frames = 34
+fly_frames = 0

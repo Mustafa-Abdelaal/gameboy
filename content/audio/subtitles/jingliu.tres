@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_jingliu_attack"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_attack"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_atk_cast_jingliu_01_01": "The sword's point does not turn back!"
+}
+
+[sub_resource type="Resource" id="vo_jingliu_light"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_light"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_maze_jingliu_01": "Ride the moon, return to truth."
+}
+
+[sub_resource type="Resource" id="vo_jingliu_heavy"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_heavy"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_cast_jingliu_01_01": "Flying light, pierce!"
+}
+
+[sub_resource type="Resource" id="vo_jingliu_ult"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_ult"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_cast_jingliu_01": "...I will light up all things!"
+}
+
+[sub_resource type="Resource" id="vo_jingliu_hurt"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_hurt"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_light_jingliu_01_01": "No harm done."
+}
+
+[sub_resource type="Resource" id="vo_jingliu_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_hurt_heavy"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_heavy_jingliu_01_01": "You cannot kill me!"
+}
+
+[sub_resource type="Resource" id="vo_jingliu_die"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_die"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_die_jingliu_01_01": "Release... at last..."
+}
+
+[sub_resource type="Resource" id="moment_jingliu_turn_start"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_turn_start"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_turn_begin_jingliu_02_01": "Withdraw now, and I will let you go.",
+"Ev_archive_vo_avatar_turn_begin_jingliu_01_01": "Pointless."
+}
+
+[sub_resource type="Resource" id="moment_jingliu_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_ultimate_ready"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_select_jingliu_01": "With this moonlight..."
+}
+
+[sub_resource type="Resource" id="moment_jingliu_battle_won"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_battle_won"
+speaker = "Jingliu"
+color = Color(0.66, 0.82, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_battle_victory_maze_jingliu_01": "Winning and losing are not worth a thought."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"jingliu"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_jingliu_attack"), SubResource("vo_jingliu_light"), SubResource("vo_jingliu_heavy"), SubResource("vo_jingliu_ult"), SubResource("vo_jingliu_hurt"), SubResource("vo_jingliu_hurt_heavy"), SubResource("vo_jingliu_die"), SubResource("moment_jingliu_turn_start"), SubResource("moment_jingliu_ultimate_ready"), SubResource("moment_jingliu_battle_won")])

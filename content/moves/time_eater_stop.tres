@@ -11,7 +11,7 @@ multiplier = 3.5
 [resource]
 script = ExtResource("2")
 id = &"time_eater_stop"
-display_name = "Stopped Clock (placeholder)"
+display_name = "Stopped Clock"
 description = "Telegraphed. A huge strike on the marked hero. Break it with damage, shield or taunt, or swap the hero out."
 kind = 2
 pick = 1

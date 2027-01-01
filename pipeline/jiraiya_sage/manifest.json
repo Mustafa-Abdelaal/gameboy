@@ -1,0 +1,63 @@
+{
+  "id": "jiraiya_sage",
+  "display_name": "Jiraiya Sage",
+  "source": "pipeline/jiraiya_sage/source/jiraiya_sage.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2026-12-31",
+    "character.weapon": "owner 2026-12-31",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "hairl01",
+    "hairl02",
+    "hairl03",
+    "hairlnub",
+    "hairr01",
+    "hairr02",
+    "hairr03",
+    "hairrnub"
+  ]
+}

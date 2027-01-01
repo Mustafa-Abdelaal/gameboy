@@ -8,8 +8,7 @@ var registry: ContentRegistry
 
 
 func before_test() -> void:
-	registry = ContentRegistry.new()
-	registry.load_all()
+	registry = Content.registry
 
 
 func _wave(enemies: Array, boss := false) -> EncounterWave:

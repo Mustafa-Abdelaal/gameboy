@@ -118,7 +118,7 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 | Himeko, Nova form | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
 | Jing Yuan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
 | Rin Tohsaka | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Lancer | HSR | Not started | In the installed game: model, own clips | Ready-made | none known | W |
+| Lancer | HSR | Not started | Body ready; attacks must be borrowed (Dan Heng's spear clips) | medium | No attack clips of his own | W |
 
 - "New battle rules" are things the game cannot do yet, such as "this enemy takes more damage". A stand-in works until they are built (`H56`).
 - HSR export gives models and clips only. Voices, icons and effects are a second step.
@@ -153,10 +153,10 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Endou | Inazuma Eleven | Not started | `mark.fbx` and `ev60_01020out.fbx` (common 3D model files, under 0.4 MB each), a `Majin.blend` (Blender file), pictures; no separate clip files seen | unclear: open `mark.fbx` (Mark is his English name) to see if it is his body with bones | No clip files seen, so Stitching at best | W |
-| Gouenji (Axel Blaze) | Inazuma Eleven | Not started | One 0.3 MB `axel_blaze.glb` (the 3D file our game reads); no separate clip files | unclear: open `axel_blaze.glb` to see if it has bones and any clips | No clip files seen; so small that clips inside are unlikely | W |
-| Berserker (Heracles) | Fate | Not started | One 10 MB `berserker_heracles.glb` (the 3D file our game reads); no separate clip or voice files | unclear: open `berserker_heracles.glb` to see if it has bones and clips | Source game of the file not noted here | W |
-| Muramasa | Fate/Grand Order | Not started | A 3D model (`.fbx`, 0.8 MB) with one colour picture, unpacked from the archive; three 9 to 10 MB packed game files (`104900`, `104910`, `104920`); character pictures | unclear: open the `.fbx` to see if it is him and has bones, and the three packed files to see if they hold his clips | We have no tool proven on those packed files | W |
+| Endou | Inazuma Eleven | Not started | `mark.fbx` and `ev60_01020out.fbx` (common 3D model files, under 0.4 MB each), a `Majin.blend` (Blender file), pictures; no separate clip files seen | Stitching: `mark.fbx` is a T-pose body (arms straight out, the resting pose) with 28 bones and no moves, so it needs moves borrowed from another hero. Textures (the pictures painted on the body) sit beside it, but their file names differ in upper and lower case. `ev60_01020out.fbx` is his Majin spirit, with no bones; `Majin.blend` not opened | No clip files seen, so Stitching at best | W |
+| Gouenji (Axel Blaze) | Inazuma Eleven | Not started | One 0.3 MB `axel_blaze.glb` (the 3D file our game reads); no separate clip files | Stitching: a body with bones (35) but no moves, so it needs moves borrowed from another hero. 5 textures (the pictures painted on the body). 17.4 units tall (Godot's measure of length), so it must be shrunk | No clip files seen; so small that clips inside are unlikely | W |
+| Berserker (Heracles) | Fate | Not started | One 10 MB `berserker_heracles.glb` (the 3D file our game reads); no separate clip or voice files | Stitching: a body with bones (234, with fingers and eyes) but no moves, so it needs moves borrowed from another hero. 19 textures (the pictures painted on the body). About 2.7 units tall (Godot's measure of length) | Source game of the file not noted here | W |
+| Muramasa | Fate/Grand Order | Not started | A 3D model (`.fbx`, 0.8 MB) with one colour picture, unpacked from the archive; three 9 to 10 MB packed game files (`104900`, `104910`, `104920`); character pictures | Much harder: 260 bones, but the body is loose flat pieces like a paper doll, there are no moves, and three of its folders are empty. Another model would be better | We have no tool proven on those packed files | W |
 
 ## Wished for, no files yet
 
@@ -208,10 +208,10 @@ The Genshin names are the ones you listed (`H11`). The game is installed, but no
 
 Only heroes you marked `W` that cannot be played yet and are not being built tonight. Easiest first.
 
-1. **Ready-made, nothing in the way:** Minato, Hashirama (Naruto Storm, already prepared); Fu Xuan, Lancer (Honkai: Star Rail, one command each).
+1. **Ready-made, nothing in the way:** Minato, Hashirama (Naruto Storm, already prepared); Fu Xuan (Honkai: Star Rail, one command).
 2. **Ready-made, but the full kit needs new battle rules (a stand-in works until then):** Silver Wolf (already exported); Anaxa, Bronya, Cyrene, Jing Yuan, Himeko (Nova form), Rin Tohsaka and the second Silver Wolf (one command each).
 3. **Some fitting:** Jolyne, DIO (JoJo, after the Josuke test); Raiden Shogun (needs the Genshin converter).
-4. **Stitching (body but no moves of its own):** Gojo, Yuji, Sukuna, Toji, Kurama, La Signora.
-5. **Open one file first, then we know:** Endou, Gouenji, Berserker, Muramasa.
+4. **Stitching (body but no moves of its own):** Gojo, Yuji, Sukuna, Toji, Kurama, La Signora, Endou, Gouenji, Berserker.
+5. **Much harder, another model would be better:** Muramasa (loose flat body pieces like a paper doll).
 6. **Genshin, waiting on the name list and the converter:** every `W` in the Genshin table under "Wished for". The converter is written once and serves them all.
 7. **No body model yet:** Sasuke.

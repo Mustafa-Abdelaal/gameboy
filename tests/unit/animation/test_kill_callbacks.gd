@@ -49,6 +49,5 @@ func test_registry_loads_a_file_with_a_callback() -> void:
 	var loaded := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as AnimationInteractions
 	assert_that(loaded.kill_callbacks.size()).is_equal(1)
 	assert_that(loaded.kill_callbacks[0].clip).is_equal(&"x/Win")
-	var reg := ContentRegistry.new()
-	reg.load_all()
+	var reg := Content.registry
 	assert_that(reg.animation_interactions().validate().size()).is_equal(0)
