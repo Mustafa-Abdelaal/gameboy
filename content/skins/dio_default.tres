@@ -25,7 +25,7 @@ move_hit_sounds = {
 &"dio_ultimate": &"mydei_ult_hit"
 }
 move_effect_styles = {
-&"dio_light": ExtResource("hit_slash_steel")
+&"dio_heavy": ExtResource("hit_slash_steel")
 }
 model_scene = ExtResource("m")
 tint_model = false
