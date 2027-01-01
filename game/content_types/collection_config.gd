@@ -28,6 +28,7 @@ extends Resource
 @export var portrait_side: float = 0.0
 @export var portrait_gap: int = 0
 @export var portrait_top: float = 0.0
+@export var portrait_clear: float = 0.0  ## kept free at each end of the portrait row (the Back button stands at the left)
 @export var portrait_ring: float = 0.0
 @export var portrait_points: int = 0  ## corners the round shape is drawn with
 

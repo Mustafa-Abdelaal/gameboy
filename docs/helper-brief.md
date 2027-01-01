@@ -6,10 +6,15 @@
 **Folder.** Work only in the folder your job names (`~/gameboy-work/helper-N`), never in `/mnt/f/Projects/gameboy`.
 One exception: the coordinator's brief may name the main folder for a docs-only job, and then you touch only the files it names.
 Never reset, stash, restore or check out files with git. Never merge main unless your job says so in plain
-words. Stage and commit only your own files, each named by its path, never "everything at once".
+words, except with the `catchup` command below. Stage and commit only your own files, each named by its path, never "everything at once".
 Commit at every working step, so a crash loses little. Don't push.
 End commit messages with the `Co-Authored-By` line your session gives you. Anything needed after a crash (a script that builds a file,
 your shot table, your notes) goes in your work folder and is committed, never only in the temporary folder.
+
+**Behind main?** When your branch is behind `main` (the shared copy has moved on) and you need the newer files, commit your work, then run
+`/mnt/f/Projects/gameboy/tools/worktree.sh catchup <your folder name>` (the main folder's copy of the script). It merges the newest main
+into your branch. On a clash (main and you changed the same lines of a file) it stops and changes nothing: report the clash and the files
+it lists, don't sort it out alone. After it succeeds, run a Godot import (Godot reading in the changed files) before any Godot check or test.
 
 **Limits.**
 - Aim to finish one run by about 60 turns (a turn is one step: a reply with its tool calls); the helper is cut off at 100. A move or effect gets
@@ -39,6 +44,9 @@ your shot table, your notes) goes in your work folder and is committed, never on
 folder, put the saved text back (`git show HEAD:pipeline/board.json > pipeline/board.json`) before you finish, and say which row is missing. `inbox/` is shared: read it, and write only into a new folder your job names.
 
 **Heavy programs** (Godot, Blender, the voice model, films, tests):
+- **Use the main folder's memory guard** (the script that makes heavy programs wait until there is enough memory). Wherever this page
+  says `tools/heavy.sh`, run `/mnt/f/Projects/gameboy/tools/heavy.sh` while you stand in your work folder, not your folder's own copy,
+  which can be old. Every helper then obeys the same newest rules. It still works on your folder's files.
 - **Look at the line before any Godot job:** `tools/line.sh` (it shows the free memory, every job running and waiting, and advice). Queue
   ONE heavy job at a time, never several side by side. If it says the disk is stalled (too busy to keep up), do the parts of your job that
   need no Godot first.
