@@ -3299,7 +3299,7 @@ func _hide_replacement_prompt() -> void:
 
 
 func _answer_replacement(back_unit: Combatant) -> void:
-	if _replace_prompt == null or not sim.needs_replacement():
+	if _replace_prompt == null or _end_screen.visible or not sim.needs_replacement():
 		return
 	_hide_replacement_prompt()
 	if sim.queue_replacement(back_unit):
@@ -3386,6 +3386,7 @@ func _give_up() -> void:
 	_stop_aiming()
 	_reward_screen.visible = false
 	_hide_banner(true)
+	_hide_replacement_prompt()
 	_show_buttons_for(null)
 	hud.clear_turn()
 	if run_state != null:

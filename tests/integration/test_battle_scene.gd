@@ -222,6 +222,46 @@ func test_f9_restarts_only_in_developer_mode() -> void:
 	SaveStore.path_override = ""
 
 
+func test_f9_restarts_only_in_developer_mode() -> void:
+	SaveStore.path_override = "user://test_f9_tmp.cfg"
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var sim: BattleSim = battle.sim
+	var press := InputEventKey.new()
+	press.keycode = KEY_F9
+	press.pressed = true
+	AnimationMapStore.set_developer_mode(false)
+	battle._unhandled_input(press)
+	assert_object(battle.sim).is_same(sim)
+	AnimationMapStore.set_developer_mode(true)
+	battle._unhandled_input(press)
+	assert_object(battle.sim).is_not_same(sim)
+	DirAccess.remove_absolute(SaveStore.path_override)
+	SaveStore.path_override = ""
+
+
+func test_give_up_closes_the_who_steps_in_prompt() -> void:
+	SaveStore.path_override = "user://test_give_up_tmp.cfg"  # giving up records a best result
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var actor: Combatant = battle.sim.current_actor()
+	var fallen: Combatant = battle.sim.party.filter(func(u: Combatant) -> bool: return u != actor)[0]
+	fallen.hp = 0
+	battle._play(battle.sim.skip_turn())
+	var ok: bool = await _wait_until(func() -> bool: return battle.is_replacement_prompt_visible())
+	assert_bool(ok).override_failure_message("no replacement prompt").is_true()
+	var back_hero: Combatant = battle.sim.back_row[0]
+	battle._open_pause()
+	battle._give_up()
+	assert_bool(battle.is_replacement_prompt_visible()).is_false()
+	assert_bool(battle.is_end_screen_visible()).is_true()
+	battle._answer_replacement(back_hero)
+	assert_bool(back_hero.in_back_row).is_true()
+	assert_bool(battle.sim.has_queued_actions()).is_false()
+	DirAccess.remove_absolute(SaveStore.path_override)
+	SaveStore.path_override = ""
+
+
 func _taunt_event(type: BattleEvent.Type, active: ActiveStatus, target: Combatant) -> BattleEvent:
 	var ev := BattleEvent.new(type)
 	ev.target = target
