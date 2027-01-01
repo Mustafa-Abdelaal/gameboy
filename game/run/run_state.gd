@@ -180,6 +180,8 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	var config := registry.run_config()
 	var diff_id := StringName(str(data.get("difficulty", "")))
 	load_error = "the file is damaged"
+	if not _is_number(data.get("version", 0)):
+		return null
 	if int(data.get("version", 0)) != SAVE_VERSION:
 		load_error = "it is from a different version of the game"
 		return null
@@ -188,6 +190,8 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 		return null
 	if not str(data.get("seed", "")).is_valid_int() or not str(data.get("rng_state", "")).is_valid_int() \
 			or not str(data.get("weapon_rng_state", "")).is_valid_int():
+		return null
+	if not _kinds_ok(data):
 		return null
 	var run := RunState.new(config, registry.balance(), [], [], diff_id, int(str(data["seed"])))
 	run.team = RunTeam.new(config)
@@ -200,10 +204,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 		return null
 	if run.team.all_heroes().is_empty():
 		return null
-	var pool_data: Variant = data.get("pool", {})
-	if not (pool_data is Dictionary):
-		return null
-	if not run.pool.load_dict(pool_data) or not run.shop.load_array(data.get("shop", []), registry):
+	if not run.pool.load_dict(data.get("pool", {})) or not run.shop.load_array(data.get("shop", []), registry):
 		load_error = "it names a hero that is no longer in the game"
 		return null
 	if not run.weapon_shop.load_array(data.get("weapon_shop", []), registry):
@@ -229,6 +230,36 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	run._rng.state = int(str(data["rng_state"]))
 	run._weapon_rng.state = int(str(data["weapon_rng_state"]))
 	return run
+
+
+## False when a saved value is the wrong kind (a number where a hero should be, text for a list), which
+## would raise a script error further down. A missing key is fine here.
+static func _kinds_ok(data: Dictionary) -> bool:
+	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost"]:
+		if not _is_number(data.get(key, 0)):
+			return false
+	for key: String in ["node_open", "shop_here"]:
+		if not data.get(key, false) is bool:
+			return false
+	for key: String in ["board", "bench", "shop", "weapon_shop", "weapon_bag"]:
+		if not data.get(key, []) is Array:
+			return false
+	var pool_data: Variant = data.get("pool", {})
+	if not pool_data is Dictionary or not (pool_data as Dictionary).values().all(_is_number):
+		return false
+	var weapons: Array = (data.get("weapon_bag", []) as Array).duplicate()
+	for h: Variant in (data.get("board", []) as Array) + (data.get("bench", []) as Array):
+		if h == null:
+			continue
+		if not h is Dictionary or not _is_number(h.get("rank", 1)) or not _is_number(h.get("hp_share", 1.0)):
+			return false
+		if h.get("weapon") != null:
+			weapons.append(h["weapon"])
+	return weapons.all(func(w: Variant) -> bool: return w is Dictionary and _is_number(w.get("rank", 1)))
+
+
+static func _is_number(value: Variant) -> bool:
+	return value is int or value is float
 
 
 ## A weapon copy from its saved dictionary, or null when it is damaged or the weapon no longer exists.
@@ -763,11 +794,13 @@ func start_battle() -> BattleSim:
 
 
 ## Call when the battle is over. Victory: pays gold (returned) and XP, counts the node, wins the run on
-## the boss. Defeat: the run is over, returns 0.
-func finish_battle(sim: BattleSim) -> int:
+## the boss. Defeat: the run is over, returns 0. Statuses are cleared, unless the screen is still showing the
+## last action (`clear_statuses` false; they are never saved).
+func finish_battle(sim: BattleSim, clear_statuses := true) -> int:
 	if not _node_open or not sim.is_over():
 		return 0
-	sim.clear_all_statuses()
+	if clear_statuses:
+		sim.clear_all_statuses()
 	if sim.outcome != BattleSim.Outcome.VICTORY:
 		over = true
 		_node_open = false

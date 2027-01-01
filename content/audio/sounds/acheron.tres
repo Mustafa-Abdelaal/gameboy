@@ -170,7 +170,51 @@ cooldown = 0.0
 bus = &"Voice"
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="moment_acheron_battle_start"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_battle_start"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_high_threat_acheron_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_acheron_weakness_break"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_weakness_break"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_advantage_acheron_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_acheron_healed"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_healed"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_healing_acheron_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_acheron_revived"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_revived"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_revive_acheron_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"acheron"
-sounds = Array[ExtResource("2_ent")]([SubResource("acheron_basic_swing"), SubResource("acheron_basic_hit"), SubResource("acheron_heavy_swing"), SubResource("acheron_ult_cast"), SubResource("acheron_ult_hit"), SubResource("acheron_die"), SubResource("vo_acheron_attack"), SubResource("vo_acheron_light"), SubResource("vo_acheron_heavy"), SubResource("vo_acheron_ult"), SubResource("vo_acheron_hurt"), SubResource("vo_acheron_hurt_heavy"), SubResource("vo_acheron_die"), SubResource("moment_acheron_turn_start"), SubResource("moment_acheron_ultimate_ready"), SubResource("moment_acheron_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("acheron_basic_swing"), SubResource("acheron_basic_hit"), SubResource("acheron_heavy_swing"), SubResource("acheron_ult_cast"), SubResource("acheron_ult_hit"), SubResource("acheron_die"), SubResource("vo_acheron_attack"), SubResource("vo_acheron_light"), SubResource("vo_acheron_heavy"), SubResource("vo_acheron_ult"), SubResource("vo_acheron_hurt"), SubResource("vo_acheron_hurt_heavy"), SubResource("vo_acheron_die"), SubResource("moment_acheron_turn_start"), SubResource("moment_acheron_ultimate_ready"), SubResource("moment_acheron_battle_won"), SubResource("moment_acheron_battle_start"), SubResource("moment_acheron_weakness_break"), SubResource("moment_acheron_healed"), SubResource("moment_acheron_revived")])
