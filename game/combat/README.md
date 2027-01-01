@@ -108,6 +108,17 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   points stay; a new fight starts over. With no enemy left it doesn't fire.
 - It fills supporters' bars like any other attack, and never earns the extra turn for breaking a boss (`FOLLOW_UP_TURN`, a different thing).
 
+## A hero's own counter
+- A pile of points only one hero has. Data: `CharacterData.counter` (`HeroCounter`: points at the start, and the same `KitTrigger`s as above).
+  The points are `Combatant.counter_points`; every change sends `COUNTER_CHANGED`. There is no upper limit.
+- After every whole move `_add_counter_points()` fills the counter of every living hero, front row and back row (an ultimate that runs on
+  points could never be ready there otherwise). Follow-up attacks count like any attack. Supporters have no counter in a fight.
+- A move costs points with `MoveData.counter_cost` (needed and spent) or `empties_counter` (all of them). `can_use()` and
+  `_ultimate_charged()` refuse it when they are missing. `_execute_move()` pays before the effects, so what the move earns comes after.
+- In the back row a move without its points is skipped for the other one, else the basic (`Combatant.back_row_move()`).
+- `_settle()` puts a defeated hero back to `points_start`, also when that defeat ends the battle. Points stay between waves; a new fight
+  starts over.
+
 ## Bosses (rules, and how the screen plays them)
 
 The run's boss node uses one boss of `RunConfig.bosses` (the list is in `content/run/run.tres`, for example the Flame Reaver, `content/enemies/flame_reaver.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater (`content/enemies/time_eater.tres`) is not in that list yet; its moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
