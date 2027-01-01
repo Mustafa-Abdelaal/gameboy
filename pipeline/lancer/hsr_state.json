@@ -1,0 +1,227 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2027-01-01 15:00:54",
+      "seconds": 44.9,
+      "outputs": [
+        "inbox/lancer/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/lancer/avatar_00",
+        "2 model files, 10 textures, 24 battle clips, 29 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2027-01-01 15:04:08",
+      "seconds": 52.3,
+      "outputs": [
+        "pipeline/lancer/work/inspect.json",
+        "pipeline/lancer/work/lancer_rigged.glb",
+        "pipeline/lancer/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "277 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/lancer/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2027-01-01 15:04:08",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/lancer/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-19/pipeline/lancer/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 15:04:09",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/lancer/work/lancer_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Lancer_00_Body_Color.png",
+        "Face <- Avatar_Lancer_00_Face_Color.png",
+        "Face_Mask <- Avatar_Lancer_00_Face_Color.png",
+        "Hair <- Avatar_Lancer_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/lancer/work/lancer_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2027-01-01 15:05:23",
+      "seconds": 74.5,
+      "outputs": [
+        "assets/characters/lancer/lancer.glb",
+        "assets/characters/lancer/lancer_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0184 m -> 1.84 m",
+        "height 1.839 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 15:05:31",
+      "seconds": 7.5,
+      "outputs": [
+        "pipeline/lancer/cloth.json",
+        "content/presentation/lancer_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/lancer/cloth.json: belts 2, ribbons 3, hair 11, cloak 9",
+        "content/presentation/lancer_cloth.tres written; 63 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2027-01-01 16:12:25",
+      "seconds": 109.3,
+      "outputs": [
+        "assets/characters/lancer/lancer_imported.res",
+        "pipeline/lancer/clip_guess.json"
+      ],
+      "notes": [
+        "24 clips in assets/characters/lancer/lancer_imported.res, 6 loop",
+        "kept the hand values of: trim (the guesses are in pipeline/lancer/clip_guess.json)",
+        "guess: 6 clips in place (the battle moves the hero): Ani_Hit_H, Ani_MazeAttack01, Ani_Skill01, Ani_Skill02, Ani_Skill03, Ani_State_Stun",
+        "guess: 1 with a start trim, a cut or a long action to trim: Ani_Skill03 0,4.58",
+        "QA of the import, as port_pack.sh counts it: 24 clips: 0 PASS, 1 WARN, 23 FAIL"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2027-01-01 15:08:57",
+      "seconds": 0.7,
+      "outputs": [
+        "content/skins/lancer_default.tres"
+      ],
+      "notes": [
+        "wrote content/skins/lancer_default.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "10 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_MazeSkill01, Ani_MazeSkill01_Battle, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02Buff, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_Ready",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2027-01-01 15:17:51",
+      "seconds": 327.7,
+      "outputs": [
+        "assets/weapons/lancer_weapon/lancer_weapon.tscn",
+        "content/skins/lancer_default.tres",
+        "pipeline/lancer/work/sheets/weapon_idle.png",
+        "pipeline/lancer/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Weapon: 2.24 m long (axis z), tip out at the thumb side",
+        "grip: offset [-0.105, 0.03, 0.104], rotation [2.4, -87.6, -2.3] (a first guess: look at the sheets)",
+        "sheet: pipeline/lancer/work/sheets/weapon_idle.png",
+        "sheet: pipeline/lancer/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2027-01-01",
+      "seconds": 0,
+      "outputs": [
+        "content/presentation/toon/lancer_toon.tres"
+      ],
+      "notes": [
+        "run by hand without --weapon: the export holds no spear textures"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2027-01-01 15:28:59",
+      "seconds": 9.5,
+      "outputs": [
+        "content/clip_marks/lancer.tres",
+        "pipeline/lancer/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 1.267",
+        "light (Ani_MazeAttack01): 2 marks at 0.083, 0.283",
+        "heavy (Ani_Skill02): 3 marks at 0.817, 1.267, 1.883",
+        "ultimate (Ani_Skill03): 2 marks at 2.350, 4.567",
+        "guess: heavy (Ani_Skill02) at 1.267 s scores 0.40, under 0.50: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2027-01-01 15:30:12",
+      "seconds": 72.7,
+      "outputs": [
+        "content/characters/lancer.tres",
+        "content/moves/lancer_basic.tres",
+        "content/moves/lancer_light.tres",
+        "content/moves/lancer_heavy.tres",
+        "content/moves/lancer_ultimate.tres",
+        "content/moves/lancer_support.tres"
+      ],
+      "notes": [
+        "stats copied from archer: hp 900, attack 150, defense 55, speed 100, energy 120",
+        "moves from templates: basic=basic_jab, light=light_double, heavy=heavy_triple, ultimate=ult_sweep, support=support_attack_aura",
+        "the move numbers are placeholders rolled from those templates (the owner tunes them in content/moves/lancer_*.tres)"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 15:30:13",
+      "seconds": 1.8,
+      "outputs": [
+        "content/body_profiles/lancer.tres"
+      ],
+      "notes": [
+        "body profile written: | lancer | 1.817 | 1.046 | 1.046 | 0.100 | 0.948 | 0.487 | 0.164 | 0.315 | 0.172 | 0.484 | 0.289 | standard |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2027-01-01 15:30:21",
+      "seconds": 7.0,
+      "outputs": [
+        "pipeline/lancer/clips_all.md",
+        "content/presentation/camera/tracks/hsr/lancer_skill03.tres"
+      ],
+      "notes": [
+        "54 exported files listed, 1 camera tracks"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2027-01-01 15:50:34",
+      "seconds": 1213.1,
+      "outputs": [
+        "pipeline/lancer/work/hsr_report.md",
+        "pipeline/lancer/work/hsr_check.json",
+        "pipeline/lancer/work/sheets/StandBy.png",
+        "pipeline/lancer/work/sheets/Hit_L.png",
+        "pipeline/lancer/work/sheets/Skill01.png",
+        "pipeline/lancer/work/sheets/Skill02.png",
+        "pipeline/lancer/work/sheets/Skill03.png",
+        "pipeline/lancer/work/sheets/Die.png"
+      ],
+      "notes": [
+        "ready check: 6 FAIL, 10 WARN, 3 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (2 of 5 measures faulted); ultimate PASSED (0 of 5 measures faulted)",
+        "tools/verify.sh: SKIPPED",
+        "report: pipeline/lancer/work/hsr_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/lancer/lancer_imported.res",
+    "toon_preset": "content/presentation/toon/lancer_toon.tres",
+    "marks_file": "content/clip_marks/lancer.tres",
+    "data_file": "content/characters/lancer.tres"
+  }
+}

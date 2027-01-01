@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 15:03:16",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/lancer/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 15:04:05",
+      "seconds": 49.3,
+      "outputs": [
+        "pipeline/lancer/work/inspect.json",
+        "pipeline/lancer/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 15:04:08",
+      "seconds": 52.5,
+      "outputs": [
+        "pipeline/lancer/work/lancer_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 15:04:08",
+      "seconds": 52.7,
+      "outputs": [
+        "pipeline/lancer/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 15:05:23",
+      "seconds": 73.6,
+      "outputs": [
+        "assets/characters/lancer/lancer.glb",
+        "assets/characters/lancer/lancer.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 16:10:36",
+      "seconds": 0.7,
+      "outputs": [
+        "assets/characters/lancer/lancer_model.tscn"
+      ]
+    }
+  }
+}
