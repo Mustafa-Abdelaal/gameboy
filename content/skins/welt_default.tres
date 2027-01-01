@@ -83,7 +83,8 @@ move_effect_styles = {
 &"welt_basic": ExtResource("st_basic"),
 &"welt_light": ExtResource("st_light"),
 &"welt_heavy": ExtResource("st_heavy"),
-&"welt_ultimate": ExtResource("st_ult")
+&"welt_ultimate": ExtResource("st_ult"),
+&"welt_signature": ExtResource("st_basic")
 }
 clip_ends = {
 &"imported/Ani_Skill03_Full": 6.35

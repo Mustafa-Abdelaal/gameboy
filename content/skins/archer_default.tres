@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="fx_palette"]
 [ext_resource type="Resource" path="res://content/presentation/archer_splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/traced/archer_twin_blades.tres" id="blades"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
 
 [resource]
 script = ExtResource("script")
@@ -83,7 +84,8 @@ move_effect_styles = {
 &"archer_basic": ExtResource("st_basic"),
 &"archer_light": ExtResource("st_light"),
 &"archer_heavy": ExtResource("st_heavy"),
-&"archer_ultimate": ExtResource("st_ult")
+&"archer_ultimate": ExtResource("st_ult"),
+&"archer_signature": ExtResource("hit_slash_steel")
 }
 clip_cameras = {
 &"imported/Ani_Skill03_Ready": ExtResource("stance_cam"),
