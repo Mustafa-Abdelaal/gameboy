@@ -159,11 +159,11 @@ While the game runs, press **F9** in the battle: `Content.reload()` re-reads eve
 
 ## The no-numbers-in-code rule
 `tools/check_magic_numbers.sh` (part of `tools/verify.sh`) fails if any `.gd` file in
-`game/combat/`, `game/content_types/` or `game/battle/` contains a number other than 0, 1,
+`game/combat/`, `game/content_types/`, `game/battle/`, `game/run/` or `game/meta/` contains a number other than 0, 1,
 0.0 or 1.0. In the battle scene, layout numbers go in the `.tscn` files and tweakable ones
 (timings, positions, colors) in `content/presentation/battle_presentation.tres`. Numbers
 inside strings and comments are ignored. If a number is truly not gameplay (an array index, a
-count for a debug tool), end the line with the comment `# tune-ok` and it is skipped. If you
+count for a debug tool), end the line with the comment `# tune-ok` (or `# tune-ok: why`) and it is skipped. If you
 are unsure whether it is gameplay, it is: add a field to the right data type and put the
 value in a `.tres` file.
 

@@ -1,18 +1,41 @@
 #!/usr/bin/env python3
-"""Fast first check of the content/ .tres files. Plain Python, no Godot, runs in seconds.
+"""Fast first check of the content/ .tres files. Plain Python, no Godot.
 
-It catches the common mistakes (a mistyped path or id, a misspelt field, a broken
-file) before anyone queues for the real check, tools/validate_content.gd.
+A quick first look before anyone queues for the real check, tools/validate_content.gd.
 It does NOT replace that check: passing here only means "worth queueing for Godot".
 
 Usage:
-  python3 tools/check_content_fast.py                 # all of content/
-  python3 tools/check_content_fast.py content/moves content/characters/welt.tres
-  python3 tools/check_content_fast.py --changed-only files.txt   # one path per line
-  python3 tools/check_content_fast.py --json
+  python3 -I tools/check_content_fast.py                 # all of content/
+  python3 -I tools/check_content_fast.py content/moves content/characters/welt.tres
+  python3 -I tools/check_content_fast.py --changed-only files.txt   # one path per line
+  python3 -I tools/check_content_fast.py --warnings      # also list the harmless oddities
+  python3 -I tools/check_content_fast.py --json
 
 Exit code: 0 clean (warnings allowed), 1 problems found, 2 the tool itself failed
 (including any file it could not read).
+
+Errors it finds:
+- A file that does not parse: bad [section] or 'name = value' line, unclosed quote or
+  bracket, no header, no single [resource] block, merge-conflict markers, empty file.
+- An ext_resource path that does not exist on disk (on the Windows drive a wrong
+  upper or lower case letter still passes).
+- ExtResource("id") or SubResource("id") that is not declared, a sub-resource used
+  above its block, the same id declared twice in one file.
+- A header script_class that does not match the script's class_name.
+- A field the class script (and its parents) does not @export, and a field set twice
+  with two different values.
+- The same 'id' in two files of one kind, or an empty id (content_validator.gd:
+  _check_duplicate_ids).
+- A weapon's signature_owner that is no hero's id (content_validator.gd: _check_weapon_set).
+Warnings (Godot loads these fine): unused ext or sub resource, a field set twice with
+the same value, an 'id' line on a class with no id field, a skin's move_anims naming no
+move, the same entry twice in a flat list, max_stacks above 1.
+
+NOT checked, so the real check is still needed: every other rule in
+game/content/content_validator.gd and tools/validate_content.gd. That means numbers out
+of range, missing or empty required fields, wrong types, references to the wrong kind of
+resource, camera/sound/animation/cue names, kits, encounters and the run, model and floor
+checks, whether anything actually loads, and .tscn files.
 """
 import argparse
 import json
@@ -20,6 +43,7 @@ import os
 import re
 import sys
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEADER_RE = re.compile(r'^\[(gd_resource|ext_resource|sub_resource|resource)\b(.*)\]\s*$')
@@ -32,6 +56,8 @@ VAR_RE = re.compile(r'^var\s+(\w+)')
 BUILTIN_KEYS = {"script", "resource_name", "resource_local_to_scene", "resource_path"}
 # Fields where the same entry twice is normal (two of the same enemy in a fight).
 REPEAT_OK = {"enemies", "waves", "party", "pool", "moves"}
+# Files opened at the same time. Most of the wait on the Windows drive is per file, not per byte.
+THREADS = 16
 # Fields holding another file's id as a plain name: field -> script class it names.
 NAME_LINKS = {"signature_owner": "CharacterData"}
 
@@ -54,6 +80,15 @@ def rel(path):
 
 def res_to_disk(res_path):
     return os.path.join(ROOT, res_path[len("res://"):])
+
+
+def read_text(path):
+    """The file's text, or the error that stopped us reading it."""
+    try:
+        with open(path, "r", encoding="utf-8", newline="") as fh:
+            return fh.read()
+    except (OSError, UnicodeDecodeError) as err:
+        return err
 
 
 _EXISTS = {}
@@ -138,11 +173,9 @@ class TresFile:
     def add(self, level, line, code, msg):
         self.problems.append(Problem(level, self.rel, line, code, msg))
 
-    def parse(self):
-        try:
-            with open(self.path, "r", encoding="utf-8", newline="") as fh:
-                text = fh.read()
-        except (OSError, UnicodeDecodeError) as err:
+    def parse(self, text):
+        if isinstance(text, Exception):
+            err = text
             self.unreadable = True
             self.add("error", 1, "unreadable", "could not read this file (%s). Nothing in it was checked." % err)
             return
@@ -351,9 +384,10 @@ def check_file(tf, scripts):
         seen_keys = {}
         for key, value, line in s.props:
             if key in seen_keys:
-                tf.add("error", line, "duplicate-field",
-                       "'%s' is set twice in this block (first on line %d). Godot keeps only one." % (key, seen_keys[key]))
-            seen_keys[key] = line
+                first_line, first_value = seen_keys[key]
+                tf.add("warning" if value == first_value else "error", line, "duplicate-field",
+                       "'%s' is set twice in this block (first on line %d). Godot keeps only one." % (key, first_line))
+            seen_keys[key] = (line, value)
             bare, _ = strip_strings(value)
             # ids sit inside quotes, so search the raw text but only where the call itself is outside strings
             for m in EXT_USE_RE.finditer(value):
@@ -372,19 +406,19 @@ def check_file(tf, scripts):
                     tf.add("error", line, "sub-order",
                            "'%s' uses SubResource(\"%s\") before its block (line %d). Move that block above this one."
                            % (key, m.group(1), subs[m.group(1)].line))
-            if key not in REPEAT_OK and "[" in bare:
-                items = EXT_USE_RE.findall(value.split("(", 1)[1] if value.startswith("Array[") and "]([" in value else "") \
-                    if value.startswith("Array[") else []
-                if value.startswith("Array[") and "](" in value:
-                    body = value.split("](", 1)[1]
+            if key not in REPEAT_OK and value.startswith("Array[") and "](" in value:
+                body = value.split("](", 1)[1]
+                # only a flat list: in a list of dictionaries the same name repeating is normal
+                if "{" not in bare:
                     items = re.findall(r'(?:Ext|Sub)Resource\("[^"]*"\)|&"[^"]*"', body)
                     dup = sorted({x for x in items if items.count(x) > 1})
                     if dup:
                         tf.add("warning", line, "duplicate-entry",
-                               "list '%s' holds %s more than once. Remove the repeat if it is not meant." % (key, ", ".join(dup)))
+                               "list '%s' holds %s more than once. Remove the repeat if it is not meant."
+                               % (key, ", ".join(dup)))
             if key == "max_stacks":
                 try:
-                    if float(value.strip()) > 0:
+                    if float(value.strip()) > 1:  # 1 is a status that simply does not stack
                         tf.add("warning", line, "stack-cap",
                                "max_stacks = %s caps this stacking effect. The owner wants no caps on stacking effects." % value.strip())
                 except ValueError:
@@ -416,7 +450,7 @@ def check_file(tf, scripts):
                 for key, _, line in s.props:
                     if key in BUILTIN_KEYS or key.startswith("metadata/") or key in fields:
                         continue
-                    tf.add("error", line, "unknown-field",
+                    tf.add("warning" if key == "id" else "error", line, "unknown-field",
                            "'%s' is not a field of %s. Godot drops it silently.%s"
                            % (key, script_path.rsplit("/", 1)[-1], closest(key, fields)))
     for eid, s in exts.items():
@@ -451,6 +485,7 @@ def main(argv):
     ap.add_argument("paths", nargs="*", help="files or folders to check (default: content/)")
     ap.add_argument("--changed-only", metavar="FILE_LIST",
                     help="text file with one path per line; report only on those files")
+    ap.add_argument("--warnings", action="store_true", help="list the warnings too, not only count them")
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
     args = ap.parse_args(argv)
 
@@ -464,18 +499,29 @@ def main(argv):
     everything = sorted(set(collect([content_root]) + report_on))
     scripts = Scripts()
     parsed = {}
-    for path in everything:
-        tf = TresFile(path)
-        tf.parse()
+    with ThreadPoolExecutor(THREADS) as pool:
+        for path, text in zip(everything, pool.map(read_text, everything)):
+            parsed[path] = TresFile(path)
+            parsed[path].parse(text)
+        # look up every linked file at once; check_file then finds the answers remembered
+        links = {res_to_disk(s.attrs["path"]) for tf in parsed.values() for s in tf.sections
+                 if s.kind == "ext_resource" and s.attrs.get("path", "").startswith("res://")}
+        list(pool.map(exists, links))
+    for tf in parsed.values():
         if not tf.unreadable:
             check_file(tf, scripts)
-        parsed[path] = tf
 
     # ids: unique per kind (the class script the file uses)
     ids = {}
     for path, tf in parsed.items():
         main_block = tf.main
         cls = tf.header.attrs.get("script_class") if tf.header else None
+        if main_block and not cls:  # a hand-written header may leave script_class out
+            m = EXT_USE_RE.search(main_block.get("script") or "")
+            path_of = {s.attrs.get("id"): s.attrs.get("path", "") for s in tf.sections if s.kind == "ext_resource"}
+            script_path = path_of.get(m.group(1), "") if m else ""
+            if script_path.endswith(".gd") and exists(res_to_disk(script_path)):
+                cls = scripts.load(res_to_disk(script_path))["class"]
         if not main_block or not cls:
             continue
         raw = main_block.get("id")
@@ -538,11 +584,13 @@ def main(argv):
                           "problems": [p.as_dict() for p in problems]}, indent=1))
     else:
         for p in problems:
-            print(p)
+            if p.level == "error" or args.warnings:
+                print(p)
         verdict = {0: "CLEAN (still run the Godot check before calling it done)",
                    1: "PROBLEMS FOUND", 2: "TOOL FAILED: something could not be read, result is not trustworthy"}[code]
-        print("%s: %d files checked, %d errors, %d warnings, %d unreadable."
-              % (verdict, len(report_on), len(errors), len(warnings), unreadable))
+        hint = " (--warnings lists them)" if warnings and not args.warnings else ""
+        print("%s: %d files checked, %d errors, %d warnings%s, %d unreadable."
+              % (verdict, len(report_on), len(errors), len(warnings), hint, unreadable))
     return code
 
 

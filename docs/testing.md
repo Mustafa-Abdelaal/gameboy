@@ -9,8 +9,8 @@ with `RESULT: PASSED`.
    `tools/check_scripts.gd` loads every `.gd` and `.tscn` under `game/`, `tests/`, `tools/` and
    `content/`. Catches parse errors and broken scene references. `tools/validate_content.gd`
    checks the data in `content/` (ids, required skills, stats, skins, encounters; the checks are in
-   `game/content/content_validator.gd`). `tools/check_magic_numbers.sh` fails if combat code or
-   data classes contain gameplay numbers (see the `content-authoring` skill).
+   `game/content/content_validator.gd`). `tools/check_magic_numbers.sh` fails if the code in `game/combat`,
+   `content_types`, `battle`, `run` or `meta` contains gameplay numbers (see the `content-authoring` skill).
 2. **Logic tests** (automatic): GdUnit4 tests of plain classes, such as the combat rules.
    Fast, no rendering. This is where most tests should be.
 3. **Scene and integration tests** (automatic): GdUnit4 tests that load a scene and check its
@@ -140,6 +140,7 @@ A **film** is a recording of many pictures; a **still** is one screenshot.
 | `tools/move_frames.sh <out_dir> [hero] [move] [game_frames] [step]` | Same move as full-size numbered PNGs (`frame_0000.png` ...) plus `sheet.png`; use if the video does not suit | about 30 s |
 | `tools/pipeline_probe.sh [frames] [extra args]` | Counts shader pipeline compiles (canvas, surface, specialization) per frame in a battle, with the same invisible capture and `--fixed-fps 30`; default is Welt's basic hit in rehearsal (hit at frame 34), `400 --autoplay=4` is a normal fight. Printed by `_run_pipelines` in `game/boot/screenshot_tool.gd`. Surface and canvas compiles on the hit frame are the ones that can hitch; specialization compiles run in the background. Add `--times=1` for every frame's milliseconds (software renderer: only compare runs with each other) | about 3 min |
 | `tools/check_pose_cover.sh [--wash] [hero] [move]` | The effects-cover-the-pose check (below). Default Saber's basic hit; exit 0 passes, 1 fails | about 2 min |
+| `python3 -I tools/check_content_fast.py [files or folders]` | A quick first look at `content/` without Godot: broken files, missing linked files, undeclared or repeated ids, misspelt field names. Not a replacement for the content check (`validate_content.gd`); its header lists what it leaves out. `--warnings` lists harmless oddities | 2 to 25 s, longer with a busy disk |
 | `tools/screenshot.sh --windowed ...` | For the owner only: Windows `Godot.exe` in a real window (steals focus). Refused (exit 2) without a real terminal, see below | fast |
 
 - **The times in this table are old.** Measured 31 December 2026: one small 6-second film took about 200 seconds to record, plus its wait

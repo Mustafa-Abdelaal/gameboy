@@ -25,19 +25,15 @@ moments = {
 }
 move_anims = {
 &"claymore_basic": [&"imported/Ani_Skill01"],
-&"claymore_light": [&"imported/Ani_Skill01"],
 &"claymore_heavy": [&"imported/Ani_Skill02"],
-&"claymore_special": [&"imported/Ani_Skill03"],
-&"claymore_ultimate": [&"imported/Ani_Skill03"]
+&"claymore_special": [&"imported/Ani_Skill03"]
 }
 defeat_sound = &"m2_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
 move_hit_sounds = {
 &"claymore_basic": &"m2_hit_slash",
-&"claymore_light": &"m2_hit_slash",
 &"claymore_heavy": &"m2_hit_rend",
-&"claymore_special": &"m2_hit_rend",
-&"claymore_ultimate": &"m2_hit_rend"
+&"claymore_special": &"m2_hit_rend"
 }
 portrait = ExtResource("portrait_tex")

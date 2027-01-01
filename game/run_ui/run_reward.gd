@@ -13,6 +13,7 @@ func _build() -> void:
 	_root.add_child(_label("Reward", 56, HORIZONTAL_ALIGNMENT_CENTER))  # tune-ok
 	if gained > 0:
 		_root.add_child(_gold_row(cfg, gained))
+		AudioHub.play(get_tree(), cfg.reward_sound)
 	if state.rarity_boost > 0.0:
 		var badge := _strip(_label("Rarer heroes now show up more often in the shop", cfg.hint_font_size))
 		badge.name = "RareBadge"

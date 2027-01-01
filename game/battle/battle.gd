@@ -1386,7 +1386,7 @@ func reload_content() -> void:
 	ToonLook.clear_cache()  # reloaded presets are new objects; drop the old materials and textures
 	RunSetup.refresh(Content.registry)
 	if run_state != null and not run_state.is_open():
-		_continue_run()  # the fight is already booked: never fight it twice
+		_continue_run.call_deferred()  # the fight is already booked: never fight it twice
 	else:
 		restart()
 	if _tuning != null:

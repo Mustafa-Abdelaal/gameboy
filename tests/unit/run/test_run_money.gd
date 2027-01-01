@@ -162,7 +162,7 @@ func test_an_empty_pool_leaves_empty_offers() -> void:
 
 # --- selling ---
 
-func test_selling_a_bought_hero_pays_the_share_back_and_keeps_the_copy_out_of_the_pool() -> void:
+func test_selling_a_bought_hero_pays_the_share_back_and_returns_the_copy_to_the_pool() -> void:
 	var run := _run()
 	run.gold = 1000
 	var id := run.shop_offers()[0].id
@@ -174,6 +174,6 @@ func test_selling_a_bought_hero_pays_the_share_back_and_keeps_the_copy_out_of_th
 	# the starting squad may hold this hero too, but two copies do not merge
 	assert_bool(run.sell_hero(RunTeam.Place.BENCH, slot)).is_true()
 	assert_int(run.gold).is_equal(gold + roundi(price * config.sell_share))
-	assert_int(run.pool.count(id)).is_equal(copies)
+	assert_int(run.pool.count(id)).is_equal(copies + 1)
 	assert_bool(run.sell_hero(RunTeam.Place.BENCH, slot)).is_false()  # already gone: no second payment
 	assert_int(run.gold).is_equal(gold + roundi(price * config.sell_share))

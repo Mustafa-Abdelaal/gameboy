@@ -659,6 +659,7 @@ func _on_node_chosen(id: int) -> void:
 			_flash(NO_FRONT)
 		return
 	AudioHub.play(get_tree(), &"node_select")
+	AudioHub.play(get_tree(), _cfg.arrive_sound)
 	match state.current().kind:
 		RunNode.Kind.REWARD:
 			_go(RunSession.REWARD_SCENE)

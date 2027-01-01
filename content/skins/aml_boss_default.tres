@@ -23,20 +23,16 @@ moments = {
 }
 move_anims = {
 &"aml_boss_basic": [&"imported/Ani_Skill01"],
-&"aml_boss_light": [&"imported/Ani_Skill01"],
 &"aml_boss_heavy": [&"imported/Ani_Skill04"],
-&"aml_boss_special": [&"imported/Ani_Skill07"],
-&"aml_boss_ultimate": [&"imported/Ani_Skill07"]
+&"aml_boss_special": [&"imported/Ani_Skill07"]
 }
 defeat_sound = &"m2_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
 move_hit_sounds = {
 &"aml_boss_basic": &"m2_hit_slash",
-&"aml_boss_light": &"m2_hit_slash",
 &"aml_boss_heavy": &"m2_hit_rend",
-&"aml_boss_special": &"m2_hit_rend",
-&"aml_boss_ultimate": &"m2_hit_rend"
+&"aml_boss_special": &"m2_hit_rend"
 }
 model_scale = 0.14
 portrait = ExtResource("portrait_tex")
