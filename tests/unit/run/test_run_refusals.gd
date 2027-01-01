@@ -110,15 +110,17 @@ func test_a_save_with_a_missing_or_impossible_part_is_no_save() -> void:
 		_assert_no_save(JSON.stringify(data), "%s = %s" % damage)
 
 
-# BUG: valid JSON with the wrong kind of value raises SCRIPT ERROR in RunState.from_dict (game/run/run_state.gd, lines 183,
-# 194, 197, 206, 209, 221 and 250) instead of returning null cleanly. The save is still dropped afterwards (the asserts
-# below held on 2027-01-01), but the error stops the editor's debugger. Remove do_skip when from_dict checks the types.
-func test_a_save_with_the_wrong_kind_of_value_is_no_save(do_skip := true, skip_reason := "BUG: from_dict raises script errors on wrong value types") -> void:
+func test_a_save_with_the_wrong_kind_of_value_is_no_save() -> void:
 	var hero := _saved_data()
 	var slot: int = (hero["board"] as Array).find_custom(func(h: Variant) -> bool: return h != null)
 	hero["board"][slot] = 5
 	_assert_no_save(JSON.stringify(hero), "a number for a hero")
-	for damage: Array in [["board", "text"], ["bench", 5], ["shop", 5], ["weapon_shop", "text"], ["version", []], ["gold", []]]:
+	for damage: Array in [["rank", []], ["hp_share", null], ["weapon", 5], ["weapon", {"id": "x", "rank": []}]]:
+		var data := _saved_data()
+		data["board"][slot][damage[0]] = damage[1]
+		_assert_no_save(JSON.stringify(data), "hero %s = %s" % damage)
+	for damage: Array in [["board", "text"], ["bench", 5], ["shop", 5], ["weapon_shop", "text"], ["version", []], ["gold", []],
+			["weapon_bag", 0], ["node_open", "text"], ["rarity_boost", null], ["pool", {"x": []}]]:
 		var data := _saved_data()
 		data[damage[0]] = damage[1]
 		_assert_no_save(JSON.stringify(data), "%s = %s" % damage)
