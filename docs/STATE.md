@@ -36,7 +36,7 @@ menus and screens (`CLAUDE.md`). Nothing is frozen.
 
 ## Known to be missing or rough
 
-- Free shop offers can be had again and again: buy all five, then sell them back for the full price.
+- Buying all five shop offers brings a free new set only once per stop, and sold heroes go back into the shop's stock (fixed 1 January 2027). Nobody has looked at the shop on screen with all five cards sold and no free set left.
 - A saved run's map is rebuilt from today's numbers, so a balance change can alter it. A save that names a removed hero or
   weapon is thrown away.
 - Abandoning a saved run deletes it before the new one is set up.

@@ -99,7 +99,7 @@ Mash, Shirou, Gintoki, Sonic, Kenshiro, Raiden Mei, Kiana, Shisui, Minato Namika
 
 ## Known rough spots
 
-- You can get free new offers: buy all five, then sell what you don't want for the full price.
+- Buying all five shop offers gives a free new set only once per stop. After that the cards stay empty until you pay for a refresh or finish a fight.
 - Several newer heroes have no moving face and no full-screen picture when they use an ultimate.
 
 Not checked here: sound, how anything looks on screen, and the older notes about single effects and pictures.
