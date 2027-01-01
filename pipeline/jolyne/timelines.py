@@ -12,7 +12,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FOLDER = os.path.join(ROOT, 'content', 'presentation', 'timelines')
-HITS = {'basic': 6, 'light': 24, 'heavy': 8}
+HITS = {'basic': 7, 'light': 22, 'heavy': 9, 'ultimate': 34}
 DROP = ('&"fx_schedule"', '&"face"', '&"jotaro_arm_move"')
 
 

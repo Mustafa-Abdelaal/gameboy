@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/jolyne/jolyne_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/jolyne_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/jolyne_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/companions/stone_free.tres" id="stand"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_ultimate.tres" id="tl_ultimate"]
+
+[resource]
+script = ExtResource("script")
+id = &"jolyne_default"
+display_name = "Jolyne (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"jolyne_basic": [&"imported/Basic"],
+&"jolyne_light": [&"imported/Light"],
+&"jolyne_heavy": [&"imported/Heavy"],
+&"jolyne_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+companion = ExtResource("stand")
+skirt_physics = ExtResource("cloth")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}
+timelines = {
+&"jolyne_ultimate": ExtResource("tl_ultimate")
+}
+timelines = {
+&"jolyne_basic": ExtResource("tl_basic"),
+&"jolyne_light": ExtResource("tl_light"),
+&"jolyne_heavy": ExtResource("tl_heavy"),
+&"jolyne_ultimate": ExtResource("tl_ultimate")
+}
