@@ -1381,6 +1381,8 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_delay not negative" % _label(b))
 	if b.combat_type_bonus <= 0:
 		problems.append("%s: combat_type_bonus must be above 0" % _label(b))
+	if b.lowest_speed_share <= 0 or b.lowest_speed_share > 1 or b.lowest_damage_share <= 0 or b.lowest_damage_share > 1:
+		problems.append("%s: lowest_speed_share and lowest_damage_share must be above 0 and at most 1" % _label(b))
 	if b.class_table == null:
 		problems.append("%s: class_table is empty" % _label(b))
 	else:

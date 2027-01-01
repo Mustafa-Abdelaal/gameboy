@@ -110,6 +110,7 @@ func _init(party_data: Array, enemy_data: Array, balance_config: BalanceConfig, 
 			enemies.append(Combatant.from_enemy(enemy_data[i] as EnemyData, i, i))
 		else:
 			enemy_queue.append(Combatant.from_enemy(enemy_data[i] as EnemyData, -1, i))
+	_set_floors(all_units() + support + enemy_queue)
 	skill_points = clampi(balance.skill_point_start, 0, balance.skill_point_max)
 	_apply_support_buffs()
 	for unit in all_units():
@@ -143,6 +144,7 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 		u.in_back_row = false
 	for u in back_row:
 		u.in_back_row = true
+	_set_floors(party + back_row + support)
 	if keep_statuses:
 		for unit in party + back_row + support:
 			for status in unit.statuses:
@@ -157,6 +159,13 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 	for unit in all_units():
 		unit.action_value = _base_action_value(unit)
 	_current = _advance_time()
+
+
+## Every fighter that joins the battle carries the floors of the balance file.
+func _set_floors(units: Array) -> void:
+	for unit: Combatant in units:
+		unit.lowest_speed_share = balance.lowest_speed_share
+		unit.lowest_damage_share = balance.lowest_damage_share
 
 
 ## Puts the unit's weapon effects on it as permanent statuses (they last the whole fight).
@@ -1119,6 +1128,7 @@ func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
 		var entrant := Combatant.from_enemy(enemy_data, slot, enemies.size() + enemy_queue.size())
 		if summon_scaler.is_valid():
 			summon_scaler.call(entrant)
+		_set_floors([entrant])
 		entrant.action_value = _base_action_value(entrant)
 		for unit in enemies:
 			if not unit.is_alive() and unit.slot == slot:

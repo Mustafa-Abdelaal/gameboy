@@ -309,3 +309,11 @@ func test_a_telegraphed_move_picks_one_opponent_or_hits_all() -> void:
 	assert_array(Array(ContentValidator.validate([foe]))).is_empty()
 	entry.move = F.heal_move(&"mend", MoveData.Kind.BASIC, 0, 0, 0, true, HealEffect.ScaleWith.CASTER_ATTACK, 1.0)
 	_problems_contain([foe], "must pick one opponent or hit all of them")
+
+
+func test_the_floors_must_be_above_zero() -> void:
+	for field: String in ["lowest_speed_share", "lowest_damage_share"]:
+		for bad: float in [0.0, 1.5]:
+			var b := F.balance()
+			b.set(field, bad)
+			_problems_contain([b], "lowest_speed_share and lowest_damage_share must be above 0 and at most 1")

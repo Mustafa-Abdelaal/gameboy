@@ -14,6 +14,8 @@ static func balance() -> BalanceConfig:
 	b.base_crit_chance = 0.0
 	b.base_crit_multiplier = 2.0
 	b.minimum_damage = 1
+	b.lowest_speed_share = 0.1
+	b.lowest_damage_share = 0.1
 	b.enemy_field_size = 5
 	b.action_queue_max = 20
 	b.energy_on_hit_taken = 10

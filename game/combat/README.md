@@ -80,6 +80,11 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
 
+## Floors
+- Statuses stack without a limit. `lowest_speed_share` and `lowest_damage_share` in `balance.tres` only keep the result sane: speed and
+  attack never drop below that share of the fighter's base, and a shield's damage reduction lets at least that share of a hit through.
+  `BattleSim._set_floors()` puts them on every fighter that joins; a new way to bring one in must call it too.
+
 ## Follow-up attacks
 - An extra attack a front-row hero makes by itself. Data: `CharacterData.follow_ups` (`FollowUpAttack`: points at the start, points needed, move)
   with `KitTrigger`s (what happens, who does it, how many points; the counting rules are in `kit_trigger.gd`).
