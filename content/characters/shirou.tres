@@ -9,7 +9,6 @@
 [ext_resource type="Resource" path="res://content/moves/shirou_rho_aias.tres" id="heavy_after"]
 [ext_resource type="Resource" path="res://content/moves/shirou_trace_on.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/shirou_ultimate.tres" id="ultimate"]
-[ext_resource type="Resource" path="res://content/moves/shirou_assist.tres" id="assist"]
 [ext_resource type="Resource" path="res://content/moves/shirou_support.tres" id="support"]
 
 [resource]
@@ -21,7 +20,7 @@ combat_type = &"physical"
 tags = Array[StringName]([&"magician", &"swordsman"])
 weapon_class = &"sword"
 display_name = "Shirou"
-description = "Emiya Shirou in his school uniform. His moves are borrowed until his own kit is built."
+description = "Emiya Shirou in his school uniform. Trace On switches him to traced weapons: the twin blades, the Rho Aias shield and Unlimited Blade Works."
 max_hp = 900
 attack = 150
 defense = 55
@@ -34,7 +33,6 @@ changed_light = ExtResource("light")
 changed_heavy = ExtResource("heavy_after")
 changed_ultimate = ExtResource("ultimate")
 changed_theme = &"theme_emiya"
-assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

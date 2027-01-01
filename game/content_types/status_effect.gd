@@ -19,7 +19,8 @@ extends EffectData
 @export var good: bool = true
 ## Lasts this many of the affected character's own turns (counted at the end of each).
 @export var duration: int = 0
-## 1 = applying again only resets the timer. More = one stack per application, up to this many.
+## 1 = applying again only resets the timer. More = one stack per application, up to this many. 0 = one stack per
+## application without a limit.
 @export var max_stacks: int = 1
 ## Once-per-move statuses only: land only if a hit of the move dealt damage to the target.
 @export var needs_damage: bool = false
@@ -47,7 +48,7 @@ func matches(active: ActiveStatus) -> bool:
 
 ## Applying again to a unit that already has it: one more stack (up to max) and a fresh timer.
 func refresh(active: ActiveStatus, amount: float, turn: int) -> void:
-	active.stacks = mini(active.stacks + 1, max_stacks)
+	active.stacks = active.stacks + 1 if max_stacks == 0 else mini(active.stacks + 1, max_stacks)
 	active.amount = amount
 	active.turns_left = duration
 	active.applied_turn = turn
@@ -80,6 +81,6 @@ func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
 	if duration < 1:
 		problems.append("status duration must be at least 1 turn")
-	if max_stacks < 1:
-		problems.append("status max_stacks must be at least 1")
+	if max_stacks < 0:
+		problems.append("status max_stacks must be 0 (no limit) or more")
 	return problems

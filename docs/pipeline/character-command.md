@@ -86,7 +86,7 @@ The picture check said back of the head, so `facing=back` (turn 180 degrees), as
   frames, the hips in the ultimate). The shared moves carry the same note ("not looked at on broad bodies yet"). Look at the sheets.
 - **Hit marks are guesses.** Four of the blows (light, heavy twice, ultimate) scored under 0.5; the report lists them.
 - **Facing is a human check.** The text from the inspect step is a guess; look at `front.png`.
-- **The assist and support slots** get template moves but no clips (the shared sets have none for them).
+- **The support slot** gets a template move but no clip (the shared sets have none for it).
 - **`docs/assets/<id>.md`** gets no row: add the source, author and license by hand (the ready check warns).
 - **No `exclude_bones` for cloth in the shared moves.** `apply_move_set.sh` does not pass the cloth bones, so cloth bones are keyed by the clips.
 - **Sheets and the rehearsal look are manual.** To watch him fight, run

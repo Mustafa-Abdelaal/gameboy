@@ -150,6 +150,14 @@ func _stills() -> void:
 	_state().nodes_cleared = _state().map.nodes.size()
 	await _open("res://game/run_ui/run_over.tscn")
 	await _still("19_run_won")
+	_session.call("clear")
+	_session.call("start_demo", 15, false, 10)
+	_state().leave_item_shop()
+	await _open("res://game/run_ui/team_hub.tscn")
+	current_scene.call("_on_slot", RunTeam.Place.BENCH, 0)
+	current_scene.call("_on_slot", RunTeam.Place.BOARD, _state().team.board.slots.find(null))
+	await _wait(8)
+	await _still("20_team_full")
 
 
 ## Only what follows a fight: a reward node, then a run won (15 heroes, the boss's drop) and a run lost.
@@ -206,7 +214,7 @@ func _level_stills() -> void:
 	_state().level = 10
 	var board := _state().team.board
 	var next := 0
-	var able: Array = _state().config.characters.filter(func(r: RunCharacterRow) -> bool: return r.character.assist != null)
+	var able := _state().config.characters
 	for i in board.slots.size():
 		if board.zone_of(i) == Board.Zone.BACK:
 			board.slots[i] = OwnedHero.make(able[next].character)

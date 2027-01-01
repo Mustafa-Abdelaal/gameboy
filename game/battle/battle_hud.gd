@@ -320,11 +320,11 @@ func set_rehearsal() -> void:
 # --- Hero cards -----------------------------------------------------------------
 
 ## Makes one card per unit, then lays them out (front row, back row).
-func build_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
+func build_cards(party: Array[Combatant], back_row: Array[Combatant], can_ultimate := Callable()) -> void:
 	_cards.clear()
 	for unit in party + back_row:
 		var card := HeroCard.new()
-		card.setup(unit, _config, ult_hotkey(unit))
+		card.setup(unit, _config, ult_hotkey(unit), can_ultimate)
 		card.pressed.connect(func() -> void:
 			if unit.is_locked(MoveData.Kind.ULTIMATE):
 				locked_pressed.emit()
@@ -401,6 +401,12 @@ func shake_card(unit: Combatant, heavy: bool) -> void:
 		_cards[unit.key].shake(heavy)
 
 
+## Every card asks again whether its ultimate can fire.
+func refresh_cards() -> void:
+	for card: HeroCard in _cards.values():
+		card.refresh()
+
+
 ## The unit's moves changed: the card looks again at whether its ultimate is ready.
 func refresh_card(unit: Combatant) -> void:
 	if _cards.has(unit.key):
@@ -420,11 +426,13 @@ func set_card_energy(unit: Combatant, value: int) -> void:
 func card_status_event(unit: Combatant, ev: BattleEvent) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].chips.on_event(ev)
+		_cards[unit.key].refresh()  # a stun that lands or ends changes whether the ultimate glows
 
 
 func clear_card_status(unit: Combatant) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].chips.clear_all()
+		_cards[unit.key].refresh()
 
 
 # --- Turn order, actor, skill points, hint --------------------------------------

@@ -191,7 +191,7 @@ func _grab() -> Image:
 
 
 func _dummy(at: Vector3, looks_at: Vector3) -> Node3D:
-	var dummy: Node3D = (load("res://assets/characters/mannequin/hero_model.tscn") as PackedScene).instantiate()
+	var dummy: Node3D = (load("res://assets/characters/saber/saber_model.tscn") as PackedScene).instantiate()
 	add_child(dummy)
 	dummy.position = at
 	dummy.rotation.y = atan2(looks_at.x - at.x, looks_at.z - at.z)
@@ -224,7 +224,12 @@ func _save_mask(path: String) -> void:
 
 func _hand() -> Vector3:
 	var skeleton: Skeleton3D = _actor.find_children("*", "Skeleton3D", true, false)[0]
-	return skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(_picks.hand_bones[0])).origin
+	for bone in _picks.hand_bones:
+		var index := skeleton.find_bone(bone)
+		if index >= 0:
+			return skeleton.global_transform * skeleton.get_bone_global_pose(index).origin
+	push_error("fx_bench: the practice body has none of the hand bones %s" % str(_picks.hand_bones))
+	return _actor.global_position
 
 
 ## 12 pictures on one sheet, close together early (that is where a hit lives), left to right, top to bottom.

@@ -38,7 +38,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 DEFAULT_FACE_MAP = "assets/characters/welt/welt_M_180_Male_FaceMap_00.png"
 
 # name of the part in the export -> "color" (compressed) or "data" (lossless, untouched)
-DATA_PARTS = ("LightMap", "Ramp", "MaterialIDValuesLUT", "FaceMap")
+DATA_PARTS = ("LightMap", "Lightmap", "Ramp", "MaterialIDValuesLUT", "FaceMap")
 
 COMMON = {"process/fix_alpha_border": "false", "process/premult_alpha": "false"}
 COLOR_PARAMS = {"compress/mode": "2", "mipmaps/generate": "true", "detect_3d/compress_to": "1", **COMMON}
@@ -135,7 +135,7 @@ def extra_parts(names, meshes):
     for n in names:
         m = re.search(r"_\d+_([A-Za-z0-9]+)_Color(_[A-Z])?\.png$", n)
         if m and m.group(1) not in KNOWN_PARTS and m.group(1) not in found:
-            if any(re.search(r"_\d+_%s_LightMap(_[A-Z])?\.png$" % m.group(1), x) for x in names):
+            if any(re.search(r"_\d+_%s_Light[Mm]ap(_[A-Z])?\.png$" % m.group(1), x) for x in names):
                 found.append(m.group(1))
     return found
 
@@ -194,7 +194,7 @@ def main():
     files = {
         "face_color": find(r"_\d+_Face_Color\.png$"),
         "hair_color": find(r"_\d+_Hair_Color\.png$"),
-        "hair_light": find(r"_\d+_Hair_LightMap\.png$"),
+        "hair_light": find(r"_\d+_Hair_Light[Mm]ap\.png$"),
         "hair_warm": find(r"_\d+_Hair_Warm_Ramp\.png$"),
         "hair_cool": find(r"_\d+_Hair_Cool_Ramp\.png$"),
         # Monsters have one ramp pair with no "Body_" in the name (Warm_Ramp, Cool_Ramp).
@@ -202,9 +202,9 @@ def main():
         "body_cool": find(r"_\d+_(Body_)?Cool_Ramp\.png$"),
         # One body set (Body or Body_..._L) or two (Body1 + Body2, picked by UV x above 1).
         "body_color": find(r"_\d+_Body1?(_L)?_Color(_[A-Z])?(_L)?\.png$"),
-        "body_light": find(r"_\d+_Body1?(_L)?_LightMap(_L)?\.png$"),
+        "body_light": find(r"_\d+_Body1?(_L)?_Light[Mm]ap(_L)?\.png$"),
         "body2_color": find(r"_\d+_Body2(_L)?_Color(_L)?\.png$"),
-        "body2_light": find(r"_\d+_Body2(_L)?_LightMap(_L)?\.png$"),
+        "body2_light": find(r"_\d+_Body2(_L)?_Light[Mm]ap(_L)?\.png$"),
         # Flame Reaver's body table is named only "..._Mat_D.png" (no "Body"); "_Mat_S" is a second table, not used.
         "body_lut": find(r"^MaterialIDValuesLUT.*_(Mat_)?Body1?(_Mat)?(_D)?\.png$") or find(r"^MaterialIDValuesLUT(?!.*Weapon).*_Mat_D\.png$"),
         "body2_lut": find(r"^MaterialIDValuesLUT.*_Mat_Body2(_D)?\.png$"),
@@ -216,7 +216,7 @@ def main():
     for part in extra_parts(names, meshes):
         lut = find(r"^MaterialIDValuesLUT.*_Mat_%s(_D)?\.png$" % part)
         color = find(r"_\d+_%s_Color(_[A-Z])?\.png$" % part)
-        light = find(r"_\d+_%s_LightMap(_[A-Z])?\.png$" % part)
+        light = find(r"_\d+_%s_Light[Mm]ap(_[A-Z])?\.png$" % part)
         if part in meshes:
             extras[part] = "mesh"
             files.update({"x_%s_color" % part: color, "x_%s_light" % part: light, "x_%s_lut" % part: lut})
@@ -229,7 +229,7 @@ def main():
     if args.weapon:
         files.update({
             "weapon_color": find(r"_\d+_Weapon(_Color(_A)?)?\.png$"),
-            "weapon_light": find(r"_\d+_Weapon_LightMap\.png$"),
+            "weapon_light": find(r"_\d+_Weapon_Light[Mm]ap\.png$"),
             "weapon_warm": find(r"_\d+_Weapon(_Warm)?_Ramp\.png$"),
             "weapon_cool": find(r"_\d+_(Cool_)?Weapon(_Cool)?_Ramp\.png$"),
             "weapon_lut": find(r"^MaterialIDValuesLUT.*_(Mat_)?Weapon(_Mat)?\.png$"),

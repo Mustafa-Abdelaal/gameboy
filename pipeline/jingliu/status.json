@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 14:00:27",
+      "seconds": 1.2,
+      "outputs": [
+        "pipeline/jingliu/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 14:01:21",
+      "seconds": 55.9,
+      "outputs": [
+        "pipeline/jingliu/work/inspect.json",
+        "pipeline/jingliu/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 14:01:26",
+      "seconds": 60.6,
+      "outputs": [
+        "pipeline/jingliu/work/jingliu_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 14:40:34",
+      "seconds": 2.4,
+      "outputs": [
+        "pipeline/jingliu/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2026-12-31 14:44:27",
+      "seconds": 232.7,
+      "outputs": [
+        "assets/characters/jingliu/jingliu.glb",
+        "assets/characters/jingliu/jingliu.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2026-12-31 14:44:28",
+      "seconds": 236.6,
+      "outputs": [
+        "assets/characters/jingliu/jingliu_model.tscn"
+      ]
+    }
+  }
+}

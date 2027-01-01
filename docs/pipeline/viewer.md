@@ -72,7 +72,7 @@ tools/workshop.sh --select=welt_default:heavy_hit  # opens with that character a
 Left: every character and enemy from `pipeline/board.json` with "n of m" (battle moments that have a clip, out of
 all the moments it lists) and a colour square: green = every moment its own clip, amber = some borrowed, shared or not
 checked, red = some missing. Right: the moments in fight order (entrance, ready pose, idle, basic, light, heavy,
-ultimate, signature and assist where the character has them, hit light, hit heavy, stagger start, loop, recover,
+ultimate, signature where the character has one, hit light, hit heavy, stagger start, loop, recover,
 revive, defeat, victory), each with its mark (own, borrowed, same clip as another moment, missing, not checked) and
 the clip name. Hover a row for where the clip comes from. Middle: the model. Click a moment: the model goes from its
 idle into that clip and back, through the same clip switch the battle uses (`CombatantView.play_callback`).
@@ -82,7 +82,7 @@ Drag in the 3D view to turn the model, wheel to zoom. The stagger loop moment lo
 **Refresh from files** runs `tools/pipeline.sh board` (through `wsl.exe` when Godot is the Windows build) and reloads
 the list; if that cannot run, run the command in a terminal and press the button again. The workshop never writes the board.
 Entrance, stagger loop, stagger recover, revive and victory are not in `board.json`; they come from the skin's `moments`
-table (`SkinData.moments`), and assist and signature from the board's `other_moves`.
+table (`SkinData.moments`), and signature from the board's `other_moves`.
 
 The order, the labels, the mark colours and every size are data: `content/presentation/workshop_look.tres`
 (`game/content_types/workshop_look.gd`, checked by the validator). Code: `tools/viewer/workshop.gd` (screen),

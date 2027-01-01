@@ -29,7 +29,7 @@ TIMINGS = WORK / "timings.json"
 # Test files that write to a committed file and put it back. Anything loading that file at the
 # same moment would read the test's value, so these never run beside another process.
 SOLO = {
-    "res://tests/integration/test_content_registry.gd",  # content/moves/ashbrand_basic.tres
+    "res://tests/integration/test_content_registry.gd",  # content/moves/saber_basic.tres
     "res://tests/integration/test_tuning_panel.gd",  # content/presentation/feedback.tres
 }
 MAX_PARTS = 4
@@ -296,6 +296,9 @@ def main():
     solo = sorted(f for f in SOLO if f in suites)
     cases = sum(len(c) for c in suites.values())
     print(f"{len(suites)} test files, {cases} test functions, {len(parts)} parts ({why})")
+    if not cases:  # zero tests is never a pass
+        print("tools/test.sh: no tests found under tests/. Nothing was run.", file=sys.stderr)
+        return 3
 
     if "--dry-run" in sys.argv:
         for label, (total, files) in enumerate(parts, 1):

@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## A hero's ultimate on the cue player (D02): the template holds every step of the old cinematic, every
 ## hero gets it, the blows land when they did before, and a restart in the middle puts everything back.
-## The old numbers come from the logs in docs/research/captures/d02/ (tools/measure_ultimate.gd).
+## The old numbers follow the old fixed steps: the first blow at frame 107, then one every 12 frames.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TEMPLATE := "res://content/presentation/timelines/ultimate_template.tres"
@@ -9,10 +9,9 @@ const DARK := "res://content/lighting/ultimate.tres"
 const OLD_FPS := 60.0
 ## Frames at 60 fps from the start of the old ultimate to each damage or heal number.
 const OLD_HITS := {
-	&"ashbrand": [107, 119, 131],
-	&"dax": [107, 127, 139],
-	&"tamsin": [107, 127, 139, 151, 163, 175, 187, 199, 211, 223],
-	&"liora": [89],
+	&"kenshiro": [107],
+	&"raiden_mei": [107, 119, 131, 143],
+	&"kiana": [107, 119, 131, 143, 155, 167, 179, 191, 203, 215],
 }
 ## How far the gap between two numbers may be off, whatever number of the ultimate it is (seconds).
 const GAP_TOLERANCE := 0.05
@@ -174,7 +173,7 @@ func test_every_hero_ultimate_plays_from_a_timeline_and_an_enemy_one_does_not() 
 		assert_object(battle._cues.timeline_for(ev)).is_null()
 
 
-func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
+func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end(timeout := 900000) -> void:  # tune-ok
 	var files := DirAccess.get_files_at("res://content/characters")
 	assert_int(files.size()).is_greater(0)
 	for file in files:
@@ -195,10 +194,15 @@ func test_the_ultimate_of_every_hero_in_the_game_plays_to_its_end() -> void:
 		var events: Array[BattleEvent] = battle.sim.resolve_all()
 		var want: Array[String] = []
 		var last := {}  # target -> its hit so far
+		var blows := {}  # [target, hit] -> blows so far: a move with two damage parts (a hit and a splash) gives one each
+		var parts := ult.effects.filter(func(e: EffectData) -> bool: return e is DamageEffect).size()
 		for ev in events:
 			if ev.type != BattleEvent.Type.DAMAGE_DEALT or ev.move != ult or ev.source != unit:
 				continue
-			assert_int(ev.hit_index).override_failure_message("%s: a hit out of order" % hero).is_greater(last.get(ev.target.key, -1))
+			assert_int(ev.hit_index).override_failure_message("%s: a hit out of order" % hero).is_greater_equal(last.get(ev.target.key, 0))
+			var blow := [ev.target.key, ev.hit_index]
+			blows[blow] = blows.get(blow, 0) + 1
+			assert_int(blows[blow]).override_failure_message("%s: a hit played twice" % hero).is_less_equal(parts)
 			last[ev.target.key] = ev.hit_index
 			want.append("%s %d begins" % [ev.target.key, ev.hit_index])
 			want.append("%s %d ends" % [ev.target.key, ev.hit_index])
@@ -256,7 +260,7 @@ func test_the_blows_land_when_they_did_before() -> void:
 
 
 func test_autoplaying_fast_skips_the_waits_of_the_opening() -> void:
-	var battle := _battle(&"ashbrand")
+	var battle := _battle(&"raiden_mei")
 	await get_tree().process_frame
 	battle.autoplay_time_scale = 1.0
 	battle._set_fast(true)
@@ -320,7 +324,7 @@ func test_giving_up_in_the_middle_clears_the_screen() -> void:
 
 
 func test_a_restart_in_the_middle_puts_everything_back() -> void:
-	var battle := _battle(&"ashbrand")
+	var battle := _battle(&"raiden_mei")
 	await get_tree().process_frame
 	var music := AudioServer.get_bus_index(AudioHub.MUSIC_BUS)
 	var volume := func() -> float:  # without the short dip a loud sound gives

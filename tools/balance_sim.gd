@@ -4,8 +4,10 @@ extends SceneTree
 ## skill points are low), kills the weakest killable enemy else the most dangerous, heals low allies,
 ## a simple hub (buys the cheapest offers, always merges, arranges the board by strength). --bot=simple: first usable action on the first valid target.
 ## Run mode: --weapons=off makes the bot ignore weapons (default on: it buys and equips them).
+## Run mode: --back=N (a measuring aid, not a game rule) puts exactly N heroes in the back row of every fight: the
+## bot's own back-row heroes first, then free rank-1 heroes; the team limit is ignored. The shop and board are untouched.
 ## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
-##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
+##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long [--boss=each|<boss id>]
 ##      tools/balance_sim.sh --mode=encounter --encounter=golden --runs=200 --seed=1
 ## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
 
@@ -41,7 +43,21 @@ func _init() -> void:
 		"endless":
 			_endless(registry, runs, seed_value, int(_args.get("max-waves", "30")))
 		"run":
-			_run_mode(registry, runs, seed_value, StringName(_args.get("difficulty", "short")))
+			var difficulty := StringName(_args.get("difficulty", "short"))
+			var only := String(_args.get("boss", ""))  # "each" or one boss id
+			if only.is_empty():
+				_run_mode(registry, runs, seed_value, difficulty)
+			else:  # the same maps once per boss, so one boss can't hide behind the average
+				var config := registry.run_config()
+				var all := config.bosses.duplicate()
+				for boss: EnemyData in all:
+					if only != "each" and only != String(boss.id):
+						continue
+					config.bosses = [boss] as Array[EnemyData]
+					print("")
+					print("BOSS %s" % boss.id)
+					_run_mode(registry, runs, seed_value, difficulty)
+				config.bosses = all
 		"encounter":
 			var fixed := registry.encounter(StringName(_args.get("encounter", "golden")))
 			if fixed == null:
@@ -54,6 +70,12 @@ func _init() -> void:
 			quit(1)
 			return
 	quit(0)
+
+
+## The first fighter's start-of-turn effects (damage and healing over time), as the battle screen does
+## (battle.gd calls sim.start() once per wave). Without it the first turn's effects are lost.
+func _start(sim: BattleSim) -> void:
+	sim.start()
 
 
 ## Plays the battle to its end with the bot, or only `limit` steps of it. Adds the bot turns to _turns.
@@ -325,7 +347,7 @@ func _power(run: RunState, hero: OwnedHero) -> float:
 	return float(row.max_hp) * row.attack * run.rank_stat_factor(hero.rank) * run.rank_stat_factor(hero.rank)
 
 
-## Strongest heroes in front, the best assist heroes behind, the best support-skill hero in support.
+## Strongest heroes in front, the best support-skill hero in support, the next strongest in the back row.
 func _arrange(run: RunState) -> void:
 	var board := run.team.board
 	var heroes := run.team.all_heroes()
@@ -362,6 +384,7 @@ func _endless(registry: ContentRegistry, runs: int, seed_value: int, max_waves: 
 		var run := EndlessRun.new(registry.endless(), registry.balance(), registry.upgrades(), seed_value + r)
 		while run.waves_cleared < max_waves:
 			var sim := run.start_wave()
+			_start(sim)
 			_play(sim)
 			run.record_wave_result()
 			if sim.outcome != BattleSim.Outcome.VICTORY:
@@ -402,6 +425,7 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 		_turns = 0
 		var run := RunState.new(config, registry.balance(), [], [], difficulty, seed_value + r)
 		var kiana := false
+		var spares := _spare_heroes(config, seed_value + r)
 		while not run.is_finished():
 			var avail := run.available_nodes()
 			if avail.is_empty():
@@ -421,8 +445,9 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 						gold_spent += _weapon_hub(run)
 					run.leave_item_shop()
 				_:
-					var sim := run.start_battle()
+					var sim := _start_run_battle(run, spares)
 					var hp_before := _party_hp(sim)
+					_start(sim)
 					_play(sim)
 					var won_fight := sim.outcome == BattleSim.Outcome.VICTORY
 					var lost := 1.0 if not won_fight else clampf(1.0 - _party_hp(sim) / maxf(hp_before, 1.0), 0.0, 1.0)
@@ -472,6 +497,40 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 			print("    %-24s %d" % [k, deaths[k]])
 
 
+## One rank-1 copy of every hero in a fixed shuffled order, so --back=3 is a part of --back=10.
+func _spare_heroes(config: RunConfig, seed_value: int) -> Array[OwnedHero]:
+	var result: Array[OwnedHero] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, "spare back row"])
+	var left := config.characters.duplicate()
+	while not left.is_empty():
+		result.append(OwnedHero.make(left.pop_at(rng.randi_range(0, left.size() - 1)).character))
+	return result
+
+
+## run.start_battle(), with the back row forced to --back heroes for this fight only.
+func _start_run_battle(run: RunState, spares: Array[OwnedHero]) -> BattleSim:
+	if not _args.has("back"):
+		return run.start_battle()
+	var board := run.team.board
+	var saved := board.slots.duplicate()
+	var back: Array[OwnedHero] = board.heroes_in(Board.Zone.BACK)
+	var used := {}
+	for h in board.heroes():
+		used[h.data.id] = true
+	for h in spares:
+		if not used.has(h.data.id):
+			back.append(h)
+	var wanted := mini(int(_args["back"]), mini(board.back_size, back.size()))
+	for i in board.back_size:
+		board.slots[board.front_size + i] = back[i] if i < wanted else null
+	var sim := run.start_battle()
+	board.slots.assign(saved)
+	if sim.back_row.size() != int(_args["back"]):
+		printerr("--back=%s: the fight got %d back-row heroes" % [_args["back"], sim.back_row.size()])
+	return sim
+
+
 ## One fixed fight, played `runs` times. Boss rounds = hero turns in the last wave / 4.
 func _encounter_mode(registry: ContentRegistry, fixed: EncounterData, runs: int, seed_value: int) -> void:
 	var wins := 0
@@ -491,6 +550,7 @@ func _encounter_mode(registry: ContentRegistry, fixed: EncounterData, runs: int,
 		while not run.is_over():
 			sim = run.start_wave()
 			before = _turns
+			_start(sim)
 			var counted := _play_counting(sim)
 			started += counted.x
 			broken += counted.y

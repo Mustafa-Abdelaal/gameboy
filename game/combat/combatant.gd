@@ -5,7 +5,7 @@ extends RefCounted
 
 enum Team { PARTY, ENEMY }
 
-## Unique within one battle, for example "party_0_ashbrand". Stable for the
+## Unique within one battle, for example "party_0_saber". Stable for the
 ## whole battle, so the scene can map it to its model node.
 var key: String
 var team: Team
@@ -28,7 +28,7 @@ var speed: int
 var max_energy: int
 var energy: int
 
-## Heroes: basic, light, heavy, ultimate, assist, plus a weapon's SIGNATURE move when its owner holds it. Enemies: their moves.
+## Heroes: basic, light, heavy, ultimate, plus a weapon's SIGNATURE move when its owner holds it. Enemies: their moves.
 var moves: Array[MoveData] = []
 ## Enemies only: the move rows (weight and target rule) the AI picks from.
 var enemy_entries: Array[EnemyMoveEntry] = []
@@ -51,10 +51,15 @@ var action_value: float
 var transformed := false
 ## True while the unit stands in the back row. Managed by BattleSim.
 var in_back_row := false
+## Heroes: the next back-row turn uses heavy instead of light. Managed by BattleSim, starts at light each fight.
+var back_row_heavy_next := false
 ## True for a character standing in the support zone (never takes turns, never targeted).
 var in_support := false
 ## Heroes: the support skill (not in `moves`), or null.
 var support_skill: MoveData
+## Heroes: the attacks they make by themselves, and the points each has now (same index). BattleSim manages the points.
+var follow_ups: Array[FollowUpAttack] = []
+var follow_up_points: Array[int] = []
 ## Supporters with a charging skill: the bar. Starts at 0 each fight, kept between waves.
 var charge: int = 0
 ## Support buffs on this unit, as shares of the base stat (set by BattleSim, see SupportBuff).
@@ -62,6 +67,10 @@ var support_attack_share := 0.0
 var support_defense_share := 0.0
 ## Max HP currently added by support buffs (so the buff is never counted twice).
 var support_max_hp_bonus: int = 0
+## The least share of its base speed and attack that statuses can leave it, and of a hit that its shields let
+## through (from BalanceConfig, set by BattleSim).
+var lowest_speed_share := 0.0
+var lowest_damage_share := 0.0
 ## Statuses on this unit, oldest first. Removed on defeat and at the end of a wave.
 var statuses: Array[ActiveStatus] = []
 ## Weapon normal effects (already scaled by rank): BattleSim.adopt_party puts them on the unit as permanent statuses.
@@ -111,7 +120,16 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.combat_class = c.combat_class
 	unit.combat_type = c.combat_type
 	unit.support_skill = c.support_skill
+	unit.follow_ups = c.follow_ups
+	unit.reset_follow_up_points()
 	return unit
+
+
+## Every follow-up attack back to the points it starts a fight with.
+func reset_follow_up_points() -> void:
+	follow_up_points.clear()
+	for follow_up in follow_ups:
+		follow_up_points.append(follow_up.points_start)
 
 
 ## A hero in the support zone: no turns, never targeted.
@@ -199,14 +217,20 @@ func transform() -> bool:
 	return true
 
 
-## The moves a front-row hero or an enemy uses on a turn (not the ultimate or the assist).
+## The moves a front-row hero or an enemy uses on a turn (not the ultimate).
 func turn_moves() -> Array[MoveData]:
-	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE and m.kind != MoveData.Kind.ASSIST)
+	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE)
 
 
-## The assist move, or null.
-func assist_move() -> MoveData:
-	return move_of_kind(MoveData.Kind.ASSIST)
+## What the computer plays on this hero's turn in the back row: light and heavy in turn, light first. While one
+## of them is locked it is the other, and while both are, the basic.
+func back_row_move() -> MoveData:
+	var light := move_of_kind(MoveData.Kind.LIGHT)
+	var heavy := move_of_kind(MoveData.Kind.HEAVY)
+	var wanted := heavy if back_row_heavy_next else light
+	if wanted == null:
+		wanted = light if back_row_heavy_next else heavy
+	return wanted if wanted != null else move_of_kind(MoveData.Kind.BASIC)
 
 
 func entry_for(move: MoveData) -> EnemyMoveEntry:
@@ -218,9 +242,9 @@ func entry_for(move: MoveData) -> EnemyMoveEntry:
 
 # --- Statuses ----------------------------------------------------------------
 
-## Attack after statuses: the base `attack` plus the summed stat-change shares of it.
+## Attack after statuses: the base `attack` plus the summed stat-change shares of it (never below its floor).
 func effective_attack() -> float:
-	return _stat_with_statuses(attack, StatChangeEffect.Stat.ATTACK, support_attack_share)
+	return maxf(_stat_with_statuses(attack, StatChangeEffect.Stat.ATTACK, support_attack_share), attack * lowest_damage_share)
 
 
 ## Defense after statuses (never below 0).
@@ -228,9 +252,9 @@ func effective_defense() -> float:
 	return _stat_with_statuses(defense, StatChangeEffect.Stat.DEFENSE, support_defense_share)
 
 
-## Speed after statuses (never below 1). Turn order uses this.
+## Speed after statuses (never below its floor, nor below 1). Turn order uses this.
 func effective_speed() -> float:
-	return maxf(_stat_with_statuses(speed, StatChangeEffect.Stat.SPEED), 1.0)  # tune-ok
+	return maxf(maxf(_stat_with_statuses(speed, StatChangeEffect.Stat.SPEED), speed * lowest_speed_share), 1.0)  # tune-ok
 
 
 ## After a speed change: the wait left on the timeline shrinks or grows in step,
@@ -292,14 +316,15 @@ func shield_pool() -> int:
 	return total
 
 
-## `amount` of damage after the strongest damage_reduction among the active shields. Call before soak().
+## `amount` of damage after the strongest damage_reduction among the active shields, which always lets
+## lowest_damage_share through. Call before soak().
 func reduced(amount: int) -> int:
 	var share := 0.0
 	for s in statuses:
 		var shield := s.effect as ShieldEffect
 		if shield != null:
 			share = maxf(share, shield.damage_reduction)
-	return roundi(amount * (1.0 - share))
+	return roundi(amount * maxf(1.0 - share, lowest_damage_share))
 
 
 ## Lets the shields, oldest first, soak up to `amount` damage. Records SHIELD_ABSORBED (and

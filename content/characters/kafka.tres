@@ -7,7 +7,6 @@
 [ext_resource type="Resource" path="res://content/moves/kafka_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/kafka_heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/kafka_ultimate.tres" id="ultimate"]
-[ext_resource type="Resource" path="res://content/moves/kafka_assist.tres" id="assist"]
 [ext_resource type="Resource" path="res://content/moves/kafka_support.tres" id="support"]
 
 [resource]
@@ -19,8 +18,8 @@ elements = Array[StringName]([&"lightning"])
 combat_class = &"assassin"
 combat_type = &"physical"
 weapon_class = &"gun"
-max_hp = 870
-attack = 145
+max_hp = 900
+attack = 150
 defense = 50
 speed = 106
 max_energy = 120
@@ -28,7 +27,6 @@ basic = ExtResource("basic")
 light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
-assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

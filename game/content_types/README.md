@@ -29,7 +29,7 @@ New kinds of effects are new `EffectData` subclasses that override `apply()` and
 Moves just list them; no existing code changes.
 
 **Statuses** (ticket 11, ADR 0002): `StatusEffect` (extends `EffectData`; id, name, good, duration,
-max_stacks, needs_damage) has four subclasses: `StatChangeEffect`, `DamageOverTimeEffect`,
+max_stacks (0 = no limit), needs_damage) has four subclasses: `StatChangeEffect`, `DamageOverTimeEffect`,
 `ShieldEffect`, `TauntEffect`. Status files live in `content/statuses/`; a move lists one like any
 effect. On a unit they are `ActiveStatus` objects in `Combatant.statuses`. `EffectContext.apply_status`
 puts them on; `BattleSim` ticks damage over time at the start of a unit's turn and counts durations
@@ -38,8 +38,7 @@ More statuses: `StunEffect` (the holder loses its turns, `TURN_SKIPPED` amount 1
 (`StatChangeEffect` with `Stat.SPEED`; `Combatant.rescale_wait` reorders the turn queue at once),
 `HealOverTimeEffect` (heals `share` of max HP at turn start) and `CleanseEffect` (an `EffectData`, not a
 status: removes bad statuses, `count` 0 = all). Their `.tres` files in `content/statuses/` are named
-`placeholder_*` and used by placeholder moves (Liora light/heavy, Mire Gnawer gnaw, Hollow Sentinel
-slam, Kiana heavy).
+`placeholder_*` (the name is about their numbers) and used by Kiana's and Welt's moves.
 A `ShieldEffect` can carry a thin mark (`mark`, a `ShieldMarkLook` from `content/presentation/shield_marks/`); without one it shows the shared ball.
 
 **Shield layers**: `EnemyData.shield_layers` (0 = none). Each hit removes one layer (`LAYER_LOST`) and

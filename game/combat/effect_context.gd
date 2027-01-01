@@ -48,8 +48,8 @@ func _init(
 
 
 ## Call before each hit: resets the hit's damage total, and if the picked
-## opponent is dead sends the rest of the move to a random living opponent
-## (recorded as HIT_RETARGETED). With none left the picked target is null and
+## opponent is dead sends the rest of the move to a random living opponent, a taunting
+## one if there is any (recorded as HIT_RETARGETED). With none left the picked target is null and
 ## the remaining hits are lost.
 func begin_hit() -> void:
 	hit_damage = 0
@@ -60,6 +60,9 @@ func begin_hit() -> void:
 	if alive.is_empty():
 		picked = null
 		return
+	var taunters := alive.filter(func(u: Combatant) -> bool: return u.has_taunt())
+	if not taunters.is_empty():
+		alive = taunters
 	picked = alive[rng.randi_range(0, alive.size() - 1)]
 	var ev := BattleEvent.new(BattleEvent.Type.HIT_RETARGETED)
 	ev.source = caster

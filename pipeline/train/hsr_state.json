@@ -1,0 +1,225 @@
+{
+  "steps": {
+    "export": {
+      "status": "done",
+      "at": "2026-12-31 21:42:33",
+      "seconds": 794.7,
+      "outputs": [
+        "inbox/train/hsr_export/avatar_00"
+      ],
+      "notes": [
+        "copied from /mnt/f/Projects/gameboy/inbox/hsr_exports/boothill/avatar_00",
+        "2 model files, 23 textures, 27 battle clips, 89 .anim files in all (story clips and cameras included)"
+      ]
+    },
+    "model": {
+      "status": "done",
+      "at": "2026-12-31 21:46:52",
+      "seconds": 87.5,
+      "outputs": [
+        "pipeline/train/work/inspect.json",
+        "pipeline/train/work/train_rigged.glb",
+        "pipeline/train/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "284 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/train/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2026-12-31 22:19:33",
+      "seconds": 2.1,
+      "outputs": [
+        "pipeline/train/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-19/pipeline/train/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 22:19:35",
+      "seconds": 1.5,
+      "outputs": [
+        "pipeline/train/work/train_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_Boothill_00_Body_Color_A_L.png",
+        "Face <- Avatar_Boothill_00_Face_Color.png",
+        "Face_Mask <- Avatar_Boothill_00_Face_Color.png",
+        "Hair <- Avatar_Boothill_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/train/work/train_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2026-12-31 22:25:42",
+      "seconds": 367.0,
+      "outputs": [
+        "assets/characters/train/train.glb",
+        "assets/characters/train/train_model.tscn"
+      ],
+      "notes": [
+        "rescaled the mesh x100: 0.0187 m -> 1.87 m",
+        "height 1.872 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 01:08:45",
+      "seconds": 79.6,
+      "outputs": [
+        "pipeline/train/cloth.json",
+        "content/presentation/train_cloth.tres"
+      ],
+      "notes": [
+        "kept the cloth.json that is already there",
+        "content/presentation/train_cloth.tres written; 69 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2027-01-01 03:18:45",
+      "seconds": 651.3,
+      "outputs": [
+        "assets/characters/train/train_imported.res",
+        "pipeline/train/clip_guess.json"
+      ],
+      "notes": [
+        "27 clips in assets/characters/train/train_imported.res, 7 loop",
+        "guess: 4 clips in place (the battle moves the hero): Ani_Hit_H, Ani_Skill01, Ani_Skill03, Ani_Skill11_Bonus",
+        "guess: 2 with a start trim, a cut or a long action to trim: Ani_Skill03 5.08,7.75, Ani_State_Stun 0.05,1.82",
+        "QA of the import, as port_pack.sh counts it: 27 clips: 11 PASS, 12 WARN, 4 FAIL"
+      ]
+    },
+    "moments": {
+      "status": "done",
+      "at": "2027-01-01 01:34:15",
+      "seconds": 0.5,
+      "outputs": [
+        "content/skins/train_default.tres"
+      ],
+      "notes": [
+        "wrote content/skins/train_default.tres",
+        "borrowed: entrance -> Ani_Skill01_Ready; victory -> Ani_TeamStandBy",
+        "12 imported clips no moment or move uses: Ani_Die_Loop, Ani_Hit_Stun, Ani_MazeAttack01_RT01, Ani_Skill01_Ready_Loop, Ani_Skill01toSkill02, Ani_Skill02_Ready_Loop, Ani_Skill02toSkill01, Ani_Skill03_Ready, Ani_Skill11, Ani_Skill11_Bonus, Ani_Skill11_Ready, Ani_Skill11_Ready_Loop",
+        "no toon look yet (the toon step adds it)",
+        "no portrait picture in assets/icons/hsr/heroes"
+      ]
+    },
+    "weapon": {
+      "status": "done",
+      "at": "2027-01-01 02:13:29",
+      "seconds": 698.1,
+      "outputs": [
+        "assets/weapons/train_weapon/train_weapon.tscn",
+        "content/skins/train_default.tres",
+        "pipeline/train/work/sheets/weapon_idle.png",
+        "pipeline/train/work/sheets/weapon_strike.png"
+      ],
+      "notes": [
+        "weapon Body_Weapon: 1.14 m long (axis z), tip out at the thumb side",
+        "grip: offset [-0.114, 0.047, 0.111], rotation [2.4, -87.6, -2.3] (a first guess: look at the sheets)",
+        "sheet: pipeline/train/work/sheets/weapon_idle.png",
+        "sheet: pipeline/train/work/sheets/weapon_strike.png"
+      ]
+    },
+    "toon": {
+      "status": "done",
+      "at": "2027-01-01 02:14:03",
+      "seconds": 34.0,
+      "outputs": [
+        "content/presentation/toon/train_toon.tres",
+        "content/skins/train_default.tres"
+      ],
+      "notes": [
+        "face shadow map: the adult male one (1.87 m)",
+        "linked toon_preset in content/skins/train_default.tres"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2027-01-01 02:39:44",
+      "seconds": 187.9,
+      "outputs": [
+        "content/clip_marks/train.tres",
+        "pipeline/train/work/hsr_marks.json"
+      ],
+      "notes": [
+        "basic (Ani_Skill01): 1 marks at 0.750",
+        "light (Ani_Skill11): 2 marks at 0.567, 0.767",
+        "heavy (Ani_Skill02): 3 marks at 1.183, 1.950, 2.183",
+        "ultimate (Ani_Skill03): 2 marks at 0.583, 1.617",
+        "no clip for the assist move: no marks",
+        "guess: heavy (Ani_Skill02) at 1.950 s scores 0.30, under 0.50: a guess",
+        "guess: heavy (Ani_Skill02) at 2.183 s scores 0.20, under 0.50: a guess",
+        "guess: ultimate (Ani_Skill03) at 0.583 s scores 0.41, under 0.50: a guess"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2027-01-01 02:39:44",
+      "seconds": 0.4,
+      "outputs": [
+        "content/characters/train.tres"
+      ],
+      "notes": [
+        "content/characters/train.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 02:40:12",
+      "seconds": 27.2,
+      "outputs": [
+        "content/body_profiles/train.tres"
+      ],
+      "notes": [
+        "body profile written: | train | 1.823 | 1.045 | 1.045 | 0.099 | 0.948 | 0.487 | 0.164 | 0.315 | 0.172 | 0.484 | 0.296 | standard |"
+      ]
+    },
+    "cameras": {
+      "status": "done",
+      "at": "2027-01-01 02:40:23",
+      "seconds": 11.6,
+      "outputs": [
+        "pipeline/train/clips_all.md",
+        "content/presentation/camera/tracks/hsr/train_skill02.tres",
+        "content/presentation/camera/tracks/hsr/train_skill03.tres",
+        "content/presentation/camera/tracks/hsr/train_skill11_bonus_start.tres"
+      ],
+      "notes": [
+        "89 exported files listed, 3 camera tracks"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2027-01-01 02:56:33",
+      "seconds": 969.8,
+      "outputs": [
+        "pipeline/train/work/hsr_report.md",
+        "pipeline/train/work/hsr_check.json",
+        "pipeline/train/work/sheets/StandBy.png",
+        "pipeline/train/work/sheets/Hit_L.png",
+        "pipeline/train/work/sheets/Skill01.png",
+        "pipeline/train/work/sheets/Skill02.png",
+        "pipeline/train/work/sheets/Skill03.png",
+        "pipeline/train/work/sheets/Die.png"
+      ],
+      "notes": [
+        "ready check: 3 FAIL, 12 WARN, 5 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (2 of 5 measures faulted)",
+        "tools/verify.sh: SKIPPED",
+        "report: pipeline/train/work/hsr_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/train/train_imported.res",
+    "toon_preset": "content/presentation/toon/train_toon.tres",
+    "marks_file": "content/clip_marks/train.tres"
+  }
+}

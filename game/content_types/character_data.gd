@@ -40,12 +40,11 @@ extends Resource
 @export var light: MoveData
 @export var heavy: MoveData
 @export var ultimate: MoveData
-## Optional. Used automatically on this character's turns while it stands in the back row.
-## No assist means no turns in the back row.
-@export var assist: MoveData
 ## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
 ## character stands in the support zone. No support skill means it cannot stand there.
 @export var support_skill: MoveData
+## Attacks this hero makes by itself in the front row, when enough of their triggers happened. Not in all_moves(): there is no button for them.
+@export var follow_ups: Array[FollowUpAttack] = []
 ## The changed state (a TransformEffect switches to it, for the rest of the battle). While a hero has one,
 ## a slot above may be empty: it is locked until the change. An empty slot here keeps the one above.
 @export var changed_basic: MoveData
@@ -69,10 +68,10 @@ func can_be_support() -> bool:
 	return support_skill != null
 
 
-## basic, light, heavy, ultimate, assist in that order, leaving out any that are missing.
+## basic, light, heavy, ultimate in that order, leaving out any that are missing.
 func all_moves() -> Array[MoveData]:
 	var result: Array[MoveData] = []
-	for m in [basic, light, heavy, ultimate, assist]:
+	for m in [basic, light, heavy, ultimate]:
 		if m != null:
 			result.append(m)
 	return result
@@ -83,7 +82,7 @@ func changed_moves() -> Array[MoveData]:
 	var out: Array[MoveData] = []
 	for move: MoveData in [
 			changed_basic if changed_basic != null else basic, changed_light if changed_light != null else light,
-			changed_heavy if changed_heavy != null else heavy, changed_ultimate if changed_ultimate != null else ultimate, assist]:
+			changed_heavy if changed_heavy != null else heavy, changed_ultimate if changed_ultimate != null else ultimate]:
 		if move != null:
 			out.append(move)
 	return out

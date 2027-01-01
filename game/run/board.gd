@@ -2,7 +2,7 @@ class_name Board
 extends RefCounted
 ## The team positions, same layout as a battle: front row, back row, support zone, in one list.
 ## Slot index: 0..front-1 front, then the back row, then the support slots.
-## The back row only takes heroes with an assist move, the support zone only heroes with a support skill.
+## Any hero may stand in the front row or the back row. The support zone only takes heroes with a support skill.
 
 enum Zone { FRONT, BACK, SUPPORT }
 
@@ -29,12 +29,7 @@ func zone_of(slot: int) -> Zone:
 func can_place(character: CharacterData, slot: int) -> bool:
 	if slot < 0 or slot >= slots.size():
 		return false
-	match zone_of(slot):
-		Zone.BACK:
-			return character.assist != null
-		Zone.SUPPORT:
-			return character.can_be_support()
-	return true
+	return zone_of(slot) != Zone.SUPPORT or character.can_be_support()
 
 
 ## Every slot in the order a board is filled when nobody chooses: front row, support, back row.

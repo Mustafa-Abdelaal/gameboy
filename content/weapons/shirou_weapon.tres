@@ -9,9 +9,10 @@
 script = ExtResource("1")
 id = &"shirou_weapon"
 display_name = "Reinforced Pipe"
-description = "The signature weapon of Shirou: the pipe he reinforces. Sword heroes can use it too."
+description = "The signature weapon of Shirou: the pipe he reinforces. Melee heroes can use it too."
 weapon_class = &"sword"
 kind_name = "Pipe"
+picture = &"pipe"
 rarity = 1
 max_hp = 40
 attack = 12

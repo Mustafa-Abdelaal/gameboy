@@ -7,7 +7,6 @@
 [ext_resource type="Resource" path="res://content/moves/phainon_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/phainon_heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/phainon_ultimate.tres" id="ultimate"]
-[ext_resource type="Resource" path="res://content/moves/phainon_assist.tres" id="assist"]
 [ext_resource type="Resource" path="res://content/moves/phainon_support.tres" id="support"]
 
 [resource]
@@ -19,7 +18,7 @@ combat_type = &"physical"
 tags = Array[StringName]([&"swordsman"])
 weapon_class = &"sword"
 display_name = "Phainon"
-description = "A filler character made with tools/make_character.sh."
+description = "A great sword fighter: a two-hit light, one great overhead slam and a two-hit ultimate on every enemy."
 max_hp = 900
 attack = 150
 defense = 55
@@ -29,7 +28,6 @@ basic = ExtResource("basic")
 light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
-assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

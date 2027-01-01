@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shisui"
+character_id = &"shisui"
+marks = {
+"imported/Basic": PackedFloat32Array(0.2),
+"imported/Light": PackedFloat32Array(0.2, 0.633, 1.067, 1.533),
+"imported/Heavy": PackedFloat32Array(0.767),
+"imported/Ultimate": PackedFloat32Array(0.367, 0.9, 1.517, 2.483)
+}
+extra_hit_gap = 0.12

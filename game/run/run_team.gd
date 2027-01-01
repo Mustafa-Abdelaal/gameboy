@@ -11,6 +11,7 @@ extends RefCounted
 ##                                          copy of the next rank (any mix of bench and board); returns
 ##                                          how many merges happened. Run it after every new copy.
 ##                                          Weapons of merged-away copies are appended to `returned_weapons`.
+##   team.merges_at_once(id) -> bool        true when one more rank-1 copy of this character would merge
 ##   team.auto_arrange()                    fills free board slots from the bench with sensible heroes, up to `limit`
 ##   team.all_heroes() / team.count_of(id, rank)
 
@@ -35,8 +36,13 @@ func add_to_bench(hero: OwnedHero) -> bool:
 	return bench.add(hero) >= 0
 
 
-## Puts a new copy straight on the board (start of a run), or on the bench when no board slot fits.
-## or the team is full. False when neither has room.
+## True when a new rank-1 copy of this character would merge the moment it arrives.
+func merges_at_once(character_id: StringName) -> bool:
+	return count_of(character_id, 1) >= _config.merge_copies - 1
+
+
+## Puts a new copy straight on the board (start of a run). It goes on the bench instead when no board
+## slot fits the hero or the team is full. False when the bench is full too.
 func add_anywhere(hero: OwnedHero) -> bool:
 	var slot := -1 if is_full() else board.free_slot_for(hero.data)
 	if slot >= 0:
@@ -85,7 +91,7 @@ func remove_at(place: Place, index: int) -> OwnedHero:
 
 ## Moves the hero at (from_place, from_index) to the target slot. A hero already there swaps places.
 ## False (nothing changes) when the source is empty, a slot does not exist, or a hero may not stand
-## in the slot it would get (back row needs an assist, support needs a support skill), or when a bench hero
+## in the slot it would get (the support slot needs a support skill), or when a bench hero
 ## would go to an empty board slot while the team is full.
 func move(from_place: Place, from_index: int, to_place: Place, to_index: int) -> bool:
 	var from_list := _slots(from_place)

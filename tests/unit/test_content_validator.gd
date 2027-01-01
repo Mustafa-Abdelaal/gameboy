@@ -143,6 +143,70 @@ func test_catches_skill_in_the_wrong_slot() -> void:
 	_problems_contain([hero], "ultimate slot holds 'h_ult', whose kind is BASIC, not ULTIMATE")
 
 
+func test_catches_a_move_of_the_retired_assist_kind() -> void:
+	_problems_contain([F.damage_move(&"old", MoveData.Kind.ASSIST, 0, 15, 0, false, 0.5)], "ASSIST is retired")
+
+
+func _follower() -> CharacterData:
+	return F.with_follow_up(F.hero(&"h"), [F.trigger(KitTrigger.Event.ENEMY_LAYERS_BROKEN, KitTrigger.By.ANY_HERO)], 3, 1)
+
+
+func test_a_correct_follow_up_passes() -> void:
+	assert_array(Array(ContentValidator.validate([_follower()]))).is_empty()
+
+
+func test_catches_a_follow_up_with_missing_parts() -> void:
+	var nameless := _follower()
+	nameless.follow_ups[0].display_name = ""
+	_problems_contain([nameless], "needs an id and a display_name")
+	var no_move := _follower()
+	no_move.follow_ups[0].move = null
+	_problems_contain([no_move], "has no move")
+	var no_trigger := _follower()
+	no_trigger.follow_ups[0].triggers.clear()
+	_problems_contain([no_trigger], "has no trigger")
+	var twice := _follower()
+	twice.follow_ups.append(twice.follow_ups[0])
+	_problems_contain([twice], "is there twice")
+
+
+func test_catches_wrong_follow_up_points() -> void:
+	var free := _follower()
+	free.follow_ups[0].points_start = 0
+	free.follow_ups[0].points_needed = 0
+	_problems_contain([free], "points_needed must be above 0")
+	var full := _follower()
+	full.follow_ups[0].points_start = 3
+	_problems_contain([full], "points_start must be at least 0 and below points_needed")
+	var worthless := _follower()
+	worthless.follow_ups[0].triggers[0].points = 0
+	_problems_contain([worthless], "a trigger's points must be above 0")
+	var nobody := _follower()
+	nobody.follow_ups[0].triggers = [F.trigger(KitTrigger.Event.SKILL_POINTS_CHANGED, KitTrigger.By.SELF)] as Array[KitTrigger]
+	_problems_contain([nobody], "must be by ANY_HERO")
+
+
+func test_catches_a_wrong_follow_up_move() -> void:
+	var button := _follower()
+	button.follow_ups[0].move.kind = MoveData.Kind.LIGHT
+	_problems_contain([button], "is of kind LIGHT, not FOLLOW_UP")
+	var costly := _follower()
+	costly.follow_ups[0].move.skill_point_change = -1
+	_problems_contain([costly], "must not cost energy or change skill points")
+	var harmless := _follower()
+	harmless.follow_ups[0].move = F.heal_move(&"heal", MoveData.Kind.FOLLOW_UP, 0, 0, 0, true, HealEffect.ScaleWith.CASTER_ATTACK, 1.0)
+	_problems_contain([harmless], "does no damage")
+
+
+func test_catches_a_follow_up_move_in_another_place() -> void:
+	var hero := F.hero(&"h")
+	hero.light.kind = MoveData.Kind.FOLLOW_UP
+	_problems_contain([hero], "whose kind is FOLLOW_UP, not LIGHT")
+	var foe := F.enemy(&"e")
+	foe.moves[0].move.kind = MoveData.Kind.FOLLOW_UP
+	_problems_contain([foe], "is of kind FOLLOW_UP")
+
+
 func test_catches_free_ultimate() -> void:
 	var hero := F.hero(&"h")
 	hero.ultimate.energy_cost = 0
@@ -162,8 +226,7 @@ func test_catches_bad_waves_and_energy_share() -> void:
 
 
 func test_shipped_golden_encounter_is_valid() -> void:
-	var registry := ContentRegistry.new()
-	registry.load_all()
+	var registry := Content.registry
 	var golden := registry.encounter(&"golden")
 	assert_array(Array(ContentValidator.validate([golden]))).is_empty()
 
@@ -197,6 +260,33 @@ func test_catches_a_sound_in_two_files_or_in_the_wrong_one() -> void:
 	_problems_contain([hero, other, shared, file], "'duck_db' is only read from the shared file")
 
 
+func test_catches_bad_player_level_values() -> void:
+	var ints := func(values: Array) -> Array[int]: return Array(values, TYPE_INT, &"", null)
+	var shipped: RunConfig = load("res://content/run/run.tres")
+	var short_xp: Array[int] = shipped.xp_to_next.slice(1)
+	var falling: Array[int] = shipped.team_limits.duplicate()
+	falling[-1] = falling[-2] - 1
+	var free_level: Array[int] = shipped.xp_to_next.duplicate()
+	free_level[0] = 0
+	var cases := [
+		["team_limits", ints.call([]), "one number per level"],
+		["xp_to_next", short_xp, "one number per level"],
+		["team_limits", falling, "must not go down"],
+		["xp_to_next", free_level, "every xp_to_next must be at least 1"],
+		["starting_squad_size", shipped.team_limits[0] + 1, "must hold the starting squad"],
+		["bonus_team_slots_max", 100, "more than the board has places"],
+		["xp_buy_cost", 0, "xp_buy_cost and xp_buy_amount"],
+		["xp_buy_amount", 0, "xp_buy_cost and xp_buy_amount"],
+		["xp_per_win", -1, "xp_per_win not negative"],
+		["bonus_team_slots_max", -1, "bonus_team_slots_max must not be negative"],
+		["bonus_team_slot_price", 0, "its price at least 1"],
+	]
+	for case: Array in cases:
+		var bad: RunConfig = shipped.duplicate()
+		bad.set(case[0], case[1])
+		_problems_contain([bad], case[2])
+
+
 func _sound_file(id: StringName, keys: Array) -> AudioMap:
 	var map := AudioMap.new()
 	map.id = id
@@ -206,3 +296,24 @@ func _sound_file(id: StringName, keys: Array) -> AudioMap:
 		map.sounds.append(entry)
 	return map
 
+
+
+func test_a_telegraphed_move_picks_one_opponent_or_hits_all() -> void:
+	var foe := F.enemy(&"boss")
+	var entry := foe.moves[0]
+	entry.telegraphed = true
+	entry.break_threshold = 0.1
+	entry.delay_turns = 1
+	assert_array(Array(ContentValidator.validate([foe]))).is_empty()
+	entry.move = F.damage_move(&"wave", MoveData.Kind.BASIC, 0, 0, 0, true, 1.0)
+	assert_array(Array(ContentValidator.validate([foe]))).is_empty()
+	entry.move = F.heal_move(&"mend", MoveData.Kind.BASIC, 0, 0, 0, true, HealEffect.ScaleWith.CASTER_ATTACK, 1.0)
+	_problems_contain([foe], "must pick one opponent or hit all of them")
+
+
+func test_the_floors_must_be_above_zero() -> void:
+	for field: String in ["lowest_speed_share", "lowest_damage_share"]:
+		for bad: float in [0.0, 1.5]:
+			var b := F.balance()
+			b.set(field, bad)
+			_problems_contain([b], "lowest_speed_share and lowest_damage_share must be above 0 and at most 1")

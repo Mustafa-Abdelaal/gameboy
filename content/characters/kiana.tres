@@ -9,7 +9,6 @@
 [ext_resource type="Resource" path="res://content/moves/kiana_light.tres" id="m2"]
 [ext_resource type="Resource" path="res://content/moves/kiana_heavy.tres" id="m3"]
 [ext_resource type="Resource" path="res://content/moves/kiana_ultimate.tres" id="m4"]
-[ext_resource type="Resource" path="res://content/moves/kiana_assist.tres" id="m5"]
 
 [ext_resource type="Texture2D" path="res://assets/icons/kiana.png" id="icon_png"]
 
@@ -21,9 +20,9 @@ combat_class = &"archer"
 combat_type = &"physical"
 weapon_class = &"gun"
 display_name = "Kiana"
-description = "Placeholder stats and moves: not designed yet."
-max_hp = 800
-attack = 1100
+description = "A girl with a pistol and a great sword: a five-hit light, a two-hit heavy that speeds her up and a ten-hit ultimate on one enemy."
+max_hp = 2000
+attack = 300
 defense = 45
 speed = 130
 max_energy = 100
@@ -31,7 +30,6 @@ basic = ExtResource("m1")
 light = ExtResource("m2")
 heavy = ExtResource("m3")
 ultimate = ExtResource("m4")
-assist = ExtResource("m5")
 default_skin = ExtResource("3b")
 skins = Array[ExtResource("2")]([ExtResource("3b"), ExtResource("3c"), ExtResource("3")])
 icon = ExtResource("icon_png")

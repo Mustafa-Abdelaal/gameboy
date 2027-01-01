@@ -14,8 +14,8 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"phainon_basic"
-display_name = "Jab"
-description = "Plain 1-hit basic."
+display_name = "Stride to Deliverance"
+description = "A single cut on one enemy. Earns 1 skill point."
 kind = 0
 skill_point_change = 1
 energy_gain = 24

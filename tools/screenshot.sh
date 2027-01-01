@@ -32,15 +32,29 @@ FRAMES="${3:-10}"
 mkdir -p "$(dirname "$OUT")"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 
+LINUX_OUT="$OUT_ABS"
+# An old picture must not pass for a new one, and Godot can end with exit 0 without writing any.
+check_written() {
+  [[ -s "$LINUX_OUT" ]] && exit "$1"
+  echo "screenshot.sh: FAILED: no picture was written at $LINUX_OUT (exit $1)" >&2
+  exit $(( $1 ? $1 : 1 ))
+}
+
 if [[ $WINDOWED -eq 1 ]]; then
+  # A real window steals the owner's keyboard; an agent has no terminal.
+  if [[ ! ( -t 0 && -t 1 ) && "${OWNER_AT_KEYBOARD:-}" != 1 ]]; then
+    echo "screenshot.sh: REFUSED: --windowed opens a window on the owner's desktop and this is not a real terminal. Drop --windowed (the invisible route). The owner can force it with OWNER_AT_KEYBOARD=1." >&2
+    exit 2
+  fi
   if [[ "${GODOT_BIN:-}" == *.exe ]] && grep -qi microsoft /proc/version 2>/dev/null; then
     OUT_ABS="$(wslpath -w "$OUT_ABS")"
   fi
   ARGS=(-- "--screenshot=$OUT_ABS" "--frames=$FRAMES")
   [[ -n "$SCENE" ]] && ARGS+=("--scene=$SCENE")
   [[ $# -gt 3 ]] && ARGS+=("${@:4}")
+  rm -f "$LINUX_OUT"
   "$ROOT/tools/godot.sh" run "${ARGS[@]}"
-  exit $?
+  check_written $?
 fi
 
 # shellcheck source=tools/lib_capture.sh
@@ -49,5 +63,6 @@ ARGS=(-- "--screenshot=$OUT_ABS" "--frames=$FRAMES")
 [[ -n "$SCENE" ]] && ARGS+=("--scene=$SCENE")
 [[ $# -gt 3 ]] && ARGS+=("${@:4}")
 GAME_ROOT="$("$ROOT/tools/capture_mirror.sh")"  # fast copy of the project (see that script)
+rm -f "$LINUX_OUT"
 capture_run "$GAME_ROOT" "--fixed-fps 30" "${ARGS[@]}"
-exit $?
+check_written $?

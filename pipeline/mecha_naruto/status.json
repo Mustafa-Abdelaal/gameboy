@@ -1,0 +1,63 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2026-12-31 19:44:11",
+      "seconds": 3.1,
+      "outputs": [
+        "pipeline/mecha_naruto/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2026-12-31 20:58:35",
+      "seconds": 4467.1,
+      "outputs": [
+        "pipeline/mecha_naruto/work/inspect.json",
+        "pipeline/mecha_naruto/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2026-12-31 20:58:38",
+      "seconds": 1.4,
+      "outputs": [
+        "pipeline/mecha_naruto/work/mecha_naruto_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2026-12-31 20:58:38",
+      "seconds": 1.5,
+      "outputs": [
+        "pipeline/mecha_naruto/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2026-12-31 21:34:07",
+      "seconds": 2127.7,
+      "outputs": [
+        "pipeline/mecha_naruto/work/mecha_naruto_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 00:20:58",
+      "seconds": 10008.2,
+      "outputs": [
+        "assets/characters/mecha_naruto/mecha_naruto.glb",
+        "assets/characters/mecha_naruto/mecha_naruto.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 00:20:59",
+      "seconds": 10009.6,
+      "outputs": [
+        "assets/characters/mecha_naruto/mecha_naruto_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 01:04:53",
+      "seconds": 2630.6,
+      "outputs": [
+        "assets/characters/mecha_naruto/mecha_naruto_anims.res",
+        "assets/characters/mecha_naruto/mecha_naruto_model.tscn"
+      ]
+    }
+  }
+}

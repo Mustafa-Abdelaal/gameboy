@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_8n1t3"]
+
+[resource]
+script = ExtResource("1_8n1t3")
+id = &"silwolf"
+model_scene = "res://assets/characters/silwolf/silwolf_model.tscn"
+height = 1.384
+hips_height = 0.759
+hip_joint_height = 0.759
+ankle_height = 0.08700000000000001
+leg_length = 0.673
+arm_length = 0.371
+hand_length = 0.113
+shoulder_width = 0.166
+hip_width = 0.115
+torso_length = 0.34900000000000003
+head_height = 0.277
+floor_offset = -0.18
+body_type = &"slim"

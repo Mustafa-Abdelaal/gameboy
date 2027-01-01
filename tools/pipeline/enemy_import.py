@@ -4,8 +4,8 @@
   python3 tools/pipeline/enemy_import.py <id> [<id> ...] [--only model|content]
 
 The enemies are listed in tools/pipeline/enemy_table.json; each export is read from
-/mnt/f/Projects/gameboy/inbox/hsr_enemies_run/<id>/hsr_export. Stats are copied from the enemy named in
-"stats_from" (placeholders); run under tools/heavy.sh (Godot and Blender).
+/mnt/f/Projects/gameboy/inbox/hsr_enemies_run/<id>/hsr_export. Stats come from the entry's own "stats", or are
+copied from the enemy named in "stats_from" (starting numbers, to be tuned); run under tools/heavy.sh (Godot and Blender).
 The steps are those of docs/pipeline/aml-minion03-journey.md.
 """
 import json, os, re, shutil, subprocess, sys
@@ -178,13 +178,14 @@ hits = %d
 script = ExtResource("2")
 id = &"%s"
 display_name = "%s"
-description = "PLACEHOLDER enemy move. Plays the clip %s."
+description = "%s"
 kind = %d
 pick = 1
 impact = %d
 delivery = 0
 effects = Array[ExtResource("1")]([SubResource("eff_0")])
-''' % (mult, hits, mid, name, clip, kind, impact)
+''' % (mult, hits, mid, name,
+       "Hits one hero." if str(hits) == "1" else "Hits one hero %s times." % hits, kind, impact)
 
 
 def content(cid, entry):
@@ -201,7 +202,10 @@ def content(cid, entry):
     for c in skills:
         m = re.search(r'"imported/%s": PackedFloat32Array\(([^)]*)\)' % c, marks_text)
         marks[c] = len(m.group(1).split(",")) if m else 1
-    old = open(os.path.join(ROOT, "content/enemies/%s.tres" % entry["stats_from"])).read()
+    if "stats" in entry:
+        old = "[resource]\n" + "\n".join("%s = %s" % (k, v) for k, v in entry["stats"].items()) + "\n"
+    else:
+        old = open(os.path.join(ROOT, "content/enemies/%s.tres" % entry["stats_from"])).read()
     s1, s2 = skills[0], skills[min(1, len(skills) - 1)]
     s3 = skills[min(2, len(skills) - 1)]
     moves = [("basic", s1, 0, 0.6, 10, 3.0), ("heavy", s2, 2, 1.2, 40, 2.0)]

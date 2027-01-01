@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/himeko_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/himeko_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/himeko_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/himeko_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/himeko_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/himeko_support.tres" id="support"]
+[ext_resource type="Script" path="res://game/content_types/follow_up_attack.gd" id="follow_up_type"]
+[ext_resource type="Script" path="res://game/content_types/kit_trigger.gd" id="trigger_type"]
+[ext_resource type="Resource" path="res://content/moves/himeko_follow_up.tres" id="follow_up_move"]
+
+[sub_resource type="Resource" id="on_break"]
+script = ExtResource("trigger_type")
+event = 6
+by = 2
+points = 1
+
+[sub_resource type="Resource" id="victory_rush"]
+script = ExtResource("follow_up_type")
+id = &"himeko_victory_rush"
+display_name = "Victory Rush"
+description = "Himeko attacks by herself after two broken shields, then after every three more."
+triggers = Array[ExtResource("trigger_type")]([SubResource("on_break")])
+points_start = 1
+points_needed = 3
+move = ExtResource("follow_up_move")
+
+[resource]
+script = ExtResource("script")
+id = &"himeko"
+elements = Array[StringName]([&"fire"])
+combat_class = &"caster"
+combat_type = &"magical"
+tags = Array[StringName]([&"trailblazer"])
+weapon_class = &"sword"
+display_name = "Himeko"
+description = "The navigator who repaired the Astral Express. Coffee in one hand, an orbital cannon in the other: she burns one enemy with her saw, or all of them from the sky."
+max_hp = 880
+attack = 150
+defense = 50
+speed = 101
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+support_skill = ExtResource("support")
+follow_ups = Array[ExtResource("follow_up_type")]([SubResource("victory_rush")])
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

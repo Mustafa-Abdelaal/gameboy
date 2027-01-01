@@ -20,6 +20,10 @@ static var auto := false
 ## The permanent profile (see get_profile) and the difficulty chosen for the squad pick screen.
 static var profile: MetaProfile
 static var pending_difficulty: StringName = &"short"
+## The reward node whose item shop was opened, so its Continue button no longer asks. -1 = none.
+static var shop_seen_node := -1
+## Why the saved run was just dropped, until a screen has shown it.
+static var load_message := ""
 
 
 ## The permanent profile, loaded from its file on first use. Under the smoke test it is a fresh
@@ -46,6 +50,7 @@ static func is_demo() -> bool:
 
 static func clear() -> void:
 	state = null
+	shop_seen_node = -1
 
 
 ## `squad_ids`: the starting heroes chosen on the squad pick screen (empty = random from the roster).
@@ -60,6 +65,7 @@ static func start(difficulty_id: StringName, squad_ids: Array = []) -> void:
 			heroes.append(character)
 	state = RunState.new(config, registry.balance(), roster, registry.upgrades(), difficulty_id, randi(), heroes)
 	state.ended.connect(_on_run_ended)
+	shop_seen_node = -1
 	if auto:  # smoke test: a stronger start so it gets past a few fights
 		state.gold = 500  # tune-ok
 		for hero in state.owned:
@@ -74,14 +80,29 @@ static func save() -> void:
 
 ## Loads the saved run into `state`. False (and the save is dropped) when it cannot be restored.
 static func resume() -> bool:
+	shop_seen_node = -1
 	var data := SaveStore.load_run()
 	state = RunState.from_dict(data, Content.registry) if not data.is_empty() else null
 	if state == null:
-		push_warning("Run save could not be restored (missing content or damaged file); discarded.")
+		var why := RunState.load_error if not data.is_empty() else "the file is damaged"
+		load_message = "Your saved run could not be loaded (%s), so it was removed and you need to start a new one." % why
+		push_warning("Run save could not be restored (%s); discarded." % why)
 		SaveStore.delete_run()
+		var tree := Engine.get_main_loop() as SceneTree
+		if not tree.scene_changed.is_connected(show_load_message):  # the menu loads again next
+			tree.scene_changed.connect(show_load_message, CONNECT_ONE_SHOT)
 		return false
 	state.ended.connect(_on_run_ended)
 	return true
+
+
+## Says why the save was dropped, on `screen` (default: the screen just landed on).
+static func show_load_message(screen: Node = null) -> void:
+	if screen == null:
+		screen = (Engine.get_main_loop() as SceneTree).current_scene
+	if screen != null and not load_message.is_empty():
+		ChoiceBox.ask(screen, load_message, ["OK"])
+		load_message = ""
 
 
 ## At the moment a run ends, whichever screen is up: its save goes (so it is never offered as Continue,

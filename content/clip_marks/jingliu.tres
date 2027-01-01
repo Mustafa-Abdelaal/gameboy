@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1_e4bmm"]
+
+[resource]
+script = ExtResource("1_e4bmm")
+id = &"jingliu"
+character_id = &"jingliu"
+marks = {
+"imported/Ani_MazeAttack01": PackedFloat32Array(0.217),
+"imported/Ani_MazeSkill01": PackedFloat32Array(1.667),
+"imported/Ani_Skill01": PackedFloat32Array(0.4),
+"imported/Ani_Skill02": PackedFloat32Array(0.55, 1.067, 1.7)
+}
+extra_hit_gap = 0.12

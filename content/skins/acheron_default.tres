@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/acheron_weapon/acheron_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/acheron_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/acheron_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="style"]
+[ext_resource type="Texture2D" path="res://assets/icons/acheron.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -13,6 +15,9 @@ id = &"acheron_default"
 display_name = "Acheron (Default)"
 model_scene = ExtResource("m")
 tint_model = false
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.36, 0.51, 0.18, 0.18)
+effect_style = ExtResource("style")
 anim_idle = &"imported/Ani_StandBy"
 anim_attack = &"imported/Ani_Skill01"
 moments = {
@@ -30,7 +35,6 @@ move_anims = {
 &"acheron_basic": [&"imported/Ani_Skill01"],
 &"acheron_light": [&"imported/Ani_MazeAttack01"],
 &"acheron_heavy": [&"imported/Ani_Skill02"],
-&"acheron_assist": [&"imported/Ani_MazeSkill01"],
 &"acheron_signature": [&"imported/Ani_Skill02"],
 &"acheron_support": [&"imported/Ani_Skill01_Ready"],
 &"acheron_ultimate": [&"imported/Ani_Skill03"]
@@ -49,3 +53,29 @@ toon_preset = ExtResource("toon")
 anim_ultimate = &"imported/Ani_Skill03"
 anim_hit = &"imported/Ani_Hit_L"
 anim_defeat = &"imported/Ani_Die"
+move_swing_sounds = {
+&"acheron_basic": &"acheron_basic_swing",
+&"acheron_light": &"acheron_basic_swing",
+&"acheron_heavy": &"acheron_heavy_swing",
+&"acheron_ultimate": &"acheron_ult_cast"
+}
+move_hit_sounds = {
+&"acheron_basic": &"acheron_basic_hit",
+&"acheron_light": &"acheron_basic_hit",
+&"acheron_heavy": &"acheron_ult_hit",
+&"acheron_ultimate": &"acheron_ult_hit"
+}
+defeat_sound = &"acheron_vo_die"
+move_voice_sounds = {
+&"acheron_basic": &"acheron_vo_attack",
+&"acheron_light": &"acheron_vo_light",
+&"acheron_heavy": &"acheron_vo_heavy",
+&"acheron_ultimate": &"acheron_vo_ult"
+}
+hurt_sound = &"acheron_vo_hurt"
+hurt_heavy_sound = &"acheron_vo_hurt_heavy"
+moment_voice_sounds = {
+&"turn_start": &"acheron_vo_turn_start",
+&"ultimate_ready": &"acheron_vo_ultimate_ready",
+&"battle_won": &"acheron_vo_battle_won"
+}

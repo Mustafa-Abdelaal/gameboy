@@ -36,7 +36,8 @@ func test_costs_are_written_in_words() -> void:
 			PackedStringArray(["Basic", "Poke", "+1 point"]),
 			PackedStringArray(["Light", "Slash", "-1 point"]),
 			PackedStringArray(["Heavy", "Cleave", "-2 points"]),
-			PackedStringArray(["Ultimate", "Doom", "120 energy"])])
+			PackedStringArray(["Ultimate", "Doom", "120 energy"]),
+			PackedStringArray(["Back row", HeroInfo.BACK_ROW_TEXT, ""])])
 
 
 func test_an_empty_move_slot_says_what_unlocks_it() -> void:

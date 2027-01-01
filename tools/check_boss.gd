@@ -46,10 +46,10 @@ func _plain(id: StringName) -> EnemyData:
 
 ## A boss with one telegraphed move and nothing else. `share` = break threshold.
 func _boss(share: float) -> EnemyData:
-	var e := _plain(&"hollow_tyrant")
-	var drown := registry.move(&"hollow_tyrant_drown")
+	var e := _plain(&"time_eater")
+	var stop := registry.move(&"time_eater_stop")
 	var entry := EnemyMoveEntry.new()
-	entry.move = drown
+	entry.move = stop
 	entry.weight = 1.0
 	entry.telegraphed = true
 	entry.break_threshold = share
@@ -62,8 +62,8 @@ func _boss(share: float) -> EnemyData:
 
 
 func _sim(hero_attack: int, share: float, with_back := false, seed_value := 5) -> BattleSim:
-	var party: Array = [_hero(&"ashbrand", hero_attack), _hero(&"tamsin", hero_attack)]
-	var back: Array = [_hero(&"liora", hero_attack)] if with_back else []
+	var party: Array = [_hero(&"saber", hero_attack), _hero(&"welt", hero_attack)]
+	var back: Array = [_hero(&"archer", hero_attack)] if with_back else []
 	return BattleSim.new(party, [_boss(share)], registry.balance(), seed_value, back)
 
 
@@ -104,10 +104,20 @@ func _has(events: Array[BattleEvent], type: BattleEvent.Type) -> bool:
 
 
 
-## Real boss, a bot squad: phases fire in order, once each, with summons; a telegraph shows up.
+## The Time Eater whose first new phase also calls in two enemies: no shipped boss summons any today.
+func _summoner() -> EnemyData:
+	var e := _plain(&"time_eater")
+	var caller := e.phases[0].duplicate() as BossPhase
+	caller.summons = [registry.enemy(&"aml_minion02")] as Array[EnemyData]
+	caller.summon_count = 2
+	e.phases = [caller, e.phases[1]] as Array[BossPhase]
+	return e
+
+
+## A boss with its real phases, a bot squad: phases fire in order, once each, with summons; a telegraph shows up.
 func _check_phases_in_order() -> void:
-	var boss_data := _plain(&"hollow_tyrant")
-	var party: Array = [_hero(&"ashbrand", 300), _hero(&"tamsin", 300), _hero(&"brann", 300)]
+	var boss_data := _summoner()
+	var party: Array = [_hero(&"saber", 300), _hero(&"welt", 300), _hero(&"mydei", 300)]
 	var telegraphs := 0
 	var phases := []
 	var entered := 0
@@ -144,8 +154,8 @@ func _describe(sim: BattleSim) -> String:
 
 ## One big drop skips past both thresholds: both phases start, in order, after the same action.
 func _check_double_threshold() -> void:
-	var boss_data := registry.enemy(&"hollow_tyrant")
-	var sim := BattleSim.new([_hero(&"ashbrand", 1), _hero(&"tamsin", 1)], [boss_data], registry.balance(), 2)
+	var boss_data := registry.enemy(&"time_eater")
+	var sim := BattleSim.new([_hero(&"saber", 1), _hero(&"welt", 1)], [boss_data], registry.balance(), 2)
 	var boss := sim.enemies[0]
 	boss.hp = boss.max_hp * 30 / 100
 	var attack_before := boss.attack
@@ -198,7 +208,7 @@ func _check_fired_hits_marked() -> void:
 		return
 	var events := _until_boss_acts(sim)
 	var used := _boss_acts(events, boss)
-	_expect(used != null and used.move.id == &"hollow_tyrant_drown", "the telegraphed attack did not fire")
+	_expect(used != null and used.move.id == &"time_eater_stop", "the telegraphed attack did not fire")
 	var hit := false
 	for ev in events:
 		if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.source == boss and ev.target == tele.target:
@@ -292,8 +302,8 @@ func _follow_sim(per_break: int, front_attack := 100000, back_attack := 0, seed_
 	var bal := registry.balance().duplicate() as BalanceConfig
 	bal.follow_up_turns_per_break = per_break
 	bal.follow_up_chain_limit = 1
-	var party: Array = [_hero(&"tamsin", front_attack), _hero(&"brann", front_attack)]
-	var back: Array = [_hero(&"ashbrand", back_attack)] if back_attack > 0 else []
+	var party: Array = [_hero(&"welt", front_attack), _hero(&"mydei", front_attack)]
+	var back: Array = [_hero(&"saber", back_attack)] if back_attack > 0 else []
 	return BattleSim.new(party, [_boss(0.0005)], bal, seed_value, back)
 
 
@@ -305,7 +315,7 @@ func _turn_order(events: Array[BattleEvent]) -> Array:
 	return order
 
 
-## Follow-up turn on a break (docs/adr/0006): once, timeline unchanged, none from an assist, 0 = off, deterministic.
+## Follow-up turn on a break (docs/adr/0006): once, timeline unchanged, none from a back-row hero, 0 = off, deterministic.
 func _check_follow_up() -> void:
 	var on := _follow_sim(1)
 	var off := _follow_sim(0)
@@ -346,13 +356,13 @@ func _check_follow_up() -> void:
 	_expect(order_on.size() > 4 and order_off.size() > 4, "follow-up check: too few turns played")
 	if order_on.size() > 4 and order_off.size() > 4:
 		_expect(order_on.slice(skip, skip + 4) == order_off.slice(0, 4), "the timeline changed after the follow-up turn: %s vs %s" % [order_on, order_off])
-	# Break by an assist (back row): nobody gets a follow-up.
-	var assist := _follow_sim(1, 1, 100000)
-	var assist_events := _play_until(assist, func(e: Array[BattleEvent]) -> bool: return _has(e, BattleEvent.Type.BOSS_BREAK))
-	var broke := _first(assist_events, BattleEvent.Type.BOSS_BREAK)
-	_expect(broke != null, "follow-up check: the assist never broke the charge")
+	# Break by a back-row hero: nobody gets the extra turn.
+	var from_behind := _follow_sim(1, 1, 100000)
+	var behind_events := _play_until(from_behind, func(e: Array[BattleEvent]) -> bool: return _has(e, BattleEvent.Type.BOSS_BREAK))
+	var broke := _first(behind_events, BattleEvent.Type.BOSS_BREAK)
+	_expect(broke != null, "follow-up check: the back-row hero never broke the charge")
 	if broke != null:
-		_expect(not _has(assist_events, BattleEvent.Type.FOLLOW_UP_TURN), "an assist break gave a follow-up turn")
+		_expect(not _has(behind_events, BattleEvent.Type.FOLLOW_UP_TURN), "a back-row break gave a follow-up turn")
 	# Same seed, same fight.
 	var a := _describe(_follow_sim(1, 100000, 0, 9))
 	var b := _describe(_follow_sim(1, 100000, 0, 9))

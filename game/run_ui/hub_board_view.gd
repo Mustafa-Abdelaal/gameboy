@@ -330,7 +330,7 @@ func _make_tag(hero: OwnedHero) -> PanelContainer:
 	box.add_child(row)
 	row.add_child(_tag_text(HubCard.pips(hero.rank, _state.config.max_rank), _cfg.gold_color))
 	if hero.weapon != null:
-		row.add_child(picture(str(hero.weapon.data.weapon_class), _cfg.tag_icon_size, Color.WHITE))
+		row.add_child(WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size))
 	if can_merge(_state, hero):
 		row.add_child(picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color))
 	return tag

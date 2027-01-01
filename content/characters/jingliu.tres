@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/jingliu_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/jingliu_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/jingliu_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/jingliu_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/jingliu_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/jingliu_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"jingliu"
+elements = Array[StringName]([&"ice"])
+combat_class = &"saber"
+combat_type = &"physical"
+tags = Array[StringName]([&"swordsman"])
+weapon_class = &"sword"
+display_name = "Jingliu"
+description = "The fallen sword champion of the Xianzhou Luofu. Ice-cold, moonlit sword work: quick cuts, one huge slash and a moon that falls on every enemy."
+max_hp = 880
+attack = 150
+defense = 50
+speed = 99
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

@@ -14,7 +14,7 @@ const EPS := 0.0001
 func before_test() -> void:
 	SaveStore.path_override = SAVE
 	SaveStore._flashes.clear()
-	RunSetup.rehearse_hero = &"ashbrand"
+	RunSetup.rehearse_hero = &"raiden_mei"  # her ultimate brings no light of its own
 	FlashLimiter.reset_for_test()
 
 

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatChangeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stat_change_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"train_trickshot"
+display_name = "Pocket Trickshot"
+short_label = "TRICK"
+pop_text = "Pocket Trickshot"
+target = 3
+timing = 1
+good = true
+duration = 3
+max_stacks = 0
+needs_damage = false
+stat = 0
+share = 0.1

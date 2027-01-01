@@ -34,15 +34,15 @@ extends RefCounted
 ## SUPPORT_CHARGED       source = supporter, amount = charge gained, value = its charge now. Right after the
 ##                       move that charged it (before any SUPPORT_FIRED). Never sent for permanent supporters.
 ## SUPPORT_FIRED         source = supporter, move = its support skill, amount = charge before spending,
-##                       value = charge after spending one bar, targets = who it affects (empty = no valid
-##                       target, the fire was skipped but the charge was spent). When targets is not empty,
-##                       a normal ACTION_USED (source = supporter) and the usual damage/heal events follow.
+##                       value = charge after spending one bar, targets = who it affects (never empty: with
+##                       nobody to use it on the bar stays full and there is no event). A normal ACTION_USED
+##                       (source = supporter) and the usual damage/heal events follow.
 ##                       Several in a row when the charge covers several bars.
 ## BOSS_PHASE_STARTED    source = boss, amount = index in EnemyData.phases (0 = first phase after the opening),
 ##                       value = hp_threshold percent, phase = the BossPhase (read its stat multipliers, summons,
 ##                       heal_share, shield). Then, in this order, the effects: ENEMY_ENTERED per summon (one each, like a wave),
 ##                       HEALED, STATUS_APPLIED (the shield; both have move = null). Stats and the move set have already changed.
-## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero, move = the big attack, amount = damage
+## BOSS_TELEGRAPH        source = boss, target = the marked front-row hero (null when it hits everyone), move = the big attack, amount = damage
 ##                       that breaks it (HP), value = boss turns until it fires. The boss does nothing else that turn.
 ##                       Sent again with the new target when the marked hero is defeated.
 ## BOSS_BREAK            source = boss, move, amount = damage dealt since the telegraph, value = the break threshold (HP).
@@ -55,6 +55,10 @@ extends RefCounted
 ## LAYERS_BROKEN         target = enemy. Right after the LAYER_LOST of the last layer; its next turn is pushed back
 ## LAYERS_REFILLED       target = enemy, amount = layers it has again. Right after the TURN_STARTED of its delayed turn
 ## TRANSFORMED           source and target = the hero that changed to its changed moves, move = the move that did it
+## FOLLOW_UP_ATTACK      source = the hero whose follow-up attack fires, move, target = the enemy it picked (null when the move
+##                       needs no pick), targets = everyone it affects. A normal ACTION_USED and its hits follow.
+## FOLLOW_UP_POINTS      source = the hero, move = the follow-up's move, amount = change (negative when it fires),
+##                       value = its points now
 ## TURN_SKIPPED has amount 1 when the unit was stunned, else 0.
 ## A telegraphed attack that fires is a normal ACTION_USED (source = boss) with the usual damage events;
 ## one that finds no target (marked hero swapped out) is a TURN_SKIPPED.
@@ -89,6 +93,8 @@ enum Type {
 	LAYERS_BROKEN,
 	LAYERS_REFILLED,
 	TRANSFORMED,
+	FOLLOW_UP_ATTACK,
+	FOLLOW_UP_POINTS,
 }
 
 var type: Type
@@ -142,7 +148,7 @@ func describe() -> String:
 		Type.DAMAGE_DEALT, Type.HEALED, Type.SKILL_POINTS_CHANGED, Type.ENERGY_CHANGED, \
 		Type.DOT_TICK, Type.SHIELD_ABSORBED, Type.STATUS_APPLIED, Type.SUPPORT_CHARGED, Type.SUPPORT_FIRED, \
 			Type.BOSS_PHASE_STARTED, Type.BOSS_TELEGRAPH, Type.BOSS_BREAK, Type.STATUS_CLEANSED, Type.LAYER_LOST, \
-			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED:
+			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED, Type.FOLLOW_UP_POINTS:
 			parts.append("amount=%d value=%d hit=%d" % [amount, value, hit_index])
 	if status != null:
 		parts.append("status=" + status.display_name())

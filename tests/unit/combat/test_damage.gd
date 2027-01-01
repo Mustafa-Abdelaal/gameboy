@@ -74,8 +74,8 @@ func test_minimum_damage_applies() -> void:
 
 func test_tweak_hero_attack_in_data_raises_damage() -> void:
 	# The owner's workflow: change a number in the data, no code change.
-	var shipped: CharacterData = load("res://content/characters/ashbrand.tres")
-	var foe: EnemyData = load("res://content/enemies/mire_gnawer.tres")
+	var shipped: CharacterData = load("res://content/characters/saber.tres")
+	var foe: EnemyData = load("res://content/enemies/automaton_grizzly.tres")  # slower than Saber, so she acts first, and nothing cuts the damage
 	var b := F.balance()
 	var before := _first_hit(shipped, foe, b).amount
 	var tweaked := shipped.duplicate() as CharacterData
@@ -138,6 +138,16 @@ func test_taking_a_hit_gives_energy() -> void:
 	var energy := F.events_of(events, BattleEvent.Type.ENERGY_CHANGED)
 	assert_int(energy.size()).is_equal(1)
 	assert_object(energy[0].target).is_same(sim.party[0])
+
+
+func test_every_hit_taken_gives_energy() -> void:
+	var b := F.balance()
+	var foe := F.enemy(&"e", 5000, 100, 100, 200)
+	(foe.moves[0].move.effects[0] as DamageEffect).hits = 5
+	var sim := BattleSim.new([F.hero(&"h", 5000, 10, 50, 50)], [foe], b, 1)
+	var events := sim.run_enemy_turn()
+	assert_int(F.events_of(events, BattleEvent.Type.ENERGY_CHANGED).size()).is_equal(5)
+	assert_int(sim.party[0].energy).is_equal(5 * b.energy_on_hit_taken)
 
 
 func test_per_hit_minimum_zero_flat_cut_and_one_event_per_hit() -> void:

@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/archer_ultimate.tres" id="tl_ult"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate.tres" id="ult_cam"]
 [ext_resource type="Resource" path="res://content/presentation/camera/tracks/archer_ultimate_stance.tres" id="stance_cam"]
+[ext_resource type="Resource" path="res://content/presentation/camera/tracks/hsr/archer_passiveskill.tres" id="throw_cam"]
 [ext_resource type="Resource" path="res://content/presentation/archer_fx_palette.tres" id="fx_palette"]
 [ext_resource type="Resource" path="res://content/presentation/archer_splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/traced/archer_twin_blades.tres" id="blades"]
@@ -57,10 +58,9 @@ ready_poses = {
 }
 move_anims = {
 &"archer_basic": [&"imported/Ani_Skill01"],
-&"archer_light": [&"imported/Ani_Skill01"],
+&"archer_light": [&"imported/Ani_PassiveSkill"],
 &"archer_heavy": [&"custom/Archer_Heavy_Shot"],
 &"archer_ultimate": [&"imported/Ani_Skill03_Full"],
-&"archer_assist": [&"imported/Ani_MazeSkill01"],
 &"archer_signature": [&"imported/Ani_Skill02"],
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
 }
@@ -87,7 +87,8 @@ move_effect_styles = {
 }
 clip_cameras = {
 &"imported/Ani_Skill03_Ready": ExtResource("stance_cam"),
-&"imported/Ani_Skill03_Full": ExtResource("ult_cam")
+&"imported/Ani_Skill03_Full": ExtResource("ult_cam"),
+&"imported/Ani_PassiveSkill": ExtResource("throw_cam")
 }
 clip_ends = {
 &"imported/Ani_Skill03_Full": 7.6

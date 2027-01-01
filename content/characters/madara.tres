@@ -7,7 +7,6 @@
 [ext_resource type="Resource" path="res://content/moves/madara_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/madara_heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/madara_ultimate.tres" id="ultimate"]
-[ext_resource type="Resource" path="res://content/moves/madara_assist.tres" id="assist"]
 [ext_resource type="Resource" path="res://content/moves/madara_support.tres" id="support"]
 
 [resource]
@@ -19,7 +18,7 @@ combat_type = &"magical"
 tags = Array[StringName]([&"ninja"])
 weapon_class = &"sword"
 display_name = "Madara"
-description = "An Uchiha with a war fan: an effortless sweep, three bursts of fire over every enemy, a four-armed ember guardian and two falling meteors."
+description = "An Uchiha with a war fan: an effortless sweep, four bursts of fire over every enemy, a four-armed ember guardian and two falling meteors."
 max_hp = 900
 attack = 150
 defense = 55
@@ -29,7 +28,6 @@ basic = ExtResource("basic")
 light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
-assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

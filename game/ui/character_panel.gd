@@ -58,7 +58,7 @@ func show_hero(hero: CharacterData) -> void:
 			["Speed", hero.speed], ["Energy", hero.max_energy]]:
 		_add_stat(stat[0], str(stat[1]))
 	_add_move_sets(hero)
-	_add_move("Assist (back row)", hero.assist)
+	_add_row(_symbol("Back row", null), "Back row", HeroInfo.BACK_ROW_DETAILS, "", [])
 	if hero.support_skill != null:
 		_add_move("Support", hero.support_skill, SupportText.describe(hero.support_skill))
 	var weapon := GalleryLogic.signature_weapon(hero.id)
@@ -85,7 +85,7 @@ func show_weapon(weapon: WeaponData) -> void:
 		if stat[1] != 0:
 			_add_stat(stat[0], "%+d" % stat[1])
 	_stats.visible = _stats.get_child_count() > 0
-	_add_heading("Normal effect (%s-class heroes only)" % WeaponText.class_label(weapon.weapon_class))
+	_add_heading("Normal effect (%s-class heroes only)" % WeaponText.group_label(weapon.weapon_class))
 	_add_text(_moves, WeaponText.effects(weapon), _config.name_font_size, UiStyle.get_style().text_main)
 	var sig := WeaponText.signature(weapon)
 	if not sig.is_empty():
