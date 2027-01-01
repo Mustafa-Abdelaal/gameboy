@@ -307,10 +307,11 @@ Godot on it), each with a report file the next shift reads first:
 | Folder | What | Report file in that folder | Before it joins |
 |---|---|---|---|
 | `helper-6` | All ten small screen bugs from the screens audit, one commit each: Back from a full squad goes to the hero grid; a refused move says why ("Not enough skill points", "This move is still locked"); no "+0" heal; "Pick 2 more" when a run is started too early; item shop sounds | `reports/HANDBACK_screen_bugs.txt` | the two test commands in it, then the Godot data check |
-| `helper-6` | A sentence for every status (commit `8348d4eb`) | `reports/HANDBACK_status_text.txt`, review in `reports/REVIEW_status_text.txt` | the Godot data check |
+| `helper-6` | A sentence for every status (commit `8348d4eb`) | `reports/HANDBACK_status_text.txt`; Opus review in `reports/REVIEW_status_text.txt`: all 56 sentences are true to the rules | the Godot data check |
 | `helper-8` | Shared effects for enemies: the switch in the three enemy timelines and a colour set for ten enemies (commit `acd790fd`) | `reports/HANDBACK_enemy_effects.txt` | `tools/test.sh res://tests/unit/battle/test_weight_recipes.gd`, then a look |
 | `helper-8` | Sound wiring, seven commits: Acheron's and Kafka's ultimate lines start once; one swing on Phainon's heavy, two on Dio's, Gintoki's doubles gone; Jotaro's light and heavy hit with his own punch sounds; Silver Wolf's ultimate hit; Kenshiro's mouth timings. Archer's unplayed lines are left for you to approve (the one-line fix is in the report) | `reports/HANDBACK_sound_wiring.txt` | the Godot data check, then listen (its list of nine things) |
-| `helper-15`, `helper-10` | The effects and data fixes of section 2c | reviews in `helper-15/reports/REVIEW_effects_on.txt` and `helper-10/reports/REVIEW_data_fixes.txt` (written at the very end; they may be incomplete) | a look |
+| `helper-15` | The shared effects for 24 more moves (section 2c) | Opus review in `reports/REVIEW_effects_on.txt`: no fault in the branch | a look. It and the enemy effects in `helper-8` both change the same list (`SHEETS` in `tests/unit/battle/test_weight_recipes.gd`): whichever joins second keeps both sides' names |
+| `helper-10` | The data fixes of section 2c | Opus review in `reports/REVIEW_data_fixes.txt`: **fix two things first**. (1) Kenshiro's "You are already dead" now cuts his own shout off after half a second, because the game has one voice player; the review gives the fix (start the shout 1.26 seconds before the hit, from the timeline). (2) Two tests fail until `kenshiro_ultimate` is added to that same `SHEETS` list. The hit times and shorter tails were found correct | the two fixes, then a look |
 
 The main folder itself is clean and pushed.
 
