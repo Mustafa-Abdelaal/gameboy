@@ -74,6 +74,24 @@ lines = {
 "shirou_ikuzo": "Here I come."
 }
 
+[sub_resource type="Resource" id="moment_shirou_battle_start"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_battle_start"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_chant_3": "Undefeated through countless battlefields."
+}
+
+[sub_resource type="Resource" id="moment_shirou_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"shirou_vo_ultimate_ready"
+speaker = "Shirou"
+color = Color(0.93, 0.5, 0.25, 1)
+lines = {
+"shirou_chant_2": "My blood is iron, my heart is glass."
+}
+
 [sub_resource type="Resource" id="moment_shirou_battle_won"]
 script = ExtResource("2_ent")
 key = &"shirou_vo_battle_won"
@@ -87,4 +105,4 @@ lines = {
 [resource]
 script = ExtResource("1_map")
 id = &"shirou"
-entries = Array[ExtResource("2_ent")]([SubResource("shirou_effort"), SubResource("vo_shirou_heavy"), SubResource("vo_shirou_trace_on"), SubResource("vo_shirou_ult"), SubResource("vo_shirou_hurt"), SubResource("vo_shirou_hurt_heavy"), SubResource("vo_shirou_die"), SubResource("moment_shirou_turn_start"), SubResource("moment_shirou_battle_won")])
+entries = Array[ExtResource("2_ent")]([SubResource("shirou_effort"), SubResource("vo_shirou_heavy"), SubResource("vo_shirou_trace_on"), SubResource("vo_shirou_ult"), SubResource("vo_shirou_hurt"), SubResource("vo_shirou_hurt_heavy"), SubResource("vo_shirou_die"), SubResource("moment_shirou_turn_start"), SubResource("moment_shirou_battle_start"), SubResource("moment_shirou_ultimate_ready"), SubResource("moment_shirou_battle_won")])

@@ -39,6 +39,10 @@ move_hit_sounds = {
 hurt_sound = &"raiden_mei_vo_hurt"
 hurt_heavy_sound = &"raiden_mei_vo_hurt_heavy"
 defeat_sound = &"raiden_mei_vo_die"
+move_voice_sounds = {
+&"raiden_mei_heavy": &"raiden_mei_vo_heavy",
+&"raiden_mei_ultimate": &"raiden_mei_vo_ult"
+}
 moment_voice_sounds = {
 &"battle_start": &"raiden_mei_vo_battle_start",
 &"battle_won": &"raiden_mei_vo_battle_won",

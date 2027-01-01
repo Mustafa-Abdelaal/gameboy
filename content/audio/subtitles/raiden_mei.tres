@@ -48,30 +48,14 @@ lines = {
 "raiden_mei_vo_heavy": "Cut in two with one stroke!"
 }
 
-[sub_resource type="Resource" id="raiden_mei_vo_ult_wind"]
+[sub_resource type="Resource" id="raiden_mei_vo_ult"]
 script = ExtResource("2_ent")
-key = &"raiden_mei_vo_ult_wind"
+key = &"raiden_mei_vo_ult"
 speaker = "Raiden Mei"
 color = Color(0.72, 0.5, 1, 1)
 lines = {
-"raiden_mei_vo_ult_wind": "Strong wind, obey me."
-}
-
-[sub_resource type="Resource" id="raiden_mei_vo_ult_kurikara"]
-script = ExtResource("2_ent")
-key = &"raiden_mei_vo_ult_kurikara"
-speaker = "Raiden Mei"
-color = Color(0.72, 0.5, 1, 1)
-lines = {
-"raiden_mei_vo_ult_kurikara": "Roar, Kurikara."
-}
-
-[sub_resource type="Resource" id="raiden_mei_vo_ult_chidori"]
-script = ExtResource("2_ent")
-key = &"raiden_mei_vo_ult_chidori"
-speaker = "Raiden Mei"
-color = Color(0.72, 0.5, 1, 1)
-lines = {
+"raiden_mei_vo_ult_kurikara": "Roar, Kurikara.",
+"raiden_mei_vo_ult_wind": "Strong wind, obey me.",
 "raiden_mei_vo_ult_chidori": "Chidori, draw!"
 }
 
@@ -141,4 +125,4 @@ lines = {
 [resource]
 script = ExtResource("1_map")
 id = &"raiden_mei"
-entries = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_turn_start_2"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult_wind"), SubResource("raiden_mei_vo_ult_kurikara"), SubResource("raiden_mei_vo_ult_chidori"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_idle_sunlight"), SubResource("raiden_mei_vo_hurt"), SubResource("raiden_mei_vo_hurt_heavy"), SubResource("raiden_mei_vo_die")])
+entries = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_turn_start_2"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_idle_sunlight"), SubResource("raiden_mei_vo_hurt"), SubResource("raiden_mei_vo_hurt_heavy"), SubResource("raiden_mei_vo_die")])
