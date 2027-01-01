@@ -17,6 +17,23 @@ Nothing yet.
   88 to 97 tonight, so it would have held everything), and one line makes the guard recognise a work folder that lives on the fast
   disk. The script's 27 tests pass. Not run: a real Godot job through the new copy before the join (jobs started after 19:22 use it).
 
+- **A one-page demo guide (joined 19:34):** `docs/morning/2027-01-01-demo-guide.md`: how to start, a 10-minute route, what to steer
+  around. It found that hidden heroes (Silver Wolf, Train) are not offered in a run; only the team screen under Battle lists them.
+- **The lost bone maps are back and saved in git (joined 19:41).** A bone map says which bone of a skeleton is the hip, the knee and
+  so on. 35 maps now live in `pipeline/<hero>/bonemaps/`, and `python3 -I tools/pipeline/check_bonemaps.py` checks them (0 problems
+  on main). Not fixed: the movement files themselves (`.glb` under `reports/port_pack/`) are gone for 21 entries, so copying those
+  movements in again still stops with an error; and `tools/anim/port_pack.py` was changed to write new maps to the saved folder
+  without being run.
+
+## 2a. The full check of main: stopped at 19:55, to run alone at the end
+
+Started 18:54. Passed: import, every script loads, the Godot data check, the run check, the boss check, the roster check, no
+gameplay numbers in code. The test step then crawled: in 27 minutes its two halves finished about three test files, and the only two
+failures were time-outs in `tests/integration/test_battle_end_screens.gd` ("the battle never reached its end screen" after 7 minutes).
+The cause was the PC, not the game: the two Windows Godot programs held 8.4 GB and Linux 10.3 GB on a 16 GB machine, Windows had
+664 MB free, and seven helper jobs waited in line behind it. I stopped it to let the helpers work. It runs again alone, on the final
+main, when the helpers are done.
+
 ## 2b. Read and found clean
 
 - **Today's unchecked run and menu changes (Opus, reading only, back 19:12): nothing found.** The reviewer walked the player's path
