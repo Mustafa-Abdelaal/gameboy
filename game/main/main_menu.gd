@@ -391,8 +391,7 @@ func _on_run_pressed() -> void:
 		var choice := index - 1 if saved else index  # 0 = start now, 1 = choose
 		if index < 0 or choice < 0:
 			return
-		if saved:
-			SaveStore.delete_run()
+		# The old save stays: the new run's first save (at the hub) writes over it.
 		if choice == 0:
 			_quick_run()
 		else:
