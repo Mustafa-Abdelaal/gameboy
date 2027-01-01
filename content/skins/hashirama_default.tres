@@ -6,11 +6,13 @@
 [ext_resource type="Resource" path="res://content/presentation/hashirama_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/hashirama_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/hashirama_default.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
 id = &"hashirama_default"
 display_name = "Hashirama (Default)"
+effect_style = ExtResource("hit_slam_mud")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

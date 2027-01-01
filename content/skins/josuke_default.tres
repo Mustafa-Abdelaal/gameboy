@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/josuke_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/josuke_heavy.tres" id="tl_heavy"]
 [ext_resource type="Texture2D" path="res://assets/icons/josuke.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
@@ -16,6 +17,7 @@ id = &"josuke_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.34, 0.37, 0.32, 0.38)
 display_name = "Josuke (Default)"
+effect_style = ExtResource("hit_slam_mud")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

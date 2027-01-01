@@ -5,11 +5,13 @@
 [ext_resource type="Resource" path="res://content/skins/sonic_default.tres" id="base"]
 [ext_resource type="Resource" path="res://content/presentation/toon/sonic_supershadow_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/sonic_supershadow.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
 id = &"sonic_supershadow"
 display_name = "Super Shadow"
+effect_style = ExtResource("hit_slam_stone")
 base = ExtResource("base")
 model_scene = ExtResource("m")
 tint_model = false

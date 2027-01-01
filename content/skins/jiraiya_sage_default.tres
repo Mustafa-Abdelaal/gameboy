@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://content/presentation/jiraiya_sage_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jiraiya_sage_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/jiraiya_sage.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
@@ -13,6 +14,7 @@ id = &"jiraiya_sage_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.42, 0.57, 0.18, 0.17)
 display_name = "Jiraiya Sage (Default)"
+effect_style = ExtResource("hit_slam_mud")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
