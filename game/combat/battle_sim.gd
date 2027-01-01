@@ -854,7 +854,8 @@ func _apply_support_buffs() -> void:
 
 
 ## After a front-row or back-row move: every charging supporter gains charge from what
-## the move did (events from `first_event` on), then fires once per full bar.
+## the move did (events from `first_event` on), then fires once per full bar. With nobody to use the skill on
+## the bar stays full, and fires after the next move that leaves somebody.
 func _charge_supporters(actor: Combatant, move: MoveData, events: Array[BattleEvent], first_event: int) -> void:
 	var hits := 0
 	var damage := 0
@@ -887,21 +888,19 @@ func _charge_supporters(actor: Combatant, move: MoveData, events: Array[BattleEv
 			MoveData.ChargeSource.ENEMIES_DEFEATED:
 				count = defeated
 		var gain := count * skill.charge_per_event
-		if gain <= 0:
-			continue
-		supporter.charge += gain
-		var charged := BattleEvent.new(BattleEvent.Type.SUPPORT_CHARGED)
-		charged.source = supporter
-		charged.move = skill
-		charged.amount = gain
-		charged.value = supporter.charge
-		events.append(charged)
-		while supporter.charge >= skill.charge_needed:
+		if gain > 0:
+			supporter.charge += gain
+			var charged := BattleEvent.new(BattleEvent.Type.SUPPORT_CHARGED)
+			charged.source = supporter
+			charged.move = skill
+			charged.amount = gain
+			charged.value = supporter.charge
+			events.append(charged)
+		while supporter.charge >= skill.charge_needed and not valid_targets_for(supporter, skill).is_empty():
 			_fire_support(supporter, events)
 
 
-## One fire of a charging skill: spends one bar, then plays the skill if it has a
-## valid target (otherwise the fire is skipped and the charge is still spent).
+## One fire of a charging skill: spends one bar, then plays the skill. Call it only with a valid target.
 ## Nothing here charges any supporter (no chains).
 func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 	var skill := supporter.support_skill
@@ -911,13 +910,10 @@ func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 	fired.amount = supporter.charge
 	supporter.charge -= skill.charge_needed
 	fired.value = supporter.charge
-	if not valid_targets_for(supporter, skill).is_empty():
-		var target := _auto_target(supporter, skill)
-		fired.targets = _affected(supporter, skill, target)
-		events.append(fired)
-		_execute_move(supporter, skill, target, events)
-	else:
-		events.append(fired)
+	var target := _auto_target(supporter, skill)
+	fired.targets = _affected(supporter, skill, target)
+	events.append(fired)
+	_execute_move(supporter, skill, target, events)
 
 
 func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
