@@ -33,16 +33,23 @@ class Guard(unittest.TestCase):
         calm = os.path.join(self.box, "pressure")
         with open(calm, "w") as f:
             f.write("some avg10=0.00 avg60=0.00 avg300=0.00 total=0\n")
+        self.disk = os.path.join(self.box, "disk")
+        self.disk_stall(0)
         self.free_memory(12000)
         self.env = {k: v for k, v in os.environ.items()
                     if not k.startswith(("HEAVY_", "CAPTURE_")) and k not in ("GODOT_BIN", "BLENDER_BIN")}
         self.env.update(HOME=self.box, PATH=stand_ins + ":" + os.environ["PATH"], HEAVY_QUEUE_DIR=self.queue, HEAVY_LOG_DIR=self.box,
-                        HEAVY_MEMINFO=self.meminfo, HEAVY_PRESSURE=calm, HEAVY_POOL="wsl", HEAVY_WAIT="100", GIT_CEILING_DIRECTORIES=self.box)
+                        HEAVY_MEMINFO=self.meminfo, HEAVY_PRESSURE=calm, HEAVY_IO_PRESSURE=self.disk, HEAVY_POOL="wsl", HEAVY_WAIT="100", GIT_CEILING_DIRECTORIES=self.box)
 
     def free_memory(self, mb):
         with open(self.meminfo + ".new", "w") as f:
             f.write("MemAvailable: %d kB\nSwapFree: 4000000 kB\n" % (mb * 1024))
         os.replace(self.meminfo + ".new", self.meminfo)
+
+    def disk_stall(self, percent):
+        with open(self.disk + ".new", "w") as f:
+            f.write("some avg10=%d.50 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n" % percent)
+        os.replace(self.disk + ".new", self.disk)
 
     def stand_in(self, name, lines):
         with open(os.path.join(self.box, "bin", name + ".new"), "w") as f:
@@ -51,14 +58,16 @@ class Guard(unittest.TestCase):
         os.replace(f.name, os.path.join(self.box, "bin", name))
 
     def a_job_that_runs(self, pool="wsl"):
-        """A job of this line that has started and goes on: a sleeping program, and the note heavy.sh writes about a running job."""
+        """A job of this line that has started and goes on: a sleeping program, and the note heavy.sh writes about a running job.
+        The note names this test as the job's heavy.sh: the watchdog throws away notes of which both are gone."""
+        def started_at(pid):
+            with open("/proc/%d/stat" % pid) as f:
+                return f.read().rsplit(") ", 1)[1].split()[19]
         job = subprocess.Popen(["sleep", "300"])
         self.addCleanup(lambda: (job.kill(), job.wait()))
-        with open("/proc/%d/stat" % job.pid) as f:
-            started = f.read().rsplit(") ", 1)[1].split()[19]
         os.makedirs(os.path.join(self.queue, "jobs"), exist_ok=True)
-        with open(os.path.join(self.queue, "jobs", "%d.%s.%s.job" % (job.pid, started, pool)), "w") as f:
-            f.write("%d %s other in /x: sleep 300\n" % (job.pid, started))
+        with open(os.path.join(self.queue, "jobs", "%d.%s.%s.job" % (job.pid, started_at(job.pid), pool)), "w") as f:
+            f.write("%d %s other in /x: sleep 300\n" % (os.getpid(), started_at(os.getpid())))
         return job
 
     def heavy(self, *words, here=None, **extra):
@@ -222,6 +231,26 @@ class SilentWindows(Guard):
         self.heavy("true")
         self.heavy("--plan", "true")
         self.assertEqual(self.times_asked(), 4)
+
+
+class StalledDisk(Guard):
+    def test_it_holds_a_second_job_and_never_the_only_one(self):
+        self.disk_stall(95)
+        self.assertEqual(self.heavy("true", HEAVY_WAIT="1").returncode, 0, "nothing else runs")
+        for pool in ("win", "wsl"):   # the job that runs; a film on Windows loads the disk as well
+            job = self.a_job_that_runs(pool)
+            done = self.heavy("true", HEAVY_WAIT="1")
+            self.assertEqual(done.returncode, 75, pool)
+            self.assertIn("the disk cannot keep up", done.stdout)
+            job.kill()
+            job.wait()
+            self.assertEqual(self.heavy("true", HEAVY_WAIT="1").returncode, 0, "the other job has ended")
+
+    def test_a_disk_that_is_only_busy_holds_nobody(self):
+        self.a_job_that_runs()
+        self.disk_stall(80)
+        self.assertEqual(self.heavy("true", HEAVY_WAIT="1").returncode, 0)
+        self.assertEqual(self.heavy("true", HEAVY_WAIT="1", HEAVY_IO_MAX="70").returncode, 75)
 
 
 class PeaksList(Guard):

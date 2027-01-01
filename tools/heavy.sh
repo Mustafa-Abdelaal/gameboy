@@ -27,12 +27,15 @@
 # While a big game from tools/heavy_games.txt runs on Windows, films on the graphics card and all Windows jobs wait. Linux jobs start
 # only at GAME_JOB_MB or less (one test file, the content check, Blender; never an import), one at a time, and leave Windows GAME_HOST_MB. HEAVY_GAMES_FILE=<file> uses another list.
 # Windows gets HEAVY_WIN_LIMIT seconds (8) to answer a question, and its free memory is asked again only after HEAVY_WIN_KEEP seconds (5).
+# A stalled disk: while programs wait for the disk more than HEAVY_IO_MAX percent of the time (80; `some avg10` in /proc/pressure/io), a new job
+# waits for as long as another job of this line runs. HEAVY_IO_PRESSURE=<file> reads the number from another file.
 # Replace this file with mv, never edit it in place.
 # The waiting line lives in /dev/shm (a folder held in memory) on purpose: a restart empties it, so no dead job can hold a place.
 # Process numbers are used again and again, so tickets and job notes also hold the start time of their process.
 S="${HEAVY_QUEUE_DIR:-/dev/shm/gameboy-queue}"; mkdir -p "$S/jobs"
 tools="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; logs="${HEAVY_LOG_DIR:-$HOME/.cache}"; meminfo="${HEAVY_MEMINFO:-/proc/meminfo}"
 WIN_LIMIT=${HEAVY_WIN_LIMIT:-8}; WIN_KEEP=${HEAVY_WIN_KEEP:-5}
+IO_MAX=${HEAVY_IO_MAX:-80}   # on 1 Jan 2027, with two jobs running as usual: half of the samples under 56, 9 of 10 under 65, the highest 74
 # started=<start time of process $1>; alive <process> <start time>: is it still that same process?
 start_of() { local l="" f; started=""; { read -r -d '' l < "/proc/$1/stat"; } 2>/dev/null; [ -n "$l" ] || return 1; f=(${l##*) }); [ "${f[0]}" != Z ] || return 1; started=${f[19]}; }
 alive() { [ -n "$2" ] && start_of "$1" && [ "$started" = "$2" ]; }
@@ -186,11 +189,12 @@ game() {
   fi
   echo "$g"
 }
-linux_jobs() {   # how many jobs of this queue use Linux memory now
+jobs_running() {   # how many jobs of this queue run now; with "linux": only those that use Linux memory
   local j p s pool n=0
-  for j in "$S"/jobs/*.job; do IFS=. read -r p s pool _ <<< "${j##*/}"; [ "$pool" != win ] && alive "$p" "$s" && n=$((n + 1)); done
+  for j in "$S"/jobs/*.job; do IFS=. read -r p s pool _ <<< "${j##*/}"; [ "${1:-}$pool" != linuxwin ] && alive "$p" "$s" && n=$((n + 1)); done
   echo $n
 }
+linux_jobs() { jobs_running linux; }
 # Free Windows memory in MB, or nothing when Windows did not say in time. Nothing means "not known", never "plenty": a Windows job waits, and a
 # Linux job starts only when no other Linux job of the line runs (one at a time, so a silent Windows cannot stop the line for good).
 # The answer, also "not known", is used again for WIN_KEEP seconds, so that six waiting jobs do not each start PowerShell.
@@ -309,6 +313,10 @@ while :; do
   if [ $alone = 1 ] && running | sed 's/$/ /' | grep -F -e "$here " -e "$win " >/dev/null; then why="Godot already runs in $here"; fi
   press=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' "${HEAVY_PRESSURE:-/proc/pressure/memory}" 2>/dev/null); press=${press:-0}
   [ -z "$why" ] && [ "$press" -gt 10 ] && why="the machine is short of memory right now (pressure $press)"
+  # Another heavy program on a stalled disk only slows all of them down. With no other job running this one starts anyway: a disk that
+  # something else keeps busy can never stop the line for good.
+  io=$(awk '/^some/{sub("avg10=","",$2); print int($2)}' "${HEAVY_IO_PRESSURE:-/proc/pressure/io}" 2>/dev/null); io=${io:-0}
+  [ -z "$why" ] && [ "$io" -gt "$IO_MAX" ] && [ "$(jobs_running)" -gt 0 ] && why="the disk cannot keep up right now (stall $io of 100, limit $IO_MAX) and another heavy job runs"
   # these start with "Windows", so a job that waits for a game holds no younger Linux job up (see below)
   g=""; [ -z "$why" ] && g=$(game)
   if [ -n "$g" ]; then
