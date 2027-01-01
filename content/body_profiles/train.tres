@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_vfbjg"]
+
+[resource]
+script = ExtResource("1_vfbjg")
+id = &"train"
+model_scene = "res://assets/characters/train/train_model.tscn"
+height = 1.823
+hips_height = 1.045
+hip_joint_height = 1.045
+ankle_height = 0.099
+leg_length = 0.948
+arm_length = 0.487
+hand_length = 0.164
+shoulder_width = 0.315
+hip_width = 0.172
+torso_length = 0.484
+head_height = 0.296
+floor_offset = 0.041
+body_type = &"standard"
