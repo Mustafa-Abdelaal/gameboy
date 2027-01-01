@@ -140,7 +140,40 @@ volume_db = -2.0
 priority = 1
 bus = &"Voice"
 
+[sub_resource type="Resource" id="phainon_basic_swing"]
+script = ExtResource("2_ent")
+key = &"phainon_basic_swing"
+path = "res://assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_01.wav"
+volume_db = -6.0
+pitch_random = 0.05
+cooldown = 0.2
+
+[sub_resource type="Resource" id="phainon_light_swing"]
+script = ExtResource("2_ent")
+key = &"phainon_light_swing"
+path = "res://assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_02.wav"
+volume_db = -7.0
+pitch_random = 0.05
+cooldown = 0.2
+
+[sub_resource type="Resource" id="phainon_basic_hit"]
+script = ExtResource("2_ent")
+key = &"phainon_basic_hit"
+path = "res://assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_Hit_01.wav"
+volume_db = -4.0
+pitch_random = 0.05
+cooldown = 0.08
+
+[sub_resource type="Resource" id="phainon_light_hit"]
+script = ExtResource("2_ent")
+key = &"phainon_light_hit"
+path = "res://assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_Hit_02.wav"
+volume_db = -5.0
+pitch_random = 0.05
+variants = Array[String](["res://assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_Hit_03.wav"])
+cooldown = 0.08
+
 [resource]
 script = ExtResource("1_map")
 id = &"phainon"
-sounds = Array[ExtResource("2_ent")]([SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_phainon_vo_basic"), SubResource("vo_phainon_vo_light"), SubResource("vo_phainon_vo_heavy"), SubResource("vo_phainon_vo_ult"), SubResource("vo_phainon_vo_hurt"), SubResource("vo_phainon_vo_hurt_heavy"), SubResource("vo_phainon_vo_die"), SubResource("moment_phainon_battle_start"), SubResource("moment_phainon_turn_start"), SubResource("moment_phainon_ultimate_ready"), SubResource("moment_phainon_weakness_break"), SubResource("moment_phainon_revived"), SubResource("moment_phainon_healed"), SubResource("moment_phainon_battle_won"), SubResource("phainon_basic_swing"), SubResource("phainon_light_swing"), SubResource("phainon_basic_hit"), SubResource("phainon_light_hit")])

@@ -1,4 +1,9 @@
-# Phainon: third-party and made asset files that belong only to this hero (none yet: the rows that include Phainon cover several heroes and are in the `shared-*.md` files)
+# Phainon: third-party and made asset files that belong only to this hero
 
 | File or folder | What it is | Source URL | Author | License | Added |
 |---|---|---|---|---|---|
+| `assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_01.wav` | Swing of Phainon's basic attack | Honkai: Star Rail game files (owner's own install, event `Ev_sfx_avatar_phainon_Skill01`, `tools/hsr_audio/pull_sounds.py`, converted with vgmstream) | HoYoverse (game owner) | game audio, local learning use only, not for distribution | 2027-01-01 |
+| `assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_02.wav` | Swing of Phainon's light attack | Honkai: Star Rail game files (owner's own install, event `Ev_sfx_avatar_phainon_Skill01`, `tools/hsr_audio/pull_sounds.py`, converted with vgmstream) | HoYoverse (game owner) | game audio, local learning use only, not for distribution | 2027-01-01 |
+| `assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_Hit_01.wav` | Hit of his basic attack | Honkai: Star Rail game files (owner's own install, event `Ev_sfx_avatar_phainon_Skill01_Hit`, `tools/hsr_audio/pull_sounds.py`, converted with vgmstream) | HoYoverse (game owner) | game audio, local learning use only, not for distribution | 2027-01-01 |
+| `assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_Hit_02.wav` | Hit of his light attack | Honkai: Star Rail game files (owner's own install, event `Ev_sfx_avatar_phainon_Skill01_Hit`, `tools/hsr_audio/pull_sounds.py`, converted with vgmstream) | HoYoverse (game owner) | game audio, local learning use only, not for distribution | 2027-01-01 |
+| `assets/audio/phainon/sfx/Ev_sfx_avatar_phainon_Skill01_Hit_03.wav` | Second take of the light attack hit | Honkai: Star Rail game files (owner's own install, event `Ev_sfx_avatar_phainon_Skill01_Hit`, `tools/hsr_audio/pull_sounds.py`, converted with vgmstream) | HoYoverse (game owner) | game audio, local learning use only, not for distribution | 2027-01-01 |
