@@ -25,19 +25,15 @@ moments = {
 }
 move_anims = {
 &"lycan_king_basic": [&"imported/Ani_Skill01"],
-&"lycan_king_light": [&"imported/Ani_Skill01"],
 &"lycan_king_heavy": [&"imported/Ani_Skill02"],
-&"lycan_king_special": [&"imported/Ani_Skill03"],
-&"lycan_king_ultimate": [&"imported/Ani_Skill03"]
+&"lycan_king_special": [&"imported/Ani_Skill03"]
 }
 defeat_sound = &"m2_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
 move_hit_sounds = {
 &"lycan_king_basic": &"m2_hit_slash",
-&"lycan_king_light": &"m2_hit_slash",
 &"lycan_king_heavy": &"m2_hit_rend",
-&"lycan_king_special": &"m2_hit_rend",
-&"lycan_king_ultimate": &"m2_hit_rend"
+&"lycan_king_special": &"m2_hit_rend"
 }
 portrait = ExtResource("portrait_tex")
