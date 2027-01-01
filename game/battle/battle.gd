@@ -1697,6 +1697,8 @@ func _play(events: Array[BattleEvent]) -> void:
 	end_takeover()  # also a move with no blow (a heal), or one cut short
 	_end_move_banner()
 	_leave_ult_focus()  # back to whoever was interrupted, if this was an ultimate
+	if not sim.is_over():
+		_refresh_turn_strip()  # a move that ends no turn (an ultimate) can still change speeds and the order
 	if sim.needs_replacement():
 		# Nothing else can run until a back-row hero steps in.
 		if _autoplaying:

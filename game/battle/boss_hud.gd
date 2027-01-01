@@ -212,7 +212,7 @@ func _clear_mark() -> void:
 
 ## Shows the charge warning for `move_name` on `hero_name`; `threshold` is the damage that breaks it.
 func show_telegraph(move_name: String, threshold: int, dealt := 0, hero_name := "") -> void:
-	_tele_label.text = _vfx.telegraph_text.replace("{boss}", _title).replace("{move}", move_name).replace("{hero}", hero_name)
+	_tele_label.text = telegraph_words(_vfx, _title, move_name, hero_name)
 	_tele_box.visible = true
 	_meter.max_value = maxi(threshold, 1)
 	set_meter(dealt)
@@ -222,6 +222,12 @@ func show_telegraph(move_name: String, threshold: int, dealt := 0, hero_name := 
 	_tele_tween = create_tween().set_loops()
 	_tele_tween.tween_property(_tele_label, "modulate", Color(1.0, 0.55, 0.5), _vfx.telegraph_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
 	_tele_tween.tween_property(_tele_label, "modulate", Color.WHITE, _vfx.telegraph_pulse_time * 0.5).set_trans(Tween.TRANS_SINE)  # tune-ok
+
+
+## The warning's line. No `hero_name` = the attack hits everyone.
+static func telegraph_words(vfx: VfxConfig, boss: String, move_name: String, hero_name: String) -> String:
+	var at := hero_name if not hero_name.is_empty() else vfx.telegraph_everyone
+	return vfx.telegraph_text.replace("{boss}", boss).replace("{move}", move_name).replace("{hero}", at)
 
 
 ## 1240 -> "1,240".

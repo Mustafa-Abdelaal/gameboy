@@ -52,7 +52,7 @@ func test_every_kind_of_cue_is_safe_with_nobody_to_aim_at() -> void:
 		if battle._cues.action() != null:
 			break
 	var action: BattleEvent = battle._cues.action()
-	assert_object(battle._cues._aimed_at(action)).is_null()
+	assert_object(battle._cues._aimed_at(action)).is_same(action.source)  # alone, her shield is aimed at herself
 	for kind in TimelineCue.KINDS:
 		for place in TimelineCue.Place.values():
 			var cue := TimelineCue.new()

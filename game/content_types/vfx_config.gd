@@ -129,6 +129,8 @@ extends Resource
 @export var telegraph_color: Color
 ## {move} becomes the move name, {hero} the marked hero's name.
 @export var telegraph_text: String
+## What {hero} becomes when the attack hits everyone.
+@export var telegraph_everyone: String
 ## The line under the meter that says how to break the charge; {damage} becomes the damage needed.
 @export var telegraph_hint_font_size: int
 ## Where the warning, its break meter and the boss's short notices stack: a column left of the boss, so they cover
@@ -309,6 +311,8 @@ func validate() -> PackedStringArray:
 			problems.append("vfx: named effect %s is not an EffectStyle" % key)
 	if telegraph_marker_blades < 1 or phase_floor_blades < 1:  # tune-ok
 		problems.append("vfx: telegraph_marker_blades and phase_floor_blades must be at least 1")
+	if telegraph_everyone.is_empty():
+		problems.append("vfx: telegraph_everyone must not be empty")
 	if telegraph_hold_time < 0.0 or phase_hold_time < 0.0:
 		problems.append("vfx: telegraph_hold_time and phase_hold_time must not be negative")
 	if telegraph_mark_size.x <= 0.0 or telegraph_mark_size.y <= 0.0 or phase_floor_diameter <= 0.0:

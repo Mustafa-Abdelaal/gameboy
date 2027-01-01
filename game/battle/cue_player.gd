@@ -636,6 +636,11 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		target = null
 		if _needs_target(cue):
 			return
+	if target == actor and ev.target == null:  # a move only on the caster, and no blow
+		if not _needs_target(cue):
+			target = null  # what plays without a target stays as it was
+		elif not _works_from_a_body(cue):
+			return  # the rest reads the blow (ev.target), and there is none
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
 			_open(cue, ev, actor)
@@ -1305,6 +1310,11 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		player.queue_free()
 
 
+## Of the cues that need a target, those that only ask where its body is, so they also work on the caster with no blow.
+static func _works_from_a_body(cue: TimelineCue) -> bool:
+	return cue.kind in [&"companion", &"prop", &"light"] or (cue.kind == &"vfx" and not cue.name.is_empty())
+
+
 ## True when the cue works from whoever is hit, so it is dropped when the move has nobody but the attacker (a move on all
 ## allies by a hero standing alone). Sounds, voices, camera and the rest still play.
 static func _needs_target(cue: TimelineCue) -> bool:
@@ -1352,14 +1362,14 @@ func _tell(cue: TimelineCue, actor: CombatantView) -> void:
 
 
 ## Who a cue is aimed at: the target of a blow; for the opening, which has no blow yet, the move's first
-## target that is not the attacker. Null when there is none.
-func _aimed_at(ev: BattleEvent) -> Combatant:
+## target that is not the attacker, else the attacker itself when the move is only on it. Null when there is none.
+static func _aimed_at(ev: BattleEvent) -> Combatant:
 	if ev.target != null:
 		return ev.target
 	for unit in ev.targets:
 		if unit != ev.source:
 			return unit
-	return null
+	return ev.source if ev.targets.has(ev.source) else null
 
 
 ## One piece of an ultimate's opening (most are EffectsPlayer's `ult_*`).

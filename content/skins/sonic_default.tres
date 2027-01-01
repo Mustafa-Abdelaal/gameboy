@@ -5,6 +5,10 @@
 
 [ext_resource type="Script" path="res://game/content_types/idle_variation.gd" id="idle_var"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/sonic_default.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/sonic_basic.tres" id="tl_basic"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/sonic_light.tres" id="tl_light"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/sonic_heavy.tres" id="tl_heavy"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/sonic_ultimate.tres" id="tl_ultimate"]
 
 [sub_resource type="Resource" id="idle_impatient"]
 script = ExtResource("idle_var")
@@ -35,3 +39,35 @@ move_anims = {
 }
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.2, 0.15, 0.6, 0.55)
+move_swing_sounds = {
+&"sonic_light": &"sonic_rush",
+&"sonic_ultimate": &"sonic_launch",
+&"sonic_signature": &"sonic_rush_long"
+}
+move_hit_sounds = {
+&"sonic_basic": &"sonic_hit_short",
+&"sonic_light": &"sonic_hit_short",
+&"sonic_heavy": &"sonic_hit_heavy",
+&"sonic_ultimate": &"sonic_cross_hit",
+&"sonic_signature": &"sonic_hit_heavy"
+}
+move_voice_sounds = {
+&"sonic_basic": &"sonic_vo_basic",
+&"sonic_light": &"sonic_vo_light",
+&"sonic_heavy": &"sonic_vo_heavy",
+&"sonic_ultimate": &"sonic_vo_ult_splash"
+}
+hurt_sound = &"sonic_vo_hit"
+hurt_heavy_sound = &"sonic_vo_hit"
+timelines = {
+&"sonic_basic": ExtResource("tl_basic"),
+&"sonic_light": ExtResource("tl_light"),
+&"sonic_heavy": ExtResource("tl_heavy"),
+&"sonic_ultimate": ExtResource("tl_ultimate")
+}
+moment_voice_sounds = {
+&"battle_start": &"sonic_vo_start",
+&"turn_start": &"sonic_vo_turn",
+&"ultimate_ready": &"sonic_vo_ult_gold",
+&"battle_won": &"sonic_vo_won"
+}
