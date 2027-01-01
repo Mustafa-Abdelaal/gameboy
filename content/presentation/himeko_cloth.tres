@@ -48,6 +48,26 @@ chains = Array[Dictionary]([{
 "drag": 0.4, "end": &"SleeveRE2_JNT", "gravity": 0.3, "radius": 0.0178, "root": &"SleeveRE1_JNT", "stiffness": 0.6
 }, {
 "drag": 0.4, "end": &"SleeveRF2_JNT", "gravity": 0.3, "radius": 0.0178, "root": &"SleeveRF1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutA3_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutA1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutB4_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutB1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutC4_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutC1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutD6_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutD1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutE6_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutE3_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutG3_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutG1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressOutF6_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressOutF1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressSideA2_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressSideA1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressSideB2_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressSideB1_JNT", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"dressSideG2_JNT", "gravity": 0.35, "radius": 0.012, "root": &"dressSideG1_JNT", "stiffness": 0.6
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05
@@ -55,6 +75,10 @@ end_bone_direction = &"from_parent"
 center = &"character"
 wind = Vector3(0, 0, 0)
 wind_sway_hz = 0
+reference_rate = 60
+max_turn_speed = 900
+travel_share = 0.25
+top_speed = 3
 colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.292, "offset": Vector3(0, 0.0517, 0), "radius": 0.0731
 }, {
