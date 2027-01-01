@@ -38,6 +38,20 @@ Files point at each other by path, so one move file can be used by several chara
    the `*_effect.gd` files in `game/content_types/` (shield, stun, stat change and so on). Each effect has a
    `target` (PICKED, ALL_ENEMIES, ALL_ALLIES or CASTER). If one aims at PICKED, `pick` must not be NONE.
 
+## Add a status that changes a stat
+A status is a timed effect on one fighter. New `StatChangeEffect` in `content/statuses/` (`id`, `display_name`, `pop_text`,
+`duration` in the holder's own turns), then list the file in a move's `effects`.
+- `stat`: ATTACK (0), DEFENSE (1), SPEED (2), DAMAGE_DEALT (3, the holder hits harder) or DAMAGE_TAKEN (4, the holder gets hurt
+  more). The file saves the number.
+- `share`: how much, as a part of 1. 0.2 = 20% more, -0.2 = 20% less. A speed or damage share must stay above -1.
+- `good`: true when it helps the one who has it. Careful with DAMAGE_TAKEN: 0.2 (hurt more) is bad, -0.2 (hurt less) is good. The
+  content check warns when this is the wrong way round.
+- `max_stacks`: 1 = applying again only restarts the timer, 0 = it piles up without a limit (the normal choice for a stacking one).
+- Shares on the same stat add up, from every status, stack and hero. "Dealt" then multiplies with "taken":
+  246 damage, 66% more dealt, 20% more taken = 246 x 1.66 x 1.2 = 491.
+- Attack up and damage dealt up are not the same: attack also makes heals and shields that grow from attack bigger, and it
+  adds up with other attack bonuses. Damage dealt up raises only damage (damage each turn included).
+
 ## Add a skin
 New `SkinData` in `content/skins/`: `id`, `display_name`, `placeholder_color` (the capsule
 color used when there is no model). `model_scene` and `portrait` are optional. Skins are looks only; they

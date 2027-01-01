@@ -6,10 +6,13 @@
 [ext_resource type="PackedScene" path="res://assets/weapons/jingliu_weapon/jingliu_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/jingliu_toon.tres" id="toon"]
 [ext_resource type="Resource" path="res://content/presentation/styles/jingliu_slash.tres" id="st_slash"]
+[ext_resource type="Texture2D" path="res://assets/icons/jingliu.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"jingliu_default"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.37, 0.5, 0.23, 0.21)
 display_name = "Jingliu (Default)"
 model_scene = ExtResource("m")
 tint_model = false

@@ -91,7 +91,7 @@ with `helps_holder()`, so "takes more" counts as a bad status.
 2. **C1a, data and check.** The two enum values, `helps_holder()`, the two validator changes. In
    `tests/unit/test_content_validator.gd`: `test_catches_damage_share_of_minus_one`, `test_damage_taken_up_must_be_marked_bad`.
 3. **C1a, the maths.**
-   - `combatant.gd`: add `status_share(stat)`, `damage_dealt_multiplier()` (1 + share, never below 0) and `damage_taken_multiplier()`.
+   - `combatant.gd`: add `status_share(stat)`, `damage_dealt_multiplier()` (1 + share, never below `lowest_damage_share`) and `damage_taken_multiplier()`.
    - `effect_context.gd:163`: also multiply by the caster's dealt and the target's taken multiplier.
    - `damage_over_time_effect.gd` `amount_for`: times the caster's dealt multiplier (fixed when applied).
    - `battle_sim.gd:1159`: `unit.soak(unit.reduced(roundi(s.tick_damage() * unit.damage_taken_multiplier())), events)`.

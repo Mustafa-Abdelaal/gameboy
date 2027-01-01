@@ -50,6 +50,12 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - One hit: its weight share of the multiplier, crit roll (own roll per hit, crit numbers from
   the hero or BalanceConfig), percentage defense, the target's `flat_damage_cut`, round, minimum
   `minimum_damage` (0). Every hit is one `DAMAGE_DEALT` event with `hit_index`, also a 0 hit.
+- **Deals more, takes more** (`StatChangeEffect` with `DAMAGE_DEALT` or `DAMAGE_TAKEN`): a status can make its holder hit
+  harder, or get hurt more, by a share (0.2 = 20% more, -0.2 = 20% less). Shares of the same kind add up over statuses and
+  stacks, with no maximum; then the attacker's "dealt" multiplies with the target's "taken"
+  (`Combatant.damage_dealt_multiplier()` and `damage_taken_multiplier()`, never below `lowest_damage_share`). Example: a hit of 246 by a hero who
+  deals 66% more, on an enemy that takes 20% more, is 246 x 1.66 x 1.2 = 491. Applied after defense and the flat cut, before a
+  shield. Damage each turn keeps the caster's "dealt" from the moment it landed, and reads the holder's "taken" at every tick.
 - If the picked target dies mid-move, the remaining hits go to a random living opponent
   (seeded rng; a taunting one if there is any) and a `HIT_RETARGETED` event is added; none left means the rest are lost.
 - Enemy field: the first `BalanceConfig.enemy_field_size` enemies are in `sim.enemies`, the rest

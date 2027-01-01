@@ -257,6 +257,28 @@ func effective_speed() -> float:
 	return maxf(maxf(_stat_with_statuses(speed, StatChangeEffect.Stat.SPEED), speed * lowest_speed_share), 1.0)  # tune-ok
 
 
+## The summed shares of every status that changes `stat`, each stack counted (0.0 = none). No maximum.
+func status_share(stat: StatChangeEffect.Stat) -> float:
+	var total := 0.0
+	for s in statuses:
+		var change := s.effect as StatChangeEffect
+		if change != null and change.stat == stat:
+			total += change.share * s.stacks
+	return total
+
+
+## What every hit this unit makes is multiplied by (1.0 = no status changes it, never below
+## lowest_damage_share).
+func damage_dealt_multiplier() -> float:
+	return maxf(1.0 + status_share(StatChangeEffect.Stat.DAMAGE_DEALT), lowest_damage_share)
+
+
+## What every hit on this unit, and every tick of damage each turn, is multiplied by (never below
+## lowest_damage_share).
+func damage_taken_multiplier() -> float:
+	return maxf(1.0 + status_share(StatChangeEffect.Stat.DAMAGE_TAKEN), lowest_damage_share)
+
+
 ## After a speed change: the wait left on the timeline shrinks or grows in step,
 ## so the turn order reacts at once. `old_speed` is effective_speed() from before.
 func rescale_wait(old_speed: float) -> void:
