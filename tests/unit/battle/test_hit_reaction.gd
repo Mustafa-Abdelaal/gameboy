@@ -174,5 +174,152 @@ func test_no_drift_after_three_hits_in_a_row() -> void:
 	assert_vector(view._body.position).is_equal(body_pos)
 
 
+## The reaction plays beside the battle: react() answers at once (it is no coroutine, so a battle cannot wait on it),
+## and the body travels, leans away from the blow and ends exactly at its place.
+func test_a_heavy_blow_drives_the_body_off_and_ends_at_home_without_a_wait() -> void:
+	var view := _make_view()
+	view.position = Vector3(2, 0, 1)
+	var tier := FeedbackLibrary.Tier.HEAVY
+	view.freeze_body(3 * STEP)
+	var answer: Variant = view.call(&"react", _lib(), tier, BLOW, 3 * STEP, 1.0)
+	assert_that(answer).is_null()
+	assert_bool(_settled(view)).is_false()  # it has the whole reaction still before it
+	var far := [0.0, 0.0, 0.0]  # the furthest along the blow, the furthest past home, the most lean along the blow
+	var watch := func() -> bool:
+		var along := (view.global_transform.basis * view._knock).dot(BLOW)
+		far[0] = maxf(far[0], along)
+		far[1] = minf(far[1], along)
+		far[2] = maxf(far[2], view._reaction.global_transform.basis.y.normalized().dot(BLOW))
+		return _settled(view)
+	await _until(view, watch)
+	assert_float(far[0]).is_equal_approx(_lib().knockback_metres(tier), 0.01)
+	assert_float(far[1]).is_less(0.0)  # the spring carried it past its place
+	assert_float(far[2]).is_greater(sin(deg_to_rad(_lib().lean_degrees(tier))) * 0.8)
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+	assert_bool(view._reaction.transform.is_equal_approx(Transform3D.IDENTITY)).is_true()
+	assert_vector(view.global_position).is_equal(Vector3(2, 0, 1))
+
+
+func test_the_push_grows_with_the_weight_of_the_blow() -> void:
+	var lib := _lib()
+	var light := lib.knockback_metres(FeedbackLibrary.Tier.LIGHT)
+	var heavy := lib.knockback_metres(FeedbackLibrary.Tier.HEAVY)
+	var ultimate := lib.knockback_metres(FeedbackLibrary.Tier.ULTIMATE)
+	assert_float(light * lib.blow_share(FeedbackLibrary.Tier.LIGHT, true, true)).is_less(light)
+	assert_float(light).is_less(heavy)
+	assert_float(heavy).is_less(ultimate)
+	assert_float(ultimate).is_less(lib.knockback_metres(FeedbackLibrary.Tier.KILL))
+	assert_float(lib.blow_share(FeedbackLibrary.Tier.HEAVY, false, false)).is_less(1.0)  # a blow with others after it
+	assert_float(lib.blow_share(FeedbackLibrary.Tier.HEAVY, false, true)).is_equal(1.0)
+	assert_float(lib.blow_share(FeedbackLibrary.Tier.KILL, true, false)).is_equal(1.0)
+
+
+func test_the_slide_starts_fast_and_the_spring_swings_past_home_and_stops_there() -> void:
+	var lib := _lib()
+	assert_float(FeedbackLibrary.slide_share(0.0, lib.push_drag)).is_equal(0.0)
+	assert_float(FeedbackLibrary.slide_share(0.25, lib.push_drag)).is_greater(0.5)
+	assert_float(FeedbackLibrary.slide_share(1.0, lib.push_drag)).is_equal(1.0)
+	assert_float(FeedbackLibrary.spring_back(0.0, lib.push_overshoot, lib.spring_swings)).is_equal(1.0)
+	assert_float(FeedbackLibrary.spring_back(1.0 / lib.spring_swings, lib.push_overshoot, lib.spring_swings)).is_equal_approx(-lib.push_overshoot, 0.001)
+	assert_float(absf(FeedbackLibrary.spring_back(0.999, lib.push_overshoot, lib.spring_swings))).is_less(0.02)
+	assert_float(FeedbackLibrary.spring_back(1.0, lib.push_overshoot, lib.spring_swings)).is_equal(0.0)
+
+
+## Blow after blow kicks the loose parts once each: the pushes replace each other, and the wind is calm at the end.
+func test_a_blow_kicks_the_cloth_and_a_flurry_never_adds_up() -> void:
+	var view := _make_view()
+	assert_object(view._cloth_sim).is_not_null()
+	var calm := view._cloth_sim.external_force
+	for i in 4:
+		_hit(view, FeedbackLibrary.Tier.HEAVY, 1)
+	assert_int(view._gusts.size()).is_equal(1)
+	var most := [0.0]
+	var blown := func() -> bool:
+		most[0] = maxf(most[0], (view._cloth_sim.external_force - calm).length())
+		return view._gusts.is_empty() and most[0] > 0.0
+	await _until(view, blown)
+	assert_float(most[0]).is_between(0.1, _lib().cloth_kick(FeedbackLibrary.Tier.HEAVY) * 1.5)
+	assert_vector(view._cloth_sim.external_force).is_equal_approx(calm, Vector3.ONE * SAME)
+
+
+func test_the_attacker_goes_on_into_the_blow_and_settles_at_home() -> void:
+	var view := _make_view()
+	var tier := FeedbackLibrary.Tier.HEAVY
+	assert_that(view.call(&"follow_through", _lib(), tier, BLOW, 1.0)).is_null()
+	# Stepped by hand: on a busy PC one long frame jumps over the furthest point, which lasts a single frame.
+	view._follow_tween.pause()
+	var far := 0.0
+	while view._follow_tween.custom_step(STEP):
+		far = maxf(far, (view.global_transform.basis * view._follow).dot(BLOW))
+	assert_float(far).is_equal_approx(_lib().follow_through(tier), 0.01)
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+
+
+func _puffs(tier: int, strength: float) -> int:
+	var view := _make_view()
+	var player: EffectsPlayer = auto_free(EffectsPlayer.new())
+	add_child(player)
+	view.fx = player
+	view.react(_lib(), tier, BLOW, 0.0, strength)
+	var seen := [0]
+	player.child_entered_tree.connect(func(child: Node) -> void: seen[0] += 1 if child is SceneFx else 0)
+	await _until(view, _settled.bind(view))
+	return seen[0]
+
+
+func test_dust_rises_under_a_heavy_slide_only() -> void:
+	assert_int(await _puffs(FeedbackLibrary.Tier.LIGHT, 1.0)).is_equal(0)
+	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 1.0)).is_equal(2)  # where it stood and on its way
+	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 0.5)).is_equal(0)  # a blow with others after it
+
+
+## The cue of `kind` at the first hit of a move, done to the enemy.
+func _cue(tl: MoveTimeline, kind: StringName) -> TimelineCue:
+	for cue in tl.cues:
+		if cue.kind == kind and cue.scope == TimelineCue.Scope.FIRST_HIT:
+			return cue
+	return null
+
+
+## Archer's heavy: its hit-stop and the flight of the enemy start on one frame, the hit-stop first. The blow then adds
+## only its small share on top of the flight.
+func test_a_blow_takes_its_small_share_when_the_flight_starts_right_after_it() -> void:
+	var tl := load("res://content/presentation/timelines/archer_heavy.tres") as MoveTimeline
+	var stop := _cue(tl, &"hitstop")
+	var flight := _cue(tl, &"path")
+	assert_int(tl.cues.find(stop)).is_less(tl.cues.find(flight))
+	assert_int(stop.frame).is_equal(flight.frame)
+	var view := _make_view()
+	var lib := _lib()
+	var tier := FeedbackLibrary.Tier.HEAVY
+	_hit(view, tier, 3)
+	view.follow_path(BodyPath.parse(flight.path), -BLOW, tl.fps)
+	var most := [0.0, 0.0]
+	var watch := func() -> bool:
+		most[0] = maxf(most[0], view._knock.length())
+		most[1] = maxf(most[1], view._tilt.length())
+		return _settled(view)
+	await _until(view, watch)
+	assert_float(most[0]).is_equal_approx(lib.knockback_metres(tier) * lib.on_path_share, 0.01)
+	assert_float(most[1]).is_less_equal(deg_to_rad(lib.lean_degrees(tier)) * lib.on_path_share + SAME)
+	assert_vector(view._knock).is_equal(Vector3.ZERO)
+	view.end_body_cues()
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+
+
+## A blow that kills leaves the body where it was pushed, whatever tier the move names; the name "kill" alone does not.
+func test_only_a_blow_that_kills_leaves_the_body_where_it_was_pushed() -> void:
+	var lib := _lib()
+	var heavy := FeedbackLibrary.Tier.HEAVY
+	var dead := _make_view()
+	dead.react(lib, heavy, BLOW, 0.0, 1.0, true)
+	await _until(dead, _settled.bind(dead))
+	assert_float(dead._knock.length()).is_equal_approx(lib.knockback_metres(heavy), 0.001)
+	var alive := _make_view()
+	alive.react(lib, FeedbackLibrary.Tier.KILL, BLOW, 0.0)
+	await _until(alive, _settled.bind(alive))
+	assert_vector(alive._knock).is_equal(Vector3.ZERO)
+
+
 func test_feedback_library_reaction_numbers_are_valid() -> void:
 	assert_array(_lib().validate()).is_empty()
