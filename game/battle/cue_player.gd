@@ -1363,7 +1363,7 @@ func _recipe_blow(ev: BattleEvent, idx: int) -> void:
 	if _recipe == null or _hurried():
 		return
 	var target: CombatantView = _b.views[ev.target.key]
-	var last := idx >= _last_on.get(ev.target, _last_landing)
+	var last: bool = idx >= _last_on.get(ev.target, _last_landing)
 	var entries := _recipe.each_hit.duplicate()
 	if last:
 		entries.append_array(_recipe.settle)
