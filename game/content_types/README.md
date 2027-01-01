@@ -35,7 +35,8 @@ effect. On a unit they are `ActiveStatus` objects in `Combatant.statuses`. `Effe
 puts them on; `BattleSim` ticks damage over time at the start of a unit's turn and counts durations
 down at the end of it. Stats read through `Combatant.effective_attack()` / `effective_defense()`.
 More statuses: `StunEffect` (the holder loses its turns, `TURN_SKIPPED` amount 1), speed up or down
-(`StatChangeEffect` with `Stat.SPEED`; `Combatant.rescale_wait` reorders the turn queue at once),
+(`StatChangeEffect` with `Stat.SPEED`; `Combatant.rescale_wait` reorders the turn queue at once), more or less damage dealt or
+taken (`Stat.DAMAGE_DEALT`, `Stat.DAMAGE_TAKEN`; how they combine: `game/combat/README.md`),
 `HealOverTimeEffect` (heals `share` of max HP at turn start) and `CleanseEffect` (an `EffectData`, not a
 status: removes bad statuses, `count` 0 = all). Their `.tres` files in `content/statuses/` are named
 `placeholder_*` (the name is about their numbers) and used by Kiana's and Welt's moves.
