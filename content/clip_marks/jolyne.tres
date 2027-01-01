@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jolyne"
+character_id = &"jolyne"
+marks = {
+"imported/Basic": PackedFloat32Array(0.2),
+"imported/Light": PackedFloat32Array(0.667, 1, 1.333, 1.667, 2.367),
+"imported/Heavy": PackedFloat32Array(0.15),
+"imported/Ultimate": PackedFloat32Array(0.25, 0.6, 1, 1.4, 1.8, 2.2, 2.533, 3.367, 3.567)
+}
+extra_hit_gap = 0.12

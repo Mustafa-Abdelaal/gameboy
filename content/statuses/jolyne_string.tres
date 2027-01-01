@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatChangeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stat_change_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jolyne_string"
+display_name = "Tied in String"
+short_label = "SPD-"
+pop_text = "Speed down"
+target = 0
+timing = 1
+good = false
+duration = 2
+max_stacks = 0
+needs_damage = true
+stat = 2
+share = -0.15

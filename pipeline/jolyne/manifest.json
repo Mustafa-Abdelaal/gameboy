@@ -1,0 +1,67 @@
+{
+  "id": "jolyne",
+  "display_name": "Jolyne",
+  "source": "pipeline/jolyne/source/jolyne.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2027-01-01",
+    "character.weapon": "owner 2027-01-01",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "hair a 01",
+    "hair a 02",
+    "hair b 01",
+    "hair b 02",
+    "hair d 01",
+    "hair d 02",
+    "hair d 03",
+    "hair e 01",
+    "hair e 02",
+    "hair e 03",
+    "hair g 01",
+    "hair g 02"
+  ]
+}

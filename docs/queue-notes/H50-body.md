@@ -2,7 +2,8 @@
 
 **Yes.** Caelus (Star Rail's male main character, plain base look, `avatar_00`) plays Boothill's battle animations
 with the same poses, and holds Train's gun Hades in his left hand. It is a new skin,
-`content/skins/train_base.tres`. Boothill is still the skin the game uses. Caelus is not re-dressed as Train yet.
+`content/skins/train_base.tres`. Boothill is still the skin the game uses. Caelus has had a first re-dress pass (repaint and cuts, no new shapes): brown
+hair, short blue jacket, black trousers. The skin is shown as "Train (short blue jacket, first pass)".
 
 Pictures (Boothill = `before`, Caelus = `after`; top row from the front, bottom row from his right side):
 `reports/morning/2026-12-31-day/train_heartnet/body/train_{idle,basic,light,heavy,ultimate}_{before,after}.png`
@@ -32,33 +33,33 @@ A skeleton is the set of hidden "bones" inside a model that animations move.
 - **Gun through the waist.** In the ultimate (and a little in idle) the left hand rests on the hip, so Hades pokes
   across his waist.
 - **Fingers do not close round the grip** properly in every pose; they follow Boothill's hand shapes.
-- **Thin straight yellow line** in some frames (basic, light): one of Caelus's own ribbons, stretched straight.
-- **Hades is a plain dark shape.** The download has no colours painted on it.
 - The automatic animation check says 9 clips pass, 14 warn and 4 fail on Caelus (11, 9 and 7 on Boothill's own body).
 - Not checked: in a real battle, and with the moving camera.
 
 ## Re-dressing Caelus as Train
 
 Reference pictures: `reports/morning/2026-12-31-day/train_heartnet/refs/` (see `refs.md` there).
-"Texture recolour" = repaint the flat pictures wrapped on the model. "Small model edit" = cut, move or hide parts of
-the shape he already has. "Needs new model parts" = someone has to build a new shape.
+Before and after sheets of the first pass: `reports/morning/2026-12-31-day/train_heartnet/redress/`.
 
-| Item | Caelus now | Work |
-|---|---|---|
-| Brown hair | silver | texture recolour |
-| Big spiky hair shape | short, smooth | needs new model parts |
-| Gold eyes | already gold-brown | none |
-| Short blue jacket | long dark coat with a hood | small model edit (cut at the waist, remove the hood), then texture recolour |
-| Four round bronze pads on the jacket front | none | needs new model parts |
-| Plain blue jacket back | emblem and straps | small model edit and texture recolour |
-| Rolled sleeves with white cuffs | long sleeves with bands | texture recolour |
-| Long white shirt, past the hips | white shirt to the waist | needs new model parts |
-| Black trousers, leg holster straps | dark grey trousers with a strap | texture recolour |
-| Red choker with a bell | none | needs new model parts |
-| XIII tattoo on the chest | none | texture recolour (painted on the skin) |
-| Yellow ribbons, medal, belt chain | present | small model edit (remove) |
-| Boots | sneaker-like boots | texture recolour |
-| Hades' colours | plain dark | texture recolour (first check the download can be painted) |
+| Item | State after the first pass |
+|---|---|
+| Brown hair | done (repaint) |
+| Big spiky hair shape | not done: needs new model parts |
+| Gold eyes | already gold-brown |
+| Short blue jacket | done (long skirt and hood cut, repainted); its front edge over the shirt is jagged |
+| Four round bronze pads on the jacket front | not done: needs new model parts |
+| Plain blue jacket back | partly: blue, emblem straps gone; some drawn lines, two small diamonds and two orange sleeve patches remain |
+| Rolled sleeves with white cuffs | done (repaint) |
+| Long white shirt, past the hips | not done: needs new model parts |
+| Black trousers, leg holster straps | done (repaint); straps are dark grey and brown |
+| Red choker with a bell | not done: needs new model parts |
+| XIII tattoo on the chest | partly: painted on the top of the shirt, not bare skin; very small, and unreadable with the game's cartoon shading |
+| Yellow ribbons, medal, belt chain | removed |
+| Boots | partly: repainted dark brown, still the sneaker-like shape |
+| Hades' colours | done: black grip, steel and gold/orange trim (looks mostly gold under the warm cartoon lighting) |
+
+Still wrong besides the table: the former gloves are painted as skin but keep their seams and wrist straps, so the hands
+look like pale gloves.
 
 ## Building it again
 
@@ -68,7 +69,12 @@ The gun and the face fix are lost if the model or animation steps are rerun. Ord
    model is `pipeline/train_base/work/train_base_rigged.glb`).
 3. Steps scale, cloth, clips.
 4. `tools/godot.sh headless --script res://tools/anim/hold_gun.gd -- --model=res://assets/characters/train_base/train_base_model.tscn --lib=res://assets/characters/train_base/train_base_imported.res`
-5. `tools/pipeline/toon_setup.py` for the cartoon shading. Set `GODOT_BIN` first, or it starts the Windows Godot.
+5. `python3 -I tools/pipeline/redress_train.py` (cuts, repaint, gun colours; it edits
+   `assets/characters/train_base/train_base.glb`), then `tools/godot.sh headless --import`. The two `*_train.png`
+   textures must keep the import settings of the originals (`compress/mode=2`, `process/fix_alpha_border=false`).
+6. `tools/pipeline/toon_setup.py` for the cartoon shading. Set `GODOT_BIN` first, or it starts the Windows Godot.
+   If it rewrites `content/presentation/toon/train_base_toon.tres`, point the body and hair textures back at
+   the `*_train.png` files.
 
 The export is in `inbox/hsr_exports/playerboy/`. The pipeline reads a local folder, `inbox/train_base/hsr_export/`, in
 the work folder (not committed): Caelus's model and textures, with the animation folder linked to Boothill's export.

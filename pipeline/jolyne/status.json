@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 07:04:12",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/jolyne/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 07:06:04",
+      "seconds": 112.5,
+      "outputs": [
+        "pipeline/jolyne/work/inspect.json",
+        "pipeline/jolyne/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 07:06:04",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/jolyne/work/jolyne_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 07:06:04",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/jolyne/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2027-01-01 07:08:22",
+      "seconds": 137.0,
+      "outputs": [
+        "pipeline/jolyne/work/jolyne_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 07:15:13",
+      "seconds": 410.6,
+      "outputs": [
+        "assets/characters/jolyne/jolyne.glb",
+        "assets/characters/jolyne/jolyne.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 07:15:13",
+      "seconds": 411.0,
+      "outputs": [
+        "assets/characters/jolyne/jolyne_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 07:16:37",
+      "seconds": 81.5,
+      "outputs": [
+        "assets/characters/jolyne/jolyne_anims.res",
+        "assets/characters/jolyne/jolyne_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2027-01-01 07:17:39",
+      "seconds": 143.5,
+      "outputs": [
+        "pipeline/jolyne/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2027-01-01 07:17:57",
+      "seconds": 162.5,
+      "outputs": [
+        "content/skins/jolyne_default.tres"
+      ]
+    }
+  }
+}
