@@ -636,8 +636,11 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		target = null
 		if _needs_target(cue):
 			return
-	if target == actor and ev.target == null and not _needs_target(cue):
-		target = null  # a move only on the caster: what plays without a target stays as it was
+	if target == actor and ev.target == null:  # a move only on the caster, and no blow
+		if not _needs_target(cue):
+			target = null  # what plays without a target stays as it was
+		elif not _works_from_a_body(cue):
+			return  # the rest reads the blow (ev.target), and there is none
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
 			_open(cue, ev, actor)
@@ -1307,6 +1310,11 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 		player.queue_free()
 
 
+## Of the cues that need a target, those that only ask where its body is, so they also work on the caster with no blow.
+static func _works_from_a_body(cue: TimelineCue) -> bool:
+	return cue.kind in [&"companion", &"prop", &"light"] or (cue.kind == &"vfx" and not cue.name.is_empty())
+
+
 ## True when the cue works from whoever is hit, so it is dropped when the move has nobody but the attacker (a move on all
 ## allies by a hero standing alone). Sounds, voices, camera and the rest still play.
 static func _needs_target(cue: TimelineCue) -> bool:
@@ -1457,8 +1465,8 @@ func _shake(cue: TimelineCue, ev: BattleEvent, world_dir: Vector3) -> void:
 ## (`CombatantView.move_to`) comes on top of that time. A blow of a `hits_in_turn` move waits for it; in
 ## the other timelines the dash ends that much after the blow.
 func _travel(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
-	if ev.target == ev.source or target == actor:
-		return  # nobody dashes at itself
+	if ev.target == ev.source:
+		return
 	var style: EffectStyle = _b._style_for(ev.source, ev.move)
 	var fraction := cue.distance
 	if fraction <= 0.0:

@@ -6,7 +6,7 @@ const SOURCE_WORDS := ["", "hits landed", "Basic moves used", "Light moves used"
 	"damage dealt", "enemies defeated"]
 const BUFF_WORDS := ["attack", "defense", "max HP"]
 ## By HealEffect.ScaleWith: what a number grows from. Attack, the usual one, goes unsaid.
-const SCALE_WORDS := ["", " of the target's health", " of health", " of defense"]
+const SCALE_WORDS := ["", " of the target's health", " of own health", " of defense"]
 
 
 ## One short line: "+10% attack to the squad" or "charges from hits landed (10): heals an ally 5%".

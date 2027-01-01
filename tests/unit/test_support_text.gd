@@ -23,13 +23,13 @@ func _shield(scale: HealEffect.ScaleWith) -> ShieldEffect:
 
 
 func test_words_name_the_stat_damage_grows_from() -> void:
-	assert_str(SupportText.effect_words(_damage(HealEffect.ScaleWith.CASTER_MAX_HP))).is_equal("damage x1.5 of health")
+	assert_str(SupportText.effect_words(_damage(HealEffect.ScaleWith.CASTER_MAX_HP))).is_equal("damage x1.5 of own health")
 	assert_str(SupportText.effect_words(_damage(HealEffect.ScaleWith.CASTER_DEFENSE))).is_equal("damage x1.5 of defense")
 
 
 func test_words_name_the_stat_a_heal_grows_from() -> void:
 	assert_str(SupportText.effect_words(_heal(HealEffect.ScaleWith.TARGET_MAX_HP))).is_equal("heals 30% of the target's health")
-	assert_str(SupportText.effect_words(_heal(HealEffect.ScaleWith.CASTER_MAX_HP))).is_equal("heals 30% of health")
+	assert_str(SupportText.effect_words(_heal(HealEffect.ScaleWith.CASTER_MAX_HP))).is_equal("heals 30% of own health")
 	assert_str(SupportText.effect_words(_heal(HealEffect.ScaleWith.CASTER_DEFENSE))).is_equal("heals 30% of defense")
 
 
