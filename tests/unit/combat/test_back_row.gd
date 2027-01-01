@@ -98,6 +98,26 @@ func test_back_row_ultimate_fires_by_itself() -> void:
 	assert_bool(sim.can_ultimate(unit)).is_false()  # never by a click
 
 
+## The computer pays no skill points, so an empty pool never holds the ultimate back.
+func test_a_back_row_ultimate_ignores_the_skill_points() -> void:
+	var sim := _sim(F.hero(&"back", 1000, 200, 50, 200))
+	var unit := sim.back_row[0]
+	sim.ultimate_of(unit).skill_point_change = -2
+	sim.skill_points = 0
+	unit.energy = 100
+	var events := sim.run_enemy_turn()
+	assert_array(_kinds(events, unit)).is_equal([MoveData.Kind.LIGHT, MoveData.Kind.ULTIMATE])
+	assert_int(sim.skill_points).is_equal(0)
+	assert_array(F.events_of(events, BattleEvent.Type.SKILL_POINTS_CHANGED)).is_empty()
+
+
+func test_a_click_never_fires_a_back_row_ultimate() -> void:
+	var sim := _sim(F.hero(&"back"))
+	sim.back_row[0].energy = 100
+	assert_bool(sim.queue_ultimate(sim.back_row[0], sim.enemies[0])).is_false()
+	assert_bool(sim.has_queued_actions()).is_false()
+
+
 func test_a_stunned_back_row_hero_keeps_its_ultimate_until_it_is_free() -> void:
 	var sim := BattleSim.new([F.hero(&"front", 1000, 200, 50, 500)], [F.enemy(&"e", 100000)], F.balance(), 1, [F.hero(&"back", 1000, 200, 50, 50)])
 	var unit := sim.back_row[0]

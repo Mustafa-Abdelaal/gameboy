@@ -19,7 +19,11 @@ The most that can happen is four heroes whose follow-ups each need 1 point for a
 ## Why follow-ups don't wait in the action queue
 In the queue, the next fighter's turn would already have begun when the free attack came, and the player would not see what caused it. Supporters already fire straight after an action, and follow-ups now do the same (`BattleSim._after_action`).
 
+## The order after one action
+After an action: first everything it caused (boss phases, waiting enemies stepping in), then the follow-up attacks in front-row slot order, then the full back-row ultimates in slot order, each at most once per action. After each of those ultimates the follow-ups get another go. Last comes the question who steps in for a fallen hero, then the next turn.
+
 ## Consequences
+- A back-row ultimate ignores the shared skill points, also when they are at 0, and the player can't fire it with a click.
 - Follow-up points start again each fight, are kept between waves, and what is left over after firing stays.
 - A stunned hero collects points but fires only once it is free. A back-row hero neither collects nor fires. A defeated hero goes back to its start number.
 - The free turn for breaking a boss's big attack (0006) is a different thing. The screen calls it "Extra turn!", and a follow-up attack never earns it.

@@ -515,10 +515,11 @@ func run_enemy_turn() -> Array[BattleEvent]:
 
 
 ## On a hero's turn when none of its moves can be used: skips the turn so
-## the battle never gets stuck. Returns [] and changes nothing if the hero has a usable move.
+## the battle never gets stuck. Returns [] and changes nothing if the hero has a usable move, or while a
+## fallen hero must be replaced first (the skip would wait in the queue and take the turn afterwards).
 func skip_turn() -> Array[BattleEvent]:
 	var actor := current_actor()
-	if actor == null or not actor.is_party() or not usable_actions().is_empty():
+	if actor == null or not actor.is_party() or needs_replacement() or not usable_actions().is_empty():
 		return [] as Array[BattleEvent]
 	if not _enqueue(QueuedAction.new(QueuedAction.Kind.SKIP, actor)):
 		return [] as Array[BattleEvent]

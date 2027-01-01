@@ -126,6 +126,21 @@ func test_heroes_setting_each_other_off_ends() -> void:
 		assert_int(_fires(_basic(sim))).is_equal(pair[1])
 
 
+## The same with moves of five hits and a bar that fills by hits: more hits never make the chain longer.
+func test_four_follow_ups_of_many_hits_end() -> void:
+	var party: Array = []
+	for i in 4:
+		party.append(F.with_follow_up(F.hero(StringName("h%d" % i), 1000, 200, 50, 200), [F.trigger(On.HIT_LANDED, By.ANY_HERO)], 5, 4, 5))
+	assert_int(_fires(_basic(_sim(party)))).is_equal(15)
+
+
+## Data files save these as numbers, so the order of the list may never change.
+func test_the_saved_numbers_of_the_triggers() -> void:
+	assert_array([On.ATTACK_USED, On.LIGHT_USED, On.HEAVY_USED, On.ULTIMATE_USED, On.HIT_LANDED, On.HURT_BY_ATTACK,
+			On.ENEMY_LAYERS_BROKEN, On.ENEMY_DEFEATED, On.SKILL_POINTS_CHANGED]).is_equal(range(9))
+	assert_array([By.SELF, By.TEAMMATE, By.ANY_HERO]).is_equal(range(3))
+
+
 func test_stunned_hero_waits() -> void:
 	var sim := _sim([_a([F.trigger(On.ATTACK_USED, By.TEAMMATE)]), _b()])
 	_stun(sim.party[0])
@@ -191,6 +206,14 @@ func test_a_full_back_row_ultimate_sets_it_off() -> void:
 	var events := _basic(sim)
 	assert_int(_fires(events)).is_equal(1)
 	assert_int(_count(events, BattleEvent.Type.TURN_STARTED)).is_equal(1)
+
+
+## The order after one action: follow-ups first, then the full back-row ultimate, then what that one set off.
+func test_a_full_back_row_ultimate_comes_after_the_follow_ups() -> void:
+	var sim := _sim([_a([F.trigger(On.ATTACK_USED, By.TEAMMATE)]), _b()], null, [F.hero(&"back", 1000, 200, 50, 1)])
+	sim.back_row[0].energy = 100
+	var who: Array = F.events_of(_basic(sim), BattleEvent.Type.ACTION_USED).map(func(ev: BattleEvent) -> Combatant: return ev.source)
+	assert_array(who).is_equal([sim.party[1], sim.party[0], sim.back_row[0], sim.party[0]])
 
 
 func test_killing_the_last_enemy_wins_once() -> void:
