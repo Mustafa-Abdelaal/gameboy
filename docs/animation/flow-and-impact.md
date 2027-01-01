@@ -350,3 +350,8 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - `tools/move_strip.sh`'s last number is how many game frames to cover, not how many pictures. 12 shows only the first 0.4 s.
 - An ultimate with `world_stop` needs `hits_in_turn = true` and no `gust` or `react` cue before the blow
   (`pipeline/dio/timelines.py` builds one from Jotaro's heavy).
+
+## A move that never hits (a heal)
+
+- Its timeline plays nothing by itself: cues start at a hit. Set `hits_in_turn = true` so its opening cues play (Giorno's heavy).
+- A Stand cue is skipped when the hero casts on himself (`cue_player._aimed_at` gives no target), so a self-heal shows no Stand.

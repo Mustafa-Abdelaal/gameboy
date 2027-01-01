@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"l skirt01 d", "gravity": 0.3, "radius": 0.0218, "root": &"l skirt01", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l skirt02 d", "gravity": 0.3, "radius": 0.0218, "root": &"l skirt02", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"l skirt03 d", "gravity": 0.3, "radius": 0.0218, "root": &"l skirt03", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r skirt01 d", "gravity": 0.3, "radius": 0.0218, "root": &"r skirt01", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r skirt02 d", "gravity": 0.3, "radius": 0.0218, "root": &"r skirt02", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"r skirt03 d", "gravity": 0.3, "radius": 0.0218, "root": &"r skirt03", "stiffness": 0.6
+}, {
+"drag": 0.4, "end": &"b hair03", "gravity": 0.3, "radius": 0.0114, "root": &"b hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"c hair01 d", "gravity": 0.3, "radius": 0.0114, "root": &"c hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"c hair02 d", "gravity": 0.3, "radius": 0.0114, "root": &"c hair02", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"l hair01 d", "gravity": 0.3, "radius": 0.0114, "root": &"l hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"l hair02 d", "gravity": 0.3, "radius": 0.0114, "root": &"l hair02", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"r hair01 d", "gravity": 0.3, "radius": 0.0114, "root": &"r hair01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"r hair02 d", "gravity": 0.3, "radius": 0.0114, "root": &"r hair02", "stiffness": 0.4
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.05
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.311, "offset": Vector3(0, 0.055, 0), "radius": 0.0778
+}, {
+"bone": &"Spine", "height": 0.311, "offset": Vector3(0, 0.0446, 0), "radius": 0.0892
+}, {
+"bone": &"LeftUpperLeg", "height": 0.499, "offset": Vector3(0, 0.222, 0), "radius": 0.0721
+}, {
+"bone": &"RightUpperLeg", "height": 0.499, "offset": Vector3(0, 0.222, 0), "radius": 0.0721
+}, {
+"bone": &"LeftUpperArm", "height": 0.311, "offset": Vector3(0, 0.128, 0), "radius": 0.0503
+}, {
+"bone": &"RightUpperArm", "height": 0.311, "offset": Vector3(0, 0.128, 0), "radius": 0.0503
+}, {
+"bone": &"Head", "height": 0.222, "offset": Vector3(0, 0.111, 0.0332), "radius": 0.0607
+}])

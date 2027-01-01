@@ -1,0 +1,82 @@
+{
+  "id": "giorno",
+  "display_name": "Giorno",
+  "source": "pipeline/giorno/source/giorno.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2027-01-01",
+    "character.weapon": "owner 2027-01-01",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "l skirt01",
+    "l skirt01 d",
+    "l skirt02",
+    "l skirt02 d",
+    "l skirt03",
+    "l skirt03 d",
+    "r skirt01",
+    "r skirt01 d",
+    "r skirt02",
+    "r skirt02 d",
+    "r skirt03",
+    "r skirt03 d",
+    "b hair01",
+    "b hair02",
+    "b hair03",
+    "c hair01",
+    "c hair01 d",
+    "c hair02",
+    "c hair02 d",
+    "l hair01",
+    "l hair01 d",
+    "l hair02",
+    "l hair02 d",
+    "r hair01",
+    "r hair01 d",
+    "r hair02",
+    "r hair02 d"
+  ]
+}

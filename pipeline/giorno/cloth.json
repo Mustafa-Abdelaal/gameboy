@@ -1,0 +1,103 @@
+{
+  "about": "Proposed by tools/pipeline/character.py: chains found by bone NAME (families of content/clip_marks/hsr_guess_limits.tres), numbers scaled by height 1.76 m. Read by tools/pipeline/cloth_setup.py. Edit freely: an existing file is never rewritten.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "skirt",
+      "roots": "^(l\\ skirt01|l\\ skirt02|l\\ skirt03|r\\ skirt01|r\\ skirt02|r\\ skirt03)$",
+      "stiffness": 0.6,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0218
+    },
+    {
+      "name": "hair",
+      "roots": "^(b\\ hair01|c\\ hair01|c\\ hair02|l\\ hair01|l\\ hair02|r\\ hair01|r\\ hair02)$",
+      "stiffness": 0.4,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.0114
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.0778,
+      "height": 0.311,
+      "offset": [
+        0.0,
+        0.055,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.0892,
+      "height": 0.311,
+      "offset": [
+        0.0,
+        0.0446,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0721,
+      "height": 0.499,
+      "offset": [
+        0.0,
+        0.222,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0721,
+      "height": 0.499,
+      "offset": [
+        0.0,
+        0.222,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.0503,
+      "height": 0.311,
+      "offset": [
+        0.0,
+        0.128,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.0503,
+      "height": 0.311,
+      "offset": [
+        0.0,
+        0.128,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.0607,
+      "height": 0.222,
+      "offset": [
+        0.0,
+        0.111,
+        0.0332
+      ]
+    }
+  ]
+}
