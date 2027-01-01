@@ -9,6 +9,8 @@ extends Resource
 const CLASSES: Array[StringName] = [&"sword", &"gun", &"catalyst", &"shield_spear"]
 ## Weapon rarity tiers run 1..MAX_RARITY (a structural limit, not a balance number).
 const MAX_RARITY := 3  # tune-ok
+## The small drawn pictures a weapon may ask for instead of its class's (see WeaponGlyph).
+const PICTURES: Array[StringName] = [&"cane", &"fan", &"fist", &"stand", &"sneaker", &"pipe"]
 
 @export var id: StringName
 @export var display_name: String
@@ -17,6 +19,8 @@ const MAX_RARITY := 3  # tune-ok
 ## What the screens call it when the class name is not true for it: Welt's cane is of the class "sword",
 ## but reads "Cane". Empty = the class name. Words only: who can use it still goes by `weapon_class`.
 @export var kind_name: String
+## Picture on the screens when the class's picture is not true for it (one of PICTURES). Empty = the class's.
+@export var picture: StringName
 ## 1 to MAX_RARITY.
 @export var rarity: int = 1
 @export_group("Stat bonuses")
@@ -33,3 +37,8 @@ const MAX_RARITY := 3  # tune-ok
 @export var signature_owner: StringName
 ## Extra move (kind SIGNATURE) the signature owner gets while holding this weapon.
 @export var signature_move: MoveData
+
+
+## The shape WeaponGlyph draws for this weapon.
+func picture_id() -> StringName:
+	return picture if picture != &"" else weapon_class

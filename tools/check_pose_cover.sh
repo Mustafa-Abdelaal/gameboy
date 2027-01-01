@@ -6,7 +6,7 @@
 # Not part of tools/verify.sh (headless cannot render); the maths is covered there by tests/unit/battle/test_pose_cover.gd.
 #
 # Usage: tools/check_pose_cover.sh [--wash] [hero] [move]
-#   hero   rehearsal hero id (default ashbrand)
+#   hero   rehearsal hero id (default saber)
 #   move   basic, light, heavy or ultimate (default basic)
 #   --wash adds a deliberately washed-out effect; the check MUST then fail (proves the check can fail)
 # Set CHECK_POSE_COVER_DUMP=<folder> to also save the three pictures of every sample there as PNG (all, base, mask).
@@ -16,7 +16,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WASH=0
 if [[ "${1:-}" == "--wash" ]]; then WASH=1; shift; fi
 if [[ "${1:-}" == -* ]]; then sed -n '2,15p' "${BASH_SOURCE[0]}" >&2; exit 2; fi
-HERO="${1:-ashbrand}"; MOVE="${2:-basic}"
+HERO="${1:-saber}"; MOVE="${2:-basic}"
 LIMIT="${CHECK_POSE_COVER_TIMEOUT:-900}"
 LOG="$(mktemp)"
 ARGS=(-- "--cover=1" "--scene=res://game/battle/battle.tscn" "--rehearse=$HERO" "--rehearse-move=$MOVE")

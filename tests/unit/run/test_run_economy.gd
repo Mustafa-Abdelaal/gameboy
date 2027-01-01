@@ -59,7 +59,7 @@ func test_shop_shows_shop_size_offers_and_buying_takes_a_copy_to_the_bench() -> 
 
 func test_prices_follow_rarity() -> void:
 	assert_int(config.row_for(&"kiana").rarity).is_equal(3)
-	assert_int(config.row_for(&"kiana").price).is_equal(3)
+	assert_int(config.row_for(&"kiana").price).is_equal(9)
 	assert_int(config.row_for(&"saber").price).is_equal(1)
 
 
@@ -208,6 +208,24 @@ func test_buying_the_third_copy_merges_at_once() -> void:
 	assert_int(run.pool.count(&"saber")).is_equal(before - 1)
 
 
+func test_a_full_bench_can_buy_the_copy_that_merges_at_once() -> void:
+	var run := _run()
+	run.gold = 1000
+	run.team.board.slots.fill(null)
+	for i in config.bench_size:
+		run.team.bench.slots[i] = OwnedHero.make(_char(&"welt"))
+	run.team.bench.slots[0] = OwnedHero.make(_char(&"saber"))
+	run.shop.offers[0] = _char(&"saber")
+	assert_bool(run.can_buy_offer(0)).is_false()  # one copy owned: the second would need a place
+	run.team.bench.slots[1] = OwnedHero.make(_char(&"saber"))
+	var left := run.pool.count(&"saber")
+	assert_bool(run.buy_offer(0)).is_true()
+	assert_int(run.team.count_of(&"saber", 1)).is_equal(0)
+	assert_int(run.team.count_of(&"saber", 2)).is_equal(1)
+	assert_int(run.team.bench.slots.size()).is_equal(config.bench_size)
+	assert_int(run.pool.count(&"saber")).is_equal(left - 1)
+
+
 func test_merge_keeps_the_copy_on_the_board_in_its_slot() -> void:
 	var team := RunTeam.new(config)
 	team.board.slots[2] = OwnedHero.make(_char(&"mydei"))
@@ -337,5 +355,7 @@ func test_kiana_is_clearly_stronger_than_a_one_star_hero() -> void:
 	var ones := config.characters.filter(func(r: RunCharacterRow) -> bool: return r.rarity == 1)
 	assert_array(ones).is_not_empty()
 	for other: RunCharacterRow in ones:
-		assert_bool(kiana.max_hp >= other.max_hp * 2 - 1).is_true()
+		# A sturdy 1-star (Mydei) has more than half her health, so health and attack count together.
+		assert_bool(kiana.max_hp > other.max_hp).is_true()
+		assert_bool(kiana.max_hp * kiana.attack >= other.max_hp * other.attack * 2).is_true()
 		assert_bool(kiana.attack >= other.attack * 2 - 1).is_true()

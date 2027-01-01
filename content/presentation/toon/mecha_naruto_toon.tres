@@ -1,0 +1,426 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4eye_0_base.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/lightmap_lit.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4eye_0_cloth_warm.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4eye_0_cloth_cool.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4hatigane_0_base.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/lightmap.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4hatigane_0_cloth_warm.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4hatigane_0_cloth_cool.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body2_0_base.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body2_0_neutral_warm.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body2_0_neutral_cool.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_base.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_hair_warm.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_hair_cool.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_cloth_warm.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_cloth_cool.png" id="t15"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_skin_warm.png" id="t16"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body_0_skin_cool.png" id="t17"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body2_0_skin_warm.png" id="t18"]
+[ext_resource type="Texture2D" path="res://assets/characters/mecha_naruto/toon/mnr4body2_0_skin_cool.png" id="t19"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "eye_l (1) [mnr4eye_l]"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "eye_r (1) [mnr4eye_r]"
+kind = 0
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t2")
+ramp_cool = ExtResource("t3")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("s_surface")
+mesh_name = "hatigane (1) [mnr4hatigane]"
+kind = 0
+base = ExtResource("t4")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t6")
+ramp_cool = ExtResource("t7")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.5
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("s_surface")
+mesh_name = "hatigane_frame_a (1) [mnr4hatigane_frame]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t9")
+ramp_cool = ExtResource("t10")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("s_surface")
+mesh_name = "hatigane_frame_b (1) [mnr4hatigane_frame]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t9")
+ramp_cool = ExtResource("t10")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("s_surface")
+mesh_name = "kami_a (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("s_surface")
+mesh_name = "kami_b (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("s_surface")
+mesh_name = "kami_c (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("s_surface")
+mesh_name = "kami_d (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("s_surface")
+mesh_name = "kami_e (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("s_surface")
+mesh_name = "kami_f (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("s_surface")
+mesh_name = "kami_g (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s12"]
+script = ExtResource("s_surface")
+mesh_name = "l hear01 (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t14")
+ramp_cool = ExtResource("t15")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.5
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s13"]
+script = ExtResource("s_surface")
+mesh_name = "r hear01 (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t14")
+ramp_cool = ExtResource("t15")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.5
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s14"]
+script = ExtResource("s_surface")
+mesh_name = "kami (1) [mnr4body1]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s15"]
+script = ExtResource("s_surface")
+mesh_name = "kami (2) [mnr4body3]"
+kind = 1
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.15
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s16"]
+script = ExtResource("s_surface")
+mesh_name = "kao (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t16")
+ramp_cool = ExtResource("t17")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.3
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s17"]
+script = ExtResource("s_surface")
+mesh_name = "kao (2) [mnr4body2]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t18")
+ramp_cool = ExtResource("t19")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.3
+outline_width = 0.3
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s18"]
+script = ExtResource("s_surface")
+mesh_name = "l hand skin01 (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t16")
+ramp_cool = ExtResource("t17")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.35
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s19"]
+script = ExtResource("s_surface")
+mesh_name = "l hand skin01 (2) [mnr4body2]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t18")
+ramp_cool = ExtResource("t19")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.35
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s20"]
+script = ExtResource("s_surface")
+mesh_name = "lower body (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t14")
+ramp_cool = ExtResource("t15")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s21"]
+script = ExtResource("s_surface")
+mesh_name = "lower body (2) [mnr4body2]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t9")
+ramp_cool = ExtResource("t10")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s22"]
+script = ExtResource("s_surface")
+mesh_name = "r hand skin01 (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t16")
+ramp_cool = ExtResource("t17")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.35
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s23"]
+script = ExtResource("s_surface")
+mesh_name = "r hand skin01 (2) [mnr4body2]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t18")
+ramp_cool = ExtResource("t19")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.35
+outline_width = 0.8
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s24"]
+script = ExtResource("s_surface")
+mesh_name = "upper body (1) [mnr4body1]"
+kind = 0
+base = ExtResource("t11")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t14")
+ramp_cool = ExtResource("t15")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s25"]
+script = ExtResource("s_surface")
+mesh_name = "upper body (2) [mnr4body2]"
+kind = 0
+base = ExtResource("t8")
+light_map = ExtResource("t5")
+ramp_warm = ExtResource("t9")
+ramp_cool = ExtResource("t10")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.075
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[resource]
+script = ExtResource("s_preset")
+id = "mecha_naruto_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+outline_width_px = 2
+outline_z_push = 0.004
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("s23"), SubResource("s24"), SubResource("s25")])

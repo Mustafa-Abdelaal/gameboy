@@ -111,5 +111,6 @@ func test_run_save_round_trip() -> void:
 
 func test_an_old_save_format_is_discarded() -> void:
 	var data := _run().to_dict()
-	data["version"] = 1
-	assert_object(RunState.from_dict(data, registry)).is_null()
+	for old: int in [1, 5]:  # 5: saved when the map had other reward stops
+		data["version"] = old
+		assert_object(RunState.from_dict(data, registry)).is_null()

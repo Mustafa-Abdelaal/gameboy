@@ -130,34 +130,34 @@ func test_selling_a_hero_returns_its_weapon_to_the_bag() -> void:
 
 func test_any_hero_can_hold_any_weapon_and_equip_swaps() -> void:
 	var run := _run_with_hero(&"mydei")
-	run.bag.add(_weapon(&"ashbrand_weapon"))
-	run.bag.add(_weapon(&"liora_weapon"))
+	run.bag.add(_weapon(&"madara_weapon"))
+	run.bag.add(_weapon(&"alice_weapon"))
 	assert_bool(run.equip_weapon(0, RunTeam.Place.BOARD, 0)).is_true()
-	assert_str(run.team.board.slots[0].weapon.data.id).is_equal(&"ashbrand_weapon")
+	assert_str(run.team.board.slots[0].weapon.data.id).is_equal(&"madara_weapon")
 	assert_int(run.bag.items.size()).is_equal(1)
 	assert_bool(run.equip_weapon(0, RunTeam.Place.BOARD, 0)).is_true()
-	assert_str(run.team.board.slots[0].weapon.data.id).is_equal(&"liora_weapon")
-	assert_str(run.bag.items[0].data.id).is_equal(&"ashbrand_weapon")
+	assert_str(run.team.board.slots[0].weapon.data.id).is_equal(&"alice_weapon")
+	assert_str(run.bag.items[0].data.id).is_equal(&"madara_weapon")
 	assert_bool(run.equip_weapon(5, RunTeam.Place.BOARD, 0)).is_false()
 	assert_bool(run.equip_weapon(0, RunTeam.Place.BOARD, 3)).is_false()
 
 
 func test_unequip_needs_a_free_bag_slot() -> void:
 	var run := _run_with_hero(&"mydei")
-	run.team.board.slots[0].weapon = _weapon(&"dax_weapon")
+	run.team.board.slots[0].weapon = _weapon(&"archer_weapon")
 	assert_bool(run.unequip_weapon(RunTeam.Place.BOARD, 0)).is_true()
 	assert_int(run.bag.items.size()).is_equal(1)
 	assert_bool(run.unequip_weapon(RunTeam.Place.BOARD, 0)).is_false()
 	run.equip_weapon(0, RunTeam.Place.BOARD, 0)
 	for i in config.weapon_bag_size:
-		run.bag.add(_weapon(&"orrin_weapon", 2))
+		run.bag.add(_weapon(&"alice_weapon", 2))
 	assert_bool(run.unequip_weapon(RunTeam.Place.BOARD, 0)).is_false()
 
 
 func test_weapon_moves_with_the_hero_between_bench_and_board() -> void:
 	var run := _run_with_hero(&"mydei")
 	var hero := run.team.board.slots[0]
-	hero.weapon = _weapon(&"dax_weapon")
+	hero.weapon = _weapon(&"archer_weapon")
 	assert_bool(run.move_hero(RunTeam.Place.BOARD, 0, RunTeam.Place.BENCH, 2)).is_true()
 	assert_object(run.team.bench.slots[2].weapon).is_same(hero.weapon)
 
@@ -168,9 +168,9 @@ func test_stats_are_added_times_the_rank_factor() -> void:
 	var run := _run_with_hero(&"kiana")
 	var hero := run.team.board.slots[0]
 	var plain := _combatant(run, hero)
-	hero.weapon = _weapon(&"zephyra_weapon", 2)
+	hero.weapon = _weapon(&"madara_weapon", 2)
 	var armed := _combatant(run, hero)
-	var w := registry.weapon(&"zephyra_weapon")
+	var w := registry.weapon(&"madara_weapon")
 	var factor := config.weapon_rank_multiplier(2)
 	assert_int(armed.attack - plain.attack).is_equal(roundi(w.attack * factor))
 	assert_int(armed.max_hp - plain.max_hp).is_equal(roundi(w.max_hp * factor))
@@ -178,19 +178,19 @@ func test_stats_are_added_times_the_rank_factor() -> void:
 
 
 func test_on_class_wielder_gets_the_normal_effect_scaled_by_rank() -> void:
-	var run := _run_with_hero(&"kiana")  # a gun
+	var run := _run_with_hero(&"saber")  # a sword
 	var hero := run.team.board.slots[0]
-	hero.weapon = _weapon(&"zephyra_weapon", 2)  # a gun: speed up
+	hero.weapon = _weapon(&"madara_weapon", 2)  # a sword: attack up
 	var unit := _combatant(run, hero)
 	assert_int(unit.innate_statuses.size()).is_equal(1)
-	var base := registry.weapon(&"zephyra_weapon").normal_effects[0] as StatChangeEffect
+	var base := registry.weapon(&"madara_weapon").normal_effects[0] as StatChangeEffect
 	assert_float((unit.innate_statuses[0] as StatChangeEffect).share).is_equal_approx(base.share * config.weapon_rank_multiplier(2), 0.0001)
 
 
 func test_off_class_wielder_gets_stats_only() -> void:
 	var run := _run_with_hero(&"kiana")
 	var hero := run.team.board.slots[0]
-	hero.weapon = _weapon(&"ashbrand_weapon")  # a sword
+	hero.weapon = _weapon(&"madara_weapon")  # a sword
 	var unit := _combatant(run, hero)
 	assert_array(unit.innate_statuses).is_empty()
 	assert_int(unit.attack).is_greater(_combatant(run, OwnedHero.make(registry.character(&"kiana"))).attack)
@@ -198,7 +198,7 @@ func test_off_class_wielder_gets_stats_only() -> void:
 
 func test_the_effect_is_a_permanent_status_in_the_fight() -> void:
 	var run := _run_with_hero(&"saber")
-	run.team.board.slots[0].weapon = _weapon(&"ashbrand_weapon")
+	run.team.board.slots[0].weapon = _weapon(&"madara_weapon")
 	run.choose_node(run.available_nodes()[0].id)
 	while run.current().kind == RunNode.Kind.REWARD:
 		run.open_reward()
@@ -229,7 +229,7 @@ func test_only_the_signature_owner_gets_the_signature_move_and_can_use_it() -> v
 	other.weapon = _weapon(&"kiana_weapon")
 	assert_array(_combatant(run, other).moves).not_contains([signature])
 	# the sim treats it as a normal turn move
-	var sim := BattleSim.new([], [registry.enemy(&"mire_gnawer")], registry.balance(), 1)
+	var sim := BattleSim.new([], [registry.enemy(&"aml_minion02")], registry.balance(), 1)
 	var unit := _combatant(run, kiana)
 	unit.speed = 9999
 	sim.adopt_party([unit] as Array[Combatant])
@@ -276,7 +276,7 @@ func test_refresh_costs_gold_and_buying_every_offer_refreshes_free() -> void:
 
 func test_selling_a_weapon_pays_price_times_copies() -> void:
 	var run := _run()
-	run.bag.add(_weapon(&"dax_weapon", 3))  # rarity 2, rank 3 = 9 copies
+	run.bag.add(_weapon(&"archer_weapon", 3))  # rarity 2, rank 3 = 9 copies
 	var expected := config.weapon_price(2) * config.weapon_merge_copies * config.weapon_merge_copies
 	assert_int(run.weapon_sell_value(run.bag.items[0])).is_equal(expected)
 	assert_bool(run.sell_weapon(0)).is_true()
@@ -390,3 +390,11 @@ func test_a_save_naming_an_unknown_weapon_is_discarded() -> void:
 	var data := _run().to_dict()
 	data["weapon_bag"] = [{"id": "no_such_weapon", "rank": 1}]
 	assert_object(RunState.from_dict(data, registry)).is_null()
+
+
+func test_every_map_has_a_weapon_shop() -> void:
+	for difficulty in config.difficulties:
+		for seed_value in 300:
+			var map := RunMap.generate(config, difficulty.node_count, seed_value)
+			assert_bool(map.nodes.any(func(n: RunNode) -> bool: return n.has_item_shop)).override_failure_message(
+				"%s map %d has no weapon shop" % [difficulty.id, seed_value]).is_true()

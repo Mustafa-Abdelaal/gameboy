@@ -1,0 +1,193 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="jingliu_basic_swing"]
+script = ExtResource("2_ent")
+key = &"jingliu_basic_swing"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill01_cast_jingliu_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill01_cast_jingliu_02.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill01_cast_jingliu_03.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill01_cast_jingliu_04.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="jingliu_basic_hit"]
+script = ExtResource("2_ent")
+key = &"jingliu_basic_hit"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_Skill01_Hit_01_Jingliu_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_Skill01_Hit_01_Jingliu_02.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_Skill01_Hit_01_Jingliu_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="jingliu_heavy_swing"]
+script = ExtResource("2_ent")
+key = &"jingliu_heavy_swing"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill02_cast_jingliu_01.wav"
+volume_db = -6.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill02_cast_jingliu_02.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill02_cast_jingliu_03.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_skill02_cast_jingliu_04.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="jingliu_heavy_hit"]
+script = ExtResource("2_ent")
+key = &"jingliu_heavy_hit"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_Skill02_Hit_Jingliu_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_Skill02_Hit_Jingliu_02.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_Skill02_Hit_Jingliu_03.wav"])
+cooldown = 0.04
+
+[sub_resource type="Resource" id="jingliu_ult_cast"]
+script = ExtResource("2_ent")
+key = &"jingliu_ult_cast"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_cast_jingliu_01.wav"
+volume_db = -1.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_cast_jingliu_02.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_cast_jingliu_03.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_cast_jingliu_04.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_cast_jingliu_05.wav", "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_cast_jingliu_06.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="jingliu_ult_hit"]
+script = ExtResource("2_ent")
+key = &"jingliu_ult_hit"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_ultra_skill_hit_jingliu_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+cooldown = 0.04
+
+[sub_resource type="Resource" id="jingliu_die"]
+script = ExtResource("2_ent")
+key = &"jingliu_die"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_die_01_jingliu_01.wav"
+volume_db = 0.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_die_01_jingliu_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="jingliu_turn_begin"]
+script = ExtResource("2_ent")
+key = &"jingliu_turn_begin"
+path = "res://assets/audio/jingliu/sfx/Ev_sfx_avatar_turn_begin_jingliu_01.wav"
+volume_db = -8.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/jingliu/sfx/Ev_sfx_avatar_turn_begin_jingliu_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="vo_jingliu_attack"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_attack"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_atk_cast_jingliu_01_01.wav"
+volume_db = -2.0
+chance = 0.8
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jingliu_light"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_light"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_skill_maze_jingliu_01.wav"
+volume_db = -1.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jingliu_heavy"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_heavy"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_skill_cast_jingliu_01_01.wav"
+volume_db = -1.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jingliu_ult"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_ult"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_ultra_skill_cast_jingliu_01.wav"
+volume_db = 0.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jingliu_hurt"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_hurt"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_hit_light_jingliu_01_01.wav"
+volume_db = -4.0
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jingliu_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_hurt_heavy"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_hit_heavy_jingliu_01_01.wav"
+volume_db = -3.0
+chance = 1.0
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="vo_jingliu_die"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_die"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_die_jingliu_01_01.wav"
+volume_db = -2.0
+layers = Array[StringName]([&"jingliu_die"])
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_jingliu_turn_start"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_turn_start"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_turn_begin_jingliu_02_01.wav"
+volume_db = -2.0
+variants = Array[String](["res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_turn_begin_jingliu_01_01.wav"])
+layers = Array[StringName]([&"jingliu_turn_begin"])
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_jingliu_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_ultimate_ready"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_ultra_skill_select_jingliu_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_jingliu_battle_won"]
+script = ExtResource("2_ent")
+key = &"jingliu_vo_battle_won"
+path = "res://assets/audio/jingliu/voice/Ev_archive_vo_avatar_battle_victory_maze_jingliu_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[resource]
+script = ExtResource("1_map")
+id = &"jingliu"
+sounds = Array[ExtResource("2_ent")]([SubResource("jingliu_basic_swing"), SubResource("jingliu_basic_hit"), SubResource("jingliu_heavy_swing"), SubResource("jingliu_heavy_hit"), SubResource("jingliu_ult_cast"), SubResource("jingliu_ult_hit"), SubResource("jingliu_die"), SubResource("jingliu_turn_begin"), SubResource("vo_jingliu_attack"), SubResource("vo_jingliu_light"), SubResource("vo_jingliu_heavy"), SubResource("vo_jingliu_ult"), SubResource("vo_jingliu_hurt"), SubResource("vo_jingliu_hurt_heavy"), SubResource("vo_jingliu_die"), SubResource("moment_jingliu_turn_start"), SubResource("moment_jingliu_ultimate_ready"), SubResource("moment_jingliu_battle_won")])

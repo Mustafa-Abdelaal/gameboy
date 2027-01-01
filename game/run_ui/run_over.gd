@@ -36,6 +36,7 @@ func _build() -> void:
 		box.add_child(_faces("Bench", state.team.bench.heroes(), _cfg.over_bench_face_size))
 	box.add_child(_spoils())
 	_root.add_child(_buttons())
+	_root.add_child(KeyHints.centred("Space  choose      Esc  main menu", "A  choose      B  main menu"))
 	UiFx.stagger(box)
 
 
@@ -155,6 +156,6 @@ func _leave(path: String) -> void:
 
 func _auto_step() -> void:
 	SaveStore.delete_run()
-	print("RUNPLAY: reached run-over (won=%s, nodes cleared %d/%d, gold %d)" % [state.won, state.nodes_cleared, state.map.nodes.size(), state.gold])
+	print("RUNPLAY: reached run-over (won=%s, stops cleared %d/%d, gold %d)" % [state.won, state.nodes_cleared, state.map.layers.size(), state.gold])
 	RunSession.clear()
 	get_tree().quit(0)

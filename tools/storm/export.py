@@ -2,7 +2,8 @@
 # Loads one Storm body plus its animation files, writes the list of every body clip, and (when the plan names clips)
 # saves body + skeleton + those clips as one .glb, then re-opens the .glb and takes stills of each clip.
 # plan: {"dir": folder with the .xfbin files, "model": "xxxxbod1.xfbin", "anims": [...], "list": "clips.tsv",
-#        "out": "hero.glb" or "", "stills": "folder", "clips": {"new name": ["source clip", ...]}}
+#        "out": "hero.glb" or "", "stills": "folder", "clips": {"new name": ["source clip", ...]},
+#        "drop": [parts of mesh names to leave out], "pictures": {"material": "picture to use instead"}}   (both optional)
 # More than one source clip under a name = those clips of the hero played one after another.
 import bpy, sys, os, json, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +18,7 @@ sc = bpy.context.scene
 sc.render.fps = 30
 common.read(imp, failed, src(plan['model']), False)
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
-meshes = common.body_meshes(arm)
+meshes = [o for o in common.body_meshes(arm) if not any(k in o.name for k in plan.get('drop', []))]
 keep = set(meshes)
 for o in meshes:
     print('BIND', o.name, o.parent_type, o.parent_bone or '-', [m.type for m in o.modifiers],
@@ -63,6 +64,7 @@ for o in meshes:
     for slot in o.material_slots:
         old = slot.material
         tex = next((n.image for n in old.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+        tex = bpy.data.images.get(plan.get('pictures', {}).get(old.name, ''), tex)
         new = bpy.data.materials.new(old.name + '_plain')
         new.use_nodes = True
         nt = new.node_tree
@@ -77,7 +79,26 @@ arm.animation_data_create()
 arm.animation_data.action = None
 for t in list(arm.animation_data.nla_tracks):
     arm.animation_data.nla_tracks.remove(t)
+def shape(action, frame):
+    """Where every named joint is at this frame, to compare two poses."""
+    pose(action, frame)
+    return [pb.head.copy() for pb in arm.pose.bones]
+
+
+def join_frame(a, b):
+    """Storm cuts a combo into pieces: each starts in the pose where the one before struck. The frame of a closest to
+    the start of b is where to change over; without this he would walk back to standing between two blows."""
+    first, last = [int(f) for f in a.frame_range]
+    goal = shape(b, b.frame_range[0])
+    far = {f: sum((p - q).length for p, q in zip(shape(a, f), goal)) / len(goal) for f in range(first + 4, last + 1)}
+    best = min(far, key=far.get)
+    print('JOIN %s at frame %d of %d, %.3f m from %s' % (a.name, best, last, far[best], b.name))
+    return best
+
+
 for new, sources in plan['clips'].items():
+    cuts = [join_frame(actions[s], actions[n]) for s, n in zip(sources, sources[1:])]
+    arm.animation_data.action = None
     track = arm.animation_data.nla_tracks.new(); track.name = new
     start = 0
     for i, s in enumerate(sources):
@@ -85,6 +106,7 @@ for new, sources in plan['clips'].items():
         strip = track.strips.new('%s_%d' % (new, i), start, a)
         if a.slots: strip.action_slot = a.slots[0]
         strip.extrapolation = 'NOTHING'
+        if i < len(cuts): strip.action_frame_end = cuts[i]
         start = int(strip.frame_end)
     track.mute = True
 # eyes and teeth hang from a bone through a helper object, which the export drops (they then stay where
@@ -128,6 +150,7 @@ rest = data[20 + size:]
 open(plan['out'], 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(text) + len(rest))
                               + struct.pack('<I4s', len(text), b'JSON') + text + rest)
 print('SAVED', plan['out'], os.path.getsize(plan['out']))
+if not plan['clips']: sys.exit(0)  # a body for a skin has no clips of its own, so there is nothing to take stills of
 
 # stills from the saved file, so they show what the game will get
 bpy.ops.wm.read_homefile(use_empty=True)
@@ -147,12 +170,13 @@ sc.collection.objects.link(bpy.data.objects.new('floor', floor))
 sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
 sh.light = 'FLAT'; sh.color_type = 'TEXTURE'; sh.background_type = 'VIEWPORT'; sh.background_color = (0.18, 0.2, 0.24)
 sc.view_settings.view_transform = 'Standard'
-sc.render.resolution_x = sc.render.resolution_y = 400
+sc.render.resolution_x = sc.render.resolution_y = plan.get('size', 400)
 for new in plan['clips']:
     act = next(a for a in bpy.data.actions if a.name.split('_Armature')[0] == new or a.name == new)
     first, last = act.frame_range
-    for k in range(5):
-        pose(act, first + (last - first) * k / 4.0)
+    count = plan.get('count', 5)   # stills per clip
+    for k in range(count):
+        pose(act, first + (last - first) * k / (count - 1.0))
         p = arm.matrix_world @ arm.pose.bones[hips].head
         cam.location = Vector((p.x, p.y, 1.1)) + d * 20
         sc.render.filepath = os.path.join(plan['stills'], '%s_%d.png' % (new, k))

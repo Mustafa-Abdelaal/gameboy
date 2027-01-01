@@ -4,7 +4,9 @@
 #   2. scripts    load every .gd script and .tscn scene (parse errors, broken references)
 #   3. content    validate the gameplay data in content/
 #   4. numbers    no gameplay numbers in combat code (tools/check_magic_numbers.sh)
-#   5. tests      the GdUnit4 test suite
+#   5. lint       the recipe checker's own tests (tools/anim/_test/test_lint_recipe.py)
+#   6. sounds     no hit sound is heard late (tools/check_sound_onsets.py; skipped without a decoder)
+#   7. tests      the GdUnit4 test suite
 #
 # Godot often exits 0 even when a script has errors, so each step's output is
 # also scanned for "SCRIPT ERROR", "Parse Error" and "ERROR:".
@@ -77,6 +79,9 @@ for name in "${SIDE[@]}"; do
   [[ $line == PASS* ]] || FAILED=1
   SUMMARY+=("${line:-FAIL  $name (no result)}")
 done
+run_step lint    python3 "$ROOT/tools/anim/_test/test_lint_recipe.py"
+run_step sounds  python3 -I "$ROOT/tools/check_sound_onsets.py" --strict-hits
+grep -a "^SKIPPED:" "$LOG_DIR/sounds.log" || true   # a passing step prints nothing, so say it was skipped
 run_step tests   "$ROOT/tools/test.sh"
 
 echo "Full logs: $LOG_DIR"

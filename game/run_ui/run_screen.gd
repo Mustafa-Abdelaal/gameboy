@@ -136,12 +136,18 @@ static func _strip(content: Control) -> PanelContainer:
 	return strip
 
 
+## The player walks one path, so the count is out of the map's layers (stops), not all its nodes.
+func _stops_text() -> String:
+	var stops := state.map.layers.size()
+	return "Stops cleared: %d / %d" % [mini(state.nodes_cleared, stops), stops]
+
+
 ## Gold on the left, the squad on the right; shared by map and reward.
 func _top_bar() -> Control:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 40)  # tune-ok
 	bar.add_child(_label("Gold: %d" % state.gold, 32))  # tune-ok
-	bar.add_child(_label("Nodes cleared: %d / %d" % [state.nodes_cleared, state.map.nodes.size()], 32))  # tune-ok
+	bar.add_child(_label(_stops_text(), 32))  # tune-ok
 	var squad := HFlowContainer.new()  # a full board and bench wraps to a second row
 	squad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	squad.alignment = FlowContainer.ALIGNMENT_END

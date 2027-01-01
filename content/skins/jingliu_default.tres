@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/jingliu/jingliu_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/jingliu_cloth.tres" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/weapons/jingliu_weapon/jingliu_weapon.tscn" id="w_weapon"]
+[ext_resource type="Resource" path="res://content/presentation/toon/jingliu_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/jingliu_slash.tres" id="st_slash"]
+
+[resource]
+script = ExtResource("script")
+id = &"jingliu_default"
+display_name = "Jingliu (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Ani_StandBy"
+anim_attack = &"imported/Ani_Skill01"
+anim_ultimate = &"imported/Ani_MazeSkill01"
+anim_hit = &"imported/Ani_Hit_L"
+anim_defeat = &"imported/Ani_Die"
+moments = {
+&"entrance": &"imported/Ani_Skill01_Ready",
+&"ready": &"imported/Ani_Skill01_Ready",
+&"light_hit": &"imported/Ani_Hit_L",
+&"heavy_hit": &"imported/Ani_Hit_H",
+&"stagger_start": &"imported/Ani_State_Stun",
+&"stagger_loop": &"imported/Ani_State_Stun_Loop",
+&"stagger_recover": &"imported/Ani_State_Stun_Recover",
+&"revive": &"imported/Ani_Revive",
+&"victory": &"imported/Ani_TeamStandBy"
+}
+move_anims = {
+&"jingliu_basic": [&"imported/Ani_Skill01"],
+&"jingliu_light": [&"imported/Ani_Skill02"],
+&"jingliu_heavy": [&"imported/Ani_MazeAttack01"],
+&"jingliu_ultimate": [&"imported/Ani_MazeSkill01"],
+&"jingliu_assist": [&"imported/Ani_Skill01"],
+&"jingliu_signature": [&"imported/Ani_Skill02"],
+&"jingliu_support": [&"imported/Ani_Skill01_Ready"]
+}
+skirt_physics = ExtResource("cloth")
+weapon_scene = ExtResource("w_weapon")
+weapon_offset = Vector3(0.0012, 0.0553, 0.0806)
+weapon_rotation_degrees = Vector3(0.219, -0.172, -76.2748)
+toon_preset = ExtResource("toon")
+clip_ends = {
+&"imported/Ani_MazeAttack01": 2.0,
+&"imported/Ani_MazeSkill01": 2.6
+}
+move_effect_styles = {
+&"jingliu_basic": ExtResource("st_slash"),
+&"jingliu_light": ExtResource("st_slash"),
+&"jingliu_heavy": ExtResource("st_slash"),
+&"jingliu_ultimate": ExtResource("st_slash"),
+&"jingliu_assist": ExtResource("st_slash"),
+&"jingliu_signature": ExtResource("st_slash")
+}
+move_swing_sounds = {
+&"jingliu_basic": &"jingliu_basic_swing",
+&"jingliu_light": &"jingliu_basic_swing",
+&"jingliu_heavy": &"jingliu_heavy_swing",
+&"jingliu_ultimate": &"jingliu_ult_cast"
+}
+move_hit_sounds = {
+&"jingliu_basic": &"jingliu_basic_hit",
+&"jingliu_light": &"jingliu_basic_hit",
+&"jingliu_heavy": &"jingliu_heavy_hit",
+&"jingliu_ultimate": &"jingliu_ult_hit"
+}
+defeat_sound = &"jingliu_vo_die"
+move_voice_sounds = {
+&"jingliu_basic": &"jingliu_vo_attack",
+&"jingliu_light": &"jingliu_vo_light",
+&"jingliu_heavy": &"jingliu_vo_heavy",
+&"jingliu_ultimate": &"jingliu_vo_ult"
+}
+hurt_sound = &"jingliu_vo_hurt"
+hurt_heavy_sound = &"jingliu_vo_hurt_heavy"
+moment_voice_sounds = {
+&"turn_start": &"jingliu_vo_turn_start",
+&"ultimate_ready": &"jingliu_vo_ultimate_ready",
+&"battle_won": &"jingliu_vo_battle_won"
+}

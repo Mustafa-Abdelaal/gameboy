@@ -12,8 +12,8 @@ hits = 3
 [resource]
 script = ExtResource("2")
 id = &"madara_signature"
-display_name = "Great Fire Annihilation"
-description = "Signature: three heavy hits on one enemy. Placeholder numbers."
+display_name = "Limbo: Border Jail"
+description = "Signature: three heavy hits on one enemy."
 kind = 6
 skill_point_change = -2
 energy_gain = 35

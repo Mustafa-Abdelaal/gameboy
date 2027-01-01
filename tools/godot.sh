@@ -55,6 +55,12 @@ fi
 cmd="${1:-}"
 [[ $# -gt 0 ]] && shift
 
+# "editor" and "run" open a window that steals the owner's keyboard. An agent has no real terminal, so it is refused.
+if [[ ( "$cmd" == editor || "$cmd" == run ) && ! ( -t 0 && -t 1 ) && "${OWNER_AT_KEYBOARD:-}" != 1 ]]; then
+  echo "godot.sh: REFUSED: '$cmd' opens a window on the owner's desktop and this is not a real terminal. Use tools/screenshot.sh (invisible). The owner can force it with OWNER_AT_KEYBOARD=1." >&2
+  exit 2
+fi
+
 # Godot only rebuilds its list of named scripts (class_name) and its imported assets during an
 # import. Without one, a run after a merge or a pull fails with "Could not find type ...".
 STAMP="$PROJECT_DIR/.godot/last_import"

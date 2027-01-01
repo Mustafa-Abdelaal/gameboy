@@ -112,6 +112,8 @@ static func coin(config: HubPresentationConfig, price: int) -> Control:
 static func focus_first(root: Node, names: Array) -> void:
 	var fallback: Control = null
 	for wanted in names:
+		if str(wanted).is_empty():  # nothing to keep the highlight on; find_child rejects an empty name
+			continue
 		var found := root.find_child(str(wanted), true, false) as Control
 		if found == null or not found.is_inside_tree():
 			continue

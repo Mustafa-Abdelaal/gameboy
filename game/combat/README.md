@@ -4,7 +4,7 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
 
 ### Battle simulation (`game/combat/`)
 - `Combatant`: one unit in a battle with its own copy of the stats (the data is never changed).
-  `key` is unique per battle (e.g. `party_0_ashbrand`) so the scene can map units to models.
+  `key` is unique per battle (e.g. `party_0_saber`) so the scene can map units to models.
 - `BattleSim`: the rules. Built from party, enemies, a `BalanceConfig` and a seed, or with
   `BattleSim.from_sandbox(sandbox, balance)`.
   - Turn order: each unit's action value starts at `action_value_base / speed`; the lowest acts,
@@ -60,7 +60,8 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   turn, re-checked with `can_ultimate(hero)` at the front and dropped silently if invalid),
   `sim.resolve_next()` (one action's events), `sim.resolve_all()`. Convenience wrappers:
   `perform(move, target)`, `run_enemy_turn()`, `skip_turn()`. The queue holds at most
-  `BalanceConfig.action_queue_max` actions. Turn moves are `usable_actions()` (not the ultimate);
+  `BalanceConfig.action_queue_max` actions, and one turn action (move, swap, skip) per unit. A move whose picked target
+  fell while it waited is dropped unpaid, unless it has hits that can go to another enemy. Turn moves are `usable_actions()` (not the ultimate);
   `valid_targets_for(actor, move)`, `ultimate_of(unit)`.
 
 ## Back row (phase 2 chunk A, simulation only)
@@ -70,20 +71,20 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   and its turn plays itself (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): no skill
   points, energy from the move, target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
   Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`. No assist = no turns.
-- Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both).
+- Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both). A stunned hero cannot swap, nor fire its ultimate.
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
 
 ## Bosses (rules, and how the screen plays them)
 
-The run's boss node uses one boss of `RunConfig.bosses` (the Hollow Tyrant, `content/enemies/hollow_tyrant.tres`, and the Time Eater, `content/enemies/time_eater.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater's moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
-- Phases start inside `BattleSim._after_action`, right after the action that dropped the HP, in order (a big hit can start two). Summons use the free enemy slots and the normal `ENEMY_ENTERED`; `RunState` sets `sim.summon_scaler` so they get the layer scaling.
-- A telegraphed move: the boss spends its turn marking a random living front-row hero, then fires on its next turn through the normal damage path (shield and taunt work; taunt wins over the mark). Damage that reaches the break threshold first cancels it. A marked hero who is no longer in the front row means the attack is skipped. A defeated marked hero is replaced by another random front-row hero.
+The run's boss node uses one boss of `RunConfig.bosses` (the list is in `content/run/run.tres`, for example the Flame Reaver, `content/enemies/flame_reaver.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater (`content/enemies/time_eater.tres`) is not in that list yet; its moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.
+- Phases start inside `BattleSim._after_action`, right after the action that dropped the HP, in order (a big hit can start two). Damage over time at the start of the boss's turn starts them too, before the boss acts. Summons use the free enemy slots and the normal `ENEMY_ENTERED`; `RunState` sets `sim.summon_scaler` so they get the layer scaling.
+- A telegraphed move: the boss spends its turn marking a random living front-row hero, then fires on its next turn through the normal damage path (shield and taunt work; taunt wins over the mark). Damage that reaches the break threshold first cancels it; damage over time counts. A marked hero who is no longer in the front row means the attack is skipped. A defeated marked hero is replaced by another random front-row hero.
 - New `BattleEvent` types (fields in `battle_event.gd`):
   - `BOSS_PHASE_STARTED`: source = boss, amount = index in `EnemyData.phases`, value = threshold percent, `phase` = the BossPhase. Fires after the action that caused it; its summon (`ENEMY_ENTERED`), heal (`HEALED`) and shield (`STATUS_APPLIED`) events follow (their `move` is null).
   - `BOSS_TELEGRAPH`: source = boss, target = marked hero, move, amount = HP of damage that breaks it, value = boss turns until it fires. Sent again with a new target if the marked hero falls.
   - `BOSS_BREAK`: source = boss, move, amount = damage dealt since the telegraph, value = threshold in HP. The boss's next turn is a `TURN_SKIPPED`.
-  - `FOLLOW_UP_TURN`: source = the hero whose own turn move landed the breaking hit. Sent right before that hero's extra `TURN_STARTED` (ADR 0006). Data: `follow_up_turns_per_break` and `follow_up_chain_limit` in `balance.tres` (0 = off); the notice text and time are in `vfx.tres` ("Follow-up turn" group). Breaks by an assist, a support skill or an ultimate give nothing.
+  - `FOLLOW_UP_TURN`: source = the hero whose own turn move landed the breaking hit. Sent right before that hero's extra `TURN_STARTED` (ADR 0006). Data: `follow_up_turns_per_break` and `follow_up_chain_limit` in `balance.tres` (0 = off); the notice text and time are in `vfx.tres` ("Follow-up turn" group). Breaks by an assist, a support skill, an ultimate or damage over time give nothing.
   - A fired attack is a normal `ACTION_USED` plus damage events; a skipped one is `TURN_SKIPPED`.
 - Check: `tools/check_boss.gd` (called by `tools/verify.sh`).
 - On screen (`battle.gd`, `boss_hud.gd`, `effects_player.gd`; every number and text in the "Boss" groups of `vfx.tres`): `BossHud` is the wide HP bar at the top with tick marks at the phase thresholds (the boss's small tag keeps only its status chips), the telegraph banner ("DROWNING SLAM next turn!") with a break meter, and short notices. `BOSS_TELEGRAPH` adds a red pulsing aura and light on the boss and a red ring under the marked hero (a repeat moves the ring, the meter stays); `DAMAGE_DEALT`/`DOT_TICK` on the boss fill the meter; a fired `ACTION_USED` or a `TURN_SKIPPED` clears it ("Missed: ..." or "Stunned!"). `BOSS_BREAK`: shards, flash, ring (`named_effects[boss_break]`), "BROKEN!", stagger wobble. `BOSS_PHASE_STARTED`: the ultimate cinematic with the phase name in the phase's tint, then the skin's look for that phase. The skin has `body_scale` (size of the whole unit and its anchors), `phase_tints` and `phase_glow` (index 0 = opening). Summoned enemies pop in with dust (`_pop_in`).

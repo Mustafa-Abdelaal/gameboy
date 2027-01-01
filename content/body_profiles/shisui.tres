@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_a8sif"]
+
+[resource]
+script = ExtResource("1_a8sif")
+id = &"shisui"
+model_scene = "res://assets/characters/shisui/shisui_model.tscn"
+height = 1.639
+hips_height = 0.864
+hip_joint_height = 0.864
+ankle_height = 0.107
+leg_length = 0.77
+arm_length = 0.535
+hand_length = 0.166
+shoulder_width = 0.336
+hip_width = 0.212
+torso_length = 0.597
+head_height = 0.178
+floor_offset = 0.035
+body_type = &"broad"

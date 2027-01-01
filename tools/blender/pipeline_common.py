@@ -45,6 +45,29 @@ def allow_fbx_without_inbetween_shapes():
     import_fbx.blen_read_shapes = tolerant
 
 
+def allow_fbx_unbound_mesh():
+    """A file with two bone sets (Jingliu's two swords) can list a mesh under a bone set it was never bound to, and
+    Blender's importer then stops with a KeyError. Give such a pair the mesh's other binding instead."""
+    try:
+        from io_scene_fbx import import_fbx
+    except ImportError:
+        return
+    node = import_fbx.FbxImportHelperNode
+    original = node.link_hierarchy
+    if getattr(original, "_tolerant", False):
+        return
+
+    def tolerant(self, *a, **k):
+        if self.is_armature and self.meshes:
+            for mesh in self.meshes:
+                if self not in mesh.armature_setup:
+                    other = next(iter(mesh.armature_setup.values()), None)
+                    mesh.armature_setup[self] = other or (mesh.get_world_matrix(), None)
+        return original(self, *a, **k)
+    tolerant._tolerant = True
+    node.link_hierarchy = tolerant
+
+
 def import_model(path):
     """Import .glb/.gltf/.fbx/.vrm into an empty scene, or open a .blend. Exits with a clear message on bad input."""
     if not os.path.isfile(path):
@@ -59,6 +82,7 @@ def import_model(path):
             bpy.ops.import_scene.gltf(filepath=path)
         elif ext == ".fbx":
             allow_fbx_without_inbetween_shapes()
+            allow_fbx_unbound_mesh()
             bpy.ops.import_scene.fbx(filepath=path)
         elif ext == ".vrm":
             if hasattr(bpy.ops.import_scene, "vrm"):
