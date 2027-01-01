@@ -45,3 +45,31 @@ weapon_scene = ExtResource("w_weapon")
 weapon_offset = Vector3(-0.0042, 0.0537, 0.0621)
 weapon_rotation_degrees = Vector3(-0.1371, 0.1044, -74.5971)
 toon_preset = ExtResource("toon")
+move_swing_sounds = {
+&"silwolf_basic": &"silwolf_basic_swing",
+&"silwolf_light": &"silwolf_light_swing",
+&"silwolf_heavy": &"silwolf_heavy_swing",
+&"silwolf_ultimate": &"silwolf_ult_cast"
+}
+move_hit_sounds = {
+&"silwolf_basic": &"silwolf_basic_hit",
+&"silwolf_light": &"silwolf_light_hit",
+&"silwolf_heavy": &"silwolf_heavy_hit"
+}
+defeat_sound = &"silwolf_vo_die"
+move_voice_sounds = {
+&"silwolf_light": &"silwolf_vo_light",
+&"silwolf_heavy": &"silwolf_vo_heavy",
+&"silwolf_ultimate": &"silwolf_vo_ult"
+}
+hurt_sound = &"silwolf_vo_hurt"
+hurt_heavy_sound = &"silwolf_vo_hurt_heavy"
+moment_voice_sounds = {
+&"turn_start": &"silwolf_vo_turn_start",
+&"ultimate_ready": &"silwolf_vo_ultimate_ready",
+&"battle_won": &"silwolf_vo_battle_won",
+&"battle_start": &"silwolf_vo_battle_start",
+&"weakness_break": &"silwolf_vo_weakness_break",
+&"healed": &"silwolf_vo_healed",
+&"revived": &"silwolf_vo_revived"
+}
