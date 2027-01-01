@@ -30,7 +30,7 @@ script = ExtResource("3")
 frame = -30
 kind = &"companion"
 scope = 0
-path = PackedStringArray("-30 blink beside_hero 1.0", "-20 stay beside_hero 1.0 clip heavy hit 20 on 0", "18>36 go home")
+path = PackedStringArray("-30 blink front_of_target 0.8", "-20 stay front_of_target 0.8 clip heavy hit 20 on 0", "18>36 go home")
 
 [sub_resource type="Resource" id="cue_5"]
 script = ExtResource("3")
@@ -76,6 +76,7 @@ script = ExtResource("1")
 id = &"giorno_heavy"
 fps = 30
 contact_frame = 42
+hits_in_turn = true
 fallback_hit_gap_frames = 9
 one_clip = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2")])

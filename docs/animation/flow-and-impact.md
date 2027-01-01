@@ -342,3 +342,8 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
 - **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.
 - **Take an ultimate's damage times from the poses, and keep hero and enemies in one picture (Kafka, 31 December).** A still strip of the bare clip (`tools/anim/sheet.sh`) finds the poses; only the battle strip (`tools/move_strip.sh`) shows camera and damage. Shot table: `pipeline/kafka/ultimate/shot-table.md`.
+
+## A move that never hits (a heal)
+
+- Its timeline plays nothing by itself: cues start at a hit. Set `hits_in_turn = true` so its opening cues play (Giorno's heavy).
+- A Stand cue is skipped when the hero casts on himself (`cue_player._aimed_at` gives no target), so a self-heal shows no Stand.

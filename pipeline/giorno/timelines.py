@@ -5,7 +5,8 @@
 
 Jotaro's Stand timings with his own face and effect cues taken out and Gold Experience's clips put in, as for Jolyne.
 HITS says at which frame of each of the Stand's clips the first punch lands. The heavy heals an ally, so it also loses
-everything that happens to an enemy (gust, flinch, shake, the dash): the Stand just stands beside Giorno.
+everything that happens to an enemy (gust, flinch, shake, the dash): the Stand goes to the friend being healed and kneels there.
+When Giorno heals himself the game skips the Stand (cue_player._aimed_at gives no target for a move on its caster).
 """
 import os
 import re
@@ -22,7 +23,7 @@ def lines(move):
     home = {'basic': '12>26 go home', 'light': '30>44 go home', 'heavy': '18>36 go home',
             'ultimate': '52>68 go home'}[move]
     if move == 'heavy':
-        return ['-30 blink beside_hero 1.0', '-%d stay beside_hero 1.0 clip heavy hit %d on 0' % (min(hit, 20), hit), home]
+        return ['-30 blink front_of_target 0.8', '-20 stay front_of_target 0.8 clip heavy hit %d on 0' % hit, home]
     out = ['-30 rush front_of_target 1.0', '-%d stay front_of_target 1.0 clip %s hit %d on 0' % (min(hit, 20), move, hit)]
     return out + [home]
 
@@ -49,5 +50,8 @@ for move, template in (('basic', 'jotaro_heavy'), ('light', 'jotaro_light'), ('h
                 resource = re.sub(r'SubResource\("%s"\)(, )?' % name, '', resource)
                 continue
         kept.append(block)
+    if move == 'heavy' and 'hits_in_turn' not in resource:
+        # Only a move that hits plays its opening cues by itself: this one heals, so it must ask for the opening.
+        resource = re.sub(r'^(contact_frame = .*)$', r'\1\nhits_in_turn = true', resource, flags=re.M)
     resource = resource.replace(', ])', '])').replace('id = &"%s"' % template, 'id = &"giorno_%s"' % move)
     open(os.path.join(FOLDER, 'giorno_%s.tres' % move), 'w', encoding='utf-8').write(''.join(kept) + '[resource]' + resource)
