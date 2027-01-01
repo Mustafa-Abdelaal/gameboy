@@ -307,7 +307,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move aml_boss_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -318,7 +318,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill07",
-          "via": "move aml_boss_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -376,7 +376,7 @@
       "sounds": {
         "present": true,
         "swing": 0,
-        "hit": 5,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -408,7 +408,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move aml_elite01_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -419,7 +419,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move aml_elite01_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -477,7 +477,7 @@
       "sounds": {
         "present": true,
         "swing": 0,
-        "hit": 5,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -510,7 +510,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move aml_minion02_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -521,7 +521,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move aml_minion02_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -582,8 +582,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 5,
-        "hit": 5,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -615,9 +615,10 @@
           "status": "own"
         },
         "light": {
-          "clip": "imported/Ani_Skill02",
-          "via": "move aml_minion03_light",
-          "status": "own"
+          "clip": "imported/Ani_Skill01",
+          "via": "anim_attack",
+          "status": "same",
+          "same_as": "basic"
         },
         "heavy": {
           "clip": "imported/Ani_Skill03",
@@ -626,7 +627,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill05",
-          "via": "move aml_minion03_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -656,7 +657,12 @@
           "status": "own"
         }
       },
-      "shared_clips": {},
+      "shared_clips": {
+        "imported/Ani_Skill01": [
+          "basic",
+          "light"
+        ]
+      },
       "other_moves": {
         "aml_minion03_special": [
           "imported/Ani_Skill04"
@@ -664,7 +670,8 @@
       },
       "library_clips": 17,
       "unused_clips": [
-        "imported/Ani_Hit_Break"
+        "imported/Ani_Hit_Break",
+        "imported/Ani_Skill02"
       ],
       "clips_without_hit_marks": [],
       "toon": {
@@ -677,8 +684,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 5,
-        "hit": 5,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -688,7 +695,8 @@
         "move_styles": 0
       },
       "problems": [
-        "1 unused clip(s)"
+        "Ani_Skill01 shared by basic, light",
+        "2 unused clip(s)"
       ]
     },
     {
@@ -818,7 +826,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move automaton_grizzly_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -829,7 +837,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move automaton_grizzly_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -884,8 +892,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 0,
-        "hit": 5,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -917,7 +925,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move claymore_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -928,7 +936,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move claymore_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -986,7 +994,7 @@
       "sounds": {
         "present": true,
         "swing": 0,
-        "hit": 5,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -1019,7 +1027,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move cocolia_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -1030,7 +1038,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill04",
-          "via": "move cocolia_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -1088,8 +1096,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 0,
-        "hit": 5,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -1249,7 +1257,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move dream_figure_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -1260,7 +1268,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move dream_figure_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -1318,7 +1326,7 @@
       "sounds": {
         "present": true,
         "swing": 0,
-        "hit": 5,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -1361,7 +1369,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill04",
-          "via": "move flame_reaver_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -1417,8 +1425,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 6,
-        "hit": 6,
+        "swing": 5,
+        "hit": 5,
         "defeat": true,
         "unknown_keys": []
       },
@@ -1522,8 +1530,8 @@
       "weapon": true,
       "sounds": {
         "present": true,
-        "swing": 0,
-        "hit": 0,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -2845,7 +2853,7 @@
       "toon": {
         "present": true,
         "face_surface": false,
-        "surfaces": 18
+        "surfaces": 13
       },
       "face": false,
       "cloth": false,
@@ -3633,9 +3641,9 @@
       "cloth": true,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 2,
+        "hit": 4,
         "defeat": false,
         "unknown_keys": []
       },
@@ -3806,7 +3814,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move lycan_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -3817,7 +3825,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill02",
-          "via": "move lycan_ultimate",
+          "via": "anim_ultimate",
           "status": "same",
           "same_as": "heavy"
         },
@@ -3854,15 +3862,10 @@
         ],
         "imported/Ani_Skill02": [
           "heavy",
-          "ultimate",
-          "special"
+          "ultimate"
         ]
       },
-      "other_moves": {
-        "lycan_special": [
-          "imported/Ani_Skill02"
-        ]
-      },
+      "other_moves": {},
       "library_clips": 12,
       "unused_clips": [
         "imported/Ani_Hit_Break"
@@ -3877,7 +3880,7 @@
       "sounds": {
         "present": true,
         "swing": 0,
-        "hit": 5,
+        "hit": 2,
         "defeat": true,
         "unknown_keys": []
       },
@@ -3888,7 +3891,7 @@
       },
       "problems": [
         "Ani_Skill01 shared by basic, light",
-        "Ani_Skill02 shared by heavy, ultimate, special",
+        "Ani_Skill02 shared by heavy, ultimate",
         "1 unused clip(s)"
       ]
     },
@@ -3910,7 +3913,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move lycan_king_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -3921,7 +3924,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move lycan_king_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -3979,7 +3982,7 @@
       "sounds": {
         "present": true,
         "swing": 0,
-        "hit": 5,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -5038,10 +5041,10 @@
       "cloth": true,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -5131,10 +5134,10 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -5237,8 +5240,8 @@
       "weapon": true,
       "sounds": {
         "present": true,
-        "swing": 1,
-        "hit": 1,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -5336,10 +5339,10 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -5479,10 +5482,10 @@
       "cloth": false,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -5579,10 +5582,10 @@
       "cloth": true,
       "weapon": true,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
-        "defeat": false,
+        "present": true,
+        "swing": 4,
+        "hit": 4,
+        "defeat": true,
         "unknown_keys": []
       },
       "effects": {
@@ -6145,7 +6148,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move silvermane_gunner_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -6156,7 +6159,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move silvermane_gunner_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -6211,8 +6214,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 0,
-        "hit": 5,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -6244,7 +6247,7 @@
         },
         "light": {
           "clip": "imported/Ani_Skill01",
-          "via": "move silvermane_soldier_light",
+          "via": "anim_attack",
           "status": "same",
           "same_as": "basic"
         },
@@ -6255,7 +6258,7 @@
         },
         "ultimate": {
           "clip": "imported/Ani_Skill03",
-          "via": "move silvermane_soldier_ultimate",
+          "via": "anim_ultimate",
           "status": "own"
         },
         "hit": {
@@ -6310,8 +6313,8 @@
       "weapon": false,
       "sounds": {
         "present": true,
-        "swing": 0,
-        "hit": 5,
+        "swing": 3,
+        "hit": 3,
         "defeat": true,
         "unknown_keys": []
       },
@@ -6382,20 +6385,8 @@
           "status": "own"
         }
       },
-      "shared_clips": {
-        "imported/Ani_Skill02": [
-          "heavy",
-          "signature"
-        ]
-      },
-      "other_moves": {
-        "silwolf_signature": [
-          "imported/Ani_Skill02"
-        ],
-        "silwolf_support": [
-          "imported/Ani_Skill01_Ready"
-        ]
-      },
+      "shared_clips": {},
+      "other_moves": {},
       "library_clips": 24,
       "unused_clips": [
         "imported/Ani_Die_Loop",
@@ -6431,7 +6422,6 @@
         "move_styles": 0
       },
       "problems": [
-        "Ani_Skill02 shared by heavy, signature",
         "10 unused clip(s)"
       ]
     },
@@ -6553,9 +6543,9 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 3,
+        "hit": 5,
         "defeat": false,
         "unknown_keys": []
       },
@@ -6651,9 +6641,9 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 3,
+        "hit": 5,
         "defeat": false,
         "unknown_keys": []
       },
@@ -6747,9 +6737,9 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 3,
+        "hit": 5,
         "defeat": false,
         "unknown_keys": []
       },
@@ -6841,9 +6831,9 @@
       "cloth": false,
       "weapon": false,
       "sounds": {
-        "present": false,
-        "swing": 0,
-        "hit": 0,
+        "present": true,
+        "swing": 3,
+        "hit": 5,
         "defeat": false,
         "unknown_keys": []
       },

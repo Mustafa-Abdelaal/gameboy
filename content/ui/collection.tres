@@ -24,6 +24,7 @@ line_color = Color(1, 1, 1, 0.16)
 portrait_side = 56.0
 portrait_gap = 8
 portrait_top = 20.0
+portrait_clear = 190.0
 portrait_ring = 3.0
 portrait_points = 32
 cost_side = 22.0

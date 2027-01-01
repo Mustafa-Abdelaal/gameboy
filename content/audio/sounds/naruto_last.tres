@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="naruto_last_basic_swing"]
+script = ExtResource("2_ent")
+key = &"naruto_last_basic_swing"
+path = "res://assets/audio/naruto_last/nuns1_battle_26.wav"
+volume_db = -8.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="naruto_last_basic_hit"]
+script = ExtResource("2_ent")
+key = &"naruto_last_basic_hit"
+path = "res://assets/audio/naruto_last/nuns1_battle_42.wav"
+volume_db = -6.0
+pitch_random = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="naruto_last_light_swing"]
+script = ExtResource("2_ent")
+key = &"naruto_last_light_swing"
+path = "res://assets/audio/naruto_last/nuns1_battle_18.wav"
+volume_db = -8.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="naruto_last_light_hit"]
+script = ExtResource("2_ent")
+key = &"naruto_last_light_hit"
+path = "res://assets/audio/naruto_last/nuns1_battle_27.wav"
+volume_db = -7.0
+pitch_random = 0.04
+cooldown = 0.04
+variants = Array[String](["res://assets/audio/naruto_last/nuns1_battle_28.wav"])
+
+[sub_resource type="Resource" id="naruto_last_heavy_swing"]
+script = ExtResource("2_ent")
+key = &"naruto_last_heavy_swing"
+path = "res://assets/audio/naruto_last/nuns1_battle_38.wav"
+volume_db = -7.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="naruto_last_heavy_hit"]
+script = ExtResource("2_ent")
+key = &"naruto_last_heavy_hit"
+path = "res://assets/audio/naruto_last/nuns1_battle_43.wav"
+volume_db = -5.0
+pitch_random = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="naruto_last_ult_cast"]
+script = ExtResource("2_ent")
+key = &"naruto_last_ult_cast"
+path = "res://assets/audio/naruto_last/nuns1_hugebtl_5.wav"
+volume_db = -6.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="naruto_last_ult_hit"]
+script = ExtResource("2_ent")
+key = &"naruto_last_ult_hit"
+path = "res://assets/audio/naruto_last/nuns1_battle_125.wav"
+volume_db = -7.0
+pitch_random = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="naruto_last_hurt"]
+script = ExtResource("2_ent")
+key = &"naruto_last_hurt"
+path = "res://assets/audio/naruto_last/nuns1_battle_11.wav"
+volume_db = -9.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="naruto_last_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"naruto_last_hurt_heavy"
+path = "res://assets/audio/naruto_last/nuns1_battle_44.wav"
+volume_db = -7.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[sub_resource type="Resource" id="naruto_last_defeat"]
+script = ExtResource("2_ent")
+key = &"naruto_last_defeat"
+path = "res://assets/audio/naruto_last/nuns1_battle_14.wav"
+volume_db = -6.0
+pitch_random = 0.04
+cooldown = 0.1
+
+[resource]
+script = ExtResource("1_map")
+id = &"naruto_last"
+sounds = Array[ExtResource("2_ent")]([SubResource("naruto_last_basic_swing"), SubResource("naruto_last_basic_hit"), SubResource("naruto_last_light_swing"), SubResource("naruto_last_light_hit"), SubResource("naruto_last_heavy_swing"), SubResource("naruto_last_heavy_hit"), SubResource("naruto_last_ult_cast"), SubResource("naruto_last_ult_hit"), SubResource("naruto_last_hurt"), SubResource("naruto_last_hurt_heavy"), SubResource("naruto_last_defeat")])

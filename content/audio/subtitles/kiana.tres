@@ -45,15 +45,7 @@ key = &"kiana_vo_battle_won"
 speaker = "Kiana"
 color = Color(1, 0.7, 0.55, 1)
 lines = {
-"kiana_battle_won": "You're watching, right?"
-}
-
-[sub_resource type="Resource" id="moment_kiana_long_wait"]
-script = ExtResource("2_ent")
-key = &"kiana_vo_long_wait"
-speaker = "Kiana"
-color = Color(1, 0.7, 0.55, 1)
-lines = {
+"kiana_battle_won": "You're watching, right?",
 "kiana_long_wait": "Ah, I'm hungry. I wonder if there's food in the fridge."
 }
 
@@ -69,4 +61,4 @@ lines = {
 [resource]
 script = ExtResource("1_map")
 id = &"kiana"
-entries = Array[ExtResource("2_ent")]([SubResource("moment_kiana_turn_start"), SubResource("moment_kiana_break"), SubResource("moment_kiana_ultimate_ready"), SubResource("vo_kiana_ult"), SubResource("moment_kiana_battle_won"), SubResource("moment_kiana_long_wait"), SubResource("moment_kiana_with_mei")])
+entries = Array[ExtResource("2_ent")]([SubResource("moment_kiana_turn_start"), SubResource("moment_kiana_break"), SubResource("moment_kiana_ultimate_ready"), SubResource("vo_kiana_ult"), SubResource("moment_kiana_battle_won"), SubResource("moment_kiana_with_mei")])

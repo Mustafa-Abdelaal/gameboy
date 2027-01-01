@@ -176,7 +176,141 @@ lines = {
 "Ev_vo_monster_hit_heavy_w4_fireprowler_00_04": "So this is suffering."
 }
 
+[sub_resource type="Resource" id="cocolia_vo_die"]
+script = ExtResource("2_ent")
+key = &"cocolia_vo_die"
+speaker = "Cocolia"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_die_w1_cocoliap2_00_01
+"Ev_vo_monster_die_w1_cocoliap2_00_01": ""
+}
+
+[sub_resource type="Resource" id="cocolia_hurt"]
+script = ExtResource("2_ent")
+key = &"cocolia_hurt"
+speaker = "Cocolia"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_light_w1_cocoliap2_00_01
+"Ev_vo_monster_hit_light_w1_cocoliap2_00_01": "",
+; wordless: Ev_vo_monster_hit_light_w1_cocoliap2_00_02
+"Ev_vo_monster_hit_light_w1_cocoliap2_00_02": ""
+}
+
+[sub_resource type="Resource" id="cocolia_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"cocolia_hurt_heavy"
+speaker = "Cocolia"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_heavy_w1_cocoliap2_00_01
+"Ev_vo_monster_hit_heavy_w1_cocoliap2_00_01": "",
+; wordless: Ev_vo_monster_hit_heavy_w1_cocoliap2_00_02
+"Ev_vo_monster_hit_heavy_w1_cocoliap2_00_02": ""
+}
+
+[sub_resource type="Resource" id="silvermane_soldier_vo_die"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_vo_die"
+speaker = "Silvermane Soldier"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_die_w1_soldier01_00_01
+"Ev_vo_monster_die_w1_soldier01_00_01": ""
+}
+
+[sub_resource type="Resource" id="silvermane_soldier_hurt"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_hurt"
+speaker = "Silvermane Soldier"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_light_w1_soldier01_04_01
+"Ev_vo_monster_hit_light_w1_soldier01_04_01": "",
+; wordless: Ev_vo_monster_hit_light_w1_soldier01_04_02
+"Ev_vo_monster_hit_light_w1_soldier01_04_02": "",
+; wordless: Ev_vo_monster_hit_light_w1_soldier01_04_03
+"Ev_vo_monster_hit_light_w1_soldier01_04_03": ""
+}
+
+[sub_resource type="Resource" id="silvermane_soldier_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_soldier_hurt_heavy"
+speaker = "Silvermane Soldier"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_heavy_w1_soldier01_04_01
+"Ev_vo_monster_hit_heavy_w1_soldier01_04_01": "",
+; wordless: Ev_vo_monster_hit_heavy_w1_soldier01_04_02
+"Ev_vo_monster_hit_heavy_w1_soldier01_04_02": "",
+; wordless: Ev_vo_monster_hit_heavy_w1_soldier01_04_03
+"Ev_vo_monster_hit_heavy_w1_soldier01_04_03": ""
+}
+
+[sub_resource type="Resource" id="silvermane_gunner_vo_die"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_vo_die"
+speaker = "Silvermane Lieutenant"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_die_w1_soldier03_00_01
+"Ev_vo_monster_die_w1_soldier03_00_01": ""
+}
+
+[sub_resource type="Resource" id="silvermane_gunner_hurt"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_hurt"
+speaker = "Silvermane Lieutenant"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_light_w1_soldier03_00_01
+"Ev_vo_monster_hit_light_w1_soldier03_00_01": "",
+; wordless: Ev_vo_monster_hit_light_w1_soldier03_00_02
+"Ev_vo_monster_hit_light_w1_soldier03_00_02": ""
+}
+
+[sub_resource type="Resource" id="silvermane_gunner_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"silvermane_gunner_hurt_heavy"
+speaker = "Silvermane Lieutenant"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_heavy_w1_soldier03_00_01
+"Ev_vo_monster_hit_heavy_w1_soldier03_00_01": "",
+; wordless: Ev_vo_monster_hit_heavy_w1_soldier03_00_02
+"Ev_vo_monster_hit_heavy_w1_soldier03_00_02": ""
+}
+
+[sub_resource type="Resource" id="automaton_grizzly_hurt"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_hurt"
+speaker = "Automaton Grizzly"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_light_mechabear_01
+"Ev_vo_monster_hit_light_mechabear_01": "",
+; wordless: Ev_vo_monster_hit_light_mechabear_02
+"Ev_vo_monster_hit_light_mechabear_02": "",
+; wordless: Ev_vo_monster_hit_light_mechabear_03
+"Ev_vo_monster_hit_light_mechabear_03": ""
+}
+
+[sub_resource type="Resource" id="automaton_grizzly_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"automaton_grizzly_hurt_heavy"
+speaker = "Automaton Grizzly"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_heavy_mechabear_01
+"Ev_vo_monster_hit_heavy_mechabear_01": "",
+; wordless: Ev_vo_monster_hit_heavy_mechabear_02
+"Ev_vo_monster_hit_heavy_mechabear_02": "",
+; wordless: Ev_vo_monster_hit_heavy_mechabear_03
+"Ev_vo_monster_hit_heavy_mechabear_03": ""
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr2b"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10")])
+entries = Array[ExtResource("2_ent")]([SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr2b"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10"), SubResource("cocolia_vo_die"), SubResource("cocolia_hurt"), SubResource("cocolia_hurt_heavy"), SubResource("silvermane_soldier_vo_die"), SubResource("silvermane_soldier_hurt"), SubResource("silvermane_soldier_hurt_heavy"), SubResource("silvermane_gunner_vo_die"), SubResource("silvermane_gunner_hurt"), SubResource("silvermane_gunner_hurt_heavy"), SubResource("automaton_grizzly_hurt"), SubResource("automaton_grizzly_hurt_heavy")])

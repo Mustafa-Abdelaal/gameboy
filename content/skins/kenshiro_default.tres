@@ -34,3 +34,14 @@ moments = {
 &"victory": &"imported/Shared_mydei_victory"
 }
 skirt_physics = ExtResource("cloth")
+move_voice_sounds = {
+&"kenshiro_basic": &"kenshiro_vo_basic",
+&"kenshiro_light": &"kenshiro_vo_light",
+&"kenshiro_heavy": &"kenshiro_vo_heavy",
+&"kenshiro_ultimate": &"kenshiro_vo_ult"
+}
+moment_voice_sounds = {
+&"turn_start": &"kenshiro_vo_turn_start",
+&"ultimate_ready": &"kenshiro_vo_ultimate_ready"
+}
+hurt_sound = &"kenshiro_vo_hurt"

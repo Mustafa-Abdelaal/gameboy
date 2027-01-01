@@ -75,7 +75,8 @@ memory and the disk. `tools/check_content_fast.py` (a content check meant to run
 so don't put it in a brief.
 
 **Folder.** One work folder per helper (`~/gameboy-work/<name>`). A joined folder: `tools/worktree.sh next <name>`. One holding unfinished
-work that is behind main: `git -C ~/gameboy-work/<name> merge main` first (on a conflict, the helper's first job is to solve it).
+work that is behind main: `tools/worktree.sh catchup <name>` first. It takes the newest main into the folder; on a clash it lists the clashing
+files and changes nothing, and only then do you sort it out by hand. Afterwards the folder needs a Godot import before any Godot check.
 
 **Model.** The smallest that gets it right (on 27 December 93% of the money went to Opus, and menus with a finished plan did not need it).
 - Match-a-reference moves, effects and cameras: `implementer-hard` (Opus) from the first run.
@@ -118,6 +119,8 @@ never by stopping). Your part:
   `/proc/pressure/memory` is above 10, hand out no new animation or model item until both are quiet again, and go on with light work.
 - Heavy programs (Godot, Blender, films, tests) only through `tools/heavy.sh`. What its exit codes mean (75, 76, 124, 77) is in
   `docs/helper-brief.md`, "Heavy programs", and holds for you too.
+- Helpers run the MAIN folder's copy of that guard, `/mnt/f/Projects/gameboy/tools/heavy.sh`, not the copy in their own work folder
+  (which can be old), so every helper obeys the same newest rules.
 - The queue is the memory: update and commit it at every change. After a crash, `/night` again carries on from it.
 - Nothing you need later stays only in the session's temporary folder.
 
