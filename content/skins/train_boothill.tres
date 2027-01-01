@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/characters/train/train_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/train_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/train_toon.tres" id="toon"]
-[ext_resource type="Texture2D" path="res://assets/icons/train.png" id="portrait_tex"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/train_boothill.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")

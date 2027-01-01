@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponTrailLook" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weapon_trail_look.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"blade_jingliu"
+lifetime = 0.16
+max_samples = 24
+subdivisions = 4
+taper_power = 1.3
+edge_softness = 0.45
+base_point = Vector3(0.297, 0.22, 0)
+tip_point = Vector3(0.298, 1.07, 0)
+base_color = Color(0.3, 0.55, 1, 0.45)
+tip_color = Color(0.9, 0.97, 1, 0.9)
+brightness = 1.8
+fade_power = 2.0
+break_distance = 4.0

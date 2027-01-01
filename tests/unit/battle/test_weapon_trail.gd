@@ -17,7 +17,7 @@ class FakeBattle:
 	var _generation := 0
 
 
-## The hero with this ribbon behind the weapon. No hero has trail data today, so a copy of the look gets it.
+## The hero with this ribbon behind the weapon (a copy of the skin, so any hero can be given any look).
 func _view(hero_id: String, trail: WeaponTrailLook = load(TRAIL_PATH)) -> CombatantView:
 	var data := (load("res://content/characters/%s.tres" % hero_id) as CharacterData).duplicate() as CharacterData
 	data.default_skin = data.default_skin.worn().duplicate() as SkinData
@@ -80,6 +80,40 @@ func test_the_basic_attack_timeline_turns_the_trail_on_at_frame_6_and_off_at_the
 	# the blow is at frame 12: the trail runs over frames 6 to 12 (the travel beat)
 	assert_int(timeline.contact_frame + on).is_equal(6)
 	assert_int(timeline.contact_frame + off).is_equal(12)
+
+
+func test_the_shared_light_and_heavy_moves_run_the_trail_over_every_hit() -> void:
+	for id in ["light_melee", "heavy_melee"]:
+		var timeline := load("res://content/presentation/timelines/%s.tres" % id) as MoveTimeline
+		var trail_cues := timeline.cues.filter(func(c: TimelineCue) -> bool: return c.kind in [&"trail_on", &"trail_off"])
+		assert_int(trail_cues.size()).is_equal(2)
+		for cue: TimelineCue in trail_cues:
+			# on once before the first blow, off once just after the last one
+			if cue.kind == &"trail_on":
+				assert_int(cue.scope).is_equal(TimelineCue.Scope.MOVE)
+				assert_int(cue.frame).is_less(0)
+			else:
+				assert_int(cue.scope).is_equal(TimelineCue.Scope.LAST_HIT)
+				assert_int(cue.frame).is_between(0, 4)
+
+
+func test_the_blade_heroes_build_a_ribbon_from_their_own_skin() -> void:
+	for id in ["acheron", "jingliu", "kafka", "phainon"]:
+		var skin := (load("res://content/characters/%s.tres" % id) as CharacterData).default_skin
+		assert_object(skin.weapon_trail).override_failure_message("%s has no trail" % id).is_not_null()
+		assert_array(skin.weapon_trail.validate()).is_empty()
+		assert_bool(_view(id, skin.weapon_trail).has_trail()).override_failure_message("%s builds no ribbon" % id).is_true()
+
+
+func test_a_hero_with_no_weapon_plays_the_shared_trail_cues_without_a_ribbon() -> void:
+	var skin := (load("res://content/characters/himeko.tres") as CharacterData).default_skin
+	assert_object(skin.weapon_trail).is_null()
+	var hero := _view("himeko", skin.weapon_trail)
+	var foe := _view("saber")
+	await _fire(&"trail_on", hero, foe)
+	await _frame(hero)
+	await _fire(&"trail_off", hero, foe)
+	assert_bool(hero.has_trail()).is_false()
 
 
 func test_the_cues_switch_the_trail_on_and_off() -> void:

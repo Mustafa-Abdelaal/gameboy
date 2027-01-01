@@ -185,6 +185,7 @@ func _action_row() -> Control:
 		hint = _strip(gone)
 		hint.name = "LoadNotes"
 		state.load_notes.clear()
+		RunSession.save()  # shown: the save forgets it
 	elif state.last_fight_gold > 0:
 		hint = _fight_report()
 	else:

@@ -70,6 +70,14 @@ func can_be_support() -> bool:
 	return support_skill != null
 
 
+## True when the hero's default look has a model of its own and move animations.
+func is_finished() -> bool:
+	if default_skin == null:
+		return false
+	var skin := default_skin.worn()
+	return skin.model_scene != null and not skin.move_anims.is_empty()
+
+
 ## basic, light, heavy, ultimate in that order, leaving out any that are missing.
 func all_moves() -> Array[MoveData]:
 	var result: Array[MoveData] = []
