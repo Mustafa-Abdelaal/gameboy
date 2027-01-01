@@ -1,9 +1,9 @@
 # Win numbers after tonight's rule fixes (1 January 2027)
 
-> **Read this first**
-> The simple computer player now wins 17 of 20 short runs, 19 of 20 normal and 15 of 20 long.
-> The back row decides it: on normal, 0 back-row heroes won 0 of 20, 3 won 14, and 10 won 20.
-> The computer player never uses front-row ultimates, so a real player should do better than this.
+> **Read this first** (updated after the tester fix; the newest numbers are in the last section)
+> With front-row ultimates now fired, the simple computer player wins 18 of 20 short runs, 19 of 20 normal and 19 of 20 long.
+> The back row still decides it: on normal, over 4 sets of 20 runs, 0 back-row heroes won 5 of 80, 3 won 72, and 10 won 80.
+> The first tables below are from before the fix, when the computer player never fired a front-row ultimate.
 
 ## Words used
 
@@ -56,3 +56,54 @@ The team size limit is ignored, so 3 or 10 heroes are there from the first fight
 ## Commands
 
 `tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long [--back=0|3|10]`
+
+## After the tester fix: the computer player now fires front-row ultimates
+
+**Cause.** The part of the tester that fires ultimates only ran in its single fixed-fight mode (`--mode=encounter`).
+In run and endless mode it used the first usable move on the first enemy and never looked at ultimates.
+
+**Fix** (only `tools/balance_sim.gd`): in run and endless mode a front-row hero now fires the ultimate as soon as the
+rules allow it, also during an enemy's turn. It aims at the first enemy allowed, the same one the computer player
+attacks, or at the ally with the least health. Its other moves are chosen as before.
+The tester now prints "ultimates fired per run" (all heroes of a row added together). Before the fix the front row fired none.
+
+"Before" is the old tester, "after" is the fixed one, on the same game rules and the same seeds.
+
+### Seed 1, 20 runs per line
+
+| Line | Runs won, before | Runs won, after | Boss fights won, before | Boss fights won, after | Ultimates per run after: front / back |
+|---|---|---|---|---|---|
+| Short | 17 | 18 | 17 of 19 | 18 of 19 | 11.7 / 3.4 |
+| Normal | 19 | 19 | 19 of 19 | 19 of 19 | 12.1 / 4.8 |
+| Long | 15 | 19 | 15 of 18 | 19 of 19 | 14.8 / 7.2 |
+| Normal, 0 back-row heroes | 0 | 1 | 0 of 12 | 1 of 19 | 18.2 / 0.0 |
+| Normal, 3 back-row heroes | 14 | 18 | 14 of 20 | 18 of 20 | 12.6 / 3.5 |
+| Normal, 10 back-row heroes | 20 | 20 | 20 of 20 | 20 of 20 | 4.3 / 4.8 |
+
+Lost runs after the fix: short at the stop 4 hard fight (1) and the stop 5 boss (1); normal and long at the stop 4 hard fight (1 each).
+
+### Normal length, more seeds (runs won out of 20, before then after)
+
+Careful: run number r uses the seed plus r, so the sets starting at seeds 1, 2 and 3 share almost all their maps
+and are close to one test, not three. Only the set starting at seed 101 has all different maps.
+
+| Back row | Seed 2 | Seed 3 | Seed 101 | All four sets (out of 80) |
+|---|---|---|---|---|
+| As a run really goes | 19, then 19 | 19, then 19 | 16, then 19 | 73, then 76 |
+| 0 heroes | 0, then 1 | 0, then 1 | 0, then 2 | 0, then 5 |
+| 3 heroes | 14, then 18 | 14, then 18 | 12, then 18 | 54, then 72 |
+| 10 heroes | 20, then 20 | 20, then 20 | 20, then 20 | 80, then 80 |
+
+### What it means
+
+The fix helps most where the front row has to do the work: with 3 back-row heroes the wins went from 54 to 72 of 80.
+**A full back row still looks too strong:** 10 heroes won all 80 runs, and a boss fight took only 9% to 14% of the
+party's health (back-row heroes are counted in that total and cannot be hit, which makes the share look smaller).
+**An empty back row is still close to hopeless:** 5 wins of 80. The trouble is the boss: hard fights are now won
+91% to 97% of the time (69% to 73% before), but only 1 or 2 boss fights in each set of 20 runs are won.
+Between those two, 3 back-row heroes already wins 9 runs in 10. The computer player is still weak (it always uses the
+first move it can), so a real player should do somewhat better on every line; how much is not measured.
+
+Not measured: short and long length with seeds other than 1. Endless mode, which the same fix changes, went from
+1.00 to 1.20 waves cleared on average (seed 1, 20 runs).
+
