@@ -636,6 +636,8 @@ func _fire(cue: TimelineCue, ev: BattleEvent, idx: int) -> void:
 		target = null
 		if _needs_target(cue):
 			return
+	if target == actor and ev.target == null and not _needs_target(cue):
+		target = null  # a move only on the caster: what plays without a target stays as it was
 	match cue.kind:
 		&"charge", &"burst", &"overlay", &"banner", &"hud", &"duck", &"swing", &"takeover":
 			_open(cue, ev, actor)
@@ -1352,14 +1354,14 @@ func _tell(cue: TimelineCue, actor: CombatantView) -> void:
 
 
 ## Who a cue is aimed at: the target of a blow; for the opening, which has no blow yet, the move's first
-## target that is not the attacker. Null when there is none.
-func _aimed_at(ev: BattleEvent) -> Combatant:
+## target that is not the attacker, else the attacker itself when the move is only on it. Null when there is none.
+static func _aimed_at(ev: BattleEvent) -> Combatant:
 	if ev.target != null:
 		return ev.target
 	for unit in ev.targets:
 		if unit != ev.source:
 			return unit
-	return null
+	return ev.source if ev.targets.has(ev.source) else null
 
 
 ## One piece of an ultimate's opening (most are EffectsPlayer's `ult_*`).
@@ -1455,8 +1457,8 @@ func _shake(cue: TimelineCue, ev: BattleEvent, world_dir: Vector3) -> void:
 ## (`CombatantView.move_to`) comes on top of that time. A blow of a `hits_in_turn` move waits for it; in
 ## the other timelines the dash ends that much after the blow.
 func _travel(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
-	if ev.target == ev.source:
-		return
+	if ev.target == ev.source or target == actor:
+		return  # nobody dashes at itself
 	var style: EffectStyle = _b._style_for(ev.source, ev.move)
 	var fraction := cue.distance
 	if fraction <= 0.0:

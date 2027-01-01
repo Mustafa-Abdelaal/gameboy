@@ -5,6 +5,8 @@ extends RefCounted
 const SOURCE_WORDS := ["", "hits landed", "Basic moves used", "Light moves used", "Heavy moves used",
 	"damage dealt", "enemies defeated"]
 const BUFF_WORDS := ["attack", "defense", "max HP"]
+## By HealEffect.ScaleWith: what a number grows from. Attack, the usual one, goes unsaid.
+const SCALE_WORDS := ["", " of the target's health", " of health", " of defense"]
 
 
 ## One short line: "+10% attack to the squad" or "charges from hits landed (10): heals an ally 5%".
@@ -42,13 +44,15 @@ static func buff_parts(skills: Array) -> Array[String]:
 
 static func effect_words(effect: EffectData) -> String:
 	if effect is DamageEffect:
-		return "damage x%.1f" % (effect as DamageEffect).multiplier
+		var damage := effect as DamageEffect
+		return "damage x%.1f%s" % [damage.multiplier, SCALE_WORDS[damage.scale_with]]
 	if effect is HealEffect:
-		return "heals %d%%" % roundi((effect as HealEffect).multiplier * 100.0)  # tune-ok
+		var heal := effect as HealEffect
+		return "heals %d%%%s" % [roundi(heal.multiplier * 100.0), SCALE_WORDS[heal.scale_with]]  # tune-ok
 	if effect is SkillPointsEffect:
 		return "%+d skill point" % (effect as SkillPointsEffect).amount
 	if effect is ShieldEffect:
-		return "shield"
+		return "shield%s" % SCALE_WORDS[(effect as ShieldEffect).scale_with]
 	if effect is StatChangeEffect:
 		return "stat change"
 	return "an effect"
