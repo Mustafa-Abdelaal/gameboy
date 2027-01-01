@@ -1,0 +1,4 @@
+[gd_scene format=3]
+
+; Draws nothing. For a skin whose appear moment is only a sound (SkinData.appear_fx needs a scene).
+[node name="SilentAppear" type="Node3D"]

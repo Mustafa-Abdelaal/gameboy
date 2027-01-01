@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/cocolia/cocolia_model.tscn" id="m"]
 [ext_resource type="Texture2D" path="res://assets/icons/enemies/cocolia.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/silent_appear/silent_appear.tscn" id="appear_scene"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 0.1
+sound = &"cocolia_appear"
 
 [resource]
 script = ExtResource("script")
@@ -29,15 +37,23 @@ move_anims = {
 &"cocolia_special": [&"imported/Ani_Skill04"],
 &"cocolia_ultimate": [&"imported/Ani_Skill04"]
 }
-defeat_sound = &"m2_die"
-hurt_sound = &"minion02_hurt"
-hurt_heavy_sound = &"minion02_hurt_heavy"
-move_hit_sounds = {
-&"cocolia_basic": &"m2_hit_slash",
-&"cocolia_light": &"m2_hit_slash",
-&"cocolia_heavy": &"m2_hit_rend",
-&"cocolia_special": &"m2_hit_rend",
-&"cocolia_ultimate": &"m2_hit_rend"
-}
 model_scale = 0.45
+defeat_sound = &"cocolia_die"
+hurt_sound = &"cocolia_hurt"
+hurt_heavy_sound = &"cocolia_hurt_heavy"
+move_swing_sounds = {
+&"cocolia_basic": &"cocolia_cast",
+&"cocolia_light": &"cocolia_cast",
+&"cocolia_heavy": &"cocolia_cast_heavy",
+&"cocolia_special": &"cocolia_cast_special",
+&"cocolia_ultimate": &"cocolia_cast_special"
+}
+move_hit_sounds = {
+&"cocolia_basic": &"cocolia_hit",
+&"cocolia_light": &"cocolia_hit",
+&"cocolia_heavy": &"cocolia_hit_heavy",
+&"cocolia_special": &"cocolia_hit_heavy",
+&"cocolia_ultimate": &"cocolia_hit_heavy"
+}
+appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")
