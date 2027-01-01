@@ -7,6 +7,10 @@ script = ExtResource("1_fmg1j")
 id = &"jotaro"
 character_id = &"jotaro"
 marks = {
+"imported/Storm_Basic": PackedFloat32Array(0.2),
+"imported/Storm_Heavy": PackedFloat32Array(0.133),
+"imported/Storm_Light": PackedFloat32Array(0.533),
+"imported/Storm_Ultimate": PackedFloat32Array(1.167),
 "imported/Shared_mydei_basic": PackedFloat32Array(0.467),
 "imported/Shared_mydei_heavy": PackedFloat32Array(0.7, 1.417, 2.183),
 "imported/Shared_mydei_light": PackedFloat32Array(0.133, 0.3),

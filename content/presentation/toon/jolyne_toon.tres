@@ -10,9 +10,12 @@
 [ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_skin_cool.png" id="t5"]
 [ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_cloth_warm.png" id="t6"]
 [ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_cloth_cool.png" id="t7"]
-[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/lightmap_lit.png" id="t8"]
-[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_hair_warm.png" id="t9"]
-[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_hair_cool.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/eye_iris_001_base.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/lightmap_lit.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/eye_iris_001_cloth_warm.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/eye_iris_001_cloth_cool.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_hair_warm.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/characters/jolyne/toon/t_6jln01_body01_d__0_0_001_hair_cool.png" id="t13"]
 
 [sub_resource type="Resource" id="s0"]
 script = ExtResource("s_surface")
@@ -78,10 +81,10 @@ outline_color = Color(0.09, 0.07, 0.1, 1)
 script = ExtResource("s_surface")
 mesh_name = "eye l (1) [eye_l]_001"
 kind = 0
-base = ExtResource("t0")
-light_map = ExtResource("t8")
-ramp_warm = ExtResource("t6")
-ramp_cool = ExtResource("t7")
+base = ExtResource("t8")
+light_map = ExtResource("t9")
+ramp_warm = ExtResource("t10")
+ramp_cool = ExtResource("t11")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -93,10 +96,10 @@ outline_color = Color(0.09, 0.07, 0.1, 1)
 script = ExtResource("s_surface")
 mesh_name = "eye r (1) [eye_r]_001"
 kind = 0
-base = ExtResource("t0")
-light_map = ExtResource("t8")
-ramp_warm = ExtResource("t6")
-ramp_cool = ExtResource("t7")
+base = ExtResource("t8")
+light_map = ExtResource("t9")
+ramp_warm = ExtResource("t10")
+ramp_cool = ExtResource("t11")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -110,8 +113,8 @@ mesh_name = "face (1) [hair]"
 kind = 1
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t9")
-ramp_cool = ExtResource("t10")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -121,12 +124,12 @@ outline_color = Color(0.09, 0.07, 0.1, 1)
 
 [sub_resource type="Resource" id="s7"]
 script = ExtResource("s_surface")
-mesh_name = "face (3) [hair]"
+mesh_name = "face (2) [hair]"
 kind = 1
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t9")
-ramp_cool = ExtResource("t10")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -136,12 +139,27 @@ outline_color = Color(0.09, 0.07, 0.1, 1)
 
 [sub_resource type="Resource" id="s8"]
 script = ExtResource("s_surface")
+mesh_name = "face (3) [hair]"
+kind = 1
+base = ExtResource("t0")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.022
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("s_surface")
 mesh_name = "face (4) [hair]"
 kind = 1
 base = ExtResource("t0")
 light_map = ExtResource("t1")
-ramp_warm = ExtResource("t9")
-ramp_cool = ExtResource("t10")
+ramp_warm = ExtResource("t12")
+ramp_cool = ExtResource("t13")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
 spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
 spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -149,7 +167,7 @@ rim_strength = 0.15
 outline_width = 0.6
 outline_color = Color(0.09, 0.07, 0.1, 1)
 
-[sub_resource type="Resource" id="s9"]
+[sub_resource type="Resource" id="s10"]
 script = ExtResource("s_surface")
 mesh_name = "face (5) [skin]"
 kind = 0
@@ -164,7 +182,7 @@ rim_strength = 0.3
 outline_width = 0.3
 outline_color = Color(0.09, 0.07, 0.1, 1)
 
-[sub_resource type="Resource" id="s10"]
+[sub_resource type="Resource" id="s11"]
 script = ExtResource("s_surface")
 mesh_name = "l arm mesh (1) [r_hand]_001"
 kind = 0
@@ -179,12 +197,12 @@ rim_strength = 0.35
 outline_width = 0.8
 outline_color = Color(0.09, 0.07, 0.1, 1)
 
-[sub_resource type="Resource" id="s11"]
+[sub_resource type="Resource" id="s12"]
 script = ExtResource("s_surface")
 mesh_name = "lower teeth (1) [skin]_001"
 kind = 0
 base = ExtResource("t0")
-light_map = ExtResource("t8")
+light_map = ExtResource("t9")
 ramp_warm = ExtResource("t6")
 ramp_cool = ExtResource("t7")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
@@ -194,7 +212,7 @@ rim_strength = 0
 outline_width = 0
 outline_color = Color(0.09, 0.07, 0.1, 1)
 
-[sub_resource type="Resource" id="s12"]
+[sub_resource type="Resource" id="s13"]
 script = ExtResource("s_surface")
 mesh_name = "r arm mesh (1) [l_hand]_001"
 kind = 0
@@ -209,12 +227,12 @@ rim_strength = 0.35
 outline_width = 0.8
 outline_color = Color(0.09, 0.07, 0.1, 1)
 
-[sub_resource type="Resource" id="s13"]
+[sub_resource type="Resource" id="s14"]
 script = ExtResource("s_surface")
 mesh_name = "tongue (1) [metal]_001"
 kind = 0
 base = ExtResource("t0")
-light_map = ExtResource("t8")
+light_map = ExtResource("t9")
 ramp_warm = ExtResource("t6")
 ramp_cool = ExtResource("t7")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
@@ -224,12 +242,12 @@ rim_strength = 0
 outline_width = 0
 outline_color = Color(0.09, 0.07, 0.1, 1)
 
-[sub_resource type="Resource" id="s14"]
+[sub_resource type="Resource" id="s15"]
 script = ExtResource("s_surface")
 mesh_name = "upper teeth (1) [skin]_001"
 kind = 0
 base = ExtResource("t0")
-light_map = ExtResource("t8")
+light_map = ExtResource("t9")
 ramp_warm = ExtResource("t6")
 ramp_cool = ExtResource("t7")
 spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
@@ -249,4 +267,4 @@ outline_enabled = true
 outline_width_px = 2
 outline_z_push = 0.004
 rim_width = 0.25
-surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14")])
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15")])

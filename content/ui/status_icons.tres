@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="StatusIcons" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="StatusIcons" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://game/content_types/status_icons.gd" id="1_icons"]
 [ext_resource type="FontVariation" path="res://content/ui/hud_font.tres" id="2_font"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/status/attack.svg" id="t_attack"]
 [ext_resource type="Texture2D" path="res://assets/ui/status/defense.svg" id="t_defense"]
 [ext_resource type="Texture2D" path="res://assets/ui/status/speed.svg" id="t_speed"]
+[ext_resource type="Texture2D" path="res://assets/ui/status/damage_dealt.svg" id="t_damage_dealt"]
+[ext_resource type="Texture2D" path="res://assets/ui/status/damage_taken.svg" id="t_damage_taken"]
 [ext_resource type="Texture2D" path="res://assets/ui/status/damage_over_time.svg" id="t_damage_over_time"]
 [ext_resource type="Texture2D" path="res://assets/ui/status/taunt.svg" id="t_taunt"]
 [ext_resource type="Texture2D" path="res://assets/ui/status/stun.svg" id="t_stun"]
@@ -19,6 +21,8 @@ pictures = {
 &"attack": ExtResource("t_attack"),
 &"defense": ExtResource("t_defense"),
 &"speed": ExtResource("t_speed"),
+&"damage_dealt": ExtResource("t_damage_dealt"),
+&"damage_taken": ExtResource("t_damage_taken"),
 &"damage_over_time": ExtResource("t_damage_over_time"),
 &"taunt": ExtResource("t_taunt"),
 &"stun": ExtResource("t_stun")

@@ -317,3 +317,42 @@ func test_the_floors_must_be_above_zero() -> void:
 			var b := F.balance()
 			b.set(field, bad)
 			_problems_contain([b], "lowest_speed_share and lowest_damage_share must be above 0 and at most 1")
+
+
+## A hero whose basic puts a stat change on the enemy.
+func _hero_with_change(stat: StatChangeEffect.Stat, share: float, good: bool) -> CharacterData:
+	var change := StatChangeEffect.new()
+	change.id = &"change"
+	change.stat = stat
+	change.share = share
+	change.good = good
+	change.duration = 2
+	change.target = EffectData.Target.PICKED
+	var hero := F.hero(&"h")
+	hero.basic.effects.append(change)
+	return hero
+
+
+func test_catches_damage_share_of_minus_one() -> void:
+	for stat: StatChangeEffect.Stat in [StatChangeEffect.Stat.DAMAGE_DEALT, StatChangeEffect.Stat.DAMAGE_TAKEN]:
+		_problems_contain([_hero_with_change(stat, -1.0, stat == StatChangeEffect.Stat.DAMAGE_TAKEN)], "must stay above -100%")
+		assert_array(Array(ContentValidator.validate([_hero_with_change(stat, -0.9, stat == StatChangeEffect.Stat.DAMAGE_TAKEN)]))).is_empty()
+
+
+func test_damage_taken_up_must_be_marked_bad() -> void:
+	var cases := [
+		[StatChangeEffect.Stat.DAMAGE_TAKEN, 0.2, false],
+		[StatChangeEffect.Stat.DAMAGE_TAKEN, -0.2, true],
+		[StatChangeEffect.Stat.DAMAGE_DEALT, 0.2, true],
+		[StatChangeEffect.Stat.DAMAGE_DEALT, -0.2, false],
+	]
+	for case: Array in cases:
+		for right: bool in [true, false]:
+			ContentValidator.warnings = PackedStringArray()
+			ContentValidator.validate([_hero_with_change(case[0], case[1], case[2] if right else not case[2])])
+			var text := "\n".join(ContentValidator.warnings)
+			if right:
+				assert_str(text).not_contains("share goes the other way")
+			else:
+				assert_str(text).contains("share goes the other way")
+	ContentValidator.warnings = PackedStringArray()

@@ -1,0 +1,54 @@
+# Test files that `tools/test.sh --fast` leaves out, one res:// path a line. Everything else under tests/ runs,
+# so a new test file is in the fast run by default. Add a file here when it takes 5 seconds or more, or when
+# it rewrites a committed file while it runs. The full run (tools/test.sh with no argument) still runs these.
+
+# Rewrite a committed file while they run
+res://tests/integration/test_content_registry.gd
+res://tests/integration/test_tuning_panel.gd
+
+# 5 seconds or more in the last full run (reports/parallel/timings.json), slowest first
+res://tests/unit/battle/test_ultimate_timeline.gd
+res://tests/integration/test_hero_theme_battle.gd
+res://tests/unit/animation/test_clip_switch_fade.gd
+res://tests/integration/test_walk_home.gd
+res://tests/integration/test_locked_moves.gd
+res://tests/integration/test_ultimate_aftermath.gd
+res://tests/integration/test_battle_end_screens.gd
+res://tests/integration/test_body_cues_battle.gd
+res://tests/integration/test_battle_scene.gd
+res://tests/integration/test_screen_layout.gd
+res://tests/integration/test_world_stop_battle.gd
+res://tests/integration/test_prop_cues_battle.gd
+res://tests/integration/test_rehearsal.gd
+res://tests/integration/test_battle_controls.gd
+res://tests/integration/test_stage_cues_battle.gd
+res://tests/unit/animation/test_pose_hand_ik.gd
+res://tests/integration/test_ult_focus.gd
+res://tests/integration/test_focus_walk.gd
+res://tests/unit/battle/test_impact_frame.gd
+res://tests/unit/battle/test_battle_entry.gd
+res://tests/integration/test_menu_controls.gd
+res://tests/unit/battle/test_weapon_steer.gd
+res://tests/integration/test_companion_battle.gd
+res://tests/unit/audio/test_audio_map.gd
+res://tests/unit/battle/test_cloth_between_moves.gd
+res://tests/integration/test_battle_hud.gd
+res://tests/integration/test_set_cues_battle.gd
+res://tests/integration/test_gamepad_battle.gd
+res://tests/integration/test_hero_looks.gd
+res://tests/unit/animation/test_animation_resolver.gd
+res://tests/unit/test_hero_view.gd
+
+# 5 seconds or more in a --fast run on 1 January 2027 (reports/report_*/results.xml), slowest first
+res://tests/unit/battle/test_face_mouth.gd
+res://tests/integration/test_collection.gd
+res://tests/integration/test_battle_hud_text.gd
+res://tests/unit/battle/test_shader_warmup.gd
+res://tests/unit/battle/test_face_motion.gd
+res://tests/integration/test_big_bodies.gd
+res://tests/integration/test_hud_sounds.gd
+res://tests/unit/run/test_hub_screen.gd
+res://tests/unit/battle/test_body_cues.gd
+res://tests/unit/battle/test_move_sound_cues.gd
+res://tests/integration/test_options_tabs.gd
+res://tests/unit/battle/test_lighting_director.gd

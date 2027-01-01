@@ -54,6 +54,7 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
   Exit codes: 0 pass, 2 a named file doesn't exist or is outside the project (nothing was run), 3 no test ran, 100 test failures,
   101 warnings (orphan nodes or flaky tests), 105 a test script has errors. Reports go to
   `reports/` (git-ignored).
+  `tools/test.sh --fast`: every test file except the slow ones in `tools/test_slow.txt`, in one process.
 
 ## Screenshots
 `tools/heavy.sh tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after

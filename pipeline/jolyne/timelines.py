@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes content/presentation/timelines/jolyne_{basic,light,heavy,ultimate}.tres.
+"""Writes content/presentation/timelines/jolyne_{basic,light,heavy}.tres. The ultimate's file is kept by hand: it has
+its own cameras and banner, and its companion cue sends Stone Free in (this script would throw that away).
 
     python3 pipeline/jolyne/timelines.py
 
@@ -12,20 +13,18 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FOLDER = os.path.join(ROOT, 'content', 'presentation', 'timelines')
-HITS = {'basic': 7, 'light': 22, 'heavy': 9, 'ultimate': 34}
+HITS = {'basic': 7, 'light': 22, 'heavy': 9}
 DROP = ('&"fx_schedule"', '&"face"', '&"jotaro_arm_move"')
 
 
 def lines(move):
     hit = HITS[move]
     out = ['-30 rush front_of_target 1.0', '-%d stay front_of_target 1.0 clip %s hit %d on 0' % (min(hit, 20), move, hit)]
-    home = {'basic': '12>26 go home', 'light': '30>44 go home', 'heavy': '18>36 go home',
-            'ultimate': '52>68 go home'}[move]
+    home = {'basic': '12>26 go home', 'light': '30>44 go home', 'heavy': '18>36 go home'}[move]
     return out + [home]
 
 
-for move, template in (('basic', 'jotaro_heavy'), ('light', 'jotaro_light'), ('heavy', 'jotaro_heavy'),
-                       ('ultimate', 'jotaro_light')):
+for move, template in (('basic', 'jotaro_heavy'), ('light', 'jotaro_light'), ('heavy', 'jotaro_heavy')):
     text = open(os.path.join(FOLDER, template + '.tres'), encoding='utf-8').read()
     head, resource = text.split('[resource]')
     blocks = re.split(r'(?=\[sub_resource )', head)

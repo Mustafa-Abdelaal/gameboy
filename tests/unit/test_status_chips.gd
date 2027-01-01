@@ -42,3 +42,20 @@ func test_every_status_has_a_picture() -> void:
 		var effect := load("res://content/statuses/" + file) as StatusEffect
 		if effect != null:
 			assert_object(icons.picture_of(effect)).override_failure_message("no picture for " + file).is_not_null()
+
+
+func test_stat_changes_have_a_picture() -> void:
+	var icons := StatusIcons.get_icons()
+	var wanted := {
+		StatChangeEffect.Stat.ATTACK: "attack",
+		StatChangeEffect.Stat.DEFENSE: "defense",
+		StatChangeEffect.Stat.SPEED: "speed",
+		StatChangeEffect.Stat.DAMAGE_DEALT: "damage_dealt",
+		StatChangeEffect.Stat.DAMAGE_TAKEN: "damage_taken",
+	}
+	for stat: StatChangeEffect.Stat in wanted:
+		var change := StatChangeEffect.new()
+		change.stat = stat
+		var picture := icons.picture_of(change)
+		assert_object(picture).override_failure_message("no picture for " + wanted[stat]).is_not_null()
+		assert_str(picture.resource_path.get_file().get_basename()).is_equal(wanted[stat])

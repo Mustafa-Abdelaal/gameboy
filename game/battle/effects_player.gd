@@ -1389,10 +1389,11 @@ func status_applied(view: Node3D, unit_key: String, effect: StatusEffect) -> voi
 			aura = _make_drips(local_chest)
 	elif effect is StatChangeEffect:
 		var change := effect as StatChangeEffect
-		var up := change.share >= 0.0
+		var up := change.helps_holder()  # "takes more damage" falls, like every bad status
 		color = _vfx.down_color
 		if up:
-			color = _vfx.attack_up_color if change.stat == StatChangeEffect.Stat.ATTACK else _vfx.defense_up_color
+			var guards: bool = change.stat in [StatChangeEffect.Stat.DEFENSE, StatChangeEffect.Stat.SPEED, StatChangeEffect.Stat.DAMAGE_TAKEN]
+			color = _vfx.defense_up_color if guards else _vfx.attack_up_color
 		var origin := feet + Vector3.UP * 0.1 if up else chest + Vector3.UP * _config.chest_height * 0.6  # tune-ok
 		var arrows := _quad_particles(_tex_arrow(not up), color, _vfx.arrow_count, _vfx.arrow_time, _vfx.arrow_size, Vector3.UP if up else Vector3.DOWN, _vfx.arrow_speed, 8.0, Vector3.ZERO, false)  # tune-ok
 		_add_temp(arrows, origin, _vfx.arrow_time + 0.2)  # tune-ok

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StunEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/stun_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"giorno_zero"
+display_name = "Back to Zero"
+short_label = "ZERO"
+pop_text = "Back to zero"
+target = 0
+timing = 1
+good = false
+duration = 1
+max_stacks = 1
+needs_damage = false

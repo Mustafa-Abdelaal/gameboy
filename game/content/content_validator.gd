@@ -992,7 +992,7 @@ static func _check_status_in_move(s: MoveData, effect: EffectData, problems: Pac
 		problems.append("%s: a per-hit status needs a damage effect with hits in the same move" % _label(s))
 	if per_hit and status.needs_damage:
 		warnings.append("%s: needs_damage has no effect on a per-hit status (it always needs damage)" % _label(s))
-	if status is StatChangeEffect and status.good != ((status as StatChangeEffect).share > 0):
+	if status is StatChangeEffect and status.good != (status as StatChangeEffect).helps_holder():
 		warnings.append("%s: status '%s' is marked %s but its share goes the other way (guideline)" % [
 				_label(s), status.label(), "good" if status.good else "bad"])
 
