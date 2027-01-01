@@ -157,7 +157,7 @@ Result of the final check (Linux Godot, in the `helper-5` work folder, on the tr
 | Run check, boss check | both OK |
 | Roster check (every hero fights once) | 34 characters fought, 0 problems |
 | Unit tests (the small tests of single parts) | **1557 of 1558 pass**, 15 and a half minutes. The one failure: Lancer has no portrait picture on his default look (`test_every_playable_hero_has_a_portrait_on_the_default_skin` in `tests/unit/ui/test_pictures.gd`). A picture job, left for later as you said |
-| Integration tests (whole battles and screens) | started 22:32 and **not finished when the shift ended at 22:45**. They have not run on tonight's joins. Run them first next shift: `tools/test.sh res://tests/integration` in a work folder at main |
+| Integration tests (whole battles and screens) | **stopped at 22:42 with the shift, 14 of 39 test files done: 109 tests passed, 1 failed.** The failure comes from tonight's shared effects: `test_a_ready_made_projectile_rides_on_the_flying_thing` in `tests/integration/test_prop_cues_battle.gd` puts an effect cue of its own on a shared timeline that now has the shared effects switched on, and the timeline's own check refuses the two together ("weight_recipe is on, but an fx_schedule cue brings this sheet's own effects: choose one"). The test's set-up needs to switch the shared effects off on its copy; whether a real move can hit the same refusal is worth one look. The other 25 files have not run on tonight's joins: `tools/test.sh res://tests/integration` in a work folder at main, first thing next shift |
 | Subtitle test | not reached |
 
 The logs are in `/tmp/claude-1000/s/343578586776/scratchpad/final2/` until the PC restarts.
