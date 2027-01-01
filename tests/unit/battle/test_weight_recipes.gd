@@ -312,6 +312,39 @@ func test_a_player_for_one_schedule_goes_when_nothing_of_it_is_left() -> void:
 	assert_bool(player.is_queued_for_deletion()).is_true()
 
 
+func test_a_missing_effect_or_hand_is_left_out_told_once_and_holds_nothing_back() -> void:
+	_battle.views["a"].find_children("*", "Skeleton3D", true, false).map(func(rig: Node) -> void: rig.free())
+	var move := _move(MoveData.Kind.HEAVY)
+	for turn in 2:
+		_player.begin(_action(move, [_foes[0]]), _sheet(), &"")
+		_player._recipe.each_hit = [_entry(&"no_such_effect")]
+		_player._recipe.settle = []
+		_player._recipe.lights = []
+		await _player.hit(_blow(move, _foes[0]))
+		assert_int(_player._recipe_players.size()).is_greater(0)
+		assert_bool(_player._recipe_players[-1].is_playing()).is_false()  # nothing to play, so it is over at once
+	assert_array(_player._recipe_warned.keys()).contains([&"no_such_effect"])
+	var told := _player._recipe_warned.size()
+	await get_tree().create_timer(1.0).timeout
+	assert_int(_battle._pending_hits).is_equal(0)
+	assert_bool(_player._recipe_warned.has(_picks().hand_bones[0])).is_true()
+	assert_int(told).is_less_equal(2)
+	assert_array(_player._recipe_players.filter(func(p) -> bool: return is_instance_valid(p) and p.is_playing())).is_empty()
+
+
+func test_an_unknown_colour_plays_nothing_and_holds_nothing_back() -> void:
+	var skin := SkinData.new()
+	skin.recipe_palette = &"no_such_colour"
+	_hero.skin = skin
+	var move := _move(MoveData.Kind.HEAVY)
+	_player.begin(_action(move, [_foes[0]]), _sheet(), &"")
+	await _player.hit(_blow(move, _foes[0]))
+	for player in _player._recipe_players:
+		assert_bool(player.is_playing()).is_false()
+	await get_tree().create_timer(1.0).timeout
+	assert_int(_battle._pending_hits).is_equal(0)
+
+
 # --- The content check ------------------------------------------------------------------
 
 func _limits() -> StageCueConfig:

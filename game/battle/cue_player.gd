@@ -63,6 +63,8 @@ var _recipe: WeightRecipe
 var _recipe_pace := 1.0  # how fast its wind-up runs, to end on the first blow
 ## One player for each part of a recipe that is playing. Nothing waits for them: embers may fall into the next turn.
 var _recipe_players: Array[FxSchedulePlayer] = []
+## What those players already warned about (a missing effect or bone), shared, so each problem is told once a battle.
+var _recipe_warned := {}
 ## Schedule cues this move has started: an area hit plays its LAST_HIT cues once per enemy.
 var _started_schedules: Dictionary[TimelineCue, bool] = {}
 ## Speed cues and cues on the attacker's body this move has started, as [cue, hit index]: an area hit fires them
@@ -1332,7 +1334,7 @@ func _begin_recipe(ev: BattleEvent) -> void:
 	if not _tl.weight_recipe or _tl.has_schedule() or schedule_player == null or _hurried():
 		return
 	var enemies := _enemy_views(ev)
-	var recipes := load(WeightRecipes.PATH) as WeightRecipes
+	var recipes := load(WeightRecipes.PATH) as WeightRecipes if ResourceLoader.exists(WeightRecipes.PATH) else null
 	var recipe := recipes.recipe_for(_tl, ev.move) if recipes != null else null
 	if recipe == null or enemies.is_empty():
 		return
@@ -1378,6 +1380,7 @@ func _play_recipe(entries: Array[FxScheduleEntry], ev: BattleEvent, target: Node
 	schedule.entries = entries
 	var player := _new_schedule_player()
 	player.one_off = true
+	player._warned = _recipe_warned
 	player.windup_pace = _recipe_pace
 	player.thing_config = _b.config.prop_cues if _b.get("config") != null else null
 	_recipe_players = _recipe_players.filter(func(p) -> bool: return is_instance_valid(p))
