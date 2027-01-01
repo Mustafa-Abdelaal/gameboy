@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Headless balance simulator (no display, not part of verify.sh). Plays many battles with a bot.
 # Usage: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
-#        tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
+#        tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long [--back=N]
 # Needs GODOT_BIN.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG="$(mktemp)"
