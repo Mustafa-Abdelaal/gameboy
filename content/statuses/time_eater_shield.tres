@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"time_eater_shield"
-display_name = "Time Shield (placeholder)"
+display_name = "Time Shield"
 short_label = "SHD"
 pop_text = "Shield"
 target = 3

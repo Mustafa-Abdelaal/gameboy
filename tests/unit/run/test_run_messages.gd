@@ -124,3 +124,45 @@ func test_a_bench_card_shows_the_weapon_s_own_picture() -> void:
 	var glyphs := card.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is WeaponGlyph)
 	assert_int(glyphs.size()).is_equal(1)
 	assert_str(str((glyphs[0] as WeaponGlyph).weapon_class)).is_equal(str(fan.picture_id()))
+
+
+func test_back_on_the_hub_asks_before_it_quits() -> void:
+	var hub: RunTeamHub = await _open("res://game/run_ui/team_hub.tscn", _run())
+	var went: Array[String] = []
+	hub._fade_to = func(path: String) -> void: went.append(path)
+	hub._on_back()
+	var box := hub.find_child("ChoiceBox", true, false) as ChoiceBox
+	assert_str(box.buttons[0].text).is_equal("No")
+	assert_bool(box.buttons[0].has_focus()).is_true()
+	box.answer(0)
+	await get_tree().process_frame
+	assert_array(went).is_empty()
+	assert_object(RunSession.state).is_not_null()
+	hub._on_back()
+	(hub.find_child("ChoiceBox", true, false) as ChoiceBox).answer(1)
+	await get_tree().process_frame
+	assert_array(went).contains_exactly([RunSession.MENU_SCENE])
+
+
+func test_a_message_stands_in_front_of_the_shop() -> void:
+	var hub: RunTeamHub = await _open("res://game/run_ui/team_hub.tscn", _run())
+	hub._open_shop()
+	await get_tree().process_frame
+	hub._flash("Merged!")
+	assert_int(hub._message.z_index).is_greater(hub._modal.z_index)
+	assert_float(hub._message.get_global_rect().end.y).is_less(hub.size.y / 2.0)
+
+
+func test_switched_off_buttons_say_why() -> void:
+	var run := _run()
+	run.gold = 0
+	var hub: RunTeamHub = await _open("res://game/run_ui/team_hub.tscn", run)
+	hub._open_shop()
+	assert_str((hub._modal.find_child("BuyXPWhy", true, false) as Label).text).is_equal("Not enough gold")
+	hub._close_shop()
+	hub._open_weapons()
+	assert_str((hub._weapon_modal.find_child("UnequipWhy", true, false) as Label).text).is_equal("Pick a hero first")
+	run.enter_item_shop()
+	var shop := await _open("res://game/run_ui/item_shop_screen.tscn", run)
+	for node_name: String in ["RefreshWhy", "BonusWhy"]:
+		assert_str((shop.find_child(node_name, true, false) as Label).text).is_equal("Not enough gold")

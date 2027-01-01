@@ -26,7 +26,7 @@ func after_test() -> void:
 
 ## A battle with an ultimate on its way: the dark and the camera are up, no blow has landed.
 func _in_an_ultimate() -> Node3D:
-	RunSetup.rehearse_hero = &"ashbrand"
+	RunSetup.rehearse_hero = &"raiden_mei"  # her ultimate has the plain opening
 	var battle: Node3D = load(BATTLE_SCENE).instantiate()
 	add_child(battle)
 	auto_free(battle)

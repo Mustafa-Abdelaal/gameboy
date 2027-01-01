@@ -29,7 +29,7 @@ TIMINGS = WORK / "timings.json"
 # Test files that write to a committed file and put it back. Anything loading that file at the
 # same moment would read the test's value, so these never run beside another process.
 SOLO = {
-    "res://tests/integration/test_content_registry.gd",  # content/moves/ashbrand_basic.tres
+    "res://tests/integration/test_content_registry.gd",  # content/moves/saber_basic.tres
     "res://tests/integration/test_tuning_panel.gd",  # content/presentation/feedback.tres
 }
 MAX_PARTS = 4

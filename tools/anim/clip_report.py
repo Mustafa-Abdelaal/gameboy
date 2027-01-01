@@ -33,7 +33,7 @@ elbows, knees, neck, back, wrists and shoulders may go. Angles are in degrees, t
 
 
 def heroes():
-    """Every <id>_model.tscn in assets/characters or in its own folder (the stand-in mannequin is not a hero)."""
+    """Every <id>_model.tscn in assets/characters or in its own folder."""
     base = os.path.join(ROOT, "assets", "characters")
     found = []
     for path in glob.glob(os.path.join(base, "*_model.tscn")) + glob.glob(os.path.join(base, "*", "*_model.tscn")):

@@ -5,7 +5,7 @@ extends SceneTree
 ## It also prints, for both, how the right wrist travels: its top speed, how long the way is compared with the straight
 ## line between the key places (1.00 = a straight line), and how many frames the head is behind the chest at the hit.
 ## Usage (headless):
-##   tools/godot.sh headless --script res://tools/anim/motion_demo.gd -- --model=res://assets/characters/mannequin/hero_model.tscn \
+##   tools/godot.sh headless --script res://tools/anim/motion_demo.gd -- --model=res://assets/characters/saber/saber_model.tscn \
 ##     --recipe=res://tools/anim/_test/motion_demo.json --out=res://reports/motion_demo/motion_demo.res [--from=0.7 --to=1.3]
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")

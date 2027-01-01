@@ -53,3 +53,36 @@ func test_every_sword_in_the_air_is_found_and_painted() -> void:
 		if mesh.material_override != null or mesh.material_overlay != null:
 			painted += 1
 	assert_int(painted).is_equal(30)  # two swords, each with 14 fainter copies behind it
+
+
+## The ready-made effects: energy loads in both hands, fires at the throw, and thin dots are left after the second hit.
+## None of them may make the move wait past the moment the camera goes home.
+func test_the_energy_effects_are_on_time_and_keep_the_move_as_long_as_it_was() -> void:
+	var timeline := _timeline()
+	var picks := load("res://content/presentation/fx_picks.tres") as FxPicks
+	var home := -1000
+	for cue in timeline.cues:
+		if cue.scope == TimelineCue.Scope.LAST_HIT:
+			home = maxi(home, cue.frame)
+	var end_seconds := (timeline.contact_frame + timeline.fallback_hit_gap_frames + home) / float(timeline.fps)
+	var used: Array[StringName] = []
+	for entry: FxScheduleEntry in (load("res://content/presentation/fx_schedules/archer_light.tres") as FxSchedule).entries:
+		if entry.preset == &"":
+			continue
+		used.append(entry.preset)
+		var preset := load(FxPreset.path_for(entry.preset)) as FxPreset
+		assert_array(preset.validate(picks)).is_empty()
+		var start := timeline.contact_frame / float(timeline.fps) + picks.offset_of(entry.at, preset.lead_frames)
+		assert_float(start).is_greater_equal(0.0)
+		assert_float(start + preset.seconds() - preset.after_seconds).is_less_equal(end_seconds)
+	assert_array(used).contains_exactly_in_any_order([&"charge_snap", &"charge_snap", &"release_burst", &"release_burst", &"after_dots"])
+
+
+## Blue light on Archer while the energy loads, and on the enemy at both hits.
+func test_the_air_lights_blue_on_him_and_then_on_the_enemy() -> void:
+	var places: Array[int] = []
+	for cue in _timeline().cues:
+		if cue.kind == &"light":
+			assert_str(String(cue.name)).is_equal("azure")
+			places.append(cue.place)
+	assert_array(places).contains_exactly_in_any_order([TimelineCue.Place.ACTOR, TimelineCue.Place.TARGET])
