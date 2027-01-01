@@ -3390,7 +3390,7 @@ func _close_pause() -> void:
 ## has already decided keeps its result: giving up during the ending never turns a win into a loss.
 func _give_up() -> void:
 	_close_pause()
-	if run_state == null and sim.is_over():
+	if run_state == null and sim != null and sim.is_over():
 		if sim.outcome == BattleSim.Outcome.DEFEAT or _is_last_fight():
 			return  # the ending plays on, shows that result and counts it once
 		run.record_wave_result()  # a won wave counts; then give up as usual
