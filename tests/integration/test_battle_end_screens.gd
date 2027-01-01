@@ -385,6 +385,36 @@ func test_the_pause_box_says_what_giving_up_does_once_decided(timeout := 3600000
 		battle.free()
 
 
+## Restart in the winning moment (or after a won wave) says what it throws away before it does it.
+func test_restart_during_a_won_ending_asks_with_plain_words(timeout := 36000000) -> void:  # tune-ok
+	var cases := [
+		[true, "This fight is already won. Restarting throws the win away."],
+		[false, "This wave is already won. Restarting goes back to wave 1."],
+	]
+	for case: Array in cases:
+		var battle: Node3D = await _waiting_battle(case[0])
+		if case[0]:
+			battle.run.wave = battle.run.encounter.wave_count()
+		_strike_the_last_blow(battle)
+		var old_sim: BattleSim = battle.sim
+		var pause: Control = battle._pause_menu
+		battle._open_pause()
+		var restart: Button = pause.get_node("%PauseRestartButton")
+		restart.pressed.emit()
+		assert_array(_texts_in(pause)).contains([case[1]])
+		var no := get_viewport().gui_get_focus_owner() as Button
+		assert_str(no.text).is_equal("No")
+		no.pressed.emit()
+		assert_object(battle.sim).is_same(old_sim)
+		assert_bool(pause.visible).is_true()
+		restart.pressed.emit()
+		(pause.get_node("ChoiceBox") as ChoiceBox).buttons[1].pressed.emit()  # Yes
+		assert_object(battle.sim).is_not_same(old_sim)
+		assert_bool(pause.visible).is_false()
+		assert_bool(get_tree().paused).is_false()
+		battle.free()
+
+
 ## F9 after a decided run fight goes back to the map instead of fighting it twice.
 func test_f9_after_a_decided_run_fight_goes_to_the_map() -> void:
 	var runner := get_tree().current_scene

@@ -1,7 +1,7 @@
 extends Control
 ## Pause overlay of the battle (the battle pauses the tree; this keeps running).
-## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up asks first. In a run's fight
-## that button leaves instead: the run is saved at the hub, so only this fight starts over. Once the fight is
+## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up and Restart ask first. In a run's fight
+## Give up's button leaves instead: the run is saved at the hub, so only this fight starts over. Once the fight is
 ## decided it is already booked (or the run is over), and the words say that instead. Outside a run, Give up
 ## on a decided fight or wave says what it still does.
 ## The buttons stand on a dark leaning sheet that comes in from the left, with the battle in sight beside it.
@@ -15,11 +15,15 @@ const LEAVE_EXPLAIN := "To the menu. Continue brings the run back; this fight st
 const LEAVE_WON_EXPLAIN := "To the menu. Continue brings the run back; this fight is already won."
 const LEAVE_OVER_TEXT := "Leave"
 const LEAVE_OVER_EXPLAIN := "To the menu. This run is over."
-## Outside a run, once the sim has decided (`decided`): the line under the list and the question.
+const RESTART_QUESTION := "Restart this fight? Progress in it is lost."
+## Outside a run, once the sim has decided (`decided`): the line under the list, Give up's question and
+## Restart's question.
 const DECIDED_WORDS := {
-	&"won": ["This fight is already won. Giving up changes nothing.", "Give up? This fight is already won."],
-	&"lost": ["This fight is already lost. Giving up changes nothing.", "Give up? This fight is already lost."],
-	&"wave": ["This wave is won and counted. Giving up ends the battle here.", "Give up? This wave is already won."],
+	&"won": ["This fight is already won. Giving up changes nothing.", "Give up? This fight is already won.",
+			"This fight is already won. Restarting throws the win away."],
+	&"lost": ["This fight is already lost. Giving up changes nothing.", "Give up? This fight is already lost.", RESTART_QUESTION],
+	&"wave": ["This wave is won and counted. Giving up ends the battle here.", "Give up? This wave is already won.",
+			"This wave is already won. Restarting goes back to wave 1."],
 }
 
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
@@ -65,7 +69,7 @@ func _ready() -> void:
 	_build_look()
 	_resume.pressed.connect(resume_requested.emit)
 	_give_up.pressed.connect(_ask_give_up)
-	_restart.pressed.connect(restart_requested.emit)
+	_restart.pressed.connect(_ask_restart)
 	_controls.pressed.connect(func() -> void: ControlsTable.open_panel(self, _controls))
 	_options.pressed.connect(_on_options)
 	visibility_changed.connect(func() -> void:
@@ -206,6 +210,16 @@ func _ask_give_up() -> void:
 			give_up_requested.emit()
 		else:
 			_give_up.grab_focus())
+
+
+## Restart is only shown outside a run.
+func _ask_restart() -> void:
+	var question: String = RESTART_QUESTION if decided == &"" else DECIDED_WORDS[decided][2]
+	ChoiceBox.ask(self, question, ["No", "Yes"]).answered.connect(func(index: int) -> void:
+		if index == 1:
+			restart_requested.emit()
+		else:
+			_restart.grab_focus())
 
 
 ## In a run's fight: the leave button, its line under the list and the question it asks.
