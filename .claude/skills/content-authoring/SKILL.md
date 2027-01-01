@@ -52,6 +52,8 @@ that `multiplier` counts. The file saves the number; leave it out for attack.
 
 - Health is about ten times attack, so its multipliers are small. A hero with 1200 health and 110 attack: 0.9 of attack = 99, and
   0.083 of health = 99.6. To convert: old multiplier x attack / the new stat. The content check warns at 1 or more of max HP.
+- For enemies, keep attack (`scale_with = 0`): a percentage of an enemy's own huge health, or of a hero's health, would hit far
+  too hard.
 - What raises the stat raises the number: a defense buff makes damage that grows from defense bigger, an attack buff does not.
 - Health means the maximum, not what is left.
 

@@ -906,6 +906,7 @@ static func _check_weapon(w: WeaponData, problems: PackedStringArray, checked: D
 		else:
 			for p in effect.validate():
 				problems.append("%s: normal effect: %s" % [label, p])
+			_warn_huge_shield("%s: normal effect" % label, effect as ShieldEffect)
 
 
 ## Across all weapons (only when some are loaded): every character has a weapon class and exactly one
@@ -982,6 +983,15 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 		problems.append("%s: an effect aims at the picked target but pick is NONE" % _label(s))
 	if not s.uses_picked_target() and s.pick != MoveData.Pick.NONE:
 		problems.append("%s: pick is set but no effect aims at the picked target" % _label(s))
+
+
+## For a shield outside a move (a weapon's or a boss phase's): 1 or more of a max HP is almost surely a mistake.
+static func _warn_huge_shield(label: String, shield: ShieldEffect) -> void:
+	if shield == null or shield.multiplier < 1.0:
+		return
+	if shield.scale_with in [HealEffect.ScaleWith.TARGET_MAX_HP, HealEffect.ScaleWith.CASTER_MAX_HP]:
+		warnings.append("%s: the shield is %s times a whole max HP, which looks like an attack number left unchanged (guideline)" % [
+				label, shield.multiplier])
 
 
 ## Guidelines and unrunnable setups for a status effect used in a move (ticket 11).
@@ -1234,7 +1244,8 @@ static func _check_counter(c: CharacterData, problems: PackedStringArray) -> voi
 		_check_trigger(trigger, label, problems)
 
 
-## The counter points one ultimate by this hero gives it back when it hits one enemy.
+## The counter points one ultimate by this hero gives it back: a hit on all enemies counts once per place on the
+## enemy's side (`enemy_field_size`), any other hit once.
 static func _counter_gain(c: CharacterData, ultimate: MoveData) -> int:
 	var gain := 0
 	if c.counter == null:
@@ -1248,8 +1259,18 @@ static func _counter_gain(c: CharacterData, ultimate: MoveData) -> int:
 			KitTrigger.Event.ATTACK_USED:
 				gain += trigger.points * mini(ultimate.hit_count(), 1)
 			KitTrigger.Event.HIT_LANDED:
-				gain += trigger.points * ultimate.hit_count()
+				gain += trigger.points * _most_hits_landed(ultimate)
 	return gain
+
+
+## The most hits the move can land (see MoveData.hit_count), counting every enemy for a move that hits them all.
+static func _most_hits_landed(move: MoveData) -> int:
+	var field := _balance.enemy_field_size if _balance != null else 1
+	var count := 0
+	for effect in move.effects:
+		if effect != null:
+			count = maxi(count, effect.hit_count() * (field if effect.target == EffectData.Target.ALL_ENEMIES else 1))
+	return count
 
 
 ## Only a hero with a counter may have a move that spends counter points: nobody else can ever pay.
@@ -1264,6 +1285,10 @@ static func _check_trigger(trigger: KitTrigger, label: String, problems: PackedS
 		return
 	if trigger.points <= 0:
 		problems.append("%s: a trigger's points must be above 0" % label)
+	if not KitTrigger.Event.values().has(trigger.event):
+		problems.append("%s: a trigger's event %d is not in the list" % [label, trigger.event])
+	if not KitTrigger.By.values().has(trigger.by):
+		problems.append("%s: a trigger's by %d is not in the list" % [label, trigger.by])
 	if trigger.event == KitTrigger.Event.SKILL_POINTS_CHANGED and trigger.by != KitTrigger.By.ANY_HERO:
 		problems.append("%s: a SKILL_POINTS_CHANGED trigger must be by ANY_HERO" % label)
 
@@ -1375,6 +1400,7 @@ static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Di
 		if phase.shield != null:
 			for p in phase.shield.validate():
 				problems.append("%s: phase shield: %s" % [label, p])
+			_warn_huge_shield("%s: phase shield" % label, phase.shield)
 		var does_something := not phase.moves.is_empty() or phase.summon_count > 0 or phase.changes_stats() \
 				or phase.heal_share > 0.0 or phase.shield != null
 		if not does_something:

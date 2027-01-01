@@ -300,6 +300,52 @@ func test_warns_about_an_ultimate_that_pays_for_itself() -> void:
 	assert_str(_warnings_of([hero])).contains("again and again")
 
 
+func test_all_enemy_counter_ultimate_counts_every_enemy() -> void:
+	var hero := F.with_counter(F.hero(&"h"), [F.trigger(KitTrigger.Event.HIT_LANDED)])
+	var balance := F.balance()
+	hero.ultimate.energy_cost = 0  # the test ultimate hits all enemies once
+	hero.ultimate.counter_cost = balance.enemy_field_size
+	assert_str(_warnings_of([balance, hero])).contains("again and again")
+	hero.ultimate.counter_cost = balance.enemy_field_size + 1
+	assert_str(_warnings_of([balance, hero])).not_contains("again and again")
+	hero.ultimate.counter_cost = 2
+	(hero.ultimate.effects[0] as DamageEffect).target = EffectData.Target.PICKED
+	hero.ultimate.pick = MoveData.Pick.OPPONENT
+	assert_str(_warnings_of([balance, hero])).not_contains("again and again")
+
+
+func test_catches_a_trigger_number_outside_its_list() -> void:
+	var hero := _counting()
+	hero.counter.triggers[0].event = KitTrigger.Event.size() as KitTrigger.Event
+	_problems_contain([hero], "a trigger's event %d is not in the list" % KitTrigger.Event.size())
+	hero = _counting()
+	hero.counter.triggers[0].by = -1 as KitTrigger.By
+	_problems_contain([hero], "a trigger's by -1 is not in the list")
+
+
+func test_warns_about_a_huge_health_shield_on_a_weapon_or_boss_phase() -> void:
+	var shield := ShieldEffect.new()
+	shield.id = &"ward"
+	var weapon := WeaponData.new()
+	weapon.id = &"w_weapon"
+	weapon.normal_effects.assign([shield])
+	var phase := BossPhase.new()
+	phase.hp_threshold = 50.0
+	phase.shield = shield
+	var boss := F.enemy(&"boss")
+	boss.phases.assign([phase])
+	for resource: Resource in [weapon, boss]:
+		for scale: HealEffect.ScaleWith in [HealEffect.ScaleWith.TARGET_MAX_HP, HealEffect.ScaleWith.CASTER_MAX_HP]:
+			shield.scale_with = scale
+			shield.multiplier = 1.0
+			assert_str(_warnings_of([resource])).contains("whole max HP")
+			shield.multiplier = 0.5
+			assert_str(_warnings_of([resource])).not_contains("whole max HP")
+		shield.scale_with = HealEffect.ScaleWith.CASTER_ATTACK
+		shield.multiplier = 2.0
+		assert_str(_warnings_of([resource])).not_contains("whole max HP")
+
+
 func test_catches_bad_waves_and_energy_share() -> void:
 	var enc := EncounterData.new()
 	enc.id = &"enc"

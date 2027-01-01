@@ -189,6 +189,39 @@ func test_counter_powers_the_ultimate() -> void:
 	assert_bool(sim.can_ultimate(hero)).is_false()
 
 
+func test_stunned_hero_may_not_fire_a_counter_ultimate() -> void:
+	var a := _a([F.trigger(On.LIGHT_USED)])
+	a.ultimate.energy_cost = 0
+	a.ultimate.counter_cost = 3
+	var sim := _sim([a])
+	var hero := sim.party[0]
+	hero.counter_points = 3
+	var stun := StunEffect.new()
+	stun.id = &"stun"
+	stun.duration = 1
+	hero.statuses.append(ActiveStatus.new(stun, hero, 0))
+	assert_bool(sim.can_ultimate(hero)).is_false()
+	assert_bool(sim.queue_ultimate(hero)).is_false()
+	hero.statuses.clear()
+	assert_bool(sim.can_ultimate(hero)).is_true()  # the stun was the only thing in the way
+
+
+func test_a_revived_hero_starts_the_next_wave_at_the_start_value() -> void:
+	var a := _a([F.trigger(On.ATTACK_USED)], 1)
+	a.max_hp = 10
+	var sim := _sim([a], F.enemy(&"e", 100000, 100, 100, 500), [F.hero(&"back", 1000, 200, 50, 1)])
+	var hero := sim.party[0]
+	hero.counter_points = 4
+	sim.run_enemy_turn()
+	assert_bool(hero.is_alive()).is_false()
+	var next_wave := _sim([a])
+	hero.hp = hero.max_hp  # revived between the waves
+	next_wave.adopt_party(sim.party)
+	assert_object(next_wave.party[0]).is_same(hero)
+	assert_bool(hero.is_alive()).is_true()
+	assert_int(hero.counter_points).is_equal(1)
+
+
 func test_queued_ultimate_is_checked_again_at_the_front() -> void:
 	var a := _a([F.trigger(On.LIGHT_USED)])
 	a.ultimate.energy_cost = 0
