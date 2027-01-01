@@ -45,7 +45,7 @@ func test_squad_pick_hints_stay_inside_the_window_with_a_full_squad() -> void:
 	await _frames()
 	screen._random()
 	for pad: bool in [false, true]:
-		var lines := screen.find_children("KeyHints*", "HBoxContainer", true, false)
+		var lines := screen.find_children("*", "HBoxContainer", true, false).filter(func(n: Node) -> bool: return n is KeyHints)
 		assert_int(lines.size()).is_equal(2)
 		for hints: KeyHints in lines:
 			hints._use(pad)
