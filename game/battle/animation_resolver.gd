@@ -72,6 +72,7 @@ static func slot_for_kind(kind: MoveData.Kind) -> StringName:
 		MoveData.Kind.ULTIMATE: return &"ultimate"
 		MoveData.Kind.SIGNATURE: return &"signature"
 		MoveData.Kind.SUPPORT: return &"support"
+		MoveData.Kind.FOLLOW_UP: return &"follow_up"
 	return &""
 
 

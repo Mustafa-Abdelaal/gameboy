@@ -11,6 +11,7 @@ const SLOTS := {
 	&"heavy": "Using the heavy move.",
 	&"ultimate": "Using the ultimate.",
 	&"signature": "Using the weapon's signature move.",
+	&"follow_up": "A follow-up attack, which the hero makes by itself.",
 	&"support": "The support-zone skill firing (nothing plays it yet).",
 	&"hit": "Being hit and surviving.",
 	&"death": "Being defeated.",

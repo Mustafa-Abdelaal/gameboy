@@ -2016,6 +2016,16 @@ func _present(ev: BattleEvent) -> void:
 				await _wait(v.follow_up_time)
 				if gen != _generation:
 					return
+		BattleEvent.Type.FOLLOW_UP_ATTACK:
+			await _return_lunger()
+			if gen != _generation:
+				return
+			end_takeover()
+			_take_view(ev.source, false)
+			_spawn_number(ev.source, config.vfx.follow_up_attack_text, config.vfx.follow_up_color, config.status_pop_font_size)
+			await _wait(config.vfx.follow_up_attack_time)
+			if gen != _generation:
+				return
 		BattleEvent.Type.STATUS_CLEANSED:
 			_stage_reveal(ev.target)
 			_sfx(&"heal")
@@ -2827,8 +2837,8 @@ func _enter_ult_focus(hero: Combatant, animate: bool, listed := true) -> void:
 	_show_turn_strip()
 
 
-## A hero who attacks by itself (the computer plays the back row) takes the view: its body is on screen only
-## while it holds it. The next TURN_STARTED or the end of `_play` gives the view back.
+## A hero who attacks by itself (the computer plays the back row and the follow-up attacks) takes the view: its
+## body is on screen only while it holds it. The next TURN_STARTED or the end of `_play` gives the view back.
 func _take_view(hero: Combatant, is_ultimate: bool) -> void:
 	if _ult_focus != null and _ult_focus != hero and views.has(_ult_focus.key):
 		views[_ult_focus.key].end_ready()
