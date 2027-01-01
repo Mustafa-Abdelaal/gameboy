@@ -335,6 +335,7 @@ max_hp = 800
 attack = 150
 defense = 45
 speed = 130
+max_energy = 120
 
 [sub_resource type="Resource" id="rc_hashirama"]
 script = ExtResource("crowS")
