@@ -50,6 +50,20 @@ Nothing yet.
   (Dio, Giorno, Hashirama, Jiraiya, Jolyne, Joseph, Josuke, Kenshiro, Minato, Naruto's Hokage outfit, three Sonic outfits) may now
   play the enemy "stomp" where they played a pistol shot. A helper is giving them punch sounds.
 
+- **Your approved small items (joined 20:20).** Archer's light button shows the follow-up attack's picture (new file
+  `assets/icons/hsr/skills/archer/light_follow_up.png`; his other buttons are unchanged). Jotaro says "Ora!" on his basic (one of
+  five takes) and "Ora ora ora ora ora!" on his light (about 2 seconds), in both outfits. Shirou shouts "Hah!" on his basic and
+  light (two short cuts from his heavy's shout file; they replace the wordless breath there). Kenshiro says "Omae wa mou
+  shindeiru", subtitle "You are already dead.", 6.4 seconds into his ultimate, just after the last hit at 6.27 (the 6.4 is the
+  `delay` in `content/audio/sounds/kenshiro.tres`; the timing has not been seen in a fight). Archer's heavy stays one hit that
+  takes one shield layer. Checked: the quick data check and the sound timing check. Nobody has listened.
+- **Punch sounds where the enemy "stomp" would have played (joined 20:21).** How the game picks a hit sound: `_sfx_hit` in
+  `game/battle/battle.gd` plays the outfit's own sound for that move if its skin lists one, otherwise the sound tied to the kind of
+  hit effect (burst = enemy stomp, cut = sword slash, gun = pistol shot). Giorno, Jolyne, Joseph, Josuke and Dio now punch with
+  Jotaro's punches on basic and light and Mydei's blows on heavy and ultimate; Jotaro's ultimate uses Mydei's ultimate blow;
+  Jiraiya uses Naruto Storm hits; Saber's basic uses her own sword hit; Train's spur kick a punch. Dio's sword-cut effect was on
+  his punch rush by mistake and is now on his wall of knives. Same checks; nobody has listened.
+
 ## 2a. The full check of main: stopped at 19:55, to run alone at the end
 
 Started 18:54. Passed: import, every script loads, the Godot data check, the run check, the boss check, the roster check, no
@@ -95,6 +109,13 @@ main, when the helpers are done.
   out to be a head change only; then use the backup.
 - **FModel for Gojo, Yuji and Sukuna: nothing to open.** The game (Jujutsu Kaisen: Cursed Clash) is not on this PC. Question 1 in
   section 4.
+
+- **Sasuke is not in the game yet (`helper-16`, all committed there, not joined).** His body (the Shinobi Striker model from your
+  Downloads) is converted and his own Naruto Storm clips are chosen: a sword combo for the attack, two combos for the skill, a leap
+  and slam for the strong skill, two combos for the ultimate. No Chidori, Susanoo or arrow is among the clips. The build sat 43
+  minutes waiting for memory at its first Godot step, with about 15 Godot starts still to go, so the helper stopped it. To finish:
+  `GODOT_BIN=~/.local/opt/godot/Godot_v4.8-stable_linux.x86_64 tools/storm/hero.sh sasuke` in that folder
+  (`pipeline/sasuke/character_state.json` records the finished steps), then checks, a still strip per move and a face picture.
 
 ## 3. Not good enough yet, and open warnings
 
