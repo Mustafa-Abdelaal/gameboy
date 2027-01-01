@@ -80,6 +80,18 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
 
+## Follow-up attacks
+- An extra attack a front-row hero makes by itself. Data: `CharacterData.follow_ups` (`FollowUpAttack`: points at the start, points needed, move)
+  with `KitTrigger`s (what happens, who does it, how many points; the counting rules are in `kit_trigger.gd`).
+- After every whole move `_add_follow_up_points()` reads that move's events and fills `Combatant.follow_up_points` (event `FOLLOW_UP_POINTS`).
+  Then `_after_action()` calls `_run_follow_ups()`: every full one fires in slot order (event `FOLLOW_UP_ATTACK`, then a normal `ACTION_USED`),
+  before the back-row ultimates and before the next turn. Leftover points stay, so two full bars fire twice.
+- No limit on how many fire. One that is running (`_follow_up_chain`) neither collects points nor fires again, so it can't set itself off,
+  also not through another hero's, and every chain ends.
+- A stunned hero collects but waits. A hero in the back row does neither and keeps what it has. A defeated hero starts over. Between waves the
+  points stay; a new fight starts over. With no enemy left it doesn't fire.
+- It fills supporters' bars like any other attack, and never earns the extra turn for breaking a boss (`FOLLOW_UP_TURN`, a different thing).
+
 ## Bosses (rules, and how the screen plays them)
 
 The run's boss node uses one boss of `RunConfig.bosses` (the Hollow Tyrant, `content/enemies/hollow_tyrant.tres`, and the Time Eater, `content/enemies/time_eater.tres`). `RunState` picks it once in its constructor with its own rng seeded from `hash([seed, "boss"])`, so it never moves the run's main rng and a loaded save (which rebuilds from the seed) gets the same boss. The Time Eater's moves (`time_eater_*`), phase names and numbers are placeholders for the owner to tune. Data: `EnemyData.phases` (`BossPhase`: hp_threshold in percent, new move set, summons plus count, attack/speed/defense multipliers, heal share, shield status) and, on an `EnemyMoveEntry`, `telegraphed`, `break_threshold` (share of the boss's max HP) and `delay_turns`.

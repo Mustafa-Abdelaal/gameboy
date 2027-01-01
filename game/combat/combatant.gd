@@ -57,6 +57,9 @@ var back_row_heavy_next := false
 var in_support := false
 ## Heroes: the support skill (not in `moves`), or null.
 var support_skill: MoveData
+## Heroes: the attacks they make by themselves, and the points each has now (same index). BattleSim manages the points.
+var follow_ups: Array[FollowUpAttack] = []
+var follow_up_points: Array[int] = []
 ## Supporters with a charging skill: the bar. Starts at 0 each fight, kept between waves.
 var charge: int = 0
 ## Support buffs on this unit, as shares of the base stat (set by BattleSim, see SupportBuff).
@@ -113,7 +116,16 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.combat_class = c.combat_class
 	unit.combat_type = c.combat_type
 	unit.support_skill = c.support_skill
+	unit.follow_ups = c.follow_ups
+	unit.reset_follow_up_points()
 	return unit
+
+
+## Every follow-up attack back to the points it starts a fight with.
+func reset_follow_up_points() -> void:
+	follow_up_points.clear()
+	for follow_up in follow_ups:
+		follow_up_points.append(follow_up.points_start)
 
 
 ## A hero in the support zone: no turns, never targeted.

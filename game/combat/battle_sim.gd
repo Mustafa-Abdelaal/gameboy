@@ -35,6 +35,10 @@ extends RefCounted
 ## `Combatant.charge` from what the front row and back row do and fires by itself right after
 ## the move that filled the bar (SUPPORT_CHARGED, SUPPORT_FIRED, then a normal ACTION_USED).
 ##
+## Follow-up attacks (docs/adr/0007): extra attacks a front-row hero makes by itself. Its triggers fill
+## `Combatant.follow_up_points`, and a full one fires straight after the action that filled it, before the next
+## turn (FOLLOW_UP_ATTACK). There is no limit on how many fire, but one can never set itself off again.
+##
 ## Every call returns the BattleEvents it caused, in order. All randomness goes
 ## through `rng`, seeded at the start, so the same seed and the same choices
 ## give the same battle.
@@ -86,6 +90,9 @@ var _follow_ups_left := 0
 var _follow_chain := 0
 ## True while the current turn is a follow-up turn.
 var _in_follow_up := false
+## The follow-up ATTACKS (nothing to do with the three above) running right now, each set off by the one before it.
+## They neither collect points nor fire again until they are off the list.
+var _follow_up_chain: Array[String] = []
 
 
 ## party_data: CharacterData list. enemy_data: EnemyData list.
@@ -261,6 +268,7 @@ func usable_actions() -> Array[MoveData]:
 func can_use(move: MoveData) -> bool:
 	var actor := current_actor()
 	if actor == null or move == null or move.kind == MoveData.Kind.ULTIMATE or move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT \
+			or move.kind == MoveData.Kind.FOLLOW_UP \
 			or actor.in_back_row or actor.is_stunned() or needs_replacement() or not actor.moves.has(move):
 		return false
 	if actor.is_party() and skill_points + move.skill_point_change < 0:
@@ -581,7 +589,7 @@ func _fire_back_row_ultimates(events: Array[BattleEvent]) -> bool:
 		if _ultimate_charged(unit):
 			var ult := ultimate_of(unit)
 			_execute_move(unit, ult, _auto_target(unit, ult), events)
-			if _settle(events):
+			if _settle(events) or _run_follow_ups(events):
 				return true
 	return false
 
@@ -690,6 +698,122 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 	_move_depth -= 1
 	if _move_depth == 0:
 		_track_charge_damage(events, first_event)
+		_add_follow_up_points(events, first_event)
+
+
+# --- Follow-up attacks ----------------------------------------------------------
+
+## After a whole move: every living front-row hero's follow-ups collect the points of what happened
+## (events from `first_event` on). The ones running now collect nothing.
+func _add_follow_up_points(events: Array[BattleEvent], first_event: int) -> void:
+	var last_event := events.size()  # its own events, added below, are not read
+	for unit in living(party):
+		for i in unit.follow_ups.size():
+			if _follow_up_chain.has(_follow_up_id(unit, i)):
+				continue
+			var gain := 0
+			for trigger in unit.follow_ups[i].triggers:
+				gain += trigger.points * _times_happened(trigger, unit, events, first_event, last_event)
+			if gain > 0:
+				_change_follow_up_points(unit, i, gain, events)
+
+
+## How often the trigger of `owner` happened in one move, whose ACTION_USED is events[first_event]. A supporter's
+## skill that fired inside the move is left out.
+func _times_happened(trigger: KitTrigger, owner: Combatant, events: Array[BattleEvent], first_event: int, last_event: int) -> int:
+	var used := events[first_event]
+	match trigger.event:
+		KitTrigger.Event.LIGHT_USED:
+			return 1 if used.move.kind == MoveData.Kind.LIGHT and _is_by(trigger, owner, used.source) else 0
+		KitTrigger.Event.HEAVY_USED:
+			return 1 if used.move.kind == MoveData.Kind.HEAVY and _is_by(trigger, owner, used.source) else 0
+		KitTrigger.Event.ULTIMATE_USED:
+			return 1 if used.move.kind == MoveData.Kind.ULTIMATE and _is_by(trigger, owner, used.source) else 0
+	var count := 0
+	for i in range(first_event, last_event):
+		var ev := events[i]
+		if ev.source != null and ev.source.in_support:
+			continue
+		match trigger.event:
+			KitTrigger.Event.ATTACK_USED, KitTrigger.Event.HIT_LANDED:
+				if ev.type == BattleEvent.Type.DAMAGE_DEALT and not ev.target.is_party() and _is_by(trigger, owner, ev.source):
+					count += 1
+			KitTrigger.Event.HURT_BY_ATTACK:
+				if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.source != null and not ev.source.is_party() and _is_by(trigger, owner, ev.target):
+					count += 1
+			KitTrigger.Event.ENEMY_LAYERS_BROKEN:
+				if ev.type == BattleEvent.Type.LAYERS_BROKEN and _is_by(trigger, owner, ev.source):
+					count += 1
+			KitTrigger.Event.ENEMY_DEFEATED:
+				if ev.type == BattleEvent.Type.UNIT_DEFEATED and not ev.target.is_party() and _is_by(trigger, owner, ev.source):
+					count += 1
+			KitTrigger.Event.SKILL_POINTS_CHANGED:
+				if ev.type == BattleEvent.Type.SKILL_POINTS_CHANGED:
+					count += absi(ev.amount)
+	if trigger.event == KitTrigger.Event.ATTACK_USED or trigger.event == KitTrigger.Event.HURT_BY_ATTACK:
+		return mini(count, 1)
+	return count
+
+
+## True when `unit` is one of the heroes the trigger of `owner` listens to. Never an enemy or a supporter.
+static func _is_by(trigger: KitTrigger, owner: Combatant, unit: Combatant) -> bool:
+	if unit == null or not unit.is_party() or unit.in_support:
+		return false
+	match trigger.by:
+		KitTrigger.By.SELF:
+			return unit == owner
+		KitTrigger.By.TEAMMATE:
+			return unit != owner
+	return true
+
+
+static func _follow_up_id(unit: Combatant, index: int) -> String:
+	return "%s/%d" % [unit.key, index]
+
+
+func _change_follow_up_points(unit: Combatant, index: int, delta: int, events: Array[BattleEvent]) -> void:
+	unit.follow_up_points[index] += delta
+	var ev := BattleEvent.new(BattleEvent.Type.FOLLOW_UP_POINTS)
+	ev.source = unit
+	ev.move = unit.follow_ups[index].move
+	ev.amount = delta
+	ev.value = unit.follow_up_points[index]
+	events.append(ev)
+
+
+func _can_follow_up(unit: Combatant, index: int) -> bool:
+	var follow_up := unit.follow_ups[index]
+	return unit.is_alive() and not unit.is_stunned() and not unit.in_back_row \
+			and unit.follow_up_points[index] >= follow_up.points_needed and follow_up.points_needed > 0 \
+			and not _follow_up_chain.has(_follow_up_id(unit, index)) and not valid_targets_for(unit, follow_up.move).is_empty()
+
+
+## Fires every follow-up attack that is ready, in slot order, and whatever those set off. True if the battle ended.
+## It always ends: an attack that is still running can't fire again inside itself.
+func _run_follow_ups(events: Array[BattleEvent]) -> bool:
+	for unit in party.duplicate():
+		for i in unit.follow_ups.size():
+			while _can_follow_up(unit, i):
+				_follow_up_chain.append(_follow_up_id(unit, i))
+				_fire_follow_up(unit, i, events)
+				var ended := _settle(events) or _run_follow_ups(events)
+				_follow_up_chain.pop_back()
+				if ended:
+					return true
+	return false
+
+
+func _fire_follow_up(unit: Combatant, index: int, events: Array[BattleEvent]) -> void:
+	var follow_up := unit.follow_ups[index]
+	_change_follow_up_points(unit, index, -follow_up.points_needed, events)
+	var target := _auto_target(unit, follow_up.move)
+	var fired := BattleEvent.new(BattleEvent.Type.FOLLOW_UP_ATTACK)
+	fired.source = unit
+	fired.move = follow_up.move
+	fired.target = target
+	fired.targets = _affected(unit, follow_up.move, target)
+	events.append(fired)
+	_execute_move(unit, follow_up.move, target, events)
 
 
 # --- Support zone --------------------------------------------------------------
@@ -1000,10 +1124,10 @@ func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
 		events.append(ev)
 
 
-## Everything that follows an action straight away: what it caused, then the full back-row ultimates, and last
-## the question who steps in for a fallen hero. True if the battle ended.
+## Everything that follows an action straight away: what it caused, then the follow-up attacks, then the full
+## back-row ultimates, and last the question who steps in for a fallen hero. True if the battle ended.
 func _after_action(events: Array[BattleEvent]) -> bool:
-	if _settle(events) or _fire_back_row_ultimates(events):
+	if _settle(events) or _run_follow_ups(events) or _fire_back_row_ultimates(events):
 		return true
 	if needs_replacement():
 		_announce_replacement(events)
@@ -1022,6 +1146,9 @@ func _settle(events: Array[BattleEvent]) -> bool:
 		ended.outcome = outcome
 		events.append(ended)
 		return true
+	for unit in party:
+		if not unit.is_alive():
+			unit.reset_follow_up_points()
 	_check_phases(events)
 	_retarget_charges(events)
 	for unit in enemies.duplicate():
