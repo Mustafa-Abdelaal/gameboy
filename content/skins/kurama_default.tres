@@ -30,3 +30,16 @@ moment_voice_sounds = {
 team_voice_sounds = {
 &"battle_start": {&"madara": &"kurama_vo_vs_madara"}
 }
+move_swing_sounds = {
+&"kurama_heavy": &"kurama_fire_cast",
+&"kurama_ultimate": &"kurama_fire_cast"
+}
+move_hit_sounds = {
+&"kurama_basic": &"kurama_tail_slam",
+&"kurama_light": &"kurama_paw_hit",
+&"kurama_heavy": &"kurama_fire_hit",
+&"kurama_ultimate": &"kurama_fire_hit"
+}
+move_voice_sounds = {
+&"kurama_ultimate": &"kurama_vo_ult"
+}

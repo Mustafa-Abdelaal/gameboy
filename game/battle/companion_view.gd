@@ -246,7 +246,8 @@ func _place_of(place: StringName, metres: float) -> Transform3D:
 		return home
 	var enemy := _target.home_position
 	var hero := _hero.global_position + _hero.path_offset()
-	var ahead := ((enemy - _hero.home_position) * Vector3(1.0, 0.0, 1.0)).normalized()
+	# A fighter looks along its -Z.
+	var ahead := ahead_of(_hero.home_position, enemy, -_hero.global_basis.z, _target == _hero, place)
 	var spot := enemy
 	var facing := ahead
 	match place:
@@ -265,6 +266,16 @@ func _place_of(place: StringName, metres: float) -> Transform3D:
 			var right := ahead.cross(Vector3.UP)
 			spot = hero + right * _or(metres, config.beside_distance) * (-1.0 if look.place.x < 0.0 else 1.0)
 	return Transform3D(Basis.from_euler(Vector3(0.0, atan2(facing.x, facing.z), 0.0)), spot)
+
+
+## The flat direction the places are measured along: from the hero to the target. A move on the hero himself has no
+## such line, so his own `forward` is used, turned about for the target places: the companion stands before him, facing him.
+static func ahead_of(from: Vector3, to: Vector3, forward: Vector3, on_himself: bool, place: StringName) -> Vector3:
+	var flat := Vector3(1.0, 0.0, 1.0)
+	if not on_himself:
+		return ((to - from) * flat).normalized()
+	var ahead := (forward * flat).normalized()
+	return -ahead if place in [&"front_of_target", &"behind_target"] else ahead
 
 
 static func _or(metres: float, usual: float) -> float:

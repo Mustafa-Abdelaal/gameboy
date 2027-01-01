@@ -211,12 +211,27 @@ func test_one_that_only_comes_in_moves_is_gone_after_a_broken_off_move(timeout :
 	assert_bool(await _is_gone(_hero(battle).companion())).is_true()
 
 
-func test_the_stand_comes_in_every_move_of_jotaro_but_his_own_punch() -> void:
+func test_the_stand_comes_in_every_move_of_jotaro() -> void:
 	var skin: SkinData = Content.registry.character(&"jotaro").default_skin
 	assert_bool(skin.companion.only_in_moves).is_true()
-	var own_punch: Array = skin.timelines[&"jotaro_basic"].cues.filter(func(c: TimelineCue) -> bool: return c.kind == &"companion")
-	assert_array(own_punch).is_empty()
-	for move: StringName in [&"jotaro_light", &"jotaro_heavy", &"jotaro_ultimate"]:
+	for move: StringName in [&"jotaro_basic", &"jotaro_light", &"jotaro_heavy", &"jotaro_ultimate"]:
 		var cues: Array = skin.timelines[move].cues.filter(func(c: TimelineCue) -> bool: return c.kind == &"companion")
 		assert_int(cues.size()).is_equal(1)
 		assert_array(CompanionPath.parse(cues[0].path).problems).is_empty()
+
+
+func test_giornos_stand_comes_when_he_heals_himself(timeout := 600000) -> void:
+	RunSetup.rehearse_hero = &"giorno"
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	Engine.time_scale = SPEED
+	var hero: Combatant = battle.sim.party[0]
+	var view: CombatantView = battle.views[hero.key]
+	var events: Array[BattleEvent] = battle.sim.perform(hero.move_of_kind(MoveData.Kind.HEAVY), hero)
+	assert_bool(events.is_empty()).is_false()
+	battle._play(events)  # not awaited: the companion is watched while the move plays
+	assert_bool(await _until(func() -> bool:
+		return view.companion()._path != null and view.companion()._target == view)).is_true()
+	assert_bool(await _is_gone(view.companion())).is_true()
+

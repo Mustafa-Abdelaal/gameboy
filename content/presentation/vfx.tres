@@ -103,6 +103,7 @@ boss_tick_color = Color(1, 1, 1, 0.9)
 boss_tick_width = 4.0
 telegraph_color = Color(1, 0.12, 0.1, 1)
 telegraph_text = "{boss} is charging {move} at {hero}"
+telegraph_everyone = "everyone"
 telegraph_hint_font_size = 26
 telegraph_area = Rect2(190, 180, 520, 180)
 notice_top = 370.0
