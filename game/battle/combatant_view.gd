@@ -114,7 +114,10 @@ var _shake_dir := Vector3.RIGHT  # the blow in view space (unit length)
 var _shake_offset := Vector3.ZERO  # the jitter now, view space
 var _knock := Vector3.ZERO  # the push-back now, view space
 var _squash := 0.0  # the squash now (0 = none)
+var _tilt := Vector3.ZERO  # the lean away from the blow now: the axis in view space, its length the angle
 var _react_tweens: Array[Tween] = []
+var _follow := Vector3.ZERO  # how far the body went on into its own blow now, view space
+var _follow_tween: Tween
 var _gusts: Array[Dictionary] = []  # wind of gust cues on the cloth: {force, seconds, rise, t}
 var _brace := 0.0  # how far the body leans away from a coming blow, 0 to 1
 var _brace_axis := Vector3.RIGHT
@@ -1647,6 +1650,14 @@ func gust(force: Vector3, seconds: float, rise: float) -> void:
 		_gusts.append({"force": force, "seconds": seconds, "rise": rise, "t": 0.0})
 
 
+## The blow pushes the loose parts along `force` (world) for a moment. One kick at a time, so a flurry never adds up.
+func _kick_cloth(force: Vector3, lib: FeedbackLibrary) -> void:
+	_gusts = _gusts.filter(func(g: Dictionary) -> bool: return not g.has("kick"))
+	gust(force + Vector3.UP * force.length() * lib.cloth_kick_lift, lib.cloth_kick_seconds(), lib.cloth_kick_rise_share)
+	if not _gusts.is_empty():
+		_gusts[-1]["kick"] = true
+
+
 ## How strong a gust blows at the share `t` of its time.
 static func gust_share(t: float, rise: float) -> float:
 	if t >= 1.0:
@@ -1716,10 +1727,12 @@ func _end_freeze() -> void:
 ## Hit reaction of the target (B12), called by the battle next to freeze_body(): while the hit-stop
 ## holds the body it jitters along the blow (peak and decay to 0 by the end of the freeze, driven by
 ## tick() so slow motion stretches it); an imported model also squashes and is knocked back, as clock
-## tweens that wait during the freeze. The numbers come from `lib` (feedback.tres) by `tier`.
-## `blow_dir` is the world direction of the blow (attacker to target). A kill leaves the body where
-## it was pushed (the defeat animation plays there and the body is hidden), no slide back.
-func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float) -> void:
+## tweens that wait during the freeze. The push shoots off, slides to a stop and springs home; the body leans away
+## with it. The numbers come from `lib` (feedback.tres) by `tier`, and `strength` is the share of them this blow has.
+## Nobody waits for any of it.
+## `blow_dir` is the world direction of the blow (attacker to target). `kills` leaves the body where it was pushed (the
+## defeat animation plays there and the body is hidden), no slide back; a timeline's own tier says nothing about that.
+func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float, strength := 1.0, kills := false) -> void:
 	if lib == null or not is_inside_tree():
 		return
 	_end_brace()
@@ -1744,12 +1757,72 @@ func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: f
 	var squash_tween := _track_move(create_tween())
 	squash_tween.tween_method(_set_squash, _squash, 0.0, lib.squash_recover_seconds())
 	_react_tweens.append(squash_tween)
-	var push := _shake_dir * lib.knockback_metres(tier) * metres_per_unit
-	var knock_tween := _track_move(create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
-	knock_tween.tween_method(_set_knock, _knock, push, lib.knockback_seconds(tier))
-	if tier != FeedbackLibrary.Tier.KILL:
-		knock_tween.tween_method(_set_knock, push, Vector3.ZERO, lib.knockback_return_seconds()).set_ease(Tween.EASE_IN_OUT)
+	# How far it goes is worked out on the first step, after the hit-stop: a timeline may start the blow first and send
+	# the body off on its path later in the same frame. A list each, so every function below reads the same value.
+	var along := _shake_dir
+	var push_from := _knock
+	var tilt_from := _tilt
+	var push := [Vector3.ZERO]
+	var tilt := [Vector3.ZERO]
+	var aimed := [false]
+	var aim := func() -> void:
+		if aimed[0]:
+			return
+		aimed[0] = true
+		var share := strength * (lib.on_path_share if _path != null else 1.0)
+		# A weaker blow never pulls back a body that an earlier one sent further.
+		push[0] = along * maxf(lib.knockback_metres(tier) * share * metres_per_unit, push_from.dot(along))
+		tilt[0] = Vector3.UP.cross(along).normalized() * deg_to_rad(lib.lean_degrees(tier)) * share
+	var puffs := [0]  # a list, so the slide's function can count in it
+	var raises_dust := strength >= 1.0
+	var slide := func(t: float) -> void:
+		aim.call()
+		_set_knock(push_from.lerp(push[0], FeedbackLibrary.slide_share(t, lib.push_drag)))
+		if raises_dust and push_from.distance_to(_knock) >= puffs[0] * lib.dust_every_metres * metres_per_unit:
+			_raise_dust(lib, tier, puffs[0] == 0)
+			puffs[0] += 1
+	var spring := func(t: float) -> void:
+		_set_knock(push[0] * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
+	var knock_tween := _track_move(create_tween())
+	knock_tween.tween_method(slide, 0.0, 1.0, lib.knockback_seconds(tier))
+	if not kills:
+		knock_tween.tween_interval(lib.push_hold_seconds())
+		knock_tween.tween_method(spring, 0.0, 1.0, lib.knockback_return_seconds())
 	_react_tweens.append(knock_tween)
+	var lean := func(t: float) -> void:
+		aim.call()
+		_set_tilt(tilt_from.lerp(tilt[0], FeedbackLibrary.slide_share(t, lib.push_drag)))
+	var upright := func(t: float) -> void:
+		_set_tilt(tilt[0] * FeedbackLibrary.spring_back(t, lib.lean_overshoot, lib.spring_swings))
+	var lean_tween := _track_move(create_tween())
+	lean_tween.tween_method(lean, 0.0, 1.0, lib.lean_seconds())
+	lean_tween.tween_method(upright, 0.0, 1.0, lib.lean_return_seconds())
+	_react_tweens.append(lean_tween)
+	_kick_cloth(flat.normalized() * lib.cloth_kick(tier) * strength, lib)
+	_apply_reaction()
+
+
+## The attacker's side of a close blow: once its hit-stop lets go the body goes on along `blow_dir` and settles back
+## to exactly where it was. Only the picture moves, on this fighter's own clock, and nobody waits for it.
+func follow_through(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, strength := 1.0) -> void:
+	var flat := Vector3(blow_dir.x, 0.0, blow_dir.z)
+	if lib == null or _model == null or not is_inside_tree() or flat.is_zero_approx():
+		return
+	if _follow_tween != null:
+		_follow_tween.kill()
+	var from := _follow
+	var to := global_transform.basis.inverse() * flat.normalized() * lib.follow_through(tier) * strength
+	var go := func(t: float) -> void:
+		_set_follow(from.lerp(to, FeedbackLibrary.slide_share(t, lib.push_drag)))
+	var settle := func(t: float) -> void:
+		_set_follow(to * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
+	_follow_tween = _track_move(create_tween())
+	_follow_tween.tween_method(go, 0.0, 1.0, lib.follow_through_seconds())
+	_follow_tween.tween_method(settle, 0.0, 1.0, lib.follow_through_return_seconds())
+
+
+func _set_follow(value: Vector3) -> void:
+	_follow = value
 	_apply_reaction()
 
 
@@ -1774,8 +1847,24 @@ func _set_knock(value: Vector3) -> void:
 	_apply_reaction()
 
 
-## Writes the reaction node: position = push-back + jitter, scale = squash with the volume roughly held, turned
-## around the feet while the body braces.
+## A puff under the sliding feet, and with the `first` one the ring of a big hit. They play by themselves.
+func _raise_dust(lib: FeedbackLibrary, tier: int, first: bool) -> void:
+	if fx == null or _path_offset.y > lib.dust_highest:
+		return
+	var feet := global_position + _path_offset + global_transform.basis * _knock
+	if lib.slide_dust != null and lib.dust_size(tier) > 0.0:
+		fx.element_burst(lib.slide_dust.look, lib.slide_dust.look.palette, feet, lib.dust_size(tier))
+	if first and lib.slide_ring != null and lib.ring_size(tier) > 0.0:
+		fx.element_burst(lib.slide_ring.look, lib.slide_ring.look.palette, feet, lib.ring_size(tier))
+
+
+func _set_tilt(value: Vector3) -> void:
+	_tilt = value
+	_apply_reaction()
+
+
+## Writes the reaction node: position = push-back + follow-through + jitter, scale = squash with the volume roughly held, turned
+## around the feet while the body braces or leans away from a blow.
 func _apply_reaction() -> void:
 	if _reaction == null:
 		return
@@ -1783,6 +1872,8 @@ func _apply_reaction() -> void:
 	var form := Basis.from_scale(Vector3(1.0 + squash * 0.5, 1.0 - squash, 1.0 + squash * 0.5))  # tune-ok
 	if _brace > 0.0:
 		form = Basis(_brace_axis, _brace * deg_to_rad(_config.body_cues.brace_lean_degrees)) * form
+	if not _tilt.is_zero_approx():
+		form = Basis(_tilt.normalized(), _tilt.length()) * form
 	var tumble := Transform3D.IDENTITY
 	if _path_spin != 0.0:
 		var middle := Vector3.UP * _config.body_cues.spin_height
@@ -1790,7 +1881,7 @@ func _apply_reaction() -> void:
 		tumble = Transform3D(over, middle - over * middle)
 	if _path_turn != 0.0:
 		form *= Basis(Vector3.UP, _path_turn)
-	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _shake_offset + path_offset_local()) * tumble * Transform3D(form, Vector3.ZERO)
+	_reaction.transform = Transform3D(Basis.IDENTITY, _knock + _follow + _shake_offset + path_offset_local()) * tumble * Transform3D(form, Vector3.ZERO)
 
 
 ## Drops any reaction at once (a teleport or a new battle position).
@@ -1801,8 +1892,12 @@ func _reset_reaction() -> void:
 	_react_tweens.clear()
 	if _brace_tween != null:
 		_brace_tween.kill()
+	if _follow_tween != null:
+		_follow_tween.kill()
+	_follow = Vector3.ZERO
 	_brace = 0.0
 	_knock = Vector3.ZERO
+	_tilt = Vector3.ZERO
 	_squash = 0.0
 	_shake_peak = 0.0
 	_shake_offset = Vector3.ZERO
@@ -2517,6 +2612,7 @@ func restore_body() -> void:
 		_defeat_tween = null
 	_dissolve.restore()
 	end_body_cues()
+	_reset_reaction()  # a killing blow left it where it was pushed
 	_body.position.y = 0.0
 	_defeated = false
 	if _blob_shadow() != null:

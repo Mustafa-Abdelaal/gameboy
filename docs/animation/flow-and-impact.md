@@ -82,6 +82,12 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Every hit: the body that is hit moves like a thing that was struck (1 January)
+- All numbers are in `content/presentation/feedback.tres`. A push reads as a blow when half the way is covered in the first 2 to 3 frames and the rest is a slide (`push_drag`), and the way back is a spring that swings past its place (`push_overshoot`), not an even walk.
+- An ultimate must push further than a heavy attack. It was 0.3 m against 0.5 m before, so the biggest move felt the softest.
+- Only the last blow of a move pushes in full (`early_blow_share` for the ones before it); a flurry of full pushes looks like shaking.
+- A target that a move's own timeline already throws takes a small share on top (`on_path_share`), or it lands beside its mark.
+
 ### Archer, light: a hit flash that keeps the enemy visible, and a loading light that shows (1 January)
 - A flash in FRONT of the target hides it. Put the big soft glow and the wide ribbons BEHIND: `view_push` (metres toward the lens, minus is behind) -0.8 on the 3 to 3.2 m star burst and -1.2 on the 15 to 18 m wash, ribbons and spikes at z -0.6 and -0.7.
 - Size and time that still read: the flash layers live 0.17 to 0.2 s, their paint-over value (`cover`, 0 only adds light, 1 hides what is under it) is 0.45 instead of 0.7 to 0.8, and the white tint on the target itself is 0.3 instead of 0.45.

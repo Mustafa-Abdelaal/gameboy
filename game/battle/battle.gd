@@ -2592,19 +2592,34 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_second
 	views[ev.source.key].freeze_body(seconds, attacker_keeps)
 	var target_view: CombatantView = views[ev.target.key]
 	var blow_dir: Vector3 = target_view.global_position - views[ev.source.key].global_position
+	var is_basic := move != null and move.kind == MoveData.Kind.BASIC
+	var kills := _kills(ev, move)
+	var strength := 1.0 if kills else lib.blow_share(tier, is_basic, ev.move == null or _cues.is_last_blow(ev))
+	if ev.source != ev.target and move != null and move.delivery == MoveData.Delivery.MELEE and _is_close(views[ev.source.key], target_view, lib.follow_through_reach):
+		views[ev.source.key].follow_through(lib, tier, blow_dir, strength)
 	var stagger := func() -> void:
 		target_view.freeze_body(seconds)
-		target_view.react(lib, tier, blow_dir, seconds)
+		target_view.react(lib, tier, blow_dir, seconds, strength, kills)
 	if not _cues.hold(&"hitstop", ev.target, stagger):
 		stagger.call()
+
+
+## True when the two bodies stand within `metres` of each other on the floor, wherever a move has brought them.
+func _is_close(one: CombatantView, other: CombatantView, metres: float) -> bool:
+	var between := (other.global_position + other.path_offset()) - (one.global_position + one.path_offset())
+	return Vector2(between.x, between.z).length() <= metres
+
+
+## True when this blow fells its target on the spot. A kill inside a hero's ultimate lands like its other blows: the
+## death waits until the ultimate is over.
+func _kills(ev: BattleEvent, move: MoveData) -> bool:
+	return ev.value <= 0 and not (_ult != null and ev.source == _ult.source and move == _ult.move)
 
 
 ## The feedback tier of one landed hit (kill, ultimate, crit, heavy or light).
 func _hit_tier(ev: BattleEvent, move: MoveData) -> FeedbackLibrary.Tier:
 	var kind_is := func(kind: MoveData.Kind) -> bool: return move != null and move.kind == kind
-	# A kill inside a hero's ultimate lands like its other blows: the death waits until the ultimate is over.
-	var in_ult := _ult != null and ev.source == _ult.source and move == _ult.move
-	return config.feedback.tier_for(ev.value <= 0 and not in_ult, kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
+	return config.feedback.tier_for(_kills(ev, move), kind_is.call(MoveData.Kind.ULTIMATE), ev.is_crit, kind_is.call(MoveData.Kind.HEAVY), ev.hit_tier)
 
 
 ## The skin's own swing (`swing` true) or hit sound for `move`, or empty for the defaults.
