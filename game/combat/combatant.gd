@@ -28,7 +28,7 @@ var speed: int
 var max_energy: int
 var energy: int
 
-## Heroes: basic, light, heavy, ultimate, assist, plus a weapon's SIGNATURE move when its owner holds it. Enemies: their moves.
+## Heroes: basic, light, heavy, ultimate, plus a weapon's SIGNATURE move when its owner holds it. Enemies: their moves.
 var moves: Array[MoveData] = []
 ## Enemies only: the move rows (weight and target rule) the AI picks from.
 var enemy_entries: Array[EnemyMoveEntry] = []
@@ -51,10 +51,15 @@ var action_value: float
 var transformed := false
 ## True while the unit stands in the back row. Managed by BattleSim.
 var in_back_row := false
+## Heroes: the next back-row turn uses heavy instead of light. Managed by BattleSim, starts at light each fight.
+var back_row_heavy_next := false
 ## True for a character standing in the support zone (never takes turns, never targeted).
 var in_support := false
 ## Heroes: the support skill (not in `moves`), or null.
 var support_skill: MoveData
+## Heroes: the attacks they make by themselves, and the points each has now (same index). BattleSim manages the points.
+var follow_ups: Array[FollowUpAttack] = []
+var follow_up_points: Array[int] = []
 ## Supporters with a charging skill: the bar. Starts at 0 each fight, kept between waves.
 var charge: int = 0
 ## Support buffs on this unit, as shares of the base stat (set by BattleSim, see SupportBuff).
@@ -111,7 +116,16 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.combat_class = c.combat_class
 	unit.combat_type = c.combat_type
 	unit.support_skill = c.support_skill
+	unit.follow_ups = c.follow_ups
+	unit.reset_follow_up_points()
 	return unit
+
+
+## Every follow-up attack back to the points it starts a fight with.
+func reset_follow_up_points() -> void:
+	follow_up_points.clear()
+	for follow_up in follow_ups:
+		follow_up_points.append(follow_up.points_start)
 
 
 ## A hero in the support zone: no turns, never targeted.
@@ -199,14 +213,20 @@ func transform() -> bool:
 	return true
 
 
-## The moves a front-row hero or an enemy uses on a turn (not the ultimate or the assist).
+## The moves a front-row hero or an enemy uses on a turn (not the ultimate).
 func turn_moves() -> Array[MoveData]:
-	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE and m.kind != MoveData.Kind.ASSIST)
+	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE)
 
 
-## The assist move, or null.
-func assist_move() -> MoveData:
-	return move_of_kind(MoveData.Kind.ASSIST)
+## What the computer plays on this hero's turn in the back row: light and heavy in turn, light first. While one
+## of them is locked it is the other, and while both are, the basic.
+func back_row_move() -> MoveData:
+	var light := move_of_kind(MoveData.Kind.LIGHT)
+	var heavy := move_of_kind(MoveData.Kind.HEAVY)
+	var wanted := heavy if back_row_heavy_next else light
+	if wanted == null:
+		wanted = light if back_row_heavy_next else heavy
+	return wanted if wanted != null else move_of_kind(MoveData.Kind.BASIC)
 
 
 func entry_for(move: MoveData) -> EnemyMoveEntry:

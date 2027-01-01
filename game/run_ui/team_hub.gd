@@ -11,7 +11,7 @@ extends RunScreen
 
 const QUIT_QUESTION := "Save and quit?"
 const LAST_HERO := "Your last character cannot be sold"
-const CANNOT_GO := "Cannot go there: the back row needs an assist move, the support slot a support skill"
+const CANNOT_GO := "Cannot go there: the support slot needs a support skill"
 const TEAM_FULL := "Team full: %d of %d heroes. Swap with one on the board"
 const FULL_BUY_XP := ", or buy XP in the shop to level up"
 const FULL_BUY_SLOT := ", or buy an extra team slot in an item shop"

@@ -97,12 +97,6 @@ static func hero(id: StringName, hp := 1000, atk := 200, def := 50, spd := 100, 
 	return c
 
 
-## Gives a hero an assist: 0.5x single hit on one enemy, 15 energy, no skill points.
-static func with_assist(c: CharacterData) -> CharacterData:
-	c.assist = damage_move(StringName(c.id + "_assist"), MoveData.Kind.ASSIST, 0, 15, 0, false, 0.5)
-	return c
-
-
 ## A support hero whose skill heals one ally for 25% of the ally's max HP and
 ## whose ultimate heals all allies for 2x the caster's attack.
 static func support(id: StringName, hp := 1000, atk := 100, def := 50, spd := 100) -> CharacterData:
@@ -112,6 +106,27 @@ static func support(id: StringName, hp := 1000, atk := 100, def := 50, spd := 10
 	c.ultimate = heal_move(StringName(id + "_tide"), MoveData.Kind.ULTIMATE, 0, 5, 100,
 			true, HealEffect.ScaleWith.CASTER_ATTACK, 2.0)
 	return c
+
+
+static func trigger(event: KitTrigger.Event, by := KitTrigger.By.SELF, points := 1) -> KitTrigger:
+	var t := KitTrigger.new()
+	t.event = event
+	t.by = by
+	t.points = points
+	return t
+
+
+## Gives `hero` a follow-up attack: 1.0x on one enemy, no energy.
+static func with_follow_up(hero_data: CharacterData, triggers: Array, needed: int, start := 0, hits := 1) -> CharacterData:
+	var follow_up := FollowUpAttack.new()
+	follow_up.id = StringName("%s_follow_up_%d" % [hero_data.id, hero_data.follow_ups.size()])
+	follow_up.display_name = String(follow_up.id)
+	follow_up.triggers.assign(triggers)
+	follow_up.points_needed = needed
+	follow_up.points_start = start
+	follow_up.move = damage_move(follow_up.id, MoveData.Kind.FOLLOW_UP, 0, 0, 0, false, 1.0, hits)
+	hero_data.follow_ups.append(follow_up)
+	return hero_data
 
 
 ## An enemy with one 1.0x single-target attack.

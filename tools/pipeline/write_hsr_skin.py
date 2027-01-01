@@ -25,7 +25,7 @@ ROOT = tres_data.ROOT
 LIB = "imported"
 # the skin's own fields that take one clip, from the key of the standard table
 ANIM_FIELDS = {"idle": "anim_idle", "basic": "anim_attack", "ultimate": "anim_ultimate", "hit": "anim_hit", "defeat": "anim_defeat"}
-MOVE_KEYS = ("basic", "light", "heavy", "ultimate", "assist", "signature", "support")
+MOVE_KEYS = ("basic", "light", "heavy", "ultimate", "signature", "support")
 MOMENT_KEYS = ("entrance", "ready", "light_hit", "heavy_hit", "stagger_start", "stagger_loop", "stagger_recover", "revive", "victory")
 
 

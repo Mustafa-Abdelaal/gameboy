@@ -55,6 +55,10 @@ extends RefCounted
 ## LAYERS_BROKEN         target = enemy. Right after the LAYER_LOST of the last layer; its next turn is pushed back
 ## LAYERS_REFILLED       target = enemy, amount = layers it has again. Right after the TURN_STARTED of its delayed turn
 ## TRANSFORMED           source and target = the hero that changed to its changed moves, move = the move that did it
+## FOLLOW_UP_ATTACK      source = the hero whose follow-up attack fires, move, target = the enemy it picked (null when the move
+##                       needs no pick), targets = everyone it affects. A normal ACTION_USED and its hits follow.
+## FOLLOW_UP_POINTS      source = the hero, move = the follow-up's move, amount = change (negative when it fires),
+##                       value = its points now
 ## TURN_SKIPPED has amount 1 when the unit was stunned, else 0.
 ## A telegraphed attack that fires is a normal ACTION_USED (source = boss) with the usual damage events;
 ## one that finds no target (marked hero swapped out) is a TURN_SKIPPED.
@@ -89,6 +93,8 @@ enum Type {
 	LAYERS_BROKEN,
 	LAYERS_REFILLED,
 	TRANSFORMED,
+	FOLLOW_UP_ATTACK,
+	FOLLOW_UP_POINTS,
 }
 
 var type: Type
@@ -142,7 +148,7 @@ func describe() -> String:
 		Type.DAMAGE_DEALT, Type.HEALED, Type.SKILL_POINTS_CHANGED, Type.ENERGY_CHANGED, \
 		Type.DOT_TICK, Type.SHIELD_ABSORBED, Type.STATUS_APPLIED, Type.SUPPORT_CHARGED, Type.SUPPORT_FIRED, \
 			Type.BOSS_PHASE_STARTED, Type.BOSS_TELEGRAPH, Type.BOSS_BREAK, Type.STATUS_CLEANSED, Type.LAYER_LOST, \
-			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED:
+			Type.LAYERS_BROKEN, Type.LAYERS_REFILLED, Type.TURN_SKIPPED, Type.FOLLOW_UP_POINTS:
 			parts.append("amount=%d value=%d hit=%d" % [amount, value, hit_index])
 	if status != null:
 		parts.append("status=" + status.display_name())

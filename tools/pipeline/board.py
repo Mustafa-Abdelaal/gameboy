@@ -233,7 +233,7 @@ def build_skin(path, audio_keys):
     for key, moment in (("heavy_hit", "hit_heavy"), ("stagger_start", "stun"), ("entrance", "ready"), ("ready", "ready")):
         if mom.get(key) and (moment != "ready" or "ready" not in plays or key == "ready"):
             plays[moment] = (mom[key], "moments." + key)
-    # moves outside the four main ones (assist, signature, support, enemy moves) also use clips
+    # moves outside the four main ones (signature, support, enemy moves) also use clips
     extra_moves = {mid: clips for mid, clips in moves.items() if mid.rsplit("_", 1)[-1] not in MOVE_MOMENTS}
     all_used = {c for c, _ in plays.values() if c} | set(v for v in mom.values() if v) | {c for cl in moves.values() for c in cl} | {r[1] for r in rules}
 

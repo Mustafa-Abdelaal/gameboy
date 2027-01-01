@@ -1,6 +1,7 @@
 # Assists are turns on the speed timeline, and they play themselves
 
 Status: accepted. Date: 11 Dec 2026.
+Changed by 0007: back-row characters use their light and heavy move and their ultimate; assist moves are gone.
 
 A back-row character has a speed and takes turns in the same order as everyone else. On their turn they use their assist, which plays itself: no player click, the game picks the target by a fixed rule. An assist gives energy and neither costs nor earns skill points. A back-row character with no assist takes no turns.
 

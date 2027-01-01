@@ -61,7 +61,6 @@ move_anims = {
 &"archer_light": [&"imported/Ani_PassiveSkill"],
 &"archer_heavy": [&"custom/Archer_Heavy_Shot"],
 &"archer_ultimate": [&"imported/Ani_Skill03_Full"],
-&"archer_assist": [&"imported/Ani_MazeSkill01"],
 &"archer_signature": [&"imported/Ani_Skill02"],
 &"archer_support": [&"imported/Ani_Skill01_Ready"]
 }

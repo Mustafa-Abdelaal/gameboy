@@ -315,7 +315,7 @@ func _turn_order(events: Array[BattleEvent]) -> Array:
 	return order
 
 
-## Follow-up turn on a break (docs/adr/0006): once, timeline unchanged, none from an assist, 0 = off, deterministic.
+## Follow-up turn on a break (docs/adr/0006): once, timeline unchanged, none from a back-row hero, 0 = off, deterministic.
 func _check_follow_up() -> void:
 	var on := _follow_sim(1)
 	var off := _follow_sim(0)
@@ -356,13 +356,13 @@ func _check_follow_up() -> void:
 	_expect(order_on.size() > 4 and order_off.size() > 4, "follow-up check: too few turns played")
 	if order_on.size() > 4 and order_off.size() > 4:
 		_expect(order_on.slice(skip, skip + 4) == order_off.slice(0, 4), "the timeline changed after the follow-up turn: %s vs %s" % [order_on, order_off])
-	# Break by an assist (back row): nobody gets a follow-up.
-	var assist := _follow_sim(1, 1, 100000)
-	var assist_events := _play_until(assist, func(e: Array[BattleEvent]) -> bool: return _has(e, BattleEvent.Type.BOSS_BREAK))
-	var broke := _first(assist_events, BattleEvent.Type.BOSS_BREAK)
-	_expect(broke != null, "follow-up check: the assist never broke the charge")
+	# Break by a back-row hero: nobody gets the extra turn.
+	var from_behind := _follow_sim(1, 1, 100000)
+	var behind_events := _play_until(from_behind, func(e: Array[BattleEvent]) -> bool: return _has(e, BattleEvent.Type.BOSS_BREAK))
+	var broke := _first(behind_events, BattleEvent.Type.BOSS_BREAK)
+	_expect(broke != null, "follow-up check: the back-row hero never broke the charge")
 	if broke != null:
-		_expect(not _has(assist_events, BattleEvent.Type.FOLLOW_UP_TURN), "an assist break gave a follow-up turn")
+		_expect(not _has(behind_events, BattleEvent.Type.FOLLOW_UP_TURN), "a back-row break gave a follow-up turn")
 	# Same seed, same fight.
 	var a := _describe(_follow_sim(1, 100000, 0, 9))
 	var b := _describe(_follow_sim(1, 100000, 0, 9))

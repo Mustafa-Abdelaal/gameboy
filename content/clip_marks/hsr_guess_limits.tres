@@ -59,7 +59,6 @@ standard_moments = Dictionary[StringName, StringName]({
 &"light": &"MazeAttack01",
 &"heavy": &"Skill02",
 &"ultimate": &"Skill03",
-&"assist": &"MazeSkill01",
 &"signature": &"Skill02",
 &"support": &"Skill01_Ready",
 &"hit": &"Hit_L",

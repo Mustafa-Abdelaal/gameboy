@@ -19,10 +19,11 @@ extends RefCounted
 ## and skip_turn() are wrappers: queue, then resolve everything queued.
 ## An ultimate can be queued at any time (queue_ultimate) and does not use up a turn.
 ##
-## Back row (docs/adr/0003, tickets 09 and 10): `party` is the FRONT row, `back_row`
-## the back row. Enemies only ever see the front row. A back-row hero with an
-## assist move takes turns on the same timeline; its turn plays itself (the
-## scene calls run_enemy_turn(), which also runs assist turns, or run_auto_turn()).
+## Back row (docs/adr/0003 and 0007): `party` is the FRONT row, `back_row`
+## the back row. Enemies only ever see the front row. The computer plays the back-row heroes: they
+## take turns on the same timeline with light and heavy in turn (the scene calls run_enemy_turn(),
+## which also runs back-row turns, or run_auto_turn()), and use their ultimate by themselves right after
+## the action that filled their energy. Nothing they do spends or earns skill points.
 ## On a front-row hero's turn the player may queue_swap(back_hero). When a front
 ## hero falls and a back hero lives, needs_replacement() is true and the battle
 ## waits until the player calls queue_replacement(back_hero); the REPLACEMENT_NEEDED
@@ -33,6 +34,10 @@ extends RefCounted
 ## effects) buffs every front-row and back-row hero from the start; a charging skill fills
 ## `Combatant.charge` from what the front row and back row do and fires by itself right after
 ## the move that filled the bar (SUPPORT_CHARGED, SUPPORT_FIRED, then a normal ACTION_USED).
+##
+## Follow-up attacks (docs/adr/0007): extra attacks a front-row hero makes by itself. Its triggers fill
+## `Combatant.follow_up_points`, and a full one fires straight after the action that filled it, before the next
+## turn (FOLLOW_UP_ATTACK). There is no limit on how many fire, but one can never set itself off again.
 ##
 ## Every call returns the BattleEvents it caused, in order. All randomness goes
 ## through `rng`, seeded at the start, so the same seed and the same choices
@@ -64,7 +69,7 @@ var outcome: Outcome = Outcome.ONGOING
 var turn_number: int = 1
 
 var _current: Combatant
-## The enemy the squad attacked most recently (assists aim at it).
+## The enemy the squad attacked most recently (moves that aim by themselves go for it).
 var _last_attacked: Combatant
 ## A turn that ended while the battle waits for a replacement choice.
 var _end_deferred := false
@@ -85,6 +90,9 @@ var _follow_ups_left := 0
 var _follow_chain := 0
 ## True while the current turn is a follow-up turn.
 var _in_follow_up := false
+## The follow-up ATTACKS (nothing to do with the three above) running right now, each set off by the one before it.
+## They neither collect points nor fire again until they are off the list.
+var _follow_up_chain: Array[String] = []
 
 
 ## party_data: CharacterData list. enemy_data: EnemyData list.
@@ -170,11 +178,6 @@ func all_units() -> Array[Combatant]:
 	return result
 
 
-## The units that take turns: front row, back-row heroes that have an assist, enemies.
-func timeline_units() -> Array[Combatant]:
-	return all_units().filter(func(u: Combatant) -> bool: return not u.in_back_row or u.assist_move() != null)
-
-
 func living(units: Array[Combatant]) -> Array[Combatant]:
 	return units.filter(func(u: Combatant) -> bool: return u.is_alive())
 
@@ -203,7 +206,7 @@ func is_player_turn() -> bool:
 	return current_actor() != null and _current.is_party() and not _current.in_back_row
 
 
-## True when the current turn plays itself: an enemy turn or a back-row assist turn.
+## True when the current turn plays itself: an enemy turn or a back-row turn.
 func is_auto_turn() -> bool:
 	return current_actor() != null and not is_player_turn()
 
@@ -235,7 +238,7 @@ func preview_turns(count: int) -> Array[Combatant]:
 	if is_over():
 		return result
 	var values := {}
-	for unit in living(timeline_units()):
+	for unit in living(all_units()):
 		values[unit] = unit.action_value
 	var actor := _current
 	for i in count:
@@ -265,6 +268,7 @@ func usable_actions() -> Array[MoveData]:
 func can_use(move: MoveData) -> bool:
 	var actor := current_actor()
 	if actor == null or move == null or move.kind == MoveData.Kind.ULTIMATE or move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT \
+			or move.kind == MoveData.Kind.FOLLOW_UP \
 			or actor.in_back_row or actor.is_stunned() or needs_replacement() or not actor.moves.has(move):
 		return false
 	if actor.is_party() and skill_points + move.skill_point_change < 0:
@@ -311,14 +315,19 @@ func ultimate_of(unit: Combatant) -> MoveData:
 	return unit.move_of_kind(MoveData.Kind.ULTIMATE)
 
 
-## True when `unit` is a living hero, not stunned, whose energy is enough for its ultimate, the squad has the
-## skill points it costs (most cost none) and the battle is still on.
-## This is also the check when a queued ultimate reaches the front.
+## True when the player may fire `unit`'s ultimate: a living hero, not stunned, with the energy for it, the
+## squad has the skill points it costs (most cost none) and the battle is still on. Never for the back row,
+## which fires by itself. This is also the check when a queued ultimate reaches the front.
 func can_ultimate(unit: Combatant) -> bool:
-	if is_over() or needs_replacement() or unit == null or not unit.is_alive() or unit.is_stunned() or not unit.is_party():
+	if is_over() or needs_replacement() or unit == null or not unit.is_party() or unit.in_back_row:
 		return false
+	return _ultimate_charged(unit) and skill_points + ultimate_of(unit).skill_point_change >= 0
+
+
+## Alive, not stunned, with the energy for its ultimate and somebody to use it on.
+func _ultimate_charged(unit: Combatant) -> bool:
 	var ult := ultimate_of(unit)
-	return ult != null and unit.energy >= ult.energy_cost and skill_points + ult.skill_point_change >= 0 \
+	return ult != null and unit.is_alive() and not unit.is_stunned() and unit.energy >= ult.energy_cost \
 			and not valid_targets_for(unit, ult).is_empty()
 
 
@@ -367,7 +376,7 @@ func queue_ultimate(unit: Combatant, target: Combatant = null) -> bool:
 
 
 ## Queues the current enemy's turn (it picks move and target when it is resolved).
-## On a back-row hero's turn it queues the assist turn instead.
+## On a back-row hero's turn it queues that turn instead.
 func queue_enemy_turn() -> bool:
 	var actor := current_actor()
 	if actor == null or needs_replacement():
@@ -506,10 +515,11 @@ func run_enemy_turn() -> Array[BattleEvent]:
 
 
 ## On a hero's turn when none of its moves can be used: skips the turn so
-## the battle never gets stuck. Returns [] and changes nothing if the hero has a usable move.
+## the battle never gets stuck. Returns [] and changes nothing if the hero has a usable move, or while a
+## fallen hero must be replaced first (the skip would wait in the queue and take the turn afterwards).
 func skip_turn() -> Array[BattleEvent]:
 	var actor := current_actor()
-	if actor == null or not actor.is_party() or not usable_actions().is_empty():
+	if actor == null or not actor.is_party() or needs_replacement() or not usable_actions().is_empty():
 		return [] as Array[BattleEvent]
 	if not _enqueue(QueuedAction.new(QueuedAction.Kind.SKIP, actor)):
 		return [] as Array[BattleEvent]
@@ -560,19 +570,32 @@ func _swap_rows(front_unit: Combatant, back_unit: Combatant, reason: int, events
 	events.append(ev)
 
 
-## The back-row hero's assist: aims by the fixed rules (docs/adr/0003), costs
-## and earns no skill points. With no valid target the turn is skipped.
+## The back-row hero's own turn: light or heavy (Combatant.back_row_move), aimed by the fixed rules
+## (docs/adr/0003, 0007). With no valid target the turn is skipped.
 func _resolve_assist_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
-	var move := actor.assist_move()
+	var move := actor.back_row_move()
 	if actor.is_stunned() or move == null or valid_targets_for(actor, move).is_empty():
 		_skip(actor, events)
 		return
+	actor.back_row_heavy_next = move.kind != MoveData.Kind.HEAVY
 	_execute_move(actor, move, _auto_target(actor, move), events)
 	_finish_turn(events, balance.assist_turn_delay_multiplier)
 
 
-## The target an assist or a support skill picks by itself: the enemy the squad
+## Every back-row hero whose energy is full uses its ultimate, in slot order, once each per action.
+## True if the battle ended.
+func _fire_back_row_ultimates(events: Array[BattleEvent]) -> bool:
+	for unit in back_row:
+		if _ultimate_charged(unit):
+			var ult := ultimate_of(unit)
+			_execute_move(unit, ult, _auto_target(unit, ult), events)
+			if _settle(events) or _run_follow_ups(events):
+				return true
+	return false
+
+
+## The target a back-row hero's move or a support skill picks by itself: the enemy the squad
 ## attacked last, else a seeded random living enemy; for allies, the lowest HP percentage.
 ## Only call when valid_targets_for(actor, move) is not empty.
 func _auto_target(actor: Combatant, move: MoveData) -> Combatant:
@@ -655,9 +678,10 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 
 	var ctx := EffectContext.new(actor, move, balance, rng, events, allies_of(actor), opponents_of(actor), picked)
 	ctx.hit_bands = hit_bands
-	ctx.skill_points_giver = func(amount: int) -> void: _change_skill_points(amount, events)
-	if actor.is_party() and move.kind != MoveData.Kind.ASSIST and move.kind != MoveData.Kind.SUPPORT:
-		_change_skill_points(move.skill_point_change, events)
+	if not actor.in_back_row:  # nothing the back row does touches the squad's skill points
+		ctx.skill_points_giver = func(amount: int) -> void: _change_skill_points(amount, events)
+		if actor.is_party() and not actor.in_support:
+			_change_skill_points(move.skill_point_change, events)
 	if actor.is_party() and not actor.in_support and picked != null and move.pick == MoveData.Pick.OPPONENT:
 		_last_attacked = picked
 	ctx.turn_number = turn_number
@@ -675,6 +699,122 @@ func _execute_move(actor: Combatant, move: MoveData, picked: Combatant, events: 
 	_move_depth -= 1
 	if _move_depth == 0:
 		_track_charge_damage(events, first_event)
+		_add_follow_up_points(events, first_event)
+
+
+# --- Follow-up attacks ----------------------------------------------------------
+
+## After a whole move: every living front-row hero's follow-ups collect the points of what happened
+## (events from `first_event` on). The ones running now collect nothing.
+func _add_follow_up_points(events: Array[BattleEvent], first_event: int) -> void:
+	var last_event := events.size()  # its own events, added below, are not read
+	for unit in living(party):
+		for i in unit.follow_ups.size():
+			if _follow_up_chain.has(_follow_up_id(unit, i)):
+				continue
+			var gain := 0
+			for trigger in unit.follow_ups[i].triggers:
+				gain += trigger.points * _times_happened(trigger, unit, events, first_event, last_event)
+			if gain > 0:
+				_change_follow_up_points(unit, i, gain, events)
+
+
+## How often the trigger of `owner` happened in one move, whose ACTION_USED is events[first_event]. A supporter's
+## skill that fired inside the move is left out.
+func _times_happened(trigger: KitTrigger, owner: Combatant, events: Array[BattleEvent], first_event: int, last_event: int) -> int:
+	var used := events[first_event]
+	match trigger.event:
+		KitTrigger.Event.LIGHT_USED:
+			return 1 if used.move.kind == MoveData.Kind.LIGHT and _is_by(trigger, owner, used.source) else 0
+		KitTrigger.Event.HEAVY_USED:
+			return 1 if used.move.kind == MoveData.Kind.HEAVY and _is_by(trigger, owner, used.source) else 0
+		KitTrigger.Event.ULTIMATE_USED:
+			return 1 if used.move.kind == MoveData.Kind.ULTIMATE and _is_by(trigger, owner, used.source) else 0
+	var count := 0
+	for i in range(first_event, last_event):
+		var ev := events[i]
+		if ev.source != null and ev.source.in_support:
+			continue
+		match trigger.event:
+			KitTrigger.Event.ATTACK_USED, KitTrigger.Event.HIT_LANDED:
+				if ev.type == BattleEvent.Type.DAMAGE_DEALT and not ev.target.is_party() and _is_by(trigger, owner, ev.source):
+					count += 1
+			KitTrigger.Event.HURT_BY_ATTACK:
+				if ev.type == BattleEvent.Type.DAMAGE_DEALT and ev.source != null and not ev.source.is_party() and _is_by(trigger, owner, ev.target):
+					count += 1
+			KitTrigger.Event.ENEMY_LAYERS_BROKEN:
+				if ev.type == BattleEvent.Type.LAYERS_BROKEN and _is_by(trigger, owner, ev.source):
+					count += 1
+			KitTrigger.Event.ENEMY_DEFEATED:
+				if ev.type == BattleEvent.Type.UNIT_DEFEATED and not ev.target.is_party() and _is_by(trigger, owner, ev.source):
+					count += 1
+			KitTrigger.Event.SKILL_POINTS_CHANGED:
+				if ev.type == BattleEvent.Type.SKILL_POINTS_CHANGED:
+					count += absi(ev.amount)
+	if trigger.event == KitTrigger.Event.ATTACK_USED or trigger.event == KitTrigger.Event.HURT_BY_ATTACK:
+		return mini(count, 1)
+	return count
+
+
+## True when `unit` is one of the heroes the trigger of `owner` listens to. Never an enemy or a supporter.
+static func _is_by(trigger: KitTrigger, owner: Combatant, unit: Combatant) -> bool:
+	if unit == null or not unit.is_party() or unit.in_support:
+		return false
+	match trigger.by:
+		KitTrigger.By.SELF:
+			return unit == owner
+		KitTrigger.By.TEAMMATE:
+			return unit != owner
+	return true
+
+
+static func _follow_up_id(unit: Combatant, index: int) -> String:
+	return "%s/%d" % [unit.key, index]
+
+
+func _change_follow_up_points(unit: Combatant, index: int, delta: int, events: Array[BattleEvent]) -> void:
+	unit.follow_up_points[index] += delta
+	var ev := BattleEvent.new(BattleEvent.Type.FOLLOW_UP_POINTS)
+	ev.source = unit
+	ev.move = unit.follow_ups[index].move
+	ev.amount = delta
+	ev.value = unit.follow_up_points[index]
+	events.append(ev)
+
+
+func _can_follow_up(unit: Combatant, index: int) -> bool:
+	var follow_up := unit.follow_ups[index]
+	return unit.is_alive() and not unit.is_stunned() and not unit.in_back_row \
+			and unit.follow_up_points[index] >= follow_up.points_needed and follow_up.points_needed > 0 \
+			and not _follow_up_chain.has(_follow_up_id(unit, index)) and not valid_targets_for(unit, follow_up.move).is_empty()
+
+
+## Fires every follow-up attack that is ready, in slot order, and whatever those set off. True if the battle ended.
+## It always ends: an attack that is still running can't fire again inside itself.
+func _run_follow_ups(events: Array[BattleEvent]) -> bool:
+	for unit in party.duplicate():
+		for i in unit.follow_ups.size():
+			while _can_follow_up(unit, i):
+				_follow_up_chain.append(_follow_up_id(unit, i))
+				_fire_follow_up(unit, i, events)
+				var ended := _settle(events) or _run_follow_ups(events)
+				_follow_up_chain.pop_back()
+				if ended:
+					return true
+	return false
+
+
+func _fire_follow_up(unit: Combatant, index: int, events: Array[BattleEvent]) -> void:
+	var follow_up := unit.follow_ups[index]
+	_change_follow_up_points(unit, index, -follow_up.points_needed, events)
+	var target := _auto_target(unit, follow_up.move)
+	var fired := BattleEvent.new(BattleEvent.Type.FOLLOW_UP_ATTACK)
+	fired.source = unit
+	fired.move = follow_up.move
+	fired.target = target
+	fired.targets = _affected(unit, follow_up.move, target)
+	events.append(fired)
+	_execute_move(unit, follow_up.move, target, events)
 
 
 # --- Support zone --------------------------------------------------------------
@@ -985,9 +1125,19 @@ func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
 		events.append(ev)
 
 
+## Everything that follows an action straight away: what it caused, then the follow-up attacks, then the full
+## back-row ultimates, and last the question who steps in for a fallen hero. True if the battle ended.
+func _after_action(events: Array[BattleEvent]) -> bool:
+	if _settle(events) or _run_follow_ups(events) or _fire_back_row_ultimates(events):
+		return true
+	if needs_replacement():
+		_announce_replacement(events)
+	return false
+
+
 ## Checks for victory or defeat (BATTLE_ENDED) and otherwise lets queued
 ## enemies step into the places of defeated ones. True if the battle ended.
-func _after_action(events: Array[BattleEvent]) -> bool:
+func _settle(events: Array[BattleEvent]) -> bool:
 	if living(enemies).is_empty() and enemy_queue.is_empty():
 		outcome = Outcome.VICTORY
 	elif living(party).is_empty() and living(back_row).is_empty():
@@ -997,6 +1147,9 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 		ended.outcome = outcome
 		events.append(ended)
 		return true
+	for unit in party:
+		if not unit.is_alive():
+			unit.reset_follow_up_points()
 	_check_phases(events)
 	_retarget_charges(events)
 	for unit in enemies.duplicate():
@@ -1011,10 +1164,7 @@ func _after_action(events: Array[BattleEvent]) -> bool:
 			var ev := BattleEvent.new(BattleEvent.Type.ENEMY_ENTERED)
 			ev.target = entrant
 			events.append(ev)
-	if needs_replacement():
-		_announce_replacement(events)
 	return false
-
 
 
 func _skip(actor: Combatant, events: Array[BattleEvent]) -> void:
@@ -1059,7 +1209,8 @@ func _end_turn(events: Array[BattleEvent], wait_multiplier := 1.0) -> void:
 	# A follow-up turn is extra: no status countdown, and the hero keeps the wait set by the normal turn.
 	if not _in_follow_up:
 		_count_down_statuses(_current, events)
-		_current.action_value = _base_action_value(_current) * wait_multiplier
+		# Broken during its own turn (by an ultimate from the back row): the new wait keeps the break's delay.
+		_current.action_value = _base_action_value(_current) * (wait_multiplier + (balance.break_delay if _current.broken else 0.0))
 	if _follow_ups_left > 0 and _current.is_alive() and _current.is_party() and not _current.in_back_row:
 		_follow_ups_left -= 1
 		_follow_chain += 1
@@ -1201,7 +1352,7 @@ const TIE_EPSILON := 1e-6  # tune-ok
 ## reaches 0, and returns it.
 func _advance_time() -> Combatant:
 	var values := {}
-	for unit in living(timeline_units()):
+	for unit in living(all_units()):
 		values[unit] = unit.action_value
 	var next := _lowest(values)
 	for unit: Combatant in values:

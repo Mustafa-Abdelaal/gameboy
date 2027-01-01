@@ -39,7 +39,6 @@ move_anims = {
 &"phainon_light": [&"imported/Ani_MazeAttack01"],
 &"phainon_heavy": [&"custom/Phainon_Heavy_Skyfall"],
 &"phainon_ultimate": [&"imported/Ani_Skill03"],
-&"phainon_assist": [&"imported/Ani_MazeSkill01"],
 &"phainon_signature": [&"imported/Ani_Skill02"],
 &"phainon_support": [&"imported/Ani_Skill01_Ready"]
 }

@@ -4,7 +4,7 @@ extends RefCounted
 ##
 ## The context is a Dictionary; keys it lacks make the conditions that need them fail:
 ##   &"move_id"        StringName of the move used or the hit by
-##   &"move_kind"      StringName: basic, light, heavy, ultimate, signature, assist, support
+##   &"move_kind"      StringName: basic, light, heavy, ultimate, signature, support
 ##   &"delivery"       StringName: melee, projectile, area, magic
 ##   &"hit_tier"       int tier index (see tier_for)
 ##   &"attacker_size"  StringName: normal, huge
@@ -71,8 +71,8 @@ static func slot_for_kind(kind: MoveData.Kind) -> StringName:
 		MoveData.Kind.HEAVY: return &"heavy"
 		MoveData.Kind.ULTIMATE: return &"ultimate"
 		MoveData.Kind.SIGNATURE: return &"signature"
-		MoveData.Kind.ASSIST: return &"assist"
 		MoveData.Kind.SUPPORT: return &"support"
+		MoveData.Kind.FOLLOW_UP: return &"follow_up"
 	return &""
 
 

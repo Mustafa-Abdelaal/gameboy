@@ -36,7 +36,6 @@ move_anims = {
 &"silwolf_light": [&"imported/Ani_MazeAttack01"],
 &"silwolf_heavy": [&"imported/Ani_Skill02"],
 &"silwolf_ultimate": [&"imported/Ani_Skill03_Ready"],
-&"silwolf_assist": [&"imported/Ani_MazeSkill01"],
 &"silwolf_signature": [&"imported/Ani_Skill02"],
 &"silwolf_support": [&"imported/Ani_Skill01_Ready"]
 }

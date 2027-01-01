@@ -3,7 +3,7 @@ extends RefCounted
 ## are and, for one skin, a row per battle moment with its clip and mark. Pure functions, no nodes, so the
 ## tests can feed them a small dictionary. Which moments there are, in which order, comes from a WorkshopLook.
 ## The board file knows ten moments; entrance, stagger loop, stagger recover, revive and victory are read
-## from the skin's own `moments` table, assist and signature from the board's `other_moves`.
+## from the skin's own `moments` table, signature from the board's `other_moves`.
 
 
 ## The skin records of the board file as a list of Dictionaries, or an empty list with `error` set.
@@ -111,7 +111,7 @@ static func _label_of_board_key(look: WorkshopLook, key: String) -> String:
 	return key
 
 
-## The first clip of the extra move whose id ends in _<suffix> (welt_assist), or "".
+## The first clip of the extra move whose id ends in _<suffix> (welt_signature), or "".
 static func _extra_move_clip(rec: Dictionary, suffix: String) -> String:
 	var others: Dictionary = rec.get("other_moves", {})
 	for move_id in others:

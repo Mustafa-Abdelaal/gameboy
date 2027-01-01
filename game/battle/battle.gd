@@ -163,7 +163,8 @@ const REHEARSE_REPLAY_KEY := KEY_T
 const REHEARSE_KINDS := {"basic": MoveData.Kind.BASIC, "light": MoveData.Kind.LIGHT, "heavy": MoveData.Kind.HEAVY}
 var _target_mode := false  # the player picked another move than the default, so Escape backs out of it
 var _aiming: Combatant  # the hero whose called ultimate is waiting for its target to be confirmed, else null
-var _ult_focus: Combatant  # the hero whose ultimate has the view (aimed or playing), else null
+var _ult_focus: Combatant  # the hero whose ultimate has the view (aimed or playing), or a hero the computer plays, else null
+var _ult_focus_listed := true  # whether that hero gets an extra entry on top of the turn list (ultimates only)
 var _turn_order: Array[Combatant] = []  # the turn list as of the last turn start; ultimate entries go on top
 var _turn_waits := PackedFloat32Array()
 var _unaimed: Array[Combatant] = []  # heroes whose ultimate the player called but has not confirmed yet
@@ -1858,6 +1859,8 @@ func _present(ev: BattleEvent) -> void:
 			if gen != _generation:
 				return
 			end_takeover()
+			if ev.source.in_back_row and ev.source != _ult_focus:
+				_take_view(ev.source, ev.move.kind == MoveData.Kind.ULTIMATE)
 			_move_total = 0
 			_blow_total.clear()
 			_move_total_label.visible = false
@@ -2013,6 +2016,16 @@ func _present(ev: BattleEvent) -> void:
 				await _wait(v.follow_up_time)
 				if gen != _generation:
 					return
+		BattleEvent.Type.FOLLOW_UP_ATTACK:
+			await _return_lunger()
+			if gen != _generation:
+				return
+			end_takeover()
+			_take_view(ev.source, false)
+			_spawn_number(ev.source, config.vfx.follow_up_attack_text, config.vfx.follow_up_color, config.status_pop_font_size)
+			await _wait(config.vfx.follow_up_attack_time)
+			if gen != _generation:
+				return
 		BattleEvent.Type.STATUS_CLEANSED:
 			_stage_reveal(ev.target)
 			_sfx(&"heal")
@@ -2789,7 +2802,7 @@ func _name_twins() -> void:
 func _refresh_turn_strip() -> void:
 	_name_twins()
 	_turn_order = sim.preview_turns(config.turn_preview_count)
-	_turn_waits = TurnTimes.of(_turn_order, sim.balance.action_value_base)
+	_turn_waits = TurnTimes.of(_turn_order, sim.balance.action_value_base, sim.balance.assist_turn_delay_multiplier)
 	_show_turn_strip()
 
 
@@ -2799,7 +2812,7 @@ func _show_turn_strip() -> void:
 	for action in sim.action_queue:
 		if action.kind == QueuedAction.Kind.ULTIMATE and action.actor.is_alive():
 			ults.append(action.actor)
-	if _ult_focus != null and not ults.has(_ult_focus):
+	if _ult_focus != null and _ult_focus_listed and not ults.has(_ult_focus):
 		ults.push_front(_ult_focus)  # playing: already off the queue
 	hud.show_turns(_turn_order, _turn_waits, ults)
 
@@ -2814,12 +2827,22 @@ func _focus(unit: Combatant, animate: bool) -> void:
 	_director.show_turn(unit, animate)
 
 
-## `hero`'s ultimate takes the view, on anybody's turn and from the back row too.
-func _enter_ult_focus(hero: Combatant, animate: bool) -> void:
+## `hero`'s ultimate takes the view, on anybody's turn and from the back row too. `listed` false: it is
+## another move, so the turn list gets no extra entry.
+func _enter_ult_focus(hero: Combatant, animate: bool, listed := true) -> void:
 	_ult_focus = hero
+	_ult_focus_listed = listed
 	_director.ult_focus = hero
 	_focus(hero, animate)
 	_show_turn_strip()
+
+
+## A hero who attacks by itself (the computer plays the back row and the follow-up attacks) takes the view: its
+## body is on screen only while it holds it. The next TURN_STARTED or the end of `_play` gives the view back.
+func _take_view(hero: Combatant, is_ultimate: bool) -> void:
+	if _ult_focus != null and _ult_focus != hero and views.has(_ult_focus.key):
+		views[_ult_focus.key].end_ready()
+	_enter_ult_focus(hero, not is_ultimate, is_ultimate)
 
 
 ## The ultimate is over or taken back: view and list return to the unit whose turn it is.

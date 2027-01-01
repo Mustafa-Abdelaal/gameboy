@@ -168,11 +168,15 @@ extends Resource
 @export var notice_font_size: int
 @export var notice_color: Color
 
-@export_group("Follow-up turn")
+@export_group("Extra turn for breaking a boss")
 @export var follow_up_text: String
 @export var follow_up_time: float
 @export var follow_up_font_size: int
 @export var follow_up_color: Color
+@export_group("Follow-up attack")
+## The word over a hero whose follow-up attack starts (in follow_up_color), and the wait before the attack plays.
+@export var follow_up_attack_text: String
+@export var follow_up_attack_time: float
 
 @export_group("Boss: break and phases")
 @export var break_text: String

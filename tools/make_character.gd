@@ -6,8 +6,8 @@ extends SceneTree
 ## Run: tools/make_character.sh --id=hero_id --name="Hero Name" --hp=900 --attack=140 --defense=55 --speed=108 \
 ##        --basic=basic_jab --light=light_flurry --heavy=heavy_crusher --ultimate=ult_sweep --seed=7
 
-const SLOTS: Array[String] = ["basic", "light", "heavy", "ultimate", "assist", "support"]
-const OPTIONAL_SLOTS: Array[String] = ["assist", "support"]
+const SLOTS: Array[String] = ["basic", "light", "heavy", "ultimate", "support"]
+const OPTIONAL_SLOTS: Array[String] = ["support"]
 const STAT_ARGS: Array[String] = ["hp", "attack", "defense", "speed"]
 const MOVES_DIR := "res://content/moves"
 const CHARACTERS_DIR := "res://content/characters"

@@ -67,13 +67,30 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 ## Back row (phase 2 chunk A, simulation only)
 - `BattleSim.party` is the front row, `BattleSim.back_row` the back row (`Combatant.in_back_row`). Enemies only
   ever see the front row; `allies_of()` for a hero is the front row too. Defeat needs both rows empty of living heroes.
-- Move kind `ASSIST` (`CharacterData.assist`). A back-row hero with an assist is on the timeline (`timeline_units()`)
-  and its turn plays itself (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): no skill
-  points, energy from the move, target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
-  Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`. No assist = no turns.
+- The computer plays every back-row hero. It is on the timeline like the others and its turn plays itself
+  (`QueuedAction.Kind.ASSIST_TURN`, started by `run_enemy_turn()`/`run_auto_turn()`): light and heavy in turn, light first
+  (`Combatant.back_row_move()`; a locked one gives way to the other, both locked = the basic). Energy from the move,
+  target = last attacked enemy else a random one (seeded), lowest HP% ally for heals.
+  Afterwards its wait is multiplied by `BalanceConfig.assist_turn_delay_multiplier`.
+- Its ultimate fires by itself (`_fire_back_row_ultimates()`, called by `_after_action()`): right after any action, when
+  its energy is full, before the next turn, in slot order, once each per action. A stunned hero waits until it is free;
+  with no enemy left the energy is kept. `can_ultimate()` is false for the back row, so a click never fires it.
+- Nothing a back-row hero does spends or earns skill points, effects inside its moves included.
 - Swap: `queue_swap(back_hero)` on a front hero's turn (uses the turn, no skill points, fresh countdown for both). A stunned hero cannot swap, nor fire its ultimate.
 - Replacement: when a front hero falls and a back hero lives, `needs_replacement()` is true, the queue stops resolving
   and `REPLACEMENT_NEEDED` is emitted; `queue_replacement(back_hero)` (goes to the front of the queue) answers it.
+
+## Follow-up attacks
+- An extra attack a front-row hero makes by itself. Data: `CharacterData.follow_ups` (`FollowUpAttack`: points at the start, points needed, move)
+  with `KitTrigger`s (what happens, who does it, how many points; the counting rules are in `kit_trigger.gd`).
+- After every whole move `_add_follow_up_points()` reads that move's events and fills `Combatant.follow_up_points` (event `FOLLOW_UP_POINTS`).
+  Then `_after_action()` calls `_run_follow_ups()`: every full one fires in slot order (event `FOLLOW_UP_ATTACK`, then a normal `ACTION_USED`),
+  before the back-row ultimates and before the next turn. Leftover points stay, so two full bars fire twice.
+- No limit on how many fire. One that is running (`_follow_up_chain`) neither collects points nor fires again, so it can't set itself off,
+  also not through another hero's, and every chain ends.
+- A stunned hero collects but waits. A hero in the back row does neither and keeps what it has. A defeated hero starts over. Between waves the
+  points stay; a new fight starts over. With no enemy left it doesn't fire.
+- It fills supporters' bars like any other attack, and never earns the extra turn for breaking a boss (`FOLLOW_UP_TURN`, a different thing).
 
 ## Bosses (rules, and how the screen plays them)
 

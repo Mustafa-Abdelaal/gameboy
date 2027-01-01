@@ -68,7 +68,7 @@ func test_it_cannot_happen_twice_and_keeps_extra_moves() -> void:
 
 
 func test_kept_through_swap_wave_defeat_and_revive() -> void:
-	var sim := BattleSim.new([_hero()], [F.enemy(&"e", 100000, 1, 0, 10)], F.balance(), 1, [F.with_assist(F.hero(&"b"))])
+	var sim := BattleSim.new([_hero()], [F.enemy(&"e", 100000, 1, 0, 10)], F.balance(), 1, [F.hero(&"b")])
 	var hero := sim.party[0]
 	_change(sim)
 	sim._swap_rows(hero, sim.back_row[0], 0, [] as Array[BattleEvent])

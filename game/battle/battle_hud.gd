@@ -420,11 +420,13 @@ func set_card_energy(unit: Combatant, value: int) -> void:
 func card_status_event(unit: Combatant, ev: BattleEvent) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].chips.on_event(ev)
+		_cards[unit.key].refresh()  # a stun that lands or ends changes whether the ultimate glows
 
 
 func clear_card_status(unit: Combatant) -> void:
 	if _cards.has(unit.key):
 		_cards[unit.key].chips.clear_all()
+		_cards[unit.key].refresh()
 
 
 # --- Turn order, actor, skill points, hint --------------------------------------

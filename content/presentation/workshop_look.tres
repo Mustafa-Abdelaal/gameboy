@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_look")
 id = &"workshop"
-moment_ids = Array[StringName]([&"entrance", &"ready", &"idle", &"basic", &"light", &"heavy", &"ultimate", &"signature", &"assist", &"light_hit", &"heavy_hit", &"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"defeat", &"victory"])
-moment_labels = PackedStringArray("Entrance", "Ready pose", "Idle", "Basic attack", "Light attack", "Heavy attack", "Ultimate", "Signature move", "Assist move", "Hit (light)", "Hit (heavy)", "Stagger start", "Stagger loop", "Stagger recover", "Revive", "Defeat", "Victory")
-moment_sources = PackedStringArray("skin:entrance", "board:ready", "board:idle", "board:basic", "board:light", "board:heavy", "board:ultimate", "move:signature", "move:assist", "board:hit", "board:hit_heavy", "board:stun", "skin:stagger_loop", "skin:stagger_recover", "skin:revive", "board:death", "skin:victory")
-optional_ids = Array[StringName]([&"signature", &"assist"])
+moment_ids = Array[StringName]([&"entrance", &"ready", &"idle", &"basic", &"light", &"heavy", &"ultimate", &"signature", &"light_hit", &"heavy_hit", &"stagger_start", &"stagger_loop", &"stagger_recover", &"revive", &"defeat", &"victory"])
+moment_labels = PackedStringArray("Entrance", "Ready pose", "Idle", "Basic attack", "Light attack", "Heavy attack", "Ultimate", "Signature move", "Hit (light)", "Hit (heavy)", "Stagger start", "Stagger loop", "Stagger recover", "Revive", "Defeat", "Victory")
+moment_sources = PackedStringArray("skin:entrance", "board:ready", "board:idle", "board:basic", "board:light", "board:heavy", "board:ultimate", "move:signature", "board:hit", "board:hit_heavy", "board:stun", "skin:stagger_loop", "skin:stagger_recover", "skin:revive", "board:death", "skin:victory")
+optional_ids = Array[StringName]([&"signature"])
 mark_ids = Array[StringName]([&"own", &"borrowed", &"same", &"missing", &"unknown"])
 mark_labels = PackedStringArray("Own clip", "Borrowed", "Same clip", "Missing", "Not checked")
 mark_colors = PackedColorArray(0.45, 0.85, 0.5, 1, 1.0, 0.75, 0.3, 1, 0.55, 0.75, 1.0, 1, 1.0, 0.45, 0.45, 1, 0.65, 0.65, 0.7, 1)

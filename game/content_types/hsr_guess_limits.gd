@@ -66,7 +66,7 @@ extends Resource
 
 @export_group("Moments")
 ## The standard clip per battle moment (names without Ani_), used when the manifest says nothing else.
-## Keys are the SkinData moment names plus: idle, basic, light, heavy, ultimate, assist, signature, support, hit, defeat.
+## Keys are the SkinData moment names plus: idle, basic, light, heavy, ultimate, signature, support, hit, defeat.
 @export var standard_moments: Dictionary[StringName, StringName] = {}
 ## Moments the game exports no clip for, so the standard clip is a borrow and is listed in the manifest's
 ## borrowed_moments (Star Rail has no entrance or victory clip).
@@ -161,7 +161,7 @@ func validate() -> Array[String]:
 			out.append(who + "a cloth collider needs bone, radius above 0, height above 0 and an offset Vector3 (%s)" % c.get("bone", "?"))
 	if standard_moments.is_empty():
 		out.append(who + "standard_moments is empty")
-	for key in [&"idle", &"basic", &"light", &"heavy", &"ultimate", &"assist", &"signature", &"support", &"hit", &"defeat"]:
+	for key in [&"idle", &"basic", &"light", &"heavy", &"ultimate", &"signature", &"support", &"hit", &"defeat"]:
 		if not standard_moments.has(key):
 			out.append(who + "standard_moments has no '%s'" % key)
 	for key in standard_moments:

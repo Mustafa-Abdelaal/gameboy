@@ -18,7 +18,7 @@ func _real_text() -> String:
 func _record() -> Dictionary:
 	return {"id": "mydei_default", "character": "mydei",
 			"moments": {"heavy": {"clip": "imported/Ani_Skill02", "via": "move mydei_heavy", "status": "own"}},
-			"other_moves": {"mydei_assist": ["imported/Ani_MazeSkill01"], "mydei_signature": ["imported/Ani_Passive"]}}
+			"other_moves": {"mydei_signature": ["imported/Ani_Passive"]}}
 
 
 func test_a_move_moment_changes_one_line_of_a_copy_of_the_real_skin() -> void:
@@ -92,12 +92,12 @@ func test_where_each_kind_of_moment_is_stored() -> void:
 	var look := _look()
 	assert_str(Swap.target_for(look, &"entrance", _record(), {})["kind"]).is_equal("moments")
 	assert_str(Swap.target_for(look, &"stagger_start", _record(), {})["key"]).is_equal("stagger_start")
-	assert_str(Swap.target_for(look, &"assist", _record(), {})["key"]).is_equal("mydei_assist")
+	assert_str(Swap.target_for(look, &"signature", _record(), {})["key"]).is_equal("mydei_signature")
 	assert_str(Swap.target_for(look, &"defeat", _record(), {})["key"]).is_equal("anim_defeat")
 	# a move the board has no entry for comes from the character's own move ids
 	assert_str(Swap.target_for(look, &"basic", {"moments": {}}, {"basic": "t_basic"})["key"]).is_equal("t_basic")
 	assert_bool(Swap.target_for(look, &"basic", {"moments": {}}, {}).has("error")).is_true()
-	assert_bool(Swap.target_for(look, &"assist", {"other_moves": {}}, {}).has("error")).is_true()
+	assert_bool(Swap.target_for(look, &"signature", {"other_moves": {}}, {}).has("error")).is_true()
 
 
 func test_clip_choices_list_own_clips_first_then_stock_then_other_characters() -> void:

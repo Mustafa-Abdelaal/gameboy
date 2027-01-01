@@ -35,3 +35,10 @@ func test_shield_used_up_mid_ultimate_waits_and_does_not_close() -> void:
 	assert_bool(UltimatePace.plays_after(party_gone)).is_false()
 	assert_bool(UltimatePace.plays_after(_event(BattleEvent.Type.STATUS_APPLIED, Combatant.Team.ENEMY))).is_true()
 	assert_bool(UltimatePace.closes(_event(BattleEvent.Type.TURN_STARTED, Combatant.Team.PARTY))).is_true()
+
+
+## A follow-up attack set off by an ultimate starts after it, and the points it collected show after it too.
+func test_a_follow_up_attack_waits_for_the_ultimate() -> void:
+	assert_bool(UltimatePace.closes(_event(BattleEvent.Type.FOLLOW_UP_ATTACK, Combatant.Team.ENEMY))).is_true()
+	assert_bool(UltimatePace.plays_after(_event(BattleEvent.Type.FOLLOW_UP_POINTS, Combatant.Team.PARTY))).is_true()
+	assert_bool(UltimatePace.closes(_event(BattleEvent.Type.FOLLOW_UP_POINTS, Combatant.Team.PARTY))).is_false()

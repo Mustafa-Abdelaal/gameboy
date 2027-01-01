@@ -197,7 +197,7 @@ func refresh() -> void:
 
 func _refresh() -> void:
 	var ult := unit.move_of_kind(MoveData.Kind.ULTIMATE)
-	ult_ready = _shown_hp > 0 and ult != null and _shown_energy >= ult.energy_cost
+	ult_ready = _shown_hp > 0 and ult != null and _shown_energy >= ult.energy_cost and not unit.is_stunned()
 	_art.set_ready(ult_ready)
 	_art.set_hotkey(_hotkey)
 	set_meta("silent_press", unit.is_locked(MoveData.Kind.ULTIMATE))  # a locked one only says "not allowed" (BattleHud)

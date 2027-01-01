@@ -32,9 +32,9 @@ move_anims = {
 &"himeko_light": [&"imported/Ani_Skill02"],
 &"himeko_heavy": [&"imported/Ani_PassiveSkill"],
 &"himeko_ultimate": [&"imported/Ani_Skill03"],
-&"himeko_assist": [&"imported/Ani_MazeSkill01"],
 &"himeko_signature": [&"imported/Ani_MazeAttack01"],
-&"himeko_support": [&"imported/Ani_Skill01_Ready"]
+&"himeko_support": [&"imported/Ani_Skill01_Ready"],
+&"himeko_follow_up": [&"imported/Ani_Skill02"]
 }
 skirt_physics = ExtResource("cloth")
 toon_preset = ExtResource("toon")

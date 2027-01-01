@@ -15,8 +15,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 T = "res://game/content_types/"
-SLOTS = ("basic", "light", "heavy", "ultimate", "assist", "support")
-KIND = {"basic": 0, "light": 1, "heavy": 2, "ultimate": 3, "assist": 4, "support": 5, "signature": 6}
+SLOTS = ("basic", "light", "heavy", "ultimate", "support")
+KIND = {"basic": 0, "light": 1, "heavy": 2, "ultimate": 3, "support": 5, "signature": 6}
 POINTS = {"basic": 1, "light": -1, "heavy": -1, "signature": -2}
 q = lambda s: json.dumps(s, ensure_ascii=False)
 names = lambda xs: "Array[StringName]([%s])" % ", ".join('&"%s"' % x for x in xs)
@@ -73,7 +73,7 @@ def kit(hero, k):
             "description = " + q(k["text"]), 'weapon_class = &"%s"' % k["weapon"]["class"]]
     out += ["%s = %d" % (s, k["stats"][s]) for s in ("max_hp", "attack", "defense", "speed", "max_energy")]
     out += ['%s = ExtResource("%s")' % (f, s) for f, s in (("basic", "basic"), ("light", "light"), ("heavy", "heavy"),
-            ("ultimate", "ultimate"), ("assist", "assist"), ("support_skill", "support"))]
+            ("ultimate", "ultimate"), ("support_skill", "support"))]
     out += ['default_skin = ExtResource("skin")', 'skins = Array[ExtResource("skin_type")]([ExtResource("skin")])', ""]
     write("content/characters/%s.tres" % hero, "\n".join(out))
 
