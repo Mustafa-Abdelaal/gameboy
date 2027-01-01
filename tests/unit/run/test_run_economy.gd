@@ -18,6 +18,14 @@ func _char(id: StringName) -> CharacterData:
 	return registry.character(id)
 
 
+## A hero the run's random starting squad does not hold, so a merge test starts from zero copies.
+func _unowned(run: RunState) -> StringName:
+	for row in config.characters:
+		if run.team.count_of(row.character.id, 1) == 0:
+			return row.character.id
+	return &""
+
+
 # --- pool ---
 
 func test_pool_starts_with_the_configured_copies_of_every_character() -> void:
@@ -185,7 +193,7 @@ func test_move_inside_the_board() -> void:
 
 func test_three_copies_merge_into_one_of_the_next_rank_and_the_pool_is_not_refilled() -> void:
 	var run := _run()
-	var id := &"saber"
+	var id := _unowned(run)
 	var left := run.pool.count(id)
 	for i in 3:
 		run.team.add_to_bench(OwnedHero.make(_char(id)))
@@ -198,15 +206,16 @@ func test_three_copies_merge_into_one_of_the_next_rank_and_the_pool_is_not_refil
 func test_buying_the_third_copy_merges_at_once() -> void:
 	var run := _run()
 	run.gold = 1000
-	# empty the shop slot 0 with saber and force it
-	run.shop.offers[0] = _char(&"saber")
-	run.team.add_to_bench(OwnedHero.make(_char(&"saber")))
-	run.team.add_to_bench(OwnedHero.make(_char(&"saber")))
-	var before := run.pool.count(&"saber")
+	# force a hero the squad does not hold into shop slot 0
+	var id := _unowned(run)
+	run.shop.offers[0] = _char(id)
+	run.team.add_to_bench(OwnedHero.make(_char(id)))
+	run.team.add_to_bench(OwnedHero.make(_char(id)))
+	var before := run.pool.count(id)
 	assert_bool(run.buy_offer(0)).is_true()
-	assert_int(run.team.count_of(&"saber", 1)).is_equal(0)
-	assert_int(run.team.count_of(&"saber", 2)).is_equal(1)
-	assert_int(run.pool.count(&"saber")).is_equal(before - 1)
+	assert_int(run.team.count_of(id, 1)).is_equal(0)
+	assert_int(run.team.count_of(id, 2)).is_equal(1)
+	assert_int(run.pool.count(id)).is_equal(before - 1)
 
 
 func test_a_full_bench_can_buy_the_copy_that_merges_at_once() -> void:
