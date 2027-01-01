@@ -18,8 +18,7 @@ move_effect_styles = {
 &"silwolf_basic": ExtResource("hit_gun_cyan"),
 &"silwolf_light": ExtResource("hit_gun_cyan"),
 &"silwolf_heavy": ExtResource("hit_gun_cyan"),
-&"silwolf_ultimate": ExtResource("hit_gun_cyan"),
-&"silwolf_signature": ExtResource("hit_gun_cyan")
+&"silwolf_ultimate": ExtResource("hit_gun_cyan")
 }
 model_scene = ExtResource("m")
 tint_model = false
