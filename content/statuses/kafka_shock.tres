@@ -12,6 +12,6 @@ target = 0
 timing = 0
 good = false
 duration = 2
-max_stacks = 3
+max_stacks = 0
 needs_damage = true
 multiplier = 0.15

@@ -35,7 +35,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Decadence, False Twilight | One burst of dark water over all enemies; defense -20% for 3 turns (`blackswan_decadence`), 1 Arcana each | -1 / +29 | 1.0x on every enemy, 1 hit |
 | Ultimate | Bliss of Otherworld's Embrace | The whole field sinks into her memory pool; 3 Arcana on every enemy | costs 108, +5 back | 1.6x on every enemy, 1 hit |
 
-**Arcana** (`blackswan_arcana`): damage over time, 0.15x of her attack per mark at the start of the enemy's turn, lasts 3 turns, each new mark refreshes the time. Marks pile up with no limit (set `max_stacks = 99`); we do not copy Star Rail's cap of 50 or its reset to 1. `blackswan_decadence` also piles up. No passive, follow-up or special back-row move.
+**Arcana** (`blackswan_arcana`): damage over time, 0.15x of her attack per mark at the start of the enemy's turn, lasts 3 turns, each new mark refreshes the time. Marks pile up with no limit (set `max_stacks = 0`); we do not copy Star Rail's cap of 50 or its reset to 1. `blackswan_decadence` also piles up. No passive, follow-up or special back-row move.
 
 ## First numbers
 

@@ -36,7 +36,7 @@ Damage against groups, with one big freeze. Front row.
 | Heavy | Reversal: Red | One huge repelling blast on one enemy | -1 / +29 | 1.7x, 1 hit |
 | Ultimate | Unlimited Void, then Hollow Purple | Every enemy is frozen (stunned 1 turn, `gojo_void`) and then erased by Purple | costs 115, +5 back | 1.8x on every enemy, 1 hit |
 
-`gojo_pull` piles up with no limit (set `max_stacks = 99`). The ultimate joins his two most famous moves in one scene. The other option was Purple alone as a much bigger single hit, without the stun; I picked the joined one because it shows the domain too.
+`gojo_pull` piles up with no limit (set `max_stacks = 0`). The ultimate joins his two most famous moves in one scene. The other option was Purple alone as a much bigger single hit, without the stun; I picked the joined one because it shows the domain too.
 
 No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 

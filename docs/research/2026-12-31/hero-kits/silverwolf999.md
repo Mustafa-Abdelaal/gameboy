@@ -40,7 +40,7 @@ Star Rail calls its one in-between move the **skill** and its always-on extra th
 | Heavy | Big Flipping Sword | One giant pixel sword, hardest on the picked enemy | -1 / +29 | 0.7x on the picked enemy plus 0.5x on all, 1 hit |
 | Ultimate | God Mode: ON! | A speed-run combo across everyone; the squad gets 2 SP; her speed +0.3 for 2 turns (`silverwolf999_godmode`) | costs 108, +5 back | 2.4x on every enemy, 6 hits |
 
-`silverwolf999_godmode` piles up with no limit (set `max_stacks = 99`).
+`silverwolf999_godmode` piles up with no limit (set `max_stacks = 0`).
 
 No passive, support-place or special back-row move; in the back row she uses a normal move from the table. Weapon and signature move: see the older spec file.
 
@@ -63,7 +63,7 @@ Health 860, attack 155, defense 48, speed 104, max energy 120. Element cosmic (S
 
 | Missing | Simplest stand-in that works today |
 |---|---|
-| Hidden MMR: her own meter with no limit, raising critical-hit chance | Light also gives her attack +0.06 for 3 turns, piling with no limit (`silverwolf999_mmr`, `max_stacks = 99`). |
+| Hidden MMR: her own meter with no limit, raising critical-hit chance | Light also gives her attack +0.06 for 3 turns, piling with no limit (`silverwolf999_mmr`, `max_stacks = 0`). |
 | Follow-up "Top Loot Box". Trigger: while God Mode is on, an ally's move spends a skill point; the box fires straight after that move | Leave it out. |
 | A stronger basic for three uses (today a move change lasts the whole battle) | The ultimate is itself the combo. |
 | Random hits and random effects | Fixed hits on every enemy; the ultimate always gives 2 SP. |

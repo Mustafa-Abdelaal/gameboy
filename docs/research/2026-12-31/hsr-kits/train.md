@@ -58,7 +58,7 @@ Why each move sits where it does:
 
 The play loop is: heavy to call the duel, light to fan the hammer, and ultimate while the enemy is broken.
 
-**No stack limits** (owner's taste). `train_trickshot`, `train_standoff` and `train_dazed` all pile up (set `max_stacks = 99`). **This is a choice to check:** Boothill's own Pocket Trickshot stops at 3. To copy him, set `max_stacks = 3` on `train_trickshot`. The taunt does not pile up; using it again restarts its timer. Set `train_trickshot` to last 99 turns, so it covers the whole fight.
+**No stack limits** (owner's taste). `train_trickshot`, `train_standoff` and `train_dazed` all pile up (set `max_stacks = 0`). Boothill's own Pocket Trickshot stops at 3; we do not copy that. The taunt does not pile up; using it again restarts its timer. Set `train_trickshot` to last 99 turns, so it covers the whole fight.
 
 **Elements: earth and wind.** Earth stands for Star Rail's Physical. Only 1 of the 10 enemy files with shield layers is weak to earth, so an earth-only Train would almost never break anything. A hero may have two elements. Adding wind lets him wear down 7 of the 10. This needs no new rule.
 

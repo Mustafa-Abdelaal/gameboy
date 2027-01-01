@@ -22,7 +22,7 @@ A **kit** is a hero's four moves (basic, light, heavy, ultimate) and their numbe
 | Kazuha | Genshin Impact | `kazuha.md` | fast support, boosts the squad | lasting field, elements |
 | Eula | Genshin Impact | `eula.md` | slow build-up, one enormous hit | her own counter, "takes more damage" |
 
-Nothing that piles up has a cap: each plan says `max_stacks = 99`, the same way the earlier plans do.
+Nothing that piles up has a cap: each plan says `max_stacks = 0`, the same way the earlier plans do.
 
 ## How the list was made
 

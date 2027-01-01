@@ -38,7 +38,7 @@ The squad's goalkeeper: he draws the enemy's attacks to himself and shields ever
 | Heavy | God Hand | For 2 turns enemies must aim at him (`endou_taunt`) and he has a shield of 25% of his max health that also cuts damage taken by 20% (`endou_god_hand`) | -1 / +29 | none |
 | Ultimate | Majin The Hand | The whole squad gets a shield of 15% of each hero's max health (`endou_majin`) and attack +15% (`endou_captain`), both for 3 turns | costs 115, +5 back | none |
 
-`endou_guts` and `endou_captain` pile up with no limit (set `max_stacks = 99`). Shields and taunt don't pile.
+`endou_guts` and `endou_captain` pile up with no limit (set `max_stacks = 0`). Shields and taunt don't pile.
 
 The heavy and ultimate deal no damage, as Mash's do. What sets him apart from her: the taunt on the heavy pulls attacks onto him, and his ultimate also makes the squad hit harder, because a great save fires up his team. The other choice was Fist of Justice as a damaging heavy. I picked God Hand because it is the move everyone knows him for.
 

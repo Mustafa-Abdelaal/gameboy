@@ -37,7 +37,7 @@ A sword attacker who grows stronger the longer he forges, and cuts through defen
 | Heavy | Karmic Eye | One cut at the weak line: defense -0.2 for 2 turns (`muramasa_karmic`), and +10 extra energy to him for the forge fire | -1 / +29 | 1.8x, 1 hit |
 | Ultimate | Tsumukari Muramasa | Cuts every enemy's defense by 0.2 for 2 turns first (same status), then one sweeping slash | costs 115, +5 back | 2.0x on every enemy, 1 hit |
 
-`muramasa_tameshi` and `muramasa_karmic` pile up with no limit (set `max_stacks = 99` on both).
+`muramasa_tameshi` and `muramasa_karmic` pile up with no limit (set `max_stacks = 0` on both).
 
 No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 

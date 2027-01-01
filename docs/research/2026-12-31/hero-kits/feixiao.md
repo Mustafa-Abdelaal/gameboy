@@ -36,7 +36,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Waraxe | One overhead chop with the full axe | -1 / +29 | 2.0x, 1 hit |
 | Ultimate | Terrasplit | Six flying cuts through one enemy, then the axe splits the ground | costs 108, +5 back | 3.2x, 7 hits (the last much bigger) |
 
-Now: she uses the normal energy bar. `feixiao_thunderhunt` piles up with no limit (set `max_stacks = 99`). Later, with counters and follow-ups: a **Flying Aureus** counter, +1 for every 2 attacks by allies, no maximum, the ultimate costs 6 of it in place of energy; and Thunderhunt becomes a free 1.1x hit after an ally's attack. No back-row or support move.
+Now: she uses the normal energy bar. `feixiao_thunderhunt` piles up with no limit (set `max_stacks = 0`). Later, with counters and follow-ups: a **Flying Aureus** counter, +1 for every 2 attacks by allies, no maximum, the ultimate costs 6 of it in place of energy; and Thunderhunt becomes a free 1.1x hit after an ally's attack. No back-row or support move.
 
 ## First numbers
 

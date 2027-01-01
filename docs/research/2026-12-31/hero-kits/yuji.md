@@ -33,7 +33,7 @@ Sturdy close fighter who gets stronger each time he lands his ultimate. Front ro
 | Heavy | Piercing Blood | A beam of blood through one enemy | -1 / +29 | 1.7x, 1 hit |
 | Ultimate | Black Flash | A chain of black sparks, the last one huge; he enters "the zone": attack +15% for 3 turns (`yuji_zone`) | costs 108, +5 back | 2.6x, 5 hits (the last biggest) |
 
-`yuji_zone` piles up with no limit (set `max_stacks = 99`), so a fast energy team can stack it high. No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
+`yuji_zone` piles up with no limit (set `max_stacks = 0`), so a fast energy team can stack it high. No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 
 ## First numbers
 
