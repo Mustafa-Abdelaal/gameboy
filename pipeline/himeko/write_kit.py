@@ -80,7 +80,6 @@ move("light", "Molten Detonation", "Three fiery hits on one enemy, the last by f
 move("heavy", "Victory Rush", "She calls a shot from orbit: one blast that hits every enemy at once.", 2, -1, 30, 0, 0, "2.0", 1, 1, impact=30, delivery=1)
 move("ultimate", "Heavenly Flare", "The orbital cannon fires at full power, straight down on every enemy.", 3, 0, 5, 108, 0, "2.34", 1, 1,
      short="Flare", impact=45, delivery=2)
-move("assist", "Incomplete Combustion", "A small burst of fire on one enemy.", 4, 0, 15, 0, 1, "0.42", 1, 0)
 move("signature", "Trailblaze!", "Signature: three heavy hits on one enemy.", 6, -2, 35, 0, 1, "3.0", 3, 0)
 write("content/moves/himeko_support.tres", MOVE.format(
     t=T, eff="support_buff_effect", ext="", body="stat = 0\nshare = 0.11\ntarget = 3\ntiming = 1", slot="support", name="Benchmark",
@@ -109,7 +108,7 @@ signature_owner = &"himeko"
 signature_move = ExtResource("m")
 """)
 
-SLOTS = ("basic", "light", "heavy", "ultimate", "assist", "support")
+SLOTS = ("basic", "light", "heavy", "ultimate", "support")
 write("content/characters/himeko.tres", """[gd_resource type="Resource" script_class="CharacterData" format=3]
 
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
@@ -135,7 +134,6 @@ basic = ExtResource("basic")
 light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
-assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

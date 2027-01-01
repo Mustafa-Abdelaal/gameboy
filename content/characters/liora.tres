@@ -9,7 +9,6 @@
 [ext_resource type="Resource" path="res://content/moves/liora_light.tres" id="m2"]
 [ext_resource type="Resource" path="res://content/moves/liora_heavy.tres" id="m3"]
 [ext_resource type="Resource" path="res://content/moves/liora_ultimate.tres" id="m4"]
-[ext_resource type="Resource" path="res://content/moves/liora_assist.tres" id="m5"]
 
 [ext_resource type="Resource" path="res://content/moves/liora_support.tres" id="m6"]
 
@@ -34,7 +33,6 @@ basic = ExtResource("m1")
 light = ExtResource("m2")
 heavy = ExtResource("m3")
 ultimate = ExtResource("m4")
-assist = ExtResource("m5")
 support_skill = ExtResource("m6")
 default_skin = ExtResource("2_wweu1")
 skins = Array[ExtResource("5_t4aal")]([ExtResource("2_wweu1"), ExtResource("6_ytge4")])

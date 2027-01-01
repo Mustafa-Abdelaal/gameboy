@@ -203,7 +203,7 @@ func transform() -> bool:
 
 ## The moves a front-row hero or an enemy uses on a turn (not the ultimate).
 func turn_moves() -> Array[MoveData]:
-	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE and m.kind != MoveData.Kind.ASSIST)
+	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE)
 
 
 ## What the computer plays on this hero's turn in the back row: light and heavy in turn, light first. While one

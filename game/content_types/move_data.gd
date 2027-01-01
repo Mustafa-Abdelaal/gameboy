@@ -4,7 +4,8 @@ extends Resource
 ## Costs and gains are data; what it does is its list of effects, and each
 ## effect names its own target and timing (see EffectData).
 
-## ASSIST is used by a back-row character on its own timeline turn (docs/adr/0003).
+## ASSIST is retired: the back row plays the normal light and heavy. It stays in the list because files save
+## a kind as its place in it. New kinds go at the end.
 ## SIGNATURE is the extra move a weapon gives its owner (spec 05); it is a normal turn move.
 enum Kind { BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT, SIGNATURE }
 ## What fills a charging support skill's bar (docs/adr/0004). NONE = not a charging skill.

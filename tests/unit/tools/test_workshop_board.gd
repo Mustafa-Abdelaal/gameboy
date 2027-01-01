@@ -33,16 +33,15 @@ func test_rows_follow_the_looks_order_and_leave_out_absent_optional_moments() ->
 	var ids: Array[StringName] = []
 	for r in rows:
 		ids.append(r["id"])
-	assert_bool(ids.has(&"assist")).is_false()
 	assert_bool(ids.has(&"signature")).is_false()
 	assert_int(ids.find(&"idle")).is_less(ids.find(&"basic"))
 	assert_int(ids.find(&"ultimate")).is_less(ids.find(&"light_hit"))
 
 
 func test_an_extra_move_shows_when_the_character_has_one() -> void:
-	var rows := Board.rows_for(_record({}, {"test_assist": ["custom/Assist"]}), _look(), null)
-	var row := _row(rows, &"assist")
-	assert_str(row["clip"]).is_equal("custom/Assist")
+	var rows := Board.rows_for(_record({}, {"test_signature": ["custom/Signature"]}), _look(), null)
+	var row := _row(rows, &"signature")
+	assert_str(row["clip"]).is_equal("custom/Signature")
 	assert_str(row["status"]).is_equal("own")
 
 

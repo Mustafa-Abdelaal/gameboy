@@ -143,6 +143,10 @@ func test_catches_skill_in_the_wrong_slot() -> void:
 	_problems_contain([hero], "ultimate slot holds 'h_ult', whose kind is BASIC, not ULTIMATE")
 
 
+func test_catches_a_move_of_the_retired_assist_kind() -> void:
+	_problems_contain([F.damage_move(&"old", MoveData.Kind.ASSIST, 0, 15, 0, false, 0.5)], "ASSIST is retired")
+
+
 func test_catches_free_ultimate() -> void:
 	var hero := F.hero(&"h")
 	hero.ultimate.energy_cost = 0

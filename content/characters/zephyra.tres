@@ -7,7 +7,6 @@
 [ext_resource type="Resource" path="res://content/moves/zephyra_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/zephyra_heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/zephyra_ultimate.tres" id="ultimate"]
-[ext_resource type="Resource" path="res://content/moves/zephyra_assist.tres" id="assist"]
 
 [resource]
 script = ExtResource("script")
@@ -28,6 +27,5 @@ basic = ExtResource("basic")
 light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
-assist = ExtResource("assist")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

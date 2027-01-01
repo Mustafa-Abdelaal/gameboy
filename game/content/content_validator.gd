@@ -953,6 +953,8 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 	if checked.has(s):
 		return
 	checked[s] = true
+	if s.kind == MoveData.Kind.ASSIST:
+		problems.append("%s: kind ASSIST is retired, the back row plays the hero's light and heavy" % _label(s))
 	_check_elements(s, s.elements, problems)
 	if s.impact < 0:
 		problems.append("%s: impact must not be negative" % _label(s))
@@ -1071,19 +1073,6 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 						MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
 	if transforms and not [c.basic, c.light, c.heavy].any(func(m: MoveData) -> bool: return m != null and m.skill_point_change >= 0):
 		problems.append("%s: needs a turn move that spends no skill points before the change" % _label(c))
-	if c.assist != null:
-		_check_move(c.assist, problems, checked)
-		if c.assist.kind != MoveData.Kind.ASSIST:
-			problems.append("%s: assist slot holds '%s', whose kind is %s, not ASSIST" % [_label(c), c.assist.id, MoveData.Kind.keys()[c.assist.kind]])
-		if c.assist.energy_cost > 0:
-			problems.append("%s: assist must not cost energy" % _label(c))
-		if c.assist.skill_point_change != 0:
-			problems.append("%s: assist must not change skill points (it earns and costs none)" % _label(c))
-		if c.light != null:
-			var too_much_damage := _total_damage(c.assist) > _total_damage(c.light) * 1.5  # tune-ok
-			var too_much_healing := _total_healing(c.assist) > _total_healing(c.light) * 1.5  # tune-ok
-			if too_much_damage or too_much_healing:
-				warnings.append("%s: assist is far stronger than its Light move (guideline)" % _label(c))
 	if c.support_skill != null:
 		_check_support_skill(c, problems, checked)
 	for basic: MoveData in [c.basic, c.changed_basic]:

@@ -6,7 +6,7 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String
-## Which slot this template is for (BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST or SUPPORT).
+## Which slot this template is for (BASIC, LIGHT, HEAVY, ULTIMATE or SUPPORT).
 @export var slot: MoveData.Kind = MoveData.Kind.BASIC
 ## Short description for the menu, such as "quick 3-hit".
 @export var summary: String
@@ -70,11 +70,11 @@ func validate() -> PackedStringArray:
 		MoveData.Kind.ULTIMATE:
 			if energy_cost_min < 1:
 				problems.append("an ultimate must cost energy")
-		MoveData.Kind.ASSIST, MoveData.Kind.SUPPORT:
+		MoveData.Kind.SUPPORT:
 			if skill_point_min != 0 or skill_point_max != 0:
-				problems.append("assist and support moves do not change skill points")
+				problems.append("support moves do not change skill points")
 			if energy_cost_max != 0:
-				problems.append("assist and support moves do not cost energy")
+				problems.append("support moves do not cost energy")
 	if slot == MoveData.Kind.SUPPORT:
 		if energy_gain_max != 0:
 			problems.append("a support skill gives no energy")

@@ -7,7 +7,6 @@
 [ext_resource type="Resource" path="res://content/moves/himeko_light.tres" id="light"]
 [ext_resource type="Resource" path="res://content/moves/himeko_heavy.tres" id="heavy"]
 [ext_resource type="Resource" path="res://content/moves/himeko_ultimate.tres" id="ultimate"]
-[ext_resource type="Resource" path="res://content/moves/himeko_assist.tres" id="assist"]
 [ext_resource type="Resource" path="res://content/moves/himeko_support.tres" id="support"]
 
 [resource]
@@ -29,7 +28,6 @@ basic = ExtResource("basic")
 light = ExtResource("light")
 heavy = ExtResource("heavy")
 ultimate = ExtResource("ultimate")
-assist = ExtResource("assist")
 support_skill = ExtResource("support")
 default_skin = ExtResource("skin")
 skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

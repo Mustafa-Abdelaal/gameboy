@@ -34,7 +34,6 @@ move_anims = {
 &"kafka_light": [&"imported/Ani_MazeAttack01"],
 &"kafka_heavy": [&"imported/Ani_Skill02"],
 &"kafka_ultimate": [&"imported/Ani_Skill03"],
-&"kafka_assist": [&"imported/Ani_MazeSkill01"],
 &"kafka_signature": [&"imported/Ani_Skill02"],
 &"kafka_support": [&"imported/Ani_Skill01_Ready"]
 }

@@ -97,12 +97,6 @@ static func hero(id: StringName, hp := 1000, atk := 200, def := 50, spd := 100, 
 	return c
 
 
-## Gives a hero an assist: 0.5x single hit on one enemy, 15 energy, no skill points.
-static func with_assist(c: CharacterData) -> CharacterData:
-	c.assist = damage_move(StringName(c.id + "_assist"), MoveData.Kind.ASSIST, 0, 15, 0, false, 0.5)
-	return c
-
-
 ## A support hero whose skill heals one ally for 25% of the ally's max HP and
 ## whose ultimate heals all allies for 2x the caster's attack.
 static func support(id: StringName, hp := 1000, atk := 100, def := 50, spd := 100) -> CharacterData:

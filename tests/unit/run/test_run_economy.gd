@@ -171,7 +171,6 @@ func test_any_hero_may_stand_in_the_back_row_and_support_needs_a_support_skill()
 	assert_object(run.team.board.slots[back_slot]).is_same(no_support)
 	var bare := _char(&"kiana").duplicate() as CharacterData
 	bare.support_skill = null
-	bare.set("assist", null)  # the old back-row move, no longer needed to stand there
 	assert_bool(run.team.board.can_place(bare, back_slot)).is_true()
 
 

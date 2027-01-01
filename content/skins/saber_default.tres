@@ -51,7 +51,6 @@ move_anims = {
 &"saber_light": [&"imported/Ani_MazeSkill01"],
 &"saber_heavy": [&"imported/Ani_Skill02"],
 &"saber_ultimate": [&"imported/Ani_Skill03_Full"],
-&"saber_assist": [&"imported/Ani_MazeAttack01"],
 &"saber_signature": [&"imported/Ani_Skill01_V2"],
 &"saber_support": [&"imported/Ani_Skill01_Ready"]
 }

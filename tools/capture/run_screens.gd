@@ -206,7 +206,7 @@ func _level_stills() -> void:
 	_state().level = 10
 	var board := _state().team.board
 	var next := 0
-	var able: Array = _state().config.characters.filter(func(r: RunCharacterRow) -> bool: return r.character.assist != null)
+	var able := _state().config.characters
 	for i in board.slots.size():
 		if board.zone_of(i) == Board.Zone.BACK:
 			board.slots[i] = OwnedHero.make(able[next].character)

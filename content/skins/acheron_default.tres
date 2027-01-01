@@ -30,7 +30,6 @@ move_anims = {
 &"acheron_basic": [&"imported/Ani_Skill01"],
 &"acheron_light": [&"imported/Ani_MazeAttack01"],
 &"acheron_heavy": [&"imported/Ani_Skill02"],
-&"acheron_assist": [&"imported/Ani_MazeSkill01"],
 &"acheron_signature": [&"imported/Ani_Skill02"],
 &"acheron_support": [&"imported/Ani_Skill01_Ready"],
 &"acheron_ultimate": [&"imported/Ani_Skill03"]

@@ -12,7 +12,6 @@ const SLOTS := {
 	&"ultimate": "Using the ultimate.",
 	&"signature": "Using the weapon's signature move.",
 	&"support": "The support-zone skill firing (nothing plays it yet).",
-	&"assist": "The back-row assist move (nothing plays it yet).",
 	&"hit": "Being hit and surviving.",
 	&"death": "Being defeated.",
 	&"victory": "The battle is won: the hero's own pose.",

@@ -1,7 +1,7 @@
 # Make a character from stock move templates
 
 A big roster is cheap when moves come from a menu. You pick one move template per slot
-(Basic, Light, Heavy, ultimate, and optionally assist and support). Each template holds number
+(Basic, Light, Heavy, ultimate, and optionally support). Each template holds number
 ranges (for example "damage 1.3 to 1.7"). The tool rolls every number once, then writes the
 results into the character's own move files. After that the numbers never change, and nothing
 is rolled while the game runs.
@@ -13,7 +13,7 @@ export GODOT_BIN=/mnt/f/DevTools/Godot/Godot_v4.8-stable_win64_console.exe
 tools/make_character.sh --id=vexa --name="Vexa Ro" \
   --hp=900 --attack=140 --defense=55 --speed=108 \
   --basic=basic_jab --light=light_flurry --heavy=heavy_crusher --ultimate=ult_sweep \
-  --assist=assist_chip --support=support_attack_aura --seed=7
+  --support=support_attack_aura --seed=7
 ```
 
 | Argument | Meaning |
@@ -23,7 +23,7 @@ tools/make_character.sh --id=vexa --name="Vexa Ro" \
 | `--hp --attack --defense --speed` | stats, all required |
 | `--energy` | size of the energy bar (default: exactly the rolled ultimate cost; it must be at least that) |
 | `--basic --light --heavy --ultimate` | template id for each slot, required |
-| `--assist --support` | template id, optional (no assist = no back row, no support skill = no support zone) |
+| `--support` | template id, optional (no support skill = no support zone) |
 | `--skin` | id of an existing skin to reuse. Without it the tool writes `content/skins/<id>_default.tres`, a plain colored capsule |
 | `--seed` | same seed and same arguments give the same numbers (default 0) |
 | `--spec=file.json` | a JSON object with the same keys (`id`, `name`, `hp`, ...); the command line wins over the file |
@@ -41,7 +41,7 @@ templates use the same range, and the tool rolls Light and Heavy with the same f
 they end up with the same total damage (the guideline in `docs/adr/0002`). To add a template,
 copy one, change the ranges, and run `tools/validate_content.gd` (the validator checks it).
 Current menu: basic_jab, basic_twin_strike, light_flurry, light_double, light_barrage,
-heavy_crusher, heavy_two_stage, heavy_triple, ult_sweep, ult_nuke, assist_chip,
+heavy_crusher, heavy_two_stage, heavy_triple, ult_sweep, ult_nuke,
 support_attack_aura, support_hit_heal.
 
 ## Checks

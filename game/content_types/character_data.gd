@@ -40,8 +40,6 @@ extends Resource
 @export var light: MoveData
 @export var heavy: MoveData
 @export var ultimate: MoveData
-## No longer used: the back row plays the light and heavy above (BattleSim).
-@export var assist: MoveData
 ## Optional. Either a permanent buff or a charging skill (kind SUPPORT), used while this
 ## character stands in the support zone. No support skill means it cannot stand there.
 @export var support_skill: MoveData

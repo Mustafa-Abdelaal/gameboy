@@ -23,9 +23,9 @@ import weapon_setup as ws  # noqa: E402
 from glb_compare import glb_height  # noqa: E402
 
 H = None  # the hsr module, set by register()
-SLOTS = ("basic", "light", "heavy", "ultimate", "assist", "support")
-MARK_SLOTS = ("basic", "light", "heavy", "ultimate", "assist")  # the slots that play a clip with blows
-SLOT_INDEX = {n: i for i, n in enumerate(SLOTS)}
+SLOTS = ("basic", "light", "heavy", "ultimate", "support")
+MARK_SLOTS = ("basic", "light", "heavy", "ultimate")  # the slots that play a clip with blows
+SLOT_INDEX = {"basic": 0, "light": 1, "heavy": 2, "ultimate": 3, "support": 5}  # MoveData.Kind; 4 is the retired assist
 STAT_FIELDS = (("max_hp", "hp"), ("attack", "attack"), ("defense", "defense"), ("speed", "speed"), ("max_energy", "energy"))
 
 
