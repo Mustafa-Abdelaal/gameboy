@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/lycan_king/lycan_king_model.tscn" id="m"]
 [ext_resource type="Texture2D" path="res://assets/icons/enemies/lycan_king.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/silent_appear/silent_appear.tscn" id="appear_scene"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 0.1
+sound = &"lycan_king_appear"
 
 [resource]
 script = ExtResource("script")
@@ -28,12 +36,18 @@ move_anims = {
 &"lycan_king_heavy": [&"imported/Ani_Skill02"],
 &"lycan_king_special": [&"imported/Ani_Skill03"]
 }
-defeat_sound = &"m2_die"
+defeat_sound = &"lycan_king_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
+move_swing_sounds = {
+&"lycan_king_basic": &"lycan_king_cast",
+&"lycan_king_heavy": &"lycan_king_cast_heavy",
+&"lycan_king_special": &"lycan_king_cast_special"
+}
 move_hit_sounds = {
 &"lycan_king_basic": &"m2_hit_slash",
 &"lycan_king_heavy": &"m2_hit_rend",
 &"lycan_king_special": &"m2_hit_rend"
 }
+appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")

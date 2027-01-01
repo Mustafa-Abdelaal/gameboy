@@ -116,8 +116,17 @@ func _build() -> void:
 	_detail.name = "Detail"
 	_detail.custom_minimum_size = Vector2(0, _cfg.shop_detail_height)
 	var offers := _state.shop_offers()
-	for slot in offers.size():
-		row.add_child(_offer_card(slot, offers[slot]))
+	if _state.shop.all_taken():  # no free set left: one line stands where the cards were
+		var sold_out := _label("Sold out. Refresh for %d gold, or come back after the next fight." % _state.config.refresh_cost,
+				_cfg.body_font_size)
+		sold_out.name = "SoldOut"
+		sold_out.custom_minimum_size = Vector2(_cfg.shop_card_size.x * offers.size(), _cfg.shop_card_size.y)
+		sold_out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sold_out.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(sold_out)
+	else:
+		for slot in offers.size():
+			row.add_child(_offer_card(slot, offers[slot]))
 	_body.add_child(_detail)
 	for slot in offers.size():
 		if offers[slot] != null:
@@ -170,7 +179,8 @@ func _offer_card(slot: int, offer: CharacterData) -> Control:
 		if h.data.id == offer.id:
 			best = maxi(best, h.rank)
 	var card := ShopCard.make(_cfg, offer, row.rarity, _state.offer_price(slot), _state.team.count_of(offer.id, 1),
-			_state.config.merge_copies, best, _state.config.max_rank, _buy_block(slot))
+			_state.config.merge_copies, best, _state.config.max_rank, _buy_block(slot),
+			_state.team.merges_at_once(offer.id))
 	card.name = "Offer_%d" % slot
 	card.focus_entered.connect(_show_detail.bind(offer))
 	card.mouse_entered.connect(_show_detail.bind(offer))

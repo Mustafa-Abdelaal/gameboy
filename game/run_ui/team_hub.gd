@@ -179,7 +179,14 @@ func _action_row() -> Control:
 	_words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_words)
 	var hint: Control
-	if state.last_fight_gold > 0:
+	if not state.load_notes.is_empty():  # what left the game since the save, said once
+		var gone := _label("\n".join(state.load_notes), _cfg.hint_font_size)
+		gone.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hint = _strip(gone)
+		hint.name = "LoadNotes"
+		state.load_notes.clear()
+		RunSession.save()  # shown: the save forgets it
+	elif state.last_fight_gold > 0:
 		hint = _fight_report()
 	else:
 		var merging := _label("Merging: %d copies of the same character at the same rank (bench or board) make one copy of the next rank." % state.config.merge_copies, _cfg.hint_font_size)
@@ -291,7 +298,7 @@ func _mark_card(card: HubCard, hero: OwnedHero) -> void:
 	var marks: Array = []
 	if hero.weapon != null:
 		marks.append([WeaponGlyph.make(hero.weapon.data.picture_id(), _cfg.tag_icon_size), Control.PRESET_TOP_RIGHT])
-	if HubBoardView.can_merge(state, hero):
+	if state.team.can_merge(hero):
 		marks.append([HubBoardView.picture("merge", _cfg.tag_icon_size, _cfg.tile_valid_color), Control.PRESET_TOP_LEFT])
 	for mark: Array in marks:
 		var picture: Control = mark[0]

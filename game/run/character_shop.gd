@@ -70,15 +70,13 @@ func to_array() -> Array:
 	return offers.map(func(o: CharacterData) -> String: return str(o.id) if o != null else "")
 
 
-## Restores offers from to_array(). False when an id is unknown.
-func load_array(ids: Array, registry: ContentRegistry) -> bool:
+## Restores offers from to_array(). A hero the run can no longer hold leaves its place empty.
+func load_array(ids: Array, registry: ContentRegistry) -> void:
 	for i in offers.size():
 		offers[i] = null
 		var id := str(ids[i]) if i < ids.size() else ""
 		if id.is_empty():
 			continue
 		var character := registry.character(StringName(id))
-		if character == null:
-			return false
-		offers[i] = character
-	return true
+		if RunState.hero_available(_config, character):
+			offers[i] = character

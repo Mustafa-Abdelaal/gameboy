@@ -2,7 +2,7 @@
 
 **Yes.** Caelus (Star Rail's male main character, plain base look, `avatar_00`) plays Boothill's battle animations
 with the same poses, and holds Train's gun Hades in his left hand. It is a new skin,
-`content/skins/train_base.tres`. Boothill is still the skin the game uses. Caelus has had a first re-dress pass (repaint and cuts, no new shapes): brown
+`content/skins/train_base.tres`. It is now the default skin; Boothill's body is the second one. Caelus has had a first re-dress pass (repaint and cuts, no new shapes): brown
 hair, short blue jacket, black trousers. The skin is shown as "Train (short blue jacket, first pass)".
 
 Pictures (Boothill = `before`, Caelus = `after`; top row from the front, bottom row from his right side):
@@ -30,8 +30,9 @@ A skeleton is the set of hidden "bones" inside a model that animations move.
 
 - **No gun tricks.** Boothill's guns are partly built into his left arm, and his revolver rides in a holster. Hades has
   no moving parts or bones, so it is simply fixed in the left palm: it never spins, unfolds or goes into a holster.
-- **Gun through the waist.** In the ultimate (and a little in idle) the left hand rests on the hip, so Hades pokes
-  across his waist.
+- **Gun through the waist: fixed.** While his left hand is on or near his hip, Hades sits in a holster place on the
+  outside of his left thigh (barrel down); it is in his hand otherwise. The switch is a jump in one picture, with no
+  drawing movement. Stills tool: `tools/anim/gun_hands_stills.sh`.
 - **Fingers do not close round the grip** properly in every pose; they follow Boothill's hand shapes.
 - The automatic animation check says 9 clips pass, 14 warn and 4 fail on Caelus (11, 9 and 7 on Boothill's own body).
 - Not checked: in a real battle, and with the moving camera.
@@ -58,8 +59,9 @@ Before and after sheets of the first pass: `reports/morning/2026-12-31-day/train
 | Boots | partly: repainted dark brown, still the sneaker-like shape |
 | Hades' colours | done: black grip, steel and gold/orange trim (looks mostly gold under the warm cartoon lighting) |
 
-Still wrong besides the table: the former gloves are painted as skin but keep their seams and wrist straps, so the hands
-look like pale gloves.
+The former gloves and bare arms now use the skin material in `..._Body_LightMap_train.png` (written by
+`redress_train.py`), so they are shaded with the same colours as the face. Still wrong besides the table: they keep their
+seams and wrist straps, so they can still read as thin gloves.
 
 ## Building it again
 
@@ -68,7 +70,7 @@ The gun and the face fix are lost if the model or animation steps are rerun. Ord
 2. `python3 -I tools/pipeline/graft_gun.py <rigged.glb> assets/characters/train/train.glb <hades.glb>` (the rigged
    model is `pipeline/train_base/work/train_base_rigged.glb`).
 3. Steps scale, cloth, clips.
-4. `tools/godot.sh headless --script res://tools/anim/hold_gun.gd -- --model=res://assets/characters/train_base/train_base_model.tscn --lib=res://assets/characters/train_base/train_base_imported.res`
+4. `tools/godot.sh headless --script res://tools/anim/hold_gun.gd -- --model=res://assets/characters/train_base/train_base_model.tscn --lib=res://assets/characters/train_base/train_base_imported.res --holster-near=0.26`
 5. `python3 -I tools/pipeline/redress_train.py` (cuts, repaint, gun colours; it edits
    `assets/characters/train_base/train_base.glb`), then `tools/godot.sh headless --import`. The two `*_train.png`
    textures must keep the import settings of the originals (`compress/mode=2`, `process/fix_alpha_border=false`).

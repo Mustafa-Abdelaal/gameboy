@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ##   WeaponShop.draw(config, rng, boost) -> WeaponData   rarity by weight, then a random weapon of it
 ##   shop.refresh(config, rng, boost)                    draws a whole new set of offers
-##   shop.take(slot) / shop.all_taken() / shop.to_array() / shop.load_array(ids, registry)
+##   shop.take(slot) / shop.all_taken() / shop.to_array() / shop.load_array(ids, registry, config)
 
 var offers: Array[WeaponData] = []
 
@@ -64,15 +64,13 @@ func to_array() -> Array:
 	return offers.map(func(o: WeaponData) -> String: return str(o.id) if o != null else "")
 
 
-## Restores offers from to_array(). False when an id is unknown.
-func load_array(ids: Array, registry: ContentRegistry) -> bool:
+## Restores offers from to_array(). A weapon that left the game or the run's weapon list leaves its place empty.
+func load_array(ids: Array, registry: ContentRegistry, config: RunConfig) -> void:
 	for i in offers.size():
 		offers[i] = null
 		var id := str(ids[i]) if i < ids.size() else ""
 		if id.is_empty():
 			continue
 		var weapon := registry.weapon(StringName(id))
-		if weapon == null:
-			return false
-		offers[i] = weapon
-	return true
+		if weapon != null and config.weapon_for(weapon.id) != null:
+			offers[i] = weapon

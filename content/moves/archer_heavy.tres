@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
 multiplier = 1.56
-hits = 3
+hits = 1
 target = 0
 timing = 0
 
@@ -18,7 +18,7 @@ id = &"archer_heavy"
 icon = ExtResource("skill_icon")
 display_name = "Caladbolg II: Fake Spiral Sword"
 short_name = "Caladbolg II"
-description = "Three hits on the picked enemy."
+description = "One big hit on the picked enemy."
 kind = 2
 skill_point_change = -1
 energy_gain = 28

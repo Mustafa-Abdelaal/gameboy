@@ -386,12 +386,6 @@ func test_save_round_trip_keeps_weapons_shop_and_equipment() -> void:
 	assert_str(WeaponShop.draw(config, a._weapon_rng, 0.0).id).is_equal(WeaponShop.draw(config, b._weapon_rng, 0.0).id)
 
 
-func test_a_save_naming_an_unknown_weapon_is_discarded() -> void:
-	var data := _run().to_dict()
-	data["weapon_bag"] = [{"id": "no_such_weapon", "rank": 1}]
-	assert_object(RunState.from_dict(data, registry)).is_null()
-
-
 func test_every_map_has_a_weapon_shop() -> void:
 	for difficulty in config.difficulties:
 		for seed_value in 300:

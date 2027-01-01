@@ -258,6 +258,163 @@ func test_the_pause_box_says_what_leaving_a_run_fight_keeps() -> void:
 		RunSession.clear()
 
 
+## A battle waiting for the player's first choice: the golden fight, or endless.
+func _waiting_battle(golden: bool) -> Node3D:
+	RunSetup.fixed_encounter = &"golden" if golden else &""
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	Engine.time_scale = TEST_TIME_SCALE
+	assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
+	return battle
+
+
+## The blow that wins the wave: the sim has decided it, the screen has yet to show it.
+func _strike_the_last_blow(battle: Node3D) -> void:
+	var target: Combatant = battle._selected_target
+	for unit: Combatant in battle.sim.enemies:
+		unit.hp = 1 if unit == target else 0  # tune-ok
+	battle.sim.enemy_queue.clear()
+	battle._confirm_selected()
+	assert_int(battle.sim.outcome).is_equal(BattleSim.Outcome.VICTORY)
+	assert_bool(battle.is_end_screen_visible()).is_false()
+
+
+## Give up during the ending, then the outcomes the battle announces by the time its panel is up.
+func _give_up_and_watch(battle: Node3D) -> Array:
+	var finished := []
+	battle.battle_finished.connect(func(outcome: int) -> void: finished.append(outcome))
+	battle._open_pause()
+	battle._give_up()
+	assert_bool(await _wait_until(func() -> bool: return battle.is_end_screen_visible())).is_true()
+	for i in 30:  # tune-ok
+		await get_tree().process_frame
+	return finished
+
+
+func test_give_up_during_the_golden_win_keeps_the_win(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _waiting_battle(true)
+	battle.run.wave = battle.run.encounter.wave_count()  # the last wave
+	_strike_the_last_blow(battle)
+	var finished: Array = await _give_up_and_watch(battle)
+	assert_str((battle.get_node("%ResultLabel") as Label).text).is_equal(ResultPanel.look().victory_title)
+	assert_array(finished).is_equal([BattleSim.Outcome.VICTORY])
+	assert_int(battle.run.waves_cleared).is_equal(1)
+	assert_int(battle.run.enemies_defeated).is_equal(battle.sim.enemies.size())
+
+
+func test_give_up_during_an_endless_kill_counts_the_cleared_wave(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = await _waiting_battle(false)
+	_strike_the_last_blow(battle)
+	var finished: Array = await _give_up_and_watch(battle)
+	assert_str((battle.get_node("%ResultLabel") as Label).text).is_equal(ResultPanel.look().gave_up_title)
+	assert_int(finished.size()).is_equal(1)
+	assert_int(battle.run.waves_cleared).is_equal(1)
+	assert_int(battle.run.enemies_defeated).is_equal(battle.sim.enemies.size())
+	assert_int(SaveStore.load_best().get("waves_cleared", 0)).is_equal(1)
+
+
+func test_give_up_during_a_golden_defeat_shows_that_defeat(timeout := 36000000) -> void:  # tune-ok
+	RunSetup.fixed_encounter = &"golden"
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = 1000000  # tune-ok
+	battle.autoplay_time_scale = TEST_TIME_SCALE
+	add_child(battle)
+	auto_free(battle)
+	for hero: Combatant in battle.sim.party:
+		hero.hp = 1  # tune-ok
+	assert_bool(await _wait_until(func() -> bool: return battle.sim.is_over())).is_true()
+	assert_bool(battle.is_end_screen_visible()).is_false()
+	var finished: Array = await _give_up_and_watch(battle)
+	assert_str((battle.get_node("%ResultLabel") as Label).text).is_equal(ResultPanel.look().defeat_title)
+	assert_array(finished).is_equal([BattleSim.Outcome.DEFEAT])
+
+
+## Leaving a run's fight during the ending keeps the win, paid once.
+func test_leaving_a_won_run_fight_during_the_ending_keeps_it(timeout := 36000000) -> void:  # tune-ok
+	var runner := get_tree().current_scene
+	var battle := _run_fight(BattleSim.Outcome.ONGOING)
+	var state := RunSession.state
+	var gold_before := state.gold
+	Engine.time_scale = TEST_TIME_SCALE
+	assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
+	battle.reparent(get_tree().root)
+	get_tree().current_scene = battle  # leaving changes the scene; the test runner must stay
+	_strike_the_last_blow(battle)
+	var menu_scene: String = battle.MENU_SCENE  # the battle is gone once the menu is up
+	battle._open_pause()
+	battle._give_up()
+	var left: bool = await _wait_until(func() -> bool:
+		var now := get_tree().current_scene
+		return now != null and now.scene_file_path == menu_scene)
+	var landed := get_tree().current_scene
+	get_tree().current_scene = runner
+	if landed != null and landed != runner:
+		landed.free()
+	assert_bool(left).is_true()
+	var saved := RunState.from_dict(SaveStore.load_run(), Content.registry)
+	assert_int(saved.nodes_cleared).is_equal(1)
+	assert_int(state.last_fight_gold).is_greater(0)
+	assert_int(saved.gold).is_equal(gold_before + state.last_fight_gold)
+
+
+func test_the_pause_box_says_what_giving_up_does_once_decided(timeout := 36000000) -> void:  # tune-ok
+	var cases := [
+		[true, true, BattleSim.Outcome.ONGOING, "End this battle now. It counts as lost.", "Give up this battle?"],
+		[true, true, BattleSim.Outcome.VICTORY, "This fight is already won. Giving up changes nothing.",
+				"Give up? This fight is already won."],
+		[true, true, BattleSim.Outcome.DEFEAT, "This fight is already lost. Giving up changes nothing.",
+				"Give up? This fight is already lost."],
+		[false, false, BattleSim.Outcome.VICTORY, "This wave is won and counted. Giving up ends the battle here.",
+				"Give up? This wave is already won."],
+	]
+	for case: Array in cases:
+		var battle: Node3D = await _waiting_battle(case[0])
+		if case[1]:
+			battle.run.wave = battle.run.encounter.wave_count()
+		battle.sim.outcome = case[2]
+		var pause: Control = battle._pause_menu
+		battle._open_pause()
+		var give_up: Button = pause.get_node("%GiveUpButton")
+		give_up.grab_focus()
+		assert_str(give_up.text).is_equal("Give up")
+		assert_str(pause._explain.text).is_equal(case[3])
+		give_up.pressed.emit()
+		assert_array(_texts_in(pause)).contains([case[4]])
+		battle._close_pause()
+		battle.free()
+
+
+## Restart in the winning moment (or after a won wave) says what it throws away before it does it.
+func test_restart_during_a_won_ending_asks_with_plain_words(timeout := 36000000) -> void:  # tune-ok
+	var cases := [
+		[true, "This fight is already won. Restarting throws the win away."],
+		[false, "This wave is already won. Restarting goes back to wave 1."],
+	]
+	for case: Array in cases:
+		var battle: Node3D = await _waiting_battle(case[0])
+		if case[0]:
+			battle.run.wave = battle.run.encounter.wave_count()
+		_strike_the_last_blow(battle)
+		var old_sim: BattleSim = battle.sim
+		var pause: Control = battle._pause_menu
+		battle._open_pause()
+		var restart: Button = pause.get_node("%PauseRestartButton")
+		restart.pressed.emit()
+		assert_array(_texts_in(pause)).contains([case[1]])
+		var no := get_viewport().gui_get_focus_owner() as Button
+		assert_str(no.text).is_equal("No")
+		no.pressed.emit()
+		assert_object(battle.sim).is_same(old_sim)
+		assert_bool(pause.visible).is_true()
+		restart.pressed.emit()
+		(pause.get_node("ChoiceBox") as ChoiceBox).buttons[1].pressed.emit()  # Yes
+		assert_object(battle.sim).is_not_same(old_sim)
+		assert_bool(pause.visible).is_false()
+		assert_bool(get_tree().paused).is_false()
+		battle.free()
+
+
 ## F9 after a decided run fight goes back to the map instead of fighting it twice.
 func test_f9_after_a_decided_run_fight_goes_to_the_map() -> void:
 	var runner := get_tree().current_scene
@@ -384,6 +541,29 @@ func test_the_reward_is_answered_with_keys_and_gamepad(timeout := 36000000) -> v
 			_key(battle, KEY_ENTER)
 		assert_bool(picked[0]).is_true()
 		assert_bool(battle.is_reward_visible()).is_false()
+
+
+func test_who_steps_in_names_the_hero_whose_place_is_taken(timeout := 36000000) -> void:  # tune-ok
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	add_child(battle)
+	auto_free(battle)
+	Engine.time_scale = TEST_TIME_SCALE
+	assert_bool(await _wait_until(func() -> bool: return battle._choosing)).is_true()
+	var actor: Combatant = battle.sim.current_actor()
+	var fallen: Array = battle.sim.party.filter(func(u: Combatant) -> bool: return u != actor)
+	assert_int(fallen.size()).is_greater_equal(2)
+	var first: Combatant = fallen[0]
+	var second: Combatant = fallen[1]
+	first.hp = 0
+	second.hp = 0
+	battle._play(battle.sim.skip_turn())
+	assert_bool(await _wait_until(func() -> bool: return battle.is_replacement_prompt_visible())).is_true()
+	var question := "%s has fallen: who steps in?"
+	assert_array(_texts_in(battle._replace_prompt)).contains([question % first.display_name])
+	var back_hero: Combatant = battle.sim.back_row[0]
+	var place: int = battle.sim.party.find(first)
+	battle._answer_replacement(back_hero)
+	assert_bool(await _wait_until(func() -> bool: return battle.sim.party[place] == back_hero)).is_true()
 
 
 func test_who_steps_in_is_answered_with_keys_and_gamepad(timeout := 36000000) -> void:  # tune-ok

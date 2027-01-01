@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_silwolf_light"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_light"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_maze_silverwolf_01": "A hundred percent weakness break."
+}
+
+[sub_resource type="Resource" id="vo_silwolf_heavy"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_heavy"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_cast_silverwolf_01_01": "Let's go with one that really hits."
+}
+
+[sub_resource type="Resource" id="vo_silwolf_ult"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_ult"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_cast_silverwolf_01": "Hmph, at that speed? Way too slow!"
+}
+
+[sub_resource type="Resource" id="vo_silwolf_hurt"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_hurt"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_light_silverwolf_01_01": "Hm?"
+}
+
+[sub_resource type="Resource" id="vo_silwolf_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_hurt_heavy"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_heavy_silverwolf_01_01": "This is bad."
+}
+
+[sub_resource type="Resource" id="vo_silwolf_die"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_die"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_die_silverwolf_01_01": "I... I..."
+}
+
+[sub_resource type="Resource" id="moment_silwolf_turn_start"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_turn_start"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_turn_begin_silverwolf_01_01": "Will you let me have some fun this time?",
+"Ev_archive_vo_avatar_turn_begin_silverwolf_02_01": "Huh, the enemies respawned."
+}
+
+[sub_resource type="Resource" id="moment_silwolf_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_ultimate_ready"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_select_silverwolf_01": "This battle experience needs fixing."
+}
+
+[sub_resource type="Resource" id="moment_silwolf_battle_won"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_battle_won"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_battle_victory_maze_silverwolf_01": "Okay, let's go again once you've powered up."
+}
+
+[sub_resource type="Resource" id="moment_silwolf_battle_start"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_battle_start"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_high_threat_silverwolf_01": "Looks like a pain."
+}
+
+[sub_resource type="Resource" id="moment_silwolf_weakness_break"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_weakness_break"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_advantage_silverwolf_01": "You took the bait that fast?"
+}
+
+[sub_resource type="Resource" id="moment_silwolf_healed"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_healed"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_healing_silverwolf_01": "Nice healing."
+}
+
+[sub_resource type="Resource" id="moment_silwolf_revived"]
+script = ExtResource("2_ent")
+key = &"silwolf_vo_revived"
+speaker = "Silver Wolf"
+color = Color(0.72, 0.6, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_revive_silverwolf_01": "All right, game on again."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"silwolf"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_silwolf_light"), SubResource("vo_silwolf_heavy"), SubResource("vo_silwolf_ult"), SubResource("vo_silwolf_hurt"), SubResource("vo_silwolf_hurt_heavy"), SubResource("vo_silwolf_die"), SubResource("moment_silwolf_turn_start"), SubResource("moment_silwolf_ultimate_ready"), SubResource("moment_silwolf_battle_won"), SubResource("moment_silwolf_battle_start"), SubResource("moment_silwolf_weakness_break"), SubResource("moment_silwolf_healed"), SubResource("moment_silwolf_revived")])
