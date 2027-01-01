@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" path="res://assets/characters/jolyne/jolyne_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/toon/jolyne_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/jolyne_cloth.tres" id="cloth"]
-[ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/companions/stone_free.tres" id="stand"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_light.tres" id="tl_light"]
@@ -39,9 +38,6 @@ moments = {
 &"stagger_loop": &"imported/Stagger",
 &"stagger_recover": &"imported/Idle",
 &"victory": &"imported/Victory"
-}
-timelines = {
-&"jolyne_ultimate": ExtResource("tl_ultimate")
 }
 timelines = {
 &"jolyne_basic": ExtResource("tl_basic"),
