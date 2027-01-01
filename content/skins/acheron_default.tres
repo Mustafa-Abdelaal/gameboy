@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/acheron_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/styles/raiden_mei_thunder.tres" id="style"]
 [ext_resource type="Texture2D" path="res://assets/icons/acheron.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_acheron.tres" id="trail"]
 
 [resource]
 script = ExtResource("script")
@@ -47,6 +48,7 @@ timelines = {
 }
 skirt_physics = ExtResource("cloth")
 weapon_scene = ExtResource("w_weapon")
+weapon_trail = ExtResource("trail")
 weapon_offset = Vector3(-0.0025, 0.0357, 0.0921)
 weapon_rotation_degrees = Vector3(2.3523, -2.0633, -82.5084)
 toon_preset = ExtResource("toon")
