@@ -6360,6 +6360,111 @@
       ]
     },
     {
+      "id": "train_base",
+      "character": "train_base",
+      "model": "assets/characters/train_base/train_base_model.tscn",
+      "kind": "hero",
+      "moments": {
+        "idle": {
+          "clip": "imported/Ani_StandBy",
+          "via": "anim_idle",
+          "status": "own"
+        },
+        "basic": {
+          "clip": "imported/Ani_Skill01",
+          "via": "move train_basic",
+          "status": "own"
+        },
+        "light": {
+          "clip": "imported/Ani_Skill11",
+          "via": "move train_light",
+          "status": "own"
+        },
+        "heavy": {
+          "clip": "imported/Ani_Skill02",
+          "via": "move train_heavy",
+          "status": "own"
+        },
+        "ultimate": {
+          "clip": "imported/Ani_Skill03",
+          "via": "move train_ultimate",
+          "status": "own"
+        },
+        "hit": {
+          "clip": "imported/Ani_Hit_L",
+          "via": "anim_hit",
+          "status": "own"
+        },
+        "hit_heavy": {
+          "clip": "imported/Ani_Hit_H",
+          "via": "moments.heavy_hit",
+          "status": "own"
+        },
+        "stun": {
+          "clip": "imported/Ani_State_Stun",
+          "via": "moments.stagger_start",
+          "status": "own"
+        },
+        "ready": {
+          "clip": "imported/Ani_Skill01_Ready",
+          "via": "moments.ready",
+          "status": "own"
+        },
+        "death": {
+          "clip": "imported/Ani_Die",
+          "via": "anim_defeat",
+          "status": "own"
+        }
+      },
+      "shared_clips": {},
+      "other_moves": {},
+      "library_clips": 27,
+      "unused_clips": [
+        "imported/Ani_Die_Loop",
+        "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeAttack01",
+        "imported/Ani_MazeAttack01_RT01",
+        "imported/Ani_MazeSkill01",
+        "imported/Ani_Skill01_Ready_Loop",
+        "imported/Ani_Skill01toSkill02",
+        "imported/Ani_Skill02_Ready_Loop",
+        "imported/Ani_Skill02toSkill01",
+        "imported/Ani_Skill03_Ready",
+        "imported/Ani_Skill11_Bonus",
+        "imported/Ani_Skill11_Ready",
+        "imported/Ani_Skill11_Ready_Loop"
+      ],
+      "clips_without_hit_marks": [
+        "imported/Ani_Skill01",
+        "imported/Ani_Skill02",
+        "imported/Ani_Skill03",
+        "imported/Ani_Skill11"
+      ],
+      "toon": {
+        "present": true,
+        "face_surface": true,
+        "surfaces": 5
+      },
+      "face": true,
+      "cloth": true,
+      "weapon": false,
+      "sounds": {
+        "present": false,
+        "swing": 0,
+        "hit": 0,
+        "defeat": false,
+        "unknown_keys": []
+      },
+      "effects": {
+        "present": false,
+        "default_style": false,
+        "move_styles": 0
+      },
+      "problems": [
+        "13 unused clip(s)"
+      ]
+    },
+    {
       "id": "train_boothill",
       "character": "train",
       "model": "assets/characters/train/train_model.tscn",
