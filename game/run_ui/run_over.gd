@@ -8,7 +8,8 @@ var _cfg: HubPresentationConfig
 
 
 func _build() -> void:
-	SaveStore.delete_run()
+	if not RunSession.is_demo():
+		SaveStore.delete_run()
 	_cfg = Content.registry.hub_presentation()
 	var color := UiStyle.get_style().success if state.won else UiStyle.get_style().danger
 	_wash(color)
@@ -170,7 +171,8 @@ func _leave(path: String) -> void:
 
 
 func _auto_step() -> void:
-	SaveStore.delete_run()
+	if not RunSession.is_demo():
+		SaveStore.delete_run()
 	print("RUNPLAY: reached run-over (won=%s, stops cleared %d/%d, gold %d)" % [state.won, state.nodes_cleared, state.map.layers.size(), state.gold])
 	RunSession.clear()
 	get_tree().quit(0)

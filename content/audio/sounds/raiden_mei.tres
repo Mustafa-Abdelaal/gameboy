@@ -43,26 +43,11 @@ volume_db = -2.0
 priority = 2
 bus = &"Voice"
 
-[sub_resource type="Resource" id="raiden_mei_vo_ult_wind"]
+[sub_resource type="Resource" id="raiden_mei_vo_ult"]
 script = ExtResource("2_ent")
-key = &"raiden_mei_vo_ult_wind"
-path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_ult_wind.wav"
-volume_db = -2.0
-priority = 3
-bus = &"Voice"
-
-[sub_resource type="Resource" id="raiden_mei_vo_ult_kurikara"]
-script = ExtResource("2_ent")
-key = &"raiden_mei_vo_ult_kurikara"
+key = &"raiden_mei_vo_ult"
 path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_ult_kurikara.wav"
-volume_db = -2.0
-priority = 3
-bus = &"Voice"
-
-[sub_resource type="Resource" id="raiden_mei_vo_ult_chidori"]
-script = ExtResource("2_ent")
-key = &"raiden_mei_vo_ult_chidori"
-path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_ult_chidori.wav"
+variants = Array[String](["res://assets/audio/raiden_mei/voice/raiden_mei_vo_ult_wind.wav", "res://assets/audio/raiden_mei/voice/raiden_mei_vo_ult_chidori.wav"])
 volume_db = -2.0
 priority = 3
 bus = &"Voice"
@@ -99,7 +84,41 @@ volume_db = -2.0
 priority = 1
 bus = &"Voice"
 
+[sub_resource type="Resource" id="raiden_mei_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_hurt"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_hit_light_acheron_01_01.wav"
+volume_db = -4.0
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="raiden_mei_vo_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_hurt_heavy"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_hit_heavy_acheron_01_01.wav"
+volume_db = -3.0
+chance = 1.0
+priority = 1
+cooldown = 0.5
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="raiden_mei_vo_die"]
+script = ExtResource("2_ent")
+key = &"raiden_mei_vo_die"
+path = "res://assets/audio/acheron/voice/Ev_archive_vo_avatar_die_acheron_01_01.wav"
+volume_db = -2.0
+layers = Array[StringName]([&"acheron_die"])
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"raiden_mei"
-sounds = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_turn_start_2"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult_wind"), SubResource("raiden_mei_vo_ult_kurikara"), SubResource("raiden_mei_vo_ult_chidori"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_idle_sunlight")])
+sounds = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_turn_start_2"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_idle_sunlight"), SubResource("raiden_mei_vo_hurt"), SubResource("raiden_mei_vo_hurt_heavy"), SubResource("raiden_mei_vo_die")])

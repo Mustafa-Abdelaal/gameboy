@@ -73,7 +73,8 @@ move_voice_sounds = {
 &"shirou_ultimate": &"shirou_vo_ult"
 }
 moment_voice_sounds = {
-&"battle_start": &"shirou_vo_turn_start",
+&"battle_start": &"shirou_vo_battle_start",
+&"ultimate_ready": &"shirou_vo_ultimate_ready",
 &"turn_start": &"shirou_vo_turn_start",
 &"battle_won": &"shirou_vo_battle_won"
 }

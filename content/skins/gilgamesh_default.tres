@@ -66,3 +66,13 @@ moment_voice_sounds = {
 &"healed": &"gilgamesh_vo_healed",
 &"battle_won": &"gilgamesh_vo_battle_won"
 }
+move_swing_sounds = {
+&"gilgamesh_basic": &"archer_ult_draw",
+&"gilgamesh_light": &"archer_ult_draw",
+&"gilgamesh_heavy": &"archer_ult_draw"
+}
+move_hit_sounds = {
+&"gilgamesh_basic": &"archer_light_hit",
+&"gilgamesh_light": &"archer_light_hit",
+&"gilgamesh_heavy": &"archer_heavy_pierce"
+}
