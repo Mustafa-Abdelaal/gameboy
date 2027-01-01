@@ -1,0 +1,91 @@
+{
+  "steps": {
+    "model": {
+      "status": "done",
+      "at": "2027-01-01 05:32:06",
+      "seconds": 16.9,
+      "outputs": [
+        "pipeline/train_base/work/inspect.json",
+        "pipeline/train_base/work/train_base_rigged.glb",
+        "pipeline/train_base/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "202 bones, 4 meshes (Body, Face, Face_Mask, Hair)",
+        "look at pipeline/train_base/work/inspect_renders/front.png: the face should show"
+      ]
+    },
+    "bonemap": {
+      "status": "done",
+      "at": "2027-01-01 05:32:34",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/train_base/bonemap.json"
+      ],
+      "notes": [
+        "MATCHED template 'hsr_unity' (52 bones). Wrote /home/mustafa/gameboy-work/helper-19/pipeline/train_base/bonemap.json (checked: true)",
+        "52 humanoid bones mapped (template:hsr_unity)"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 05:32:35",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/train_base/work/train_base_rigged.glb"
+      ],
+      "notes": [
+        "Body <- Avatar_PlayerBoy_00_Body_Color_A.png",
+        "Face <- Avatar_PlayerBoy_00_Face_Color.png",
+        "Face_Mask <- Avatar_PlayerBoy_00_Face_Color.png",
+        "Hair <- Avatar_PlayerBoy_00_Hair_Color.png",
+        "4 mesh(es) textured in pipeline/train_base/work/train_base_rigged.glb"
+      ]
+    },
+    "scale": {
+      "status": "done",
+      "at": "2027-01-01 05:35:53",
+      "seconds": 10.6,
+      "outputs": [
+        "assets/characters/train_base/train_base.glb",
+        "assets/characters/train_base/train_base_model.tscn"
+      ],
+      "notes": [
+        "already in metres (2.00 m), not rescaled",
+        "height 2.000 m; imported into Godot; model scene written"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 05:37:18",
+      "seconds": 8.7,
+      "outputs": [
+        "pipeline/train_base/cloth.json",
+        "content/presentation/train_base_cloth.tres"
+      ],
+      "notes": [
+        "cloth_propose: wrote pipeline/train_base/cloth.json: belts 4, hair 8, cloak 9",
+        "content/presentation/train_base_cloth.tres written; 67 bones leave the clips to the physics"
+      ]
+    },
+    "clips": {
+      "status": "done",
+      "at": "2027-01-01 05:51:08",
+      "seconds": 768.2,
+      "outputs": [
+        "assets/characters/train_base/train_base_imported.res",
+        "pipeline/train_base/clip_guess.json"
+      ],
+      "notes": [
+        "27 clips in assets/characters/train_base/train_base_imported.res, 7 loop",
+        "kept the hand values of: in_place, root_motion, trim (the guesses are in pipeline/train_base/clip_guess.json)",
+        "guess: 4 clips in place (the battle moves the hero): Ani_Hit_H, Ani_Skill01, Ani_Skill03, Ani_Skill11_Bonus",
+        "guess: 2 with a start trim, a cut or a long action to trim: Ani_Skill03 5.08,7.75, Ani_State_Stun 0.05,1.82",
+        "QA of the import, as port_pack.sh counts it: 27 clips: 9 PASS, 14 WARN, 4 FAIL"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "clips_library": "assets/characters/train_base/train_base_imported.res"
+  }
+}

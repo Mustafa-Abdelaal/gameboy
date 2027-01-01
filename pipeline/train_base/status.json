@@ -1,0 +1,48 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 05:31:49",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/train_base/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 05:32:04",
+      "seconds": 15.3,
+      "outputs": [
+        "pipeline/train_base/work/inspect.json",
+        "pipeline/train_base/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 05:32:06",
+      "seconds": 17.2,
+      "outputs": [
+        "pipeline/train_base/work/train_base_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 05:32:34",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/train_base/bonemap.json"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 05:35:53",
+      "seconds": 10.6,
+      "outputs": [
+        "assets/characters/train_base/train_base.glb",
+        "assets/characters/train_base/train_base.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 05:35:53",
+      "seconds": 10.7,
+      "outputs": [
+        "assets/characters/train_base/train_base_model.tscn"
+      ]
+    }
+  }
+}
