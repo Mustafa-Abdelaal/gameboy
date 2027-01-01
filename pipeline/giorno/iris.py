@@ -17,7 +17,8 @@ U, V = 0.0270, 0.5156  # the middle of the eye, in the picture
 RU, RV = 0.0072, 0.0175  # half the iris's width and height
 RINGS = ((1.0, (20, 45, 55)), (0.82, (55, 140, 130)), (0.45, (12, 22, 30)))  # size, colour
 
-for path in glob.glob(os.path.join(FOLDER, '*body01_d*.png')) + glob.glob(os.path.join(FOLDER, 'toon', '*body01_d*.png')):
+# in toon/ only the _base picture: the small shading colour strips beside it share the name and must stay clean
+for path in glob.glob(os.path.join(FOLDER, '*body01_d*.png')) + glob.glob(os.path.join(FOLDER, 'toon', '*body01_d*_base.png')):
     img = Image.open(path)
     mode = img.mode
     img = img.convert('RGBA')
