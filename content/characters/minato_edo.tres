@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/minato_edo_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/minato_edo_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/minato_edo_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/minato_edo_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/minato_edo_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/minato_edo_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"minato_edo"
+elements = Array[StringName]([&"lightning", &"wind"])
+combat_class = &"assassin"
+combat_type = &"physical"
+tags = Array[StringName]([&"ninja"])
+display_name = "Minato Namikaze"
+description = "The Fourth Hokage, brought back by the Edo Tensei and wrapped in the Nine-Tails' golden chakra. The fastest ninja of his time."
+weapon_class = &"sword"
+max_hp = 800
+attack = 150
+defense = 45
+speed = 130
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

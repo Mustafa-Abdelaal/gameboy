@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="ToonPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/toon_preset.gd" id="s_preset"]
+[ext_resource type="Script" path="res://game/content_types/toon_surface.gd" id="s_surface"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_base.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/lightmap.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_cloth_warm.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_cloth_cool.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvmant_0_base.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvmant_0_cloth_warm.png" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvmant_0_cloth_cool.png" id="t6"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_hair_warm.png" id="t7"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_hair_cool.png" id="t8"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_skin_warm.png" id="t9"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnvbody_0_skin_cool.png" id="t10"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/lightmap_lit.png" id="t11"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnveye_0_base.png" id="t12"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnveye_0_cloth_warm.png" id="t13"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/4mnveye_0_cloth_cool.png" id="t14"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/minato_edo_chakra_base.png" id="g_minato_edo_chakra_base"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/minato_edo_chakra_warm.png" id="g_minato_edo_chakra_warm"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/minato_edo_chakra_cool.png" id="g_minato_edo_chakra_cool"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/minato_edo_coat_chakra_base.png" id="g_minato_edo_coat_chakra_base"]
+[ext_resource type="Texture2D" path="res://assets/characters/minato_edo/toon/minato_edo_chakra_hair.png" id="g_minato_edo_chakra_hair"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("s_surface")
+mesh_name = "body (1) [4mnvbody2]"
+kind = 0
+base = ExtResource("g_minato_edo_chakra_base")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 1
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.596, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.2
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("s_surface")
+mesh_name = "jacket (1) [4mnvjacket]"
+kind = 0
+base = ExtResource("g_minato_edo_coat_chakra_base")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 1
+outline_width = 1
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.596, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.2
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("s_surface")
+mesh_name = "kami (1) [4mnvbody1]"
+kind = 1
+base = ExtResource("g_minato_edo_chakra_hair")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.7
+outline_width = 0.6
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.745, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.2
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("s_surface")
+mesh_name = "kao (1) [4mnvbody1]"
+kind = 0
+base = ExtResource("g_minato_edo_chakra_base")
+light_map = ExtResource("t1")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0.4
+outline_width = 0.3
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.596, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.1
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("s_surface")
+mesh_name = "tongue (1) [4mnvbody2]"
+kind = 0
+base = ExtResource("g_minato_edo_chakra_base")
+light_map = ExtResource("t11")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 1
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.596, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.2
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("s_surface")
+mesh_name = "eye_l (1) [4mnveye_l]"
+kind = 0
+base = ExtResource("t12")
+light_map = ExtResource("t11")
+ramp_warm = ExtResource("t13")
+ramp_cool = ExtResource("t14")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("s_surface")
+mesh_name = "eye_r (1) [4mnveye_r]"
+kind = 0
+base = ExtResource("t12")
+light_map = ExtResource("t11")
+ramp_warm = ExtResource("t13")
+ramp_cool = ExtResource("t14")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 0
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("s_surface")
+mesh_name = "lower teeth (1) [4mnvbody2]"
+kind = 0
+base = ExtResource("g_minato_edo_chakra_base")
+light_map = ExtResource("t11")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 1
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.596, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.2
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("s_surface")
+mesh_name = "upper teeth (1) [4mnvbody2]"
+kind = 0
+base = ExtResource("g_minato_edo_chakra_base")
+light_map = ExtResource("t11")
+ramp_warm = ExtResource("g_minato_edo_chakra_warm")
+ramp_cool = ExtResource("g_minato_edo_chakra_cool")
+spec_shininess = PackedFloat32Array(10, 10, 10, 10, 10, 10, 10, 10)
+spec_roughness = PackedFloat32Array(0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02)
+spec_strength = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+rim_strength = 1
+outline_width = 0
+outline_color = Color(0.09, 0.07, 0.1, 1)
+glow_key = Color(1, 0.596, 0, 1)
+glow_key_range = 0.3
+glow_key_strength = 0.2
+
+[resource]
+script = ExtResource("s_preset")
+id = "minato_edo_toon"
+head_bone = &"Head"
+head_forward_axis = Vector3(0, 0, 1)
+head_right_axis = Vector3(-1, 0, 0)
+outline_enabled = true
+outline_width_px = 2
+outline_z_push = 0.004
+rim_width = 0.25
+surfaces = Array[ExtResource("s_surface")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8")])

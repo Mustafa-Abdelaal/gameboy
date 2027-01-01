@@ -1,0 +1,105 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2027-01-01 04:42:57",
+      "seconds": 29.7,
+      "outputs": [
+        "pipeline/minato_edo/work/inspect.json",
+        "pipeline/minato_edo/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/minato_edo/source/minato_edo.glb",
+        "verdict already_rigged; 224 bones, height 1.58 m; textures: 3",
+        "warning: 2 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 2 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.79 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/minato_edo/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 04:42:58",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/minato_edo/work/minato_edo_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/minato_edo/bonemap.json",
+        "224 bones, 9 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 04:44:23",
+      "seconds": 84.8,
+      "outputs": [
+        "content/presentation/toon/minato_edo_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh minato_edo compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 04:46:01",
+      "seconds": 98.0,
+      "outputs": [
+        "assets/characters/minato_edo/minato_edo.glb",
+        "assets/characters/minato_edo/minato_edo_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 04:46:01",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "9 of 9 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 04:47:22",
+      "seconds": 80.8,
+      "outputs": [
+        "content/skins/minato_edo_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 04:47:25",
+      "seconds": 2.6,
+      "outputs": [
+        "content/body_profiles/minato_edo.tres"
+      ],
+      "notes": [
+        "body profile written: | minato_edo | 1.678 | 0.895 | 0.895 | 0.119 | 0.789 | 0.566 | 0.154 | 0.371 | 0.214 | 0.631 | 0.153 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 04:47:30",
+      "seconds": 5.6,
+      "outputs": [
+        "pipeline/minato_edo/cloth.json",
+        "content/presentation/minato_edo_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: hair: bighair_l01, bighair_r01, l hair01, r hair01; cloak: l backcape bone1, l frontcape bone1, l sidecape bone1, r backcape bone1, r frontcape bone1, r sidecape bone1",
+        "content/presentation/minato_edo_cloth.tres written and linked in the skin"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/minato_edo/source/minato_edo.glb"
+  }
+}

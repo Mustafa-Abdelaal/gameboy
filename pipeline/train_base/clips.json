@@ -1,0 +1,474 @@
+{
+  "clips": {
+    "Ani_Die": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Die",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Die --library imported --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Die --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Die",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Die_Loop": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Die_Loop",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Die_Loop --library imported --loop --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Die_Loop --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Die_Loop",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Hit_H": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Hit_H",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "in-place": "1",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Hit_H --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Hit_H --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Hit_H",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Hit_L": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Hit_L",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Hit_L --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Hit_L --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Hit_L",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Hit_Stun": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Hit_Stun",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Hit_Stun --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Hit_Stun --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Hit_Stun",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_MazeAttack01": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_MazeAttack01",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_MazeAttack01 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_MazeAttack01 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_MazeAttack01",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_MazeAttack01_RT01": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_MazeAttack01_RT01",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_MazeAttack01_RT01 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_MazeAttack01_RT01 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_MazeAttack01_RT01",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_MazeSkill01": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_MazeSkill01",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_MazeSkill01 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_MazeSkill01 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_MazeSkill01",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Revive": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Revive",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Revive --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Revive --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Revive",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill01": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "in-place": "1",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill01 --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill01 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill01",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill01_Ready": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01_Ready",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill01_Ready --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill01_Ready --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill01_Ready",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill01_Ready_Loop": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01_Ready_Loop",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill01_Ready_Loop --library imported --loop --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill01_Ready_Loop --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill01_Ready_Loop",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill01toSkill02": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill01toSkill02",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill01toSkill02 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill01toSkill02 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill01toSkill02",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill02": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill02",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill02 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill02 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill02",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill02_Ready_Loop": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill02_Ready_Loop",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill02_Ready_Loop --library imported --loop --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill02_Ready_Loop --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill02_Ready_Loop",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill02toSkill01": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill02toSkill01",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill02toSkill01 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill02toSkill01 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill02toSkill01",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill03": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "in-place": "1",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "5.08,7.75"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill03 --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --trim 5.08,7.75 --anim Ani_Skill03 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill03",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill03_Ready": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill03_Ready",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill03_Ready --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill03_Ready --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill03_Ready",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill11": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill11",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill11 --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill11 --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill11",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill11_Bonus": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill11_Bonus",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "in-place": "1",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill11_Bonus --library imported --no-root-motion --in-place --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill11_Bonus --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill11_Bonus",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill11_Ready": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill11_Ready",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill11_Ready --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill11_Ready --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill11_Ready",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_Skill11_Ready_Loop": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_Skill11_Ready_Loop",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_Skill11_Ready_Loop --library imported --loop --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_Skill11_Ready_Loop --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_Skill11_Ready_Loop",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_StandBy": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_StandBy",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_StandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_StandBy --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_StandBy",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_State_Stun": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_State_Stun",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1",
+        "trim": "0.05,1.82"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_State_Stun --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --trim 0.05,1.82 --anim Ani_State_Stun --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_State_Stun",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_State_Stun_Loop": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_State_Stun_Loop",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_State_Stun_Loop --library imported --loop --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_State_Stun_Loop --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_State_Stun_Loop",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_State_Stun_Recover": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_State_Stun_Recover",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_State_Stun_Recover --library imported --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_State_Stun_Recover --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_State_Stun_Recover",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    },
+    "Ani_TeamStandBy": {
+      "imported": "2027-01-01",
+      "library": "imported",
+      "options": {
+        "anim": "Ani_TeamStandBy",
+        "bonemap": "res://reports/port_pack/train_base/Anim_converted_bonemap.json",
+        "exclude-bones": "BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+        "fingers": "1",
+        "fps": "60.0",
+        "library": "imported",
+        "loop": "1",
+        "no-clearance": "1",
+        "no-root-motion": "1"
+      },
+      "redo": "tools/anim/import_clip.sh train_base \"reports/port_pack/train_base/anim_converted.glb\" --name Ani_TeamStandBy --library imported --loop --no-root-motion --bonemap res://reports/port_pack/train_base/Anim_converted_bonemap.json --anim Ani_TeamStandBy --fingers --fps 60.0 --no-clearance --exclude-bones BeltBack_1_JNT,BeltBack_2_JNT,BeltBack_3_JNT,BeltBack_4_JNT,BeltSide1_JNT,BeltSide2_JNT,BeltSide3_JNT,Belt_L1_JNT,Belt_L2_JNT,Belt_L3_JNT,Belt_L4_JNT,BeltShoulder_1_JNT,BeltShoulder_2_JNT,HairA1_JNT,HairA2_JNT,HairA3_JNT,HairB1_JNT,HairB2_JNT,HairB3_JNT,HairH1_JNT,HairH2_JNT,HairC1_JNT,HairC2_JNT,HairC3_JNT,HairG1_JNT,HairG2_JNT,HairD1_JNT,HairD2_JNT,HairE1_JNT,HairE2_JNT,HairE3_JNT,HairF1_JNT,HairF2_JNT,ClothA1_JNT,ClothA2_JNT,ClothA3_JNT,ClothA4_JNT,ClothA5_JNT,ClothG1_JNT,ClothG2_JNT,ClothG3_JNT,ClothG4_JNT,ClothG5_JNT,ClothFront_1_JNT,ClothFront_2_JNT,ClothB2_JNT,ClothB3_JNT,ClothB4_JNT,ClothB5_JNT,ClothSide1_JNT,ClothSide2_JNT,ClothC2_JNT,ClothC3_JNT,ClothC4_JNT,ClothC5_JNT,ClothD2_JNT,ClothD3_JNT,ClothD4_JNT,ClothD5_JNT,ClothE2_JNT,ClothE3_JNT,ClothE4_JNT,ClothE5_JNT,ClothF2_JNT,ClothF3_JNT,ClothF4_JNT,ClothF5_JNT",
+      "source_animation": "Ani_TeamStandBy",
+      "source_file": "reports/port_pack/train_base/anim_converted.glb"
+    }
+  }
+}
