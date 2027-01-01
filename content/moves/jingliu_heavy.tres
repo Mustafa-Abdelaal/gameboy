@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/jingliu/heavy.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -21,6 +22,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"jingliu_heavy"
+icon = ExtResource("skill_icon")
 display_name = "Moon On Glacial River"
 short_name = "Glacial River"
 description = "One huge crescent: hits the picked enemy hard and splashes every enemy."

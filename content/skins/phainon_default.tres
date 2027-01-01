@@ -58,12 +58,14 @@ timelines = {
 move_hit_sounds = {
 &"phainon_basic": &"phainon_basic_hit",
 &"phainon_light": &"phainon_light_hit",
-&"phainon_heavy": &"hit_heavy"
+&"phainon_heavy": &"phainon_heavy_hit",
+&"phainon_ultimate": &"phainon_heavy_hit"
 }
 move_swing_sounds = {
 &"phainon_basic": &"phainon_basic_swing",
 &"phainon_light": &"phainon_light_swing",
-&"phainon_heavy": &"swing_heavy"
+&"phainon_heavy": &"phainon_heavy_swing",
+&"phainon_ultimate": &"phainon_ult_swing"
 }
 ultimate_takeover = ExtResource("takeover")
 move_voice_sounds = {

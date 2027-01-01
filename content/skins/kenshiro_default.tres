@@ -47,3 +47,17 @@ moment_voice_sounds = {
 &"ultimate_ready": &"kenshiro_vo_ultimate_ready"
 }
 hurt_sound = &"kenshiro_vo_hurt"
+move_swing_sounds = {
+&"kenshiro_basic": &"swing",
+&"kenshiro_light": &"swing",
+&"kenshiro_heavy": &"swing_heavy",
+&"kenshiro_ultimate": &"swing_heavy"
+}
+move_hit_sounds = {
+&"kenshiro_basic": &"jotaro_punch_1",
+&"kenshiro_light": &"jotaro_punch_2",
+&"kenshiro_heavy": &"mydei_heavy_hit",
+&"kenshiro_ultimate": &"mydei_ult_hit"
+}
+hurt_heavy_sound = &"kenshiro_vo_hurt"
+defeat_sound = &"kenshiro_vo_hurt"

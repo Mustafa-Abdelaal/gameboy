@@ -26,3 +26,14 @@ model_scene = ExtResource("m")
 anim_idle = &"fitted/Kiana_Idle"
 skirt_physics = ExtResource("cloth")
 toon_preset = ExtResource("skin_toon")
+move_swing_sounds = {
+&"kiana_basic": &"acheron_basic_swing",
+&"kiana_ultimate": &"welt_ult_cast"
+}
+move_hit_sounds = {
+&"kiana_basic": &"saber_light_hit",
+&"kiana_ultimate": &"saber_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"
