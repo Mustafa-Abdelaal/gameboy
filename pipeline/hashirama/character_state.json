@@ -1,0 +1,105 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2027-01-01 06:00:24",
+      "seconds": 24.0,
+      "outputs": [
+        "pipeline/hashirama/work/inspect.json",
+        "pipeline/hashirama/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/hashirama/source/hashirama.glb",
+        "verdict already_rigged; 197 bones, height 1.63 m; textures: 2",
+        "warning: 2 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 2 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.96 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/hashirama/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 06:00:24",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/hashirama/work/hashirama_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/hashirama/bonemap.json",
+        "197 bones, 9 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 06:02:33",
+      "seconds": 129.6,
+      "outputs": [
+        "content/presentation/toon/hashirama_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh hashirama compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 06:07:16",
+      "seconds": 282.8,
+      "outputs": [
+        "assets/characters/hashirama/hashirama.glb",
+        "assets/characters/hashirama/hashirama_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 06:07:17",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "9 of 9 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 06:14:28",
+      "seconds": 430.7,
+      "outputs": [
+        "content/skins/hashirama_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 06:15:19",
+      "seconds": 51.0,
+      "outputs": [
+        "content/body_profiles/hashirama.tres"
+      ],
+      "notes": [
+        "body profile written: | hashirama | 1.740 | 0.915 | 0.915 | 0.115 | 0.813 | 0.530 | 0.166 | 0.337 | 0.199 | 0.610 | 0.215 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 06:17:02",
+      "seconds": 102.8,
+      "outputs": [
+        "pipeline/hashirama/cloth.json",
+        "content/presentation/hashirama_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: hair: bc hair02, bl hair01, br hair01, l hairfront  bone01, r hairfront  bone01",
+        "content/presentation/hashirama_cloth.tres written and linked in the skin"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/hashirama/source/hashirama.glb"
+  }
+}
