@@ -409,11 +409,10 @@ func queue_swap(back_unit: Combatant) -> bool:
 
 
 ## Answers needs_replacement(): back-row hero `back_unit` steps in for the defeated
-## front-row hero. Free: no turn, no cost. Goes to the front of the queue.
+## front-row hero. Free: no turn, no cost. Goes to the front of the queue. A full queue does not refuse it;
+## only one answer waits at a time.
 func queue_replacement(back_unit: Combatant) -> bool:
-	if not needs_replacement() or back_unit == null or not back_unit.is_alive() or not back_row.has(back_unit):
-		return false
-	if action_queue.size() >= balance.action_queue_max:
+	if not _waiting_for_replacement() or back_unit == null or not back_unit.is_alive() or not back_row.has(back_unit):
 		return false
 	action_queue.push_front(QueuedAction.new(QueuedAction.Kind.REPLACE, back_unit, null, back_unit))
 	return true
