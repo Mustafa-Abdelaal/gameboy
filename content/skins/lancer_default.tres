@@ -42,3 +42,15 @@ toon_preset = ExtResource("toon")
 clip_ends = {
 &"imported/Ani_Skill03": 3.0
 }
+move_hit_sounds = {
+&"lancer_basic": &"saber_light_hit",
+&"lancer_light": &"saber_light_hit",
+&"lancer_heavy": &"saber_heavy_hit",
+&"lancer_ultimate": &"saber_ult_hit"
+}
+move_swing_sounds = {
+&"lancer_basic": &"saber_layer_light_slash",
+&"lancer_light": &"saber_layer_light_slash",
+&"lancer_heavy": &"saber_ult_crescents",
+&"lancer_ultimate": &"saber_ult_gather"
+}
