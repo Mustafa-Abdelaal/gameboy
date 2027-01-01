@@ -5,7 +5,7 @@ assets/audio/<hero>/, content/audio/sounds/<hero>.tres, content/audio/subtitles/
 fields of content/skins/<hero>_default.tres and one row per file in docs/assets/<hero>.md. Run it once per
 hero: it refuses a skin that already has sounds.
 
-  python3 -I tools/hsr_audio/wire_picks.py <inbox/hsr_exports folder> himeko jingliu
+  python3 -I tools/hsr_audio/wire_picks.py <inbox/hsr_exports folder> himeko jingliu acheron kafka
 """
 import os
 import shutil
@@ -25,8 +25,8 @@ SOUND = {"basic_swing": (-6, 0.1), "basic_hit": (-2, 0.04), "heavy_swing": (-6, 
          "turn_begin": (-8, 0.1)}
 
 
-def takes(name, *numbers):
-    return ["%s%s_%02d" % (SFX, name, n) for n in numbers]
+def takes(name, *numbers, prefix=SFX):
+    return ["%s%s_%02d" % (prefix, name, n) for n in numbers]
 
 
 HEROES = {
@@ -83,6 +83,67 @@ HEROES = {
             "ult_hit": takes("ultra_skill_hit_jingliu", 1),
             "die": takes("die_01_jingliu", 1, 2),
             "turn_begin": takes("turn_begin_jingliu", 1, 2),
+        },
+        "moves": {"basic": ("basic_swing", "basic_hit"), "light": ("basic_swing", "basic_hit"),
+                  "heavy": ("heavy_swing", "heavy_hit"), "ultimate": ("ult_cast", "ult_hit")},
+        "layers": {},
+    },
+    "acheron": {
+        "speaker": "Acheron", "colour": "0.7, 0.55, 1",
+        "voice": {
+            "attack": [("atk_cast_acheron_01_01", "Where are you going?")],
+            "light": [("skill_maze_acheron_01", "Surge forth... lightning of days past.")],
+            "heavy": [("skill_cast_acheron_01_01", "That life has vanished like the morning dew."),
+                      ("skill_cast_acheron_02_01", "On the still river of the dead, I will send you on your way.")],
+            "ult": [("ultra_skill_cast_acheron_01", "...pour down, and flood the river of the dead...")],
+            "hurt": [("hit_light_acheron_01_01", "Again?")],
+            "hurt_heavy": [("hit_heavy_acheron_01_01", "How familiar...")],
+            "die": [("die_acheron_01_01", "Dust... returns to the earth in time...")],
+            "turn_start": [("turn_begin_acheron_02_01", "Time to set out."),
+                           ("turn_begin_acheron_01_01", "What brought you here... your own will, or fate's?")],
+            "ultimate_ready": [("ultra_skill_select_acheron_01", "Rain of tears...")],
+            "battle_won": [("battle_victory_maze_acheron_01", "I've taken on yet another sin.")],
+        },
+        "sound": {
+            "basic_swing": takes("Skill01_Acheron", 1, 2),
+            "basic_hit": takes("Skill01_Hit_Acheron", 1, 2, 3),
+            "heavy_swing": takes("Skill02_Acheron", 1, 2),
+            "ult_cast": takes("Skill03_Acheron", 1, 2),
+            # only the short takes: a hit sound plays once per blow, and the others run 5 to 12 seconds
+            "ult_hit": (takes("Skill03_Hit_01_Acheron", 3, 4) + takes("Skill03_Hit_02_Acheron", 3, 4)
+                        + takes("Skill03_Hit_03_Acheron", 3, 4) + takes("Skill03_Hit_Acheron", 1)),
+            "die": takes("Die_Acheron", 1, 2),
+        },
+        # she has no hit sound for the heavy: it uses the ultimate's
+        "moves": {"basic": ("basic_swing", "basic_hit"), "light": ("basic_swing", "basic_hit"),
+                  "heavy": ("heavy_swing", "ult_hit"), "ultimate": ("ult_cast", "ult_hit")},
+        "layers": {},
+    },
+    "kafka": {
+        "speaker": "Kafka", "colour": "0.95, 0.35, 0.65",
+        "voice": {
+            "attack": [("atk_cast_kafka_01_01", "This won't take long.")],
+            "light": [("skill_maze_kafka_01", "Does that hurt?")],
+            # an in-fight take: the game has no words for it, so no subtitle until someone listens
+            "heavy": [("Ev_vo_avatar_skill_cast_kafka_01", "")],
+            "ult": [("ultra_skill_cast_kafka_01", "Time to say goodbye... Bang!")],
+            "hurt": [("hit_light_kafka_01_01", "That didn't hurt.")],
+            "hurt_heavy": [("hit_heavy_kafka_01_01", "Interesting.")],
+            "die": [("die_kafka_01_01", "This... isn't the end.")],
+            "turn_start": [("turn_begin_kafka_01_01", "I'll kill every last one of you."),
+                           ("turn_begin_kafka_02_01", "Remember how it feels to breathe.")],
+            "ultimate_ready": [("ultra_skill_select_kafka_01", "Wonderful times... always pass.")],
+            "battle_won": [("battle_victory_maze_kafka_01", "Every human body is beautiful because it is so fragile.")],
+        },
+        "sound": {
+            "basic_swing": takes("atk_cast_kafka", 1, 2, 3, 4, 5, 6),
+            "basic_hit": takes("atk_cast_hit_kafka", 1, 2, 3, prefix="EV_sfx_avatar_"),
+            "heavy_swing": takes("skill_cast_kafka", 1, 2),
+            "heavy_hit": takes("skill_cast_hit_kafka", 1, 2, prefix="EV_sfx_avatar_"),
+            "ult_cast": takes("ultra_skill_cast_kafka", 1, 2),
+            "ult_hit": takes("ultra_skill_hit_kafka", 1, 2, 3),
+            "die": takes("die_kafka", 1, 2),
+            "turn_begin": takes("turn_begin_kafka", 1, 2),
         },
         "moves": {"basic": ("basic_swing", "basic_hit"), "light": ("basic_swing", "basic_hit"),
                   "heavy": ("heavy_swing", "heavy_hit"), "ultimate": ("ult_cast", "ult_hit")},
@@ -148,12 +209,14 @@ def wire(source, hero):
     for kind, lines in h["voice"].items():
         key = "%s_vo_%s" % (hero, kind)
         block = ("moment_%s_%s" if kind in MOMENTS else "vo_%s_%s") % (hero, kind)
-        paths = [copy(ARCHIVE + n, "voice", 'Japanese voice line (%s): "%s"' % (kind.replace("_", " "), text)) for n, text in lines]
+        paths = [copy(n if n.startswith("Ev_") else ARCHIVE + n, "voice",
+                      "Japanese voice line (%s): %s" % (kind.replace("_", " "), '"%s"' % text if text else "no written words"))
+                 for n, text in lines]
         volume, chance, priority, cooldown = VOICE.get(kind, (-2, 1, 1, 0))
         rows = ['key = &"%s"' % key, 'path = "%s"' % paths[0], "volume_db = %s" % num(volume)] + variants(paths[1:])
         if kind == "die":
             rows.append('layers = Array[StringName]([&"%s_die"])' % hero)
-        if kind == "turn_start":
+        if kind == "turn_start" and "turn_begin" in h["sound"]:
             rows.append('layers = Array[StringName]([&"%s_turn_begin"])' % hero)
         rows += ["chance = %s" % num(chance), "priority = %d" % priority, "cooldown = %s" % num(cooldown), 'bus = &"Voice"', "pitch_random = 0.0"]
         sounds.append((block, rows))

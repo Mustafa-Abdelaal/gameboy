@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="Resource" path="res://content/skins/naruto_last_default.tres" id="base"]
+[ext_resource type="PackedScene" path="res://assets/characters/naruto_last/skins/hokage/naruto_last_hokage_model.tscn" id="model"]
+
+[ext_resource type="Resource" path="res://content/presentation/toon/naruto_last_hokage_toon.tres" id="style_toon"]
+
+[resource]
+script = ExtResource("script")
+id = &"naruto_last_hokage"
+display_name = "Hokage"
+base = ExtResource("base")
+model_scene = ExtResource("model")
+toon_preset = ExtResource("style_toon")
+keep_own = Array[StringName]([&"skirt_physics"])

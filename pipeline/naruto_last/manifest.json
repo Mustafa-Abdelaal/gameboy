@@ -55,5 +55,11 @@
     "l frontcape bone2",
     "r frontcape bone1",
     "r frontcape bone2"
-  ]
+  ],
+  "skins": {
+    "hokage": {
+      "source": "pipeline/naruto_last/source/hokage.glb",
+      "model": "assets/characters/naruto_last/skins/hokage/naruto_last_hokage.glb"
+    }
+  }
 }

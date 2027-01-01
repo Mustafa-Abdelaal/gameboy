@@ -26,6 +26,7 @@
 [ext_resource type="Resource" path="res://content/characters/acheron.tres" id="c_acheron"]
 [ext_resource type="Resource" path="res://content/characters/himeko.tres" id="c_himeko"]
 [ext_resource type="Resource" path="res://content/characters/jingliu.tres" id="c_jingliu"]
+[ext_resource type="Resource" path="res://content/characters/shisui.tres" id="c_shisui"]
 [ext_resource type="Resource" path="res://content/enemies/aml_minion02.tres" id="e_aml_minion02"]
 [ext_resource type="Resource" path="res://content/enemies/aml_minion03.tres" id="e_aml_minion03"]
 [ext_resource type="Resource" path="res://content/enemies/silvermane_soldier.tres" id="e_silvermane_soldier"]
@@ -67,6 +68,7 @@
 [ext_resource type="Resource" path="res://content/weapons/acheron_weapon.tres" id="w_acheron"]
 [ext_resource type="Resource" path="res://content/weapons/himeko_weapon.tres" id="w_himeko"]
 [ext_resource type="Resource" path="res://content/weapons/jingliu_weapon.tres" id="w_jingliu"]
+[ext_resource type="Resource" path="res://content/weapons/shisui_weapon.tres" id="w_shisui"]
 [ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="weaponS"]
 
 [sub_resource type="Resource" id="d_short"]
@@ -309,6 +311,17 @@ defense = 50
 speed = 99
 max_energy = 120
 
+[sub_resource type="Resource" id="rc_shisui"]
+script = ExtResource("crowS")
+character = ExtResource("c_shisui")
+rarity = 1
+price = 1
+max_hp = 880
+attack = 145
+defense = 55
+speed = 112
+max_energy = 120
+
 [sub_resource type="Resource" id="row_aml_minion02"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_aml_minion02")
@@ -372,9 +385,9 @@ weight = 1.0
 [resource]
 script = ExtResource("cfg")
 id = &"run"
-roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt"), ExtResource("c_alice"), ExtResource("c_madara"), ExtResource("c_phainon"), ExtResource("c_raiden_mei"), ExtResource("c_gilgamesh"), ExtResource("c_gintoki"), ExtResource("c_jotaro"), ExtResource("c_kenshiro"), ExtResource("c_mash"), ExtResource("c_shirou"), ExtResource("c_sonic"), ExtResource("c_acheron"), ExtResource("c_kafka"), ExtResource("c_himeko"), ExtResource("c_jingliu")])
+roster = Array[ExtResource("charS")]([ExtResource("c_archer"), ExtResource("c_kiana"), ExtResource("c_mydei"), ExtResource("c_saber"), ExtResource("c_welt"), ExtResource("c_alice"), ExtResource("c_madara"), ExtResource("c_phainon"), ExtResource("c_raiden_mei"), ExtResource("c_gilgamesh"), ExtResource("c_gintoki"), ExtResource("c_jotaro"), ExtResource("c_kenshiro"), ExtResource("c_mash"), ExtResource("c_shirou"), ExtResource("c_sonic"), ExtResource("c_acheron"), ExtResource("c_kafka"), ExtResource("c_himeko"), ExtResource("c_jingliu"), ExtResource("c_shisui")])
 difficulties = Array[ExtResource("diffS")]([SubResource("d_short"), SubResource("d_normal"), SubResource("d_long")])
-characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt"), SubResource("rc_alice"), SubResource("rc_madara"), SubResource("rc_phainon"), SubResource("rc_raiden_mei"), SubResource("rc_gilgamesh"), SubResource("rc_gintoki"), SubResource("rc_jotaro"), SubResource("rc_kenshiro"), SubResource("rc_mash"), SubResource("rc_shirou"), SubResource("rc_sonic"), SubResource("rc_acheron"), SubResource("rc_kafka"), SubResource("rc_himeko"), SubResource("rc_jingliu")])
+characters = Array[ExtResource("crowS")]([SubResource("rc_archer"), SubResource("rc_kiana"), SubResource("rc_mydei"), SubResource("rc_saber"), SubResource("rc_welt"), SubResource("rc_alice"), SubResource("rc_madara"), SubResource("rc_phainon"), SubResource("rc_raiden_mei"), SubResource("rc_gilgamesh"), SubResource("rc_gintoki"), SubResource("rc_jotaro"), SubResource("rc_kenshiro"), SubResource("rc_mash"), SubResource("rc_shirou"), SubResource("rc_sonic"), SubResource("rc_acheron"), SubResource("rc_kafka"), SubResource("rc_himeko"), SubResource("rc_jingliu"), SubResource("rc_shisui")])
 layer_min = 2
 layer_max = 3
 weight_easy = 4.0
@@ -428,7 +441,7 @@ boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_aml_minion02"), SubResource("row_aml_minion03"), SubResource("row_silvermane_soldier"), SubResource("row_silvermane_gunner"), SubResource("row_lycan"), SubResource("row_dream_figure"), SubResource("row_claymore"), SubResource("row_automaton_grizzly"), SubResource("row_aml_elite01"), SubResource("row_lycan_king")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])
 boss_stage = ExtResource("st_boss_arena")
-weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_kiana"), ExtResource("w_mydei"), ExtResource("w_saber"), ExtResource("w_welt"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic"), ExtResource("w_acheron"), ExtResource("w_kafka"), ExtResource("w_himeko"), ExtResource("w_jingliu")])
+weapons = Array[ExtResource("weaponS")]([ExtResource("w_archer"), ExtResource("w_kiana"), ExtResource("w_mydei"), ExtResource("w_saber"), ExtResource("w_welt"), ExtResource("w_alice"), ExtResource("w_madara"), ExtResource("w_phainon"), ExtResource("w_raiden_mei"), ExtResource("w_gilgamesh"), ExtResource("w_gintoki"), ExtResource("w_jotaro"), ExtResource("w_kenshiro"), ExtResource("w_mash"), ExtResource("w_shirou"), ExtResource("w_sonic"), ExtResource("w_acheron"), ExtResource("w_kafka"), ExtResource("w_himeko"), ExtResource("w_jingliu"), ExtResource("w_shisui")])
 weapon_drops_per_node = 1
 weapon_rarity_weights = Array[float]([60.0, 30.0, 10.0])
 weapon_prices = Array[int]([4, 8, 15])

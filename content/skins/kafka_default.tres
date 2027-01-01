@@ -51,3 +51,29 @@ weapon_offset = Vector3(-0.0008, 0.02, 0.0781)
 weapon_rotation_degrees = Vector3(2.3523, -2.0633, -82.5084)
 toon_preset = ExtResource("toon")
 skirt_physics = ExtResource("cloth")
+move_swing_sounds = {
+&"kafka_basic": &"kafka_basic_swing",
+&"kafka_light": &"kafka_basic_swing",
+&"kafka_heavy": &"kafka_heavy_swing",
+&"kafka_ultimate": &"kafka_ult_cast"
+}
+move_hit_sounds = {
+&"kafka_basic": &"kafka_basic_hit",
+&"kafka_light": &"kafka_basic_hit",
+&"kafka_heavy": &"kafka_heavy_hit",
+&"kafka_ultimate": &"kafka_ult_hit"
+}
+defeat_sound = &"kafka_vo_die"
+move_voice_sounds = {
+&"kafka_basic": &"kafka_vo_attack",
+&"kafka_light": &"kafka_vo_light",
+&"kafka_heavy": &"kafka_vo_heavy",
+&"kafka_ultimate": &"kafka_vo_ult"
+}
+hurt_sound = &"kafka_vo_hurt"
+hurt_heavy_sound = &"kafka_vo_hurt_heavy"
+moment_voice_sounds = {
+&"turn_start": &"kafka_vo_turn_start",
+&"ultimate_ready": &"kafka_vo_ultimate_ready",
+&"battle_won": &"kafka_vo_battle_won"
+}

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HealEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/heal_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+target = 2
+timing = 1
+scale_with = 1
+multiplier = 0.12
