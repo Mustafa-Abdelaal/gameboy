@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_ur1n6"]
+
+[resource]
+script = ExtResource("1_ur1n6")
+id = &"jolyne"
+model_scene = "res://assets/characters/jolyne/jolyne_model.tscn"
+height = 1.59
+hips_height = 1.012
+hip_joint_height = 1.012
+ankle_height = 0.133
+leg_length = 0.882
+arm_length = 0.54
+hand_length = 0.184
+shoulder_width = 0.28400000000000003
+hip_width = 0.176
+torso_length = 0.468
+head_height = 0.114
+body_type = &"standard"

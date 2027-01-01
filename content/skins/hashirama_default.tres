@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/hashirama/hashirama_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/hashirama_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/hashirama_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/hashirama_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/hashirama_default.png" id="portrait"]
+
+[resource]
+script = ExtResource("script")
+id = &"hashirama_default"
+display_name = "Hashirama (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"hashirama_basic": [&"imported/Basic"],
+&"hashirama_light": [&"imported/Light"],
+&"hashirama_heavy": [&"imported/Heavy"],
+&"hashirama_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+skirt_physics = ExtResource("cloth")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}
+timelines = {
+&"hashirama_ultimate": ExtResource("tl_ultimate")
+}
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.25, 0.25, 0.5, 0.5)

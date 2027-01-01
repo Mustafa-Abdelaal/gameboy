@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hashirama"
+character_id = &"hashirama"
+marks = {
+"imported/Basic": PackedFloat32Array(0.2),
+"imported/Light": PackedFloat32Array(0.2, 0.533, 0.9),
+"imported/Heavy": PackedFloat32Array(0.317),
+"imported/Ultimate": PackedFloat32Array(2.467)
+}
+extra_hit_gap = 0.12
