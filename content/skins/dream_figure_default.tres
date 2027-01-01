@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/dream_figure/dream_figure_model.tscn" id="m"]
 [ext_resource type="Texture2D" path="res://assets/icons/enemies/dream_figure.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/silent_appear/silent_appear.tscn" id="appear_scene"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 0.1
+sound = &"dream_figure_appear"
 
 [resource]
 script = ExtResource("script")
@@ -28,12 +36,18 @@ move_anims = {
 &"dream_figure_heavy": [&"imported/Ani_Skill02"],
 &"dream_figure_special": [&"imported/Ani_Skill03"]
 }
-defeat_sound = &"m2_die"
+defeat_sound = &"dream_figure_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
-move_hit_sounds = {
-&"dream_figure_basic": &"m2_hit_slash",
-&"dream_figure_heavy": &"m2_hit_rend",
-&"dream_figure_special": &"m2_hit_rend"
+move_swing_sounds = {
+&"dream_figure_basic": &"dream_figure_cast",
+&"dream_figure_heavy": &"dream_figure_cast_heavy",
+&"dream_figure_special": &"dream_figure_cast_special"
 }
+move_hit_sounds = {
+&"dream_figure_basic": &"dream_figure_hit",
+&"dream_figure_heavy": &"dream_figure_hit_heavy",
+&"dream_figure_special": &"dream_figure_hit_heavy"
+}
+appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")

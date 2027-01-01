@@ -58,7 +58,7 @@ func show_hero(hero: OwnedHero, picked: OwnedHero = null) -> void:
 	head.add_child(names)
 	names.add_child(_trimmed(who.display_name, _cfg.body_font_size))
 	names.add_child(_text(HubCard.pips(hero.rank, _state.config.max_rank), _cfg.panel_font_size, _cfg.gold_color))
-	if HubBoardView.can_merge(_state, hero):
+	if _state.team.can_merge(hero):
 		names.add_child(_text("One more copy merges it", _cfg.panel_font_size, _cfg.tile_valid_color))
 	var fighter := _state.make_combatant(hero, 0, Board.Zone.FRONT)
 	_box.add_child(_text("Health %d    Attack %d" % [fighter.max_hp, fighter.attack], _cfg.panel_font_size))

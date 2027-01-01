@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/claymore/claymore_model.tscn" id="m"]
 [ext_resource type="Texture2D" path="res://assets/icons/enemies/claymore.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/silent_appear/silent_appear.tscn" id="appear_scene"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 0.1
+sound = &"claymore_appear"
 
 [resource]
 script = ExtResource("script")
@@ -28,12 +36,18 @@ move_anims = {
 &"claymore_heavy": [&"imported/Ani_Skill02"],
 &"claymore_special": [&"imported/Ani_Skill03"]
 }
-defeat_sound = &"m2_die"
-hurt_sound = &"minion02_hurt"
-hurt_heavy_sound = &"minion02_hurt_heavy"
-move_hit_sounds = {
-&"claymore_basic": &"m2_hit_slash",
-&"claymore_heavy": &"m2_hit_rend",
-&"claymore_special": &"m2_hit_rend"
+defeat_sound = &"claymore_die"
+hurt_sound = &"claymore_hurt"
+hurt_heavy_sound = &"claymore_hurt_heavy"
+move_swing_sounds = {
+&"claymore_basic": &"claymore_cast",
+&"claymore_heavy": &"claymore_cast_heavy",
+&"claymore_special": &"claymore_cast_special"
 }
+move_hit_sounds = {
+&"claymore_basic": &"claymore_hit",
+&"claymore_heavy": &"claymore_hit_heavy",
+&"claymore_special": &"claymore_hit_heavy"
+}
+appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")

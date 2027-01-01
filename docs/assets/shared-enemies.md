@@ -18,3 +18,24 @@
 | `assets/audio/sfx/{cocolia,silvermane_soldier,silvermane_gunner,automaton_grizzly}/*.wav` | Appear, attack, hit and defeat sounds of the four enemies, each file named after its Star Rail sound event and take number (Cocolia's appear sound is the one of her phase change; the game files have no "appear" sound for her) | Honkai: Star Rail game files (owner's own install), by event name with `tools/hsr_audio/pull_sounds.py` and vgmstream, turned to mono | HoYoverse | game asset, personal project | 2027-01-01 |
 | `assets/audio/{cocolia,silvermane_soldier,silvermane_gunner,automaton_grizzly}/voice/*.wav` | Hurt and defeat cries of the four enemies (no words), named the same way | Honkai: Star Rail game files (owner's own install), Japanese voice pack, same tools, turned to mono | HoYoverse | game asset, personal project | 2027-01-01 |
 | `assets/effects/silent_appear/silent_appear.tscn` | An empty scene that draws nothing, so a skin can have an appear sound without an appear effect | made in this project | us | own work | 2027-01-01 |
+| `assets/audio/sfx/{aml_boss,aml_elite01,claymore,dream_figure,lycan,lycan_king}/*.wav` | Sounds of six run enemies (appear, attack, hit and defeat, as far as the game has them), each file named after its Star Rail sound event and take number | Honkai: Star Rail game files (owner's own install), by event name with `tools/hsr_audio/pull_sounds.py` and vgmstream, turned to mono, quiet lead-in cut | HoYoverse | game asset, personal project | 2027-01-01 |
+| `assets/audio/{aml_elite01,claymore,lycan}/voice/*.wav` | Hurt and defeat cries of three of them (no words), named the same way | Honkai: Star Rail game files (owner's own install), Japanese voice pack, same tools, turned to mono | HoYoverse | game asset, personal project | 2027-01-01 |
+
+## Which enemy plays whose sounds (1 January 2027)
+
+"Own" means taken from that enemy's own Star Rail sounds. "Borrowed" means it still plays another enemy's sound: the Voidranger: Reaver's sword hits, death and hurt cry (`m2_*`, `minion02_*`), or the shared default swing. Nobody has listened to the new files yet.
+
+| Enemy | Appear | Attack | Hit | Hurt cry | Defeat |
+|---|---|---|---|---|---|
+| Cocolia, Silvermane Soldier, Silvermane Lieutenant, Automaton Grizzly | own (done earlier) | own | own | own | own |
+| Voidranger: Trampler (`aml_elite01`) | own | own | own | own | own, with cry |
+| Claymore Guard (`claymore`) | own | own | own (only one hit sound exists: heavy moves play it louder) | own | own, with cry |
+| Borisin Hunter (`lycan`) | own | own (one attack sound for both moves) | borrowed: none found in the game files | own | own, with cry |
+| Borisin Chieftain (`lycan_king`) | own | own | borrowed: none found | borrowed: none found | own (no cry found) |
+| Dreamland Figure (`dream_figure`) | own | own | own (from the second colour variant of the same monster) | borrowed: none found | own (no cry found) |
+| Doomsday Beast, shown as Voidranger: Overlord (`aml_boss`) | none (no appear sound before either) | own (sounds of the boss's hands) | own (sounds of its head and hand) | borrowed: none found | borrowed: none found |
+| Flame Reaver, Voidranger: Reaver, Voidranger: Distorter | own already | own | own | own | own |
+| Training Dummy | uses the Distorter's model and sounds on purpose (practice target) | | | | |
+| Time Eater | not from Star Rail (Sonic Generations), left as is | | | | |
+
+"None found" means no sound turned up under any event name we guessed; the game may keep one under a name we did not try.

@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/kafka_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/styles/gun_magenta.tres" id="style"]
 [ext_resource type="Texture2D" path="res://assets/icons/kafka.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_kafka.tres" id="trail"]
 
 [resource]
 script = ExtResource("script")
@@ -46,6 +47,7 @@ timelines = {
 &"kafka_ultimate": ExtResource("tl_ultimate")
 }
 weapon_scene = ExtResource("w_weapon")
+weapon_trail = ExtResource("trail")
 weapon_offset = Vector3(-0.0008, 0.02, 0.0781)
 weapon_rotation_degrees = Vector3(2.3523, -2.0633, -82.5084)
 toon_preset = ExtResource("toon")

@@ -136,8 +136,10 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 ## Random squad of distinct characters, taken out of the pool and placed on the board. Chosen starting
 ## heroes (chosen on the squad pick screen) are used instead when given.
 func _pick_starting_squad(start_heroes: Array) -> void:
-	if not start_heroes.is_empty():
-		for character in start_heroes:
+	# Refused: a hero the run cannot hold, and any pick past the starting squad size.
+	var picks := start_heroes.filter(func(c: CharacterData) -> bool: return hero_available(config, c))
+	if not picks.is_empty():
+		for character: CharacterData in picks.slice(0, config.starting_squad_size):
 			if pool.remove(character.id):
 				team.add_anywhere(OwnedHero.make(character))
 		return
@@ -468,6 +470,11 @@ func can_afford(price: int) -> bool:
 	return gold >= price
 
 
+## False once the run has ended or while a fight is open: nothing is bought or sold then.
+func can_trade() -> bool:
+	return not is_finished() and not (_node_open and current() != null and current().is_fight())
+
+
 ## Moves a hero between bench and board slots (swapping when the target is taken). See RunTeam.move.
 func move_hero(from_place: RunTeam.Place, from_index: int, to_place: RunTeam.Place, to_index: int) -> bool:
 	return team.move(from_place, from_index, to_place, to_index)
@@ -488,7 +495,7 @@ func offer_price(slot: int) -> int:
 ## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot
 ## (or the new copy merges at once, so the bench does not grow), and a copy is left in the pool.
 func can_buy_offer(slot: int) -> bool:
-	if slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
+	if not can_trade() or slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
 		return false
 	var id := shop.offers[slot].id
 	var room := not team.bench.is_full() or team.merges_at_once(id)
@@ -517,7 +524,7 @@ func buy_offer(slot: int) -> bool:
 
 
 func can_refresh() -> bool:
-	return can_afford(config.refresh_cost)
+	return can_trade() and can_afford(config.refresh_cost)
 
 
 ## Pays refresh_cost and draws new offers. False when you cannot pay.
@@ -569,7 +576,7 @@ func gain_xp(amount: int) -> void:
 
 
 func can_buy_xp() -> bool:
-	return level < max_level() and can_afford(config.xp_buy_cost)
+	return can_trade() and level < max_level() and can_afford(config.xp_buy_cost)
 
 
 ## Pays xp_buy_cost for xp_buy_amount XP. False at the highest level or when you cannot pay.
@@ -611,7 +618,7 @@ func _sale(price: int, copies: int, rank: int) -> int:
 ## False when the slot is empty or it is your last hero (a fight needs someone).
 func sell_hero(place: RunTeam.Place, index: int) -> bool:
 	var hero := team.hero_at(place, index)
-	if hero == null or team.all_heroes().size() <= 1:
+	if not can_trade() or hero == null or team.all_heroes().size() <= 1:
 		return false
 	gold += sell_value(hero)
 	pool.put_back(hero.data.id, roundi(pow(config.merge_copies, hero.rank - 1)))
@@ -652,6 +659,26 @@ func weapon_bag() -> Array[OwnedWeapon]:
 ## Multiplier of weapon stat bonuses and normal effect at a rank.
 func weapon_rank_factor(rank: int) -> float:
 	return config.weapon_rank_multiplier(rank)
+
+
+## The flat stat bonuses `weapon` adds at `rank`, keyed by the Combatant stat they go on. All zero for
+## null (empty hands). The fight and the screens both ask this.
+func weapon_bonus(weapon: WeaponData, rank: int) -> Dictionary:
+	if weapon == null:
+		return {"max_hp": 0, "attack": 0, "defense": 0, "speed": 0}
+	var factor := weapon_rank_factor(rank)
+	return {"max_hp": roundi(weapon.max_hp * factor), "attack": roundi(weapon.attack * factor),
+			"defense": roundi(weapon.defense * factor), "speed": roundi(weapon.speed * factor)}
+
+
+## True when `hero` also gets the weapon's normal effects: they are of the weapon's class.
+static func gets_weapon_effect(weapon: WeaponData, hero: CharacterData) -> bool:
+	return hero.weapon_class == weapon.weapon_class
+
+
+## True when `hero` also gets the weapon's signature move: they are its signature owner.
+static func gets_signature_move(weapon: WeaponData, hero: CharacterData) -> bool:
+	return hero.id == weapon.signature_owner and weapon.signature_move != null
 
 
 ## Gives the bag weapon at bag_index to the hero in that slot (any weapon, any hero). The weapon the
@@ -733,7 +760,7 @@ func weapon_sell_value(weapon: OwnedWeapon) -> int:
 
 ## Sells the bag weapon at bag_index. False when there is none.
 func sell_weapon(bag_index: int) -> bool:
-	if bag_index < 0 or bag_index >= bag.items.size():
+	if not can_trade() or bag_index < 0 or bag_index >= bag.items.size():
 		return false
 	gold += weapon_sell_value(bag.items[bag_index])
 	bag.items.remove_at(bag_index)
@@ -797,23 +824,26 @@ func _apply_weapon(hero: OwnedHero, unit: Combatant) -> void:
 	if hero.weapon == null:
 		return
 	var weapon := hero.weapon.data
-	var factor := weapon_rank_factor(hero.weapon.rank)
-	unit.max_hp += roundi(weapon.max_hp * factor)
-	unit.attack += roundi(weapon.attack * factor)
-	unit.defense += roundi(weapon.defense * factor)
-	unit.speed += roundi(weapon.speed * factor)
-	if hero.data.weapon_class == weapon.weapon_class:
+	var bonus := weapon_bonus(weapon, hero.weapon.rank)
+	unit.max_hp += bonus["max_hp"]
+	unit.attack += bonus["attack"]
+	unit.defense += bonus["defense"]
+	unit.speed += bonus["speed"]
+	if gets_weapon_effect(weapon, hero.data):
 		for effect in weapon.normal_effects:
-			unit.innate_statuses.append(effect.scaled(factor))
-	if hero.data.id == weapon.signature_owner and weapon.signature_move != null:
+			unit.innate_statuses.append(effect.scaled(weapon_rank_factor(hero.weapon.rank)))
+	if gets_signature_move(weapon, hero.data):
 		unit.moves.append(weapon.signature_move)
 
 
 # --- fights ------------------------------------------------------------------------------
 
 ## Builds the fight of the open fight/boss node. Enemies come from the pool, scaled by layer.
+## Null (nothing changes) when the run is over, no fight node is open or nobody stands in front.
 func start_battle() -> BattleSim:
 	var node := current()
+	if is_finished() or not _node_open or node == null or not node.is_fight() or not can_fight():
+		return null
 	var depth := node.layer + 1
 	var picks: Array[EnemyData] = []
 	var count := 0

@@ -11,7 +11,7 @@ var _glow: Panel
 ## `owned` = copies of rank 1 you hold now, `best` = your highest rank (0 = none), `reason` = why it
 ## can't be bought ("" when it can).
 static func make(config: HubPresentationConfig, hero: CharacterData, rarity: int, price: int, owned: int,
-		copies: int, best: int, max_rank: int, reason: String) -> ShopCard:
+		copies: int, best: int, max_rank: int, reason: String, merges: bool) -> ShopCard:
 	var card := ShopCard.new()
 	card.setup_frame(config, config.shop_card_size, rarity)
 	var box := column(card)
@@ -21,7 +21,6 @@ static func make(config: HubPresentationConfig, hero: CharacterData, rarity: int
 	picture.custom_minimum_size = Vector2(0, config.shop_art_height)
 	box.add_child(picture)
 	card.art = picture
-	var merges := owned >= copies - 1
 	box.add_child(line(hero.display_name, config.card_font_size, Color.WHITE, false))
 	box.add_child(line("★".repeat(rarity), config.card_font_size, colour_of(config, rarity).lightened(0.3)))  # tune-ok: stars are rarity
 	box.add_child(line(role_of(hero), config.card_small_font_size, Color(1, 1, 1, 0.75), false))  # tune-ok: look only

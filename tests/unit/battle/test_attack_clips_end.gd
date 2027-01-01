@@ -6,7 +6,11 @@ const SLOTS_THAT_LOOP: Array[StringName] = [&"idle", &"victory", &"block"]  # ev
 const HIT_MOMENTS: Array[StringName] = [&"light_hit", &"heavy_hit", &"hit_left", &"hit_right", &"hit_back", &"defeat_heavy"]
 ## Moments the screen switches to looping while it waits in them (combatant_view.gd).
 const WAIT_MOMENTS: Array[StringName] = [&"ready_loop", &"stagger_loop"]
-## Looping attack clips that are already in the game: "hero id: clip". Take a line out once the clip is fixed.
+const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
+const STEP := 1.0 / 60.0
+const RUN := &"custom/BoostRun"
+## Attack clips that stay saved as looping: "hero id: clip". The battle view plays them once as an attack
+## (test_a_looping_attack_clip_ends_and_the_run_still_loops proves it), so the file may keep the loop.
 ## Sonic Rush (sonic_signature) attacks with his run clip, which sonic_anims.res saves as looping.
 const KNOWN_LOOPING: Array[String] = ["sonic: custom/BoostRun"]
 
@@ -53,6 +57,31 @@ func test_no_attack_hit_or_defeat_clip_loops() -> void:
 	assert_array(known_seen.keys()).override_failure_message("KNOWN_LOOPING names a clip that no longer loops") \
 			.contains_exactly_in_any_order(KNOWN_LOOPING)
 	assert_array(bad).override_failure_message("\n".join(bad)).is_empty()
+
+
+## Sonic Rush on a real view: the run plays one round and hands over to the idle; played as a run it repeats.
+func test_a_looping_attack_clip_ends_and_the_run_still_loops() -> void:
+	var view: CombatantView = auto_free(VIEW_SCENE.instantiate())
+	view.auto_tick = false  # this test drives the clock
+	add_child(view)
+	view.setup(Combatant.from_character(load("res://content/characters/sonic.tres"), 0), Content.registry.presentation())
+	var run := view._anim.get_animation(RUN)
+	run.loop_mode = Animation.LOOP_LINEAR  # as saved; a battle played earlier may have changed the loaded clip
+	var one_round := ceili(run.length / STEP) + 1
+
+	assert_str(String(view.play_attack(false, &"sonic_signature"))).is_equal(String(RUN))
+	view.tick(STEP)
+	assert_str(String(view._anim.current_animation)).is_equal(String(RUN))
+	for i in one_round:
+		view.tick(STEP)
+	assert_str(String(view._anim.current_animation)).is_equal(String(view._clips[&"idle"]))
+	assert_float(view.clip_position(RUN)).is_equal(INF)  # what the battle waits on
+	assert_int(run.loop_mode).is_equal(Animation.LOOP_LINEAR)
+
+	view._anim.play(RUN)  # the same clip, not as an attack
+	for i in one_round * 2:
+		view.tick(STEP)
+	assert_str(String(view._anim.current_animation)).is_equal(String(RUN))
 
 
 ## Every clip the model has that can play as an attack, a hit or a defeat, with the place that names it.
