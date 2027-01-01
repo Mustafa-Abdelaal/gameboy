@@ -65,6 +65,7 @@ var _toon_meshes: Array[MeshInstance3D] = []  # meshes wearing the skin's toon p
 var _phase_rim := Color.TRANSPARENT  # the edge glow of the boss phase it is in
 var _face: FacePlayer  # moves the face bones (blink, expressions); null when the skin has no face data
 var _swing_clip := ""  # the clip of the last attack: the face does not blink while it plays
+var _once_clip := ""  # the attack clip playing now that is saved as looping: tick() ends it after one round
 var _face_meshes: Array[MeshInstance3D] = []  # the toon meshes on a FACE surface: they get the head's direction (B16)
 var _head_bone := -1  # index of the preset's head bone in _skeleton, -1 when there is none
 var _overlay_base := Color(1, 1, 1, 0)  # the phase tint the hit flash fades back to
@@ -980,6 +981,7 @@ func _play_once(kind: StringName) -> void:
 func _play_clip(clip: StringName, kind: StringName = &"attack", then: StringName = &"") -> void:
 	_end_idle_variation()
 	_warp_keys = PackedVector2Array()  # any new clip plays at its own pace
+	_once_clip = ""  # play_attack() sets it again for its own clip
 	_readying = false
 	# No stop() here: in Godot 4.8 it switches the old clip off, and play() then has nothing to
 	# blend from, so every clip snapped in. play() clears the old queue by itself.
@@ -1143,6 +1145,7 @@ func play_attack(ultimate := false, move_id: StringName = &"", hit_index := 0, m
 		_face.on_moment(&"ultimate" if ultimate else &"attack")
 	var clip := _play_attack_clip(ultimate, move_id, hit_index, move)
 	_swing_clip = String(clip)
+	_once_clip = String(clip) if clip != &"" and _anim.get_animation(clip).loop_mode != Animation.LOOP_NONE else ""
 	_ultimate_clip = String(clip) if ultimate else ""
 	if ultimate:
 		_release_look()
@@ -1205,6 +1208,23 @@ func _end_clip_early() -> void:
 	var end := _skin.clip_end(playing)
 	if end <= 0.0 or _anim.current_animation_position < end:
 		return
+	_play_queued()
+
+
+## An attack clip saved as looping (Sonic's run) plays one round: just before this `step` would start it
+## over, what is queued behind it takes over. The shared clip keeps its loop mode, so a run stays a run.
+func _end_looping_attack(step: float) -> void:
+	if _once_clip == "":
+		return
+	if _anim.current_animation != _once_clip:
+		_once_clip = ""  # another clip replaced it
+	elif _anim.current_animation_position + step * _anim.get_playing_speed() >= _anim.current_animation_length:
+		_once_clip = ""
+		_play_queued()
+
+
+## The queued clips take over now. With nothing queued the playing clip stays.
+func _play_queued() -> void:
 	var rest := _anim.get_queue()
 	if rest.is_empty():
 		return  # nothing follows: the clip plays out
@@ -1567,6 +1587,7 @@ func tick(dt: float) -> void:
 		_queued_switch = false
 		_switch_started(true)  # the queued clip's first pose arrives in this advance (see below)
 	var clip_before := _anim.current_animation
+	_end_looping_attack(step)
 	if not _warp_keys.is_empty() and _anim.current_animation == _warp_clip:
 		_advance_warped(step)
 	else:
