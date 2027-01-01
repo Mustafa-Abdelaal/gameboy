@@ -10,10 +10,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/jolyne.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"jolyne_default"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.33, 0.42, 0.32, 0.34)
 display_name = "Jolyne (Default)"
 model_scene = ExtResource("m")
 tint_model = false
