@@ -24,6 +24,21 @@ anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"
 anim_defeat = &"custom/Defeat"
 anim_ultimate = &"stock/Stock_Sword_And_Shield_Casting"
+move_swing_sounds = {
+&"raiden_mei_basic": &"acheron_basic_swing",
+&"raiden_mei_light": &"acheron_basic_swing",
+&"raiden_mei_heavy": &"acheron_heavy_swing",
+&"raiden_mei_ultimate": &"acheron_ult_cast"
+}
+move_hit_sounds = {
+&"raiden_mei_basic": &"acheron_basic_hit",
+&"raiden_mei_light": &"acheron_basic_hit",
+&"raiden_mei_heavy": &"acheron_ult_hit",
+&"raiden_mei_ultimate": &"acheron_ult_hit"
+}
+hurt_sound = &"raiden_mei_vo_hurt"
+hurt_heavy_sound = &"raiden_mei_vo_hurt_heavy"
+defeat_sound = &"raiden_mei_vo_die"
 moment_voice_sounds = {
 &"battle_start": &"raiden_mei_vo_battle_start",
 &"battle_won": &"raiden_mei_vo_battle_won",
