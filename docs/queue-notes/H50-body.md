@@ -59,8 +59,9 @@ Before and after sheets of the first pass: `reports/morning/2026-12-31-day/train
 | Boots | partly: repainted dark brown, still the sneaker-like shape |
 | Hades' colours | done: black grip, steel and gold/orange trim (looks mostly gold under the warm cartoon lighting) |
 
-Still wrong besides the table: the former gloves are painted as skin but keep their seams and wrist straps, so the hands
-look like pale gloves.
+The former gloves and bare arms now use the skin material in `..._Body_LightMap_train.png` (written by
+`redress_train.py`), so they are shaded with the same colours as the face. Still wrong besides the table: they keep their
+seams and wrist straps, so they can still read as thin gloves.
 
 ## Building it again
 
