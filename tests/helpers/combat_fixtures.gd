@@ -131,6 +131,17 @@ static func with_follow_up(hero_data: CharacterData, triggers: Array, needed: in
 	return hero_data
 
 
+## Gives `hero` a counter of its own.
+static func with_counter(hero_data: CharacterData, triggers: Array, start := 0) -> CharacterData:
+	var counter := HeroCounter.new()
+	counter.id = StringName(hero_data.id + "_counter")
+	counter.display_name = String(counter.id)
+	counter.triggers.assign(triggers)
+	counter.points_start = start
+	hero_data.counter = counter
+	return hero_data
+
+
 ## An enemy with one 1.0x single-target attack.
 static func enemy(id: StringName, hp := 1000, atk := 100, def := 100, spd := 90) -> EnemyData:
 	var e := EnemyData.new()

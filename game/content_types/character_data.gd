@@ -45,6 +45,8 @@ extends Resource
 @export var support_skill: MoveData
 ## Attacks this hero makes by itself in the front row, when enough of their triggers happened. Not in all_moves(): there is no button for them.
 @export var follow_ups: Array[FollowUpAttack] = []
+## Optional. This hero's own pile of points, which its moves can spend (MoveData.counter_cost, empties_counter).
+@export var counter: HeroCounter
 ## The changed state (a TransformEffect switches to it, for the rest of the battle). While a hero has one,
 ## a slot above may be empty: it is locked until the change. An empty slot here keeps the one above.
 @export var changed_basic: MoveData
