@@ -3368,6 +3368,8 @@ func _open_pause() -> void:
 		AudioHub.get_hub(get_tree()).set_paused(true)
 		_pause_menu.step_back(hide_hud, _hud_was_visible.is_empty(), sim.party if sim != null else [],
 				WaveBanner.title(_entry.look, run) if run_state == null else "")
+		_pause_menu.decided = &"" if run_state != null or sim == null or not sim.is_over() \
+				else &"lost" if sim.outcome == BattleSim.Outcome.DEFEAT else &"won" if _is_last_fight() else &"wave"
 	_pause_menu.visible = true
 	get_tree().paused = true
 
@@ -3384,9 +3386,14 @@ func _close_pause() -> void:
 		(_replace_prompt.find_children("*", "Button", true, false)[0] as Button).grab_focus()
 
 
-## Pause menu, Give up: ends the run now and shows the end screen with the result so far.
+## Pause menu, Give up: ends the run now and shows the end screen with the result so far. A fight the sim
+## has already decided keeps its result: giving up during the ending never turns a win into a loss.
 func _give_up() -> void:
 	_close_pause()
+	if run_state == null and sim != null and sim.is_over():
+		if sim.outcome == BattleSim.Outcome.DEFEAT or _is_last_fight():
+			return  # the ending plays on, shows that result and counts it once
+		run.record_wave_result()  # a won wave counts; then give up as usual
 	_stop_move()
 	_set_fast(false)
 	_autoplaying = false

@@ -116,8 +116,17 @@ func _build() -> void:
 	_detail.name = "Detail"
 	_detail.custom_minimum_size = Vector2(0, _cfg.shop_detail_height)
 	var offers := _state.shop_offers()
-	for slot in offers.size():
-		row.add_child(_offer_card(slot, offers[slot]))
+	if _state.shop.all_taken():  # no free set left: one line stands where the cards were
+		var sold_out := _label("Sold out. Refresh for %d gold, or come back after the next fight." % _state.config.refresh_cost,
+				_cfg.body_font_size)
+		sold_out.name = "SoldOut"
+		sold_out.custom_minimum_size = Vector2(_cfg.shop_card_size.x * offers.size(), _cfg.shop_card_size.y)
+		sold_out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sold_out.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(sold_out)
+	else:
+		for slot in offers.size():
+			row.add_child(_offer_card(slot, offers[slot]))
 	_body.add_child(_detail)
 	for slot in offers.size():
 		if offers[slot] != null:

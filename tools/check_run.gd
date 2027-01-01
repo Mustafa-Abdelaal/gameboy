@@ -123,17 +123,17 @@ func _check_save(registry: ContentRegistry, problems: PackedStringArray) -> void
 	var d := RunState.from_dict(JSON.parse_string(JSON.stringify(c.to_dict())), registry)
 	if d == null or not d.is_open() or d.open_reward() != config.reward_gold:
 		problems.append("save: open reward node not restored")
-	# an old save format or a missing character id drops the save
+	# an old save format or one with no hero left is not loaded
 	var old := a.to_dict()
 	old["version"] = 1
 	if RunState.from_dict(old, registry) != null:
 		problems.append("save: an old-format save was not discarded")
 	var bad := a.to_dict()
-	for i in bad["board"].size():
-		if bad["board"][i] != null:
-			bad["board"][i]["id"] = "no_such_hero"
+	for hero: Variant in bad["board"] + bad["bench"]:
+		if hero != null:
+			hero["id"] = "no_such_hero"
 	if RunState.from_dict(bad, registry) != null:
-		problems.append("save: unknown id did not discard the save")
+		problems.append("save: a save with no known hero was loaded")
 	# file round trip in a temp path
 	SaveStore.path_override = "user://check_run_tmp.cfg"
 	SaveStore.save_run(a.to_dict())

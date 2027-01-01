@@ -443,6 +443,7 @@ pool_copies = 27
 shop_size = 5
 refresh_cost = 1
 free_refreshes_per_stop = 1
+free_weapon_refreshes_per_stop = 1
 sell_share = 1.0
 weight_rarity_1 = 90.0
 weight_rarity_3 = 10.0

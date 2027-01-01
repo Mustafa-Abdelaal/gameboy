@@ -74,6 +74,8 @@ var pool: CharacterPool
 var shop: CharacterShop
 ## Free new sets already given at this stop for buying every offer (a finished node starts the count again).
 var free_refreshes_used := 0
+## The same for the item shop's weapon sets.
+var free_weapon_refreshes_used := 0
 var team: RunTeam
 ## Player level of this run (it decides team_limit()), the XP gained towards the next one, and extra slots bought in item shops.
 var level := 1:
@@ -158,26 +160,40 @@ func to_dict() -> Dictionary:
 	var hero_dict := func(h: OwnedHero) -> Variant:
 		if h == null:
 			return null
-		return {"id": str(h.data.id), "rank": h.rank, "hp_share": h.hp_share, "weapon": h.weapon.to_dict() if h.weapon != null else null}
+		return {"id": str(h.data.id), "rank": h.rank, "hp_share": h.hp_share, "weapon": _weapon_dict(h.weapon) if h.weapon != null else null,
+				"name": h.data.display_name, "value": sell_value(h)}  # name and value: for when the hero leaves the game
 	return {
 		"version": SAVE_VERSION, "difficulty": str(difficulty.id), "seed": str(rng_seed), "rng_state": str(_rng.state),
 		"gold": gold, "current_node": current_node, "nodes_cleared": nodes_cleared,
 		"node_open": _node_open and current() != null and current().kind == RunNode.Kind.REWARD,
 		"pool": pool.to_dict(), "shop": shop.to_array(), "free_refreshes_used": free_refreshes_used,
+		"free_weapon_refreshes_used": free_weapon_refreshes_used,
 		"bench": team.bench.slots.map(hero_dict), "board": team.board.slots.map(hero_dict),
 		"level": level, "xp": xp, "bonus_team_slots": bonus_team_slots,
 		"rarity_boost": rarity_boost, "shop_here": _shop_here,
-		"weapon_bag": bag.items.map(func(w: OwnedWeapon) -> Dictionary: return w.to_dict()),
+		"weapon_bag": bag.items.map(_weapon_dict),
 		"weapon_shop": weapon_shop.to_array(), "weapon_rng_state": str(_weapon_rng.state),
 	}
 
 
+func _weapon_dict(weapon: OwnedWeapon) -> Dictionary:
+	var data := weapon.to_dict()
+	data["name"] = weapon.data.display_name
+	data["value"] = weapon_sell_value(weapon)
+	return data
+
+
 ## Why the last from_dict() returned null, in words for the player.
 static var load_error := ""
+## What from_dict() took out because it left the game: one line each, for the hub to show once.
+var load_notes := PackedStringArray()
+## While loading: name -> gold paid back for what was taken out.
+var _refunds: Dictionary = {}
 
 
-## Rebuilds a run from to_dict() data. Returns null when the data is damaged, from an older save
-## format (those are simply discarded) or names content that no longer exists. The caller drops the save.
+## Rebuilds a run from to_dict() data. Returns null (and sets load_error) when the data is damaged, from
+## another save format, or has no hero left. A hero or weapon that has left the game is taken out and
+## paid back at its sell value (see load_notes); the run goes on.
 static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	var config := registry.run_config()
 	var diff_id := StringName(str(data.get("difficulty", "")))
@@ -185,7 +201,8 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	if not _is_number(data.get("version", 0)):
 		return null
 	if int(data.get("version", 0)) != SAVE_VERSION:
-		load_error = "it is from a different version of the game"
+		var older := int(data.get("version", 0)) < SAVE_VERSION
+		load_error = "it was made by %s version of the game" % ("an older" if older else "a newer")
 		return null
 	if config.difficulty(diff_id) == null:
 		load_error = "its run length is no longer in the game"
@@ -200,28 +217,29 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	var board_data: Array = (data.get("board", []) as Array).duplicate()
 	while board_data.size() < run.team.board.slots.size():  # saved with a shorter back row: the support slots stay last
 		board_data.insert(maxi(board_data.size() - config.support_size, 0), null)
-	if not run._load_heroes(run.team.bench.slots, data.get("bench", []), registry):
-		return null
-	if not run._load_heroes(run.team.board.slots, board_data, registry):
-		return null
-	if run.team.all_heroes().is_empty():
-		return null
-	if not run.pool.load_dict(data.get("pool", {})) or not run.shop.load_array(data.get("shop", []), registry):
-		load_error = "it names a hero that is no longer in the game"
-		return null
-	if not run.weapon_shop.load_array(data.get("weapon_shop", []), registry):
-		load_error = "it names a weapon that is no longer in the game"
-		return null
 	run.bag.items.clear()
-	for entry in data.get("weapon_bag", []):
+	for entry: Variant in data.get("weapon_bag", []):
 		var w := run._load_weapon(entry, registry)
-		if w == null:
-			return null
-		run.bag.add(w)
+		if w != null:
+			run.bag.add(w)
+	run._load_heroes(run.team.bench.slots, data.get("bench", []), registry)
+	var lost_front := run._load_heroes(run.team.board.slots, board_data, registry)
+	if run.team.all_heroes().is_empty():
+		if not run._refunds.is_empty():
+			load_error = "none of its heroes are in the game any more"
+		return null
+	run.pool.load_dict(data.get("pool", {}))
+	run.shop.load_array(data.get("shop", []), registry)
+	run.weapon_shop.load_array(data.get("weapon_shop", []), registry)
 	run.bonus_team_slots = int(data.get("bonus_team_slots", 0))
 	run.level = int(data.get("level", run._level_for(run.team.board.heroes().size())))  # saves from before levels have none
 	run.xp = int(data.get("xp", 0))
 	run.gold = int(data.get("gold", 0))
+	for who: String in run._refunds:
+		run.gold += run._refunds[who]
+		run.load_notes.append("%s is no longer in the game; you got %d gold back." % [who, run._refunds[who]])
+	if lost_front:
+		run._fill_front()
 	run.current_node = int(data.get("current_node", -1))
 	if run.current_node >= run.map.nodes.size():
 		return null
@@ -229,6 +247,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	run._node_open = bool(data.get("node_open", false))
 	run.rarity_boost = float(data.get("rarity_boost", 0.0))
 	run.free_refreshes_used = int(data.get("free_refreshes_used", 0))  # saves from before the limit have none
+	run.free_weapon_refreshes_used = int(data.get("free_weapon_refreshes_used", 0))
 	run._shop_here = bool(data.get("shop_here", false))
 	run._rng.state = int(str(data["rng_state"]))
 	run._weapon_rng.state = int(str(data["weapon_rng_state"]))
@@ -238,7 +257,7 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 ## False when a saved value is the wrong kind (a number where a hero should be, text for a list), which
 ## would raise a script error further down. A missing key is fine here.
 static func _kinds_ok(data: Dictionary) -> bool:
-	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost", "free_refreshes_used"]:
+	for key: String in ["gold", "current_node", "nodes_cleared", "bonus_team_slots", "level", "xp", "rarity_boost", "free_refreshes_used", "free_weapon_refreshes_used"]:
 		if not _is_number(data.get(key, 0)):
 			return false
 	for key: String in ["node_open", "shop_here"]:
@@ -254,46 +273,84 @@ static func _kinds_ok(data: Dictionary) -> bool:
 	for h: Variant in (data.get("board", []) as Array) + (data.get("bench", []) as Array):
 		if h == null:
 			continue
-		if not h is Dictionary or not _is_number(h.get("rank", 1)) or not _is_number(h.get("hp_share", 1.0)):
+		if not h is Dictionary or not _is_number(h.get("rank", 1)) or not _is_number(h.get("hp_share", 1.0)) or not _is_number(h.get("value", 0)):
 			return false
 		if h.get("weapon") != null:
 			weapons.append(h["weapon"])
-	return weapons.all(func(w: Variant) -> bool: return w is Dictionary and _is_number(w.get("rank", 1)))
+	return weapons.all(func(w: Variant) -> bool:
+		return w is Dictionary and _is_number(w.get("rank", 1)) and _is_number(w.get("value", 0)))
 
 
 static func _is_number(value: Variant) -> bool:
 	return value is int or value is float
 
 
-## A weapon copy from its saved dictionary, or null when it is damaged or the weapon no longer exists.
-func _load_weapon(entry: Variant, registry: ContentRegistry) -> OwnedWeapon:
-	if not (entry is Dictionary):
-		return null
+## A hero the run can still hold: in the game, with a run row, and not hidden from the menus.
+static func hero_available(run_config: RunConfig, character: CharacterData) -> bool:
+	return character != null and run_config.row_for(character.id) != null and RosterGrid.is_finished(character)
+
+
+## A weapon copy from its saved dictionary. Null, and paid back, when the weapon has left the game.
+func _load_weapon(entry: Dictionary, registry: ContentRegistry) -> OwnedWeapon:
 	var weapon_data := registry.weapon(StringName(str(entry.get("id", ""))))
-	if weapon_data == null or config.weapon_for(weapon_data.id) == null:
-		load_error = "it names a weapon that is no longer in the game"
-		return null
-	return OwnedWeapon.make(weapon_data, clampi(int(entry.get("rank", 1)), 1, config.weapon_max_rank))
+	var rank := clampi(int(entry.get("rank", 1)), 1, config.weapon_max_rank)
+	if weapon_data != null and config.weapon_for(weapon_data.id) != null:
+		return OwnedWeapon.make(weapon_data, rank)
+	# gone: the value saved with it, else (older saves) the cheapest rarity's price
+	var fallback := _sale(config.weapon_price(weapon_data.rarity if weapon_data != null else 1), config.weapon_merge_copies, rank)
+	_refund(entry, weapon_data.display_name if weapon_data != null else "", int(entry.get("value", fallback)))
+	return null
 
 
+## Fills `slots` from their saved entries. Returns true when a hero who stood in a front-row index was
+## taken out (only meaningful for the board). A lost hero's weapon goes to the bag.
 func _load_heroes(slots: Array[OwnedHero], entries: Array, registry: ContentRegistry) -> bool:
+	var lost_front := false
 	for i in slots.size():
 		slots[i] = null
 		if i >= entries.size() or entries[i] == null:
 			continue
 		var h: Dictionary = entries[i]
 		var character := registry.character(StringName(str(h.get("id", ""))))
-		if character == null or config.row_for(character.id) == null:
-			load_error = "it names a hero that is no longer in the game"
-			return false
-		var hero := OwnedHero.make(character, clampi(int(h.get("rank", 1)), 1, config.max_rank))
-		hero.hp_share = clampf(float(h.get("hp_share", 1.0)), 0.0, 1.0)
-		if h.get("weapon") != null:
-			hero.weapon = _load_weapon(h["weapon"], registry)
-			if hero.weapon == null:
-				return false
-		slots[i] = hero
-	return true
+		var rank := clampi(int(h.get("rank", 1)), 1, config.max_rank)
+		var weapon := _load_weapon(h["weapon"], registry) if h.get("weapon") != null else null
+		if hero_available(config, character):
+			var hero := OwnedHero.make(character, rank)
+			hero.hp_share = clampf(float(h.get("hp_share", 1.0)), 0.0, 1.0)
+			hero.weapon = weapon
+			slots[i] = hero
+			continue
+		var value: int
+		if character != null and config.row_for(character.id) != null:
+			value = sell_value(OwnedHero.make(character, rank))
+		else:  # gone: the value saved with him, else (older saves) the cheapest hero's price
+			var prices := config.characters.map(func(row: RunCharacterRow) -> int: return row.price)
+			value = int(h.get("value", _sale(prices.min(), config.merge_copies, rank)))
+		_refund(h, character.display_name if character != null else "", value)
+		if weapon != null:
+			bag.add(weapon)
+		lost_front = lost_front or i < config.front_size
+	return lost_front
+
+
+## Notes `value` gold owed for a saved hero or weapon that has left the game.
+func _refund(entry: Dictionary, known_name: String, value: int) -> void:
+	var who := known_name
+	if who.is_empty():
+		who = str(entry.get("name", str(entry.get("id", "")).capitalize()))
+	_refunds[who] = int(_refunds.get(who, 0)) + maxi(value, 0)
+
+
+## After a loss emptied the front row: the first back-row, support or bench hero steps forward.
+func _fill_front() -> void:
+	if not lineup_front().is_empty():
+		return
+	for i in range(config.front_size, team.board.slots.size()):
+		if team.move(RunTeam.Place.BOARD, i, RunTeam.Place.BOARD, 0):
+			return
+	for i in team.bench.slots.size():
+		if team.move(RunTeam.Place.BENCH, i, RunTeam.Place.BOARD, 0):
+			return
 
 
 # --- nodes -------------------------------------------------------------------------------
@@ -348,6 +405,7 @@ func finish_node() -> void:
 	nodes_cleared += 1
 	shop.refresh(pool, _rng, rarity_boost)  # free new offers after every node
 	free_refreshes_used = 0
+	free_weapon_refreshes_used = 0
 
 
 ## The open reward node: pays reward_gold, adds rarity_3_boost to rarity_boost (capped; lasts the rest of
@@ -535,7 +593,12 @@ func buy_bonus_slot() -> bool:
 ## What selling a hero pays: config.sell_share of the price of one copy times the base copies inside it (merge_copies
 ## to the power rank - 1: rank 2 = 3 copies, rank 3 = 9, rank 4 = 27).
 func sell_value(hero: OwnedHero) -> int:
-	return roundi(maxi(config.row_for(hero.data.id).price, 1) * pow(config.merge_copies, hero.rank - 1) * config.sell_share)
+	return _sale(config.row_for(hero.data.id).price, config.merge_copies, hero.rank)
+
+
+## sell_share of one copy's price times the base copies in a copy of `rank`.
+func _sale(price: int, copies: int, rank: int) -> int:
+	return roundi(maxi(price, 1) * pow(copies, rank - 1) * config.sell_share)
 
 
 ## Sells the hero in a bench or board slot for sell_value. Its base copies go back to the pool (the shop's stock).
@@ -630,7 +693,8 @@ func can_buy_weapon_offer(slot: int) -> bool:
 	return can_afford(weapon_offer_price(slot)) and not bag.is_full()
 
 
-## Buys the offer into the bag (merging if it completes a group). When that was the last offer the shop refreshes for free.
+## Buys the offer into the bag (merging if it completes a group). When that was the last offer the shop refreshes for free,
+## at most config.free_weapon_refreshes_per_stop times a stop; after that the slots stay empty until a paid refresh.
 func buy_weapon_offer(slot: int) -> bool:
 	if not can_buy_weapon_offer(slot):
 		return false
@@ -638,7 +702,8 @@ func buy_weapon_offer(slot: int) -> bool:
 	var weapon := weapon_shop.take(slot)
 	gold -= price
 	_add_weapon(OwnedWeapon.make(weapon))
-	if weapon_shop.all_taken():
+	if weapon_shop.all_taken() and free_weapon_refreshes_used < config.free_weapon_refreshes_per_stop:
+		free_weapon_refreshes_used += 1
 		weapon_shop.refresh(config, _weapon_rng, rarity_boost)
 	return true
 
@@ -658,7 +723,7 @@ func refresh_weapon_shop() -> bool:
 
 ## What selling a weapon pays: config.sell_share of the price of one copy times the base copies in it (same rule as heroes).
 func weapon_sell_value(weapon: OwnedWeapon) -> int:
-	return roundi(maxi(config.weapon_price(weapon.data.rarity), 1) * pow(config.weapon_merge_copies, weapon.rank - 1) * config.sell_share)
+	return _sale(config.weapon_price(weapon.data.rarity), config.weapon_merge_copies, weapon.rank)
 
 
 ## Sells the bag weapon at bag_index. False when there is none.
