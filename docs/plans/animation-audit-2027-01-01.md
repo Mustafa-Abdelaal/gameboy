@@ -86,7 +86,7 @@ Ten outfits play the same clips as their hero: Mash's three, Mydei's midnight lo
 - **Gintoki's defeat and win are the shared simple recipes.**
 - **Kurama has only a waiting clip.** No attacks, hit, fall or win. He is hidden.
 - **Eleven heroes use one clip for a small hit and a big hit:** Hashirama, Minato, Shisui, DIO, Giorno, Jiraiya, Jolyne, Joseph, Josuke, Naruto and Sonic. So do Kiana and Raiden Mei, which makes thirteen.
-- No move points to a clip that is missing from its library (Kurama's model was not checked).
+- No move points to a clip that is missing from the shared clip files. A script checked 62 of the 65 outfit files. The other three are Kurama and the time eater, whose clips sit inside their models, and Midnight Mydei, who reuses default Mydei.
 
 The roster page still says Archer's basic and light share a clip. That is out of date: they are two clips now.
 
@@ -258,7 +258,7 @@ The order is what a player would notice most for the time spent. Sizes are rough
 - **Real moves for Raiden Mei, Kiana and Kenshiro are on hold,** because the owner stopped that row (`H40` in `docs/queue.md`) on 31 December. His newest words say animations come first, so I think it can restart. The coordinator should confirm.
 - **His order of heroes still counts.** Raiden Mei and Kiana are "wanted". Kenshiro, Mash, Gintoki, Sonic and Alice are only "sure", and come after.
 
-Every job ends the same way: the quick data check (`tools/check_content_fast.py`), `tests/unit/battle/test_attack_clips_end.gd`, and a strip of stills of the move (`tools/anim/move_strip.sh`). Films go one at a time.
+Every job ends the same way: the quick data check (`tools/check_content_fast.py`), `tests/unit/battle/test_attack_clips_end.gd`, and a strip of stills of the move (`tools/move_strip.sh`). Films go one at a time.
 
 ### Session one: the gaps a player sees at once
 
