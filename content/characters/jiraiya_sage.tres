@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/jiraiya_sage_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/jiraiya_sage_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/jiraiya_sage_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/jiraiya_sage_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/jiraiya_sage_ultimate.tres" id="ultimate"]
+[ext_resource type="Resource" path="res://content/moves/jiraiya_sage_support.tres" id="support"]
+
+[resource]
+script = ExtResource("script")
+id = &"jiraiya_sage"
+elements = Array[StringName]([&"fire", &"earth"])
+combat_class = &"caster"
+combat_type = &"magical"
+tags = Array[StringName]([&"ninja"])
+pending_roster = true
+display_name = "Jiraiya (Sage Mode)"
+description = "The Toad Sage, one of the three Legendary Sannin, with the two great toads of Mount Myoboku on his shoulders."
+weapon_class = &"catalyst"
+max_hp = 900
+attack = 150
+defense = 55
+speed = 98
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+support_skill = ExtResource("support")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

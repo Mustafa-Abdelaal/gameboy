@@ -1,0 +1,170 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-31 16:14:52",
+      "seconds": 9.8,
+      "outputs": [
+        "pipeline/shisui/work/inspect.json",
+        "pipeline/shisui/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/shisui/source/shisui.glb",
+        "verdict already_rigged; 208 bones, height 1.38 m; textures: 2",
+        "warning: 4 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 3 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.76 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/shisui/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-31 16:14:52",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/shisui/work/shisui_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/shisui/bonemap.json",
+        "208 bones, 13 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2026-12-31 16:14:58",
+      "seconds": 6.5,
+      "outputs": [
+        "content/presentation/toon/shisui_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh shisui compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2026-12-31 16:16:19",
+      "seconds": 81.2,
+      "outputs": [
+        "assets/characters/shisui/shisui.glb",
+        "assets/characters/shisui/shisui_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2026-12-31 16:16:20",
+      "seconds": 0.0,
+      "outputs": [],
+      "notes": [
+        "13 of 13 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2026-12-31 16:17:07",
+      "seconds": 47.2,
+      "outputs": [
+        "content/skins/shisui_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "stock": {
+      "status": "done",
+      "at": "2026-12-31 16:29:24",
+      "seconds": 737.6,
+      "outputs": [
+        "assets/characters/shisui/shisui_stock.res"
+      ],
+      "notes": [
+        "stock clips built into the 'stock' library"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2026-12-31 16:29:39",
+      "seconds": 15.2,
+      "outputs": [
+        "content/body_profiles/shisui.tres"
+      ],
+      "notes": [
+        "body profile written: | shisui | 1.639 | 0.864 | 0.864 | 0.107 | 0.770 | 0.535 | 0.166 | 0.336 | 0.212 | 0.597 | 0.178 | broad |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2026-12-31 16:29:54",
+      "seconds": 14.8,
+      "outputs": [],
+      "notes": [
+        "no hair, skirt, cape or ribbon bones found by name among 208 bones: no cloth physics (a known gap for models whose bones are numbered like OPTION_12)"
+      ]
+    },
+    "moves": {
+      "status": "done",
+      "at": "2026-12-31 16:38:28",
+      "seconds": 513.8,
+      "outputs": [
+        "content/skins/shisui_default.tres",
+        "assets/characters/shisui/shisui_imported.res"
+      ],
+      "notes": [
+        "weapon kind none, move set 'brawler_basic,ultimate=mydei_ultimate' written to content/skins/shisui_default.tres",
+        "Notes:",
+        "- 12 moves were made for standard bodies and are not looked at on broad yet (mydei_idle, mydei_basic, mydei_light, ...); run the motion meter and look at a strip"
+      ]
+    },
+    "marks": {
+      "status": "done",
+      "at": "2026-12-31 17:04:42",
+      "seconds": 89.2,
+      "outputs": [
+        "content/clip_marks/shisui.tres"
+      ],
+      "notes": [
+        "basic (Basic): 1 marks at 0.200",
+        "light (Light): 2 marks at 1.067, 1.533",
+        "heavy (Heavy): 3 marks at 0.050, 0.517, 0.767",
+        "ultimate (Ultimate): 2 marks at 0.367, 1.517",
+        "no clip for the assist move: no marks"
+      ]
+    },
+    "data": {
+      "status": "done",
+      "at": "2026-12-31 16:39:27",
+      "seconds": 0.0,
+      "outputs": [
+        "content/characters/shisui.tres"
+      ],
+      "notes": [
+        "content/characters/shisui.tres exists and was not made by this command: left alone"
+      ]
+    },
+    "check": {
+      "status": "done",
+      "at": "2026-12-31 16:49:05",
+      "seconds": 577.8,
+      "outputs": [
+        "pipeline/shisui/work/character_report.md",
+        "pipeline/shisui/work/sheets/basic.png",
+        "pipeline/shisui/work/sheets/heavy.png",
+        "pipeline/shisui/work/sheets/ultimate.png"
+      ],
+      "notes": [
+        "ready check: 0 FAIL, 2 WARN, 4 PASS",
+        "motion meter: basic FAULTS (1 of 5 measures faulted); heavy FAULTS (1 of 5 measures faulted); ultimate FAULTS (2 of 5 measures faulted)",
+        "board row: ? ? ? ? ? ? ? ? - ? T..... 38 38 unused clip(s)",
+        "report: pipeline/shisui/work/character_report.md"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/shisui/source/shisui.glb",
+    "marks_file": "content/clip_marks/shisui.tres"
+  }
+}

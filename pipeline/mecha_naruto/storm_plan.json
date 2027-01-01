@@ -1,0 +1,53 @@
+{
+ "dir": "/home/mustafa/.cache/gameboy-storm-h13/mecha/files",
+ "model": "mnr4bod1.xfbin",
+ "anims": [
+  "mnr4bod1l.xfbin",
+  "mnr4bod1c.xfbin",
+  "mnr4bod1s.xfbin",
+  "mnr4skl1.xfbin",
+  "mnr4skl2.xfbin",
+  "mnr4spl1.xfbin"
+ ],
+ "list": "/home/mustafa/gameboy-work/helper-13/docs/pipeline/storm-clips-mecha_naruto.tsv",
+ "stills": "/home/mustafa/.cache/gameboy-storm-h13/mecha/stills",
+ "out": "/home/mustafa/gameboy-work/helper-13/pipeline/mecha_naruto/source/mecha_naruto.glb",
+ "clips": {
+  "idle": [
+   "mnr4nut0"
+  ],
+  "basic": [
+   "mnr4cmb00"
+  ],
+  "light": [
+   "mnr4cmb01"
+  ],
+  "heavy": [
+   "mnr4skl1_s",
+   "mnr4skl1_n"
+  ],
+  "ultimate": [
+   "mnr4cmb11"
+  ],
+  "hit": [
+   "mnr4ght1"
+  ],
+  "stagger": [
+   "mnr4ght1"
+  ],
+  "victory": [
+   "mnr4win10"
+  ]
+ },
+ "drop": [
+  "hatigane_l",
+  "hatigane_s",
+  "log01",
+  "bulb01",
+  "gear01",
+  "screw01"
+ ],
+ "pictures": {
+  "mnr4hatigane_frame": "mnr4body2_0"
+ }
+}
