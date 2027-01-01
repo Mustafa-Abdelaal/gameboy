@@ -1,5 +1,7 @@
 # Roster: every hero, how far along, and how hard
 
+States checked against the game's data on 1 January 2027 at 13:38.
+
 > **Read this first.** One row per hero, with where it stands and how much work is left.
 > Mark the last column: `W` = want it built, `S` = "yeah sure" (only after every `W` is done), `X` = don't want.
 > Already filled in from what you said: Train Heartnet `W`, Kushina `X`. Written 31 December 2026, about 21:00.
@@ -20,13 +22,14 @@ For heroes already in the game, the label says what they are built on, so how ha
 - **Animation** (or **clip**): one saved movement, such as a punch. **Own** clips come from that hero's own game.
 - **Kit:** the hero's moves and their numbers. The four main moves are basic, light, heavy and ultimate (the big one).
 - **Skin:** a different look for the same hero.
+- **In the run:** the run (the main mode, a map of fights with a shop) can offer this hero. **Hidden:** the hero's files are in the game but the game does not offer it yet (Silver Wolf and Train are a partial exception, explained under the hidden table).
 - **Effects:** the flashes, trails and bursts drawn on top of a move.
 - **Camera:** written directions for how the view moves during a move.
 - **Import:** turning a game's files into something our game can load.
 
-The old stand-in heroes (ashbrand, brann, dax, garrow, liora, mora, orrin, tamsin, vexa, zephyra) are being removed and are not listed.
+The old stand-in heroes (ashbrand, brann, dax, garrow, liora, mora, orrin, tamsin, vexa, zephyra) have been removed and are not listed.
 
-## In the game already
+## In the game and in the run
 
 The four you picked for polish are Welt, Madara, Archer and Alice.
 
@@ -34,48 +37,60 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Welt | HSR | 4 moves, voice, camera; polish hero | Model, own clips, cane, voice | Ready-made | Light attack text promises bounces that don't happen | W |
+| Welt | HSR | 4 moves, voice, camera; polish hero | Model, own clips, cane, voice | Ready-made | none known (the light attack's text now matches what it does) | W |
 | Archer | HSR (Fate crossover) | 4 moves, voice, camera; polish hero | Model, own clips, bow, voice | Ready-made | Basic and light share one clip | W |
 | Saber | HSR (Fate crossover) | 4 moves, voice; basic has no camera | Model, own clips, sword, voice | Ready-made | Light is one hit | W |
 | Mydei | HSR | 4 moves, voice, camera | Model, own clips, voice | Ready-made | Takes too much damage (fix under way) | W |
-| Phainon | HSR | 4 moves, voice; camera on 2 | Model, own clips, weapon, voice | Ready-made | No move sounds; developer notes as move text | W |
-| Gilgamesh | HSR (Fate crossover) | 4 moves, voice; camera on 1 | Model, own clips, weapon, voice | Ready-made | No move sounds; stand-in move names | W |
-| Acheron | HSR | Real kit in; no icon, voice or sounds | Model, own clips, weapon; no voice yet | Ready-made | Body parts bend or turn too far in some moves | W |
-| Kafka | HSR | Real kit in; no icon, voice or sounds | Model, own clips, weapon; no voice yet | Ready-made | Same; her damage shows before the big slash | W |
-| Himeko | HSR | Joined tonight; hit times being fixed; no voice | Model, own clips; her big cannon left out; no voice yet | Ready-made | Damage numbers out of time with some hits | W |
+| Phainon | HSR | 4 moves, voice, move sounds; camera on 2 | Model, own clips, weapon, voice, move sounds | Ready-made | none known | W |
+| Gilgamesh | HSR (Fate crossover) | 4 moves, voice, move sounds; camera on 1 | Model, own clips, weapon, voice, move sounds | Ready-made | none known | W |
+| Acheron | HSR | Real kit, icon, voice and move sounds in | Model, own clips, weapon, voice, sounds | Ready-made | Some animations turn joints too fast or too far, so the ready check (our automatic movement test) still fails | W |
+| Kafka | HSR | Real kit, voice and move sounds in | Model, own clips, weapon, voice, sounds | Ready-made | Body parts bend or turn too far in some moves; her damage shows before the big slash (not re-checked) | W |
+| Himeko | HSR | Real kit, voice and move sounds in | Model, own clips, voice, sounds; her big cannon left out | Ready-made | Light (4.75 s) and heavy (4 s, with a 3 s held pose) are slow; the ultimate's second strike is cut off | W |
+| Jingliu | Honkai: Star Rail | In the game and in the run, with voice | Model, own clips, voice, move sounds | Ready-made | none known (not watched for this check) |  |
 
 ### Other games and series
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Naruto (The Last) | Naruto Storm | Plays his own moves; no voice, sounds or camera | Model, own clips, icon | Ready-made | Reads as one flat orange shape | W/S (I don't really like his "The Last" look but I really love his shippuden EOS look which is basically him at the beginning of his final fight with Sasuke before losing the arm) |
-| Kurama | Naruto | Body and voice lines in; no moves yet (on hold) | Model, voice cuts; no move clips | Stitching | Every move must be built by hand | W |
 | Madara | Naruto | 4 moves, voice, camera; polish hero | Model, fan weapon, voice; hand-built and borrowed moves, some from a mod pack | Stitching | Light attack's fire not checked against the body | W |
-| Jotaro | JoJo | 4 moves and his Stand; voice on ultimate only | Model, Stand, hand-made moves. Real JoJo clips and costumes downloaded, not used | Some fitting | New clips not tried on his skeleton | W |
+| Shisui | Naruto Storm | In the game and in the run; no voice or sounds | Model, own clips | Ready-made | 3 body-motion warnings from the game's own clips (not re-checked); no voice or sounds |  |
+| Minato (Edo Tensei) | Naruto Storm | In the game and in the run; no voice or sounds | Model, own clips | Ready-made | No Rasengan ball or chakra effects; looks pale in his orange ultimate; partly leaves the left edge; ready check (our automatic movement test) fails | W |
+| Hashirama | Naruto Storm | In the game and in the run; no voice or sounds | Model, own clips | Ready-made | No wood effects; no voice or sounds; pale eyes; leaps almost out of view once | W |
+| Jotaro | JoJo | 4 moves and his Stand; voice | Model, Stand, real JoJo clips on idle and all four moves, black uniform as default look, voice, hit sounds | Some fitting | none known (not watched for this check) | W |
 | Alice | Genshin Impact | 4 moves, voice, camera; polish hero | Model, hand-made moves, voice | Stitching | Every new move is made by hand | S |
 | Mash | Fate/Grand Order | 4 moves, voice, camera, 4 skins | Model, shield, voice; hand-made and borrowed moves | Stitching | Never draws enemy attacks to herself | S |
 | Shirou | Fate | All moves, voice on ultimate, camera | Model, hand-made and borrowed moves, voice | Stitching | Basic and light have no spoken line | W |
 | Gintoki | Gintama | 4 moves, voice, camera | Model, voice; moves built from HSR clips | Stitching | No move sounds of his own; no assist or support skill | S |
 | Kiana | Honkai Impact | 4 very simple moves; no camera | Model, 3 looks, some voice; simple script-made moves | Stitching | Every move is a placeholder | W |
-| Raiden Mei | Honkai Impact | 1 of 4 moves is hers; no camera | Model, 3 looks, voice; free stock clips | Stitching | Better moves half done, not in the game | W |
-| Sonic | Sonic | Playable with 4 skins; moves are stand-ins | Model, recordings (not connected); no own moves | Stitching | Ultimate is weak; you set him to low priority | S |
+| Raiden Mei | Honkai Impact | 1 of 4 moves is hers; no camera; voice on heavy and ultimate | Model, 3 looks, voice, move sounds borrowed from Acheron; free stock clips | Stitching | Better moves half done, not in the game | W |
+| Sonic | Sonic | Playable with 4 skins; moves are stand-ins | Model, recordings (connected); no own moves | Stitching | Ultimate is weak; you set him to low priority | S |
 | Kenshiro | Fist of the North Star | Playable with borrowed moves; no voice or camera | Model, a better one downloaded; voice picked, not in | Stitching | Borrowed moves look wrong in places (joints, floor) | S |
+
+## In the game but hidden
+
+Silver Wolf and Train are kept out of the run, but the team-select screen still offers them.
+
+| Hero | From | Where it stands | What we have | Readiness | Still missing before it can be shown | Your mark |
+|---|---|---|---|---|---|---|
+| Naruto (The Last) | Naruto Storm | Hidden; plays his own moves | Model, own clips, icon | Ready-made | Voice, sounds, camera and a place in the run's shop; the Shippuden-end look you want is not in our files, so it needs a download from you (`H59`) | W/S (I don't really like his "The Last" look but I really love his shippuden EOS look which is basically him at the beginning of his final fight with Sasuke before losing the arm) |
+| Naruto (Hokage), a skin for Naruto | Naruto Storm | In, as a second look for the hidden Naruto | Model, own clips | Ready-made | Shows when Naruto does; one ultimate picture has him off screen |  |
+| Kurama | Naruto | Hidden; body, four written moves, voice and move sounds in | Model, standing pose, voice cuts, sounds; no attack movements | Stitching | Movements for his four attacks (his skin names only a standing pose) | W |
+| Jiraiya (Sage Mode) | Naruto Storm | Hidden; built, with head picture | Model, own clips | Ready-made | A place in the run's shop and a passing ready check (two clips bend joints too far); no voice or sounds (`H21d`) |  |
+| Josuke with Crazy Diamond | JoJo | Hidden; built, with portrait | Model, Stand, own clips | Some fitting | His ultimate fails the movement check (foot sinks, hand too fast); no voice or sounds; his defeat clip is borrowed from Mydei (`H51`) |  |
+| Jolyne with Stone Free | JoJo | Hidden; all four moves built | Model, Stand, own clips | Some fitting | A patch in her blonde fringe, sounds, and some hit times set by hand (`H52`) | W |
+| DIO with The World | JoJo | Hidden; built | Model, Stand, own clips | Some fitting | No road roller or knives, the Stand's punch does not read clearly from behind, no voice or sounds, and the ready check fails (`H53`) | W |
+| Giorno with Gold Experience | JoJo | Hidden; built, never watched | Model, Stand, own clips | Some fitting | Voice, sounds, the Requiem model and the animals he creates; his ultimate uses a simple one-turn stun for now (`H53`) | S |
+| Joseph (young) | JoJo | Hidden; built, never watched | Model, own clips; he has no Stand | Some fitting | Clackers, tommy gun, scarf and hair movement, sounds, and a check of a possible jump where two clips join in the ultimate (`H53`) | S |
+| Silver Wolf | HSR | Hidden; built on stand-in rules | Model, own clips, portrait | Ready-made | A place in the run's shop; her heavy gun points sideways, her ultimate is only a standing pose, no voice or sounds (`H2`) | W |
+| Train Heartnet, with Boothill as his skin | Black Cat (body and moves from HSR) | Hidden; wears Boothill's body by default | Boothill's kit and clips, his gun Hades, and a second look (a redressed HSR body in a blue jacket) that is not the default | From scratch | Your choice of default look, spiky hair, a gun that shows properly, voice, sounds and a place in the run's shop (`H50`) | W |
+
+- Train Heartnet: no ready 3D model of him was found online, so his body is made from the closest model we have. Boothill's whole kit and animations become his (`H50`).
 
 ## Being built now
 
-### Tonight
-
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Jingliu | Honkai: Star Rail | Kit written, import being finished | Model and own clips exported; no voice yet | Ready-made | none known |  |
-| Shisui | Naruto Storm | Finished, joins next | Model, own clips | Ready-made | 3 body-motion warnings from the game's own clips |  |
-| Jiraiya (Sage Mode) | Naruto Storm | Being built | Model, own clips | Ready-made | none known |  |
-| Mecha-Naruto | Naruto Storm | Being built | Model, own clips | Ready-made | none known |  |
-| Naruto (Hokage), a skin for Naruto | Naruto Storm | Being built | Model, own clips | Ready-made | none known |  |
-| Josuke with Crazy Diamond | JoJo | Being built (first JoJo test) | Model, Stand, own clips | Some fitting | Our converter has never read JoJo files |  |
-| Train Heartnet, with Boothill as his skin | Black Cat (body and moves from HSR) | Being built on Boothill's kit | His gun Hades; Boothill's model and clips exportable; no Train model | From scratch | Body must be made from another model | W |
-
-- Train Heartnet: no ready 3D model of him was found online, so his body is made from the closest model we have. Boothill's whole kit and animations become his (`H50`).
+| Mecha-Naruto | Naruto Storm | Half done and stopped: model and move plan only, not in the game | Model, own clips | Ready-made | Moves and everything after them (`H21e`) |  |
 
 ## Files are here, not started
 
@@ -85,52 +100,32 @@ The four you picked for polish are Welt, Madara, Archer and Alice.
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Minato (Edo Tensei) | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known | W |
-| Hashirama | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known | W |
-| Iruka | Naruto Storm | Next in line; prepared | Model, own clips | Ready-made | none known | X |
 | Sasuke | Naruto Storm | Not started | Pack holds his punch-chain clips and settings only; no body file. A free mod pack with him was found online, not downloaded | From scratch | No body model (`bod1`, the pack's body file, is missing) | W |
-| Rin | Naruto Storm | Not started | Own clips; seems to have no body | not checked | Body may be missing from the pack | X |
-| Kushina | Naruto Storm | Skipped | Combo clips; no body model | From scratch | No body model | X |
-| Tobirama | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
-| Hiruzen | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
 | Tsunade | Naruto Storm | Not started | Pack holds only settings and a small sound list; no body, no clips. A free mod pack with her was found online, not downloaded | From scratch | No body model | S |
 | Kakashi (teen) | Naruto Storm | Not started | Pack holds only settings and a small sound list; no body, no clips. A free mod pack with a Kakashi was found online (teen or adult not checked) | From scratch | No body model | S |
-| Kurenai | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
 | Hanabi | Naruto Storm | Not started | Pack holds only settings files; no body, no clips | From scratch | No body model | S |
-| Danzo | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
-| Konohamaru | Naruto Storm | Not started | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
 | Obito (teen) | Naruto Storm | Not started | Pack holds only settings and a small sound list; no body, no clips. A free mod pack with an Obito was found online (teen or adult not checked) | From scratch | No body model | S |
 
 ### Honkai: Star Rail
 
 | Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
 |---|---|---|---|---|---|---|
-| Blade | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit needs new battle rules | S |
-| Silver Wolf | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit needs new battle rules | W |
+| Blade | HSR | Exported, waiting for a free place | Model and own clips exported | Ready-made | Full kit still needs rules: paying health, a changed state for a few turns, hitting neighbours | S |
 | Blade, second version | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | S |
 | Silver Wolf, second version | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Anaxa | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Anaxa | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Full kit still needs rules: adding a weakness, hits that bounce | W |
 | Black Swan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | S |
-| Bronya | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Cyrene | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
+| Bronya | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Full kit still needs rules: an ally acting again at once, stronger critical hits (the damage boost is built) | W |
+| Cyrene | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Full kit still needs rules: summoning, firing allies' ultimates | W |
 | Feixiao | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | S |
-| Fu Xuan | HSR | Not started | In the installed game: model, own clips | Ready-made | none known | W |
-| Himeko, Nova form | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Jing Yuan | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Rin Tohsaka | HSR | Not started | In the installed game: model, own clips | Ready-made | Full kit needs new battle rules | W |
-| Lancer | HSR | Not started | Body ready; attacks must be borrowed (Dan Heng's spear clips) | medium | No attack clips of his own | W |
+| Fu Xuan | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Full kit needs rules: taking allies' damage, an always-on extra | W |
+| Himeko, Nova form | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Full kit still needs rules: summoning, an extra button for an ally | W |
+| Jing Yuan | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Full kit still needs summoning (counters and follow-up attacks are built) | W |
+| Rin Tohsaka | HSR | Files exported, waiting to be imported | Model and own clips exported | Ready-made | Main rules now built (taking more damage, counter, follow-up attack); random effects and two-hero moves are not | W |
+| Lancer | HSR | Not started | Body ready; attacks must be borrowed (Dan Heng's spear clips) | medium | No attack clips of his own; full kit needs rules: blocking healing, surviving death (`H67`) | W |
 
-- "New battle rules" are things the game cannot do yet, such as "this enemy takes more damage". A stand-in works until they are built (`H56`).
+- "Rules" are things the game must be able to do for a kit. Now built: dealing or taking more damage, damage that grows from health or defense, a hero's own counter, follow-up attacks and the back row. A stand-in works for the rest until they are built (`H56`).
 - HSR export gives models and clips only. Voices, icons and effects are a second step.
-
-### JoJo
-
-| Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
-|---|---|---|---|---|---|---|
-| Jolyne with Stone Free | JoJo | Not started | Model, Stand, own clips | Some fitting | Waits for the Josuke test to prove the route | W |
-| DIO with The World | JoJo | Not started | Model, Stand, own clips | Some fitting | Same | W |
-| Giorno with Gold Experience | JoJo | Not started | Model, Stand, own clips | Some fitting | Same | S |
-| Joseph (young) | JoJo | Not started | Model, own clips; he has no Stand | Some fitting | Same | S |
 
 ### Jujutsu Kaisen
 
@@ -204,14 +199,29 @@ The Genshin names are the ones you listed (`H11`). The game is installed, but no
 | Durga | Fate/Grand Order | Not started | A saved web page only | From scratch | No model | S |
 | Hiroto | Inazuma Eleven | Not started | An empty folder | From scratch | No model | s |
 
+## Dropped
+
+Heroes you marked `X`.
+
+| Hero | From | Where it stands | What we have | Readiness | Biggest known problem | Your mark |
+|---|---|---|---|---|---|---|
+| Iruka | Naruto Storm | Dropped (your X) | Model, own clips | Ready-made | none known | X |
+| Rin | Naruto Storm | Dropped (your X) | Own clips; seems to have no body | not checked | Body may be missing from the pack | X |
+| Kushina | Naruto Storm | Dropped (your X) | Combo clips; no body model | From scratch | No body model | X |
+| Tobirama | Naruto Storm | Dropped (your X) | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Hiruzen | Naruto Storm | Dropped (your X) | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Kurenai | Naruto Storm | Dropped (your X) | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Danzo | Naruto Storm | Dropped (your X) | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+| Konohamaru | Naruto Storm | Dropped (your X) | A folder in the downloaded pack | not checked | Body and clips not looked at | X |
+
 ## Cheapest wins
 
-Only heroes you marked `W` that cannot be played yet and are not being built tonight. Easiest first.
+Only heroes you marked `W` that have nothing in the game yet. Easiest first. Hidden heroes are in their own table above, with what each still needs.
 
-1. **Ready-made, nothing in the way:** Minato, Hashirama (Naruto Storm, already prepared); Fu Xuan (Honkai: Star Rail, one command).
-2. **Ready-made, but the full kit needs new battle rules (a stand-in works until then):** Silver Wolf (already exported); Anaxa, Bronya, Cyrene, Jing Yuan, Himeko (Nova form), Rin Tohsaka and the second Silver Wolf (one command each).
-3. **Some fitting:** Jolyne, DIO (JoJo, after the Josuke test); Raiden Shogun (needs the Genshin converter).
-4. **Stitching (body but no moves of its own):** Gojo, Yuji, Sukuna, Toji, Kurama, La Signora, Endou, Gouenji, Berserker.
+1. **Ready-made, files already exported:** Fu Xuan, Anaxa, Bronya, Cyrene, Jing Yuan, Himeko (Nova form), Rin Tohsaka (Honkai: Star Rail). Each still needs importing; the full kits need some new battle rules (a stand-in works until then).
+2. **Ready-made, one command each:** the second Silver Wolf.
+3. **Some fitting:** Raiden Shogun (needs the Genshin converter); Lancer (attacks borrowed from Dan Heng).
+4. **Stitching (body but no moves of its own):** Gojo, Yuji, Sukuna, Toji, La Signora, Endou, Gouenji, Berserker.
 5. **Much harder, another model would be better:** Muramasa (loose flat body pieces like a paper doll).
 6. **Genshin, waiting on the name list and the converter:** every `W` in the Genshin table under "Wished for". The converter is written once and serves them all.
 7. **No body model yet:** Sasuke.
