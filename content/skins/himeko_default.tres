@@ -4,10 +4,13 @@
 [ext_resource type="PackedScene" path="res://assets/characters/himeko/himeko_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/himeko_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/himeko_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/himeko.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"himeko_default"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.41, 0.52, 0.22, 0.2)
 display_name = "Himeko (Default)"
 model_scene = ExtResource("m")
 tint_model = false
