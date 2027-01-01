@@ -3,7 +3,13 @@ import bpy, sys, os, importlib, traceback
 ADDONS = os.environ.get('XFBIN_ADDONS',
     '/mnt/c/Users/Mustafa/AppData/Roaming/Blender Foundation/Blender/5.3/scripts/addons')
 
+_loaded = None
+
 def load_addon():
+    global _loaded
+    if _loaded:   # a second script in the same Blender (batch.py): the add-on can only be switched on once
+        _loaded[1].clear()
+        return _loaded
     sys.path.append(ADDONS)
     mod = importlib.import_module('Blender-XFBIN-Importer-main')
     mod.register()
@@ -24,7 +30,8 @@ def load_addon():
         return run
     panel.make_actions = safe(panel.make_actions)
     if hasattr(panel, 'make_camera_actions'): panel.make_camera_actions = safe(panel.make_camera_actions)
-    return imp, failed
+    _loaded = (imp, failed)
+    return _loaded
 
 class _Op:
     def report(self, *a): pass

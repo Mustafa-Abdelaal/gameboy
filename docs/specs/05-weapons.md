@@ -4,7 +4,7 @@
 
 ## The idea in one paragraph
 
-Every character has a **weapon class** (sword, gun, catalyst and so on). A character can equip any weapon of their class. Each weapon is the **signature weapon of exactly one character**: that character gets a signature skill from it, on top of their normal skills. The other characters of the same class only get the weapon's normal effect. A character from a different class can still equip it, but only gets its stats. The character's model holds the weapon in the fight. Every won node drops a weapon, and the item shop sells extra copies, so the run has a second puzzle: matching the weapons you find with the characters you have.
+Every character has a **weapon class** (sword, gun, catalyst and so on). Any character can equip any weapon. Each weapon is the **signature weapon of exactly one character**: that character gets a signature skill from it, on top of their normal skills. The other characters of the same class get the weapon's stats and normal effect. A character from a different class only gets its stats. The character's model holds the weapon in the fight. Every won node drops a weapon, and the item shop sells extra copies, so the run has a second puzzle: matching the weapons you find with the characters you have.
 
 ## Words used here
 

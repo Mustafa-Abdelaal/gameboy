@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="FxPreset" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/fx_preset.gd" id="preset"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_look.gd" id="look"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://game/content_types/scene_fx_ramp_layer.gd" id="ramp"]
+[ext_resource type="Resource" path="res://content/presentation/fx_palettes/light.tres" id="palette"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/mote.png" id="mote"]
+[ext_resource type="Texture2D" path="res://assets/effects/library/glint_star.png" id="glint_star"]
+[ext_resource type="Curve" path="res://content/presentation/fx_curves/pop_shrink.tres" id="pop_shrink"]
+
+[sub_resource type="Resource" id="near"]
+script = ExtResource("ramp")
+name = &"near"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.0
+life = 0.65
+size_curve = ExtResource("pop_shrink")
+spark_count = 22
+spark_size = 0.095
+spark_speed = 1.6
+spark_speed_min_share = 0.2
+spark_spread_degrees = 180.0
+spark_emit_radius = 0.7
+spark_gravity = -0.35
+spark_explosiveness = 0.85
+bit_life_spread = 0.45
+bit_size_min = 0.35
+tone_high = &"core"
+tone_mid = &"body"
+draw_order = 2
+pull = 0.05
+additive = false
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.2
+rides_along = false
+
+[sub_resource type="Resource" id="far"]
+script = ExtResource("ramp")
+name = &"far"
+kind = 3
+texture = ExtResource("mote")
+delay = 0.06
+life = 0.8
+size_curve = ExtResource("pop_shrink")
+spark_count = 18
+spark_size = 0.07
+spark_speed = 2.4
+spark_speed_min_share = 0.2
+spark_spread_degrees = 180.0
+spark_emit_radius = 0.7
+spark_gravity = -0.35
+spark_explosiveness = 0.85
+bit_life_spread = 0.45
+bit_size_min = 0.35
+tone_high = &"core"
+tone_mid = &"body"
+draw_order = 2
+pull = 0.05
+additive = false
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.2
+rides_along = false
+
+[sub_resource type="Resource" id="glints"]
+script = ExtResource("ramp")
+name = &"glints"
+kind = 3
+texture = ExtResource("glint_star")
+delay = 0.12
+life = 0.7
+size_curve = ExtResource("pop_shrink")
+spark_count = 7
+spark_size = 0.18
+spark_speed = 1.2
+spark_speed_min_share = 0.2
+spark_spread_degrees = 180.0
+spark_emit_radius = 0.7
+spark_gravity = -0.35
+spark_explosiveness = 0.85
+bit_life_spread = 0.45
+bit_size_min = 0.35
+tone_high = &"core"
+tone_mid = &"body"
+draw_order = 2
+pull = 0.05
+additive = false
+spark_damping_min_share = 0.6
+spark_damping_max_share = 1.2
+rides_along = false
+
+[sub_resource type="Resource" id="the_look"]
+script = ExtResource("look")
+id = &"after_dots"
+palette = ExtResource("palette")
+layers = Array[ExtResource("layer")]([SubResource("near"), SubResource("far"), SubResource("glints")])
+
+[resource]
+script = ExtResource("preset")
+id = &"after_dots"
+use_for = "What is left after a hit: a few thin dots that drift up and go out at different moments, on into the next shot."
+look = SubResource("the_look")
+place = 0
+stays = true
+after_seconds = 0.6

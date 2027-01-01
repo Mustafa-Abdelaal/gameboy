@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"welt_gravity_slow"
-display_name = "Gravity Slow (placeholder)"
+display_name = "Gravity Slow"
 short_label = "SPD-"
 pop_text = "Speed down"
 target = 1

@@ -1,0 +1,104 @@
+{
+ "id": "mecha_naruto",
+ "name": "Mecha-Naruto",
+ "text": "A robot built to look like Naruto and take the Nine-Tails from him, who ended up as his friend.",
+ "elements": [
+  "lightning",
+  "fire"
+ ],
+ "type": "physical",
+ "tags": [
+  "ninja"
+ ],
+ "class": "alter_ego",
+ "stats": {
+  "max_hp": 1000,
+  "attack": 140,
+  "defense": 75,
+  "speed": 95,
+  "max_energy": 120
+ },
+ "moves": {
+  "basic": {
+   "name": "Iron Fist",
+   "text": "A steel punch on one enemy.",
+   "multiplier": 0.95,
+   "hits": 1,
+   "gain": 22
+  },
+  "light": {
+   "name": "Rocket Punch Rush",
+   "text": "Three quick punches driven by the rockets in his arms. His steel plating closes and shields him.",
+   "multiplier": 1.56,
+   "hits": 3,
+   "gain": 29,
+   "short": "Rocket Rush",
+   "weights": [
+    1,
+    1,
+    2
+   ],
+   "statuses": [
+    "mecha_plating"
+   ]
+  },
+  "heavy": {
+   "name": "Rocket Rasengan",
+   "text": "The rockets in his arm drive one spinning ball of chakra into one enemy.",
+   "multiplier": 1.75,
+   "hits": 1,
+   "gain": 29
+  },
+  "ultimate": {
+   "name": "Ultimate Blaster",
+   "text": "A cannon opens in his body and fires a machine-made Tailed Beast Ball at every enemy. His engine then runs in overdrive, which raises his attack.",
+   "multiplier": 2.1,
+   "hits": 1,
+   "target": "all",
+   "cost": 101,
+   "gain": 5,
+   "statuses": [
+    "mecha_overdrive"
+   ]
+  },
+  "assist": {
+   "name": "Flying Fist",
+   "text": "His fist flies off and hits one enemy.",
+   "multiplier": 0.42,
+   "hits": 1,
+   "gain": 15
+  },
+  "support": {
+   "name": "Robot Rivalry",
+   "text": "Permanent attack bonus for the squad.",
+   "stat": 0,
+   "share": 0.1
+  }
+ },
+ "weapon": {
+  "max_hp": 40,
+  "attack": 12,
+  "defense": 4,
+  "speed": 0,
+  "status": "weapon_attack_up",
+  "name": "Nine-Tails Core",
+  "text": "The signature weapon of Mecha-Naruto: the engine in his chest that copies the Nine-Tails' power. Class: catalyst.",
+  "class": "catalyst",
+  "signature": {
+   "name": "Chest Missile Barrage",
+   "text": "Signature: three heavy hits on one enemy.",
+   "multiplier": 3.0,
+   "hits": 3,
+   "gain": 35
+  }
+ },
+ "run": {
+  "rarity": 1,
+  "price": 1
+ },
+ "marks": {
+  "ultimate": [
+   1.6
+  ]
+ }
+}

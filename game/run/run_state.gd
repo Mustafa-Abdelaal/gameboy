@@ -24,7 +24,7 @@ extends RefCounted
 ## The hub (between nodes, any time no fight is running):
 ##   shop_offers() -> Array[CharacterData]   current offers; null = empty slot
 ##   offer_price(slot) -> int                price with the permanent discount
-##   can_buy_offer(slot) -> bool             slot has an offer, enough gold, bench has room, copy in pool
+##   can_buy_offer(slot) -> bool             slot has an offer, enough gold, bench has room (or it merges at once), copy in pool
 ##   buy_offer(slot) -> bool                 pays, moves the copy pool -> bench, merges, auto-refreshes
 ##                                           (free) when every offer is bought
 ##   can_refresh() / refresh_shop() -> bool  optional extra refresh, costs refresh_cost gold (offers also refresh free after every node)
@@ -148,7 +148,7 @@ func _pick_starting_squad(start_heroes: Array) -> void:
 
 # --- saving ------------------------------------------------------------------------------
 
-const SAVE_VERSION := 5
+const SAVE_VERSION := 6
 
 ## Plain JSON-safe data for saving (see SaveStore.save_run). A reward node that is open is saved as
 ## open and applies its reward when its screen opens again.
@@ -170,12 +170,21 @@ func to_dict() -> Dictionary:
 	}
 
 
+## Why the last from_dict() returned null, in words for the player.
+static var load_error := ""
+
+
 ## Rebuilds a run from to_dict() data. Returns null when the data is damaged, from an older save
 ## format (those are simply discarded) or names content that no longer exists. The caller drops the save.
 static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	var config := registry.run_config()
 	var diff_id := StringName(str(data.get("difficulty", "")))
-	if int(data.get("version", 0)) != SAVE_VERSION or config.difficulty(diff_id) == null:
+	load_error = "the file is damaged"
+	if int(data.get("version", 0)) != SAVE_VERSION:
+		load_error = "it is from a different version of the game"
+		return null
+	if config.difficulty(diff_id) == null:
+		load_error = "its run length is no longer in the game"
 		return null
 	if not str(data.get("seed", "")).is_valid_int() or not str(data.get("rng_state", "")).is_valid_int() \
 			or not str(data.get("weapon_rng_state", "")).is_valid_int():
@@ -192,11 +201,13 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 	if run.team.all_heroes().is_empty():
 		return null
 	var pool_data: Variant = data.get("pool", {})
-	if not (pool_data is Dictionary) or not run.pool.load_dict(pool_data):
+	if not (pool_data is Dictionary):
 		return null
-	if not run.shop.load_array(data.get("shop", []), registry):
+	if not run.pool.load_dict(pool_data) or not run.shop.load_array(data.get("shop", []), registry):
+		load_error = "it names a hero that is no longer in the game"
 		return null
 	if not run.weapon_shop.load_array(data.get("weapon_shop", []), registry):
+		load_error = "it names a weapon that is no longer in the game"
 		return null
 	run.bag.items.clear()
 	for entry in data.get("weapon_bag", []):
@@ -226,6 +237,7 @@ func _load_weapon(entry: Variant, registry: ContentRegistry) -> OwnedWeapon:
 		return null
 	var weapon_data := registry.weapon(StringName(str(entry.get("id", ""))))
 	if weapon_data == null or config.weapon_for(weapon_data.id) == null:
+		load_error = "it names a weapon that is no longer in the game"
 		return null
 	return OwnedWeapon.make(weapon_data, clampi(int(entry.get("rank", 1)), 1, config.weapon_max_rank))
 
@@ -238,6 +250,7 @@ func _load_heroes(slots: Array[OwnedHero], entries: Array, registry: ContentRegi
 		var h: Dictionary = entries[i]
 		var character := registry.character(StringName(str(h.get("id", ""))))
 		if character == null or config.row_for(character.id) == null:
+			load_error = "it names a hero that is no longer in the game"
 			return false
 		var hero := OwnedHero.make(character, clampi(int(h.get("rank", 1)), 1, config.max_rank))
 		hero.hp_share = clampf(float(h.get("hp_share", 1.0)), 0.0, 1.0)
@@ -345,6 +358,14 @@ func rank_stat_factor(rank: int) -> float:
 	return 1.0 + config.stat_bonus_per_rank * (rank - 1)
 
 
+## `hero`'s health, attack and defense at their rank, before the weapon is added (make_combatant adds it).
+func ranked_stats(hero: OwnedHero) -> Dictionary:
+	var row := config.row_for(hero.data.id)
+	var factor := rank_stat_factor(hero.rank)
+	return {"max_hp": maxi(roundi(row.max_hp * factor), 1), "attack": maxi(roundi(row.attack * factor), 1),
+			"defense": maxi(roundi(row.defense * factor), 1)}
+
+
 func can_afford(price: int) -> bool:
 	return gold >= price
 
@@ -366,12 +387,14 @@ func offer_price(slot: int) -> int:
 	return maxi(config.row_for(shop.offers[slot].id).price, 1)
 
 
-## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot,
-## and a copy is left in the pool.
+## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot
+## (or the new copy merges at once, so the bench does not grow), and a copy is left in the pool.
 func can_buy_offer(slot: int) -> bool:
 	if slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
 		return false
-	return can_afford(offer_price(slot)) and not team.bench.is_full() and pool.count(shop.offers[slot].id) > 0
+	var id := shop.offers[slot].id
+	var room := not team.bench.is_full() or team.merges_at_once(id)
+	return can_afford(offer_price(slot)) and room and pool.count(id) > 0
 
 
 ## Buys the offer: pays, takes one copy from the pool to the bench, empties the slot, merges any
@@ -383,8 +406,11 @@ func buy_offer(slot: int) -> bool:
 	var character := shop.take(slot)
 	pool.remove(character.id)
 	gold -= price
-	team.add_to_bench(OwnedHero.make(character))
+	var hero := OwnedHero.make(character)
+	if not team.add_to_bench(hero):
+		team.bench.slots.append(hero)  # one over: the merge below takes it at once
 	_merge_all()
+	team.bench.slots.resize(config.bench_size)
 	if shop.all_taken():
 		shop.refresh(pool, _rng, rarity_boost)
 	return true
@@ -645,10 +671,10 @@ func make_combatant(hero: OwnedHero, slot: int, zone: Board.Zone) -> Combatant:
 		_:
 			unit = Combatant.from_character(hero.data, slot, zone == Board.Zone.BACK)
 	var row := config.row_for(hero.data.id)
-	var factor := rank_stat_factor(hero.rank)
-	unit.max_hp = maxi(roundi(row.max_hp * factor), 1)
-	unit.attack = maxi(roundi(row.attack * factor), 1)
-	unit.defense = maxi(roundi(row.defense * factor), 1)
+	var ranked := ranked_stats(hero)
+	unit.max_hp = ranked["max_hp"]
+	unit.attack = ranked["attack"]
+	unit.defense = ranked["defense"]
 	unit.speed = row.speed
 	unit.max_energy = row.max_energy
 	_apply_weapon(hero, unit)

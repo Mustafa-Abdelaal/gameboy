@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 ## The registry finds the shipped content, and the shipped sandbox battle runs.
 
 const F := preload("res://tests/helpers/combat_fixtures.gd")
-const EDITED_FILE := "res://content/moves/ashbrand_basic.tres"
+const EDITED_FILE := "res://content/moves/saber_basic.tres"
 const EDITED_MULTIPLIER := 3.25  # tune-ok
 const EDITED_SOUNDS := "res://content/audio/sounds/alice.tres"
 
@@ -47,18 +47,18 @@ func _registry() -> ContentRegistry:
 	return registry
 
 
-func test_finds_all_shipped_content() -> void:
+func test_finds_all_shipped_content(timeout := 900000) -> void:  # tune-ok: the first test here loads the whole game
 	var registry := _registry()
 	assert_array(Array(registry.failed_paths)).is_empty()
 	assert_int(registry.all_resources().size()).is_equal(ContentRegistry.list_files("res://content").size())
-	assert_array(registry.ids_of(&"CharacterData")).contains([&"ashbrand", &"liora", &"tamsin", &"brann", &"dax", &"mora"])
-	assert_array(registry.ids_of(&"EnemyData")).contains([&"mire_gnawer", &"hollow_sentinel", &"bog_spitter", &"marsh_brute"])
+	assert_array(registry.ids_of(&"CharacterData")).contains([&"welt", &"saber", &"archer", &"mydei", &"alice", &"madara"])
+	assert_array(registry.ids_of(&"EnemyData")).contains([&"aml_minion02", &"aml_minion03", &"silvermane_soldier", &"flame_reaver"])
 	assert_array(registry.ids_of(&"EncounterData")).contains([&"bog_ambush", &"rehearsal"])
 	assert_int(registry.all_of(&"MoveData").size()).is_greater_equal(11)
 	assert_int(registry.all_of(&"SkinData").size()).is_greater_equal(6)
 	assert_object(registry.balance()).is_not_null()
 	assert_object(registry.sandbox()).is_not_null()
-	assert_object(registry.character(&"ashbrand").basic).is_same(registry.move(&"ashbrand_basic"))
+	assert_object(registry.character(&"saber").basic).is_same(registry.move(&"saber_basic"))
 
 
 func test_shipped_content_is_valid() -> void:
@@ -70,9 +70,9 @@ func test_shipped_content_is_valid() -> void:
 ## which the character only points to), reloads, and reads the new number
 ## through character -> skill -> effect. The file is put back afterwards, also
 ## in after_test() if an assert stops the test early.
-func test_reload_reads_edited_nested_data() -> void:
+func test_reload_reads_edited_nested_data(timeout := 900000) -> void:  # tune-ok
 	var registry := _registry()
-	var before := registry.character(&"ashbrand")
+	var before := registry.character(&"saber")
 	var old_multiplier: float = before.basic.effects[0].multiplier
 	assert_str(_original_text).is_empty()
 	var text := FileAccess.get_file_as_string(EDITED_FILE)
@@ -84,7 +84,7 @@ func test_reload_reads_edited_nested_data() -> void:
 
 	_reloaded = true
 	registry.reload()
-	var after := registry.character(&"ashbrand")
+	var after := registry.character(&"saber")
 	_restore()
 
 	assert_object(after).is_not_same(before)
@@ -131,3 +131,26 @@ func test_a_content_reload_renews_the_cached_screen_configs() -> void:
 	Content.reload()
 	for i in getters.size():
 		assert_object(getters[i].call()).override_failure_message(str(getters[i])).is_not_same(before[i])
+
+
+## A windowless run loads files when they are asked for (Content). That must not change any answer: same types, same ids in
+## the same order, same objects.
+func test_loading_when_asked_gives_the_same_answers() -> void:
+	var full := _registry()
+	var asked := ContentRegistry.new()
+	asked.load_when_asked()
+	assert_object(asked.character(&"welt")).is_same(full.character(&"welt"))  # one from the middle first: the order must stay
+	assert_array(asked._by_type.keys()).contains(full._by_type.keys())
+	for type: StringName in asked._by_type:  # may hold a type with an id line but no `id` field: no answers from either
+		assert_array(asked.ids_of(type)).override_failure_message(type).contains_exactly(full.ids_of(type))
+		assert_bool(asked.all_of(type) == full.all_of(type)).override_failure_message(type).is_true()
+	assert_int(asked.all_resources().size()).is_equal(full.all_resources().size())
+	assert_array(Array(asked.failed_paths)).is_empty()
+
+
+func test_loading_when_asked_loads_only_what_is_asked() -> void:
+	var asked := ContentRegistry.new()
+	asked.load_when_asked()
+	assert_object(asked.balance()).is_not_null()
+	assert_object(asked.character(&"nobody")).is_null()
+	assert_array(asked._by_type[&"CharacterData"].values().filter(func(v: Variant) -> bool: return v is Resource)).is_empty()

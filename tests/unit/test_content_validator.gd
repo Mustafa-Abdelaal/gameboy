@@ -162,8 +162,7 @@ func test_catches_bad_waves_and_energy_share() -> void:
 
 
 func test_shipped_golden_encounter_is_valid() -> void:
-	var registry := ContentRegistry.new()
-	registry.load_all()
+	var registry := Content.registry
 	var golden := registry.encounter(&"golden")
 	assert_array(Array(ContentValidator.validate([golden]))).is_empty()
 
@@ -195,6 +194,33 @@ func test_catches_a_sound_in_two_files_or_in_the_wrong_one() -> void:
 	_problems_contain([hero, other, shared, file], "'alice_pop' belongs in the file of hero 'alice'")
 	_problems_contain([hero, other, shared, file], "'mydei_die' belongs in the file of hero 'mydei'")
 	_problems_contain([hero, other, shared, file], "'duck_db' is only read from the shared file")
+
+
+func test_catches_bad_player_level_values() -> void:
+	var ints := func(values: Array) -> Array[int]: return Array(values, TYPE_INT, &"", null)
+	var shipped: RunConfig = load("res://content/run/run.tres")
+	var short_xp: Array[int] = shipped.xp_to_next.slice(1)
+	var falling: Array[int] = shipped.team_limits.duplicate()
+	falling[-1] = falling[-2] - 1
+	var free_level: Array[int] = shipped.xp_to_next.duplicate()
+	free_level[0] = 0
+	var cases := [
+		["team_limits", ints.call([]), "one number per level"],
+		["xp_to_next", short_xp, "one number per level"],
+		["team_limits", falling, "must not go down"],
+		["xp_to_next", free_level, "every xp_to_next must be at least 1"],
+		["starting_squad_size", shipped.team_limits[0] + 1, "must hold the starting squad"],
+		["bonus_team_slots_max", 100, "more than the board has places"],
+		["xp_buy_cost", 0, "xp_buy_cost and xp_buy_amount"],
+		["xp_buy_amount", 0, "xp_buy_cost and xp_buy_amount"],
+		["xp_per_win", -1, "xp_per_win not negative"],
+		["bonus_team_slots_max", -1, "bonus_team_slots_max must not be negative"],
+		["bonus_team_slot_price", 0, "its price at least 1"],
+	]
+	for case: Array in cases:
+		var bad: RunConfig = shipped.duplicate()
+		bad.set(case[0], case[1])
+		_problems_contain([bad], case[2])
 
 
 func _sound_file(id: StringName, keys: Array) -> AudioMap:

@@ -10,7 +10,7 @@ is rolled while the game runs.
 
 ```
 export GODOT_BIN=/mnt/f/DevTools/Godot/Godot_v4.8-stable_win64_console.exe
-tools/make_character.sh --id=vexa --name="Vexa Ro" \
+tools/make_character.sh --id=hero_id --name="Hero Name" \
   --hp=900 --attack=140 --defense=55 --speed=108 \
   --basic=basic_jab --light=light_flurry --heavy=heavy_crusher --ultimate=ult_sweep \
   --assist=assist_chip --support=support_attack_aura --seed=7

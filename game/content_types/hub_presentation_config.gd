@@ -216,6 +216,10 @@ extends Resource
 @export var stat_change_font_size: int
 ## What a card you can't buy is multiplied with.
 @export var dim_modulate: Color
+## Behind a cut-out portrait on a shop card: light enough that black hair still stands out, dimmed too.
+@export var portrait_back_color: Color
+## Weapon class id -> what its heroes are called together, where the class id is too narrow a word.
+@export var weapon_group_names: Dictionary
 @export var merge_glow_color: Color
 ## Seconds: half a pulse of the merge glow, a card turning over, the wait between cards, the face
 ## flying to the bench, the gold counting down.

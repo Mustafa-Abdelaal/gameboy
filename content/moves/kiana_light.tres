@@ -12,8 +12,8 @@ hits = 5
 [resource]
 script = ExtResource("2")
 id = &"kiana_light"
-display_name = "Light (placeholder)"
-description = "PLACEHOLDER, not designed yet."
+display_name = "Pistol Flurry"
+description = "Five quick shots at one enemy."
 kind = 1
 skill_point_change = -1
 energy_gain = 30

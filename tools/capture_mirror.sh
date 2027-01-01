@@ -6,16 +6,20 @@
 # seconds: only changed files move). Files the game does not read (git, docs, inbox) are left out.
 # Set CAPTURE_MIRROR=keep to skip the refresh in a batch, CAPTURE_MIRROR=off to capture straight from the real folder; CAPTURE_MIRROR_DIR to move the copy.
 # CAPTURE_GPU=1 (film with the graphics card): the Windows Godot reads the project, so the copy is on a Windows drive instead,
-# one per work folder in $CAPTURE_GPU_DIR (default F:\Caches\gameboy-gpu); CAPTURE_MIRROR=off and CAPTURE_MIRROR_DIR do not count there.
+# one per work folder: in C:\Caches\gameboy-gpu (the fast drive) while C: has room, else in F:\Caches\gameboy-gpu (see
+# capture_gpu_dir in tools/lib_capture.sh; CAPTURE_GPU_DIR overrides). CAPTURE_MIRROR=off and CAPTURE_MIRROR_DIR do not count there.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GPU="${CAPTURE_GPU:-0}"
 if [[ "$GPU" == 1 ]]; then
   command -v rsync >/dev/null 2>&1 || { echo "capture: rsync is not installed" >&2; exit 1; }
-  DEST="${CAPTURE_GPU_DIR:-/mnt/f/Caches/gameboy-gpu}/$(basename "$ROOT")"
+  # shellcheck source=tools/lib_capture.sh
+  source "$ROOT/tools/lib_capture.sh"
+  DEST="$(capture_gpu_dir "$(basename "$ROOT")")/$(basename "$ROOT")"
 else
   if [[ "${CAPTURE_MIRROR:-on}" == "off" ]] || ! command -v rsync >/dev/null 2>&1; then echo "$ROOT"; exit 0; fi
-  DEST="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror}"
+  # One copy per work folder: with a shared one, two helpers' "rsync --delete" wiped each other's files.
+  DEST="${CAPTURE_MIRROR_DIR:-$HOME/.cache/gameboy-capture-mirror-$(basename "$ROOT")}"
 fi
 mkdir -p "$DEST"
 # CAPTURE_MIRROR=keep: reuse the copy as it is (saves the 4 s check; use in a batch of captures after one sync).
@@ -39,7 +43,8 @@ if [[ -f "$LIST" && -f "$DEST/project.godot" ]]; then
   (cd "$DEST" && tr '\n' '\0' < "$NEW.gone" | xargs -0 -r rm -f --) || exit 1
   rsync -t --files-from="$NEW.send" "$ROOT/" "$DEST/" >&2 || exit 1
 else
-  full_copy || exit 1
+  # One retry: on 31 Dec 2026 a write to C: failed partway ("Cannot allocate memory"). The second go sends only what is missing.
+  full_copy || full_copy || exit 1
 fi
 cp "$NEW" "$LIST"
 echo "$DEST"
