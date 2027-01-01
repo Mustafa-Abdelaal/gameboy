@@ -77,7 +77,7 @@ CUES = [
     (18, "sfx", MOVE, {"name": "shirou_push"}), (20, "sfx", MOVE, {"name": "shirou_leap_air"}),
     (19, "gust", MOVE, {"name": "away", "amount": 0.5, "who": HE, "frames": 16}),
     (35, "sfx", MOVE, {"name": "shirou_land"}),
-    (37, "sfx", MOVE, {"name": "swing"}), (50, "sfx", MOVE, {"name": "swing"}), (LAST_HIT - 3, "sfx", MOVE, {"name": "swing_heavy"}), (LAST_HIT - 4, "sfx", MOVE, {"name": "shirou_effort"}),
+    (37, "sfx", MOVE, {"name": "swing"}), (50, "sfx", MOVE, {"name": "swing"}), (LAST_HIT - 3, "sfx", MOVE, {"name": "swing_heavy"}), (LAST_HIT - 4, "sfx", MOVE, {"name": "shirou_vo_light"}),
     (0, "number", EACH, {}), (0, "flash", EACH, {"amount": 0.15}),
     (0, "sfx", FIRST, {"name": "shirou_blade_hit"}), (GAP, "sfx", FIRST, {"name": "shirou_blade_hit"}), (0, "sfx", LAST, {}),
     (0, "react", FIRST, {"name": "light"}), (1, "hitstop", FIRST, {"tier": "light", "frames": 3}), (0, "shake", FIRST, {"tier": "light", "amount": 2.0}),

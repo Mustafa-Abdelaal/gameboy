@@ -10,11 +10,23 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/dio_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/dio_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/dio.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
 
 [resource]
 script = ExtResource("script")
 id = &"dio_default"
 display_name = "DIO (Default)"
+effect_style = ExtResource("hit_slam_stone")
+move_hit_sounds = {
+&"dio_basic": &"jotaro_punch_1",
+&"dio_light": &"jotaro_punch_2",
+&"dio_heavy": &"saber_heavy_hit",
+&"dio_ultimate": &"mydei_ult_hit"
+}
+move_effect_styles = {
+&"dio_heavy": ExtResource("hit_slash_steel")
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

@@ -178,7 +178,7 @@ TOTAL DURATION: 120 FRAMES · MAIN IMPACT: FRAME 0
 
 **Camera:** Continue the push. Track the upper body slightly. Do not shake yet.
 
-**Sound:** Short, rising air movement. No vocalization.
+**Sound:** Short, rising air movement. No vocalization. Changed by the owner on 1 January 2027: the basic attack says one short "Ora!".
 
 FRAME 0 — IMPACT
 
@@ -203,7 +203,7 @@ FRAME 0 — IMPACT
 
 **Lighting:** Brief white impact illumination on the contact area.
 
-**Sound:** Deep physical punch impact, followed by a short body reaction sound. No ORA.
+**Sound:** Deep physical punch impact, followed by a short body reaction sound. No ORA. Changed by the owner on 1 January 2027: the basic attack says one short "Ora!".
 
 **Frames +4 to +24 — Recovery**
 
@@ -340,7 +340,7 @@ FRAME 0 — HIT 1
 
 **Effects:** White impact burst, approximately 0.7 metres. Frames -1 to +5.
 
-**Sound:** Firm punch impact. No vocal line.
+**Sound:** Firm punch impact. No vocal line. Changed by the owner on 1 January 2027: the light attack says a short "Ora ora ora" line.
 
 **Camera:** Very small impact shake.
 

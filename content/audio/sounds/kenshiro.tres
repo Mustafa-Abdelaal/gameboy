@@ -38,6 +38,7 @@ script = ExtResource("2_ent")
 key = &"kenshiro_vo_ult"
 path = "res://assets/audio/kenshiro/voice/kenshiro_ult.wav"
 volume_db = -4.0
+layers = Array[StringName]([&"kenshiro_vo_already_dead"])
 chance = 1.0
 priority = 3
 cooldown = 0.0
@@ -73,7 +74,18 @@ priority = 1
 cooldown = 0.0
 bus = &"Voice"
 
+[sub_resource type="Resource" id="kenshiro_vo_already_dead"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_already_dead"
+path = "res://assets/audio/kenshiro/voice/kenshiro_already_dead.wav"
+volume_db = -4.5
+chance = 1.0
+delay = 1.6
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+
 [resource]
 script = ExtResource("1_map")
 id = &"kenshiro"
-sounds = Array[ExtResource("2_ent")]([SubResource("kenshiro_vo_basic"), SubResource("kenshiro_vo_light"), SubResource("kenshiro_vo_heavy"), SubResource("kenshiro_vo_ult"), SubResource("kenshiro_vo_hurt"), SubResource("kenshiro_vo_turn_start"), SubResource("kenshiro_vo_ultimate_ready")])
+sounds = Array[ExtResource("2_ent")]([SubResource("kenshiro_vo_basic"), SubResource("kenshiro_vo_light"), SubResource("kenshiro_vo_heavy"), SubResource("kenshiro_vo_ult"), SubResource("kenshiro_vo_hurt"), SubResource("kenshiro_vo_turn_start"), SubResource("kenshiro_vo_ultimate_ready"), SubResource("kenshiro_vo_already_dead")])

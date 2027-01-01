@@ -58,6 +58,16 @@ var _music_ask := 0  # raised by every music cue and by the end of a move: the n
 ## More players, made while `schedule_player` is busy: several schedule cues start at the same moment
 ## (one player holds one schedule), and each plays beside the others.
 var _extra_schedule_players: Array[FxSchedulePlayer] = []
+## The effects of a move without a schedule of its own, in the attacker's colours (WeightRecipes), null = none.
+var _recipe: WeightRecipe
+var _recipe_pace := 1.0  # how fast its wind-up runs, to end on the first blow
+## One player for each part of a recipe that is playing. Nothing waits for them: embers may fall into the next turn.
+var _recipe_players: Array[FxSchedulePlayer] = []
+## The two files a recipe is made from, held so that they are read from disk once and not in every fight's blow.
+var _recipes: WeightRecipes
+var _picks: FxPicks
+## What those players already warned about (a missing effect or bone), shared, so each problem is told once a battle.
+var _recipe_warned := {}
 ## Schedule cues this move has started: an area hit plays its LAST_HIT cues once per enemy.
 var _started_schedules: Dictionary[TimelineCue, bool] = {}
 ## Speed cues and cues on the attacker's body this move has started, as [cue, hit index]: an area hit fires them
@@ -153,8 +163,12 @@ static func cues_for_hit(timeline: MoveTimeline, hit_index: int, hit_count: int,
 ## The same for a move that may end early. `last_on_target` = no later hit lands on this target, `last_of_move` = no
 ## later hit lands at all.
 static func cues_for_blow(timeline: MoveTimeline, hit_index: int, last_on_target: bool, last_of_move: bool, move_started: bool) -> Array[TimelineCue]:
+	return due_cues(timeline.cues, hit_index, last_on_target, last_of_move, move_started)
+
+
+static func due_cues(cues: Array[TimelineCue], hit_index: int, last_on_target: bool, last_of_move: bool, move_started: bool) -> Array[TimelineCue]:
 	var out: Array[TimelineCue] = []
-	for cue in timeline.cues:
+	for cue in cues:
 		if cue == null:
 			continue
 		match cue.scope:
@@ -297,6 +311,7 @@ func begin(ev: BattleEvent, timeline: MoveTimeline, clip: StringName) -> void:
 	_t0 = _t
 	_drawing_due = _has_impact() and not _hurried()
 	_tell_faces_the_contacts()
+	_begin_recipe(ev)
 
 
 ## Nobody blinks around a blow: every fighter's face hears when this move's blows come.
@@ -351,6 +366,10 @@ func action() -> BattleEvent:
 func sweep_floor() -> void:
 	if schedule_player != null:
 		schedule_player.sweep()
+	_sweep_recipes()
+	_recipe = null
+	_recipes = null  # read again, so an edit shows after F9
+	_picks = null
 
 
 ## Forgets the move (a restart, or a move without a timeline): the strip hides.
@@ -363,6 +382,7 @@ func clear() -> void:
 			extra.stop()
 			extra.queue_free()
 	_extra_schedule_players.clear()
+	_recipe = null
 	_started_once.clear()
 	_things.clear()
 	settle_bodies()
@@ -477,6 +497,7 @@ func hit(ev: BattleEvent) -> void:
 		if gen != _b._generation or _tl == null:
 			return
 	_b._impact_frame(ev)
+	_recipe_blow(ev, idx)
 	if not _use_clip and idx > 0 and not _tl.one_clip:
 		var actor: CombatantView = _b.views[ev.source.key]
 		actor.play_attack(false, ev.move.id, idx, ev.move)  # the next shot of a multi-hit move without marks
@@ -528,9 +549,11 @@ func _blow(ev: BattleEvent) -> void:
 		if lands:
 			landed = true
 			_b._impact_frame(ev)
+			_recipe_blow(ev, idx)
 		has_number = has_number or cue.kind == &"number"
 	if not landed:
 		_b._impact_frame(ev)
+		_recipe_blow(ev, idx)
 	if not has_number:
 		_show_damage(ev)  # a timeline without a number cue must still update the HP bars
 
@@ -932,14 +955,14 @@ func _blow_on(cue: TimelineCue, body: CombatantView, toward: Vector3) -> void:
 
 
 ## A light or dim cue. A light of the blow waits until the impact drawing is over, like the blow's effects. The move is
-## not over before the stage is back to normal (`_drain_hits` waits).
-func _light_stage(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView) -> void:
+## not over before the stage is back to normal (`_drain_hits` waits). `fps`: what its lines count in, 0 = the sheet's.
+func _light_stage(cue: TimelineCue, ev: BattleEvent, idx: int, actor: CombatantView, target: CombatantView, fps := 0.0) -> void:
 	var data: StageCueConfig = _b.config.stage_cues
 	if _hurried() or data == null or not _first_time(cue, idx):
 		return
 	var gen := _gen
 	var spots := _spots(cue.place, ev, actor, target)
-	var times := Vector3(StageCueConfig.times_of(cue.path)) / float(_tl.fps)
+	var times := Vector3(StageCueConfig.times_of(cue.path)) / (fps if fps > 0.0 else float(_tl.fps))
 	_b._pending_hits += 1
 	while gen == _b._generation and _drawing_holds():
 		await get_tree().process_frame
@@ -1288,6 +1311,8 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 			_warned[path] = true
 			push_warning("move timeline: fx_schedule cue: no schedule at %s, skipped" % path)
 		return
+	if schedule.hide_arena or schedule.backdrop != null:
+		_sweep_recipes()
 	var gen := _gen
 	var arena: Array[Node] = [_b.get_node_or_null("Floor"), _b._stage_root]
 	if actor != null:  # the soft light behind a dark boss belongs to the arena he stands in
@@ -1308,6 +1333,76 @@ func _start_schedule(cue: TimelineCue, ev: BattleEvent, actor: CombatantView, ta
 	if player != schedule_player and is_instance_valid(player):
 		_extra_schedule_players.erase(player)
 		player.queue_free()
+
+
+## A move on a shared sheet: its recipe in the attacker's colours, and the part before the first blow starts now.
+func _begin_recipe(ev: BattleEvent) -> void:
+	if not _tl.weight_recipe or _tl.has_schedule() or schedule_player == null or _hurried():
+		return
+	var enemies := _enemy_views(ev)
+	if _recipes == null and ResourceLoader.exists(WeightRecipes.PATH):
+		_recipes = load(WeightRecipes.PATH) as WeightRecipes
+		_picks = load(FxPicks.PATH) as FxPicks
+	var recipe := _recipes.recipe_for(_tl, ev.move) if _recipes != null else null
+	if recipe == null or enemies.is_empty():
+		return
+	var left := maxf(_contacts[0] - _clock(), 0.0)
+	_recipe = recipe.made_for(_recipes.palette_for(ev.source.skin, ev.move, ev.source.elements), left, _recipes.least_pace, _picks)
+	_recipe_pace = _recipe.pace(left, _picks)
+	_play_recipe(_recipe.windup, ev, enemies[0], left)
+	for cue in _recipe.lights:
+		if cue.scope == TimelineCue.Scope.MOVE:
+			_light_windup(cue, ev, left + cue.frame / _picks.fps * _recipe_pace, _picks.fps / _recipe_pace)
+
+
+## A glow of the recipe's wind-up, `wait` seconds from now.
+func _light_windup(cue: TimelineCue, ev: BattleEvent, wait: float, fps: float) -> void:
+	var gen := _gen
+	var recipe := _recipe
+	if wait > 0.0:
+		await get_tree().create_timer(wait, false).timeout
+	if gen == _b._generation and recipe == _recipe:  # else another move began, or the battle did
+		_light_stage(cue, ev, 0, _b.views[ev.source.key], null, fps)
+
+
+## The recipe's part of the blow that lands now, hit `idx`, on everyone it lands on.
+func _recipe_blow(ev: BattleEvent, idx: int) -> void:
+	if _recipe == null or _hurried():
+		return
+	var target: CombatantView = _b.views[ev.target.key]
+	var last: bool = idx >= _last_on.get(ev.target, _last_landing)
+	var entries := _recipe.each_hit.duplicate()
+	if last:
+		entries.append_array(_recipe.settle)
+	_play_recipe(entries, ev, target, 0.0)
+	for cue in due_cues(_recipe.lights, idx, last, idx >= _last_landing, true):
+		_light_stage(cue, ev, idx, _b.views[ev.source.key], target, _picks.fps)
+
+
+## Plays `entries` beside everything else; nothing waits for them.
+func _play_recipe(entries: Array[FxScheduleEntry], ev: BattleEvent, target: Node3D, contact_in: float) -> void:
+	if entries.is_empty():
+		return
+	var schedule := FxSchedule.new()
+	schedule.entries = entries
+	var player := _new_schedule_player()
+	player.one_off = true
+	player._warned = _recipe_warned
+	player.windup_pace = _recipe_pace
+	player.thing_config = _b.config.prop_cues if _b.get("config") != null else null
+	_recipe_players = _recipe_players.filter(func(p) -> bool: return is_instance_valid(p))
+	_recipe_players.append(player)
+	player.play(schedule, _b.views[ev.source.key], target, _enemy_views(ev), _b._camera, [], contact_in)
+
+
+## Takes away every effect a recipe still has on the stage.
+func _sweep_recipes() -> void:
+	for player in _recipe_players:
+		if is_instance_valid(player):
+			player.stop()
+			player.sweep()
+			player.queue_free()
+	_recipe_players.clear()
 
 
 ## Of the cues that need a target, those that only ask where its body is, so they also work on the caster with no blow.

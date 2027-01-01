@@ -10,11 +10,18 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/giorno_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/companions/gold_experience.tres" id="stand"]
 [ext_resource type="Texture2D" path="res://assets/icons/giorno.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
 id = &"giorno_default"
 display_name = "Giorno (Default)"
+effect_style = ExtResource("hit_slam_mud")
+move_hit_sounds = {
+&"giorno_basic": &"jotaro_punch_1",
+&"giorno_light": &"jotaro_punch_2",
+&"giorno_ultimate": &"mydei_ult_hit"
+}
 model_scene = ExtResource("m")
 tint_model = false
 portrait = ExtResource("portrait")

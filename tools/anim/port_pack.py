@@ -198,7 +198,9 @@ def main(argv):
     used_names = set()
     for k, (path, _) in enumerate(sources):
         stem = os.path.splitext(os.path.basename(path))[0]
-        bm_path = os.path.join(outdir, "%s_bonemap.json" % clean_name(stem))
+        # in pipeline/, which git saves: clips.json points at this file, and reports/ is lost with the folder
+        bm_path = os.path.join(ROOT, "pipeline", cid, "bonemaps", "%s_bonemap.json" % clean_name(stem))
+        os.makedirs(os.path.dirname(bm_path), exist_ok=True)
         anims_path = os.path.join(outdir, "%s_anims.json" % clean_name(stem))
         if opt["bonemap"]:
             shutil.copy(opt["bonemap"], bm_path)

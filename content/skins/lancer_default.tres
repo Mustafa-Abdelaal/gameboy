@@ -5,11 +5,13 @@
 [ext_resource type="Resource" path="res://content/presentation/lancer_cloth.tres" id="cloth"]
 [ext_resource type="PackedScene" path="res://assets/weapons/lancer_weapon/lancer_weapon.tscn" id="w_weapon"]
 [ext_resource type="Resource" path="res://content/presentation/toon/lancer_toon.tres" id="toon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
 
 [resource]
 script = ExtResource("script")
 id = &"lancer_default"
 display_name = "Lancer (Default)"
+effect_style = ExtResource("hit_slash_steel")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
@@ -41,4 +43,16 @@ weapon_rotation_degrees = Vector3(2.4366, -87.6352, -2.3381)
 toon_preset = ExtResource("toon")
 clip_ends = {
 &"imported/Ani_Skill03": 3.0
+}
+move_hit_sounds = {
+&"lancer_basic": &"saber_light_hit",
+&"lancer_light": &"saber_light_hit",
+&"lancer_heavy": &"saber_heavy_hit",
+&"lancer_ultimate": &"saber_ult_hit"
+}
+move_swing_sounds = {
+&"lancer_basic": &"saber_layer_light_slash",
+&"lancer_light": &"saber_layer_light_slash",
+&"lancer_heavy": &"saber_ult_crescents",
+&"lancer_ultimate": &"saber_ult_gather"
 }

@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jolyne_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/jolyne.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
@@ -17,6 +18,13 @@ id = &"jolyne_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.33, 0.42, 0.32, 0.34)
 display_name = "Jolyne (Default)"
+effect_style = ExtResource("hit_slam_stone")
+move_hit_sounds = {
+&"jolyne_basic": &"jotaro_punch_1",
+&"jolyne_light": &"jotaro_punch_2",
+&"jolyne_heavy": &"mydei_heavy_hit",
+&"jolyne_ultimate": &"mydei_ult_hit"
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
