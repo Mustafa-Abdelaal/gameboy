@@ -16,3 +16,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 libraries/imported = ExtResource("9_imported")
 libraries/custom = ExtResource("2_lib")
 libraries/stock = ExtResource("4_stock")
+
+[node name="hair (1) [hair]" parent="Wrap/Rig/4jsk01bod1 [C]/GeneralSkeleton"]
+visible = false
+
+[node name="hair (2) [metal]" parent="Wrap/Rig/4jsk01bod1 [C]/GeneralSkeleton"]
+visible = false
+
+[editable path="Wrap/Rig"]
