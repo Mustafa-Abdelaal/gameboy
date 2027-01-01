@@ -2592,9 +2592,11 @@ func _hit_stop(ev: BattleEvent, move: MoveData, forced_tier := -1, forced_second
 	views[ev.source.key].freeze_body(seconds, attacker_keeps)
 	var target_view: CombatantView = views[ev.target.key]
 	var blow_dir: Vector3 = target_view.global_position - views[ev.source.key].global_position
+	var is_basic := move != null and move.kind == MoveData.Kind.BASIC
+	var strength := lib.blow_share(tier, is_basic, ev.move == null or _cues.is_last_blow(ev))
 	var stagger := func() -> void:
 		target_view.freeze_body(seconds)
-		target_view.react(lib, tier, blow_dir, seconds)
+		target_view.react(lib, tier, blow_dir, seconds, strength)
 	if not _cues.hold(&"hitstop", ev.target, stagger):
 		stagger.call()
 

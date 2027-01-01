@@ -110,6 +110,33 @@ const FPS := 30  # tune-ok
 ## Frames the ultimate hit takes to push the model back.
 @export var ultimate_knockback_frames: int
 
+## How the push and the lean move. The body shoots away, slides to a stop by friction, and springs home past its
+## place and back (slide_share and spring_back). The lean turns the body around its feet, away from the blow.
+@export_group("Push and lean")
+## How hard friction bites: higher covers more of the way in the first frames. 0 would be an even pace.
+@export var push_drag: float
+## Frames the pushed body stands at the far end before it comes home.
+@export var push_hold_frames: int
+## How far past its place the spring carries the body (and the lean), as a share of the push. Above 0, below 1.
+@export var push_overshoot: float
+@export var lean_overshoot: float
+## How many half swings the spring makes before it lies still.
+@export var spring_swings: float
+## Frames the lean takes to its furthest, and to swing upright again.
+@export var lean_frames: int
+@export var lean_return_frames: int
+## A basic attack pushes this share of its tier, and every blow of a move before its last one this share.
+@export var basic_blow_share: float
+@export var early_blow_share: float
+## A body that a move already sends somewhere (a launch, a throw) takes this share of the push and lean on top.
+@export var on_path_share: float
+## How far the body leans away from a hit of this tier, in degrees.
+@export var light_lean_degrees: float
+@export var heavy_lean_degrees: float
+@export var crit_lean_degrees: float
+@export var kill_lean_degrees: float
+@export var ultimate_lean_degrees: float
+
 ## Impact frame (B25): black fighters on white paper for a moment, on the biggest hits. ImpactFrame draws it.
 @export_group("Impact frame")
 @export var impact_on_crit: bool = true
@@ -311,6 +338,45 @@ func knockback_frames_of(tier: Tier) -> int:
 	return light_knockback_frames
 
 
+## How far the body leans away from the blow.
+func lean_degrees(tier: Tier) -> float:
+	return [light_lean_degrees, heavy_lean_degrees, crit_lean_degrees, kill_lean_degrees, ultimate_lean_degrees][tier]
+
+
+func push_hold_seconds() -> float:
+	return float(push_hold_frames) / float(FPS)
+
+
+func lean_seconds() -> float:
+	return float(lean_frames) / float(FPS)
+
+
+func lean_return_seconds() -> float:
+	return float(lean_return_frames) / float(FPS)
+
+
+## Which share of its tier a blow pushes: less for a basic attack and for a blow that has others after it. A kill is whole.
+func blow_share(tier: Tier, is_basic: bool, is_last: bool) -> float:
+	if tier == Tier.KILL:
+		return 1.0
+	return (basic_blow_share if is_basic else 1.0) * (1.0 if is_last else early_blow_share)
+
+
+## Where a body that was shot away and brakes by friction is, as a share of its way, at the share `t` of its time.
+static func slide_share(t: float, drag: float) -> float:
+	return (1.0 - exp(-drag * t)) / (1.0 - exp(-drag)) if t < 1.0 else 1.0
+
+
+## A damped spring let go at 1 that comes to rest at 0: its place at the share `t` of its time. It makes `swings` half
+## swings; the first one carries it `overshoot` past its rest. Exactly 0 at the end.
+static func spring_back(t: float, overshoot: float, swings: float) -> float:
+	if t >= 1.0:
+		return 0.0
+	var damping := -log(overshoot)
+	var turned := swings * t
+	return exp(-damping * turned) * (cos(PI * turned) + damping / PI * sin(PI * turned))
+
+
 func squash_recover_seconds() -> float:
 	return float(squash_recover_frames) / float(FPS)
 
@@ -369,6 +435,19 @@ func validate() -> PackedStringArray:
 			out.append("feedback: knockback of tier %s must not be negative" % tn)
 		if knockback_frames_of(tier) < 1:
 			out.append("feedback: knockback frames of tier %s must be at least 1" % tn)
+	if push_drag <= 0.0 or push_hold_frames < 0 or lean_frames < 1 or lean_return_frames < 1:
+		out.append("feedback: push_drag must be above 0, lean_frames and lean_return_frames at least 1, push_hold_frames not negative")
+	for share: float in [push_overshoot, lean_overshoot]:
+		if not (share > 0.0 and share < 1.0):
+			out.append("feedback: push_overshoot and lean_overshoot must be above 0 and below 1")
+	if spring_swings < 1.0:
+		out.append("feedback: spring_swings must be at least 1")
+	for share: float in [basic_blow_share, early_blow_share, on_path_share]:
+		if not (share >= 0.0 and share <= 1.0):
+			out.append("feedback: basic_blow_share, early_blow_share and on_path_share must be between 0 and 1")
+	for tier in Tier.values():
+		if lean_degrees(tier) < 0.0 or lean_degrees(tier) > 60.0:  # tune-ok
+			out.append("feedback: lean of tier %s must be between 0 and 60 degrees" % Tier.keys()[tier])
 	if impact_frames < 1:
 		out.append("feedback: impact_frames must be at least 1")
 	if not flash_min_gap >= FlashLimiter.SAFE_GAP:

@@ -174,5 +174,56 @@ func test_no_drift_after_three_hits_in_a_row() -> void:
 	assert_vector(view._body.position).is_equal(body_pos)
 
 
+## The reaction plays beside the battle: react() answers at once (it is no coroutine, so a battle cannot wait on it),
+## and the body travels, leans away from the blow and ends exactly at its place.
+func test_a_heavy_blow_drives_the_body_off_and_ends_at_home_without_a_wait() -> void:
+	var view := _make_view()
+	view.position = Vector3(2, 0, 1)
+	var tier := FeedbackLibrary.Tier.HEAVY
+	view.freeze_body(3 * STEP)
+	var answer: Variant = view.call(&"react", _lib(), tier, BLOW, 3 * STEP, 1.0)
+	assert_that(answer).is_null()
+	assert_bool(_settled(view)).is_false()  # it has the whole reaction still before it
+	var far := [0.0, 0.0, 0.0]  # the furthest along the blow, the furthest past home, the most lean along the blow
+	var watch := func() -> bool:
+		var along := (view.global_transform.basis * view._knock).dot(BLOW)
+		far[0] = maxf(far[0], along)
+		far[1] = minf(far[1], along)
+		far[2] = maxf(far[2], view._reaction.global_transform.basis.y.normalized().dot(BLOW))
+		return _settled(view)
+	await _until(view, watch)
+	assert_float(far[0]).is_equal_approx(_lib().knockback_metres(tier), 0.01)
+	assert_float(far[1]).is_less(0.0)  # the spring carried it past its place
+	assert_float(far[2]).is_greater(sin(deg_to_rad(_lib().lean_degrees(tier))) * 0.8)
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+	assert_bool(view._reaction.transform.is_equal_approx(Transform3D.IDENTITY)).is_true()
+	assert_vector(view.global_position).is_equal(Vector3(2, 0, 1))
+
+
+func test_the_push_grows_with_the_weight_of_the_blow() -> void:
+	var lib := _lib()
+	var light := lib.knockback_metres(FeedbackLibrary.Tier.LIGHT)
+	var heavy := lib.knockback_metres(FeedbackLibrary.Tier.HEAVY)
+	var ultimate := lib.knockback_metres(FeedbackLibrary.Tier.ULTIMATE)
+	assert_float(light * lib.blow_share(FeedbackLibrary.Tier.LIGHT, true, true)).is_less(light)
+	assert_float(light).is_less(heavy)
+	assert_float(heavy).is_less(ultimate)
+	assert_float(ultimate).is_less(lib.knockback_metres(FeedbackLibrary.Tier.KILL))
+	assert_float(lib.blow_share(FeedbackLibrary.Tier.HEAVY, false, false)).is_less(1.0)  # a blow with others after it
+	assert_float(lib.blow_share(FeedbackLibrary.Tier.HEAVY, false, true)).is_equal(1.0)
+	assert_float(lib.blow_share(FeedbackLibrary.Tier.KILL, true, false)).is_equal(1.0)
+
+
+func test_the_slide_starts_fast_and_the_spring_swings_past_home_and_stops_there() -> void:
+	var lib := _lib()
+	assert_float(FeedbackLibrary.slide_share(0.0, lib.push_drag)).is_equal(0.0)
+	assert_float(FeedbackLibrary.slide_share(0.25, lib.push_drag)).is_greater(0.5)
+	assert_float(FeedbackLibrary.slide_share(1.0, lib.push_drag)).is_equal(1.0)
+	assert_float(FeedbackLibrary.spring_back(0.0, lib.push_overshoot, lib.spring_swings)).is_equal(1.0)
+	assert_float(FeedbackLibrary.spring_back(1.0 / lib.spring_swings, lib.push_overshoot, lib.spring_swings)).is_equal_approx(-lib.push_overshoot, 0.001)
+	assert_float(absf(FeedbackLibrary.spring_back(0.999, lib.push_overshoot, lib.spring_swings))).is_less(0.02)
+	assert_float(FeedbackLibrary.spring_back(1.0, lib.push_overshoot, lib.spring_swings)).is_equal(0.0)
+
+
 func test_feedback_library_reaction_numbers_are_valid() -> void:
 	assert_array(_lib().validate()).is_empty()
