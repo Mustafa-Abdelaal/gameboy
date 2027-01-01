@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="AudioMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/audio_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/audio_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="kenshiro_vo_basic"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_basic"
+path = "res://assets/audio/kenshiro/voice/kenshiro_basic.wav"
+volume_db = -5.0
+chance = 0.8
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="kenshiro_vo_light"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_light"
+path = "res://assets/audio/kenshiro/voice/kenshiro_light.wav"
+volume_db = -5.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="kenshiro_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_heavy"
+path = "res://assets/audio/kenshiro/voice/kenshiro_heavy.wav"
+volume_db = -5.0
+chance = 1.0
+priority = 2
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="kenshiro_vo_ult"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_ult"
+path = "res://assets/audio/kenshiro/voice/kenshiro_ult.wav"
+volume_db = -4.0
+chance = 1.0
+priority = 3
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="kenshiro_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_hurt"
+path = "res://assets/audio/kenshiro/voice/kenshiro_hurt.wav"
+volume_db = -6.0
+chance = 0.7
+priority = 0
+cooldown = 1.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="kenshiro_vo_turn_start"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_turn_start"
+path = "res://assets/audio/kenshiro/voice/kenshiro_turn_start.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="kenshiro_vo_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_ultimate_ready"
+path = "res://assets/audio/kenshiro/voice/kenshiro_ultimate_ready.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+
+[resource]
+script = ExtResource("1_map")
+id = &"kenshiro"
+sounds = Array[ExtResource("2_ent")]([SubResource("kenshiro_vo_basic"), SubResource("kenshiro_vo_light"), SubResource("kenshiro_vo_heavy"), SubResource("kenshiro_vo_ult"), SubResource("kenshiro_vo_hurt"), SubResource("kenshiro_vo_turn_start"), SubResource("kenshiro_vo_ultimate_ready")])
