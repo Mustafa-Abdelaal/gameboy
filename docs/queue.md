@@ -16,6 +16,30 @@ and what to build. These are fresh notes, so the two-run count of every move in 
 - **Folder:** the work folder under `~/gameboy-work/`. "any" means any free one.
 - Your answers from the morning page go in here: a new item, a changed state, or a line under "Details".
 
+## New on 1 January, 19:25: the owner's answers and the new focus (evening shift)
+
+**The owner, 19:25:** "take all the shortcuts you can and focus on building and tweaking later ... focus on the real building which is
+for now mostly animations ! even the small stuff like icons and splash arts can easily be made later ! So now focus on the actual
+animations, particles and VFX since those are lacking/non-existant (from the last godot run I did) and also physics for both hits and
+punches but also for model clothes like Joseph scarf that won't come down". So: animation, particle and effect work, hit physics and
+cloth physics go first; icons, splash pictures, kit numbers and balance wait.
+
+| Question | The owner's answer | What follows |
+|---|---|---|
+| A full back row can't be hit and wins every run | "Back rows can't be hit or have a health bar, they're support characters ... ignore the high win rate for now as that's job when balancing work starts" (balancing will stress bonds and team-building) | Build no rule that hits the back row. Closed until balancing |
+| A lost run fight can be retried for free (rows SP8, RD6) | Leave it: "sure" | Closed for now |
+| The six disk-speed commands | "I did that". The fast disk is attached at `/mnt/wsl/gbfast` | Two new work folders are being made on it (`fast-1`, `fast-2`). The owner wants the re-attach after a restart automated: one command for an administrator PowerShell is on the results page |
+| Naruto's end-of-Shippuden look | "search for a good one and download it if you can or tell me about it" | A helper searches Nexus Mods through its official API (19:30) |
+| UnityPy | "go ahead" | Hit-weight step 4 (row LF23) started 19:32 in the `check` folder: a private Python folder `~/.local/share/gameboy-unitypy` |
+| FModel for Gojo, Yuji and Sukuna | "go ahead" | Research back 19:33: the game (Jujutsu Kaisen: Cursed Clash) is not on this PC, so FModel has nothing to open. The three bodies are already converted (`inbox/jjk_gojo/out/`); moves would have to be borrowed. Needs the owner: do you own the game on Steam? Notes: `docs/pipeline/jjk-import.md` |
+| The small ones | "sure" to all: "You are already dead" on Kenshiro's ultimate, "Ora!" on Jotaro's basic and light, Shirou's "Hah!" on basic and light, Archer's heavy takes one shield layer, Archer's light button gets the follow-up attack's picture | READY, Sonnet, data only. For Archer's button: `cp /mnt/c/Users/Mustafa/Downloads/hsr/skill_icons/SkillIcon_1015_Passive.png assets/icons/hsr/skills/archer/heavy.png` (the light move's data points at the file named heavy.png), then an import |
+| Things to listen to and look at | "Just pick whatever feels correct and fits the character and I'll go through everything myself later" | Helpers pick; nothing waits for the owner's ears or eyes |
+
+**Handed out from this block (all started 19:29 to 19:37):** Joseph's scarf and cloth physics for other heroes (`helper-8`, Opus); real Star Rail
+particle numbers and a richer impact effect (`check`, Opus); hit physics: the target is pushed, leans, slides and settles, loose parts
+are kicked, the attacker follows through, dust (`helper-2`, Opus); each hero's own hit effect in place of the amber gun spark, data
+only (`helper-6`, Sonnet, row BH7b).
+
 ## New on 1 January, 00:05: fixes the midnight sprint found
 
 26 strong-model helpers audited the repo from 23:44 to midnight. Their reports are in `docs/research/2026-12-31/sprint/`

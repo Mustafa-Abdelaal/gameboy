@@ -42,8 +42,17 @@ Nothing yet.
 
 ## 4. Questions for you
 
-The eight open questions are in `docs/handoffs/2027-01-01-evening-shift.md`, "Open questions for the owner". You said at 18:43 you
-will answer them in another message.
+You answered the eight handoff questions at 19:25; the answers and what follows from each are at the top of `docs/queue.md`
+("New on 1 January, 19:25"). Two things are left for you:
+
+1. **Do you own Jujutsu Kaisen: Cursed Clash on Steam?** FModel (the program that opens that game's files) has nothing to open: the
+   game is not on this PC. Gojo's, Yuji's and Sukuna's bodies are already converted, but their own animations are inside the game. If
+   you install the game, a helper can try to get the clips out; if not, they can be built with moves borrowed from similar fighters.
+2. **Attaching the fast disk by itself after a restart.** Paste this once into an administrator PowerShell. It makes a Windows
+   scheduled task that runs the attach command each time you sign in (not tested on this PC):
+   `schtasks /Create /TN "gameboy fast disk" /TR "wsl.exe --mount --vhd C:\WSL\gameboy-fast.vhdx --name gbfast" /SC ONLOGON /RL HIGHEST /F`
+   To remove it again: `schtasks /Delete /TN "gameboy fast disk" /F`. It does not cover `wsl --shutdown` without signing out; the
+   coordinator checks `mountpoint -q /mnt/wsl/gbfast` before using the disk either way.
 
 ## 5. What is running (as of 19:00)
 
