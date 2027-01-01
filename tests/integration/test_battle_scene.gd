@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 ## makes the animations finish quickly.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
+const F := preload("res://tests/helpers/combat_fixtures.gd")
 ## Fast enough that a full battle takes a second or two of real time.
 const TEST_TIME_SCALE := 60.0  # tune-ok
 const TIMEOUT_MS := 30000  # tune-ok
@@ -161,6 +162,27 @@ func test_autoplay_skips_a_hero_with_no_usable_action() -> void:
 	var turn: int = battle.sim.turn_number
 	battle._next_turn()
 	assert_int(battle.sim.turn_number).is_equal(turn + 1)
+
+
+## A follow-up attack is played through, and the screen goes on to ask for the next move.
+func test_a_follow_up_plays_and_the_next_move_is_asked_for() -> void:
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var actor: Combatant = battle.sim.current_actor()
+	actor.follow_ups = F.with_follow_up(F.hero(&"fu"), [F.trigger(KitTrigger.Event.ATTACK_USED)], 1).follow_ups
+	actor.reset_follow_up_points()
+	for unit: Combatant in battle.sim.enemies:
+		unit.max_hp = 10000000  # tune-ok: the wave goes on
+		unit.hp = unit.max_hp
+	battle._confirm_selected()
+	assert_bool(battle._choosing).is_false()
+	# The screen gives a follow-up's hero the view while it plays. (Its word over the head is left out in a close view.)
+	var shown: bool = await _wait_until(func() -> bool: return battle._ult_focus == actor)
+	assert_bool(shown).override_failure_message("the follow-up was never shown").is_true()
+	await _wait_for_player(battle)
+	assert_object(battle._ult_focus).is_null()
+	assert_int(actor.follow_up_points[0]).is_equal(0)
+	assert_bool(battle.sim.is_player_turn()).is_true()
 
 
 func test_back_row_has_views_and_cards() -> void:
