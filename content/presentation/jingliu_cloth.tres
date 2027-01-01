@@ -71,7 +71,7 @@ chains = Array[Dictionary]([{
 }, {
 "drag": 0.4, "end": &"HairR_c_01_JNT", "gravity": 0.3, "radius": 0.0106, "root": &"HairR_c_00_JNT", "stiffness": 0.4
 }, {
-"drag": 0.35, "end": &"Strap_03_L_JNT", "gravity": 0.5, "radius": 0.012, "root": &"Strap_00_L_JNT", "stiffness": 0.3
+"drag": 0.35, "end": &"Strap_03_L_JNT", "gravity": 0.3, "radius": 0.012, "root": &"Strap_00_L_JNT", "stiffness": 0.6
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05

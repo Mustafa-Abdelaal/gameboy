@@ -34,9 +34,9 @@
     {
       "name": "ponytail",
       "roots": "^pony01$",
-      "stiffness": 0.3,
+      "stiffness": 0.7,
       "drag": 0.35,
-      "gravity": 0.5,
+      "gravity": 0.25,
       "radius": 0.04
     }
   ],

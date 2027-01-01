@@ -42,9 +42,9 @@
     {
       "name": "strap",
       "roots": "^Strap_00_L_JNT$",
-      "stiffness": 0.3,
+      "stiffness": 0.6,
       "drag": 0.35,
-      "gravity": 0.5,
+      "gravity": 0.3,
       "radius": 0.012
     }
   ],
