@@ -73,10 +73,11 @@ timelines = {
 &"madara_ultimate": ExtResource("tl_ultimate")
 }
 move_hit_sounds = {
-&"madara_basic": &"hit_heavy",
-&"madara_light": &"hit_heavy",
-&"madara_heavy": &"hit_heavy",
-&"madara_ultimate": &"madara_ult_land"
+&"madara_basic": &"madara_fan_hit",
+&"madara_light": &"madara_fire_hit",
+&"madara_heavy": &"madara_sus_hit",
+&"madara_ultimate": &"madara_ult_land",
+&"madara_signature": &"madara_fire_hit"
 }
 ultimate_takeover = ExtResource("ult_takeover")
 hurt_sound = &"madara_vo_hurt"

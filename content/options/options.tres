@@ -20,6 +20,7 @@ explain = Dictionary[String, String]({
 "ResetButton": "Put every setting back to how a new game starts.",
 "SharpCheck": "Smoother edges on heroes and enemies. Turn off if the game stutters.",
 "SizeOption": "How big the game's window is. Left and right change it.",
+"SizeOptionFullScreen": "Turn off full screen to change the size.",
 "SubtitlesCheck": "Shows what the heroes say, in English."
 })
 title_size = 44

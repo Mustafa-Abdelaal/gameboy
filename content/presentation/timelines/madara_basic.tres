@@ -166,7 +166,7 @@ script = ExtResource("3")
 frame = -3
 kind = &"sfx"
 scope = 0
-name = &"swing_heavy"
+name = &"madara_fan_swing"
 
 [sub_resource type="Resource" id="cue_14"]
 script = ExtResource("3")

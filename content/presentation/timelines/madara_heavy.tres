@@ -138,7 +138,7 @@ script = ExtResource("3")
 frame = -3
 kind = &"sfx"
 scope = 0
-name = &"swing_heavy"
+name = &"madara_sus_swing"
 
 [sub_resource type="Resource" id="cue_13"]
 script = ExtResource("3")
@@ -265,7 +265,7 @@ script = ExtResource("3")
 frame = 17
 kind = &"sfx"
 scope = 0
-name = &"swing_heavy"
+name = &"madara_sus_swing"
 
 [sub_resource type="Resource" id="cue_32"]
 script = ExtResource("3")
@@ -341,7 +341,7 @@ script = ExtResource("3")
 frame = 43
 kind = &"sfx"
 scope = 0
-name = &"swing_heavy"
+name = &"madara_sus_swing"
 
 [sub_resource type="Resource" id="cue_43"]
 script = ExtResource("3")
