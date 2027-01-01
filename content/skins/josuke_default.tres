@@ -18,6 +18,12 @@ portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.34, 0.37, 0.32, 0.38)
 display_name = "Josuke (Default)"
 effect_style = ExtResource("hit_slam_mud")
+move_hit_sounds = {
+&"josuke_basic": &"jotaro_punch_1",
+&"josuke_light": &"jotaro_punch_2",
+&"josuke_heavy": &"mydei_heavy_hit",
+&"josuke_ultimate": &"mydei_ult_hit"
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
