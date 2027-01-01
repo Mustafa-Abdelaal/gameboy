@@ -221,3 +221,24 @@ func test_a_transforming_hero_has_a_heading_over_each_set_of_moves() -> void:
 			"Support", shirou.support_skill.display_name])
 	_open_moves(&"welt")
 	assert_str(", ".join(_move_column())).not_contains("Before ")
+
+
+func test_the_longest_move_names_are_shown_whole() -> void:
+	_open()
+	_key(KEY_ENTER)
+	var wrapped := 0
+	for id: StringName in [&"saber", &"kurama", &"alice", &"mydei", &"minato_edo"]:
+		_open_moves(id)
+		for i in 3:
+			await get_tree().process_frame
+		for row: HeroPage.PartButton in _page().rows():
+			var label: Label = row._word
+			var wide := label.get_theme_font("font").get_string_size(label.text,
+					HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+			if wide > label.size.x:
+				wrapped += 1
+				assert_int(label.get_line_count()).override_failure_message(label.text + " is cut off").is_greater(1)
+			assert_int(label.get_visible_line_count()).is_equal(label.get_line_count())
+			assert_float(row.size.y).override_failure_message(label.text + " sticks out of its row") \
+					.is_greater_equal(label.get_combined_minimum_size().y)
+	assert_int(wrapped).override_failure_message("no name was too long for one line").is_greater(0)

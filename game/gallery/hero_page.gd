@@ -405,6 +405,7 @@ func _add_move(box: VBoxContainer, slot: String, move: MoveData) -> void:
 	var glyph: ActionButton.Glyph = GLYPHS.get(slot, ActionButton.Glyph.SWAP)
 	var row := PartButton.new(move.display_name, _config.text_font_size)
 	row.set_icon(_glyph(glyph, move.icon))
+	row.wrap_word()
 	box.add_child(row)
 	_rows.append(row)
 	_moves.append(move)
@@ -643,6 +644,14 @@ class PartButton extends Button:
 
 	func word() -> String:
 		return _word.text
+
+	## A long name goes onto a second line instead of being cut off, and the row grows to hold it.
+	func wrap_word() -> void:
+		_word.clip_text = false
+		_word.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		_word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_word.minimum_size_changed.connect(func() -> void:
+			custom_minimum_size.y = maxf(_config.row_height, _word.get_combined_minimum_size().y))
 
 	func set_icon(icon: Control) -> void:
 		for child in _holder.get_children():
