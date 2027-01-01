@@ -350,6 +350,10 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - `tools/move_strip.sh`'s last number is how many game frames to cover, not how many pictures. 12 shows only the first 0.4 s.
 - An ultimate with `world_stop` needs `hits_in_turn = true` and no `gust` or `react` cue before the blow
   (`pipeline/dio/timelines.py` builds one from Jotaro's heavy).
+- A long pose after an ultimate was the hero's own clip (6.8 s). Cut it with `import_clip.sh ... --trim 0,2.6`.
+- A Stand's `hit N` is best set from a battle strip taken one frame at a time: the clip peak `restand.py` prints can be
+  later than the moment the Stand is seen reaching the enemy.
+- The Stand's fade is noise holes sized by `edge_cell` in its companion file. 0.07 (7 cm) looks torn; 0.008 reads as a sparkle.
 
 ## A move that never hits (a heal)
 
