@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DamageOverTimeEffect" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/damage_over_time_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"enemy_bleed"
+display_name = "Bleed"
+short_label = "BLEED"
+pop_text = "Bleed"
+target = 0
+timing = 1
+good = false
+duration = 2
+max_stacks = 0
+needs_damage = true
+multiplier = 0.15

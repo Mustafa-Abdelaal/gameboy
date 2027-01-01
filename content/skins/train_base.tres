@@ -4,14 +4,14 @@
 [ext_resource type="PackedScene" path="res://assets/characters/train_base/train_base_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/train_base_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/train_base_toon.tres" id="toon"]
-[ext_resource type="Texture2D" path="res://assets/icons/skins/train_base.png" id="portrait_tex"]
+[ext_resource type="Texture2D" path="res://assets/icons/train.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"train_base"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.39, 0.57, 0.22, 0.16)
-display_name = "Train (short blue jacket, first pass)"
+display_name = "Train (short blue jacket)"
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"
