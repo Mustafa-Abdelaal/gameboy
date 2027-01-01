@@ -16,7 +16,7 @@ var last_length := ""
 
 
 func to_dict() -> Dictionary:
-	return {"version": 2, "wins": wins.duplicate(), "last_squad": Array(last_squad),
+	return {"version": 2, "wins": wins.duplicate(), "last_squad": Array(last_squad),  # tune-ok: save format version
 			"last_length": last_length}
 
 

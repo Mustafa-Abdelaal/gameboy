@@ -105,7 +105,6 @@ ease = 0
 
 [resource]
 script = ExtResource("1")
-id = &"jotaro_ult"
 fps = 60
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5")])
 return_shot = &""

@@ -3,7 +3,7 @@
 #   1. import     headless import of the whole project
 #   2. scripts    load every .gd script and .tscn scene (parse errors, broken references)
 #   3. content    validate the gameplay data in content/
-#   4. numbers    no gameplay numbers in combat code (tools/check_magic_numbers.sh)
+#   4. numbers    no gameplay numbers in game/combat, content_types, battle, run, meta (tools/check_magic_numbers.sh)
 #   5. lint       the recipe checker's own tests (tools/anim/_test/test_lint_recipe.py)
 #   6. sounds     no hit sound is heard late (tools/check_sound_onsets.py; skipped without a decoder)
 #   7. tests      the GdUnit4 test suite

@@ -1,7 +1,8 @@
 extends Control
 ## Pause overlay of the battle (the battle pauses the tree; this keeps running).
 ## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up asks first. In a run's fight
-## that button leaves instead: the run is saved at the hub, so only this fight starts over.
+## that button leaves instead: the run is saved at the hub, so only this fight starts over. Once the fight is
+## decided it is already booked (or the run is over), and the words say that instead.
 ## The buttons stand on a dark leaning sheet that comes in from the left, with the battle in sight beside it.
 
 signal resume_requested
@@ -10,6 +11,9 @@ signal restart_requested
 
 const LEAVE_TEXT := "Leave (run is saved)"
 const LEAVE_EXPLAIN := "To the menu. Continue brings the run back; this fight starts over."
+const LEAVE_WON_EXPLAIN := "To the menu. Continue brings the run back; this fight is already won."
+const LEAVE_OVER_TEXT := "Leave"
+const LEAVE_OVER_EXPLAIN := "To the menu. This run is over."
 
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
@@ -63,7 +67,7 @@ func _ready() -> void:
 			AudioHub.play(get_tree(), &"ui_open")
 			_sheet.open()
 			_restart.visible = RunSession.state == null  # a node-map fight is not played twice
-			_give_up.text = "Give up" if RunSession.state == null else LEAVE_TEXT
+			_give_up.text = "Give up" if RunSession.state == null else _leave_words()[0]
 			var shown: Array = [_resume, _restart, _controls, _options, _give_up].filter(
 					func(button: Button) -> bool: return button.visible)
 			UiNav.keep_focus(shown)
@@ -139,7 +143,7 @@ func _build_look() -> void:
 			entry.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the title
 		entry.custom_minimum_size.y = style.pause_row_height
 		entry.focus_entered.connect(func() -> void:
-			_explain.text = LEAVE_EXPLAIN if entry == _give_up and RunSession.state != null else EXPLAIN[entry.name])
+			_explain.text = _leave_words()[1] if entry == _give_up and RunSession.state != null else EXPLAIN[entry.name])
 		MenuGlyph.dress(entry, GLYPHS[entry.name], Content.registry.options().icon_size)
 		MenuGlyph.line_under(entry)
 	UiTheme.apply(self, false)
@@ -182,12 +186,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _ask_give_up() -> void:
 	var box := ChoiceBox.ask(self, "Give up this battle?", ["No", "Give up"]) if RunSession.state == null \
-			else ChoiceBox.ask(self, "Leave? Your run is saved; this fight starts over.", ["No", "Leave"])
+			else ChoiceBox.ask(self, _leave_words()[2], ["No", "Leave"])
 	box.answered.connect(func(index: int) -> void:
 		if index == 1:
 			give_up_requested.emit()
 		else:
 			_give_up.grab_focus())
+
+
+## In a run's fight: the leave button, its line under the list and the question it asks.
+func _leave_words() -> Array[String]:
+	var state := RunSession.state
+	if state.is_finished():
+		return [LEAVE_OVER_TEXT, LEAVE_OVER_EXPLAIN, "Leave? This run is over."]
+	if not state.is_open():
+		return [LEAVE_TEXT, LEAVE_WON_EXPLAIN, "Leave? This fight is won and saved."]
+	return [LEAVE_TEXT, LEAVE_EXPLAIN, "Leave? Your run is saved; this fight starts over."]
 
 
 func _on_options() -> void:

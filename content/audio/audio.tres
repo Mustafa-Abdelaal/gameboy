@@ -1222,6 +1222,58 @@ cooldown = 0.5
 bus = &"Voice"
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="e_level_up"]
+script = ExtResource("2_ent")
+key = &"level_up"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_feedback_activity_ChallengePeak_LevelUpStar_fadeIn_01.wav"
+volume_db = -4.0
+pitch_random = 0.0
+delay = 0.25
+bus = &"UI"
+
+[sub_resource type="Resource" id="e_run_reward"]
+script = ExtResource("2_ent")
+key = &"run_reward"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_menu_activity_BenefitReward_Confirm_fadeIn_01.wav"
+volume_db = -5.0
+pitch_random = 0.0
+delay = 0.45
+bus = &"UI"
+
+[sub_resource type="Resource" id="e_map_arrive"]
+script = ExtResource("2_ent")
+key = &"map_arrive"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_menu_mapPage_space_switch_01.wav"
+volume_db = -9.0
+pitch_random = 0.0
+bus = &"UI"
+
+[sub_resource type="Resource" id="e_run_rest"]
+script = ExtResource("2_ent")
+key = &"run_rest"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_feedback_activity_treasuredungeon_hprecovery_s_get_01.wav"
+volume_db = -5.0
+pitch_random = 0.0
+bus = &"UI"
+
+[sub_resource type="Resource" id="e_run_won"]
+script = ExtResource("2_ent")
+key = &"run_won"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_activity_ChenLingBattle_FinalResult_Win_01.wav"
+volume_db = 0.0
+pitch_random = 0.0
+duck_seconds = 4.5
+bus = &"UI"
+
+[sub_resource type="Resource" id="e_run_lost"]
+script = ExtResource("2_ent")
+key = &"run_lost"
+path = "res://assets/audio/sfx/ui/Ev_sfx_ui_activity_ChenLingBattle_FinalResult_Lose_01.wav"
+volume_db = 0.0
+pitch_random = 0.0
+duck_seconds = 4.5
+bus = &"UI"
+
 [resource]
 script = ExtResource("1_map")
 music_out_fade = 0.6
@@ -1230,7 +1282,7 @@ muffled_cutoff_hz = 700.0
 hero_theme_fade_in = 1.0
 hero_theme_fade_out = 1.0
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e_layer_hit_light"), SubResource("e_layer_swing"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("theme_emiya"), SubResource("boss_arrive"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("layer_lattice_suck"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("e_ui_select"), SubResource("e_ui_tick"), SubResource("e_ui_denied"), SubResource("e_ult_ready"), SubResource("ui_open"), SubResource("ui_screen"), SubResource("ui_confirm_tail"), SubResource("e_fr_appear"), SubResource("e_fr_cast_wheel"), SubResource("e_fr_hit_slam"), SubResource("e_fr_swoop"), SubResource("e_fr_vo_basic"), SubResource("e_fr_vo_light"), SubResource("e_fr_vo_heavy"), SubResource("e_fr_drop_fall"), SubResource("e_fr_drop_bass"), SubResource("e_fr_vo_drop"), SubResource("e_fr_vo_special"), SubResource("e_fr_vo_ult"), SubResource("e_fr_vo_entrance"), SubResource("e_fr_vo_phase"), SubResource("e_fr_vo_break"), SubResource("e_fr_vo_die"), SubResource("e_fr_vo_hurt"), SubResource("e_fr_vo_hurt_heavy")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e_layer_hit_light"), SubResource("e_layer_swing"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("theme_emiya"), SubResource("boss_arrive"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("layer_lattice_suck"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("e_ui_select"), SubResource("e_ui_tick"), SubResource("e_ui_denied"), SubResource("e_ult_ready"), SubResource("ui_open"), SubResource("ui_screen"), SubResource("ui_confirm_tail"), SubResource("e_fr_appear"), SubResource("e_fr_cast_wheel"), SubResource("e_fr_hit_slam"), SubResource("e_fr_swoop"), SubResource("e_fr_vo_basic"), SubResource("e_fr_vo_light"), SubResource("e_fr_vo_heavy"), SubResource("e_fr_drop_fall"), SubResource("e_fr_drop_bass"), SubResource("e_fr_vo_drop"), SubResource("e_fr_vo_special"), SubResource("e_fr_vo_ult"), SubResource("e_fr_vo_entrance"), SubResource("e_fr_vo_phase"), SubResource("e_fr_vo_break"), SubResource("e_fr_vo_die"), SubResource("e_fr_vo_hurt"), SubResource("e_fr_vo_hurt_heavy"), SubResource("e_level_up"), SubResource("e_run_reward"), SubResource("e_map_arrive"), SubResource("e_run_rest"), SubResource("e_run_won"), SubResource("e_run_lost")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",

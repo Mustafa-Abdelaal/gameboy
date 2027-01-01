@@ -25,19 +25,15 @@ moments = {
 }
 move_anims = {
 &"aml_elite01_basic": [&"imported/Ani_Skill01"],
-&"aml_elite01_light": [&"imported/Ani_Skill01"],
 &"aml_elite01_heavy": [&"imported/Ani_Skill02"],
-&"aml_elite01_special": [&"imported/Ani_Skill03"],
-&"aml_elite01_ultimate": [&"imported/Ani_Skill03"]
+&"aml_elite01_special": [&"imported/Ani_Skill03"]
 }
 defeat_sound = &"m2_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
 move_hit_sounds = {
 &"aml_elite01_basic": &"m2_hit_slash",
-&"aml_elite01_light": &"m2_hit_slash",
 &"aml_elite01_heavy": &"m2_hit_rend",
-&"aml_elite01_special": &"m2_hit_rend",
-&"aml_elite01_ultimate": &"m2_hit_rend"
+&"aml_elite01_special": &"m2_hit_rend"
 }
 portrait = ExtResource("portrait_tex")
