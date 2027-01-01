@@ -36,6 +36,10 @@ const DELIVERY_NAMES: Array[StringName] = [&"melee", &"projectile", &"area", &"m
 @export var energy_gain: int = 0
 ## Energy needed to use it, spent on use (for ultimates).
 @export var energy_cost: int = 0
+## Points of the user's own counter (CharacterData.counter) needed to use it, spent on use. 0 = needs none.
+@export var counter_cost: int = 0
+## Spends every counter point the user holds, not only `counter_cost` (which is then only the least it needs).
+@export var empties_counter: bool = false
 @export var pick: Pick = Pick.NONE
 ## The elements this move's hits carry. Empty (the normal case) = the user's elements.
 @export var elements: Array[StringName] = []
@@ -58,6 +62,11 @@ const DELIVERY_NAMES: Array[StringName] = [&"melee", &"projectile", &"area", &"m
 
 func is_charging_support() -> bool:
 	return kind == Kind.SUPPORT and charge_source != ChargeSource.NONE
+
+
+## True when using it takes points off the user's own counter.
+func uses_counter() -> bool:
+	return counter_cost > 0 or empties_counter
 
 
 ## How many hits the move has: the most hits any of its damage effects has.
