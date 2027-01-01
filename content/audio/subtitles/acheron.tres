@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="vo_acheron_attack"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_attack"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_atk_cast_acheron_01_01": "Where are you going?"
+}
+
+[sub_resource type="Resource" id="vo_acheron_light"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_light"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_maze_acheron_01": "Surge forth... lightning of days past."
+}
+
+[sub_resource type="Resource" id="vo_acheron_heavy"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_heavy"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_skill_cast_acheron_01_01": "That life has vanished like the morning dew.",
+"Ev_archive_vo_avatar_skill_cast_acheron_02_01": "On the still river of the dead, I will send you on your way."
+}
+
+[sub_resource type="Resource" id="vo_acheron_ult"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_ult"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_cast_acheron_01": "...pour down, and flood the river of the dead..."
+}
+
+[sub_resource type="Resource" id="vo_acheron_hurt"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_hurt"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_light_acheron_01_01": "Again?"
+}
+
+[sub_resource type="Resource" id="vo_acheron_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_hurt_heavy"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_hit_heavy_acheron_01_01": "How familiar..."
+}
+
+[sub_resource type="Resource" id="vo_acheron_die"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_die"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_die_acheron_01_01": "Dust... returns to the earth in time..."
+}
+
+[sub_resource type="Resource" id="moment_acheron_turn_start"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_turn_start"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_turn_begin_acheron_02_01": "Time to set out.",
+"Ev_archive_vo_avatar_turn_begin_acheron_01_01": "What brought you here... your own will, or fate's?"
+}
+
+[sub_resource type="Resource" id="moment_acheron_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_ultimate_ready"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_ultra_skill_select_acheron_01": "Rain of tears..."
+}
+
+[sub_resource type="Resource" id="moment_acheron_battle_won"]
+script = ExtResource("2_ent")
+key = &"acheron_vo_battle_won"
+speaker = "Acheron"
+color = Color(0.7, 0.55, 1, 1)
+lines = {
+"Ev_archive_vo_avatar_battle_victory_maze_acheron_01": "I've taken on yet another sin."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"acheron"
+entries = Array[ExtResource("2_ent")]([SubResource("vo_acheron_attack"), SubResource("vo_acheron_light"), SubResource("vo_acheron_heavy"), SubResource("vo_acheron_ult"), SubResource("vo_acheron_hurt"), SubResource("vo_acheron_hurt_heavy"), SubResource("vo_acheron_die"), SubResource("moment_acheron_turn_start"), SubResource("moment_acheron_ultimate_ready"), SubResource("moment_acheron_battle_won")])
