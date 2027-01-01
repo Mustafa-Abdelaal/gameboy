@@ -37,3 +37,18 @@ timelines = {
 }
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.25, 0.25, 0.5, 0.5)
+move_swing_sounds = {
+&"hashirama_basic": &"naruto_last_basic_swing",
+&"hashirama_light": &"naruto_last_light_swing",
+&"hashirama_heavy": &"naruto_last_heavy_swing",
+&"hashirama_ultimate": &"naruto_last_ult_cast"
+}
+move_hit_sounds = {
+&"hashirama_basic": &"naruto_last_basic_hit",
+&"hashirama_light": &"naruto_last_light_hit",
+&"hashirama_heavy": &"madara_rocks_fall",
+&"hashirama_ultimate": &"naruto_last_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"
