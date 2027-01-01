@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/run_config.gd" id="cfg"]
 [ext_resource type="Script" path="res://game/content_types/run_difficulty.gd" id="diffS"]
+[ext_resource type="Script" path="res://game/content_types/enemy_growth_row.gd" id="growS"]
 [ext_resource type="Script" path="res://game/content_types/character_data.gd" id="charS"]
 [ext_resource type="Script" path="res://game/content_types/run_character_row.gd" id="crowS"]
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="enemyS"]
@@ -75,11 +76,68 @@
 [ext_resource type="Resource" path="res://content/weapons/hashirama_weapon.tres" id="w_hashirama"]
 [ext_resource type="Script" path="res://game/content_types/weapon_data.gd" id="weaponS"]
 
+[sub_resource type="Resource" id="grow_1"]
+script = ExtResource("growS")
+from_stop = 1
+hp_mult = 1.0
+attack_mult = 1.0
+boss_hp_mult = 1.0
+boss_attack_mult = 1.0
+
+[sub_resource type="Resource" id="grow_2"]
+script = ExtResource("growS")
+from_stop = 2
+hp_mult = 1.2
+attack_mult = 1.0
+boss_hp_mult = 1.0
+boss_attack_mult = 1.0
+
+[sub_resource type="Resource" id="grow_3"]
+script = ExtResource("growS")
+from_stop = 3
+hp_mult = 1.35
+attack_mult = 1.1
+boss_hp_mult = 1.0
+boss_attack_mult = 1.0
+
+[sub_resource type="Resource" id="grow_4"]
+script = ExtResource("growS")
+from_stop = 4
+hp_mult = 1.5
+attack_mult = 1.15
+boss_hp_mult = 1.2
+boss_attack_mult = 1.0
+
+[sub_resource type="Resource" id="grow_6"]
+script = ExtResource("growS")
+from_stop = 6
+hp_mult = 1.6
+attack_mult = 1.25
+boss_hp_mult = 1.35
+boss_attack_mult = 1.0
+
+[sub_resource type="Resource" id="grow_8"]
+script = ExtResource("growS")
+from_stop = 8
+hp_mult = 1.7
+attack_mult = 1.35
+boss_hp_mult = 1.5
+boss_attack_mult = 1.0
+
+[sub_resource type="Resource" id="grow_11"]
+script = ExtResource("growS")
+from_stop = 11
+hp_mult = 1.8
+attack_mult = 1.45
+boss_hp_mult = 1.6
+boss_attack_mult = 1.0
+
 [sub_resource type="Resource" id="d_short"]
 script = ExtResource("diffS")
 id = &"short"
 display_name = "Short"
 node_count = 12
+enemy_growth = Array[ExtResource("growS")]([SubResource("grow_1"), SubResource("grow_2"), SubResource("grow_3"), SubResource("grow_4"), SubResource("grow_6")])
 
 [sub_resource type="Resource" id="d_normal"]
 script = ExtResource("diffS")
@@ -87,6 +145,7 @@ id = &"normal"
 display_name = "Normal"
 node_count = 20
 unlock_requires = &"short"
+enemy_growth = Array[ExtResource("growS")]([SubResource("grow_1"), SubResource("grow_2"), SubResource("grow_3"), SubResource("grow_4"), SubResource("grow_6"), SubResource("grow_8"), SubResource("grow_11")])
 
 [sub_resource type="Resource" id="d_long"]
 script = ExtResource("diffS")
@@ -94,6 +153,7 @@ id = &"long"
 display_name = "Long"
 node_count = 30
 unlock_requires = &"normal"
+enemy_growth = Array[ExtResource("growS")]([SubResource("grow_1"), SubResource("grow_2"), SubResource("grow_3"), SubResource("grow_4"), SubResource("grow_6"), SubResource("grow_8"), SubResource("grow_11")])
 
 [sub_resource type="Resource" id="rc_kiana"]
 script = ExtResource("crowS")

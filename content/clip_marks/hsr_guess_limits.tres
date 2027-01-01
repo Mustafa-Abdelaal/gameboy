@@ -26,7 +26,9 @@ cloth_reference_height_m = 1.852
 cloth_min_chain_bones = 2
 cloth_end_bone_length = 0.05
 cloth_families = Array[Dictionary]([{
-"drag": 0.4, "gravity": 0.3, "name": "skirt", "pattern": "skirt", "radius": 0.023, "stiffness": 0.6
+"drag": 0.2, "gravity": 1.0, "name": "scarf", "pattern": "scarf|muffler|headband|hachimaki", "radius": 0.02, "stiffness": 0.05
+}, {
+"drag": 0.4, "gravity": 0.3, "name": "skirt", "pattern": "skirt|dress", "radius": 0.023, "stiffness": 0.6
 }, {
 "drag": 0.4, "gravity": 0.3, "name": "belts", "pattern": "belt", "radius": 0.02, "stiffness": 0.6
 }, {
@@ -34,9 +36,9 @@ cloth_families = Array[Dictionary]([{
 }, {
 "drag": 0.3, "gravity": 0.5, "name": "ribbons", "pattern": "ribbon", "radius": 0.012, "stiffness": 0.2
 }, {
-"drag": 0.4, "gravity": 0.3, "name": "hair", "pattern": "hair", "radius": 0.012, "stiffness": 0.4
+"drag": 0.4, "gravity": 0.3, "name": "hair", "pattern": "hair|pony", "radius": 0.012, "stiffness": 0.4
 }, {
-"drag": 0.4, "gravity": 0.3, "name": "cloak", "pattern": "cloak|cape|cloth|coat|sleeve", "radius": 0.02, "stiffness": 0.6
+"drag": 0.4, "gravity": 0.3, "name": "cloak", "pattern": "cloak|cape|cloth|coat|sleeve|wear", "radius": 0.02, "stiffness": 0.6
 }])
 cloth_colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.328, "offset": Vector3(0, 0.058, 0), "radius": 0.082

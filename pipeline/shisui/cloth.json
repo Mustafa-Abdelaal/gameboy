@@ -1,0 +1,108 @@
+{
+  "about": "The four loose panels of the vest below the belt. The side panels lie against the thighs, so they don't bump against the body shapes. Body sizes are Hashirama's, same game pack and nearly the same height. Read by tools/pipeline/cloth_setup.py.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character",
+    "reference_rate": 60,
+    "max_turn_speed": 900,
+    "travel_share": 0.25,
+    "top_speed": 3.0
+  },
+  "groups": [
+    {
+      "name": "vest_front_back",
+      "roots": "^(front wear01|back wear)$",
+      "stiffness": 0.5,
+      "drag": 0.35,
+      "gravity": 0.4,
+      "radius": 0.01
+    },
+    {
+      "name": "vest_sides",
+      "roots": "^(left|right) wear$",
+      "stiffness": 0.6,
+      "drag": 0.35,
+      "gravity": 0.3,
+      "radius": 0.01,
+      "collide": false
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.0821,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.058,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.0941,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.047,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0761,
+      "height": 0.526,
+      "offset": [
+        0.0,
+        0.234,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0761,
+      "height": 0.526,
+      "offset": [
+        0.0,
+        0.234,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.053,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.135,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.053,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.135,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.064,
+      "height": 0.234,
+      "offset": [
+        0.0,
+        0.117,
+        0.035
+      ]
+    }
+  ]
+}

@@ -244,7 +244,34 @@ static func _steer_problems(skin: SkinData) -> Array[String]:
 	return out
 
 
+## The skins whose hero has a shared move that plays ready-made effects (WeightRecipes): skin id -> true.
+static func _recipe_skins(registry: ContentRegistry) -> Dictionary:
+	var out := {}
+	for who: CharacterData in registry.all_of(&"CharacterData"):
+		for skin: SkinData in who.skins + [who.default_skin]:
+			for move: MoveData in [who.basic, who.light, who.heavy, who.ultimate]:
+				var timeline := registry.timeline_for(skin.worn(), move) if skin != null else null
+				if timeline != null and timeline.weight_recipe:
+					out[skin.id] = true
+	return out
+
+
+## Energy gathers in the attacker's hand, so the model needs a bone the effects know as one.
+static func _hand_problems(skin: SkinData, picks: FxPicks) -> Array[String]:
+	if skin.model_scene == null or picks == null:
+		return []
+	var model: Node = skin.model_scene.instantiate()
+	var found := model.find_children("*", "Skeleton3D", true, false).any(func(rig: Skeleton3D) -> bool:
+		return picks.hand_bones.any(func(bone: StringName) -> bool: return rig.find_bone(bone) >= 0))
+	model.free()
+	if found:
+		return []
+	return ["skin %s: its shared moves load energy in the hand, but the model has none of the bones %s (hand_bones in %s)" % [skin.id, picks.hand_bones, FxPicks.PATH]]
+
+
 func _look_problems(registry: ContentRegistry) -> Array[String]:
+	var picks := load(FxPicks.PATH) as FxPicks
+	var recipe_skins := _recipe_skins(registry)
 	var out: Array[String] = skin_cue_problems(registry.all_of(&"SkinData"), registry.all_of(&"FaceExpressions"), _skin_owners(registry))
 	for res in registry.all_of(&"SkinData"):
 		var skin := (res as SkinData).worn()  # what the game shows, so a skin with a base need not repeat anything
@@ -301,6 +328,10 @@ func _look_problems(registry: ContentRegistry) -> Array[String]:
 			for color_name in ElementFxLook.COLORS:
 				if not skin.fx_palette.has_color(color_name):
 					out.append("skin %s: fx_palette has no %s colour" % [skin.id, color_name])
+		if skin.recipe_palette != &"" and picks != null and not picks.palettes.has(skin.recipe_palette):
+			out.append("skin %s: recipe_palette '%s' is not on the list %s" % [skin.id, skin.recipe_palette, picks.palettes.keys()])
+		if recipe_skins.has(skin.id):
+			out.append_array(_hand_problems(skin, picks))
 		if skin.aura != null:
 			for p in skin.aura.validate():
 				out.append("skin %s: %s" % [skin.id, p])

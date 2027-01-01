@@ -13,10 +13,16 @@ plus the hub economy of spec `docs/specs/04-hub-and-shops.md`: `CharacterPool` (
 stats per character (`RunCharacterRow` rows in `content/run/run.tres`: rarity 1 or 3, price, stats); the rank
 bonus is applied in `RunState.make_combatant`, so the combat code is untouched. A reward node pays gold,
 may open the item shop (flag only, spec 05) and boosts rarity-3 odds, both for the rest of the run. Heroes can be sold (`sell_hero`). The run save is
-version 5 (`SAVE_VERSION` in `run_state.gd`; other versions are discarded). API notes are in the header of `run_state.gd`;
+version 6 (`SAVE_VERSION` in `run_state.gd`; other versions are discarded). API notes are in the header of `run_state.gd`;
 `tools/check_run.gd` is the headless check (part of `verify.sh`).
 
-Player profile (what is left of spec `docs/specs/03-meta.md`; the Shards, Collection shop, slots and buffs were removed on 2026-12-12 because there is no account progression yet): `MetaProfile` (`game/meta/`, plain class) holds only which difficulties were won (`wins`, so Short -> Normal -> Long unlock via `unlock_requires`) and the last picked squad. `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`); extra keys from old profiles are ignored. The characters offered on the squad pick screen (`run_squad_pick.gd`) are the fixed list `starting_roster` in `content/meta/meta.tres` (`MetaConfig`). `RunState.ended` fires when the boss or the squad falls; `RunSession` then deletes the run save and records a win, whichever screen comes next (the battle result panel can lead straight to the menu). `run_over.gd` only shows the result, with New run and Main menu. Run save version is 5.
+Player profile (what is left of spec `docs/specs/03-meta.md`; the Shards, Collection shop, slots and buffs were removed on 2026-12-12 because there is no account progression yet): `MetaProfile` (`game/meta/`, plain class) holds only which difficulties were won (`wins`, so Short -> Normal -> Long unlock via `unlock_requires`) and the last picked squad. `RunSession.get_profile()` loads it from `user://profile.json` (`SaveStore.save_profile`); extra keys from old profiles are ignored. The characters offered on the squad pick screen (`run_squad_pick.gd`) are the fixed list `starting_roster` in `content/meta/meta.tres` (`MetaConfig`). `RunState.ended` fires when the boss or the squad falls; `RunSession` then deletes the run save and records a win, whichever screen comes next (the battle result panel can lead straight to the menu). `run_over.gd` only shows the result, with New run and Main menu. Run save version is 6.
+
+**Enemies grow along the run.** An enemy's health and attack in `RunState.start_battle` are its own numbers, times the steady growth per
+stop (`hp_growth`, `attack_growth` in `RunConfig`), times the row of the run length's table for that stop
+(`RunDifficulty.enemy_growth`, rows of `EnemyGrowthRow`; a row counts until the next one starts), times the hard fight or boss boost.
+The boss reads the row's two `boss_` numbers, everything else the other two. The three lengths share the `grow_<stop>` rows in
+`content/run/run.tres`; to tune one length alone, give it its own rows. Nothing of this is saved.
 
 Screens (`game/run_ui/, built in code on a shared `RunScreen` base): difficulty pick, map, reward,
 run over (the hub screen with shop and bench comes from spec 04). `RunSession` (static, memory only) holds the current `RunState`. Fight nodes load the normal

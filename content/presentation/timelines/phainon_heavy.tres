@@ -135,7 +135,7 @@ script = ExtResource("3")
 frame = -28
 kind = &"sfx"
 scope = 0
-name = &"saber_layer_gather_tone"
+name = &"phainon_heavy_cast"
 
 [sub_resource type="Resource" id="cue_9"]
 script = ExtResource("3")
@@ -149,7 +149,7 @@ script = ExtResource("3")
 frame = -13
 kind = &"sfx"
 scope = 0
-name = &"swing_heavy"
+name = &"phainon_heavy_swing"
 
 [sub_resource type="Resource" id="cue_11"]
 script = ExtResource("3")

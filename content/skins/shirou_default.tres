@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/shirou_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Resource" path="res://content/presentation/shirou_ultimate_takeover.tres" id="ult_takeover"]
 [ext_resource type="Texture2D" path="res://assets/icons/shirou.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_steel.tres" id="hit_slash_steel"]
 
 [resource]
 script = ExtResource("script")
@@ -62,7 +63,9 @@ timelines = {
 move_effect_styles = {
 &"shirou_basic": ExtResource("st_basic"),
 &"shirou_reinforced_basic": ExtResource("st_reinforced"),
-&"shirou_light": ExtResource("st_light")
+&"shirou_light": ExtResource("st_light"),
+&"shirou_ultimate": ExtResource("hit_slash_steel"),
+&"shirou_signature": ExtResource("hit_slash_steel")
 }
 hurt_sound = &"shirou_vo_hurt"
 hurt_heavy_sound = &"shirou_vo_hurt_heavy"

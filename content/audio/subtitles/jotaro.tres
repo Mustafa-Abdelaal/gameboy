@@ -113,7 +113,16 @@ lines = {
 "jotaro_ora_rush_stop": "Ora ora ora ora!"
 }
 
+[sub_resource type="Resource" id="vo_jotaro_vo_ora_light"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora_light"
+speaker = "Jotaro"
+color = Color(0.45, 0.62, 0.95, 1)
+lines = {
+"jotaro_ora_rush_01": "Ora ora ora ora ora!"
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"jotaro"
-entries = Array[ExtResource("2_ent")]([SubResource("vo_jotaro_vo_hurt"), SubResource("vo_jotaro_vo_hurt_heavy"), SubResource("vo_jotaro_vo_die"), SubResource("moment_jotaro_battle_start"), SubResource("moment_jotaro_battle_won"), SubResource("vo_jotaro_vo_ora"), SubResource("vo_jotaro_vo_ora_hard"), SubResource("vo_jotaro_vo_ora_rush"), SubResource("vo_jotaro_vo_ora_rush_stop"), SubResource("vo_jotaro_vo_star_platinum"), SubResource("vo_jotaro_vo_the_world")])
+entries = Array[ExtResource("2_ent")]([SubResource("vo_jotaro_vo_hurt"), SubResource("vo_jotaro_vo_hurt_heavy"), SubResource("vo_jotaro_vo_die"), SubResource("moment_jotaro_battle_start"), SubResource("moment_jotaro_battle_won"), SubResource("vo_jotaro_vo_ora"), SubResource("vo_jotaro_vo_ora_hard"), SubResource("vo_jotaro_vo_ora_rush"), SubResource("vo_jotaro_vo_ora_rush_stop"), SubResource("vo_jotaro_vo_star_platinum"), SubResource("vo_jotaro_vo_the_world"), SubResource("vo_jotaro_vo_ora_light")])

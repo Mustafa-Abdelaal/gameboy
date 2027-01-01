@@ -68,7 +68,9 @@ defeat_sound = &"mydei_vo_die"
 move_effect_styles = {
 &"mydei_light": ExtResource("st_light"),
 &"mydei_heavy": ExtResource("st_heavy"),
-&"mydei_ultimate": ExtResource("st_ultimate")
+&"mydei_ultimate": ExtResource("st_ultimate"),
+&"mydei_basic": ExtResource("st_light"),
+&"mydei_signature": ExtResource("st_light")
 }
 clip_cameras = {
 &"imported/Ani_Skill03_Full": ExtResource("ult_cam")

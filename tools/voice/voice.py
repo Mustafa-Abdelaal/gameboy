@@ -18,7 +18,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(REPO, "tools", "voice")
 HOME = os.environ.get("VOICE_HOME", os.path.expanduser("~/.cache/gameboy-study-scratch/voice"))
-LANES = {"V": 2, "R": 2, "K": 6, "L": 6}
+LANES = {"V": 2, "R": 2, "K": 6, "L": 6, "H": 1}
 SKIN_FIELDS = ("hurt_sound", "hurt_heavy_sound", "defeat_sound")
 STEP, SMOOTH, QUIET = 1 / 30, 0.035, 26     # of the mouth timings: a number per frame of film, seconds of smoothing, dB under the vowels that count as closed
 NEED_MB = 5000
@@ -311,7 +311,8 @@ def put_block(text, sub_id, body, list_name):
     block = '[sub_resource type="Resource" id="%s"]\n%s\n' % (sub_id, body.strip("\n"))
     old = re.search(r'\[sub_resource type="Resource" id="%s"\]\n.*?\n(?=\n\[|\Z)' % re.escape(sub_id), text, re.S)
     if old:
-        text = text[:old.start()] + block + text[old.end():]
+        extra = re.search(r"^metadata/.*", old.group(0), re.M | re.S)     # set by hand in the file, not from lines.md
+        text = text[:old.start()] + block + (extra.group(0) if extra else "") + text[old.end():]
     else:
         at = text.index("\n[resource]\n")
         text = text[:at] + "\n" + block + text[at:]
@@ -350,7 +351,7 @@ def wire_sounds(h, text, files):
         body += ["chance = %s" % num(chance), "priority = %d" % int(float(prio)), "cooldown = %s" % num(again), 'bus = &"Voice"', "pitch_random = 0.0"]
         keep.append("vo_" + key)
         text = put_block(text, "vo_" + key, "\n".join(body), "sounds")
-    return drop_blocks(text, "vo_%s_" % h.id, keep)
+    return drop_blocks(text, "vo_%s_" % h.id, keep + ["vo_" + k for k in h.rows["H"]])
 
 
 def wire_subtitles(h, text, files):
@@ -359,7 +360,7 @@ def wire_subtitles(h, text, files):
         lines = ",\n".join('"%s": "%s"' % (f, l[2]) for f, l in files.items() if l[0] == key)
         keep.append("vo_" + key)
         text = put_block(text, "vo_" + key, 'script = ExtResource("2_ent")\nkey = &"%s"\nspeaker = "%s"\ncolor = Color(%s, 1)\nlines = {\n%s\n}' % (key, h.v("speaker"), h.v("colour"), lines), "entries")
-    return drop_blocks(text, "vo_%s_" % h.id, keep)
+    return drop_blocks(text, "vo_%s_" % h.id, keep + ["vo_" + k for k in h.rows["H"]])
 
 
 def wire_skin(h, text):

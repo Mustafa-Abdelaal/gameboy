@@ -49,5 +49,18 @@
   "turn_y_degrees": 0,
   "style": {
     "enabled": true
-  }
+  },
+  "exclude_bones": [
+    "muffler02",
+    "muffler03",
+    "muffler04",
+    "l headband01",
+    "l headband02",
+    "l headband03",
+    "l headband04",
+    "r headband01",
+    "r headband02",
+    "r headband03",
+    "r headband04"
+  ]
 }

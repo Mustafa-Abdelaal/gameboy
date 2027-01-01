@@ -148,6 +148,8 @@ static func validate(resources: Array) -> PackedStringArray:
 						problems.append("%s: %s" % [_label(res), p])
 		elif res is FxPicks:
 			problems.append_array(res.validate())
+		elif res is WeightRecipes:
+			problems.append_array(res.validate(picks, stage_cues))
 		elif res is FxPreset:
 			problems.append_array(res.validate(picks))
 		elif res is MadaraFireLook:
@@ -286,6 +288,8 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 	for d in c.difficulties:
 		if d != null and d.unlock_requires != &"" and (not ids.has(d.unlock_requires) or d.unlock_requires == d.id):
 			problems.append("%s: difficulty %s unlocks after an unknown difficulty or itself" % [label, d.id])
+		if d != null:
+			_check_enemy_growth(d, "%s: difficulty %s" % [label, d.id], problems)
 	if c.layer_min < 1 or c.layer_max < c.layer_min:
 		problems.append("%s: layer sizes need 1 <= layer_min <= layer_max" % label)
 	if c.weight_easy < 0.0 or c.weight_hard < 0.0 or c.weight_reward < 0.0:
@@ -328,6 +332,27 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 			layer_one = true
 	if not layer_one:
 		problems.append("%s: no enemy in the pool is allowed in layer 1" % label)
+
+
+## The extra enemy strength by stop of one run length: it starts at stop 1, goes up stop by stop, and no number falls.
+static func _check_enemy_growth(d: RunDifficulty, label: String, problems: PackedStringArray) -> void:
+	if d.enemy_growth.is_empty() or d.enemy_growth.has(null):
+		problems.append("%s: enemy_growth needs at least one row and no empty entry" % label)
+		return
+	if d.enemy_growth[0].from_stop != 1:
+		problems.append("%s: the first enemy_growth row must be from_stop 1" % label)
+	for i in d.enemy_growth.size():
+		var row := d.enemy_growth[i]
+		if minf(minf(row.hp_mult, row.attack_mult), minf(row.boss_hp_mult, row.boss_attack_mult)) < 1.0:
+			problems.append("%s: enemy_growth row %d has a multiplier below 1" % [label, i + 1])
+		if i == 0:
+			continue
+		var before := d.enemy_growth[i - 1]
+		if row.from_stop <= before.from_stop:
+			problems.append("%s: enemy_growth rows must go up in from_stop" % label)
+		if row.hp_mult < before.hp_mult or row.attack_mult < before.attack_mult \
+				or row.boss_hp_mult < before.boss_hp_mult or row.boss_attack_mult < before.boss_attack_mult:
+			problems.append("%s: enemy_growth row %d is weaker than the row before it" % [label, i + 1])
 
 
 ## The player level of a run: the team limit per level, the XP table and price, and the bonus team slots.

@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://content/presentation/mash_gauntlets_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/mash_gauntlets_toon.tres" id="skin_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/mash_gauntlets.png" id="look_icon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mash_shield.tres" id="hit_mash_shield"]
+[ext_resource type="Resource" path="res://content/presentation/styles/mash_snow.tres" id="hit_mash_snow"]
 
 [resource]
 script = ExtResource("script")
@@ -13,6 +15,12 @@ portrait = ExtResource("look_icon")
 portrait_face = Rect2(0.32, 0.57, 0.36, 0.36)
 id = &"mash_gauntlets"
 display_name = "Mash (Gauntlets)"
+move_effect_styles = {
+&"mash_basic": ExtResource("hit_mash_shield"),
+&"mash_light": ExtResource("hit_mash_shield"),
+&"mash_ultimate": ExtResource("hit_mash_snow"),
+&"mash_signature": ExtResource("hit_mash_shield")
+}
 base = ExtResource("base")
 model_scene = ExtResource("m")
 skirt_physics = ExtResource("cloth")

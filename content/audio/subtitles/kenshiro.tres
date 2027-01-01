@@ -66,7 +66,16 @@ lines = {
 "kenshiro_ultimate_ready": "You have lived too long."
 }
 
+[sub_resource type="Resource" id="kenshiro_vo_already_dead"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_already_dead"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_already_dead": "You are already dead."
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"kenshiro"
-entries = Array[ExtResource("2_ent")]([SubResource("kenshiro_vo_basic"), SubResource("kenshiro_vo_light"), SubResource("kenshiro_vo_heavy"), SubResource("kenshiro_vo_ult"), SubResource("kenshiro_vo_hurt"), SubResource("kenshiro_vo_turn_start"), SubResource("kenshiro_vo_ultimate_ready")])
+entries = Array[ExtResource("2_ent")]([SubResource("kenshiro_vo_basic"), SubResource("kenshiro_vo_light"), SubResource("kenshiro_vo_heavy"), SubResource("kenshiro_vo_ult"), SubResource("kenshiro_vo_hurt"), SubResource("kenshiro_vo_turn_start"), SubResource("kenshiro_vo_ultimate_ready"), SubResource("kenshiro_vo_already_dead")])

@@ -61,6 +61,12 @@
     "l hairfront  bone02",
     "r hairfront  bone01",
     "r hairfront  bone02",
-    "r hairfront  bone03"
+    "r hairfront  bone03",
+    "l sidearmer  bone01",
+    "l sidearmer  bone02",
+    "l sidearmer  bone03",
+    "r sidearmer  bone01",
+    "r sidearmer  bone02",
+    "r sidearmer  bone03"
   ]
 }

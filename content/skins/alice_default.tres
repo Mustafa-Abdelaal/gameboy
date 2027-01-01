@@ -51,7 +51,8 @@ move_effect_styles = {
 &"alice_basic": ExtResource("st_basic"),
 &"alice_light": ExtResource("st_light"),
 &"alice_heavy": ExtResource("st_heavy"),
-&"alice_ultimate": ExtResource("st_ult")
+&"alice_ultimate": ExtResource("st_ult"),
+&"alice_signature": ExtResource("st_basic")
 }
 timelines = {
 &"alice_basic": ExtResource("tl_basic"),

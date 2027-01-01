@@ -69,5 +69,47 @@
         "texture": "028_gintoki_acc_cout"
       }
     }
-  }
+  },
+  "exclude_bones": [
+    "OPTION_10",
+    "OPTION_11",
+    "OPTION_12",
+    "OPTION_13",
+    "OPTION_14",
+    "OPTION_15",
+    "OPTION_16",
+    "OPTION_17",
+    "OPTION_18",
+    "OPTION_19",
+    "OPTION_20",
+    "OPTION_21",
+    "OPTION_22",
+    "OPTION_23",
+    "OPTION_24",
+    "OPTION_25",
+    "OPTION_26",
+    "OPTION_27",
+    "OPTION_28",
+    "OPTION_29",
+    "OPTION_30",
+    "OPTION_31",
+    "OPTION_32",
+    "OPTION_33",
+    "OPTION_34",
+    "OPTION_35",
+    "OPTION_36",
+    "OPTION_37",
+    "OPTION_38",
+    "OPTION_39",
+    "OPTION_40",
+    "OPTION_41",
+    "OPTION_42",
+    "OPTION_43",
+    "OPTION_44",
+    "OPTION_45",
+    "OPTION_46",
+    "OPTION_47",
+    "OPTION_48",
+    "OPTION_49"
+  ]
 }

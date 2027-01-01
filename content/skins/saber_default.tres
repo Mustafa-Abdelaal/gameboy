@@ -19,6 +19,7 @@
 [resource]
 script = ExtResource("script")
 fx_palette = ExtResource("fx_palette")
+recipe_palette = &"azure"
 id = &"saber_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.35, 0.42, 0.26, 0.28)
@@ -57,7 +58,8 @@ move_anims = {
 move_hit_sounds = {
 &"saber_light": &"saber_light_hit",
 &"saber_heavy": &"saber_heavy_hit",
-&"saber_ultimate": &"saber_ult_hit"
+&"saber_ultimate": &"saber_ult_hit",
+&"saber_basic": &"saber_light_hit"
 }
 move_voice_sounds = {
 &"saber_basic": &"saber_vo_attack",
@@ -71,7 +73,9 @@ defeat_sound = &"saber_vo_die"
 move_effect_styles = {
 &"saber_light": ExtResource("st_light"),
 &"saber_heavy": ExtResource("st_heavy"),
-&"saber_ultimate": ExtResource("st_ultimate")
+&"saber_ultimate": ExtResource("st_ultimate"),
+&"saber_basic": ExtResource("st_light"),
+&"saber_signature": ExtResource("st_light")
 }
 clip_cameras = {
 &"imported/Ani_Skill03_Full": ExtResource("ult_cam")

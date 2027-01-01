@@ -1,0 +1,87 @@
+{
+  "about": "The long kimono: six strips of six bones from the waist to the shins. The pack's bones have numbers for names, so no name rule can find them. Read by tools/pipeline/cloth_setup.py.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character",
+    "reference_rate": 60,
+    "max_turn_speed": 900,
+    "travel_share": 0.25,
+    "top_speed": 3.0
+  },
+  "groups": [
+    {
+      "name": "kimono",
+      "roots": "^OPTION_(10|16|22|28|34|40)$",
+      "stiffness": 0.6,
+      "drag": 0.35,
+      "gravity": 0.4,
+      "radius": 0.01
+    },
+    {
+      "name": "belt_end",
+      "roots": "^OPTION_46$",
+      "stiffness": 0.5,
+      "drag": 0.35,
+      "gravity": 0.5,
+      "radius": 0.01
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.1,
+      "height": 0.3,
+      "offset": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.07,
+      "height": 0.46,
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.07,
+      "height": 0.46,
+      "offset": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "bone": "LeftLowerLeg",
+      "radius": 0.055,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "bone": "RightLowerLeg",
+      "radius": 0.055,
+      "height": 0.42,
+      "offset": [
+        0,
+        0.18,
+        0
+      ]
+    }
+  ]
+}

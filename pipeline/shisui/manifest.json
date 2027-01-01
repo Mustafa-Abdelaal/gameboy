@@ -49,5 +49,16 @@
   "turn_y_degrees": 0,
   "style": {
     "enabled": true
-  }
+  },
+  "exclude_bones": [
+    "back wear",
+    "back wearnub",
+    "front wear01",
+    "front wear02",
+    "front wearnub",
+    "left wear",
+    "left wearnub",
+    "right wear",
+    "right wearnub"
+  ]
 }

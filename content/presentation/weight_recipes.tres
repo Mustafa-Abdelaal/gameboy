@@ -1,0 +1,248 @@
+[gd_resource type="Resource" script_class="WeightRecipes" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/weight_recipes.gd" id="1"]
+[ext_resource type="Script" path="res://game/content_types/weight_recipe.gd" id="recipe"]
+[ext_resource type="Script" path="res://game/content_types/fx_schedule_entry.gd" id="entry"]
+[ext_resource type="Script" path="res://game/content_types/timeline_cue.gd" id="cue"]
+
+[sub_resource type="Resource" id="basic_let_go"]
+script = ExtResource("entry")
+preset = &"release_burst"
+size = &"S"
+weight = &"light"
+at = "contact-4"
+
+[sub_resource type="Resource" id="basic_hit"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+size = &"S"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="light_gather"]
+script = ExtResource("entry")
+preset = &"charge_snap"
+size = &"S"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="light_let_go"]
+script = ExtResource("entry")
+preset = &"release_burst"
+size = &"M"
+weight = &"light"
+at = "contact-4"
+
+[sub_resource type="Resource" id="light_hit"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+size = &"M"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="light_dust"]
+script = ExtResource("entry")
+preset = &"dust_puff"
+size = &"S"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="light_glow"]
+script = ExtResource("cue")
+frame = -20
+kind = &"light"
+scope = 0
+amount = 0.4
+place = 1
+path = PackedStringArray("in 16", "hold 4", "out 8")
+
+[sub_resource type="Resource" id="heavy_gather"]
+script = ExtResource("entry")
+preset = &"charge_gather"
+size = &"M"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="heavy_let_go"]
+script = ExtResource("entry")
+preset = &"release_burst"
+size = &"L"
+weight = &"light"
+at = "contact-4"
+
+[sub_resource type="Resource" id="heavy_hit"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="heavy_ring"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="heavy_crack"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+size = &"M"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="heavy_rocks"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="heavy_embers"]
+script = ExtResource("entry")
+preset = &"ember_drift"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="heavy_glow"]
+script = ExtResource("cue")
+frame = -28
+kind = &"light"
+scope = 0
+amount = 0.8
+place = 1
+path = PackedStringArray("in 24", "hold 4", "out 8")
+
+[sub_resource type="Resource" id="heavy_flash"]
+script = ExtResource("cue")
+frame = 0
+kind = &"light"
+scope = 2
+amount = 1.0
+place = 3
+path = PackedStringArray("in 2", "hold 3", "out 14")
+
+[sub_resource type="Resource" id="ultimate_motes"]
+script = ExtResource("entry")
+preset = &"mote_gather"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_gather"]
+script = ExtResource("entry")
+preset = &"charge_gather"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_let_go"]
+script = ExtResource("entry")
+preset = &"release_burst"
+size = &"XL"
+weight = &"light"
+at = "contact-4"
+
+[sub_resource type="Resource" id="ultimate_hit"]
+script = ExtResource("entry")
+preset = &"hit_burst"
+size = &"XL"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_ring"]
+script = ExtResource("entry")
+preset = &"shock_floor"
+size = &"XL"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_crack"]
+script = ExtResource("entry")
+preset = &"ground_crack"
+size = &"L"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_rocks"]
+script = ExtResource("entry")
+preset = &"debris_rocks"
+size = &"XL"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_embers"]
+script = ExtResource("entry")
+preset = &"ember_drift"
+size = &"XL"
+weight = &"light"
+at = "contact"
+
+[sub_resource type="Resource" id="ultimate_glow"]
+script = ExtResource("cue")
+frame = -40
+kind = &"light"
+scope = 0
+amount = 1.2
+place = 1
+path = PackedStringArray("in 34", "hold 6", "out 10")
+
+[sub_resource type="Resource" id="ultimate_flash"]
+script = ExtResource("cue")
+frame = 0
+kind = &"light"
+scope = 2
+amount = 1.6
+place = 3
+path = PackedStringArray("in 2", "hold 4", "out 18")
+
+[sub_resource type="Resource" id="basic"]
+script = ExtResource("recipe")
+windup = Array[ExtResource("entry")]([SubResource("basic_let_go")])
+each_hit = Array[ExtResource("entry")]([SubResource("basic_hit")])
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("recipe")
+windup = Array[ExtResource("entry")]([SubResource("light_gather"), SubResource("light_let_go")])
+each_hit = Array[ExtResource("entry")]([SubResource("light_hit")])
+settle = Array[ExtResource("entry")]([SubResource("light_dust")])
+lights = Array[ExtResource("cue")]([SubResource("light_glow")])
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("recipe")
+windup = Array[ExtResource("entry")]([SubResource("heavy_gather"), SubResource("heavy_let_go")])
+each_hit = Array[ExtResource("entry")]([SubResource("heavy_hit")])
+settle = Array[ExtResource("entry")]([SubResource("heavy_ring"), SubResource("heavy_crack"), SubResource("heavy_rocks"), SubResource("heavy_embers")])
+lights = Array[ExtResource("cue")]([SubResource("heavy_glow"), SubResource("heavy_flash")])
+
+[sub_resource type="Resource" id="ultimate"]
+script = ExtResource("recipe")
+windup = Array[ExtResource("entry")]([SubResource("ultimate_motes"), SubResource("ultimate_gather"), SubResource("ultimate_let_go")])
+each_hit = Array[ExtResource("entry")]([SubResource("ultimate_hit")])
+settle = Array[ExtResource("entry")]([SubResource("ultimate_ring"), SubResource("ultimate_crack"), SubResource("ultimate_rocks"), SubResource("ultimate_embers")])
+lights = Array[ExtResource("cue")]([SubResource("ultimate_glow"), SubResource("ultimate_flash")])
+
+[resource]
+script = ExtResource("1")
+id = &"weight_recipes"
+recipes = {
+&"basic": SubResource("basic"),
+&"light": SubResource("light"),
+&"heavy": SubResource("heavy"),
+&"ultimate": SubResource("ultimate")
+}
+element_palettes = {
+&"fire": &"fire",
+&"cosmic": &"violet",
+&"wind": &"teal",
+&"lightning": &"azure",
+&"light": &"light",
+&"earth": &"light",
+&"water": &"azure",
+&"ice": &"azure",
+&"dark": &"violet",
+&"arcane": &"azure"
+}
+default_palette = &"light"
+least_pace = 0.3

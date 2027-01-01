@@ -58,6 +58,22 @@
     "hairr01",
     "hairr02",
     "hairr03",
-    "hairrnub"
+    "hairrnub",
+    "l frontcloth bone01",
+    "l frontcloth bone02",
+    "l frontcloth bonenub",
+    "l rearcloth bone02",
+    "l rearcloth bonenub",
+    "l sidecloth bone01",
+    "l sidecloth bone02",
+    "l sidecloth bonenub",
+    "r frontcloth bone04",
+    "r frontcloth bone03",
+    "r frontcloth bonenub",
+    "r rearcloth bone03",
+    "r rearcloth bonenub",
+    "r sidecloth bone03",
+    "r sidecloth bone04",
+    "r sidecloth bonenub"
   ]
 }
