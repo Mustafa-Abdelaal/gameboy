@@ -1,0 +1,139 @@
+{
+  "about": "The part 3 skin (the default one): the long coat's four tails, and the gold chain on the left of the collar, which the game pack models sticking straight out to the side. It needs a weak pull back to that pose and full gravity to hang. Read by tools/pipeline/cloth_setup.py jotaro --variant part3. Body sizes are Joseph's, from the same game pack; the big chest capsule keeps the chain on the front of the coat.",
+  "skin": "jotaro_default",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character",
+    "reference_rate": 60,
+    "max_turn_speed": 900,
+    "travel_share": 0.25,
+    "top_speed": 3.0
+  },
+  "groups": [
+    {
+      "name": "coat",
+      "roots": "^[lr] cloth0[15]$",
+      "stiffness": 0.7,
+      "drag": 0.35,
+      "gravity": 0.4,
+      "radius": 0.02
+    },
+    {
+      "name": "collar_chain",
+      "roots": "^chain01$",
+      "stiffness": 0.05,
+      "drag": 0.2,
+      "gravity": 1.0,
+      "radius": 0.01,
+      "length": 0.045
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Spine",
+      "radius": 0.11,
+      "height": 0.36,
+      "offset": [
+        -0.07,
+        0.05,
+        -0.01
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.11,
+      "height": 0.36,
+      "offset": [
+        0.07,
+        0.05,
+        -0.01
+      ]
+    },
+    {
+      "bone": "Hips",
+      "radius": 0.12,
+      "height": 0.36,
+      "offset": [
+        -0.08,
+        -0.02,
+        0.0
+      ]
+    },
+    {
+      "bone": "Hips",
+      "radius": 0.12,
+      "height": 0.36,
+      "offset": [
+        0.08,
+        -0.02,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.09,
+      "height": 0.55,
+      "offset": [
+        0,
+        0.235,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.09,
+      "height": 0.55,
+      "offset": [
+        0,
+        0.235,
+        0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.065,
+      "height": 0.345,
+      "offset": [
+        0,
+        0.136,
+        0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.065,
+      "height": 0.345,
+      "offset": [
+        0,
+        0.136,
+        0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.095,
+      "height": 0.26,
+      "offset": [
+        0,
+        0.11,
+        0.03
+      ]
+    },
+    {
+      "bone": "Chest",
+      "radius": 0.2,
+      "height": 0.5,
+      "offset": [
+        0.11,
+        0.15,
+        -0.08
+      ]
+    }
+  ]
+}

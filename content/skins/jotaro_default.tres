@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/jotaro.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/jotaro_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/jotaro_part3_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -61,3 +62,4 @@ move_hit_sounds = {
 &"jotaro_basic": &"jotaro_punch_1",
 &"jotaro_light": &"hit_heavy"
 }
+skirt_physics = ExtResource("cloth")
