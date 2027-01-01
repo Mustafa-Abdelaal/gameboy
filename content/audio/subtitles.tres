@@ -310,7 +310,125 @@ lines = {
 "Ev_vo_monster_hit_heavy_mechabear_03": ""
 }
 
+[sub_resource type="Resource" id="aml_elite01_vo_die"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_vo_die"
+speaker = "Voidranger: Trampler"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_aml_elite01_00_die_01
+"Ev_vo_monster_aml_elite01_00_die_01": ""
+}
+
+[sub_resource type="Resource" id="aml_elite01_hurt"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hurt"
+speaker = "Voidranger: Trampler"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_aml_elite01_00_hit_light_01
+"Ev_vo_monster_aml_elite01_00_hit_light_01": "",
+; wordless: Ev_vo_monster_aml_elite01_00_hit_light_02
+"Ev_vo_monster_aml_elite01_00_hit_light_02": "",
+; wordless: Ev_vo_monster_aml_elite01_00_hit_light_03
+"Ev_vo_monster_aml_elite01_00_hit_light_03": "",
+; wordless: Ev_vo_monster_aml_elite01_00_hit_light_04
+"Ev_vo_monster_aml_elite01_00_hit_light_04": ""
+}
+
+[sub_resource type="Resource" id="aml_elite01_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hurt_heavy"
+speaker = "Voidranger: Trampler"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_aml_elite01_00_hit_heavy_01
+"Ev_vo_monster_aml_elite01_00_hit_heavy_01": "",
+; wordless: Ev_vo_monster_aml_elite01_00_hit_heavy_02
+"Ev_vo_monster_aml_elite01_00_hit_heavy_02": ""
+}
+
+[sub_resource type="Resource" id="claymore_vo_die"]
+script = ExtResource("2_ent")
+key = &"claymore_vo_die"
+speaker = "Claymore Guard"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_w4_claymore_00_die_01
+"Ev_vo_monster_w4_claymore_00_die_01": ""
+}
+
+[sub_resource type="Resource" id="claymore_hurt"]
+script = ExtResource("2_ent")
+key = &"claymore_hurt"
+speaker = "Claymore Guard"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_w4_claymore_00_hit_light_01
+"Ev_vo_monster_w4_claymore_00_hit_light_01": "",
+; wordless: Ev_vo_monster_w4_claymore_00_hit_light_02
+"Ev_vo_monster_w4_claymore_00_hit_light_02": "",
+; wordless: Ev_vo_monster_w4_claymore_00_hit_light_03
+"Ev_vo_monster_w4_claymore_00_hit_light_03": ""
+}
+
+[sub_resource type="Resource" id="claymore_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"claymore_hurt_heavy"
+speaker = "Claymore Guard"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_w4_claymore_00_hit_heavy_01
+"Ev_vo_monster_w4_claymore_00_hit_heavy_01": "",
+; wordless: Ev_vo_monster_w4_claymore_00_hit_heavy_02
+"Ev_vo_monster_w4_claymore_00_hit_heavy_02": "",
+; wordless: Ev_vo_monster_w4_claymore_00_hit_heavy_03
+"Ev_vo_monster_w4_claymore_00_hit_heavy_03": ""
+}
+
+[sub_resource type="Resource" id="lycan_vo_die"]
+script = ExtResource("2_ent")
+key = &"lycan_vo_die"
+speaker = "Borisin Hunter"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_die_w2_lycan_00_01
+"Ev_vo_monster_die_w2_lycan_00_01": "",
+; wordless: Ev_vo_monster_die_w2_lycan_00_02
+"Ev_vo_monster_die_w2_lycan_00_02": "",
+; wordless: Ev_vo_monster_die_w2_lycan_00_03
+"Ev_vo_monster_die_w2_lycan_00_03": ""
+}
+
+[sub_resource type="Resource" id="lycan_hurt"]
+script = ExtResource("2_ent")
+key = &"lycan_hurt"
+speaker = "Borisin Hunter"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_light_w2_lycan_00_01
+"Ev_vo_monster_hit_light_w2_lycan_00_01": "",
+; wordless: Ev_vo_monster_hit_light_w2_lycan_00_02
+"Ev_vo_monster_hit_light_w2_lycan_00_02": "",
+; wordless: Ev_vo_monster_hit_light_w2_lycan_00_03
+"Ev_vo_monster_hit_light_w2_lycan_00_03": ""
+}
+
+[sub_resource type="Resource" id="lycan_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"lycan_hurt_heavy"
+speaker = "Borisin Hunter"
+color = Color(0.75, 0.85, 1, 1)
+lines = {
+; wordless: Ev_vo_monster_hit_heavy_w2_lycan_00_01
+"Ev_vo_monster_hit_heavy_w2_lycan_00_01": "",
+; wordless: Ev_vo_monster_hit_heavy_w2_lycan_00_02
+"Ev_vo_monster_hit_heavy_w2_lycan_00_02": "",
+; wordless: Ev_vo_monster_hit_heavy_w2_lycan_00_03
+"Ev_vo_monster_hit_heavy_w2_lycan_00_03": ""
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"subtitles"
-entries = Array[ExtResource("2_ent")]([SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr2b"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10"), SubResource("cocolia_vo_die"), SubResource("cocolia_hurt"), SubResource("cocolia_hurt_heavy"), SubResource("silvermane_soldier_vo_die"), SubResource("silvermane_soldier_hurt"), SubResource("silvermane_soldier_hurt_heavy"), SubResource("silvermane_gunner_vo_die"), SubResource("silvermane_gunner_hurt"), SubResource("silvermane_gunner_hurt_heavy"), SubResource("automaton_grizzly_hurt"), SubResource("automaton_grizzly_hurt_heavy")])
+entries = Array[ExtResource("2_ent")]([SubResource("fr0"), SubResource("fr1"), SubResource("fr2"), SubResource("fr2b"), SubResource("fr3"), SubResource("fr4"), SubResource("fr5"), SubResource("fr6"), SubResource("fr7"), SubResource("fr8"), SubResource("fr9"), SubResource("fr10"), SubResource("cocolia_vo_die"), SubResource("cocolia_hurt"), SubResource("cocolia_hurt_heavy"), SubResource("silvermane_soldier_vo_die"), SubResource("silvermane_soldier_hurt"), SubResource("silvermane_soldier_hurt_heavy"), SubResource("silvermane_gunner_vo_die"), SubResource("silvermane_gunner_hurt"), SubResource("silvermane_gunner_hurt_heavy"), SubResource("automaton_grizzly_hurt"), SubResource("automaton_grizzly_hurt_heavy"), SubResource("aml_elite01_vo_die"), SubResource("aml_elite01_hurt"), SubResource("aml_elite01_hurt_heavy"), SubResource("claymore_vo_die"), SubResource("claymore_hurt"), SubResource("claymore_hurt_heavy"), SubResource("lycan_vo_die"), SubResource("lycan_hurt"), SubResource("lycan_hurt_heavy")])
