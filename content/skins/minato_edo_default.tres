@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/minato_edo/minato_edo_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/minato_edo_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/minato_edo_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/minato_edo_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/minato_edo_default.png" id="portrait"]
+
+[resource]
+script = ExtResource("script")
+id = &"minato_edo_default"
+display_name = "Minato Edo (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"minato_edo_basic": [&"imported/Basic"],
+&"minato_edo_light": [&"imported/Light"],
+&"minato_edo_heavy": [&"imported/Heavy"],
+&"minato_edo_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+skirt_physics = ExtResource("cloth")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}
+timelines = {
+&"minato_edo_ultimate": ExtResource("tl_ultimate")
+}
+portrait = ExtResource("portrait")
+portrait_face = Rect2(0.25, 0.25, 0.5, 0.5)
