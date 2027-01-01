@@ -6,21 +6,22 @@
 They are Jotaro's Stand timings (same kind of fighter) with his own face and effect cues taken out and The World's
 clips put in. HITS says at which frame of each of The World's clips the first punch lands (the REACH lines that
 restand.py prints; the heavy kick is set from its
-still pictures); the numbers in the lines below are frames at 30 a second, 0 = the hit.
+still pictures, and the ultimate's from a battle strip: its lunge reaches the enemy at clip frame 33); the
+numbers in the lines below are frames at 30 a second, 0 = the hit.
 """
 import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FOLDER = os.path.join(ROOT, 'content', 'presentation', 'timelines')
-HITS = {'basic': 5, 'light': 20, 'heavy': 12, 'ultimate': 49}
+HITS = {'basic': 5, 'light': 20, 'heavy': 12, 'ultimate': 34}
 DROP = ('&"fx_schedule"', '&"face"', '&"jotaro_arm_move"')
 
 
 def lines(move):
     hit = HITS[move]
     out = ['-30 rush front_of_target 1.0', '-%d stay front_of_target 1.0 clip %s hit %d on 0' % (min(hit, 20), move, hit)]
-    home = {'basic': '12>26 go home', 'light': '30>44 go home', 'heavy': '18>36 go home', 'ultimate': '30>48 go home'}[move]
+    home = {'basic': '12>26 go home', 'light': '30>44 go home', 'heavy': '18>36 go home', 'ultimate': '24>40 go home'}[move]
     return out + [home]
 
 

@@ -317,3 +317,109 @@ func test_the_floors_must_be_above_zero() -> void:
 			var b := F.balance()
 			b.set(field, bad)
 			_problems_contain([b], "lowest_speed_share and lowest_damage_share must be above 0 and at most 1")
+
+
+## A hero whose basic puts a stat change on the enemy.
+func _hero_with_change(stat: StatChangeEffect.Stat, share: float, good: bool) -> CharacterData:
+	var change := StatChangeEffect.new()
+	change.id = &"change"
+	change.stat = stat
+	change.share = share
+	change.good = good
+	change.duration = 2
+	change.target = EffectData.Target.PICKED
+	var hero := F.hero(&"h")
+	hero.basic.effects.append(change)
+	return hero
+
+
+func test_catches_damage_share_of_minus_one() -> void:
+	for stat: StatChangeEffect.Stat in [StatChangeEffect.Stat.DAMAGE_DEALT, StatChangeEffect.Stat.DAMAGE_TAKEN]:
+		_problems_contain([_hero_with_change(stat, -1.0, stat == StatChangeEffect.Stat.DAMAGE_TAKEN)], "must stay above -100%")
+		assert_array(Array(ContentValidator.validate([_hero_with_change(stat, -0.9, stat == StatChangeEffect.Stat.DAMAGE_TAKEN)]))).is_empty()
+
+
+func test_damage_taken_up_must_be_marked_bad() -> void:
+	var cases := [
+		[StatChangeEffect.Stat.DAMAGE_TAKEN, 0.2, false],
+		[StatChangeEffect.Stat.DAMAGE_TAKEN, -0.2, true],
+		[StatChangeEffect.Stat.DAMAGE_DEALT, 0.2, true],
+		[StatChangeEffect.Stat.DAMAGE_DEALT, -0.2, false],
+	]
+	for case: Array in cases:
+		for right: bool in [true, false]:
+			ContentValidator.warnings = PackedStringArray()
+			ContentValidator.validate([_hero_with_change(case[0], case[1], case[2] if right else not case[2])])
+			var text := "\n".join(ContentValidator.warnings)
+			if right:
+				assert_str(text).not_contains("share goes the other way")
+			else:
+				assert_str(text).contains("share goes the other way")
+	ContentValidator.warnings = PackedStringArray()
+
+
+func test_damage_from_targets_health_is_a_problem() -> void:
+	var hero := F.hero(&"h")
+	(hero.basic.effects[0] as DamageEffect).scale_with = HealEffect.ScaleWith.TARGET_MAX_HP
+	_problems_contain([hero], "damage must not grow from the target's max HP")
+	var burn := DamageOverTimeEffect.new()
+	burn.id = &"burn"
+	burn.multiplier = 0.1
+	burn.duration = 2
+	burn.scale_with = HealEffect.ScaleWith.TARGET_MAX_HP
+	_problems_contain([burn], "damage over time must not grow from the target's max HP")
+	for allowed: HealEffect.ScaleWith in [HealEffect.ScaleWith.CASTER_ATTACK, HealEffect.ScaleWith.CASTER_MAX_HP, HealEffect.ScaleWith.CASTER_DEFENSE]:
+		burn.scale_with = allowed
+		assert_array(Array(ContentValidator.validate([burn]))).is_empty()
+
+
+func _warnings_of(resources: Array) -> String:
+	ContentValidator.validate(resources)
+	var text := "\n".join(ContentValidator.warnings)
+	ContentValidator.warnings = PackedStringArray()
+	return text
+
+
+func test_warns_about_a_huge_health_multiplier() -> void:
+	var hero := F.hero(&"h")
+	var hit := hero.basic.effects[0] as DamageEffect
+	assert_str(_warnings_of([hero])).not_contains("whole max HP")  # 1.0 of attack is a normal number
+	hit.scale_with = HealEffect.ScaleWith.CASTER_MAX_HP
+	assert_str(_warnings_of([hero])).contains("whole max HP")
+	hit.multiplier = 0.1
+	assert_str(_warnings_of([hero])).not_contains("whole max HP")
+
+
+## The test hero has 1000 health, 200 attack and 50 defense: 0.2 of health and 4.0 of defense are both 1.0 of attack.
+func test_health_scaled_moves_compare_fairly() -> void:
+	var differ := "Light and Heavy differ in total damage"
+	var hero := F.hero(&"h")
+	var heavy := hero.heavy.effects[0] as DamageEffect
+	heavy.scale_with = HealEffect.ScaleWith.CASTER_MAX_HP
+	heavy.multiplier = 0.2
+	assert_str(_warnings_of([hero])).not_contains(differ)
+	heavy.scale_with = HealEffect.ScaleWith.CASTER_DEFENSE
+	assert_str(_warnings_of([hero])).contains(differ)
+	heavy.multiplier = 4.0
+	assert_str(_warnings_of([hero])).not_contains(differ)
+	var stronger := "far stronger than the hero's Heavy"
+	var follower := _follower()
+	var extra := follower.follow_ups[0].move.effects[0] as DamageEffect
+	extra.scale_with = HealEffect.ScaleWith.CASTER_MAX_HP
+	extra.multiplier = 0.2
+	assert_str(_warnings_of([follower])).not_contains(stronger)
+	extra.multiplier = 0.5
+	assert_str(_warnings_of([follower])).contains(stronger)
+
+
+func test_health_scaled_support_heals_compare_fairly() -> void:
+	var healer := F.support(&"s", 1000, 100)
+	(healer.heavy.effects[0] as HealEffect).scale_with = HealEffect.ScaleWith.CASTER_ATTACK
+	(healer.heavy.effects[0] as HealEffect).multiplier = 1.0
+	healer.support_skill = F.heal_move(&"aid", MoveData.Kind.SUPPORT, 0, 0, 0, true, HealEffect.ScaleWith.CASTER_MAX_HP, 0.1)
+	healer.support_skill.charge_source = MoveData.ChargeSource.HITS_LANDED
+	healer.support_skill.charge_per_event = 1
+	healer.support_skill.charge_needed = 10
+	assert_str(_warnings_of([healer])).not_contains("far stronger")
+	(healer.support_skill.effects[0] as HealEffect).multiplier = 0.2
+	assert_str(_warnings_of([healer])).contains("far stronger")

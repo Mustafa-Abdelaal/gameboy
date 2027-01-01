@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/effect_data.gd" id="effect_data"]
+[ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
+[ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
+[ext_resource type="Resource" path="res://content/statuses/joseph_next_line.tres" id="status"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("damage_effect")
+multiplier = 2.7
+hits = 3
+hit_weights = Array[float]([1.0, 1.0, 3.0])
+target = 0
+timing = 0
+
+[resource]
+script = ExtResource("move_data")
+id = &"joseph_ultimate"
+display_name = "Your Next Line Is..."
+short_name = "Next Line"
+description = "Joseph says the enemy's next words for them. The hidden trap goes off and the enemy is stunned for 1 turn."
+kind = 3
+skill_point_change = 0
+energy_gain = 5
+energy_cost = 108
+pick = 1
+effects = Array[ExtResource("effect_data")]([SubResource("eff_0"), ExtResource("status")])

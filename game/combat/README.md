@@ -13,7 +13,7 @@ Moved from `docs/architecture.md` on 2026-12-13 (split by folder). Index: `docs/
     `skill_point_change` is added on use; a skill that would go below 0 can't be used.
   - Energy: gained from each skill's `energy_gain` and from each hit taken; an ultimate needs
     `energy >= energy_cost` and spends it.
-  - Damage: `attack x multiplier`, crit roll, then `x (1 - def / (def + defense_constant))`,
+  - Damage: `attack x multiplier` (or max HP or defense, see `scale_with` below), crit roll, then `x (1 - def / (def + defense_constant))`,
     rounded, at least `minimum_damage`.
   - Enemy AI: a random usable skill and a random valid target, through the seeded generator.
 - `EffectContext`: what an effect gets while a skill resolves (caster, balance, random
@@ -50,6 +50,17 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
 - One hit: its weight share of the multiplier, crit roll (own roll per hit, crit numbers from
   the hero or BalanceConfig), percentage defense, the target's `flat_damage_cut`, round, minimum
   `minimum_damage` (0). Every hit is one `DAMAGE_DEALT` event with `hit_index`, also a 0 hit.
+- **Deals more, takes more** (`StatChangeEffect` with `DAMAGE_DEALT` or `DAMAGE_TAKEN`): a status can make its holder hit
+  harder, or get hurt more, by a share (0.2 = 20% more, -0.2 = 20% less). Shares of the same kind add up over statuses and
+  stacks, with no maximum; then the attacker's "dealt" multiplies with the target's "taken"
+  (`Combatant.damage_dealt_multiplier()` and `damage_taken_multiplier()`, never below `lowest_damage_share`). Example: a hit of 246 by a hero who
+  deals 66% more, on an enemy that takes 20% more, is 246 x 1.66 x 1.2 = 491. Applied after defense and the flat cut, before a
+  shield. Damage each turn keeps the caster's "dealt" from the moment it landed, and reads the holder's "taken" at every tick.
+- **Grows from another stat** (`scale_with` on `DamageEffect`, `DamageOverTimeEffect`, `HealEffect` and `ShieldEffect`): the
+  multiplier counts the caster's attack (0, the normal one), the target's max HP (1, heals and shields only), the caster's max HP (2)
+  or the caster's defense (3). One function reads the stat, `HealEffect.base_of()`, with statuses and support buffs counted; the
+  rest of the hit is the same. Example: 0.156 of 1200 max HP is a hit of 187 before defense. Damage each turn and shields keep the
+  number from the moment they landed.
 - If the picked target dies mid-move, the remaining hits go to a random living opponent
   (seeded rng; a taunting one if there is any) and a `HIT_RETARGETED` event is added; none left means the rest are lost.
 - Enemy field: the first `BalanceConfig.enemy_field_size` enemies are in `sim.enemies`, the rest

@@ -98,11 +98,14 @@ The sum of the damage dealt by every hit of one move, shown on screen as it grow
 **Damage dealt**:
 The damage number shown on screen for one hit, after defense, shields, damage reductions and critical hits. It is not reduced for overkill (hitting an enemy with more damage than it has HP left). Effects that depend on damage dealt, such as healing a share of it, use this number.
 
+**Scaling**:
+Which stat an effect's strength grows from. Damage, heals, shields and damage over time grow from the user's attack unless the move says otherwise: the user's own max HP or defense, or, for heals and shields only, the target's max HP. What raises that stat raises the effect, so a defense buff makes damage that scales with defense bigger.
+
 **Flat damage cut**:
 A number an enemy subtracts from every hit it takes, after percentage defense. Many small hits pay it many times, a few big hits pay it few times, so it favors heavy attacks.
 
 **Status**:
-A timed effect on one character in a battle. A good one is a buff, a bad one a debuff. It lasts a number of the affected character's own turns, can stack up to a limit, and is removed when the character is defeated or the wave ends. The statuses are attack, defense and speed up or down, damage over time, heal over time, shield, taunt and stun. A **cleanse** is not a status but an effect that removes bad statuses. A **stun** makes the holder lose its turns. A hit that deals 0 damage applies no status.
+A timed effect on one character in a battle. A good one is a buff, a bad one a debuff. It lasts a number of the affected character's own turns, can stack up to a limit, and is removed when the character is defeated or the wave ends. The statuses are attack, defense and speed up or down, damage dealt and damage taken up or down (the holder hits harder, or gets hurt more, by a share), damage over time, heal over time, shield, taunt and stun. A **cleanse** is not a status but an effect that removes bad statuses. A **stun** makes the holder lose its turns. A hit that deals 0 damage applies no status.
 
 **Element**: one of ten (fire, water, earth, wind, lightning, ice, light, dark, cosmic, arcane). A hero has one or two; a move may name its own.
 

@@ -4,10 +4,13 @@
 [ext_resource type="PackedScene" path="res://assets/characters/train/train_model.tscn" id="m"]
 [ext_resource type="Resource" path="res://content/presentation/train_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/train_toon.tres" id="toon"]
+[ext_resource type="Texture2D" path="res://assets/icons/train.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
 id = &"train_boothill"
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.35, 0.59, 0.22, 0.17)
 display_name = "Boothill"
 model_scene = ExtResource("m")
 tint_model = false

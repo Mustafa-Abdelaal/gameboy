@@ -142,7 +142,8 @@ static func type_multiplier(attacker: Combatant, target: Combatant, balance_conf
 
 
 ## One hit: crit roll, percentage defense, the target's flat damage cut, the
-## toughness or broken multiplier, class, combat type, then
+## toughness or broken multiplier, class, combat type, the caster's "deals more"
+## and the target's "takes more" statuses, then
 ## rounding (never below the minimum). Takes the HP, gives the target energy
 ## for being hit, and records one DAMAGE_DEALT event (also when the hit does 0).
 ## Returns the damage dealt.
@@ -163,7 +164,7 @@ func deal_damage(target: Combatant, raw: float, can_crit: bool = true, hit_index
 	var by_class := class_multiplier(caster, target, balance)
 	var by_type := type_multiplier(caster, target, balance)
 	var weak := hits_weakness(caster, move, target)
-	after_defense *= by_class * by_type
+	after_defense *= by_class * by_type * caster.damage_dealt_multiplier() * target.damage_taken_multiplier()
 	var amount := maxi(target.reduced(roundi(maxf(after_defense, 0.0))), balance.minimum_damage)
 	var through := target.soak(amount, events)
 	target.hp = maxi(target.hp - through, 0)

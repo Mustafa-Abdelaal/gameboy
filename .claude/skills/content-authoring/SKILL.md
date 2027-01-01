@@ -33,10 +33,40 @@ Files point at each other by path, so one move file can be used by several chara
 3. Costs: `skill_point_change` (positive gives the party's shared points, negative spends them),
    `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
 4. Add at least one effect to `effects`. Effects can be stored inside the move file. `DamageEffect`
-   (`multiplier` of the caster's attack, split over `hits` or `hit_weights`) and `HealEffect` (multiplier of
-   the caster's attack or of the target's max HP, pick with `scale_with`) are the common ones; the others are
+   (`multiplier` of the caster's attack, split over `hits` or `hit_weights`) and `HealEffect` are the common ones
+   (both can grow from another stat, see "Choose what a number grows from" below); the others are
    the `*_effect.gd` files in `game/content_types/` (shield, stun, stat change and so on). Each effect has a
    `target` (PICKED, ALL_ENEMIES, ALL_ALLIES or CASTER). If one aims at PICKED, `pick` must not be NONE.
+
+## Choose what a number grows from
+`DamageEffect`, `DamageOverTimeEffect` (hurts at the start of each turn), `HealEffect` and `ShieldEffect` have `scale_with`: the stat
+that `multiplier` counts. The file saves the number; leave it out for attack.
+
+| `scale_with` | Grows from | Use in |
+|---|---|---|
+| 0 CASTER_ATTACK | the user's attack | everything (the normal choice) |
+| 1 TARGET_MAX_HP | the max HP of the one who gets it | heals and shields only; on damage the content check reports a problem |
+| 2 CASTER_MAX_HP | the user's own max HP | everything |
+| 3 CASTER_DEFENSE | the user's own defense | everything |
+
+- Health is about ten times attack, so its multipliers are small. A hero with 1200 health and 110 attack: 0.9 of attack = 99, and
+  0.083 of health = 99.6. To convert: old multiplier x attack / the new stat. The content check warns at 1 or more of max HP.
+- What raises the stat raises the number: a defense buff makes damage that grows from defense bigger, an attack buff does not.
+- Health means the maximum, not what is left.
+
+## Add a status that changes a stat
+A status is a timed effect on one fighter. New `StatChangeEffect` in `content/statuses/` (`id`, `display_name`, `pop_text`,
+`duration` in the holder's own turns), then list the file in a move's `effects`.
+- `stat`: ATTACK (0), DEFENSE (1), SPEED (2), DAMAGE_DEALT (3, the holder hits harder) or DAMAGE_TAKEN (4, the holder gets hurt
+  more). The file saves the number.
+- `share`: how much, as a part of 1. 0.2 = 20% more, -0.2 = 20% less. A speed or damage share must stay above -1.
+- `good`: true when it helps the one who has it. Careful with DAMAGE_TAKEN: 0.2 (hurt more) is bad, -0.2 (hurt less) is good. The
+  content check warns when this is the wrong way round.
+- `max_stacks`: 1 = applying again only restarts the timer, 0 = it piles up without a limit (the normal choice for a stacking one).
+- Shares on the same stat add up, from every status, stack and hero. "Dealt" then multiplies with "taken":
+  246 damage, 66% more dealt, 20% more taken = 246 x 1.66 x 1.2 = 491.
+- Attack up and damage dealt up are not the same: attack also makes heals and shields that grow from attack bigger, and it
+  adds up with other attack bonuses. Damage dealt up raises only damage (damage each turn included).
 
 ## Add a skin
 New `SkinData` in `content/skins/`: `id`, `display_name`, `placeholder_color` (the capsule

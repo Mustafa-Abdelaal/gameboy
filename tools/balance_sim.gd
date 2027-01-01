@@ -210,18 +210,27 @@ func _has_effect(m: MoveData, type: Variant) -> bool:
 	return false
 
 
-## Rough damage a move does against the current enemies (total multiplier, times targets for area moves).
+## The multiplier of `d` as if it grew from attack: a part that grows from the actor's health or defense counts
+## for what it really does.
+func _attack_multiplier(actor: Combatant, d: DamageEffect) -> float:
+	return d.multiplier * (HealEffect.base_of(d.scale_with, actor, actor) / actor.effective_attack())
+
+
+## Rough damage a move does against the current enemies (total multiplier, times targets for area moves),
+## with the actor's "deals more" statuses and each enemy's "takes more". A move on one enemy counts the one that takes most.
 func _move_damage(sim: BattleSim, actor: Combatant, m: MoveData) -> float:
 	var total := 0.0
-	var enemies := sim.living(sim.opponents_of(actor))
+	var everyone := 0.0
+	var best_one := 0.0
+	for enemy in sim.living(sim.opponents_of(actor)):
+		var taken := enemy.damage_taken_multiplier()
+		everyone += taken
+		best_one = maxf(best_one, taken)
 	for e in m.effects:
 		if e is DamageEffect:
 			var d: DamageEffect = e
-			var n := 1
-			if d.target == EffectData.Target.ALL_ENEMIES:
-				n = enemies.size()
-			total += d.multiplier * n
-	return total * actor.effective_attack()
+			total += _attack_multiplier(actor, d) * (everyone if d.target == EffectData.Target.ALL_ENEMIES else best_one)
+	return total * actor.effective_attack() * actor.damage_dealt_multiplier()
 
 
 func _lowest_hp_ally(sim: BattleSim, actor: Combatant) -> Combatant:
@@ -241,12 +250,13 @@ func _pick_target(sim: BattleSim, actor: Combatant, m: MoveData) -> Combatant:
 	var dmg := 0.0
 	for e in m.effects:
 		if e is DamageEffect and e.target == EffectData.Target.PICKED:
-			dmg += e.multiplier
+			dmg += _attack_multiplier(actor, e)
 	dmg *= actor.effective_attack()
+	var dealt := actor.damage_dealt_multiplier()
 	var kill: Combatant = null
 	var threat: Combatant = null
 	for t in targets:
-		var after := EffectContext.mitigate(dmg, t.effective_defense(), _balance) - t.flat_damage_cut
+		var after := (EffectContext.mitigate(dmg, t.effective_defense(), _balance) - t.flat_damage_cut) * dealt * t.damage_taken_multiplier()
 		if after >= t.hp + t.shield_pool() and (kill == null or t.hp < kill.hp):
 			kill = t
 		if threat == null or t.effective_attack() > threat.effective_attack() \

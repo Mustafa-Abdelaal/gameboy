@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SkinData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/characters/joseph/joseph_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/toon/joseph_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/timelines/joseph_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/joseph.png" id="portrait_tex"]
+
+[resource]
+script = ExtResource("script")
+id = &"joseph_default"
+display_name = "Joseph Joestar (Default)"
+model_scene = ExtResource("m")
+tint_model = false
+anim_idle = &"imported/Idle"
+anim_attack = &"imported/Basic"
+anim_hit = &"imported/Hit"
+anim_defeat = &"imported/Shared_mydei_defeat"
+move_anims = {
+&"joseph_basic": [&"imported/Basic"],
+&"joseph_light": [&"imported/Light"],
+&"joseph_heavy": [&"imported/Heavy"],
+&"joseph_ultimate": [&"imported/Ultimate"]
+}
+toon_preset = ExtResource("style_toon")
+moments = {
+&"heavy_hit": &"imported/Hit",
+&"stagger_start": &"imported/Stagger",
+&"stagger_loop": &"imported/Stagger",
+&"stagger_recover": &"imported/Idle",
+&"victory": &"imported/Victory"
+}
+timelines = {
+&"joseph_ultimate": ExtResource("tl_ultimate")
+}
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.34, 0.5, 0.24, 0.24)

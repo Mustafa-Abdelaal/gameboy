@@ -566,9 +566,10 @@
       "options": {
         "anim": "ultimate",
         "bonemap": "res://tools/anim/bonemaps/storm.json",
-        "library": "imported"
+        "library": "imported",
+        "trim": "0,2.6"
       },
-      "redo": "tools/anim/import_clip.sh dio \"pipeline/dio/source/dio.glb\" --name Ultimate --library imported --bonemap res://tools/anim/bonemaps/storm.json --anim ultimate",
+      "redo": "tools/anim/import_clip.sh dio \"pipeline/dio/source/dio.glb\" --name Ultimate --library imported --bonemap res://tools/anim/bonemaps/storm.json --trim 0,2.6 --anim ultimate",
       "source_animation": "ultimate",
       "source_file": "pipeline/dio/source/dio.glb"
     },

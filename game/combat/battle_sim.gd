@@ -1297,7 +1297,7 @@ func _count_down_statuses(unit: Combatant, events: Array[BattleEvent]) -> void:
 
 
 ## Start of the current unit's turn: damage over time ticks (ignoring defense and
-## the flat cut, soaked by a shield, never a crit). If it kills the unit, the
+## the flat cut, raised by what makes the unit take more damage, soaked by a shield, never a crit). If it kills the unit, the
 ## turn is skipped. A turn that was pushed back does not tick again.
 ## On a boss the ticks can break its charged attack, and then start a phase, before it acts.
 func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
@@ -1322,7 +1322,7 @@ func _start_of_turn_ticks(events: Array[BattleEvent]) -> void:
 		if not s.effect is DamageOverTimeEffect or not unit.is_alive():
 			continue
 		s.ticked_turn = turn_number
-		var through := unit.soak(unit.reduced(s.tick_damage()), events)
+		var through := unit.soak(unit.reduced(roundi(s.tick_damage() * unit.damage_taken_multiplier())), events)
 		unit.hp = maxi(unit.hp - through, 0)
 		var ev := BattleEvent.new(BattleEvent.Type.DOT_TICK)
 		ev.source = s.caster
