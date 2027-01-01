@@ -919,6 +919,8 @@ func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
 	if actor.is_stunned():
+		if actor.charge_broken:  # the broken attack and the stun cost the same one turn
+			actor.clear_charge()
 		_skip(actor, events)
 		return
 	if actor.is_charging() or actor.charge_broken:
