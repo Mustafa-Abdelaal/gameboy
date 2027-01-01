@@ -139,3 +139,24 @@ func test_pause_turns_the_music_down_and_resume_brings_it_back() -> void:
 	assert_int(Time.get_ticks_msec() - since).is_less(900)
 	assert_float(AudioServer.get_bus_volume_db(bus)).is_equal_approx(before, 0.1)
 	assert_bool(AudioServer.is_bus_effect_enabled(bus, AudioHub._wall_index(bus))).is_false()
+
+
+func test_the_greyed_window_size_says_why() -> void:
+	SaveStore.path_override = "user://test_options_tabs_tmp.cfg"
+	var options := _open()
+	var full := options.find_child("FullscreenCheck", true, false) as CheckBox
+	var sizes := options.get_node("%SizeOption") as OptionButton
+	var explain := Content.registry.options().explain
+	full.button_pressed = true
+	sizes.grab_focus()
+	assert_bool(sizes.disabled).is_true()
+	assert_str(options._explain.text).is_equal("Turn off full screen to change the size.")
+	full.grab_focus()
+	sizes.mouse_entered.emit()  # the mouse gives a greyed row no highlight, so pointing at it has to do
+	assert_str(options._explain.text).is_equal(explain["SizeOptionFullScreen"])
+	full.button_pressed = false
+	full.grab_focus()
+	sizes.grab_focus()
+	assert_str(options._explain.text).is_equal(explain["SizeOption"])
+	DirAccess.remove_absolute(SaveStore.path_override)
+	SaveStore.path_override = ""

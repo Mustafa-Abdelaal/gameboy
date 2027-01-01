@@ -103,14 +103,20 @@ func _clear(filled: bool) -> void:
 			child.queue_free()
 
 
+## The move that changes `hero` for the rest of the battle ("Trace On"), null for a hero who never changes.
+static func changer_of(hero: CharacterData) -> MoveData:
+	var found: MoveData = null
+	for move: MoveData in [hero.basic, hero.light, hero.heavy, hero.ultimate]:
+		if move != null and move.effects.any(func(e: EffectData) -> bool: return e is TransformEffect):
+			found = move
+	return found
+
+
 ## A hero who changes during the battle shows both sets, headed by the move that does it.
 func _add_move_sets(hero: CharacterData) -> void:
 	var slots := ["Basic", "Light", "Heavy", "Ultimate"]
 	var moves: Array[MoveData] = [hero.basic, hero.light, hero.heavy, hero.ultimate]
-	var changer: MoveData = null
-	for move in moves:
-		if move != null and move.effects.any(func(e: EffectData) -> bool: return e is TransformEffect):
-			changer = move
+	var changer := changer_of(hero)
 	if changer == null:
 		for i in slots.size():
 			_add_move(slots[i], moves[i])

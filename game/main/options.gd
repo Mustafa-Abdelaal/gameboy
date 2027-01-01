@@ -21,6 +21,7 @@ signal closed
 const TAB_GLYPHS: PackedStringArray = ["picture", "sound", "comfort", "pad"]
 const ARROW := '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#fff" stroke-width="3"><path d="M2 8 L12 18 L22 8"/></svg>'
 const ARROW_BOX := 24.0  # the arrow's own size
+const FULL_SCREEN_SUFFIX := "FullScreen"  # added to a setting's name: its explaining line while full screen is on
 
 ## The tab the screen was left on, for as long as the game runs.
 static var last_tab := 0
@@ -170,8 +171,18 @@ func _build_rows() -> void:
 		all.append_array(list)
 	for control: Control in all:
 		UiFx.focus_on_hover(control)  # one mark for mouse and keys
-		control.focus_entered.connect(func() -> void:
-			_explain.text = _config.explain.get(String(control.name), ""))
+		control.focus_entered.connect(_show_explain.bind(control))
+	_sizes.mouse_entered.connect(func() -> void:  # a greyed row takes no highlight from the mouse
+		if _sizes.disabled:
+			_show_explain(_sizes))
+
+
+## The line about `control`. The size picker in full screen says why it is greyed out.
+func _show_explain(control: Control) -> void:
+	var key := String(control.name)
+	if control == _sizes and _fullscreen.button_pressed:
+		key += FULL_SCREEN_SUFFIX
+	_explain.text = _config.explain.get(key, "")
 
 
 ## No frame in any state, only this much room beside the words.

@@ -1621,6 +1621,422 @@ pitch_random = 0.0
 duck_seconds = 4.5
 bus = &"UI"
 
+[sub_resource type="Resource" id="aml_elite01_appear"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_appear"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_appear_aml_elite01_01.wav"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_appear_aml_elite01_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_cast"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_cast"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_01_aml_elite01_01.wav"
+volume_db = -1.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_01_aml_elite01_02.wav", "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_01_aml_elite01_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_cast_heavy"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_02_aml_elite01_01.wav"
+volume_db = -7.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_02_aml_elite01_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_cast_special"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_cast_special"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_03_aml_elite01_01.wav"
+volume_db = -4.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_03_aml_elite01_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_hit"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hit"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_01_hit_aml_elite01_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_01_hit_aml_elite01_02.wav", "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_01_hit_aml_elite01_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hit_heavy"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_02_hit_aml_elite01_01.wav"
+volume_db = 0.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_02_hit_aml_elite01_02.wav", "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_02_hit_aml_elite01_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_hit_special"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hit_special"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_03_hit_aml_elite01_01.wav"
+volume_db = 3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_03_hit_aml_elite01_02.wav", "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_skill_03_hit_aml_elite01_03.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_elite01_die"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_die"
+path = "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_die_aml_elite01_02.wav"
+volume_db = 1.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_die_aml_elite01_03.wav", "res://assets/audio/sfx/aml_elite01/Ev_sfx_monster_die_aml_elite01_04.wav"])
+layers = Array[StringName]([&"aml_elite01_vo_die"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="aml_elite01_vo_die"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_vo_die"
+path = "res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_die_01.wav"
+volume_db = 0.0
+pitch_random = 0.0
+priority = 4
+bus = &"Voice"
+
+[sub_resource type="Resource" id="aml_elite01_hurt"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hurt"
+path = "res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_hit_light_01.wav"
+volume_db = -5.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_hit_light_02.wav", "res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_hit_light_03.wav", "res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_hit_light_04.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="aml_elite01_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"aml_elite01_hurt_heavy"
+path = "res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_hit_heavy_01.wav"
+volume_db = -4.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/aml_elite01/voice/Ev_vo_monster_aml_elite01_00_hit_heavy_02.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="claymore_appear"]
+script = ExtResource("2_ent")
+key = &"claymore_appear"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_appear_w4_claymore_00_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_appear_w4_claymore_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="claymore_cast"]
+script = ExtResource("2_ent")
+key = &"claymore_cast"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_skill01_w4_claymore_00_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_skill01_w4_claymore_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="claymore_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"claymore_cast_heavy"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_skill02_w4_claymore_00_01.wav"
+volume_db = -7.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_skill02_w4_claymore_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="claymore_cast_special"]
+script = ExtResource("2_ent")
+key = &"claymore_cast_special"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_skill03_w4_claymore_00_01.wav"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_skill03_w4_claymore_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="claymore_hit"]
+script = ExtResource("2_ent")
+key = &"claymore_hit"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_skill01_hit_w4_claymore_00_01.wav"
+volume_db = -8.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_skill01_hit_w4_claymore_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="claymore_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"claymore_hit_heavy"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_skill01_hit_w4_claymore_00_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_skill01_hit_w4_claymore_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="claymore_die"]
+script = ExtResource("2_ent")
+key = &"claymore_die"
+path = "res://assets/audio/sfx/claymore/Ev_sfx_monster_die_w4_claymore_01_01.wav"
+volume_db = -3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/claymore/Ev_sfx_monster_die_w4_claymore_01_02.wav"])
+layers = Array[StringName]([&"claymore_vo_die"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="claymore_vo_die"]
+script = ExtResource("2_ent")
+key = &"claymore_vo_die"
+path = "res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_die_01.wav"
+volume_db = 1.5
+pitch_random = 0.0
+priority = 4
+bus = &"Voice"
+
+[sub_resource type="Resource" id="claymore_hurt"]
+script = ExtResource("2_ent")
+key = &"claymore_hurt"
+path = "res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_hit_light_01.wav"
+volume_db = -1.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_hit_light_02.wav", "res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_hit_light_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="claymore_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"claymore_hurt_heavy"
+path = "res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_hit_heavy_01.wav"
+volume_db = 0.5
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_hit_heavy_02.wav", "res://assets/audio/claymore/voice/Ev_vo_monster_w4_claymore_00_hit_heavy_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="dream_figure_appear"]
+script = ExtResource("2_ent")
+key = &"dream_figure_appear"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_appear_w3_figure_00_01.wav"
+volume_db = 3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_appear_w3_figure_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="dream_figure_cast"]
+script = ExtResource("2_ent")
+key = &"dream_figure_cast"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill01_w3_figure_00_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill01_w3_figure_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="dream_figure_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"dream_figure_cast_heavy"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill02_w3_figure_00_01.wav"
+volume_db = -4.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill02_w3_figure_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="dream_figure_cast_special"]
+script = ExtResource("2_ent")
+key = &"dream_figure_cast_special"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill03_w3_figure_00_01.wav"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill03_w3_figure_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="dream_figure_hit"]
+script = ExtResource("2_ent")
+key = &"dream_figure_hit"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_02.wav", "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_03.wav", "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_04.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="dream_figure_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"dream_figure_hit_heavy"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_01.wav"
+volume_db = 1.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_02.wav", "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_03.wav", "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_skill05_hit_w3_figure_01_04.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="dream_figure_die"]
+script = ExtResource("2_ent")
+key = &"dream_figure_die"
+path = "res://assets/audio/sfx/dream_figure/Ev_sfx_monster_die_w3_figure_00_01.wav"
+volume_db = -3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/dream_figure/Ev_sfx_monster_die_w3_figure_00_02.wav"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="lycan_appear"]
+script = ExtResource("2_ent")
+key = &"lycan_appear"
+path = "res://assets/audio/sfx/lycan/Ev_sfx_monster_appear_w2_lycan_00_01.wav"
+volume_db = 0.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan/Ev_sfx_monster_appear_w2_lycan_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="lycan_cast"]
+script = ExtResource("2_ent")
+key = &"lycan_cast"
+path = "res://assets/audio/sfx/lycan/Ev_sfx_monster_skill01_w2_lycan_00_01.wav"
+volume_db = 0.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan/Ev_sfx_monster_skill01_w2_lycan_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="lycan_die"]
+script = ExtResource("2_ent")
+key = &"lycan_die"
+path = "res://assets/audio/sfx/lycan/Ev_sfx_monster_die_w2_lycan_00_01.wav"
+volume_db = 0.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan/Ev_sfx_monster_die_w2_lycan_00_02.wav"])
+layers = Array[StringName]([&"lycan_vo_die"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="lycan_vo_die"]
+script = ExtResource("2_ent")
+key = &"lycan_vo_die"
+path = "res://assets/audio/lycan/voice/Ev_vo_monster_die_w2_lycan_00_01.wav"
+volume_db = -1.5
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/lycan/voice/Ev_vo_monster_die_w2_lycan_00_02.wav", "res://assets/audio/lycan/voice/Ev_vo_monster_die_w2_lycan_00_03.wav"])
+priority = 4
+bus = &"Voice"
+
+[sub_resource type="Resource" id="lycan_hurt"]
+script = ExtResource("2_ent")
+key = &"lycan_hurt"
+path = "res://assets/audio/lycan/voice/Ev_vo_monster_hit_light_w2_lycan_00_01.wav"
+volume_db = -4.5
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/lycan/voice/Ev_vo_monster_hit_light_w2_lycan_00_02.wav", "res://assets/audio/lycan/voice/Ev_vo_monster_hit_light_w2_lycan_00_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="lycan_hurt_heavy"]
+script = ExtResource("2_ent")
+key = &"lycan_hurt_heavy"
+path = "res://assets/audio/lycan/voice/Ev_vo_monster_hit_heavy_w2_lycan_00_01.wav"
+volume_db = -2.0
+pitch_random = 0.0
+variants = Array[String](["res://assets/audio/lycan/voice/Ev_vo_monster_hit_heavy_w2_lycan_00_02.wav", "res://assets/audio/lycan/voice/Ev_vo_monster_hit_heavy_w2_lycan_00_03.wav"])
+cooldown = 1.0
+chance = 0.7
+priority = 0
+bus = &"Voice"
+
+[sub_resource type="Resource" id="lycan_king_appear"]
+script = ExtResource("2_ent")
+key = &"lycan_king_appear"
+path = "res://assets/audio/sfx/lycan_king/Ev_sfx_monster_appear_w2_lycanking_00_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan_king/Ev_sfx_monster_appear_w2_lycanking_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="lycan_king_cast"]
+script = ExtResource("2_ent")
+key = &"lycan_king_cast"
+path = "res://assets/audio/sfx/lycan_king/Ev_sfx_monster_skill01_w2_lycanking_00_01.wav"
+volume_db = 0.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan_king/Ev_sfx_monster_skill01_w2_lycanking_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="lycan_king_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"lycan_king_cast_heavy"
+path = "res://assets/audio/sfx/lycan_king/Ev_sfx_monster_skill02_w2_lycanking_00_01.wav"
+volume_db = -4.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan_king/Ev_sfx_monster_skill02_w2_lycanking_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="lycan_king_cast_special"]
+script = ExtResource("2_ent")
+key = &"lycan_king_cast_special"
+path = "res://assets/audio/sfx/lycan_king/Ev_sfx_monster_skill03_w2_lycanking_00_01.wav"
+volume_db = -2.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan_king/Ev_sfx_monster_skill03_w2_lycanking_00_02.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="lycan_king_die"]
+script = ExtResource("2_ent")
+key = &"lycan_king_die"
+path = "res://assets/audio/sfx/lycan_king/Ev_sfx_monster_die_w2_lycanking_00_01.wav"
+volume_db = -2.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/lycan_king/Ev_sfx_monster_die_w2_lycanking_00_02.wav"])
+duck_seconds = 2.0
+
+[sub_resource type="Resource" id="aml_boss_cast"]
+script = ExtResource("2_ent")
+key = &"aml_boss_cast"
+path = "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_boss_w2_aml_boss_lefthand_02_01_skill07_pre_01.wav"
+volume_db = 2.5
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_boss_cast_heavy"]
+script = ExtResource("2_ent")
+key = &"aml_boss_cast_heavy"
+path = "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_boss_skill_06_loop_w1_aml_boss_hand_00_01_01.wav"
+volume_db = -5.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_boss/Ev_sfx_monster_boss_skill_06_loop_w1_aml_boss_hand_00_01_02.wav", "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_boss_skill_06_loop_w1_aml_boss_hand_00_01_03.wav", "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_boss_skill_06_loop_w1_aml_boss_hand_00_01_04.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_boss_cast_special"]
+script = ExtResource("2_ent")
+key = &"aml_boss_cast_special"
+path = "res://assets/audio/sfx/aml_boss/Ev_sfx_boss_skill12_loop_aml_boss_lefthand_03_01.wav"
+volume_db = -3.5
+pitch_random = 0.03
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_boss_hit"]
+script = ExtResource("2_ent")
+key = &"aml_boss_hit"
+path = "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_skill10_hit_hvy_aml_boss_head_00_00_01.wav"
+volume_db = 4.5
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_boss/Ev_sfx_monster_skill10_hit_hvy_aml_boss_head_00_00_02.wav", "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_skill10_hit_hvy_aml_boss_head_00_00_04.wav", "res://assets/audio/sfx/aml_boss/Ev_sfx_monster_skill10_hit_hvy_aml_boss_head_00_00_08.wav"])
+cooldown = 0.1
+
+[sub_resource type="Resource" id="aml_boss_hit_heavy"]
+script = ExtResource("2_ent")
+key = &"aml_boss_hit_heavy"
+path = "res://assets/audio/sfx/aml_boss/Ev_sfx_skill12_hit_w3_aml_boss_hand_03_00_01.wav"
+volume_db = -3.0
+pitch_random = 0.03
+variants = Array[String](["res://assets/audio/sfx/aml_boss/Ev_sfx_skill12_hit_w3_aml_boss_hand_03_00_02.wav"])
+cooldown = 0.1
+
 [resource]
 script = ExtResource("1_map")
 music_out_fade = 0.6
@@ -1629,7 +2045,7 @@ muffled_cutoff_hz = 700.0
 hero_theme_fade_in = 1.0
 hero_theme_fade_out = 1.0
 id = &"audio"
-sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e_layer_hit_light"), SubResource("e_layer_swing"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("theme_emiya"), SubResource("boss_arrive"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("layer_lattice_suck"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("e_ui_select"), SubResource("e_ui_tick"), SubResource("e_ui_denied"), SubResource("e_ult_ready"), SubResource("ui_open"), SubResource("ui_screen"), SubResource("ui_confirm_tail"), SubResource("e_fr_appear"), SubResource("e_fr_cast_wheel"), SubResource("e_fr_hit_slam"), SubResource("e_fr_swoop"), SubResource("e_fr_vo_basic"), SubResource("e_fr_vo_light"), SubResource("e_fr_vo_heavy"), SubResource("e_fr_drop_fall"), SubResource("e_fr_drop_bass"), SubResource("e_fr_vo_drop"), SubResource("e_fr_vo_special"), SubResource("e_fr_vo_ult"), SubResource("e_fr_vo_entrance"), SubResource("e_fr_vo_phase"), SubResource("e_fr_vo_break"), SubResource("e_fr_vo_die"), SubResource("e_fr_vo_hurt"), SubResource("e_fr_vo_hurt_heavy"), SubResource("e_level_up"), SubResource("e_run_reward"), SubResource("e_map_arrive"), SubResource("e_run_rest"), SubResource("e_run_won"), SubResource("e_run_lost"), SubResource("cocolia_appear"), SubResource("cocolia_cast"), SubResource("cocolia_cast_heavy"), SubResource("cocolia_cast_special"), SubResource("cocolia_hit"), SubResource("cocolia_hit_heavy"), SubResource("cocolia_die"), SubResource("cocolia_vo_die"), SubResource("cocolia_hurt"), SubResource("cocolia_hurt_heavy"), SubResource("silvermane_soldier_appear"), SubResource("silvermane_soldier_cast"), SubResource("silvermane_soldier_cast_heavy"), SubResource("silvermane_soldier_hit"), SubResource("silvermane_soldier_hit_heavy"), SubResource("silvermane_soldier_die"), SubResource("silvermane_soldier_vo_die"), SubResource("silvermane_soldier_hurt"), SubResource("silvermane_soldier_hurt_heavy"), SubResource("silvermane_gunner_appear"), SubResource("silvermane_gunner_cast"), SubResource("silvermane_gunner_hit"), SubResource("silvermane_gunner_hit_heavy"), SubResource("silvermane_gunner_die"), SubResource("silvermane_gunner_vo_die"), SubResource("silvermane_gunner_hurt"), SubResource("silvermane_gunner_hurt_heavy"), SubResource("automaton_grizzly_appear"), SubResource("automaton_grizzly_cast"), SubResource("automaton_grizzly_cast_heavy"), SubResource("automaton_grizzly_cast_special"), SubResource("automaton_grizzly_hit"), SubResource("automaton_grizzly_hit_heavy"), SubResource("automaton_grizzly_die"), SubResource("automaton_grizzly_hurt"), SubResource("automaton_grizzly_hurt_heavy")])
+sounds = Array[ExtResource("2_ent")]([SubResource("e0"), SubResource("e1"), SubResource("e_layers_break"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9"), SubResource("e10"), SubResource("e11"), SubResource("e12"), SubResource("e13"), SubResource("e14"), SubResource("e15"), SubResource("e16"), SubResource("e17"), SubResource("e18"), SubResource("e19"), SubResource("e20"), SubResource("e21"), SubResource("e22"), SubResource("e23"), SubResource("e24"), SubResource("e_layer_hit_light"), SubResource("e_layer_swing"), SubResource("e25"), SubResource("e26"), SubResource("e27"), SubResource("e28"), SubResource("e29"), SubResource("e30"), SubResource("e31"), SubResource("e32"), SubResource("e33"), SubResource("e34"), SubResource("e35"), SubResource("e36"), SubResource("e37"), SubResource("e38"), SubResource("e39"), SubResource("e40"), SubResource("e41"), SubResource("e42"), SubResource("e43"), SubResource("e44"), SubResource("e45"), SubResource("e46"), SubResource("e47"), SubResource("e48"), SubResource("vx5"), SubResource("vx6"), SubResource("vx7"), SubResource("vx8"), SubResource("vx9"), SubResource("vx10"), SubResource("vx11"), SubResource("vx12"), SubResource("vx13"), SubResource("vx14"), SubResource("vx15"), SubResource("vx16"), SubResource("vx17"), SubResource("vx18"), SubResource("vx19"), SubResource("vx20"), SubResource("vx21"), SubResource("vx22"), SubResource("vx23"), SubResource("vx24"), SubResource("vx25"), SubResource("boss_loop"), SubResource("boss_loop_phase2"), SubResource("theme_emiya"), SubResource("boss_arrive"), SubResource("layer_lattice_hum"), SubResource("layer_lattice_ring_a"), SubResource("layer_lattice_ring_b"), SubResource("layer_lattice_bell_a"), SubResource("layer_lattice_bell_b"), SubResource("layer_lattice_bell_c"), SubResource("layer_lattice_suck"), SubResource("layer_lattice_glass_a"), SubResource("layer_lattice_glass_b"), SubResource("layer_lattice_thud"), SubResource("layer_lattice_chime"), SubResource("break_layer_crit"), SubResource("break_layer_blast"), SubResource("e_fr_cast_reap"), SubResource("e_fr_cast_sweep"), SubResource("e_fr_cast_fall"), SubResource("e_fr_cast_dirge"), SubResource("e_fr_cast_hour"), SubResource("e_fr_hit_reap"), SubResource("e_fr_hit_sweep"), SubResource("e_fr_hit_fall"), SubResource("e_fr_hit_dirge"), SubResource("e_fr_hit_hour"), SubResource("e_fr_die"), SubResource("e_m2_cast_slash"), SubResource("e_m2_cast_rend"), SubResource("e_m2_hit_slash"), SubResource("e_m2_hit_rend"), SubResource("e_m2_appear"), SubResource("e_m2_die"), SubResource("e_m3_cast_pulse"), SubResource("e_m3_cast_warp"), SubResource("e_m3_hit_pulse"), SubResource("e_m3_hit_warp"), SubResource("e_m3_appear"), SubResource("e_m3_die"), SubResource("knuckle_crack"), SubResource("layer_knuckle_b"), SubResource("layer_knuckle_c"), SubResource("layer_knuckle_d"), SubResource("e_ui_select"), SubResource("e_ui_tick"), SubResource("e_ui_denied"), SubResource("e_ult_ready"), SubResource("ui_open"), SubResource("ui_screen"), SubResource("ui_confirm_tail"), SubResource("e_fr_appear"), SubResource("e_fr_cast_wheel"), SubResource("e_fr_hit_slam"), SubResource("e_fr_swoop"), SubResource("e_fr_vo_basic"), SubResource("e_fr_vo_light"), SubResource("e_fr_vo_heavy"), SubResource("e_fr_drop_fall"), SubResource("e_fr_drop_bass"), SubResource("e_fr_vo_drop"), SubResource("e_fr_vo_special"), SubResource("e_fr_vo_ult"), SubResource("e_fr_vo_entrance"), SubResource("e_fr_vo_phase"), SubResource("e_fr_vo_break"), SubResource("e_fr_vo_die"), SubResource("e_fr_vo_hurt"), SubResource("e_fr_vo_hurt_heavy"), SubResource("e_level_up"), SubResource("e_run_reward"), SubResource("e_map_arrive"), SubResource("e_run_rest"), SubResource("e_run_won"), SubResource("e_run_lost"), SubResource("cocolia_appear"), SubResource("cocolia_cast"), SubResource("cocolia_cast_heavy"), SubResource("cocolia_cast_special"), SubResource("cocolia_hit"), SubResource("cocolia_hit_heavy"), SubResource("cocolia_die"), SubResource("cocolia_vo_die"), SubResource("cocolia_hurt"), SubResource("cocolia_hurt_heavy"), SubResource("silvermane_soldier_appear"), SubResource("silvermane_soldier_cast"), SubResource("silvermane_soldier_cast_heavy"), SubResource("silvermane_soldier_hit"), SubResource("silvermane_soldier_hit_heavy"), SubResource("silvermane_soldier_die"), SubResource("silvermane_soldier_vo_die"), SubResource("silvermane_soldier_hurt"), SubResource("silvermane_soldier_hurt_heavy"), SubResource("silvermane_gunner_appear"), SubResource("silvermane_gunner_cast"), SubResource("silvermane_gunner_hit"), SubResource("silvermane_gunner_hit_heavy"), SubResource("silvermane_gunner_die"), SubResource("silvermane_gunner_vo_die"), SubResource("silvermane_gunner_hurt"), SubResource("silvermane_gunner_hurt_heavy"), SubResource("automaton_grizzly_appear"), SubResource("automaton_grizzly_cast"), SubResource("automaton_grizzly_cast_heavy"), SubResource("automaton_grizzly_cast_special"), SubResource("automaton_grizzly_hit"), SubResource("automaton_grizzly_hit_heavy"), SubResource("automaton_grizzly_die"), SubResource("automaton_grizzly_hurt"), SubResource("automaton_grizzly_hurt_heavy"), SubResource("aml_elite01_appear"), SubResource("aml_elite01_cast"), SubResource("aml_elite01_cast_heavy"), SubResource("aml_elite01_cast_special"), SubResource("aml_elite01_hit"), SubResource("aml_elite01_hit_heavy"), SubResource("aml_elite01_hit_special"), SubResource("aml_elite01_die"), SubResource("aml_elite01_vo_die"), SubResource("aml_elite01_hurt"), SubResource("aml_elite01_hurt_heavy"), SubResource("claymore_appear"), SubResource("claymore_cast"), SubResource("claymore_cast_heavy"), SubResource("claymore_cast_special"), SubResource("claymore_hit"), SubResource("claymore_hit_heavy"), SubResource("claymore_die"), SubResource("claymore_vo_die"), SubResource("claymore_hurt"), SubResource("claymore_hurt_heavy"), SubResource("dream_figure_appear"), SubResource("dream_figure_cast"), SubResource("dream_figure_cast_heavy"), SubResource("dream_figure_cast_special"), SubResource("dream_figure_hit"), SubResource("dream_figure_hit_heavy"), SubResource("dream_figure_die"), SubResource("lycan_appear"), SubResource("lycan_cast"), SubResource("lycan_die"), SubResource("lycan_vo_die"), SubResource("lycan_hurt"), SubResource("lycan_hurt_heavy"), SubResource("lycan_king_appear"), SubResource("lycan_king_cast"), SubResource("lycan_king_cast_heavy"), SubResource("lycan_king_cast_special"), SubResource("lycan_king_die"), SubResource("aml_boss_cast"), SubResource("aml_boss_cast_heavy"), SubResource("aml_boss_cast_special"), SubResource("aml_boss_hit"), SubResource("aml_boss_hit_heavy")])
 kind_sounds = {
 "GUN": &"pistol_shot",
 "SLASH": &"slash",
