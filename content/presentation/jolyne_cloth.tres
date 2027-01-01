@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="SkirtPhysicsData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/skirt_physics_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+chains = Array[Dictionary]([{
+"drag": 0.4, "end": &"hair a 02", "gravity": 0.3, "radius": 0.0115, "root": &"hair a 01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair b 02", "gravity": 0.3, "radius": 0.0115, "root": &"hair b 01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair d 03", "gravity": 0.3, "radius": 0.0115, "root": &"hair d 01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair e 03", "gravity": 0.3, "radius": 0.0115, "root": &"hair e 01", "stiffness": 0.4
+}, {
+"drag": 0.4, "end": &"hair g 02", "gravity": 0.3, "radius": 0.0115, "root": &"hair g 01", "stiffness": 0.4
+}])
+gravity_direction = Vector3(0, -1, 0)
+end_bone_length = 0.05
+end_bone_direction = &"from_parent"
+center = &"character"
+wind = Vector3(0, 0, 0)
+wind_sway_hz = 0
+colliders = Array[Dictionary]([{
+"bone": &"Hips", "height": 0.315, "offset": Vector3(0, 0.0557, 0), "radius": 0.0787
+}, {
+"bone": &"Spine", "height": 0.315, "offset": Vector3(0, 0.0451, 0), "radius": 0.0903
+}, {
+"bone": &"LeftUpperLeg", "height": 0.505, "offset": Vector3(0, 0.225, 0), "radius": 0.073
+}, {
+"bone": &"RightUpperLeg", "height": 0.505, "offset": Vector3(0, 0.225, 0), "radius": 0.073
+}, {
+"bone": &"LeftUpperArm", "height": 0.315, "offset": Vector3(0, 0.13, 0), "radius": 0.0509
+}, {
+"bone": &"RightUpperArm", "height": 0.315, "offset": Vector3(0, 0.13, 0), "radius": 0.0509
+}, {
+"bone": &"Head", "height": 0.225, "offset": Vector3(0, 0.112, 0.0336), "radius": 0.0615
+}])

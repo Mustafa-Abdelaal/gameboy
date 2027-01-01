@@ -1,0 +1,105 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2027-01-01 07:06:04",
+      "seconds": 112.2,
+      "outputs": [
+        "pipeline/jolyne/work/inspect.json",
+        "pipeline/jolyne/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/jolyne/source/jolyne.glb",
+        "verdict already_rigged; 168 bones, height 1.75 m; textures: 1",
+        "warning: 5 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 4 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.59 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/jolyne/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2027-01-01 07:06:04",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/jolyne/work/jolyne_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/jolyne/bonemap.json",
+        "168 bones, 15 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2027-01-01 07:08:22",
+      "seconds": 137.5,
+      "outputs": [
+        "content/presentation/toon/jolyne_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh jolyne compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 07:15:13",
+      "seconds": 410.9,
+      "outputs": [
+        "assets/characters/jolyne/jolyne.glb",
+        "assets/characters/jolyne/jolyne_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 07:15:15",
+      "seconds": 0.3,
+      "outputs": [],
+      "notes": [
+        "15 of 15 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "done",
+      "at": "2027-01-01 07:17:57",
+      "seconds": 162.4,
+      "outputs": [
+        "content/skins/jolyne_default.tres"
+      ],
+      "notes": [
+        "nine standard clips built, number checks passed, skin written"
+      ]
+    },
+    "body": {
+      "status": "done",
+      "at": "2027-01-01 07:18:01",
+      "seconds": 3.0,
+      "outputs": [
+        "content/body_profiles/jolyne.tres"
+      ],
+      "notes": [
+        "body profile written: | jolyne | 1.590 | 1.012 | 1.012 | 0.133 | 0.882 | 0.540 | 0.184 | 0.284 | 0.176 | 0.468 | 0.114 | standard |"
+      ]
+    },
+    "cloth": {
+      "status": "done",
+      "at": "2027-01-01 07:18:06",
+      "seconds": 5.6,
+      "outputs": [
+        "pipeline/jolyne/cloth.json",
+        "content/presentation/jolyne_cloth.tres"
+      ],
+      "notes": [
+        "cloth chains found by name: hair: hair a 01, hair b 01, hair d 01, hair e 01, hair g 01",
+        "content/presentation/jolyne_cloth.tres written and linked in the skin"
+      ]
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/jolyne/source/jolyne.glb"
+  }
+}

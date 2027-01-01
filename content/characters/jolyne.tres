@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/character_data.gd" id="script"]
+[ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="skin_type"]
+[ext_resource type="Resource" path="res://content/skins/jolyne_default.tres" id="skin"]
+[ext_resource type="Resource" path="res://content/moves/jolyne_basic.tres" id="basic"]
+[ext_resource type="Resource" path="res://content/moves/jolyne_light.tres" id="light"]
+[ext_resource type="Resource" path="res://content/moves/jolyne_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://content/moves/jolyne_ultimate.tres" id="ultimate"]
+
+[resource]
+script = ExtResource("script")
+id = &"jolyne"
+display_name = "Jolyne Cujoh"
+description = "Jotaro's daughter. Her Stand, Stone Free, punches for her while her own body unravels into string that ties enemies down."
+elements = Array[StringName]([&"cosmic"])
+combat_class = &"alter_ego"
+combat_type = &"physical"
+tags = Array[StringName]([&"stand_user"])
+weapon_class = &"sword"
+pending_roster = true
+max_hp = 900
+attack = 145
+defense = 55
+speed = 104
+max_energy = 120
+basic = ExtResource("basic")
+light = ExtResource("light")
+heavy = ExtResource("heavy")
+ultimate = ExtResource("ultimate")
+default_skin = ExtResource("skin")
+skins = Array[ExtResource("skin_type")]([ExtResource("skin")])

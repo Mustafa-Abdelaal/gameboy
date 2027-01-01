@@ -1,0 +1,95 @@
+{
+  "about": "Proposed by tools/pipeline/character.py: chains found by bone NAME (families of content/clip_marks/hsr_guess_limits.tres), numbers scaled by height 1.85 m. Read by tools/pipeline/cloth_setup.py. Edit freely: an existing file is never rewritten.",
+  "shared": {
+    "gravity_direction": [
+      0,
+      -1,
+      0
+    ],
+    "end_bone_length": 0.05,
+    "end_bone_direction": "from_parent",
+    "center": "character"
+  },
+  "groups": [
+    {
+      "name": "hair",
+      "roots": "^(bc\\ hair02|bl\\ hair01|br\\ hair01|l\\ hairfront\\ \\ bone01|r\\ hairfront\\ \\ bone01)$",
+      "stiffness": 0.4,
+      "drag": 0.4,
+      "gravity": 0.3,
+      "radius": 0.012
+    }
+  ],
+  "colliders": [
+    {
+      "bone": "Hips",
+      "radius": 0.0821,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.058,
+        0.0
+      ]
+    },
+    {
+      "bone": "Spine",
+      "radius": 0.0941,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.047,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperLeg",
+      "radius": 0.0761,
+      "height": 0.526,
+      "offset": [
+        0.0,
+        0.234,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperLeg",
+      "radius": 0.0761,
+      "height": 0.526,
+      "offset": [
+        0.0,
+        0.234,
+        0.0
+      ]
+    },
+    {
+      "bone": "LeftUpperArm",
+      "radius": 0.053,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.135,
+        0.0
+      ]
+    },
+    {
+      "bone": "RightUpperArm",
+      "radius": 0.053,
+      "height": 0.328,
+      "offset": [
+        0.0,
+        0.135,
+        0.0
+      ]
+    },
+    {
+      "bone": "Head",
+      "radius": 0.064,
+      "height": 0.234,
+      "offset": [
+        0.0,
+        0.117,
+        0.035
+      ]
+    }
+  ]
+}

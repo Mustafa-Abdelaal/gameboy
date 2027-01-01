@@ -1,8 +1,12 @@
 extends SceneTree
 ## Headless balance simulator: plays many full battles with BattleSim only (no scenes) and a
-## bot. --bot=smart (default): ultimates when ready, strongest affordable attack (basic attack when
-## skill points are low), kills the weakest killable enemy else the most dangerous, heals low allies,
-## a simple hub (buys the cheapest offers, always merges, arranges the board by strength). --bot=simple: first usable action on the first valid target.
+## bot. --bot=smart (default): fires every front-row ultimate as soon as it is ready (back-row ones fire by
+## the game's own rules). In a run it also picks the map path and plays a simple hub (buys the cheapest
+## offers, always merges, arranges the board by strength). On its own turns, in run and endless mode it uses
+## the first usable move on the first valid target; in encounter mode it takes the strongest affordable
+## attack (basic attack when skill points are low), kills the weakest killable enemy else the most
+## dangerous and heals low allies. --bot=simple: first usable move on the first valid target, no front-row
+## ultimates, no hub.
 ## Run mode: --weapons=off makes the bot ignore weapons (default on: it buys and equips them).
 ## Run mode: --back=N (a measuring aid, not a game rule) puts exactly N heroes in the back row of every fight: the
 ## bot's own back-row heroes first, then free rank-1 heroes; the team limit is ignored. The shop and board are untouched.
@@ -14,6 +18,8 @@ extends SceneTree
 const MAX_STEPS_DEFAULT := 20000  # safety stop per battle, not a gameplay number
 var _args := {}
 var _turns := 0  # bot turns in the current run
+var _front_ults := 0  # front-row ultimates fired, over all runs
+var _back_ults := 0  # back-row ultimates fired, over all runs
 var _smart := true
 var _weapons := true  # --weapons=off: the bot ignores weapons (they still drop)
 var _balance: BalanceConfig
@@ -75,7 +81,35 @@ func _init() -> void:
 ## The first fighter's start-of-turn effects (damage and healing over time), as the battle screen does
 ## (battle.gd calls sim.start() once per wave). Without it the first turn's effects are lost.
 func _start(sim: BattleSim) -> void:
-	sim.start()
+	_count_ultimates(sim.start())
+
+
+## Adds the heroes' ultimates in these events to the front-row and back-row totals.
+func _count_ultimates(events: Array[BattleEvent]) -> void:
+	for e in events:
+		if e.type == BattleEvent.Type.ACTION_USED and e.move.kind == MoveData.Kind.ULTIMATE and e.source.is_party():
+			if e.source.in_back_row:
+				_back_ults += 1
+			else:
+				_front_ults += 1
+
+
+## Run and endless modes: fires the first front-row ultimate that is ready, on the enemy the bot would
+## attack (the first valid one), or on the ally with the lowest HP share. False if none was fired.
+func _fire_ultimate(sim: BattleSim) -> bool:
+	for unit in sim.party:
+		if not sim.can_ultimate(unit):
+			continue
+		var ult := sim.ultimate_of(unit)
+		var target: Combatant = null
+		if ult.pick == MoveData.Pick.ALLY:
+			target = _lowest_hp_ally(sim, unit)
+		elif ult.pick != MoveData.Pick.NONE:
+			target = sim.valid_targets_for(unit, ult)[0]
+		if sim.queue_ultimate(unit, target):
+			_count_ultimates(sim.resolve_all())
+			return true
+	return false
 
 
 ## Plays the battle to its end with the bot, or only `limit` steps of it. Adds the bot turns to _turns.
@@ -86,9 +120,11 @@ func _play(sim: BattleSim, limit: int = 0) -> void:
 		steps += 1
 		if sim.needs_replacement():
 			sim.queue_replacement(sim.replacement_choices()[0])
-			sim.resolve_all()
+			_count_ultimates(sim.resolve_all())
 		elif sim.has_queued_actions():
-			sim.resolve_next()
+			_count_ultimates(sim.resolve_next())
+		elif _smart and _args.get("mode", "") != "encounter" and _fire_ultimate(sim):
+			continue
 		elif sim.is_player_turn():
 			_turns += 1
 			if _smart and _args.get("mode", "") == "encounter":  # the other modes keep their old bot
@@ -96,12 +132,12 @@ func _play(sim: BattleSim, limit: int = 0) -> void:
 				continue
 			var usable := sim.usable_actions()
 			if usable.is_empty():
-				sim.skip_turn()
+				_count_ultimates(sim.skip_turn())
 			else:
 				var skill: MoveData = usable[0]
-				sim.perform(skill, sim.valid_targets(skill)[0])
+				_count_ultimates(sim.perform(skill, sim.valid_targets(skill)[0]))
 		else:
-			sim.run_enemy_turn()
+			_count_ultimates(sim.run_enemy_turn())
 	if not sim.is_over() and limit == 0:
 		printerr("battle did not finish in %d steps" % max_steps)
 
@@ -117,7 +153,7 @@ func _smart_turn(sim: BattleSim) -> void:
 			if ult.pick != MoveData.Pick.NONE:
 				target = _pick_target(sim, unit, ult)
 			if sim.queue_ultimate(unit, target):
-				sim.resolve_all()
+				_count_ultimates(sim.resolve_all())
 				if sim.is_over():
 					return
 	if not sim.is_player_turn():
@@ -125,10 +161,10 @@ func _smart_turn(sim: BattleSim) -> void:
 	var actor := sim.current_actor()
 	var usable := sim.usable_actions()
 	if usable.is_empty():
-		sim.skip_turn()
+		_count_ultimates(sim.skip_turn())
 		return
 	var move := _choose_move(sim, actor, usable)
-	sim.perform(move, _pick_target(sim, actor, move) if move.pick != MoveData.Pick.NONE else null)
+	_count_ultimates(sim.perform(move, _pick_target(sim, actor, move) if move.pick != MoveData.Pick.NONE else null))
 
 
 func _choose_move(sim: BattleSim, actor: Combatant, usable: Array[MoveData]) -> MoveData:
@@ -404,6 +440,11 @@ func _endless(registry: ContentRegistry, runs: int, seed_value: int, max_waves: 
 	print("ENDLESS  runs=%d  seed=%d  max-waves=%d" % [runs, seed_value, max_waves])
 	print("  average waves cleared: %.2f   median: %.1f   min: %d   max: %d" % [_avg(cleared), median, sorted[0], sorted[runs - 1]])
 	print("  average bot turns per run: %.1f" % _avg(turns))
+	_print_ultimates(runs)
+
+
+func _print_ultimates(runs: int) -> void:
+	print("  ultimates fired per run: front row %.1f, back row %.1f" % [float(_front_ults) / maxi(runs, 1), float(_back_ults) / maxi(runs, 1)])
 
 
 func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty: StringName) -> void:
@@ -487,6 +528,9 @@ func _run_mode(registry: ContentRegistry, runs: int, seed_value: int, difficulty
 			print("    %-11s fights=%3d  win %3.0f%%  HP lost %3.0f%%" % [label, f["n"], 100.0 * f["won"] / f["n"], 100.0 * f["lost"] / f["n"]])
 	print("    Hub stops   visits=%3d  average gold spent %.1f" % [hub_visits, float(gold_spent) / maxi(hub_visits, 1)])
 	print("    Reward      visits=%3d" % rewards)
+	_print_ultimates(runs)
+	_front_ults = 0  # --boss=each calls this once per boss
+	_back_ults = 0
 	print("  runs with Kiana on the board at some point: %d, of those won: %d (%.0f%%); without Kiana: %d runs, %d won" % [kiana_runs, kiana_wins, 100.0 * kiana_wins / maxi(kiana_runs, 1), runs - kiana_runs, wins - kiana_wins])
 	print("  average gold unspent at the end of a run: %.1f" % (float(gold_left) / maxi(runs, 1)))
 	if not deaths.is_empty():

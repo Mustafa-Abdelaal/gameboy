@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 06:00:00",
+      "seconds": 0.5,
+      "outputs": [
+        "pipeline/hashirama/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 06:00:24",
+      "seconds": 24.5,
+      "outputs": [
+        "pipeline/hashirama/work/inspect.json",
+        "pipeline/hashirama/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 06:00:24",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/hashirama/work/hashirama_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 06:00:24",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/hashirama/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2027-01-01 06:02:33",
+      "seconds": 129.1,
+      "outputs": [
+        "pipeline/hashirama/work/hashirama_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 06:07:16",
+      "seconds": 282.8,
+      "outputs": [
+        "assets/characters/hashirama/hashirama.glb",
+        "assets/characters/hashirama/hashirama.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 06:07:16",
+      "seconds": 282.9,
+      "outputs": [
+        "assets/characters/hashirama/hashirama_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 06:07:54",
+      "seconds": 37.1,
+      "outputs": [
+        "assets/characters/hashirama/hashirama_anims.res",
+        "assets/characters/hashirama/hashirama_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2027-01-01 06:09:06",
+      "seconds": 108.7,
+      "outputs": [
+        "pipeline/hashirama/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2027-01-01 06:14:28",
+      "seconds": 430.7,
+      "outputs": [
+        "content/skins/hashirama_default.tres"
+      ]
+    }
+  }
+}
