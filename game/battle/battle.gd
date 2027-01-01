@@ -2802,7 +2802,7 @@ func _name_twins() -> void:
 func _refresh_turn_strip() -> void:
 	_name_twins()
 	_turn_order = sim.preview_turns(config.turn_preview_count)
-	_turn_waits = TurnTimes.of(_turn_order, sim.balance.action_value_base)
+	_turn_waits = TurnTimes.of(_turn_order, sim.balance.action_value_base, sim.balance.assist_turn_delay_multiplier)
 	_show_turn_strip()
 
 
