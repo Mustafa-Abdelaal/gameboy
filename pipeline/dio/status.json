@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 06:47:56",
+      "seconds": 0.6,
+      "outputs": [
+        "pipeline/dio/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 06:49:17",
+      "seconds": 82.3,
+      "outputs": [
+        "pipeline/dio/work/inspect.json",
+        "pipeline/dio/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 06:49:18",
+      "seconds": 0.0,
+      "outputs": [
+        "pipeline/dio/work/dio_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 06:49:18",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/dio/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2027-01-01 06:51:26",
+      "seconds": 127.8,
+      "outputs": [
+        "pipeline/dio/work/dio_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 06:57:56",
+      "seconds": 390.2,
+      "outputs": [
+        "assets/characters/dio/dio.glb",
+        "assets/characters/dio/dio.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 06:57:56",
+      "seconds": 390.5,
+      "outputs": [
+        "assets/characters/dio/dio_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 06:59:33",
+      "seconds": 94.7,
+      "outputs": [
+        "assets/characters/dio/dio_anims.res",
+        "assets/characters/dio/dio_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2027-01-01 07:00:34",
+      "seconds": 154.8,
+      "outputs": [
+        "pipeline/dio/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2027-01-01 07:03:46",
+      "seconds": 347.2,
+      "outputs": [
+        "content/skins/dio_default.tres"
+      ]
+    }
+  }
+}
