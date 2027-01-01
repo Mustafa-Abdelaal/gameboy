@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_cki1g"]
+
+[resource]
+script = ExtResource("1_cki1g")
+id = &"hashirama"
+model_scene = "res://assets/characters/hashirama/hashirama_model.tscn"
+height = 1.74
+hips_height = 0.915
+hip_joint_height = 0.915
+ankle_height = 0.115
+leg_length = 0.8130000000000001
+arm_length = 0.53
+hand_length = 0.166
+shoulder_width = 0.337
+hip_width = 0.199
+torso_length = 0.61
+head_height = 0.215
+floor_offset = 0.009000000000000001
+body_type = &"broad"

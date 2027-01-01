@@ -1,0 +1,66 @@
+{
+  "id": "hashirama",
+  "display_name": "Hashirama",
+  "source": "pipeline/hashirama/source/hashirama.glb",
+  "body_only": "auto",
+  "model_scale": 1.0,
+  "tint_model": false,
+  "weapons": {
+    "right": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "scene": "",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "effect_style": "",
+  "clips": {},
+  "overrides": {},
+  "character": {
+    "drop": "none",
+    "weapon": "none"
+  },
+  "decided_by": {
+    "character.drop": "owner 2027-01-01",
+    "character.weapon": "owner 2027-01-01",
+    "turn_y_degrees": "auto: inspect.json says: -Y (front toward the camera in Blender)"
+  },
+  "drop_nodes": [],
+  "turn_y_degrees": 0,
+  "style": {
+    "enabled": true
+  },
+  "exclude_bones": [
+    "bc hair02",
+    "bc hair03",
+    "bl hair01",
+    "bl hair02",
+    "br hair01",
+    "br hair02",
+    "l hairfront  bone01",
+    "l hairfront  bone02",
+    "r hairfront  bone01",
+    "r hairfront  bone02",
+    "r hairfront  bone03"
+  ]
+}
