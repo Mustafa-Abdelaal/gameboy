@@ -3,6 +3,7 @@
 No Godot, no Blender, and never the real line: every test has a line of its own in a temporary folder, its jobs are `date` and `true`,
 and the memory numbers, Windows and the list of running programs are stand-ins."""
 import os
+import signal
 import subprocess
 import tempfile
 import time
@@ -43,6 +44,23 @@ class Guard(unittest.TestCase):
         with open(self.meminfo + ".new", "w") as f:
             f.write("MemAvailable: %d kB\nSwapFree: 4000000 kB\n" % (mb * 1024))
         os.replace(self.meminfo + ".new", self.meminfo)
+
+    def stand_in(self, name, lines):
+        with open(os.path.join(self.box, "bin", name + ".new"), "w") as f:
+            f.write("#!/usr/bin/env bash\n" + lines + "\n")
+        os.chmod(f.name, 0o755)
+        os.replace(f.name, os.path.join(self.box, "bin", name))
+
+    def a_job_that_runs(self, pool="wsl"):
+        """A job of this line that has started and goes on: a sleeping program, and the note heavy.sh writes about a running job."""
+        job = subprocess.Popen(["sleep", "300"])
+        self.addCleanup(lambda: (job.kill(), job.wait()))
+        with open("/proc/%d/stat" % job.pid) as f:
+            started = f.read().rsplit(") ", 1)[1].split()[19]
+        os.makedirs(os.path.join(self.queue, "jobs"), exist_ok=True)
+        with open(os.path.join(self.queue, "jobs", "%d.%s.%s.job" % (job.pid, started, pool)), "w") as f:
+            f.write("%d %s other in /x: sleep 300\n" % (job.pid, started))
+        return job
 
     def heavy(self, *words, here=None, **extra):
         return subprocess.run([HEAVY, *words], cwd=here or self.main, env=dict(self.env, **extra), capture_output=True, text=True, timeout=120)
@@ -142,6 +160,71 @@ class Asks(Guard):
             self.asks(needs, *words)
 
 
+class SilentWindows(Guard):
+    """Windows programs that never answer. They also refuse the polite stop, and leave a part of themselves behind."""
+    SILENT = "trap '' TERM\necho asked >> %s\nsleep 40\necho 20000"
+
+    def setUp(self):
+        super().setUp()
+        self.asked = os.path.join(self.box, "asked")
+
+    def times_asked(self):
+        if not os.path.exists(self.asked):
+            return 0
+        with open(self.asked) as f:
+            return f.read().count("asked")
+
+    def test_the_question_is_cut_off_and_the_first_job_still_starts(self):
+        self.stand_in("powershell.exe", self.SILENT % self.asked)
+        began = time.time()
+        done = self.heavy("true")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertGreater(time.time() - began, 7.5, "Windows gets its 8 seconds")
+        self.assertLess(time.time() - began, 20)
+        # what is left of the silent program does not keep the lock
+        self.assertEqual(subprocess.run(["flock", "-n", os.path.join(self.queue, "start.lock"), "true"]).returncode, 0)
+
+    def test_no_answer_is_not_read_as_plenty(self):
+        self.stand_in("powershell.exe", self.SILENT % self.asked)
+        self.a_job_that_runs()
+        for pool, words in (("wsl", "Linux jobs run one at a time"), ("win", "Windows does not say how much memory is free")):
+            done = self.heavy("true", HEAVY_POOL=pool, HEAVY_WAIT="1", HEAVY_WIN_LIMIT="1")
+            self.assertEqual(done.returncode, 75, pool)
+            self.assertIn(words, done.stdout)
+
+    def test_a_silent_list_of_programs_keeps_the_last_answer(self):
+        self.stand_in("tasklist.exe", self.SILENT % self.asked)
+        games = os.path.join(self.box, "games.txt")
+        with open(games, "w") as f:
+            f.write("BigGame\n")
+        for before, code in (("", 0), ("BigGame", 75)):
+            os.makedirs(self.queue, exist_ok=True)
+            with open(os.path.join(self.queue, "game"), "w") as f:
+                f.write("%d %s\n" % (time.time() - 60, before))
+            done = self.heavy("true", HEAVY_GAMES_FILE=games, HEAVY_MB="2900", HEAVY_WAIT="1", HEAVY_WIN_LIMIT="1")
+            self.assertEqual(done.returncode, code, before + done.stdout)
+        self.assertEqual(self.times_asked(), 2)
+
+    def test_an_answer_is_used_again_for_five_seconds(self):
+        self.stand_in("powershell.exe", "echo asked >> %s\necho 4321" % self.asked)
+        for _ in range(2):
+            self.assertIn("Windows 4321 MB", self.heavy("--plan", "true").stdout)
+        self.assertEqual(self.times_asked(), 1)
+        time.sleep(5)
+        self.heavy("--plan", "true")
+        self.assertEqual(self.times_asked(), 2)
+        # "not known" too, counted from the end of the question; and a job that starts makes the next one ask anew
+        self.stand_in("powershell.exe", self.SILENT % self.asked)
+        time.sleep(5)
+        for _ in range(2):
+            self.heavy("--plan", "true", HEAVY_WIN_LIMIT="2")
+        self.assertEqual(self.times_asked(), 3)
+        self.stand_in("powershell.exe", "echo asked >> %s\necho 4321" % self.asked)
+        self.heavy("true")
+        self.heavy("--plan", "true")
+        self.assertEqual(self.times_asked(), 4)
+
+
 class PeaksList(Guard):
     """The list of what each job used, which also says what the command was."""
     FIRST = "time\tkind\tfolder\tbudget_mb\tpeak_mb\tlowest_available_mb\texit\tpool"
@@ -167,6 +250,28 @@ class PeaksList(Guard):
             last = lines[-2].split("\t")
             self.assertEqual(len(last), 11)
             self.assertEqual((last[1], last[6], last[7], last[10]), ("other", "0", "wsl", "bash -c true tab echo second line"))
+
+    def test_a_job_that_gives_up_is_written_down_with_the_time_it_waited(self):
+        other = os.path.join(self.box, "other")
+        os.makedirs(other)
+        lock = os.path.join(self.queue, "folder" + self.main.replace("/", "_") + ".lock")
+        for reason, here, words in (("memory", other, "WSL has 2000 MB free"), ("folder", self.main, "another heavy job runs in"), ("start", other, "others are starting")):
+            self.free_memory(2000 if reason == "memory" else 12000)
+            held = {"folder": lock, "start": os.path.join(self.queue, "start.lock")}.get(reason)
+            holder = held and subprocess.Popen(["flock", held, "sleep", "300"], start_new_session=True)
+            time.sleep(0.5)
+            try:
+                done = self.heavy("echo", reason, here=here, HEAVY_WAIT="2")
+            finally:
+                if holder:
+                    os.killpg(holder.pid, signal.SIGKILL)
+                    holder.wait()
+            self.assertEqual(done.returncode, 75, reason)
+            self.assertIn("BUSY: " + words, done.stdout)
+            with open(os.path.join(self.box, "gameboy-heavy-peaks.tsv")) as f:
+                last = f.read().split("\n")[-2].split("\t")
+            self.assertEqual((len(last), last[2], last[4:8], last[10]), (11, here, ["-", "-", "75", "wsl"], "echo " + reason))
+            self.assertIn(int(last[9]), range(2, 20), reason)
 
 
 class OldBigJob(Guard):

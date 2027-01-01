@@ -5,7 +5,7 @@ Naoya Uchida); the subtitles are English and say what the Japanese says. He is c
 shouts and never sounds tired (`pipeline/madara/briefs/Madara_design.md`). Most lines are **real recordings**
 (`real:<clip>[words]`); only the one that has no real line is spoken by the voice model. The ultimate's
 second line is cut from the anime scene itself (`inbox/madara/footage/voice/1_second_meteor_voice_only.wav`, 2.05 to 3.80 s). Only rows that start with
-`V |`, `R |`, `K |` or `L |` count.
+`V |`, `R |`, `K |`, `L |` or `H |` count.
 
 V: the hero. Folder with his real clips (`<n>_audio.wav` + `<n>_metadata.json` with the words), skin, colour of the subtitle,
 language. The clips have no music and no other speakers: 1xx are from his voice in Ultimate Ninja Storm Connections
@@ -31,10 +31,9 @@ K | madara_vo_basic | form Madara_Basic_GunbaiStrike | -2 | 0.8 | 1 | 0
 K | madara_vo_light | form Madara_Light_GreatFireAnnihilation | 0 | 1 | 2 | 0
 K | madara_vo_heavy | form Madara_Heavy_SusanooSweep | -1 | 1 | 2 | 0
 K | madara_vo_ult_fall | ultimate | 0 | 1 | 3 | 0
-K | madara_vo_ult_second | ultimate | 1 | 1 | 3 | 0
+K | madara_vo_ult_second | ultimate | 1.5 | 1 | 3 | 0
 K | madara_vo_hurt | hurt_sound | -4 | 0.7 | 0 | 1
 K | madara_vo_hurt_heavy | hurt_heavy_sound | -3 | 1 | 1 | 0.5
-K | madara_vo_die | defeat_sound | -2 | 1 | 3 | 0
 
 L: a sound file. Two files with the same key: the game picks one each time.
 file | key | mood | words (the subtitle) | shortest-longest seconds | what the model says. ` / ` parts several ways to say
@@ -52,4 +51,9 @@ L | madara_second_one_anime | madara_vo_ult_second | amused | And what will you 
 L | madara_oh | madara_vo_hurt | amused | Oh? | 0.3-1.4 | real:202[ほう]
 L | madara_not_bad | madara_vo_hurt | amused | Oh, not bad. | 1.0-2.4 | real:103[なかなかやるな]
 L | madara_you_wretch | madara_vo_hurt_heavy | amused | Why, you... | 0.8-2.2 | real:108[こやつめ]
-L | madara_die | madara_vo_die | low | So this is as far as it goes. | 0.8-2.8 | ここまでか。 / [ここまでか。]よかろう。 / ふ、[ここまでか。]
+
+H: a sound set by hand in `content/audio/sounds/madara.tres`; `wire` leaves its sound, subtitle and skin field alone.
+The defeat cry is two wordless real recordings from Storm (`madara_death_cry.wav`, `madara_death_cry_2.wav`, sources in
+`docs/assets/madara.md`), with no shared defeat sting under them. It replaced the spoken `madara_die.wav`, which is unused.
+
+H | madara_vo_die

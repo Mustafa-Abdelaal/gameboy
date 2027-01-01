@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 
 [ext_resource type="Resource" path="res://content/statuses/acheron_knot_all.tres" id="st"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/acheron/ultimate.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -17,6 +18,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"acheron_ultimate"
+icon = ExtResource("skill_icon")
 display_name = "Slashed Dream Cries in Red"
 short_name = "Slashed Dream"
 description = "Two great cuts on every enemy, then a Crimson Knot on each: their defense drops."
