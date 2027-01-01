@@ -1730,9 +1730,9 @@ func _end_freeze() -> void:
 ## tweens that wait during the freeze. The push shoots off, slides to a stop and springs home; the body leans away
 ## with it. The numbers come from `lib` (feedback.tres) by `tier`, and `strength` is the share of them this blow has.
 ## Nobody waits for any of it.
-## `blow_dir` is the world direction of the blow (attacker to target). A kill leaves the body where
-## it was pushed (the defeat animation plays there and the body is hidden), no slide back.
-func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float, strength := 1.0) -> void:
+## `blow_dir` is the world direction of the blow (attacker to target). `kills` leaves the body where it was pushed (the
+## defeat animation plays there and the body is hidden), no slide back; a timeline's own tier says nothing about that.
+func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: float, strength := 1.0, kills := false) -> void:
 	if lib == null or not is_inside_tree():
 		return
 	_end_brace()
@@ -1757,32 +1757,43 @@ func react(lib: FeedbackLibrary, tier: int, blow_dir: Vector3, freeze_seconds: f
 	var squash_tween := _track_move(create_tween())
 	squash_tween.tween_method(_set_squash, _squash, 0.0, lib.squash_recover_seconds())
 	_react_tweens.append(squash_tween)
-	var share := strength * (lib.on_path_share if _path != null else 1.0)
-	# A weaker blow never pulls back a body that an earlier one sent further.
-	var reach := maxf(lib.knockback_metres(tier) * share * metres_per_unit, _knock.dot(_shake_dir))
-	var push := _shake_dir * reach
+	# How far it goes is worked out on the first step, after the hit-stop: a timeline may start the blow first and send
+	# the body off on its path later in the same frame. A list each, so every function below reads the same value.
+	var along := _shake_dir
 	var push_from := _knock
+	var tilt_from := _tilt
+	var push := [Vector3.ZERO]
+	var tilt := [Vector3.ZERO]
+	var aimed := [false]
+	var aim := func() -> void:
+		if aimed[0]:
+			return
+		aimed[0] = true
+		var share := strength * (lib.on_path_share if _path != null else 1.0)
+		# A weaker blow never pulls back a body that an earlier one sent further.
+		push[0] = along * maxf(lib.knockback_metres(tier) * share * metres_per_unit, push_from.dot(along))
+		tilt[0] = Vector3.UP.cross(along).normalized() * deg_to_rad(lib.lean_degrees(tier)) * share
 	var puffs := [0]  # a list, so the slide's function can count in it
 	var raises_dust := strength >= 1.0
 	var slide := func(t: float) -> void:
-		_set_knock(push_from.lerp(push, FeedbackLibrary.slide_share(t, lib.push_drag)))
+		aim.call()
+		_set_knock(push_from.lerp(push[0], FeedbackLibrary.slide_share(t, lib.push_drag)))
 		if raises_dust and push_from.distance_to(_knock) >= puffs[0] * lib.dust_every_metres * metres_per_unit:
 			_raise_dust(lib, tier, puffs[0] == 0)
 			puffs[0] += 1
 	var spring := func(t: float) -> void:
-		_set_knock(push * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
+		_set_knock(push[0] * FeedbackLibrary.spring_back(t, lib.push_overshoot, lib.spring_swings))
 	var knock_tween := _track_move(create_tween())
 	knock_tween.tween_method(slide, 0.0, 1.0, lib.knockback_seconds(tier))
-	if tier != FeedbackLibrary.Tier.KILL:
+	if not kills:
 		knock_tween.tween_interval(lib.push_hold_seconds())
 		knock_tween.tween_method(spring, 0.0, 1.0, lib.knockback_return_seconds())
 	_react_tweens.append(knock_tween)
-	var tilt_from := _tilt
-	var tilt := Vector3.UP.cross(_shake_dir).normalized() * deg_to_rad(lib.lean_degrees(tier)) * share
 	var lean := func(t: float) -> void:
-		_set_tilt(tilt_from.lerp(tilt, FeedbackLibrary.slide_share(t, lib.push_drag)))
+		aim.call()
+		_set_tilt(tilt_from.lerp(tilt[0], FeedbackLibrary.slide_share(t, lib.push_drag)))
 	var upright := func(t: float) -> void:
-		_set_tilt(tilt * FeedbackLibrary.spring_back(t, lib.lean_overshoot, lib.spring_swings))
+		_set_tilt(tilt[0] * FeedbackLibrary.spring_back(t, lib.lean_overshoot, lib.spring_swings))
 	var lean_tween := _track_move(create_tween())
 	lean_tween.tween_method(lean, 0.0, 1.0, lib.lean_seconds())
 	lean_tween.tween_method(upright, 0.0, 1.0, lib.lean_return_seconds())

@@ -273,5 +273,53 @@ func test_dust_rises_under_a_heavy_slide_only() -> void:
 	assert_int(await _puffs(FeedbackLibrary.Tier.HEAVY, 0.5)).is_equal(0)  # a blow with others after it
 
 
+## The first cue of `kind` on the enemy in a move's timeline.
+func _cue(tl: MoveTimeline, kind: StringName) -> TimelineCue:
+	for cue in tl.cues:
+		if cue.kind == kind and cue.scope == TimelineCue.Scope.EACH_TARGET:
+			return cue
+	return null
+
+
+## Archer's heavy: its hit-stop and the flight of the enemy start on one frame, the hit-stop first. The blow then adds
+## only its small share on top of the flight.
+func test_a_blow_takes_its_small_share_when_the_flight_starts_right_after_it() -> void:
+	var tl := load("res://content/presentation/timelines/archer_heavy.tres") as MoveTimeline
+	var stop := _cue(tl, &"hitstop")
+	var flight := _cue(tl, &"path")
+	assert_int(tl.cues.find(stop)).is_less(tl.cues.find(flight))
+	assert_int(stop.frame).is_equal(flight.frame)
+	var view := _make_view()
+	var lib := _lib()
+	var tier := FeedbackLibrary.Tier.HEAVY
+	_hit(view, tier, 3)
+	view.follow_path(BodyPath.parse(flight.path), -BLOW, tl.fps)
+	var most := [0.0, 0.0]
+	var watch := func() -> bool:
+		most[0] = maxf(most[0], view._knock.length())
+		most[1] = maxf(most[1], view._tilt.length())
+		return _settled(view)
+	await _until(view, watch)
+	assert_float(most[0]).is_equal_approx(lib.knockback_metres(tier) * lib.on_path_share, 0.01)
+	assert_float(most[1]).is_less_equal(deg_to_rad(lib.lean_degrees(tier)) * lib.on_path_share + SAME)
+	assert_vector(view._knock).is_equal(Vector3.ZERO)
+	view.end_body_cues()
+	assert_vector(_offset(view)).is_equal(Vector3.ZERO)
+
+
+## A blow that kills leaves the body where it was pushed, whatever tier the move names; the name "kill" alone does not.
+func test_only_a_blow_that_kills_leaves_the_body_where_it_was_pushed() -> void:
+	var lib := _lib()
+	var heavy := FeedbackLibrary.Tier.HEAVY
+	var dead := _make_view()
+	dead.react(lib, heavy, BLOW, 0.0, 1.0, true)
+	await _until(dead, _settled.bind(dead))
+	assert_float(dead._knock.length()).is_equal_approx(lib.knockback_metres(heavy), 0.001)
+	var alive := _make_view()
+	alive.react(lib, FeedbackLibrary.Tier.KILL, BLOW, 0.0)
+	await _until(alive, _settled.bind(alive))
+	assert_vector(alive._knock).is_equal(Vector3.ZERO)
+
+
 func test_feedback_library_reaction_numbers_are_valid() -> void:
 	assert_array(_lib().validate()).is_empty()
