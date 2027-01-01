@@ -51,7 +51,7 @@ Equal action values (within a tiny float tolerance) go to the party first, then 
   the hero or BalanceConfig), percentage defense, the target's `flat_damage_cut`, round, minimum
   `minimum_damage` (0). Every hit is one `DAMAGE_DEALT` event with `hit_index`, also a 0 hit.
 - If the picked target dies mid-move, the remaining hits go to a random living opponent
-  (seeded rng) and a `HIT_RETARGETED` event is added; none left means the rest are lost.
+  (seeded rng; a taunting one if there is any) and a `HIT_RETARGETED` event is added; none left means the rest are lost.
 - Enemy field: the first `BalanceConfig.enemy_field_size` enemies are in `sim.enemies`, the rest
   wait in `sim.enemy_queue`. After an action, a queued enemy replaces each defeated one
   (same `slot`, fresh action value, `ENEMY_ENTERED` event). Defeated enemies stay in `sim.enemies`.
