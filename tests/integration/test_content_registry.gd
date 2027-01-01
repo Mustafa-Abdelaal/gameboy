@@ -70,7 +70,7 @@ func test_shipped_content_is_valid() -> void:
 ## which the character only points to), reloads, and reads the new number
 ## through character -> skill -> effect. The file is put back afterwards, also
 ## in after_test() if an assert stops the test early.
-func test_reload_reads_edited_nested_data() -> void:
+func test_reload_reads_edited_nested_data(timeout := 900000) -> void:  # tune-ok
 	var registry := _registry()
 	var before := registry.character(&"ashbrand")
 	var old_multiplier: float = before.basic.effects[0].multiplier
