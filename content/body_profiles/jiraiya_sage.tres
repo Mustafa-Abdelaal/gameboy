@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BodyProfile" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/body_profile.gd" id="1_nlro7"]
+
+[resource]
+script = ExtResource("1_nlro7")
+id = &"jiraiya_sage"
+model_scene = "res://assets/characters/jiraiya_sage/jiraiya_sage_model.tscn"
+height = 1.875
+hips_height = 0.939
+hip_joint_height = 0.939
+ankle_height = 0.161
+leg_length = 0.791
+arm_length = 0.544
+hand_length = 0.172
+shoulder_width = 0.533
+hip_width = 0.28
+torso_length = 0.674
+head_height = 0.263
+floor_offset = 0.015
+body_type = &"broad"

@@ -1,0 +1,78 @@
+{
+  "steps": {
+    "inspect": {
+      "status": "done",
+      "at": "2026-12-31 20:58:36",
+      "seconds": 4464.3,
+      "outputs": [
+        "pipeline/mecha_naruto/work/inspect.json",
+        "pipeline/mecha_naruto/work/inspect_renders/front.png"
+      ],
+      "notes": [
+        "manifest made from pipeline/mecha_naruto/source/mecha_naruto.glb",
+        "verdict already_rigged; 184 bones, height 1.40 m; textures: 4",
+        "warning: 6 piece(s) stick out far behind the body (hair, cloak, wings, tail): Mixamo may mistake them for arms",
+        "warning: 6 piece(s) float below the feet",
+        "warning: head is very wide for the body (0.47 of height): looks chibi, Mixamo may fail",
+        "LOOK at pipeline/mecha_naruto/work/inspect_renders/front.png: a face means all is well; the back of the head means answer --answer facing=back"
+      ]
+    },
+    "rig": {
+      "status": "done",
+      "at": "2026-12-31 20:58:38",
+      "seconds": 0.2,
+      "outputs": [
+        "pipeline/mecha_naruto/work/mecha_naruto_rigged.glb"
+      ],
+      "notes": [
+        "skeleton kept (other bone names); bone map checked: pipeline/mecha_naruto/bonemap.json",
+        "184 bones, 26 meshes"
+      ]
+    },
+    "style": {
+      "status": "done",
+      "at": "2026-12-31 21:34:07",
+      "seconds": 2128.8,
+      "outputs": [
+        "content/presentation/toon/mecha_naruto_toon.tres"
+      ],
+      "notes": [
+        "Star Rail look applied; compare with tools/pipeline/style_compare.sh mecha_naruto compare"
+      ]
+    },
+    "import": {
+      "status": "done",
+      "at": "2027-01-01 00:20:59",
+      "seconds": 10008.8,
+      "outputs": [
+        "assets/characters/mecha_naruto/mecha_naruto.glb",
+        "assets/characters/mecha_naruto/mecha_naruto_model.tscn"
+      ],
+      "notes": [
+        "imported into Godot with the humanoid bone map; model scene written"
+      ]
+    },
+    "textures": {
+      "status": "done",
+      "at": "2027-01-01 00:21:03",
+      "seconds": 0.1,
+      "outputs": [],
+      "notes": [
+        "26 of 26 materials have a colour picture",
+        "toon look: from the style step"
+      ]
+    },
+    "anims": {
+      "status": "failed",
+      "at": "2027-01-01 01:54:00",
+      "seconds": 5576.8,
+      "outputs": [],
+      "notes": [],
+      "error": "a pipeline command stopped with exit code 1 (its output is above)"
+    }
+  },
+  "waiting": null,
+  "args": {
+    "file": "pipeline/mecha_naruto/source/mecha_naruto.glb"
+  }
+}

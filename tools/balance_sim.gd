@@ -5,7 +5,7 @@ extends SceneTree
 ## a simple hub (buys the cheapest offers, always merges, arranges the board by strength). --bot=simple: first usable action on the first valid target.
 ## Run mode: --weapons=off makes the bot ignore weapons (default on: it buys and equips them).
 ## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
-##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
+##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long [--boss=each|<boss id>]
 ##      tools/balance_sim.sh --mode=encounter --encounter=golden --runs=200 --seed=1
 ## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
 
@@ -41,7 +41,21 @@ func _init() -> void:
 		"endless":
 			_endless(registry, runs, seed_value, int(_args.get("max-waves", "30")))
 		"run":
-			_run_mode(registry, runs, seed_value, StringName(_args.get("difficulty", "short")))
+			var difficulty := StringName(_args.get("difficulty", "short"))
+			var only := String(_args.get("boss", ""))  # "each" or one boss id
+			if only.is_empty():
+				_run_mode(registry, runs, seed_value, difficulty)
+			else:  # the same maps once per boss, so one boss can't hide behind the average
+				var config := registry.run_config()
+				var all := config.bosses.duplicate()
+				for boss: EnemyData in all:
+					if only != "each" and only != String(boss.id):
+						continue
+					config.bosses = [boss] as Array[EnemyData]
+					print("")
+					print("BOSS %s" % boss.id)
+					_run_mode(registry, runs, seed_value, difficulty)
+				config.bosses = all
 		"encounter":
 			var fixed := registry.encounter(StringName(_args.get("encounter", "golden")))
 			if fixed == null:

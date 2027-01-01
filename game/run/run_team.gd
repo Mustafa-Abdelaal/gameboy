@@ -41,8 +41,8 @@ func merges_at_once(character_id: StringName) -> bool:
 	return count_of(character_id, 1) >= _config.merge_copies - 1
 
 
-## Puts a new copy straight on the board (start of a run), or on the bench when no board slot fits.
-## or the team is full. False when neither has room.
+## Puts a new copy straight on the board (start of a run). It goes on the bench instead when no board
+## slot fits the hero or the team is full. False when the bench is full too.
 func add_anywhere(hero: OwnedHero) -> bool:
 	var slot := -1 if is_full() else board.free_slot_for(hero.data)
 	if slot >= 0:

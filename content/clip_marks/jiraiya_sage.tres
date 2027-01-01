@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClipMarks" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/clip_marks.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jiraiya_sage"
+character_id = &"jiraiya_sage"
+marks = {
+"imported/Basic": PackedFloat32Array(0.333),
+"imported/Light": PackedFloat32Array(0.467, 0.7, 1.133),
+"imported/Heavy": PackedFloat32Array(0.367),
+"imported/Ultimate": PackedFloat32Array(1.6)
+}
+extra_hit_gap = 0.12

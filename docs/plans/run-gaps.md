@@ -54,7 +54,7 @@ Still not reachable by keyboard or gamepad: the cards inside the shop window and
 | Own run stats per hero; Kiana is 3 star and much stronger | built (queue row R4) | `content/run/`, `content/meta/meta.tres` |
 | Easy and hard fight nodes; fights drop a weapon | built | `run.tres`, `run_state.gd` |
 | Reward node replaces rest node; extra gold | built | `game/run/` map and node classes |
-| Some reward nodes hold an item shop, marked "+ Item shop" | built: chance 0.5 | `run.tres` (`reward_item_shop_chance`), `RunNode.map_label` |
+| Some reward nodes hold an item shop, marked "+ Item shop" | built: chance 1.0 | `run.tres` (`reward_item_shop_chance`), `RunNode.map_label` |
 | Item shop on its own screen behind a button, gone on leaving, fresh offers | built | `game/run_ui/item_shop_screen.gd`, `run_reward.gd` |
 | Reward nodes raise the odds of rare offers, permanent, capped | built: +10, cap 40 | `run.tres`, `run_state.gd` |
 | Boss from a pool (Flame Reaver, Cocolia, Voidranger: Overlord) | built (placeholder bosses, queue row R2) | `run.tres` |

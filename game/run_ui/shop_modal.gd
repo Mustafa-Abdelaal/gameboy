@@ -148,6 +148,7 @@ func _build() -> void:
 	footer.add_child(_message)
 	if not _state.can_refresh():
 		_message.text = "Refresh needs %d gold" % _state.config.refresh_cost
+	_body.add_child(KeyHints.centred("Space  choose      Esc  close", "A  choose      B  close"))
 
 
 func _refresh_text() -> String:

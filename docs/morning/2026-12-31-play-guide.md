@@ -17,7 +17,7 @@ Every hero number (health, damage, speed) is a first guess.
 5. In the main menu pick **Run**. Choose **Start now**, or **Choose length and squad** to pick your three heroes.
 
 **Don't press Continue on an old saved run.** It never offers the heroes added today (Himeko, Kafka, Acheron).
-A run you save tonight will also be thrown away when the coming boss re-balance is added to the game.
+The boss re-balance joined at 02:19 on 1 January: a run saved before that is thrown away, so start a new one.
 
 A Short run has 12 stops on the map (a **stop** is one place on it), but you walk only one path, about 5 or 6 of them.
 Winning Short opens Normal (20), and winning Normal opens Long (30).
@@ -58,7 +58,7 @@ Winning Short opens Normal (20), and winning Normal opens Long (30).
 - **Partly or wholly our own moves:** Jotaro, Mash, Shirou, Gintoki, Sonic.
 - **Placeholders (stand-in moves):** Kenshiro, Raiden Mei, Kiana.
 
-A hero costs 1 gold (Kiana 3, and she is much stronger). The **front row** takes the hits, the **back row** helps on its own turns.
+A hero costs 1 gold (Kiana 9, and she is much stronger). The **front row** takes the hits, the **back row** helps on its own turns.
 Everyone heals fully after each fight. One lost fight ends the run.
 
 ## Faults to steer around tonight
