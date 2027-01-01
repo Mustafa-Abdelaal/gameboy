@@ -144,6 +144,101 @@ func test_the_hub_says_what_left_the_game_once() -> void:
 	assert_object(_hub().find_child("LoadNotes", true, false)).is_null()
 
 
+func test_the_line_survives_closing_the_game_before_the_hub() -> void:
+	var data := _saved(_run())
+	data["board"][1]["id"] = "nobody"
+	SaveStore.save_run(data)
+	assert_bool(RunSession.resume()).is_true()
+	var line := RunSession.state.load_notes[0]
+	RunSession.save()  # what the reward screen does on opening
+	RunSession.clear()  # the game is closed
+	assert_bool(RunSession.resume()).is_true()
+	assert_array(RunSession.state.load_notes).contains_exactly([line])
+	_hub()
+	RunSession.clear()
+	assert_bool(RunSession.resume()).is_true()
+	assert_array(RunSession.state.load_notes).is_empty()
+
+
+func test_a_save_without_the_lines_loads_and_a_wrong_kind_is_refused() -> void:
+	var data := _saved(_run())
+	data.erase("load_notes")
+	assert_array(RunState.from_dict(data, registry).load_notes).is_empty()
+	for wrong: Variant in ["text", [1]]:
+		data["load_notes"] = wrong
+		assert_object(RunState.from_dict(data, registry)).is_null()
+
+
+func test_the_item_shop_drops_a_weapon_taken_off_the_runs_list() -> void:
+	var data := _saved(_run())
+	var all := config.weapons
+	var gone := all[0]
+	data["weapon_shop"][0] = str(gone.id)
+	config.weapons = all.duplicate()
+	config.weapons.erase(gone)
+	var loaded := RunState.from_dict(data, registry)
+	config.weapons = all
+	assert_object(loaded.weapon_shop.offers[0]).is_null()
+
+
+func test_loading_again_does_not_pay_twice() -> void:
+	var data := _saved(_run())
+	data["board"][1]["id"] = "nobody"
+	var once := RunState.from_dict(data, registry)
+	var twice := RunState.from_dict(_saved(once), registry)
+	assert_int(once.gold).is_greater(10)
+	assert_int(twice.gold).is_equal(once.gold)
+	assert_array(twice.load_notes).is_equal(once.load_notes)
+
+
+func test_a_lost_support_hero_and_a_lost_bench_hero_are_paid_back() -> void:
+	var run := _run()
+	var support := run.team.board.slots.size() - 1
+	run.team.board.slots[support] = OwnedHero.make(config.characters[2].character)
+	run.team.bench.slots[0] = OwnedHero.make(config.characters[3].character)
+	var paid := run.sell_value(run.team.board.slots[support]) + run.sell_value(run.team.bench.slots[0])
+	var data := _saved(run)
+	data["board"][support]["id"] = "nobody"
+	data["bench"][0]["id"] = "no_one"
+	var loaded := RunState.from_dict(data, registry)
+	assert_object(loaded.team.board.slots[support]).is_null()
+	assert_object(loaded.team.bench.slots[0]).is_null()
+	assert_int(loaded.owned.size()).is_equal(2)
+	assert_int(loaded.gold).is_equal(run.gold + paid)
+	assert_int(loaded.load_notes.size()).is_equal(2)
+
+
+func test_a_lost_hero_whose_weapon_is_gone_too_pays_for_both() -> void:
+	var run := _run()
+	run.team.board.slots[1].weapon = OwnedWeapon.make(config.weapons[0])
+	var paid := run.sell_value(run.team.board.slots[1])
+	var held := run.weapon_sell_value(run.team.board.slots[1].weapon)
+	var data := _saved(run)
+	data["board"][1]["id"] = "nobody"
+	data["board"][1]["weapon"]["id"] = "no_such_weapon"
+	var loaded := RunState.from_dict(data, registry)
+	assert_array(loaded.bag.items).is_empty()
+	assert_int(loaded.gold).is_equal(run.gold + paid + held)
+	assert_int(loaded.load_notes.size()).is_equal(2)
+
+
+func test_a_hero_on_the_list_with_no_body_or_no_moves_is_paid_back() -> void:
+	var run := _run()
+	var hero := run.team.board.slots[1].data
+	var paid := run.sell_value(run.team.board.slots[1])
+	var data := _saved(run)
+	var skin := hero.default_skin
+	var no_moves := SkinData.new()
+	no_moves.model_scene = skin.worn().model_scene
+	for broken: SkinData in [null, no_moves]:
+		hero.default_skin = broken
+		var loaded := RunState.from_dict(data, registry)
+		hero.default_skin = skin
+		assert_int(loaded.owned.size()).is_equal(1)
+		assert_int(loaded.gold).is_equal(run.gold + paid)
+		assert_int(loaded.load_notes.size()).is_equal(1)
+
+
 func _hub() -> Control:
 	var hub: Control = auto_free(load(RunSession.MAP_SCENE).instantiate())
 	add_child(hub)

@@ -173,6 +173,7 @@ func to_dict() -> Dictionary:
 		"rarity_boost": rarity_boost, "shop_here": _shop_here,
 		"weapon_bag": bag.items.map(_weapon_dict),
 		"weapon_shop": weapon_shop.to_array(), "weapon_rng_state": str(_weapon_rng.state),
+		"load_notes": Array(load_notes),
 	}
 
 
@@ -185,7 +186,8 @@ func _weapon_dict(weapon: OwnedWeapon) -> Dictionary:
 
 ## Why the last from_dict() returned null, in words for the player.
 static var load_error := ""
-## What from_dict() took out because it left the game: one line each, for the hub to show once.
+## What from_dict() took out because it left the game: one line each, for the hub to show once. Saved with the
+## run until then, so closing the game before the hub opens does not lose them.
 var load_notes := PackedStringArray()
 ## While loading: name -> gold paid back for what was taken out.
 var _refunds: Dictionary = {}
@@ -230,11 +232,12 @@ static func from_dict(data: Dictionary, registry: ContentRegistry) -> RunState:
 		return null
 	run.pool.load_dict(data.get("pool", {}))
 	run.shop.load_array(data.get("shop", []), registry)
-	run.weapon_shop.load_array(data.get("weapon_shop", []), registry)
+	run.weapon_shop.load_array(data.get("weapon_shop", []), registry, config)
 	run.bonus_team_slots = int(data.get("bonus_team_slots", 0))
 	run.level = int(data.get("level", run._level_for(run.team.board.heroes().size())))  # saves from before levels have none
 	run.xp = int(data.get("xp", 0))
 	run.gold = int(data.get("gold", 0))
+	run.load_notes = PackedStringArray(data.get("load_notes", []))  # not yet shown by the hub
 	for who: String in run._refunds:
 		run.gold += run._refunds[who]
 		run.load_notes.append("%s is no longer in the game; you got %d gold back." % [who, run._refunds[who]])
@@ -263,9 +266,11 @@ static func _kinds_ok(data: Dictionary) -> bool:
 	for key: String in ["node_open", "shop_here"]:
 		if not data.get(key, false) is bool:
 			return false
-	for key: String in ["board", "bench", "shop", "weapon_shop", "weapon_bag"]:
+	for key: String in ["board", "bench", "shop", "weapon_shop", "weapon_bag", "load_notes"]:
 		if not data.get(key, []) is Array:
 			return false
+	if not (data.get("load_notes", []) as Array).all(func(line: Variant) -> bool: return line is String):
+		return false
 	var pool_data: Variant = data.get("pool", {})
 	if not pool_data is Dictionary or not (pool_data as Dictionary).values().all(_is_number):
 		return false
@@ -287,7 +292,7 @@ static func _is_number(value: Variant) -> bool:
 
 ## A hero the run can still hold: in the game, with a run row, and not hidden from the menus.
 static func hero_available(run_config: RunConfig, character: CharacterData) -> bool:
-	return character != null and run_config.row_for(character.id) != null and RosterGrid.is_finished(character)
+	return character != null and run_config.row_for(character.id) != null and character.is_finished()
 
 
 ## A weapon copy from its saved dictionary. Null, and paid back, when the weapon has left the game.
