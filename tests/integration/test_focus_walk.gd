@@ -386,7 +386,7 @@ func _walk_screens() -> void:
 		_press("B")
 		await _frames(5)
 		assert_str(_on()).is_equal(window[0])
-	_press("B")
+	await _quit_from_hub(hub)
 	menu = await _arrived(MENU_SCENE)
 	assert_str(_on()).is_equal("ContinueButton")
 	# continue, fight, pause, back, give up
@@ -415,6 +415,22 @@ func _walk_screens() -> void:
 	assert_str(_on()).is_equal("ContinueButton")
 
 
+## Back on the hub asks before it leaves: the highlight stands on "No" in the box, then "Yes" is chosen.
+func _quit_from_hub(hub: Node) -> void:
+	_press("B")
+	await _frames(3)
+	var box := hub.get_node_or_null("ChoiceBox") as ChoiceBox
+	assert_object(box).override_failure_message("back on the hub does not ask before leaving").is_not_null()
+	if box == null:
+		return
+	assert_bool(box.is_ancestor_of(_focus())).override_failure_message("the quit question opens without a highlight").is_true()
+	assert_object(_focus()).is_same(box.buttons[0])
+	_press("D")
+	assert_object(_focus()).is_same(box.buttons[1])
+	assert_str(box.buttons[1].text).is_equal("Yes")
+	_press("A")
+
+
 func test_walk_menu_run_battle_and_back_by_keyboard() -> void:
 	_pad_only = false
 	await _walk_menu_run_battle()
@@ -439,6 +455,12 @@ func _back_from(path: String, expected: String) -> void:
 	_run_screen(path)
 	await _frames(4)
 	assert_str(_on()).override_failure_message(path + " opens without a highlight").is_not_empty()
+	if path == RunSession.MAP_SCENE:
+		var hub := get_child(get_child_count() - 1)
+		await _quit_from_hub(hub)
+		assert_array(_went).override_failure_message("back from " + path).is_equal([expected])
+		hub.free()
+		return
 	_press("B")
 	await _frames(3)
 	assert_array(_went).override_failure_message("back from " + path).is_equal([expected])
