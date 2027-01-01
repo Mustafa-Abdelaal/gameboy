@@ -51,10 +51,8 @@ moments = {
 }
 move_anims = {
 &"aml_minion03_basic": [&"imported/Ani_Skill01"],
-&"aml_minion03_light": [&"imported/Ani_Skill02"],
 &"aml_minion03_heavy": [&"imported/Ani_Skill03"],
-&"aml_minion03_special": [&"imported/Ani_Skill04"],
-&"aml_minion03_ultimate": [&"imported/Ani_Skill05"]
+&"aml_minion03_special": [&"imported/Ani_Skill04"]
 }
 timelines = {
 &"aml_minion03_basic": ExtResource("tl_basic"),
@@ -65,24 +63,18 @@ appear_fx = SubResource("appear")
 defeat_fx = SubResource("death")
 move_swing_sounds = {
 &"aml_minion03_basic": &"m3_cast_pulse",
-&"aml_minion03_light": &"m3_cast_pulse",
 &"aml_minion03_heavy": &"m3_cast_warp",
-&"aml_minion03_special": &"m3_cast_warp",
-&"aml_minion03_ultimate": &"m3_cast_warp"
+&"aml_minion03_special": &"m3_cast_warp"
 }
 move_hit_sounds = {
 &"aml_minion03_basic": &"m3_hit_pulse",
-&"aml_minion03_light": &"m3_hit_pulse",
 &"aml_minion03_heavy": &"m3_hit_warp",
-&"aml_minion03_special": &"m3_hit_warp",
-&"aml_minion03_ultimate": &"m3_hit_warp"
+&"aml_minion03_special": &"m3_hit_warp"
 }
 move_voice_sounds = {
 &"aml_minion03_basic": &"minion03_vo_skill01",
-&"aml_minion03_light": &"minion03_vo_skill01",
 &"aml_minion03_heavy": &"minion03_vo_skill02",
-&"aml_minion03_special": &"minion03_vo_skill02",
-&"aml_minion03_ultimate": &"minion03_vo_skill02"
+&"aml_minion03_special": &"minion03_vo_skill02"
 }
 defeat_sound = &"m3_die"
 hurt_sound = &"minion03_hurt"

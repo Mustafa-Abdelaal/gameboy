@@ -15,14 +15,7 @@ bus = &"Voice"
 script = ExtResource("2_ent")
 key = &"raiden_mei_vo_turn_start"
 path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_turn_start.wav"
-volume_db = -2.0
-priority = 1
-bus = &"Voice"
-
-[sub_resource type="Resource" id="raiden_mei_vo_turn_start_2"]
-script = ExtResource("2_ent")
-key = &"raiden_mei_vo_turn_start_2"
-path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_turn_start_2.wav"
+variants = Array[String](["res://assets/audio/raiden_mei/voice/raiden_mei_vo_turn_start_2.wav"])
 volume_db = -2.0
 priority = 1
 bus = &"Voice"
@@ -56,6 +49,7 @@ bus = &"Voice"
 script = ExtResource("2_ent")
 key = &"raiden_mei_vo_battle_won"
 path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_battle_won.wav"
+variants = Array[String](["res://assets/audio/raiden_mei/voice/raiden_mei_vo_idle_sunlight.wav"])
 volume_db = -2.0
 priority = 2
 bus = &"Voice"
@@ -74,14 +68,6 @@ key = &"raiden_mei_vo_kiana_safe"
 path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_kiana_safe.wav"
 volume_db = -2.0
 priority = 2
-bus = &"Voice"
-
-[sub_resource type="Resource" id="raiden_mei_vo_idle_sunlight"]
-script = ExtResource("2_ent")
-key = &"raiden_mei_vo_idle_sunlight"
-path = "res://assets/audio/raiden_mei/voice/raiden_mei_vo_idle_sunlight.wav"
-volume_db = -2.0
-priority = 1
 bus = &"Voice"
 
 [sub_resource type="Resource" id="raiden_mei_vo_hurt"]
@@ -121,4 +107,4 @@ pitch_random = 0.0
 [resource]
 script = ExtResource("1_map")
 id = &"raiden_mei"
-sounds = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_turn_start_2"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_idle_sunlight"), SubResource("raiden_mei_vo_hurt"), SubResource("raiden_mei_vo_hurt_heavy"), SubResource("raiden_mei_vo_die")])
+sounds = Array[ExtResource("2_ent")]([SubResource("raiden_mei_vo_battle_start"), SubResource("raiden_mei_vo_turn_start"), SubResource("raiden_mei_vo_ultimate_ready"), SubResource("raiden_mei_vo_heavy"), SubResource("raiden_mei_vo_ult"), SubResource("raiden_mei_vo_battle_won"), SubResource("raiden_mei_vo_idle_food"), SubResource("raiden_mei_vo_kiana_safe"), SubResource("raiden_mei_vo_hurt"), SubResource("raiden_mei_vo_hurt_heavy"), SubResource("raiden_mei_vo_die")])

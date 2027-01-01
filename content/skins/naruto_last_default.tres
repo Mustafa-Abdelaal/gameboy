@@ -34,3 +34,18 @@ moments = {
 &"stagger_recover": &"imported/Idle",
 &"victory": &"imported/Victory"
 }
+move_swing_sounds = {
+&"naruto_last_basic": &"naruto_last_basic_swing",
+&"naruto_last_light": &"naruto_last_light_swing",
+&"naruto_last_heavy": &"naruto_last_heavy_swing",
+&"naruto_last_ultimate": &"naruto_last_ult_cast"
+}
+move_hit_sounds = {
+&"naruto_last_basic": &"naruto_last_basic_hit",
+&"naruto_last_light": &"naruto_last_light_hit",
+&"naruto_last_heavy": &"naruto_last_heavy_hit",
+&"naruto_last_ultimate": &"naruto_last_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"

@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/silvermane_soldier/silvermane_soldier_model.tscn" id="m"]
 [ext_resource type="Texture2D" path="res://assets/icons/enemies/silvermane_soldier.png" id="portrait_tex"]
+[ext_resource type="Script" path="res://game/content_types/moment_fx.gd" id="mfx"]
+[ext_resource type="PackedScene" path="res://assets/effects/silent_appear/silent_appear.tscn" id="appear_scene"]
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("mfx")
+scene = ExtResource("appear_scene")
+seconds = 0.1
+sound = &"silvermane_soldier_appear"
 
 [resource]
 script = ExtResource("script")
@@ -26,19 +34,21 @@ moments = {
 }
 move_anims = {
 &"silvermane_soldier_basic": [&"imported/Ani_Skill01"],
-&"silvermane_soldier_light": [&"imported/Ani_Skill01"],
 &"silvermane_soldier_heavy": [&"imported/Ani_Skill02"],
-&"silvermane_soldier_special": [&"imported/Ani_Skill03"],
-&"silvermane_soldier_ultimate": [&"imported/Ani_Skill03"]
+&"silvermane_soldier_special": [&"imported/Ani_Skill03"]
 }
-defeat_sound = &"m2_die"
-hurt_sound = &"minion02_hurt"
-hurt_heavy_sound = &"minion02_hurt_heavy"
+defeat_sound = &"silvermane_soldier_die"
+hurt_sound = &"silvermane_soldier_hurt"
+hurt_heavy_sound = &"silvermane_soldier_hurt_heavy"
+move_swing_sounds = {
+&"silvermane_soldier_basic": &"silvermane_soldier_cast",
+&"silvermane_soldier_heavy": &"silvermane_soldier_cast_heavy",
+&"silvermane_soldier_special": &"silvermane_soldier_cast_heavy"
+}
 move_hit_sounds = {
-&"silvermane_soldier_basic": &"m2_hit_slash",
-&"silvermane_soldier_light": &"m2_hit_slash",
-&"silvermane_soldier_heavy": &"m2_hit_rend",
-&"silvermane_soldier_special": &"m2_hit_rend",
-&"silvermane_soldier_ultimate": &"m2_hit_rend"
+&"silvermane_soldier_basic": &"silvermane_soldier_hit",
+&"silvermane_soldier_heavy": &"silvermane_soldier_hit_heavy",
+&"silvermane_soldier_special": &"silvermane_soldier_hit_heavy"
 }
+appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")
