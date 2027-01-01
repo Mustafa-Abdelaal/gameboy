@@ -73,10 +73,21 @@ func test_several_bars_fire_several_times() -> void:
 	assert_int(sim.support[0].charge).is_less(100)
 
 
-func test_fire_with_no_target_is_skipped_but_charge_is_spent() -> void:
-	var sim := _sim([_charger(&"s", MoveData.ChargeSource.BASIC_USED, 5, 5)], 1)
+func test_a_full_bar_waits_until_there_is_somebody_to_hit() -> void:
+	var balance := F.balance()
+	balance.enemy_field_size = 1  # the second enemy walks in when the first falls
+	var sim := BattleSim.new([F.hero(&"front", 1000, 200, 50, 200)], [F.enemy(&"weak", 1, 100, 100, 50), F.enemy(&"next", 100000, 100, 100, 50)],
+			balance, 1, [], [_charger(&"s", MoveData.ChargeSource.BASIC_USED, 5, 5)])
+	var supporter := sim.support[0]
 	var events := sim.perform(sim.party[0].move_of_kind(MoveData.Kind.BASIC), sim.enemies[0])
+	assert_int(F.events_of(events, BattleEvent.Type.SUPPORT_CHARGED).size()).is_equal(1)
+	assert_int(F.events_of(events, BattleEvent.Type.SUPPORT_FIRED).size()).is_equal(0)
+	assert_int(supporter.charge).is_equal(5)
+	while not sim.is_player_turn():
+		sim.run_enemy_turn()
+	events = sim.perform(sim.party[0].move_of_kind(MoveData.Kind.LIGHT))  # charges nothing, but somebody is there now
+	assert_int(F.events_of(events, BattleEvent.Type.SUPPORT_CHARGED).size()).is_equal(0)
 	var fired := F.events_of(events, BattleEvent.Type.SUPPORT_FIRED)
 	assert_int(fired.size()).is_equal(1)
-	assert_int(fired[0].targets.size()).is_equal(0)
-	assert_int(sim.support[0].charge).is_equal(0)
+	assert_int(fired[0].targets.size()).is_equal(1)
+	assert_int(supporter.charge).is_equal(0)

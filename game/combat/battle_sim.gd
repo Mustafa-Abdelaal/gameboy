@@ -110,6 +110,7 @@ func _init(party_data: Array, enemy_data: Array, balance_config: BalanceConfig, 
 			enemies.append(Combatant.from_enemy(enemy_data[i] as EnemyData, i, i))
 		else:
 			enemy_queue.append(Combatant.from_enemy(enemy_data[i] as EnemyData, -1, i))
+	_set_floors(all_units() + support + enemy_queue)
 	skill_points = clampi(balance.skill_point_start, 0, balance.skill_point_max)
 	_apply_support_buffs()
 	for unit in all_units():
@@ -143,6 +144,7 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 		u.in_back_row = false
 	for u in back_row:
 		u.in_back_row = true
+	_set_floors(party + back_row + support)
 	if keep_statuses:
 		for unit in party + back_row + support:
 			for status in unit.statuses:
@@ -157,6 +159,13 @@ func adopt_party(units: Array[Combatant], back_units: Array[Combatant] = [], sup
 	for unit in all_units():
 		unit.action_value = _base_action_value(unit)
 	_current = _advance_time()
+
+
+## Every fighter that joins the battle carries the floors of the balance file.
+func _set_floors(units: Array) -> void:
+	for unit: Combatant in units:
+		unit.lowest_speed_share = balance.lowest_speed_share
+		unit.lowest_damage_share = balance.lowest_damage_share
 
 
 ## Puts the unit's weapon effects on it as permanent statuses (they last the whole fight).
@@ -854,7 +863,8 @@ func _apply_support_buffs() -> void:
 
 
 ## After a front-row or back-row move: every charging supporter gains charge from what
-## the move did (events from `first_event` on), then fires once per full bar.
+## the move did (events from `first_event` on), then fires once per full bar. With nobody to use the skill on
+## the bar stays full, and fires after the next move that leaves somebody.
 func _charge_supporters(actor: Combatant, move: MoveData, events: Array[BattleEvent], first_event: int) -> void:
 	var hits := 0
 	var damage := 0
@@ -887,21 +897,19 @@ func _charge_supporters(actor: Combatant, move: MoveData, events: Array[BattleEv
 			MoveData.ChargeSource.ENEMIES_DEFEATED:
 				count = defeated
 		var gain := count * skill.charge_per_event
-		if gain <= 0:
-			continue
-		supporter.charge += gain
-		var charged := BattleEvent.new(BattleEvent.Type.SUPPORT_CHARGED)
-		charged.source = supporter
-		charged.move = skill
-		charged.amount = gain
-		charged.value = supporter.charge
-		events.append(charged)
-		while supporter.charge >= skill.charge_needed:
+		if gain > 0:
+			supporter.charge += gain
+			var charged := BattleEvent.new(BattleEvent.Type.SUPPORT_CHARGED)
+			charged.source = supporter
+			charged.move = skill
+			charged.amount = gain
+			charged.value = supporter.charge
+			events.append(charged)
+		while supporter.charge >= skill.charge_needed and not valid_targets_for(supporter, skill).is_empty():
 			_fire_support(supporter, events)
 
 
-## One fire of a charging skill: spends one bar, then plays the skill if it has a
-## valid target (otherwise the fire is skipped and the charge is still spent).
+## One fire of a charging skill: spends one bar, then plays the skill. Call it only with a valid target.
 ## Nothing here charges any supporter (no chains).
 func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 	var skill := supporter.support_skill
@@ -911,18 +919,17 @@ func _fire_support(supporter: Combatant, events: Array[BattleEvent]) -> void:
 	fired.amount = supporter.charge
 	supporter.charge -= skill.charge_needed
 	fired.value = supporter.charge
-	if not valid_targets_for(supporter, skill).is_empty():
-		var target := _auto_target(supporter, skill)
-		fired.targets = _affected(supporter, skill, target)
-		events.append(fired)
-		_execute_move(supporter, skill, target, events)
-	else:
-		events.append(fired)
+	var target := _auto_target(supporter, skill)
+	fired.targets = _affected(supporter, skill, target)
+	events.append(fired)
+	_execute_move(supporter, skill, target, events)
 
 
 func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
 	if actor.is_stunned():
+		if actor.charge_broken:  # the broken attack and the stun cost the same one turn
+			actor.clear_charge()
 		_skip(actor, events)
 		return
 	if actor.is_charging() or actor.charge_broken:
@@ -955,7 +962,7 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 		for unit in pool:
 			if unit.hp < target.hp:
 				target = unit
-	if chosen.telegraphed and target != null:
+	if chosen.telegraphed:
 		_start_charge(actor, chosen, events)
 		_finish_turn(events)
 		return
@@ -965,11 +972,13 @@ func _resolve_enemy_turn(events: Array[BattleEvent]) -> void:
 
 # --- Bosses: telegraphed attacks and phases ---------------------------------------
 
-## The boss spends its turn marking a random living front-row hero (seeded rng).
+## The boss spends its turn marking a random living front-row hero (seeded rng). An attack that picks nobody
+## (it hits everyone) marks nobody.
 func _start_charge(boss: Combatant, entry: EnemyMoveEntry, events: Array[BattleEvent]) -> void:
 	var heroes := living(party)
 	boss.charge_entry = entry
-	boss.charge_marked = heroes[rng.randi_range(0, heroes.size() - 1)]
+	if entry.move.pick != MoveData.Pick.NONE:
+		boss.charge_marked = heroes[rng.randi_range(0, heroes.size() - 1)]
 	boss.charge_left = maxi(entry.delay_turns, 1)
 	boss.charge_damage = 0
 	boss.charge_broken = false
@@ -1003,8 +1012,9 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
 	var entry := boss.charge_entry
 	var marked := boss.charge_marked
 	boss.clear_charge()
+	var hits_everyone := entry.move.pick == MoveData.Pick.NONE
 	# Swapped out or gone: no target, the attack is lost. Taunt still wins over the mark.
-	if marked == null or not marked.is_alive() or not party.has(marked):
+	if not hits_everyone and (marked == null or not marked.is_alive() or not party.has(marked)):
 		_skip(boss, events)
 		return
 	var pool := valid_targets_for(boss, entry.move)
@@ -1012,7 +1022,7 @@ func _resolve_charge_turn(boss: Combatant, events: Array[BattleEvent]) -> void:
 		_skip(boss, events)
 		return
 	var target := marked
-	if not pool.has(marked):
+	if not hits_everyone and not pool.has(marked):
 		target = pool[rng.randi_range(0, pool.size() - 1)]
 	_execute_move(boss, entry.move, target, events)
 	_finish_turn(events)
@@ -1049,6 +1059,8 @@ func _retarget_charges(events: Array[BattleEvent]) -> void:
 	for boss in enemies:
 		if not boss.is_alive() or not boss.is_charging() or boss.charge_broken:
 			continue
+		if boss.charge_entry.move.pick == MoveData.Pick.NONE:
+			continue
 		if boss.charge_marked != null and boss.charge_marked.is_alive():
 			continue
 		var heroes := living(party)
@@ -1080,7 +1092,9 @@ func _start_phase(boss: Combatant, phase: BossPhase, index: int, events: Array[B
 	started.phase = phase
 	events.append(started)
 	boss.attack = maxi(roundi(boss.attack * phase.attack_mult), 1)
+	var speed_before := boss.effective_speed()
 	boss.speed = maxi(roundi(boss.speed * phase.speed_mult), 1)
+	boss.rescale_wait(speed_before)
 	boss.defense = maxi(roundi(boss.defense * phase.defense_mult), 0)
 	if not phase.moves.is_empty():
 		boss.enemy_entries = phase.moves.duplicate()
@@ -1114,6 +1128,7 @@ func _summon(phase: BossPhase, events: Array[BattleEvent]) -> void:
 		var entrant := Combatant.from_enemy(enemy_data, slot, enemies.size() + enemy_queue.size())
 		if summon_scaler.is_valid():
 			summon_scaler.call(entrant)
+		_set_floors([entrant])
 		entrant.action_value = _base_action_value(entrant)
 		for unit in enemies:
 			if not unit.is_alive() and unit.slot == slot:

@@ -32,13 +32,21 @@ extends Resource
 ## No hit does less than this.
 @export var minimum_damage: int = 0
 
+@export_group("Floors")
+## Statuses stack without a limit; these only keep a fighter from being frozen or made harmless. However many
+## slows it carries, its speed never drops below this share of its own base speed (0.1 = a tenth).
+@export_range(0.0, 1.0) var lowest_speed_share: float = 0.0
+## The same for damage: its attack never drops below this share of its base attack, and a shield's damage
+## reduction always lets at least this share of a hit through.
+@export_range(0.0, 1.0) var lowest_damage_share: float = 0.0
+
 @export_group("Support zone")
 ## The content check warns when the support buffs on one stat add up to more than this
 ## (0.5 = +50% of the base stat). A guideline, not a limit.
 @export var support_buff_warn_total: float = 0.0
 
 @export_group("Energy")
-## Energy a unit gains each time it takes a hit.
+## Energy a unit gains for every hit it takes (a five-hit move gives five lots).
 @export var energy_on_hit_taken: int = 0
 
 @export_group("Battle limits")
