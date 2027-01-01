@@ -10,12 +10,14 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/phainon_ultimate.tres" id="tl_ult"]
 [ext_resource type="Texture2D" path="res://assets/icons/phainon.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/weapon_trails/blade_phainon.tres" id="trail"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="hit_slash_ember"]
 
 [resource]
 script = ExtResource("script")
 id = &"phainon_default"
 display_name = "Phainon (Default)"
 recipe_palette = &"light"
+effect_style = ExtResource("hit_slash_ember")
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.4, 0.49, 0.2, 0.21)
 model_scene = ExtResource("m")
@@ -57,12 +59,14 @@ timelines = {
 move_hit_sounds = {
 &"phainon_basic": &"phainon_basic_hit",
 &"phainon_light": &"phainon_light_hit",
-&"phainon_heavy": &"hit_heavy"
+&"phainon_heavy": &"phainon_heavy_hit",
+&"phainon_ultimate": &"phainon_heavy_hit"
 }
 move_swing_sounds = {
 &"phainon_basic": &"phainon_basic_swing",
 &"phainon_light": &"phainon_light_swing",
-&"phainon_heavy": &"swing_heavy"
+&"phainon_heavy": &"phainon_heavy_swing",
+&"phainon_ultimate": &"phainon_ult_swing"
 }
 ultimate_takeover = ExtResource("takeover")
 move_voice_sounds = {

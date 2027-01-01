@@ -10,11 +10,13 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/jotaro.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/jotaro_ultimate_takeover.tres" id="takeover"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
 id = &"jotaro_default"
 display_name = "Jotaro (Default)"
+effect_style = ExtResource("hit_slam_stone")
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.34, 0.52, 0.24, 0.26)
 model_scene = ExtResource("m")
@@ -50,7 +52,9 @@ hurt_sound = &"jotaro_vo_hurt"
 hurt_heavy_sound = &"jotaro_vo_hurt_heavy"
 defeat_sound = &"jotaro_vo_die"
 move_voice_sounds = {
-&"jotaro_heavy": &"jotaro_vo_ora_hard"
+&"jotaro_heavy": &"jotaro_vo_ora_hard",
+&"jotaro_basic": &"jotaro_vo_ora",
+&"jotaro_light": &"jotaro_vo_ora_light"
 }
 moment_voice_sounds = {
 &"battle_start": &"jotaro_vo_battle_start",
@@ -59,5 +63,6 @@ moment_voice_sounds = {
 move_hit_sounds = {
 &"jotaro_heavy": &"hit_heavy",
 &"jotaro_basic": &"jotaro_punch_1",
-&"jotaro_light": &"hit_heavy"
+&"jotaro_light": &"hit_heavy",
+&"jotaro_ultimate": &"mydei_ult_hit"
 }

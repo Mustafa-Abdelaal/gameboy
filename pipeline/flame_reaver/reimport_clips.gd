@@ -5,7 +5,7 @@ extends "res://tools/anim/import_clip.gd"
 ##   GODOT_BIN=... tools/heavy.sh tools/godot.sh headless --script res://pipeline/flame_reaver/reimport_clips.gd -- --old=res://<copy of the library>
 ## Add --check=1 to print the error numbers only (nothing written).
 ## The copy must be made first (cp of flame_reaver_imported.res into reports/); it is never written.
-## Source files: reports/port_pack/flame_reaver/ (anim_converted.glb and its bone map, not in git).
+## Source file: reports/port_pack/flame_reaver/anim_converted.glb (not in git). Its bone map is saved: pipeline/flame_reaver/bonemaps/.
 
 const CID := "flame_reaver"
 const LIB := "res://assets/characters/flame_reaver/flame_reaver_imported.res"

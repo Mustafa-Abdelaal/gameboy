@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 ## back exactly the ones that were showing.
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
+const F := preload("res://tests/helpers/combat_fixtures.gd")
 
 
 func _controls(node: Node, into: Array[Control]) -> void:
@@ -243,6 +244,51 @@ func test_the_moves_name_leaves_with_its_move_and_a_wave_banner_stays() -> void:
 	battle._end_move_banner()
 	await get_tree().create_timer(1.0).timeout  # tune-ok
 	assert_bool(banner.visible).is_true()
+	Engine.time_scale = 1.0
+
+
+## The units of the turn list from top to bottom, without the extra entries of ultimates.
+func _listed_turns(hud: BattleHud) -> Array:
+	var entries: Array = hud._turn_rail._entries.values().filter(func(e: TurnEntry) -> bool: return not e.is_ult)
+	entries.sort_custom(func(a: TurnEntry, b: TurnEntry) -> bool: return a.position.y < b.position.y)
+	return entries.map(func(e: TurnEntry) -> Combatant: return e.unit)
+
+
+## An ultimate ends no turn, so nothing but the end of its playback brings the list up to date after it slows somebody.
+func test_the_turn_list_follows_the_rules_after_a_speed_change() -> void:
+	var battle: Node3D = await _battle()
+	Engine.time_scale = 60.0  # tune-ok
+	await _until(func() -> bool: return battle._choosing)
+	var hero: Combatant = battle.sim.current_actor()
+	var slow := StatChangeEffect.new()
+	slow.id = &"test_slow"
+	slow.stat = StatChangeEffect.Stat.SPEED
+	slow.share = -0.9  # tune-ok: far enough to change the order
+	slow.duration = 3  # tune-ok
+	slow.target = EffectData.Target.ALL_ENEMIES
+	slow.timing = EffectData.Timing.ONCE
+	var ult := F.damage_move(&"test_slow_ult", MoveData.Kind.ULTIMATE, 0, 0, 0, true, 0.01)
+	ult.effects.append(slow)
+	var moves := hero.moves.duplicate()
+	moves[moves.find(hero.move_of_kind(MoveData.Kind.ULTIMATE))] = ult
+	hero.moves = moves
+	for unit: Combatant in battle.sim.enemies:
+		unit.max_hp = 10000000  # tune-ok: the wave goes on
+		unit.hp = unit.max_hp
+	var count: int = battle.config.turn_preview_count
+	var before: Array = battle.sim.preview_turns(count)
+	await _until(func() -> bool: return _listed_turns(battle.hud) == before)
+	assert_array(_listed_turns(battle.hud)).is_equal(before)
+
+	var target: Combatant = battle.sim.valid_targets_for(hero, ult)[0]
+	assert_bool(battle.sim.queue_ultimate(hero, target)).is_true()
+	battle._choosing = false
+	battle._play(battle.sim.resolve_all())
+	await _until(func() -> bool: return battle._choosing)
+	var after: Array = battle.sim.preview_turns(count)
+	assert_array(after).is_not_equal(before)
+	await _until(func() -> bool: return _listed_turns(battle.hud) == after)
+	assert_array(_listed_turns(battle.hud)).is_equal(after)
 	Engine.time_scale = 1.0
 
 

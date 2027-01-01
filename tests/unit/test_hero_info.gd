@@ -85,3 +85,17 @@ func test_every_hero_fits_the_panel_on_team_select() -> void:
 		await await_idle_frame()
 		assert_vector(info.size).override_failure_message(
 				"%s: the info panel needs %s, there is room for %s" % [hero.id, info.size, room]).is_equal(room)
+
+
+## Reads the text of every content file, so a name nested inside a file (a status inside a move) counts too.
+func test_no_name_or_description_in_content_says_placeholder() -> void:
+	var field := RegEx.create_from_string('(?m)^(\\w*name|description) = "((?:\\\\.|[^"\\\\])*)"')
+	var bad := PackedStringArray()
+	var read := 0
+	for path in ContentRegistry.list_files(ContentRegistry.DEFAULT_ROOT):
+		for found in field.search_all(FileAccess.get_file_as_string(path)):
+			read += 1
+			if found.get_string(2).containsn("placeholder"):
+				bad.append("%s: %s = %s" % [path, found.get_string(1), found.get_string(2)])
+	assert_int(read).is_greater(0)  # no name read at all would pass for the wrong reason
+	assert_str("\n".join(bad)).is_empty()

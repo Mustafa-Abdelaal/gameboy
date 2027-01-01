@@ -8,12 +8,14 @@
 [ext_resource type="Resource" path="res://content/presentation/splash_ultimate_takeover.tres" id="takeover"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gilgamesh_ultimate.tres" id="tl_ult"]
 [ext_resource type="Texture2D" path="res://assets/icons/gilgamesh.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slash_ember.tres" id="hit_slash_ember"]
 
 [resource]
 script = ExtResource("script")
 id = &"gilgamesh_default"
 display_name = "Gilgamesh (Default)"
 recipe_palette = &"light"
+effect_style = ExtResource("hit_slash_ember")
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.4, 0.49, 0.2, 0.21)
 model_scene = ExtResource("m")

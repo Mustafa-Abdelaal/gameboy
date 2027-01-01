@@ -6,12 +6,14 @@
 [ext_resource type="Resource" path="res://content/presentation/minato_edo_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/minato_edo_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/minato_edo_default.png" id="portrait"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
 id = &"minato_edo_default"
 display_name = "Minato Edo (Default)"
 recipe_palette = &"light"
+effect_style = ExtResource("hit_slam_stone")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
@@ -38,3 +40,18 @@ timelines = {
 }
 portrait = ExtResource("portrait")
 portrait_face = Rect2(0.25, 0.25, 0.5, 0.5)
+move_swing_sounds = {
+&"minato_edo_basic": &"naruto_last_basic_swing",
+&"minato_edo_light": &"naruto_last_light_swing",
+&"minato_edo_heavy": &"naruto_last_heavy_swing",
+&"minato_edo_ultimate": &"naruto_last_ult_cast"
+}
+move_hit_sounds = {
+&"minato_edo_basic": &"naruto_last_basic_hit",
+&"minato_edo_light": &"naruto_last_light_hit",
+&"minato_edo_heavy": &"naruto_last_heavy_hit",
+&"minato_edo_ultimate": &"naruto_last_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"

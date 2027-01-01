@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/content_types/move_data.gd" id="move_data"]
 [ext_resource type="Script" path="res://game/content_types/damage_effect.gd" id="damage_effect"]
 [ext_resource type="Resource" path="res://content/statuses/jingliu_syzygy.tres" id="st_syz"]
+[ext_resource type="Texture2D" path="res://assets/icons/hsr/skills/jingliu/light.png" id="skill_icon"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("damage_effect")
@@ -15,6 +16,7 @@ timing = 0
 [resource]
 script = ExtResource("move_data")
 id = &"jingliu_light"
+icon = ExtResource("skill_icon")
 display_name = "Transcendent Flash"
 description = "Three quick cuts on one enemy. Her attack rises for 2 turns, and the boosts pile up with no limit."
 kind = 1

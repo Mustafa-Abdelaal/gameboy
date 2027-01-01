@@ -52,3 +52,14 @@ moment_voice_sounds = {
 team_voice_sounds = {
 &"battle_start": {&"raiden_mei": &"kiana_vo_with_mei"}
 }
+move_swing_sounds = {
+&"kiana_basic": &"acheron_basic_swing",
+&"kiana_ultimate": &"welt_ult_cast"
+}
+move_hit_sounds = {
+&"kiana_basic": &"saber_light_hit",
+&"kiana_ultimate": &"saber_ult_hit"
+}
+hurt_sound = &"naruto_last_hurt"
+hurt_heavy_sound = &"naruto_last_hurt_heavy"
+defeat_sound = &"naruto_last_defeat"

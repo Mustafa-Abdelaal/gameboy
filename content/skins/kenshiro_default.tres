@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/kenshiro_toon.tres" id="style_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/kenshiro.png" id="look_icon"]
 [ext_resource type="Resource" path="res://content/presentation/kenshiro_cloth.tres" id="cloth"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_stone.tres" id="hit_slam_stone"]
 
 [resource]
 script = ExtResource("script")
@@ -13,6 +14,7 @@ portrait_face = Rect2(0.32, 0.44, 0.36, 0.4)
 id = &"kenshiro_default"
 display_name = "Kenshiro (Default)"
 recipe_palette = &"azure"
+effect_style = ExtResource("hit_slam_stone")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Shared_mydei_idle"
@@ -46,3 +48,17 @@ moment_voice_sounds = {
 &"ultimate_ready": &"kenshiro_vo_ultimate_ready"
 }
 hurt_sound = &"kenshiro_vo_hurt"
+move_swing_sounds = {
+&"kenshiro_basic": &"swing",
+&"kenshiro_light": &"swing",
+&"kenshiro_heavy": &"swing_heavy",
+&"kenshiro_ultimate": &"swing_heavy"
+}
+move_hit_sounds = {
+&"kenshiro_basic": &"jotaro_punch_1",
+&"kenshiro_light": &"jotaro_punch_2",
+&"kenshiro_heavy": &"mydei_heavy_hit",
+&"kenshiro_ultimate": &"mydei_ult_hit"
+}
+hurt_heavy_sound = &"kenshiro_vo_hurt"
+defeat_sound = &"kenshiro_vo_hurt"

@@ -86,9 +86,9 @@ pitch_random = 0.0
 [sub_resource type="Resource" id="vo_madara_vo_die"]
 script = ExtResource("2_ent")
 key = &"madara_vo_die"
-path = "res://assets/audio/madara/voice/madara_die.wav"
+path = "res://assets/audio/madara/voice/madara_death_cry.wav"
 volume_db = -2.0
-layers = Array[StringName]([&"hero_defeat", &"layer_hero_defeat"])
+variants = Array[String](["res://assets/audio/madara/voice/madara_death_cry_2.wav"])
 chance = 1.0
 priority = 3
 cooldown = 0.0
@@ -101,7 +101,7 @@ key = &"madara_susanoo_rise"
 path = "res://assets/audio/madara/sfx/nuns1_hugebtl_21.ogg"
 volume_db = -10.0
 cooldown = 1.0
-layers = Array[StringName]([&"madara_layer_rise_stone", &"layer_lattice_hum"])
+layers = Array[StringName]([&"madara_layer_rise_stone", &"madara_layer_susanoo_form"])
 duck_seconds = 1.0
 
 [sub_resource type="Resource" id="madara_layer_rise_stone"]
@@ -116,7 +116,7 @@ key = &"madara_blade_flare"
 path = "res://assets/audio/madara/sfx/nuns1_hugebtl_27.ogg"
 volume_db = -21.5
 cooldown = 0.2
-layers = Array[StringName]([&"layer_lattice_ring_a"])
+layers = Array[StringName]([&"madara_layer_flare_late"])
 
 [sub_resource type="Resource" id="madara_blade_1"]
 script = ExtResource("2_ent")
@@ -124,7 +124,7 @@ key = &"madara_blade_1"
 path = "res://assets/audio/madara/sfx/nuns1_hugebtl_31.ogg"
 volume_db = -14.5
 cooldown = 0.2
-layers = Array[StringName]([&"madara_layer_boom_1", &"madara_layer_deep_1", &"layer_lattice_bell_c"])
+layers = Array[StringName]([&"madara_layer_boom_1", &"madara_layer_deep_1", &"madara_layer_cut_hit"])
 duck_seconds = 0.4
 
 [sub_resource type="Resource" id="madara_layer_boom_1"]
@@ -139,7 +139,7 @@ key = &"madara_blade_2"
 path = "res://assets/audio/madara/sfx/nuns1_hugebtl_6.ogg"
 volume_db = -7.5
 cooldown = 0.2
-layers = Array[StringName]([&"madara_layer_boom_2", &"madara_layer_deep_2", &"enemy_stomp", &"layer_lattice_bell_b"])
+layers = Array[StringName]([&"madara_layer_boom_2", &"madara_layer_deep_2", &"madara_layer_cut_boom", &"madara_layer_cut_flare"])
 duck_seconds = 0.6
 
 [sub_resource type="Resource" id="madara_layer_boom_2"]
@@ -154,7 +154,7 @@ key = &"madara_blade_3"
 path = "res://assets/audio/madara/sfx/nuns1_hugebtl_3.ogg"
 volume_db = -3.5
 cooldown = 0.2
-layers = Array[StringName]([&"madara_layer_boom_3", &"madara_heavy_bass", &"madara_heavy_punch", &"mydei_layer_quake_blast", &"enemy_stomp", &"layer_lattice_bell_a", &"layer_lattice_glass_b"])
+layers = Array[StringName]([&"madara_layer_boom_3", &"madara_heavy_bass", &"madara_heavy_punch", &"madara_layer_cleaver", &"madara_layer_cut_boom", &"madara_layer_debris"])
 duck_seconds = 1.6
 
 [sub_resource type="Resource" id="madara_layer_boom_3"]
@@ -323,7 +323,92 @@ key = &"madara_heavy_crumbs"
 path = "res://assets/audio/madara/sfx/ult_crumbs.ogg"
 volume_db = -9.0
 
+[sub_resource type="Resource" id="madara_fan_swing"]
+script = ExtResource("2_ent")
+key = &"madara_fan_swing"
+path = "res://assets/audio/madara/sfx/zerneas_swing_0.wav"
+volume_db = -1.0
+variants = Array[String](["res://assets/audio/madara/sfx/zerneas_swing_1.wav"])
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="madara_sus_swing"]
+script = ExtResource("2_ent")
+key = &"madara_sus_swing"
+path = "res://assets/audio/madara/sfx/shedurr_sus_swing.wav"
+volume_db = 0.0
+pitch_random = 0.03
+
+[sub_resource type="Resource" id="madara_fan_hit"]
+script = ExtResource("2_ent")
+key = &"madara_fan_hit"
+path = "res://assets/audio/madara/sfx/shedurr_impact_heavy.wav"
+volume_db = -2.5
+variants = Array[String](["res://assets/audio/madara/sfx/zerneas_hit_0.wav"])
+pitch_random = 0.03
+cooldown = 0.04
+
+[sub_resource type="Resource" id="madara_fire_hit"]
+script = ExtResource("2_ent")
+key = &"madara_fire_hit"
+path = "res://assets/audio/madara/sfx/zerneas_fire_hit_0.wav"
+volume_db = -6.0
+variants = Array[String](["res://assets/audio/madara/sfx/zerneas_fire_hit_1.wav"])
+pitch_random = 0.03
+cooldown = 0.04
+
+[sub_resource type="Resource" id="madara_sus_hit"]
+script = ExtResource("2_ent")
+key = &"madara_sus_hit"
+path = "res://assets/audio/madara/sfx/shedurr_sus_hit.wav"
+volume_db = -4.5
+cooldown = 0.04
+
+[sub_resource type="Resource" id="madara_layer_cut_hit"]
+script = ExtResource("2_ent")
+key = &"madara_layer_cut_hit"
+path = "res://assets/audio/madara/sfx/shedurr_sus_hit.wav"
+volume_db = -16.0
+
+[sub_resource type="Resource" id="madara_layer_cut_boom"]
+script = ExtResource("2_ent")
+key = &"madara_layer_cut_boom"
+path = "res://assets/audio/madara/sfx/shedurr_sus_boom.wav"
+volume_db = -9.0
+
+[sub_resource type="Resource" id="madara_layer_cut_flare"]
+script = ExtResource("2_ent")
+key = &"madara_layer_cut_flare"
+path = "res://assets/audio/madara/sfx/shedurr_sus_flare.wav"
+volume_db = -15.0
+delay = 0.18
+
+[sub_resource type="Resource" id="madara_layer_cleaver"]
+script = ExtResource("2_ent")
+key = &"madara_layer_cleaver"
+path = "res://assets/audio/madara/sfx/shedurr_cleaver_impact.wav"
+volume_db = -11.0
+
+[sub_resource type="Resource" id="madara_layer_debris"]
+script = ExtResource("2_ent")
+key = &"madara_layer_debris"
+path = "res://assets/audio/madara/sfx/zerneas_rock_heavy_0.wav"
+volume_db = -14.0
+delay = 0.25
+
+[sub_resource type="Resource" id="madara_layer_flare_late"]
+script = ExtResource("2_ent")
+key = &"madara_layer_flare_late"
+path = "res://assets/audio/madara/sfx/shedurr_sus_flare.wav"
+volume_db = -18.0
+delay = 0.44
+
+[sub_resource type="Resource" id="madara_layer_susanoo_form"]
+script = ExtResource("2_ent")
+key = &"madara_layer_susanoo_form"
+path = "res://assets/audio/madara/sfx/shedurr_susanoo_form.wav"
+volume_db = -9.5
+
 [resource]
 script = ExtResource("1_map")
 id = &"madara"
-sounds = Array[ExtResource("2_ent")]([SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die"), SubResource("madara_susanoo_rise"), SubResource("madara_layer_rise_stone"), SubResource("madara_blade_flare"), SubResource("madara_blade_1"), SubResource("madara_layer_boom_1"), SubResource("madara_blade_2"), SubResource("madara_layer_boom_2"), SubResource("madara_blade_3"), SubResource("madara_layer_boom_3"), SubResource("moment_madara_battle_start"), SubResource("moment_madara_turn_start"), SubResource("moment_madara_ultimate_ready"), SubResource("moment_madara_battle_won"), SubResource("madara_layer_deep_1"), SubResource("madara_layer_deep_2"), SubResource("madara_rocks_fall"), SubResource("madara_ult_dark"), SubResource("madara_ult_sink"), SubResource("madara_ult_close"), SubResource("madara_ult_land"), SubResource("madara_ult_touch"), SubResource("madara_ult_crash"), SubResource("madara_ult_crumbs"), SubResource("madara_light_stream"), SubResource("madara_light_run"), SubResource("madara_light_hit"), SubResource("madara_light_rumble"), SubResource("madara_light_last"), SubResource("madara_light_out"), SubResource("madara_heavy_fall"), SubResource("madara_heavy_bass"), SubResource("madara_heavy_punch"), SubResource("madara_heavy_crumbs")])
+sounds = Array[ExtResource("2_ent")]([SubResource("vo_madara_vo_basic"), SubResource("vo_madara_vo_light"), SubResource("vo_madara_vo_heavy"), SubResource("vo_madara_vo_ult_fall"), SubResource("vo_madara_vo_ult_second"), SubResource("vo_madara_vo_hurt"), SubResource("vo_madara_vo_hurt_heavy"), SubResource("vo_madara_vo_die"), SubResource("madara_susanoo_rise"), SubResource("madara_layer_rise_stone"), SubResource("madara_blade_flare"), SubResource("madara_blade_1"), SubResource("madara_layer_boom_1"), SubResource("madara_blade_2"), SubResource("madara_layer_boom_2"), SubResource("madara_blade_3"), SubResource("madara_layer_boom_3"), SubResource("moment_madara_battle_start"), SubResource("moment_madara_turn_start"), SubResource("moment_madara_ultimate_ready"), SubResource("moment_madara_battle_won"), SubResource("madara_layer_deep_1"), SubResource("madara_layer_deep_2"), SubResource("madara_rocks_fall"), SubResource("madara_ult_dark"), SubResource("madara_ult_sink"), SubResource("madara_ult_close"), SubResource("madara_ult_land"), SubResource("madara_ult_touch"), SubResource("madara_ult_crash"), SubResource("madara_ult_crumbs"), SubResource("madara_light_stream"), SubResource("madara_light_run"), SubResource("madara_light_hit"), SubResource("madara_light_rumble"), SubResource("madara_light_last"), SubResource("madara_light_out"), SubResource("madara_heavy_fall"), SubResource("madara_heavy_bass"), SubResource("madara_heavy_punch"), SubResource("madara_heavy_crumbs"), SubResource("madara_fan_swing"), SubResource("madara_sus_swing"), SubResource("madara_fan_hit"), SubResource("madara_fire_hit"), SubResource("madara_sus_hit"), SubResource("madara_layer_cut_hit"), SubResource("madara_layer_cut_boom"), SubResource("madara_layer_cut_flare"), SubResource("madara_layer_cleaver"), SubResource("madara_layer_debris"), SubResource("madara_layer_flare_late"), SubResource("madara_layer_susanoo_form")])

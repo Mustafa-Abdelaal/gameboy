@@ -29,10 +29,15 @@ move_anims = {
 defeat_sound = &"m2_die"
 hurt_sound = &"minion02_hurt"
 hurt_heavy_sound = &"minion02_hurt_heavy"
+move_swing_sounds = {
+&"aml_boss_basic": &"aml_boss_cast",
+&"aml_boss_heavy": &"aml_boss_cast_heavy",
+&"aml_boss_special": &"aml_boss_cast_special"
+}
 move_hit_sounds = {
-&"aml_boss_basic": &"m2_hit_slash",
-&"aml_boss_heavy": &"m2_hit_rend",
-&"aml_boss_special": &"m2_hit_rend"
+&"aml_boss_basic": &"aml_boss_hit",
+&"aml_boss_heavy": &"aml_boss_hit_heavy",
+&"aml_boss_special": &"aml_boss_hit_heavy"
 }
 model_scale = 0.14
 portrait = ExtResource("portrait_tex")

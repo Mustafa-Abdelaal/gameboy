@@ -5,12 +5,20 @@
 [ext_resource type="Resource" path="res://content/presentation/toon/joseph_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/joseph_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/joseph.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
 id = &"joseph_default"
 display_name = "Joseph Joestar (Default)"
 recipe_palette = &"light"
+effect_style = ExtResource("hit_slam_mud")
+move_hit_sounds = {
+&"joseph_basic": &"jotaro_punch_1",
+&"joseph_light": &"jotaro_punch_2",
+&"joseph_heavy": &"mydei_heavy_hit",
+&"joseph_ultimate": &"mydei_ult_hit"
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

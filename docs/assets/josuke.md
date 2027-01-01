@@ -7,3 +7,7 @@ Josuke Higashikata (Part 4 of JoJo's Bizarre Adventure) and his Stand, Crazy Dia
 | Crazy Diamond's animation clips (`4crd01mot1`) | The game's own clips, taken from the "UmaJoJo" full-roster mod (its models are not used) | Supplied by the owner in `inbox/jojo_all_animations/` (link not recorded) | Game: Bandai Namco / CyberConnect2; mod credits in its `CREDITS.txt` | "Free, non-commercial fan mod" (its readme) | 2026-12-31 |
 | `pipeline/josuke/source/eye_iris.png`, `eye_uv.json` (painted onto his body pictures by `pipeline/josuke/iris.py`) | His own iris picture (`t_4jsk01_iris`, from `4jsk01col0`) and where the game lays it on the eye (from `4jsk01bod1`) | The same Josuke download as above | Same | Same | 2027-01-01 |
 | `assets/icons/josuke.png` | His menu portrait, rendered from the model above by `tools/make_icons.gd` | Made here | This project, from the model above | Same | 2027-01-01 |
+
+## Hit sounds (2027-01-01, no new files, nobody has listened)
+
+Borrowed, as for Kenshiro: Jotaro's punch sounds (`content/audio/sounds/jotaro.tres`) on the basic and light hits, and Mydei's blows (`content/audio/sounds/mydei.tres`) on the heavy and ultimate hits. Before, they played the enemy stomp.

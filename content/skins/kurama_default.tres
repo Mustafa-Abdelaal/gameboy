@@ -5,12 +5,14 @@
 [ext_resource type="PackedScene" path="res://assets/characters/kurama/kurama_model.tscn" id="model"]
 [ext_resource type="Resource" path="res://content/presentation/kurama_cloth.tres" id="cloth"]
 [ext_resource type="Texture2D" path="res://assets/icons/kurama.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
 id = &"kurama_default"
 display_name = "Kurama (Default)"
 recipe_palette = &"fire"
+effect_style = ExtResource("hit_slam_mud")
 placeholder_color = Color(1, 0.72, 0.12, 1)
 model_scene = ExtResource("model")
 model_scale = 1.0

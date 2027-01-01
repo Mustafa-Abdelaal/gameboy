@@ -5,11 +5,13 @@
 [ext_resource type="PackedScene" path="res://assets/characters/naruto_last/skins/hokage/naruto_last_hokage_model.tscn" id="model"]
 
 [ext_resource type="Resource" path="res://content/presentation/toon/naruto_last_hokage_toon.tres" id="style_toon"]
+[ext_resource type="Resource" path="res://content/presentation/styles/slam_mud.tres" id="hit_slam_mud"]
 
 [resource]
 script = ExtResource("script")
 id = &"naruto_last_hokage"
 display_name = "Hokage"
+effect_style = ExtResource("hit_slam_mud")
 hero_name = "Naruto (Hokage)"
 base = ExtResource("base")
 model_scene = ExtResource("model")

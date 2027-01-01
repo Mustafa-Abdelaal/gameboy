@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://content/presentation/train_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/train_toon.tres" id="toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/train_boothill.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/styles/gun_cyan.tres" id="hit_gun_cyan"]
 
 [resource]
 script = ExtResource("script")
@@ -12,6 +13,10 @@ id = &"train_boothill"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.35, 0.59, 0.22, 0.17)
 display_name = "Boothill"
+effect_style = ExtResource("hit_gun_cyan")
+move_hit_sounds = {
+&"train_basic": &"jotaro_punch_1"
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Ani_StandBy"

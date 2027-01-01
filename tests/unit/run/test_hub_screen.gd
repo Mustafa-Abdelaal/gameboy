@@ -522,3 +522,31 @@ func test_a_message_covers_no_name_tag_and_no_button() -> void:
 			assert_bool(over.intersects(tag)).override_failure_message("%s on tag %d" % [text, i]).is_false()
 		assert_bool(over.intersects(_control(hub, "Sell").get_global_rect())).override_failure_message(text).is_false()
 		assert_bool(over.intersects(_control(hub, "Bench_0").get_global_rect().grow(-2.0))).override_failure_message("%s %s" % [text, over]).is_false()
+
+
+func test_a_very_long_name_tag_shrinks_ends_in_dots_and_stays_in_its_tile() -> void:
+	var run := _squad_run(true)
+	var renamed: CharacterData = config.roster[0].duplicate()
+	renamed.display_name = "W".repeat(40)  # tune-ok: far past any real name
+	for i in run.team.board.slots.size():
+		run.team.board.slots[i] = OwnedHero.make(renamed)
+	var hub := await _hub(run)
+	var board: HubBoardView = hub._board
+	var cfg := Content.registry.hub_presentation()
+	var step := Vector3.RIGHT * (cfg.tile_size + cfg.tile_gap) / 2.0
+	for i in run.team.board.slots.size():
+		var tag := board.find_child("Tag_%d" % i, true, false) as Control
+		var title: Label = tag.get_meta("title")
+		var size := title.get_theme_font_size("font_size")
+		assert_int(size).override_failure_message("tag %d letters did not shrink" % i).is_less(cfg.tag_font_size)
+		assert_int(title.text_overrun_behavior).is_equal(TextServer.OVERRUN_TRIM_ELLIPSIS)  # the "…"
+		var full := title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		assert_float(title.size.x).override_failure_message("tag %d name is not cut" % i).is_less(full)
+		# The tile's own room: from halfway to the tile on the left to halfway to the one on the right.
+		var at := board._tile_pos[i] + Vector3(0.0, 0.0, cfg.tile_depth / 2.0 + cfg.tag_front_offset)
+		if run.team.board.zone_of(i) == Board.Zone.FRONT:
+			at = board._tile_pos[i] + Vector3.UP * board._views[i]["top"]
+		var left := board._camera.unproject_position(at - step).x
+		var right := board._camera.unproject_position(at + step).x
+		assert_bool(tag.position.x >= left - 1.0 and tag.position.x + tag.size.x <= right + 1.0).override_failure_message(
+				"tag %d %s..%s outside %s..%s" % [i, tag.position.x, tag.position.x + tag.size.x, left, right]).is_true()

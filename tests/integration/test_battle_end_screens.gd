@@ -224,6 +224,38 @@ func test_a_won_run_fight_is_saved_before_the_ending_plays(timeout := 36000000) 
 	assert_int(state.nodes_cleared).is_equal(1)
 
 
+## A lost fight ends the run, and its save goes the moment the sim decides it: leaving before the defeat screen must
+## not leave a run to Continue.
+func test_a_lost_run_fight_is_saved_before_the_ending_plays(timeout := 36000000) -> void:  # tune-ok
+	RunSession.start_demo(5)  # tune-ok
+	var state := RunSession.state
+	state.choose_node(state.available_nodes()[0].id)
+	RunSession.save()  # as the map does before the fight
+	assert_bool(SaveStore.has_run()).is_true()
+	var battle: Node3D = load(BATTLE_SCENE).instantiate()
+	battle.autoplay_actions = 1000000  # tune-ok
+	battle.autoplay_time_scale = TEST_TIME_SCALE
+	add_child(battle)
+	auto_free(battle)
+	for hero: Combatant in battle.sim.party:
+		hero.hp = 1  # tune-ok
+	for hero: Combatant in battle.sim.back_row:
+		hero.hp = 0  # nobody to step in
+	for unit: Combatant in battle.sim.enemies + battle.sim.enemy_queue:
+		unit.max_hp = 10000000  # tune-ok
+		unit.hp = unit.max_hp
+
+	assert_bool(await _wait_until(func() -> bool: return battle.sim.is_over())).is_true()
+	assert_int(battle.sim.outcome).is_equal(BattleSim.Outcome.DEFEAT)
+	assert_bool(battle.is_end_screen_visible()).is_false()
+	assert_bool(SaveStore.has_run()).override_failure_message("the lost run is still saved").is_false()
+	assert_bool(state.over).is_true()
+	assert_bool(state.is_open()).is_false()
+
+	assert_bool(await _wait_until(func() -> bool: return battle.is_end_screen_visible())).is_true()
+	assert_bool(SaveStore.has_run()).is_false()
+
+
 ## A run fight on the screen, waiting: `outcome` other than ONGOING decides and books it with no ending played.
 func _run_fight(outcome: BattleSim.Outcome) -> Node3D:
 	RunSession.start_demo(5)  # tune-ok

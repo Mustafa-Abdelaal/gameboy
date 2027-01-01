@@ -28,3 +28,17 @@ func test_a_weapon_that_is_no_sword_is_not_called_one() -> void:
 	assert_str(WeaponText.hero_kind(welt)).is_equal("Cane")
 	assert_str(str(cane.weapon_class)).is_equal(str(welt.weapon_class))  # who can use it did not change
 	assert_str(WeaponText.hero_kind(Content.registry.character(&"saber"))).is_equal("Sword")
+
+
+## Playable = what the team pick screen lists: every hero with a body and moves.
+func test_every_playable_hero_has_a_portrait_on_the_default_skin() -> void:
+	var heroes: Array[CharacterData] = []
+	for hero: CharacterData in Content.registry.all_of(&"CharacterData"):
+		heroes.append(hero)
+	var playable := RosterGrid.offered(heroes)
+	assert_array(playable).is_not_empty()
+	var without := PackedStringArray()
+	for hero in playable:
+		if hero.default_skin == null or hero.default_skin.worn().portrait == null:
+			without.append(str(hero.id))
+	assert_str(", ".join(without)).is_empty()

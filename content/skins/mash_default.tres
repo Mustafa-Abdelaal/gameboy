@@ -61,7 +61,8 @@ ultimate_takeover = ExtResource("ult_takeover")
 move_effect_styles = {
 &"mash_basic": ExtResource("style_shield"),
 &"mash_light": ExtResource("style_shield"),
-&"mash_ultimate": ExtResource("style_snow")
+&"mash_ultimate": ExtResource("style_snow"),
+&"mash_signature": ExtResource("style_shield")
 }
 move_hit_sounds = {
 &"mash_basic": &"mash_shield_heavy",

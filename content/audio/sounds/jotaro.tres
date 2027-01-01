@@ -170,7 +170,16 @@ priority = 2
 bus = &"Voice"
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="vo_jotaro_vo_ora_light"]
+script = ExtResource("2_ent")
+key = &"jotaro_vo_ora_light"
+path = "res://assets/audio/jotaro/voice/jotaro_ora_rush_01.wav"
+volume_db = -2.0
+priority = 2
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"jotaro"
-sounds = Array[ExtResource("2_ent")]([SubResource("jotaro_stand_appear"), SubResource("jotaro_stand_leave"), SubResource("jotaro_punch_1"), SubResource("jotaro_punch_2"), SubResource("jotaro_punch_3"), SubResource("jotaro_arm_move"), SubResource("jotaro_time_stop_build"), SubResource("jotaro_time_stop_hit"), SubResource("jotaro_stopped_world_tone"), SubResource("jotaro_time_resume"), SubResource("vo_jotaro_vo_hurt"), SubResource("vo_jotaro_vo_hurt_heavy"), SubResource("vo_jotaro_vo_die"), SubResource("moment_jotaro_battle_start"), SubResource("moment_jotaro_battle_won"), SubResource("vo_jotaro_vo_ora"), SubResource("vo_jotaro_vo_ora_hard"), SubResource("vo_jotaro_vo_ora_rush"), SubResource("vo_jotaro_vo_ora_rush_stop"), SubResource("vo_jotaro_vo_star_platinum"), SubResource("vo_jotaro_vo_the_world")])
+sounds = Array[ExtResource("2_ent")]([SubResource("jotaro_stand_appear"), SubResource("jotaro_stand_leave"), SubResource("jotaro_punch_1"), SubResource("jotaro_punch_2"), SubResource("jotaro_punch_3"), SubResource("jotaro_arm_move"), SubResource("jotaro_time_stop_build"), SubResource("jotaro_time_stop_hit"), SubResource("jotaro_stopped_world_tone"), SubResource("jotaro_time_resume"), SubResource("vo_jotaro_vo_hurt"), SubResource("vo_jotaro_vo_hurt_heavy"), SubResource("vo_jotaro_vo_die"), SubResource("moment_jotaro_battle_start"), SubResource("moment_jotaro_battle_won"), SubResource("vo_jotaro_vo_ora"), SubResource("vo_jotaro_vo_ora_hard"), SubResource("vo_jotaro_vo_ora_rush"), SubResource("vo_jotaro_vo_ora_rush_stop"), SubResource("vo_jotaro_vo_star_platinum"), SubResource("vo_jotaro_vo_the_world"), SubResource("vo_jotaro_vo_ora_light")])
