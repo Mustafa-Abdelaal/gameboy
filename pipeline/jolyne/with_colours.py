@@ -6,6 +6,7 @@ import runpy
 import sys
 
 import bpy
+import numpy
 
 MOST = 2048
 
@@ -30,6 +31,7 @@ def read_with_colours(imp, failed, path, anim_only):
                 img.pack()
         mend_thread()
         drop_outlines()
+        show_irises()
         # this pack also brings the rigs of effect pieces, which sort before the body's: export.py takes the first rig
         for o in bpy.data.objects:
             if o.type == 'ARMATURE' and '_eff' in o.name:
@@ -47,13 +49,45 @@ def mend_thread():
             node.image = thread
 
 
+def show_irises():
+    # An eye is a white disc with a second picture on it, the iris, placed by the disc's second UV map. export.py
+    # keeps one picture and the first UV map per material, so the iris becomes that picture, on that map. The iris
+    # picture is see-through around the iris, so it is flattened onto white first: the white of the eye.
+    iris = next((i for i in bpy.data.images if '_iris' in i.name), None)
+    if iris:
+        iris = on_white(iris)
+    for o in bpy.data.objects:
+        if not iris or o.type != 'MESH' or not o.data.materials or len(o.data.uv_layers) < 2:
+            continue
+        mat = o.data.materials[0]
+        if not mat.name.rsplit('.', 1)[0].endswith(('eye_l', 'eye_r')):
+            continue
+        first, second = o.data.uv_layers[0], o.data.uv_layers[1]
+        for a, b in zip(first.data, second.data):
+            a.uv = b.uv
+        next(n for n in mat.node_tree.nodes if n.type == 'TEX_IMAGE').image = iris
+        print('IRIS', o.name, mat.name, iris.name)
+
+
+def on_white(img):
+    px = numpy.empty(img.size[0] * img.size[1] * 4, numpy.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(-1, 4)
+    px[:, :3] = px[:, :3] * px[:, 3:] + (1 - px[:, 3:])
+    px[:, 3] = 1
+    flat = bpy.data.images.new('eye_iris', img.size[0], img.size[1], alpha=True)
+    flat.pixels.foreach_set(px.ravel())
+    flat.pack()
+    return flat
+
+
 def drop_outlines():
     # The game's black outline shells hide the model, and our toon look draws its own. They are the pieces painted pure
     # black. Emptied, not removed: the clip files fail to load without the object.
     pixels = {}
     for o in list(bpy.data.objects):
-        if o.type != 'MESH' or not o.data.materials or not o.data.uv_layers:
-            continue
+        if o.type != 'MESH' or not o.data.materials or not o.data.uv_layers or ' face ' in o.name:
+            continue  # a black piece of the face is not an outline: Jolyne's is her eyelashes
         nodes = o.data.materials[0].node_tree.nodes
         img = next((n.image for n in nodes if n.type == 'TEX_IMAGE' and n.image), None)
         if not img:

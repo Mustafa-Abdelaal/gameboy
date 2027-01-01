@@ -24,6 +24,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 - [Himeko](assets/himeko.md)
 - [Iruka](assets/iruka.md)
 - [Josuke (and his stand, Crazy Diamond)](assets/josuke.md)
+- [DIO (and his stand, The World)](assets/dio.md)
 - [Jolyne (and her stand, Stone Free)](assets/jolyne.md)
 - [Giorno (and his stand, Gold Experience)](assets/giorno.md)
 - [Jotaro (and his stand, Star Platinum)](assets/jotaro.md)
