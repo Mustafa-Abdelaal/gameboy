@@ -33,10 +33,26 @@ Files point at each other by path, so one move file can be used by several chara
 3. Costs: `skill_point_change` (positive gives the party's shared points, negative spends them),
    `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
 4. Add at least one effect to `effects`. Effects can be stored inside the move file. `DamageEffect`
-   (`multiplier` of the caster's attack, split over `hits` or `hit_weights`) and `HealEffect` (multiplier of
-   the caster's attack or of the target's max HP, pick with `scale_with`) are the common ones; the others are
+   (`multiplier` of the caster's attack, split over `hits` or `hit_weights`) and `HealEffect` are the common ones
+   (both can grow from another stat, see "Choose what a number grows from" below); the others are
    the `*_effect.gd` files in `game/content_types/` (shield, stun, stat change and so on). Each effect has a
    `target` (PICKED, ALL_ENEMIES, ALL_ALLIES or CASTER). If one aims at PICKED, `pick` must not be NONE.
+
+## Choose what a number grows from
+`DamageEffect`, `DamageOverTimeEffect` (hurts at the start of each turn), `HealEffect` and `ShieldEffect` have `scale_with`: the stat
+that `multiplier` counts. The file saves the number; leave it out for attack.
+
+| `scale_with` | Grows from | Use in |
+|---|---|---|
+| 0 CASTER_ATTACK | the user's attack | everything (the normal choice) |
+| 1 TARGET_MAX_HP | the max HP of the one who gets it | heals and shields only; on damage the content check reports a problem |
+| 2 CASTER_MAX_HP | the user's own max HP | everything |
+| 3 CASTER_DEFENSE | the user's own defense | everything |
+
+- Health is about ten times attack, so its multipliers are small. A hero with 1200 health and 110 attack: 0.9 of attack = 99, and
+  0.083 of health = 99.6. To convert: old multiplier x attack / the new stat. The content check warns at 1 or more of max HP.
+- What raises the stat raises the number: a defense buff makes damage that grows from defense bigger, an attack buff does not.
+- Health means the maximum, not what is left.
 
 ## Add a status that changes a stat
 A status is a timed effect on one fighter. New `StatChangeEffect` in `content/statuses/` (`id`, `display_name`, `pop_text`,

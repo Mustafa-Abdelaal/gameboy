@@ -98,6 +98,9 @@ The sum of the damage dealt by every hit of one move, shown on screen as it grow
 **Damage dealt**:
 The damage number shown on screen for one hit, after defense, shields, damage reductions and critical hits. It is not reduced for overkill (hitting an enemy with more damage than it has HP left). Effects that depend on damage dealt, such as healing a share of it, use this number.
 
+**Scaling**:
+Which stat an effect's strength grows from. Damage, heals, shields and damage over time grow from the user's attack unless the move says otherwise: the user's own max HP or defense, or, for heals and shields only, the target's max HP. What raises that stat raises the effect, so a defense buff makes damage that scales with defense bigger.
+
 **Flat damage cut**:
 A number an enemy subtracts from every hit it takes, after percentage defense. Many small hits pay it many times, a few big hits pay it few times, so it favors heavy attacks.
 
