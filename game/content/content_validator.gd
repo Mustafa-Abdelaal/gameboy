@@ -956,6 +956,8 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 	if checked.has(s):
 		return
 	checked[s] = true
+	if s.kind == MoveData.Kind.ASSIST:
+		problems.append("%s: kind ASSIST is retired, the back row plays the hero's light and heavy" % _label(s))
 	_check_elements(s, s.elements, problems)
 	if s.impact < 0:
 		problems.append("%s: impact must not be negative" % _label(s))
@@ -1074,21 +1076,9 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 						MoveData.Kind.keys()[s.kind], MoveData.Kind.keys()[kinds[slot_name]]])
 	if transforms and not [c.basic, c.light, c.heavy].any(func(m: MoveData) -> bool: return m != null and m.skill_point_change >= 0):
 		problems.append("%s: needs a turn move that spends no skill points before the change" % _label(c))
-	if c.assist != null:
-		_check_move(c.assist, problems, checked)
-		if c.assist.kind != MoveData.Kind.ASSIST:
-			problems.append("%s: assist slot holds '%s', whose kind is %s, not ASSIST" % [_label(c), c.assist.id, MoveData.Kind.keys()[c.assist.kind]])
-		if c.assist.energy_cost > 0:
-			problems.append("%s: assist must not cost energy" % _label(c))
-		if c.assist.skill_point_change != 0:
-			problems.append("%s: assist must not change skill points (it earns and costs none)" % _label(c))
-		if c.light != null:
-			var too_much_damage := _total_damage(c.assist) > _total_damage(c.light) * 1.5  # tune-ok
-			var too_much_healing := _total_healing(c.assist) > _total_healing(c.light) * 1.5  # tune-ok
-			if too_much_damage or too_much_healing:
-				warnings.append("%s: assist is far stronger than its Light move (guideline)" % _label(c))
 	if c.support_skill != null:
 		_check_support_skill(c, problems, checked)
+	_check_follow_ups(c, problems, checked)
 	for basic: MoveData in [c.basic, c.changed_basic]:
 		if basic != null and basic.skill_point_change < 0:
 			problems.append("%s: basic must not spend skill points (skill_point_change < 0), a basic must always be usable" % _label(c))
@@ -1165,6 +1155,53 @@ static func _check_support_skill(c: CharacterData, problems: PackedStringArray, 
 			problems.append("%s: charge numbers are set but charge_source is NONE" % _label(c))
 
 
+static func _check_follow_ups(c: CharacterData, problems: PackedStringArray, checked: Dictionary) -> void:
+	var ids := {}
+	for follow_up in c.follow_ups:
+		if follow_up == null:
+			problems.append("%s: follow_ups has an empty slot" % _label(c))
+			continue
+		var label := "%s: follow-up '%s'" % [_label(c), follow_up.id]
+		if follow_up.id.is_empty() or follow_up.display_name.is_empty():
+			problems.append("%s needs an id and a display_name" % label)
+		if ids.has(follow_up.id):
+			problems.append("%s is there twice" % label)
+		ids[follow_up.id] = true
+		if follow_up.points_needed <= 0:
+			problems.append("%s: points_needed must be above 0" % label)
+		if follow_up.points_start < 0 or follow_up.points_start >= follow_up.points_needed:
+			problems.append("%s: points_start must be at least 0 and below points_needed" % label)
+		if follow_up.triggers.is_empty():
+			problems.append("%s has no trigger" % label)
+		for trigger in follow_up.triggers:
+			_check_trigger(trigger, follow_up, label, problems)
+		var move := follow_up.move
+		if move == null:
+			problems.append("%s has no move" % label)
+			continue
+		_check_move(move, problems, checked)
+		if move.kind != MoveData.Kind.FOLLOW_UP:
+			problems.append("%s: its move '%s' is of kind %s, not FOLLOW_UP" % [label, move.id, MoveData.Kind.keys()[move.kind]])
+		if move.energy_cost > 0 or move.skill_point_change != 0:
+			problems.append("%s: its move must not cost energy or change skill points" % label)
+		if _total_damage(move) <= 0.0:
+			problems.append("%s: its move does no damage" % label)
+		if c.heavy != null and _total_damage(move) > _total_damage(c.heavy) * 1.5:  # tune-ok
+			warnings.append("%s is far stronger than the hero's Heavy move (guideline)" % label)
+
+
+static func _check_trigger(trigger: KitTrigger, follow_up: FollowUpAttack, label: String, problems: PackedStringArray) -> void:
+	if trigger == null:
+		problems.append("%s has an empty trigger" % label)
+		return
+	if trigger.points <= 0:
+		problems.append("%s: a trigger's points must be above 0" % label)
+	if trigger.event == KitTrigger.Event.SKILL_POINTS_CHANGED and trigger.by != KitTrigger.By.ANY_HERO:
+		problems.append("%s: a SKILL_POINTS_CHANGED trigger must be by ANY_HERO" % label)
+	if trigger.event in [KitTrigger.Event.ATTACK_USED, KitTrigger.Event.HIT_LANDED] and trigger.points >= follow_up.points_needed:
+		warnings.append("%s fires after every single attack (guideline)" % label)
+
+
 static func _has_energy_effect_on_self(s: MoveData) -> bool:
 	for effect in s.effects:
 		if effect is EnergyEffect and effect.target == EffectData.Target.CASTER:
@@ -1218,6 +1255,7 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 		if entry.weight <= 0:
 			problems.append("%s: move '%s' weight must be above 0" % [_label(e), entry.move.id])
 		_check_move(entry.move, problems, checked)
+		_check_enemy_kind(e, entry.move, problems)
 		if entry.move.energy_cost > 0:
 			problems.append("%s: enemy move '%s' costs energy, enemies have none" % [_label(e), entry.move.id])
 		_check_telegraph(e, entry, problems)
@@ -1228,6 +1266,11 @@ static func _check_enemy(e: EnemyData, problems: PackedStringArray, checked: Dic
 	_check_phases(e, problems, checked)
 
 
+static func _check_enemy_kind(e: EnemyData, move: MoveData, problems: PackedStringArray) -> void:
+	if move.kind == MoveData.Kind.FOLLOW_UP:
+		problems.append("%s: enemy move '%s' is of kind FOLLOW_UP, which only a hero's follow-up attack may be" % [_label(e), move.id])
+
+
 static func _check_telegraph(e: EnemyData, entry: EnemyMoveEntry, problems: PackedStringArray) -> void:
 	if not entry.telegraphed:
 		return
@@ -1236,8 +1279,10 @@ static func _check_telegraph(e: EnemyData, entry: EnemyMoveEntry, problems: Pack
 		problems.append("%s: telegraphed move '%s' needs a break_threshold above 0 and at most 1" % [label, entry.move.id])
 	if entry.delay_turns < 1:
 		problems.append("%s: telegraphed move '%s' needs delay_turns of at least 1" % [label, entry.move.id])
-	if entry.move.pick != MoveData.Pick.OPPONENT:
-		problems.append("%s: telegraphed move '%s' must pick one opponent" % [label, entry.move.id])
+	var hits_everyone := entry.move.pick == MoveData.Pick.NONE and entry.move.effects.any(
+			func(e: EffectData) -> bool: return e != null and e.target == EffectData.Target.ALL_ENEMIES)
+	if entry.move.pick != MoveData.Pick.OPPONENT and not hits_everyone:
+		problems.append("%s: telegraphed move '%s' must pick one opponent or hit all of them" % [label, entry.move.id])
 
 
 static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Dictionary) -> void:
@@ -1271,6 +1316,7 @@ static func _check_phases(e: EnemyData, problems: PackedStringArray, checked: Di
 				problems.append("%s: a phase move row needs a move and a weight above 0" % label)
 				continue
 			_check_move(entry.move, problems, checked)
+			_check_enemy_kind(e, entry.move, problems)
 			_check_telegraph(e, entry, problems)
 
 
@@ -1335,6 +1381,8 @@ static func _check_balance(b: BalanceConfig, problems: PackedStringArray) -> voi
 		problems.append("%s: layer_damage_multiplier and break_damage_multiplier must be above 0, break_delay not negative" % _label(b))
 	if b.combat_type_bonus <= 0:
 		problems.append("%s: combat_type_bonus must be above 0" % _label(b))
+	if b.lowest_speed_share <= 0 or b.lowest_speed_share > 1 or b.lowest_damage_share <= 0 or b.lowest_damage_share > 1:
+		problems.append("%s: lowest_speed_share and lowest_damage_share must be above 0 and at most 1" % _label(b))
 	if b.class_table == null:
 		problems.append("%s: class_table is empty" % _label(b))
 	else:

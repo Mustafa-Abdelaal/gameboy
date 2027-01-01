@@ -91,7 +91,7 @@ func remove_at(place: Place, index: int) -> OwnedHero:
 
 ## Moves the hero at (from_place, from_index) to the target slot. A hero already there swaps places.
 ## False (nothing changes) when the source is empty, a slot does not exist, or a hero may not stand
-## in the slot it would get (back row needs an assist, support needs a support skill), or when a bench hero
+## in the slot it would get (the support slot needs a support skill), or when a bench hero
 ## would go to an empty board slot while the team is full.
 func move(from_place: Place, from_index: int, to_place: Place, to_index: int) -> bool:
 	var from_list := _slots(from_place)

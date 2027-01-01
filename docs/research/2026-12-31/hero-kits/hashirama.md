@@ -38,7 +38,7 @@ The squad's wall and healer: keeps everyone alive while still attacking, and his
 | Heavy | Wood Style: Wood Dragon | One big blow; for 2 turns he has a shield (`hashirama_bark`) and enemies must aim at him (`hashirama_guard`) | -1 / +29 | 1.5x, 1 hit |
 | Ultimate | Wood Style: Deep Forest Emergence | Strikes every enemy and slows them 30% for 2 turns (`hashirama_rooted`); every ally heals 12% (`hashirama_bloom`) | costs 115, +5 back | 1.6x on every enemy, 1 hit |
 
-The slow should pile up with no limit (owner rule), so set `max_stacks = 99` in `hashirama_rooted`. The helper's file says 1.
+The slow should pile up with no limit (owner rule), so set `max_stacks = 0` in `hashirama_rooted`. The helper's file says 1.
 
 **Back row:** a normal move from the table (the helper also wrote a small "Wood Fist" back-row move; leave it).
 **Support place:** the helper wrote "Will of Fire", a permanent +10% squad attack. Keep it. (A health bonus would suit a wall better, if the owner prefers.)

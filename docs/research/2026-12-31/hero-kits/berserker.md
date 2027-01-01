@@ -42,7 +42,7 @@ Fate/Grand Order comes first, as the owner asked.
 | Heavy | Valor | He roars, own attack +0.25 for 3 turns (`berserker_valor`), and brings the axe-sword down | -1 / +29 | 1.7x, 1 hit |
 | Ultimate | Nine Lives | A storm of strikes on one enemy that breaks its guard: defense -25% for 3 turns (`berserker_nine_lives`) | costs 115, +5 back | 3.0x, 15 hits |
 
-`berserker_valor` and `berserker_nine_lives` pile up with no limit (set `max_stacks = 99`). The shield does not pile: using the light again refills it.
+`berserker_valor` and `berserker_nine_lives` pile up with no limit (set `max_stacks = 0`). The shield does not pile: using the light again refills it.
 
 The extra lives are the heart of the hero, and the game can't bring a unit back yet, so for now the shield on the light stands in for them. The other choice was a heal on the ultimate; I picked the shield because it works from the first turn.
 

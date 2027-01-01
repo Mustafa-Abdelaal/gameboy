@@ -10,7 +10,12 @@ const CHARACTER_PANEL := preload("res://game/ui/character_panel.tscn")
 const STATS: Array = [["HP", &"max_hp"], ["Attack", &"attack"], ["Defense", &"defense"], ["Speed", &"speed"]]
 ## Slot name, field, and whether an empty slot is shown as locked (the others are simply left out).
 const SLOTS: Array = [["Basic", &"basic", true], ["Light", &"light", true], ["Heavy", &"heavy", true],
-		["Ultimate", &"ultimate", true], ["Assist", &"assist", false], ["Support", &"support_skill", false]]
+		["Ultimate", &"ultimate", true], ["Support", &"support_skill", false]]
+
+## The back row, where the computer plays the hero. Short: a second line makes the tallest panels too high.
+const BACK_ROW_TEXT := "Played by the computer"
+## The same for the Details panel, which scrolls.
+const BACK_ROW_DETAILS := "The computer plays it: light and heavy in turn, ultimate by itself"
 
 ## Where the Details panel opens (the model view). Empty = over this panel.
 var details_host: Control
@@ -77,14 +82,14 @@ func _init() -> void:
 	show_hero(null)
 
 
-## What a move costs or gives, short enough to leave the move's name its line: "-1 point". Assist and support moves have no skill point cost.
+## What a move costs or gives, short enough to leave the move's name its line: "-1 point". Support moves have no skill point cost.
 static func cost_text(move: MoveData) -> String:
 	if move.energy_cost > 0:
 		return "%d energy" % move.energy_cost
 	var points := absi(move.skill_point_change)
 	if points != 0:
 		return "%+d point%s" % [move.skill_point_change, "" if points == 1 else "s"]
-	if move.kind == MoveData.Kind.ASSIST or move.kind == MoveData.Kind.SUPPORT:
+	if move.kind == MoveData.Kind.SUPPORT:
 		return ""
 	return "no cost"
 
@@ -131,6 +136,7 @@ func show_hero(who: CharacterData) -> void:
 			_add_row(slot[0], move.display_name, cost_text(move))
 		elif slot[2]:  # tune-ok
 			_add_row(slot[0], locked_text(who), "")
+	_add_row("Back row", BACK_ROW_TEXT, "")
 
 
 ## Opens the full text. It keeps the focus until Escape or Tab, then gives it back.

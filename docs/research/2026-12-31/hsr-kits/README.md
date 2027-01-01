@@ -28,7 +28,7 @@ A **follow-up attack** is a free hit that fires by itself after some action. A *
 - **Back row** (heroes waiting behind the fighters): they use a normal move from their own four. No special back-row move is planned (queue row R15, the back-row rule).
 - **Support buff** (a permanent squad boost from the separate support place): only the helpers Bronya, Fu Xuan and Cyrene get one. This is my reading of "only support can have special additional moves"; change it if the owner meant otherwise.
 - **No caps** (owner): if a status is meant to pile up, don't give it a low limit and don't write one in its text. None of these plans needs a piling status.
-- **Follow-ups** fire straight after the action that fills the counter. I planned once per hero per turn, the battle-rules design page's suggestion; the owner was not asked about that limit here.
+- **Follow-ups** fire straight after the action that fills the counter. No limit per turn. A follow-up can't trigger itself, also not through another hero's follow-up. Data: `docs/plans/follow-ups-and-back-row.md`.
 - **Weapon and signature move** (the extra move a weapon gives): add them when the hero joins the run (the roguelike mode). Names are in the older spec file.
 - **Clips:** Kafka's skin file (`content/skins/kafka_default.tres`) shows the usual pattern: `Skill01` basic, `MazeAttack01` light, `Skill02` heavy, `Skill03` ultimate.
 

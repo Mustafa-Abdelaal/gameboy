@@ -38,7 +38,7 @@ From memory, not checked against film. Watch her character demo, "Unofficial Ope
 
 Loop: light a few times to pile up Shrapnel, then fire. No support buff. No follow-up (a free hit that fires by itself after an action).
 
-In the data file, "no limit" is a very large `max_stacks`. Two stacks from the ultimate means the status listed twice.
+In the data file, "no limit" is `max_stacks = 0`. Two stacks from the ultimate means the status listed twice.
 
 ## First numbers
 

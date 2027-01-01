@@ -58,7 +58,7 @@ func show_hero(hero: CharacterData) -> void:
 			["Speed", hero.speed], ["Energy", hero.max_energy]]:
 		_add_stat(stat[0], str(stat[1]))
 	_add_move_sets(hero)
-	_add_move("Assist (back row)", hero.assist)
+	_add_row(_symbol("Back row", null), "Back row", HeroInfo.BACK_ROW_DETAILS, "", [])
 	if hero.support_skill != null:
 		_add_move("Support", hero.support_skill, SupportText.describe(hero.support_skill))
 	var weapon := GalleryLogic.signature_weapon(hero.id)

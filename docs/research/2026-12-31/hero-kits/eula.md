@@ -34,7 +34,7 @@ Genshin calls the in-between move the **elemental skill** and the ultimate the *
 | Heavy | Icewhirl Brand | One wide slash that sends ice blades through the whole enemy line | -1 / +29 | 1.3x on every enemy, 1 hit |
 | Ultimate | Glacial Illumination | The sword of light appears, she dances four cuts, then it bursts | costs 108, +5 back | 3.1x, 5 hits (the last much bigger) |
 
-`eula_grimheart` piles up with no limit (set `max_stacks = 99`). Later, with the counter rule: the ultimate only places the Lightfall Sword; every hit she lands in the next 2 turns adds 1 charge with no maximum, and the burst is 1.5x plus 0.4x for each charge. No passive, follow-up, support-place or special back-row move.
+`eula_grimheart` piles up with no limit (set `max_stacks = 0`). Later, with the counter rule: the ultimate only places the Lightfall Sword; every hit she lands in the next 2 turns adds 1 charge with no maximum, and the burst is 1.5x plus 0.4x for each charge. No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

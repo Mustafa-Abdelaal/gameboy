@@ -28,8 +28,8 @@ Files point at each other by path, so one move file can be used by several chara
 ## Add a move
 1. In Godot: FileSystem, right-click `content/moves/`, New Resource, pick `MoveData`, save as
    `<owner>_<name>.tres` (for example `acheron_basic.tres`). Or copy an existing move file and change it.
-2. Fill in `id`, `display_name`, `description`, `kind` (BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT
-   or SIGNATURE, the extra move a weapon gives) and `pick` (what the player chooses: NONE, OPPONENT or ALLY).
+2. Fill in `id`, `display_name`, `description`, `kind` (BASIC, LIGHT, HEAVY, ULTIMATE, SUPPORT
+   or SIGNATURE, the extra move a weapon gives; ASSIST is retired) and `pick` (what the player chooses: NONE, OPPONENT or ALLY).
 3. Costs: `skill_point_change` (positive gives the party's shared points, negative spends them),
    `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
 4. Add at least one effect to `effects`. Effects can be stored inside the move file. `DamageEffect`
@@ -47,8 +47,8 @@ cannot change stats. A colour or outfit variant can name its `base` skin and set
 1. Make their moves and at least one skin first.
 2. New `CharacterData` in `content/characters/`: `id`, `display_name`, `description`,
    stats (`max_hp`, `attack`, `defense`, `speed`, `max_energy`), drag the moves into
-   `basic`, `light`, `heavy`, `ultimate` (each move's `kind` must match its slot). `assist` (used from
-   the back row) and `support_skill` (used from the support zone) are optional.
+   `basic`, `light`, `heavy`, `ultimate` (each move's `kind` must match its slot). `support_skill`
+   (used from the support zone) is optional. In the back row the computer plays the same light, heavy and ultimate.
 3. Add every skin to `skins`, and set `default_skin` to one of them.
 4. A hero not yet in the run and the rosters (no run row or signature weapon) has `pending_roster = true`.
 5. To try them in a battle, add the character to `party` in `content/sandbox.tres`.

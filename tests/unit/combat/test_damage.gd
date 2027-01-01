@@ -140,6 +140,16 @@ func test_taking_a_hit_gives_energy() -> void:
 	assert_object(energy[0].target).is_same(sim.party[0])
 
 
+func test_every_hit_taken_gives_energy() -> void:
+	var b := F.balance()
+	var foe := F.enemy(&"e", 5000, 100, 100, 200)
+	(foe.moves[0].move.effects[0] as DamageEffect).hits = 5
+	var sim := BattleSim.new([F.hero(&"h", 5000, 10, 50, 50)], [foe], b, 1)
+	var events := sim.run_enemy_turn()
+	assert_int(F.events_of(events, BattleEvent.Type.ENERGY_CHANGED).size()).is_equal(5)
+	assert_int(sim.party[0].energy).is_equal(5 * b.energy_on_hit_taken)
+
+
 func test_per_hit_minimum_zero_flat_cut_and_one_event_per_hit() -> void:
 	var b := F.balance()
 	b.minimum_damage = 0

@@ -39,7 +39,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Rifting Zenith | One sweeping slash over all enemies | -1 / +29 | 1.3x, 1 hit |
 | Ultimate | Lightbringer | The spirit strikes the whole field; his speed +0.2 for 2 turns (`jingyuan_surge`) | costs 108, +5 back | 2.2x, 3 hits |
 
-Now: the spirit is only the light move and part of the ultimate. Later, with counters and follow-ups: **Lightning-Lord** counter, heavy +2, ultimate +3, full at 5, then a free follow-up of 5 bolts on all enemies (0.2x each) and it empties. No back-row or support move.
+Now: the spirit is only the light move and part of the ultimate. Later, with counters and follow-ups: **Lightning-Lord** counter, heavy +2, ultimate +3, full at 5, then a free follow-up of 5 bolts on all enemies (0.2x each); it spends those points and keeps the rest. No back-row or support move.
 
 ## First numbers
 

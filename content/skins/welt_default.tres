@@ -55,7 +55,6 @@ move_anims = {
 &"welt_light": [&"imported/Ani_Skill02"],
 &"welt_heavy": [&"imported/Ani_MazeSkill01"],
 &"welt_ultimate": [&"imported/Ani_Skill03_Full"],
-&"welt_assist": [&"imported/Ani_MazeAttack01"],
 &"welt_signature": [&"imported/Ani_Skill02"],
 &"welt_support": [&"imported/Ani_Skill01_Ready"]
 }

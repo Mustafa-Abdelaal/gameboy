@@ -35,7 +35,7 @@ Fire damage against one enemy at a time, with burns that pile up. Front row.
 | Heavy | Fire Tornado | One spinning volley on one enemy; it burns for 2 turns (`gouenji_burn`, each turn 0.15x attack) | -1 / +29 | 1.7x, 1 hit |
 | Ultimate | Bakunetsu Storm | The fire majin throws him up for one huge shot on one enemy; it burns (`gouenji_burn`) and his attack rises 20% for 3 turns (`gouenji_ace`) | costs 115, +5 back | 3.0x, 1 hit |
 
-`gouenji_burn` and `gouenji_ace` pile up with no limit (set `max_stacks = 99`), so a long fight makes him very hot. "Flame Shot" is our own name for a plain kick.
+`gouenji_burn` and `gouenji_ace` pile up with no limit (set `max_stacks = 0`), so a long fight makes him very hot. "Flame Shot" is our own name for a plain kick.
 
 Screw sits in the light slot even though the series treats it as the stronger shot, because a drilling ball is the one that naturally hits many times. Storm gets the ultimate because the fire majin makes the best scene. The other choice was Screw as the ultimate.
 

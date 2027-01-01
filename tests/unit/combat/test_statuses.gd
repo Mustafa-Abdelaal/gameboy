@@ -170,3 +170,28 @@ func test_defeat_and_a_new_wave_clear_statuses() -> void:
 	var next := BattleSim.new([], [F.enemy(&"e2")], F.balance(), 2)
 	next.adopt_party([keeper] as Array[Combatant])
 	assert_int(keeper.statuses.size()).is_equal(0)
+
+
+func test_zero_max_stacks_never_stops() -> void:
+	var sim := BattleSim.new([F.hero(&"h", 1000, 200, 50, 200)], [F.enemy(&"e")], F.balance(), 1)
+	var up := _attack_up(0.1, &"no_limit")
+	up.max_stacks = 0
+	assert_array(up.validate()).is_empty()
+	for i in 150:
+		_cast(sim, sim.party[0], up)
+	assert_int(sim.party[0].statuses[0].stacks).is_equal(150)
+	up.max_stacks = -1
+	assert_array(up.validate()).is_not_empty()
+
+
+func test_leftover_hits_of_a_move_follow_a_taunt() -> void:
+	for battle_seed in 10:
+		var hero := F.hero(&"h", 1000, 200, 50, 200)
+		(hero.basic.effects[0] as DamageEffect).hits = 4
+		var foes := [F.enemy(&"first", 1), F.enemy(&"x", 100000), F.enemy(&"taunter", 100000), F.enemy(&"y", 100000)]
+		var sim := BattleSim.new([hero], foes, F.balance(), battle_seed)
+		_cast(sim, sim.enemies[0], _taunt())
+		_cast(sim, sim.enemies[2], _taunt())
+		var moved := F.events_of(sim.perform(sim.party[0].moves[0], sim.enemies[0]), BattleEvent.Type.HIT_RETARGETED)
+		assert_int(moved.size()).is_equal(1)
+		assert_object(moved[0].target).is_same(sim.enemies[2])

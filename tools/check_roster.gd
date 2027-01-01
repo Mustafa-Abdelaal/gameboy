@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless check that every character in content/ can fight: for each one, a squad with it in the
-## front row against the sandbox encounter, played to the end by a bot; and, when it has an assist
-## or a support skill, the same fight with it in the back row or the support zone.
+## front row against the sandbox encounter, played to the end by a bot; the same fight with it in the
+## back row; and, when it has a support skill, one with it in the support zone.
 ## Run: tools/godot.sh headless --script res://tools/check_roster.gd (tools/verify.sh does it).
 
 const MAX_STEPS := 5000  # safety stop per battle, not a gameplay number
@@ -18,8 +18,7 @@ func _init() -> void:
 		var c := res as CharacterData
 		var others: Array = sandbox.party.filter(func(p): return p.id != c.id)
 		_fight("%s front" % c.id, [c] + others.slice(0, sandbox.party.size() - 1), [], [], sandbox)
-		if c.assist != null:
-			_fight("%s back row" % c.id, others, [c], [], sandbox)
+		_fight("%s back row" % c.id, others, [c], [], sandbox)
 		if c.can_be_support():
 			_fight("%s support" % c.id, others, [], [c], sandbox)
 		checked += 1

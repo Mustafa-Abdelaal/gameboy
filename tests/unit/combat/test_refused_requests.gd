@@ -21,6 +21,17 @@ func test_a_hero_gets_one_turn_action_in_the_queue() -> void:
 	assert_int(sim.action_queue.size()).is_equal(2)
 
 
+func test_a_turn_is_not_skipped_while_a_fallen_hero_must_be_replaced() -> void:
+	var sim := _sim()
+	sim.party[1].hp = 0
+	assert_bool(sim.needs_replacement()).is_true()
+	assert_array(sim.skip_turn()).is_empty()
+	assert_bool(sim.has_queued_actions()).is_false()
+	assert_bool(sim.queue_replacement(sim.back_row[0])).is_true()
+	assert_array(F.events_of(sim.resolve_all(), BattleEvent.Type.TURN_SKIPPED)).is_empty()
+	assert_object(sim.current_actor()).is_same(sim.party[0])  # still this hero's own turn
+
+
 func test_an_action_without_a_move_cannot_be_aimed() -> void:
 	var sim := _sim()
 	assert_bool(sim.queue_swap(sim.back_row[0])).is_true()

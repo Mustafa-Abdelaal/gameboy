@@ -56,3 +56,23 @@ func test_a_stunned_hero_cannot_fire_its_ultimate() -> void:
 	assert_bool(sim.queue_ultimate(hero)).is_false()
 	assert_int(F.events_of(sim.skip_turn(), BattleEvent.Type.TURN_SKIPPED).size()).is_equal(1)
 	assert_bool(sim.can_ultimate(hero)).is_true()  # the stun cost that turn and is gone
+
+
+func test_a_boss_both_broken_and_stunned_loses_one_turn() -> void:
+	var foe := F.enemy(&"boss", 1000000, 1, 0, 200)
+	foe.moves[0].telegraphed = true
+	foe.moves[0].break_threshold = 0.0001  # 100 damage
+	foe.moves[0].delay_turns = 1
+	var sim := BattleSim.new([F.hero(&"h", 100000, 200, 50, 100)], [foe], F.balance(), 1)
+	var boss := sim.enemies[0]
+	assert_int(F.events_of(sim.run_enemy_turn(), BattleEvent.Type.BOSS_TELEGRAPH).size()).is_equal(1)
+	assert_bool(sim.is_player_turn()).is_true()
+	var hit := sim.perform(sim.party[0].move_of_kind(MoveData.Kind.BASIC), boss)
+	assert_int(F.events_of(hit, BattleEvent.Type.BOSS_BREAK).size()).is_equal(1)
+	_stun(sim, boss)
+	assert_int(F.events_of(sim.run_enemy_turn(), BattleEvent.Type.TURN_SKIPPED).size()).is_equal(1)
+	while sim.is_player_turn():
+		sim.perform(sim.party[0].move_of_kind(MoveData.Kind.BASIC), boss)
+	var next := sim.run_enemy_turn()
+	assert_int(F.events_of(next, BattleEvent.Type.TURN_SKIPPED).size()).is_equal(0)
+	assert_int(F.events_of(next, BattleEvent.Type.BOSS_TELEGRAPH).size()).is_equal(1)

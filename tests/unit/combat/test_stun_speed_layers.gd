@@ -132,3 +132,19 @@ func test_a_broken_enemy_is_delayed_and_refills_when_its_turn_starts() -> void:
 	assert_int(sim.enemies[0].layers).is_equal(2)
 	assert_bool(sim.enemies[0].is_broken()).is_false()
 	assert_int(F.events_of(sim.run_enemy_turn(), BattleEvent.Type.DAMAGE_DEALT).size()).is_equal(1)
+
+
+func test_a_phase_speed_up_shortens_the_wait_the_boss_is_in() -> void:
+	var phase := BossPhase.new()
+	phase.hp_threshold = 50.0
+	phase.speed_mult = 2.0
+	var foe := F.enemy(&"boss", 1000, 1, 100, 50)
+	foe.phases = [phase] as Array[BossPhase]
+	var sim := BattleSim.new([F.hero(&"h", 1000, 200, 50, 100)], [foe], F.balance(), 1)
+	var boss := sim.enemies[0]
+	boss.hp = 501
+	assert_float(boss.action_value).is_equal_approx(100.0, 0.001)
+	sim.perform(sim.party[0].move_of_kind(MoveData.Kind.BASIC), boss)
+	assert_int(boss.speed).is_equal(100)
+	assert_object(sim.current_actor()).is_same(boss)  # 100 left at speed 50 is 50 left at speed 100
+	assert_float(sim.party[0].action_value).is_equal_approx(50.0, 0.001)

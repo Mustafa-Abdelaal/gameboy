@@ -1,0 +1,490 @@
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss,enemy_1_x move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=2 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=30 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=8899 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_1_x move=fire_light amount=186 value=714 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=2 hit=0
+TURN_STARTED src=enemy_0_boss
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss,enemy_1_x move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=30 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=156 value=8743 hit=0 crit
+DAMAGE_DEALT src=party_1_ice tgt=enemy_1_x move=ice_light amount=143 value=571 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=4 hit=0
+TURN_STARTED src=enemy_1_x
+ACTION_USED src=enemy_1_x tgts=party_1_ice move=x_hit
+DAMAGE_DEALT src=enemy_1_x tgt=party_1_ice move=x_hit amount=67 value=5933 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=10 value=40 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss,enemy_1_x move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=60 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=8642 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_1_x move=fire_light amount=186 value=385 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=6 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=6 value=1 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=8603 hit=0
+TURN_STARTED src=enemy_0_boss
+ACTION_USED src=enemy_0_boss tgts=party_0_fire move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=100 value=5900 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=10 value=70 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=60 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=78 value=8525 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=enemy_1_x
+ACTION_USED src=enemy_1_x tgts=party_0_fire move=x_hit
+DAMAGE_DEALT src=enemy_1_x tgt=party_0_fire move=x_hit amount=67 value=5833 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=10 value=80 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss,enemy_1_x move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=100 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=202 value=8323 hit=0 crit
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_1_x move=fire_light amount=186 value=199 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=4 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=80 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=311 value=8012 hit=0 crit
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=78 value=7934 hit=0
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=enemy_1_x
+ACTION_USED src=enemy_1_x tgts=party_1_ice move=x_hit
+DAMAGE_DEALT src=enemy_1_x tgt=party_1_ice move=x_hit amount=67 value=5866 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=10 value=90 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss,enemy_1_x move=fire_ult
+ENERGY_CHANGED tgt=party_0_fire amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_ult amount=202 value=7732 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_1_x move=fire_ult amount=743 value=0 hit=0 crit
+UNIT_DEFEATED src=party_0_fire tgt=enemy_1_x move=fire_ult
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=2 hit=0
+ENEMY_ENTERED tgt=enemy_2_y
+ACTION_USED src=party_0_fire tgts=enemy_0_boss,enemy_2_y move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=7631 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_2_y move=fire_light amount=371 value=529 hit=0 crit
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=4 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=10 value=100 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=156 value=7475 hit=0 crit
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=7436 hit=0
+BOSS_BREAK src=enemy_0_boss move=boss_hit amount=459 value=450 hit=0
+FOLLOW_UP_TURN src=party_1_ice
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss,enemy_2_y move=ice_ult
+ENERGY_CHANGED tgt=party_1_ice amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_ult amount=156 value=7280 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_2_y move=ice_ult amount=286 value=243 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=2 hit=0
+ACTION_USED src=party_1_ice tgts=enemy_0_boss,enemy_2_y move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=78 value=7202 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_2_y move=ice_light amount=143 value=100 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=4 hit=0
+TURN_STARTED src=enemy_0_boss
+TURN_SKIPPED src=enemy_0_boss amount=0 value=0 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=55 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=101 value=7101 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=78 value=7023 hit=0
+TURN_STARTED src=enemy_2_y
+ACTION_USED src=enemy_2_y tgts=party_0_fire move=y_hit
+DAMAGE_DEALT src=enemy_2_y tgt=party_0_fire move=y_hit amount=67 value=5766 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=10 value=65 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss,enemy_2_y move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=65 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=156 value=6867 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_2_y move=ice_light amount=286 value=0 hit=0 crit
+UNIT_DEFEATED src=party_1_ice tgt=enemy_2_y move=ice_light
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=2 value=2 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=85 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=202 value=6665 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=95 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=78 value=6587 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=15 value=100 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=101 value=6486 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=6447 hit=0
+TURN_STARTED src=enemy_0_boss
+ACTION_USED src=enemy_0_boss tgts=party_1_ice move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=100 value=5766 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=5 value=100 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_ult
+ENERGY_CHANGED tgt=party_0_fire amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_ult amount=202 value=6245 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=6144 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_ult
+ENERGY_CHANGED tgt=party_1_ice amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_ult amount=311 value=5833 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=25 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=156 value=5677 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=65 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=5576 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=5537 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=45 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=78 value=5459 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+TURN_STARTED src=enemy_0_boss
+ACTION_USED src=enemy_0_boss tgts=party_0_fire move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=100 value=5666 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=10 value=75 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=25 value=100 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=5358 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=65 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=78 value=5280 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=enemy_0_boss
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_ult
+ENERGY_CHANGED tgt=party_0_fire amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_ult amount=202 value=5078 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=202 value=4876 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=78 value=4798 hit=0
+BOSS_BREAK src=enemy_0_boss move=boss_hit amount=482 value=450 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=85 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=156 value=4642 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=65 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=202 value=4440 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+BOSS_PHASE_STARTED src=enemy_0_boss amount=0 value=50 hit=0
+STATUS_APPLIED src=enemy_0_boss tgt=enemy_0_boss amount=1 value=2 hit=0 status=boss_shield
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+TURN_SKIPPED src=enemy_0_boss amount=0 value=0 hit=0
+STATUS_TICKED tgt=enemy_0_boss status=boss_shield
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=15 value=100 hit=0
+SHIELD_ABSORBED tgt=enemy_0_boss amount=78 value=282 hit=0 status=boss_shield
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=0 value=4440 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=95 hit=0
+SHIELD_ABSORBED tgt=enemy_0_boss amount=101 value=181 hit=0 status=boss_shield
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=0 value=4440 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=enemy_0_boss
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=450 value=1 hit=0
+STATUS_EXPIRED tgt=enemy_0_boss status=boss_shield
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_ult
+ENERGY_CHANGED tgt=party_1_ice amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_ult amount=156 value=4284 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=4245 hit=0
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=25 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=78 value=4167 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=5 value=100 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=4066 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=enemy_0_boss
+ACTION_USED src=enemy_0_boss tgts=party_0_fire move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=240 value=5426 hit=0 crit
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_ult
+ENERGY_CHANGED tgt=party_0_fire amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_ult amount=202 value=3864 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=25 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=202 value=3662 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=55 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=156 value=3506 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=78 value=3428 hit=0
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=45 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=101 value=3327 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=85 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=78 value=3249 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=enemy_0_boss
+ACTION_USED src=enemy_0_boss tgts=party_1_ice move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=120 value=5646 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=10 value=95 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=65 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=202 value=3047 hit=0 crit
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=5 value=100 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=78 value=2969 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=enemy_0_boss
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=85 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=101 value=2868 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=78 value=2790 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_ult
+ENERGY_CHANGED tgt=party_1_ice amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_ult amount=311 value=2479 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+BOSS_BREAK src=enemy_0_boss move=boss_hit amount=490 value=450 hit=0
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=156 value=2323 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=15 value=100 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=202 value=2121 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+TURN_SKIPPED src=enemy_0_boss amount=0 value=0 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=65 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=78 value=2043 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_ult
+ENERGY_CHANGED tgt=party_0_fire amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_ult amount=202 value=1841 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=1802 hit=0
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=25 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=101 value=1701 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+TURN_STARTED src=enemy_0_boss
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=30 value=95 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_light amount=78 value=1623 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=20 value=45 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_basic amount=101 value=1522 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=enemy_0_boss
+LAYERS_REFILLED tgt=enemy_0_boss amount=3 value=0 hit=0
+ACTION_USED src=enemy_0_boss tgts=party_1_ice move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_1_ice move=boss_hit amount=120 value=5526 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=5 value=100 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=75 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=101 value=1421 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=2 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_ult
+ENERGY_CHANGED tgt=party_1_ice amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_ult amount=311 value=1110 hit=0 crit
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=39 value=1071 hit=0
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=25 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=78 value=993 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+TURN_STARTED src=enemy_0_boss
+BOSS_TELEGRAPH src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=450 value=1 hit=0
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=25 value=100 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=202 value=791 hit=0 crit
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=1 value=3 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=2 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=45 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=156 value=635 hit=0 crit
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=3 hit=0
+TURN_STARTED src=enemy_0_boss
+ACTION_USED src=enemy_0_boss tgts=party_0_fire move=boss_hit
+DAMAGE_DEALT src=enemy_0_boss tgt=party_0_fire move=boss_hit amount=240 value=5186 hit=0 crit
+TURN_STARTED src=party_0_fire
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_ult
+ENERGY_CHANGED tgt=party_0_fire amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_ult amount=202 value=433 hit=0
+LAYER_LOST src=party_0_fire tgt=enemy_0_boss amount=0 value=3 hit=0
+LAYERS_BROKEN src=party_0_fire tgt=enemy_0_boss amount=0 value=0 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=4 hit=0
+ACTION_USED src=party_0_fire tgts=enemy_0_boss move=fire_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_fire amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_0_fire tgt=enemy_0_boss move=fire_light amount=202 value=231 hit=0
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=5 hit=0
+SUPPORT_FIRED src=support_0_helper tgts=enemy_0_boss move=helper_support amount=5 value=0 hit=0
+ACTION_USED src=support_0_helper tgts=enemy_0_boss move=helper_support
+DAMAGE_DEALT src=support_0_helper tgt=enemy_0_boss move=helper_support amount=78 value=153 hit=0
+TURN_STARTED src=party_1_ice
+ACTION_USED src=party_1_ice tgts=enemy_0_boss move=ice_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_ice amount=20 value=65 hit=0
+DAMAGE_DEALT src=party_1_ice tgt=enemy_0_boss move=ice_basic amount=311 value=0 hit=0 crit
+UNIT_DEFEATED src=party_1_ice tgt=enemy_0_boss move=ice_basic
+SUPPORT_CHARGED src=support_0_helper move=helper_support amount=1 value=1 hit=0
+BATTLE_ENDED VICTORY

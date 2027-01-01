@@ -22,7 +22,7 @@ const SUMMARIES: Array[StringName] = [&"all_own", &"some_shared", &"some_missing
 @export var moment_labels: PackedStringArray = PackedStringArray()
 ## Where the clip comes from. "board:<key>" = that moment in pipeline/board.json (BOARD_KEYS).
 ## "skin:<moment>" = SkinData.moments (one of SkinData.MOMENTS). "move:<suffix>" = the character's extra
-## move whose id ends in _<suffix> (assist, signature), its first clip.
+## move whose id ends in _<suffix> (signature), its first clip.
 @export var moment_sources: PackedStringArray = PackedStringArray()
 ## Moments that are listed only when the character has a clip for them (and counted only then).
 @export var optional_ids: Array[StringName] = []

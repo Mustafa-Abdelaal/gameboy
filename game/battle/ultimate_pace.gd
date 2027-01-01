@@ -26,7 +26,8 @@ static func short_rate(full_seconds: float, short_seconds: float) -> float:
 ## True for an event of a hero's ultimate that waits until the ultimate is over: what its blows caused.
 static func plays_after(ev: BattleEvent) -> bool:
 	match ev.type:
-		BattleEvent.Type.UNIT_DEFEATED, BattleEvent.Type.LAYERS_BROKEN, BattleEvent.Type.BOSS_BREAK, BattleEvent.Type.SUPPORT_CHARGED:
+		BattleEvent.Type.UNIT_DEFEATED, BattleEvent.Type.LAYERS_BROKEN, BattleEvent.Type.BOSS_BREAK, BattleEvent.Type.SUPPORT_CHARGED, \
+		BattleEvent.Type.FOLLOW_UP_POINTS:
 			return true
 		BattleEvent.Type.STATUS_APPLIED, BattleEvent.Type.STATUS_EXPIRED:
 			# A buff on the party is the ultimate's own; an enemy's shield used up by a blow breaks after it.
@@ -42,7 +43,7 @@ static func closes(ev: BattleEvent) -> bool:
 		BattleEvent.Type.TURN_SKIPPED, BattleEvent.Type.FOLLOW_UP_TURN, BattleEvent.Type.SWAPPED,
 		BattleEvent.Type.BOSS_PHASE_STARTED, BattleEvent.Type.BOSS_TELEGRAPH, BattleEvent.Type.ENEMY_ENTERED,
 		BattleEvent.Type.STATUS_TICKED, BattleEvent.Type.LAYERS_REFILLED,
-		BattleEvent.Type.DOT_TICK, BattleEvent.Type.BATTLE_ENDED,
+		BattleEvent.Type.DOT_TICK, BattleEvent.Type.BATTLE_ENDED, BattleEvent.Type.FOLLOW_UP_ATTACK,
 	]
 
 

@@ -77,9 +77,6 @@
         ]
       },
       "other_moves": {
-        "acheron_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "acheron_signature": [
           "imported/Ani_Skill02"
         ],
@@ -93,6 +90,7 @@
         "imported/Ani_Empty",
         "imported/Ani_ExRank",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_MazeSkill02",
         "imported/Ani_MazeSkill03",
         "imported/Ani_Skill01_Ready_Loop",
@@ -136,7 +134,7 @@
       "problems": [
         "ultimate: clip not in pipeline/acheron/clips.json",
         "Ani_Skill02 shared by heavy, signature",
-        "22 unused clip(s)"
+        "23 unused clip(s)"
       ]
     },
     {
@@ -752,9 +750,6 @@
       },
       "shared_clips": {},
       "other_moves": {
-        "archer_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "archer_signature": [
           "imported/Ani_Skill02"
         ],
@@ -766,6 +761,7 @@
       "unused_clips": [
         "imported/Ani_Hit_Stun",
         "imported/Ani_MazeAttack01",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_C01",
         "imported/Ani_Skill02_C01toC02",
@@ -801,7 +797,7 @@
         "move_styles": 4
       },
       "problems": [
-        "11 unused clip(s)"
+        "12 unused clip(s)"
       ]
     },
     {
@@ -1374,9 +1370,6 @@
         ]
       },
       "other_moves": {
-        "gilgamesh_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "gilgamesh_signature": [
           "imported/Ani_PassiveSkill_Combo"
         ]
@@ -1386,6 +1379,7 @@
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
         "imported/Ani_MazeAttack01",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Skill02_Ready",
         "imported/Ani_Skill02_Ready_Loop",
         "imported/Ani_Skill03_Ready"
@@ -1413,7 +1407,7 @@
       },
       "problems": [
         "Ani_Skill01 shared by basic, light",
-        "6 unused clip(s)"
+        "7 unused clip(s)"
       ]
     },
     {
@@ -1685,22 +1679,28 @@
           "status": "own"
         }
       },
-      "shared_clips": {},
+      "shared_clips": {
+        "imported/Ani_Skill02": [
+          "light",
+          "up"
+        ]
+      },
       "other_moves": {
-        "himeko_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "himeko_signature": [
           "imported/Ani_MazeAttack01"
         ],
         "himeko_support": [
           "imported/Ani_Skill01_Ready"
+        ],
+        "himeko_follow_up": [
+          "imported/Ani_Skill02"
         ]
       },
       "library_clips": 25,
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Skill01_Ready_Loop",
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_Ready",
@@ -1731,7 +1731,8 @@
         "move_styles": 0
       },
       "problems": [
-        "9 unused clip(s)"
+        "Ani_Skill02 shared by light, up",
+        "10 unused clip(s)"
       ]
     },
     {
@@ -1792,19 +1793,12 @@
         }
       },
       "shared_clips": {
-        "imported/Ani_Skill01": [
-          "basic",
-          "assist"
-        ],
         "imported/Ani_Skill02": [
           "light",
           "signature"
         ]
       },
       "other_moves": {
-        "jingliu_assist": [
-          "imported/Ani_Skill01"
-        ],
         "jingliu_signature": [
           "imported/Ani_Skill02"
         ],
@@ -1858,10 +1852,9 @@
       "effects": {
         "present": true,
         "default_style": false,
-        "move_styles": 6
+        "move_styles": 5
       },
       "problems": [
-        "Ani_Skill01 shared by basic, assist",
         "Ani_Skill02 shared by light, signature",
         "24 unused clip(s)"
       ]
@@ -2213,9 +2206,6 @@
         ]
       },
       "other_moves": {
-        "kafka_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "kafka_signature": [
           "imported/Ani_Skill02"
         ],
@@ -2227,6 +2217,7 @@
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_PassiveSkill",
         "imported/Ani_Skill01_Loop",
         "imported/Ani_Skill01toSkill02",
@@ -2257,7 +2248,7 @@
       },
       "problems": [
         "Ani_Skill02 shared by heavy, signature",
-        "8 unused clip(s)"
+        "9 unused clip(s)"
       ]
     },
     {
@@ -3781,9 +3772,6 @@
       },
       "shared_clips": {},
       "other_moves": {
-        "mydei_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "mydei_signature": [
           "imported/Ani_Strike"
         ],
@@ -3794,6 +3782,7 @@
       "library_clips": 23,
       "unused_clips": [
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Passive",
         "imported/Ani_Skill01",
         "imported/Ani_Skill03_Ready",
@@ -3826,7 +3815,7 @@
         "move_styles": 3
       },
       "problems": [
-        "8 unused clip(s)"
+        "9 unused clip(s)"
       ]
     },
     {
@@ -3888,9 +3877,6 @@
       },
       "shared_clips": {},
       "other_moves": {
-        "mydei_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "mydei_signature": [
           "imported/Ani_Strike"
         ],
@@ -3901,6 +3887,7 @@
       "library_clips": 23,
       "unused_clips": [
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Passive",
         "imported/Ani_Skill01",
         "imported/Ani_Skill03_Ready",
@@ -3933,7 +3920,7 @@
         "move_styles": 3
       },
       "problems": [
-        "8 unused clip(s)"
+        "9 unused clip(s)"
       ]
     },
     {
@@ -4224,9 +4211,6 @@
       },
       "shared_clips": {},
       "other_moves": {
-        "phainon_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "phainon_signature": [
           "imported/Ani_Skill02"
         ],
@@ -4238,6 +4222,7 @@
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Skill01_Ready_Loop",
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_Ready_Loop",
@@ -4271,7 +4256,7 @@
         "move_styles": 0
       },
       "problems": [
-        "10 unused clip(s)"
+        "11 unused clip(s)"
       ]
     },
     {
@@ -4814,9 +4799,6 @@
       },
       "shared_clips": {},
       "other_moves": {
-        "saber_assist": [
-          "imported/Ani_MazeAttack01"
-        ],
         "saber_signature": [
           "imported/Ani_Skill01_V2"
         ],
@@ -4827,6 +4809,7 @@
       "library_clips": 22,
       "unused_clips": [
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeAttack01",
         "imported/Ani_PassiveSkill_Combo",
         "imported/Ani_Skill02_End",
         "imported/Ani_Skill03",
@@ -4854,7 +4837,7 @@
         "move_styles": 3
       },
       "problems": [
-        "5 unused clip(s)"
+        "6 unused clip(s)"
       ]
     },
     {
@@ -5414,9 +5397,6 @@
         ]
       },
       "other_moves": {
-        "silwolf_assist": [
-          "imported/Ani_MazeSkill01"
-        ],
         "silwolf_signature": [
           "imported/Ani_Skill02"
         ],
@@ -5428,6 +5408,7 @@
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeSkill01",
         "imported/Ani_Skill01_Ready_Loop",
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_Failed",
@@ -5459,7 +5440,7 @@
       },
       "problems": [
         "Ani_Skill02 shared by heavy, signature",
-        "9 unused clip(s)"
+        "10 unused clip(s)"
       ]
     },
     {
@@ -6277,9 +6258,6 @@
         ]
       },
       "other_moves": {
-        "welt_assist": [
-          "imported/Ani_MazeAttack01"
-        ],
         "welt_signature": [
           "imported/Ani_Skill02"
         ],
@@ -6291,6 +6269,7 @@
       "unused_clips": [
         "imported/Ani_Die_Loop",
         "imported/Ani_Hit_Stun",
+        "imported/Ani_MazeAttack01",
         "imported/Ani_Skill01toSkill02",
         "imported/Ani_Skill02_Ready_Loop",
         "imported/Ani_Skill02toSkill01",
@@ -6323,7 +6302,7 @@
       },
       "problems": [
         "Ani_Skill02 shared by light, signature",
-        "10 unused clip(s)"
+        "11 unused clip(s)"
       ]
     }
   ]

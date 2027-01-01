@@ -38,7 +38,7 @@ Damage against one enemy, with burns that keep piling up. Front row.
 | Heavy | Chidori | He rushes in and drives the lightning through one enemy | -1 / +29 | 1.9x, 1 hit |
 | Ultimate | Indra's Arrow | Susanoo rises, draws the bow and fires one arrow; he gets a shield of 15% of his health for 2 turns (`sasuke_susanoo`) | costs 115, +5 back | 2.8x on one enemy, 1 hit |
 
-`sasuke_amaterasu` piles up with no limit (set `max_stacks = 99`), so repeated lights stack the fire. The other choice for the ultimate was an arrow that hits every enemy for less; I picked one target because in the series it is aimed at one opponent.
+`sasuke_amaterasu` piles up with no limit (set `max_stacks = 0`), so repeated lights stack the fire. The other choice for the ultimate was an arrow that hits every enemy for less; I picked one target because in the series it is aimed at one opponent.
 
 No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 

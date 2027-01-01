@@ -25,7 +25,7 @@ extends Resource
 
 @export_group("Board and bench")
 @export var starting_squad_size: int = 0
-## Board slots: front row, back row (only heroes with an assist) and support zone (only heroes with a support skill).
+## Board slots: front row, back row (the computer plays them) and support zone (only heroes with a support skill).
 @export var front_size: int = 0
 @export var back_size: int = 0
 @export var support_size: int = 0

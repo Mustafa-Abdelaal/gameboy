@@ -19,7 +19,7 @@ The characters who fight right now and take turns. 4 places in a run, and a figh
 _Avoid_: frontline, active
 
 **Back row**:
-Characters waiting behind the front row, who can be swapped in. From the back row a character can use their assist and their ultimate. 10 places in a run.
+Characters waiting behind the front row, who can be swapped in. The computer plays them: they take their own turns with light or heavy, and fire their ultimate when their energy is full. 10 places in a run.
 _Avoid_: bench, reserve
 
 **Support zone**:
@@ -30,13 +30,13 @@ _Avoid_: support row, buffer slot
 The numbers of front row, back row and support slots. In a run every place is open from the start, and the **team limit** says how many of them may be filled.
 
 **Role**:
-Which of the three places a character is standing in (front row, back row, support zone). Every character has a move set for each role, so one character can be used in three ways.
+Which of the three places a character is standing in (front row, back row, support zone). The front and back row use the same normal moves; only the support zone has a special move.
 _Avoid_: class, type
 
 ### Fighting
 
 **Move**:
-Anything a character can do: a basic attack, light attack, heavy attack, ultimate, assist or support skill.
+Anything a character can do: a basic attack, light attack, heavy attack, ultimate, support skill or follow-up attack.
 _Avoid_: skill (as a general word), ability, action
 
 **Basic attack**:
@@ -45,8 +45,21 @@ The front-row move that earns skill points. It does not have to deal damage.
 **Light attack / heavy attack**:
 Two front-row moves that normally cost the same skill points, give the same energy, and have about the same total damage. A light attack splits that damage over many small hits, a heavy attack over a few big ones. These are guidelines, not rules: a character can have a very weak light attack or a heavy attack that costs more, if that fits who they are. The player chooses between basic, light and heavy each turn. Either can also heal, shield or mix damage with healing.
 
-**Assist**:
-A character's back-row move. A back-row character with an assist takes turns in the speed order like anyone else and uses it on their own turn, without the player clicking: it plays itself and picks its own target. It gives the character energy and never costs or earns skill points. A back-row character with no assist takes no turns.
+**Back-row turn**:
+A back-row character's turn. It plays itself: the character uses its light or heavy move in turn and picks its own target. It gives the move's energy, never costs or earns skill points, and is followed by a longer wait than a front-row turn.
+_Avoid_: assist
+
+**Follow-up attack**:
+An extra attack a front-row character makes by itself when it has enough follow-up points. It fires straight after the action that triggered it, before the next turn, and costs nothing. There is no limit on how many fire, but one can't trigger itself, also not through another character's follow-up.
+_Avoid_: counter-attack, extra turn
+
+**Follow-up points**:
+What a follow-up attack collects from its triggers. They start again each fight, are kept between waves, and leftovers carry over.
+_Avoid_: charge (that is a supporter's bar)
+
+**Extra turn**:
+The free turn a character gets for breaking a boss's big attack on its own turn.
+_Avoid_: follow-up
 
 **Swap**:
 A front-row character uses their turn to trade places with one back-row character of the player's choice. It costs no skill points and has no limit. The newcomer starts a fresh full countdown from their own speed. A swap never leaves a front-row slot empty.
@@ -124,10 +137,10 @@ A shared pool the whole squad draws on. Some moves earn points and others spend 
 A bar each character fills by acting and being hit. A full bar unlocks their ultimate.
 
 **Ultimate**:
-A character's strongest move. It can be used at any time, from the front row or the back row, by clicking the character's icon, and it does not use up their turn. If something is still happening on screen, it waits in the action queue and fires when everything ahead of it has finished.
+A character's strongest move. It can be used at any time, except while the character is stunned, and it does not use up their turn. In the front row the player fires it by clicking the character's icon; in the back row it fires by itself. If something is still happening on screen, it waits in the action queue and fires when everything ahead of it has finished.
 
 **Action queue**:
-The one line that every action in a fight waits in: a move on someone's turn, an ultimate the player clicked, and later follow-up attacks and counters. Actions resolve one at a time, in order. An action that triggers another puts it at the back of the queue.
+The one line that every action in a fight waits in: a move on someone's turn, an ultimate the player clicked, a back-row turn or a swap. Actions resolve one at a time, in order. Follow-up attacks don't wait in it: they fire straight after the action that triggered them.
 _Avoid_: stack, interrupt
 
 **Camera move**:
@@ -203,7 +216,7 @@ One piece of a phase that adds something to the game.
 The first phase's playable game: menu, settings, quit, team select, front-row fights with enemy waves in endless mode.
 
 **Animation slot**:
-A moment that needs an animation: idle, basic, light, heavy, ultimate, signature, support, assist, hit, death, victory, block.
+A moment that needs an animation: idle, basic, light, heavy, ultimate, signature, support, follow-up, hit, death, victory, block.
 
 **Animation rule**:
 One line of a character's animation map: in this slot, when all its conditions hold, play this clip. The first matching rule of a slot wins.

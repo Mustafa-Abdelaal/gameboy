@@ -36,7 +36,7 @@ Genshin calls the in-between move the **elemental skill** and the ultimate the *
 | Heavy | Midare Ranzan | He drops from the sky with one falling slash | -1 / +29 | 1.8x, 1 hit |
 | Ultimate | Kazuha Slash | One great cut across the field; leaves Autumn Whirlwind, 0.3x a turn for 2 turns (`kazuha_autumn_whirlwind`), and the squad gets attack +15% for 2 turns (`kazuha_poetics`) | costs 108, +5 back | 2.0x on every enemy, 1 hit |
 
-Both statuses pile up with no limit (set `max_stacks = 99`). No passive, follow-up, support-place or special back-row move.
+Both statuses pile up with no limit (set `max_stacks = 0`). No passive, follow-up, support-place or special back-row move.
 
 ## First numbers
 

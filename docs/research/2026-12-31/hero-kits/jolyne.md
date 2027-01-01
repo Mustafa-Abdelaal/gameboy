@@ -39,7 +39,7 @@ Names below are from the JoJo wiki's page for the game *All-Star Battle R*.
 | Heavy | I Gotcha Now! | String wraps one enemy and Stone Free punches: speed -15% for 2 turns (`jolyne_string`) | -1 / +29 | 1.5x, 1 hit |
 | Ultimate | Time to Retire You! | A string net, then a flurry and a launching punch: the enemy is stunned for 1 turn (`jolyne_net`) | costs 108, +5 back | 2.2x, 9 hits (the last biggest) |
 
-`jolyne_string` piles up with no limit (set `max_stacks = 99`), so repeated heavies can nearly freeze an enemy. No passive, follow-up, support-place or special back-row move; in the back row she uses a normal move from the table.
+`jolyne_string` piles up with no limit (set `max_stacks = 0`), so repeated heavies can nearly freeze an enemy. No passive, follow-up, support-place or special back-row move; in the back row she uses a normal move from the table.
 
 ## First numbers
 

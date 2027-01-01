@@ -34,7 +34,6 @@ move_anims = {
 &"jingliu_light": [&"imported/Ani_Skill02"],
 &"jingliu_heavy": [&"imported/Ani_MazeAttack01"],
 &"jingliu_ultimate": [&"imported/Ani_MazeSkill01"],
-&"jingliu_assist": [&"imported/Ani_Skill01"],
 &"jingliu_signature": [&"imported/Ani_Skill02"],
 &"jingliu_support": [&"imported/Ani_Skill01_Ready"]
 }
@@ -52,7 +51,6 @@ move_effect_styles = {
 &"jingliu_light": ExtResource("st_slash"),
 &"jingliu_heavy": ExtResource("st_slash"),
 &"jingliu_ultimate": ExtResource("st_slash"),
-&"jingliu_assist": ExtResource("st_slash"),
 &"jingliu_signature": ExtResource("st_slash")
 }
 move_swing_sounds = {

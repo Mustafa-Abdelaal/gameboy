@@ -1,0 +1,131 @@
+TURN_STARTED src=party_0_a
+ACTION_USED src=party_0_a tgts=enemy_0_x,enemy_1_y,party_0_a move=a_light
+SKILL_POINTS_CHANGED amount=-1 value=2 hit=0
+ENERGY_CHANGED tgt=party_0_a amount=30 value=30 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_0_x move=a_light amount=107 value=1393 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_1_y move=a_light amount=107 value=1393 hit=0
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=party_0_a move=a_light amount=1 value=2 hit=0 status=attack_up
+TURN_STARTED src=enemy_0_x
+DOT_TICK src=party_0_a tgt=enemy_0_x amount=45 value=1348 hit=0 status=burn
+ACTION_USED src=enemy_0_x tgts=party_0_a move=x_hit
+DAMAGE_DEALT src=enemy_0_x tgt=party_0_a move=x_hit amount=160 value=1840 hit=0 crit
+ENERGY_CHANGED tgt=party_0_a amount=10 value=40 hit=0
+STATUS_TICKED tgt=enemy_0_x status=burn
+STATUS_TICKED tgt=enemy_0_x status=defense_down
+TURN_STARTED src=party_1_b
+ACTION_USED src=party_1_b tgts=enemy_0_x,enemy_1_y move=b_light
+SKILL_POINTS_CHANGED amount=-1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=30 value=30 hit=0
+DAMAGE_DEALT src=party_1_b tgt=enemy_0_x move=b_light amount=78 value=1270 hit=0
+DAMAGE_DEALT src=party_1_b tgt=enemy_1_y move=b_light amount=78 value=1315 hit=0
+TURN_STARTED src=enemy_1_y
+DOT_TICK src=party_0_a tgt=enemy_1_y amount=45 value=1270 hit=0 status=burn
+ACTION_USED src=enemy_1_y tgts=party_1_b move=y_hit
+DAMAGE_DEALT src=enemy_1_y tgt=party_1_b move=y_hit amount=80 value=1920 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=10 value=40 hit=0
+STATUS_TICKED tgt=enemy_1_y status=burn
+STATUS_TICKED tgt=enemy_1_y status=defense_down
+TURN_STARTED src=party_0_a
+ACTION_USED src=party_0_a tgts=enemy_0_x,enemy_1_y,party_0_a move=a_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_a amount=30 value=70 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_0_x move=a_light amount=141 value=1129 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_1_y move=a_light amount=281 value=989 hit=0 crit
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=party_0_a move=a_light amount=1 value=2 hit=0 status=attack_up
+TURN_STARTED src=enemy_0_x
+DOT_TICK src=party_0_a tgt=enemy_0_x amount=54 value=1075 hit=0 status=burn
+ACTION_USED src=enemy_0_x tgts=party_1_b move=x_hit
+DAMAGE_DEALT src=enemy_0_x tgt=party_1_b move=x_hit amount=80 value=1840 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=10 value=50 hit=0
+STATUS_TICKED tgt=enemy_0_x status=burn
+STATUS_TICKED tgt=enemy_0_x status=defense_down
+TURN_STARTED src=party_1_b
+ACTION_USED src=party_1_b tgts=enemy_0_x move=b_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=20 value=70 hit=0
+DAMAGE_DEALT src=party_1_b tgt=enemy_0_x move=b_basic amount=78 value=997 hit=0
+TURN_STARTED src=enemy_1_y
+DOT_TICK src=party_0_a tgt=enemy_1_y amount=54 value=935 hit=0 status=burn
+ACTION_USED src=enemy_1_y tgts=party_0_a move=y_hit
+DAMAGE_DEALT src=enemy_1_y tgt=party_0_a move=y_hit amount=80 value=1760 hit=0
+ENERGY_CHANGED tgt=party_0_a amount=10 value=80 hit=0
+STATUS_TICKED tgt=enemy_1_y status=burn
+STATUS_TICKED tgt=enemy_1_y status=defense_down
+TURN_STARTED src=party_0_a
+ACTION_USED src=party_0_a tgts=enemy_0_x,enemy_1_y,party_0_a move=a_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_a amount=20 value=100 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_0_x move=a_light amount=141 value=856 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_1_y move=a_light amount=141 value=794 hit=0
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=party_0_a move=a_light amount=1 value=2 hit=0 status=attack_up
+TURN_STARTED src=enemy_0_x
+DOT_TICK src=party_0_a tgt=enemy_0_x amount=54 value=802 hit=0 status=burn
+ACTION_USED src=enemy_0_x tgts=party_0_a move=x_hit
+DAMAGE_DEALT src=enemy_0_x tgt=party_0_a move=x_hit amount=80 value=1680 hit=0
+STATUS_TICKED tgt=enemy_0_x status=burn
+STATUS_TICKED tgt=enemy_0_x status=defense_down
+TURN_STARTED src=party_1_b
+ACTION_USED src=party_1_b tgts=enemy_0_x move=b_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=20 value=90 hit=0
+DAMAGE_DEALT src=party_1_b tgt=enemy_0_x move=b_basic amount=78 value=724 hit=0
+TURN_STARTED src=enemy_1_y
+DOT_TICK src=party_0_a tgt=enemy_1_y amount=54 value=740 hit=0 status=burn
+ACTION_USED src=enemy_1_y tgts=party_1_b move=y_hit
+DAMAGE_DEALT src=enemy_1_y tgt=party_1_b move=y_hit amount=80 value=1760 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=10 value=100 hit=0
+STATUS_TICKED tgt=enemy_1_y status=burn
+STATUS_TICKED tgt=enemy_1_y status=defense_down
+TURN_STARTED src=party_0_a
+ACTION_USED src=party_0_a tgts=enemy_0_x,enemy_1_y move=a_ult
+ENERGY_CHANGED tgt=party_0_a amount=-95 value=5 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_0_x move=a_ult amount=281 value=443 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_1_y move=a_ult amount=563 value=177 hit=0 crit
+ACTION_USED src=party_0_a tgts=enemy_0_x,enemy_1_y,party_0_a move=a_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_a amount=30 value=35 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_0_x move=a_light amount=141 value=302 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_1_y move=a_light amount=141 value=36 hit=0
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=burn
+STATUS_APPLIED src=party_0_a tgt=enemy_0_x move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=enemy_1_y move=a_light amount=1 value=2 hit=0 status=defense_down
+STATUS_APPLIED src=party_0_a tgt=party_0_a move=a_light amount=1 value=2 hit=0 status=attack_up
+TURN_STARTED src=enemy_0_x
+DOT_TICK src=party_0_a tgt=enemy_0_x amount=54 value=248 hit=0 status=burn
+ACTION_USED src=enemy_0_x tgts=party_1_b move=x_hit
+DAMAGE_DEALT src=enemy_0_x tgt=party_1_b move=x_hit amount=80 value=1680 hit=0
+STATUS_TICKED tgt=enemy_0_x status=burn
+STATUS_TICKED tgt=enemy_0_x status=defense_down
+TURN_STARTED src=party_1_b
+ACTION_USED src=party_1_b tgts=party_0_a,party_1_b move=b_tide
+ENERGY_CHANGED tgt=party_1_b amount=-95 value=5 hit=0
+HEALED src=party_1_b tgt=party_0_a move=b_tide amount=200 value=1880 hit=0
+HEALED src=party_1_b tgt=party_1_b move=b_tide amount=200 value=1880 hit=0
+ACTION_USED src=party_1_b tgts=enemy_0_x move=b_basic
+SKILL_POINTS_CHANGED amount=1 value=1 hit=0
+ENERGY_CHANGED tgt=party_1_b amount=20 value=25 hit=0
+DAMAGE_DEALT src=party_1_b tgt=enemy_0_x move=b_basic amount=156 value=92 hit=0 crit
+TURN_STARTED src=enemy_1_y
+DOT_TICK src=party_0_a tgt=enemy_1_y amount=54 value=0 hit=0 status=burn
+UNIT_DEFEATED src=party_0_a tgt=enemy_1_y
+TURN_STARTED src=party_0_a
+ACTION_USED src=party_0_a tgts=enemy_0_x,party_0_a move=a_light
+SKILL_POINTS_CHANGED amount=-1 value=0 hit=0
+ENERGY_CHANGED tgt=party_0_a amount=30 value=65 hit=0
+DAMAGE_DEALT src=party_0_a tgt=enemy_0_x move=a_light amount=141 value=0 hit=0
+UNIT_DEFEATED src=party_0_a tgt=enemy_0_x move=a_light
+STATUS_APPLIED src=party_0_a tgt=party_0_a move=a_light amount=1 value=2 hit=0 status=attack_up
+BATTLE_ENDED VICTORY

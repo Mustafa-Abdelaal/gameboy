@@ -226,7 +226,7 @@ Also change `test_enemies_never_hit_the_back_row` so it uses a plain hero.
 | File, function | Today | Must do |
 |---|---|---|
 | `combatant.gd`, new `back_row_move() -> MoveData` | - | For a hero: light and heavy in turn, light first. If one is locked, the other; if both, the basic. Reads `moves`, so changed moves count. Null for non-heroes |
-| `battle_sim.gd`, after each action | A back-row ultimate waits for a click | A back-row hero with full energy, not stunned, uses its ultimate by itself (the computer picks the target) |
+| `battle_sim.gd`, after each action | A back-row ultimate waits for a click | A back-row hero with full energy, not stunned, uses its ultimate by itself (the computer picks the target). It ignores the shared skill points, and a click on it is refused. When it fires: "The order after one action" in step 6 |
 | `battle_sim.gd`, `timeline_units` | Back row only with an assist | Returns `all_units()`: everyone in the front row, back row and enemy row |
 | `battle_sim.gd`, `_resolve_assist_turn` | Uses `actor.assist_move()` | Uses `actor.back_row_move()`. The skip rules and the wait multiplier stay |
 | `battle_sim.gd`, `_execute_move`, the skill-point line | Skips kinds ASSIST and SUPPORT | Skip when the actor is in the support place or the back row. An effect inside a move that gives skill points still works |
@@ -355,12 +355,14 @@ With the fixtures, attack 200 at 1.0x against defense 100 does 100 damage. Give 
 
 ```gdscript
 func _after_action(events: Array[BattleEvent]) -> bool:
-	if _settle(events) or _run_follow_ups(events):
+	if _settle(events) or _run_follow_ups(events) or _fire_back_row_ultimates(events):
 		return true
 	if needs_replacement():
 		_announce_replacement(events)
 	return false
 ```
+
+   **The order after one action.** After an action: first everything it caused (boss phases, waiting enemies stepping in), then the follow-up attacks in front-row slot order, then the full back-row ultimates in slot order, each at most once per action. After each of those ultimates the follow-ups get another go. Last comes the question who steps in for a fallen hero, then the next turn.
 
 3. **Firing.** `_can_follow_up(unit, i)` is true when the unit is alive, not stunned, in the front row, not in the chain with this follow-up, has enough points, and `valid_targets_for(unit, move)` is not empty.
 

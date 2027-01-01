@@ -116,7 +116,7 @@ extends Resource
 @export var dissolve_cell_size: float
 ## Pause before an enemy acts on its own.
 @export var enemy_turn_delay: float
-## Pause before a back-row hero's assist plays on its own.
+## Pause before a back-row hero's own turn, which the computer plays.
 @export var assist_turn_delay: float
 ## Short pause after each action so the player can read it.
 @export var after_action_pause: float

@@ -339,7 +339,7 @@ func _power(run: RunState, hero: OwnedHero) -> float:
 	return float(row.max_hp) * row.attack * run.rank_stat_factor(hero.rank) * run.rank_stat_factor(hero.rank)
 
 
-## Strongest heroes in front, the best assist heroes behind, the best support-skill hero in support.
+## Strongest heroes in front, the best support-skill hero in support, the next strongest in the back row.
 func _arrange(run: RunState) -> void:
 	var board := run.team.board
 	var heroes := run.team.all_heroes()

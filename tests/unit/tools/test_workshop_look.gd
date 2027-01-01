@@ -47,7 +47,7 @@ func test_source_parts_are_split_at_the_colon() -> void:
 	var i := look.moment_ids.find(&"heavy_hit")
 	assert_str(look.source_kind(i)).is_equal("board")
 	assert_str(look.source_name(i)).is_equal("hit_heavy")
-	assert_bool(look.is_optional(look.moment_ids.find(&"assist"))).is_true()
+	assert_bool(look.is_optional(look.moment_ids.find(&"signature"))).is_true()
 	assert_bool(look.is_optional(i)).is_false()
 
 

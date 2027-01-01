@@ -35,7 +35,7 @@ Damage dealer who piles up cuts and burns. Front row.
 | Heavy | Divine Flame: Fuga | A fire arrow: burn of 0.2x a turn for 3 turns (`sukuna_flame`) | -1 / +29 | 1.6x, 1 hit |
 | Ultimate | Malevolent Shrine | Slashes rain on every enemy, and keep cutting them: bleed of 0.15x a turn for 2 turns (`sukuna_shrine`) | costs 115, +5 back | 2.1x on every enemy, 10 hits |
 
-All three statuses pile up with no limit (set `max_stacks = 99` in each). No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
+All three statuses pile up with no limit (set `max_stacks = 0` in each). No passive, follow-up, support-place or special back-row move; in the back row he uses a normal move from the table.
 
 ## First numbers
 
