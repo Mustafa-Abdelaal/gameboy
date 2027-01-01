@@ -10,7 +10,31 @@ Nothing yet.
 
 ## 2. Joined the game this shift
 
-Nothing yet.
+- **The memory guard can no longer hang on a slow Windows (joined 19:22).** The memory guard is `tools/heavy.sh`, the script every
+  heavy program (Godot, tests, films) starts through. Each question it asks Windows is now cut off after 8 seconds and a fresh
+  answer is reused for 5, and a job that gives up waiting is written to the log with how long it waited. An Opus review passed it
+  after two fixes, both applied: the rule that held new jobs while the disk is stalled above 80 was taken out (the reviewer measured
+  88 to 97 tonight, so it would have held everything), and one line makes the guard recognise a work folder that lives on the fast
+  disk. The script's 27 tests pass. Not run: a real Godot job through the new copy before the join (jobs started after 19:22 use it).
+
+## 2b. Read and found clean
+
+- **Today's unchecked run and menu changes (Opus, reading only, back 19:12): nothing found.** The reviewer walked the player's path
+  through the code: new run, shop, merge, weapon, fight, win, reward, loss, run-over screen, Continue. One optional safety net it
+  suggests, not built: at the end of `restart()` in `game/battle/battle.gd`, go back to the map when the run has no open fight.
+- **Today's unchecked battle changes (Opus, reading only, back 19:21): nothing found.** Checked: Sonic's running animation fix,
+  giving up, the "who steps in?" question, enemy status effects, weapon trails, Archer's one-hit heavy, Lancer, and every sound name
+  used by skins and moves (856 uses against 748 sounds, none missing). Worth trying by hand, because reading proves least there: a
+  repeating attack animation (Sonic Rush) settling back to standing; two heroes falling in one enemy turn; the pause box opened
+  right after the last enemy falls.
+
+## 2c. Built, not joined on purpose
+
+- **Tool scripts pick their own Godot and refuse to start it outside the memory guard (`helper-11`, commits `58fad124`,
+  `6e91b1de`, Sonnet).** Its 22 tests pass, but it never ran with a real Godot and it changes the scripts every check goes through
+  (`tools/godot.sh`, `tools/screenshot.sh`, six more). Held until after the demo. The commands that prove it are in
+  `~/gameboy-work/helper-11/reports/HANDBACK.txt`. Its second half (right memory figures for hero imports) is a patch file,
+  `docs/queue-notes/WF2-heavy.patch` in that folder, not applied.
 
 ## 3. Not good enough yet, and open warnings
 
