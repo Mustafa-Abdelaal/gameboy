@@ -1,8 +1,9 @@
 # Results page, the evening shift (1 January 2027)
 
-> **Read this first** (18:43 to 22:45 on 1 January): seventeen things joined the game, among them effects for every move that had
-> none, cloth physics (Joseph's scarf hangs), enemies that grow along the run, a fitting hit effect and hit sound per hero, and your
-> small items. Hit physics and the new effect layers for Welt, Madara, Alice and Archer are built but NOT joined: see section 2c.
+> **Read this first** (18:43 to 22:45 on 1 January): eighteen things joined the game, among them effects for every move that had
+> none, hit physics (a hit body is driven back and springs home), cloth physics (Joseph's scarf hangs), enemies that grow along
+> the run, a fitting hit effect and hit sound per hero, and your small items. New effect layers for Welt, Madara, Alice and Archer
+> and several data fixes are built but NOT joined, because nobody could look at them: section 2c. **C: is nearly full: section 4.**
 > The record of 31 December 13:15 to 1 January 17:40 is `docs/morning/2026-12-31-day-shift.md`.
 
 ## 1. Watch this
@@ -13,7 +14,22 @@ Still pictures to open, all under `F:\Projects\gameboy\reports\morning\2027-01-0
   `cloth\joseph_scarf_after.png` (3 seconds into a practice fight) and an `attack` pair.
 - `hsr_particles\`: single effects on a grey dummy (`release_burst.png`, `hit_burst.png`, `after_dots.png`, `impact_burst.png`).
 
-Two plans written for the next sessions (joined as documents):
+Eight plans and audits written for the next sessions (joined as documents; none looked at pictures or listened):
+- `docs/plans/hardware-bottlenecks-2027-01-01.md`: why the session died and why Windows had no memory, with your steps and the
+  tool changes. **Read this one first.**
+- `docs/plans/enemy-audit-2027-01-01.md`: tonight's shared effects reach no enemy (a switch is missing in three enemy timeline
+  files); Cocolia and the Overlord have no entrance, no warned big attack and the same three moves in both phases; shooters such
+  as the Silvermane Lieutenant (met in 88% of Normal runs) run up close to attack; every body is pushed the same however big.
+- `docs/plans/sound-voice-audit-2027-01-01.md`: the spoken line restarts inside Acheron's and Kafka's ultimates and cuts itself;
+  Archer's recorded lines for his light and ultimate never play; eleven of 34 heroes have no sound of their own (Dio, Giorno,
+  Jolyne, Joseph, Josuke, Hashirama, Jiraiya, Minato, Shisui, Lancer, Train). Ends in 13 jobs and a ten-minute listening list.
+- `docs/plans/screens-audit-2027-01-01.md`: what a move does is shown only when the mouse rests on its button, so keyboard and
+  gamepad players never see it; no status is explained anywhere; map stops are entered blind; ten small bugs with fixes. The
+  menus themselves do not need restyling. Two questions in it for you: what is the game called (the menu says "Untitled"), and
+  should the run be the first menu entry.
+- `docs/plans/test-speed-2027-01-01.md`: why the full check failed and seven jobs to make it fast and steady (the memory the
+  guard books is wrong in both directions: rules tests book 2400 MB and use 618; the data check books 2800 and uses about 3950).
+- `docs/research/2027-01-01/jjk-asset-sources.md`: where Gojo's, Yuji's and Sukuna's animations can be got for free (section 4).
 - `docs/plans/effects-audit-2027-01-01.md`: which hero's which move has which effects. On main before tonight, 98 of 136 hero
   moves had no effects of their own and 23 of 34 heroes had none on any move. Ends in 15 jobs for three sessions.
 - `docs/plans/animation-audit-2027-01-01.md`: which move plays which animation and where it came from, which loose parts are
@@ -99,6 +115,19 @@ Two plans written for the next sessions (joined as documents):
   `pipeline/himeko/cloth.json`). Known gaps: the menus show the bare model, so the scarf still sticks out there
   (`game/ui/preview_stage.gd:121`); Hokage Naruto's cape is still stiff; Himeko's coat shows torn-looking texture patches with or
   without physics. Table: `docs/research/2027-01-01/cloth-physics-coverage.md`.
+- **Hit physics (joined 22:15, Opus review with both of its fixes in, 61 of 61 tests).** When a blow lands the body is driven
+  back, leans away, slides to a stop and springs home with a small swing past; its hair and cloth are kicked; the attacker of a
+  close blow goes on into it and settles back; dust rises under the sliding feet, with a floor ring on kills and ultimates. A
+  killed fighter stays where the blow pushed it. Push by strength of blow (light, heavy, critical, kill, ultimate): 0.35, 0.8,
+  1.0, 1.7, 1.25 metres (was 0.15 to 1.2), coming home in 34 frames (was 10); lean 9 to 28 degrees; basic attacks get 55% and
+  blows before a move's last one 40%, as do bodies their move already throws through the air. Every number is in
+  `content/presentation/feedback.tres`. **Nobody has seen it in a picture.** A second Opus review, of tonight's joins working
+  together, found no crash and no stuck turn but three things you would see: the round shadow, selection ring and floor marks stay
+  behind when the body is pushed (for good after a kill); two floor rings on the biggest blows (one from the slide, one from the
+  shared effects); and Saber's basic draws three hit effects at once. A helper was fixing these at the end of the shift: section 5.
+  Also open: every body is pushed the same, however big (the enemy audit suggests a share per enemy); a target killed inside an
+  ultimate may still spring home; a pushed enemy may leave a tight camera shot (Welt's heavy, Archer's ultimate).
+- **Mouth timings for Shirou's two new "Hah!" shouts (22:15)**: the Godot data check asked for them.
 - **Two sound fixes from the data audit (22:03).** Phainon's new 3.9-second heavy swing was started twice, by his skin and by the
   move's timeline; the skin's entry is back to the shared swing, so it plays once. Kenshiro's "You are already dead" waited 6.4
   seconds, which lands in a later turn once his ultimate is shortened or skipped; it now follows his shout (`delay = 1.6` in
@@ -115,7 +144,20 @@ the data check, the run, boss and roster checks and the no-numbers check. The te
 the Windows Godot still cannot get memory. It runs the same steps as `tools/verify.sh` one after another: import, every script
 loads, the Godot data check, the run check, the boss check, the roster check, the recipe checker's tests, then every test.
 
-Result so far (22:12): import passed with 0 script errors; every script loads (870 files and 222 shaders, 0 failed). The other steps were still running.
+Result of the final check (Linux Godot, in the `helper-5` work folder, on the tree with everything joined up to 22:15):
+
+| Step | Result |
+|---|---|
+| Import | passed, 0 script errors |
+| Every script loads | 870 files and 222 shaders, 0 failed |
+| Godot data check | 1518 files, 0 problems |
+| Run check, boss check | both OK |
+| Roster check (every hero fights once) | 34 characters fought, 0 problems |
+| Unit tests (the small tests of single parts) | **1557 of 1558 pass**, 15 and a half minutes. The one failure: Lancer has no portrait picture on his default look (`test_every_playable_hero_has_a_portrait_on_the_default_skin` in `tests/unit/ui/test_pictures.gd`). A picture job, left for later as you said |
+| Integration tests (whole battles and screens) | started 22:32 and **not finished when the shift ended at 22:45**. They have not run on tonight's joins. Run them first next shift: `tools/test.sh res://tests/integration` in a work folder at main |
+| Subtitle test | not reached |
+
+The logs are in `/tmp/claude-1000/s/343578586776/scratchpad/final2/` until the PC restarts.
 
 ## 2b. Read and found clean
 
@@ -141,13 +183,6 @@ Result so far (22:12): import passed with 0 script errors; every script loads (8
   Battle lists hidden heroes, left so on purpose. The new test has not been run in its final form, so it is not joined. To run:
   `tools/heavy.sh tools/test.sh res://tests/integration/test_hidden_heroes.gd` in that folder after an import.
 
-- **Hit physics (`helper-2`, five commits, Opus review: join after two fixes).** When a blow lands the body is driven back,
-  leans away, slides to a stop and springs home; its hair and cloth are kicked; the attacker of a close blow goes on into it; dust
-  under the sliding feet. All numbers are in `content/presentation/feedback.tres`. The review found no crash and nobody left out of
-  place, but two things to fix first: a body already thrown through the air by its move gets the full push on top (Alice's and
-  Archer's heavies, the last blow of Madara's heavy, many other heavies), and a killed fighter slides back home while dying. The
-  helper was fixing both when the shift ended; see section 5 for where it stands. Later: the round shadow and floor ring do not
-  follow the push.
 - **New effect layers for Welt, Madara and Alice (`helper-18` commit `0ab4b937`, `helper-12` `df6165f4`, `helper-19` `65fe5f65`),
   data only, NOT joined because nobody has seen them.** They are three of the golden four, and no picture could be made: the
   graphics card was starved of memory all evening. Welt: lights, a hand flash, a floor ring, cracks and flakes on his light and
@@ -168,6 +203,24 @@ Result so far (22:12): import passed with 0 script errors; every script loads (8
   heavy 4.0 to 1.6, the ultimate's second strike back in (2.8 to 4.1 seconds, second hit at 3.15, an estimate). Judged from bone
   positions only: the ultimate may end with an arm still raised. To look:
   `tools/heavy.sh tools/move_strip.sh <out.png> himeko ultimate 300`, and `himeko light 180`, `himeko heavy 150`.
+
+- **Shared effects switched on for 24 more moves (`helper-15`, commits `a6a7ca6e`, `5cc8ea37`, `0ad0c362`; unseen, no Godot).**
+  All of Dio and Jolyne, Giorno's and Josuke's attacks, Saber's light and heavy, seven ultimates; Jotaro's basic now starts its
+  finished ink burst; Kurama's basic gets a timeline. By the helper's count, hero moves with neither own effects nor shared ones
+  drop from 26 to 1. To look first: Dio's ultimate (does the glow hang in stopped time), Giorno's light (eight bursts), Kurama's
+  basic. On the JoJo heroes the gathering glow sits on the hero while the Stand does the punching. Gilgamesh's and Phainon's
+  ultimates need a small code change first (their effect file holds only the splash picture, which blocks the shared effects).
+- **Data fixes in `helper-10` (unseen, no Godot).** Kenshiro has his own ultimate timeline, so "You are already dead" plays 0.25
+  seconds after the hit and his ultimate hits all enemies at once (commit `fcb7253e`). Shorter tails: Acheron's light ends at 1.2
+  seconds (was 4.0), Kafka's light at 1.2 (was 3.5), Silver Wolf's basic at 1.0 (was 3.0). Hit times that match the rules' hit
+  counts for Jotaro's light, Josuke's light and heavy, Naruto's light and heavy, Gilgamesh's light, Kenshiro's light (before, extra
+  hits landed after the punching had stopped, and two one-hit heavies fired on an early swing). The strip commands to look at each
+  are in that folder's `reports/HANDBACK_kenshiro_tails.txt` and `reports/HANDBACK_hits.txt`. The same folder holds the Naruto plan.
+
+- **A sentence for every status (`helper-6`, commit `8348d4eb`, 57 files; joins after a content check).** The status data type
+  got a `description` field and all 56 statuses got one plain sentence with their real numbers ("Defense down by 12% per stack for
+  2 turns; stacks with no limit."). No screen shows the text yet. Check: `tools/godot.sh headless --script
+  res://tools/validate_content.gd`.
 
 ## 2d. Searched for you
 
@@ -206,26 +259,57 @@ Result so far (22:12): import passed with 0 script errors; every script loads (8
   times. Gintoki's basic and heavy start their swing sound twice (older than tonight).
 - The open warnings of the last shift still stand: section 3 of `docs/morning/2026-12-31-day-shift.md`.
 
-## 4. Questions for you
+## 4. Questions and steps for you
 
-You answered the eight handoff questions at 19:25; the answers and what follows from each are at the top of `docs/queue.md`
-("New on 1 January, 19:25"). Two things are left for you:
+Your answers at 19:25 and 22:10 are in `docs/queue.md` (its two top sections). What is left:
 
-1. **Do you own Jujutsu Kaisen: Cursed Clash on Steam?** FModel (the program that opens that game's files) has nothing to open: the
-   game is not on this PC. Gojo's, Yuji's and Sukuna's bodies are already converted, but their own animations are inside the game. If
-   you install the game, a helper can try to get the clips out; if not, they can be built with moves borrowed from similar fighters.
-2. **Attaching the fast disk by itself after a restart.** Paste this once into an administrator PowerShell. It makes a Windows
-   scheduled task that runs the attach command each time you sign in (not tested on this PC):
-   `schtasks /Create /TN "gameboy fast disk" /TR "wsl.exe --mount --vhd C:\WSL\gameboy-fast.vhdx --name gbfast" /SC ONLOGON /RL HIGHEST /F`
-   To remove it again: `schtasks /Delete /TN "gameboy fast disk" /F`. It does not cover `wsl --shutdown` without signing out; the
-   coordinator checks `mountpoint -q /mnt/wsl/gbfast` before using the disk either way.
+1. **The C: drive is nearly full (1.9 GB free at 22:28), and that is almost certainly what killed the session at 20:28.** Linux
+   keeps its overflow memory file (swap) and the new fast disk's file on C:. The Linux log shows the fast disk switched off at
+   20:21, writes to the swap file failing from 20:24, and the Claude program killed at 20:28 because its memory could not be read
+   back. About 13 GB of C: is old project copies the film tool left in `C:\Caches\gameboy-gpu\`. To free it, in PowerShell:
+   `Remove-Item -Recurse -Force C:\Caches\gameboy-gpu\check, C:\Caches\gameboy-gpu\helper-12`. They are throwaway copies the film
+   tool rebuilds; no saved work is in them. All steps, with how to undo each, are in
+   `docs/plans/hardware-bottlenecks-2027-01-01.md`.
+2. **The fast disk died with the full C: drive.** The two work folders on it (`fast-1`, `fast-2`) are dead; nothing was in them.
+   Repair and re-attach it only after step 1 (steps in the same document). The sign-in task from my earlier question
+   (`schtasks /Create /TN "gameboy fast disk" ...`) is only worth making after that.
+3. **Windows had no memory for its own Godot all evening**, because Linux (WSL) holds its 10 GB even when idle. The hardware plan
+   suggests `memory=8GB` in `.wslconfig`; that is your setting to change, and big Linux checks must then run one at a time.
+4. **Gojo, Yuji and Sukuna: five clicks and one install** (you don't own the game; the search is in
+   `docs/research/2027-01-01/jjk-asset-sources.md`). Press "Manual Download" on these free Thunderstore pages (no login, 183 MB
+   in all) and save the zips in `F:\Projects\gameboy\inbox\jjk_animations\`: https://thunderstore.io/package/kusho/SatoruGojo/ ,
+   https://thunderstore.io/package/Marmennz/RyomenSukuna/ , https://thunderstore.io/package/Marmennz/YujiItadori/ ,
+   https://thunderstore.io/package/Marmennz/SatoruGojo/ , https://thunderstore.io/package/Marmennz/JujutsuKaisenCore/ . And install
+   the free Cursed Clash demo from Steam (https://store.steampowered.com/app/2707170/) **on drive F:**, not C:. Not proven: that
+   our tools can open either. The research also found our Gojo body is the teen Gojo, not the adult one.
+5. **Naruto (plan written, in `helper-10`, commit `b24d138f`: `pipeline/naruto_shippuden/brief.md`, a kit draft and the source
+   list; not joined because unseen data fixes share that folder).** What it found:
+   - A base Shippuden body is already on your PC (from the Shinobi Striker game, orange and black jacket, no animations). Picture:
+     `\\wsl.localhost\Ubuntu\home\mustafa\gameboy-work\helper-10\reports\naruto_base_body.png` (the WSL distribution name may
+     differ on your PC). Animations for it are in `inbox/storm_naruto_last/files/`.
+   - The Kurama mod (611) was still downloading at 22:30 (about 11 of 33 MB). What arrived holds the glowing body of his normal
+     Kurama form, the animations of the awakening you asked for, and Japanese voices. A separate body for the awakening was not
+     seen yet. **Let the download finish.**
+   - **The Six Paths mod (1548) has no body in it.** It only changes moves, and its animation files are scrambled. Another download
+     with the Six Paths body is needed: a file named `5nrtbod1.xfbin`. Two places to look, both unchecked:
+     https://www.nexusmods.com/narutoultimateninjastorm4/mods/181 and https://thunderstore.io/package/Zerneas/NarutoCollection/
+   - The game cannot yet do a transformation that lasts some turns and swaps the body; the plan describes the smallest addition
+     (its own job, it touches shared code). The helper's draft: the ultimate transforms him for 4 turns with 20% more attack.
 
 ## 5. What is running
 
-As of 22:12: the final check (section 2a) is running in the `helper-5` folder, and the hit physics helper is making its two
-review fixes in `helper-2`. Everything else has stopped. If this line is still here in the morning, the session ended before the
-check did: its step results are in `/tmp/claude-1000/s/343578586776/scratchpad/final/summary.txt` (a scratch folder that a restart
-may clear).
+Nothing of the coordinator's runs after 22:45. Four last helpers were given until 22:43; whatever they finished is committed in
+their work folders, NOT joined, each with a report file the next shift reads first:
+
+| Folder | What | Report file in that folder | Before it joins |
+|---|---|---|---|
+| `helper-2` | The shadow, selection ring and floor marks follow a pushed body; only one floor ring on big blows; no third hit effect on Saber's basic | `reports/HANDBACK_shadow.txt` | its three test files pass, then one strip of a heavy that kills |
+| `helper-6` | Small screen bugs from the screens audit (Back in team select, a reason for a refused move, no "+0" heal) | `reports/HANDBACK_screen_bugs.txt` | run the tests it names |
+| `helper-6` | A sentence for every status (commit `8348d4eb`) | `reports/HANDBACK_status_text.txt` | the Godot data check |
+| `helper-8` | Shared effects for enemies: the switch in the three enemy timelines and a colour set for ten enemies (commit `acd790fd`) | `reports/HANDBACK_enemy_effects.txt` | `tools/test.sh res://tests/unit/battle/test_weight_recipes.gd`, then a look |
+| `helper-8` | Five sound wiring fixes (spoken lines that restart, doubled swings, Kenshiro's mouth timings) | `reports/HANDBACK_sound_wiring.txt` | the Godot data check, then listen |
+
+The main folder itself is clean and pushed.
 
 ## 6. The fast disk
 
