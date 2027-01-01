@@ -204,6 +204,24 @@ func test_replacement_prompt_appears_when_a_front_hero_falls() -> void:
 	assert_bool(ok).is_true()
 
 
+func test_f9_restarts_only_in_developer_mode() -> void:
+	SaveStore.path_override = "user://test_f9_tmp.cfg"
+	var battle := _battle(0)
+	await _wait_for_player(battle)
+	var sim: BattleSim = battle.sim
+	var press := InputEventKey.new()
+	press.keycode = KEY_F9
+	press.pressed = true
+	AnimationMapStore.set_developer_mode(false)
+	battle._unhandled_input(press)
+	assert_object(battle.sim).is_same(sim)
+	AnimationMapStore.set_developer_mode(true)
+	battle._unhandled_input(press)
+	assert_object(battle.sim).is_not_same(sim)
+	DirAccess.remove_absolute(SaveStore.path_override)
+	SaveStore.path_override = ""
+
+
 func _taunt_event(type: BattleEvent.Type, active: ActiveStatus, target: Combatant) -> BattleEvent:
 	var ev := BattleEvent.new(type)
 	ev.target = target

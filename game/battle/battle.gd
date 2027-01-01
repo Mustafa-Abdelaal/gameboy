@@ -594,7 +594,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if _voices != null and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
 		_voices.skip_exchange()  # the opening's skip key; the press is not used up, so it still does its own job
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9 and AnimationMapStore.developer_mode():
 		reload_content()
 		get_viewport().set_input_as_handled()
 	elif _opening_on and event.is_pressed() and not event.is_echo() and (key != null or event is InputEventMouseButton or event is InputEventJoypadButton):
