@@ -2,17 +2,17 @@
 
 > **Read this first**
 > 1. The arriving heroes all work without these rules, but most of them only imitate their real kit. Four new rules fix most of that: "deals or takes more damage", critical-hit buffs, a hero's own counter, and follow-up attacks.
-> 2. Nothing gets built until you say yes. The four questions are in the table just below, each with my pick.
+> 2. You answered the four questions on 31 December. The answers are in the table just below. Follow-up attacks are built (`docs/plans/follow-ups-and-back-row.md`).
 > 3. My order: the two damage rules first (small, and they change no fight until a hero uses them), then the counter, then follow-up attacks. Seven smaller rules come after.
 
-## What do I have to decide?
+## What was decided?
 
-| Question | My pick |
+| Question | Your answer (31 December) |
 |---|---|
 | When several heroes make an enemy "take more damage", do the bonuses add up? | Yes, they add up |
 | May heroes raise the chance and the strength of critical hits? | Yes, both |
 | When does a hero's own counter go back to its start? | At the start of every new fight |
-| When does a free follow-up attack happen, and how often? | Right away, before the next turn; once per hero per turn |
+| When does a free follow-up attack happen, and how often? | Right away, before the next turn. No limit; one can't trigger itself |
 
 Each is explained in its own section, with the other options. The seven smaller rules have one question each, further down. They can wait.
 
@@ -156,20 +156,19 @@ In Star Rail, Himeko gains one point each time an enemy's shield breaks. At thre
 | Field | Meaning | Himeko, as an example |
 |---|---|---|
 | `id`, `display_name`, `icon`, `color` | What it is called and looks like | "Charge" |
-| `source` | What fills it | An enemy's shield broke |
-| `per_event` | Points each time | 1 |
+| `triggers` | What fills it, and the points each time: a list of `KitTrigger`, the class follow-up attacks use | An enemy's shield broke, 1 point |
 | `start`, `needed`, `maximum` | Points at the start, to be full, and the most it can hold | 1, 3, 3 |
-| `when_full` | What it powers | Follow-up attack |
+| `when_full` | What it powers | Ultimate or effects |
 | `effects` | For `when_full` = effects: what lands on the hero | empty |
 | `shown` | Whether the player sees it | yes |
 
-- **What can fill it (`source`):** a teammate attacked; she used her light, heavy or ultimate; she was hurt by an attack; an enemy's shield broke; skill points changed; an enemy was defeated; a bad status landed on an enemy.
-- **What it can power (`when_full`):** `ULTIMATE` (it replaces energy), `EFFECTS` (puts statuses on the hero), `FOLLOW_UP` (comes with rule 4).
+- **What can fill it (the events in `KitTrigger`; the last one still has to be added there):** a teammate attacked; she used her light, heavy or ultimate; she was hurt by an attack; an enemy's shield broke; skill points changed; an enemy was defeated; a bad status landed on an enemy.
+- **What it can power (`when_full`):** `ULTIMATE` (it replaces energy), `EFFECTS` (puts statuses on the hero). Not follow-up attacks: those hold their own points.
 - **Rules:** after each move, read that move's events and add points, as `_charge_supporters` does. An attack counts **once, however many hits it has**. Otherwise one five-hit attack would fill Blade's counter in one go. Hits from supporters fill nothing. Points over the maximum are lost.
 - **For `ULTIMATE`:** `can_ultimate` (`battle_sim.gd:315`) checks the counter instead of energy, and `_execute_move` spends it. Such a hero gets no use from energy gifts, so say that in the description.
 - **Events:** one new one, `COUNTER_CHANGED` (who, which counter, how much, new value). It also needs a place in `game/battle/ultimate_pace.gd:29`, so points gained during an ultimate show after it.
 - **What you see:** small dots on the hero's card (three dots for Himeko), or a number when the maximum is above six. Dots light up with a "+1". If it powers the ultimate, it fills the round ultimate button on the card in place of energy. Hovering shows the name and what fills it.
-- **Content check:** `per_event` and `needed` above 0; `start` and `needed` not above `maximum`; a name and icon if shown; at most one counter that powers the ultimate, and then the ultimate costs 0 energy; `effects` filled in only when they are used.
+- **Content check:** the points of each trigger and `needed` above 0; `start` and `needed` not above `maximum`; a name and icon if shown; at most one counter that powers the ultimate, and then the ultimate costs 0 energy; `effects` filled in only when they are used.
 - **Tests:** a new `tests/unit/combat/test_hero_counter.gd`: each source adds the right points; a five-hit attack counts once; it stops at the maximum; it pays for the ultimate; supporters don't fill it; it resets in a new fight and stays between the waves of one fight.
 
 ### Who gets better?
@@ -196,7 +195,7 @@ The kit page doesn't say what fills the counters of the last two arriving heroes
 - **B. It is kept through the whole run.** You can save up for the boss, but you may waste time in easy fights just to fill it.
 - **C. At the start of every wave.** Slow counters, such as Blade's, would almost never fill.
 
-**My pick: A.** A defeated hero's counter also goes back to its start.
+**Answered: A.** A defeated hero's counter also goes back to its start.
 
 ### How big is it, and what could it break?
 **Medium:** one job for the rules, one for the hero card. Nothing changes for heroes without a counter. Feixiao and Acheron would get their ultimates at a different pace, so both need new numbers. Counters filled by teammates' attacks fill faster with four fast heroes than with two.
@@ -206,7 +205,7 @@ The kit page doesn't say what fills the counters of the last two arriving heroes
 ### What is it?
 A free attack that happens by itself. It costs no turn, no skill points and no click. In Star Rail, Himeko's Victory Rush hits by itself after three shield breaks, even on someone else's turn.
 
-**Careful with the name.** Today our game shows "Follow-up!" when a hero breaks a boss's big attack and gets an **extra turn**. That is a different thing. I suggest that notice says **"Extra turn!"** from now on (`content/presentation/vfx.tres:136`).
+**Careful with the name.** A hero who breaks a boss's big attack gets an **extra turn**. That is a different thing. Its notice now says **"Extra turn!"** (`content/presentation/vfx.tres`).
 
 ### What do we have today?
 - The extra turn described above (`battle_sim.gd:879` and `:1037`).
@@ -216,13 +215,13 @@ A free attack that happens by itself. It costs no turn, no skill points and no c
 ### What is the smallest way to build it?
 The trigger is always a full counter (rule 3). "After every teammate's attack" is just a hidden counter that needs 1 point. So one trigger covers most cases.
 
-- **Data:** a `follow_up` move in `character_data.gd`, beside `support_skill`. A new move kind `FOLLOW_UP` at the end of the list in `move_data.gd:14`. Keep it **out of** the hero's normal `moves`, or it turns up as a button. One new number in `balance.tres`: `follow_up_attack_limit = 1` (per hero, per turn).
+- **Data:** built as described in `docs/plans/follow-ups-and-back-row.md`, section "The data". A follow-up holds its own points, so it doesn't need the counter of rule 3.
 - **Rules:** one new function runs the waiting follow-ups, in slot order. Call it at the start of `_finish_turn` and right after an ultimate's `_execute_move` in `resolve_next`. The hero must be alive, in the front row and not stunned. It aims at the enemy last attacked (`_auto_target`). It uses the hero's full counter. With no enemy left it doesn't fire, and the counter stays full.
-- **Against endless loops:** a follow-up attack never fills anyone's counter and never sets off another follow-up.
+- **Against endless loops:** a chain is a row of follow-ups that set each other off. A follow-up collects no points and doesn't fire inside a chain it is already part of.
 - **Events:** a new `FOLLOW_UP_ATTACK` (who, move, target), then the normal move events.
 - **What you see:** a short "Follow-up!" by the hero's name, the counter empties, and the hero plays the attack. `animation_resolver.gd:67` needs a line for the new kind. A hero without its own animation for it borrows the light move's.
 - **Content check:** a hero with a counter that powers a follow-up has the move, and the reverse. The move is of the right kind, costs no skill points or energy, and does damage. The limit is at least 1.
-- **Tests:** a new `tests/unit/combat/test_follow_up_attack.gd`: fires when full; costs nothing; happens before the next turn starts; fires on an enemy's turn; only once per turn; two heroes can't set each other off forever; doesn't fire when stunned, defeated or in the back row; killing the last enemy wins the fight. The existing extra-turn check, `tools/check_boss.gd`, must still pass.
+- **Tests:** a new `tests/unit/combat/test_follow_up_attack.gd`: fires when full; costs nothing; happens before the next turn starts; fires on an enemy's turn; can't trigger itself; two heroes can't set each other off forever; doesn't fire when stunned, defeated or in the back row; killing the last enemy wins the fight. The existing extra-turn check, `tools/check_boss.gd`, must still pass.
 
 **Two traps for the builder**
 - An enemy whose shield is broken by a follow-up **during its own turn** would lose the delay it should get: `_lose_layer` adds the delay, then `_end_turn` (`battle_sim.gd:1036`) writes over it. Pass a longer wait there.
@@ -246,13 +245,13 @@ So this design fully serves the first five. Kafka, already in the game, is also 
 - **A. Right away, before the next turn starts.** You see the cause and the result together: the shield breaks, Himeko attacks. Supporters already work this way.
 - **B. At the back of the line of waiting actions.** This is what our glossary says today. But the next fighter's turn has already begun by then, so the free attack looks late and unconnected.
 
-**My pick: A.** The glossary line in `CONTEXT.md:130` and the decision record would then need a small change.
+**Answered: right away (A).** The decision is written down in `docs/adr/0007-follow-up-attacks-and-normal-back-row-moves.md`.
 
 ### Your decision: how often?
 - **A. Once per hero per turn, and it never sets off another.** Fights stay readable and can't loop.
 - **B. As often as the counter fills.** Exciting, but fights get long and one squad could dominate.
 
-**My pick: A.** The limit is a number in the data, so you can raise it later. I would also let follow-up hits fill the supporters' bars, as ultimates do. Tell me if you'd rather not.
+**Answered: no limit.** A follow-up fires as often as its points allow, but it can't trigger itself, also not through another hero's follow-up. Follow-up hits fill the supporters' bars, as ultimates do.
 
 ### How big is it, and what could it break?
 **Medium**, after the counter. It is the riskiest of the four, because it adds an action in the middle of the turn order. Free hits also break shields and charge supporters faster, so fights get shorter. Every follow-up adds seconds to watch. The bot will play these attacks, but won't plan for them.
@@ -391,9 +390,9 @@ I found no rows starting with C in `docs/queue.md`, so C1 and up are free. (Four
 | C4 Swap the stand-ins in the hero data for the real statuses, with a bot run before and after | FOR OWNER | Sonnet | After C3; each hero's data in main |
 | C5 A hero's own counter: rules, content check, tests; Feixiao and Acheron use it (page, section 3) | FOR OWNER | Opus | Your answer on when it resets; after C2 |
 | C6 The counter on the hero card and the ultimate button | FOR OWNER | Opus | The event from C5 in main |
-| C7 Follow-up attacks: rules, content check, tests, decision record (page, section 4) | FOR OWNER | Opus | Your answers on when and how often; after C5 |
-| C8 Follow-up attacks on screen, and the boss notice becomes "Extra turn!" | FOR OWNER | Opus | The event from C7 in main; after C6 |
-| C9 Counters and follow-ups in the data of Himeko, Blade, Blade's second version and Kafka | FOR OWNER | Sonnet | After C8 |
+| C7 Follow-up attacks: rules, content check, tests, decision record (page, section 4) | Built by `docs/plans/follow-ups-and-back-row.md` | Opus | |
+| C8 Follow-up attacks on screen, and the boss notice becomes "Extra turn!" | Built by `docs/plans/follow-ups-and-back-row.md` | Opus | |
+| C9 Counters and follow-ups in the data of Blade, Blade's second version and Kafka (Himeko's is built by `docs/plans/follow-ups-and-back-row.md`) | FOR OWNER | Sonnet | |
 | C10 Blast and random hits; Welt's bounce (page, sections 7 and 8) | FOR OWNER | Opus | Your yes; after C7 |
 | C11 Adding and ignoring a weakness (page, section 10) | FOR OWNER | Opus | Your yes; after C10 |
 | C12 Paying HP and damage from max HP (page, section 9) | FOR OWNER | Opus | Your yes; after C11 |

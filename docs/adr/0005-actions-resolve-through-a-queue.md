@@ -1,6 +1,7 @@
 # Every action resolves through a queue, one at a time
 
 Status: accepted. Date: 11 Dec 2026.
+Changed by 0007: a follow-up attack does not wait in the queue, it fires straight after the action that triggered it.
 
 Anything that makes something happen in a fight (a character's move, an enemy's move, an ultimate, and later a follow-up attack or a counter) is put in one **action queue** that the battle simulation owns. The simulation resolves one queued action at a time, in order, and returns its events. The battle scene plays those events back and only asks for the next action when it has finished. So a click on an ultimate at any moment, even in the middle of an enemy's animation, is added to the queue and fires as soon as everything ahead of it has finished. An action that triggers other actions (a counter after a hit) adds them to the queue as well, and they wait their turn the same way.
 

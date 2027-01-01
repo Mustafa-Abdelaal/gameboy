@@ -19,7 +19,7 @@ extends RefCounted
 ## and skip_turn() are wrappers: queue, then resolve everything queued.
 ## An ultimate can be queued at any time (queue_ultimate) and does not use up a turn.
 ##
-## Back row (docs/adr/0003, tickets 09 and 10): `party` is the FRONT row, `back_row`
+## Back row (docs/adr/0003 and 0007): `party` is the FRONT row, `back_row`
 ## the back row. Enemies only ever see the front row. The computer plays the back-row heroes: they
 ## take turns on the same timeline with light and heavy in turn (the scene calls run_enemy_turn(),
 ## which also runs back-row turns, or run_auto_turn()), and use their ultimate by themselves right after
@@ -570,7 +570,7 @@ func _swap_rows(front_unit: Combatant, back_unit: Combatant, reason: int, events
 
 
 ## The back-row hero's own turn: light or heavy (Combatant.back_row_move), aimed by the fixed rules
-## (docs/adr/0003). With no valid target the turn is skipped.
+## (docs/adr/0003, 0007). With no valid target the turn is skipped.
 func _resolve_assist_turn(events: Array[BattleEvent]) -> void:
 	var actor := _current
 	var move := actor.back_row_move()
