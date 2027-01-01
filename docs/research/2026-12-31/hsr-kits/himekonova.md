@@ -40,7 +40,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Orbital Annihilation Pulse | One shot from orbit: target, plus everyone | -1 / +29 | 0.7x + 0.5x all, 1 hit |
 | Ultimate | We, Too, Stride the Stars | Starblazer unloads; all allies attack +0.2 for 3 turns (`himekonova_semaphore`) | costs 115, +5 back | 2.4x, 6 hits, last one triple |
 
-Now: no extra move. Later, with counters and follow-ups: **Source Energy** counter, +1 for each ally attack, full at 4, then Starblazer fires a free follow-up of 0.6x on all enemies and it empties. No back-row or support move.
+Now: no extra move. Later, with counters and follow-ups: **Source Energy** counter, +1 for each ally attack, full at 4, then Starblazer fires a free follow-up of 0.6x on all enemies; it spends those points and keeps the rest. No back-row or support move.
 
 ## First numbers
 

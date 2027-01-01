@@ -39,7 +39,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Qualitative Disclosure | One blast that exposes every enemy | -1 / +29 | 1.56x all, 1 hit |
 | Ultimate | Sprouting Life Sculpts Earth | The whole enemy side laid bare: defense -0.2 for 2 turns (`anaxa_sublimation`) | costs 115, +5 back | 1.7x all, 2 hits |
 
-Now: no extra move. Later, with counters and follow-ups: **Disclosure** counter, +1 per hit he lands, full at 10, then a free follow-up of the light move's ricochet at half damage and it empties. No back-row or support move.
+Now: no extra move. Later, with counters and follow-ups: **Disclosure** counter, +1 per hit he lands, full at 10, then a free follow-up of the light move's ricochet at half damage; it spends those points and keeps the rest. No back-row or support move.
 
 ## First numbers
 

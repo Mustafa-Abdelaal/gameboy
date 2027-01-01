@@ -93,7 +93,7 @@ Anaxa's real bonus only counts against enemies with five weaknesses. That condit
 - **B. Only the strongest counts.** Safest for balance, but the second helper feels useless.
 - **C. Each one multiplies the last.** 25% and 20% make 50%. Big teams of helpers get out of hand quickly.
 
-**My pick: A.** "Deals more" and "takes more" still multiply each other, as in Star Rail.
+**Answered: A.** "Deals more" and "takes more" still multiply each other, as in Star Rail.
 
 ### How big is it, and what could it break?
 **Small.** No existing fight changes until a hero's data uses it. When we swap the stand-ins, heroes with "defense down" get much stronger: from about +3% to about +25% for the whole squad. So swap a few at a time and run the balance bot. The run's fights get easier for squads with these helpers.
@@ -134,7 +134,7 @@ A **critical hit** is a lucky hit that does more damage. In Star Rail, Bronya's 
 - **B. Only the chance.** Simpler, but Bronya's real ultimate still won't fit.
 - **C. No.** Heroes keep attack up instead. Fights stay easier to predict.
 
-**My pick: A.** With numbers: today critical hits add 5% damage on average (10% of the hits do 50% more). With +20% chance they add 15%.
+**Answered: A.** With numbers: today critical hits add 5% damage on average (10% of the hits do 50% more). With +20% chance they add 15%.
 
 ### How big is it, and what could it break?
 **Small**, and best done by the same helper straight after rule 1, because it touches the same lines. Risk: Dax starts at 35% and 2.2 times, so he gains far more from a crit helper than anyone else. The balance bot ignores critical hits when it picks a move, so it will undervalue these heroes.

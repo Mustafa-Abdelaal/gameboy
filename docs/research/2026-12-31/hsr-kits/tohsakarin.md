@@ -39,7 +39,7 @@ Star Rail calls its one in-between move the **skill**. The **talent** is an alwa
 | Heavy | Jeweled Sword Zelretch | One huge sweep of the jewel sword | -1 / +29 | 1.56x, 1 hit |
 | Ultimate | An Gal Ta Ki Gal Se | Everything she saved at once; squad +1 SP; all enemies defense -0.2 for 3 turns (`rin_exposed`) | costs 115, +5 back | 2.1x + 0.9x all, 1 hit |
 
-Now: no extra move. Later, once counters and follow-ups exist: **Gem Energy** counter, +1 for each skill point the squad spends or earns, full at 7, fires a follow-up of 3 gem hits on all enemies (0.3x each), then empties. No back-row or support move.
+Now: no extra move. Later, once counters and follow-ups exist: **Gem Energy** counter, +1 for each skill point the squad spends or earns, full at 7, fires a follow-up of 3 gem hits on all enemies (0.3x each); it spends those points and keeps the rest. No back-row or support move.
 
 ## First numbers
 
