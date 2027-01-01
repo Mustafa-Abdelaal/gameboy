@@ -118,6 +118,8 @@ never by stopping). Your part:
   `/proc/pressure/memory` is above 10, hand out no new animation or model item until both are quiet again, and go on with light work.
 - Heavy programs (Godot, Blender, films, tests) only through `tools/heavy.sh`. What its exit codes mean (75, 76, 124, 77) is in
   `docs/helper-brief.md`, "Heavy programs", and holds for you too.
+- Helpers run the MAIN folder's copy of that guard, `/mnt/f/Projects/gameboy/tools/heavy.sh`, not the copy in their own work folder
+  (which can be old), so every helper obeys the same newest rules.
 - The queue is the memory: update and commit it at every change. After a crash, `/night` again carries on from it.
 - Nothing you need later stays only in the session's temporary folder.
 
