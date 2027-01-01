@@ -43,6 +43,8 @@ running() { pgrep -af 'Godot_v4|blender\.exe' | grep -v 'heavy\.sh' | grep -vE '
 [ "$1" = --who ] && { running | cut -c1-200; exit 0; }
 plan=0; [ "$1" = --plan ] && { plan=1; shift; }
 here="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+# A work folder on the second disk is reached through the link ~/gameboy-work/<name> and git gives its real path: use the link, or the refusal of the full check and the film route miss it.
+[ "$HOME/gameboy-work/${here##*/}" -ef "$here" ] && here="$HOME/gameboy-work/${here##*/}"
 # The full check (tools/verify.sh, or tools/test.sh with no path) is refused in a helper's work folder. On 31 Dec 2026 one stood in line there
 # for memory that never came free, and nine younger jobs stood still behind it for half an hour. The main folder may still run it.
 # tools/test_parallel.py (the program behind the full test run) and tools/test.sh with the whole tests folder as a path are the same thing.
