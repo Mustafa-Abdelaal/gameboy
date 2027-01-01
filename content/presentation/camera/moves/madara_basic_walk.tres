@@ -157,7 +157,6 @@ follow = &"body"
 
 [resource]
 script = ExtResource("1")
-id = &"madara_basic_walk"
 fps = 30
 fits_tall_targets = true
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7")])

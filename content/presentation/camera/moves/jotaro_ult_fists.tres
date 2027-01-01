@@ -453,7 +453,6 @@ ease = 0
 
 [resource]
 script = ExtResource("1")
-id = &"jotaro_ult_fists"
 fps = 60
 keys = Array[ExtResource("2")]([SubResource("key_0"), SubResource("key_1"), SubResource("key_2"), SubResource("key_3"), SubResource("key_4"), SubResource("key_5"), SubResource("key_6"), SubResource("key_7"), SubResource("key_8"), SubResource("key_9"), SubResource("key_10"), SubResource("key_11"), SubResource("key_12"), SubResource("key_13"), SubResource("key_14"), SubResource("key_15"), SubResource("key_16"), SubResource("key_17"), SubResource("key_18"), SubResource("key_19"), SubResource("key_20"), SubResource("key_21"), SubResource("key_22"), SubResource("key_23"), SubResource("key_24"), SubResource("key_25"), SubResource("key_26"), SubResource("key_27")])
 return_shot = &""

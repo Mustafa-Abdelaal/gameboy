@@ -2,10 +2,9 @@
 
 Sounds are now layered: the sound map (`content/audio/audio.tres`, plus one file per hero in `content/audio/sounds/`) gives each event a main file, extra variants
 (random pick), layers (other entries played together) and per-sound volume, pitch, cooldown, bus and music ducking.
-- `sfx/kenney/`: CC0 Kenney impact, interface and digital sounds (credits in `docs/assets/shared-sounds.md`).
-- `sfx/swoosh/`: whooshes made by `tools/make_swoosh_sounds.py`.
+- `sfx/kenney/`: only four CC0 Kenney punches are left, read by `pipeline/jotaro/make_sounds.py` (credits in `docs/assets/shared-sounds.md`). The other Kenney sounds and `sfx/swoosh/` were set aside on 1 January 2027, in trash/.
 - `music/battle_fight_looped.ogg`, `music/menu_grasslands.ogg`: CC0 OpenGameArt loops (the older generated `*_loop.wav` files are no longer used).
-- The files below are the older generated placeholders; many now serve as the low "body" layer under the new sounds.
+- The files listed under `sfx/` below are the older generated placeholders. Set aside on 1 January 2027, in trash/, except `pistol_reload.wav`.
 
 ## Placeholder audio
 
