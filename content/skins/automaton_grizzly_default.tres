@@ -33,27 +33,21 @@ moments = {
 }
 move_anims = {
 &"automaton_grizzly_basic": [&"imported/Ani_Skill01"],
-&"automaton_grizzly_light": [&"imported/Ani_Skill01"],
 &"automaton_grizzly_heavy": [&"imported/Ani_Skill02"],
-&"automaton_grizzly_special": [&"imported/Ani_Skill03"],
-&"automaton_grizzly_ultimate": [&"imported/Ani_Skill03"]
+&"automaton_grizzly_special": [&"imported/Ani_Skill03"]
 }
 defeat_sound = &"automaton_grizzly_die"
 hurt_sound = &"automaton_grizzly_hurt"
 hurt_heavy_sound = &"automaton_grizzly_hurt_heavy"
 move_swing_sounds = {
 &"automaton_grizzly_basic": &"automaton_grizzly_cast",
-&"automaton_grizzly_light": &"automaton_grizzly_cast",
 &"automaton_grizzly_heavy": &"automaton_grizzly_cast_heavy",
-&"automaton_grizzly_special": &"automaton_grizzly_cast_special",
-&"automaton_grizzly_ultimate": &"automaton_grizzly_cast_special"
+&"automaton_grizzly_special": &"automaton_grizzly_cast_special"
 }
 move_hit_sounds = {
 &"automaton_grizzly_basic": &"automaton_grizzly_hit",
-&"automaton_grizzly_light": &"automaton_grizzly_hit",
 &"automaton_grizzly_heavy": &"automaton_grizzly_hit_heavy",
-&"automaton_grizzly_special": &"automaton_grizzly_hit_heavy",
-&"automaton_grizzly_ultimate": &"automaton_grizzly_hit_heavy"
+&"automaton_grizzly_special": &"automaton_grizzly_hit_heavy"
 }
 appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")

@@ -75,7 +75,8 @@ memory and the disk. `tools/check_content_fast.py` (a content check meant to run
 so don't put it in a brief.
 
 **Folder.** One work folder per helper (`~/gameboy-work/<name>`). A joined folder: `tools/worktree.sh next <name>`. One holding unfinished
-work that is behind main: `git -C ~/gameboy-work/<name> merge main` first (on a conflict, the helper's first job is to solve it).
+work that is behind main: `tools/worktree.sh catchup <name>` first. It takes the newest main into the folder; on a clash it lists the clashing
+files and changes nothing, and only then do you sort it out by hand. Afterwards the folder needs a Godot import before any Godot check.
 
 **Model.** The smallest that gets it right (on 27 December 93% of the money went to Opus, and menus with a finished plan did not need it).
 - Match-a-reference moves, effects and cameras: `implementer-hard` (Opus) from the first run.
