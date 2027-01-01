@@ -210,6 +210,12 @@ func _has_effect(m: MoveData, type: Variant) -> bool:
 	return false
 
 
+## The multiplier of `d` as if it grew from attack: a part that grows from the actor's health or defense counts
+## for what it really does.
+func _attack_multiplier(actor: Combatant, d: DamageEffect) -> float:
+	return d.multiplier * (HealEffect.base_of(d.scale_with, actor, actor) / actor.effective_attack())
+
+
 ## Rough damage a move does against the current enemies (total multiplier, times targets for area moves),
 ## with the actor's "deals more" statuses and each enemy's "takes more". A move on one enemy counts the one that takes most.
 func _move_damage(sim: BattleSim, actor: Combatant, m: MoveData) -> float:
@@ -223,7 +229,7 @@ func _move_damage(sim: BattleSim, actor: Combatant, m: MoveData) -> float:
 	for e in m.effects:
 		if e is DamageEffect:
 			var d: DamageEffect = e
-			total += d.multiplier * (everyone if d.target == EffectData.Target.ALL_ENEMIES else best_one)
+			total += _attack_multiplier(actor, d) * (everyone if d.target == EffectData.Target.ALL_ENEMIES else best_one)
 	return total * actor.effective_attack() * actor.damage_dealt_multiplier()
 
 
@@ -244,7 +250,7 @@ func _pick_target(sim: BattleSim, actor: Combatant, m: MoveData) -> Combatant:
 	var dmg := 0.0
 	for e in m.effects:
 		if e is DamageEffect and e.target == EffectData.Target.PICKED:
-			dmg += e.multiplier
+			dmg += _attack_multiplier(actor, e)
 	dmg *= actor.effective_attack()
 	var dealt := actor.damage_dealt_multiplier()
 	var kill: Combatant = null
