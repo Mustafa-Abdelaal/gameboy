@@ -120,3 +120,24 @@ func test_a_chain_of_one_bone_needs_a_length() -> void:
 	assert_array(data.validate()).is_empty()
 	one["direction"] = &"sideways"
 	assert_int(data.validate().size()).is_equal(1)
+
+
+## Heroes whose scarf, coat, vest, kimono or dress used to stand still: the default skin wears cloth data that fits its model.
+func test_heroes_with_hanging_cloth_wear_data_that_fits_their_model() -> void:
+	for hero in ["joseph", "jotaro", "jiraiya_sage", "shisui", "hashirama", "gintoki", "himeko", "mydei", "jingliu"]:
+		var skin := load("res://content/skins/%s_default.tres" % hero) as SkinData
+		assert_object(skin.skirt_physics).override_failure_message(hero).is_not_null()
+		assert_array(skin.skirt_physics.validate()).is_empty()
+		var model := skin.model_scene.instantiate()
+		var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		assert_array(skin.skirt_physics.missing_bones(skeleton)).is_empty()
+		assert_array(skin.skirt_physics.chains_outside_root(skeleton)).is_empty()
+		model.free()
+
+
+## The scarf is modelled flying straight back, so its own weight has to beat the pull back to the modelled pose.
+func test_josephs_scarf_is_heavier_than_its_pull_back() -> void:
+	var data := load("res://content/presentation/joseph_cloth.tres") as SkirtPhysicsData
+	var scarf := data.chains.filter(func(c: Dictionary) -> bool: return c["root"] == &"muffler02")
+	assert_int(scarf.size()).is_equal(1)
+	assert_float(scarf[0]["gravity"]).is_greater(scarf[0]["stiffness"] * 5.0)
