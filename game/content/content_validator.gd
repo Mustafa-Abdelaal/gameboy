@@ -970,6 +970,9 @@ static func _check_move(s: MoveData, problems: PackedStringArray, checked: Dicti
 		for p in effect.validate():
 			problems.append("%s: %s" % [_label(s), p])
 		_check_status_in_move(s, effect, problems)
+		if effect.get("scale_with") == HealEffect.ScaleWith.CASTER_MAX_HP and effect.get("multiplier") >= 1.0:
+			warnings.append("%s: an effect is %s times the caster's whole max HP, which looks like an attack number left unchanged (guideline)" % [
+					_label(s), effect.get("multiplier")])
 	if s.energy_cost < 0 or s.energy_gain < 0:
 		problems.append("%s: energy cost and gain must not be negative" % _label(s))
 	if s.uses_picked_target() and s.pick == MoveData.Pick.NONE:
@@ -1005,19 +1008,30 @@ static func _check_stats(res: Resource, problems: PackedStringArray) -> void:
 		problems.append("%s: defense must not be negative" % _label(res))
 
 
-static func _total_damage(m: MoveData) -> float:
+## `multiplier` as if it grew from attack, so moves of hero `c` that grow from different stats can be compared
+## (0.1 of 1000 max HP is the same as 0.5 of 200 attack). Base stats only. The target's max HP is not known here: unchanged.
+static func _as_attack_multiplier(multiplier: float, scale_with: HealEffect.ScaleWith, c: CharacterData) -> float:
+	match scale_with:
+		HealEffect.ScaleWith.CASTER_MAX_HP:
+			return multiplier * c.max_hp / maxi(c.attack, 1)
+		HealEffect.ScaleWith.CASTER_DEFENSE:
+			return multiplier * c.defense / maxi(c.attack, 1)
+	return multiplier
+
+
+static func _total_damage(m: MoveData, c: CharacterData) -> float:
 	var total := 0.0
 	for effect in m.effects:
 		if effect is DamageEffect:
-			total += (effect as DamageEffect).multiplier
+			total += _as_attack_multiplier(effect.multiplier, effect.scale_with, c)
 	return total
 
 
-static func _total_healing(m: MoveData) -> float:
+static func _total_healing(m: MoveData, c: CharacterData) -> float:
 	var total := 0.0
 	for effect in m.effects:
 		if effect is HealEffect:
-			total += (effect as HealEffect).multiplier
+			total += _as_attack_multiplier(effect.multiplier, effect.scale_with, c)
 	return total
 
 
@@ -1112,7 +1126,7 @@ static func _check_character(c: CharacterData, problems: PackedStringArray, chec
 	if c.light != null and c.heavy != null:
 		if c.light.skill_point_change != c.heavy.skill_point_change or c.light.energy_gain != c.heavy.energy_gain:
 			warnings.append("%s: Light and Heavy differ in skill point cost or energy gain (guideline)" % _label(c))
-		if not is_equal_approx(_total_damage(c.light), _total_damage(c.heavy)):
+		if not is_equal_approx(_total_damage(c.light, c), _total_damage(c.heavy, c)):
 			warnings.append("%s: Light and Heavy differ in total damage (guideline)" % _label(c))
 	if c.basic != null and c.basic.skill_point_change <= 0:
 		warnings.append("%s: Basic does not earn skill points (guideline)" % _label(c))
@@ -1144,9 +1158,9 @@ static func _check_support_skill(c: CharacterData, problems: PackedStringArray, 
 		if _has_energy_effect_on_self(s):
 			problems.append("%s: support skill gives energy to the supporter, who has none" % _label(c))
 		if c.heavy != null:
-			var heavy_damage := _total_damage(c.heavy)
-			var heavy_healing := _total_healing(c.heavy)
-			if _total_damage(s) > heavy_damage * 1.5 or _total_healing(s) > heavy_healing * 1.5:  # tune-ok
+			var heavy_damage := _total_damage(c.heavy, c)
+			var heavy_healing := _total_healing(c.heavy, c)
+			if _total_damage(s, c) > heavy_damage * 1.5 or _total_healing(s, c) > heavy_healing * 1.5:  # tune-ok
 				warnings.append("%s: triggered support skill is far stronger than its Heavy move (guideline)" % _label(c))
 	else:
 		if has_other or not has_buff:
@@ -1184,9 +1198,9 @@ static func _check_follow_ups(c: CharacterData, problems: PackedStringArray, che
 			problems.append("%s: its move '%s' is of kind %s, not FOLLOW_UP" % [label, move.id, MoveData.Kind.keys()[move.kind]])
 		if move.energy_cost > 0 or move.skill_point_change != 0:
 			problems.append("%s: its move must not cost energy or change skill points" % label)
-		if _total_damage(move) <= 0.0:
+		if _total_damage(move, c) <= 0.0:
 			problems.append("%s: its move does no damage" % label)
-		if c.heavy != null and _total_damage(move) > _total_damage(c.heavy) * 1.5:  # tune-ok
+		if c.heavy != null and _total_damage(move, c) > _total_damage(c.heavy, c) * 1.5:  # tune-ok
 			warnings.append("%s is far stronger than the hero's Heavy move (guideline)" % label)
 
 
