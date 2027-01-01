@@ -1080,7 +1080,9 @@ func _start_phase(boss: Combatant, phase: BossPhase, index: int, events: Array[B
 	started.phase = phase
 	events.append(started)
 	boss.attack = maxi(roundi(boss.attack * phase.attack_mult), 1)
+	var speed_before := boss.effective_speed()
 	boss.speed = maxi(roundi(boss.speed * phase.speed_mult), 1)
+	boss.rescale_wait(speed_before)
 	boss.defense = maxi(roundi(boss.defense * phase.defense_mult), 0)
 	if not phase.moves.is_empty():
 		boss.enemy_entries = phase.moves.duplicate()
