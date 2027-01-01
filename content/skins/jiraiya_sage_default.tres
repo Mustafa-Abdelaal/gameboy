@@ -15,6 +15,12 @@ portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.42, 0.57, 0.18, 0.17)
 display_name = "Jiraiya Sage (Default)"
 effect_style = ExtResource("hit_slam_mud")
+move_hit_sounds = {
+&"jiraiya_sage_basic": &"naruto_last_basic_hit",
+&"jiraiya_sage_light": &"naruto_last_light_hit",
+&"jiraiya_sage_heavy": &"naruto_last_heavy_hit",
+&"jiraiya_sage_ultimate": &"naruto_last_ult_hit"
+}
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"

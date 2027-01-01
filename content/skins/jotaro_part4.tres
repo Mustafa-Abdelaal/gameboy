@@ -65,5 +65,6 @@ moment_voice_sounds = {
 move_hit_sounds = {
 &"jotaro_heavy": &"hit_heavy",
 &"jotaro_basic": &"jotaro_punch_1",
-&"jotaro_light": &"hit_heavy"
+&"jotaro_light": &"hit_heavy",
+&"jotaro_ultimate": &"mydei_ult_hit"
 }

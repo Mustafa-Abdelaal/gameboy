@@ -57,7 +57,8 @@ move_anims = {
 move_hit_sounds = {
 &"saber_light": &"saber_light_hit",
 &"saber_heavy": &"saber_heavy_hit",
-&"saber_ultimate": &"saber_ult_hit"
+&"saber_ultimate": &"saber_ult_hit",
+&"saber_basic": &"saber_light_hit"
 }
 move_voice_sounds = {
 &"saber_basic": &"saber_vo_attack",
