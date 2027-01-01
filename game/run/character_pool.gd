@@ -83,11 +83,7 @@ func to_dict() -> Dictionary:
 	return counts.duplicate()
 
 
-## Restores counts from to_dict(). False when it names a character without a run row.
-func load_dict(data: Dictionary) -> bool:
-	for k in data:
-		if _config.row_for(StringName(str(k))) == null:
-			return false
+## Restores counts from to_dict(). A character without a run row any more is ignored.
+func load_dict(data: Dictionary) -> void:
 	for k in counts:
 		counts[k] = clampi(int(data.get(k, _config.pool_copies)), 0, _config.pool_copies)
-	return true
