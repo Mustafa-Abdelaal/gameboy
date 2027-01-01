@@ -18,6 +18,7 @@ offhand_weapon_scene = ExtResource("katana")
 offhand_weapon_offset = Vector3(0, 0.07, 0.02)
 offhand_weapon_rotation_degrees = Vector3(22, -55, 122)
 effect_style = ExtResource("style")
+recipe_palette = &"violet"
 anim_idle = &"custom/Idle"
 anim_attack = &"custom/Slash"
 anim_hit = &"custom/Hit"

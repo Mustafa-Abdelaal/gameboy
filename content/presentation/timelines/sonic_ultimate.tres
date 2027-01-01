@@ -231,5 +231,6 @@ id = &"sonic_ultimate"
 fps = 100
 contact_frame = 169
 hits_in_turn = true
+weight_recipe = true
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
 cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_takeover"), SubResource("cue_face"), SubResource("cue_sweep"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_impact"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_home"), SubResource("cue_own_0"), SubResource("cue_own_1"), SubResource("cue_own_2"), SubResource("cue_own_3"), SubResource("cue_own_4"), SubResource("cue_own_5"), SubResource("cue_own_6"), SubResource("cue_own_7")])

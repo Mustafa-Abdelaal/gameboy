@@ -24,6 +24,7 @@ offhand_weapon_scene = ExtResource("w_pistol")
 offhand_weapon_offset = Vector3(0, 0.02, 0.083)
 offhand_weapon_rotation_degrees = Vector3(60, 180, -90)
 effect_style = ExtResource("st_melee")
+recipe_palette = &"azure"
 move_effect_styles = {
 &"kiana_light": ExtResource("st_gun"),
 &"kiana_heavy": ExtResource("st_gun"),

@@ -12,6 +12,7 @@
 script = ExtResource("script")
 id = &"hashirama_default"
 display_name = "Hashirama (Default)"
+recipe_palette = &"teal"
 effect_style = ExtResource("hit_slam_mud")
 model_scene = ExtResource("m")
 tint_model = false

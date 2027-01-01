@@ -14,6 +14,7 @@ id = &"jiraiya_sage_default"
 portrait = ExtResource("portrait_tex")
 portrait_face = Rect2(0.42, 0.57, 0.18, 0.17)
 display_name = "Jiraiya Sage (Default)"
+recipe_palette = &"fire"
 effect_style = ExtResource("hit_slam_mud")
 move_hit_sounds = {
 &"jiraiya_sage_basic": &"naruto_last_basic_hit",

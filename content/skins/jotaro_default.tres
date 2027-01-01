@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/jotaro/skins/part3/jotaro_part3_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/jotaro_part3_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/jotaro_part3_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/companions/star_platinum.tres" id="stand"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_heavy.tres" id="tl_heavy"]
@@ -22,6 +23,7 @@ portrait_face = Rect2(0.34, 0.52, 0.24, 0.26)
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Storm_Idle"
+skirt_physics = ExtResource("cloth")
 anim_attack = &"imported/Storm_Basic"
 anim_hit = &"imported/Storm_Hit"
 anim_defeat = &"imported/Shared_mydei_defeat"

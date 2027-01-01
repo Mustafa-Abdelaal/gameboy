@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/shisui/shisui_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/shisui_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/toon/shisui_toon.tres" id="style_toon"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/shisui_ultimate.tres" id="tl_ultimate"]
 [ext_resource type="Texture2D" path="res://assets/icons/skins/shisui_default.png" id="portrait"]
@@ -11,10 +12,12 @@
 script = ExtResource("script")
 id = &"shisui_default"
 display_name = "Shisui (Default)"
+recipe_palette = &"teal"
 effect_style = ExtResource("hit_slash_ember")
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"imported/Idle"
+skirt_physics = ExtResource("cloth")
 anim_attack = &"imported/Basic"
 anim_hit = &"imported/Hit"
 anim_defeat = &"imported/Shared_mydei_defeat"

@@ -8,6 +8,18 @@ chains = Array[Dictionary]([{
 "drag": 0.4, "end": &"hairlnub", "gravity": 0.3, "radius": 0.0132, "root": &"hairl01", "stiffness": 0.4
 }, {
 "drag": 0.4, "end": &"hairrnub", "gravity": 0.3, "radius": 0.0132, "root": &"hairr01", "stiffness": 0.4
+}, {
+"drag": 0.35, "end": &"l frontcloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"l frontcloth bone01", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"l rearcloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"l rearcloth bone02", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"l sidecloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"l sidecloth bone01", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"r frontcloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"r frontcloth bone04", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"r rearcloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"r rearcloth bone03", "stiffness": 0.6
+}, {
+"drag": 0.35, "end": &"r sidecloth bonenub", "gravity": 0.35, "radius": 0.012, "root": &"r sidecloth bone03", "stiffness": 0.6
 }])
 gravity_direction = Vector3(0, -1, 0)
 end_bone_length = 0.05
@@ -15,6 +27,10 @@ end_bone_direction = &"from_parent"
 center = &"character"
 wind = Vector3(0, 0, 0)
 wind_sway_hz = 0
+reference_rate = 60
+max_turn_speed = 900
+travel_share = 0.25
+top_speed = 3
 colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.36, "offset": Vector3(0, 0.0637, 0), "radius": 0.0901
 }, {
@@ -29,4 +45,6 @@ colliders = Array[Dictionary]([{
 "bone": &"RightUpperArm", "height": 0.36, "offset": Vector3(0, 0.148, 0), "radius": 0.0582
 }, {
 "bone": &"Head", "height": 0.257, "offset": Vector3(0, 0.129, 0.0385), "radius": 0.0703
+}, {
+"bone": &"roll", "height": 0.26, "offset": Vector3(0, 0, 0), "radius": 0.13
 }])

@@ -5,6 +5,9 @@ extends Node3D
 ##   --clips=<clip>,<clip>   plays these clips instead of the parts (after them when --parts is given too)  --slow=0.25  the fighter's own clock
 ##   --table=<csv>  writes how far every chain is from its pose without springs, picture by picture
 ##   --breath=0     without the breathing layer (BreathLayer), 0.5 = at half strength
+##   --stills=<folder> --heroes=a,b --shots=idle:2.5,basic:0.4  pictures instead of parts: each hero without and with cloth,
+##     <hero>_<shot>_before.png and _after.png. After "idle:" stand seconds, after a move the share of its clip (0 to 1).
+##     --old=<folder> with <hero>_cloth.tres: "before" wears those older settings instead of none. --skin=<res://> another skin
 ##   --jitter=1     uneven pictures, as in a stuttering live game (only for --table)
 
 const VIEW_SCENE := preload("res://game/battle/combatant_view.tscn")
@@ -42,6 +45,9 @@ func _ready() -> void:
 		var parts := a.trim_prefix("--").split("=", true, 1)
 		_args[parts[0]] = parts[1] if parts.size() > 1 else "1"
 	seed(1)
+	if _args.has("stills"):
+		_take_stills()
+		return
 	var hero := load("res://content/characters/%s.tres" % _args["hero"]) as CharacterData
 	if _args.has("cloth"):
 		hero.default_skin.skirt_physics = ResourceLoader.load(_args["cloth"], "", ResourceLoader.CACHE_MODE_IGNORE)
@@ -76,6 +82,43 @@ func _ready() -> void:
 	for i in int(settle_seconds * Engine.physics_ticks_per_second):
 		_view.tick(1.0 / Engine.physics_ticks_per_second)
 	_begin()
+
+
+func _take_stills() -> void:
+	%Part.visible = false
+	for id in String(_args["heroes"]).split(","):
+		var hero := load("res://content/characters/%s.tres" % id) as CharacterData
+		var skin := (load(_args["skin"]) if _args.has("skin") else hero.default_skin) as SkinData
+		hero.default_skin = skin
+		var now := skin.skirt_physics
+		var old_file := "%s/%s_cloth.tres" % [_args.get("old", ""), id]
+		var old: SkirtPhysicsData = load(old_file) if FileAccess.file_exists(old_file) else null
+		for state: String in ["before", "after"]:
+			skin.skirt_physics = old if state == "before" else now
+			for shot in String(_args.get("shots", "idle:2.5,basic:0.4")).split(","):
+				var what := shot.split(":")
+				_view = VIEW_SCENE.instantiate()
+				_view.auto_tick = false
+				add_child(_view)
+				_view.setup(Combatant.from_character(hero, 0), battle)
+				_view.place(Vector3.ZERO, Vector3.BACK)
+				await get_tree().process_frame
+				var seconds := float(what[1])
+				for i in int(settle_seconds * Engine.physics_ticks_per_second):
+					_view.tick(1.0 / Engine.physics_ticks_per_second)
+				if what[0] != "idle":
+					var clip: StringName = skin.move_anims[StringName("%s_%s" % [id, what[0]])][0]
+					_view.play_now(clip)
+					seconds *= _view._anim.get_animation(clip).length
+				for i in int(seconds * Engine.physics_ticks_per_second):
+					_view.tick(1.0 / Engine.physics_ticks_per_second)
+				for i in 3:
+					await RenderingServer.frame_post_draw
+				var file := "%s/%s_%s_%s.png" % [_args["stills"], id, what[0], state]
+				print("cloth_bench: still %s error %d" % [file, get_viewport().get_texture().get_image().save_png(file)])
+				_view.free()
+	print("cloth_bench: RESULT ok")
+	get_tree().quit()
 
 
 func _add_part(part: String) -> void:

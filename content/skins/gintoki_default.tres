@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/gintoki/gintoki_model.tscn" id="m"]
+[ext_resource type="Resource" path="res://content/presentation/gintoki_cloth.tres" id="cloth"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_ultimate.tres" id="tl_ultimate"]
@@ -21,6 +22,7 @@ portrait_face = Rect2(0.3, 0.6, 0.4, 0.36)
 model_scene = ExtResource("m")
 tint_model = false
 anim_idle = &"custom/Gintoki_Idle"
+skirt_physics = ExtResource("cloth")
 anim_attack = &"custom/Gintoki_Basic_OneCut"
 anim_hit = &"imported/HSR_Hit_Light"
 anim_ultimate = &"imported/HSR_Two_CrossCut"

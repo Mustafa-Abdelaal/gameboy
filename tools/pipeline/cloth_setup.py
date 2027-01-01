@@ -12,6 +12,8 @@ first bone, shared settings, body colliders) and the bone names of assets/charac
   3. Links the resource as skirt_physics in content/skins/<id>_default.tres (skipped with --no-skin or if set).
 A group with its own "length" (metres, how far the cloth reaches past the last bone) and "direction" (the way it hangs
 from that bone: from_parent, +x, -x, ...) may hold single loose bones too, like the panels of a sleeve.
+"collide": false in a group: the body shapes do not push it. "shared" may also hold reference_rate, max_turn_speed, travel_share
+and top_speed (what they do: game/content_types/skirt_physics_data.gd).
 A chain is the first bone plus its children named with the next number (_00_ -> _01_ -> ...). Safe to re-run.
 Stdlib only.
 """
@@ -80,6 +82,8 @@ def write_tres(path, shared, chains, colliders):
     rows = []
     for c in chains:
         own = ('"direction": &"%s", ' % c["direction"] if c.get("direction") else "", '"length": %g, ' % c["length"] if c.get("length") else "")
+        if c.get("collide") is False:
+            own = ('"collide": false, ' + own[0], own[1])
         rows.append('{\n%s"drag": %g, "end": &"%s", "gravity": %g, %s"radius": %g, "root": &"%s", "stiffness": %g\n}'
                     % (own[0], c["drag"], c["end"], c["gravity"], own[1], c["radius"], c["root"], c["stiffness"]))
     lines.append("chains = Array[Dictionary]([%s])" % ", ".join(rows))
@@ -89,14 +93,17 @@ def write_tres(path, shared, chains, colliders):
     lines.append('center = &"%s"' % shared.get("center", "character"))
     lines.append("wind = " + vec(shared.get("wind", [0, 0, 0])))
     lines.append("wind_sway_hz = %g" % shared.get("wind_sway_hz", 0.0))
+    for key in ("reference_rate", "max_turn_speed", "travel_share", "top_speed"):  # only when cloth.json names them
+        if key in shared:
+            lines.append("%s = %g" % (key, shared[key]))
     rows = ['{\n"bone": &"%s", "height": %g, "offset": %s, "radius": %g\n}' % (c["bone"], c["height"], vec(c["offset"]), c["radius"])
             for c in colliders]
     lines.append("colliders = Array[Dictionary]([%s])" % ", ".join(rows))
     open(path, "w").write("\n".join(lines) + "\n")
 
 
-def link_skin(cid, res_path):
-    skin = os.path.join(ROOT, "content/skins/%s_default.tres" % cid)
+def link_skin(skin_id, res_path):
+    skin = os.path.join(ROOT, "content/skins/%s.tres" % skin_id)
     if not os.path.exists(skin):
         print("cloth_setup: no skin file %s; add skirt_physics = <the resource> by hand" % skin)
         return
@@ -115,8 +122,12 @@ def main():
     ap.add_argument("id")
     ap.add_argument("--bones")
     ap.add_argument("--no-skin", action="store_true")
+    ap.add_argument("--variant", help="another model of the same hero: reads cloth_<variant>.json (its 'skin' names the skin file), writes <id>_<variant>_cloth.tres")
     a = ap.parse_args()
-    cfg = json.load(open(os.path.join(ROOT, "pipeline", a.id, "cloth.json")))
+    part = "_" + a.variant if a.variant else ""
+    if a.variant and not a.bones:
+        sys.exit("cloth_setup: --variant needs --bones, the hero's own model has other bones")
+    cfg = json.load(open(os.path.join(ROOT, "pipeline", a.id, "cloth%s.json" % part)))
     bones = bone_data(a.id, a.bones)
     names = [b["name"] for b in bones]
     parents = {b["name"]: b.get("parent", "") for b in bones}
@@ -135,7 +146,7 @@ def main():
             seen.update(chain)
             chains.append({"root": chain[0], "end": chain[-1], "stiffness": g["stiffness"], "drag": g["drag"],
                            "gravity": g["gravity"], "radius": g["radius"], "bones": chain,
-                           "length": g.get("length"), "direction": g.get("direction")})
+                           "length": g.get("length"), "direction": g.get("direction"), "collide": g.get("collide")})
             found += 1
         print("cloth_setup: group %s: %d chains" % (g["name"], found))
         if found == 0:
@@ -153,7 +164,7 @@ def main():
             colliders.append(c)
         else:
             print("cloth_setup: collider bone %s is not in the model, skipped" % c["bone"])
-    res_rel = "content/presentation/%s_cloth.tres" % a.id
+    res_rel = "content/presentation/%s%s_cloth.tres" % (a.id, part)
     write_tres(os.path.join(ROOT, res_rel), cfg.get("shared", {}), chains, colliders)
     print("cloth_setup: wrote %s (%d chains, %d colliders)" % (res_rel, len(chains), len(colliders)))
     mpath = os.path.join(ROOT, "pipeline", a.id, "manifest.json")
@@ -161,7 +172,7 @@ def main():
     # "exclude_prefixes" in cloth.json wins; without it, exactly the bones of the chains found are excluded
     # (their full names work as prefixes), so single loose bones that cannot be sprung stay keyed.
     exclude = cfg["exclude_prefixes"] if "exclude_prefixes" in cfg else [b for c in chains for b in c["bones"]]
-    if m.get("exclude_bones") != exclude:
+    if not a.variant and m.get("exclude_bones") != exclude:
         m["exclude_bones"] = exclude
         json.dump(m, open(mpath, "w"), indent=2)
         open(mpath, "a").write("\n")
@@ -170,7 +181,7 @@ def main():
               % (a.id, a.id, ",".join(exclude)))
         print("  (or each clip's 'redo' line in pipeline/%s/clips.json with --exclude-bones added)" % a.id)
     if not a.no_skin:
-        link_skin(a.id, "res://" + res_rel)
+        link_skin(cfg.get("skin", a.id + "_default"), "res://" + res_rel)
 
 
 if __name__ == "__main__":

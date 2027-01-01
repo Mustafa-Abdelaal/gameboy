@@ -21,10 +21,13 @@ func _run(difficulty := &"short", seed_value := 7) -> RunState:
 	return RunState.new(config, registry.balance(), [], [], difficulty, seed_value)
 
 
-## A run standing in an open node. Its settings are a copy, so a test may change them.
-func _open_run() -> RunState:
-	var run := _run()
+## A run standing in an open node. Its settings are a copy, so a test may change them. The run length's extra
+## growth table is empty, so a test sees one rule at a time; `growth` puts a table in.
+func _open_run(growth: Array[EnemyGrowthRow] = [], difficulty := &"short") -> RunState:
+	var run := _run(difficulty)
 	run.config = config.duplicate()
+	run.difficulty = run.difficulty.duplicate()
+	run.difficulty.enemy_growth = growth
 	run.choose_node(run.available_nodes()[0].id)
 	return run
 
@@ -158,6 +161,109 @@ func test_a_late_enemy_appears_once_its_layer_is_reached() -> void:
 		return ids.keys()
 	assert_array(seen.call(1)).contains_exactly_in_any_order([&"early"])
 	assert_array(seen.call(2)).contains_exactly_in_any_order([&"early", &"late"])
+
+
+# --- the growth table of a run length -----------------------------------------------------
+
+func _row(from_stop: int, hp: float, attack: float, boss_hp := 1.0, boss_attack := 1.0) -> EnemyGrowthRow:
+	var row := EnemyGrowthRow.new()
+	row.from_stop = from_stop
+	row.hp_mult = hp
+	row.attack_mult = attack
+	row.boss_hp_mult = boss_hp
+	row.boss_attack_mult = boss_attack
+	return row
+
+
+## The first enemy of a fight, always the same kind of enemy for the same run: the dice and the pool are fixed.
+func _first_enemy(run: RunState, kind: RunNode.Kind, layer: int) -> Combatant:
+	var only := EndlessPoolRow.new()
+	only.enemy = config.pool[0].enemy
+	only.first_wave = 1
+	only.weight = 1.0
+	run.config.pool = [only] as Array[EndlessPoolRow]
+	return _fight(run, kind, layer).enemies[0]
+
+
+func test_a_growth_row_counts_from_its_stop_until_the_next_one() -> void:
+	var rows: Array[EnemyGrowthRow] = [_row(1, 1.0, 1.0), _row(3, 2.0, 1.0), _row(5, 4.0, 1.0)]
+	var run := _open_run(rows)
+	var found: Array[float] = []
+	for stop in range(1, 8):
+		found.append(run.difficulty.growth_row(stop).hp_mult)
+	assert_array(found).is_equal([1.0, 1.0, 2.0, 2.0, 4.0, 4.0, 4.0])
+	run.difficulty.enemy_growth = []
+	assert_object(run.difficulty.growth_row(1)).is_null()
+
+
+func test_the_growth_table_changes_the_enemies_of_a_fight() -> void:
+	for kind in [RunNode.Kind.EASY_FIGHT, RunNode.Kind.HARD_FIGHT]:
+		var run := _open_run()
+		run.config.hp_growth = 1.0
+		run.config.attack_growth = 1.0
+		run.config.hard_hp_mult = 2.0
+		run.config.hard_attack_mult = 2.0
+		var plain := _first_enemy(run, kind, 2)
+		run.difficulty.enemy_growth = [_row(1, 1.0, 1.0), _row(3, 3.0, 2.0, 50.0, 50.0)] as Array[EnemyGrowthRow]
+		var early := _first_enemy(run, kind, 1)
+		var late := _first_enemy(run, kind, 2)
+		assert_int(early.max_hp).is_equal(plain.max_hp)
+		assert_int(early.attack).is_equal(plain.attack)
+		assert_int(late.max_hp).is_equal(plain.max_hp * 3)
+		assert_int(late.hp).is_equal(late.max_hp)
+		assert_int(late.attack).is_equal(plain.attack * 2)
+
+
+func test_the_boss_grows_by_its_own_numbers_and_its_helpers_like_the_rest() -> void:
+	var run := _open_run()
+	run.config.hp_growth = 1.0
+	run.config.attack_growth = 1.0
+	run.config.boss_hp_mult = 2.0
+	run.config.boss_attack_mult = 2.0
+	run.config.boss_escorts = 1
+	run.difficulty.enemy_growth = [_row(1, 3.0, 4.0, 5.0, 6.0)] as Array[EnemyGrowthRow]
+	var sim := _fight(run, RunNode.Kind.BOSS, 0)
+	var escort: EnemyData = sim.enemies[1].data
+	assert_int(sim.enemies[0].max_hp).is_equal(run.boss.max_hp * 2 * 5)
+	assert_int(sim.enemies[0].attack).is_equal(run.boss.attack * 2 * 6)
+	assert_int(sim.enemies[1].max_hp).is_equal(escort.max_hp * 3)
+	assert_int(sim.enemies[1].attack).is_equal(escort.attack * 4)
+	var called := Combatant.from_enemy(F.enemy(&"called", 100, 10), 0, 99)
+	sim.summon_scaler.call(called)
+	assert_int(called.max_hp).is_equal(300)
+	assert_int(called.attack).is_equal(40)
+
+
+func test_in_every_run_length_stop_one_is_as_written_and_later_stops_are_stronger() -> void:
+	for d in config.difficulties:
+		var last := RunMap.expected_stops(config, d.node_count) - 1
+		for kind in [RunNode.Kind.EASY_FIGHT, RunNode.Kind.HARD_FIGHT]:
+			var run := _open_run(d.enemy_growth, d.id)
+			var hard: bool = kind == RunNode.Kind.HARD_FIGHT
+			var before := _first_enemy(run, kind, 0)
+			_assert_scaled(run, before, 0, config.hard_hp_mult if hard else 1.0, config.hard_attack_mult if hard else 1.0)
+			for layer in range(1, last):
+				var unit := _first_enemy(run, kind, layer)
+				assert_object(unit.data).is_same(before.data)
+				assert_int(unit.max_hp).is_greater(before.max_hp)
+				assert_int(unit.attack).is_greater(before.attack)
+				before = unit
+
+
+## The table is never written to the save: a run saved before the table existed loads and meets it at its next fight.
+func test_a_loaded_run_uses_the_growth_table_of_its_length() -> void:
+	var run := _run(&"normal")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(run.to_dict()))
+	assert_bool(saved.has("enemy_growth")).is_false()
+	var loaded := RunState.from_dict(saved, registry)
+	assert_object(loaded).is_not_null()
+	assert_array(loaded.difficulty.enemy_growth).is_not_empty()
+	run.choose_node(run.available_nodes()[0].id)
+	loaded.choose_node(loaded.available_nodes()[0].id)
+	var stats := func(u: Combatant) -> String: return "%s %d %d" % [u.data.id, u.max_hp, u.attack]
+	var late := 7
+	assert_array(_all_enemies(_fight(loaded, RunNode.Kind.HARD_FIGHT, late)).map(stats)) \
+			.is_equal(_all_enemies(_fight(run, RunNode.Kind.HARD_FIGHT, late)).map(stats))
 
 
 # --- how many enemies --------------------------------------------------------------------
