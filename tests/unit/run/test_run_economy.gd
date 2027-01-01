@@ -311,18 +311,18 @@ func test_boost_stays_after_a_fight_starts_and_stack_to_the_cap() -> void:
 
 # --- selling ---
 
-func test_selling_pays_price_times_base_copies_and_does_not_refill_the_pool() -> void:
+func test_selling_pays_price_times_base_copies_and_puts_them_back_in_the_pool() -> void:
 	var run := _run()
 	var id := &"kiana"
 	var hero := OwnedHero.make(_char(id), 3)
 	run.team.add_to_bench(hero)
-	var pool_before := run.pool.count(id)
+	run.pool.counts[str(id)] = 0
 	var gold := run.gold
 	assert_int(run.sell_value(hero)).is_equal(config.row_for(id).price * config.merge_copies * config.merge_copies)
 	assert_bool(run.sell_hero(RunTeam.Place.BENCH, 0)).is_true()
 	assert_int(run.gold).is_equal(gold + config.row_for(id).price * 9)
 	assert_object(run.team.bench.slots[0]).is_null()
-	assert_int(run.pool.count(id)).is_equal(pool_before)
+	assert_int(run.pool.count(id)).is_equal(config.merge_copies * config.merge_copies)
 
 
 func test_the_share_a_sale_pays_back_is_data() -> void:

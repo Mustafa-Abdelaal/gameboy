@@ -8,7 +8,7 @@ extends RefCounted
 ##   shop.offers -> Array[CharacterData]  null = empty slot (bought, or the pool ran dry)
 ##   shop.take(slot) -> CharacterData   empties that slot and returns what was there
 ##   (RunState.finish_node also redraws the offers for free after every node; the paid refresh is optional.)
-##   shop.all_taken() -> bool           every slot empty: the shop refreshes by itself, free
+##   shop.all_taken() -> bool           every slot empty (RunState.buy_offer then refreshes free, a limited number of times a stop)
 
 var offers: Array[CharacterData] = []
 var _config: RunConfig

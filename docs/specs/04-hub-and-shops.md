@@ -29,7 +29,7 @@ Between fights you stand in a **hub**. At the top is the node map, where you pic
 1. It always exists. You can open it in the hub at any time between nodes.
 2. It shows **5 random offers** drawn from the pool. Each offer is one copy of one character. Higher-rarity characters show up less often (weights in `content/run/`).
 3. Buying an offer moves one copy from the pool to your bench and empties that offer slot.
-4. **Refresh**: the shop gets 5 new offers for free after every node, and also when you buy all 5. An extra refresh in between is optional and costs 1 gold.
+4. **Refresh**: the shop gets 5 new offers for free after every node, and also the first time at a stop that you buy all 5 (`free_refreshes_per_stop` in `content/run/run.tres`; after that the slots stay empty until you pay or finish a node). An extra refresh in between is optional and costs 1 gold.
 5. A bought copy needs a free bench slot. With a full bench you cannot buy.
 
 ## Merging
@@ -37,7 +37,7 @@ Between fights you stand in a **hub**. At the top is the node map, where you pic
 1. Three copies of the same character at the same rank (on the bench or the board, any mix) merge into one copy of the next rank. It happens automatically the moment you own the third copy.
 2. Rank 4 is the top. It needs 27 copies in total (3 x 3 x 3), which is exactly the pool size, so it is possible but takes the whole pool.
 3. Each rank adds a stat bonus. The numbers live in content, same place as today's star bonus.
-4. Merged-away copies do not go back to the pool.
+4. Merged-away copies do not go back to the pool; selling the merged hero returns all the copies in it.
 
 ## Stats in run mode
 
@@ -62,9 +62,9 @@ The old shop node goes away, because the character shop is always open.
 
 ## Decided (owner, 2026-12-12)
 
-1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies do not return to the pool. You cannot sell your last character. How (built 2026-12-31): drop the character on the Shop button (or on Sell), press Backspace or the gamepad's X while it is highlighted, or pick it and press Sell; a window then asks "Sell ... for N gold?" with the highlight on Keep. The share of the price that comes back is `sell_share` in `content/run/run.tres` (1 = all of it).
+1. **Selling is allowed.** A character on the bench or board sells for what it cost to buy; a merged one sells for price x the base copies in it (rank 2 = 3 copies, rank 3 = 9, rank 4 = 27). Sold copies go back to the pool (changed 2027-01-01 to stop the free shop refresh). You cannot sell your last character. How (built 2026-12-31): drop the character on the Shop button (or on Sell), press Backspace or the gamepad's X while it is highlighted, or pick it and press Sell; a window then asks "Sell ... for N gold?" with the highlight on Keep. The share of the price that comes back is `sell_share` in `content/run/run.tres` (1 = all of it).
 2. **The rarity boost is permanent** for the rest of the run (each reward node adds an amount, up to a cap, both in `content/run/`); it is not cleared when a fight starts. **The item shop is not permanent**: it exists only at the reward nodes marked with it, only while you stand in that node, with fresh offers each visit. The character shop modal has no item tab any more.
-3. Merged-away copies do **not** return to the pool.
+3. Merged-away copies do **not** return to the pool until the hero holding them is sold.
 4. A bench character can swap with a character in a full board slot.
 
 ## Player level and team limit (owner, 31 December 2026)
