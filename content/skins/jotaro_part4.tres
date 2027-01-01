@@ -9,7 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_basic.tres" id="tl_basic"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/jotaro_ultimate.tres" id="tl_ultimate"]
-[ext_resource type="Texture2D" path="res://assets/icons/jotaro.png" id="portrait_tex"]
+[ext_resource type="Texture2D" path="res://assets/icons/skins/jotaro_part4.png" id="portrait_tex"]
 [ext_resource type="Resource" path="res://content/presentation/jotaro_ultimate_takeover.tres" id="takeover"]
 
 [resource]

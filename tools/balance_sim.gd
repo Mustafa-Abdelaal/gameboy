@@ -22,7 +22,7 @@ var _front_ults := 0  # front-row ultimates fired, over all runs
 var _back_ults := 0  # back-row ultimates fired, over all runs
 var _smart := true
 var _weapons := true  # --weapons=off: the bot ignores weapons (they still drop)
-var _balance: BalanceConfig
+static var _balance: BalanceConfig
 var _buff_wait := {}  # hero Combatant -> own turns left before it may buff again
 const HEAL_BELOW := 0.5  # bot logic: heal an ally under this HP share
 const BUFF_COOLDOWN := 3  # bot logic: own turns between support/buff casts
@@ -212,28 +212,32 @@ func _has_effect(m: MoveData, type: Variant) -> bool:
 
 ## The multiplier of `d` as if it grew from attack: a part that grows from the actor's health or defense counts
 ## for what it really does.
-func _attack_multiplier(actor: Combatant, d: DamageEffect) -> float:
+static func _attack_multiplier(actor: Combatant, d: DamageEffect) -> float:
 	return d.multiplier * (HealEffect.base_of(d.scale_with, actor, actor) / actor.effective_attack())
 
 
 ## Rough damage a move does against the current enemies (total multiplier, times targets for area moves),
-## with the actor's "deals more" statuses and each enemy's "takes more". A move on one enemy counts the one that takes most.
-func _move_damage(sim: BattleSim, actor: Combatant, m: MoveData) -> float:
+## with the actor's "deals more" statuses and each enemy's "takes more". A move on one enemy counts the one _pick_target() aims it at.
+static func _move_damage(sim: BattleSim, actor: Combatant, m: MoveData) -> float:
 	var total := 0.0
 	var everyone := 0.0
-	var best_one := 0.0
+	var one := 0.0
 	for enemy in sim.living(sim.opponents_of(actor)):
 		var taken := enemy.damage_taken_multiplier()
 		everyone += taken
-		best_one = maxf(best_one, taken)
+		one = maxf(one, taken)
+	if m.pick == MoveData.Pick.OPPONENT:
+		var aimed := _pick_target(sim, actor, m)
+		if aimed != null:
+			one = aimed.damage_taken_multiplier()
 	for e in m.effects:
 		if e is DamageEffect:
 			var d: DamageEffect = e
-			total += _attack_multiplier(actor, d) * (everyone if d.target == EffectData.Target.ALL_ENEMIES else best_one)
+			total += _attack_multiplier(actor, d) * (everyone if d.target == EffectData.Target.ALL_ENEMIES else one)
 	return total * actor.effective_attack() * actor.damage_dealt_multiplier()
 
 
-func _lowest_hp_ally(sim: BattleSim, actor: Combatant) -> Combatant:
+static func _lowest_hp_ally(sim: BattleSim, actor: Combatant) -> Combatant:
 	var best: Combatant = null
 	for u in sim.living(sim.allies_of(actor)):
 		if best == null or float(u.hp) / u.max_hp < float(best.hp) / best.max_hp:
@@ -243,7 +247,7 @@ func _lowest_hp_ally(sim: BattleSim, actor: Combatant) -> Combatant:
 
 ## Opponent: the lowest-HP enemy this move can kill, else the most dangerous (highest attack).
 ## Ally: the lowest HP share.
-func _pick_target(sim: BattleSim, actor: Combatant, m: MoveData) -> Combatant:
+static func _pick_target(sim: BattleSim, actor: Combatant, m: MoveData) -> Combatant:
 	var targets := sim.valid_targets_for(actor, m)
 	if m.pick == MoveData.Pick.ALLY:
 		return _lowest_hp_ally(sim, actor)

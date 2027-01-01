@@ -60,6 +60,9 @@ var support_skill: MoveData
 ## Heroes: the attacks they make by themselves, and the points each has now (same index). BattleSim manages the points.
 var follow_ups: Array[FollowUpAttack] = []
 var follow_up_points: Array[int] = []
+## Heroes: their own counter (null = none; also in the support zone) and its points now. BattleSim manages the points.
+var counter: HeroCounter
+var counter_points: int = 0
 ## Supporters with a charging skill: the bar. Starts at 0 each fight, kept between waves.
 var charge: int = 0
 ## Support buffs on this unit, as shares of the base stat (set by BattleSim, see SupportBuff).
@@ -122,6 +125,8 @@ static func from_character(c: CharacterData, slot_index: int, back_row := false)
 	unit.support_skill = c.support_skill
 	unit.follow_ups = c.follow_ups
 	unit.reset_follow_up_points()
+	unit.counter = c.counter
+	unit.counter_points = c.counter.points_start if c.counter != null else 0
 	return unit
 
 
@@ -137,6 +142,8 @@ static func from_supporter(c: CharacterData, slot_index: int) -> Combatant:
 	var unit := Combatant.from_character(c, slot_index)
 	unit.key = "support_%d_%s" % [slot_index, c.id]
 	unit.in_support = true
+	unit.counter = null  # supporters collect no points
+	unit.counter_points = 0
 	return unit
 
 
@@ -222,15 +229,25 @@ func turn_moves() -> Array[MoveData]:
 	return moves.filter(func(m: MoveData) -> bool: return m.kind != MoveData.Kind.ULTIMATE)
 
 
+## True when the unit holds the counter points this move needs (most moves need none).
+func can_pay_counter(move: MoveData) -> bool:
+	return counter_points >= move.counter_cost
+
+
 ## What the computer plays on this hero's turn in the back row: light and heavy in turn, light first. While one
-## of them is locked it is the other, and while both are, the basic.
+## of them is locked or needs more counter points than the hero has, it is the other, and while both are, the basic.
 func back_row_move() -> MoveData:
-	var light := move_of_kind(MoveData.Kind.LIGHT)
-	var heavy := move_of_kind(MoveData.Kind.HEAVY)
+	var light := _payable(move_of_kind(MoveData.Kind.LIGHT))
+	var heavy := _payable(move_of_kind(MoveData.Kind.HEAVY))
 	var wanted := heavy if back_row_heavy_next else light
 	if wanted == null:
 		wanted = light if back_row_heavy_next else heavy
 	return wanted if wanted != null else move_of_kind(MoveData.Kind.BASIC)
+
+
+## The move, or null when there is none or its counter points are missing.
+func _payable(move: MoveData) -> MoveData:
+	return move if move != null and can_pay_counter(move) else null
 
 
 func entry_for(move: MoveData) -> EnemyMoveEntry:

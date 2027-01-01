@@ -31,7 +31,8 @@ Files point at each other by path, so one move file can be used by several chara
 2. Fill in `id`, `display_name`, `description`, `kind` (BASIC, LIGHT, HEAVY, ULTIMATE, SUPPORT
    or SIGNATURE, the extra move a weapon gives; ASSIST is retired) and `pick` (what the player chooses: NONE, OPPONENT or ALLY).
 3. Costs: `skill_point_change` (positive gives the party's shared points, negative spends them),
-   `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
+   `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only),
+   `counter_cost` and `empties_counter` (see "Give a hero its own counter" below).
 4. Add at least one effect to `effects`. Effects can be stored inside the move file. `DamageEffect`
    (`multiplier` of the caster's attack, split over `hits` or `hit_weights`) and `HealEffect` are the common ones
    (both can grow from another stat, see "Choose what a number grows from" below); the others are
@@ -53,6 +54,25 @@ that `multiplier` counts. The file saves the number; leave it out for attack.
   0.083 of health = 99.6. To convert: old multiplier x attack / the new stat. The content check warns at 1 or more of max HP.
 - What raises the stat raises the number: a defense buff makes damage that grows from defense bigger, an attack buff does not.
 - Health means the maximum, not what is left.
+
+## Give a hero its own counter
+A counter is a pile of points only that hero has: things that happen fill it, and some of the hero's moves spend it. In the hero's
+file, set `counter` to a new `HeroCounter`: `id`, `display_name`, `description`, `points_start` and `triggers`. Each trigger is a
+`KitTrigger`: `event` (what happens, the list is in `game/content_types/kit_trigger.gd`), `by` (SELF, TEAMMATE or ANY_HERO) and `points`.
+
+| On a move | What it does |
+|---|---|
+| `counter_cost` = 0 | needs no points (the normal choice) |
+| `counter_cost` = 3 | can't be used below 3 points, and takes 3 |
+| `empties_counter` = true | takes every point held. With `counter_cost` 0 it also works at 0 points; with 3 it needs at least 3 |
+
+- There is no upper limit, and no field for one. Points start again each fight, stay between waves, and go back to `points_start` on defeat.
+- The cost is paid before the move's effects, and what the move itself earns comes after it: a move that empties the counter keeps its own new point.
+- An ultimate may run on points alone: `energy_cost` = 0 and `counter_cost` above 0. It must not earn that many back itself, or it
+  can be used again and again in one turn (the content check warns).
+- A back-row hero collects too. When it lacks the points for light or heavy it plays the other one, else its basic.
+- The content check refuses a cost on a basic, a support skill, a follow-up attack, an enemy's move, and any move of a hero without a counter.
+- Not there yet: damage that grows with the points held, and the number on the battle screen.
 
 ## Add a status that changes a stat
 A status is a timed effect on one fighter. New `StatChangeEffect` in `content/statuses/` (`id`, `display_name`, `pop_text`,
