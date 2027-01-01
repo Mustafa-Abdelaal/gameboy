@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/silvermane_soldier/silvermane_soldier_model.tscn" id="m"]
+[ext_resource type="Texture2D" path="res://assets/icons/enemies/silvermane_soldier.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -40,3 +41,4 @@ move_hit_sounds = {
 &"silvermane_soldier_special": &"m2_hit_rend",
 &"silvermane_soldier_ultimate": &"m2_hit_rend"
 }
+portrait = ExtResource("portrait_tex")

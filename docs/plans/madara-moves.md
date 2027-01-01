@@ -233,3 +233,23 @@ sways even while he only talks, the hands rise into a sign without stopping, and
 | Heavy hit | 0-1.3 | folds, then waits at the bottom (0.33-0.72); every part arrives together | the fold goes on sinking a little, head and arms arrive later, and he rises in a wave from the hips |
 | Defeat | 0-2.2 | knee, trunk and head stop at 2.0 together | trunk before head, last breaths in the held pose |
 | Victory | 0-2.6 | still from 1.67 to the end, fan still for 1.3 s | the look over the shoulder settles slowly, and he keeps breathing to the last picture |
+
+## Rules this kit needs
+
+**None is missing.** Every move and passive works with rules the game has today, so no stand-in is needed. A **battle rule** is something the fight code knows how to do, and a **passive** is an effect that works by itself, without anyone picking it. Numbers stay in `content/moves/`. The counts across all heroes are in `docs/plans/rules-new-kits-need.md`. Line numbers below are in `game/`, read on 31 December.
+
+| Move or passive | What it does | Rule it needs | In the game today? | Stand-in |
+|---|---|---|---|---|
+| Basic, Gunbai Strike | One hit on one enemy, earns a skill point (the team's shared pool that pays for moves) | Damage, skill points, energy (his own bar for the ultimate) | Yes: `content_types/damage_effect.gd:19`, `combat/battle_sim.gd:660` and `:664` | Not needed |
+| Light, Great Fire Annihilation | Four hits on every enemy, the last biggest | Hit every enemy; uneven hit sizes | Yes: `combat/battle_sim.gd:633`, `content_types/damage_effect.gd:10` | Not needed |
+| Heavy, Susanoo: Four-Armed Blade Sweep | Four hits on one enemy | Same as above, one target | Yes: `content_types/damage_effect.gd:10` and `:19` | Not needed |
+| Ultimate, Tengai Shinsei | Two hits on every enemy, needs energy | Ultimate paid with energy; hit every enemy | Yes: `combat/battle_sim.gd:321` and `:633` | Not needed |
+| Assist, Uchiha Return (his move while he waits in the back row) | A quick fan swipe on one enemy, on its own turn | Back-row turn that plays itself | Yes: `combat/battle_sim.gd:565` | Not needed |
+| Support, Ghost of the Uchiha (passive, from the support slot) | The squad's attack is higher for the whole fight | Permanent team buff | Yes: `combat/battle_sim.gd:685`, `content_types/support_buff_effect.gd:1` | Not needed |
+| Signature, "Limbo: Border Jail" (extra move while holding his war fan in a run) | Three hits on one enemy for 2 skill points | Weapon gives an extra move; several hits | Yes: `run/run_state.gd:674` | Not needed |
+| War fan's normal effect (passive) | Attack up for a sword hero who holds it | A status (timed effect) that is on from the start of the fight | Yes: `run/run_state.gd:672`, `combat/battle_sim.gd:155` | Not needed |
+
+- The see-through copy of Madara planned for Limbo (queue row MC14) is only a picture inside the move. It takes no turns, so it is not the "Summon" rule.
+- Queue row MC14 also needs a small code change so practice mode can play a signature move. That is not a battle rule.
+- The name "Limbo: Border Jail" is not in the main folder yet (`content/moves/madara_signature.tres` still says "Great Fire Annihilation"); the rename waits on `work/helper-10`.
+

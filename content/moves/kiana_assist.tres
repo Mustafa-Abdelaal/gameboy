@@ -12,8 +12,8 @@ hits = 1
 [resource]
 script = ExtResource("2")
 id = &"kiana_assist"
-display_name = "Assist (placeholder)"
-description = "PLACEHOLDER, not designed yet: a small hit on the enemy the squad attacked last."
+display_name = "Cover Cut"
+description = "A small hit on one enemy."
 kind = 4
 energy_gain = 15
 pick = 1

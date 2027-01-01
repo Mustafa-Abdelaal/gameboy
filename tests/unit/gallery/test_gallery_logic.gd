@@ -16,11 +16,11 @@ func test_sorts_by_rarity_then_name() -> void:
 
 
 func test_owner_lookup() -> void:
-	var list := [_w(&"a", "A", 1, &"kael"), _w(&"b", "B", 1, &"vexa")]
-	assert_object(GalleryLogic.weapon_of(&"vexa", list)).is_same(list[1])
+	var list := [_w(&"a", "A", 1, &"saber"), _w(&"b", "B", 1, &"welt")]
+	assert_object(GalleryLogic.weapon_of(&"welt", list)).is_same(list[1])
 	assert_object(GalleryLogic.weapon_of(&"nobody", list)).is_null()
 	var hero := CharacterData.new()
-	hero.id = &"kael"
+	hero.id = &"saber"
 	assert_object(GalleryLogic.owner_of(list[0], [hero])).is_same(hero)
 
 

@@ -80,12 +80,12 @@ func show_weapon(weapon: WeaponData) -> void:
 	stars.text = WeaponText.stars(weapon)
 	_style(stars, _config.body_font_size, UiStyle.get_style().accent)
 	_badges.add_child(stars)
-	_add_badge(weapon.weapon_class, "Class: %s" % WeaponText.class_label(weapon.weapon_class))
+	_add_badge(weapon.weapon_class, "Kind: %s" % WeaponText.kind(weapon))
 	for stat: Array in [["HP", weapon.max_hp], ["Attack", weapon.attack], ["Defense", weapon.defense], ["Speed", weapon.speed]]:
 		if stat[1] != 0:
 			_add_stat(stat[0], "%+d" % stat[1])
 	_stats.visible = _stats.get_child_count() > 0
-	_add_heading("Normal effect (same class only)")
+	_add_heading("Normal effect (%s-class heroes only)" % WeaponText.group_label(weapon.weapon_class))
 	_add_text(_moves, WeaponText.effects(weapon), _config.name_font_size, UiStyle.get_style().text_main)
 	var sig := WeaponText.signature(weapon)
 	if not sig.is_empty():

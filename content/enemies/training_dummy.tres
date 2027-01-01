@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/content_types/enemy_data.gd" id="1"]
 [ext_resource type="Resource" path="res://content/skins/aml_minion03_default.tres" id="sk"]
 [ext_resource type="Script" path="res://game/content_types/enemy_move_entry.gd" id="er"]
-[ext_resource type="Resource" path="res://content/moves/mire_gnawer_gnaw.tres" id="mv_0"]
+[ext_resource type="Resource" path="res://content/moves/aml_minion03_basic.tres" id="mv_0"]
 
 [sub_resource type="Resource" id="row_0"]
 script = ExtResource("er")

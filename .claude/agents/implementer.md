@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 effort: medium
 autoCompactWindow: 180000
-maxTurns: 70
+maxTurns: 100
 ---
 
 You build one well-defined piece of this game (Godot 4.8, GDScript). The brief you receive is your whole context. Read

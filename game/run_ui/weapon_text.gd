@@ -19,6 +19,26 @@ static func class_label(weapon_class: StringName) -> String:
 	return str(weapon_class).replace("_", " & ").capitalize()
 
 
+## What the heroes of one class are called together: the class "sword" also holds fists, fans and canes,
+## so the screens' data gives it a wider name.
+static func group_label(weapon_class: StringName) -> String:
+	var named: Dictionary = Content.registry.hub_presentation().weapon_group_names
+	return named.get(weapon_class, class_label(weapon_class))
+
+
+## What `weapon` is, in one word or two: its own `kind_name` ("Cane"), else its class ("Sword").
+static func kind(weapon: WeaponData) -> String:
+	return weapon.kind_name if not weapon.kind_name.is_empty() else class_label(weapon.weapon_class)
+
+
+## What `hero` fights with: the kind of their own weapon, else the name of their class.
+static func hero_kind(hero: CharacterData) -> String:
+	for weapon: WeaponData in Content.registry.all_of(&"WeaponData"):
+		if weapon.signature_owner == hero.id:
+			return kind(weapon)
+	return class_label(hero.weapon_class)
+
+
 ## "HP +120  ATK +27 ..." at `rank` (0 values are left out).
 static func stats(weapon: WeaponData, rank: int, run: RunState) -> String:
 	var parts := PackedStringArray()

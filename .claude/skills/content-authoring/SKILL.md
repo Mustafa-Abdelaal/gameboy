@@ -1,6 +1,6 @@
 ---
 name: content-authoring
-description: How to add or change characters, skills, skins, enemies, encounters, the test battle and balance numbers using only .tres data files under content/, how to run the content validator, and the no-numbers-in-code rule with its `# tune-ok` escape. Use before touching anything in content/ or game/content_types/.
+description: How to add or change characters, moves, skins, enemies, encounters, the test battle and balance numbers using only .tres data files under content/, how to run the content validator, and the no-numbers-in-code rule with its `# tune-ok` escape. Use before touching anything in content/ or game/content_types/.
 ---
 
 # Adding game content with data files only
@@ -15,7 +15,7 @@ FileSystem dock) or edit the text directly; both are fine.
 |---|---|---|
 | `content/balance/balance.tres` | Global tuning (skill points, turn order, defense, crits, energy per hit) | `BalanceConfig` |
 | `content/characters/` | Heroes | `CharacterData` |
-| `content/skills/` | Basic attacks, skills, ultimates (hero and enemy) | `SkillData` |
+| `content/moves/` | Moves: everything a hero or enemy can do in battle | `MoveData` |
 | `content/skins/` | Looks | `SkinData` |
 | `content/enemies/` | Enemy types | `EnemyData` |
 | `content/encounters/` | Fights (a list of enemies) | `EncounterData` |
@@ -23,35 +23,41 @@ FileSystem dock) or edit the text directly; both are fine.
 | `content/presentation/battle_presentation.tres` | How the battle looks: positions, camera, animation times, colors, number sizes | `BattlePresentationConfig` |
 
 Each file has an `id`. Ids must be unique within a type (a skin and a character may share one).
-Files point at each other by path, so one skill file can be used by several characters.
+Files point at each other by path, so one move file can be used by several characters.
 
-## Add a skill
-1. In Godot: FileSystem, right-click `content/skills/`, New Resource, pick `SkillData`, save as
-   `<owner>_<name>.tres`. Or copy an existing skill file and change it.
-2. Fill in `id`, `display_name`, `description`, `kind` (BASIC, SKILL or ULTIMATE), `target_rule`.
-3. Costs: `skill_point_change` (+1 for a basic that gives a point, -1 for a skill that spends
-   one), `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
-4. Add at least one effect to `effects`: `DamageEffect` (multiplier of the caster's attack)
-   or `HealEffect` (multiplier of the caster's attack or of the target's max HP, pick with
-   `scale_with`). Effects can be stored inside the skill file.
+## Add a move
+1. In Godot: FileSystem, right-click `content/moves/`, New Resource, pick `MoveData`, save as
+   `<owner>_<name>.tres` (for example `acheron_basic.tres`). Or copy an existing move file and change it.
+2. Fill in `id`, `display_name`, `description`, `kind` (BASIC, LIGHT, HEAVY, ULTIMATE, ASSIST, SUPPORT
+   or SIGNATURE, the extra move a weapon gives) and `pick` (what the player chooses: NONE, OPPONENT or ALLY).
+3. Costs: `skill_point_change` (positive gives the party's shared points, negative spends them),
+   `energy_gain` (energy the user gets after using it), `energy_cost` (ultimates only).
+4. Add at least one effect to `effects`. Effects can be stored inside the move file. `DamageEffect`
+   (`multiplier` of the caster's attack, split over `hits` or `hit_weights`) and `HealEffect` (multiplier of
+   the caster's attack or of the target's max HP, pick with `scale_with`) are the common ones; the others are
+   the `*_effect.gd` files in `game/content_types/` (shield, stun, stat change and so on). Each effect has a
+   `target` (PICKED, ALL_ENEMIES, ALL_ALLIES or CASTER). If one aims at PICKED, `pick` must not be NONE.
 
 ## Add a skin
 New `SkinData` in `content/skins/`: `id`, `display_name`, `placeholder_color` (the capsule
-color for now). `model_scene` and `portrait` are optional. Skins are looks only; they cannot
-change stats.
+color used when there is no model). `model_scene` and `portrait` are optional. Skins are looks only; they
+cannot change stats. A colour or outfit variant can name its `base` skin and set only what differs.
 
 ## Add a character
-1. Make its three skills and at least one skin first.
+1. Make their moves and at least one skin first.
 2. New `CharacterData` in `content/characters/`: `id`, `display_name`, `description`,
-   stats (`max_hp`, `attack`, `defense`, `speed`, `max_energy`), drag the skills into
-   `basic`, `skill`, `ultimate`.
+   stats (`max_hp`, `attack`, `defense`, `speed`, `max_energy`), drag the moves into
+   `basic`, `light`, `heavy`, `ultimate` (each move's `kind` must match its slot). `assist` (used from
+   the back row) and `support_skill` (used from the support zone) are optional.
 3. Add every skin to `skins`, and set `default_skin` to one of them.
-4. To try them in a battle, add the character to `party` in `content/sandbox.tres`.
+4. A hero not yet in the run and the rosters (no run row or signature weapon) has `pending_roster = true`.
+5. To try them in a battle, add the character to `party` in `content/sandbox.tres`.
 
 ## Add an enemy
-New `EnemyData` in `content/enemies/`: stats, one or more skills (target rules are from the
-enemy's view: SINGLE_ENEMY hits a hero), and a `skin`. Enemies have no energy and ignore skill
-points, so their skills should cost neither. The AI picks a random usable skill and target.
+New `EnemyData` in `content/enemies/`: stats, a `skin`, and one or more entries in `moves`. Each entry is an
+`EnemyMoveEntry` with the `move`, its `weight` (how often the AI picks it) and a `target_rule` (RANDOM_HERO or
+LOWEST_HP_HERO). A move's `pick` is from the user's side, so an enemy's OPPONENT is a hero. Enemies have no
+energy (their moves must cost none) and ignore skill points.
 
 ## Add an encounter, and pick the test battle
 New `EncounterData` in `content/encounters/` with the enemies in battle-position order (the
@@ -89,9 +95,9 @@ Edit `content/balance/balance.tres`. The fields:
 
 ## Check your data
 ```bash
-tools/godot.sh headless --script res://tools/validate_content.gd
+tools/heavy.sh tools/godot.sh headless --script res://tools/validate_content.gd
 ```
-It prints one line per problem (duplicate or empty ids, missing skills, skills with no effects,
+It prints one line per problem (duplicate or empty ids, missing moves, moves with no effects,
 HP, attack or speed at 0, a default skin that isn't in the skins list, an encounter with no
 enemies, an empty party, impossible balance values) and exits 1 if there are any.
 `tools/verify.sh` runs it too, along with everything else.

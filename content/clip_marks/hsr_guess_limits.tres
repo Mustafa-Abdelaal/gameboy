@@ -36,7 +36,7 @@ cloth_families = Array[Dictionary]([{
 }, {
 "drag": 0.4, "gravity": 0.3, "name": "hair", "pattern": "hair", "radius": 0.012, "stiffness": 0.4
 }, {
-"drag": 0.4, "gravity": 0.3, "name": "cloak", "pattern": "cloak|cape|clothback", "radius": 0.02, "stiffness": 0.6
+"drag": 0.4, "gravity": 0.3, "name": "cloak", "pattern": "cloak|cape|cloth|coat|sleeve", "radius": 0.02, "stiffness": 0.6
 }])
 cloth_colliders = Array[Dictionary]([{
 "bone": &"Hips", "height": 0.328, "offset": Vector3(0, 0.058, 0), "radius": 0.082
@@ -73,6 +73,11 @@ standard_moments = Dictionary[StringName, StringName]({
 &"stagger_recover": &"State_Stun_Recover",
 &"revive": &"Revive",
 &"victory": &"TeamStandBy"
+})
+moment_fallbacks = Dictionary[StringName, PackedStringArray]({
+&"ultimate": PackedStringArray("Skill03_End", "Skill03_01", "Skill03_02"),
+&"hit": PackedStringArray("Hit_H"),
+&"light_hit": PackedStringArray("Hit_H")
 })
 borrowed_moment_keys = PackedStringArray("entrance", "victory")
 weapon_mesh_name = "Weapon"

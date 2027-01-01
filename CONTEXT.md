@@ -15,19 +15,19 @@ The characters a player brings into a fight, spread over the front row, back row
 _Avoid_: party, team, deck
 
 **Front row**:
-The characters who fight right now and take turns. Normal limit: 5 slots.
+The characters who fight right now and take turns. 4 places in a run, and a fight needs at least one hero there.
 _Avoid_: frontline, active
 
 **Back row**:
-Characters waiting behind the front row, who can be swapped in. From the back row a character can use their assist and their ultimate. Normal limit: 8 slots.
+Characters waiting behind the front row, who can be swapped in. From the back row a character can use their assist and their ultimate. 10 places in a run.
 _Avoid_: bench, reserve
 
 **Support zone**:
-The place for characters who are in neither row. From there a character uses their support skill: a permanent buff for the squad, or a skill that charges and then fires. A supporter takes no turns, has no ultimate, is never hit and does not keep the squad alive. The support zone is set when the squad is chosen and does not change during a fight. Normal limit: 3 slots.
+The place for characters who are in neither row. From there a character uses their support skill: a permanent buff for the squad, or a skill that charges and then fires. A supporter takes no turns, has no ultimate, is never hit and does not keep the squad alive. The support zone is set when the squad is chosen and does not change during a fight. 1 place in a run.
 _Avoid_: support row, buffer slot
 
 **Slot limits**:
-The numbers of front row, back row and support slots. They are the normal limits and can grow through effects or account progression. A new account starts with only the front row, holding 3 characters. The demo has no accounts, so its front row holds 4 slots.
+The numbers of front row, back row and support slots. In a run every place is open from the start, and the **team limit** says how many of them may be filled.
 
 **Role**:
 Which of the three places a character is standing in (front row, back row, support zone). Every character has a move set for each role, so one character can be used in three ways.
@@ -152,13 +152,26 @@ _Avoid_: loot, drop, buff (a buff is a good status, a timed effect in battle, a 
 The simple first mode: choose your characters and fight enemy waves that keep coming. It is the first playable demo's game mode. It has no winning end: it stops when the whole squad is defeated, and the result is the number of waves cleared and the number of enemies defeated. The best result is saved on the computer.
 
 **Run**:
-The roguelike mode, added later: a path over a node map, with fights and a shop where the player buys and upgrades characters. The run starts with random starter characters.
+The roguelike mode: a path over a node map, with fights and a shop where the player buys and upgrades characters. The player picks the starting squad (or presses Random).
 
 **Node map**:
-The branching map of a run, where each node is a fight, shop or other stop and the player picks the route.
+The branching map of a run, where each node is a fight, a reward or the boss, and the player picks the route.
 
 **Shop**:
 Where a run's characters are bought and upgraded between fights.
+
+**Player level**:
+How far the player has grown in this run, from 1 to 10. Every run starts at level 1. Each level raises the team limit by one.
+_Avoid_: account level, character level (characters have ranks)
+
+**XP**:
+Points that fill the bar to the next player level. Bought with gold in the shop, and a little comes from every won fight.
+
+**Team limit**:
+How many heroes may stand on the board in total (front row, back row and support zone together). Set by the player level, plus the bonus team slots.
+
+**Bonus team slot**:
+One extra hero above the level's team limit, for the rest of the run. Sold in the item shop, two at most.
 
 **Weapon class**:
 The group a character and a weapon belong to: sword, gun, catalyst or shield and spear. A hero gets a weapon's normal effect only from a weapon of their own class.
@@ -176,7 +189,7 @@ A status a weapon puts on its holder for the whole fight (only for holders of th
 Where weapons you own but nobody holds wait (20 slots). Won fights drop weapons into it; three copies of the same weapon and rank merge into the next rank.
 
 **Item shop**:
-The shop that sells weapons (5 offers). It opens after some reward nodes.
+The shop that sells weapons (5 offers) and bonus team slots. It opens after some reward nodes.
 
 ### Project stages
 

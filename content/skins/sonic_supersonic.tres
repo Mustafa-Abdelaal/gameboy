@@ -17,4 +17,4 @@ anim_attack = &"imported/Shared_shadow_Basic"
 anim_hit = &"imported/Shared_shadow_Hit"
 anim_defeat = &"imported/Shared_shadow_Defeat"
 portrait = ExtResource("portrait")
-portrait_face = Rect2(0.2, 0.25, 0.62, 0.53)
+portrait_face = Rect2(0.2, 0.15, 0.6, 0.55)

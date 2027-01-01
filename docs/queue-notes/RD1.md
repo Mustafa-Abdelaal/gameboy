@@ -1,0 +1,3 @@
+# RD1: long notes (moved word for word from docs/queue.md)
+
+| RD1 Save right after a won fight | READY | Sonnet | Before the demo. One line after `finish_battle` in `_show_run_end` (`game/battle/battle.gd:3399`), never before it. First give `tests/integration/test_battle_end_screens.gd` its own save file (`SaveStore.path_override`), or it writes over the owner's saved run. Done when a test wins a fight, saves, loads, and finds the gold and the next stops. Same lost win as BH2 (leaving before it is recorded and saved): same fix area as BH2, do them together. From `docs/research/2026-12-31/run-dead-ends-and-save-audit.md` `docs/research/2026-12-31/menus-and-navigation-audit-part-2.md` found the same lost win (its row NV10). |

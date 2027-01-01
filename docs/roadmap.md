@@ -1,10 +1,17 @@
 # Roadmap
 
-> **Read this first.** Since 2026-12-13 the work is the golden battle (next section): one battle polished to finished quality before any new systems. Below it, the older plan is a list of phases. Each phase is a playable game that adds something big to the last one, and each is split into features. Phase 0 is done. The plan is being charted in `docs/wayfinder/map.md`; phase 1 gets a full spec once its tickets are closed.
+> **Read this first.** Nothing is frozen (owner, 31 December 2026). What gets built is what `docs/queue.md` lists. The "golden battle" section below (one battle polished before anything else) and the list of phases under it are older plans, kept for reference.
 
-## Current priority: the golden battle (set 2026-12-13)
+## Current priority: four lines of work side by side, for a playable demo (set 2026-12-30)
 
-The goal: one complete battle, with effects, sound and animation, no less polished than a working Star Rail battle. After that only the character pipeline and the roguelike run are left. The game's systems are far ahead of its look: shape-built enemies on a green field. So new gameplay systems are frozen (run, shop, back row, support stay as they are) until one battle looks and feels like a finished game. **The freeze holds: no new waves, bosses or systems.** How the work is run: `.claude/skills/production-director/SKILL.md`. Current state and next item: `docs/STATE.md`. Polish list: `docs/polish-checklist.md`.
+1. **The run** (the roguelike node-map mode with its shop) is the core game mode.
+2. **More heroes**, at today's level of polish with correct kits.
+3. **Polish of the golden four only**: Welt, Madara, Archer and Alice.
+4. **Game polish**: the on-screen display, menus, easier navigation.
+
+## Older plan: the golden battle (set 2026-12-13, dropped 2026-12-30)
+
+The goal was one complete battle, with effects, sound and animation, no less polished than a working Star Rail battle. Polish list: `docs/polish-checklist.md`.
 
 **Re-planned 2026-12-17, picture first.** Phases C and D are now four milestones, in `docs/plans/golden-stage.md`. The character pipeline (E1) no longer waits: it runs beside them, in `docs/plans/character-pipeline.md`.
 
@@ -20,7 +27,7 @@ The goal: one complete battle, with effects, sound and animation, no less polish
 | Milestone 3: the ultimate | Takeover, camera, face close-up, full-arena effects, loudest sound | started (`D02`) |
 | Milestone 4: the whole fight | Archer, Mydei and Saber finished too, entrance, victory, music. The owner plays it start to finish with nothing left to point at | Archer, Mydei, Saber started |
 | E1 Character pipeline | One command from the game files to a ready hero or enemy. Proof: a fifth hero, a fourth enemy and a second stage with no new game code | planned, runs beside the golden stage |
-| E2 The run | Unfreeze the node-map run: balance bot, economy, deeper combat, friend trial (`docs/research/digest/combat-run-later.md`) | after E1 |
+| E2 The run | The node-map run: balance bot, economy, deeper combat, friend trial (`docs/research/digest/combat-run-later.md`) | now a current priority |
 
 **Research is finished (2026-12-17).** All 30 results are read and boiled down to eight pages in `docs/research/digest/`. They are advice to check, not decisions.
 
@@ -41,8 +48,8 @@ Status values: **done**, **in progress**, **next**, **planned**.
 | 0 Foundation (was M0 and M1) | Godot project, `tools/`, verify, tests, the data-driven battle core (speed order, skill points, energy, damage, win and lose) and a 3D battle scene with capsules | done |
 | 1 Demo | Main menu (Start, Options/Settings, Exit), team select (6 offered, pick 4), endless mode with 4 front-row characters, Basic, Light, Heavy and ultimate, hit counts, damage numbers on every hit, free humanoid models with animations | next (being planned) |
 | 2 Back row | Assist moves, ultimates from the back row, swapping rows, buffs and debuffs | built but unplayed (everything is in, the owner has not played it yet; not 'done') |
-| 3 Support zone | Permanent-buff and charging supports, supports that reward Light or Heavy moves, slot limits reach 5 front, 8 back, 3 support | built but unplayed (rules and screens are in with placeholder skills; the owner has not played it yet; not 'done') |
-| 4 The run | Node map, shop to buy and upgrade characters, random starters, account progression that unlocks slots, saving a run | built, unplayed (see below) |
+| 3 Support zone | Permanent-buff and charging supports, supports that reward Light or Heavy moves, the run has 4 front, 10 back and 1 support places | built but unplayed (rules and screens are in with placeholder skills; the owner has not played it yet; not 'done') |
+| 4 The run | Node map, hero shop (buy, sell, merge copies), player levels 1 to 10 that set the team limit, weapons, squad pick before a run (with a Random button), saving a run | built, unplayed (see below) |
 | 5 Roster and content pipeline | The tools to design a character and add it to the game, stock moves with random multipliers, tuning tools | planned |
 | 6 Original characters and polish | The owner's own models, art and sound | planned |
 | 7 Friend trial by code | A limited multiplayer: a friend joins with a code to try the game | planned |
@@ -72,9 +79,9 @@ Phase 4 (the node-map run: rules in `game/run/`, screens in `game/run_ui/`) is b
 - Main menu: "Start (endless)" still works as before; "Run" opens the length pick (Short / Normal / Long), then the map.
 - Map: layers read left to right, lines link the right nodes, the pickable nodes are clearly highlighted, cleared ones dimmed, long maps scroll sideways (seen at 1280x720 only, mid-run view of a Long map).
 - A fight node opens the normal battle (the top-right label shows the node kind), then a Victory panel with the gold won and Continue; a defeat goes to the run-over screen.
-- Shop: buying a new hero or a duplicate (star goes up), the heal item, greyed-out cards when you are short on gold or at max star. Rest: the 3 cards.
+- Shop: buying a hero (three copies merge into a higher rank), buying XP, a refresh, greyed-out cards when you are short on gold. There is no heal item and no rest node: HP is full again after every fight.
 - Escape in a run fight, then Give up: should go straight to the main menu.
-- Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop and rest cards have a very faint outline.
+- Not seen on screen: the battle screen in run mode, the victory panel, the run-over screen (only the headless smoke test `tools/smoke_run.sh` walked them). Shop cards have a very faint outline.
 - Account progression was cut back on 2026-12-12 (no Shards, Collection shop, slots or buffs; see `docs/specs/03-meta.md`). Left: locked difficulties (a win unlocks the next one), the squad pick before a run from a fixed roster in `content/meta/meta.tres`. Check by hand: finish a Short run and see Normal unlock. Delete `user://profile.json` to reset.
 - Balance (gold, prices, enemy growth, boss) is all placeholder in `content/run/run.tres`.
 
@@ -99,7 +106,7 @@ Phase 2 is built (back row, swapping, assists, five statuses, all on screen) but
 - Every number and move listed under "Placeholders to design" in `docs/handoffs/2026-12-12-demo-build.md` is a stand-in, not design.
 
 Character pipeline (a new 3D model to a playable skin, one command per step): `docs/pipeline/README.md`.
-Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`; four proof characters (vexa, garrow, zephyra, orrin) exist but are not in the run roster.
+Making a character from stock move templates (numbers rolled once, then baked into files): `tools/make_character.sh`, `docs/pipeline/make-a-character.md`. The four proof characters it made were taken out on 31 December 2026 with the other placeholders.
 
 Battle stages: six placeholder environments (marsh, ruins, cave, forest, ember wastes, boss arena) in `content/stages/`, picked per wave or per run node. See `docs/architecture.md`, "Stages".
 

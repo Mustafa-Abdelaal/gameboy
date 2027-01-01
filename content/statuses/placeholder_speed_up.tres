@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"placeholder_speed_up"
-display_name = "Speed Up (placeholder)"
+display_name = "Speed Up"
 short_label = "SPD+"
 pop_text = "Speed up"
 target = 3

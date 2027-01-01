@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://game/content_types/skin_data.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/characters/automaton_grizzly/automaton_grizzly_model.tscn" id="m"]
+[ext_resource type="Texture2D" path="res://assets/icons/enemies/automaton_grizzly.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -39,3 +40,4 @@ move_hit_sounds = {
 &"automaton_grizzly_special": &"m2_hit_rend",
 &"automaton_grizzly_ultimate": &"m2_hit_rend"
 }
+portrait = ExtResource("portrait_tex")

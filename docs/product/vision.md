@@ -12,18 +12,18 @@ An original turn-based roguelike RPG with a very large roster of characters. Wor
 - **Ultimate.** Fills with energy, is clicked on the character's icon, can be used at any time, and does not use up the turn.
 - **Shared skill points.** The squad shares one pool.
 - **Three roles per character:** front row (fights), back row (assist moves, ultimate), support zone (permanent buffs or a charging skill). A character can lack back-row or support moves.
-- **Squad limits:** up to 5 front row, 8 back row and 3 support. A new account starts with 3 front-row characters; slots unlock through progression. Swapping rows works like FGO's order change.
+- **Squad limits (owner, 31 December 2026):** the board always has 4 front-row places, 10 back-row places and 1 support place. The player level (1 to 10 in each run) says how many heroes may stand on it in total: 3 at level 1, one more per level, plus up to 2 bonus team slots from special reward shops. At least one hero stands in the front row. Swapping rows works like FGO's order change.
 - **Enemies:** 5 on the field at once, more queued behind them in waves.
 - All numbers live in `content/` data files.
 
 ## The modes
 1. **Endless mode** (the demo): choose your characters and fight endless enemy waves.
-2. **The run** (later): a node map like Arknights' Castle mode, with a shop like Teamfight Tactics or Currency Wars where you buy and upgrade characters. The run starts with random starter characters.
+2. **The run**: a node map like Arknights' Castle mode, with a shop like Teamfight Tactics or Currency Wars where you buy and upgrade characters. You pick the starting squad (or press Random).
 3. **Friend trial** (last): a friend joins with a code to try the game.
 
 ## How it looks
 - 3D characters on a fixed third-person camera, at set battle positions.
-- Anime-style characters with skins (one gameplay definition, many looks). The mannequins and shape-built enemies are being replaced, one battle at a time, starting with the golden battle (`docs/roadmap.md`).
+- Anime-style characters with skins (one gameplay definition, many looks). Only real characters and real enemies: the practice mannequins and shape-built enemies were taken out on 31 December 2026.
 - The bar: a player should feel they are playing a finished game, not testing a prototype. Star Rail is the reference for presentation quality (camera, timing, effects, UI), with a much smaller original game.
 - Damage numbers appear on every hit.
 

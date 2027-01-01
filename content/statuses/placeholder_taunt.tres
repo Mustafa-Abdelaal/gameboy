@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"placeholder_taunt"
-display_name = "Taunt (placeholder)"
+display_name = "Taunt"
 short_label = "TAUNT"
 pop_text = "Taunt"
 target = 3

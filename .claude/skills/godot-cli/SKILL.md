@@ -5,8 +5,7 @@ description: How to run Godot for this project from the command line - the tools
 
 # Godot from the command line (Godot 4.8-stable)
 
-Everything here was tried on 11 Dec 2026 with the Linux Godot 4.8-stable binary. The WSL plus
-Windows `Godot.exe` path is written in but not yet tested on the PC.
+Everything here was tried on 11 Dec 2026 with the Linux Godot 4.8-stable binary.
 
 ## Finding Godot
 `tools/godot.sh` uses `$GODOT_BIN`, else `godot` or `godot4` on PATH, else stops with exit 127
@@ -28,35 +27,50 @@ On Windows (WSL calling Godot.exe):
 | `tools/godot.sh headless <args>` | `godot --headless --path <project> <args>` |
 | `tools/godot.sh import` | `godot --headless --path <project> --import` (imports, then quits) |
 
-Run a headless script: `tools/godot.sh headless --script res://tools/check_scripts.gd`.
+**`editor` and `run` open a window on the owner's desktop, so they refuse (exit 2) without a real terminal.** `tools/screenshot.sh
+--windowed` refuses the same way. So does anything built on `run`: `tools/viewer.sh`, `tools/make_icons.sh` and `tools/anim_sheet.sh`.
+An agent uses the invisible route instead (nothing shows on screen):
+- A picture of the game: `tools/screenshot.sh` without `--windowed`.
+- Face pictures: `tools/heavy.sh tools/capture_clip_script.sh tools/make_icons.gd --out=/abs/folder ...` (see the header of
+  `tools/make_icons.sh`).
+- A sheet of pictures of one animation clip (one named movement): `tools/anim/sheet.sh`.
+
+`OWNER_AT_KEYBOARD=1` lifts the refusal. It is for the owner only: never set it.
+
+Run a headless script: `tools/heavy.sh tools/godot.sh headless --script res://tools/check_scripts.gd`.
 The script must `extends SceneTree`, do its work in `_initialize()`, and call `quit(code)`.
 
 ## The checks
+- Start all of these through `tools/heavy.sh` (the memory guard: it makes heavy programs wait until the PC has memory). In a work
+  folder run only chosen test files: a full check there is refused (exit 77). Exit 75: busy, try again. Exit 76: stopped for
+  memory, run again alone.
 - `tools/verify.sh`: import, load every script and scene, content validation, tests. Prints a
   PASS/FAIL line per step and `RESULT: PASSED` or `RESULT: FAILED` (exit 1). On failure it prints
   that step's full output. Each step has a 600 s time limit (`VERIFY_STEP_TIMEOUT` to change).
 - `tools/test.sh [res://tests/... ...]`: GdUnit4 only. With no argument it runs the files in a few
   Godot processes at once (docs/testing.md, "Running the tests in parts"). Several files or folders go in ONE call
   (`tools/test.sh res://a.gd res://b.gd`): one Godot start and one turn in the queue instead of one per file.
-  Exit codes: 0 pass, 2 a named file doesn't exist (nothing was run), 100 test failures,
+  A Linux path inside the project is turned into a `res://` path (Godot's name for a path inside the project) for you.
+  Exit codes: 0 pass, 2 a named file doesn't exist or is outside the project (nothing was run), 3 no test ran, 100 test failures,
   101 warnings (orphan nodes or flaky tests), 105 a test script has errors. Reports go to
   `reports/` (git-ignored).
 
 ## Screenshots
-`tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after
+`tools/heavy.sh tools/screenshot.sh <out.png> [res://scene.tscn] [frames]` starts the game with user args after
 `--` (`--screenshot=`, `--scene=`, `--frames=`). The `ScreenshotTool` autoload
 (`game/boot/screenshot_tool.gd`) opens the scene, waits the frames, saves the viewport, quits.
 - Invisible by default: runs the Linux Godot (`~/.local/opt/godot/` or `$GODOT_CAPTURE_BIN`) under
   `xvfb-run` with Forward+ on lavapipe (software Vulkan). No window on the owner's desktop, so no
-  focus stealing. About 50 s per shot. `--windowed` (first arg) is the old real-window route.
+  focus stealing. About 50 s per shot. `--windowed` (first arg) is the old real-window route, for the owner only (refused for agents).
+- It fails (exit code not 0) when no picture file was written. `tools/capture_clip.sh` does the same for its sheet.
 - Headless cannot render, so this is not part of verify.sh.
 - The PNG is 1920x1080 (the script passes `--resolution 1920x1080`; the Windows window override
   of 1280x720 only applies to the windowed route).
-- Motion: `tools/capture_clip.sh <sheet.png> [action] [cells]` makes one numbered contact sheet of
+- Motion: `tools/heavy.sh tools/capture_clip.sh <sheet.png> [action] [cells]` makes one numbered contact sheet of
   autoplay action number `action` (see docs/testing.md, "Visual capture").
 - Open the PNG with the Read tool to look at it.
 - A battle mid-fight: add `--autoplay=<n>` after the frames, e.g.
-  `tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=5`. The battle
+  `tools/heavy.sh tools/screenshot.sh /tmp/mid.png res://game/battle/battle.tscn 2 --autoplay=5`. The battle
   plays n actions by itself (fast; the last one at normal speed), the tool waits for its
   `autoplay_finished` signal, then waits the frames. Few frames (2) keep the last damage
   numbers on screen. A large n (1000) plays to the end screen.
@@ -72,7 +86,8 @@ The script must `extends SceneTree`, do its work in `_initialize()`, and call `q
   `git status` before and after).
 - Clip frames need `--fixed-fps 30` (the script sets it); the last autoplayed action runs at normal
   speed, earlier ones are time-scaled and not recorded.
-- 4 CPU cores: a clip uses them all (about 80 s); don't start two at once.
+- A film (a recorded clip) is refused on the processor route. Start the project's capture script through `tools/heavy.sh`, so the
+  graphics card draws it (docs/testing.md, "Filming with the graphics card").
 
 ## Reading Godot errors
 - `SCRIPT ERROR: Parse Error: <message>` followed by `at: GDScript::reload (res://path.gd:LINE)`:

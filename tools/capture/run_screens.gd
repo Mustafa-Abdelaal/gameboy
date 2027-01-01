@@ -4,7 +4,8 @@ extends SceneTree
 ##   FILM_SIZE=small tools/heavy.sh tools/capture_clip_script.sh tools/capture/run_screens.gd --out=/abs/folder --walk=1
 ## Stills: <name>_<width>x<height>.png (`CAPTURE_RES=1280x720` in front sets the window). Walk: f_0000.jpg ... (30 per second).
 ## The mouse is moved and clicked on the real buttons; states a player takes long to reach are set on the run itself.
-## --ends=1 (after a fight) and --shops=1 (shop windows) picture only those, one or both; plain pictures the rest.
+## --ends=1 (after a fight) and --shops=1 (shop windows) picture only those, one or both; --levels=1 pictures the
+## player levels; plain pictures the rest.
 ## It uses a save file of its own, so no saved run or profile is touched.
 
 const FRAME_USEC := 33333
@@ -13,6 +14,7 @@ const SETTLE := 60  # frames: a sweep between screens, the cards flying in
 var _out := ""
 var _walk := false
 var _ends := false
+var _levels := false  # only the hub, shops, fight and run-over at different player levels
 var _shops := false  # only the shop, weapon and item shop screens
 var _frame := 0
 var _saving: Array[int] = []
@@ -25,6 +27,8 @@ func _initialize() -> void:
 			_out = arg.substr(6)
 		elif arg.begins_with("--ends"):
 			_ends = true
+		elif arg.begins_with("--levels"):
+			_levels = true
 		elif arg.begins_with("--shops"):
 			_shops = true
 		elif arg.begins_with("--walk"):
@@ -52,7 +56,9 @@ func _run() -> void:
 	_session = load("res://game/run_ui/run_session.gd")
 	_trace("session loaded")
 	await process_frame
-	if _ends or (_shops and not _walk):
+	if _levels:
+		await _level_stills()
+	elif _ends or (_shops and not _walk):
 		if _ends:
 			await _end_stills()
 		if _shops and not _walk:
@@ -144,6 +150,14 @@ func _stills() -> void:
 	_state().nodes_cleared = _state().map.nodes.size()
 	await _open("res://game/run_ui/run_over.tscn")
 	await _still("19_run_won")
+	_session.call("clear")
+	_session.call("start_demo", 15, false, 10)
+	_state().leave_item_shop()
+	await _open("res://game/run_ui/team_hub.tscn")
+	current_scene.call("_on_slot", RunTeam.Place.BENCH, 0)
+	current_scene.call("_on_slot", RunTeam.Place.BOARD, _state().team.board.slots.find(null))
+	await _wait(8)
+	await _still("20_team_full")
 
 
 ## Only what follows a fight: a reward node, then a run won (15 heroes, the boss's drop) and a run lost.
@@ -168,6 +182,50 @@ func _end_stills() -> void:
 	_state().nodes_cleared = 3
 	await _open("res://game/run_ui/run_over.tscn")
 	await _still("03_lost")
+
+
+## The hub at levels 1, 5 and 10 (the last with every place it allows and the bench full), what it says when it refuses,
+## the hero shop with Buy XP, the item shop with the extra team slot, the run-over screen and a fight with ten back heroes.
+func _level_stills() -> void:
+	for level: int in [1, 5, 10]:
+		_session.call("clear")
+		_session.call("start_demo", 15 if level == 10 else 2, false, level)
+		_state().leave_item_shop()
+		_state().xp = _state().xp_needed() / 2
+		await _open("res://game/run_ui/team_hub.tscn")
+		await _still("hub_level_%02d" % level)
+		if level == 1:
+			current_scene.call("_on_slot", RunTeam.Place.BENCH, 0)
+			current_scene.call("_on_slot", RunTeam.Place.BOARD, 3)
+			await _wait(8)
+			await _still("hub_team_full")
+		await _click("ShopButton")
+		await _wait(SETTLE)
+		await _still("shop_level_%02d" % level)
+	_state().over = true
+	await _open("res://game/run_ui/run_over.tscn")
+	await _still("run_over_full")
+	_session.call("clear")
+	_session.call("start_demo", 5)
+	_state().gold = 40
+	await _open("res://game/run_ui/item_shop_screen.tscn")
+	await _still("item_shop_extra_slot")
+	_state().leave_item_shop()
+	_state().level = 10
+	var board := _state().team.board
+	var next := 0
+	var able: Array = _state().config.characters.filter(func(r: RunCharacterRow) -> bool: return r.character.assist != null)
+	for i in board.slots.size():
+		if board.zone_of(i) == Board.Zone.BACK:
+			board.slots[i] = OwnedHero.make(able[next].character)
+			next += 1
+	for node: RunNode in _state().available_nodes():
+		if node.is_fight():
+			_state().choose_node(node.id)
+			break
+	await _open("res://game/battle/battle.tscn")
+	await _wait(SETTLE * 4)
+	await _still("fight_10_back")
 
 
 ## The shop windows only: a fresh shop, no gold, a merge offer, the weapons with a full bag, the item shop.

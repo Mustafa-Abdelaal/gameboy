@@ -23,7 +23,7 @@ import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-NUM = re.compile(r"^(.*_)(\d\d)(_JNT)$")
+NUM = re.compile(r"^(.*?)(\d{1,2})(_JNT)$")  # Skirt_01_JNT and HairB1_JNT alike; the width of the number is kept
 
 
 def bone_data(cid, bones_file):
@@ -62,7 +62,7 @@ def follow(first, names, parents=None):
         m = NUM.match(chain[-1])
         if not m:
             break
-        nxt = "%s%02d%s" % (m.group(1), int(m.group(2)) + 1, m.group(3))
+        nxt = "%s%0*d%s" % (m.group(1), len(m.group(2)), int(m.group(2)) + 1, m.group(3))
         if nxt not in names or (parents is not None and parents.get(nxt) != chain[-1]):
             break
         chain.append(nxt)

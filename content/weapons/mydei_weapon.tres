@@ -9,8 +9,10 @@
 script = ExtResource("1")
 id = &"mydei_weapon"
 display_name = "Bloodied Gauntlets"
-description = "The signature weapon of Mydei. Class: sword."
+description = "The signature weapon of Mydei: the gauntlets he fights with. Melee heroes can use them too."
 weapon_class = &"sword"
+kind_name = "Gauntlets"
+picture = &"fist"
 rarity = 2
 max_hp = 40
 attack = 12

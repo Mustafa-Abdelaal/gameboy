@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"placeholder_stun"
-display_name = "Stun (placeholder)"
+display_name = "Stun"
 short_label = "STUN"
 pop_text = "Stunned"
 target = 0

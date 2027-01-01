@@ -7,8 +7,6 @@ const PATH := "res://content/ui/team_select.tres"
 static var _cached: TeamSelectConfig
 
 @export var font: Font
-## Model scenes that are stand-in dummies: heroes wearing one come after the finished heroes.
-@export var dummy_models: Array[PackedScene] = []
 
 @export_group("Panels")
 @export var panel_color: Color

@@ -82,6 +82,35 @@ Details: "Reviewing a move" in `docs/testing.md`.
 
 ## What each move taught us (add yours on top, at most 6 lines a move)
 
+### Archer, light: a recorded camera very close to the face (31 December)
+- The importer's `--no-root-motion` takes out the hips' slide. With the lens 1 m away, 0.3 m of it puts the face out of the picture. Put it back as `body_offsets` on the camera track (`travel()` in `pipeline/archer/light/build.py`).
+- Thrown things seen by a far recorded camera hang on the camera, not on a path to the enemy: that distance changes with the place he stands in.
+- Copies of a spinning blade 17 degrees apart read as petals; 7 degrees apart they read as one smear.
+- At a cut, bring the enemy back two frames early and start the flying sword's path before it, or the first picture is empty and unlit.
+
+### In-between movement by code, tried on a plain punch on the test mannequin (31 December)
+- Easing into every key makes closely typed keys stop and go. Slow down only at a rest or a turning point; pass straight through the rest.
+- Same key poses, old way against `"motion": true` (`tools/anim/motion_demo.gd`): the wrist's way from wind-back to hit grew from 1.23 to 1.48 times the straight line, because it now goes round the shoulder. Still strips on Welt, made with the chest on time: the two look almost the same, only the arm between wind-up and hit takes another path; no film was looked at.
+- A word on a key shapes the change INTO it. `heavy` on the blow, `drift` on the wind-back before it, nothing on the keys in between.
+- A hand-set lateness per body part and this tool's `order_frames` do the same job: use one, never both.
+
+### Archer, heavy: the close-up from Star Rail's own clip (31 December)
+
+- **Star Rail keeps a close-up as a clip of its own** (names ending in `_C01`, `_C02`: one clip a camera shot). Look for those before borrowing
+  another move's clip. Ours had 6 of 17 joint measures clearly off with the borrowed clip, none with the right one.
+- **Place a face camera by numbers, not by guess.** His face points 30 to 42 degrees to his right while he draws, so a camera straight in front
+  films the back of the bow. `pipeline/archer/heavy/joints.gd` writes the joints; work out where they land in the picture first.
+- **When the body changes clip at a camera cut, put the cut between two pictures.** With the cut on a picture, the film showed the
+  new pose through the old camera once: one key a picture lets him slide into the new clip before the cut, and rounding puts body and
+  camera on different sides of it. Fix: old pose held up to the cut, new pose at it (`overlay_clip.gd`), cut half a picture early
+  (`WIDE` and `CAMERA_FPS` in his `build.py`).
+
+### Acheron, ultimate from the game's own clips (31 December)
+- With `hits_in_turn`, the first blow lands when the **last opening cue** is over, not at `contact_frame` (that number is waited for only with a prop, set or companion). Put an opening cue (a sound, a shake) at frame 0, or the damage comes early: hers came 0.75 s before the cut.
+- The clip's hit marks are not read in this mode: `contact_frame` and `fallback_hit_gap_frames` carry the times of the cuts (`tools/anim/detect_hits.sh`).
+- A hit-stop (a very short freeze on a hit) pushes the rest of her clip later. `amount = 1.0` on the earlier hits holds only the enemies, so the next cut stays on time; the full stop is for the last hit.
+- Some Star Rail ultimates jump 6 m up between two parts, for a scene of their own. Print the hip height over the joined clip, and cut before the jump (`pipeline/acheron/joins.json`).
+
 ### Alice, hand in the hip ornament and braids like wings (31 December)
 - The idle was clean; the fault was the "same" arm pose typed by hand into the move recipes. `pipeline/alice/arm_off_hip.gd` moves only the frames that are too deep (at most 6 cm, eased over 0.15 s), wrist bend unchanged. Run it again after rebuilding one of her moves.
 - Turning the forearm while keeping the hand's angle bends the wrist (61 degrees on her light). Let the hand go with the forearm.
@@ -306,3 +335,4 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **Run the joint check straight after the import, before wiring.** A clip chained before the import counts as "the game's own", so it only warns: read the warnings, don't count FAILs alone. A clip joined after the import (`joins.json`) counts as ours, so twists that came from the source fail.
 - **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
 - **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.
+- **Take an ultimate's damage times from the poses, and keep hero and enemies in one picture (Kafka, 31 December).** A still strip of the bare clip (`tools/anim/sheet.sh`) finds the poses; only the battle strip (`tools/move_strip.sh`) shows camera and damage. Shot table: `pipeline/kafka/ultimate/shot-table.md`.

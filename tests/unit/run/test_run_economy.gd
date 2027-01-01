@@ -60,7 +60,7 @@ func test_shop_shows_shop_size_offers_and_buying_takes_a_copy_to_the_bench() -> 
 
 func test_prices_follow_rarity() -> void:
 	assert_int(config.row_for(&"kiana").rarity).is_equal(3)
-	assert_int(config.row_for(&"kiana").price).is_equal(3)
+	assert_int(config.row_for(&"kiana").price).is_equal(9)
 	assert_int(config.row_for(&"saber").price).is_equal(1)
 
 
@@ -93,7 +93,7 @@ func test_buying_every_offer_refreshes_for_free() -> void:
 		assert_bool(run.buy_offer(slot)).is_true()
 		if run.team.bench.is_full():
 			break
-	# five buys fit on the bench (10 slots); the shop must be full again and not cost extra
+	# five buys fit on the bench; the shop must be full again and not cost extra
 	assert_bool(run.shop.all_taken()).is_false()
 	assert_int(run.shop_offers().size()).is_equal(config.shop_size)
 	assert_array(run.shop.to_array()).is_not_equal(first)
@@ -159,6 +159,7 @@ func test_move_and_swap_between_bench_and_board() -> void:
 
 func test_back_row_needs_an_assist_and_support_needs_a_support_skill() -> void:
 	var run := _run()
+	run.level = 5  # tune-ok: room on the board
 	var back_slot := config.front_size
 	var support_slot := config.front_size + config.back_size
 	var support_only := _char(&"archer").duplicate() as CharacterData  # every run hero has an assist, so take it off a copy
@@ -206,6 +207,24 @@ func test_buying_the_third_copy_merges_at_once() -> void:
 	assert_int(run.team.count_of(&"saber", 1)).is_equal(0)
 	assert_int(run.team.count_of(&"saber", 2)).is_equal(1)
 	assert_int(run.pool.count(&"saber")).is_equal(before - 1)
+
+
+func test_a_full_bench_can_buy_the_copy_that_merges_at_once() -> void:
+	var run := _run()
+	run.gold = 1000
+	run.team.board.slots.fill(null)
+	for i in config.bench_size:
+		run.team.bench.slots[i] = OwnedHero.make(_char(&"welt"))
+	run.team.bench.slots[0] = OwnedHero.make(_char(&"saber"))
+	run.shop.offers[0] = _char(&"saber")
+	assert_bool(run.can_buy_offer(0)).is_false()  # one copy owned: the second would need a place
+	run.team.bench.slots[1] = OwnedHero.make(_char(&"saber"))
+	var left := run.pool.count(&"saber")
+	assert_bool(run.buy_offer(0)).is_true()
+	assert_int(run.team.count_of(&"saber", 1)).is_equal(0)
+	assert_int(run.team.count_of(&"saber", 2)).is_equal(1)
+	assert_int(run.team.bench.slots.size()).is_equal(config.bench_size)
+	assert_int(run.pool.count(&"saber")).is_equal(left - 1)
 
 
 func test_merge_keeps_the_copy_on_the_board_in_its_slot() -> void:
@@ -297,6 +316,14 @@ func test_selling_pays_price_times_base_copies_and_does_not_refill_the_pool() ->
 	assert_int(run.pool.count(id)).is_equal(pool_before)
 
 
+func test_the_share_a_sale_pays_back_is_data() -> void:
+	config = config.duplicate()
+	config.sell_share = 0.5
+	var run := _run()
+	var hero := OwnedHero.make(_char(&"kiana"), 2)
+	assert_int(run.sell_value(hero)).is_equal(roundi(config.row_for(&"kiana").price * config.merge_copies * 0.5))
+
+
 func test_cannot_sell_an_empty_slot_or_the_last_hero() -> void:
 	var run := _run()
 	assert_bool(run.sell_hero(RunTeam.Place.BENCH, 0)).is_false()
@@ -329,5 +356,7 @@ func test_kiana_is_clearly_stronger_than_a_one_star_hero() -> void:
 	var ones := config.characters.filter(func(r: RunCharacterRow) -> bool: return r.rarity == 1)
 	assert_array(ones).is_not_empty()
 	for other: RunCharacterRow in ones:
-		assert_bool(kiana.max_hp >= other.max_hp * 2 - 1).is_true()
+		# A sturdy 1-star (Mydei) has more than half her health, so health and attack count together.
+		assert_bool(kiana.max_hp > other.max_hp).is_true()
+		assert_bool(kiana.max_hp * kiana.attack >= other.max_hp * other.attack * 2).is_true()
 		assert_bool(kiana.attack >= other.attack * 2 - 1).is_true()

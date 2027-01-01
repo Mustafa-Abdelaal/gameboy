@@ -6,6 +6,7 @@ extends RefCounted
 ## channels; arm_path.gd works out the arm for the whole clip at once.
 
 const ArmPath := preload("res://tools/anim/arm_path.gd")
+const Motion := preload("res://tools/anim/motion.gd")
 
 const POS_CHANNELS: PackedStringArray = ["R_HandPos", "L_HandPos"]
 const BLADE_CHANNELS: PackedStringArray = ["R_Blade", "L_Blade"]
@@ -82,6 +83,11 @@ static func validate(r: Dictionary, eases: PackedStringArray) -> PackedStringArr
 		for k in keys[ch]:
 			var p := _parse(k, ch, DEFAULT_ANCHOR, eases)
 			if p.is_empty():
+				var word: Variant = k[-1] if k is Array and not (k as Array).is_empty() else null
+				if word is String and not eases.has(word) and Motion.feel_words().has(word):
+					bad.append("%s.%s: '%s' does nothing on a hand placed by position or on a blade; use one of %s there" % [
+						nm, ch, word, ", ".join(eases)])
+					break
 				var shape := "[time, anchor?, x, y, z, ease?]" if POS_CHANNELS.has(ch) else "[time, x, y, z, ease?] (not all zero)"
 				bad.append("%s.%s: bad key %s; write %s or [time, \"free\"]. Anchors: %s. Eases: %s" % [
 					nm, ch, str(k), shape, ", ".join(ANCHORS), ", ".join(eases)])

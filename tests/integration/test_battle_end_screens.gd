@@ -167,7 +167,7 @@ func test_a_run_fight_keeps_the_gold_and_offers_continue() -> void:
 	# No weapon's line, however long its name and class, may widen the panel.
 	for weapon: WeaponData in Content.registry.all_of(&"WeaponData"):
 		(battle.get_node("%StatsLabel") as Label).text = "Weapon dropped: %s %s (%s)" % [
-				weapon.display_name, WeaponText.stars(weapon), WeaponText.class_label(weapon.weapon_class)]
+				weapon.display_name, WeaponText.stars(weapon), WeaponText.kind(weapon)]
 		var panel: ResultPanel = battle.get_node("%EndScreen")
 		panel.open(battle._hud, Color.GOLD, false, battle._tally, ResultPanel.Choice.RUN)
 		await await_idle_frame()

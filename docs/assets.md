@@ -15,17 +15,24 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 
 ## Heroes
 
+- [Acheron](assets/acheron.md)
 - [Alice](assets/alice.md)
 - [Archer](assets/archer.md)
 - [Gilgamesh](assets/gilgamesh.md)
 - [Gintoki](assets/gintoki.md)
+- [Hashirama](assets/hashirama.md)
+- [Himeko](assets/himeko.md)
+- [Iruka](assets/iruka.md)
 - [Jotaro (and his stand, Star Platinum)](assets/jotaro.md)
+- [Kafka](assets/kafka.md)
+- [Jingliu](assets/jingliu.md)
 - [Kenshiro](assets/kenshiro.md)
 - [Kiana](assets/kiana.md)
 - [Kurama](assets/kurama.md)
 - [La Signora](assets/lasignora.md)
 - [Madara](assets/madara.md)
 - [Mash](assets/mash.md)
+- [Minato](assets/minato_edo.md)
 - [Mydei](assets/mydei.md)
 - [Naruto (The Last)](assets/naruto_last.md)
 - [Jiraiya (Sage Mode)](assets/jiraiya_sage.md)
@@ -35,6 +42,7 @@ If a hero has no file yet, create it with one line saying what it is, an empty l
 - [Raiden Shogun](assets/raiden_shogun.md)
 - [Saber](assets/saber.md)
 - [Shirou](assets/shirou.md)
+- [Shisui](assets/shisui.md)
 - [Sonic (and Shadow, his skin)](assets/sonic.md)
 - [Welt](assets/welt.md)
 

@@ -1,0 +1,137 @@
+{
+  "in_place": [
+    "Ani_Hit_H",
+    "Ani_Hit_H_01",
+    "Ani_MazeAttack01",
+    "Ani_Skill01",
+    "Ani_Skill03",
+    "Ani_Skill12",
+    "Ani_Skill12_Return",
+    "Ani_Skill12_Return_01",
+    "Ani_State_Stun",
+    "Ani_State_Stun_01"
+  ],
+  "root_motion": {
+    "Ani_Die": true,
+    "Ani_Die_01": true,
+    "Ani_Die_Loop": true,
+    "Ani_GridFight_CloudKnights": false,
+    "Ani_Hit_H": false,
+    "Ani_Hit_H_01": false,
+    "Ani_Hit_L": false,
+    "Ani_Hit_L_01": false,
+    "Ani_Hit_Stun": false,
+    "Ani_Hit_Stun_01": false,
+    "Ani_MazeAttack01": false,
+    "Ani_MazeSkill01": false,
+    "Ani_PassiveSkill": false,
+    "Ani_Revive": false,
+    "Ani_Revive_01": false,
+    "Ani_Skill01": false,
+    "Ani_Skill01_Ready": false,
+    "Ani_Skill01_Ready_Loop": false,
+    "Ani_Skill01toSkill02": false,
+    "Ani_Skill02": false,
+    "Ani_Skill02_Ready_Loop": false,
+    "Ani_Skill02toSkill01": false,
+    "Ani_Skill03": false,
+    "Ani_Skill03_Ready": false,
+    "Ani_Skill12": false,
+    "Ani_Skill12_Ready": false,
+    "Ani_Skill12_Ready_Loop": false,
+    "Ani_Skill12_Return": false,
+    "Ani_Skill12_Return_01": false,
+    "Ani_StandBy": false,
+    "Ani_StandBy_01": false,
+    "Ani_State_Stun": false,
+    "Ani_State_Stun_01": false,
+    "Ani_State_Stun_Loop": false,
+    "Ani_State_Stun_Loop_01": false,
+    "Ani_State_Stun_Recover": false,
+    "Ani_State_Stun_Recover_01": false,
+    "Ani_TeamStandBy": false
+  },
+  "trim": {
+    "Ani_Hit_H": "0.05,2.17",
+    "Ani_Hit_H_01": "0.05,2.17",
+    "Ani_MazeAttack01": "0.05,3.5",
+    "Ani_Skill01": "0.05,3",
+    "Ani_Skill01toSkill02": "0.05,2",
+    "Ani_Skill03": "0,2.87",
+    "Ani_Skill12": "0.62,3.72"
+  },
+  "cuts": {
+    "Ani_Skill12": [
+      0.567
+    ]
+  },
+  "notes": {
+    "Ani_Die": [],
+    "Ani_Die_01": [],
+    "Ani_Die_Loop": [],
+    "Ani_GridFight_CloudKnights": [],
+    "Ani_Hit_H": [
+      "hips leave the straight line from start to end by 0.31 m (start to end 0.11 m)",
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Hit_H_01": [
+      "hips leave the straight line from start to end by 0.36 m (start to end 0.27 m)",
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Hit_L": [],
+    "Ani_Hit_L_01": [],
+    "Ani_Hit_Stun": [],
+    "Ani_Hit_Stun_01": [],
+    "Ani_MazeAttack01": [
+      "hips leave the straight line from start to end by 1.04 m (start to end 1.12 m)",
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_MazeSkill01": [],
+    "Ani_PassiveSkill": [],
+    "Ani_Revive": [],
+    "Ani_Revive_01": [],
+    "Ani_Skill01": [
+      "hips leave the straight line from start to end by 4.54 m (start to end 0.00 m)",
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Skill01_Ready": [],
+    "Ani_Skill01_Ready_Loop": [],
+    "Ani_Skill01toSkill02": [
+      "hips yaw jumps at 0.03 s"
+    ],
+    "Ani_Skill02": [],
+    "Ani_Skill02_Ready_Loop": [],
+    "Ani_Skill02toSkill01": [],
+    "Ani_Skill03": [
+      "hips leave the straight line from start to end by 6.17 m (start to end 3.06 m)",
+      "long clip (8.0 s): kept the action around the blows at 1.12, 1.47, 4.53, 4.77, 5.18 s"
+    ],
+    "Ani_Skill03_Ready": [],
+    "Ani_Skill12": [
+      "hips leave the straight line from start to end by 3.48 m (start to end 4.42 m)",
+      "camera cut at 0.57 s: parts A 0.00 to 0.52, B 0.62 to 3.72",
+      "only part B has blows"
+    ],
+    "Ani_Skill12_Ready": [],
+    "Ani_Skill12_Ready_Loop": [],
+    "Ani_Skill12_Return": [
+      "hips leave the straight line from start to end by 2.30 m (start to end 0.00 m)"
+    ],
+    "Ani_Skill12_Return_01": [
+      "hips leave the straight line from start to end by 2.05 m (start to end 0.00 m)"
+    ],
+    "Ani_StandBy": [],
+    "Ani_StandBy_01": [],
+    "Ani_State_Stun": [
+      "hips leave the straight line from start to end by 0.31 m (start to end 0.25 m)"
+    ],
+    "Ani_State_Stun_01": [
+      "hips leave the straight line from start to end by 0.31 m (start to end 0.25 m)"
+    ],
+    "Ani_State_Stun_Loop": [],
+    "Ani_State_Stun_Loop_01": [],
+    "Ani_State_Stun_Recover": [],
+    "Ani_State_Stun_Recover_01": [],
+    "Ani_TeamStandBy": []
+  }
+}

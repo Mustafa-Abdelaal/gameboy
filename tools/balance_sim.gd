@@ -5,7 +5,7 @@ extends SceneTree
 ## a simple hub (buys the cheapest offers, always merges, arranges the board by strength). --bot=simple: first usable action on the first valid target.
 ## Run mode: --weapons=off makes the bot ignore weapons (default on: it buys and equips them).
 ## Run: tools/balance_sim.sh --mode=endless --runs=20 --seed=1 [--max-waves=30]
-##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long
+##      tools/balance_sim.sh --mode=run --runs=20 --seed=1 --difficulty=short|normal|long [--boss=each|<boss id>]
 ##      tools/balance_sim.sh --mode=encounter --encounter=golden --runs=200 --seed=1
 ## Not part of tools/verify.sh. Tunables come from content/ or from these arguments.
 
@@ -41,7 +41,21 @@ func _init() -> void:
 		"endless":
 			_endless(registry, runs, seed_value, int(_args.get("max-waves", "30")))
 		"run":
-			_run_mode(registry, runs, seed_value, StringName(_args.get("difficulty", "short")))
+			var difficulty := StringName(_args.get("difficulty", "short"))
+			var only := String(_args.get("boss", ""))  # "each" or one boss id
+			if only.is_empty():
+				_run_mode(registry, runs, seed_value, difficulty)
+			else:  # the same maps once per boss, so one boss can't hide behind the average
+				var config := registry.run_config()
+				var all := config.bosses.duplicate()
+				for boss: EnemyData in all:
+					if only != "each" and only != String(boss.id):
+						continue
+					config.bosses = [boss] as Array[EnemyData]
+					print("")
+					print("BOSS %s" % boss.id)
+					_run_mode(registry, runs, seed_value, difficulty)
+				config.bosses = all
 		"encounter":
 			var fixed := registry.encounter(StringName(_args.get("encounter", "golden")))
 			if fixed == null:
@@ -227,7 +241,7 @@ func _smart_node(run: RunState, avail: Array[RunNode]) -> RunNode:
 
 
 ## Bot hub visit: buy the cheapest offers it can afford (copies it already owns first on a tie),
-## refresh while it has gold to spare, then arrange the board. Merging is automatic. Returns gold spent.
+## buy XP once it owns more heroes than the team may hold, refresh while it has gold to spare, then arrange the board. Merging is automatic. Returns gold spent.
 func _hub(run: RunState) -> int:
 	var spent := 0
 	for round_index in HUB_ROUNDS:
@@ -244,6 +258,9 @@ func _hub(run: RunState) -> int:
 				if key < pick_key:
 					pick_key = key
 					pick = slot
+			if run.all_heroes().size() >= run.team_limit() and run.buy_xp():
+				spent += run.config.xp_buy_cost
+				bought = true
 			if pick >= 0:
 				var price := run.offer_price(pick)
 				if run.buy_offer(pick):
@@ -333,7 +350,7 @@ func _arrange(run: RunState) -> void:
 		run.team.bench.slots[i] = null
 	for zone in [Board.Zone.FRONT, Board.Zone.SUPPORT, Board.Zone.BACK]:
 		for i in board.slots.size():
-			if board.zone_of(i) != zone or board.slots[i] != null:
+			if board.zone_of(i) != zone or board.slots[i] != null or run.team.is_full():
 				continue
 			for h in heroes:
 				if board.can_place(h.data, i):

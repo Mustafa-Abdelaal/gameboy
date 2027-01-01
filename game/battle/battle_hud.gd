@@ -345,14 +345,20 @@ func layout_cards(party: Array[Combatant], back_row: Array[Combatant]) -> void:
 		_cards[unit.key].set_hotkey(ult_hotkey(unit))
 	for unit in back_row:
 		_back_cards_box.add_child(_cards[unit.key])
+		_cards[unit.key].compact_width = back_card_width(back_row.size())
 		_cards[unit.key].set_compact(true)
 		_cards[unit.key].set_hotkey("")
+
+
+## The full card width, or less when that many cards would run into the action buttons.
+func back_card_width(back_count: int) -> float:
+	return minf(_config.back_card_size.x, floorf(_config.back_row_room / maxi(back_count, 1) - _hud.card_gap))
 
 
 ## Bottom-left corner of the free room right of the back row's chips (where the supporters go), measured from
 ## the screen's left edge and up from its bottom.
 func back_row_end(back_count: int) -> Vector2:
-	return Vector2(_hud.screen_margin + back_count * (_config.back_card_size.x + _hud.card_gap),
+	return Vector2(_hud.screen_margin + back_count * (back_card_width(back_count) + _hud.card_gap),
 			_hud.screen_margin + _hud.card_size.y + _hud.card_gap + _hud.card_lift)
 
 
