@@ -25,6 +25,21 @@ Nothing yet.
   movements in again still stops with an error; and `tools/anim/port_pack.py` was changed to write new maps to the saved folder
   without being run.
 
+- **Phainon's heavy and ultimate have his own sounds, Lancer has first sounds, Madara's voice list is true again (joined 20:04).**
+  Phainon: five new Star Rail files for the heavy's wind-up and swing and the ultimate's opening and final swing; both hits reuse
+  his basic-attack hit with the shared heavy thud, because no hit sound for those skills was found. Lancer borrows Saber's sword
+  sounds on all four moves (no Dan Heng spear sounds were found). `pipeline/madara/voice/lines.md` now matches the game, so the
+  voice wiring tool no longer undoes his new defeat sound. Checked: the quick data check and the sound timing check. No Godot check.
+  Nobody has listened.
+- **Seven Star Rail heroes have real skill pictures on all four move buttons (joined 20:07):** Himeko, Kafka, Silver Wolf, Jingliu,
+  Acheron, Phainon, Gilgamesh, from the game installed on this PC. Phainon's light and heavy are the helper's best guess. 28 new
+  pictures still need Godot's import on main (it happens with the final check). Not seen in a fight. 23 heroes from other games
+  still have none; you said icons wait.
+- **The five heroes that were silent in a fight have sounds (joined 20:07):** Kiana (basic and ultimate; light and heavy keep the
+  shared gunshot), Kenshiro, Shisui, Minato and Hashirama (all four moves, hurt and defeat). All borrowed from sounds already in the
+  game, no new files: Kenshiro punches like Jotaro, the three Naruto heroes share Naruto Storm effect sounds, none of them has a
+  voice. Checked: the quick data check, the sound timing check, an import in the helper's folder. Nobody has listened.
+
 ## 2a. The full check of main: stopped at 19:55, to run alone at the end
 
 Started 18:54. Passed: import, every script loads, the Godot data check, the run check, the boss check, the roster check, no
@@ -52,6 +67,24 @@ main, when the helpers are done.
   (`tools/godot.sh`, `tools/screenshot.sh`, six more). Held until after the demo. The commands that prove it are in
   `~/gameboy-work/helper-11/reports/HANDBACK.txt`. Its second half (right memory figures for hero imports) is a patch file,
   `docs/queue-notes/WF2-heavy.patch` in that folder, not applied.
+
+- **A test that a run never offers a hidden hero (`helper-17`, commit `069d470e`).** It found that runs are already safe: the run's
+  pick screen and shop list only the 23 heroes of `content/meta/meta.tres` and `content/run/run.tres`; only the team screen under
+  Battle lists hidden heroes, left so on purpose. The new test has not been run in its final form, so it is not joined. To run:
+  `tools/heavy.sh tools/test.sh res://tests/integration/test_hidden_heroes.gd` in that folder after an import.
+
+## 2d. Searched for you
+
+- **Naruto's end-of-Shippuden look: found on Nexus Mods, but the download is your click.** The site's official interface refuses
+  downloads for accounts that are not premium. Pictures of the three candidates, side by side:
+  `F:\Projects\gameboy\inbox\naruto_shippuden_end\mod_page_pictures.jpg`. The helper's pick is "Naruto (No Headband)" by Hydra
+  (https://www.nexusmods.com/narutoultimateninjastorm4/mods/276, file `No Headband Naruto-276-1-0-1671459151.zip`, 1.5 MB): the
+  orange and black jacket. Backup: "Naruto and Sasuke Final battle Costume Mod" by akiaki (mods/122, jacket torn away). Third:
+  "6Paths Naruto color change" by Xtreme (mods/181, the glowing war form). Steps: open the link, sign in, Files, Manual download,
+  save into `F:\Projects\gameboy\inbox\naruto_shippuden_end\`. Nobody could look inside the archives, so the first could turn
+  out to be a head change only; then use the backup.
+- **FModel for Gojo, Yuji and Sukuna: nothing to open.** The game (Jujutsu Kaisen: Cursed Clash) is not on this PC. Question 1 in
+  section 4.
 
 ## 3. Not good enough yet, and open warnings
 
