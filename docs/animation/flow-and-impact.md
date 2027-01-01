@@ -342,3 +342,11 @@ Write only what the next hero can use: what was tried, what it did to the pictur
 - **`import_clip.sh --bonemap` needs a plain path, not `res://`.**
 - **A film started from your own wrapper script is refused:** call `tools/heavy.sh tools/move_strip.sh` once per film.
 - **Take an ultimate's damage times from the poses, and keep hero and enemies in one picture (Kafka, 31 December).** A still strip of the bare clip (`tools/anim/sheet.sh`) finds the poses; only the battle strip (`tools/move_strip.sh`) shows camera and damage. Shot table: `pipeline/kafka/ultimate/shot-table.md`.
+
+## DIO and The World (2027-01-01): what to carry to the next Stand hero
+
+- All-Star Battle clips fit a stand-in body in the big mod pack. Move them onto the real body (`restand.py`) for the fighter
+  too, not only for the Stand: without it DIO's legs folded up behind him.
+- `tools/move_strip.sh`'s last number is how many game frames to cover, not how many pictures. 12 shows only the first 0.4 s.
+- An ultimate with `world_stop` needs `hits_in_turn = true` and no `gust` or `react` cue before the blow
+  (`pipeline/dio/timelines.py` builds one from Jotaro's heavy).

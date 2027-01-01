@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/dio_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/dio_heavy.tres" id="tl_heavy"]
 [ext_resource type="Resource" path="res://content/presentation/timelines/dio_ultimate.tres" id="tl_ultimate"]
+[ext_resource type="Texture2D" path="res://assets/icons/dio.png" id="portrait_tex"]
 
 [resource]
 script = ExtResource("script")
@@ -42,3 +43,5 @@ moments = {
 &"stagger_recover": &"imported/Idle",
 &"victory": &"imported/Victory"
 }
+portrait = ExtResource("portrait_tex")
+portrait_face = Rect2(0.3, 0.39, 0.26, 0.28)
