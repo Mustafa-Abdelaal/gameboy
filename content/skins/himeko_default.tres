@@ -65,5 +65,9 @@ hurt_heavy_sound = &"himeko_vo_hurt_heavy"
 moment_voice_sounds = {
 &"turn_start": &"himeko_vo_turn_start",
 &"ultimate_ready": &"himeko_vo_ultimate_ready",
-&"battle_won": &"himeko_vo_battle_won"
+&"battle_won": &"himeko_vo_battle_won",
+&"battle_start": &"himeko_vo_battle_start",
+&"weakness_break": &"himeko_vo_weakness_break",
+&"healed": &"himeko_vo_healed",
+&"revived": &"himeko_vo_revived"
 }

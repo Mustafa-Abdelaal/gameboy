@@ -22,6 +22,8 @@ static var profile: MetaProfile
 static var pending_difficulty: StringName = &"short"
 ## The reward node whose item shop was opened, so its Continue button no longer asks. -1 = none.
 static var shop_seen_node := -1
+## Tests set this to stand in for the command line in is_demo(); empty means the real one.
+static var args_override := PackedStringArray()
 ## Why the saved run was just dropped, until a screen has shown it.
 static var load_message := ""
 
@@ -39,11 +41,11 @@ static func save_profile() -> void:
 		SaveStore.save_profile(profile.to_dict())
 
 
-## True when a screenshot/demo flag is on the command line: nothing is saved then (not the run, not the profile).
+## True when a screenshot/demo flag is on the command line: nothing is saved or deleted then (not the run, not the profile).
 ## `--runsave` is the one deliberate exception (it exists to write a save for screenshots of the menu's Continue button).
 static func is_demo() -> bool:
-	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--hub") or arg.begins_with("--runstart=") or arg == "--rewardshop" or arg == "--fullsquad":
+	for arg in (OS.get_cmdline_user_args() if args_override.is_empty() else args_override):
+		if arg == "--boss" or arg.begins_with("--hub") or arg.begins_with("--runstart=") or arg == "--rewardshop" or arg == "--fullsquad":
 			return true
 	return false
 

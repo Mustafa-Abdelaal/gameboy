@@ -74,5 +74,9 @@ hurt_heavy_sound = &"kafka_vo_hurt_heavy"
 moment_voice_sounds = {
 &"turn_start": &"kafka_vo_turn_start",
 &"ultimate_ready": &"kafka_vo_ultimate_ready",
-&"battle_won": &"kafka_vo_battle_won"
+&"battle_won": &"kafka_vo_battle_won",
+&"battle_start": &"kafka_vo_battle_start",
+&"weakness_break": &"kafka_vo_weakness_break",
+&"healed": &"kafka_vo_healed",
+&"revived": &"kafka_vo_revived"
 }

@@ -94,7 +94,43 @@ lines = {
 "Ev_archive_vo_avatar_battle_victory_maze_kafka_01": "Every human body is beautiful because it is so fragile."
 }
 
+[sub_resource type="Resource" id="moment_kafka_battle_start"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_battle_start"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_high_threat_kafka_01": "Just in time."
+}
+
+[sub_resource type="Resource" id="moment_kafka_weakness_break"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_weakness_break"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_advantage_kafka_01": "Checkmate."
+}
+
+[sub_resource type="Resource" id="moment_kafka_healed"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_healed"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_healing_kafka_01": "Oh, how kind of you."
+}
+
+[sub_resource type="Resource" id="moment_kafka_revived"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_revived"
+speaker = "Kafka"
+color = Color(0.95, 0.35, 0.65, 1)
+lines = {
+"Ev_archive_vo_avatar_revive_kafka_01": "Heh, I'm still alive."
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"kafka"
-entries = Array[ExtResource("2_ent")]([SubResource("vo_kafka_attack"), SubResource("vo_kafka_light"), SubResource("vo_kafka_heavy"), SubResource("vo_kafka_ult"), SubResource("vo_kafka_hurt"), SubResource("vo_kafka_hurt_heavy"), SubResource("vo_kafka_die"), SubResource("moment_kafka_turn_start"), SubResource("moment_kafka_ultimate_ready"), SubResource("moment_kafka_battle_won")])
+entries = Array[ExtResource("2_ent")]([SubResource("vo_kafka_attack"), SubResource("vo_kafka_light"), SubResource("vo_kafka_heavy"), SubResource("vo_kafka_ult"), SubResource("vo_kafka_hurt"), SubResource("vo_kafka_hurt_heavy"), SubResource("vo_kafka_die"), SubResource("moment_kafka_turn_start"), SubResource("moment_kafka_ultimate_ready"), SubResource("moment_kafka_battle_won"), SubResource("moment_kafka_battle_start"), SubResource("moment_kafka_weakness_break"), SubResource("moment_kafka_healed"), SubResource("moment_kafka_revived")])

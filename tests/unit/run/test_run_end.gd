@@ -23,6 +23,7 @@ func after_test() -> void:
 	DirAccess.remove_absolute(SAVE)
 	SaveStore.path_override = ""
 	RunSession.profile = null
+	RunSession.args_override = PackedStringArray()
 	RunSession.clear()
 
 
@@ -136,3 +137,30 @@ func test_one_press_leaves_for_a_new_run_or_the_menu() -> void:
 	expect.call(RunSession.MENU_SCENE)
 	_click(screen, "NewRun")
 	expect.call(RunSession.DIFFICULTY_SCENE)
+
+
+## `--boss` (the picture option) books its fights and ends its run, but the player's saved run stays as it was.
+func test_a_boss_picture_session_leaves_the_saved_run_alone() -> void:
+	var path := SAVE.get_basename() + "_run.json"
+	RunSession.start(&"short")
+	RunSession.save()
+	var saved := FileAccess.get_file_as_string(path)
+	assert_str(saved).is_not_empty()
+	RunSession.clear()
+	RunSession.args_override = PackedStringArray(["--boss"])
+	# a fight that does not end the run: the save is not written over
+	RunSession.start(&"short")
+	var run := RunSession.state
+	run.choose_node(run.available_nodes()[0].id)
+	var sim := run.start_battle()
+	sim.outcome = BattleSim.Outcome.VICTORY
+	run.finish_battle(sim, false)
+	RunSession.save()
+	assert_str(FileAccess.get_file_as_string(path)).is_equal(saved)
+	# the boss fight ends the run: neither that moment nor the run-over screen deletes the save
+	for outcome: BattleSim.Outcome in [BattleSim.Outcome.VICTORY, BattleSim.Outcome.DEFEAT]:
+		run = _boss_fight(outcome)
+		assert_bool(run.is_finished()).is_true()
+		assert_str(FileAccess.get_file_as_string(path)).is_equal(saved)
+		await _screen()
+		assert_str(FileAccess.get_file_as_string(path)).is_equal(saved)

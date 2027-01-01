@@ -47,7 +47,8 @@ var _gold_tween: Tween
 
 func _build() -> void:
 	if state.is_finished():
-		SaveStore.delete_run()
+		if not RunSession.is_demo():
+			SaveStore.delete_run()
 		_go(RunSession.OVER_SCENE)
 		return
 	_cfg = Content.registry.hub_presentation()

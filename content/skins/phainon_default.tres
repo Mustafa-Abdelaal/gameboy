@@ -52,9 +52,13 @@ timelines = {
 &"phainon_ultimate": ExtResource("tl_ult")
 }
 move_hit_sounds = {
+&"phainon_basic": &"phainon_basic_hit",
+&"phainon_light": &"phainon_light_hit",
 &"phainon_heavy": &"hit_heavy"
 }
 move_swing_sounds = {
+&"phainon_basic": &"phainon_basic_swing",
+&"phainon_light": &"phainon_light_swing",
 &"phainon_heavy": &"swing_heavy"
 }
 ultimate_takeover = ExtResource("takeover")
