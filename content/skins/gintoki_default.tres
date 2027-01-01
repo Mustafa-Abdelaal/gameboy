@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://content/presentation/timelines/gintoki_light.tres" id="tl_light"]
 [ext_resource type="Resource" path="res://content/presentation/toon/gintoki_toon.tres" id="style_toon"]
 [ext_resource type="Texture2D" path="res://assets/icons/gintoki.png" id="portrait_tex"]
+[ext_resource type="Resource" path="res://content/presentation/gintoki_cloth.tres" id="cloth"]
 
 [resource]
 script = ExtResource("script")
@@ -63,3 +64,4 @@ moment_voice_sounds = {
 &"healed": &"gintoki_vo_healed",
 &"battle_won": &"gintoki_vo_battle_won"
 }
+skirt_physics = ExtResource("cloth")
