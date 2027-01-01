@@ -12,11 +12,12 @@ purpose). Raiden Mei and Sonic have no such bones in the model we use, so nothin
 - Refresh this table: `python3 -I tools/cloth_coverage.py --md docs/research/2027-01-01/cloth-physics-coverage.md`
 
 Added on this day: Joseph (scarf, headband), Jotaro part 3 (coat, collar chain), Jiraiya (vest panels), Shisui (vest panels),
-Hashirama (side plates), Gintoki (kimono, belt end), Himeko (dress), Mydei (back belt), Jingliu (back strap).
+Hashirama (side plates), Gintoki (kimono, belt end), Mydei (back belt), Jingliu (back strap).
 
-Still without, on purpose: Jiraiya's ponytail (tried: it hung through his chest and leg, so it keeps the movement of his clips);
-Shisui's collar and Shirou's collar are stiff; Jiraiya's `rope` carries the scroll on his back;
-Himeko's `dressOutE1_JNT` is the fixed top of two strips that do swing. Enemies and the other skins are not in the table.
+Still open: Jiraiya's ponytail (tried: it hung through his chest and leg; his clips have no ponytail movement either, so it stays stiff) and
+Himeko's long dress (tried: nothing keeps it off her shins yet, so her clips move it as before; her hair and coat keep their physics).
+Still without, on purpose: Shisui's collar and Shirou's collar are stiff; Jiraiya's `rope` carries the scroll on his back;
+Enemies and the other skins are not in the table.
 
 <!-- table: tools/cloth_coverage.py -->
 | Hero | Chains with physics | Chains without (bones, length) |
@@ -29,7 +30,7 @@ Himeko's `dressOutE1_JNT` is the fixed top of two strips that do swing. Enemies 
 | gintoki | 7 | nothing found |
 | giorno | 13 | nothing found |
 | hashirama | 7 | nothing found |
-| himeko | 32 | `dressOutE1_JNT` (2, 0.14 m) |
+| himeko | 22 | `dressOutA1_JNT` (3, 0.27 m); `dressOutB1_JNT` (4, 0.44 m); `dressOutC1_JNT` (4, 0.45 m); `dressOutD1_JNT` (6, 0.77 m); `dressOutE1_JNT` (2, 0.14 m); `dressOutF1_JNT` (6, 0.76 m); `dressSideG1_JNT` (2, 0.14 m) |
 | jingliu | 34 | nothing found |
 | jiraiya_sage | 8 | `rope` (2, 0.41 m); `pony01` (6, 1.37 m) |
 | jolyne | 5 | nothing found |

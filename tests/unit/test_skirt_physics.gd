@@ -122,9 +122,9 @@ func test_a_chain_of_one_bone_needs_a_length() -> void:
 	assert_int(data.validate().size()).is_equal(1)
 
 
-## Heroes whose scarf, coat, vest, kimono or dress used to stand still: the default skin wears cloth data that fits its model.
+## Heroes whose scarf, coat, vest or kimono used to stand still: the default skin wears cloth data that fits its model.
 func test_heroes_with_hanging_cloth_wear_data_that_fits_their_model() -> void:
-	for hero in ["joseph", "jotaro", "jiraiya_sage", "shisui", "hashirama", "gintoki", "himeko", "mydei", "jingliu"]:
+	for hero in ["joseph", "jotaro", "jiraiya_sage", "shisui", "hashirama", "gintoki", "mydei", "jingliu"]:
 		var skin := load("res://content/skins/%s_default.tres" % hero) as SkinData
 		assert_object(skin.skirt_physics).override_failure_message(hero).is_not_null()
 		assert_array(skin.skirt_physics.validate()).is_empty()
