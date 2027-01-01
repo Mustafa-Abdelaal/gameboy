@@ -227,6 +227,15 @@ func _skin_text(skin_id: String, char_name: String, hue: float) -> String:
 	return t
 
 
+## The line a player reads when no --description is given: the hero and their moves.
+func _default_description(char_name: String, baked: Dictionary) -> String:
+	var names := PackedStringArray()
+	for slot in baked:
+		var template := _registry.move_template(StringName(String(_args.get(slot, ""))))
+		names.append(template.display_name)
+	return "%s is a fighter who uses %s." % [char_name, ", ".join(names)]
+
+
 func _character_text(cid: String, baked: Dictionary, skin_id: String, max_energy: int) -> String:
 	var t := "[gd_resource type=\"Resource\" script_class=\"CharacterData\" format=3]\n\n"
 	t += "[ext_resource type=\"Script\" path=\"res://game/content_types/character_data.gd\" id=\"script\"]\n"
@@ -235,7 +244,7 @@ func _character_text(cid: String, baked: Dictionary, skin_id: String, max_energy
 	for slot in baked:
 		t += "[ext_resource type=\"Resource\" path=\"%s/%s_%s.tres\" id=\"%s\"]\n" % [MOVES_DIR, cid, slot, slot]
 	var char_name := String(_args.get("name", cid))
-	var description := String(_args.get("description", "A filler character made with tools/make_character.sh."))
+	var description := String(_args.get("description", _default_description(char_name, baked)))
 	t += "\n[resource]\nscript = ExtResource(\"script\")\nid = &\"%s\"\ndisplay_name = \"%s\"\ndescription = \"%s\"\n" % [cid, char_name, description]
 	t += "max_hp = %d\nattack = %d\ndefense = %d\nspeed = %d\nmax_energy = %d\n" % [int(_args["hp"]), int(_args["attack"]), int(_args["defense"]), int(_args["speed"]), max_energy]
 	for slot in baked:
