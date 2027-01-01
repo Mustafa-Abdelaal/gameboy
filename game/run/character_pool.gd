@@ -1,11 +1,12 @@
 class_name CharacterPool
 extends RefCounted
 ## The shared stock the character shop draws from: copies left per character. Starts with
-## RunConfig.pool_copies of each character that has a run row. Merged-away copies never return.
+## RunConfig.pool_copies of each character that has a run row. Sold copies come back (a merged hero holds several).
 ##
 ##   var pool := CharacterPool.new(config)
 ##   pool.count(id) -> int          copies left (0 for an unknown id)
 ##   pool.remove(id) -> bool        takes one copy; false when none is left
+##   pool.put_back(id, copies)      returns copies, never above pool_copies
 ##   pool.draw(rarity, rng, taken)  a random character of that rarity weighted by copies left, or null
 ##   pool.to_dict() / pool.load_dict(data)   for the run save
 
@@ -38,6 +39,11 @@ func remove(character_id: StringName) -> bool:
 		return false
 	counts[str(character_id)] -= 1
 	return true
+
+
+## Returns copies to the stock, never above pool_copies.
+func put_back(character_id: StringName, copies: int) -> void:
+	counts[str(character_id)] = mini(count(character_id) + copies, _config.pool_copies)
 
 
 ## True when at least one character of that rarity has a copy left (not counting `taken`).
