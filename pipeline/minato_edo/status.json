@@ -1,0 +1,77 @@
+{
+  "steps": {
+    "init": {
+      "done_at": "2027-01-01 04:42:28",
+      "seconds": 0.3,
+      "outputs": [
+        "pipeline/minato_edo/manifest.json"
+      ]
+    },
+    "inspect": {
+      "done_at": "2027-01-01 04:42:57",
+      "seconds": 29.9,
+      "outputs": [
+        "pipeline/minato_edo/work/inspect.json",
+        "pipeline/minato_edo/work/inspect_renders"
+      ]
+    },
+    "convert": {
+      "done_at": "2027-01-01 04:42:58",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/minato_edo/work/minato_edo_rigged.glb"
+      ]
+    },
+    "bonemap": {
+      "done_at": "2027-01-01 04:42:58",
+      "seconds": 0.1,
+      "outputs": [
+        "pipeline/minato_edo/bonemap.json"
+      ]
+    },
+    "style": {
+      "done_at": "2027-01-01 04:44:23",
+      "seconds": 84.6,
+      "outputs": [
+        "pipeline/minato_edo/work/minato_edo_styled.glb"
+      ]
+    },
+    "import": {
+      "done_at": "2027-01-01 04:46:01",
+      "seconds": 98.0,
+      "outputs": [
+        "assets/characters/minato_edo/minato_edo.glb",
+        "assets/characters/minato_edo/minato_edo.glb.import"
+      ]
+    },
+    "model": {
+      "done_at": "2027-01-01 04:46:01",
+      "seconds": 98.0,
+      "outputs": [
+        "assets/characters/minato_edo/minato_edo_model.tscn"
+      ]
+    },
+    "anims": {
+      "done_at": "2027-01-01 04:46:22",
+      "seconds": 20.5,
+      "outputs": [
+        "assets/characters/minato_edo/minato_edo_anims.res",
+        "assets/characters/minato_edo/minato_edo_model.tscn"
+      ]
+    },
+    "qa": {
+      "done_at": "2027-01-01 04:47:01",
+      "seconds": 59.6,
+      "outputs": [
+        "pipeline/minato_edo/work/logs/qa.log"
+      ]
+    },
+    "wire": {
+      "done_at": "2027-01-01 04:47:22",
+      "seconds": 80.8,
+      "outputs": [
+        "content/skins/minato_edo_default.tres"
+      ]
+    }
+  }
+}
