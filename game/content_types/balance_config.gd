@@ -38,7 +38,7 @@ extends Resource
 @export var support_buff_warn_total: float = 0.0
 
 @export_group("Energy")
-## Energy a unit gains each time it takes a hit.
+## Energy a unit gains for every hit it takes (a five-hit move gives five lots).
 @export var energy_on_hit_taken: int = 0
 
 @export_group("Battle limits")
