@@ -176,6 +176,13 @@ kind = &"clip"
 scope = 0
 name = &"imported/Ultimate"
 
+[sub_resource type="Resource" id="cue_stand"]
+script = ExtResource("3")
+frame = -80
+kind = &"companion"
+scope = 0
+path = PackedStringArray("-80 stay home", "-52 rush front_of_target 2.3", "-22 stay front_of_target 2.3 clip ultimate hit 34 on -15", "370>420 go home")
+
 [resource]
 script = ExtResource("1")
 id = &"jolyne_ultimate"
@@ -185,4 +192,4 @@ hits_in_turn = true
 hits_in_rounds = true
 fallback_hit_gap_frames = 42
 beats = Array[ExtResource("2")]([SubResource("beat_0"), SubResource("beat_1"), SubResource("beat_2"), SubResource("beat_3"), SubResource("beat_4"), SubResource("beat_5")])
-cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_takeover"), SubResource("cue_face"), SubResource("cue_sweep"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_impact"), SubResource("cue_clip"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_home")])
+cues = Array[ExtResource("3")]([SubResource("cue_0"), SubResource("cue_takeover"), SubResource("cue_face"), SubResource("cue_sweep"), SubResource("cue_stand"), SubResource("cue_1"), SubResource("cue_2"), SubResource("cue_3"), SubResource("cue_4"), SubResource("cue_5"), SubResource("cue_6"), SubResource("cue_impact"), SubResource("cue_clip"), SubResource("cue_7"), SubResource("cue_8"), SubResource("cue_9"), SubResource("cue_10"), SubResource("cue_11"), SubResource("cue_12"), SubResource("cue_13"), SubResource("cue_home")])
