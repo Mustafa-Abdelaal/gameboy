@@ -2,7 +2,8 @@ extends Control
 ## Pause overlay of the battle (the battle pauses the tree; this keeps running).
 ## Escape, gamepad B or Menu resume. Options and Controls open on top. Give up asks first. In a run's fight
 ## that button leaves instead: the run is saved at the hub, so only this fight starts over. Once the fight is
-## decided it is already booked (or the run is over), and the words say that instead.
+## decided it is already booked (or the run is over), and the words say that instead. Outside a run, Give up
+## on a decided fight or wave says what it still does.
 ## The buttons stand on a dark leaning sheet that comes in from the left, with the battle in sight beside it.
 
 signal resume_requested
@@ -14,6 +15,12 @@ const LEAVE_EXPLAIN := "To the menu. Continue brings the run back; this fight st
 const LEAVE_WON_EXPLAIN := "To the menu. Continue brings the run back; this fight is already won."
 const LEAVE_OVER_TEXT := "Leave"
 const LEAVE_OVER_EXPLAIN := "To the menu. This run is over."
+## Outside a run, once the sim has decided (`decided`): the line under the list and the question.
+const DECIDED_WORDS := {
+	&"won": ["This fight is already won. Giving up changes nothing.", "Give up? This fight is already won."],
+	&"lost": ["This fight is already lost. Giving up changes nothing.", "Give up? This fight is already lost."],
+	&"wave": ["This wave is won and counted. Giving up ends the battle here.", "Give up? This wave is already won."],
+}
 
 const OPTIONS_SCENE := preload("res://game/main/options.tscn")
 
@@ -41,6 +48,8 @@ const GLYPHS := {
 @onready var _controls: Button = %PauseControlsButton
 @onready var _center: Control = $Center
 @onready var _rows: VBoxContainer = $Center/Panel/VBox
+
+var decided := &""  # set by the battle as it opens this: a DECIDED_WORDS key, or empty while undecided
 
 var _sheet: PopSheet
 var _explain := Label.new()
@@ -143,7 +152,11 @@ func _build_look() -> void:
 			entry.add_theme_stylebox_override(box, StyleBoxEmpty.new())  # no margin: in line with the title
 		entry.custom_minimum_size.y = style.pause_row_height
 		entry.focus_entered.connect(func() -> void:
-			_explain.text = _leave_words()[1] if entry == _give_up and RunSession.state != null else EXPLAIN[entry.name])
+			_explain.text = EXPLAIN[entry.name]
+			if entry == _give_up and RunSession.state != null:
+				_explain.text = _leave_words()[1]
+			elif entry == _give_up and decided != &"":
+				_explain.text = DECIDED_WORDS[decided][0])
 		MenuGlyph.dress(entry, GLYPHS[entry.name], Content.registry.options().icon_size)
 		MenuGlyph.line_under(entry)
 	UiTheme.apply(self, false)
@@ -185,7 +198,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _ask_give_up() -> void:
-	var box := ChoiceBox.ask(self, "Give up this battle?", ["No", "Give up"]) if RunSession.state == null \
+	var question: String = "Give up this battle?" if decided == &"" else DECIDED_WORDS[decided][1]
+	var box := ChoiceBox.ask(self, question, ["No", "Give up"]) if RunSession.state == null \
 			else ChoiceBox.ask(self, _leave_words()[2], ["No", "Leave"])
 	box.answered.connect(func(index: int) -> void:
 		if index == 1:
