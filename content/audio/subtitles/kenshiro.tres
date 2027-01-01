@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="SubtitleMap" format=3]
+
+[ext_resource type="Script" path="res://game/content_types/subtitle_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://game/content_types/subtitle_entry.gd" id="2_ent"]
+
+[sub_resource type="Resource" id="kenshiro_vo_basic"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_basic"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_basic": ""
+}
+
+[sub_resource type="Resource" id="kenshiro_vo_light"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_light"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_light": ""
+}
+
+[sub_resource type="Resource" id="kenshiro_vo_heavy"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_heavy"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_heavy": ""
+}
+
+[sub_resource type="Resource" id="kenshiro_vo_ult"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_ult"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_ult": ""
+}
+
+[sub_resource type="Resource" id="kenshiro_vo_hurt"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_hurt"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_hurt": ""
+}
+
+[sub_resource type="Resource" id="kenshiro_vo_turn_start"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_turn_start"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_turn_start": "Even hell is too good for you."
+}
+
+[sub_resource type="Resource" id="kenshiro_vo_ultimate_ready"]
+script = ExtResource("2_ent")
+key = &"kenshiro_vo_ultimate_ready"
+speaker = "Kenshiro"
+color = Color(0.55, 0.68, 0.92, 1)
+lines = {
+"kenshiro_ultimate_ready": "You have lived too long."
+}
+
+[resource]
+script = ExtResource("1_map")
+id = &"kenshiro"
+entries = Array[ExtResource("2_ent")]([SubResource("kenshiro_vo_basic"), SubResource("kenshiro_vo_light"), SubResource("kenshiro_vo_heavy"), SubResource("kenshiro_vo_ult"), SubResource("kenshiro_vo_hurt"), SubResource("kenshiro_vo_turn_start"), SubResource("kenshiro_vo_ultimate_ready")])

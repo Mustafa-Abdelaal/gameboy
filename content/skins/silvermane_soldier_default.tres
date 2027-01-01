@@ -34,27 +34,21 @@ moments = {
 }
 move_anims = {
 &"silvermane_soldier_basic": [&"imported/Ani_Skill01"],
-&"silvermane_soldier_light": [&"imported/Ani_Skill01"],
 &"silvermane_soldier_heavy": [&"imported/Ani_Skill02"],
-&"silvermane_soldier_special": [&"imported/Ani_Skill03"],
-&"silvermane_soldier_ultimate": [&"imported/Ani_Skill03"]
+&"silvermane_soldier_special": [&"imported/Ani_Skill03"]
 }
 defeat_sound = &"silvermane_soldier_die"
 hurt_sound = &"silvermane_soldier_hurt"
 hurt_heavy_sound = &"silvermane_soldier_hurt_heavy"
 move_swing_sounds = {
 &"silvermane_soldier_basic": &"silvermane_soldier_cast",
-&"silvermane_soldier_light": &"silvermane_soldier_cast",
 &"silvermane_soldier_heavy": &"silvermane_soldier_cast_heavy",
-&"silvermane_soldier_special": &"silvermane_soldier_cast_heavy",
-&"silvermane_soldier_ultimate": &"silvermane_soldier_cast_heavy"
+&"silvermane_soldier_special": &"silvermane_soldier_cast_heavy"
 }
 move_hit_sounds = {
 &"silvermane_soldier_basic": &"silvermane_soldier_hit",
-&"silvermane_soldier_light": &"silvermane_soldier_hit",
 &"silvermane_soldier_heavy": &"silvermane_soldier_hit_heavy",
-&"silvermane_soldier_special": &"silvermane_soldier_hit_heavy",
-&"silvermane_soldier_ultimate": &"silvermane_soldier_hit_heavy"
+&"silvermane_soldier_special": &"silvermane_soldier_hit_heavy"
 }
 appear_fx = SubResource("appear")
 portrait = ExtResource("portrait_tex")
