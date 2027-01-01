@@ -188,7 +188,51 @@ cooldown = 0.0
 bus = &"Voice"
 pitch_random = 0.0
 
+[sub_resource type="Resource" id="moment_kafka_battle_start"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_battle_start"
+path = "res://assets/audio/kafka/voice/Ev_archive_vo_avatar_high_threat_kafka_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_kafka_weakness_break"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_weakness_break"
+path = "res://assets/audio/kafka/voice/Ev_archive_vo_avatar_advantage_kafka_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_kafka_healed"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_healed"
+path = "res://assets/audio/kafka/voice/Ev_archive_vo_avatar_healing_kafka_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
+[sub_resource type="Resource" id="moment_kafka_revived"]
+script = ExtResource("2_ent")
+key = &"kafka_vo_revived"
+path = "res://assets/audio/kafka/voice/Ev_archive_vo_avatar_revive_kafka_01.wav"
+volume_db = -2.0
+chance = 1.0
+priority = 1
+cooldown = 0.0
+bus = &"Voice"
+pitch_random = 0.0
+
 [resource]
 script = ExtResource("1_map")
 id = &"kafka"
-sounds = Array[ExtResource("2_ent")]([SubResource("kafka_basic_swing"), SubResource("kafka_basic_hit"), SubResource("kafka_heavy_swing"), SubResource("kafka_heavy_hit"), SubResource("kafka_ult_cast"), SubResource("kafka_ult_hit"), SubResource("kafka_die"), SubResource("kafka_turn_begin"), SubResource("vo_kafka_attack"), SubResource("vo_kafka_light"), SubResource("vo_kafka_heavy"), SubResource("vo_kafka_ult"), SubResource("vo_kafka_hurt"), SubResource("vo_kafka_hurt_heavy"), SubResource("vo_kafka_die"), SubResource("moment_kafka_turn_start"), SubResource("moment_kafka_ultimate_ready"), SubResource("moment_kafka_battle_won")])
+sounds = Array[ExtResource("2_ent")]([SubResource("kafka_basic_swing"), SubResource("kafka_basic_hit"), SubResource("kafka_heavy_swing"), SubResource("kafka_heavy_hit"), SubResource("kafka_ult_cast"), SubResource("kafka_ult_hit"), SubResource("kafka_die"), SubResource("kafka_turn_begin"), SubResource("vo_kafka_attack"), SubResource("vo_kafka_light"), SubResource("vo_kafka_heavy"), SubResource("vo_kafka_ult"), SubResource("vo_kafka_hurt"), SubResource("vo_kafka_hurt_heavy"), SubResource("vo_kafka_die"), SubResource("moment_kafka_turn_start"), SubResource("moment_kafka_ultimate_ready"), SubResource("moment_kafka_battle_won"), SubResource("moment_kafka_battle_start"), SubResource("moment_kafka_weakness_break"), SubResource("moment_kafka_healed"), SubResource("moment_kafka_revived")])

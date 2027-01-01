@@ -94,7 +94,43 @@ lines = {
 "Ev_archive_vo_avatar_battle_victory_maze_himeko_01": "That's one step closer to the stars."
 }
 
+[sub_resource type="Resource" id="moment_himeko_battle_start"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_battle_start"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_high_threat_himeko_01": "Be careful."
+}
+
+[sub_resource type="Resource" id="moment_himeko_weakness_break"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_weakness_break"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_advantage_himeko_01": "I got all of this ready just for you."
+}
+
+[sub_resource type="Resource" id="moment_himeko_healed"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_healed"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_healing_himeko_01": "Much obliged."
+}
+
+[sub_resource type="Resource" id="moment_himeko_revived"]
+script = ExtResource("2_ent")
+key = &"himeko_vo_revived"
+speaker = "Himeko"
+color = Color(0.98, 0.45, 0.3, 1)
+lines = {
+"Ev_archive_vo_avatar_revive_himeko_01": "Did you miss me?"
+}
+
 [resource]
 script = ExtResource("1_map")
 id = &"himeko"
-entries = Array[ExtResource("2_ent")]([SubResource("vo_himeko_attack"), SubResource("vo_himeko_light"), SubResource("vo_himeko_heavy"), SubResource("vo_himeko_ult"), SubResource("vo_himeko_hurt"), SubResource("vo_himeko_hurt_heavy"), SubResource("vo_himeko_die"), SubResource("moment_himeko_turn_start"), SubResource("moment_himeko_ultimate_ready"), SubResource("moment_himeko_battle_won")])
+entries = Array[ExtResource("2_ent")]([SubResource("vo_himeko_attack"), SubResource("vo_himeko_light"), SubResource("vo_himeko_heavy"), SubResource("vo_himeko_ult"), SubResource("vo_himeko_hurt"), SubResource("vo_himeko_hurt_heavy"), SubResource("vo_himeko_die"), SubResource("moment_himeko_turn_start"), SubResource("moment_himeko_ultimate_ready"), SubResource("moment_himeko_battle_won"), SubResource("moment_himeko_battle_start"), SubResource("moment_himeko_weakness_break"), SubResource("moment_himeko_healed"), SubResource("moment_himeko_revived")])
