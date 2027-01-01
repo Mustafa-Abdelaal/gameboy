@@ -93,7 +93,7 @@ unlock_requires = &"normal"
 script = ExtResource("crowS")
 character = ExtResource("c_kiana")
 rarity = 3
-price = 3
+price = 9
 max_hp = 2000
 attack = 300
 defense = 45
@@ -127,7 +127,7 @@ script = ExtResource("crowS")
 character = ExtResource("c_mydei")
 rarity = 1
 price = 1
-max_hp = 1000
+max_hp = 1400
 attack = 140
 defense = 65
 speed = 98
@@ -348,25 +348,25 @@ weight = 1.0
 [sub_resource type="Resource" id="row_claymore"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_claymore")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [sub_resource type="Resource" id="row_automaton_grizzly"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_automaton_grizzly")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [sub_resource type="Resource" id="row_aml_elite01"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_aml_elite01")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [sub_resource type="Resource" id="row_lycan_king"]
 script = ExtResource("rowS")
 enemy = ExtResource("e_lycan_king")
-first_wave = 5
+first_wave = 3
 weight = 1.0
 
 [resource]
@@ -380,7 +380,7 @@ layer_max = 3
 weight_easy = 4.0
 weight_hard = 3.0
 weight_reward = 2.0
-reward_every_layers = 5
+reward_every_layers = 3
 extra_link_chance = 0.4
 starting_squad_size = 3
 front_size = 4
@@ -390,8 +390,8 @@ bench_size = 15
 team_limits = Array[int]([3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 xp_to_next = Array[int]([4, 8, 12, 16, 20, 24, 28, 32, 36])
 xp_buy_cost = 4
-xp_buy_amount = 4
-xp_per_win = 2
+xp_buy_amount = 8
+xp_per_win = 4
 bonus_team_slots_max = 2
 bonus_team_slot_price = 20
 restore_hp_after_fight = true
@@ -408,13 +408,13 @@ weight_rarity_1 = 90.0
 weight_rarity_3 = 10.0
 rarity_3_boost = 10.0
 rarity_3_boost_cap = 40.0
-reward_gold = 15
-reward_item_shop_chance = 0.5
+reward_gold = 25
+reward_item_shop_chance = 1.0
 max_rank = 4
 merge_copies = 3
 stat_bonus_per_rank = 0.3
-hp_growth = 1.035
-attack_growth = 1.025
+hp_growth = 1.08
+attack_growth = 1.06
 easy_enemies = 2
 hard_enemies = 3
 enemy_step_layers = 15
@@ -422,8 +422,8 @@ enemy_cap = 6
 hard_hp_mult = 1.9
 hard_attack_mult = 1.5
 bosses = Array[ExtResource("enemyS")]([ExtResource("e_tyrant"), ExtResource("e_cocolia"), ExtResource("e_aml_boss")])
-boss_hp_mult = 5.2
-boss_attack_mult = 2.6
+boss_hp_mult = 3.8
+boss_attack_mult = 2.0
 boss_escorts = 0
 pool = Array[ExtResource("rowS")]([SubResource("row_aml_minion02"), SubResource("row_aml_minion03"), SubResource("row_silvermane_soldier"), SubResource("row_silvermane_gunner"), SubResource("row_lycan"), SubResource("row_dream_figure"), SubResource("row_claymore"), SubResource("row_automaton_grizzly"), SubResource("row_aml_elite01"), SubResource("row_lycan_king")])
 stages = Array[ExtResource("stS")]([ExtResource("st_marsh"), ExtResource("st_ruins"), ExtResource("st_cave"), ExtResource("st_forest"), ExtResource("st_ember_wastes")])

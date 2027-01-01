@@ -326,8 +326,7 @@ static func _check_run(c: RunConfig, problems: PackedStringArray) -> void:
 		problems.append("%s: no enemy in the pool is allowed in layer 1" % label)
 
 
-## Every character of content/characters/ needs exactly one run row with rarity 1 or 3, a price above 0
-## and positive run stats.
+## The player level of a run: the team limit per level, the XP table and price, and the bonus team slots.
 static func _check_player_levels(c: RunConfig, label: String, problems: PackedStringArray) -> void:
 	if c.team_limits.is_empty() or c.xp_to_next.size() != c.team_limits.size() - 1:
 		problems.append("%s: team_limits needs one number per level and xp_to_next one fewer" % label)
@@ -348,6 +347,8 @@ static func _check_player_levels(c: RunConfig, label: String, problems: PackedSt
 		problems.append("%s: bonus_team_slots_max must not be negative and its price at least 1" % label)
 
 
+## Every character of content/characters/ needs exactly one run row with rarity 1 or 3, a price above 0
+## and positive run stats.
 static func _check_run_characters(c: RunConfig, label: String, problems: PackedStringArray) -> void:
 	var seen := {}
 	for row in c.characters:

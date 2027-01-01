@@ -60,7 +60,7 @@ func test_shop_shows_shop_size_offers_and_buying_takes_a_copy_to_the_bench() -> 
 
 func test_prices_follow_rarity() -> void:
 	assert_int(config.row_for(&"kiana").rarity).is_equal(3)
-	assert_int(config.row_for(&"kiana").price).is_equal(3)
+	assert_int(config.row_for(&"kiana").price).is_equal(9)
 	assert_int(config.row_for(&"saber").price).is_equal(1)
 
 
@@ -356,5 +356,7 @@ func test_kiana_is_clearly_stronger_than_a_one_star_hero() -> void:
 	var ones := config.characters.filter(func(r: RunCharacterRow) -> bool: return r.rarity == 1)
 	assert_array(ones).is_not_empty()
 	for other: RunCharacterRow in ones:
-		assert_bool(kiana.max_hp >= other.max_hp * 2 - 1).is_true()
+		# A sturdy 1-star (Mydei) has more than half her health, so health and attack count together.
+		assert_bool(kiana.max_hp > other.max_hp).is_true()
+		assert_bool(kiana.max_hp * kiana.attack >= other.max_hp * other.attack * 2).is_true()
 		assert_bool(kiana.attack >= other.attack * 2 - 1).is_true()
