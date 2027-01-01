@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## A hero's ultimate used out of turn takes the view (card, camera, stage) and an extra entry on top of
-## the turn list; afterwards, or on cancel, both return to the unit whose turn it is. A back-row hero takes the view for every
-## move it makes.
+## the turn list; afterwards, or on cancel, both return to the unit whose turn it is. A back-row hero takes the
+## view for every move it makes. A stunned hero's card never says "ultimate ready".
 
 const BATTLE_SCENE := "res://game/battle/battle.tscn"
 const TIMEOUT_MS := 30000  # tune-ok
@@ -189,3 +189,28 @@ func test_a_hero_who_fell_while_waiting_has_no_entry() -> void:
 	second.hp = 0
 	battle._show_turn_strip()
 	assert_array(_ult_tokens(battle)).contains_exactly(["ult:%s" % first.key])
+
+
+func test_a_stunned_heros_ultimate_button_goes_dark_until_the_stun_ends() -> void:
+	var battle: Node3D = await _battle()
+	var hero := _others(battle)[0]
+	_fill(battle, hero)
+	assert_bool(battle.hud.ult_ready(hero)).is_true()
+	var stun := StunEffect.new()
+	stun.id = &"stun"
+	stun.duration = 1
+	var status := ActiveStatus.new(stun, battle.sim.enemies[0], 0)
+	hero.statuses.append(status)
+	battle.hud.card_status_event(hero, _status_event(BattleEvent.Type.STATUS_APPLIED, hero, status))
+	assert_bool(battle.hud.ult_ready(hero)).is_false()
+	assert_bool(battle.sim.can_ultimate(hero)).is_false()
+	hero.statuses.erase(status)
+	battle.hud.card_status_event(hero, _status_event(BattleEvent.Type.STATUS_EXPIRED, hero, status))
+	assert_bool(battle.hud.ult_ready(hero)).is_true()
+
+
+func _status_event(type: BattleEvent.Type, hero: Combatant, status: ActiveStatus) -> BattleEvent:
+	var ev := BattleEvent.new(type)
+	ev.target = hero
+	ev.status = status
+	return ev
