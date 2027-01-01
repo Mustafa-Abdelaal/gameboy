@@ -136,8 +136,10 @@ func _init(run_config: RunConfig, balance_config: BalanceConfig, _roster: Array,
 ## Random squad of distinct characters, taken out of the pool and placed on the board. Chosen starting
 ## heroes (chosen on the squad pick screen) are used instead when given.
 func _pick_starting_squad(start_heroes: Array) -> void:
-	if not start_heroes.is_empty():
-		for character in start_heroes:
+	# Refused: a hero the run cannot hold, and any pick past the starting squad size.
+	var picks := start_heroes.filter(func(c: CharacterData) -> bool: return hero_available(config, c))
+	if not picks.is_empty():
+		for character: CharacterData in picks.slice(0, config.starting_squad_size):
 			if pool.remove(character.id):
 				team.add_anywhere(OwnedHero.make(character))
 		return
@@ -468,6 +470,11 @@ func can_afford(price: int) -> bool:
 	return gold >= price
 
 
+## False once the run has ended or while a fight is open: nothing is bought or sold then.
+func can_trade() -> bool:
+	return not is_finished() and not (_node_open and current() != null and current().is_fight())
+
+
 ## Moves a hero between bench and board slots (swapping when the target is taken). See RunTeam.move.
 func move_hero(from_place: RunTeam.Place, from_index: int, to_place: RunTeam.Place, to_index: int) -> bool:
 	return team.move(from_place, from_index, to_place, to_index)
@@ -488,7 +495,7 @@ func offer_price(slot: int) -> int:
 ## True when buy_offer(slot) would work: an offer is there, you can pay, the bench has a free slot
 ## (or the new copy merges at once, so the bench does not grow), and a copy is left in the pool.
 func can_buy_offer(slot: int) -> bool:
-	if slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
+	if not can_trade() or slot < 0 or slot >= shop.offers.size() or shop.offers[slot] == null:
 		return false
 	var id := shop.offers[slot].id
 	var room := not team.bench.is_full() or team.merges_at_once(id)
@@ -517,7 +524,7 @@ func buy_offer(slot: int) -> bool:
 
 
 func can_refresh() -> bool:
-	return can_afford(config.refresh_cost)
+	return can_trade() and can_afford(config.refresh_cost)
 
 
 ## Pays refresh_cost and draws new offers. False when you cannot pay.
@@ -569,7 +576,7 @@ func gain_xp(amount: int) -> void:
 
 
 func can_buy_xp() -> bool:
-	return level < max_level() and can_afford(config.xp_buy_cost)
+	return can_trade() and level < max_level() and can_afford(config.xp_buy_cost)
 
 
 ## Pays xp_buy_cost for xp_buy_amount XP. False at the highest level or when you cannot pay.
@@ -611,7 +618,7 @@ func _sale(price: int, copies: int, rank: int) -> int:
 ## False when the slot is empty or it is your last hero (a fight needs someone).
 func sell_hero(place: RunTeam.Place, index: int) -> bool:
 	var hero := team.hero_at(place, index)
-	if hero == null or team.all_heroes().size() <= 1:
+	if not can_trade() or hero == null or team.all_heroes().size() <= 1:
 		return false
 	gold += sell_value(hero)
 	pool.put_back(hero.data.id, roundi(pow(config.merge_copies, hero.rank - 1)))
@@ -753,7 +760,7 @@ func weapon_sell_value(weapon: OwnedWeapon) -> int:
 
 ## Sells the bag weapon at bag_index. False when there is none.
 func sell_weapon(bag_index: int) -> bool:
-	if bag_index < 0 or bag_index >= bag.items.size():
+	if not can_trade() or bag_index < 0 or bag_index >= bag.items.size():
 		return false
 	gold += weapon_sell_value(bag.items[bag_index])
 	bag.items.remove_at(bag_index)
