@@ -6,6 +6,8 @@ fields of content/skins/<hero>_default.tres and one row per file in docs/assets/
 hero: it refuses a skin that already has sounds.
 
   python3 -I tools/hsr_audio/wire_picks.py <inbox/hsr_exports folder> himeko jingliu acheron kafka
+
+Silver Wolf's picks are only typed in below (her pull is listed in docs/assets/silwolf.md).
 """
 import os
 import shutil
@@ -18,11 +20,12 @@ SFX = "Ev_sfx_avatar_"
 # Voice entry kinds: volume_db, chance, priority, cooldown.
 VOICE = {"attack": (-2, 0.8, 2, 0), "light": (-1, 1, 2, 0), "heavy": (-1, 1, 2, 0), "ult": (0, 1, 3, 0),
          "hurt": (-4, 0.7, 0, 1), "hurt_heavy": (-3, 1, 1, 0.5), "die": (-2, 1, 3, 0)}
-MOMENTS = ("turn_start", "ultimate_ready", "battle_won")
+MOMENTS = ("turn_start", "ultimate_ready", "battle_won", "battle_start", "weakness_break", "healed", "revived")
 # Move sound kinds: volume_db, cooldown.
 SOUND = {"basic_swing": (-6, 0.1), "basic_hit": (-2, 0.04), "heavy_swing": (-6, 0.1), "heavy_hit": (-2, 0.04),
          "heavy_hit_strong": (-2, 0.04), "ult_cast": (-1, 0.1), "ult_hit": (-2, 0.04), "die": (0, 0.1),
-         "turn_begin": (-8, 0.1)}
+         "turn_begin": (-8, 0.1),
+         "light_swing": (-6, 0.1), "light_hit": (-2, 0.04)}
 
 
 def takes(name, *numbers, prefix=SFX):
@@ -149,6 +152,44 @@ HEROES = {
                   "heavy": ("heavy_swing", "heavy_hit"), "ultimate": ("ult_cast", "ult_hit")},
         "layers": {},
     },
+    "silwolf": {
+        "speaker": "Silver Wolf", "colour": "0.72, 0.6, 1",
+        # the subtitles are our own translations of the game's Japanese text
+        "note": " (own translation, unchecked)",
+        "voice": {
+            "light": [("skill_maze_silverwolf_01", "A hundred percent weakness break.")],
+            "heavy": [("skill_cast_silverwolf_01_01", "Let's go with one that really hits.")],
+            "ult": [("ultra_skill_cast_silverwolf_01", "Hmph, at that speed? Way too slow!")],
+            "hurt": [("hit_light_silverwolf_01_01", "Hm?")],
+            "hurt_heavy": [("hit_heavy_silverwolf_01_01", "This is bad.")],
+            "die": [("die_silverwolf_01_01", "I... I...")],
+            "turn_start": [("turn_begin_silverwolf_01_01", "Will you let me have some fun this time?"),
+                           ("turn_begin_silverwolf_02_01", "Huh, the enemies respawned.")],
+            "ultimate_ready": [("ultra_skill_select_silverwolf_01", "This battle experience needs fixing.")],
+            "battle_won": [("battle_victory_maze_silverwolf_01", "Okay, let's go again once you've powered up.")],
+            "battle_start": [("high_threat_silverwolf_01", "Looks like a pain.")],
+            "weakness_break": [("advantage_silverwolf_01", "You took the bait that fast?")],
+            "healed": [("healing_silverwolf_01", "Nice healing.")],
+            "revived": [("revive_silverwolf_01", "All right, game on again.")],
+        },
+        "sound": {
+            "basic_swing": takes("atk_cast_silverwolf", 1, 2, 3, 4, 5, 6),
+            "basic_hit": takes("atk_hit_hvy_silverwolf", 1, 2, 3),
+            "light_swing": takes("atk_maze_silverwolf", 1, 2, 3),
+            "light_hit": takes("atk_maze_hit_silverwolf", 1, 2),
+            "heavy_swing": takes("skill_cast_silverwolf", 1, 2),
+            # the game's event holds 16 takes; four are enough
+            "heavy_hit": takes("skill_cast_hit_silverwolf", 1, 2, 3, 4),
+            # the second take runs 8.8 seconds, so only the 4.5 second one
+            "ult_cast": takes("ultra_skill_cast_silverwolf", 1),
+            "die": takes("die_silverwolf", 1, 2),
+            "turn_begin": takes("turn_begin_silverwolf", 1, 2),
+        },
+        # no hit sound was found for the ultimate: it keeps the shared one
+        "moves": {"basic": ("basic_swing", "basic_hit"), "light": ("light_swing", "light_hit"),
+                  "heavy": ("heavy_swing", "heavy_hit"), "ultimate": ("ult_cast", None)},
+        "layers": {},
+    },
 }
 
 
@@ -210,11 +251,11 @@ def wire(source, hero):
         key = "%s_vo_%s" % (hero, kind)
         block = ("moment_%s_%s" if kind in MOMENTS else "vo_%s_%s") % (hero, kind)
         paths = [copy(n if n.startswith("Ev_") else ARCHIVE + n, "voice",
-                      "Japanese voice line (%s): %s" % (kind.replace("_", " "), '"%s"' % text if text else "no written words"))
+                      "Japanese voice line (%s): %s" % (kind.replace("_", " "), '"%s"' % text if text else "no written words") + h.get("note", ""))
                  for n, text in lines]
         volume, chance, priority, cooldown = VOICE.get(kind, (-2, 1, 1, 0))
         rows = ['key = &"%s"' % key, 'path = "%s"' % paths[0], "volume_db = %s" % num(volume)] + variants(paths[1:])
-        if kind == "die":
+        if kind == "die" and "die" in h["sound"]:
             rows.append('layers = Array[StringName]([&"%s_die"])' % hero)
         if kind == "turn_start" and "turn_begin" in h["sound"]:
             rows.append('layers = Array[StringName]([&"%s_turn_begin"])' % hero)
@@ -228,11 +269,11 @@ def wire(source, hero):
 
     move = lambda m: "%s_%s" % (hero, m)
     fields = table("move_swing_sounds", [(move(m), move(s)) for m, (s, _) in h["moves"].items()])
-    fields += table("move_hit_sounds", [(move(m), move(s)) for m, (_, s) in h["moves"].items()])
+    fields += table("move_hit_sounds", [(move(m), move(s)) for m, (_, s) in h["moves"].items() if s])
     fields += 'defeat_sound = &"%s_vo_die"\n' % hero
-    fields += table("move_voice_sounds", [(move(m), "%s_vo_%s" % (hero, v)) for m, v in (("basic", "attack"), ("light", "light"), ("heavy", "heavy"), ("ultimate", "ult"))])
+    fields += table("move_voice_sounds", [(move(m), "%s_vo_%s" % (hero, v)) for m, v in (("basic", "attack"), ("light", "light"), ("heavy", "heavy"), ("ultimate", "ult")) if v in h["voice"]])
     fields += 'hurt_sound = &"%s_vo_hurt"\nhurt_heavy_sound = &"%s_vo_hurt_heavy"\n' % (hero, hero)
-    fields += table("moment_voice_sounds", [(m, "%s_vo_%s" % (hero, m)) for m in MOMENTS])
+    fields += table("moment_voice_sounds", [(m, "%s_vo_%s" % (hero, m)) for m in MOMENTS if m in h["voice"]])
     write(skin, old_skin.rstrip("\n") + "\n" + fields)
 
     doc = "docs/assets/%s.md" % hero

@@ -51,11 +51,8 @@ static func stats(weapon: WeaponData, rank: int, run: RunState) -> String:
 
 ## Stat name -> flat bonus at `rank`. A null weapon gives all zeros (empty hands).
 static func values(weapon: WeaponData, rank: int, run: RunState) -> Dictionary:
-	if weapon == null:
-		return {"HP": 0, "ATK": 0, "DEF": 0, "SPD": 0}
-	var factor := run.weapon_rank_factor(rank)
-	return {"HP": roundi(weapon.max_hp * factor), "ATK": roundi(weapon.attack * factor),
-			"DEF": roundi(weapon.defense * factor), "SPD": roundi(weapon.speed * factor)}
+	var bonus := run.weapon_bonus(weapon, rank)
+	return {"HP": bonus["max_hp"], "ATK": bonus["attack"], "DEF": bonus["defense"], "SPD": bonus["speed"]}
 
 
 ## The normal effect: the names of its statuses, or "none".
@@ -78,8 +75,8 @@ static func signature(weapon: WeaponData) -> String:
 ## [text, color]: the one mark of `hero_data` for `weapon`: "Signature" (its owner), "Class effect"
 ## (same class) or "Stats only".
 static func for_hero(weapon: WeaponData, hero_data: CharacterData) -> Array:
-	if hero_data.id == weapon.signature_owner and weapon.signature_move != null:
+	if RunState.gets_signature_move(weapon, hero_data):
 		return ["Signature", Color(1, 0.84, 0.3)]  # tune-ok: look only
-	if hero_data.weapon_class == weapon.weapon_class:
+	if RunState.gets_weapon_effect(weapon, hero_data):
 		return ["Class effect", Color(0.5, 0.95, 0.55)]  # tune-ok: look only
 	return ["Stats only", Color(1, 0.75, 0.4)]  # tune-ok: look only

@@ -51,11 +51,7 @@ static func ordered(heroes: Array[CharacterData]) -> Array[CharacterData]:
 
 ## True when the hero's default look has a model of its own and move animations.
 static func is_finished(hero: CharacterData) -> bool:
-	if hero.default_skin == null:
-		return false
-	var skin := hero.default_skin.worn()
-	var model := skin.model_scene
-	return model != null and not skin.move_anims.is_empty()
+	return hero.is_finished()
 
 
 ## The heroes a menu may list: a hero without a body or without moves is offered nowhere, in developer

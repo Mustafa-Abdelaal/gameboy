@@ -3289,6 +3289,7 @@ func _show_replacement_prompt() -> void:
 	for unit in sim.party:
 		if not unit.is_alive():
 			fallen = unit.display_name
+			break  # the first fallen hero is the one whose place is taken (BattleSim)
 	var prompt := BattleChoice.new("%s has fallen: who steps in?" % fallen)
 	for unit in sim.replacement_choices():
 		prompt.add_hero(_hud, unit, _answer_replacement.bind(unit))

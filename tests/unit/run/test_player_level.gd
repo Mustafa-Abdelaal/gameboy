@@ -60,7 +60,9 @@ func test_a_run_starts_at_level_1_with_a_board_the_limit_holds() -> void:
 
 func test_more_starting_heroes_than_the_limit_wait_on_the_bench() -> void:
 	var picks: Array = config.roster.slice(0, 5)
-	var run := RunState.new(config, registry.balance(), [], [], &"short", 7, picks)
+	var roomy: RunConfig = config.duplicate()
+	roomy.starting_squad_size = picks.size()
+	var run := RunState.new(roomy, registry.balance(), [], [], &"short", 7, picks)
 	assert_int(run.team.board.heroes().size()).is_equal(3)
 	assert_int(run.team.bench.heroes().size()).is_equal(2)
 

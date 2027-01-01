@@ -7,7 +7,11 @@ extends SceneTree
 ## Run it again after the clips step.
 ##
 ##   godot --headless --script res://tools/anim/hold_gun.gd -- --model=res://x.tscn --lib=res://x.res
-##         [--hand=LeftHand]
+##         [--hand=LeftHand] [--holster-near=0.26]
+##
+## --holster-near (metres): while the hand is that close to its own hip joint (a hand on the hip, where a held gun
+## would lie across the waist), the gun sits in a holster on the outside of that thigh instead: barrel down,
+## grip to the back. It leaves the holster once the hand is HOLSTER_SLACK further away.
 
 const PoseLib := preload("res://tools/anim/pose_lib.gd")
 const GUN := "Gun_00_JNT"
@@ -16,6 +20,10 @@ const FACE := "joint_face"
 const FPS := 60.0
 ## How much of the gun's height, from the bottom, counts as the grip.
 const GRIP_SHARE := 0.35
+## Art fit of the holster, metres: the grip's middle, out from the hip joint and down the thigh.
+const HOLSTER_OUT := 0.1
+const HOLSTER_DOWN := 0.04
+const HOLSTER_SLACK := 0.05
 
 
 func _initialize() -> void:
@@ -63,6 +71,17 @@ func _held(skel: Skeleton3D, hand: String, grip: Vector3) -> Transform3D:
 	return at.affine_inverse() * Transform3D(basis, palm - basis * grip)
 
 
+## Where the gun sits against the thigh bone when holstered, from the thigh's rest shape.
+func _holstered(skel: Skeleton3D, side: String, grip: Vector3) -> Transform3D:
+	var at := skel.get_bone_global_rest(skel.find_bone(side + "UpperLeg"))
+	var down := (skel.get_bone_global_rest(skel.find_bone(side + "LowerLeg")).origin - at.origin).normalized()
+	var ahead := (Vector3.BACK - down * Vector3.BACK.dot(down)).normalized()  # a hero looks along +Z
+	var basis := Basis((-down).cross(ahead), -down, ahead)
+	var out := Vector3.RIGHT if side == "Left" else Vector3.LEFT  # a hero's left is +X
+	var spot := at.origin + out * HOLSTER_OUT + down * HOLSTER_DOWN
+	return at.affine_inverse() * Transform3D(basis, spot - basis * grip)
+
+
 func _drop_face_tracks(anim: Animation, skel: Skeleton3D) -> int:
 	var face := skel.find_bone(FACE)
 	var dropped := 0
@@ -88,6 +107,9 @@ func _run() -> void:
 		n.free()
 	var held := _held(skel, hand, _grip(model))
 	var gun := skel.find_bone(GUN)
+	var side := hand.trim_suffix("Hand")
+	var near := float(args.get("holster-near", 0.0))
+	var holster := _holstered(skel, side, _grip(model))
 	var player := AnimationPlayer.new()
 	PoseLib.player_root_for(model, skel, lib.get_animation(lib.get_animation_list()[0])).add_child(player)
 	player.add_animation_library("lib", lib)
@@ -103,6 +125,9 @@ func _run() -> void:
 		var places: Array[Vector3] = []
 		var turns: Array[Quaternion] = []
 		var times: Array[float] = []
+		var away := false  # the gun is in the holster
+		var in_holster := 0
+		var closest := INF
 		for f in int(ceil(anim.length * FPS)) + 1:
 			var t := minf(f / FPS, anim.length)
 			skel.reset_bone_poses()
@@ -110,7 +135,13 @@ func _run() -> void:
 			player.seek(t, true)
 			player.pause()
 			var parent := skel.get_bone_global_pose(skel.get_bone_parent(gun))
-			var local := parent.affine_inverse() * (skel.get_bone_global_pose(skel.find_bone(hand)) * held)
+			var at_hand := skel.get_bone_global_pose(skel.find_bone(hand))
+			var thigh := skel.get_bone_global_pose(skel.find_bone(side + "UpperLeg"))
+			var gap := at_hand.origin.distance_to(thigh.origin)
+			closest = minf(closest, gap)
+			away = gap < near + (HOLSTER_SLACK if away else 0.0)
+			in_holster += int(away)
+			var local := parent.affine_inverse() * (thigh * holster if away else at_hand * held)
 			times.append(t)
 			places.append(local.origin)
 			turns.append(local.basis.get_rotation_quaternion())
@@ -123,6 +154,7 @@ func _run() -> void:
 			anim.position_track_insert_key(position_track, times[k], places[k])
 			anim.rotation_track_insert_key(rotation_track, times[k], turns[k])
 		changed += 1
+		print("%s: holstered %d of %d frames, closest hand %.2f m" % [clip, in_holster, times.size(), closest])
 	var err := ResourceSaver.save(lib, String(args["lib"]))
 	print("hold_gun: %d clips, gun in %s, %d face tracks dropped, save %s" % [changed, hand, face_tracks, error_string(err)])
 	quit(0 if err == OK else 1)

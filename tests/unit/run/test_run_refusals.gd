@@ -57,6 +57,89 @@ func test_a_finished_run_refuses_every_node() -> void:
 		assert_bool(run.choose_node(node.id)).is_false()
 
 
+# --- wrong actions ---
+
+## A run with gold to spend, a second hero to sell and a weapon in the bag.
+func _rich_run() -> RunState:
+	var run := _run()
+	run.gold = 1000
+	run.team.add_to_bench(OwnedHero.make(run.all_heroes()[0].data))
+	run.bag.add(OwnedWeapon.make(config.weapons[0]))
+	return run
+
+
+func _open_fight(run: RunState) -> void:
+	assert_bool(run.choose_node(run.available_nodes()[0].id)).is_true()
+	run.current().kind = RunNode.Kind.EASY_FIGHT
+
+
+## `action` is refused during a fight and after the run has ended, and changes nothing.
+func _assert_no_trade(action: Callable) -> void:
+	var fighting := _rich_run()
+	_open_fight(fighting)
+	var ended := _rich_run()
+	ended.over = true
+	for run: RunState in [fighting, ended]:
+		var before := JSON.stringify(run.to_dict())
+		assert_bool(action.call(run)).is_false()
+		assert_str(JSON.stringify(run.to_dict())).is_equal(before)
+	assert_bool(action.call(_rich_run())).is_true()  # between stops it works
+
+
+func test_no_hero_is_bought_during_a_fight_or_after_the_run() -> void:
+	_assert_no_trade(func(run: RunState) -> bool: return run.buy_offer(0))
+
+
+func test_no_hero_is_sold_during_a_fight_or_after_the_run() -> void:
+	_assert_no_trade(func(run: RunState) -> bool: return run.sell_hero(RunTeam.Place.BENCH, 0))
+
+
+func test_no_xp_is_bought_during_a_fight_or_after_the_run() -> void:
+	_assert_no_trade(func(run: RunState) -> bool: return run.buy_xp())
+
+
+func test_the_shop_is_not_refreshed_during_a_fight_or_after_the_run() -> void:
+	_assert_no_trade(func(run: RunState) -> bool: return run.refresh_shop())
+
+
+func test_no_weapon_is_sold_during_a_fight_or_after_the_run() -> void:
+	_assert_no_trade(func(run: RunState) -> bool: return run.sell_weapon(0))
+
+
+func test_a_fight_starts_only_on_an_open_fight_stop_with_someone_in_front() -> void:
+	var run := _run()
+	assert_object(run.start_battle()).is_null()  # no stop chosen yet
+	_open_fight(run)
+	run.current().kind = RunNode.Kind.REWARD
+	assert_object(run.start_battle()).is_null()
+	run.current().kind = RunNode.Kind.EASY_FIGHT
+	var front := run.team.board.slots.duplicate()
+	run.team.board.slots.fill(null)
+	assert_object(run.start_battle()).is_null()
+	run.team.board.slots.assign(front)
+	run.over = true
+	assert_object(run.start_battle()).is_null()
+	run.over = false
+	assert_object(run.start_battle()).is_not_null()
+	run.finish_node()
+	assert_object(run.start_battle()).is_null()  # the stop is closed
+
+
+func test_a_starting_squad_is_cut_to_its_size() -> void:
+	var picks: Array = config.roster.slice(0, config.starting_squad_size + 2)
+	var run := RunState.new(config, registry.balance(), [], [], &"short", 7, picks)
+	assert_int(run.all_heroes().size()).is_equal(config.starting_squad_size)
+	assert_int(run.pool.total()).is_equal(config.pool_copies * config.characters.size() - config.starting_squad_size)
+
+
+func test_a_starting_hero_the_run_cannot_hold_is_left_out() -> void:
+	var unfinished: CharacterData = config.roster[0].duplicate()
+	unfinished.default_skin = null
+	var run := RunState.new(config, registry.balance(), [], [], &"short", 7, [unfinished, config.roster[1]])
+	assert_int(run.all_heroes().size()).is_equal(1)
+	assert_str(run.all_heroes()[0].data.id).is_equal(config.roster[1].id)
+
+
 # --- damaged saves ---
 
 ## The run data as it comes back from the file.

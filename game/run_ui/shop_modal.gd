@@ -179,7 +179,8 @@ func _offer_card(slot: int, offer: CharacterData) -> Control:
 		if h.data.id == offer.id:
 			best = maxi(best, h.rank)
 	var card := ShopCard.make(_cfg, offer, row.rarity, _state.offer_price(slot), _state.team.count_of(offer.id, 1),
-			_state.config.merge_copies, best, _state.config.max_rank, _buy_block(slot))
+			_state.config.merge_copies, best, _state.config.max_rank, _buy_block(slot),
+			_state.team.merges_at_once(offer.id))
 	card.name = "Offer_%d" % slot
 	card.focus_entered.connect(_show_detail.bind(offer))
 	card.mouse_entered.connect(_show_detail.bind(offer))
